@@ -1,0 +1,7 @@
+'PathUniquenessIssuanceCommon.unique_fixC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.sum_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.Xf_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.eq_to_fixC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.from_rhoG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.unique_issuance_common' depends on axioms: [propext, Classical.choice, Quot.sound]

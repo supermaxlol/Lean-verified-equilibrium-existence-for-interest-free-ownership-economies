@@ -1,0 +1,5 @@
+'PathUniquenessSpread.two_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.klog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.unique_fixB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.pow_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.unique_noissuance_spread' depends on axioms: [propext, Classical.choice, Quot.sound]

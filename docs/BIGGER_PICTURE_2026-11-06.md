@@ -173,7 +173,7 @@ It proves the allocation primitive they would need if they wanted to be auditabl
 
 ## 5. What the Lean work actually proves — and does not
 
-**Sealed and verified:** 90 modules, 918 audited endpoints, standard foundations only (`propext`, `Classical.choice`, `Quot.sound`), `python scripts/verify_release.py` PASS, SHA-pinned sources, clean logs. Core: 25 headline theorems in `GEOverlap.lean` (Kakutani/Brouwer, Gina-Nikaido-Debreu, Berge, budget lower-hemicontinuity, discount-as-shadow-price, non-uniqueness witness). Frontier `docs/GE_FRONTIER_2026-11-06.md`:
+**Sealed and verified:** 90 modules, 918 audited endpoints, standard foundations only (`propext`, `Classical.choice`, `Quot.sound`), `python scripts/verify_release.py` PASS, SHA-pinned sources, clean logs. Core: 25 headline theorems in `GEOverlap.lean` (Kakutani/Brouwer, Gale–Nikaido–Debreu, Berge, budget lower-hemicontinuity, discount-as-shadow-price, non-uniqueness witness). Frontier `docs/GE_FRONTIER_2026-11-06.md`:
 
 | Item | What is proved |
 |---|---|

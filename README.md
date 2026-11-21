@@ -27,10 +27,13 @@ We proved that it can, and a computer checked every step.**
 - **Time value without interest.** The Ramsey return is paid in full by owning output, and money
   that pays no interest can be valued (Stages 358, 369, 377).
 - **Incomplete markets.** Equilibrium exists with any number of assets, incomplete markets and
-  different risk attitudes, for one period and one good (Stage 386).
+  different risk attitudes: for one period (Stage 386), for two dates (Stage 388), and with
+  sequential trading on a finite event tree for CRRA curvature above one (Stage 390).
 - **Payouts are exact.** Profit shares and fees are paid in a fixed order, to the last cent.
   No money is lost or created.
-- **Every step is machine-checked.** 227 Lean modules and 2,484 audited results. Each one uses
+- **The equilibrium path is unique** at every horizon in four stated classes, including households
+  with different patience within an explicit bound (Stages 389, 392–394).
+- **Every step is machine-checked.** 235 Lean modules and 2,589 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -169,8 +172,9 @@ Interest-free finance is one instance. The result is secular and general.
   **Engines.** Set-valued Gale–Nikaido–Debreu. General Berge maximum theorem.
   Price extraction / separating price. Production-economy structure.
   Continuous firm supply over a production set.
-  Continuous Mantel surjectivity with Debreu's own weights and genuinely sequential incomplete-market
-  equilibrium remain open; see [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–387 below.
+  Continuous Mantel surjectivity with Debreu's own weights and strictly convex preferences, and
+  sequential incomplete-market equilibrium for curvature at most one, remain open; see
+  [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–395 below.
 
 The economic and pure executable core is **proved**; the database adapter is
 **tested under explicit storage/runtime assumptions**. Truthful physical evidence,
@@ -178,7 +182,33 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 250–387
+## New in this release: Stages 388–395 (v2.5)
+
+8 further modules, 105 further audited declarations. Per-stage statements and limits are in
+[`docs/stages/`](docs/stages/) (`388_*.md` to `395_*.md`); see also the
+[release notes](docs/RELEASE_NOTES_2026-11-22.md).
+
+- **Sequential incomplete markets (Stages 388, 390).** Two dates with consumption today and
+  incomplete markets tomorrow (388). On a finite event tree with heterogeneous CRRA curvature
+  `γ > 1`, non-negative payoffs and a quantitative non-redundancy condition, a sequential
+  equilibrium exists: positive traded prices, every plan optimal, every asset market clearing at
+  every node (390). Demand is constructed, not assumed. `γ ≤ 1` is not covered.
+- **Path uniqueness at every horizon (Stages 389, 392, 393, 394).** The stage-364 equilibrium path
+  is unique for every horizon when (a) there is no issuance and `1 < γ < 2`, any households;
+  (b) all households share one patience, with or without issuance, every `γ > 1`;
+  (c) there is no issuance and `(γ − 1)·tanh(Δ/4) < 1`, `Δ = N·log(b_max/b_min)` (394, the sharp
+  Birkhoff–Hopf constant; 393 is the weaker `tanh(Δ/2)`). Example: patience within 1% allows
+  `γ < 40.8` at `N = 10` and `γ < 5.06` at `N = 100`. Outside (c), and with issuance and different
+  patience, uniqueness is open: no second equilibrium was found numerically, which is not a proof.
+- **Strict SMD for Lipschitz demand (Stages 391, 395).** Afriat potentials with strict slack give
+  strictly concave, strictly monotone utilities with unique demand (391); such potentials exist
+  for bounded Lipschitz excess demand (395). Merely continuous excess demand remains open.
+
+These modules import each other where they build on one another (`PathUniquenessSharp` imports
+`PathUniquenessSpread`, which imports `PathUniquenessNoIssuance`; `StrictPotentials` imports
+`DebreuAssembly` and `StrictRationalisation`).
+
+## Stages 250–387 (v2.3–v2.4)
 
 137 further modules, 1566 further audited declarations. Each module was
 compiled on its own against the pinned Mathlib, and its clean axiom log is retained. Per-stage
@@ -239,7 +269,8 @@ statements and limits are in [`docs/stages/`](docs/stages/).
     utilitarian welfare from a given output. Ownership splits a loss pro rata; debt puts it on the entrepreneur first.
   - *Paths (364, 370, 373, 378, 383, 387).* A perfect-foresight path with forward-looking CRRA saving
     exists at every finite horizon for every `γ > 0` (Brouwer), and at the infinite horizon for `γ ≥ 1`.
-    It is unique at horizon two for every `γ > 0` (387), and under stated conditions at longer horizons.
+    It is unique at horizon two for every `γ > 0` (387); at every horizon in the classes of Stages 389,
+    392–394 (see above).
   - *Ramsey and money (358, 369, 377, 381, 384, 385).* The Ramsey return `(1 + g)/β` is the return on
     ownership of output. Fiat money that pays no interest is valued iff the Samuelson condition holds; money
     growth is a tax on holders; collapsing paths, local instability, and two-cycles for `γ > 2`.
@@ -272,16 +303,18 @@ statements and limits are in [`docs/stages/`](docs/stages/).
     `L`-Lipschitz maps is `L`-Lipschitz, and along any approximation of a non-Lipschitz demand the
     stage-353 Afriat scale degenerates (355). This closes that route; it does not show Mantel fails.
 
-**Research frontier.** (1) Multi-period (sequential) incomplete-markets existence: stage 386 is one
-period and one good. (2) Continuous Mantel/Debreu with *strictly* monotone, strictly convex preferences:
-stage 379 gives continuous, monotone, quasi-concave utilities for continuous excess demand, with no Lipschitz
-bound; the uniform-Lipschitz route (355) stays closed. (3) Path uniqueness for `γ > 1` at horizon three or
-more without ordering. See
+**Research frontier.** (1) Sequential incomplete-markets existence for `γ ≤ 1` and for payoffs of
+either sign: stage 390 covers `γ > 1` with non-negative payoffs. (2) Continuous Mantel/Debreu with
+*strictly* monotone, strictly convex preferences for merely continuous excess demand: stage 395 covers
+bounded Lipschitz excess demand, stage 379 gives weakly monotone, quasi-concave utilities in general.
+(3) Path uniqueness with different patience outside `(γ − 1)·tanh(Δ/4) < 1` (no issuance; the
+underlying map is not a contraction there, so a degree argument is needed), and with issuance for any
+`γ > 1`. See
 [`docs/CONTINUOUS_MANTEL_OBSTRUCTION.md`](docs/CONTINUOUS_MANTEL_OBSTRUCTION.md).
 
 ## What this contribution is
 
-This repository is a **sealed 227-module Lean formalization**, SHA-audited and kept to
+This repository is a **sealed 235-module Lean formalization**, SHA-audited and kept to
 standard foundations. It answers, with machine-checked proof, two questions the
 literature has left open or blurred together:
 
@@ -365,7 +398,7 @@ verified chain, to executable settlement rules.
 ## Original foundations module: what is proven
 
 The original `GEOverlap.lean` retains its 25 headline theorem audits. The other
-194 modules in `formal/` extend it; the original source and historical seal are
+234 modules in `formal/` extend it; the original source and historical seal are
 preserved unchanged.
 
 **The machinery**
@@ -436,9 +469,10 @@ Stated precisely, so every result can be checked and built on:
   296–329). The continuum is proved for constant and slowly varying weights (Stages
   330–335) and in part for the weight `p_k` (Stages 336–349); Lipschitz excess demand is
   proved (353), and continuous excess demand with continuous, weakly monotone, quasi-concave
-  utilities (379). Strictly monotone, strictly convex preferences remain open. *Incomplete-market*
-  (GEI) existence is proved for one period and one good (386); sequential (multi-period)
-  equilibrium remains open. Decreasing-returns production with profit-share
+  utilities (379), and strictly concave, strictly monotone utilities for bounded Lipschitz excess
+  demand (395). Strictly convex preferences for merely continuous excess demand remain open.
+  *Incomplete-market* (GEI) existence is proved for one period (386), two dates (388) and on a
+  finite event tree for `γ > 1` (390); `γ ≤ 1` remains open. Decreasing-returns production with profit-share
   distribution and a money object are now closed in Stages 232/236/238/248;
   valued interest-free fiat money in an overlapping-generations economy is in Stages 369–385.
 
@@ -464,7 +498,7 @@ lake build                      # build foundation and extension libraries
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–387).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–395).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

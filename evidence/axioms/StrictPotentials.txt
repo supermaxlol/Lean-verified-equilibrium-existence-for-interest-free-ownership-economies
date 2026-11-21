@@ -1,0 +1,7 @@
+'StrictPotentials.F_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.perturb_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.strict_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.cap_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.cont_of_strictConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.strict_debreu_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.strict_debreu_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]

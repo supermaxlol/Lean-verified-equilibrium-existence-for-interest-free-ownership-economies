@@ -77,4 +77,6 @@ roots = [
   "EndogenousMoney", "PathUniquenessN", "ContinuousUtility", "IncompleteMultiAsset",
   "MoneyTransition", "IncompleteMarketsExistence", "PathUniquenessGS", "MoneyDynamics",
   "MoneyCycles", "IncompleteNegishi", "PathUniquenessH2",
+  "TwoDateIncomplete", "PathUniquenessNoIssuance", "ConsumptionFloor", "StrictRationalisation",
+  "PathUniquenessIssuanceCommon", "PathUniquenessSpread", "PathUniquenessSharp", "StrictPotentials",
 ]

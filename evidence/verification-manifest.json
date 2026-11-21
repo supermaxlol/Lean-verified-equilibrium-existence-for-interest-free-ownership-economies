@@ -1,8 +1,8 @@
 {
-  "release": "2026-11-20",
-  "latest_stage": 387,
+  "release": "2026-11-22",
+  "latest_stage": 395,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script).",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 227,
-  "audited_endpoints": 2484,
+  "module_count": 235,
+  "audited_endpoints": 2589,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -4926,6 +4926,191 @@
         "PathUniquenessH2.resid_strictMono",
         "PathUniquenessH2.eq_facts",
         "PathUniquenessH2.unique_h2"
+      ]
+    },
+    "TwoDateIncomplete": {
+      "stage": 388,
+      "title": "TWO_DATE_INCOMPLETE",
+      "source": "formal/TwoDateIncomplete.lean",
+      "source_sha256": "6ba6fde1e64766d5d289fef5388b9bbd1784032fe048ef7f8c6c5b4af2697b8b",
+      "audit_log": "evidence/axioms/TwoDateIncomplete.txt",
+      "audit_log_sha256": "0b4f2748ef3fd52dd1fdb0ff08d4927fa1a859501c1461c22edfc8369b9484d2",
+      "audited_declarations": [
+        "TwoDateIncomplete.planner_foc",
+        "TwoDateIncomplete.common_projection",
+        "TwoDateIncomplete.planner_supports",
+        "TwoDateIncomplete.transfers_sum_zero",
+        "TwoDateIncomplete.equilibrium_of_planner",
+        "TwoDateIncomplete.planner_unique",
+        "TwoDateIncomplete.planner_exists",
+        "TwoDateIncomplete.plan_floor",
+        "TwoDateIncomplete.planner_continuous",
+        "TwoDateIncomplete.small_weight",
+        "TwoDateIncomplete.exists_equilibrium_incomplete",
+        "TwoDateIncomplete.pay_dA_none",
+        "TwoDateIncomplete.pay_dA_some",
+        "TwoDateIncomplete.EU_dA",
+        "TwoDateIncomplete.cost_dA",
+        "TwoDateIncomplete.exists_equilibrium_two_date"
+      ]
+    },
+    "PathUniquenessNoIssuance": {
+      "stage": 389,
+      "title": "PATH_UNIQUENESS_NO_ISSUANCE",
+      "source": "formal/PathUniquenessNoIssuance.lean",
+      "source_sha256": "666998afccd9fb3a81c6f7f52cc8b2432803c1fc78cc97fc325b2f07ddf1f1e9",
+      "audit_log": "evidence/axioms/PathUniquenessNoIssuance.txt",
+      "audit_log_sha256": "d584e3bb5922c8d1fd823961a7ef4f8df27ff534b642d0c58a880b587e001b55",
+      "audited_declarations": [
+        "PathUniquenessNoIssuance.unique_fix",
+        "PathUniquenessNoIssuance.unique_fix_common",
+        "PathUniquenessNoIssuance.tail",
+        "PathUniquenessNoIssuance.prod_sav",
+        "PathUniquenessNoIssuance.aggregate",
+        "PathUniquenessNoIssuance.eq_to_fix",
+        "PathUniquenessNoIssuance.from_rho",
+        "PathUniquenessNoIssuance.unique_noissuance",
+        "PathUniquenessNoIssuance.unique_noissuance_common"
+      ]
+    },
+    "ConsumptionFloor": {
+      "stage": 390,
+      "title": "CONSUMPTION_FLOOR",
+      "source": "formal/ConsumptionFloor.lean",
+      "source_sha256": "c63563b8e05aa995d37d5adb0dba8fab5c5eb7ac167fdcc589178082e7a9c812",
+      "audit_log": "evidence/axioms/ConsumptionFloor.txt",
+      "audit_log_sha256": "5694ea6a4af439449f96a79bdd534c66dcbfeff960aef7116ccabeed67eb1df4",
+      "audited_declarations": [
+        "ConsumptionFloor.floor",
+        "ConsumptionFloor.marg_le",
+        "ConsumptionFloor.cons_line",
+        "ConsumptionFloor.line_pos",
+        "ConsumptionFloor.foc_sell",
+        "ConsumptionFloor.price_bound",
+        "ConsumptionFloor.price_bound_E",
+        "ConsumptionFloor.inc_sum",
+        "ConsumptionFloor.cons_sum",
+        "ConsumptionFloor.clear_at_cap",
+        "ConsumptionFloor.foc_buy",
+        "ConsumptionFloor.q_pos",
+        "ConsumptionFloor.clear_at_box",
+        "ConsumptionFloor.Bseq_nonneg",
+        "ConsumptionFloor.theta_bound",
+        "ConsumptionFloor.clip_fix",
+        "ConsumptionFloor.box_fixed",
+        "ConsumptionFloor.argmax_continuousAt",
+        "ConsumptionFloor.cons_zero",
+        "ConsumptionFloor.box_sell",
+        "ConsumptionFloor.exists_truncated_clearing",
+        "ConsumptionFloor.u_tan_lt",
+        "ConsumptionFloor.u_tan",
+        "ConsumptionFloor.u_comb",
+        "ConsumptionFloor.u_mid_lt",
+        "ConsumptionFloor.U_comb",
+        "ConsumptionFloor.U_mid_lt",
+        "ConsumptionFloor.uh_cont",
+        "ConsumptionFloor.u_le_uh",
+        "ConsumptionFloor.exists_eps",
+        "ConsumptionFloor.Sb_compact",
+        "ConsumptionFloor.cons_comb",
+        "ConsumptionFloor.cons_inj",
+        "ConsumptionFloor.max_floor",
+        "ConsumptionFloor.exists_demand",
+        "ConsumptionFloor.exists_equilibrium",
+        "ConsumptionFloor.pay_of_inv",
+        "ConsumptionFloor.traded_pos",
+        "ConsumptionFloor.equilibrium_exists",
+        "ConsumptionFloor.example_two_period"
+      ]
+    },
+    "StrictRationalisation": {
+      "stage": 391,
+      "title": "STRICT_RATIONALISATION",
+      "source": "formal/StrictRationalisation.lean",
+      "source_sha256": "e6a5bd9e4ab8bbac0940ff7e4482f5328519be7de3e836534539074cd06fefd0",
+      "audit_log": "evidence/axioms/StrictRationalisation.txt",
+      "audit_log_sha256": "01024bde17e12c9f9d4ae56a7413fa8a7ff0bb7d042777100fe7c3c5f1d5b6ee",
+      "audited_declarations": [
+        "StrictRationalisation.attain",
+        "StrictRationalisation.u_at",
+        "StrictRationalisation.unique_max",
+        "StrictRationalisation.strictMono_u",
+        "StrictRationalisation.strictConcave_u",
+        "StrictRationalisation.term_strictConcave",
+        "StrictRationalisation.g1_lip",
+        "StrictRationalisation.g1_strict",
+        "StrictRationalisation.hh_strict",
+        "StrictRationalisation.psi_conv",
+        "StrictRationalisation.psi_pos",
+        "StrictRationalisation.psi_strictMono",
+        "StrictRationalisation.psi_cont",
+        "StrictRationalisation.exists_L",
+        "StrictRationalisation.exists_phi",
+        "StrictRationalisation.strict_rationalisation"
+      ]
+    },
+    "PathUniquenessIssuanceCommon": {
+      "stage": 392,
+      "title": "PATH_UNIQUENESS_ISSUANCE_COMMON",
+      "source": "formal/PathUniquenessIssuanceCommon.lean",
+      "source_sha256": "9bb6f9765930d000d3b5d6b6967fb5a85a7ec3c42823e37987669fd1bd2aea4a",
+      "audit_log": "evidence/axioms/PathUniquenessIssuanceCommon.txt",
+      "audit_log_sha256": "7e80b18d329b8af3f92450864b5169d2e81ab2606283b07fc6327a8d2e0b2382",
+      "audited_declarations": [
+        "PathUniquenessIssuanceCommon.unique_fixC",
+        "PathUniquenessIssuanceCommon.sum_T",
+        "PathUniquenessIssuanceCommon.total",
+        "PathUniquenessIssuanceCommon.Xf_pos",
+        "PathUniquenessIssuanceCommon.eq_to_fixC",
+        "PathUniquenessIssuanceCommon.from_rhoG",
+        "PathUniquenessIssuanceCommon.unique_issuance_common"
+      ]
+    },
+    "PathUniquenessSpread": {
+      "stage": 393,
+      "title": "PATH_UNIQUENESS_SPREAD",
+      "source": "formal/PathUniquenessSpread.lean",
+      "source_sha256": "55924d8dd3bb9675452fef0dcbb406e20f5093584d3d035f80b12a145ef0ba42",
+      "audit_log": "evidence/axioms/PathUniquenessSpread.txt",
+      "audit_log_sha256": "c1ce87b958fdd3ff4b39b177315cd216095f722be469577ba26c07675cecbc99",
+      "audited_declarations": [
+        "PathUniquenessSpread.two_weight",
+        "PathUniquenessSpread.klog",
+        "PathUniquenessSpread.unique_fixB",
+        "PathUniquenessSpread.pow_ratio",
+        "PathUniquenessSpread.unique_noissuance_spread"
+      ]
+    },
+    "PathUniquenessSharp": {
+      "stage": 394,
+      "title": "PATH_UNIQUENESS_SHARP",
+      "source": "formal/PathUniquenessSharp.lean",
+      "source_sha256": "bdd25187e6f17bde8a511755c14818c15979d1af25834d13a48a5f7416e8266e",
+      "audit_log": "evidence/axioms/PathUniquenessSharp.txt",
+      "audit_log_sha256": "1177a4d76feb234846cc49e2d4937f2935540a26c6c703c89f4980342602ef13",
+      "audited_declarations": [
+        "PathUniquenessSharp.one_d",
+        "PathUniquenessSharp.one_dU",
+        "PathUniquenessSharp.two_weight_sharp",
+        "PathUniquenessSharp.unique_fixS",
+        "PathUniquenessSharp.unique_noissuance_sharp"
+      ]
+    },
+    "StrictPotentials": {
+      "stage": 395,
+      "title": "STRICT_POTENTIALS",
+      "source": "formal/StrictPotentials.lean",
+      "source_sha256": "2af91b89076cecb3f4730fd4b8f76267707b4f0d7005fb2688a8516ab461f3cb",
+      "audit_log": "evidence/axioms/StrictPotentials.txt",
+      "audit_log_sha256": "140cbbd7fe2493d80d33496f8b16fbf05762c6be78a94e5c3112b0befa5a5371",
+      "audited_declarations": [
+        "StrictPotentials.F_strictAnti",
+        "StrictPotentials.perturb_strict",
+        "StrictPotentials.strict_weight",
+        "StrictPotentials.cap_compact",
+        "StrictPotentials.cont_of_strictConcave",
+        "StrictPotentials.strict_debreu_consumer",
+        "StrictPotentials.strict_debreu_assembly"
       ]
     }
   },

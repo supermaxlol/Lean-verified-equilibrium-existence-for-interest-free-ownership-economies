@@ -125,7 +125,8 @@ These results do not all favour profit sharing. They are reported, not hidden.
 - On finite price sets, any excess demand consistent with Walras' law comes from rational
   households with continuous, strictly concave utility and unique demand (Stages 296, 300,
   326, 329). On the continuum, every bounded **Lipschitz** Walras excess demand on the
-  price cap is a sum of rational consumers' trades (Stage 353). The merely continuous case
+  price cap is a sum of rational consumers' trades (Stage 353), and the consumers can be chosen with
+  strictly concave, strictly monotone utilities and unique demand (Stages 391, 395). The merely continuous case
   is open, and the uniform-Lipschitz route to it is provably closed (Stage 355).
 - So an interest-free economy can have multiple equilibria and unstable price adjustment,
   like any other. Stability must be designed through solvency, position limits and
@@ -171,13 +172,17 @@ access are what drive the concentration.
 - With diminishing marginal utility, equal ownership gives the most welfare from a given output, and
   full concentration is strictly worse (362). Output is held fixed, so this is about distribution, not growth.
 
-## 14. Equilibrium paths through time (Stages 364, 370, 373, 378, 383, 387)
+## 14. Equilibrium paths through time (Stages 364, 370, 373, 378, 383, 387, 389, 392–394)
 
 - With forward-looking CRRA saving, an equilibrium path exists at every finite horizon for every
   curvature `γ > 0`, and at the infinite horizon for `γ ≥ 1` (for `γ < 1` under an explicit condition) (364).
 - The path is unique for log utility, for common patience, at horizon one (370); at horizon two for every
   `γ > 0` (387); at every finite horizon under a band on `γ` (378); and at every finite horizon for
   `γ ≤ 1` between ordered paths (383).
+- At every finite horizon, with no ordering assumed, the path is unique when there is no issuance and
+  `γ < 2` (389); when households share one patience, with or without issuance, for every `γ` (389, 392);
+  and when patience differs but `(γ − 1)·tanh(Δ/4) < 1`, with `Δ = N·log(b_max/b_min)` (394). With
+  patience within 1%, that allows `γ < 40.8` over 10 periods and `γ < 5.06` over 100.
 
 ## 15. Interest, money and loss (Stages 358, 361, 369, 377, 381, 384, 385)
 
@@ -202,6 +207,9 @@ access are what drive the concentration.
 - With incomplete markets each household's optimum exists and is unique at every arbitrage-free price
   (380), demand is continuous (382), and equilibrium exists with any number of assets and different
   risk attitudes, for one period and one good (386). This last result is classical; it is now machine-checked.
+- With dates: equilibrium exists with consumption today and incomplete markets tomorrow (388), and with
+  sequential trading on a finite event tree when CRRA curvature exceeds one, payoffs are non-negative and
+  traded payoffs are not redundant (390). Traded prices are positive.
 
 ## 17. Continuous excess demand (Stages 372, 374, 379)
 
@@ -239,11 +247,12 @@ Empirical magnitudes, institutional adoption and Shariah rulings are questions f
 regulators and scholars; no proof settles them, and these results give each of them a proved
 foundation to work from. Inside mathematics, the open problems are:
 
-- **Multi-period (sequential) incomplete markets.** Stage 386 is one period and one good; existence
-  with dates, which is the setting of real ownership economies, is the most important next step.
-- **Strictness in continuous Mantel.** Stage 379 gives continuous, monotone, quasi-concave utilities
-  for continuous excess demand; strictly monotone, strictly convex preferences remain open.
-- **Path uniqueness for `γ > 1`** at horizon three or more, without ordering (387 settles horizon two).
+- **Sequential incomplete markets with curvature at most one.** Stage 390 needs `γ > 1` and
+  non-negative payoffs; log utility and below, and payoffs of either sign, remain open.
+- **Strictness in continuous Mantel.** Stage 395 gives strictly concave, strictly monotone utilities for
+  bounded Lipschitz excess demand; for merely continuous excess demand this remains open.
+- **Path uniqueness** with different patience outside `(γ − 1)·tanh(Δ/4) < 1` (a contraction argument
+  cannot reach it; a degree argument is needed), and with issuance and different patience for any `γ > 1`.
 
 Some stages work in the classic textbook settings
 (Cobb–Douglas preferences in Stages 250–252 and 351, one date in Stages 271 and 354), and each
