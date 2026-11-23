@@ -1,0 +1,5 @@
+'GammaRate.ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaRate.P_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaRate.gap_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaRate.C_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaRate.P_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]

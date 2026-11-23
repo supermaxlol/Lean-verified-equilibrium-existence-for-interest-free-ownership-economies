@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon in four stated classes, including households
   with different patience within an explicit bound (Stages 389, 392–394).
-- **Every step is machine-checked.** 326 Lean modules and 3,187 audited results. Each one uses
+- **Every step is machine-checked.** 329 Lean modules and 3,198 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -174,7 +174,7 @@ Interest-free finance is one instance. The result is secular and general.
   Continuous firm supply over a production set.
   Continuous Mantel surjectivity with Debreu's own weights and strictly convex preferences, and
   sequential incomplete-market equilibrium for curvature at most one, remain open; see
-  [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–486 below.
+  [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–489 below.
 
 The economic and pure executable core is **proved**; the database adapter is
 **tested under explicit storage/runtime assumptions**. Truthful physical evidence,
@@ -182,7 +182,34 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 396–486 (v2.6)
+## New in this release: Stages 487–489 (v2.7)
+
+3 modules (11 audited declarations). Per-stage statements and limits are in
+[`docs/stages/`](docs/stages/) (`487_*.md` to `489_*.md`). The proved / tested / external / open map
+is [`docs/INTEGRATION_STATUS.md`](docs/INTEGRATION_STATUS.md), and the release notes are
+[`docs/RELEASE_NOTES_2026-11-23_v2.7.md`](docs/RELEASE_NOTES_2026-11-23_v2.7.md).
+
+- **Exact convergence constant (487).** The stage-463 mixed-payout product satisfies
+  `n^α · P_{n+1} → Γ((N₀ + D)/D) / Γ((N₀ + A)/D)`, so `P_t ~ C · t^(−α)` with an explicit positive
+  `C` (Euler's limit formula). The stage-475 bounds gave the order; this gives the constant.
+- **Household optimum exists (488).** At every strictly positive price vector a log household has a
+  portfolio satisfying the Kelly conditions, and it maximises expected log utility over all
+  affordable portfolios with positive wealth. Corners are covered: the perturbation used to recover
+  the first-order conditions stays affordable without any support condition.
+- **Existence with overlapping payoffs (489).** Under common beliefs the joint issue equilibrium
+  with overlapping payoffs exists. The proof reduces equilibrium to a fixed point of a continuous
+  self-map of a price box — supply at `q`, the state prices that supply implies, the issue prices
+  those state prices imply — and applies Brouwer. With stage 483 this closes existence and
+  uniqueness for that case.
+
+All 329 modules use only `propext`, `Classical.choice` and `Quot.sound`. Still open in the
+mathematics: existence with overlapping payoffs under heterogeneous beliefs, non-log utility with
+overlap, the exact power-cost equalisation boundary, and convergence rates for the nonlinear
+feedback laws. Not provable here: identity and authorisation, attester honesty, off-chain asset and
+settlement checks, calibration, legal and Shariah review, and an implementation shown to refine the
+model.
+
+## Previous release: Stages 396–486 (v2.6)
 
 91 modules (598 audited declarations). Per-stage statements and limits are in
 [`docs/stages/`](docs/stages/) (`396_*.md` to `486_*.md`). The proved / tested / external / open map
@@ -353,7 +380,7 @@ underlying map is not a contraction there, so a degree argument is needed), and 
 
 ## What this contribution is
 
-This repository is a **sealed 326-module Lean formalization**, SHA-audited and kept to
+This repository is a **sealed 329-module Lean formalization**, SHA-audited and kept to
 standard foundations. It answers, with machine-checked proof, two questions the
 literature has left open or blurred together:
 
@@ -537,7 +564,7 @@ lake build                      # build foundation and extension libraries
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–486).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–489).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

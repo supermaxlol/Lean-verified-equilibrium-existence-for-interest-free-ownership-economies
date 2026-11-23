@@ -102,4 +102,5 @@ roots = [
   "MixedGeneralLimit", "StateContingentCRRA", "HeterogeneousCRRA", "BoundedMixedLimit",
   "OverlappingPayoffs", "PowerConcentration", "ComplementUniqueness", "OverlapUniqueness",
   "HighRiskLimit", "PowerTrap", "TradeFeedback",
+  "GammaRate", "KellyExistence", "OverlapExistence",
 ]

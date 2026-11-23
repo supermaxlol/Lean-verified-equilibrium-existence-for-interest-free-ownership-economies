@@ -1,8 +1,8 @@
 {
   "release": "2026-11-23",
-  "latest_stage": 486,
+  "latest_stage": 489,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained.",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 326,
-  "audited_endpoints": 3187,
+  "module_count": 329,
+  "audited_endpoints": 3198,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -6619,6 +6619,47 @@
         "TradeFeedback.linear_iff",
         "TradeFeedback.rebalancing_converges",
         "TradeFeedback.momentum_persists"
+      ]
+    },
+    "GammaRate": {
+      "stage": 487,
+      "title": "GAMMA_RATE",
+      "source": "formal/GammaRate.lean",
+      "source_sha256": "8dbe3970c179a35afe1d39d1b6ecc3763ea3d7d8991fe0945c32592b81a1f8fb",
+      "audit_log": "evidence/axioms/GammaRate.txt",
+      "audit_log_sha256": "1bb9e2dd61c2acb77fcfef7e3f3de8cbf6c091ff32b764115f35a09c06ebe458",
+      "audited_declarations": [
+        "GammaRate.ratio_tendsto",
+        "GammaRate.P_rescaled",
+        "GammaRate.gap_alpha",
+        "GammaRate.C_pos",
+        "GammaRate.P_asymptotic"
+      ]
+    },
+    "KellyExistence": {
+      "stage": 488,
+      "title": "KELLY_EXISTENCE",
+      "source": "formal/KellyExistence.lean",
+      "source_sha256": "c08cb4719219c3a6af426c58ea77b80e2a75886ce8dbc6b8f1129bd30b136329",
+      "audit_log": "evidence/axioms/KellyExistence.txt",
+      "audit_log_sha256": "a46f5a3e0240382503d8f021bbefc8038f66cc00d9aafcaa4464a2931cba6310",
+      "audited_declarations": [
+        "KellyExistence.wealth_le",
+        "KellyExistence.wealth_floor",
+        "KellyExistence.lin_sum",
+        "KellyExistence.kelly_exists",
+        "KellyExistence.kelly_exists_optimal"
+      ]
+    },
+    "OverlapExistence": {
+      "stage": 489,
+      "title": "OVERLAP_EXISTENCE",
+      "source": "formal/OverlapExistence.lean",
+      "source_sha256": "6aea620d25cb32e6e13782b0f44dc02b057aee05247baf710a0956c3514b4802",
+      "audit_log": "evidence/axioms/OverlapExistence.txt",
+      "audit_log_sha256": "71bad9a833ff9ed87c80010e1eed338e970d8a5d94b90d87577e828f77f8bffe",
+      "audited_declarations": [
+        "OverlapExistence.overlap_exists"
       ]
     }
   },
