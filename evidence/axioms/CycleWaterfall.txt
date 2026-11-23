@@ -1,0 +1,8 @@
+'CycleWaterfall.loss_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.ownerLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.ownerLoss_le_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.ownerLoss_zero_of_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.owner_loss_eq_unmet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.net_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.net_nonneg_of_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWaterfall.waterfall_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

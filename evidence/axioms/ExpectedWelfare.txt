@@ -1,0 +1,4 @@
+'ExpectedWelfare.expected_rule_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedWelfare.expected_equalizing_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedWelfare.expected_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedWelfare.risk_cost_example' depends on axioms: [propext, Classical.choice, Quot.sound]

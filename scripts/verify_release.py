@@ -28,8 +28,15 @@ def main():
         body = re.sub(r'--[^\n]*|#print axioms[^\n]*', '', body)
         assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b', body), module
         assert not re.search(r'\b(error|warning)\b|sorryAx', log), module
-        names = re.findall(r'#print axioms ([\w.]+)', code)
-        audited = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^]]*)\]|does not depend on any axioms)", log, re.S)
+        names = re.findall(r'#print axioms (\S+)', code)
+        audited = []
+        for m2 in re.finditer(r"^'(.*?)'\s*(depends on axioms:\s*\[|does not depend on any axioms)",
+                              log, re.M):
+            if m2.group(2).startswith('depends'):
+                close = log.index(']', m2.end())
+                audited.append((m2.group(1), log[m2.end():close]))
+            else:
+                audited.append((m2.group(1), ''))
         assert names == info['audited_declarations'] == [n for n, _ in audited], module
         assert names, module
         for name, axioms in audited:

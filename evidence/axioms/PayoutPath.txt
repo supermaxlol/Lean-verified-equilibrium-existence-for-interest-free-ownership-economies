@@ -1,0 +1,7 @@
+'PayoutPath.payout_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.coef_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_below_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_above_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

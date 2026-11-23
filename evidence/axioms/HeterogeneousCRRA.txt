@@ -1,0 +1,7 @@
+'HeterogeneousCRRA.grossSubst_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.scaleSpend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.hetero_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.spend_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.hetero_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.crra_hetero_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.crra_hetero_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

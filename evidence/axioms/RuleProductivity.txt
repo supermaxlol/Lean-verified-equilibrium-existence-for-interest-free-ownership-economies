@@ -1,0 +1,5 @@
+'RuleProductivity.surplus_at_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RuleProductivity.surplus_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RuleProductivity.loss_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RuleProductivity.pro_rata_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RuleProductivity.equal_split_example' depends on axioms: [propext, Classical.choice, Quot.sound]

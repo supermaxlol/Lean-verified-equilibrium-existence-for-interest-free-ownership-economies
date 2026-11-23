@@ -1,0 +1,7 @@
+'MixedPayoutFeedback.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.gap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.lam_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.lam_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.prod_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayoutFeedback.shares_converge' depends on axioms: [propext, Classical.choice, Quot.sound]

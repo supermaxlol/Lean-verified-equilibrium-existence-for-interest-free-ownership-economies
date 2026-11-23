@@ -1,0 +1,7 @@
+'HighRiskLimit.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.sum_iter_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.ex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.share_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.ex_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.ratio_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

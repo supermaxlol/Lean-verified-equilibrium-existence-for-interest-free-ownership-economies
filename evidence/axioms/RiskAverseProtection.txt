@@ -1,0 +1,8 @@
+'RiskAverseProtection.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.full_at_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.partial_if_loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.constrained_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.example_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.example_cap_binds' depends on axioms: [propext, Classical.choice, Quot.sound]

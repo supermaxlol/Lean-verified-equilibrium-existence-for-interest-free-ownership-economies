@@ -1,0 +1,2 @@
+'TradeConvergence.perturbed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeConvergence.grow_trade_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

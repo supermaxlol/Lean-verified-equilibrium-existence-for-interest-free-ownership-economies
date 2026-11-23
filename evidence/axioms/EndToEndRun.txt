@@ -1,0 +1,7 @@
+'EndToEndRun.e2e_eq_gated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_log_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.e2e_nonanticipating' depends on axioms: [propext, Classical.choice, Quot.sound]

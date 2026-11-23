@@ -1,0 +1,5 @@
+'CycleProduction.optimal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.law_of_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.optimal_profit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.produced_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.production_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

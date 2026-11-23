@@ -1,0 +1,5 @@
+'MixedWelfarePath.msurplus_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.gapsq_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.msurplus_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.welfare_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.welfare_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'PathUniquenessTwoClass.back_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.dc_prop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.dc_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.two_dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.unique_fix_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.unique_noissuance_two' depends on axioms: [propext, Classical.choice, Quot.sound]

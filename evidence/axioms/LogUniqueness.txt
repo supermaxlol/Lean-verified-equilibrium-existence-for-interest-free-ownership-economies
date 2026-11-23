@@ -1,0 +1,5 @@
+'LogUniqueness.revenue_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.revenue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.multi_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.old_price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.secondary_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

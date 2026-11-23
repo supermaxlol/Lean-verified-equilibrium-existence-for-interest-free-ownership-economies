@@ -1,0 +1,4 @@
+'JointProduction.supply_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointProduction.joint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointProduction.discrete_menu_no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointProduction.joint_every_date' depends on axioms: [propext, Classical.choice, Quot.sound]

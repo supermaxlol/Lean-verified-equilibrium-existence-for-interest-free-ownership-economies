@@ -1,0 +1,8 @@
+'ShareConvergence.step_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.rho_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.path_dev_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.pro_rata_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.entry' depends on axioms: [propext, Classical.choice, Quot.sound]

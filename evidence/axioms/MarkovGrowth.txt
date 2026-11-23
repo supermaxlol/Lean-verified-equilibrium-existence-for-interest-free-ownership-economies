@@ -1,0 +1,6 @@
+'MarkovGrowth.sum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGrowth.sum_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGrowth.mprob_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGrowth.markov_expected_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGrowth.iid_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGrowth.persistence_raises_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

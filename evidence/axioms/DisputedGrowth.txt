@@ -1,0 +1,3 @@
+'DisputedGrowth.d_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputedGrowth.d_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputedGrowth.d_executed' depends on axioms: [propext, Classical.choice, Quot.sound]

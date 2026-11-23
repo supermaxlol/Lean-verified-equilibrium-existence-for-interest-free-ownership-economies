@@ -1,0 +1,8 @@
+'CycleGovernance.share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.share_voting_can_concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.capped_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.capped_total_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.equalVote_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.issuance_dilutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.issuance_dilutes_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.cycle_shares' depends on axioms: [propext, Classical.choice, Quot.sound]

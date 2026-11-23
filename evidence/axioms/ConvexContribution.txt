@@ -1,0 +1,6 @@
+'ConvexContribution.best_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexContribution.best_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexContribution.efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexContribution.underprovision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexContribution.response_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexContribution.equal_split_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Laguerre.alt_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laguerre.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laguerre.laguerre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laguerre.eventually_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

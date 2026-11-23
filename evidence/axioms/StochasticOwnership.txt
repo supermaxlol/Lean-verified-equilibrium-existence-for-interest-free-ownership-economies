@@ -1,0 +1,5 @@
+'StochasticOwnership.equal_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.mixed_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.pro_rata_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.entrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.deconcentrates' depends on axioms: [propext, Classical.choice, Quot.sound]

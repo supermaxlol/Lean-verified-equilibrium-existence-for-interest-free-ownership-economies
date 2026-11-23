@@ -1,0 +1,7 @@
+'RiskAdjustedProductivity.rs_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_no_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_beats_pro_rata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_not_beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.discounted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.discounted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

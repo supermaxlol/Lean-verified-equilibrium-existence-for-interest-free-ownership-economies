@@ -1,0 +1,3 @@
+'CycleIterate.next_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleIterate.perpetual_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleIterate.formation_then_perpetual_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

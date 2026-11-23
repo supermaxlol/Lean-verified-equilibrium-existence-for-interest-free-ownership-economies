@@ -1,0 +1,23 @@
+# Stage 458: contributions that depend on current holdings
+
+File: [`formal/HoldingsContribution.lean`](../../formal/HoldingsContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
+
+## Setup
+- Household `i` contributes `a_i + k u_i(t)`: a fixed amount `a_i ≥ 0`, plus a fraction `k > 0` of the units it already owns (for example, reinvested payouts).
+- It receives one new unit per unit contributed, so `u_i(t+1) = (1+k) u_i(t) + a_i`.
+
+## Results
+- `closed_form`, `total_form`: `k u_i(t) + a_i = (1+k)^t (k u0_i + a_i)`, and the same holds for the totals.
+- `share_eq`: an exact formula for each share at every date.
+- `share_limit`: `share_i(t) → (k u0_i + a_i)/(k N0 + A)`. The initial endowment never washes out; it keeps weight `k` against the fixed contributions.
+- `proportional_preserves`: with no fixed contributions (`a = 0`), every share stays exactly at its starting value `u0_i/N0` at every date.
+
+How contributions are financed decides whether initial inequality of ownership persists:
+- with fixed contributions (stage 455) it washes out;
+- with reinvestment in proportion to holdings it persists exactly.
+
+This bears directly on governance: rules that fund new issues from fixed contributions reduce concentration, and rules that fund them from returns on existing holdings keep it.
+
+## Open
+- Contributions that are nonlinear in holdings.
+- New units sold at a market price.

@@ -1,0 +1,5 @@
+'WriteOffIncidence.price_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WriteOffIncidence.markup_eq_expected_writeOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WriteOffIncidence.rationing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WriteOffIncidence.example_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WriteOffIncidence.example_writeOff' depends on axioms: [propext, Classical.choice, Quot.sound]

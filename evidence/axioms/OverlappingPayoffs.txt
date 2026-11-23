@@ -1,0 +1,8 @@
+'OverlappingPayoffs.W_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.kelly_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.kelly_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.diagonal_kelly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.example_foc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.example_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.example_not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.example_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

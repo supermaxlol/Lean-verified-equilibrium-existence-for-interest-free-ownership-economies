@@ -1,0 +1,6 @@
+'CESComplementsUnique.G_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESComplementsUnique.eq_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESComplementsUnique.lam_not_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESComplementsUnique.ces_unique_complements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESComplementsUnique.ces_unique_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESComplementsUnique.leontief_two_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]

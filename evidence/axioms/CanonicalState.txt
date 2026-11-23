@@ -1,0 +1,5 @@
+'CanonicalState.step_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.step_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.shares_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.run_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.formation_run' depends on axioms: [propext, Classical.choice, Quot.sound]

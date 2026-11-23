@@ -1,0 +1,7 @@
+'PathUniquenessGeneral.end_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.laguerre_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.back_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.core_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.unique_fix_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessGeneral.unique_noissuance_general' depends on axioms: [propext, Classical.choice, Quot.sound]

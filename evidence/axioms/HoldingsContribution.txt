@@ -1,0 +1,5 @@
+'HoldingsContribution.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldingsContribution.total_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldingsContribution.share_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldingsContribution.share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldingsContribution.proportional_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]

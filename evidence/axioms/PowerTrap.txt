@@ -1,0 +1,6 @@
+'PowerTrap.ratio_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerTrap.rpow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerTrap.in_open_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerTrap.trap_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerTrap.trap_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerTrap.trap_not_equalise' depends on axioms: [propext, Classical.choice, Quot.sound]

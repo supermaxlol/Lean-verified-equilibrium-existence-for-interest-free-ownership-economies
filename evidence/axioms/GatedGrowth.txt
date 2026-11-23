@@ -1,0 +1,7 @@
+'GatedGrowth.g_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_log_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_nonanticipating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatedGrowth.g_truth' depends on axioms: [propext, Classical.choice, Quot.sound]

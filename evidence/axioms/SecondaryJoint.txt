@@ -1,0 +1,4 @@
+'SecondaryJoint.general_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondaryJoint.log_secondary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondaryJoint.no_seller_no_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondaryJoint.example_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

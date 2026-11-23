@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon in four stated classes, including households
   with different patience within an explicit bound (Stages 389, 392–394).
-- **Every step is machine-checked.** 235 Lean modules and 2,589 audited results. Each one uses
+- **Every step is machine-checked.** 326 Lean modules and 3,187 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -174,7 +174,7 @@ Interest-free finance is one instance. The result is secular and general.
   Continuous firm supply over a production set.
   Continuous Mantel surjectivity with Debreu's own weights and strictly convex preferences, and
   sequential incomplete-market equilibrium for curvature at most one, remain open; see
-  [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–395 below.
+  [the frontier note](docs/GE_FRONTIER_2026-11-06.md) and Stages 250–486 below.
 
 The economic and pure executable core is **proved**; the database adapter is
 **tested under explicit storage/runtime assumptions**. Truthful physical evidence,
@@ -182,7 +182,46 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 388–395 (v2.5)
+## New in this release: Stages 396–486 (v2.6)
+
+91 modules (598 audited declarations). Per-stage statements and limits are in
+[`docs/stages/`](docs/stages/) (`396_*.md` to `486_*.md`). The proved / tested / external / open map
+is [`docs/INTEGRATION_STATUS.md`](docs/INTEGRATION_STATUS.md), and the release notes are
+[`docs/RELEASE_NOTES_2026-11-23.md`](docs/RELEASE_NOTES_2026-11-23.md).
+
+- **Path uniqueness for every patience profile (396–398).** Without issuance, for every `γ > 1`,
+  every horizon and any patience profile, any two equilibria with positive returns coincide at every
+  date (397, using Laguerre's rule of signs for exponential sums, 397a). The linearised path
+  equation has only the zero solution (398).
+- **One integrated economy (399–438).** Formation, escrow execution, the hand-off to the next
+  market, equilibrium at every later date, the loss waterfall (reserve, protection pool, owners
+  with limited liability, write-off), reinvestment, governance rules, claims and disputes,
+  evidence gating and audit replay are composed into one state and one run (404, 409, 430, 433).
+  Limited liability keeps the cycle running for every loss sequence; under unlimited liability
+  there are data where it stops (402).
+- **Evidence boundary made explicit (428, 444, 447).** A date executes only with a quorum of
+  authorised attesters and settlement evidence. Certified figures are true if fewer than `k`
+  attesters are dishonest, and a counterexample shows they need not be otherwise.
+- **Multi-issue and state-contingent equilibrium (414, 415, 421, 424–426, 429, 431, 446, 453, 471, 477, 478, 480, 482, 483).** Existence
+  and uniqueness for several issues with CRRA households, CES complements (existence for every
+  `σ ≥ 0`, uniqueness for `σ > 0`, failure at `σ = 0`), heterogeneous risk aversion and beliefs,
+  and price and state-wealth uniqueness with overlapping payoffs for log households.
+- **Ownership dynamics (435, 439–441, 472, 486).** Mixed issuance converges to equal shares; secondary trade
+  leaves a permanent offset unless it vanishes (472); holdings-dependent contributions equalise,
+  freeze or concentrate depending on cost curvature, risk aversion and the payout rule (462–464, 467–476, 479, 481, 484, 485);
+  trade that rebalances keeps equalisation, and strong momentum trade prevents it (486).
+- **Welfare (432, 450, 451, 456, 460–462, 469).** Every full-payout rule is Pareto efficient; equalising
+  attains the utilitarian bound; pro-rata and equal split conflict. Which criterion to use is a
+  normative choice, not settled by the mathematics.
+
+All 326 modules use only `propext`, `Classical.choice` and `Quot.sound`. Stages 399–486 also
+compile together in one environment with 0 errors and 0 warnings. Still open in the mathematics:
+existence with overlapping payoffs, non-log utility with overlap, the exact power-cost equalisation
+boundary, and convergence rates. Not provable here: identity and authorisation, attester honesty,
+off-chain asset and settlement checks, calibration, legal and Shariah review, and an implementation
+shown to refine the model.
+
+## Previous release: Stages 388–395 (v2.5)
 
 8 further modules, 105 further audited declarations. Per-stage statements and limits are in
 [`docs/stages/`](docs/stages/) (`388_*.md` to `395_*.md`); see also the
@@ -314,7 +353,7 @@ underlying map is not a contraction there, so a degree argument is needed), and 
 
 ## What this contribution is
 
-This repository is a **sealed 235-module Lean formalization**, SHA-audited and kept to
+This repository is a **sealed 326-module Lean formalization**, SHA-audited and kept to
 standard foundations. It answers, with machine-checked proof, two questions the
 literature has left open or blurred together:
 
@@ -498,7 +537,7 @@ lake build                      # build foundation and extension libraries
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–395).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–486).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

@@ -1,0 +1,3 @@
+'IntegratedCycle.first_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedCycle.firstResources_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedCycle.integrated_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

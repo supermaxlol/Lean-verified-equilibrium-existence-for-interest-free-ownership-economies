@@ -1,0 +1,5 @@
+'ExpectedGrowth.prob_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedGrowth.units_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedGrowth.expected_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedGrowth.expected_share_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedGrowth.two_state_expected' depends on axioms: [propext, Classical.choice, Quot.sound]

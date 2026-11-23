@@ -1,0 +1,7 @@
+'CycleResolution.limited_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.full_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.writeOff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.writeOff_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.netLimited_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.limited_liability_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.unlimited_liability_can_stop' depends on axioms: [propext, Classical.choice, Quot.sound]

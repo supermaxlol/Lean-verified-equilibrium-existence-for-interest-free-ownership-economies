@@ -1,0 +1,8 @@
+'PriorityWaterfall.total_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.pay_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.pay_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.priority_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.total_prorata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.same_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.example_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.example_prorata' depends on axioms: [propext, Classical.choice, Quot.sound]

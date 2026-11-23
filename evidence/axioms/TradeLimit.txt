@@ -1,0 +1,5 @@
+'TradeLimit.vanishing_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeLimit.constant_trade_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeLimit.constant_trade_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeLimit.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeLimit.grow_vanishing_trade' depends on axioms: [propext, Classical.choice, Quot.sound]

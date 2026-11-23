@@ -1,0 +1,4 @@
+'ConcreteIntegrated.concrete_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteIntegrated.two_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteIntegrated.formation_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteIntegrated.equal_holders_stay' depends on axioms: [propext, Classical.choice, Quot.sound]

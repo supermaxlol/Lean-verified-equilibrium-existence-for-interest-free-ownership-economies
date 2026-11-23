@@ -1,0 +1,8 @@
+'StateContingentCRRA.key_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.foc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.crra_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.weights_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.w_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.crra_units_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentCRRA.crra_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

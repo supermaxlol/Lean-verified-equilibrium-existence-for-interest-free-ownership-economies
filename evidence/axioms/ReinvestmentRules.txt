@@ -1,0 +1,5 @@
+'ReinvestmentRules.common_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.next_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.max_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.pro_rata_minus_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.tradeoff_example' depends on axioms: [propext, Classical.choice, Quot.sound]

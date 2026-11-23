@@ -1,0 +1,5 @@
+'CycleHandoff.resources_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHandoff.resources_nonpos_of_large_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHandoff.unitLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHandoff.cycle_continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHandoff.formation_then_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]

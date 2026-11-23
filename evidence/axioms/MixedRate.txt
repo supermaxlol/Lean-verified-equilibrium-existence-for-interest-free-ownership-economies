@@ -1,0 +1,7 @@
+'MixedRate.fac_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.fac_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.prod_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.prod_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.alpha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.P_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRate.shortfall_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

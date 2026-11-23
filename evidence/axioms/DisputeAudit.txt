@@ -1,0 +1,6 @@
+'DisputeAudit.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAudit.paid_le_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAudit.paid_attested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAudit.paid_disputed_upheld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAudit.example_upheld_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAudit.example_reversed_never_paid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'DynamicContribution.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicContribution.share_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicContribution.share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicContribution.equal_costs_equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicContribution.rich_stay_ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
