@@ -1,0 +1,8 @@
+'KnifeReturn.f_meas_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.mart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.ae_unbdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.ae_returns' depends on axioms: [propext, Classical.choice, Quot.sound]

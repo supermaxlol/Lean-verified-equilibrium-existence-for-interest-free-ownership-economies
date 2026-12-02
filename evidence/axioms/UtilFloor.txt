@@ -1,0 +1,4 @@
+'UtilFloor.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UtilFloor.logCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UtilFloor.uh_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UtilFloor.U_mid_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

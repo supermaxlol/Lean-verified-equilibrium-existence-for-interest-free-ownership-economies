@@ -1,0 +1,3 @@
+'ValueCoeff.Aseq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValueCoeff.c0_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValueCoeff.c0_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

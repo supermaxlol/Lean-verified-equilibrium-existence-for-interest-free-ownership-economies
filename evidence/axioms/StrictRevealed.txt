@@ -1,0 +1,5 @@
+'StrictRevealed.U_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.rational_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.strict_qc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]

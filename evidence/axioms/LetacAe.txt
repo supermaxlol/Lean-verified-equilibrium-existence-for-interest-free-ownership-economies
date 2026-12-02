@@ -1,0 +1,4 @@
+'LetacAe.Zl_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacAe.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacAe.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacAe.converge' depends on axioms: [propext, Classical.choice, Quot.sound]

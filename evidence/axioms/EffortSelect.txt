@@ -1,0 +1,3 @@
+'EffortSelect.least_fix' does not depend on any axioms
+'EffortSelect.two_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortSelect.effort_select' depends on axioms: [propext, Classical.choice, Quot.sound]

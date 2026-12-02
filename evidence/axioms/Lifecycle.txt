@@ -1,0 +1,4 @@
+'Lifecycle.cycle_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.refund_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.nonneg_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.nonneg_settle' depends on axioms: [propext, Classical.choice, Quot.sound]

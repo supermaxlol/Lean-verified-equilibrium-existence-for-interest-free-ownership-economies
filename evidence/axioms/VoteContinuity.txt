@@ -1,0 +1,5 @@
+'VoteContinuity.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteContinuity.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteContinuity.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteContinuity.v_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteContinuity.foreseen_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

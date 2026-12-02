@@ -1,0 +1,4 @@
+'ShareForgetting.B_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareForgetting.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareForgetting.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareForgetting.close' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'KnifeEdge.mean_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeEdge.equal_types' depends on axioms: [propext, Classical.choice, Quot.sound]

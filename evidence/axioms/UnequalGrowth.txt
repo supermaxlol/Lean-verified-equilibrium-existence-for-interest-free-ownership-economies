@@ -1,0 +1,8 @@
+'UnequalGrowth.step_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.total_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.path_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.full_pool_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalGrowth.lambda_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

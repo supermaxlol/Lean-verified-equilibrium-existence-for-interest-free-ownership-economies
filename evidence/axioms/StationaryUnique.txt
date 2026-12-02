@@ -1,0 +1,3 @@
+'StationaryUnique.g_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUnique.stat_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUnique.unique' depends on axioms: [propext, Classical.choice, Quot.sound]

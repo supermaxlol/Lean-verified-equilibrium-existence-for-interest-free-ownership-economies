@@ -1,0 +1,20 @@
+# 745 RetentionCRRA (723's concavity derived for CRRA households, affine payouts)
+
+File: [`formal/RetentionCRRA.lean`](../../formal/RetentionCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
+
+Built only from existing theorems: 524 `VC_concave`, `VC_continuousOn` (CombinedCycle) and 723 `ideal_exists`,
+`voted_undefeated`.
+- Household k: relative risk aversion 1 + δ_k (δ_k > −1, log at δ_k = 0), beliefs π_k, resources
+  (1 − λ)·a_k(s) + λ·Y_k(s) with a_k, Y_k > 0.
+- `crra_ideals`: each household has an ideal retention rate in [0,1].
+- `crra_voted_undefeated`: the weighted median of those ideal rates is undefeated by majority for the households'
+  own expected CRRA utilities.
+
+So for one-period affine payouts, 712's ideal points and single-peakedness are derived (not assumed) at every
+CRRA level. Still OPEN: concavity of continuation values inside 711's infinite loop; strategic voting.
+
+## Update 2026-12-02 (stage 757)
+757 `BellmanConcave` (compiled): the Bellman operator preserves concavity (convex feasible graph, jointly concave
+reward, affine transitions). The limit of value iteration from a concave start is concave. So inside the loop the value of
+the retention rate is concave, and the median vote is strategy-proof and undefeated (`loop_vote`). Still open:
+convergence of value iteration for CRRA γ ≠ 1 on a continuum of states.

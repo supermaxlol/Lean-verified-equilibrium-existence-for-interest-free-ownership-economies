@@ -1,0 +1,3 @@
+'EZPlan.plan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZPlan.plan_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZPlan.explicit_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]

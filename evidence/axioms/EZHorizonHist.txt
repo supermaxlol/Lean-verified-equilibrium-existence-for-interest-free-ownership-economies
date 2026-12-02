@@ -1,0 +1,3 @@
+'EZHorizonHist.dated_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZHorizonHist.Mt_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZHorizonHist.hist_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

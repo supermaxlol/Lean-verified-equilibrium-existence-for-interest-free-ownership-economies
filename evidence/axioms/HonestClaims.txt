@@ -1,0 +1,6 @@
+'HonestClaims.frac_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.paid_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.exaggerate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.filed_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.cycle_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]

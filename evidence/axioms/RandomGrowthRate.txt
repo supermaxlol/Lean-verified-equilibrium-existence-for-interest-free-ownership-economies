@@ -1,0 +1,4 @@
+'RandomGrowthRate.rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrowthRate.average_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrowthRate.growth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrowthRate.link522' depends on axioms: [propext, Classical.choice, Quot.sound]

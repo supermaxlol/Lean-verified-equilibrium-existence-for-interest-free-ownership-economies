@@ -1,0 +1,6 @@
+'Restructuring.paid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.claims_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.pro_rata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.loss_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.continue_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]

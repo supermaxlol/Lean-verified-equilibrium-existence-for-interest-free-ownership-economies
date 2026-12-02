@@ -1,0 +1,3 @@
+'ForeseenTransfers.L_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenTransfers.opt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenTransfers.saving_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

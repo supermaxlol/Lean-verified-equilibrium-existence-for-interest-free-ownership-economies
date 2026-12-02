@@ -1,0 +1,5 @@
+'CostlyScale.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyScale.cpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyScale.costly_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyScale.costly_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyScale.no_investment' depends on axioms: [propext, Classical.choice, Quot.sound]

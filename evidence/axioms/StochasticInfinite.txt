@@ -1,0 +1,4 @@
+'StochasticInfinite.vstar_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInfinite.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInfinite.policy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInfinite.greedy_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

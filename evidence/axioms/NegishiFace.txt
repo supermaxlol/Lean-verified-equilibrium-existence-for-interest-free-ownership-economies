@@ -1,0 +1,2 @@
+'NegishiFace.weights_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiFace.a3_face' depends on axioms: [propext, Classical.choice, Quot.sound]

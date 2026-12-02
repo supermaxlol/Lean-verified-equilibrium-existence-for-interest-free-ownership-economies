@@ -1,0 +1,8 @@
+'SmallIssuance.local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.small_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.unique_small_issuance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.gronwall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.small_unique_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.unique_small_issuance_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.small_unique_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.unique_small_issuance_in' depends on axioms: [propext, Classical.choice, Quot.sound]

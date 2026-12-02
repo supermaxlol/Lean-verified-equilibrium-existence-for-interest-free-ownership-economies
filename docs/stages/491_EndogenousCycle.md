@@ -1,0 +1,32 @@
+# Stage 491: EndogenousCycle
+
+File: [`formal/EndogenousCycle.lean`](../../formal/EndogenousCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
+
+Label: **proved**, under the assumptions below.
+
+A recurring ownership economy whose investment is determined inside it.
+
+Each period starts with household savings `S_h > 0`. The stage-490 equilibrium then fixes, jointly,
+which projects are financed, the capacity of each, the issue prices and who owns what. A state `s`
+is realised. Household `h` receives the state payoff of its holdings plus a share `ς_h` of the
+founders' surplus (issue proceeds less real cost, carried over). A pooling rule sends the fraction
+`τ` of every income to a mutual pool that is divided equally; household `h` saves the fraction `β_h`
+of the result, and that is next period's `S_h`.
+
+(i) `step_exists`, `step_unique`: from positive savings a next state exists, is positive, and does
+    not depend on which equilibrium is selected.
+(ii) `path_exists_unique`: for every sequence of realised states there is exactly one path of
+     savings, all positive.
+(iii) `accounts`: total income plus real cost equals total output plus total savings spent.
+(iv) `total_step`, `total_bounded`: `Σ S' ≤ b (M + Σ S)`, so with `b < 1` totals stay bounded, where `M` bounds
+     output at full capacity and `b` bounds the saving rates.
+(v) `share_floor`: with pooling, every household's share of next savings is at least
+    `β_h τ / (N b)` whatever state is realised.
+(vi) `expansion_threshold`: with two projects of equal payoffs, one costless to start and one with
+     start-up marginal cost `c`, the second is financed exactly when total savings exceed `θ c²`.
+     Reinvested income therefore decides which projects are financed next.
+
+Given from outside: the project list, payoffs per unit, beliefs, the saving rates, the pooling
+rate and the sequence of realised states. Saving rates and the pooling rate are rules, not
+household choices, and no claim is made that totals grow. Effort, voting and claim disputes are
+not part of this stage.

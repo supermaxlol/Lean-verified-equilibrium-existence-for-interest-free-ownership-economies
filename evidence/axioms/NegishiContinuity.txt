@@ -1,0 +1,4 @@
+'NegishiContinuity.argmax_image_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiContinuity.wealth_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiContinuity.negishi_shares_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiContinuity.planner_vi_y' depends on axioms: [propext, Classical.choice, Quot.sound]

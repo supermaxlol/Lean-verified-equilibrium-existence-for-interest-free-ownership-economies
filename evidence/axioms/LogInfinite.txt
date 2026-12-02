@@ -1,0 +1,3 @@
+'LogInfinite.bell_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogInfinite.plan_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogInfinite.greedy_value' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ShareLawConvergence.X_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareLawConvergence.h_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareLawConvergence.converge' depends on axioms: [propext, Classical.choice, Quot.sound]

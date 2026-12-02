@@ -1,0 +1,2 @@
+'ForeseenUndefeated.median_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenUndefeated.foreseen_cundef' depends on axioms: [propext, Classical.choice, Quot.sound]

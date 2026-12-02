@@ -1,0 +1,3 @@
+'VoteMonotone.vval_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteMonotone.vote_effort_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoteMonotone.vote_not_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

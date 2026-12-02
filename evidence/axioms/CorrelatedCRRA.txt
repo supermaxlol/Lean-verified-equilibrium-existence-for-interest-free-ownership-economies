@@ -1,0 +1,5 @@
+'CorrelatedCRRA.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedCRRA.sum_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedCRRA.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedCRRA.price_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedCRRA.aggregate_discount' depends on axioms: [propext, Classical.choice, Quot.sound]

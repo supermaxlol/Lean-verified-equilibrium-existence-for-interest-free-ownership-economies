@@ -1,0 +1,3 @@
+'RandomContrib.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomContrib.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomContrib.ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]

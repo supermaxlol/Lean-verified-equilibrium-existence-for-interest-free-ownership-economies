@@ -1,0 +1,3 @@
+'RobustLoop.rpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustLoop.branch_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustLoop.rfailed_removed' depends on axioms: [propext, Classical.choice, Quot.sound]

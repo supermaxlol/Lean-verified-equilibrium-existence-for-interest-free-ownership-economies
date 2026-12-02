@@ -1,0 +1,5 @@
+'EvidenceInterface.reads_only_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.false_reports_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.honest_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.few_liars_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.threshold_trade' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'LawOnePrice.zero_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawOnePrice.lop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawOnePrice.no_arb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawOnePrice.prices_from_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]

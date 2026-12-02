@@ -1,0 +1,4 @@
+'CycleLifecycle.wind_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleLifecycle.wind_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleLifecycle.fail_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleLifecycle.owners_last' depends on axioms: [propext, Classical.choice, Quot.sound]

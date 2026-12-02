@@ -1,0 +1,3 @@
+'ForeseenCounter.profile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenCounter.favourite_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenCounter.no_increasing_differences' depends on axioms: [propext, Classical.choice, Quot.sound]

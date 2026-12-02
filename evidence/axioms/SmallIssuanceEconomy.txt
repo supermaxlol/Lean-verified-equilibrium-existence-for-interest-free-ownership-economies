@@ -1,0 +1,2 @@
+'SmallIssuanceEconomy.unique_small_household' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuanceEconomy.unique_small_issuance_economy' depends on axioms: [propext, Classical.choice, Quot.sound]

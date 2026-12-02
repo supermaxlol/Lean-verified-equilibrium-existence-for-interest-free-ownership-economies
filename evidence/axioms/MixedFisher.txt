@@ -1,0 +1,2 @@
+'MixedFisher.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedFisher.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

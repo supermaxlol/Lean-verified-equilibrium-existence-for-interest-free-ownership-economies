@@ -1,0 +1,5 @@
+'BeliefGrowth.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.growth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.growth_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.growth_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.share_update' depends on axioms: [propext, Classical.choice, Quot.sound]

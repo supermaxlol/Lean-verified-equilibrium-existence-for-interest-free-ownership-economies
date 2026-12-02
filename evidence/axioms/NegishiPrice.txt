@@ -1,0 +1,2 @@
+'NegishiPrice.price_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiPrice.a3_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

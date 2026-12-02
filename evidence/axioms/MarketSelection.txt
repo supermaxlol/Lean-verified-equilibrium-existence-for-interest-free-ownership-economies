@@ -1,0 +1,5 @@
+'MarketSelection.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarketSelection.log_ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarketSelection.kl_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarketSelection.drift_eq_kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarketSelection.accurate_gains' depends on axioms: [propext, Classical.choice, Quot.sound]

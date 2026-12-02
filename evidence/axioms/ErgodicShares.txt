@@ -1,0 +1,3 @@
+'ErgodicShares.log_sum_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErgodicShares.share_one_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErgodicShares.contrib_ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'QuorumConsistency.no_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuorumConsistency.decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuorumConsistency.exact_quorum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuorumConsistency.contradiction_possible' depends on axioms: [propext, Classical.choice, Quot.sound]

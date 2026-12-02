@@ -1,0 +1,3 @@
+'StationaryLaw.shift_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryLaw.head_indep_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryLaw.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]

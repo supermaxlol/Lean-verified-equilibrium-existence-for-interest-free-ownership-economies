@@ -1,0 +1,4 @@
+'LeastFromBottom.kleene_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastFromBottom.rmed_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastFromBottom.least_from_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastFromBottom.reacting_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

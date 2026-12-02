@@ -1,0 +1,3 @@
+'RedundantFirms.replicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedundantFirms.prices_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedundantFirms.state_prices_all' depends on axioms: [propext, Classical.choice, Quot.sound]

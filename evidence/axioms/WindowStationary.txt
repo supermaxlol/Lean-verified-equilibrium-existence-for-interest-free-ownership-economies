@@ -1,0 +1,5 @@
+'WindowStationary.window_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowStationary.contracting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowStationary.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowStationary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowStationary.converge' depends on axioms: [propext, Classical.choice, Quot.sound]

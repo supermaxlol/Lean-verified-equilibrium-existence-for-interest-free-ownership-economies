@@ -1,0 +1,8 @@
+'CrraLow.grad_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.low_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.programme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.low_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.house_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraLow.low_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

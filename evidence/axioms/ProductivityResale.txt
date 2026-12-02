@@ -1,0 +1,5 @@
+'ProductivityResale.resv_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductivityResale.held_le_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductivityResale.resale_eq_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductivityResale.seller_neutral_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductivityResale.reduces_701' depends on axioms: [propext, Classical.choice, Quot.sound]

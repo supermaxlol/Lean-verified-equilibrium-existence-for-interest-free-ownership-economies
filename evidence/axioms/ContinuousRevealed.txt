@@ -1,0 +1,4 @@
+'ContinuousRevealed.V_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRevealed.quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRevealed.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

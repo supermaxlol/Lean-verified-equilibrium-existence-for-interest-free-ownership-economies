@@ -1,0 +1,3 @@
+'EndogenousMenu.epath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousMenu.exit_writeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousMenu.spill_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

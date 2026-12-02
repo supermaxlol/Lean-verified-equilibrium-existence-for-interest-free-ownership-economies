@@ -1,0 +1,4 @@
+'IntegrableGap.maximal'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrableGap.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrableGap.shares_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrableGap.shares_ergodic_int' depends on axioms: [propext, Classical.choice, Quot.sound]

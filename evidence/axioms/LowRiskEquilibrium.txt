@@ -1,0 +1,2 @@
+'LowRiskEquilibrium.lowU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskEquilibrium.crra_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

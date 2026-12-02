@@ -1,0 +1,20 @@
+# Stage 573: SmallIssuanceModel
+
+File: [`formal/SmallIssuanceModel.lean`](../../formal/SmallIssuanceModel.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
+
+Label: **proved**, under the assumptions below.
+
+Uniqueness for small issuance, for the cohort system itself.
+
+Stages 564, 565, 566, 570 give the abstract steps. Here they are put together for the map `Φ` of stage 570, in
+class form: `m` patience classes, `B` positive and strictly increasing, initial weights `π ≥ 0` with positive
+total, and multiplicities `n j ≥ 1` (so `w j = n j`).
+
+(i) `zero_isFix`: a positive zero of `Φ (·, e)` solves stage 565's system for the household economy with
+`n j` households in class `j`, each with weight `π j / n j` (households `Σ j : Fin m, Fin (n j)`).
+(ii) `box_unif`: for `e ∈ [0,1]` every positive zero lies in one box `[m₀, M₀]^{N+1}` with `m₀ > 0`
+(stage 565's bounds, made uniform in `e`: `M(e) ≤ M(1)` and `cl` is antitone in `M`).
+(iii) `to_noiss`: at `e = 0` a positive zero is a solution of stage 364's no-issuance system, so it is unique
+(stage 558–560, `unique_fix_general`).
+(iv) `unique_small_issuance_model`: given one positive zero `ρ` at `e = 0`, there is `ē > 0` such that for
+every `e ∈ [0, ē)` the system has at most one positive solution.

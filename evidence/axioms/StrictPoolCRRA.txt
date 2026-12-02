@@ -1,0 +1,3 @@
+'StrictPoolCRRA.ut_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPoolCRRA.vc_strict_crra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPoolCRRA.vc_foreseen_crra' depends on axioms: [propext, Classical.choice, Quot.sound]

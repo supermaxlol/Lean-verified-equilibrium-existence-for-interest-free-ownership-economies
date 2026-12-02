@@ -1,0 +1,4 @@
+'KnifeWindow.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeWindow.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeWindow.window_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeWindow.ae_all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]

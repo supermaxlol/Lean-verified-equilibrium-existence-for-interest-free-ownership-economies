@@ -1,0 +1,7 @@
+'AnticipatedControl.planner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.mr_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.planner_vi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.exists_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.no_design_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.wealth_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

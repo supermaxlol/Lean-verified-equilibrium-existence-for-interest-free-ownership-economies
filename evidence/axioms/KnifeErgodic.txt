@@ -1,0 +1,3 @@
+'KnifeErgodic.ergodic_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeErgodic.path_lln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeErgodic.path_escape' depends on axioms: [propext, Classical.choice, Quot.sound]

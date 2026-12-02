@@ -1,0 +1,6 @@
+'GapStationary.step_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.back_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.converge' depends on axioms: [propext, Classical.choice, Quot.sound]

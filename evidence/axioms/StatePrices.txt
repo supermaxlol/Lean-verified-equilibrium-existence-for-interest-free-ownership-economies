@@ -1,0 +1,5 @@
+'StatePrices.arrow_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.prices_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.prices_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.optimum_no_arb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.state_prices' depends on axioms: [propext, Classical.choice, Quot.sound]

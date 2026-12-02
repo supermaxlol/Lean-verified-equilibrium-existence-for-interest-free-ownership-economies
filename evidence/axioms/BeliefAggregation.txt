@@ -1,0 +1,3 @@
+'BeliefAggregation.demand_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefAggregation.avg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefAggregation.clearing_hetero' depends on axioms: [propext, Classical.choice, Quot.sound]

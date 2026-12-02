@@ -1,0 +1,5 @@
+'ProtectionFunding.issue_covers_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.wealth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.interior_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.pool_financed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.pool_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

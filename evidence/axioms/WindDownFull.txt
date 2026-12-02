@@ -1,0 +1,5 @@
+'WindDownFull.net_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.paid_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.division_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.claimants_receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.failure_xpath' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'RevealedUtility.U_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevealedUtility.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevealedUtility.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevealedUtility.quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevealedUtility.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

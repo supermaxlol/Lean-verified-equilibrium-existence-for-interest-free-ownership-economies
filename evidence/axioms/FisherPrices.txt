@@ -1,0 +1,2 @@
+'FisherPrices.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FisherPrices.prices_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

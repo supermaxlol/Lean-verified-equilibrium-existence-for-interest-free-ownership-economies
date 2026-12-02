@@ -1,0 +1,3 @@
+'NegishiIncome.negishi_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiIncome.weight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiIncome.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]

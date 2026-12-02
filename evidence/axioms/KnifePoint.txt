@@ -1,0 +1,4 @@
+'KnifePoint.hits_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifePoint.ae_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifePoint.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifePoint.sqrt_two_example' depends on axioms: [propext, Classical.choice, Quot.sound]

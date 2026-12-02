@@ -1,0 +1,4 @@
+'HeteroFailurePricing.price_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeteroFailurePricing.price_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeteroFailurePricing.worst_overweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeteroFailurePricing.portfolio_discount' depends on axioms: [propext, Classical.choice, Quot.sound]

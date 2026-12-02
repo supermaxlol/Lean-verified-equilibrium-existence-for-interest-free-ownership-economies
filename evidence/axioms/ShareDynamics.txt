@@ -1,0 +1,6 @@
+'ShareDynamics.shares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.concentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.equal_returns' depends on axioms: [propext, Classical.choice, Quot.sound]

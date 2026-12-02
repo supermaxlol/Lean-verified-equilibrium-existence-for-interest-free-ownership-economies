@@ -1,0 +1,3 @@
+'KnifeChungFuchs.sum_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeChungFuchs.chung_fuchs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeChungFuchs.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

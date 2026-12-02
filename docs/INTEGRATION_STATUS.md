@@ -1,7 +1,8 @@
-# Integrated productive-ownership economy: status and boundaries (draft, 2026-11-22)
+# Integrated productive-ownership economy: status and boundaries (draft, 2026-12-02)
 
-Stages 396–489 are published in v2.6–v2.7 under `formal/`. Each row is marked **proved** only after its log
-shows 0 errors, 0 warnings, clean axioms and no `sorryAx`. Until then it reads *drafted*.
+Stages 396–489 are published in v2.6–v2.7 and Stages 490–762 in v2.8, under `formal/`. Each row is marked **proved** only after its log
+shows 0 errors, clean axioms and no `sorryAx`; linter warnings, where a module has them, are not errors and are counted per module in
+`evidence/verification-manifest.json`. Until then it reads *drafted*.
 
 **Combined check (2026-11-23):** `AllDrafts.lean` imports every draft module 399–486 (87 imports) in one
 environment and audits twenty-two headline theorems, including the outcome-8 suite
@@ -54,7 +55,7 @@ Given a plan, CRRA buyers, and a formation equilibrium (q, a) whose holdings are
 | Probability law and expectations for the stochastic run | **proved** (445: 5 clean audits): i.i.d. shocks with law π; path probabilities sum to 1; units on every path are the product of growth factors; expected units (1 + mean rate)^T · N₀; expected distance from equal shares ≤ ρ^T × initial (no secondary trade); two-state instance 7/4. Serially correlated shocks: 449. Expected welfare: 450 |
 | CES existence for gross complements | **proved** (446: 2 clean audits): for 0 ≤ σ ≤ 1 the CES denominator is bounded on the price box, so the low-price condition holds and a joint multi-issue equilibrium exists; with 431, existence for every σ ≥ 0. Uniqueness for 0 < σ < 1 proved in 471; fails at σ = 0 |
 | Disputes wired into the growing run | **proved** (447: 3 clean audits): a date executes only with gate certification AND closed 413 claims whose payouts match the run's protection payouts; every payout was auditor-attested and, if disputed, arbiter-upheld; total payout ≤ pool funds; invariants at every date. Auditor/arbiter honesty remains external |
-| Reproducibility across all stages | **checked** (448 `AllStages.lean`): all 49 modules 399–447 import together in one environment with 0 errors/warnings; every stage log has 0 errors, 0 warnings, 0 sorryAx, clean audits only. Stages 449–486 each checked by their own full compile log (same criteria). Rebuild kit: `v2.7/REPRO/` holds `modules.txt` (88 draft modules in dependency order, verified no import precedes its target), `SHA256SUMS` (sources + toolchain v4.35.0 + lake-manifest hash) and `rebuild.sh` (verify hashes, fetch Mathlib cache, compile each module, fail on any error, warning or sorryAx). Not done: actually running it on a clean machine; public release (drafts unpublished, held by the author) |
+| Reproducibility across all stages | **checked** (448 `AllStages.lean`): all 49 modules 399–447 import together in one environment with 0 errors/warnings; every stage log has 0 errors, 0 warnings, 0 sorryAx, clean audits only. Stages 449–486 each checked by their own full compile log (same criteria). The sources are published in `formal/` (v2.6–v2.8); `evidence/verification-manifest.json` pins the SHA-256 of every module source and its axiom log against the toolchain revision, and `scripts/verify_release.py` re-checks them. Not done: a fresh cold `lake build` of the whole library on a clean machine |
 | Serially correlated (Markov) shocks | **proved** (449: 6 clean audits): path probabilities sum to 1; expected units of the 443 run = backward recursion V_T(s)·N_0; reduces to 445's (1+r̄)^T for i.i.d.; example: persistence raises two-date expected growth from 49/16 to 99/32 (i.i.d. formula fails under correlation); 445 share bound holds pathwise under any law. Open: expected welfare |
 | Expected household welfare | **proved** (450: 4 clean audits): expected total welfare under any full-payout rule ≤ expected equalizing bound, attained by equalizing in every state; per household, expected welfare ≤ welfare of expected resources (Jensen), so mean-preserving protection weakly raises it; 434 example: pro-rata payout risk (9 or 7) costs household 2 welfare under log utility. Welfare criterion normative. Open: discounted welfare over many dates of the stochastic run |
 | Discounted welfare over many dates | **proved** (451: 3 clean audits): for any path law, expected discounted welfare under any full-payout rule ≤ discounted equalizing bound, attained by equalizing every date and path; bounded by nM/(1−β) for all horizons. Open: rule effects on future resources via reinvestment |
@@ -136,6 +137,40 @@ Given a plan, CRRA buyers, and a formation equilibrium (q, a) whose holdings are
 | 7 Evidence/execution boundary | 409 `Inputs`; 404 hypotheses `consent`, `settled`, `hevidence`; 413, 418; 428 (quorum of authorized attesters + settlement evidence gate each transition; append-only record; audit replay; truth only under an honest-majority hypothesis, counterexample otherwise); 447 (413 claims/disputes gate each date of the growing run) |
 | 8 Validation | 430 (general end-to-end run: any households, enterprises, dates, shock path, governance rule, evidence pattern); 405, 423 (exact examples); 434 (exact example under uncertainty: two states, pro rata vs equal split, reserve 4 vs 0); 436 (two-date stochastic tree, all paths, three ownership rules); 438 (master theorem on the concrete accepted 405 economy, any shock path, two alternative rules); counterexamples 402, 408, 410, 415, 416, 422, 423, 425, 428 (`certified_not_true`); alternative rules 406, 410, 419, 432, 434 |
 
+## 2c. Stages 490–762 (v2.8)
+
+Every module listed here compiled against the real repository imports with 0 errors, no `sorryAx` and only the three
+standard axioms. Statements and limits for each stage are in `docs/stages/`.
+
+| Area | Stages | Status |
+|---|---|---|
+| Existence with overlapping payoffs under heterogeneous beliefs, with project selection | 490 | **proved** |
+| Event-tree equilibrium with incomplete markets for every risk aversion | 574–577 (γ ≥ 1, log and mixed), 579 (γ < 1) | **proved**; with 390 this covers every γ > 0 |
+| Uniqueness of the equilibrium path for every issuance level, every horizon, any patience | 573, 578, 580–584, 586 | **proved** (586 `GapBAllN`) |
+| Equilibrium data rationalised by monotone, strictly quasi-concave utilities | 606, 637, 647, 648 | **proved**; corrects Stage 372 (see the v2.8 release notes) |
+| Same with concave utilities | — | **open** |
+| Correlated and joint project failure: clearing prices, wealth splits, different beliefs with complete claims, CRRA | 595–602 | **proved**; a common pricing kernel with incomplete markets is not claimed and is false in general |
+| Exact equalisation boundary for power costs under a mixed payout rule | 587–593 | **proved**; for n ≥ 3 the boundary is a one-dimensional infimum, not a closed form |
+| Stationary share law: existence, uniqueness, convergence in law from every start | 612–615 | **proved** |
+| Recurrence of the knife-edge log ratio: lattice, incommensurate, Chung–Fuchs on the line, Atkinson | 592, 594, 603, 604, 609, 617, 627–636 | **proved** |
+| Fisher markets with different beliefs: existence, equal certainty equivalents, unique holdings and prices | 659–675 | **proved** under the stated strict quasi-concavity |
+| Productive loop: projects, financing, effort, output, reserves, losses, payouts, votes, reinvestment | 678–762 | **proved** link by link, see below |
+
+**The productive loop.** Each link is determined inside the model:
+
+| Link | Stages | What is still assumed or open |
+|---|---|---|
+| Available projects | 682, 683 | entry driven by prices; failure probability that responds to effort |
+| Which projects households finance | 490, 491, 662, 674, 675 | with redundant issues only state wealth is pinned down (a fact, 666) |
+| Capacity and effort | 704, 714, 750, 758 | without aligned favourites the value need not be monotone (758, negative) |
+| Output, revenue, operating cost | 491, 507, 690, 699, 720 | permanent scrapping of idle units |
+| Protection and reserves; retention chosen by vote | 689, 711–713, 723, 745, 748–755, 757, 759 | value iteration for CRRA γ ≠ 1 on a continuum; the β savings rule fails with lump-sum income (759, negative) |
+| Losses, payouts, control votes | 684, 697, 698, 705, 707, 721, 756 | a unique profile needs a selection (697); learning from the bottom reaches the least profile (756); reacting weights can cycle (756, negative) |
+| Reinvestment and installed capital | 678, 680, 686, 691, 700, 701, 710, 716, 717, 727, 731, 734, 760, 761 | active lemons resale (g(1 − f) > 1); state-dependent productivity |
+
+With reserve income in place of storage the whole path is unique for any number of issues (751–754), and the
+median retention vote is strategy-proof (755, 757). Negishi prices with reserve income: 742–749.
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -173,11 +208,12 @@ Given a plan, CRRA buyers, and a formation equilibrium (q, a) whose holdings are
   payoffs with log households; 477 CRRA households (exists, unique); 478 heterogeneous γ and beliefs
   (exists; unique when every γ_h ≤ 1); 480 the log household problem with overlapping payoffs.
   Uniqueness for any γ_h > 0 and any σ_h > 0: 482. Overlapping payoffs, log households: prices and
-  state wealth unique (483). Open: existence with overlapping payoffs; non-log utility with overlap.
+  state wealth unique (483); existence under common beliefs (489) and under heterogeneous beliefs with
+  project selection (490). Open: non-log utility with overlap.
 * Long-run holdings feedback: under pure pro-rata payout, p > 2 equalises (474), p = 2 freezes (462),
   1 < p < 2 concentrates on the initial leaders (481); risk aversion of any strength v > 0 equalises (473 for v ≤ κ, 484 for all v).
   Any lam > 0 equalises under 476/479 conditions. Power costs with r > 1 in 479's open region
-  can fail to equalise (485). Open: the exact equalisation boundary; rates beyond 475. Trade responding to own holdings: 486 (bounded and linear rules; rebalancing equalises, strong momentum persists); trade rules derived from optimisation remain open.
+  can fail to equalise (485). The exact equalisation boundary is proved in 587–593. Open: rates beyond 475. Trade responding to own holdings: 486 (bounded and linear rules; rebalancing equalises, strong momentum persists); trade rules derived from optimisation remain open.
 * Contributions responding to the distribution rule over many cycles. 442 covers the one-shot
   linear-cost case: the incentive and deconcentration trade-off in `lam`; 452 the convex-cost
   case (continuous under-provision in proportion α); 454 mean-variance risk aversion (pro rata
@@ -190,6 +226,11 @@ Given a plan, CRRA buyers, and a formation equilibrium (q, a) whose holdings are
   456 gives the one-cycle effect (alignment of shares with reinvestment productivity) and a
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
+
+* From v2.8: concave (not only strictly quasi-concave) utilities for equilibrium data; incomplete markets
+  with different beliefs and different risk aversion under correlated failure; uniqueness of steps and rates
+  without the monotone-ratio condition; continuous shock distributions and the 746 theorem on (0, R] for
+  1 < R < 2; value iteration for CRRA γ ≠ 1 on a continuum; active lemons resale.
 
 ## 6. What is still required to implement and validate in the real world
 

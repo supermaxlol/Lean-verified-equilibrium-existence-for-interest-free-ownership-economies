@@ -1,0 +1,8 @@
+'CostlyGrowth.surplus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.surplus_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.surplus_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.half_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.some_financed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.costly_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.costly_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.costly_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]

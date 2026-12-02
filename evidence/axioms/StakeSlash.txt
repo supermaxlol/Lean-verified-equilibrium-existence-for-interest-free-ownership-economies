@@ -1,0 +1,4 @@
+'StakeSlash.acc_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StakeSlash.unanimous_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StakeSlash.truthful_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StakeSlash.collusive_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

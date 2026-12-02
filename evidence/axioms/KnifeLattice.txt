@@ -1,0 +1,3 @@
+'KnifeLattice.visited_io' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeLattice.neg_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeLattice.closure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

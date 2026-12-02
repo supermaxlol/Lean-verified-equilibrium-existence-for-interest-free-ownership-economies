@@ -1,0 +1,2 @@
+'RetentionIdeal.sp_of_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetentionIdeal.voted_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]

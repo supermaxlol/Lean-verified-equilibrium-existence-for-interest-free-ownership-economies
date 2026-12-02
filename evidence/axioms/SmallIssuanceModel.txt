@@ -1,0 +1,3 @@
+'SmallIssuanceModel.zero_isFix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuanceModel.box_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuanceModel.unique_small_issuance_model' depends on axioms: [propext, Classical.choice, Quot.sound]

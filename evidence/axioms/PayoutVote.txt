@@ -1,0 +1,2 @@
+'PayoutVote.payout_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutVote.growth_not_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'StorageCycle.withStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StorageCycle.storage_path_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StorageCycle.storage_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StorageCycle.no_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StorageCycle.no_excess_storage' depends on axioms: [propext, Classical.choice, Quot.sound]

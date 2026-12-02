@@ -1,0 +1,4 @@
+'FailurePricing.demand_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailurePricing.clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailurePricing.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailurePricing.pi_raises_demand' depends on axioms: [propext, Classical.choice, Quot.sound]

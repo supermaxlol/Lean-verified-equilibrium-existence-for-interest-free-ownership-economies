@@ -1,0 +1,5 @@
+'CorrelatedFailure.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.sum_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.price_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.aggregate_discount' depends on axioms: [propext, Classical.choice, Quot.sound]

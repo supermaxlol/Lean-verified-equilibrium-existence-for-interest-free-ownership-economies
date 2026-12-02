@@ -1,0 +1,5 @@
+'LogCapFloor.ut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogCapFloor.ut_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogCapFloor.ut_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogCapFloor.floor_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogCapFloor.marg_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]

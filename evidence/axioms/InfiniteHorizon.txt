@@ -1,0 +1,4 @@
+'InfiniteHorizon.vstar_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteHorizon.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteHorizon.plan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteHorizon.greedy_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

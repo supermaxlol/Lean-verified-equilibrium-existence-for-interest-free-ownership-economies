@@ -1,0 +1,3 @@
+'SelectionAS.sum_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionAS.ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionAS.share_one_ae' depends on axioms: [propext, Classical.choice, Quot.sound]

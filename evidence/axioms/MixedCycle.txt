@@ -1,0 +1,5 @@
+'MixedCycle.joint_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCycle.joint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCycle.mstep_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCycle.mstep_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCycle.mpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

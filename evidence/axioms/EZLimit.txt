@@ -1,0 +1,3 @@
+'EZLimit.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZLimit.rate_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZLimit.rateT_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

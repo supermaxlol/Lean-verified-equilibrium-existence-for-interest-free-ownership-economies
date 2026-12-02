@@ -1,0 +1,4 @@
+'EffortCycle.output_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortCycle.effort_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortCycle.full_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortCycle.effort_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

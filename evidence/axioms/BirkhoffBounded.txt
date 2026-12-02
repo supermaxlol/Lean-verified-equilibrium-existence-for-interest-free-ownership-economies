@@ -1,0 +1,3 @@
+'BirkhoffBounded.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirkhoffBounded.birkhoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirkhoffBounded.shares_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'StationaryDependent.X_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDependent.forward_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDependent.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDependent.law_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'RandomShares.ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomShares.share_one_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomShares.step_of_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomShares.tie' depends on axioms: [propext, Classical.choice, Quot.sound]

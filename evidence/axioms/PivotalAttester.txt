@@ -1,0 +1,3 @@
+'PivotalAttester.pivotal_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotalAttester.unanimity_pivotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotalAttester.truth_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

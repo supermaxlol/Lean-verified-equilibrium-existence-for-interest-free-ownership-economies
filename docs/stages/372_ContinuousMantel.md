@@ -44,3 +44,13 @@ continuous, monotone, strictly convex preferences; for continuous, non-Lipschitz
 stronger statement is not proved here and remains open in this program. Trades are on the
 unit sphere with positive coordinates, the budget is `p · y ≤ 0`, and consumption is not
 required to be non-negative (as in stage 353).
+
+## Erratum (v2.8, 2026-12-02)
+
+`continuous_decomposition` assumes `ε ≤ q k` for every `q ∈ Cap`, over the whole positive unit sphere. With two or
+more goods no `ε > 0` satisfies this, because points of `Cap` have arbitrarily small coordinates, so the theorem as
+stated holds only vacuously. It is not the ε-interior statement described above. The supporting lemmas (`step_lt`,
+`warp`, `trade_injOn`, `no_cycle`, `rationalised`, `positive_weight`) are not affected; `positive_weight` already
+takes an arbitrary price set. The intended ε-interior statement is proved in Stage 606 (`RevealedUtility`), in a
+stronger form: a monotone, quasi-concave utility in place of a linear order. Stages 637, 647 and 648 extend it to
+strictly quasi-concave utilities. The Lean source of this stage is unchanged.

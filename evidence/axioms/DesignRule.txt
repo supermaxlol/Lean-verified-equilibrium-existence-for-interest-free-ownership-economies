@@ -1,0 +1,4 @@
+'DesignRule.median_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignRule.median_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignRule.beats_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignRule.low_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

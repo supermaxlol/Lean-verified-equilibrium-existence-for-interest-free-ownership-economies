@@ -1,0 +1,6 @@
+'BeliefComplete.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefComplete.demand_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefComplete.pibar_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefComplete.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefComplete.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefComplete.representative' depends on axioms: [propext, Classical.choice, Quot.sound]

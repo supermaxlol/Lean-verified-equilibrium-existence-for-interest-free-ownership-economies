@@ -1,0 +1,3 @@
+'LemonsLoop.no_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemonsLoop.lemons_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemonsLoop.one_unit_trades' depends on axioms: [propext, Classical.choice, Quot.sound]

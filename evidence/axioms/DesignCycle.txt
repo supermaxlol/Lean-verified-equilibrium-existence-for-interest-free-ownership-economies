@@ -1,0 +1,5 @@
+'DesignCycle.two_designs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.pure_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.bel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.bel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

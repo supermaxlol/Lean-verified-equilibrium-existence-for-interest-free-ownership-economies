@@ -1,0 +1,8 @@
+'PoolVote.weighted_median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.condorcet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.peak_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.wants_pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.full_pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.full_pool_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolVote.pool_vote' depends on axioms: [propext, Classical.choice, Quot.sound]

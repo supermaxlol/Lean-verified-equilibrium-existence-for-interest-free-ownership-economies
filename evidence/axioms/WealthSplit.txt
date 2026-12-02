@@ -1,0 +1,3 @@
+'WealthSplit.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSplit.split_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSplit.split_clears' depends on axioms: [propext, Classical.choice, Quot.sound]

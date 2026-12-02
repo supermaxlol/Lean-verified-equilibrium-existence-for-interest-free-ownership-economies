@@ -1,0 +1,4 @@
+'FlatExists.flat_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatExists.flat_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatExists.E_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatExists.strict_debreu' depends on axioms: [propext, Classical.choice, Quot.sound]

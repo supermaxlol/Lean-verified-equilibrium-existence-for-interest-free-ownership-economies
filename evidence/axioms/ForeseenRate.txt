@@ -1,0 +1,4 @@
+'ForeseenRate.fixed_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenRate.fixed_of_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenRate.least_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenRate.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

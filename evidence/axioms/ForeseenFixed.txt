@@ -1,0 +1,4 @@
+'ForeseenFixed.lmed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenFixed.lmed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenFixed.lmed_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenFixed.foreseen_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'EffortContract.effort_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortContract.manager_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortContract.owner_payoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortContract.owners_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortContract.first_best_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortContract.effort_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

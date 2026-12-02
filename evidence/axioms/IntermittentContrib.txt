@@ -1,0 +1,3 @@
+'IntermittentContrib.step_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermittentContrib.contrib_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermittentContrib.intermittent_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'LowRiskAversion.u_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.u_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.inada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.log_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.log_inada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.level_floor_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

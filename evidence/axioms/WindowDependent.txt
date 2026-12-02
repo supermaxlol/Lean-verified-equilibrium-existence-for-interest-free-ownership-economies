@@ -1,0 +1,7 @@
+'WindowDependent.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.forward_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.law_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.unique_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.forward_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowDependent.law_shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

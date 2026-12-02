@@ -1,0 +1,4 @@
+'LetacGeneral.Zlim_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacGeneral.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacGeneral.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacGeneral.converge' depends on axioms: [propext, Classical.choice, Quot.sound]

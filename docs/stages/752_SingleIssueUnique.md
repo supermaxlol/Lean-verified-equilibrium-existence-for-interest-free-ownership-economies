@@ -1,0 +1,23 @@
+# Stage 752 — SingleIssueUnique: uniqueness of the A3 equilibrium and of the reserve path, one issue
+
+File: [`formal/SingleIssueUnique.lean`](../../formal/SingleIssueUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
+
+## Results
+1. `eq_unique`: with a single issue, any two A3 equilibria at the same savings coincide in weights, price and
+   holdings. Beliefs may be heterogeneous.
+   Proof:
+   - The budgets give u_h = S_h/q.
+   - Clearing then reads Σ S_h/q = supplyC(q). The left side is strictly decreasing in q and the right side is
+     nondecreasing, so q is unique.
+   - Every household holds a positive amount, so its first-order condition holds with equality: w_h·B_h = q, with
+     B_h > 0. So the weights are unique as well.
+2. `path_unique`: two 751 paths with the same state sequence and the same initial savings coincide at every date.
+
+With 749 and 751, the single-issue reserve economy therefore has exactly one path.
+
+## Not claimed / OPEN
+- Uniqueness with two or more issues.
+- Merging the path with 703's components.
+
+## Update 2026-12-02 (stage 753)
+The uniqueness item with two or more issues and reserve income is closed by 753 `MultiIssueUnique` (compiled): state wealth, weights, prices of held issues, volumes and the 751 savings path are unique.

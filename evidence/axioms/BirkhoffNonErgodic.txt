@@ -1,0 +1,4 @@
+'BirkhoffNonErgodic.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirkhoffNonErgodic.integral_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirkhoffNonErgodic.shares_nonergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirkhoffNonErgodic.shares_pos_prob' depends on axioms: [propext, Classical.choice, Quot.sound]

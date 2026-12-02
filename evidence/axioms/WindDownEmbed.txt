@@ -1,0 +1,4 @@
+'WindDownEmbed.wind_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownEmbed.branch_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownEmbed.failure_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownEmbed.equilibrium_branches' depends on axioms: [propext, Classical.choice, Quot.sound]

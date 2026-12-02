@@ -1,0 +1,8 @@
+'ScaleLaw.kpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.kstep_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.bounded_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.no_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.financed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.both_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.both_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'CycleEmbed.settle_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleEmbed.xsettle_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleEmbed.xperiod_total' depends on axioms: [propext, Classical.choice, Quot.sound]
