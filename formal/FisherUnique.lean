@@ -32,6 +32,7 @@ def Eqm (B : ι → ℝ) (M : ι → (J → ℝ) → ℝ) (x : ι → J → ℝ)
 
 variable {B : ι → ℝ} {M : ι → (J → ℝ) → ℝ}
 
+omit [Fintype ι] [Fintype J] [Nonempty ι] in
 /-- Homogeneity at zero. -/
 lemma M_zero (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z) (k : ι) :
     M k (0 : J → ℝ) = 0 := by
@@ -145,6 +146,7 @@ theorem values_unique (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t �
 /-- Linear certainty equivalents. -/
 def Lin (v : ι → J → ℝ) : ι → (J → ℝ) → ℝ := fun k z => ∑ j, v k j * z j
 
+omit [Nonempty ι] in
 /-- (iv) Each price is at least every household's weighted marginal value. -/
 theorem linear_ge {v : ι → J → ℝ} (hB : ∀ k, 0 < B k)
     {x : ι → J → ℝ} {q : J → ℝ} (he : Eqm B (Lin v) x q) (k : ι) (j : J) :
@@ -157,12 +159,11 @@ theorem linear_ge {v : ι → J → ℝ} (hB : ∀ k, 0 < B k)
     · exact (div_pos (hB k) (hq j)).le
     · exact le_rfl
   have hbud : ∑ l, q l * z l ≤ B k := by
-    simp only [z, mul_ite, mul_zero, sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [z, mul_ite, mul_zero, sum_ite_eq', Finset.mem_univ, ite_true]
     rw [mul_div_cancel₀ _ (hq j).ne']
   have h := hopt k z hz hbud
   have hLz : Lin v k z = v k j * (B k / q j) := by
-    simp only [Lin, z, mul_ite, mul_zero, sum_ite_eq', Finset.mem_univ, if_true]
-    try simp [Lin, z]
+    simp only [Lin, z, mul_ite, mul_zero, sum_ite_eq', Finset.mem_univ, ite_true]
   rw [hLz] at h
   rw [div_le_iff₀ (hu k)]
   have := mul_le_mul_of_nonneg_left h (hq j).le
@@ -178,7 +179,7 @@ theorem linear_price {v : ι → J → ℝ} (hB : ∀ k, 0 < B k)
   obtain ⟨hx, hq, hcl, hsp, hu, hopt⟩ := he
   obtain ⟨k, hk⟩ : ∃ k, 0 < x k j := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : ∑ k, x k j ≤ 0 := sum_nonpos fun k _ => h k
     linarith [hcl j]
   -- spending identity: `Σ_l (q l − B k v k l / u k) x k l = B k − B k = 0`
@@ -200,7 +201,7 @@ theorem linear_price {v : ι → J → ℝ} (hB : ∀ k, 0 < B k)
   rw [← heq]; exact hge k' j
 
 /-- (iv) Equilibrium prices of the risk-neutral market are unique. -/
-theorem prices_unique {v : ι → J → ℝ} (hv : ∀ k j, 0 ≤ v k j) (hB : ∀ k, 0 < B k)
+theorem prices_unique {v : ι → J → ℝ} (_hv : ∀ k j, 0 ≤ v k j) (hB : ∀ k, 0 < B k)
     {x x' : ι → J → ℝ} {q q' : J → ℝ} (he : Eqm B (Lin v) x q) (he' : Eqm B (Lin v) x' q') : q = q' := by
   have hhom : ∀ k z (t : ℝ), z ∈ (C : Set (J → ℝ)) → 0 < t → Lin v k (t • z) = t * Lin v k z :=
     fun k z t _ _ => by simp only [Lin, Pi.smul_apply, smul_eq_mul, mul_sum]; exact sum_congr rfl fun j _ => by ring

@@ -22,6 +22,7 @@ open MarketSelection SelectionAS
 
 variable {Hh Sx : Type*} [Fintype Hh] [Fintype Sx]
 
+omit [Fintype Hh] [Fintype Sx] in
 /-- (i) The log wealth ratio along a path, with a saving drift `c`. -/
 theorem log_ratio_sum {π : Hh → Sx → ℝ} (hπ : ∀ h s, 0 < π h s) {T : ℕ → Hh → ℝ}
     (hT : ∀ t h, 0 < T t h) {ω : ℕ → Sx} {h k : Hh} {β : ℝ} (hβ : 0 < β)

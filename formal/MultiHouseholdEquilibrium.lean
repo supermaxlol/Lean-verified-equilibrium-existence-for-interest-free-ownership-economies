@@ -20,6 +20,7 @@ namespace MultiHousehold
 
 variable {S : Type*} [Fintype S] [Nonempty S]
 
+omit [Nonempty S] in
 /-- Per-household Berge demand: continuous, budget-feasible, utility-maximal at each price.
 (The construction of `general_preferences_equilibrium`, packaged as a reusable demand.) -/
 theorem utility_demand (M : ℝ) (hM : 0 ≤ M) (ω : S → ℝ) (hω : ∀ s, 0 < ω s)

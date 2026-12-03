@@ -1,0 +1,3 @@
+'LogShockR.bell_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockR.policy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockR.greedy_value' depends on axioms: [propext, Classical.choice, Quot.sound]

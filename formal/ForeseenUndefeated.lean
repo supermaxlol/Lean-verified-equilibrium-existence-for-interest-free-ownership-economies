@@ -36,6 +36,7 @@ theorem concave_between {V : ℝ → ℝ} (hV : ConcaveOn ℝ (Icc (0 : ℝ) 1) 
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 /-- (ii) Every weighted median of favourites is undefeated under concave values. -/
 theorem median_undefeated {w t : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {V : ι → ℝ → ℝ}
     (hV : ∀ k, ConcaveOn ℝ (Icc (0 : ℝ) 1) (V k)) (ht : ∀ k, t k ∈ Icc (0 : ℝ) 1)

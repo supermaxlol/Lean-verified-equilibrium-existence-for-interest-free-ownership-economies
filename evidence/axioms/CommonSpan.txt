@@ -1,0 +1,6 @@
+'CommonSpan.span_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.span_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.diff_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.common_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.long_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.joint_failure_common' depends on axioms: [propext, Classical.choice, Quot.sound]

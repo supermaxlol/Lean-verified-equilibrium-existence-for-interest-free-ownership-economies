@@ -55,6 +55,7 @@ end Welfare
 namespace Core
 variable {H S : Type*} [Fintype H] [Fintype S]
 
+omit [Fintype H] in
 theorem equilibrium_unblocked
     (M : ℝ) (p : S → ℝ) (hp : ∀ s, 0 ≤ p s)
     (ω c : H → S → ℝ) (U : H → (S → ℝ) → ℝ)

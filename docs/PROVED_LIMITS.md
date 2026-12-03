@@ -1,0 +1,50 @@
+# Proved limits: results that look like gaps but are not
+
+Last updated 2026-12-04.
+
+Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,
+no `sorry`, and standard axioms only. Each one says that a stronger statement is **false** in general, or that a model
+breaks outside a range. None of them is an open problem. **Do not try to "close" them**; doing so would mean proving
+something false.
+
+How to read them: a proved limit marks the boundary of a theorem. A positive result next to it says what *does*
+hold, usually under an extra condition. The extra condition is needed, not a weakness of the proof.
+
+| Stage | Lean file (`formal/`) | What is proved false (or breaks) | What holds instead |
+|---|---|---|---|
+| 542 | `ForeseenCounter` | Stage 534's increasing-differences condition fails in general for stage 524's values, even with common beliefs and log utility. In random 2–7-household economies, about 8% violate it. | A foreseen rate still exists (520). Stage 550 replaces the condition with continuity of favourites. |
+| 663 | `FisherPrices` | The allocation in a Fisher market is not unique when households are identical (they can swap holdings). | Prices and each household's certainty equivalent are unique (663–675). |
+| 666 | `PortfolioUnique` | With redundant issues (two portfolios with the same payoffs), the holdings themselves are not pinned down. | State wealth (all that matters for payoffs) is unique. Holdings are unique when no issue is redundant (`portfolio_unique`). |
+| 697 | `ProfileUnique` | The voted control profile is not unique in general: a self-fulfilling favourite (fav τ = τ) makes every profile foreseen (`not_unique`). | Existence (657). Uniqueness with a selection (707/721). Learning from the bottom reaches the least profile (756). |
+| 731 | `ResaleUnique` | Without strictly rising outside supply, the resale clearing set is an interval, not a point. | With strictly rising outside supply, the clearing price is unique. |
+| 756 | `LeastFromBottom` | When voting weights react to the profile (against the favourites), learning can cycle for ever even though a foreseen profile exists (`reacting_cycle`). | With fixed weights and monotone favourites, learning from the bottom reaches the least foreseen profile. |
+| 758 | `VoteMonotone` | Without aligned favourites the value of the vote need not be monotone. Example: valuation m(1 − m), so val(1/2) = 1/4 > 0 = val(1) (`vote_not_mono`). | With nonnegative, nondecreasing payoffs and aligned favourites the value is monotone (`vval_mono`); Tarski gives least and greatest effort. |
+| 759 | `ReserveSaving` | The β savings rule is not optimal when a lump sum y > 0 arrives every period: consumption growth is βR + y/X_t, above the βR that the log Euler equation requires (`lumpsum_not_euler`). | The β-rule is optimal without lump-sum income. With it, 751's rule is a behavioural rule, not an optimum. |
+| 765 | `StepMultiple` | Without the monotone ratio of 656 the step is not unique: with one household and one state, `c(A) = γy − (1 + γ)A` makes every `A ∈ (0, γy/(1 + γ))` a step (`continuum`), and voted rates form a continuum too (`rates_continuum`). | With the monotone ratio the step is unique (656). With one state, the slope bound Σ k_h/(1+γ_h) < 1 also gives uniqueness (785). |
+| 762 | `ShockRange` | The price-impact shock model is ill-posed when wealth can exceed 2: the admissible rate κ = 1 − 2/W sends next wealth to 0, so the log reward is −∞ (`ill_posed`). This is a limit of the model, not of the proof. | For shocks up to R < 2 the range (0, R] is invariant, and the optimal-policy theorem holds there (762, 766). |
+| 788 | `FundedReturn` | Production cannot finance the fund in a joint-failure state: if every listed project pays zero, the fund's dividend is zero (`dividend_zero_of_fail`). | With a per-state yield floor `r₀ > 0` for every issue, the dividend has the positive floor `g₀ r₀ min(k₀, m/Q̄)` (792). |
+| 767 | `KernelSplit` | With incomplete markets, households with different beliefs or risk aversion do **not** share one pricing kernel. Two log households, two states, one safe bond: their kernels differ. | Each holder prices by its own kernel (602). Kernels agree on every payoff built from commonly held projects and coincide when payoffs span the states (784). |
+| 773 | `HalfWeightTie` | At the half-weight knife edge of 658 the voted rate is not unique: every rate in [1/4, 3/4] is undefeated (`interval_undefeated`). | Off the knife edge the rate is unique. The tie rule of 653 is needed, not removable. |
+| 785 (part iv) | `StepSlope` | At the boundary Σ k_h/(1+γ_h) = 1 (increasing returns), the step is not unique: every A ∈ (0, 1) is a step (`continuum`, `continuum_opt`). | Below the boundary (Σ k_h/(1+γ_h) < 1) the step is unique (`step_unique`). |
+
+## Why these matter
+
+They are part of the result, not unfinished work. Each one shows that an assumption in a neighbouring theorem cannot be
+dropped:
+- strict rise of outside supply (731);
+- no redundant issues (666);
+- a selection or tie rule (697, 773);
+- fixed weights (756);
+- aligned favourites (758);
+- no lump-sum income for the β-rule (759);
+- wealth bounded below 2 (762);
+- the monotone ratio or a slope bound for a unique step (765);
+- a yield floor in every state for a positive dividend (788);
+- spanning for a common kernel (767);
+- strict slope bound (785).
+
+Together with the positive results, they give the exact boundary of what holds.
+
+## Rule
+
+When a stage note states one of these as "Not claimed", it is listed here and not as an open problem.

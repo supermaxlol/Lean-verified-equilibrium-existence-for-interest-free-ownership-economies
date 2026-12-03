@@ -1,0 +1,5 @@
+'ConcaveApprox.Pε_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.infc_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.infc_abs_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.approx_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

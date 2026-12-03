@@ -1,8 +1,8 @@
 {
-  "release": "2026-12-02",
-  "latest_stage": 762,
+  "release": "2026-12-04",
+  "latest_stage": 794,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name.",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 602,
-  "audited_endpoints": 4268,
+  "module_count": 632,
+  "audited_endpoints": 4458,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -1735,7 +1735,7 @@
     "MultiHouseholdEquilibrium": {
       "stage": 234,
       "source": "formal/MultiHouseholdEquilibrium.lean",
-      "source_sha256": "9f0e7a98f0b0f29dc87dc60743e229711403e1391b16aa1c808e3ad290800dff",
+      "source_sha256": "744c01cef4f7d37b66240a281e7d1133ebb337733614b66cce90d72e1bb6743d",
       "audit_log": "evidence/axioms/MultiHouseholdEquilibrium.txt",
       "audit_log_sha256": "507b66c41662ed5c8a41eb63941cc716074a6b0f667130ca52f4e8c3928bcbd1",
       "audited_declarations": [
@@ -1747,7 +1747,7 @@
     "FrontierResults": {
       "stage": 235,
       "source": "formal/FrontierResults.lean",
-      "source_sha256": "3793880d6f30edd7527e990f7f897e0242a600f84f286e9377a3980dc66de32a",
+      "source_sha256": "9dc3f8b20ab7d9a967cc4c2d616156cbc025f2a71b5498241a67c19c9c94f336",
       "audit_log": "evidence/axioms/FrontierResults.txt",
       "audit_log_sha256": "ea95bf3fe5ff0dd9c609d5b743beb75bb9ef6ada38524f2f6694d91c9a963b30",
       "audited_declarations": [
@@ -1776,7 +1776,7 @@
     "SecondWelfare": {
       "stage": 237,
       "source": "formal/SecondWelfare.lean",
-      "source_sha256": "ba0cae800e84d16ac70c3440e6f6b81eaf2eaf78f50ee7011e7c97e0add8a4e9",
+      "source_sha256": "7037cb95e261a8cf9974623730a47f25c51b567f2912c861dc0197a7f56356b6",
       "audit_log": "evidence/axioms/SecondWelfare.txt",
       "audit_log_sha256": "87fe706d68df343d7ad386f5cc40a5bf13ad930c6c3aba35b74137de00c39b62",
       "audited_declarations": [
@@ -1786,7 +1786,7 @@
     "AggregateSets": {
       "stage": 240,
       "source": "formal/AggregateSets.lean",
-      "source_sha256": "9405fa56b3a9509c62a1182bff31080cb0cdbdf7d8060820a4b6b1596be12aee",
+      "source_sha256": "2aedbcfa8f418ec19765675271e70bccdd3b0e749ed05675e07307c55bb87ab1",
       "audit_log": "evidence/axioms/AggregateSets.txt",
       "audit_log_sha256": "5b402750956e74d292b3fc8f725195df9bc16bac94bedb87fbc05424a38ce8b4",
       "audited_declarations": [
@@ -1808,7 +1808,7 @@
     "SetValuedGND": {
       "stage": 242,
       "source": "formal/SetValuedGND.lean",
-      "source_sha256": "18d0e5118457a387b46d5166ac05b827d1ea9e7fc00c7843efa2ceda56b996b2",
+      "source_sha256": "0dc0173e007cd3c4b4ea4b50445bd22da6de287853a47b86c7d542ca5f1fb2ce",
       "audit_log": "evidence/axioms/SetValuedGND.txt",
       "audit_log_sha256": "053a2e365d88563b238531bdeb2fca35579f849f1243f1ffac0d2570639c95c8",
       "audited_declarations": [
@@ -1828,7 +1828,7 @@
     "PriceSeparation": {
       "stage": 244,
       "source": "formal/PriceSeparation.lean",
-      "source_sha256": "f890d2fe73c3509b76a23bd248234e366aa458919d2cbd87e09fb7b8436a19b1",
+      "source_sha256": "a60eb3248efbf771e560f21c5beb73de0453f01568ad8b1904d82873d8fcfb45",
       "audit_log": "evidence/axioms/PriceSeparation.txt",
       "audit_log_sha256": "15d7d265ad5c2603a437fb1ecac95e667fe2c3d1ebf1df2ad967b6ee15745073",
       "audited_declarations": [
@@ -7017,7 +7017,7 @@
       "stage": 509,
       "title": "UNEQUAL_SAVING",
       "source": "formal/UnequalSaving.lean",
-      "source_sha256": "a80cc026105ffe41b6071c71bb120f74ea28c56d579e204b2131e0c38efb236a",
+      "source_sha256": "8b4b9908f0688de23c9120a037e501fecc429decd7c21eaf6abd2c5a33560da1",
       "audit_log": "evidence/axioms/UnequalSaving.txt",
       "audit_log_sha256": "b303c3fed9978679a9df0009e1299658da424a3d48dba3c033d2a0baf3a78bec",
       "audited_declarations": [
@@ -7028,7 +7028,7 @@
         "UnequalSaving.scalar",
         "UnequalSaving.plan_optimal"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ForeseenCycle": {
       "stage": 510,
@@ -7201,7 +7201,7 @@
       "stage": 519,
       "title": "FALSE_LOSSES",
       "source": "formal/FalseLosses.lean",
-      "source_sha256": "0214163dd78f4d981173ce6188bf336d26a732841f950863cc0562a3ef245782",
+      "source_sha256": "3087786a4085d3e73ce9cb8cda1d584de43cf7de2610dc2cb06c7ea035b98c20",
       "audit_log": "evidence/axioms/FalseLosses.txt",
       "audit_log_sha256": "1a582811ffbdaa3add2bfadc85ee654f678d94aeedd821f13eec6c6c393a0344",
       "audited_declarations": [
@@ -7213,7 +7213,7 @@
         "FalseLosses.coalition_truthful",
         "FalseLosses.no_side_deal"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ForeseenVote": {
       "stage": 520,
@@ -7560,7 +7560,7 @@
       "stage": 540,
       "title": "SCALE_VOTE",
       "source": "formal/ScaleVote.lean",
-      "source_sha256": "175baae8e9b1d0b6c3efe85a5d98f0b49bc36e381e6695a443057b5fdac10769",
+      "source_sha256": "5ca38fc297d74c6bc5ffeb0f5d83fe41ab1034e877bf44c05578072c4c5bb6f3",
       "audit_log": "evidence/axioms/ScaleVote.txt",
       "audit_log_sha256": "ceef4c0ccec66be4bfad9769618cfe5761df2b951b534ff1ef73caf30dddd367",
       "audited_declarations": [
@@ -7569,7 +7569,7 @@
         "ScaleVote.shared_unanimous",
         "ScaleVote.scale_vote"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "StakeSlash": {
       "stage": 541,
@@ -7590,7 +7590,7 @@
       "stage": 542,
       "title": "FORESEEN_COUNTER",
       "source": "formal/ForeseenCounter.lean",
-      "source_sha256": "2d819a3707b179a4c9c108ead72339060f89c0e91b81d8388c680f523ce6fa4c",
+      "source_sha256": "c2a68dc61831450f308339d26cb811a87de7f193a5b274473f3676c8c55f9797",
       "audit_log": "evidence/axioms/ForeseenCounter.txt",
       "audit_log_sha256": "02f76e804d0839965c33d1d42bf2718e4161ef747c2ac97270eb9f658ec46612",
       "audited_declarations": [
@@ -7598,7 +7598,7 @@
         "ForeseenCounter.favourite_flips",
         "ForeseenCounter.no_increasing_differences"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "CycleEmbed": {
       "stage": 543,
@@ -7633,7 +7633,7 @@
       "stage": 545,
       "title": "SELECTION_A_S",
       "source": "formal/SelectionAS.lean",
-      "source_sha256": "1206b759e7f9fa021a3eefae59ada8acb51a5f1ffa74d838ecc1fa4885aa3e92",
+      "source_sha256": "30d353013e7c588d41402d60b57e4f53db28cacf80bd1ce2e7080e989a84fbd9",
       "audit_log": "evidence/axioms/SelectionAS.txt",
       "audit_log_sha256": "8d910a3ae2df1dc73a7e4720fcf7b7706e1194f7bdf1c8ff5b09fb4e662484ac",
       "audited_declarations": [
@@ -7641,13 +7641,13 @@
         "SelectionAS.ratio_zero_ae",
         "SelectionAS.share_one_ae"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "SelectionDrift": {
       "stage": 546,
       "title": "SELECTION_DRIFT",
       "source": "formal/SelectionDrift.lean",
-      "source_sha256": "717c7852b4146c3490955c8459085a0c7d77f267bbe0e5b9d1ff193375599e0b",
+      "source_sha256": "ceeceb5d6b99b904b0688334373cef6057a1e9c74d752929505fdedd2a88e9c0",
       "audit_log": "evidence/axioms/SelectionDrift.txt",
       "audit_log_sha256": "64e23ce249ccfdb47c6e1fe5f6cde022567252c99266d922fbb0365ca4d96783",
       "audited_declarations": [
@@ -7701,7 +7701,7 @@
       "stage": 550,
       "title": "FORESEEN_FIXED",
       "source": "formal/ForeseenFixed.lean",
-      "source_sha256": "5d64f52ab4fda608c18a56875868e3b946aa485b0f50046c7856443139424fb3",
+      "source_sha256": "51e03850e79f08225ba10e4fd73c74aa719c02fc4efce7133c9d3566b16bf9b2",
       "audit_log": "evidence/axioms/ForeseenFixed.txt",
       "audit_log_sha256": "d783b623f2506ba1f99002570661312d00083cc78977218eea8dfccc04e22b87",
       "audited_declarations": [
@@ -7710,13 +7710,13 @@
         "ForeseenFixed.lmed_cont",
         "ForeseenFixed.foreseen_fixed"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 2
     },
     "StatePrices": {
       "stage": 551,
       "title": "STATE_PRICES",
       "source": "formal/StatePrices.lean",
-      "source_sha256": "280e7f00e9afcbfce7f53ea4d5170da5c60311325ade0d432c5d8216de64c429",
+      "source_sha256": "12683380239f090e36d53d225f31df0a6ac8c730d26ba38ccd48ec137a325fa7",
       "audit_log": "evidence/axioms/StatePrices.txt",
       "audit_log_sha256": "c0fd4808bce83271e0d3343c9fe8f54a0a6aff2e9669a16af643ef43ad86a87c",
       "audited_declarations": [
@@ -7726,13 +7726,13 @@
         "StatePrices.optimum_no_arb",
         "StatePrices.state_prices"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "FailureBranch": {
       "stage": 552,
       "title": "FAILURE_BRANCH",
       "source": "formal/FailureBranch.lean",
-      "source_sha256": "5e83b9b34ac55c742f71d601bb25e146e7af15fd5611ff2c025f35b7d75585c1",
+      "source_sha256": "26593e66c2c6102b10f0c7d751c27823028b892f93d5cad4594f15c57acabcbf",
       "audit_log": "evidence/axioms/FailureBranch.txt",
       "audit_log_sha256": "126a9fbbb47067d0f3e26b572c2b486a0edb28dadcf58df4a68e46967e98115c",
       "audited_declarations": [
@@ -7741,7 +7741,7 @@
         "FailureBranch.owners_absorb",
         "FailureBranch.xperiod_branch"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 0
     },
     "CoalitionChallenge": {
       "stage": 553,
@@ -7774,7 +7774,7 @@
       "stage": 555,
       "title": "REDUNDANT_FIRMS",
       "source": "formal/RedundantFirms.lean",
-      "source_sha256": "cc088355789da40f8c488007e5e3dee86954970cb0331e9d9e41c7f8cfc68fea",
+      "source_sha256": "03803bc9309d367eea44b3c5961478ffee93167d64d211390126f482cd1505b6",
       "audit_log": "evidence/axioms/RedundantFirms.txt",
       "audit_log_sha256": "3e2a0d42ad54f11126705398428a6616a0b198775c696a9af4547245ae1b35c4",
       "audited_declarations": [
@@ -7803,33 +7803,33 @@
       "stage": 557,
       "title": "KNIFE_EDGE",
       "source": "formal/KnifeEdge.lean",
-      "source_sha256": "16f99d32010362734c47a30ef5c590cd67d2a64f8344d7653c80fef81c4dbc50",
+      "source_sha256": "aa0b9ca419861692ac2a6817e0bd901c0274e99239b4e776031f88df7c79f4fd",
       "audit_log": "evidence/axioms/KnifeEdge.txt",
       "audit_log_sha256": "da0a3681932d7e7f966b552b5d58680f4405ef0af96921ad24b24dbb64395c2e",
       "audited_declarations": [
         "KnifeEdge.mean_log_ratio",
         "KnifeEdge.equal_types"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "PriceMonotone": {
       "stage": 558,
       "title": "PRICE_MONOTONE",
       "source": "formal/PriceMonotone.lean",
-      "source_sha256": "52a0fa4fc83a59e5ca85850c89ef7d03282d153eee34215184763d165e0a5f1e",
+      "source_sha256": "732e4347abb768c9d52df3e5805c1234b6ad2c74b9376a2a377aa74f7ce3de74",
       "audit_log": "evidence/axioms/PriceMonotone.txt",
       "audit_log_sha256": "94675da7063a6df9c1aada10266243f102bd75140efc0fdcec6cb862af200f11",
       "audited_declarations": [
         "PriceMonotone.clear_iff",
         "PriceMonotone.price_rises"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "LawOnePrice": {
       "stage": 559,
       "title": "LAW_ONE_PRICE",
       "source": "formal/LawOnePrice.lean",
-      "source_sha256": "778c2f1eea97b4572ec5581acbf97e340830e9bb5dd405ac7527460346b32f76",
+      "source_sha256": "ea20cd5d95cb7f131f5d50460994ba8423a395acda6cb4ba22782b184640d7fc",
       "audit_log": "evidence/axioms/LawOnePrice.txt",
       "audit_log_sha256": "2293895a64ffabfa30a53e706a37182e19a451842474c7be7fbe55625790fbf7",
       "audited_declarations": [
@@ -7838,7 +7838,7 @@
         "LawOnePrice.no_arb",
         "LawOnePrice.prices_from_optimum"
       ],
-      "lint_warnings": 8
+      "lint_warnings": 2
     },
     "SidePayments": {
       "stage": 560,
@@ -7898,7 +7898,7 @@
       "stage": 564,
       "title": "SMALL_ISSUANCE",
       "source": "formal/SmallIssuance.lean",
-      "source_sha256": "4bda689800ead80cf7a65bffce7a6f6784f6d75790f96ba6e98301ded186d6a1",
+      "source_sha256": "de7ed698d6bdb27d5aef576a0977a19f1a3cf928a779b4f8f26373dcf5bc9ffa",
       "audit_log": "evidence/axioms/SmallIssuance.txt",
       "audit_log_sha256": "63836c747fddf46f6b93ca37342bc6c0335d5a1b27f80d91aea5c51582513b19",
       "audited_declarations": [
@@ -7911,7 +7911,7 @@
         "SmallIssuance.small_unique_in",
         "SmallIssuance.unique_small_issuance_in"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "CohortBox": {
       "stage": 565,
@@ -7962,33 +7962,33 @@
       "stage": 568,
       "title": "ISSUANCE_REDUCTION",
       "source": "formal/IssuanceReduction.lean",
-      "source_sha256": "5e6ee663539db58b9e9a3e3e22272385f6f273ee06dcf5c1635dfaa73cfd7906",
+      "source_sha256": "3ebbe0fca36ccbe8cd395e4bdb4270195ddefdce33836463299a4b629aa774e3",
       "audit_log": "evidence/axioms/IssuanceReduction.txt",
       "audit_log_sha256": "2663f9a7a2dea1b5aac2081a0ab1e5ec0406f9ebdadfcc54510fda9bfe025b50",
       "audited_declarations": [
         "IssuanceReduction.T_step",
         "IssuanceReduction.eq_to_forward"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "CohortNormalForm": {
       "stage": 569,
       "title": "COHORT_NORMAL_FORM",
       "source": "formal/CohortNormalForm.lean",
-      "source_sha256": "532e2e7774cd80fb078343db54f2821d0352684ca572c558f20028549945bebc",
+      "source_sha256": "fe48e6f9c526cd17d308b0e4d7af147aa09d4496dd39ba1f025586eba96719f0",
       "audit_log": "evidence/axioms/CohortNormalForm.txt",
       "audit_log_sha256": "c09a3c3e089a5e7234661c7ee08f3959fd4714fb468c36aa0c5019b79108dabf",
       "audited_declarations": [
         "CohortNormalForm.to_normal",
         "CohortNormalForm.box"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "FrechetLink": {
       "stage": 570,
       "title": "FRECHET_LINK",
       "source": "formal/FrechetLink.lean",
-      "source_sha256": "7156633f0ad5a13c11a0eecd9a40ed26d18e8a3424cbfc6a997f5cace3ab462e",
+      "source_sha256": "d655f2e9b494978ba9be0d33db045d0a6922e1236641b3cd301ed9376fdffa60",
       "audit_log": "evidence/axioms/FrechetLink.txt",
       "audit_log_sha256": "8a730d18103d44c0b3e61350723f10ac213a528bed43fe300f853250811fe594",
       "audited_declarations": [
@@ -7996,13 +7996,13 @@
         "FrechetLink.frechet_link",
         "FrechetLink.local_unique_model"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 0
     },
     "LogCapFloor": {
       "stage": 571,
       "title": "LOG_CAP_FLOOR",
       "source": "formal/LogCapFloor.lean",
-      "source_sha256": "be445660835b83cc86dd111d30436a5df966dda0e47c343a7bad8dde7380fbdf",
+      "source_sha256": "efa9bdb2b5cf8acbb21bd398d314c0f5662d7ef0c8efdb040ffe727c19dd3c63",
       "audit_log": "evidence/axioms/LogCapFloor.txt",
       "audit_log_sha256": "879c8ad1908d0ef7c833096569cf6c779558e405c860bc68a5591b4742ce44fa",
       "audited_declarations": [
@@ -8012,13 +8012,13 @@
         "LogCapFloor.floor_log",
         "LogCapFloor.marg_le_log"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "SmallIssuanceModel": {
       "stage": 573,
       "title": "SMALL_ISSUANCE_MODEL",
       "source": "formal/SmallIssuanceModel.lean",
-      "source_sha256": "e0fffd94f7026d9ab6f9ae2b2bdd50e2603c6ea9f8c22e5a069d97ce8928f118",
+      "source_sha256": "d5c27aeb7522a3a83687c199b7db7fdf92a2e1e0de6dc037b68a2847715f3a34",
       "audit_log": "evidence/axioms/SmallIssuanceModel.txt",
       "audit_log_sha256": "dfcb12582ff741924202e1d3abde8c07febb9fbc9185c1377c48f53a409cca35",
       "audited_declarations": [
@@ -8026,7 +8026,7 @@
         "SmallIssuanceModel.box_unif",
         "SmallIssuanceModel.unique_small_issuance_model"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "UtilFloor": {
       "stage": 574,
@@ -8047,63 +8047,63 @@
       "stage": 575,
       "title": "UTIL_TREE",
       "source": "formal/UtilTree.lean",
-      "source_sha256": "527b8a9adc3ad6d16e2a928d083d7dc1927dc880790706d51b4241c13fed1a80",
+      "source_sha256": "181bf00be02808ee4d978616c29404a96e5284707b6d2fd6f59ad801180ba577",
       "audit_log": "evidence/axioms/UtilTree.txt",
       "audit_log_sha256": "d83866a184c29c8570ea31a57bd1437e89e179ba9eb558a08a81e17b00515129",
       "audited_declarations": [
         "UtilTree.equilibrium_exists"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "LogEquilibrium": {
       "stage": 576,
       "title": "LOG_EQUILIBRIUM",
       "source": "formal/LogEquilibrium.lean",
-      "source_sha256": "e3fbec7c887cd6b8ff0a196d6a332552553fd97b901f175913289ed7abf8e0b1",
+      "source_sha256": "5cab477fd468e97ed0adb509b10b5a5620085062c77eea3ea7d1c3a699335e82",
       "audit_log": "evidence/axioms/LogEquilibrium.txt",
       "audit_log_sha256": "7085cb64a2e804d6e59cafb05c3f3de19400a7f683b9096b396696f40474016a",
       "audited_declarations": [
         "LogEquilibrium.log_equilibrium_exists"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "MixedEquilibrium": {
       "stage": 577,
       "title": "MIXED_EQUILIBRIUM",
       "source": "formal/MixedEquilibrium.lean",
-      "source_sha256": "2f0b28609caaf5aad7f7ab97ba14ec2f6284ca62529623192c3ee7dbac3d08fd",
+      "source_sha256": "4f68a3c90f80fbd9a6fc0d97c1118163b49df3eccd47c961f3cc2eb486f16146",
       "audit_log": "evidence/axioms/MixedEquilibrium.txt",
       "audit_log_sha256": "092b78d76c616dbf6fef1a08d5c1183742db63898a6ac7cb253839dd2be3b1c5",
       "audited_declarations": [
         "MixedEquilibrium.mixed_equilibrium_exists"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "SmallIssuanceEconomy": {
       "stage": 578,
       "title": "SMALL_ISSUANCE_ECONOMY",
       "source": "formal/SmallIssuanceEconomy.lean",
-      "source_sha256": "caa64463302d97d3896b44c8e50610f072cddb6d0b5c63a62d0f4b3b591fd39b",
+      "source_sha256": "6d36c06c876fce66b1d901002bd8a441895e44cd65783268579599359133ea47",
       "audit_log": "evidence/axioms/SmallIssuanceEconomy.txt",
       "audit_log_sha256": "5704165b13ac4ff632f478dae0bdfc1666deddfbe959d2bb3d65d2cd57c71532",
       "audited_declarations": [
         "SmallIssuanceEconomy.unique_small_household",
         "SmallIssuanceEconomy.unique_small_issuance_economy"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 0
     },
     "LowRiskEquilibrium": {
       "stage": 579,
       "title": "LOW_RISK_EQUILIBRIUM",
       "source": "formal/LowRiskEquilibrium.lean",
-      "source_sha256": "f11b79e5030755e64e065c96c8933e4e53df2655a3d19ba77171cfb038acacf7",
+      "source_sha256": "083daae65ba7924a9883fea50681780d712a0ea9254f5e83b1cd98260ab8a613",
       "audit_log": "evidence/axioms/LowRiskEquilibrium.txt",
       "audit_log_sha256": "c9605afbe7f8c9c7efc4e1bd3137038e18814d610fb8eea89488bdb6df8978ac",
       "audited_declarations": [
         "LowRiskEquilibrium.lowU",
         "LowRiskEquilibrium.crra_equilibrium_exists"
       ],
-      "lint_warnings": 11
+      "lint_warnings": 4
     },
     "IssuanceContinuation": {
       "stage": 580,
@@ -8146,13 +8146,13 @@
       "stage": 583,
       "title": "ISSUANCE_DERIV",
       "source": "formal/IssuanceDeriv.lean",
-      "source_sha256": "bc4a215c4dd9743cff54b6308feb06db854fdfe1ccc403e293788570a5c8bf68",
+      "source_sha256": "0f1917fc01d3a2ee0aaea501e43bbd184b22ba52f599702bc7e0e65aa0f6d3ad",
       "audit_log": "evidence/axioms/IssuanceDeriv.txt",
       "audit_log_sha256": "b4d652d64b2c84989ab9f0940290cb01185a98d0af8e2e3d32bc077e73da3970",
       "audited_declarations": [
         "IssuanceDeriv.unique_of_kernel"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "HorizonThree": {
       "stage": 584,
@@ -8196,7 +8196,7 @@
       "stage": 587,
       "title": "PAIR_EQUALISATION",
       "source": "formal/PairEqualisation.lean",
-      "source_sha256": "2872184d30bad8e5917ebb388a2e57527f8ea5d264d18e0714cc522ea70ee315",
+      "source_sha256": "ce610cae4bbc93fd2ed3e382ed0a9704d8c1b46c9b1d8a50feaf6c3d3f1074aa",
       "audit_log": "evidence/axioms/PairEqualisation.txt",
       "audit_log_sha256": "c7a76e0c7cf5de567a5f0a9319dfad376c8368f2c2ac9e35fa6199f6c4b2eded",
       "audited_declarations": [
@@ -8219,7 +8219,7 @@
         "PairEqualisation.power_trap_share",
         "PairEqualisation.power_not_equalise"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 0
     },
     "KnifeEdgeEqualisation": {
       "stage": 588,
@@ -8282,7 +8282,7 @@
       "stage": 590,
       "title": "MANY_TRAP",
       "source": "formal/ManyTrap.lean",
-      "source_sha256": "b766446bb90021f992abac8f9f211fdd44b4d1e829bc1e085f4eb39d16fef8ea",
+      "source_sha256": "80dbc17108279c0af31540b15918abdca69d4c3e875a470a1bf4df76004efb3b",
       "audit_log": "evidence/axioms/ManyTrap.txt",
       "audit_log_sha256": "1f8d519771b8face5b489d483e09ea722df414a3e45297ae1e4df8c12c52fbc7",
       "audited_declarations": [
@@ -8297,7 +8297,7 @@
         "ManyTrap.power_not_equalise",
         "ManyTrap.power_bracket"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ManyThreshold": {
       "stage": 591,
@@ -8326,7 +8326,7 @@
       "stage": 592,
       "title": "KNIFE_WANDER",
       "source": "formal/KnifeWander.lean",
-      "source_sha256": "5a98c9cbe39960626ff51e739edafe90ecd7b79642a052922699af1f6bdef85b",
+      "source_sha256": "f2fe847b4b9449125198a0ebb5e827690390bdc33d39a9978d0dcd9d7751dd5b",
       "audit_log": "evidence/axioms/KnifeWander.txt",
       "audit_log_sha256": "03127306c16b029aafd381488a1b1d39c9889d946149df70269cde4ae92a9890",
       "audited_declarations": [
@@ -8338,7 +8338,7 @@
         "KnifeWander.band_null",
         "KnifeWander.ae_unbounded"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 1
     },
     "ManyExact": {
       "stage": 593,
@@ -8371,7 +8371,7 @@
       "stage": 594,
       "title": "KNIFE_RETURN",
       "source": "formal/KnifeReturn.lean",
-      "source_sha256": "39cf334331573335a4e1c8d16c15058985e8a1c1d581d43359d14f3a8ada9763",
+      "source_sha256": "170dc869e95c6f60385420a18b61bf6214face31f0e98bce53c25c68ba24ad5f",
       "audit_log": "evidence/axioms/KnifeReturn.txt",
       "audit_log_sha256": "d60f70c87cf06291a58665e532d651e7cbe27df046565edb806e35ed561e637b",
       "audited_declarations": [
@@ -8384,13 +8384,13 @@
         "KnifeReturn.crossing",
         "KnifeReturn.ae_returns"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 0
     },
     "CorrelatedFailure": {
       "stage": 595,
       "title": "CORRELATED_FAILURE",
       "source": "formal/CorrelatedFailure.lean",
-      "source_sha256": "8ac2b81f4d6c73ca59297056640413564d3b670ede6442a9a408fd8736237bc1",
+      "source_sha256": "8bec97adfc87a0ccfb75538c40a6e5016ae66ad636cfc0794fa08db025c6d86a",
       "audit_log": "evidence/axioms/CorrelatedFailure.txt",
       "audit_log_sha256": "cb7f63042e87f6edf4bb04e1d2e08f2b1788bd2a3b6f6d7a80e27d6ac7c14128",
       "audited_declarations": [
@@ -8400,13 +8400,13 @@
         "CorrelatedFailure.price_cov",
         "CorrelatedFailure.aggregate_discount"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "WealthSplit": {
       "stage": 596,
       "title": "WEALTH_SPLIT",
       "source": "formal/WealthSplit.lean",
-      "source_sha256": "34de4271ea241f41a6458c0cb9298c084576b29c8b120645e2aece0d5f7f17ee",
+      "source_sha256": "3fe65daaab262f8e565d844d35811c91a9350fc01b6b7058ab05e7c9840ad7f9",
       "audit_log": "evidence/axioms/WealthSplit.txt",
       "audit_log_sha256": "be893809434e700cc41dce5e8c5fc964865498e079c36c85a10c9a274ae4a73c",
       "audited_declarations": [
@@ -8414,13 +8414,13 @@
         "WealthSplit.split_optimal",
         "WealthSplit.split_clears"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 0
     },
     "BeliefComplete": {
       "stage": 597,
       "title": "BELIEF_COMPLETE",
       "source": "formal/BeliefComplete.lean",
-      "source_sha256": "286242f4b9ad13ccaf7ced43157485d68fedefd51720696b49578d57dc042e1d",
+      "source_sha256": "897bd18a7c91be81d8cf3e5a0af78841c29db17e819adf83a4424ec451c553ac",
       "audit_log": "evidence/axioms/BeliefComplete.txt",
       "audit_log_sha256": "dc9f36dc5843ea858e999dbba44739ef64669d2c03c41f48a899f98c0200c8f1",
       "audited_declarations": [
@@ -8431,13 +8431,13 @@
         "BeliefComplete.clears",
         "BeliefComplete.representative"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 2
     },
     "CorrelatedCRRA": {
       "stage": 598,
       "title": "CORRELATED_C_R_R_A",
       "source": "formal/CorrelatedCRRA.lean",
-      "source_sha256": "5be0937f3fdf76b9a6fb448d400fba0a0fb57f0dce28b360edce912338776ee5",
+      "source_sha256": "d463ce95f8d10ded8dd78065af1d137b0aa22bd307df0ebb9fa0461c62da19d9",
       "audit_log": "evidence/axioms/CorrelatedCRRA.txt",
       "audit_log_sha256": "5fdc9802f35c2294b9357872469d1b5fc3ca0f84cb2f6a41df2576bde8064ed1",
       "audited_declarations": [
@@ -8447,7 +8447,7 @@
         "CorrelatedCRRA.price_cov",
         "CorrelatedCRRA.aggregate_discount"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "CRRASplit": {
       "stage": 599,
@@ -8465,7 +8465,7 @@
       "stage": 600,
       "title": "STORAGE_CYCLE",
       "source": "formal/StorageCycle.lean",
-      "source_sha256": "840ccca4912cafbf269acccab576c7a849b5a5ac7fb83d69ea194da71ab18194",
+      "source_sha256": "cbb51f10f1e7874e7409e311b604ff1f2dcbcd4b636e343ced6ef3bbf65a46a5",
       "audit_log": "evidence/axioms/StorageCycle.txt",
       "audit_log_sha256": "4b571f410dbf89ef75ea44bf01e50e442af3dc35c9793009b8189cdf92bcb8b2",
       "audited_declarations": [
@@ -8475,13 +8475,13 @@
         "StorageCycle.no_excess",
         "StorageCycle.no_excess_storage"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "StorageSetup": {
       "stage": 601,
       "title": "STORAGE_SETUP",
       "source": "formal/StorageSetup.lean",
-      "source_sha256": "0e0bbd9135aac50673d3ebc7805a830a9f53f250e8a33151e46415345d0d4570",
+      "source_sha256": "41b03aeb7112e314c5ea02fd535a8066925284406fc9d01b67f8a96862250cbb",
       "audit_log": "evidence/axioms/StorageSetup.txt",
       "audit_log_sha256": "320b656b1de91119c5da76d9aa81c3d140f14f170305803e7ca0dcab9e04c73f",
       "audited_declarations": [
@@ -8490,13 +8490,13 @@
         "StorageSetup.storage_xpath",
         "StorageSetup.storage_no_excess"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "HeteroFailurePricing": {
       "stage": 602,
       "title": "HETERO_FAILURE_PRICING",
       "source": "formal/HeteroFailurePricing.lean",
-      "source_sha256": "49726055064ff797235a878686969c3b4a0638f193de7bdb421e4f3ccd8909a1",
+      "source_sha256": "145a0367051966f94e37e9f8321112c9181c46dc884536a6af913e964bad0464",
       "audit_log": "evidence/axioms/HeteroFailurePricing.txt",
       "audit_log_sha256": "a409cd8ff04703aaf470eff7f90aa8c56563bcc2d52f7c0905196e0c0c7575ad",
       "audited_declarations": [
@@ -8505,13 +8505,13 @@
         "HeteroFailurePricing.worst_overweight",
         "HeteroFailurePricing.portfolio_discount"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "KnifePoint": {
       "stage": 603,
       "title": "KNIFE_POINT",
       "source": "formal/KnifePoint.lean",
-      "source_sha256": "bbb79ab4dabe10f0053d97a649364212ab303a93f93f7f1e2bf780ca9dc0a52c",
+      "source_sha256": "1ce93ef1e8c7ec9826989bc28c23450abdc75ada5b73b2adaf56b2f8a57a50b5",
       "audit_log": "evidence/axioms/KnifePoint.txt",
       "audit_log_sha256": "2581f55dc7079cdf1e0be1240d0c594a0ada804f71ff60704113c8427201bf81",
       "audited_declarations": [
@@ -8520,13 +8520,13 @@
         "KnifePoint.no_return",
         "KnifePoint.sqrt_two_example"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 0
     },
     "KnifeLattice": {
       "stage": 604,
       "title": "KNIFE_LATTICE",
       "source": "formal/KnifeLattice.lean",
-      "source_sha256": "5f764529f7eda74ffef9aeef377099db4e32d299298d7e3331b9de2a0782fdf8",
+      "source_sha256": "7b226616d8ff7c92119c48ab142e2f888e09551a77fe4b221b4c2803d7271bd1",
       "audit_log": "evidence/axioms/KnifeLattice.txt",
       "audit_log_sha256": "a276663ff54a93e115e6510e78d757754e4e15f6663c0fba86432e421271591f",
       "audited_declarations": [
@@ -8534,13 +8534,13 @@
         "KnifeLattice.neg_closure",
         "KnifeLattice.closure_eq"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "RandomShares": {
       "stage": 605,
       "title": "RANDOM_SHARES",
       "source": "formal/RandomShares.lean",
-      "source_sha256": "136b601f697b92d001638578bfe9eafedc5f73b742b519fa4f1e4a88c6a14667",
+      "source_sha256": "6066f76919f454950c386278b0bc10b6d8135851750404eab8bbb4cac94922fe",
       "audit_log": "evidence/axioms/RandomShares.txt",
       "audit_log_sha256": "4c8ce2906b4d8c3a5b882be10166e1ad00ce81c67fe6a1e360890a111f06f670",
       "audited_declarations": [
@@ -8549,13 +8549,13 @@
         "RandomShares.step_of_next",
         "RandomShares.tie"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 1
     },
     "RevealedUtility": {
       "stage": 606,
       "title": "REVEALED_UTILITY",
       "source": "formal/RevealedUtility.lean",
-      "source_sha256": "af9b8533371252f08e6dc2fa967375612739d194e3cbc53c86629f33829cfd79",
+      "source_sha256": "33e50cf2877910e36d3e13e0c2ce9b656f7fdd1e850a90a129a2416407f5f620",
       "audit_log": "evidence/axioms/RevealedUtility.txt",
       "audit_log_sha256": "eb0ce50bcd7b69fc1bb2d936af50c1def4b11647d4a03c2860999e340ebc16e4",
       "audited_declarations": [
@@ -8565,13 +8565,13 @@
         "RevealedUtility.quasiconcave",
         "RevealedUtility.decomposition"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 0
     },
     "RandomContrib": {
       "stage": 607,
       "title": "RANDOM_CONTRIB",
       "source": "formal/RandomContrib.lean",
-      "source_sha256": "69e0b4b693f09c910048bb7c02415a7bc9d49a164295029a8b25fbb617277b35",
+      "source_sha256": "a95e3d80bc9fc626092df984a9c75077ce10f6d34828287d15700ca3feba74ce",
       "audit_log": "evidence/axioms/RandomContrib.txt",
       "audit_log_sha256": "117bf8ac9fb0470fcf731514f612c4f9b9d4ac37719b4310f04a0b9b0186b56f",
       "audited_declarations": [
@@ -8579,13 +8579,13 @@
         "RandomContrib.ratio_le",
         "RandomContrib.ratio_zero_ae"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 0
     },
     "ContribContraction": {
       "stage": 608,
       "title": "CONTRIB_CONTRACTION",
       "source": "formal/ContribContraction.lean",
-      "source_sha256": "a7de3316472394da810a61f8480cccc871c8b92f2ba93d0c50be55d8e9d117b7",
+      "source_sha256": "579be302083c2e79b1b26d0a88f7427ccab8e06d010546bba1ea4efbc12d9a0d",
       "audit_log": "evidence/axioms/ContribContraction.txt",
       "audit_log_sha256": "5ebfa573daa33cae615a0ed19731dd2cda44bf5e793028cfe2a46443a35bab29",
       "audited_declarations": [
@@ -8593,13 +8593,13 @@
         "ContribContraction.osc_shrink",
         "ContribContraction.contract"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "KnifeLevy": {
       "stage": 609,
       "title": "KNIFE_LEVY",
       "source": "formal/KnifeLevy.lean",
-      "source_sha256": "3588df5fad046f9bb4b632dc63f518c455f6cb56ea1b46a97a87ebeff08d604b",
+      "source_sha256": "2af73e682623cb77a326f9a46b9c4e4be5615eb42c403cbc0b91906ea1992422",
       "audit_log": "evidence/axioms/KnifeLevy.txt",
       "audit_log_sha256": "56305166c4ce5220a0657bfa1bd545f00c425e5d7db98c03b09c05d9d5c9c48e",
       "audited_declarations": [
@@ -8608,7 +8608,7 @@
         "KnifeLevy.word_prob",
         "KnifeLevy.lattice_return"
       ],
-      "lint_warnings": 11
+      "lint_warnings": 0
     },
     "IntermittentContrib": {
       "stage": 610,
@@ -8628,7 +8628,7 @@
       "stage": 611,
       "title": "SHARE_FORGETTING",
       "source": "formal/ShareForgetting.lean",
-      "source_sha256": "7ec49a2f8c8e983b9d4a5a383e72868f7f26e0f277575e43e8668cea10fadf72",
+      "source_sha256": "55898ca61e322c645379ac6a079f9e8e5530fc60edf41d10946928675cab1124",
       "audit_log": "evidence/axioms/ShareForgetting.txt",
       "audit_log_sha256": "2ec26676d83879671b466e3fe1dba27a95e9ed539de984ebfbc9606c054ab03f",
       "audited_declarations": [
@@ -8637,13 +8637,13 @@
         "ShareForgetting.forget",
         "ShareForgetting.close"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "StationaryShares": {
       "stage": 612,
       "title": "STATIONARY_SHARES",
       "source": "formal/StationaryShares.lean",
-      "source_sha256": "02b297c8bb3d1bb93e6271f7b4b5d604cb697c6ac4eded2983f36d84ec9d097e",
+      "source_sha256": "bc0335cecfbc51e099647a5c949e5e398ca26682d854a2f96e1082f601c36e81",
       "audit_log": "evidence/axioms/StationaryShares.txt",
       "audit_log_sha256": "0761838a8df7fe5ea3fec3e07649c78d9d6617c337ee7164433224772b73c62e",
       "audited_declarations": [
@@ -8652,13 +8652,13 @@
         "StationaryShares.Zlim_fixed",
         "StationaryShares.law_shift"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 1
     },
     "StationaryLaw": {
       "stage": 613,
       "title": "STATIONARY_LAW",
       "source": "formal/StationaryLaw.lean",
-      "source_sha256": "474d75486ffa6d06d95229413e7b66a7778809cd444ea02292f3c0b835dbe00d",
+      "source_sha256": "7569d0cb2b36177a0681991c8aec016549014ee776a1333c196c70e8db90ff79",
       "audit_log": "evidence/axioms/StationaryLaw.txt",
       "audit_log_sha256": "8a2ffbe238b0f4fcc77513d843fe1e92c53e2013bb050f086b51baf03e3b3fb0",
       "audited_declarations": [
@@ -8666,13 +8666,13 @@
         "StationaryLaw.head_indep_shift",
         "StationaryLaw.stationary"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "StationaryUnique": {
       "stage": 614,
       "title": "STATIONARY_UNIQUE",
       "source": "formal/StationaryUnique.lean",
-      "source_sha256": "1477dbb7ee13223269dcc36e817fca8d154387dd48c94412de1210cdf1f3c5b6",
+      "source_sha256": "6b2ca34c6337bac688770834ce38bbbfe257121abe4555d0e1f969f9d8b6bf65",
       "audit_log": "evidence/axioms/StationaryUnique.txt",
       "audit_log_sha256": "eb86ccd1aa95ae144cf84d240a0ce84056815d4432e14f07d3486d41c7eb5980",
       "audited_declarations": [
@@ -8680,13 +8680,13 @@
         "StationaryUnique.stat_iter",
         "StationaryUnique.unique"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "ShareLawConvergence": {
       "stage": 615,
       "title": "SHARE_LAW_CONVERGENCE",
       "source": "formal/ShareLawConvergence.lean",
-      "source_sha256": "809f223a17c654492f1d6c2aabdddd6a6589cff6405717574d5d7c71e4af9b44",
+      "source_sha256": "ebebcfae67d79b62b9af193a21effd8d80b5ca11b8445212d3b16d7453803905",
       "audit_log": "evidence/axioms/ShareLawConvergence.txt",
       "audit_log_sha256": "c376b4f62b460ce46125161521b6bcb16aa37e2222770c0b073341f467114336",
       "audited_declarations": [
@@ -8694,13 +8694,13 @@
         "ShareLawConvergence.h_iter",
         "ShareLawConvergence.converge"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "IntermittentForgetting": {
       "stage": 616,
       "title": "INTERMITTENT_FORGETTING",
       "source": "formal/IntermittentForgetting.lean",
-      "source_sha256": "e776f4b75128d979ee35645dec4a1276197892186381f5cfb8908335feffb993",
+      "source_sha256": "1022ea9be4e03dd80068cb8244f940c819d2d1da23074c5280892a4952d4ef3c",
       "audit_log": "evidence/axioms/IntermittentForgetting.txt",
       "audit_log_sha256": "277fd35154e9f42976b6794fc8159165434b11f988d8df73201b7fa7b243cff0",
       "audited_declarations": [
@@ -8709,13 +8709,13 @@
         "IntermittentForgetting.forget_block",
         "IntermittentForgetting.forget_iter"
       ],
-      "lint_warnings": 13
+      "lint_warnings": 4
     },
     "KnifeWindow": {
       "stage": 617,
       "title": "KNIFE_WINDOW",
       "source": "formal/KnifeWindow.lean",
-      "source_sha256": "7f5f2fd597698ba0b480245ac77b914f0f02c7842b5196a4a70454344c1ca79f",
+      "source_sha256": "6281e9243325993572aa7f623f51a5c9e7d7d713b274eb7e9d0cab3cf5e8679d",
       "audit_log": "evidence/axioms/KnifeWindow.txt",
       "audit_log_sha256": "4eb693bee1670e93837f8823221719d478348df24be8e70c02f594b691567b22",
       "audited_declarations": [
@@ -8724,13 +8724,13 @@
         "KnifeWindow.window_return",
         "KnifeWindow.ae_all_windows"
       ],
-      "lint_warnings": 14
+      "lint_warnings": 0
     },
     "LetacGeneral": {
       "stage": 618,
       "title": "LETAC_GENERAL",
       "source": "formal/LetacGeneral.lean",
-      "source_sha256": "c9c2d205feae26b325bec9f5ba41e9ea15530301f6e5f8e00115e3490b6644ba",
+      "source_sha256": "f920ecf8d6f5f0b44648cbefe93ceceb7fe572b0571d0b56c04bf5d55cb3d0ff",
       "audit_log": "evidence/axioms/LetacGeneral.txt",
       "audit_log_sha256": "eff480a6dbe7492463657c03fd03ca5c903eec38feb4dc20da463fd2a5f6a060",
       "audited_declarations": [
@@ -8739,13 +8739,13 @@
         "LetacGeneral.unique",
         "LetacGeneral.converge"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 2
     },
     "WindowStationary": {
       "stage": 619,
       "title": "WINDOW_STATIONARY",
       "source": "formal/WindowStationary.lean",
-      "source_sha256": "fd271ea8fa3e964b6e38ef4d3cec2cdb35232a5881172315b711ebd58d4d4368",
+      "source_sha256": "e2a89d67a3a07cb5ea026b233d7079302d540b8ca0f805b18aec8c5db2c9b1da",
       "audit_log": "evidence/axioms/WindowStationary.txt",
       "audit_log_sha256": "0f43ee8acd46241ab89898c0308568fece58190c722cedbbe992f638c43a6963",
       "audited_declarations": [
@@ -8755,13 +8755,13 @@
         "WindowStationary.unique",
         "WindowStationary.converge"
       ],
-      "lint_warnings": 13
+      "lint_warnings": 3
     },
     "LetacAe": {
       "stage": 620,
       "title": "LETAC_AE",
       "source": "formal/LetacAe.lean",
-      "source_sha256": "1aeec53241b8874dba42e8a49403365f5bd77f559d72d498dd31fdc7c020dc8f",
+      "source_sha256": "83aaf81755c3a72417fe79fdfda1975cb550d1c5d7b51d4bb9f07e9407ffd6a1",
       "audit_log": "evidence/axioms/LetacAe.txt",
       "audit_log_sha256": "2769cbbfa793a1323aec32702e237d879f1c3f9195006ffe7b630dc21bff621c",
       "audited_declarations": [
@@ -8770,13 +8770,13 @@
         "LetacAe.unique",
         "LetacAe.converge"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 0
     },
     "GapStationary": {
       "stage": 621,
       "title": "GAP_STATIONARY",
       "source": "formal/GapStationary.lean",
-      "source_sha256": "523de2b7abe80dae9b4f1c7e53db381faf130aa6b4e4c6f803ad659441e33946",
+      "source_sha256": "e1f31899f596c475d98ec90b188d49f449bbbfb036922493c1099ce29438e4c7",
       "audit_log": "evidence/axioms/GapStationary.txt",
       "audit_log_sha256": "73764d29479978082ae05a91ee1d3aa5a938c4577440aa69164eb25e12aa35af",
       "audited_declarations": [
@@ -8787,13 +8787,13 @@
         "GapStationary.unique",
         "GapStationary.converge"
       ],
-      "lint_warnings": 25
+      "lint_warnings": 3
     },
     "EnvStationary": {
       "stage": 622,
       "title": "ENV_STATIONARY",
       "source": "formal/EnvStationary.lean",
-      "source_sha256": "98fbe410c70e86a27f95b100c598dd266a102ade72bf8cb03eb7322fcbe12d36",
+      "source_sha256": "918fc00f528184ec6f95c81886a0af1a656dc77ab248c47ee43c62e32702cf53",
       "audit_log": "evidence/axioms/EnvStationary.txt",
       "audit_log_sha256": "67ee8f86a828296677c55cc67a3c2cdea31eea75fd0dd5f1cc8d6d63ba351807",
       "audited_declarations": [
@@ -8802,13 +8802,13 @@
         "EnvStationary.shares",
         "EnvStationary.ergodic_full"
       ],
-      "lint_warnings": 21
+      "lint_warnings": 3
     },
     "PathwiseShares": {
       "stage": 623,
       "title": "PATHWISE_SHARES",
       "source": "formal/PathwiseShares.lean",
-      "source_sha256": "5c74e10849502a6bf335a5c8533a52ea9a37f4d2d76858c1951124a0a1b81334",
+      "source_sha256": "d46795a9f123e1ca3d50131dd79496646471bf4fecfd9d468c465ef01a84ce12",
       "audit_log": "evidence/axioms/PathwiseShares.txt",
       "audit_log_sha256": "781857acf38e6f84ee9b94ca9fa81b17a054271fd1570583bc11eba0a6349a60",
       "audited_declarations": [
@@ -8816,13 +8816,13 @@
         "PathwiseShares.share_one",
         "PathwiseShares.ratio_zero_ae"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "BirkhoffBounded": {
       "stage": 624,
       "title": "BIRKHOFF_BOUNDED",
       "source": "formal/BirkhoffBounded.lean",
-      "source_sha256": "4a856daf79a7e3c31c994f49ca7b232f51d1f0a67283c17ad6eaa7daadd22b12",
+      "source_sha256": "41cb152319d06c1335edca3efc25ccd8537513f2352dfa866a007a044906f90f",
       "audit_log": "evidence/axioms/BirkhoffBounded.txt",
       "audit_log_sha256": "19285ad8161980df20fa03c358660d3bc0e9c3c48a8baf782497d5c8307348ad",
       "audited_declarations": [
@@ -8830,13 +8830,13 @@
         "BirkhoffBounded.birkhoff",
         "BirkhoffBounded.shares_ergodic"
       ],
-      "lint_warnings": 9
+      "lint_warnings": 3
     },
     "BirkhoffNonErgodic": {
       "stage": 625,
       "title": "BIRKHOFF_NON_ERGODIC",
       "source": "formal/BirkhoffNonErgodic.lean",
-      "source_sha256": "8d65b16b2a229ff29a16c0e98fc041c7f8f48be4aa8e8a515e0491518e974da2",
+      "source_sha256": "e0224bcf31fa4c9c55d9f24fb780b0889a9005c9b27d166e210f23cfb69e3b0d",
       "audit_log": "evidence/axioms/BirkhoffNonErgodic.txt",
       "audit_log_sha256": "297caa33aa50166f8c0af77a3158ed41397aca84b86bfb51b626de33c9b9d851",
       "audited_declarations": [
@@ -8845,13 +8845,13 @@
         "BirkhoffNonErgodic.shares_nonergodic",
         "BirkhoffNonErgodic.shares_pos_prob"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 2
     },
     "IntegrableGap": {
       "stage": 626,
       "title": "INTEGRABLE_GAP",
       "source": "formal/IntegrableGap.lean",
-      "source_sha256": "2c71e8389b99c6abbee7d8a7e0f54985a6d7f9887d2cd8164b969f9794dc9b59",
+      "source_sha256": "f1fa41d57806ac13f9dcfdb25771f41d05ed48db0e137f654c7c15eca6bcdcab",
       "audit_log": "evidence/axioms/IntegrableGap.txt",
       "audit_log_sha256": "f17a4efc520888ef89b32a9de0d6071ddcbc110e4a05bdf065b9f9b7c510817f",
       "audited_declarations": [
@@ -8860,26 +8860,26 @@
         "IntegrableGap.shares_drift",
         "IntegrableGap.shares_ergodic_int"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 1
     },
     "KnifeRecurrence": {
       "stage": 627,
       "title": "KNIFE_RECURRENCE",
       "source": "formal/KnifeRecurrence.lean",
-      "source_sha256": "a246dc7f57de5074087c3938da114d9d58080e2eedcf4bcc9e4d3b8682473316",
+      "source_sha256": "dbc4485569854674be9f3f120588ff673adf08beef3f8b1a9cc625e617edbfef",
       "audit_log": "evidence/axioms/KnifeRecurrence.txt",
       "audit_log_sha256": "0ed59301e61b5e12f9a8a5c4b57bfbe87a2922f62aec060848aeb76e869f50b5",
       "audited_declarations": [
         "KnifeRecurrence.pos_neg",
         "KnifeRecurrence.recurrence"
       ],
-      "lint_warnings": 8
+      "lint_warnings": 0
     },
     "KnifeBounded": {
       "stage": 628,
       "title": "KNIFE_BOUNDED",
       "source": "formal/KnifeBounded.lean",
-      "source_sha256": "8d1b312856fd6ff6a76eeb3f2287e7eef8be921f7ebc355cd25a469a129a73ed",
+      "source_sha256": "b3a4e7210aaa6addcc8194ff5c42ef781208bf14a13b6e643147d188a1f2e7e9",
       "audit_log": "evidence/axioms/KnifeBounded.txt",
       "audit_log_sha256": "17d9738288f3ea62c22fa8d64da655da89472f0a5ef309e58a556747ca045ab3",
       "audited_declarations": [
@@ -8888,13 +8888,13 @@
         "KnifeBounded.ae_unbdd",
         "KnifeBounded.ae_returns"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 0
     },
     "KnifeGeneral": {
       "stage": 629,
       "title": "KNIFE_GENERAL",
       "source": "formal/KnifeGeneral.lean",
-      "source_sha256": "9be83ddccec08d6762ada5dd981283456fb5e39419a1610c15071c5efbf549c0",
+      "source_sha256": "fe60835c88b3866ffbaaf30d9531e55f12a455756fd1ff6e0c264d19476079e7",
       "audit_log": "evidence/axioms/KnifeGeneral.txt",
       "audit_log_sha256": "26cf68a6978ac8444656d206ea2b936337d9132cd08e52919f0ebdd8dc22b0c6",
       "audited_declarations": [
@@ -8903,52 +8903,52 @@
         "KnifeGeneral.window_return",
         "KnifeGeneral.ae_all_windows"
       ],
-      "lint_warnings": 15
+      "lint_warnings": 1
     },
     "KnifeDichotomy": {
       "stage": 630,
       "title": "KNIFE_DICHOTOMY",
       "source": "formal/KnifeDichotomy.lean",
-      "source_sha256": "c8adcbf37dde14ec6d8a21aa1c05f58ae7ad0e38ad622f6aed551faef5ff1653",
+      "source_sha256": "3e568e17ae20a42d6a5bb764ab9d6c0855d3de578fdd294baabb3388ae629779",
       "audit_log": "evidence/axioms/KnifeDichotomy.txt",
       "audit_log_sha256": "aad577e03abd0447945089c4691f914c1e01a311575c73643b92415ee7463db4",
       "audited_declarations": [
         "KnifeDichotomy.escape",
         "KnifeDichotomy.dichotomy"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "KnifeSum": {
       "stage": 631,
       "title": "KNIFE_SUM",
       "source": "formal/KnifeSum.lean",
-      "source_sha256": "7a8446c0bf79cccdec13625b603d30c3e1f5d74c5642a03cfedaf2dc23af0a8b",
+      "source_sha256": "2162afa258995ae4310ae36ee0d981c64933c89c227c61c74e19832213504574",
       "audit_log": "evidence/axioms/KnifeSum.txt",
       "audit_log_sha256": "fc06ee42e4e441925f5be77544151397c0e52976f086376b7648e5f9afb65456",
       "audited_declarations": [
         "KnifeSum.shift_law",
         "KnifeSum.io_of_sum"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "KnifeCount": {
       "stage": 632,
       "title": "KNIFE_COUNT",
       "source": "formal/KnifeCount.lean",
-      "source_sha256": "515c8479de0f7a47fdc277ea1568b30e2842f15bec9bd4caf5640c3842cceb0d",
+      "source_sha256": "3fdafd327bb1c02517bed8504dd38f405cd10615a5aef245efde6a869c7ef55d",
       "audit_log": "evidence/axioms/KnifeCount.txt",
       "audit_log_sha256": "01e1dab7d25cd6189745f9b99966263bb5b873b7b1ac46121509c34bb1a14f01",
       "audited_declarations": [
         "KnifeCount.cell",
         "KnifeCount.count"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 0
     },
     "KnifeChungFuchs": {
       "stage": 633,
       "title": "KNIFE_CHUNG_FUCHS",
       "source": "formal/KnifeChungFuchs.lean",
-      "source_sha256": "e186d537f28022004d4322777ac97027c65531d7ed5e2889339cfd3da3f2f524",
+      "source_sha256": "b04934b60e3e06b940df6668b70bc075e22ba9a628a9e35876849b19fb854d33",
       "audit_log": "evidence/axioms/KnifeChungFuchs.txt",
       "audit_log_sha256": "6fb3bce85bbdcd70eb14388b5973dbb7d2db3a2d4afe2be76dd1b8b0d4a08d7f",
       "audited_declarations": [
@@ -8956,19 +8956,19 @@
         "KnifeChungFuchs.chung_fuchs",
         "KnifeChungFuchs.dichotomy"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "KnifeBirkhoff": {
       "stage": 634,
       "title": "KNIFE_BIRKHOFF",
       "source": "formal/KnifeBirkhoff.lean",
-      "source_sha256": "009e6de1b6d202f390cc5235dbe5b9fcb1c2222986df1931c401c3302565b295",
+      "source_sha256": "fd92e26ec93ac516d22d3e2f453db74f6010069320d1c7384fb4448df3b4cd52",
       "audit_log": "evidence/axioms/KnifeBirkhoff.txt",
       "audit_log_sha256": "ba8aa55187f5a83648293ef8078413688906f1e314bcf8814e58d35d0ff2861a",
       "audited_declarations": [
         "KnifeBirkhoff.birkhoffErgodicTheorem'"
       ],
-      "lint_warnings": 9
+      "lint_warnings": 0
     },
     "KnifeErgodic": {
       "stage": 635,
@@ -8988,7 +8988,7 @@
       "stage": 636,
       "title": "KNIFE_ATKINSON",
       "source": "formal/KnifeAtkinson.lean",
-      "source_sha256": "650a588bcd12eadcef76310b58dc7d6c42870916212433d8bb8237200865da66",
+      "source_sha256": "993bffdcb914fef3f88cd1fd387aa099630affe44eb9300842e79d001418025e",
       "audit_log": "evidence/axioms/KnifeAtkinson.txt",
       "audit_log_sha256": "6398fa64fcf0c7468d206a5204ca67b4bf8568f5f71cd5893195d8aa60d66170",
       "audited_declarations": [
@@ -8996,13 +8996,13 @@
         "KnifeAtkinson.recurrent",
         "KnifeAtkinson.path_dichotomy"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "ContinuousRevealed": {
       "stage": 637,
       "title": "CONTINUOUS_REVEALED",
       "source": "formal/ContinuousRevealed.lean",
-      "source_sha256": "7cb589782147a12c104b9168f1f33c9d31054d3a9f071eb0bad06719409917c6",
+      "source_sha256": "0d8dc07b9bca50ab840ba61a6bb97b8729ef154bf4eb45b2f8cc8c5cc6312a1e",
       "audit_log": "evidence/axioms/ContinuousRevealed.txt",
       "audit_log_sha256": "def29ce4ba03d2b3740689772e76b90ba588c99eaf2742f8407f7a9b88c3e320",
       "audited_declarations": [
@@ -9011,13 +9011,13 @@
         "ContinuousRevealed.quasiconcave",
         "ContinuousRevealed.decomposition"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 0
     },
     "ErgodicShares": {
       "stage": 638,
       "title": "ERGODIC_SHARES",
       "source": "formal/ErgodicShares.lean",
-      "source_sha256": "f315d198c5c5c425708c3cc98207a2ec20f4a893845cf3a2dcd3125f4c56ddc9",
+      "source_sha256": "f315b07f43ae383287e3f9bb6ca1ccfe7f523388780b02ebdddbd530c14fc29f",
       "audit_log": "evidence/axioms/ErgodicShares.txt",
       "audit_log_sha256": "a63d709f6b31b34133db37ccd6af537a2890aa8fa6d34b54e95e0794faa72e61",
       "audited_declarations": [
@@ -9025,13 +9025,13 @@
         "ErgodicShares.share_one_ae",
         "ErgodicShares.contrib_ratio_zero_ae"
       ],
-      "lint_warnings": 13
+      "lint_warnings": 1
     },
     "UnboundedGaps": {
       "stage": 639,
       "title": "UNBOUNDED_GAPS",
       "source": "formal/UnboundedGaps.lean",
-      "source_sha256": "9957ec954b9bf7b157a3366bb4bb43f7fb04a9044c3767c0c8d098d4ae329708",
+      "source_sha256": "831da66f04a32c53dbbed0c12df1611e1fb6fed5d61d29722cc94e1716392745",
       "audit_log": "evidence/axioms/UnboundedGaps.txt",
       "audit_log_sha256": "0a2f8f3d1ae5ebab03c896c6fbe80d3b68fce2f0eb694ee14c5a170f5d645ff6",
       "audited_declarations": [
@@ -9040,13 +9040,13 @@
         "UnboundedGaps.no_uniform_floor",
         "UnboundedGaps.restore"
       ],
-      "lint_warnings": 10
+      "lint_warnings": 0
     },
     "StationaryDependent": {
       "stage": 640,
       "title": "STATIONARY_DEPENDENT",
       "source": "formal/StationaryDependent.lean",
-      "source_sha256": "1e78c817bbb62b5fe1894ccebb6d682ea57c7d961a8de0cce510a3784bf9e3e9",
+      "source_sha256": "10444c3998de0fc74f861164ad02d8c85eeb79a9e11b2cae1887c24242f0b47b",
       "audit_log": "evidence/axioms/StationaryDependent.txt",
       "audit_log_sha256": "06c215648ff3b6c98cc79cdd703ca4f3079c931faeb373a21e3e1be3bcf959d9",
       "audited_declarations": [
@@ -9055,13 +9055,13 @@
         "StationaryDependent.unique",
         "StationaryDependent.law_shift"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 2
     },
     "WindowDependent": {
       "stage": 641,
       "title": "WINDOW_DEPENDENT",
       "source": "formal/WindowDependent.lean",
-      "source_sha256": "65faf3f47d0d6ee38aa74b13a8209692bdfba803fefc9494f887405a6e0154db",
+      "source_sha256": "e35cf981c6d164fe8219b4cdbabd5767ca374398b371b99103a3b027d0e63e34",
       "audit_log": "evidence/axioms/WindowDependent.txt",
       "audit_log_sha256": "a8db840ff8a3d5fab88e801e187a5a870464c16a80d8d7e5cf18a561aab80f21",
       "audited_declarations": [
@@ -9073,13 +9073,13 @@
         "WindowDependent.forward_gap",
         "WindowDependent.law_shift_gap"
       ],
-      "lint_warnings": 8
+      "lint_warnings": 7
     },
     "RandomGrowthRate": {
       "stage": 642,
       "title": "RANDOM_GROWTH_RATE",
       "source": "formal/RandomGrowthRate.lean",
-      "source_sha256": "2a2ae7a8e44ddf50b17a2d6c69d94dc145d7640b552b3aa6d724fe9541164cc2",
+      "source_sha256": "962525453724b9c1e925ef6da588000d8a2d69575441dc7c77c6fb70e72d6ae6",
       "audit_log": "evidence/axioms/RandomGrowthRate.txt",
       "audit_log_sha256": "017c55e3455c1fd2e49a228c3afa6e2cd21d5dfbc4d661add3392ebcabc62ed4",
       "audited_declarations": [
@@ -9088,26 +9088,26 @@
         "RandomGrowthRate.growth_rate",
         "RandomGrowthRate.link522"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 4
     },
     "IncompleteStatePrices": {
       "stage": 643,
       "title": "INCOMPLETE_STATE_PRICES",
       "source": "formal/IncompleteStatePrices.lean",
-      "source_sha256": "d0a2751e9e69a98dd9403398c67a55821e5e96f1ef62ad162928fa9a35f77713",
+      "source_sha256": "6470a1752a095b9345f0bdbc85d026b47261effe14db3b64c8e22d597a8e7e8b",
       "audit_log": "evidence/axioms/IncompleteStatePrices.txt",
       "audit_log_sha256": "3f5e7b88e94e9bf82a6c18fce5a23b2d8755768de836904a5ac000ee75db7934",
       "audited_declarations": [
         "IncompleteStatePrices.foc_dir",
         "IncompleteStatePrices.state_prices"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "BeliefLink": {
       "stage": 644,
       "title": "BELIEF_LINK",
       "source": "formal/BeliefLink.lean",
-      "source_sha256": "beb17ebde22df9b0b91d4027740d6a6061aeecc66d3102d1a282814bf544f40d",
+      "source_sha256": "b68c59c3ee18d8034858d0715adf9b9900b6246b582d9d3cc2f4087841a15ab7",
       "audit_log": "evidence/axioms/BeliefLink.txt",
       "audit_log_sha256": "772c35da242a01de7ee3807e40639be4bf29c7e2bd7c3f5527319e66bf3ebded",
       "audited_declarations": [
@@ -9116,13 +9116,13 @@
         "BeliefLink.wealth_eq",
         "BeliefLink.price_eq"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 0
     },
     "BeliefVote": {
       "stage": 645,
       "title": "BELIEF_VOTE",
       "source": "formal/BeliefVote.lean",
-      "source_sha256": "195163917048373352822f01e93bbf97ddd7f33f6f2e71f140b1b095856e319b",
+      "source_sha256": "01178310531ac86d53be81edd9387ba4864a42c7852685ccf695039d5e69a7e7",
       "audit_log": "evidence/axioms/BeliefVote.txt",
       "audit_log_sha256": "c78a2d728a6dce7e3bc1f271715a0f4665a360ffdb160cfb0fd42161a0d4c8bf",
       "audited_declarations": [
@@ -9130,13 +9130,13 @@
         "BeliefVote.holder_strict",
         "BeliefVote.foreseen_vote"
       ],
-      "lint_warnings": 8
+      "lint_warnings": 1
     },
     "VoteContinuity": {
       "stage": 646,
       "title": "VOTE_CONTINUITY",
       "source": "formal/VoteContinuity.lean",
-      "source_sha256": "d8357a84ff61ff73c8a252af24109cc2a8dfc361a3295a25c7de5a438e74983b",
+      "source_sha256": "ff548615c80dbf9f336fe4f1bd9b67f8aba2a26d76b0053da477424e2de14043",
       "audit_log": "evidence/axioms/VoteContinuity.txt",
       "audit_log_sha256": "92288fa295fa2a4aae21432cfebe46209d1b9931c690fb9d6553df7fe882655e",
       "audited_declarations": [
@@ -9146,13 +9146,13 @@
         "VoteContinuity.v_cont",
         "VoteContinuity.foreseen_equilibrium"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 3
     },
     "StrictRevealed": {
       "stage": 647,
       "title": "STRICT_REVEALED",
       "source": "formal/StrictRevealed.lean",
-      "source_sha256": "a96ed21f31179a18186aa4d54de10acfb7d3fd5f97256fae827ac25f0c2b42ba",
+      "source_sha256": "7d9cf058e571273dc4f5f2e5febc8e089a7ce4eb6cff6f066207be93ad10dc42",
       "audit_log": "evidence/axioms/StrictRevealed.txt",
       "audit_log_sha256": "999a1670c6693834ec4fdc3ed1b34a47c9e09086a2ef41922d35295610f1f9f3",
       "audited_declarations": [
@@ -9162,13 +9162,13 @@
         "StrictRevealed.strict_mono",
         "StrictRevealed.continuous"
       ],
-      "lint_warnings": 12
+      "lint_warnings": 1
     },
     "FlatExists": {
       "stage": 648,
       "title": "FLAT_EXISTS",
       "source": "formal/FlatExists.lean",
-      "source_sha256": "922b820bb9fafd078384dade455f3d5ed1ce9918a4cec8ef60d018c597bb28f4",
+      "source_sha256": "5fde2850cd0d4c300e62c339c8979ee176e0fe53e04e94af5ef760927bb4c49a",
       "audit_log": "evidence/axioms/FlatExists.txt",
       "audit_log_sha256": "27f6466829b85fa23d1128776f6d4f9befbccc91e8da4dd8258ecb8b1b908f61",
       "audited_declarations": [
@@ -9177,13 +9177,13 @@
         "FlatExists.E_compact",
         "FlatExists.strict_debreu"
       ],
-      "lint_warnings": 14
+      "lint_warnings": 1
     },
     "WindDownEmbed": {
       "stage": 649,
       "title": "WIND_DOWN_EMBED",
       "source": "formal/WindDownEmbed.lean",
-      "source_sha256": "74faa3dbcef2a9aed98af29206d593e97de0fa97247dc9c6e3cdd7f4cb3e1f8d",
+      "source_sha256": "31b9d19d15915a4f02835016f81c0f71a5838cf33f145f552e9117f33b8d256d",
       "audit_log": "evidence/axioms/WindDownEmbed.txt",
       "audit_log_sha256": "60be95d3141c1ea558ed78cbd99752e840b57bc80c0460bc3d82a27dee9efc51",
       "audited_declarations": [
@@ -9192,13 +9192,13 @@
         "WindDownEmbed.failure_path",
         "WindDownEmbed.equilibrium_branches"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "WindDownFull": {
       "stage": 650,
       "title": "WIND_DOWN_FULL",
       "source": "formal/WindDownFull.lean",
-      "source_sha256": "bae47806758f4ea81b6b4931044ae5014f95e5eccc1640a96f45753a92c3fdd3",
+      "source_sha256": "83366e7a76e19a35606daad00bab44c2e5ae2ccd8f4d213e4f4f59c834ec6aad",
       "audit_log": "evidence/axioms/WindDownFull.txt",
       "audit_log_sha256": "56e8eaaf16185ec1e51ca25e66716440d22913e1fad9a3d1d97e3da0e241f57f",
       "audited_declarations": [
@@ -9208,13 +9208,13 @@
         "WindDownFull.claimants_receive",
         "WindDownFull.failure_xpath"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "EquilibriumContinuity": {
       "stage": 651,
       "title": "EQUILIBRIUM_CONTINUITY",
       "source": "formal/EquilibriumContinuity.lean",
-      "source_sha256": "85aad8ec36e927eb973e92244ec78704e1591f8f177b9fd2b21d91c75cce806e",
+      "source_sha256": "e966f6451a2787452ff0ac11cae83c68966f0a67c20f8864a712fc5355fa61b3",
       "audit_log": "evidence/axioms/EquilibriumContinuity.txt",
       "audit_log_sha256": "460a49f7e38c113f43364ca7e0ddb4191b00d25ed3412fb5af065cde68946598",
       "audited_declarations": [
@@ -9222,25 +9222,25 @@
         "EquilibriumContinuity.cont_of_unique",
         "EquilibriumContinuity.foreseen_vote_unique"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "ForeseenPoolCRRA": {
       "stage": 652,
       "title": "FORESEEN_POOL_C_R_R_A",
       "source": "formal/ForeseenPoolCRRA.lean",
-      "source_sha256": "40df768fb555dcd9671008745e6787f4d2819169be679e133b275435b35c4618",
+      "source_sha256": "b8dc0291e61c6aecc098d04e62ee6329ee3233b55b4df1ad101b4d7ac59fb023",
       "audit_log": "evidence/axioms/ForeseenPoolCRRA.txt",
       "audit_log_sha256": "e8c001c45bde0dd7e4bd1359d51ac9cd7724715cf06dbe5db2a35dbc982e41e9",
       "audited_declarations": [
         "ForeseenPoolCRRA.foreseen_pool"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ForeseenUndefeated": {
       "stage": 653,
       "title": "FORESEEN_UNDEFEATED",
       "source": "formal/ForeseenUndefeated.lean",
-      "source_sha256": "5a9d9d677a38b79528bde1cbe8070007e896b36d9e9d568a3d330965d8bc659a",
+      "source_sha256": "fedb9ceeda3d9598cee309164eb27912794103e1b622d1fd469b5f0ffc016128",
       "audit_log": "evidence/axioms/ForeseenUndefeated.txt",
       "audit_log_sha256": "ac189563ea816d99343539996ca4b10fed7dc654ecd840e40599b26155417d10",
       "audited_declarations": [
@@ -9253,7 +9253,7 @@
       "stage": 654,
       "title": "FORESEEN_SURPLUS",
       "source": "formal/ForeseenSurplus.lean",
-      "source_sha256": "44d2181b2070ae5ebb54d249f540c2c77dc9b6530452aa83d3e4f37bd17f21ed",
+      "source_sha256": "d35f1201cab57b12b21deb46b52542855aed436abba6387d0835ab0cbae96ace",
       "audit_log": "evidence/axioms/ForeseenSurplus.txt",
       "audit_log_sha256": "472851384c64785e3255f6ba2f9a6c1a7cdd4431aae40ca978d5ed49c4e7e766",
       "audited_declarations": [
@@ -9261,51 +9261,51 @@
         "ForeseenSurplus.opt_unique",
         "ForeseenSurplus.cycle_fixed"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "SurplusPositive": {
       "stage": 655,
       "title": "SURPLUS_POSITIVE",
       "source": "formal/SurplusPositive.lean",
-      "source_sha256": "eeacae7edc22a6014f69c855682e716fb1d35c9f94f267283727e1e20cf05f1e",
+      "source_sha256": "5de5fad1161495caf79646902414016e109653355623f9235a7f17a91d8f1a63",
       "audit_log": "evidence/axioms/SurplusPositive.txt",
       "audit_log_sha256": "4a59d11c98d364b156c96350f5a43e11f9427a5d388a21df510f40d5e73116d9",
       "audited_declarations": [
         "SurplusPositive.opt_pos",
         "SurplusPositive.cycle_pos"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "SurplusUnique": {
       "stage": 656,
       "title": "SURPLUS_UNIQUE",
       "source": "formal/SurplusUnique.lean",
-      "source_sha256": "42096f87936812c89e1e845fca6bf5f371ad0fa060ce4f7a70a58040873679e0",
+      "source_sha256": "cd94c855cf064392b25a60ae91387c63b39d6dc6ec4550e65c4ba4de7062f297",
       "audit_log": "evidence/axioms/SurplusUnique.txt",
       "audit_log_sha256": "7c4b11f45aef70376fa313aa44869271483049dbcf5d86cfb0884d645b4a2afc",
       "audited_declarations": [
         "SurplusUnique.saving_antitone",
         "SurplusUnique.step_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ControlVotesForeseen": {
       "stage": 657,
       "title": "CONTROL_VOTES_FORESEEN",
       "source": "formal/ControlVotesForeseen.lean",
-      "source_sha256": "33149d037249816365edfa457c2eec6543d0056d7eb7e2a7f3baa0d72570014e",
+      "source_sha256": "ed8a8e38e40040b14a750fcc0628358817bbe587fd506972d913c1540a4ffd37",
       "audit_log": "evidence/axioms/ControlVotesForeseen.txt",
       "audit_log_sha256": "fbdb605a51faf35cabf44f54eb6baf3b04de195cf3bbb8c97e3715a9328386f6",
       "audited_declarations": [
         "ControlVotesForeseen.foreseen_profile"
       ],
-      "lint_warnings": 9
+      "lint_warnings": 2
     },
     "UndefeatedUnique": {
       "stage": 658,
       "title": "UNDEFEATED_UNIQUE",
       "source": "formal/UndefeatedUnique.lean",
-      "source_sha256": "d6239f8d9bcee6d243f8389f27218bcaa883072958da2427e581838adf610bfa",
+      "source_sha256": "1fa516ca5622a6cd583d55f7f0e48ced2475578251c7faa09fd0843295b8f2cc",
       "audit_log": "evidence/axioms/UndefeatedUnique.txt",
       "audit_log_sha256": "e289c2ba9e7a9172d13c6bd03212a1ee7bda53744795111b49d79c34303f4ba4",
       "audited_declarations": [
@@ -9313,26 +9313,26 @@
         "UndefeatedUnique.median_unique",
         "UndefeatedUnique.csel_eq"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 0
     },
     "RiskNeutralStep": {
       "stage": 659,
       "title": "RISK_NEUTRAL_STEP",
       "source": "formal/RiskNeutralStep.lean",
-      "source_sha256": "9769487b0a51bd6080ff6cbdf3904a9091defb368ba7e931375a38098bffecfb",
+      "source_sha256": "6df7f5bd4258328ff270eec187acfe93b66d2abf33b90c3626a0d40ecbbeff70",
       "audit_log": "evidence/axioms/RiskNeutralStep.txt",
       "audit_log_sha256": "2cf78ce44db656682b0a17d5cb3d3a7a9b98d10abad7cc2d5e0a31f7eb3e9498",
       "audited_declarations": [
         "RiskNeutralStep.eg_exists",
         "RiskNeutralStep.equilibrium"
       ],
-      "lint_warnings": 19
+      "lint_warnings": 2
     },
     "ForeseenTransfers": {
       "stage": 660,
       "title": "FORESEEN_TRANSFERS",
       "source": "formal/ForeseenTransfers.lean",
-      "source_sha256": "c351db250dde6aa271eacaec5b267051c0c7f98175bef7d329ea8bf51c856926",
+      "source_sha256": "d3a8d210b5767513fba68965f18ac8cafa3f349dc34cf20033785c84cd29698a",
       "audit_log": "evidence/axioms/ForeseenTransfers.txt",
       "audit_log_sha256": "5a583d06283e7459ca5f7183cd821d270aba7d8c4cc35a9388da9d574c5acc73",
       "audited_declarations": [
@@ -9340,26 +9340,26 @@
         "ForeseenTransfers.opt_exists",
         "ForeseenTransfers.saving_unique"
       ],
-      "lint_warnings": 9
+      "lint_warnings": 3
     },
     "MixedFisher": {
       "stage": 661,
       "title": "MIXED_FISHER",
       "source": "formal/MixedFisher.lean",
-      "source_sha256": "eb5925c5f36e75b2adc04653243a56fded0801594413509aa935540a373d840f",
+      "source_sha256": "1c959a15e0244602160d504accf3192021c5e336b15389ed8ad9de0cb30f63e6",
       "audit_log": "evidence/axioms/MixedFisher.txt",
       "audit_log_sha256": "f4375359b7aa385928da9fb395713c3ed0bdffb75a14f7fdc43983f182c26865",
       "audited_declarations": [
         "MixedFisher.euler",
         "MixedFisher.equilibrium"
       ],
-      "lint_warnings": 18
+      "lint_warnings": 3
     },
     "FisherUnique": {
       "stage": 662,
       "title": "FISHER_UNIQUE",
       "source": "formal/FisherUnique.lean",
-      "source_sha256": "ce01d014139ed76434248b6bc6971e0f4b18f5db52fdef69d3cf0dd01db2e7d3",
+      "source_sha256": "3967a5554af288bd79584a88f2bdb9b7d72d935cfbe3bef345f1b0cee0d4141b",
       "audit_log": "evidence/axioms/FisherUnique.txt",
       "audit_log_sha256": "4abb32acea20eb683b6e683f4f2c9f7ad232259ff48edb3e8c3f68cbbb66fdcb",
       "audited_declarations": [
@@ -9367,26 +9367,26 @@
         "FisherUnique.values_unique",
         "FisherUnique.prices_unique"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 1
     },
     "FisherPrices": {
       "stage": 663,
       "title": "FISHER_PRICES",
       "source": "formal/FisherPrices.lean",
-      "source_sha256": "9bcba6f3e764f632c4635a23a4073eeff611e011d5543c9bf1e2bbd5fa4da622",
+      "source_sha256": "a6d15ae713e1efcafcb9a4302e9fd9e050baae9c34b94901109b1f9ba5a49b2d",
       "audit_log": "evidence/axioms/FisherPrices.txt",
       "audit_log_sha256": "ad633f590282d376d20ad3fe3d784e228756e28102050080f5f6c7191eca0921",
       "audited_declarations": [
         "FisherPrices.swap",
         "FisherPrices.prices_unique"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 1
     },
     "SavingPositive": {
       "stage": 664,
       "title": "SAVING_POSITIVE",
       "source": "formal/SavingPositive.lean",
-      "source_sha256": "0feb065287d465cdbd901c534e0873a65adc4ba9573b92390ff8c3722ee727ae",
+      "source_sha256": "ea1887d8a94c02c74b35350f9d86b1962eb155b3a9c946e253048c22907d021d",
       "audit_log": "evidence/axioms/SavingPositive.txt",
       "audit_log_sha256": "66e49ded5b34944b4712c954cfbd916c08d16f001615261bc9c1c0fb3b62c2a0",
       "audited_declarations": [
@@ -9394,13 +9394,13 @@
         "SavingPositive.saving_pos",
         "SavingPositive.agg_pos_of_D"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "StepUnique": {
       "stage": 665,
       "title": "STEP_UNIQUE",
       "source": "formal/StepUnique.lean",
-      "source_sha256": "a51bf4645894b64220da6d6bc4729f336132f45c2652001413c9ae32636ed218",
+      "source_sha256": "8491398a91233e9c9f03ae49067b5391efb814cb573d3e06cdd325a194025687",
       "audit_log": "evidence/axioms/StepUnique.txt",
       "audit_log_sha256": "e77ff2a9ffc837bffada8a5861ce5deacc18c09ac4dc8945629f3681984b8d90",
       "audited_declarations": [
@@ -9408,13 +9408,13 @@
         "StepUnique.sigma_anti",
         "StepUnique.fixed_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "PortfolioUnique": {
       "stage": 666,
       "title": "PORTFOLIO_UNIQUE",
       "source": "formal/PortfolioUnique.lean",
-      "source_sha256": "bb8d8b0c54da4c2d93757ae5a40aa87f9232485693d3fc3637a54871c86ec4e9",
+      "source_sha256": "239db013db5c8725441df2282cfa51c5ff9d9a7e5df97e32448823ca1bdb7eda",
       "audit_log": "evidence/axioms/PortfolioUnique.txt",
       "audit_log_sha256": "ab5034cbac7d45261e45bcfb69b4cfe764b126236260b519f6113f1d8ad97155",
       "audited_declarations": [
@@ -9423,13 +9423,13 @@
         "PortfolioUnique.wealth_unique",
         "PortfolioUnique.portfolio_unique"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 1
     },
     "TieRule": {
       "stage": 667,
       "title": "TIE_RULE",
       "source": "formal/TieRule.lean",
-      "source_sha256": "8fbd93ee670bfe0fb6ede473ba92f0c9fb59207a7158cc4d84a99739e8744b46",
+      "source_sha256": "4d52785d60ad861461240df1095fce308eed48a8ada477ec6f5132d10115ee96",
       "audit_log": "evidence/axioms/TieRule.txt",
       "audit_log_sha256": "8c24bd2fd4ebb928eb2da25815f3e271605b123295a5e24a5202c01b7e6fe226",
       "audited_declarations": [
@@ -9437,26 +9437,26 @@
         "TieRule.cselLow_eq",
         "TieRule.foreseen_low"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "InadaFisher": {
       "stage": 668,
       "title": "INADA_FISHER",
       "source": "formal/InadaFisher.lean",
-      "source_sha256": "13aa50fe288b2619ceb1aa4ed49a1470e63d9674701e014134f730dd16d91f22",
+      "source_sha256": "05caeb4f8c38e368ee440a120673aead5bec5a8c4d08503a0c773d63f6026f23",
       "audit_log": "evidence/axioms/InadaFisher.txt",
       "audit_log_sha256": "e4241ee2ece6b734760007be411112b762a006537a990b904e6cbb493d5f5458",
       "audited_declarations": [
         "InadaFisher.max_inP",
         "InadaFisher.equilibrium"
       ],
-      "lint_warnings": 22
+      "lint_warnings": 2
     },
     "EISPlan": {
       "stage": 669,
       "title": "E_I_S_PLAN",
       "source": "formal/EISPlan.lean",
-      "source_sha256": "3854623059f742e272c9eb8e6d1e5ef2b2dcebd9f4a896ef3b8565f3480f30e9",
+      "source_sha256": "613e202737f241ac23cb83aea0074effb2fb464bfc57781fbe104550d9ed0edd",
       "audit_log": "evidence/axioms/EISPlan.txt",
       "audit_log_sha256": "e46dd0418c89e080cb3d9bae3703abd44220e1e6b0786cc9a1f62f30419d8151",
       "audited_declarations": [
@@ -9464,13 +9464,13 @@
         "EISPlan.consumption_unique",
         "EISPlan.foc_solution"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "LogHorizon": {
       "stage": 670,
       "title": "LOG_HORIZON",
       "source": "formal/LogHorizon.lean",
-      "source_sha256": "e404db725ada424cbd2115f045a8bc9f855ef85297562c2b15a5694e7c35982e",
+      "source_sha256": "58f93a607ae69653d5684b9462df8b8f1aa728b9bb4afdaaf8c7009c42b7e993",
       "audit_log": "evidence/axioms/LogHorizon.txt",
       "audit_log_sha256": "b0fce54e5efe08749d8ac10bf7672ca85f7cbf0d4defd268f971609e3305e355",
       "audited_declarations": [
@@ -9478,26 +9478,26 @@
         "LogHorizon.policy_value",
         "LogHorizon.rate_limit"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "LogHorizonHist": {
       "stage": 671,
       "title": "LOG_HORIZON_HIST",
       "source": "formal/LogHorizonHist.lean",
-      "source_sha256": "f8ce63a81244c2715b867e598c577bc76c1647142f17e8f57fdd4af7027628e5",
+      "source_sha256": "5e434ef5b8a4c7dee477219d6cf07987a313a684443a9993cc0b44cfa756d90c",
       "audit_log": "evidence/axioms/LogHorizonHist.txt",
       "audit_log_sha256": "3c4d1e774a8c0678d21705169b14b2f9745b95cb2c4d418dcf451d46ce988ff8",
       "audited_declarations": [
         "LogHorizonHist.plan_bound",
         "LogHorizonHist.policy_value"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "EISMarket": {
       "stage": 672,
       "title": "E_I_S_MARKET",
       "source": "formal/EISMarket.lean",
-      "source_sha256": "1a1116ca8a3c446add5ede0426329987598b0e4095aef07ca9e1b9e59f1106c2",
+      "source_sha256": "10373cddc79065fba3d5a832a9c42db612f39632b55d243b4d93180b1f053b36",
       "audit_log": "evidence/axioms/EISMarket.txt",
       "audit_log_sha256": "69363281d8483739d87558f92c17e9683f2adb1886608067c5542fd1953a519f",
       "audited_declarations": [
@@ -9505,26 +9505,26 @@
         "EISMarket.bang_per_buck",
         "EISMarket.market_step"
       ],
-      "lint_warnings": 5
+      "lint_warnings": 0
     },
     "EISBox": {
       "stage": 673,
       "title": "E_I_S_BOX",
       "source": "formal/EISBox.lean",
-      "source_sha256": "cd56e3e80b4433a8ffc27cb5bd5905dbac11f61c8bf4753162d7ecb07cc93815",
+      "source_sha256": "4a0411fe689bf3906d8b08d57a22f9f5eef0f79416ad61b92f72e152d0615a19",
       "audit_log": "evidence/axioms/EISBox.txt",
       "audit_log_sha256": "cf87f159b5e7b3e6f6da30f6106b95354fe6b5e506d6580989341259ffce0400",
       "audited_declarations": [
         "EISBox.box_exists",
         "EISBox.eis_market"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "PriceUnique": {
       "stage": 674,
       "title": "PRICE_UNIQUE",
       "source": "formal/PriceUnique.lean",
-      "source_sha256": "b7a54fed8bb15bc26e57a568ded6c17fee3e5ca01129dcd4483369362642dcc6",
+      "source_sha256": "f0c0bfb29b4ba19afef5098ccf5bbc5202ce62abf9409ff5993aaf9ae4c605ce",
       "audit_log": "evidence/axioms/PriceUnique.txt",
       "audit_log_sha256": "464bbf7e61aa44cbd650e76fe483589b638069afc2dcdc3c409d3d6e54d43c80",
       "audited_declarations": [
@@ -9532,13 +9532,13 @@
         "PriceUnique.price_formula",
         "PriceUnique.prices_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "CrraStrictQC": {
       "stage": 675,
       "title": "CRRA_STRICT_Q_C",
       "source": "formal/CrraStrictQC.lean",
-      "source_sha256": "6a68c2e8466ced4089ea959c52c79647244c7ae546bf3461c9d78f268309f7b2",
+      "source_sha256": "a99f22112cf78794d181bce24fb76b29cd19acc788488d9977e25fc9f2b1593c",
       "audit_log": "evidence/axioms/CrraStrictQC.txt",
       "audit_log_sha256": "1dc2d2d885f6901858db0bebca79422c47966a3459c5cb2a5524e8c38412643c",
       "audited_declarations": [
@@ -9546,7 +9546,7 @@
         "CrraStrictQC.crra_strictQC",
         "CrraStrictQC.crra_prices_unique"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 2
     },
     "EZHorizon": {
       "stage": 676,
@@ -9566,7 +9566,7 @@
       "stage": 677,
       "title": "E_Z_HORIZON_HIST",
       "source": "formal/EZHorizonHist.lean",
-      "source_sha256": "ef6f76ea6b45510d2d0724d7368c38f10d97f866c2825be43b5676f7430ce1ea",
+      "source_sha256": "2063e67049ad84bcd71656ffad2f204a463606bfcbe3bc0d7a9938162c5a199d",
       "audit_log": "evidence/axioms/EZHorizonHist.txt",
       "audit_log_sha256": "89116818284f97a518edbef14dcff0a7f30246ccd04739e2bae13d7aa156b518",
       "audited_declarations": [
@@ -9574,13 +9574,13 @@
         "EZHorizonHist.Mt_hom",
         "EZHorizonHist.hist_attained"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "InstalledCapital": {
       "stage": 678,
       "title": "INSTALLED_CAPITAL",
       "source": "formal/InstalledCapital.lean",
-      "source_sha256": "c41a8cd3cd5d09d8274a320c7a01ed33bb0daaaf29b668dc2dee39cae6d0e132",
+      "source_sha256": "77287c78fb8016bfe5e87c1a291eddf5947f2bb79c3e02e3336bb64ea2c56de8",
       "audit_log": "evidence/axioms/InstalledCapital.txt",
       "audit_log_sha256": "de209bec9900118a1e4d6b53627e68bd963f30a5011061296867ee742634fcbe",
       "audited_declarations": [
@@ -9588,7 +9588,7 @@
         "InstalledCapital.capacity_law",
         "InstalledCapital.installed_output"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "JointLoop": {
       "stage": 679,
@@ -9607,7 +9607,7 @@
       "stage": 680,
       "title": "POOLED_LOOP",
       "source": "formal/PooledLoop.lean",
-      "source_sha256": "293c9f2b772eeb33387ed693bb583e6d72994804650b8cad04f52e0ac58f4db1",
+      "source_sha256": "2b6e174b5e89c73ae330e7270dca055fc2f3b1be25f0ed85cfd20c3d7d4cded5",
       "audit_log": "evidence/axioms/PooledLoop.txt",
       "audit_log_sha256": "e9f9cecc8963904272ed4507cdf36c63fd92374a3c33d5ec171b94b509798cd6",
       "audited_declarations": [
@@ -9615,7 +9615,7 @@
         "PooledLoop.pools2_balance",
         "PooledLoop.installed_claims_covered"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "EffortLearning": {
       "stage": 681,
@@ -9635,7 +9635,7 @@
       "stage": 682,
       "title": "ENDOGENOUS_MENU",
       "source": "formal/EndogenousMenu.lean",
-      "source_sha256": "c4e9d16fc5f854129c2681fd365ea04d66ea89bd43e681f0890ae4c4b0c6b6c5",
+      "source_sha256": "911caf495b2846fc9cea34a7952a1b7f8f47e205a6a2be8853f9fcb352211ce8",
       "audit_log": "evidence/axioms/EndogenousMenu.txt",
       "audit_log_sha256": "0a15cfb6180c4669050d534fd7a48ed036415f905143e49550f2ac081d20fa5a",
       "audited_declarations": [
@@ -9643,13 +9643,13 @@
         "EndogenousMenu.exit_writeoff",
         "EndogenousMenu.spill_mono"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "FailureLoop": {
       "stage": 683,
       "title": "FAILURE_LOOP",
       "source": "formal/FailureLoop.lean",
-      "source_sha256": "5225eb4b64742bcfd05a0d4f62062e53d2f6ed9e0552dad63035ef98b2b70788",
+      "source_sha256": "0a9e22c05f246226af41d68c222e596f120ff740dccbd62ab39f5abdd0323f1d",
       "audit_log": "evidence/axioms/FailureLoop.txt",
       "audit_log_sha256": "bfc253ef8d1aad074b01d33bee2624d0f6ed57de589b7b5a5bb79330f1be749e",
       "audited_declarations": [
@@ -9657,7 +9657,7 @@
         "FailureLoop.failed_capacity_zero",
         "FailureLoop.rebuild"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "ForeseenLoop": {
       "stage": 684,
@@ -9677,7 +9677,7 @@
       "stage": 685,
       "title": "ROBUST_LOOP",
       "source": "formal/RobustLoop.lean",
-      "source_sha256": "db500181d318da6fc1818075ff9c6a5816f68fdaa136ba24fd09caaaaeeda791",
+      "source_sha256": "dd15a96941f9e7a3d555ecc231dfb81841659a47889b909144e1f24598d2e217",
       "audit_log": "evidence/axioms/RobustLoop.txt",
       "audit_log_sha256": "bd83146245976632cf70a6196ba7d1736c11aebbf0d71e9f5b3bfe87406ce4a3",
       "audited_declarations": [
@@ -9685,7 +9685,7 @@
         "RobustLoop.branch_accounts",
         "RobustLoop.rfailed_removed"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 2
     },
     "ForwardLoop": {
       "stage": 686,
@@ -9720,7 +9720,7 @@
       "stage": 688,
       "title": "INCOME_FLOOR",
       "source": "formal/IncomeFloor.lean",
-      "source_sha256": "42a0bc9132d04829ff5edfe1fd485eac34843339bac78b0ab596ab8a733dafb2",
+      "source_sha256": "902ba68b7a026cbfed64281dbaadf208333f2107bad5e9ef1ad50f8f921954e1",
       "audit_log": "evidence/axioms/IncomeFloor.txt",
       "audit_log_sha256": "92ca0ec55e5b55fe63657025197f8c4be8736e170c036b44776f22f005473bb8",
       "audited_declarations": [
@@ -9728,13 +9728,13 @@
         "IncomeFloor.invest_floor",
         "IncomeFloor.self_sustaining"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "Reserves": {
       "stage": 689,
       "title": "RESERVES",
       "source": "formal/Reserves.lean",
-      "source_sha256": "faafa8b180269383283197311c2acecf47073a5da9edec4bcb76b21f5e524b26",
+      "source_sha256": "9d247f72d83b8e0665ac05e863b20287e9f2f16db3c48e9c2e267188f8b438ee",
       "audit_log": "evidence/axioms/Reserves.txt",
       "audit_log_sha256": "b57d62a4bf4ed0a38651ec93d455b8e6297f1270e8c923fc28135b3baf3506cc",
       "audited_declarations": [
@@ -9742,7 +9742,7 @@
         "Reserves.balance3",
         "Reserves.reserve_covers"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "OperatingCost": {
       "stage": 690,
@@ -9762,7 +9762,7 @@
       "stage": 691,
       "title": "INSTALLED_VOTE",
       "source": "formal/InstalledVote.lean",
-      "source_sha256": "5bea27b9a5decf84ae234db66295d991d6e62ad7997240e5e9b7b523d222e848",
+      "source_sha256": "b6cf81ac27fbb7be315bc92fb9d86109fb377d2e46b8bf93496c9de66c461958",
       "audit_log": "evidence/axioms/InstalledVote.txt",
       "audit_log_sha256": "bf25b02c0aa2b2b63a97abafb164f1e097d3bc7e01cdf85c72db2a07df7fc0dd",
       "audited_declarations": [
@@ -9770,7 +9770,7 @@
         "InstalledVote.ivotes_zero",
         "InstalledVote.balanceV"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "EZLimit": {
       "stage": 692,
@@ -9790,20 +9790,20 @@
       "stage": 693,
       "title": "E_Z_BEST",
       "source": "formal/EZBest.lean",
-      "source_sha256": "e8b5ace6d3c608af47312d3074204bfc4a6c1d2408d0c14fdbcb95af3649d211",
+      "source_sha256": "c8f365cde4364d5b25f26002eb5580102c63b00d4a36cd7daeb7b56e15233edc",
       "audit_log": "evidence/axioms/EZBest.txt",
       "audit_log_sha256": "815f8b48b7b4ed865e443dd044136ca1feb311aa0000d1da2ca3e204e6ea9c7f",
       "audited_declarations": [
         "EZBest.best_exists",
         "EZBest.hist_value"
       ],
-      "lint_warnings": 7
+      "lint_warnings": 2
     },
     "EZPlan": {
       "stage": 694,
       "title": "E_Z_PLAN",
       "source": "formal/EZPlan.lean",
-      "source_sha256": "5d8ad40d28a1727451b66bbb112bb16c831ebf36572d6ab70404e43c0b7ebee2",
+      "source_sha256": "e789b12db770c0de6d1a2f4566b20dfe9ad103da2abce6a9d9c87c2ccce03f33",
       "audit_log": "evidence/axioms/EZPlan.txt",
       "audit_log_sha256": "ee865d63912cf34e4e1ac07f0c7d7e970e47fbf1cb718cfcce74e96ab22a1451",
       "audited_declarations": [
@@ -9811,13 +9811,13 @@
         "EZPlan.plan_attained",
         "EZPlan.explicit_feasible"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "ReactivePlan": {
       "stage": 695,
       "title": "REACTIVE_PLAN",
       "source": "formal/ReactivePlan.lean",
-      "source_sha256": "a2ba11ecd6d2fd466b044b7623f88ceedde65c7d5729a09ed90b2e648abf25be",
+      "source_sha256": "551d201c87e2de1eb7884df0d9f19bd1188f104dc3021567fd0e351f14898e74",
       "audit_log": "evidence/axioms/ReactivePlan.txt",
       "audit_log_sha256": "b30292989e50c9df1125a451516a1a376c135b67e14dc255b2b5fcd168598864",
       "audited_declarations": [
@@ -9830,27 +9830,27 @@
       "stage": 696,
       "title": "NON_LOG_LOOP",
       "source": "formal/NonLogLoop.lean",
-      "source_sha256": "979fe9b510b3fb1cf10940558a7ef2c6812a677ff08f8e7ecd1d655c52ed667a",
+      "source_sha256": "c71dc854ad2f6987ff858f2af364b1c648a8b90da9a607c8b6fcde3c26db0c3a",
       "audit_log": "evidence/axioms/NonLogLoop.txt",
       "audit_log_sha256": "8c5ae8bc8711c5a8e6a8cb552d36d6e033be6246277f7dc64804828f77382916",
       "audited_declarations": [
         "NonLogLoop.loop_exists",
         "NonLogLoop.loop_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "ProfileUnique": {
       "stage": 697,
       "title": "PROFILE_UNIQUE",
       "source": "formal/ProfileUnique.lean",
-      "source_sha256": "b84fd0997687950aaa79a0bf7b729a06ba8661ba599586fce50959aa7865c219",
+      "source_sha256": "0a723a5a645d04e8848ad558f4928afbe19e154c7ae058563e1e1f4a0aa8a7ce",
       "audit_log": "evidence/axioms/ProfileUnique.txt",
       "audit_log_sha256": "0e4a7de82c2d521824b1cc1782259cc0ec373a9d81c763dc7d3470a5e0c1585c",
       "audited_declarations": [
         "ProfileUnique.not_unique",
         "ProfileUnique.profile_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "JointFailure": {
       "stage": 698,
@@ -9870,7 +9870,7 @@
       "stage": 699,
       "title": "LIMITED_LIABILITY",
       "source": "formal/LimitedLiability.lean",
-      "source_sha256": "6545d1535caea840293bc703a24260508edde6c3666410f9a39bc36eca115c86",
+      "source_sha256": "c23e8fa12744d26ca85a24c363e92b084eacd6671b4c4ff76307660756bb5383",
       "audit_log": "evidence/axioms/LimitedLiability.txt",
       "audit_log_sha256": "2a8b651603ca71a7a7a45cc09b61b8a331e43d7931b53bb62ea5d21d291d6acd",
       "audited_declarations": [
@@ -9878,33 +9878,33 @@
         "LimitedLiability.fair_fee",
         "LimitedLiability.ll_path"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "OutsideClaims": {
       "stage": 700,
       "title": "OUTSIDE_CLAIMS",
       "source": "formal/OutsideClaims.lean",
-      "source_sha256": "722861f6a5bad7784c2231af835c65efc59a429e40f92181026f451b38191ca4",
+      "source_sha256": "ec7ce18b3b7ca3b44cc3bc7ec8fe4f4d2cb978a1bd3090b385f99713474c8132",
       "audit_log": "evidence/axioms/OutsideClaims.txt",
       "audit_log_sha256": "dc7172ab245f7938c95d95c549919ed95bf978d7589e2620bc9968c22120af04",
       "audited_declarations": [
         "OutsideClaims.outside_accounts",
         "OutsideClaims.cpath_exists_unique"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "ResaleMarket": {
       "stage": 701,
       "title": "RESALE_MARKET",
       "source": "formal/ResaleMarket.lean",
-      "source_sha256": "2c609679ff7b6bf76e7e960ea67f7aa01aa2f4da89cdee03274ec885db0a3f6e",
+      "source_sha256": "7077eb439b1ec718d2143704bbeb4720a377b2e33691171e9eae1bf14ae1117f",
       "audit_log": "evidence/axioms/ResaleMarket.txt",
       "audit_log_sha256": "5854a8d3feb8c636c025c06f6f80a142b1d2389f57807cba4e7c9ef6a99fec53",
       "audited_declarations": [
         "ResaleMarket.resale_eq",
         "ResaleMarket.seller_neutral"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "CombinedLoop": {
       "stage": 702,
@@ -9923,7 +9923,7 @@
       "stage": 703,
       "title": "MASTER_LOOP",
       "source": "formal/MasterLoop.lean",
-      "source_sha256": "0dc98614132f17c3eedf3809a9d8a3ade32b0fa67c0af7cadd0c3bdf1d7a6682",
+      "source_sha256": "b67289536306b1520e76113c239b12a103e866b4306fad07961d0e5dc714eb3e",
       "audit_log": "evidence/axioms/MasterLoop.txt",
       "audit_log_sha256": "da2bc47b614bb3957d75f314121d7ca5dc140442372a02ad5cebfbd1cfd46b40",
       "audited_declarations": [
@@ -9931,13 +9931,13 @@
         "MasterLoop.master_accounts",
         "MasterLoop.master_failed"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 1
     },
     "EffortFixedPoint": {
       "stage": 704,
       "title": "EFFORT_FIXED_POINT",
       "source": "formal/EffortFixedPoint.lean",
-      "source_sha256": "522d8d181d0e9fa436ea7071b1dbbbe833913535d8300fc31e02da217af9fdd7",
+      "source_sha256": "e7b9c787af9bbecdd6e7e9993fffc70852e6621e2f94fc042011c95f2dfa5159",
       "audit_log": "evidence/axioms/EffortFixedPoint.txt",
       "audit_log_sha256": "9578aee27f1f64aaade3d91fa2dcf7c7105ced00838cf4daf84f15e71388da19",
       "audited_declarations": [
@@ -9945,13 +9945,13 @@
         "EffortFixedPoint.effort_equilibrium",
         "EffortFixedPoint.effort_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "NetVote": {
       "stage": 705,
       "title": "NET_VOTE",
       "source": "formal/NetVote.lean",
-      "source_sha256": "14553260dc31999bd0cdedd3bd07fb4ee59f8dccbd1671d14b4a8819445cd4e3",
+      "source_sha256": "24d1ba19d2660dd43a417b772cd3e51a8170fd29cca4fab2f4a6be7ace0abab2",
       "audit_log": "evidence/axioms/NetVote.txt",
       "audit_log_sha256": "28b1a13022e62ad1509a7b07f18686923fbadbccbbdce202243147cebac93239",
       "audited_declarations": [
@@ -9979,44 +9979,44 @@
       "stage": 707,
       "title": "SELECT_PROFILE",
       "source": "formal/SelectProfile.lean",
-      "source_sha256": "92e6c891f03b25b1b62f512f4f06d7ec7cbd18a582e911f4c39bbc874cb9afdf",
+      "source_sha256": "45af2338cc1f5c550b1d615113a84d59b4f9d432d822c688060a985408f62756",
       "audit_log": "evidence/axioms/SelectProfile.txt",
       "audit_log_sha256": "07aa22fb7839fd2bec5cb833d91e78cf9fc9b2ae5d2ea0c2b90cc76e23bc6964",
       "audited_declarations": [
         "SelectProfile.least_foreseen"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 0
     },
     "LargeHousehold": {
       "stage": 708,
       "title": "LARGE_HOUSEHOLD",
       "source": "formal/LargeHousehold.lean",
-      "source_sha256": "9cafe001f53851d4afee380af97b40950bf95969f06b3fbdc94d7f15033c3bc2",
+      "source_sha256": "87dcf8d8ff98895c571799265bd3135853a8c9f59f7da22780b947edb4070c7c",
       "audit_log": "evidence/axioms/LargeHousehold.txt",
       "audit_log_sha256": "a6be9ab419b67bc97fe39de857ce61d7c0c0ce810cb218710d4e41b33fbeead7",
       "audited_declarations": [
         "LargeHousehold.no_wealth_free_rate"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "CostFloor": {
       "stage": 709,
       "title": "COST_FLOOR",
       "source": "formal/CostFloor.lean",
-      "source_sha256": "681b6574198f25998505d0cfeac0673dc67c21dbf92807e090fafa28db7c7963",
+      "source_sha256": "d66e968217aa70d3867d149052c2df497b89028f786e2de0bdbade8ccafa79ba",
       "audit_log": "evidence/axioms/CostFloor.txt",
       "audit_log_sha256": "1b0980d37fc162dc74becfce14d590b399ad0691d2b7216024726976a1d0676b",
       "audited_declarations": [
         "CostFloor.cap_floor",
         "CostFloor.self_sustaining_cost"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "ResaleFriction": {
       "stage": 710,
       "title": "RESALE_FRICTION",
       "source": "formal/ResaleFriction.lean",
-      "source_sha256": "61cfa76a4a6cba14c52486c5da0f29b953b5b2c7411afef88cb32e2c4e45869a",
+      "source_sha256": "da8f3084150f99354ef4ca4014354b44002a4528a52cfd6bc4f537267f746484",
       "audit_log": "evidence/axioms/ResaleFriction.txt",
       "audit_log_sha256": "38ea1981b3cea7e07c84008989cd73486ab31937392e86d8e15b39e1eb33d04d",
       "audited_declarations": [
@@ -10024,13 +10024,13 @@
         "ResaleFriction.band_iff",
         "ResaleFriction.band_collapse"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "NetMaster": {
       "stage": 711,
       "title": "NET_MASTER",
       "source": "formal/NetMaster.lean",
-      "source_sha256": "a19917894b714b6307fc356d0759731ba39b72ee224fa8654b7f345023d25182",
+      "source_sha256": "cb4131da5b468299e99b4059a688f02033ad9b620d4d68023b5626ce98b172bf",
       "audit_log": "evidence/axioms/NetMaster.txt",
       "audit_log_sha256": "a60079aae72baab2d2e7d6de0a2c9bb33503a5de21bf718847eb7abba4532440",
       "audited_declarations": [
@@ -10038,32 +10038,32 @@
         "NetMaster.net_master_accounts",
         "NetMaster.net_master_failed"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "RetentionVote": {
       "stage": 712,
       "title": "RETENTION_VOTE",
       "source": "formal/RetentionVote.lean",
-      "source_sha256": "6c1769e335455ed5a96feffde5750d41c3ff6dd096fc6ffb13c7332321e807f9",
+      "source_sha256": "d6954117b0e8e74b90765cf757fe4d7321693ef8a46761229405c3e0205362fc",
       "audit_log": "evidence/axioms/RetentionVote.txt",
       "audit_log_sha256": "93c3ffc1808ab6da8893f457c9ada70bb9f4df4e1249d1ab213a05f7ed23b923",
       "audited_declarations": [
         "RetentionVote.rmed_undefeated",
         "RetentionVote.voted_path"
       ],
-      "lint_warnings": 4
+      "lint_warnings": 1
     },
     "ReserveCover": {
       "stage": 713,
       "title": "RESERVE_COVER",
       "source": "formal/ReserveCover.lean",
-      "source_sha256": "1a4a295a63b9c689b3b3586b2a49ed724932fbaf57dc9da16e2cac9dc180a6e0",
+      "source_sha256": "e8112e5fdf29c04ab62f2b0a266a5a280d5753723a0c2734b12fcab6543c99ad",
       "audit_log": "evidence/axioms/ReserveCover.txt",
       "audit_log_sha256": "73f6e93a9090be8aeb8cdd9668f9ec1327c32e1fd480ef44a8b7e58cf26109c3",
       "audited_declarations": [
         "ReserveCover.opt_exists"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "EffortSelect": {
       "stage": 714,
@@ -10083,14 +10083,14 @@
       "stage": 715,
       "title": "IMPACT_BOUND",
       "source": "formal/ImpactBound.lean",
-      "source_sha256": "e58dd29c274e4390891a90ae87c3f4e073fd635df7e8ae0e2091863f1b51444f",
+      "source_sha256": "538c85aba6a3b3e8cb6a8e393d16e6a9e30d6339fa639493e35a7b0e7a5a20f3",
       "audit_log": "evidence/axioms/ImpactBound.txt",
       "audit_log_sha256": "69abf8b1a6f08d315a0e9fb6378a361d9f7282968e7c5d6568b3dc346cd6b937",
       "audited_declarations": [
         "ImpactBound.exists_opt",
         "ImpactBound.rate_band"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "Lemons": {
       "stage": 716,
@@ -10150,20 +10150,20 @@
       "stage": 720,
       "title": "SUPPLIER_FEE",
       "source": "formal/SupplierFee.lean",
-      "source_sha256": "8563f3aa758878eb08cfc625174fb38f22ecbf4e403f456d6778849f9d9a59b8",
+      "source_sha256": "2b5a761dbc31c38c77e9224065910cd968f096401d6ca70e102ce5315f505700",
       "audit_log": "evidence/axioms/SupplierFee.txt",
       "audit_log_sha256": "80fbafea3f6e06fc5f066a92d691d3a0cf6cb9bb851a5815e862c7575fc526ed",
       "audited_declarations": [
         "SupplierFee.fee_exists",
         "SupplierFee.fee_needs"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "GreatestProfile": {
       "stage": 721,
       "title": "GREATEST_PROFILE",
       "source": "formal/GreatestProfile.lean",
-      "source_sha256": "d7794439dd2872003711f396f002b9c27ab499092b322bc45e489039076f3577",
+      "source_sha256": "68027b1960f762eb6a3091b345039302a6bcf32919b51fec5a6ad5204a70b98f",
       "audit_log": "evidence/axioms/GreatestProfile.txt",
       "audit_log_sha256": "bc863362a7e1e064b7d6735eea615f63265d5130fbd02a41d82c56f9957429b2",
       "audited_declarations": [
@@ -10175,33 +10175,33 @@
       "stage": 722,
       "title": "KELLY_CLOSED",
       "source": "formal/KellyClosed.lean",
-      "source_sha256": "701ca52ae2b5f127c9b8077d0d5b0b05fc84f258237f4e53d1f0d61694da7a95",
+      "source_sha256": "4d159aed110fa017cc081b820e0ba90137b19917066d7dbbba1d6943555cff0d",
       "audit_log": "evidence/axioms/KellyClosed.txt",
       "audit_log_sha256": "748cd9b8e4a2ebb2dc34b78db114d6205cf1f420b06b32f511a3885060364a96",
       "audited_declarations": [
         "KellyClosed.kelly_closed",
         "KellyClosed.seleq_closed"
       ],
-      "lint_warnings": 14
+      "lint_warnings": 0
     },
     "RetentionIdeal": {
       "stage": 723,
       "title": "RETENTION_IDEAL",
       "source": "formal/RetentionIdeal.lean",
-      "source_sha256": "54edd3adbd8e0434e941069184e2c46894f71bf7ee6e19791c66bc989cee4f19",
+      "source_sha256": "861702130628b2a2e8ed050e960894b217490762723cfde8c3a99cb3825a56af",
       "audit_log": "evidence/axioms/RetentionIdeal.txt",
       "audit_log_sha256": "b43073da595aa2f80e35c928dd82ac9b0e41cdb95e1a434b713341ecf174e641",
       "audited_declarations": [
         "RetentionIdeal.sp_of_concave",
         "RetentionIdeal.voted_undefeated"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "EqFloors": {
       "stage": 724,
       "title": "EQ_FLOORS",
       "source": "formal/EqFloors.lean",
-      "source_sha256": "07d0e8d0d5bbd0fbbbd4b23133de60e59747f41e2fbe8209f0714908eeb35b74",
+      "source_sha256": "0c4ab62cb6548a2741ab971d19b981b0ed560ab52405a3ff2af5f33b8ccc826c",
       "audit_log": "evidence/axioms/EqFloors.txt",
       "audit_log_sha256": "d5b48b58a8e498dffbfafef8ac98df0e64cc1a8639395eae977950f8963a7d62",
       "audited_declarations": [
@@ -10209,7 +10209,7 @@
         "EqFloors.price_ceiling",
         "EqFloors.wealth_floor"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "ValueCoeffDated": {
       "stage": 725,
@@ -10241,13 +10241,13 @@
       "stage": 727,
       "title": "RESALE_DEMAND",
       "source": "formal/ResaleDemand.lean",
-      "source_sha256": "ccbbc11b91718e45c9161fd14bc21d03ef703cef638e505cd8731a28efc71ce4",
+      "source_sha256": "5417e4f40ce8dd416f3010ee3cc0f31b4920691f9552a03fb9f0999e2bc96659",
       "audit_log": "evidence/axioms/ResaleDemand.txt",
       "audit_log_sha256": "2a5d0b9f84098ed8a14bbf7acf11d95d5ad7c26fc84184e57fe04f8641f53952",
       "audited_declarations": [
         "ResaleDemand.resale_clears"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "IncomeMultiplier": {
       "stage": 728,
@@ -10278,26 +10278,26 @@
       "stage": 730,
       "title": "STOCHASTIC_OPT",
       "source": "formal/StochasticOpt.lean",
-      "source_sha256": "3face0eb78ed0848647662278e557767c4fd789aeaff9707a1abe5ed160fab40",
+      "source_sha256": "4f118741edb85de63a73a1c0b6169356800ceec7e00f469ce8bd986a43df3ae6",
       "audit_log": "evidence/axioms/StochasticOpt.txt",
       "audit_log_sha256": "f8e66c15bccd4e955fe90c8d317bf233c854bc700ae8a62614fda2520970f10a",
       "audited_declarations": [
         "StochasticOpt.policy_le",
         "StochasticOpt.policy_attains"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "ResaleUnique": {
       "stage": 731,
       "title": "RESALE_UNIQUE",
       "source": "formal/ResaleUnique.lean",
-      "source_sha256": "01ed37d023a404792aa4d71d841b5218161f3e68e81bda28fead50cf0a3b50ae",
+      "source_sha256": "2c0807c3cc6ab002f3bbbbd8668fd76844ebd3137151502266317682d7adedcd",
       "audit_log": "evidence/axioms/ResaleUnique.txt",
       "audit_log_sha256": "b113467e22ef9efe43362ce901d1562a732cf0a849689adf47082a879a25e3d2",
       "audited_declarations": [
         "ResaleUnique.resale_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "LogMarkov": {
       "stage": 732,
@@ -10328,31 +10328,31 @@
       "stage": 734,
       "title": "RESALE_BOUNDARY",
       "source": "formal/ResaleBoundary.lean",
-      "source_sha256": "88861daef80ef7bc92886b5f0a7a1a62789d59f5f97a44084e4437413f58d840",
+      "source_sha256": "2e0925babedebe62e01ae28fa06cec4c257920e19b2f58776e58668e5312f06f",
       "audit_log": "evidence/axioms/ResaleBoundary.txt",
       "audit_log_sha256": "ef2018c8ce791f4f2d07da14044758e64859eabf65536fd35f557f2ce600cf4d",
       "audited_declarations": [
         "ResaleBoundary.resale_regimes"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "LogNoTruncation": {
       "stage": 735,
       "title": "LOG_NO_TRUNCATION",
       "source": "formal/LogNoTruncation.lean",
-      "source_sha256": "c05cd242ee11de8b034e901c9f7941b76cfe132dfc6698d8895800c73d89a7ba",
+      "source_sha256": "7ac31e5700ba4cd790bf2352c07d75757496c525c6e523240ce456201eaa7cc5",
       "audit_log": "evidence/axioms/LogNoTruncation.txt",
       "audit_log_sha256": "0f2343d11125878ecaa1a8d568399c0f4621fe510f4963f535a3252f0d3e38c3",
       "audited_declarations": [
         "LogNoTruncation.log_optimal"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "InfiniteHorizon": {
       "stage": 736,
       "title": "INFINITE_HORIZON",
       "source": "formal/InfiniteHorizon.lean",
-      "source_sha256": "5945b1eb9b1010eada549a941cbd40b5b1700f24bc1b9368ef628e2deb315bc2",
+      "source_sha256": "843e5e24e2b99690dfadd85c4a97e495dc9e2dbdc5e7f513928c08891987d651",
       "audit_log": "evidence/axioms/InfiniteHorizon.txt",
       "audit_log_sha256": "5d460edf4c8ad0bd61de8b1e3cc8d8e28b4fa7192af3614139cc24c8dbe72f76",
       "audited_declarations": [
@@ -10361,7 +10361,7 @@
         "InfiniteHorizon.plan_le",
         "InfiniteHorizon.greedy_tendsto"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "NegishiIncome": {
       "stage": 737,
@@ -10381,7 +10381,7 @@
       "stage": 738,
       "title": "NEGISHI_CONTINUITY",
       "source": "formal/NegishiContinuity.lean",
-      "source_sha256": "e91d1b489716372cfcd46ca82bc5bc260b4d94dbcc968eaeca73153cf7abd355",
+      "source_sha256": "d763aa0ddd2e136c5234b1d344b0cae89ed6bcdb5898b101c56dbf966ddfbd4e",
       "audit_log": "evidence/axioms/NegishiContinuity.txt",
       "audit_log_sha256": "085cd7d1b6988bf5fee0496b96a134d47fbe075cfd5e34d06e31b1eecfa13099",
       "audited_declarations": [
@@ -10390,13 +10390,13 @@
         "NegishiContinuity.negishi_shares_continuous",
         "NegishiContinuity.planner_vi_y"
       ],
-      "lint_warnings": 10
+      "lint_warnings": 1
     },
     "StochasticInfinite": {
       "stage": 739,
       "title": "STOCHASTIC_INFINITE",
       "source": "formal/StochasticInfinite.lean",
-      "source_sha256": "9b6cea94af86f41d79c5bd1466a976e4d3e3a676901a3443ea9c5a9480fd87bb",
+      "source_sha256": "9f3109ec77257ebb8f086773fcce8d3adf68c1528255aa908f4443e5ec8bd7b8",
       "audit_log": "evidence/axioms/StochasticInfinite.txt",
       "audit_log_sha256": "535fbf2781603a37a4807e437619c5a962b0f1d3552dbbf49b3b3d05a3895e19",
       "audited_declarations": [
@@ -10405,13 +10405,13 @@
         "StochasticInfinite.policy_le",
         "StochasticInfinite.greedy_tendsto"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "LogInfinite": {
       "stage": 740,
       "title": "LOG_INFINITE",
       "source": "formal/LogInfinite.lean",
-      "source_sha256": "1e46b2438595638f97b2fde401e882503fd20d32a4bf4e8d11ef06878d0d5d83",
+      "source_sha256": "6c5295257c6ad09468e374fcd595f1cbd63e42a2f9d88ab7db801e796b406485",
       "audit_log": "evidence/axioms/LogInfinite.txt",
       "audit_log_sha256": "83dca372bc5591dd42aab8a6525fe61d9869db1e0770b5f86e1b274c1114759f",
       "audited_declarations": [
@@ -10419,52 +10419,52 @@
         "LogInfinite.plan_optimal",
         "LogInfinite.greedy_value"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "MarkovLimit": {
       "stage": 741,
       "title": "MARKOV_LIMIT",
       "source": "formal/MarkovLimit.lean",
-      "source_sha256": "f5f27303a83aae5fc70edfb773185f31c20bedb6b86245388e3c0a54d26514c0",
+      "source_sha256": "8193b08f65db9cfb51dd62044ad9b9b97962f8152e6b4c7ed5351923d005cf81",
       "audit_log": "evidence/axioms/MarkovLimit.txt",
       "audit_log_sha256": "947286c1d35ac56b7ba5ee3265121e259d1984ab4935c2b23fe9c6f4415df418",
       "audited_declarations": [
         "MarkovLimit.coeff_limit",
         "MarkovLimit.coeff_limit_bounds"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
     },
     "NegishiPrice": {
       "stage": 742,
       "title": "NEGISHI_PRICE",
       "source": "formal/NegishiPrice.lean",
-      "source_sha256": "9b32bc1d77d811ab0d74cb26e44f06f71226eb48e70aa376c345c214051ae875",
+      "source_sha256": "5aa42609f2b46c695199b20a4ba6b45d12aa9e2a8b7fa939b335a0794993065d",
       "audit_log": "evidence/axioms/NegishiPrice.txt",
       "audit_log_sha256": "a72d2d1d64d5c39dd7d2384c036e0393ab70b107cee7361fece6131b30b3a527",
       "audited_declarations": [
         "NegishiPrice.price_step",
         "NegishiPrice.a3_equilibrium"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "MarkovHom": {
       "stage": 743,
       "title": "MARKOV_HOM",
       "source": "formal/MarkovHom.lean",
-      "source_sha256": "bf939d5140fd8e99dd4cd0b9d8d5466ff00d0191f80be4374cb6dec3fbf1d80a",
+      "source_sha256": "cb0693d598e8d5c902e6f89a3f9d2272077088ef72c8f651799c1231d95a4152",
       "audit_log": "evidence/axioms/MarkovHom.txt",
       "audit_log_sha256": "9a848b8a7393eeec7c872ba02de4099e6084dcbf77f205f123c3f8614de5c0ec",
       "audited_declarations": [
         "MarkovHom.fixed_unique",
         "MarkovHom.coeff_limit_hom"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "StochasticHistory": {
       "stage": 744,
       "title": "STOCHASTIC_HISTORY",
       "source": "formal/StochasticHistory.lean",
-      "source_sha256": "c41f2ff68cc7d1295378badc2cdfeb36461e74049fbbab100b82e1ced7cf7475",
+      "source_sha256": "5431a1e5050077be494851bf8fe311dbe6fbb14a8d5bfcc24a4ac9a6953c1dfc",
       "audit_log": "evidence/axioms/StochasticHistory.txt",
       "audit_log_sha256": "27185c72b7c539064de621b3892e6c27cc329ef88462f8aa5854b40b8dbfc511",
       "audited_declarations": [
@@ -10472,25 +10472,25 @@
         "StochasticHistory.markov_eq",
         "StochasticHistory.history_limsup"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "RetentionCRRA": {
       "stage": 745,
       "title": "RETENTION_C_R_R_A",
       "source": "formal/RetentionCRRA.lean",
-      "source_sha256": "7e5e2453dbd3ddf6ca812f183fd0c04ca17222d2c50c690a466c51c8d525e0b5",
+      "source_sha256": "aad4a4df415555c22f0da932cdcaff2e7004c38c1ab2c5556bfd35d3e24ab9ea",
       "audit_log": "evidence/axioms/RetentionCRRA.txt",
       "audit_log_sha256": "93f4b90f2387b57f1b9897868ad85e60b1787f478ce44b5684cf25abbc01ff31",
       "audited_declarations": [
         "RetentionCRRA.crra_voted_undefeated"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "LogShock": {
       "stage": 746,
       "title": "LOG_SHOCK",
       "source": "formal/LogShock.lean",
-      "source_sha256": "8130c72b82700a3d3e64979f1875856c9c8806210cf96ff7bf17b7858598a05d",
+      "source_sha256": "550580b6fe4f1d36b162fe916c86f49ce9dcadf3c83d967537ace2766cdd62aa",
       "audit_log": "evidence/axioms/LogShock.txt",
       "audit_log_sha256": "8c5d3fe81b9d1a9867bfad5ef1a829c0a7873d0d4c4c2123fc973afe191e5bdc",
       "audited_declarations": [
@@ -10498,7 +10498,7 @@
         "LogShock.policy_optimal",
         "LogShock.greedy_value"
       ],
-      "lint_warnings": 6
+      "lint_warnings": 0
     },
     "NegishiFace": {
       "stage": 747,
@@ -10517,25 +10517,25 @@
       "stage": 748,
       "title": "NEGISHI_COMMON",
       "source": "formal/NegishiCommon.lean",
-      "source_sha256": "927b5bd138b381cc7cc0c811d058bd1e6313674425400f051a2a58bcdadaa218",
+      "source_sha256": "50bb8bc2457f4b5ad954d3f3a1ed6fd25e5896c73c8c5db8d9bc16fb609901b2",
       "audit_log": "evidence/axioms/NegishiCommon.txt",
       "audit_log_sha256": "f06dd6f5a6a605c2c63c57b461518fbcba3cef162035ff3b5f1dd4dc49b6a5b4",
       "audited_declarations": [
         "NegishiCommon.a3_common"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "NegishiHetero": {
       "stage": 749,
       "title": "NEGISHI_HETERO",
       "source": "formal/NegishiHetero.lean",
-      "source_sha256": "dade203750003c04753a49d5800950e5fb346ce9f97b21b3fb5ef36d00ae09f5",
+      "source_sha256": "e4eb2ad222f85c6295cda4c8878ff488d58895d4a7c812f89ef2adece5d48f2c",
       "audit_log": "evidence/axioms/NegishiHetero.txt",
       "audit_log_sha256": "a51862c7571637a56712a951dbce6f6656f63b6fc8f442f5152e16cee9cde611",
       "audited_declarations": [
         "NegishiHetero.a3_hetero"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "EffortLinear": {
       "stage": 750,
@@ -10565,19 +10565,19 @@
       "stage": 752,
       "title": "SINGLE_ISSUE_UNIQUE",
       "source": "formal/SingleIssueUnique.lean",
-      "source_sha256": "552eb4396d6676e047f0e98b24ebace4dc7171a62cd170a921a5415a509bbe3d",
+      "source_sha256": "5db7469a7ecc78c634b601319378308e097c4e24bc01d69d1189e92d5a584838",
       "audit_log": "evidence/axioms/SingleIssueUnique.txt",
       "audit_log_sha256": "a3728e70f3e8b4ed133b25da29e1c09beaa1addd5db2485c0615fe314b66c0ab",
       "audited_declarations": [
         "SingleIssueUnique.path_unique"
       ],
-      "lint_warnings": 1
+      "lint_warnings": 0
     },
     "MultiIssueUnique": {
       "stage": 753,
       "title": "MULTI_ISSUE_UNIQUE",
       "source": "formal/MultiIssueUnique.lean",
-      "source_sha256": "be1aaea80e71d57ca8f457f39b0f48981bb9d916e77997bac3322ab55d2dcbc8",
+      "source_sha256": "1151f1d9079c64387d97894b4a26bf5f50666cc5b2865194ceebca9fa63df286",
       "audit_log": "evidence/axioms/MultiIssueUnique.txt",
       "audit_log_sha256": "aa0326c61eb990325412b111f3e64001513d89369018ebe7071c3ad3e3698a85",
       "audited_declarations": [
@@ -10585,13 +10585,13 @@
         "MultiIssueUnique.multi_unique",
         "MultiIssueUnique.path_unique_multi"
       ],
-      "lint_warnings": 9
+      "lint_warnings": 1
     },
     "ReserveMaster": {
       "stage": 754,
       "title": "RESERVE_MASTER",
       "source": "formal/ReserveMaster.lean",
-      "source_sha256": "e02f7887a874dcd003b0eb30909de943aa4a147b41da66b6f9877db980d40912",
+      "source_sha256": "bbf2b1ef790ac083b5f3a6dd3d43db0432e523d06fa44e90c90846cd4ed1bc65",
       "audit_log": "evidence/axioms/ReserveMaster.txt",
       "audit_log_sha256": "3b5f26542b97f140df2b47e7d660f1e9fa151897a8c187cf78acae682d88ec68",
       "audited_declarations": [
@@ -10600,13 +10600,13 @@
         "ReserveMaster.rpath_exists_unique",
         "ReserveMaster.reserve_failed"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 1
     },
     "ReserveNetMaster": {
       "stage": "754b",
       "title": "RESERVE_NET_MASTER",
       "source": "formal/ReserveNetMaster.lean",
-      "source_sha256": "89b14a60bdfe4bc62bea9a0dbba432b36817746816e55df50552630d2d89eeb6",
+      "source_sha256": "ce04a0844b56371c345321e518d387b259310851bc1b0a516e227d793b423de7",
       "audit_log": "evidence/axioms/ReserveNetMaster.txt",
       "audit_log_sha256": "a05daf8a0462f00ddc5bf9452ec0ccffebea83d511346b4c5265ccc052583b1e",
       "audited_declarations": [
@@ -10614,7 +10614,7 @@
         "ReserveNetMaster.nvstep_unique",
         "ReserveNetMaster.nvpath_exists_unique"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 1
     },
     "MedianStrategyProof": {
       "stage": 755,
@@ -10732,6 +10732,526 @@
         "ShockRange.factor_bounds",
         "ShockRange.ill_posed",
         "ShockRange.reach"
+      ],
+      "lint_warnings": 0
+    },
+    "ConcaveRevealed": {
+      "stage": 763,
+      "title": "CONCAVE_REVEALED",
+      "source": "formal/ConcaveRevealed.lean",
+      "source_sha256": "10ff563f0b2dd57f280e1b16927a422abe062b8f8d577e906a9d5d7d93cf556f",
+      "audit_log": "evidence/axioms/ConcaveRevealed.txt",
+      "audit_log_sha256": "b556018099f3363b5288de0903e7e42edcf79bb07e19dc25e7cf767d7ff538a1",
+      "audited_declarations": [
+        "ConcaveRevealed.core",
+        "ConcaveRevealed.afriat",
+        "ConcaveRevealed.U_trade",
+        "ConcaveRevealed.rational",
+        "ConcaveRevealed.mono",
+        "ConcaveRevealed.concave",
+        "ConcaveRevealed.continuous",
+        "ConcaveRevealed.decomposition"
+      ],
+      "lint_warnings": 2
+    },
+    "LemonsActive": {
+      "stage": 764,
+      "title": "LEMONS_ACTIVE",
+      "source": "formal/LemonsActive.lean",
+      "source_sha256": "01c108494ad31290915977baa2de832770a9f3afd18c91c6c09c0b22f1e3d78d",
+      "audit_log": "evidence/axioms/LemonsActive.txt",
+      "audit_log_sha256": "8fa4846da7bc9747d9642447c20e802377ddb6548812c7bd73bda308c97a0adc",
+      "audited_declarations": [
+        "LemonsActive.exists_largest",
+        "LemonsActive.resale_path"
+      ],
+      "lint_warnings": 0
+    },
+    "StepMultiple": {
+      "stage": 765,
+      "title": "STEP_MULTIPLE",
+      "source": "formal/StepMultiple.lean",
+      "source_sha256": "124942af365831174ca3e11fd2286e19391fea47d7a749551b91f3414de4cac9",
+      "audit_log": "evidence/axioms/StepMultiple.txt",
+      "audit_log_sha256": "c0518b3ea74cdd387a6c790c6b3ddc78de922c467a3b05720bab075d296e9b25",
+      "audited_declarations": [
+        "StepMultiple.opt_at",
+        "StepMultiple.continuum",
+        "StepMultiple.opt_rate",
+        "StepMultiple.rates_continuum"
+      ],
+      "lint_warnings": 0
+    },
+    "LogShockR": {
+      "stage": 766,
+      "title": "LOG_SHOCK_R",
+      "source": "formal/LogShockR.lean",
+      "source_sha256": "32519441a8d5d85219cd0469551603fcf24411483df52a9d2833e160ed6e14fa",
+      "audit_log": "evidence/axioms/LogShockR.txt",
+      "audit_log_sha256": "e37407eb03abc83d98f189ba53652031d0c7f38d1f9d572d83305c831cb437c4",
+      "audited_declarations": [
+        "LogShockR.bell_all",
+        "LogShockR.policy_optimal",
+        "LogShockR.greedy_value"
+      ],
+      "lint_warnings": 1
+    },
+    "KernelSplit": {
+      "stage": 767,
+      "title": "KERNEL_SPLIT",
+      "source": "formal/KernelSplit.lean",
+      "source_sha256": "a26f1c1592200077a0e8805f57c85865cae93f94615a03c5962a25ba9360353a",
+      "audit_log": "evidence/axioms/KernelSplit.txt",
+      "audit_log_sha256": "b4cd89a7cebda35642445f4a8172a6bfe6abc2df42829666ce376b78d68fa1f2",
+      "audited_declarations": [
+        "KernelSplit.opt",
+        "KernelSplit.equilibrium",
+        "KernelSplit.kernels_differ",
+        "KernelSplit.overweight_differ"
+      ],
+      "lint_warnings": 0
+    },
+    "CRRAValueIteration": {
+      "stage": 768,
+      "title": "CRRA_VALUE_ITERATION",
+      "source": "formal/CRRAValueIteration.lean",
+      "source_sha256": "38d3d3c7c28fa6db7e48e71d243d186bb6f025ca141e1428346f7463fd780431",
+      "audit_log": "evidence/axioms/CRRAValueIteration.txt",
+      "audit_log_sha256": "2af71d7ca18fd9001336753c6edb8e99ed8c1f563615d80cacc4eaa949e6c8c3",
+      "audited_declarations": [
+        "CRRAValueIteration.bound",
+        "CRRAValueIteration.T_hom",
+        "CRRAValueIteration.bellman",
+        "CRRAValueIteration.value_iteration",
+        "CRRAValueIteration.unique",
+        "CRRAValueIteration.hom_concave"
+      ],
+      "lint_warnings": 0
+    },
+    "CRRAVerification": {
+      "stage": 769,
+      "title": "CRRA_VERIFICATION",
+      "source": "formal/CRRAVerification.lean",
+      "source_sha256": "49dd73cf2ca26dc2ed4f4e8134cc4e521d7772291076f4a7d0078ee9f65c6a14",
+      "audit_log": "evidence/axioms/CRRAVerification.txt",
+      "audit_log_sha256": "e4bec86bb979aa4c00b9d0b8578d31dbd19806644b85a49c29bae6b01db9873a",
+      "audited_declarations": [
+        "CRRAVerification.split",
+        "CRRAVerification.val_le",
+        "CRRAVerification.util_le",
+        "CRRAVerification.limit_le",
+        "CRRAVerification.greedy_attains"
+      ],
+      "lint_warnings": 0
+    },
+    "CRRAContinuous": {
+      "stage": 770,
+      "title": "CRRA_CONTINUOUS",
+      "source": "formal/CRRAContinuous.lean",
+      "source_sha256": "d582c977e8c3020909a9b3a3e8ee7887538510ceebb9b23aa6be4b5c43565ccc",
+      "audit_log": "evidence/axioms/CRRAContinuous.txt",
+      "audit_log_sha256": "eaf40ffcbd93a3bda73bd806680f390593b05411035c3fe132b70fc1a689bff8",
+      "audited_declarations": [
+        "CRRAContinuous.obj_hom",
+        "CRRAContinuous.T_hom",
+        "CRRAContinuous.bellman",
+        "CRRAContinuous.iterate_hom",
+        "CRRAContinuous.value_iteration",
+        "CRRAContinuous.unique_hom"
+      ],
+      "lint_warnings": 0
+    },
+    "UndominatedRates": {
+      "stage": 771,
+      "title": "UNDOMINATED_RATES",
+      "source": "formal/UndominatedRates.lean",
+      "source_sha256": "ce454b0a79733c876d0b8bbf4a7c683b699227376a113add4d78d00b5ea5cd50",
+      "audit_log": "evidence/axioms/UndominatedRates.txt",
+      "audit_log_sha256": "17f96f6ddc82e773012c78ad7211500c75fcb4a81244a10c05d6e49cdf90675a",
+      "audited_declarations": [
+        "UndominatedRates.dominated",
+        "UndominatedRates.undominated_nonempty",
+        "UndominatedRates.invariant",
+        "UndominatedRates.factor_bounds"
+      ],
+      "lint_warnings": 1
+    },
+    "PowerMeanHom": {
+      "stage": 772,
+      "title": "POWER_MEAN_HOM",
+      "source": "formal/PowerMeanHom.lean",
+      "source_sha256": "549ef36a3c9bf74a1e01e36dea4623cafeb25e5ada908afbcca211ee5a94bcf2",
+      "audit_log": "evidence/axioms/PowerMeanHom.txt",
+      "audit_log_sha256": "f8f3dac21471f64e634d626e181b3ab309fa0e08c7b1fc29be5bd6d3ccfe0088",
+      "audited_declarations": [
+        "PowerMeanHom.pm_mono",
+        "PowerMeanHom.pm_hom",
+        "PowerMeanHom.pm_const",
+        "PowerMeanHom.power_mean_limit",
+        "PowerMeanHom.pm_concave"
+      ],
+      "lint_warnings": 0
+    },
+    "HalfWeightTie": {
+      "stage": 773,
+      "title": "HALF_WEIGHT_TIE",
+      "source": "formal/HalfWeightTie.lean",
+      "source_sha256": "8e2538c35f8e54bd8441bac13414d12ebe93a72fbeac90790ce18ee12117d488",
+      "audit_log": "evidence/axioms/HalfWeightTie.txt",
+      "audit_log_sha256": "9385a93db5c05184d0f88e59567704ea440b786c9aecda1426c4dc4f0cab697a",
+      "audited_declarations": [
+        "HalfWeightTie.V_strict",
+        "HalfWeightTie.V_peak",
+        "HalfWeightTie.interval_undefeated",
+        "HalfWeightTie.tie_needed"
+      ],
+      "lint_warnings": 3
+    },
+    "CrraZeroState": {
+      "stage": 775,
+      "title": "CRRA_ZERO_STATE",
+      "source": "formal/CrraZeroState.lean",
+      "source_sha256": "32355f3175433bf59d3a6bf21d350bcda543213f24e47e5ddf9a2b43fa428eb7",
+      "audit_log": "evidence/axioms/CrraZeroState.txt",
+      "audit_log_sha256": "4ee8604660c9272967e0b4229c8749358a67aae0061f3590c6b9f19b300c138a",
+      "audited_declarations": [
+        "CrraZeroState.u0_eq_ut",
+        "CrraZeroState.u0_strict",
+        "CrraZeroState.EU0_mid",
+        "CrraZeroState.crra_strictQC0",
+        "CrraZeroState.crra_prices_unique0"
+      ],
+      "lint_warnings": 5
+    },
+    "ClaimantHouseholds": {
+      "stage": 776,
+      "title": "CLAIMANT_HOUSEHOLDS",
+      "source": "formal/ClaimantHouseholds.lean",
+      "source_sha256": "e5277283849ef1de65bd83a4a201e18304ab3535ef85966c2ecf4a5b12de7a92",
+      "audit_log": "evidence/axioms/ClaimantHouseholds.txt",
+      "audit_log_sha256": "60d395dff747e1219101fda0f39ebfe545ea77af8723f9b69579fbb7eb6cc6b6",
+      "audited_declarations": [
+        "ClaimantHouseholds.col_sum",
+        "ClaimantHouseholds.income_kept",
+        "ClaimantHouseholds.tpath_exists_unique",
+        "ClaimantHouseholds.claims_path"
+      ],
+      "lint_warnings": 2
+    },
+    "ScrapIdle": {
+      "stage": 777,
+      "title": "SCRAP_IDLE",
+      "source": "formal/ScrapIdle.lean",
+      "source_sha256": "d1a41a0cde01dc7b90c69a3b2986f0ca430c370228c494f2aee0fd368c7af8f5",
+      "audit_log": "evidence/axioms/ScrapIdle.txt",
+      "audit_log_sha256": "70fc1536cd1fae47fdc1ba59e04d951851df9aaea72b1f210281e502752edde0",
+      "audited_declarations": [
+        "ScrapIdle.sstep_zero",
+        "ScrapIdle.scrap_le",
+        "ScrapIdle.idle_scrapped",
+        "ScrapIdle.spath_exists_unique"
+      ],
+      "lint_warnings": 3
+    },
+    "HouseholdFloor": {
+      "stage": 778,
+      "title": "HOUSEHOLD_FLOOR",
+      "source": "formal/HouseholdFloor.lean",
+      "source_sha256": "722799a7fcfcef483b885d340dbfd646aa5e85ce56243e3d83dc2e90779fe403",
+      "audit_log": "evidence/axioms/HouseholdFloor.txt",
+      "audit_log_sha256": "e353257caa3d2a7f8f66486748152078987c9083e7c6dda4e699ba118cc552da",
+      "audited_declarations": [
+        "HouseholdFloor.sum_after",
+        "HouseholdFloor.hh_step",
+        "HouseholdFloor.household_floor"
+      ],
+      "lint_warnings": 3
+    },
+    "DisputeCost": {
+      "stage": 779,
+      "title": "DISPUTE_COST",
+      "source": "formal/DisputeCost.lean",
+      "source_sha256": "570550a31a2616ff29cae2ad7040a03649bef3b6486e83cb03dc6d4f08347bb4",
+      "audit_log": "evidence/axioms/DisputeCost.txt",
+      "audit_log_sha256": "778d862c717a8ad733a1740b880b6c7a033e9867e223862bb3a4857fa7166364",
+      "audited_declarations": [
+        "DisputeCost.costD_le_fund",
+        "DisputeCost.accountsD",
+        "DisputeCost.dstep_zero",
+        "DisputeCost.dpath_exists_unique"
+      ],
+      "lint_warnings": 2
+    },
+    "LogPlusOverlap": {
+      "stage": 780,
+      "title": "LOG_PLUS_OVERLAP",
+      "source": "formal/LogPlusOverlap.lean",
+      "source_sha256": "93399b35425835ff257bdf3bf36b9110da3346c47858cf4324d2a03fad335acb",
+      "audit_log": "evidence/axioms/LogPlusOverlap.txt",
+      "audit_log_sha256": "9e9d53746f50d3a17bd6fcb0b3541412883647dd50961eff64cc2cbfbaa7b5b0",
+      "audited_declarations": [
+        "LogPlusOverlap.tangent",
+        "LogPlusOverlap.floor_g",
+        "LogPlusOverlap.prof_unique",
+        "LogPlusOverlap.planner_vi_g",
+        "LogPlusOverlap.house_optimal",
+        "LogPlusOverlap.logplus_exists"
+      ],
+      "lint_warnings": 10
+    },
+    "ShareFloor": {
+      "stage": 781,
+      "title": "SHARE_FLOOR",
+      "source": "formal/ShareFloor.lean",
+      "source_sha256": "dee1ded88f998d79793ef6f2c932bc5e4a580364bb2acc61f0ff717d7c0d4bb1",
+      "audit_log": "evidence/axioms/ShareFloor.txt",
+      "audit_log_sha256": "3d15c9dc92639f961cda533de1794d77e4c1e11a92249c3abc9d06cae0f6a42f",
+      "audited_declarations": [
+        "ShareFloor.after_ge_own",
+        "ShareFloor.surplus_floor",
+        "ShareFloor.share_step",
+        "ShareFloor.share_floor",
+        "ShareFloor.share_floor_prim",
+        "ShareFloor.floor_pos"
+      ],
+      "lint_warnings": 1
+    },
+    "DelayedClaims": {
+      "stage": 782,
+      "title": "DELAYED_CLAIMS",
+      "source": "formal/DelayedClaims.lean",
+      "source_sha256": "e4ab9d71e85bb72909827130d5d1950b172870cf6133d7c8bc901c751d431d80",
+      "audit_log": "evidence/axioms/DelayedClaims.txt",
+      "audit_log_sha256": "3f6f8ef9373539c3c70fdedc25cedfc802d5eb2e3494a6f0cde0821e18b65d73",
+      "audited_declarations": [
+        "DelayedClaims.path_nonneg",
+        "DelayedClaims.net_eq",
+        "DelayedClaims.back_res",
+        "DelayedClaims.no_idle",
+        "DelayedClaims.cleared",
+        "DelayedClaims.clear_by",
+        "DelayedClaims.no_loss",
+        "DelayedClaims.fund_accounts",
+        "DelayedClaims.pay_mono",
+        "DelayedClaims.full_filing_expect"
+      ],
+      "lint_warnings": 0
+    },
+    "ConcaveApprox": {
+      "stage": 783,
+      "title": "CONCAVE_APPROX",
+      "source": "formal/ConcaveApprox.lean",
+      "source_sha256": "4c960e8369489863f16e5a2dabec87fbfdddfb90cf461582b0369a378f75cf5c",
+      "audit_log": "evidence/axioms/ConcaveApprox.txt",
+      "audit_log_sha256": "2e48ecca7fb2abd8927aafc81ed6d6ee43bd1894f3b399edb45841a8aa60021c",
+      "audited_declarations": [
+        "ConcaveApprox.Pε_compact",
+        "ConcaveApprox.infc_ge",
+        "ConcaveApprox.infc_abs_lip",
+        "ConcaveApprox.approx",
+        "ConcaveApprox.approx_decomposition"
+      ],
+      "lint_warnings": 13
+    },
+    "CommonSpan": {
+      "stage": 784,
+      "title": "COMMON_SPAN",
+      "source": "formal/CommonSpan.lean",
+      "source_sha256": "75e92a712ee6f89b87ad9a402fe226eb0e97d84677465a67dde7324d96fb315d",
+      "audit_log": "evidence/axioms/CommonSpan.txt",
+      "audit_log_sha256": "501b31799dcfae98828d5fe8b51f3adfb5bbed98af116f5aaa25fdd42bef086f",
+      "audited_declarations": [
+        "CommonSpan.span_price",
+        "CommonSpan.span_common",
+        "CommonSpan.diff_orth",
+        "CommonSpan.common_kernel",
+        "CommonSpan.long_bound",
+        "CommonSpan.joint_failure_common"
+      ],
+      "lint_warnings": 0
+    },
+    "StepSlope": {
+      "stage": 785,
+      "title": "STEP_SLOPE",
+      "source": "formal/StepSlope.lean",
+      "source_sha256": "be5cdb14b1579e5aff867d71018ab9c0e767f171958f1251c1c403014e16073a",
+      "audit_log": "evidence/axioms/StepSlope.txt",
+      "audit_log_sha256": "5a470ac024d1e6173e1be61a80e0f39cc7beb82f02c009f0599246b9d097e967",
+      "audited_declarations": [
+        "StepSlope.f_eq_V",
+        "StepSlope.sav_mem",
+        "StepSlope.sav_opt",
+        "StepSlope.savr_slope",
+        "StepSlope.fixed_unique",
+        "StepSlope.step_unique",
+        "StepSlope.a_strictMono",
+        "StepSlope.continuum",
+        "StepSlope.continuum_opt"
+      ],
+      "lint_warnings": 0
+    },
+    "LogContinuous": {
+      "stage": 786,
+      "title": "LOG_CONTINUOUS",
+      "source": "formal/LogContinuous.lean",
+      "source_sha256": "45833b20fefaba85daf5d87189676371e590b90d7a52dd64c345b562c8ed3316",
+      "audit_log": "evidence/axioms/LogContinuous.txt",
+      "audit_log_sha256": "f1011cd308d84a671550e15b294948e6340013e364cb579934c0418f6f9a5669",
+      "audited_declarations": [
+        "LogContinuous.obj_hom",
+        "LogContinuous.bound",
+        "LogContinuous.T_hom",
+        "LogContinuous.bellman",
+        "LogContinuous.iterate_hom",
+        "LogContinuous.coef_sub",
+        "LogContinuous.value_iteration",
+        "LogContinuous.unique_hom"
+      ],
+      "lint_warnings": 2
+    },
+    "FundedCycle": {
+      "stage": 787,
+      "title": "FUNDED_CYCLE",
+      "source": "formal/FundedCycle.lean",
+      "source_sha256": "38bdfcb7557ce6b755ec63ceae254bf7096bc5c91e5b95484d2fc52843768314",
+      "audit_log": "evidence/axioms/FundedCycle.txt",
+      "audit_log_sha256": "969feec9be20d03206cd37bfb5a41ae27ad8f630e14f1e9812c2d4265cdb34d8",
+      "audited_declarations": [
+        "FundedCycle.claims_capped",
+        "FundedCycle.paid_le_admitted",
+        "FundedCycle.paid_attested",
+        "FundedCycle.fund_lower",
+        "FundedCycle.funded_accounts",
+        "FundedCycle.fund_change",
+        "FundedCycle.fund_grows_iff",
+        "FundedCycle.fstep_exists",
+        "FundedCycle.fstep_pos",
+        "FundedCycle.fstep_unique",
+        "FundedCycle.fstep_accounts",
+        "FundedCycle.gpath_exists_unique",
+        "FundedCycle.fund_floor",
+        "FundedCycle.reserve_income_lower",
+        "FundedCycle.executed_certified",
+        "FundedCycle.logs_certified",
+        "FundedCycle.logs_prefix",
+        "FundedCycle.replay"
+      ],
+      "lint_warnings": 15
+    },
+    "FundedReturn": {
+      "stage": 788,
+      "title": "FUNDED_RETURN",
+      "source": "formal/FundedReturn.lean",
+      "source_sha256": "5d8d699eea4e6ffcaad979ad13892298e63b16ac13b40b40c183a013b5b28342",
+      "audit_log": "evidence/axioms/FundedReturn.txt",
+      "audit_log_sha256": "e2d815d36fe5520e924bde7311385f74b818c03ba29b71fbd7795f6a3ce77cb8",
+      "audited_declarations": [
+        "GatedPath.gated_path",
+        "GatedPath.executed_certified",
+        "GatedPath.logs_certified",
+        "GatedPath.logs_prefix",
+        "GatedPath.replay",
+        "FundedReturn.div_nonneg",
+        "FundedReturn.dividend_zero_of_fail",
+        "FundedReturn.rstep_exists",
+        "FundedReturn.return_lower",
+        "FundedReturn.rstep_pos",
+        "FundedReturn.rstep_unique",
+        "FundedReturn.return_accounts",
+        "FundedReturn.long_floor",
+        "FundedReturn.long_income_floor"
+      ],
+      "lint_warnings": 7
+    },
+    "DisputedFund": {
+      "stage": 790,
+      "title": "DISPUTED_FUND",
+      "source": "formal/DisputedFund.lean",
+      "source_sha256": "6aac19d9bc829d6be32f47690318c6dbd2a9381b4197e0de4c601efc06f442f5",
+      "audit_log": "evidence/axioms/DisputedFund.txt",
+      "audit_log_sha256": "56233e38f427ffd64c9ba9cfd688c4783159140ca35d328a5ed6841bfdb66764",
+      "audited_declarations": [
+        "DisputedFund.upd1_ok",
+        "DisputedFund.no_overpay1",
+        "DisputedFund.cstep_exists",
+        "DisputedFund.cstep_pos",
+        "DisputedFund.cstep_unique",
+        "DisputedFund.paid_due_process",
+        "DisputedFund.disputed_unpaid",
+        "DisputedFund.no_overpay",
+        "DisputedFund.cpath_exists_unique",
+        "DisputedFund.rejected_stays",
+        "DisputedFund.rejected_never_paid"
+      ],
+      "lint_warnings": 7
+    },
+    "FormedCycle": {
+      "stage": 791,
+      "title": "FORMED_CYCLE",
+      "source": "formal/FormedCycle.lean",
+      "source_sha256": "8896cf0480ce730ba19ed198ae2656e8ae5d2d4f0a8417c99c9739afc8f08409",
+      "audit_log": "evidence/axioms/FormedCycle.txt",
+      "audit_log_sha256": "983bef8452078df131feb30dbc7bc46a7fca57e9cf0c93bc074b81cacf7c7189",
+      "audited_declarations": [
+        "FormedCycle.resources_pos",
+        "FormedCycle.seed_ok",
+        "FormedCycle.seed_accounts",
+        "FormedCycle.formed_cycle",
+        "FormedCycle.formation_to_cycle"
+      ],
+      "lint_warnings": 2
+    },
+    "DividendFloor": {
+      "stage": 792,
+      "title": "DIVIDEND_FLOOR",
+      "source": "formal/DividendFloor.lean",
+      "source_sha256": "d6200758b73854280ee561bdc9f748cb007cb3264011e5caa6955207f5a160b6",
+      "audit_log": "evidence/axioms/DividendFloor.txt",
+      "audit_log_sha256": "9d8ed736569fe06ef8c78e3bac15a4487dc7c9962c69f5ef8fdc0aefc0198cc5",
+      "audited_declarations": [
+        "DividendFloor.volume_lower",
+        "DividendFloor.dividend_lower",
+        "DividendFloor.dividend_primitive",
+        "DividendFloor.nS_lower",
+        "DividendFloor.savings_lower",
+        "DividendFloor.primitive_floor",
+        "DividendFloor.primitive_d_pos",
+        "DividendFloor.m_exists"
+      ],
+      "lint_warnings": 0
+    },
+    "FormedDispute": {
+      "stage": 793,
+      "title": "FORMED_DISPUTE",
+      "source": "formal/FormedDispute.lean",
+      "source_sha256": "5102e5b5425c8f9d8f586dee9dc603a2132f65185392106d4700a87f40d3a0d5",
+      "audit_log": "evidence/axioms/FormedDispute.txt",
+      "audit_log_sha256": "44a0da7d9e72782a336ee8df1101a0ada939e13dae513a596c3a0893870c4807",
+      "audited_declarations": [
+        "FormedDispute.empty_ok",
+        "FormedDispute.start_ok",
+        "FormedDispute.formed_dispute",
+        "FormedDispute.formation_dispute"
+      ],
+      "lint_warnings": 0
+    },
+    "AnticipatedCycle": {
+      "stage": 794,
+      "title": "ANTICIPATED_CYCLE",
+      "source": "formal/AnticipatedCycle.lean",
+      "source_sha256": "65e887e59c8c086fd613b29474bcc2f34d673a38cc1f2bfb565ffc8814e36dc0",
+      "audit_log": "evidence/axioms/AnticipatedCycle.txt",
+      "audit_log_sha256": "181f855998eb4a0058dacc7282953a3ea831d06021654683062d2fca57dc8bdb",
+      "audited_declarations": [
+        "AnticipatedCycle.unit_le",
+        "AnticipatedCycle.future_eq",
+        "AnticipatedCycle.seed_ok'",
+        "AnticipatedCycle.joint_consistent",
+        "AnticipatedCycle.joint_path",
+        "AnticipatedCycle.joint_admissible",
+        "AnticipatedCycle.joint_unique",
+        "AnticipatedCycle.joint_exists",
+        "AnticipatedCycle.joint_iff"
       ],
       "lint_warnings": 0
     }

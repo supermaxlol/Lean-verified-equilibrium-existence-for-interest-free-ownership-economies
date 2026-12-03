@@ -33,6 +33,7 @@ def X : ℕ → (ℕ → A) → (H → ℝ) → (H → ℝ)
   | 0, _, x => x
   | n + 1, ω, x => X n (shift ω) (Φ g e (ω 0, x))
 
+omit [Nonempty H] [MeasurableSpace A] in
 /-- The forward chain applies the states in time order. -/
 theorem X_succ' (n : ℕ) (ω : ℕ → A) (x : H → ℝ) :
     X g e (n + 1) ω x = Φ g e (ω n, X g e n ω x) := by
@@ -43,6 +44,7 @@ theorem X_succ' (n : ℕ) (ω : ℕ → A) (x : H → ℝ) :
     rw [ih (shift ω)]
     rfl
 
+omit [Nonempty H] in
 theorem X_measurable₂ (hΦ : Measurable (Φ g e)) :
     ∀ n, Measurable fun p : (ℕ → A) × (H → ℝ) => X g e n p.1 p.2 := by
   intro n

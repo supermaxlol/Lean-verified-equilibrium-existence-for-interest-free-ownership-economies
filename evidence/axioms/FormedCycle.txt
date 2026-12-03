@@ -1,0 +1,5 @@
+'FormedCycle.resources_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedCycle.seed_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedCycle.seed_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedCycle.formed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedCycle.formation_to_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'CrraZeroState.u0_eq_ut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.u0_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.EU0_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.crra_strictQC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.crra_prices_unique0' depends on axioms: [propext, Classical.choice, Quot.sound]

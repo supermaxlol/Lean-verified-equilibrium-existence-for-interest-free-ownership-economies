@@ -36,7 +36,7 @@ theorem lmed_least {w t : ι → ℝ} (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w
   have hS : S ∈ big w := mem_insert_of_mem (mem_filter.2 ⟨mem_univ _, hm⟩)
   have hne := big_ne hw hW hS
   have hle : lmed w t ≤ top t S := inf'_le (top t) hS
-  rw [top, dif_pos hne] at hle
+  rw [top, dite_eq_left hne] at hle
   exact hle.trans (sup'_le hne t fun k hk => (mem_filter.1 hk).2)
 
 /-- The anticipation-free tie rule: the lowest undefeated rate. -/

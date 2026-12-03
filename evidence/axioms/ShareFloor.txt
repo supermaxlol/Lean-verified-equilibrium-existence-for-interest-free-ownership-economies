@@ -1,0 +1,6 @@
+'ShareFloor.after_ge_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.surplus_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.share_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.share_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.share_floor_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -39,6 +39,7 @@ def StrictQC (M : ι → (J → ℝ) → ℝ) : Prop :=
   ∀ k (z w : J → ℝ), z ∈ C → w ∈ C → 0 < M k z → M k z = M k w → z ≠ w →
     M k z < M k ((1 / 2 : ℝ) • z + (1 / 2 : ℝ) • w)
 
+omit [DecidableEq J] in
 /-- (i) Holdings are unique. -/
 theorem holdings_unique (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z)
     (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hsq : StrictQC M) (hB : ∀ k, 0 < B k)

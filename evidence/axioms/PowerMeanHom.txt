@@ -1,0 +1,5 @@
+'PowerMeanHom.pm_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMeanHom.pm_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMeanHom.pm_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMeanHom.power_mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMeanHom.pm_concave' depends on axioms: [propext, Classical.choice, Quot.sound]

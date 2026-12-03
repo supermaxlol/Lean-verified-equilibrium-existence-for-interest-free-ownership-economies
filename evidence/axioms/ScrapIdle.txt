@@ -1,0 +1,4 @@
+'ScrapIdle.sstep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScrapIdle.scrap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScrapIdle.idle_scrapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScrapIdle.spath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

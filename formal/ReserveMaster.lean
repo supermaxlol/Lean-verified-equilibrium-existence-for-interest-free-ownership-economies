@@ -72,6 +72,7 @@ def ROk (p : RSt Hh J) : Prop := (∀ h, 0 < p.1 h) ∧ (∀ j, 0 ≤ p.2.1 j) �
 
 variable {Av : (J → ℝ) → Finset J}
 
+omit [Fintype J] in
 /-- (i) A next state exists. -/
 theorem rstep_exists [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
     (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh) {y : Hh → ℝ} (hy : ∀ h, 0 < y h) (β : ℝ)
@@ -105,6 +106,7 @@ theorem rstep_pos {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X
     have h5 := mul_nonneg (hr0 j) h3
     linarith
 
+omit [Fintype J] in
 /-- (ii) The next state is unique, for any number of issues. -/
 theorem rstep_unique {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh} {y : Hh → ℝ} (hy : ∀ h, 0 < y h)
     {β : ℝ} {F : Sx → J → Prop} {dS : Sx → J → ℝ} {lr : J → ℝ} {p : RSt Hh J} (hS : ∀ h, 0 < p.1 h)
@@ -145,6 +147,7 @@ theorem rpath_exists_unique [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
       rw [ih] at h1
       exact rstep_unique hy (g n).2.1 h1 (hstep n)
 
+omit [Fintype J] in
 /-- A failed project carries no capacity forward. -/
 theorem reserve_failed {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh} {y : Hh → ℝ} {β : ℝ}
     {F : Sx → J → Prop} {dS : Sx → J → ℝ} {lr : J → ℝ} {p p' : RSt Hh J} {ξ : Ξ} {s : Sx}

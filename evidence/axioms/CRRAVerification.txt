@@ -1,0 +1,5 @@
+'CRRAVerification.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAVerification.val_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAVerification.util_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAVerification.limit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAVerification.greedy_attains' depends on axioms: [propext, Classical.choice, Quot.sound]

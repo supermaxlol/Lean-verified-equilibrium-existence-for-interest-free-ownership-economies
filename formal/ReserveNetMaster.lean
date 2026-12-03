@@ -46,6 +46,7 @@ def NVStep (Av : (J → ℝ) → Finset J) (P : ∀ X : J → ℝ, Ξ → (J →
 
 variable {Av : (J → ℝ) → Finset J}
 
+omit [Fintype J] in
 theorem nvstep_exists [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
     (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh) {y : Hh → ℝ} (hy : ∀ h, 0 < y h)
     (Lam : RSt Hh J → Ξ → Sx → ℝ) (Inc : RSt Hh J → Ξ → Sx → (Hh → ℝ) → (J → ℝ) → Hh → ℝ)
@@ -80,6 +81,7 @@ theorem nvstep_pos {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av 
     have h5 := mul_nonneg (hr0 j) h3
     linarith
 
+omit [Fintype J] in
 theorem nvstep_unique {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh} {y : Hh → ℝ} (hy : ∀ h, 0 < y h)
     {Lam : RSt Hh J → Ξ → Sx → ℝ} {Inc : RSt Hh J → Ξ → Sx → (Hh → ℝ) → (J → ℝ) → Hh → ℝ}
     {F : Sx → J → Prop} {dS : Sx → J → ℝ} {lr : J → ℝ} {p : RSt Hh J} (hS : ∀ h, 0 < p.1 h)

@@ -1,0 +1,8 @@
+'LogContinuous.obj_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.T_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.iterate_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.coef_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.value_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.unique_hom' depends on axioms: [propext, Classical.choice, Quot.sound]

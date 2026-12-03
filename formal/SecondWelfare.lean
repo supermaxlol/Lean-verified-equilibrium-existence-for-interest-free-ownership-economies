@@ -31,7 +31,7 @@ theorem supporting_prices_of_separation
     intro x
     have hx : x = ∑ s, x s • Pi.single s (1:ℝ) := by
       funext j
-      simp [Finset.sum_apply, Pi.single_apply, Finset.sum_ite_eq']
+      simp [Finset.sum_apply, Pi.single_apply]
     conv_lhs => rw [hx]
     rw [map_sum]
     exact Finset.sum_congr rfl (fun s _ => by rw [map_smul, smul_eq_mul]; ring)
@@ -41,7 +41,7 @@ theorem supporting_prices_of_separation
     exact Finset.sum_congr rfl (fun s _ => by ring)
   refine ⟨fun s => - f (Pi.single s 1), ?_, ?_⟩
   · by_contra hall
-    push_neg at hall
+    push Not at hall
     obtain ⟨a, ha⟩ := hBne
     have hfa : f a = 0 := by
       have := hpx a; rw [show (∑ s, (- f (Pi.single s 1)) * a s) = 0 from ?_] at this

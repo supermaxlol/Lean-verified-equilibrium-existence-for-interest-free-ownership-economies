@@ -376,4 +376,8 @@ roots = [
   "LemonsLoop",
   "ProductivityResale",
   "ShockRange",
+  "StepMultiple", "UndominatedRates", "CRRAValueIteration", "CRRAVerification", "CRRAContinuous", "LemonsActive", "ConcaveRevealed", "LogShockR",
+  "KernelSplit", "PowerMeanHom", "CrraZeroState", "ClaimantHouseholds", "ScrapIdle", "HouseholdFloor", "DisputeCost", "LogPlusOverlap",
+  "ShareFloor", "DelayedClaims", "ConcaveApprox", "CommonSpan", "StepSlope", "LogContinuous", "FundedCycle", "FundedReturn",
+  "DisputedFund", "FormedCycle", "HalfWeightTie", "DividendFloor", "FormedDispute", "AnticipatedCycle"
 ]

@@ -1,0 +1,6 @@
+'CRRAValueIteration.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAValueIteration.T_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAValueIteration.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAValueIteration.value_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAValueIteration.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAValueIteration.hom_concave' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -55,7 +55,7 @@ theorem demand_optimal {π q x : S → ℝ} {w : ℝ} (hπ : ∀ s, 0 < π s) (h
     have hl := Real.log_le_sub_one_of_pos (div_pos (hx s) (hxs s))
     rw [Real.log_div (hx s).ne' (hxs s).ne'] at hl
     have e : π s * (x s / xstar π w q s - 1) = q s * x s / w - π s := by
-      unfold xstar; have := (hπ s).ne'; have := (hq s).ne'; field_simp <;> ring
+      unfold xstar; have := (hπ s).ne'; have := (hq s).ne'; field_simp
     nlinarith [mul_le_mul_of_nonneg_left hl (hπ s).le]
   have hsum := sum_le_sum fun s (_ : s ∈ (univ : Finset S)) => hterm s
   have hR : ∑ s, (q s * x s / w - π s) = (∑ s, q s * x s) / w - 1 := by
@@ -66,6 +66,7 @@ theorem demand_optimal {π q x : S → ℝ} {w : ℝ} (hπ : ∀ s, 0 < π s) (h
   have : (∑ s, q s * x s) / w ≤ 1 := (div_le_one hw).mpr hb
   linarith
 
+omit [Fintype S] in
 theorem pibar_pos {θ : I → ℝ} {π : I → S → ℝ} [Nonempty I] (hθ : ∀ i, 0 < θ i) (hπ : ∀ i s, 0 < π i s)
     (s : S) : 0 < pibar θ π s :=
   sum_pos (fun i _ => mul_pos (hθ i) (hπ i s)) univ_nonempty

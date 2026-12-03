@@ -34,6 +34,7 @@ theorem priceAdjust_nonempty (x : S → ℝ) : (priceAdjust x).Nonempty := by
   obtain ⟨q, hq, hmax⟩ := priceSimplex_compact.exists_isMaxOn priceSimplex_nonempty hcont
   exact ⟨q, hq, fun q' hq' => hmax hq'⟩
 
+omit [Nonempty S] in
 theorem priceAdjust_convex (x : S → ℝ) : Convex ℝ (priceAdjust x) := by
   intro a ha b hb α β hα hβ hαβ
   refine ⟨priceSimplex_convex ha.1 hb.1 hα hβ hαβ, fun q' hq' => ?_⟩
@@ -93,7 +94,7 @@ theorem setValued_gnd
             (∑ s, q' s * w.1.1.2 s) ≤ (∑ s, w.2.1 s * w.1.1.2 s)}
           = ⋂ q', ⋂ (_ : q' ∈ priceSimplex S),
               {w : D × V | (∑ s, q' s * w.1.1.2 s) ≤ (∑ s, w.2.1 s * w.1.1.2 s)} := by
-        ext w; simp only [Set.mem_iInter, Set.mem_setOf_eq]
+        ext w; simp only [Set.mem_iInter, Set.mem_ofPred_eq]
       rw [hrw]
       refine isClosed_iInter (fun q' => isClosed_iInter (fun _ => isClosed_le ?_ ?_))
       · exact continuous_finsetSum _ (fun s _ =>
@@ -106,9 +107,9 @@ theorem setValued_gnd
                 (∑ s, q' s * w.1.1.2 s) ≤ (∑ s, w.2.1 s * w.1.1.2 s)})
           ∩ {w : D × V | w.2.2 ∈ Z w.1.1.1} := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, hΦ]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, hΦ]
       rw [Set.mem_prod]
-      simp only [priceAdjust, Set.mem_setOf_eq]
+      simp only [priceAdjust, Set.mem_ofPred_eq]
     show IsClosed {w : D × V | w.2 ∈ Φ w.1}
     rw [heq]
     exact (hSet1a.inter hSet1b).inter hSet2

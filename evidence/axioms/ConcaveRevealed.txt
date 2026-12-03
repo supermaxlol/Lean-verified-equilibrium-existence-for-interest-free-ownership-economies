@@ -1,0 +1,8 @@
+'ConcaveRevealed.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.afriat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.U_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -61,6 +61,7 @@ theorem sh_sum (n : ℕ) : ∑ k, sh S n k = 1 := by
 
 include hstep
 
+omit [Nonempty A] in
 theorem raw_eq (n : ℕ) (k : H) : raw (sh S n) (g (ω n)) (e (ω n)) k = S (n + 1) k / tot S n := by
   have ht := (tot_pos hS n).ne'
   unfold raw sh
@@ -103,6 +104,7 @@ theorem log_tot (n : ℕ) :
 
 end Path
 
+omit [Nonempty A] in
 /-- The growth factor is at least `ε`. -/
 theorem Γ_ge (hb : Bounds g e G ε D) {x : H → ℝ} (hx : ∀ h, 0 ≤ x h) (a : A) : ε ≤ Γ g e a x := by
   obtain ⟨h0⟩ := ‹Nonempty H›
@@ -112,6 +114,7 @@ theorem Γ_ge (hb : Bounds g e G ε D) {x : H → ℝ} (hx : ∀ h, 0 ≤ x h) (
     _ ≤ ∑ k, (x k * g a k + e a k) :=
         sum_le_sum fun k _ => le_add_of_nonneg_left (mul_nonneg (hx k) (hb.hg a k))
 
+omit [Nonempty H] [Nonempty A] in
 /-- The growth factor is at most `D`. -/
 theorem Γ_le (hb : Bounds g e G ε D) {x : H → ℝ} (hx : ∀ h, 0 ≤ x h) (hx1 : ∑ k, x k = 1) (a : A) :
     Γ g e a x ≤ D := by
@@ -214,6 +217,7 @@ theorem rate_gap (hb : Bounds g e G ε D) {x₀ : H → ℝ} (hxφ : ∀ h, ε /
 
 /-! (ii) The ergodic average along the stationary share process. -/
 
+omit [Nonempty A] in
 lemma T_iter (t : ℕ) (ω : ℤ → A) (i : ℤ) : (T^[t] ω) i = ω (i + t) := by
   induction t generalizing ω with
   | zero => simp
@@ -230,6 +234,7 @@ lemma past_iter (t : ℕ) (ω : ℤ → A) : past (T^[t] ω) 0 = past ω t := by
 /-- The stationary log growth factor at time `0`. -/
 def φ (g e : A → H → ℝ) (x₀ : H → ℝ) (ω : ℤ → A) : ℝ := Real.log (Γ g e (ω 0) (X g e x₀ ω 0))
 
+omit [Nonempty H] in
 lemma φ_iter (x₀ : H → ℝ) (t : ℕ) (ω : ℤ → A) :
     φ g e x₀ (T^[t] ω) = Real.log (Γ g e (ω t) (X g e x₀ ω t)) := by
   unfold φ X

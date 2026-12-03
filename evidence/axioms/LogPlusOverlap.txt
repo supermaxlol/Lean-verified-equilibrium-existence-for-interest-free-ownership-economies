@@ -1,0 +1,6 @@
+'LogPlusOverlap.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPlusOverlap.floor_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPlusOverlap.prof_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPlusOverlap.planner_vi_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPlusOverlap.house_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPlusOverlap.logplus_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,15 +30,19 @@ structure Opt (R : Sx → J → ℝ) (q : J → ℝ) (W : ℝ) (v₀ : J → ℝ
     U x m < U y m'
   best : ∀ v, cost q v ≤ W → U (pay R v) (W - cost q v) ≤ U (pay R v₀) (W - cost q v₀)
 
+omit [Fintype Sx] [DecidableEq Sx] [DecidableEq J] in
 theorem pay_add (R : Sx → J → ℝ) (v w : J → ℝ) (s : Sx) : pay R (v + w) s = pay R v s + pay R w s := by
   simp [pay, mul_add, Finset.sum_add_distrib]
 
+omit [Fintype Sx] [DecidableEq Sx] [DecidableEq J] in
 theorem pay_sub (R : Sx → J → ℝ) (v w : J → ℝ) (s : Sx) : pay R (v - w) s = pay R v s - pay R w s := by
   simp [pay, mul_sub, Finset.sum_sub_distrib]
 
+omit [DecidableEq J] in
 theorem cost_add (q v w : J → ℝ) : cost q (v + w) = cost q v + cost q w := by
   simp [cost, mul_add, Finset.sum_add_distrib]
 
+omit [DecidableEq J] in
 theorem cost_sub (q v w : J → ℝ) : cost q (v - w) = cost q v - cost q w := by
   simp [cost, mul_sub, Finset.sum_sub_distrib]
 
@@ -61,17 +65,19 @@ theorem zero_cost (o : Opt R q W v₀ U) {v : J → ℝ} (hv : ∀ s, pay R v s 
 def hedge (b : Sx → J) (j : J) (c : Sx → ℝ) : J → ℝ :=
   fun j' => (if j' = j then 1 else 0) - ∑ s', if j' = b s' then c s' else 0
 
+omit [DecidableEq Sx] in
 theorem hedge_pay (b : Sx → J) (j : J) (c : Sx → ℝ) (s : Sx) :
     pay R (hedge b j c) s = R s j - ∑ s', R s (b s') * c s' := by
   simp only [pay, hedge, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.mul_sum]
   rw [Finset.sum_comm]
   simp [Finset.sum_ite_eq']
 
+omit [DecidableEq Sx] in
 theorem hedge_cost (b : Sx → J) (j : J) (c : Sx → ℝ) :
     cost q (hedge b j c) = q j - ∑ s', q (b s') * c s' := by
   simp only [cost, hedge, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.mul_sum]
   rw [Finset.sum_comm]
   simp [Finset.sum_ite_eq']
 

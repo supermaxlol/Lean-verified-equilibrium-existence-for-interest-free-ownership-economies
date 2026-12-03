@@ -20,6 +20,7 @@ namespace AggregateSets
 
 variable {ι S : Type*} [Fintype ι] [Fintype S]
 
+omit [Fintype S] in
 /-- A finite Minkowski sum of convex sets in `S → ℝ` is convex. -/
 theorem convex_finsetSum (A : ι → Set (S → ℝ)) (hA : ∀ i, Convex ℝ (A i)) :
     Convex ℝ (∑ i, A i) := by
@@ -27,6 +28,7 @@ theorem convex_finsetSum (A : ι → Set (S → ℝ)) (hA : ∀ i, Convex ℝ (A
   refine Finset.sum_induction A (Convex ℝ) (fun a b ha hb => ha.add hb) ?_ (fun i _ => hA i)
   exact convex_singleton 0
 
+omit [Fintype S] in
 /-- If one summand of a finite Minkowski sum in `S → ℝ` is open, the whole sum is open. -/
 theorem isOpen_finsetSum_of_open (A : ι → Set (S → ℝ)) (i₀ : ι) (hi₀ : IsOpen (A i₀)) :
     IsOpen (∑ i, A i) := by

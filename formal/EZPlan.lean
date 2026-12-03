@@ -96,6 +96,7 @@ lemma Uinv_mono {x y : ℝ} (hρ0 : ρ ≠ 0) (hx : 0 < ρ * x) (hy : 0 < ρ * y
 
 lemma Uinv_pos {x : ℝ} (hx : 0 < ρ * x) : 0 < Uinv ρ x := Real.rpow_pos_of_pos hx _
 
+omit [Fintype S] in
 lemma Co_pos {β : ℝ} (hβ : 0 < β) {m : ℕ → List S → ℝ} (hm : ∀ n h, 0 < m n h) (n : ℕ)
     (h : List S) : 0 < Co ρ β m n h := by
   cases n with
@@ -114,7 +115,7 @@ variable {ρ β : ℝ} {G : List S → (S → ℝ) → ℝ} {R : List S → S �
 theorem plan_bound (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 < β)
     (hGmono : ∀ h (v w : S → ℝ), (∀ s, 0 ≤ v s) → (∀ s, v s ≤ w s) → G h v ≤ G h w)
     (hGpos : ∀ h (v : S → ℝ), (∀ s, 0 < v s) → 0 < G h v)
-    (hR : ∀ h s j, 0 ≤ R h s j) (hm : ∀ n h, 0 < m n h)
+    (_hR : ∀ h s j, 0 ≤ R h s j) (hm : ∀ n h, 0 < m n h)
     (hbound : ∀ n h (z : J → ℝ), (∀ j, 0 ≤ z j) →
       Mt (G h) (wt ρ β m n h) (R h) z ≤ m n h * ∑ j, q h j * z j)
     (cp : ℕ → List S → ℝ → ℝ) (zp : ℕ → List S → ℝ → J → ℝ) :
@@ -210,6 +211,7 @@ theorem plan_attained (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 < β)
     rw [← hatt, mul_one]
     rfl
 
+omit [Fintype S] in
 /-- (iii) The explicit policy is feasible. -/
 theorem explicit_feasible (hβ : 0 < β) (hm : ∀ n h, 0 < m n h)
     {zs : ℕ → List S → J → ℝ} (hzs : ∀ n h j, 0 ≤ zs n h j) (hq : ∀ n h, ∑ j, q h j * zs n h j = 1)

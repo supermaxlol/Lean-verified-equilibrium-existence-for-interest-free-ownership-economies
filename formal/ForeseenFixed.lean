@@ -31,6 +31,7 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι]
 def big (w : ι → ℝ) : Finset (Finset ι) :=
   insert Finset.univ (Finset.univ.filter fun S => ∑ k, w k ≤ 2 * ∑ k ∈ S, w k)
 
+omit [Nonempty ι] in
 theorem big_nonempty (w : ι → ℝ) : (big w).Nonempty := Finset.insert_nonempty _ _
 
 /-- A coalition's highest favourite. -/
@@ -41,6 +42,7 @@ def lmed (w t : ι → ℝ) : ℝ := (big w).inf' (big_nonempty w) (top t)
 
 variable {w : ι → ℝ}
 
+omit [Nonempty ι] in
 theorem big_weight (hw : ∀ k, 0 ≤ w k) {S : Finset ι} (hS : S ∈ big w) :
     ∑ k, w k ≤ 2 * ∑ k ∈ S, w k := by
   rcases Finset.mem_insert.1 hS with h | h
@@ -90,7 +92,7 @@ theorem lmed_upper (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ
   have hLne := big_ne hw hW hL
   obtain ⟨i, hi, htop⟩ := Finset.exists_mem_eq_sup' hLne t
   have hle : m ≤ top t L := Finset.inf'_le (top t) hL
-  rw [top, dif_pos hLne, htop] at hle
+  rw [top, dite_eq_left hLne, htop] at hle
   exact absurd (Finset.mem_filter.1 hi).2 (not_lt.2 hle)
 
 /-- (ii) The median is one of the favourites. -/
@@ -105,9 +107,9 @@ theorem lmed_cont {f : ι → ℝ → ℝ} {D : Set ℝ} (hf : ∀ k, Continuous
   unfold lmed
   refine ContinuousOn.finset_inf'_apply (big_nonempty w) fun S _ => ?_
   by_cases hS : S.Nonempty
-  · simp only [top, dif_pos hS]
+  · simp only [top, dite_eq_left hS]
     exact ContinuousOn.finset_sup'_apply hS fun k _ => hf k
-  · simp only [top, dif_neg hS]
+  · simp only [top, dite_eq_right hS]
     exact continuousOn_const
 
 /-- (iv) Some anticipated rate is the weighted median of the favourites it induces. -/

@@ -44,7 +44,7 @@ theorem separating_price (B : Set (S → ℝ)) (hBconv : Convex ℝ B) (hBopen :
     exact Finset.sum_congr rfl (fun s _ => by ring)
   refine ⟨fun s => - p0 s, ?_, ?_⟩
   · by_contra hall
-    push_neg at hall
+    push Not at hall
     obtain ⟨a, ha⟩ := hBne
     have hfa : f a = 0 := by
       have h0 : ∑ s, (- p0 s) * a s = 0 :=

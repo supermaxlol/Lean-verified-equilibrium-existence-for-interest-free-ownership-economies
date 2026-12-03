@@ -54,6 +54,7 @@ theorem Zb_mem (hc : Contracting T K C κ) {x : Y} (hx : x ∈ K) : ∀ n ω, Zb
   | zero => intro ω; exact hx
   | succ n ih => intro ω; exact hc.maps _ _ (ih (shift ω))
 
+omit [MetricSpace Y] in
 /-- Backward composition, peeling off the last map. -/
 theorem Zb_succ' (T : A → Y → Y) (n : ℕ) (ω : ℕ → A) (x : Y) :
     Zb T (n + 1) ω x = Zb T n ω (T (ω n) x) := by
@@ -104,6 +105,7 @@ theorem Zlim_fixed (hc : Contracting T K C κ) {x₀ : Y} (hx : x₀ ∈ K) (ω 
 
 variable [MeasurableSpace A] [MeasurableSpace Y] [BorelSpace Y]
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem Zb_measurable₂ (hT : Measurable (Ψ T)) :
     ∀ n, Measurable fun p : (ℕ → A) × Y => Zb T n p.1 p.2 := by
   intro n
@@ -158,6 +160,7 @@ def P (T : A → Y → Y) (F : Y → ℝ≥0∞) (y : Y) : ℝ≥0∞ := ∫⁻ 
 /-- `n`-step backward average. -/
 def gn (T : A → Y → Y) (n : ℕ) (F : Y → ℝ≥0∞) (y : Y) : ℝ≥0∞ := ∫⁻ ω, F (Zb T n ω y) ∂(μ∞)
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem P_measurable (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measurable F) :
     Measurable (P ν T F) := by
   have : Measurable fun p : Y × A => F (Ψ T (p.2, p.1)) :=
@@ -207,7 +210,7 @@ theorem unique (hc : Contracting T K C κ) (hT : Measurable (Ψ T)) {x₀ : Y} (
     {π' : Measure Y} [IsProbabilityMeasure π'] (hst : π' = (ν.prod π').map (Ψ T))
     (hsupp : ∀ᵐ y ∂π', y ∈ K) : π' = (μ∞).map (Zlim T x₀) := by
   have hZ : Measurable (Zlim T x₀) := Zlim_measurable hc hT hx
-  haveI : IsProbabilityMeasure ((μ∞).map (Zlim T x₀)) := inferInstance
+  have : IsProbabilityMeasure ((μ∞).map (Zlim T x₀)) := inferInstance
   refine ext_of_forall_lintegral_eq_of_IsFiniteMeasure fun f => ?_
   set F : Y → ℝ≥0∞ := fun z => (f z : ℝ≥0∞) with hFdef
   have hF : Measurable F := measurable_coe_nnreal_ennreal.comp f.continuous.measurable
@@ -248,12 +251,14 @@ def X (T : A → Y → Y) : ℕ → (ℕ → A) → Y → Y
   | 0, _, x => x
   | n + 1, ω, x => X T n (shift ω) (T (ω 0) x)
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [MeasurableSpace A] [MeasurableSpace Y] [BorelSpace Y] in
 /-- The forward chain applies the states in time order. -/
 theorem X_succ' (n : ℕ) (ω : ℕ → A) (x : Y) : X T (n + 1) ω x = T (ω n) (X T n ω x) := by
   induction n generalizing ω x with
   | zero => rfl
   | succ n ih => exact ih (shift ω) (T (ω 0) x)
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem X_measurable₂ (hT : Measurable (Ψ T)) :
     ∀ n, Measurable fun p : (ℕ → A) × Y => X T n p.1 p.2 := by
   intro n

@@ -1,6 +1,6 @@
-# Integrated productive-ownership economy: status and boundaries (draft, 2026-12-02)
+# Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7 and Stages 490–762 in v2.8, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; linter warnings, where a module has them, are not errors and are counted per module in
 `evidence/verification-manifest.json`. Until then it reads *drafted*.
 
@@ -170,6 +170,25 @@ standard axioms. Statements and limits for each stage are in `docs/stages/`.
 
 With reserve income in place of storage the whole path is unique for any number of issues (751–754), and the
 median retention vote is strategy-proof (755, 757). Negishi prices with reserve income: 742–749.
+
+## 2d. Stages 763–794 (v2.9): the integrated funded cycle and the remaining v2.8 items
+
+| Area | Stages | Status |
+|---|---|---|
+| Reserve fund in the state; reserve income paid from it and replenished by contributions; evidence gating, log, replay | 787 | **proved** |
+| Fund owns a production tranche; non-decaying fund floor given a dividend floor `d` | 788 (789 inside it) | **proved**; joint failure gives a zero dividend (proved limit) |
+| Dividend floor `d > 0` derived from primitives | 792 | **proved**, assuming every issue yields `r₀ > 0` in every state and an income floor `ι > 0` |
+| Dated dispute register: due process, no overpayment, rejected claims never paid | 790 | **proved** |
+| Voluntary formation (399) as date 0 of the funded cycle | 791 | **proved** |
+| Formation, funded cycle and dispute register in one theorem from primitives | 793 | **proved** |
+| Formation and the cycle as one equilibrium, correct expectations at the handoff | 794 | **proved** in that form; a fully forward-looking formation valuation is **open** |
+| Equilibrium data rationalised by concave utilities | 763 (Lipschitz), 783 (any precision δ > 0) | **proved**; the exact non-Lipschitz statement is **open** |
+| Incomplete markets, different beliefs and risk aversion | 767 (no common kernel), 784 (what is shared) | **proved** |
+| Step uniqueness without the monotone ratio | 765 (fails), 785 (slope bound, sharp) | **proved**; several states with increasing returns is **open** |
+| Shocks: 746 on (0, R] for 1 ≤ R < 2; CRRA value iteration and verification; continuous shocks | 766, 768–771, 786 | **proved**; 746 for R ≥ 2 in general is **open** (771 covers undominated rates) |
+| Active lemons resale; outside claimants as households; scrapping idle units; household floors; dispute costs; delayed claims; non-CRRA overlap existence | 764, 776, 777, 778, 781, 779, 782, 780 | **proved** |
+
+Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 
 ## 3. Alternative rules and counterexamples
 

@@ -1,0 +1,4 @@
+'FormedDispute.empty_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedDispute.start_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedDispute.formed_dispute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedDispute.formation_dispute' depends on axioms: [propext, Classical.choice, Quot.sound]

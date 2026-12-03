@@ -28,6 +28,7 @@ def Rb (R : Sx → J → ℝ) (b : Sx → J) : Matrix Sx Sx ℝ := fun s s' => R
 /-- Replicating weights for firm `j`. -/
 def weights (R : Sx → J → ℝ) (b : Sx → J) (j : J) : Sx → ℝ := (Rb R b)⁻¹ *ᵥ fun s => R s j
 
+omit [Fintype J] in
 /-- (i) Basis firms replicate every firm. -/
 theorem replicates {R : Sx → J → ℝ} {b : Sx → J} (hR : IsUnit (Rb R b).det) (j : J) (s : Sx) :
     R s j = ∑ s', R s (b s') * weights R b j s' := by
