@@ -616,6 +616,13 @@ lake exe cache get              # fetch the Mathlib build cache
 lake build                      # build foundation and extension libraries
 ```
 
+Continuous integration (`.github/workflows/ci.yml`) runs on every push to `main`:
+the audit above, and a fresh `lake build` on a clean GitHub machine. The build log is
+then checked by `scripts/check_build_log.py`: every audited declaration in the manifest
+must appear with only `propext`, `Classical.choice` and `Quot.sound`, with no errors
+and no `sorryAx`. A cold build can run longer than one job's six-hour limit; the job
+saves its progress, and re-running it continues where it stopped.
+
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
