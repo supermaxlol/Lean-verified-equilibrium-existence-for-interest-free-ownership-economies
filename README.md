@@ -606,8 +606,10 @@ python3 scripts/verify_release.py
 ```
 
 This checks source/log hashes, import closure, declaration/axiom correspondence,
-package pins and the independent exact escrow controls. A fresh kernel build,
-when you choose to run one with sufficient disk/memory, is separate:
+package pins and the independent exact escrow controls. A cold build of all 602
+modules from source was completed on 3 December 2026: 8 h 45 m, 0 errors, no
+`sorryAx`, standard axioms only (`docs/COLD_BUILD_2026-12-03.md`). Running it
+yourself, with sufficient disk and memory, is separate:
 
 ```sh
 lake exe cache get              # fetch the Mathlib build cache

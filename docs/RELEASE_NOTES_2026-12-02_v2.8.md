@@ -49,3 +49,13 @@ See the README section "New in this release: Stages 490–762 (v2.8)".
   households.
 - Not provable here: identity and authorisation, attester honesty, off-chain asset and settlement
   checks, calibration, legal and Shariah review, and an implementation shown to refine the model.
+
+## Update — 3 December 2026
+
+A cold build of the whole library from source was run on the published tree
+(`d7f1ede`, toolchain `v4.35.0`): 602 of 602 modules compiled, 0 errors, no `sorryAx`,
+every audited axiom set within `[propext, Classical.choice, Quot.sound]`, 8 h 45 m.
+The build reports 722 linter warnings across 167 modules; the manifest figures are 711
+across 161, and the difference is confined to six modules from Stages 234–244. Nothing
+in the sources changed. `scripts/verify_release.py` passed on the freshly built tree.
+Details: `docs/COLD_BUILD_2026-12-03.md`.
