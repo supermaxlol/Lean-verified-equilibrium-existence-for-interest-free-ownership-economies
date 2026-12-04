@@ -1,6 +1,6 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10 and 801–806 in v2.11, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11 and 807–817 in v2.12, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
 `evidence/verification-manifest.json`). Until then it reads *drafted*.
 
@@ -215,6 +215,22 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Incentive-compatible claims (`v ≥ b/(b + k)`); least covering cap `κ*` | 805 | **proved**; risk-neutral members |
 | One constitution meeting 801–805 at once; payout bound `I − E` attained; members and enterprise join | 806 | **proved**; not unique, not welfare-optimal |
 
+## 2g. Stages 807–817 (v2.12): ownership against debt in an energy-to-compute fund
+
+| Area | Stages | Status |
+|---|---|---|
+| Same shock: equal-value ownership share; worse shock enlarges debt default set and expected (public) shortfall; ownership never defaults | 807 | **proved**; revenue verifiable |
+| Risk transfer: single crossing of debt and ownership payoffs; investor carries bad-state risk under ownership | 808 | **proved** |
+| Supply-chain contagion iff upstream shortfall exceeds slack; no default anywhere under ownership | 809 | **proved**; acyclic chain |
+| Foreign-currency debt: default iff the rate passes `R/Dx`; ownership free of the exchange rate | 810 | **proved**; rate exogenous |
+| Collateral gap opens and persists iff `m < δ`; ownership share never has a gap | 811 | **proved**; deterministic obsolescence |
+| Least retention `r* = δ̄/y` keeps capacity on every bounded path; debt above net yield exhausts capacity | 812 | **proved** |
+| Net foreign exchange: state-by-state difference, equal expectation, least foreign share `β*` | 813 | **proved**; prices exogenous |
+| Imported hardware: least share `(c/T)/m`, exact foreign-exchange condition | 814 | **proved**; constant prices |
+| Energy allocation: limiting input, optimum exists, shadow-price certificate, exchange argument | 815 | **proved**; linear returns |
+| Members choose the optimum unanimously; levered owner may risk-shift | 816 | **proved**; risk-neutral over value (state dominance otherwise) |
+| Combined statement for one ownership fund, and the debt contrast | 817 | **proved**; no market clearing across funds |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -271,11 +287,13 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
 
-* Open after v2.11 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
+* Open after v2.12 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
   for non-Lipschitz excess demand; step uniqueness with several states and increasing returns; the 746 theorem
   for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795)
   without a contraction condition; the reserve target derived from a loss distribution, welfare optimality and
-  uniqueness of the fund constitution (its steady-state existence is v2.11, §2f) (see `docs/ROADMAP.md`).
+  uniqueness of the fund constitution (its steady-state existence is v2.11, §2f); one model producing the
+  constitution's inputs `T`, `E`, `D` and the contributions (the next milestone); endogenous prices and exchange
+  rates for the energy-to-compute fund (§2g) (see `docs/ROADMAP.md`).
 
 ## 6. What is still required to implement and validate in the real world
 

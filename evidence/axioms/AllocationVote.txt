@@ -1,0 +1,4 @@
+'AllocationVote.same_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllocationVote.unanimous_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllocationVote.state_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllocationVote.risk_shift_example' depends on axioms: [propext, Classical.choice, Quot.sound]

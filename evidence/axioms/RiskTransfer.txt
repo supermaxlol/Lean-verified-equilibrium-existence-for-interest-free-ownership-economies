@@ -1,0 +1,7 @@
+'RiskTransfer.low_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.high_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.low_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.owner_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.owner_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.investor_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskTransfer.zero_state' depends on axioms: [propext, Classical.choice, Quot.sound]

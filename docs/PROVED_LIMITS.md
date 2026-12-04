@@ -32,6 +32,9 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 803 (iii) | `TrancheContract` | A tranche price above B₀ − T breaches the reserve at once; a new steady fund below T breaches it at some date (`reserve_sharp`). | Price in [v_s, B₀ − T] with steady fund ≥ T keeps the fund above T at every date (`reserve_safe`, `trade_exists`). |
 | 805 (i, iv) | `ClaimsIncentive` | With verification v < b/(b + k) every member without a loss files a false claim (`ic_iff`, `dishonest_excess`); honest claims E ≥ (1 − ρ)I cannot be covered by any cap κ < 1 (`kstar_lt_one`). | v ≥ b/(b + k) makes false claims unprofitable; κ ≥ κ* covers E when E < (1 − ρ)I. |
 | 806 (ii) | `ConstitutionEquilibrium` | No constitution that covers the honest claims E pays out more than I − E (`payout_bound`); the constitution attaining it is not unique. | (ρ̂, κ̂) = ((I − E)/(I + T), E/(T + E)) attains I − E with steady fund I + T. |
+| 811 (ii) | `ObsolescenceGap` | If obsolescence outpaces amortisation (m < δ), a collateral gap opens at some date however small the debt, and persists (`gap_opens`, `gap_persists`). | Amortisation at least the obsolescence rate (δ ≤ m) never has a gap (`gap_never`); an ownership share never has one (`own_no_gap`). |
+| 812 (ii, v) | `ObsolescenceReserve` | Retention r with r·y < δ̄ makes capacity fall every period at depreciation δ̄ (`own_sharp`); fixed debt service above the net yield exhausts capacity at a finite date (`debt_exhausts`). | Retention r ≥ δ̄/y keeps capacity on every path bounded by δ̄ (`rstar_protects`). |
+| 816 (iv) | `AllocationVote` | A levered owner (stake max(V − D, 0)) prefers a risky use of lower expected value: debt 10, safe use 10, risky use 0 or 18 (`risk_shift_example`). | Members paid in proportion to value rank allocations as value does and choose the optimum unanimously (`same_ranking`, `unanimous_opt`). |
 
 ## Why these matter
 
@@ -51,6 +54,7 @@ dropped:
 - a certificate that does not read the state, for forward valuation of later dates (800).
 - a payout share at most ρ* (801), fair claim shares without a dividend (802), a tranche price within the reserve slack (803);
 - verification at least b/(b + k) and honest claims below (1 − ρ)I (805); payout at most I − E for a covering constitution (806).
+- amortisation at least the obsolescence rate (811), retention at least δ̄/y (812), payment in proportion to value (816).
 
 Together with the positive results, they give the exact boundary of what holds.
 
