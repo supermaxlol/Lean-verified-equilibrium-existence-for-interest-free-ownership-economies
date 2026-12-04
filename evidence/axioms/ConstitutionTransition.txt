@@ -1,0 +1,7 @@
+'ConstitutionTransition.d_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.d_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.covers_of_gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.coversTV_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.persistent_gap_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.phase_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.constitution_tv' depends on axioms: [propext, Classical.choice, Quot.sound]

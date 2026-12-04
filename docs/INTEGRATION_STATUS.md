@@ -1,6 +1,6 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13, 829–831 in v2.14 and 832 in v2.15, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13, 829–831 in v2.14, 832 in v2.15 and 833–840 in v2.16, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
 `evidence/verification-manifest.json`). Until then it reads *drafted*.
 
@@ -256,6 +256,24 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Energy capacity (812 transition) feeds the constitution's dividend date by date; claims paid, capacity kept, no default | 831 | **proved**; `y`, `β`, `S` given; separate from 830 |
 | 830 and 831 in one theorem; `y` from the optimal allocation, least foreign share, contributions at the return including the energy dividend | 832 | **proved**; primitives and the every-path criterion stated |
 
+## 2j. Stages 833–837 (v2.16): uniqueness, several funds and the transition
+
+| Area | Stages | Status |
+|---|---|---|
+| The 832 constitution's numbers (value, yield, foreign share, dividend, inflow, return, contributions) are unique; allocation and test need not be | 833 | **proved**; requires `S(1) > 0` |
+| Several funds: explicit optimal split, funds compete for savings, returns fulfilled in every fund at once | 834 | **proved** (Brouwer); interior condition; inflows given; no uniqueness |
+| Time-varying claims bound: cumulative-gap coverage, persistent gap fails, phase-in iff `k (L1 − L0) ≤ T`; date-by-date 806 constitution | 835 | **proved**; best phase-in length not derived |
+| Step uniqueness with several states and increasing returns when `Σ_h k_h < 1` | 836 | **proved**; sufficient, not shown sharp |
+| Forward fixed point unique under monotone strict sub-homogeneity, or (one state) antitonicity | 837 | **proved**; conditions not shown for the 788 cycle |
+
+## 2k. Stages 838–840 (v2.16): a general dynamic economy
+
+| Area | Stages | Status |
+|---|---|---|
+| Constitution across a change of primitives: new constitution exists (unique numbers), phase-in iff `k (L1 − L0) ≤ T`, ownership share never short, fixed claim short iff revenue below it | 838 | **proved**; phase-in length and switch date given |
+| Dated goods (dates or event tree), several enterprises owned through shares, no debt: equilibrium exists and is Pareto efficient; dividends non-negative; energy values, energy prices and the real exchange rate derived; regime change with re-opened markets | 839 | **proved**; one budget per household (forward sales allowed); no uniqueness or stability |
+| Budget at every date, ownership the only link between dates, funded capital calls: equilibrium exists with clearing at every date; owners solvent at every date | 840 | **proved**; efficiency not claimed; per-date normalisation a convention; enterprise objective a choice |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -312,11 +330,14 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
 
-* Open after v2.15 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
-  for non-Lipschitz excess demand; step uniqueness with several states and increasing returns; the 746 theorem
-  for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795)
-  without a contraction condition; uniqueness of the fund constitution (§2h); price formation for energy uses;
-  a transition between steady states; endogenous prices and exchange rates (see `docs/ROADMAP.md`).
+* Closed in v2.16: price formation for energy uses and the real exchange rate, and market clearing across several
+  enterprises and energy uses (839); budgets at every date (840).
+* Open after v2.16 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
+  for non-Lipschitz excess demand; the sharp several-state step bound (836 gives a sufficient one); the 746 theorem
+  for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795) when
+  neither 795's contraction nor 837's conditions hold; uniqueness of the several-fund returns (834); the 832
+  constitution as the equilibrium of the 839/840 economy; uniqueness, stability and convergence of the dynamic
+  equilibrium; an infinite horizon with date-by-date budgets; money and nominal exchange rates (see `docs/ROADMAP.md`).
 
 ## 6. What is still required to implement and validate in the real world
 
