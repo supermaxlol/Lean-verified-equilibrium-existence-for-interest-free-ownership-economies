@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 676 Lean modules and 4,702 audited results. Each one uses
+- **Every step is machine-checked.** 684 Lean modules and 4,769 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,41 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stage 832 (v2.15)
+## New in this release: Stages 833–840 (v2.16)
+
+8 modules (67 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`833_*.md` to `840_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-04_v2.16.md`](docs/RELEASE_NOTES_2026-12-04_v2.16.md).
+
+- **The constitution's numbers are unique (833).** Two constitutions from the same primitives pay members, the
+  investor and claimants the same. Only the split between equally valued energy uses and the choice between equally
+  good tests can differ (proved by example).
+- **Several funds (834).** Households split saving across funds jointly; the optimal split is explicit, funds compete
+  for savings, and returns that every fund pays out exactly at once exist.
+- **A transition between steady states (835).** Capacity may lag a rising claims bound only while the cumulative gap
+  fits in the reserve; a move from `L0` to `L1` can be phased in over `k` dates exactly when `k (L1 − L0) ≤ T`.
+- **Two uniqueness questions closed in part (836, 837):** the step with several states and increasing returns, and the
+  forward-looking equilibrium without a contraction.
+- **The constitution across a change of regime (838).** The new constitution exists and its numbers are unique. Old
+  claims are paid through a phase-in exactly when `k (L1 − L0) ≤ T`. An ownership share of revenue never falls short,
+  whatever the new regime does; a fixed claim falls short at every date when revenue is below it.
+- **A general dynamic economy with every price derived (839).** Goods are dated, on a list of dates or an event tree.
+  Households have path utilities and enterprises have path technologies, owned through shares, and there are no debt
+  contracts. A competitive equilibrium exists and is Pareto efficient, and every ownership claim is paid without
+  default. These are equilibrium prices: energy prices, the per-unit value of energy in each use, output prices and
+  the real exchange rate between the traded goods of two currency areas. An unforeseen change of regime with markets
+  re-opening keeps all of this.
+- **A budget at every date (840).** Stage 839 lets households sell future goods today. Here every date has its own
+  budget, ownership shares are the only link between dates, and enterprises' capital calls are funded by their
+  owners. Equilibrium exists: every enterprise maximises value, every household is optimal date by date, and every
+  market clears at every date. Every owner stays solvent at every date.
+- Not claimed: efficiency of the date-by-date equilibrium (it need not be efficient); uniqueness, stability or
+  convergence of any equilibrium; an infinite horizon; money and nominal exchange rates; uniqueness of the several-fund
+  returns; the best phase-in length. In 840 the price level of one date against another is a convention, and with
+  owners who value dates differently the enterprise objective is a choice. Real-world validation (custody, legal
+  title, Shariah review, calibration) is outside what a proof can supply.
+
+## Previous release: Stage 832 (v2.15)
 
 1 module (1 audited declaration); no earlier module changed, and the library still builds with 0 warnings. Statement
 and limits: [`docs/stages/832_UnifiedConstitution.md`](docs/stages/832_UnifiedConstitution.md); release notes:
@@ -197,7 +231,7 @@ and limits: [`docs/stages/832_UnifiedConstitution.md`](docs/stages/832_UnifiedCo
   their per-unit values, the depreciation bound, the investor's required receipt, the claims bound), the reserve
   `T > 0` and the every-path payment criterion. No uniqueness, no price formation, no transition between steady states.
 
-## Previous release: Stages 829–831 (v2.14)
+## Earlier release: Stages 829–831 (v2.14)
 
 3 modules (8 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`829_*.md` to `831_*.md`). The release notes
@@ -217,7 +251,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.14.md`](docs/RELEASE_NOTES_2026-12-04_v2.
   criterion; the welfare objective. 830 and 831 are two theorems, not one. Prices and exchange rates are exogenous,
   and there is no transition between steady states.
 
-## Earlier release: Stages 818–828 (v2.13)
+## Stages 818–828 (v2.13)
 
 11 modules (62 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`818_*.md` to `828_*.md`). The release notes

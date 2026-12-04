@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (4 December 2026, v2.15)
+## Current position (4 December 2026, v2.16)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–832 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–840 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -12,7 +12,7 @@ The 6 November roadmap below is kept as written. Since then, Stages 388–832 ha
 | Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard | 411, 417, 442, 452, 454, 458 |
 | Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register | 787–798 |
 | Dynamic incomplete markets | Event-tree equilibrium with incomplete markets for every risk aversion | 388, 390, 574–579 |
-| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; step uniqueness slope bound (sharp) | 573–586, 765, 785 |
+| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; step uniqueness slope bound (sharp with one state; a sufficient bound with several states and increasing returns); forward fixed point unique without a contraction under monotone sub-homogeneity or, with one state, antitonicity | 573–586, 765, 785, 836, 837 |
 | Distribution and governance | Welfare of payout rules; long-run ownership convergence or concentration by cost curvature; strategy-proof median retention vote | 432, 435, 462–486, 755, 757 |
 
 The model now runs **formation → funding → production → reserve income → protection claims → distribution →
@@ -95,20 +95,53 @@ The v2.14 milestone's first three steps are done: Stage 832 derives the cash yie
 and the least foreign share for the investor's required receipt, lets members choose contributions at the return
 that includes the energy dividend, and states 830 and 831 as one theorem.
 
-### Next milestone: transition and prices
+### Uniqueness, several funds and the transition (833–837, v2.16)
 
-1. **A transition between steady states**, so the constitution can change when primitives change.
-2. **Price formation** for the energy uses' per-unit values and the exchange rate.
-3. **The debt comparison** at equal expected investor compensation under the same physical and price paths.
+- **The constitution's numbers are unique (833).** Two unified constitutions from the same primitives have the same
+  energy value, cash yield, foreign share, home dividend, evidence inflow, return and contributions. The energy
+  allocation and the test themselves need not be unique (two proved examples); they only split equally good options.
+- **Several funds (834).** Households split saving across finitely many funds; the optimal split is explicit, funds
+  compete for savings, and returns that every fund pays out exactly at once exist (Brouwer).
+- **A transition between steady states (835).** With a time-varying claims bound, capacity may lag the bound only as
+  long as the cumulative gap stays within the reserve; a persistent gap defeats every finite reserve; moving from
+  bound `L0` to `L1` can be phased in over `k` dates exactly when `k (L1 − L0) ≤ T`.
+- **Step uniqueness with several states and increasing returns (836)** when `Σ_h k_h < 1`.
+- **Forward fixed point unique without a contraction (837)** under monotonicity and strict sub-homogeneity, or with
+  one state under antitonicity.
+
+### A general dynamic economy (838–840, v2.16)
+
+- **The constitution across a change of regime (838).** The new constitution exists with unique numbers; old claims
+  are paid through a phase-in exactly when `k (L1 − L0) ≤ T`; an ownership share never falls short, a fixed claim
+  does whenever revenue is below it.
+- **Every price derived (839).** Arrow–Debreu on dated goods with several enterprises owned through shares, and no
+  debt: equilibrium exists, is efficient, and pays every ownership claim. Energy prices, energy values per use, output
+  prices and the real exchange rate are equilibrium prices. This closes price formation for energy uses and the
+  exchange rate as relative prices (not nominal ones), and market clearing across several enterprises and energy uses.
+- **A budget at every date (840).** No forward sales; ownership is the only link between dates; capital calls are
+  funded. Equilibrium exists with clearing at every date. Efficiency is not claimed, and the price level of one date
+  against another is a convention.
+
+### Next milestone
+
+1. **The 832 constitution as the equilibrium of the 839/840 economy**, so that the fund's per-unit energy values and
+   exchange rate are the derived prices rather than stated inputs to the constitution.
+2. **Uniqueness, stability and convergence** for useful classes (gross substitutes), since Stages 233 and 353 show
+   none holds in general.
+3. **An infinite horizon** with date-by-date budgets.
+4. **Money and nominal exchange rates.**
+5. **Uniqueness of the several-fund returns (834)**, or a counterexample.
+6. **The debt comparison** at equal expected investor compensation under the same physical and price paths.
 
 What stays a stated primitive in any such model: endowments, patiences, technology, the evidence technology, the loss
 or claims law, the payment criterion and the welfare objective. A model cannot derive these from nothing.
 
 ### Still open in the mathematics
 
-The exact concave decomposition for non-Lipschitz excess demand; step uniqueness with several states and increasing
-returns; the Stage 746 theorem for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the
-forward fixed point without a contraction condition.
+The exact concave decomposition for non-Lipschitz excess demand; the sharp several-state step bound (836 proves a
+sufficient one); the Stage 746 theorem for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of
+the forward fixed point when the payout map is neither a contraction, nor monotone and sub-homogeneous, nor (with one
+state) antitone.
 
 Outside the formal model, unchanged: authentication, attester honesty, asset existence, custody, legal title, real
 settlement, calibration and Shariah review.

@@ -39,6 +39,8 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 825 (ii) | `UnanimousTranche` | A tranche price above the least patient member's valuation D/(1 − δ_min) makes that member worse off (`unanimous_iff`). | A price at most D/(1 − δ_min) is accepted by every member (`unanimous_trade`). |
 | 826 (ii, iii) | `RepeatedShocks` | Under repeated claims, meeting the one-date condition is not enough: a run of consecutive excesses totalling more than T leaves a date underpaid (`all_paid_iff`). | T at least the largest run total pays every date (`least_dynamic_reserve`). |
 | 829 (ii) | `ReserveChoice` | A capacity below the largest claim leaves some claims path unpaid at some date, whatever the finite reserve (`covers_iff`, `drains`). | A capacity at least `Lmax` pays every path with any reserve `T ≥ 0` (`covers_any_T`). |
+| 833 (iii) | `ConstitutionUnique` | The optimal energy allocation and the best evidence test need not be unique: two energy uses of equal value give two optimal allocations; with `α ≡ 0`, `β ≡ 0` every test gives the same inflow (`alloc_not_unique`, `test_not_unique`). | Every number paid out (value, yield, foreign share, dividend, inflow, return, contributions) is unique (`numbers_unique`). |
+| 835 (iii, iv) | `ConstitutionTransition` | Capacity that stays at least `a > 0` below the claims bound from some date on defeats every finite reserve (`persistent_gap_fails`); keeping the old capacity `k` dates after the bound rises from `L0` to `L1` fails when `k (L1 − L0) > T` (`phase_in`). | A phase-in with `k (L1 − L0) ≤ T` covers every claims path (`phase_in`); capacity at the bound always covers (`coversTV_of_le`). |
 
 ## Why these matter
 
