@@ -70,7 +70,7 @@ def nash (a b P : ℝ) : ℝ := (P - a) * (b - P)
 def pstar (a b cap : ℝ) : ℝ := min ((a + b) / 2) cap
 
 /-- (v) The capped midpoint maximises the Nash product on `[a, min b cap]`. -/
-theorem nash_price {a b cap P : ℝ} (hab : a ≤ b) (hcap : a ≤ cap) (hP0 : a ≤ P) (hP1 : P ≤ min b cap) :
+theorem nash_price {a b cap P : ℝ} (hab : a ≤ b) (hcap : a ≤ cap) (_hP0 : a ≤ P) (hP1 : P ≤ min b cap) :
     a ≤ pstar a b cap ∧ pstar a b cap ≤ min b cap ∧ nash a b P ≤ nash a b (pstar a b cap) := by
   have hPb : P ≤ b := hP1.trans (min_le_left _ _)
   have hPc : P ≤ cap := hP1.trans (min_le_right _ _)

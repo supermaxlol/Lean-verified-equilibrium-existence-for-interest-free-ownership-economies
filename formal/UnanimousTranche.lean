@@ -32,7 +32,7 @@ theorem dmin_mem (δ : H → ℝ) : ∃ h, dmin δ = δ h := by
   exact ⟨h, hh⟩
 
 /-- (i) A member gains exactly when the price is at most its own valuation. -/
-theorem member_gain {s δ D P : ℝ} (hs : 0 < s) (hδ : δ < 1) : 0 ≤ s * TrancheFromProduction.val δ D - s * P ↔ P ≤ TrancheFromProduction.val δ D := by
+theorem member_gain {s δ D P : ℝ} (hs : 0 < s) (_hδ : δ < 1) : 0 ≤ s * TrancheFromProduction.val δ D - s * P ↔ P ≤ TrancheFromProduction.val δ D := by
   constructor
   · intro h; nlinarith
   · intro h; nlinarith
