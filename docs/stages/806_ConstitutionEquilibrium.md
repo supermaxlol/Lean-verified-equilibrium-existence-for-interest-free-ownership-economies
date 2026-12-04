@@ -1,7 +1,6 @@
 # Stage 806 — ConstitutionEquilibrium (a fund constitution that meets every requirement at once)
 
 File: [`formal/ConstitutionEquilibrium.lean`](../../formal/ConstitutionEquilibrium.lean) (5; imports `TrancheContract`, `ClaimsIncentive`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
-0 warnings. Unpublished.
 
 ## What it closes
 
