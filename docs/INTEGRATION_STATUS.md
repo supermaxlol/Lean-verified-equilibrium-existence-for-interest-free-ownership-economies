@@ -1,6 +1,6 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13, 829–831 in v2.14, 832 in v2.15 and 833–840 in v2.16, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13, 829–831 in v2.14, 832 in v2.15, 833–840 in v2.16 and 841–845 in v2.17, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
 `evidence/verification-manifest.json`). Until then it reads *drafted*.
 
@@ -274,6 +274,16 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Dated goods (dates or event tree), several enterprises owned through shares, no debt: equilibrium exists and is Pareto efficient; dividends non-negative; energy values, energy prices and the real exchange rate derived; regime change with re-opened markets | 839 | **proved**; one budget per household (forward sales allowed); no uniqueness or stability |
 | Budget at every date, ownership the only link between dates, funded capital calls: equilibrium exists with clearing at every date; owners solvent at every date | 840 | **proved**; efficiency not claimed; per-date normalisation a convention; enterprise objective a choice |
 
+## 2l. Stages 841–845 (v2.17): the constitution as an equilibrium
+
+| Area | Stages | Status |
+|---|---|---|
+| The energy fund as an enterprise of the 840 economy; its allocation is the 815 optimum at equilibrium prices; every enterprise calling capital has `R ≥ 1` and `(R − 1) S = n`; pro-rata funding; non-negative dividends; owners solvent at every date | 841 | **proved**; `S(R)` voluntary schedule, exact `Q`, evidence inflow and reserve not derived; no efficiency |
+| Uniqueness under strict gross substitutes; price adjustment: distance non-increasing, excess demand → 0, limit points equilibria | 842 | **proved**; conditions on `z` supplied |
+| Infinite horizon, budget at every date, discounted path optimality | 843 | **proved**; no goods carried across periods; no efficiency or uniqueness |
+| Fiat money worthless in a finite horizon; cash-in-advance price level and nominal exchange rate unique; neutrality | 844 | **proved**; cash in advance supplied |
+| Several-fund returns unique when `n_f L_f < m_f²` | 845 | **proved**; sufficient only |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -332,6 +342,12 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 
 * Closed in v2.16: price formation for energy uses and the real exchange rate, and market clearing across several
   enterprises and energy uses (839); budgets at every date (840).
+* Closed in v2.17 (in the senses stated in §2l): the 832 constitution inside the 840 equilibrium, in part (841);
+  uniqueness, stability and convergence under gross substitutes (842); an infinite horizon with date budgets (843);
+  money and nominal exchange rates (844); uniqueness of the several-fund returns under a small-inflow condition (845).
+* Open after v2.17: the voluntary contribution schedule `S(R)` and the investor's exact receipt `Q` inside the
+  equilibrium; the evidence inflow and claims reserve as part of the economy; efficiency of the sequential
+  equilibrium; storage or production across periods in 843; the debt comparison.
 * Open after v2.16 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
   for non-Lipschitz excess demand; the sharp several-state step bound (836 gives a sufficient one); the 746 theorem
   for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795) when

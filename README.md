@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 684 Lean modules and 4,769 audited results. Each one uses
+- **Every step is machine-checked.** 689 Lean modules and 4,798 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,29 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 833–840 (v2.16)
+## New in this release: Stages 841–845 (v2.17)
+
+5 modules (29 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`841_*.md` to `845_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-05_v2.17.md`](docs/RELEASE_NOTES_2026-12-05_v2.17.md).
+
+- **The constitution inside the equilibrium (841).** Prices, production, ownership dividends, household choices and
+  the funding of capital calls are determined jointly in the 840 economy, with the energy fund as one enterprise.
+  The fund's energy allocation is the 815 optimum at equilibrium prices. Every enterprise that calls capital `S`
+  pays back `R S` with `R ≥ 1` and `(R − 1) S = n`, its equilibrium value: this is the 832 equation, now derived.
+  Owners fund calls pro rata, no dividend is negative, and every owner is solvent at every date.
+- **Uniqueness and convergence (842).** Under strict gross substitutes, the normalised equilibrium is unique. Under a
+  revealed-preference condition, price adjustment never moves away from equilibrium and excess demand tends to zero.
+- **An infinite horizon (843).** Equilibrium exists over infinitely many periods with a budget at every date.
+- **Money and nominal exchange rates (844).** Unbacked money is worthless in a finite horizon. With cash in advance,
+  the price level `M/V` and the nominal rate `(M_H/M_F)(V_F/V_H)` are unique, and money is neutral.
+- **Unique several-fund returns (845)** when `n_f L_f < m_f²` in every fund.
+- Not derived in 841: the voluntary contribution schedule `S(R)` (calls are pro rata); the investor's exact receipt
+  `Q` (the investor receives `β n`, which can be zero); the evidence inflow and claims reserve; efficiency.
+  Not claimed elsewhere: goods carried between periods in 843; positive value of fiat money in an infinite horizon;
+  necessity of the 845 condition; gross substitutes derived from preferences.
+
+## Previous release: Stages 833–840 (v2.16)
 
 8 modules (67 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`833_*.md` to `840_*.md`); release notes:
@@ -217,7 +239,7 @@ Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`833_*.md
   owners who value dates differently the enterprise objective is a choice. Real-world validation (custody, legal
   title, Shariah review, calibration) is outside what a proof can supply.
 
-## Previous release: Stage 832 (v2.15)
+## Earlier release: Stage 832 (v2.15)
 
 1 module (1 audited declaration); no earlier module changed, and the library still builds with 0 warnings. Statement
 and limits: [`docs/stages/832_UnifiedConstitution.md`](docs/stages/832_UnifiedConstitution.md); release notes:
@@ -231,7 +253,7 @@ and limits: [`docs/stages/832_UnifiedConstitution.md`](docs/stages/832_UnifiedCo
   their per-unit values, the depreciation bound, the investor's required receipt, the claims bound), the reserve
   `T > 0` and the every-path payment criterion. No uniqueness, no price formation, no transition between steady states.
 
-## Earlier release: Stages 829–831 (v2.14)
+## Stages 829–831 (v2.14)
 
 3 modules (8 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`829_*.md` to `831_*.md`). The release notes

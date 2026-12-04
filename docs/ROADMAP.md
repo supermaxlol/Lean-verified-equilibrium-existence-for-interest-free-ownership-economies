@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (4 December 2026, v2.16)
+## Current position (5 December 2026, v2.17)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–840 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–845 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -122,7 +122,27 @@ that includes the energy dividend, and states 830 and 831 as one theorem.
   funded. Equilibrium exists with clearing at every date. Efficiency is not claimed, and the price level of one date
   against another is a convention.
 
-### Next milestone
+### The constitution as an equilibrium (841–845, v2.17)
+
+- **841.** In the 840 economy with the energy fund as an enterprise, the 832 equation `(R − 1) S = n` and `R ≥ 1`
+  are derived from equilibrium, with `S` the capital called and `n` the equilibrium value. The fund's per-unit
+  energy values are equilibrium prices. Funding is pro rata, dividends are non-negative and owners are solvent at
+  every date. Not derived: the voluntary `S(R)`, the investor's exact `Q`, the evidence inflow and reserve.
+- **842.** Uniqueness under strict gross substitutes; convergence of price adjustment in the sense stated.
+- **843.** An infinite horizon with date budgets.
+- **844.** Money: fiat worthless in a finite horizon; cash-in-advance price levels and nominal exchange rates.
+- **845.** Several-fund returns unique when `n_f L_f < m_f²`.
+
+### Next milestone (after v2.17)
+
+1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than
+   paying pro-rata calls, so that 827/834 become equilibrium conditions.
+2. **The investor's receipt and the reserve inside the economy**: the evidence inflow and claims reserve as goods and
+   enterprises of 840.
+3. **Efficiency or its failure** for the sequential equilibrium, and storage across periods in 843.
+4. **The debt comparison** at equal expected investor compensation under the same physical and price paths.
+
+### Earlier next milestone (v2.16, kept as written)
 
 1. **The 832 constitution as the equilibrium of the 839/840 economy**, so that the fund's per-unit energy values and
    exchange rate are the derived prices rather than stated inputs to the constitution.

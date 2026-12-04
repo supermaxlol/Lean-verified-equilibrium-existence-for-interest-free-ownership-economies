@@ -385,5 +385,5 @@ roots = [
   "SustainablePayout", "FairShares", "TrancheContract", "DerivedReliability", "ClaimsIncentive", "ConstitutionEquilibrium",
   "ShockIncidence", "RiskTransfer", "DebtCascade", "CurrencyMismatch", "ObsolescenceGap", "ObsolescenceReserve", "NetFX", "ImportedCapital", "EnergyAllocation", "AllocationVote", "EnergyFundEquilibrium",
   "LossReserve", "ChosenContributions", "TrancheFromProduction", "EvidenceMechanism", "WelfareObjective", "ProductiveConstitution", "GeneralEvidence", "UnanimousTranche", "RepeatedShocks", "IncomeFixedPoint", "EnergyFundFeasible",
-  "ReserveChoice", "JointConstitution", "EnergyConstitution", "UnifiedConstitution", "ConstitutionUnique", "MultiFund", "ConstitutionTransition", "StepMultiState", "ForwardUnique", "RegimeChange", "DynamicEconomy", "SequentialEconomy"
+  "ReserveChoice", "JointConstitution", "EnergyConstitution", "UnifiedConstitution", "ConstitutionUnique", "MultiFund", "ConstitutionTransition", "StepMultiState", "ForwardUnique", "RegimeChange", "DynamicEconomy", "SequentialEconomy", "ProductiveOwnershipGE", "GrossSubstitutes", "InfiniteSequential", "MoneyFX", "MultiFundUnique"
 ]

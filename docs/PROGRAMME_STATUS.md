@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 4 December 2026 (release v2.16: 684 Lean modules, 4,769 audited declarations, Stages up to 840; 0 errors, 0 warnings).
+As of 5 December 2026 (release v2.17: 689 Lean modules, 4,798 audited declarations, Stages up to 845; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Since 6 November 2026: Stages 388–840
+## Since 6 November 2026: Stages 388–845
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -24,6 +24,7 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | One theorem (832, v2.15) | The constitution and the energy fund in one statement: cash yield from the optimal energy allocation, least foreign share for the investor's required receipt, contributions at the return including the energy dividend, with the evidence test, tranche, capacity state, claims and reserve. | Primitives, the reserve `T > 0` and the every-path criterion stated; no uniqueness, price formation or transition. |
 | Uniqueness, several funds, transition (833–837, v2.16) | The 832 constitution's numbers are unique (allocation and test need not be); several funds with an explicit optimal split and returns fulfilled in every fund at once; a time-varying claims bound with the exact phase-in condition `k (L1 − L0) ≤ T`; step uniqueness with several states and increasing returns; forward uniqueness without a contraction. | Several-fund returns not shown unique and their inflows given; best phase-in length not derived; 836 bound sufficient only; 837 conditions not shown for the 788 cycle. |
 | A general dynamic economy (838–840, v2.16) | The constitution across a change of regime (ownership share never short, phase-in iff `k (L1 − L0) ≤ T`); Arrow–Debreu on dated goods with several enterprises owned through shares and no debt: equilibrium exists, is efficient, and derives energy prices, energy values and the real exchange rate; with a budget at every date and ownership the only link between dates, equilibrium exists with clearing at every date and owners solvent at every date. | No uniqueness, stability or convergence; finite horizon; no money or nominal exchange rates; 840 not shown efficient, its per-date normalisation is a convention; the 832 constitution not yet derived as this economy's equilibrium. |
+| The constitution as an equilibrium, and the dynamic questions (841–845, v2.17) | In the 840 equilibrium with the energy fund as an enterprise: the 815 allocation at equilibrium prices, `(R − 1) S = n` with `R ≥ 1` for every enterprise calling capital, pro-rata funding, non-negative dividends, solvency at every date; uniqueness under gross substitutes and convergence of price adjustment; an infinite horizon with date budgets; money with unique price levels and nominal exchange rates; unique several-fund returns under a small-inflow condition. | Contributions pro rata, not the voluntary `S(R)`; investor's exact `Q`, evidence inflow and reserve not derived; no efficiency; no goods carried between periods; fiat money worthless in a finite horizon, cash in advance supplied; 842 conditions on excess demand supplied; 845 condition sufficient only. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout
