@@ -382,5 +382,6 @@ roots = [
   "DisputedFund", "FormedCycle", "HalfWeightTie", "DividendFloor", "FormedDispute", "AnticipatedCycle",
   "ForwardFormation", "RecurrentFloor", "SeededClaim", "ExpectedFloor", "LaterClaims", "ReducedContinuity", "ReducedGraph", "ReducedBox",
   "LaterAssembly", "ReducedJoint", "LaterJoint", "LaterClose",
-  "SustainablePayout", "FairShares", "TrancheContract", "DerivedReliability", "ClaimsIncentive", "ConstitutionEquilibrium"
+  "SustainablePayout", "FairShares", "TrancheContract", "DerivedReliability", "ClaimsIncentive", "ConstitutionEquilibrium",
+  "ShockIncidence", "RiskTransfer", "DebtCascade", "CurrencyMismatch", "ObsolescenceGap", "ObsolescenceReserve", "NetFX", "ImportedCapital", "EnergyAllocation", "AllocationVote", "EnergyFundEquilibrium"
 ]

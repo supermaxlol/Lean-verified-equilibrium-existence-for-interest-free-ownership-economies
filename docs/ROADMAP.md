@@ -18,29 +18,63 @@ The 6 November roadmap below is kept as written. Since then, Stages 388–806 ha
 The model now runs **formation → funding → production → reserve income → protection claims → distribution →
 reinvestment**, and buyers at formation price the whole later payout stream (795–800).
 
+### Ownership against debt in an energy-to-compute fund (807–817, v2.12)
+
+v2.12 compares ownership and debt for the same project, under the four conditions the energy-to-compute setting
+raises:
+
+- **The same physical shock (807–810).** Under debt, a pointwise-worse shock enlarges the default set and raises the
+  expected shortfall. The shortfall passes down a supply chain, and a currency depreciation alone can cause default.
+  An ownership claim never exceeds revenue, so it has no default state under any shock, chain or exchange rate. 808
+  states the price of this: the investor carries the risk in bad states.
+- **Hardware obsolescence (811–812).** A collateral gap opens and persists exactly when obsolescence outpaces
+  amortisation. Retaining `r* = δ̄ / y` of cash flow keeps capacity under every depreciation path below `δ̄`. Fixed
+  debt service above the net yield exhausts capacity at a finite date.
+- **The foreign-exchange condition (813–814).** Ownership sends out more foreign exchange in good states and less
+  in bad ones. At equal expected value the expected contribution is the same. The least foreign share is
+  `β* = Q / E[surplus]`, and the exact condition is given for imported hardware on its replacement cycle.
+- **Competing energy uses (815–816).** An optimal allocation exists, and a shadow price of energy certifies it.
+  Members paid in proportion to value agree on it unanimously. A levered owner can prefer a lower-value risky use.
+
+817 states these results together. It does not add a market-clearing argument across funds.
+
 ### Endogenous fund constitution: first version done (801–806, v2.11)
 
-The table below was the target at v2.10. v2.11 proves its steady-state version: the payout share is chosen
-unanimously (801), joining is voluntary (802), the tranche is bought at a reserve-safe price (803), reliability is
-derived from production and evidence error rates (804), claims are incentive-compatible with the least covering cap
-(805), and one constitution meets all of these at once (806). Still open: the reserve target `T` derived from a loss
-distribution, welfare optimality, bargaining between members with different shares, and the transition path.
+v2.11 proves the steady-state version of the v2.10 target. The table records what is now chosen and what is still
+supplied.
 
+| Decision | Before v2.11 | Now (v2.11) | Still supplied or open |
+|---|---|---|---|
+| Fund contribution `τ` | Supplied rate (796: least contribution for the largest guaranteed floor) | Fair shares `ω = θ = τ/S` make joining voluntary (802) | The contributions `τ_h` themselves |
+| Production tranche `g` | Assigned by rule | Bought at a price in `[v_s, B₀ − T]`, feasible iff `v_s ≤ B₀ − T` (803) | Dividend `D` and seller value `v_s` |
+| Reserve payout `ρ` | Supplied rate | `ρ*` chosen unanimously under the reserve target (801); `ρ̂` in 806 | Reserve target `T` |
+| Claims cap `κ` and loss rule | Specified rules | False claims unprofitable iff `v ≥ b/(b + k)`; least covering cap `κ*` (805); `κ̂` in 806 | Expected honest claims `E`; `v`, `b`, `k`; welfare-optimal loss rule |
+| Productive reliability | Recurrence (796) or bound `p` (798) assumed | Expected floor from the production rate and test error rates (804) | The rates `π`, `α`, `β` are bounds |
+| Future valuation | Forward equilibrium given the rules (795–800) | Unchanged | Forward equilibrium with the constitution chosen |
 
-The fund's rules are still supplied. The next research milestone is to bring them into the equilibrium:
+These are separate results on shared notation, not one integrated model. 806 imports 803 and 805 but not 804.
+`constitution_exists` proves the combined steady-state identities and the participation condition. Incentive
+compatibility (805) and enterprise acceptance (803) are companion theorems, and the reliability floor (804) is
+proved on its own. No single model yet produces the `D` and `E` used in 806 from the probability in 804 and the
+verification in 805.
 
-| Decision | Current treatment | Target |
-|---|---|---|
-| Fund contribution `τ` | Supplied rate; 796 gives the least contribution for the largest guaranteed floor | Voluntary household and enterprise choice |
-| Production tranche `g` | Assigned by rule | Explicit acquisition at a price, or a stated contractual allocation |
-| Reserve payout `ρ` | Supplied rate | A jointly sustainable policy |
-| Claims cap `κ` and loss rule | Specified rules | Incentive-compatible governance and allocation; a welfare-optimal loss rule |
-| Productive reliability | Recurrence (796) or probability bound `p` (798) assumed | Derived from the production, shock and evidence process |
-| Future valuation | Forward equilibrium given the rules (795–800) | Forward equilibrium with the constitution itself chosen |
+### Next milestone: one productive-finance constitutional equilibrium
 
-The claim this would enable: households and enterprises voluntarily form, fund, govern and sustain the fund under
-production risk, joint failure, disputes and future distributions. It would still not show that every economic
-function of debt is replaced, or that the arrangement works as a real institution.
+The next target is to connect these choices in one forward-looking equilibrium, not to add more parameters:
+
+1. **Derive `T` and `E` from the loss distribution.** The reserve target and the expected honest claims should come
+   from the risk and claims process.
+2. **Make contributions endogenous.** Households and enterprises choose whether and how much to contribute, given
+   their preferences, risk and outside options.
+3. **Endogenize the production tranche.** Solve the dividend `D`, the acquisition price, capacity and enterprise
+   participation together.
+4. **Unify evidence and claims incentives.** One evidence mechanism should set the false-acceptance and
+   false-rejection rates, the verification probability, the penalties, the accepted claims and the fund's expected
+   losses.
+
+The target theorem would show that such a constitution and productive economy jointly exist, satisfy every
+participation constraint, preserve resource accounting and hold the stated reserve guarantees. It would still not
+show that every economic function of debt is replaced, or that the arrangement works as a real institution.
 
 ### Still open in the mathematics
 
