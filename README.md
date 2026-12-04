@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 672 Lean modules and 4,693 audited results. Each one uses
+- **Every step is machine-checked.** 675 Lean modules and 4,701 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,27 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 818–828 (v2.13)
+## New in this release: Stages 829–831 (v2.14)
+
+3 modules (8 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`829_*.md` to `831_*.md`). The release notes
+are [`docs/RELEASE_NOTES_2026-12-04_v2.14.md`](docs/RELEASE_NOTES_2026-12-04_v2.14.md).
+
+- **Capacity and reserve chosen (829).** If every claims path bounded by `Lmax` must be paid in full at every date,
+  the capacity must be `C = Lmax`: no finite reserve makes up for less, and with `C = Lmax` the reserve is never
+  drawn. A smaller capacity needs a stated tolerance for unpaid paths, which is a primitive, not a result.
+- **The companions inside one theorem (830).** Any continuous evidence technology, members of different patience
+  with a tranche price every member accepts, other second-date income with a self-fulfilling return `R*`, and
+  repeated claims with `C = Lmax`, all in one statement with the 806 constitution.
+- **The energy-to-compute fund inside the constitution (831).** One state, the project's capacity, follows the 812
+  transition; its home dividend is the constitution's productive inflow. On every depreciation path below `δ̄` and
+  every claims path in `[0, Lmax]`: capacity never falls, all claims are paid at every date, members never get
+  less than the guaranteed payout, and the project never defaults.
+- Still taken as given: the cash yield `y` of the energy use and the foreign share `β` in 831; the every-path
+  criterion; the welfare objective. 830 and 831 are two theorems, not one. Prices and exchange rates are exogenous,
+  and there is no transition between steady states.
+
+## Previous release: Stages 818–828 (v2.13)
 
 11 modules (62 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`818_*.md` to `828_*.md`). The release notes
@@ -207,7 +227,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.13.md`](docs/RELEASE_NOTES_2026-12-04_v2.
   823 theorem one fund patience, a linear test family, steady state and one shock. This is not a dynamic general
   equilibrium. Connecting the energy-to-compute fund (807–817) to this constitution is the next milestone.
 
-## Previous release: Stages 807–817 (v2.12)
+## Earlier release: Stages 807–817 (v2.12)
 
 11 modules (72 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`807_*.md` to `817_*.md`). The release notes
@@ -232,7 +252,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.12.md`](docs/RELEASE_NOTES_2026-12-04_v2.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) now records which v2.11 constitution parameters are chosen and which are still
   supplied, and sets the next milestone: one productive-finance constitutional equilibrium.
 
-## Earlier release: Stages 801–806 (v2.11)
+## Stages 801–806 (v2.11)
 
 6 modules (35 audited declarations), and the whole library now builds with 0 warnings. Per-stage statements and
 limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The release notes are

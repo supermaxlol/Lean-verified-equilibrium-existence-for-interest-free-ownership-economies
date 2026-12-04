@@ -1,6 +1,6 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12 and 818–828 in v2.13, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13 and 829–831 in v2.14, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
 `evidence/verification-manifest.json`). Until then it reads *drafted*.
 
@@ -247,6 +247,14 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Other second-date income: self-fulfilling return exists | 827 | **proved**; no uniqueness |
 | 817 restated: feasible allocation, `0 ≤ β* ≤ 1`, `0 ≤ r* ≤ 1` | 828 | **proved** |
 
+## 2i. Stages 829–831 (v2.14): the companions and the energy fund inside the constitution
+
+| Area | Stages | Status |
+|---|---|---|
+| Every claims path in `[0, Lmax]` paid at every date iff `C ≥ Lmax`; best payout at `C = Lmax`, reserve never drawn | 829 | **proved**; every-path criterion stated, not derived |
+| 824, 825, 827 and 829 in one theorem with the 806 constitution | 830 | **proved**; `σ*` maximises net inflow, not shown welfare-best with other income; no uniqueness |
+| Energy capacity (812 transition) feeds the constitution's dividend date by date; claims paid, capacity kept, no default | 831 | **proved**; `y`, `β`, `S` given; separate from 830 |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -303,12 +311,12 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
 
-* Open after v2.13 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
+* Open after v2.14 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
   for non-Lipschitz excess demand; step uniqueness with several states and increasing returns; the 746 theorem
   for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795)
-  without a contraction condition; uniqueness of the fund constitution (its steady-state derivation from
-  primitives is v2.13, §2h); the companions 824–827 inside one theorem; a dynamic (not steady-state) version;
-  connecting the energy-to-compute fund (§2g) to the constitution; endogenous prices and exchange rates (see `docs/ROADMAP.md`).
+  without a contraction condition; uniqueness of the fund constitution (§2h); 830 and 831 in one theorem, with
+  the cash yield `y` derived from the 815 allocation and the foreign share `β` from 813; a transition between steady
+  states; endogenous prices and exchange rates (see `docs/ROADMAP.md`).
 
 ## 6. What is still required to implement and validate in the real world
 
