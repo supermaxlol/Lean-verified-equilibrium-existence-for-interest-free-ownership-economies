@@ -56,6 +56,7 @@ lemma mean_d (g : Hh → Sx → ℝ) (h k : Hh) :
   exact integral_sub (integrable_state (fun s => Real.log (g h s)))
     (integrable_state (fun s => Real.log (g k s)))
 
+omit [Fintype Hh] in
 /-- (i) The summed log return ratio diverges along a.e. path. -/
 theorem log_sum_atTop (hν : Ergodic shift ν) {g : Hh → Sx → ℝ} {h k : Hh}
     (hgap : ∫ y, Real.log (g k (y 0)) ∂ν < ∫ y, Real.log (g h (y 0)) ∂ν) :
@@ -67,6 +68,7 @@ theorem log_sum_atTop (hν : Ergodic shift ν) {g : Hh → Sx → ℝ} {h k : Hh
   congr 1
   exact sum_congr rfl fun i _ => by rw [shift_iter]
 
+omit [Fintype Hh] in
 /-- (ii) No contributions: the lower long-run log return vanishes relative to the higher, a.s. -/
 theorem ratio_zero_ae (hν : Ergodic shift ν) {g : Hh → Sx → ℝ} (hg : ∀ h s, 0 < g h s) {h k : Hh}
     (hgap : ∫ y, Real.log (g k (y 0)) ∂ν < ∫ y, Real.log (g h (y 0)) ∂ν)

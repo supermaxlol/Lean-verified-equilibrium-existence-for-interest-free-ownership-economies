@@ -62,6 +62,7 @@ theorem P_measurable (hΦ : Measurable (Φ g e)) {F : (H → ℝ) → ℝ≥0∞
     hF.comp (hΦ.comp (measurable_snd.prodMk measurable_fst))
   exact this.lintegral_prod_right'
 
+omit [Nonempty H] in
 /-- (ii) One more backward step = one more averaging inside. -/
 theorem g_succ (hΦ : Measurable (Φ g e)) {F : (H → ℝ) → ℝ≥0∞} (hF : Measurable F) (n : ℕ)
     (y : H → ℝ) : gn ν g e (n + 1) F y = gn ν g e n (P ν g e F) y := by
@@ -79,6 +80,7 @@ theorem g_succ (hΦ : Measurable (Φ g e)) {F : (H → ℝ) → ℝ≥0∞} (hF 
     _ = ∫⁻ ω', ∫⁻ a, F (Φ g e (a, Z g e n ω' y)) ∂ν ∂(μ∞) :=
         lintegral_prod_symm _ hG.aemeasurable
 
+omit [Nonempty H] in
 /-- (iii) A stationary law is preserved by `n` backward steps, in the averaged sense. -/
 theorem stat_iter (hΦ : Measurable (Φ g e)) {π' : Measure (H → ℝ)} [IsProbabilityMeasure π']
     (hst : π' = (ν.prod π').map (Φ g e)) :

@@ -43,6 +43,7 @@ def favR (fav : J → Hh → (J → ℝ) → ℝ) : J → Hh → (J → ℝ) →
 
 variable {fav : J → Hh → (J → ℝ) → ℝ} {wc : J → Hh → ℝ}
 
+omit [Fintype J] in
 lemma fwd {τ : J → ℝ} (h : τ ∈ Fore (favR fav) (fun j k _ => wc j k)) :
     rf τ ∈ Fore fav (fun j k _ => wc j k) := by
   refine ⟨rf_cube h.1, fun j => ?_⟩
@@ -52,6 +53,7 @@ lemma fwd {τ : J → ℝ} (h : τ ∈ Fore (favR fav) (fun j k _ => wc j k)) :
   rw [e] at hl hh
   exact ⟨(refl_high _ _ _).1 hh, (refl_low _ _ _).1 hl⟩
 
+omit [Fintype J] in
 lemma bwd {σ : J → ℝ} (h : σ ∈ Fore fav (fun j k _ => wc j k)) :
     rf σ ∈ Fore (favR fav) (fun j k _ => wc j k) := by
   refine ⟨rf_cube h.1, fun j => ?_⟩

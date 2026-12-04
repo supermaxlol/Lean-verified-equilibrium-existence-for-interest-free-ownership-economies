@@ -86,6 +86,7 @@ theorem estep_unique {P : ∀ X : J → ℝ, Setup Sx (Av X) Hh} {d : J → ℝ}
   simp only [Prod.mk.injEq] at h
   exact Prod.ext h.1 (by rw [b1, b2, h.2])
 
+omit [Fintype J] in
 /-- (i) Exactly one path for every sequence of states. -/
 theorem epath_exists_unique [Nonempty Hh] {P : ∀ X : J → ℝ, Setup Sx (Av X) Hh} {d : J → ℝ}
     (hd1 : ∀ j, d j ≤ 1)

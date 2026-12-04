@@ -92,6 +92,7 @@ omit [DecidableEq S] in
 lemma I_self (h0 : h 0 = 0) (a q : S → ℝ) : I h a q a = 0 := by
   unfold I; simp [h0]
 
+omit [DecidableEq S] in
 /-- (ii) helper: off the anchor, inside the budget, the score is negative. -/
 lemma I_neg (h0 : h 0 = 0) (hpos : ∀ t, t ≠ 0 → 0 < h t) {p a y : S → ℝ} (hp : ∀ s, 0 < p s) (ha : dot p a = 0)
     (hy : dot p y ≤ 0) (hne : y ≠ a) : I h a p y < 0 := by

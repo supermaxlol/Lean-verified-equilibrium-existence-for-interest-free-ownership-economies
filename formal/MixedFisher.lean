@@ -66,6 +66,7 @@ omit [Fintype J] [DecidableEq ι] [DecidableEq J] [Nonempty ι] in
 lemma feas_le {x : ι → J → ℝ} (hx : Feas x) (k : ι) (j : J) : x k j ≤ 1 :=
   (single_le_sum (f := fun i => x i j) (fun i _ => hx.1 i j) (Finset.mem_univ k)).trans (hx.2 j)
 
+omit [Fintype J] [DecidableEq J] in
 /-- (ii) An Eisenberg–Gale maximiser with positive values exists (uses only continuity, homogeneity and `M k 1 > 0`). -/
 theorem eg_exists_of (hcont : ∀ k, ContinuousOn (M k) C)
     (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z) (hone : ∀ k, 0 < M k (fun _ => 1))
@@ -159,6 +160,7 @@ theorem eg_exists_of (hcont : ∀ k, ContinuousOn (M k) C)
     obtain ⟨k, hk⟩ := hyK
     exact (hlow y hy hpos k hk).le.trans (hmax hx₀K)
 
+omit [DecidableEq J] in
 /-- (ii) for the `CE` structure. -/
 theorem eg_exists (hM : CE M g) {B : ι → ℝ} (hB : ∀ k, 0 < B k) :
     ∃ x, Feas x ∧ (∀ k, 0 < M k (x k)) ∧ ∀ y, Feas y → (∀ k, 0 < M k (y k)) → F B M y ≤ F B M x :=
@@ -202,6 +204,7 @@ lemma pos_near (hM : CE M g) (hx : Feas x) (hu : ∀ k, 0 < M k (x k)) (d : ι �
 /-- Unit allocation. -/
 def e (k : ι) (j : J) : ι → J → ℝ := fun i l => if i = k ∧ l = j then 1 else 0
 
+omit [Nonempty ι] in
 /-- (iii a) A holder of `j` has the highest weighted marginal value of `j`. -/
 theorem transfer (hM : CE M g) (_hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀ k, 0 < M k (x k))
     (hopt : ∀ y, Feas y → (∀ k, 0 < M k (y k)) → F B M y ≤ F B M x) {k k' : ι} {j : J}
@@ -246,6 +249,7 @@ theorem transfer (hM : CE M g) (_hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀ k,
   rw [hsum] at h
   linarith
 
+omit [Nonempty ι] in
 /-- (iii b) An issue with spare supply has zero marginal value for everyone. -/
 theorem unsold (hM : CE M g) (hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀ k, 0 < M k (x k))
     (hopt : ∀ y, Feas y → (∀ k, 0 < M k (y k)) → F B M y ≤ F B M x) {j : J} (hj : ∑ k, x k j < 1)

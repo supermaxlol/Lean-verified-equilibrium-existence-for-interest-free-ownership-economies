@@ -77,6 +77,7 @@ lemma u_le {v : ι → J → ℝ} (hv : ∀ k j, 0 ≤ v k j) {y : ι → J → 
     single_le_sum (f := fun k => ∑ j, v k j) (fun k _ => sum_nonneg fun j _ => hv k j) (mem_univ k)
   linarith
 
+omit [DecidableEq J] in
 /-- (i) An Eisenberg–Gale maximiser with positive expected wealth exists. -/
 theorem eg_exists {B : ι → ℝ} (hB : ∀ k, 0 < B k) {v : ι → J → ℝ} (hv : ∀ k j, 0 ≤ v k j)
     (hval : ∀ k, ∃ j, 0 < v k j) :
@@ -169,6 +170,7 @@ lemma u_e (v : ι → J → ℝ) (k : ι) (j : J) (i : ι) : u v (e k j) i = if 
 
 variable {B : ι → ℝ} {v : ι → J → ℝ} {x : ι → J → ℝ}
 
+omit [DecidableEq ι] [DecidableEq J] [Nonempty ι] in
 /-- Maximality of `x` along a feasible direction for small steps. -/
 lemma along {d : ι → J → ℝ} {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hu : ∀ k, 0 < u v x k)
     (hopt : ∀ y, Feas y → (∀ k, 0 < u v y k) → F B v y ≤ F B v x)
@@ -230,6 +232,7 @@ theorem transfer (_hB : ∀ k, 0 < B k) (hv : ∀ k j, 0 ≤ v k j) (hx : Feas x
   have e3 : B k * (-v k j / u v x k) = -(B k * (v k j / u v x k)) := by ring
   rw [e1, e2]; linarith
 
+omit [Nonempty ι] in
 /-- (ii b) Unsold units: an issue with spare supply is valued by nobody. -/
 theorem unsold (hB : ∀ k, 0 < B k) (hv : ∀ k j, 0 ≤ v k j) (hx : Feas x) (hu : ∀ k, 0 < u v x k)
     (hopt : ∀ y, Feas y → (∀ k, 0 < u v y k) → F B v y ≤ F B v x) {j : J} (hj : ∑ k, x k j < 1)

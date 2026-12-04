@@ -53,6 +53,7 @@ lemma hom_zero {M : (J → ℝ) → ℝ}
   rw [smul_zero] at h
   linarith
 
+omit [DecidableEq J] in
 /-- (ii) A best portfolio exists and bounds every portfolio. -/
 theorem best_exists {M : (J → ℝ) → ℝ} {q : J → ℝ} (hq : ∀ j, 0 < q j)
     (hcont : ContinuousOn M {z | ∀ j, 0 ≤ z j})
@@ -91,6 +92,7 @@ theorem best_exists {M : (J → ℝ) → ℝ} {q : J → ℝ} (hq : ∀ j, 0 < q
     rw [heq, mul_comm (M zs)]
     exact mul_le_mul_of_nonneg_left hle ht0
 
+omit [Fintype S] in
 /-- (iii) The weighted certainty equivalent of 677 qualifies. -/
 theorem best_weighted {G : (S → ℝ) → ℝ} {a : S → ℝ} {R : S → J → ℝ} {q : J → ℝ}
     (hq : ∀ j, 0 < q j) (hGc : ContinuousOn G {v | ∀ s, 0 ≤ v s})
@@ -127,6 +129,7 @@ theorem best_weighted {G : (S → ℝ) → ℝ} {a : S → ℝ} {R : S → J →
     exact mul_pos (hj0 s) (one_div_pos.2 (hq j0))
   exact best_exists hq hcont (Mt_hom hG (fun s => (ha s).le) hR) ⟨z0, hz0, hM0⟩
 
+omit [Fintype S] in
 /-- (iii) 677's step with the best value derived, not assumed. -/
 theorem hist_value {ρ β A y : ℝ} (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 < β) (hA : 0 < A) (hy : 0 < y)
     {G : (S → ℝ) → ℝ} {a : S → ℝ} {R : S → J → ℝ} {q : J → ℝ}

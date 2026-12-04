@@ -1,0 +1,4 @@
+'FairShares.pass_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairShares.fair_recv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairShares.fair_voluntary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairShares.unfair_loses' depends on axioms: [propext, Classical.choice, Quot.sound]

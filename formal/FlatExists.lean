@@ -467,6 +467,7 @@ theorem flat_exists {P : Set (S → ℝ)} {ε W : ℝ} {w : (S → ℝ) → ℝ}
 /-- The `ε`-interior of the unit price set. -/
 def E (ε : ℝ) : Set (S → ℝ) := {p | p ∈ (Cap : Set (S → ℝ)) ∧ ∀ s, ε ≤ p s}
 
+omit [DecidableEq S] in
 /-- The `ε`-interior is compact. -/
 lemma E_compact {ε : ℝ} (hε : 0 < ε) : IsCompact (E (S := S) ε) := by
   have he : E (S := S) ε = {p | dot p p = 1} ∩ ⋂ s, {p : S → ℝ | ε ≤ p s} := by

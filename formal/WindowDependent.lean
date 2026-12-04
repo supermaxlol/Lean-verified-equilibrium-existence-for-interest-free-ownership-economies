@@ -47,6 +47,7 @@ theorem X_mem (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : �
     X Tm x₀ ω t ∈ K :=
   LetacGeneral.Zlim_mem hc hx (past ω t)
 
+omit [Nonempty A] in
 /-- (A) `X` solves the dynamics. -/
 theorem X_step (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : ℤ → A) (t : ℤ) :
     X Tm x₀ ω (t + 1) = Tm (ω t) (X Tm x₀ ω t) := by
@@ -54,6 +55,7 @@ theorem X_step (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : �
   rw [LetacGeneral.Zlim_fixed hc hx (past ω (t + 1)), shift_past, past_zero, add_sub_cancel_right]
 
 omit [MetricSpace S] [CompleteSpace S] [Nonempty S] in
+omit [Nonempty A] in
 /-- Any two-sided solution is the backward composition of its own earlier values. -/
 lemma Z_back (ω : ℤ → A) {Y : ℤ → S} (hYs : ∀ t, Y (t + 1) = Tm (ω t) (Y t)) :
     ∀ (n : ℕ) (t : ℤ), Zb Tm n (past ω t) (Y (t - n)) = Y t := by
@@ -70,6 +72,7 @@ lemma Z_back (ω : ℤ → A) {Y : ℤ → S} (hYs : ∀ t, Y (t + 1) = Tm (ω t
     conv_rhs => rw [← sub_add_cancel t 1, hYs]
 
 omit [MetricSpace S] [CompleteSpace S] [Nonempty S] in
+omit [Nonempty A] in
 /-- A forward path from time `0` is the backward composition over `past ω n`. -/
 lemma Z_forward (ω : ℤ → A) {x : ℕ → S} (hxs : ∀ n : ℕ, x (n + 1) = Tm (ω n) (x n)) :
     ∀ n : ℕ, Zb Tm n (past ω n) (x 0) = x n := by
@@ -80,6 +83,7 @@ lemma Z_forward (ω : ℤ → A) {x : ℕ → S} (hxs : ∀ n : ℕ, x (n + 1) =
     show Tm (past ω ((n + 1 : ℕ) : ℤ) 0) (Zb Tm n (StationaryShares.shift (past ω ((n + 1 : ℕ) : ℤ))) (x 0)) = _
     rw [shift_past, past_zero, show ((n + 1 : ℕ) : ℤ) - 1 = (n : ℤ) by push_cast; ring, ih, hxs]
 
+omit [Nonempty A] in
 /-- (A) Every forward path from `K` tracks `X` geometrically. -/
 theorem forward_dist (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : ℤ → A) {x : ℕ → S}
     (hx0 : x 0 ∈ K) (hxs : ∀ n : ℕ, x (n + 1) = Tm (ω n) (x n)) (n : ℕ) :
@@ -89,6 +93,7 @@ theorem forward_dist (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (
   rw [← Z_forward ω hxs n, ← hX]
   exact hc.close n _ _ hx0 _ (X_mem hc hx ω 0)
 
+omit [Nonempty A] in
 theorem forward_tendsto (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : ℤ → A) {x : ℕ → S}
     (hx0 : x 0 ∈ K) (hxs : ∀ n : ℕ, x (n + 1) = Tm (ω n) (x n)) :
     Tendsto (fun n : ℕ => dist (x n) (X Tm x₀ ω n)) atTop (𝓝 0) := by
@@ -96,6 +101,7 @@ theorem forward_tendsto (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hc.κ0 hc.κ1).const_mul C
   exact squeeze_zero (fun _ => dist_nonneg) (forward_dist hc hx ω hx0 hxs) hgeo
 
+omit [Nonempty A] in
 /-- (A) Uniqueness among two-sided solutions in `K`. -/
 theorem unique (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : ℤ → A) {Y : ℤ → S}
     (hYK : ∀ t, Y t ∈ K) (hYs : ∀ t, Y (t + 1) = Tm (ω t) (Y t)) : Y = X Tm x₀ ω := by
@@ -109,6 +115,7 @@ theorem unique (hc : Contracting Tm K C κ) {x₀ : S} (hx : x₀ ∈ K) (ω : �
   exact dist_le_zero.1 (ge_of_tendsto' hgeo hle)
 
 omit [CompleteSpace S] in
+omit [Nonempty A] in
 /-- (A) A shift-invariant law of the windows gives a shift-invariant law of `X`. -/
 theorem law_shift [MeasurableSpace A] [MeasurableSpace S] {μ : Measure (ℤ → A)} {x₀ : S}
     (hT : Measurable (T : (ℤ → A) → (ℤ → A))) (hXm : Measurable fun ω => X Tm x₀ ω)
@@ -172,6 +179,7 @@ theorem past_Ω₀ {ω : ℤ → B} {s : ℤ} (hs : past ω s ∈ Ω₀ Gd) (t :
 def Xg (gW eW : B → ℕ → H → ℝ) (L : ℕ) (Gd : Set B) (x₀ : H → ℝ) (ω : ℤ → B) (t : ℤ) : H → ℝ :=
   LetacAe.Zl (Tw gW eW (L + L)) (Ω₀ Gd) x₀ (past ω t)
 
+omit [Nonempty B] in
 /-- (C) `Xg` solves the dynamics on paths with infinitely many good windows in the past. -/
 theorem Xg_step (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd eW L ε) (hne : Gd.Nonempty)
     {x₀ : H → ℝ} (hx : x₀ ∈ Sx) {ω : ℤ → B} (hΩ : past ω 0 ∈ Ω₀ Gd) (t : ℤ) :
@@ -185,6 +193,7 @@ theorem Xg_mem (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd eW
     {x₀ : H → ℝ} (hx : x₀ ∈ Sx) (ω : ℤ → B) (t : ℤ) : Xg gW eW L Gd x₀ ω t ∈ Sx :=
   LetacAe.Zl_mem (aeContracting gb hε hgood hne) hx (past ω t)
 
+omit [Nonempty B] in
 /-- (C) Uniqueness among two-sided solutions in the simplex. -/
 theorem unique_gap (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd eW L ε)
     (hne : Gd.Nonempty) {x₀ : H → ℝ} (hx : x₀ ∈ Sx) {ω : ℤ → B} (hΩ : past ω 0 ∈ Ω₀ Gd)
@@ -203,6 +212,7 @@ theorem unique_gap (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good G
   exact dist_le_zero.1 (ge_of_tendsto hlim hev)
 
 open Classical in
+omit [Nonempty B] in
 /-- Good windows among the first `n` forward windows. -/
 lemma cnt_forward (ω : ℤ → B) (n : ℕ) :
     cnt Gd (n + 1) (past ω ((n + 1 : ℕ) : ℤ))
@@ -212,6 +222,7 @@ lemma cnt_forward (ω : ℤ → B) (n : ℕ) :
       + cnt Gd n (StationaryShares.shift (past ω ((n + 1 : ℕ) : ℤ))) = _
   rw [shift_past, past_zero, show ((n + 1 : ℕ) : ℤ) - 1 = (n : ℤ) by push_cast; ring, add_comm]
 
+omit [Nonempty B] in
 lemma cnt_forward_tendsto {ω : ℤ → B} (hfut : ∀ a : ℕ, ∃ b : ℕ, a ≤ b ∧ ω b ∈ Gd) :
     Tendsto (fun n : ℕ => cnt Gd n (past ω n)) atTop atTop := by
   classical
@@ -231,6 +242,7 @@ lemma cnt_forward_tendsto {ω : ℤ → B} (hfut : ∀ a : ℕ, ∃ b : ℕ, a �
     rw [cnt_forward, ite_eq_left hb]
     exact Nat.add_le_add_right (ha.trans (hmono hab)) 1
 
+omit [Nonempty B] in
 /-- (C) Forward convergence when good windows recur in the future (and in the past). -/
 theorem forward_gap (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd eW L ε)
     (hne : Gd.Nonempty) {x₀ : H → ℝ} (hx : x₀ ∈ Sx) {ω : ℤ → B} (hΩ : past ω 0 ∈ Ω₀ Gd)
@@ -247,6 +259,7 @@ theorem forward_gap (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good 
   exact back_dist gb hε hgood hx0 (Xg_mem gb hε hgood hne hx ω 0) hn
 
 omit [Nonempty H] in
+omit [Nonempty B] in
 /-- (C) Stationary windows give a stationary share process. -/
 theorem law_shift_gap [MeasurableSpace B] {μ : Measure (ℤ → B)} {x₀ : H → ℝ}
     (hT : Measurable (T : (ℤ → B) → (ℤ → B))) (hXm : Measurable fun ω => Xg gW eW L Gd x₀ ω)

@@ -68,6 +68,7 @@ theorem shift_law (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
   unfold shift
   rw [h, e]
 
+omit [IsProbabilityMeasure μ] in
 theorem shift_prob (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
     (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (m : ℕ) {C : Set (ℕ → ℝ)} (hC : MeasurableSet C) :
     μ (shift X m ⁻¹' C) = μ (shift X 0 ⁻¹' C) := by

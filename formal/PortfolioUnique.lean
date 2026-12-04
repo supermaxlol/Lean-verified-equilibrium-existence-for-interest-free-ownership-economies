@@ -112,6 +112,7 @@ theorem L_strict {ρ : ℝ} (hρ : ρ ≠ 0) (hρ1 : ρ < 1) {π : Sx → ℝ} (
     simp only [smul_eq_mul] at hlog
     exact hlog.trans_le (Real.log_le_log (by nlinarith) hMc)
 
+omit [Nonempty Sx] in
 /-- (ii) The log case is strictly concave. -/
 theorem Llog_strict {π : Sx → ℝ} (hπ : ∀ s, 0 < π s) :
     StrictConcaveOn ℝ P (fun w : Sx → ℝ => ∑ s, π s * Real.log (w s)) := by
@@ -139,6 +140,7 @@ lemma Wt_mid (z₁ z₂ : J → ℝ) :
   simp only [*]
   ring
 
+omit [Nonempty Sx] in
 /-- (iii) All optimal portfolios give the same state wealth. -/
 theorem wealth_unique (hLs : StrictConcaveOn ℝ P Lf) (hγ : 0 < γ) (hR : ∀ s j, 0 ≤ R s j) (hτ : ∀ s, 0 < τ s)
     {z₁ z₂ : J → ℝ} (h₁ : Fz y q z₁) (h₂ : Fz y q z₂)
@@ -169,6 +171,7 @@ theorem wealth_unique (hLs : StrictConcaveOn ℝ P Lf) (hγ : 0 < γ) (hR : ∀ 
   rw [hsave] at hv₁ hv₂ hvm
   nlinarith [mul_lt_mul_of_pos_left hW hγ]
 
+omit [Nonempty Sx] in
 /-- (iv) Without redundant issues the portfolio is unique. -/
 theorem portfolio_unique (hLs : StrictConcaveOn ℝ P Lf) (hγ : 0 < γ) (hR : ∀ s j, 0 ≤ R s j)
     (hτ : ∀ s, 0 < τ s) (hinj : ∀ z z' : J → ℝ, (∀ s, ∑ j, R s j * z j = ∑ j, R s j * z' j) → z = z')

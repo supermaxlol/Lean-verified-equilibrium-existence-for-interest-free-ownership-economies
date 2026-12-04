@@ -111,6 +111,7 @@ section main
 variable {ρ β : ℝ} {G : List S → (S → ℝ) → ℝ} {R : List S → S → J → ℝ} {q : List S → J → ℝ}
   {m : ℕ → List S → ℝ}
 
+omit [Fintype S] in
 /-- (i) Every feasible policy is bounded by `Co · U W`, at every history. -/
 theorem plan_bound (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 < β)
     (hGmono : ∀ h (v w : S → ℝ), (∀ s, 0 ≤ v s) → (∀ s, v s ≤ w s) → G h v ≤ G h w)
@@ -174,6 +175,7 @@ lemma c0_lt {β μ W : ℝ} (hβ : 0 < β) (hμ : 0 < μ) (hW : 0 < W) :
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
+omit [Fintype S] in
 /-- (ii) The explicit policy reaches the bound at every history. -/
 theorem plan_attained (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 < β)
     (hG : ∀ h (v : S → ℝ) (t : ℝ), (∀ s, 0 ≤ v s) → 0 < t → G h (t • v) = t * G h v)

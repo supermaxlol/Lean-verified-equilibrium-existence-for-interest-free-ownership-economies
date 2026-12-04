@@ -1,0 +1,6 @@
+'TrancheContract.path_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.reserve_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.reserve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.receipts_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.payback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.trade_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

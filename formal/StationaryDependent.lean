@@ -107,6 +107,7 @@ theorem forward_tendsto (hb : Bounds g e G ε D) {x₀ : H → ℝ} (hxφ : ∀ 
   simpa [Real.norm_eq_abs] using forward_close hb hxφ hx1 ω hy0φ hy01 hxs n h
 
 omit [Nonempty H] in
+omit [Nonempty A] in
 /-- Any two-sided solution is the backward composition of its own earlier values. -/
 lemma Z_back (ω : ℤ → A) {Y : ℤ → H → ℝ} (hYs : ∀ t, Y (t + 1) = next (Y t) (g (ω t)) (e (ω t))) :
     ∀ (n : ℕ) (t : ℤ), Z g e n (past ω t) (Y (t - n)) = Y t := by
@@ -142,6 +143,7 @@ theorem unique (hb : Bounds g e G ε D) {x₀ : H → ℝ} (hxφ : ∀ h, ε / D
   exact sub_eq_zero.1 (abs_nonpos_iff.1 h0)
 
 omit [Nonempty H] in
+omit [Nonempty A] in
 /-- (iv) Stationary dependent states give a stationary share process. -/
 theorem law_shift [MeasurableSpace A] {μ : Measure (ℤ → A)} {x₀ : H → ℝ}
     (hT : Measurable (T : (ℤ → A) → (ℤ → A))) (hXm : Measurable fun ω => X g e x₀ ω)

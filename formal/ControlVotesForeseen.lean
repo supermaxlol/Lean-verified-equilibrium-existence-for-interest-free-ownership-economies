@@ -53,10 +53,12 @@ lemma high_iff {w t : ι → ℝ} (hw : ∀ k, 0 ≤ w k) (m : ℝ) :
       (fun k _ _ => hw k)) zero_le_two)
     exact mem_filter.2 ⟨mem_univ _, hS k hk⟩
 
+omit [DecidableEq ι] in
 lemma low_mono {w t : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {m m' : ℝ} (h : Low w t m) (hm : m ≤ m') : Low w t m' := by
   obtain ⟨S, hS, hW⟩ := (low_iff hw m).1 h
   exact (low_iff hw m').2 ⟨S, fun k hk => (hS k hk).trans hm, hW⟩
 
+omit [DecidableEq ι] in
 lemma high_mono {w t : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {m m' : ℝ} (h : High w t m) (hm : m' ≤ m) :
     High w t m' := by
   obtain ⟨S, hS, hW⟩ := (high_iff hw m).1 h
@@ -72,6 +74,7 @@ def Φ (fav w : J → ι → (J → ℝ) → ℝ) (x : cube J) : Set (J → ℝ)
   {m | m ∈ cube J ∧ ∀ j, Low (fun k => w j k x) (fun k => fav j k x) (m j) ∧
     High (fun k => w j k x) (fun k => fav j k x) (m j)}
 
+omit [DecidableEq ι] in
 /-- A foreseen profile of control votes. -/
 theorem foreseen_profile [Nonempty ι]
     (hfav : ∀ j k, Continuous (fav j k)) (hw : ∀ j k, Continuous (w j k))

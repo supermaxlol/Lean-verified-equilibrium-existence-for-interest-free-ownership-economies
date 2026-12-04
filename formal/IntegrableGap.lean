@@ -34,6 +34,7 @@ theorem abs_S_le' {k n : ℕ} (hk : k ≤ n) (x : Ω) : |S T φ k x| ≤ A T φ 
     _ ≤ ∑ j ∈ range n, |φ (T^[j] x)| :=
         sum_le_sum_of_subset_of_nonneg (range_mono hk) fun _ _ _ => abs_nonneg _
 
+omit [MeasurableSpace Ω] in
 theorem abs_M_le' (n : ℕ) (x : Ω) : |M T φ n x| ≤ A T φ n x := by
   obtain ⟨k, hk, e⟩ := M_eq_S (T := T) (φ := φ) n x
   rw [e]; exact abs_S_le' hk x

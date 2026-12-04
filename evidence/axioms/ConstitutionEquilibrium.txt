@@ -1,0 +1,5 @@
+'ConstitutionEquilibrium.pay_add_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionEquilibrium.payout_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionEquilibrium.constitution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionEquilibrium.constitution_ic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionEquilibrium.enterprise_joins' depends on axioms: [propext, Classical.choice, Quot.sound]

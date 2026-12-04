@@ -193,6 +193,7 @@ theorem L_concave (hρ : ρ ≠ 0) (hρ1 : ρ < 1) (hπ : ∀ s, 0 < π s) : Con
     · simp only [zero_add] at hlm; subst hlm; simpa using hMy
   exact h2.trans (Real.log_le_log hpos h1)
 
+omit [Nonempty Sx] in
 /-- (i) The log case `δ = 0`. -/
 theorem Llog_concave (hπ : ∀ s, 0 ≤ π s) : ConcaveOn ℝ P (fun w : Sx → ℝ => ∑ s, π s * Real.log (w s)) := by
   refine ⟨P_convex, fun x hx y hy l m hl hm hlm => ?_⟩
@@ -225,6 +226,7 @@ lemma Wt_cont (R : Sx → J → ℝ) (τ : Sx → ℝ) : Continuous (Wt R τ) :=
   continuous_pi fun _s => (continuous_finsetSum _ fun j _ => continuous_const.mul (continuous_apply j)).add
     continuous_const
 
+omit [Fintype Sx] [Nonempty Sx] in
 /-- (ii) An optimal portfolio exists. -/
 theorem opt_exists (hL : ContinuousOn Lf P) (hγ : 0 ≤ γ) (hy : 0 < y) (hq : ∀ j, 0 < q j)
     (hR : ∀ s j, 0 ≤ R s j) (hτ : ∀ s, 0 < τ s) :
@@ -273,6 +275,7 @@ theorem opt_exists (hL : ContinuousOn Lf P) (hγ : 0 ≤ γ) (hy : 0 < y) (hq : 
   · exact hmax ⟨hz'.1, h⟩
   · exact (hlow z' hz' (not_le.1 h)).le.trans (hmax h0K)
 
+omit [Fintype Sx] [Nonempty Sx] in
 /-- (ii) Optimal saving is unique. -/
 theorem saving_unique (hLcv : ConcaveOn ℝ P Lf) (hγ : 0 ≤ γ) (hR : ∀ s j, 0 ≤ R s j) (hτ : ∀ s, 0 < τ s)
     {z₁ z₂ : J → ℝ} (h₁ : Fz y q z₁) (h₂ : Fz y q z₂)

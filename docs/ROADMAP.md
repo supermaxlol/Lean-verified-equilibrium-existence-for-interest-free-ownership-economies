@@ -1,6 +1,59 @@
 # Remaining gaps and the claims they would enable
 
-## The nearest connected chain is closed to a bounded stopping point
+## Current position (4 December 2026, v2.11)
+
+The 6 November roadmap below is kept as written. Since then, Stages 388–806 have advanced several of its rows
+(details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
+
+| 6 November row | Now | Where |
+|---|---|---|
+| Multiple simultaneous primary issues | Joint multi-issue equilibrium exists; unique for log, CRRA and CES (σ > 0) households; fails at σ = 0 | 414, 415, 421, 446, 471, 477, 478, 482 |
+| Endogenous technology and scale | Production chosen optimally at each date; joint same-date equilibrium with proceeds-funded production; capacity and effort chosen | 407, 408, 704, 714, 750 |
+| Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard | 411, 417, 442, 452, 454, 458 |
+| Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register | 787–798 |
+| Dynamic incomplete markets | Event-tree equilibrium with incomplete markets for every risk aversion | 388, 390, 574–579 |
+| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; step uniqueness slope bound (sharp) | 573–586, 765, 785 |
+| Distribution and governance | Welfare of payout rules; long-run ownership convergence or concentration by cost curvature; strategy-proof median retention vote | 432, 435, 462–486, 755, 757 |
+
+The model now runs **formation → funding → production → reserve income → protection claims → distribution →
+reinvestment**, and buyers at formation price the whole later payout stream (795–800).
+
+### Endogenous fund constitution: first version done (801–806, v2.11)
+
+The table below was the target at v2.10. v2.11 proves its steady-state version: the payout share is chosen
+unanimously (801), joining is voluntary (802), the tranche is bought at a reserve-safe price (803), reliability is
+derived from production and evidence error rates (804), claims are incentive-compatible with the least covering cap
+(805), and one constitution meets all of these at once (806). Still open: the reserve target `T` derived from a loss
+distribution, welfare optimality, bargaining between members with different shares, and the transition path.
+
+
+The fund's rules are still supplied. The next research milestone is to bring them into the equilibrium:
+
+| Decision | Current treatment | Target |
+|---|---|---|
+| Fund contribution `τ` | Supplied rate; 796 gives the least contribution for the largest guaranteed floor | Voluntary household and enterprise choice |
+| Production tranche `g` | Assigned by rule | Explicit acquisition at a price, or a stated contractual allocation |
+| Reserve payout `ρ` | Supplied rate | A jointly sustainable policy |
+| Claims cap `κ` and loss rule | Specified rules | Incentive-compatible governance and allocation; a welfare-optimal loss rule |
+| Productive reliability | Recurrence (796) or probability bound `p` (798) assumed | Derived from the production, shock and evidence process |
+| Future valuation | Forward equilibrium given the rules (795–800) | Forward equilibrium with the constitution itself chosen |
+
+The claim this would enable: households and enterprises voluntarily form, fund, govern and sustain the fund under
+production risk, joint failure, disputes and future distributions. It would still not show that every economic
+function of debt is replaced, or that the arrangement works as a real institution.
+
+### Still open in the mathematics
+
+The exact concave decomposition for non-Lipschitz excess demand; step uniqueness with several states and increasing
+returns; the Stage 746 theorem for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the
+forward fixed point without a contraction condition.
+
+Outside the formal model, unchanged: authentication, attester honesty, asset existence, custody, legal title, real
+settlement, calibration and Shariah review.
+
+## The 6 November roadmap
+
+### The nearest connected chain is closed to a bounded stopping point
 
 Do not reopen completed targets: actual voluntary single-issue formation,
 natural-lot execution, integer-money refinement, executable dispatcher, complete
@@ -37,7 +90,7 @@ This is a good research-prototype stopping point. Freeze/package the evidence
 and choose the paper's scope. Production credentials, payment rails and field
 deployment should be separate projects, not ever-expanding publication criteria.
 
-## Further gaps and the claims they would add
+### Further gaps and the claims they would add
 
 | Target | What must be established | Claim enabled after completion | Still not implied |
 |---|---|---|---|
@@ -58,7 +111,7 @@ deployment should be separate projects, not ever-expanding publication criteria.
 | Distribution and governance | Model access, initial wealth, control, inheritance, fees, competition and distress; compare matched-resource arrangements. | Particular rules broaden ownership or improve measured welfare/access under stated conditions. | Ownership finance necessarily prevents concentration. |
 | Field and causal evidence | Prospective asset/settlement pilot, then a credible outcome comparison where feasible. | Real workflow feasibility and later supported outcome claims. | Synthetic simulations prove national superiority. |
 
-## Not missing proofs
+### Not missing proofs
 
 Universal uniqueness, benefits exceeding available resources, exact costless
 rounding of every divisible equilibrium, derivatives through every genuine kink,

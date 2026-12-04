@@ -46,6 +46,7 @@ lemma incr (x : α) (j i : ℕ) :
     birkhoffSum f φ (j + i) x - birkhoffSum f φ j x = birkhoffSum f φ i (f^[j] x) := by
   rw [birkhoffSum_add_right_apply]; ring
 
+omit [MeasurableSpace α] in
 /-- (i) Separation at visits. -/
 lemma sep {ε : ℝ} {x : α} {j k : ℕ} (hjk : j < k) (hj : f^[j] x ∈ A f φ ε) :
     ε ≤ |birkhoffSum f φ k x - birkhoffSum f φ j x| := by

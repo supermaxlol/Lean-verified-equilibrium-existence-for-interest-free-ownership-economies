@@ -40,6 +40,7 @@ lemma M_zero (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t 
   rw [smul_zero] at h
   linarith
 
+omit [Nonempty ι] in
 /-- (i) Value per unit of budget. -/
 theorem ratio_le (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z) (hB : ∀ k, 0 < B k)
     {x : ι → J → ℝ} {q : J → ℝ} (he : Eqm B M x q) (k : ι) {z : J → ℝ} (hz : z ∈ C) :
@@ -70,6 +71,7 @@ theorem ratio_le (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) 
       · exact h
     rw [hz0, M_zero hhom, zero_div, ← hc, zero_div]
 
+omit [Nonempty ι] in
 /-- (ii) Every equilibrium allocation maximises the Eisenberg–Gale objective. -/
 theorem eqm_maximises (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z) (hB : ∀ k, 0 < B k)
     {x : ι → J → ℝ} {q : J → ℝ} (he : Eqm B M x q) {y : ι → J → ℝ} (hy : Feas y)
@@ -99,6 +101,7 @@ theorem eqm_maximises (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t �
   unfold F
   linarith
 
+omit [Nonempty ι] in
 /-- (iii) Equilibrium values are unique. -/
 theorem values_unique (hhom : ∀ k z (t : ℝ), z ∈ C → 0 < t → M k (t • z) = t * M k z)
     (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hB : ∀ k, 0 < B k)

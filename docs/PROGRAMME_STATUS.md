@@ -1,11 +1,38 @@
 # What has been constructed, proved and tested
 
-As of 6 November 2026. The project has progressed from benchmark-independent
+As of 4 December 2026 (release v2.11: 650 Lean modules, 4,559 audited declarations, Stages up to 806; 0 errors, 0 warnings).
+The section directly below summarises what was added after 6 November. The rest of the file is the
+6 November account of the foundation results; those results still hold and are not repeated above.
+
+## Since 6 November 2026: Stages 388–806
+
+Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
+`sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
+statements and limits are in `docs/stages/`; the full status table is `docs/INTEGRATION_STATUS.md`.
+
+| Layer | What is now proved | Boundary |
+|---|---|---|
+| Sequential incomplete markets and path uniqueness (388–395, v2.5) | Two-date equilibrium with incomplete markets and heterogeneous CRRA; consumption floors; strict rationalisation; uniqueness of the equilibrium path under issuance. | Stated preference and issuance classes. |
+| Integrated cycle (396–489, v2.6–v2.7) | Formation, escrow, equilibrium at every date, loss waterfall, limited liability, reinvestment, governance, evidence-gated execution and disputes composed into one run on every shock path; multi-issue existence and uniqueness for log, CRRA and CES households. | Production plans, shock laws and evidence are supplied; tested storage is not a proof of real storage. |
+| Productive loop (490–762, v2.8) | Project choice, capacity and effort, output, reserves, losses, payouts, votes and reinvestment each determined inside the model; event-tree equilibrium with incomplete markets for every risk aversion; path uniqueness; Fisher markets with different beliefs. | Several links are proved one at a time; see `INTEGRATION_STATUS.md` §2c. |
+| Funded cycle (763–794, v2.9) | A reserve fund `B` in the state: households receive `ω_h ρ B`, the fund pays admitted claims, takes contributions and owns a production tranche whose dividend enters its next balance. Formation, funded cycle and dated dispute register in one theorem from primitives. | The tranche share `g` is assigned by rule, not bought at a market price. Under joint failure the dividend is zero (proved limit). |
+| Forward valuation (795–800, v2.10) | Buyers at formation price the whole later payout stream as a fixed point `V = C(a(V))`; date-1 and later-date claims derived; reduced date equilibrium continuous in incomes, savings and primitives; per-unit issue claims priced forward. Fund floor pathwise under recurrent productive dates (796) and in expectation under any shock law (798). | Uniqueness of the fixed point needs an extra contraction condition. Recurrence (796) and the probability bound `p` (798) are assumed, not derived. A certificate that reads the state can make the gated path jump (`cert_breaks`), so valuation needs a certificate that reads only the date's evidence and shock. |
+| Fund constitution (801–806, v2.11) | The payout share is chosen unanimously (unique payout-maximising share under a reserve target); joining is voluntary under fair shares; the tranche is bought at a reserve-safe price the seller accepts; reliability derived from production and evidence error rates; incentive-compatible claims and the least covering cap; a constitution meeting all of these at once, paying the most any covering constitution can. | Steady state or in expectation; the reserve target `T` and honest claims `E` are primitives; the constitution is not unique and not shown welfare-optimal. |
+
+What is supplied rather than chosen: the saving rule, the reserve target `T` and the expected honest claims `E`.
+Since v2.11 the payout share `ρ`, the claims cap `κ`, the fair shares and the tranche price are chosen (801–806). Stage 796 derives the least initial contribution for the largest guaranteed floor; it is not a
+welfare-optimal fund constitution. Authentication, attester honesty, asset existence, custody, legal title, real
+settlement, calibration and Shariah review are outside the formal model; the repository holds no real funds or
+external evidence. Open mathematics and next targets are in `docs/ROADMAP.md`.
+
+## Foundation results (account of 6 November 2026)
+
+The project has progressed from benchmark-independent
 valuation to a connected, conditional theory of ownership markets and selected
 funding institutions. It is not merely a proposal to set an interest-rate symbol
 to zero. It also is not a completed operating financial system.
 
-## The wider picture
+### The wider picture
 
 The book asks how an economy organized around productive participation could
 provide the useful functions bundled inside debt. The focused mathematical paper
@@ -19,11 +46,11 @@ evidence, with whose resources, and who bears the consequences**. Its potential
 is to make ownership finance inspectable and testable, not to make real losses,
 conflicting interests or institutional power disappear.
 
-## Completed mathematical results
+### Completed mathematical results
 
 “Verified” below refers to the stated formal theorem under its assumptions, not
 an approval of an entire institution. Only the 4.35 foundation and Stages
-183–220 accepted dependency chain, Stage 222 frontier, Stage 224 strict/stress/reserve extension, Stage 226 payout/price-certificate extension, Stages 228–249 production/welfare/frontier extension, and Stages 250–387 (ownership, dynamics, interest-free contracting, heterogeneous patience and access, long-run ownership distributions, equilibrium paths, interest-free money, incomplete markets, and Sonnenschein–Mantel–Debreu; see `docs/stages/`) are included in this repository release. Earlier
+183–220 accepted dependency chain, Stage 222 frontier, Stage 224 strict/stress/reserve extension, Stage 226 payout/price-certificate extension, Stages 228–249 production/welfare/frontier extension, Stages 250–387 (ownership, dynamics, interest-free contracting, heterogeneous patience and access, long-run ownership distributions, equilibrium paths, interest-free money, incomplete markets, and Sonnenschein–Mantel–Debreu; see `docs/stages/`), and the later Stages 388–800 summarised above, are included in this repository release. Earlier
 benchmark/diffusion results are described as programme context, not newly
 released or independently rebuilt by this package.
 
@@ -67,7 +94,7 @@ by assuming full column rank. Absence of an externally supplied lending
 benchmark, absence of a primitive loan, and absence of every synthetic safe
 return are different propositions.
 
-## Writing, design, experiments and observation
+### Writing, design, experiments and observation
 
 | Programme part | Completed contribution | Evidence level and remaining boundary |
 |---|---|---|
@@ -88,7 +115,7 @@ selected formation, financeability, strict-participation and reserve results
 the manuscripts, private data or a new journal upload package. A matching
 Word/replication/submission package remains a separate document task.
 
-## The present affirmative claim
+### The affirmative claim as of 6 November
 
 > We have constructed and machine-checked defined productive-ownership markets
 > and connected valuation, equilibrium, sensitivity, backing, dated funding and

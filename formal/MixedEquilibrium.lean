@@ -49,6 +49,7 @@ theorem U_eq_W (V : Util) (w : ℝ → ℝ) {E : ℝ} (hVw : ∀ c, 0 < c → c 
   exact Finset.sum_congr rfl fun n _ => by rw [hVw _ (hc n) (h n)]
 
 omit [DecidableEq J] in
+omit [DecidableEq Nd] in
 /-- **The lift.** Optimality for a `Util` transfers to any concave `w` that agrees with it on
 `(0, E]`, provided the optimal plan stays strictly below `E`. -/
 theorem lift (par : Nd → Option Nd) (d : J → Nd → ℝ) (q : Nd → J → ℝ) (tr : Nd → J → Bool)

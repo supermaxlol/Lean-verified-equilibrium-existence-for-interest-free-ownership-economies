@@ -67,6 +67,7 @@ omit [Nonempty H] in
 theorem le_one_of_sum {x : H → ℝ} (hx : ∀ h, 0 ≤ x h) (hx1 : ∑ k, x k = 1) (h : H) : x h ≤ 1 := by
   rw [← hx1]; exact single_le_sum (fun k _ => hx k) (mem_univ h)
 
+omit [Nonempty H] in
 /-- (i) Shares above `φ` are within ratio `1/φ²`. -/
 theorem Rb_floor {x y : H → ℝ} {φ : ℝ} (hφ : 0 < φ) (hxφ : ∀ h, φ ≤ x h) (hyφ : ∀ h, φ ≤ y h)
     (hx1 : ∑ k, x k = 1) (hy1 : ∑ k, y k = 1) : Rb x y (1 / φ ^ 2) := by

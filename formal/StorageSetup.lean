@@ -63,6 +63,7 @@ theorem mS_pos {m : J → ℝ} (hm : ∀ j, 0 < m j) : ∀ o, 0 < mS m o := fun 
   cases o with | none => norm_num [mS] | some j => exact hm j
 
 omit [Fintype Sx] in
+omit [Fintype J] in
 /-- Owners receive the whole storage payoff. -/
 theorem owners_none {κ m : J → ℝ} (hκ : ∀ j, 0 < κ j) (r : Sx → Option J → ℝ) (s : Sx) :
     owners (κS κ) (mS m) r s none = r s none := by

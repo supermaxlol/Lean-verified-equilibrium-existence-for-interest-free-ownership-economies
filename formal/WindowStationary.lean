@@ -121,6 +121,7 @@ theorem step_simplex (wb : WBounds gW eW D gmin G ε Dt) (b : B) (s : ℕ) {x : 
   unfold next raw
   exact div_nonneg (by nlinarith [hx.1 h, wb.hgmin.le.trans (wb.hg b s h), wb.he b s h]) hpos.le
 
+omit [Nonempty H] in
 theorem run_simplex (wb : WBounds gW eW D gmin G ε Dt) (b : B) {x : H → ℝ} (hx : x ∈ Sx) :
     ∀ s, run gW eW b s x ∈ Sx := by
   intro s
@@ -208,6 +209,7 @@ theorem next_contOn (wb : WBounds gW eW D gmin G ε Dt) (b : B) (s : ℕ) :
   exact (hraw h).continuousOn.div hsum.continuousOn fun x hx =>
     (raw_sum_pos hx.1 hx.2 (wb.he b s) wb.hgmin (wb.hg b s)).ne'
 
+omit [Nonempty H] in
 theorem run_contOn (wb : WBounds gW eW D gmin G ε Dt) (b : B) :
     ∀ s, ContinuousOn (run gW eW b s) Sx := by
   intro s
@@ -218,6 +220,7 @@ theorem run_contOn (wb : WBounds gW eW D gmin G ε Dt) (b : B) :
 
 /-! (iii) One window contracts. -/
 
+omit [Nonempty H] in
 theorem path_simplex (wb : WBounds gW eW D gmin G ε Dt) (b : B) {z : H → ℝ} (hz : z ∈ Sx) :
     ∀ t, pathW gW eW D b z t ∈ Sx := by
   intro t
@@ -239,6 +242,7 @@ theorem path_run (b : B) (z : H → ℝ) (j : ℕ) :
       = next (run gW eW b s (pathW gW eW D b z (j * D))) (gW b s) (eW b s)
     rw [hmod, ih (by omega)]
 
+omit [Nonempty H] in
 theorem path_window (b : B) (z : H → ℝ) (j : ℕ) :
     pathW gW eW D b z ((j + 1) * D) = Tw gW eW D b (pathW gW eW D b z (j * D)) := by
   rw [show (j + 1) * D = j * D + D by ring]

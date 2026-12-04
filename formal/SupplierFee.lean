@@ -49,6 +49,7 @@ theorem fee_needs {f : ℝ} (hf : 0 ≤ f) (hacc : Real.log W0 ≤ g π n W0 c f
     Real.log W0 ≤ ∑ s, π s * Real.log (W0 - c + n s) :=
   hacc.trans (g_le_full hπ hn hc hf)
 
+omit hπ in
 /-- (ii) A break-even fee exists under the condition. -/
 theorem fee_exists (hc0 : 0 < c) (h1 : ∑ s, π s = 1)
     (hG : Real.log W0 ≤ ∑ s, π s * Real.log (W0 - c + n s)) :

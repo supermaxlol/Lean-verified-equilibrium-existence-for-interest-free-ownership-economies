@@ -45,6 +45,7 @@ lemma pay_mid (R : Sx → J → ℝ) (z w : J → ℝ) :
   congr 1 <;> exact sum_congr rfl fun j _ => by ring
 
 omit [Fintype ι] [Nonempty ι] in
+omit [DecidableEq J] [Fintype Sx] in
 /-- (i) Certainty equivalents of strictly concave indices are strictly quasi-concave. -/
 theorem strictQC_of_ce {R : Sx → J → ℝ} (hinj : ∀ z w : J → ℝ, pay R z = pay R w → z = w)
     {D : Set (Sx → ℝ)} (hD : ∀ a ∈ D, ∀ b ∈ D, (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b ∈ D)
@@ -110,6 +111,7 @@ theorem EU_mid {δ : ℝ} (hδ : -1 < δ) {π : Sx → ℝ} (hπ : ∀ s, 0 < π
         unfold EU
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
+omit [Fintype ι] [Nonempty ι] [DecidableEq J] in
 /-- (iii) CRRA certainty equivalents satisfy `StrictQC`. -/
 theorem crra_strictQC {R : Sx → J → ℝ} (hinj : ∀ z w : J → ℝ, pay R z = pay R w → z = w)
     {δ : ι → ℝ} (hδ : ∀ k, -1 < δ k) {π : ι → Sx → ℝ} (hπ : ∀ k s, 0 < π k s)
@@ -126,6 +128,7 @@ theorem crra_strictQC {R : Sx → J → ℝ} (hinj : ∀ z w : J → ℝ, pay R 
     (fun k a ha b hb hab => EU_mid (hδ k) (hπ k) ha hb hab)
     hpos hce
 
+omit [Nonempty ι] in
 /-- (iv) CRRA Fisher markets with independent payoffs: unique holdings and unique prices. -/
 theorem crra_prices_unique {B : ι → ℝ} {R : Sx → J → ℝ}
     (hinj : ∀ z w : J → ℝ, pay R z = pay R w → z = w)

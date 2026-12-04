@@ -60,10 +60,12 @@ theorem M_eq_S : ∀ n x, ∃ k ≤ n, M T φ n x = S T φ k x := by
     · exact ⟨n + 1, le_rfl, max_eq_right h⟩
     · exact ⟨k, by omega, (max_eq_left h).trans e⟩
 
+omit [MeasurableSpace Ω] in
 theorem M_nonneg (n : ℕ) (x : Ω) : 0 ≤ M T φ n x := by
   have := S_le_M (T := T) (φ := φ) n 0 (Nat.zero_le _) x
   simpa [S, birkhoffSum_zero_apply] using this
 
+omit [MeasurableSpace Ω] in
 /-- The pointwise step of Garsia's lemma. -/
 theorem M_step (n : ℕ) (x : Ω) (hx : 0 < M T φ n x) : M T φ n x ≤ φ x + M T φ n (T x) := by
   obtain ⟨k, hk, e⟩ := M_eq_S (T := T) (φ := φ) n x
@@ -86,6 +88,7 @@ omit [MeasurableSpace Ω] in
 theorem C_nonneg {C : ℝ} (hC : ∀ x, |φ x| ≤ C) [Nonempty Ω] : 0 ≤ C :=
   (abs_nonneg _).trans (hC (Classical.arbitrary Ω))
 
+omit [MeasurableSpace Ω] in
 theorem M_le {C : ℝ} (hC : ∀ x, |φ x| ≤ C) (n : ℕ) (x : Ω) : |M T φ n x| ≤ n * C := by
   obtain ⟨k, hk, e⟩ := M_eq_S (T := T) (φ := φ) n x
   rw [e]

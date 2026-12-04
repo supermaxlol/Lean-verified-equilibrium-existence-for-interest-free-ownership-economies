@@ -93,6 +93,7 @@ theorem D_null {μ : Measure Ω} [IsFiniteMeasure μ] (hT : MeasurePreserving T 
   · exact h
   · exact absurd h (measure_ne_top _ _)
 
+omit [MeasurableSpace Ω] in
 /-- Pointwise: outside every bad set, averages converge. -/
 theorem conv_of_not_D {C : ℝ} (hC : ∀ x, |φ x| ≤ C) (x : Ω)
     (hx : ∀ a b : ℚ, a < b → x ∉ D T φ a b) :
@@ -193,6 +194,7 @@ theorem lim_T {x : Ω} {l : ℝ} (hx : Tendsto (fun n : ℕ => S T φ n x / n) a
   field_simp
   ring
 
+omit [MeasurableSpace Ω] in
 theorem lim_T_eq {x : Ω} {l : ℝ} (hx : Tendsto (fun n : ℕ => S T φ n x / n) atTop (𝓝 l)) :
     lim T φ (T x) = lim T φ x := by
   unfold lim

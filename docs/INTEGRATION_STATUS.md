@@ -1,8 +1,8 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, under `formal/`. Each row is marked **proved** only after its log
-shows 0 errors, clean axioms and no `sorryAx`; linter warnings, where a module has them, are not errors and are counted per module in
-`evidence/verification-manifest.json`. Until then it reads *drafted*.
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10 and 801–806 in v2.11, under `formal/`. Each row is marked **proved** only after its log
+shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
+`evidence/verification-manifest.json`). Until then it reads *drafted*.
 
 **Combined check (2026-11-23):** `AllDrafts.lean` imports every draft module 399–486 (87 imports) in one
 environment and audits twenty-two headline theorems, including the outcome-8 suite
@@ -204,6 +204,17 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | One-unit issue claim priced forward; locally constant menu is constant | 800 (part 7) | **proved** |
 | State-dependent evidence certificate | 800 (part 7) | **proved limit**: the gated path can jump (`cert_breaks`) |
 
+## 2f. Stages 801–806 (v2.11): an endogenous fund constitution
+
+| Area | Stages | Status |
+|---|---|---|
+| Payout share chosen: unique steady fund and convergence; feasible shares `[0, ρ*]`; `ρ*` unique payout maximiser; unanimous | 801 | **proved**; reserve target `T` supplied |
+| Voluntary participation: pass-through of `S + D`; fair shares give at least the contribution; unfair claim shares make someone lose without a dividend | 802 | **proved**, steady state |
+| Tranche bought by contract at a reserve-safe price; both conditions sharp; trade exists iff `v_s ≤ B₀ − T` | 803 | **proved** |
+| Productive probability derived from production and evidence error rates; floor in primitives; test trade-off | 804 | **proved**, in expectation |
+| Incentive-compatible claims (`v ≥ b/(b + k)`); least covering cap `κ*` | 805 | **proved**; risk-neutral members |
+| One constitution meeting 801–805 at once; payout bound `I − E` attained; members and enterprise join | 806 | **proved**; not unique, not welfare-optimal |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -260,10 +271,11 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
 
-* From v2.8: concave (not only strictly quasi-concave) utilities for equilibrium data; incomplete markets
-  with different beliefs and different risk aversion under correlated failure; uniqueness of steps and rates
-  without the monotone-ratio condition; continuous shock distributions and the 746 theorem on (0, R] for
-  1 < R < 2; value iteration for CRRA γ ≠ 1 on a continuum; active lemons resale.
+* Open after v2.11 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
+  for non-Lipschitz excess demand; step uniqueness with several states and increasing returns; the 746 theorem
+  for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795)
+  without a contraction condition; the reserve target derived from a loss distribution, welfare optimality and
+  uniqueness of the fund constitution (its steady-state existence is v2.11, §2f) (see `docs/ROADMAP.md`).
 
 ## 6. What is still required to implement and validate in the real world
 

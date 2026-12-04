@@ -61,6 +61,7 @@ structure Optimum (π : Sx → ℝ) (u : ℝ → ℝ) (R : Sx → J → ℝ) (q 
 
 variable {π : Sx → ℝ} {u u' : ℝ → ℝ} {R : Sx → J → ℝ} {q : J → ℝ} {w : ℝ} {Adm : Set (J → ℝ)} {v : J → ℝ}
 
+omit [DecidableEq J] in
 /-- (i) First-order condition along budget-neutral directions. -/
 theorem foc_dir (hu : ∀ c, 0 < c → HasDerivAt u (u' c) c) (ho : Optimum π u R q w Adm v) {d : J → ℝ}
     (hd : ∑ j, q j * d j = 0) : ∑ j, m π u' R v j * d j = 0 := by

@@ -27,6 +27,11 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 773 | `HalfWeightTie` | At the half-weight knife edge of 658 the voted rate is not unique: every rate in [1/4, 3/4] is undefeated (`interval_undefeated`). | Off the knife edge the rate is unique. The tie rule of 653 is needed, not removable. |
 | 785 (part iv) | `StepSlope` | At the boundary Σ k_h/(1+γ_h) = 1 (increasing returns), the step is not unique: every A ∈ (0, 1) is a step (`continuum`, `continuum_opt`). | Below the boundary (Σ k_h/(1+γ_h) < 1) the step is unique (`step_unique`). |
 | 800 (part 7) | `LaterClose` | If the evidence certificate reads the state, the evidence-gated path is not continuous in the initial state, even with a continuous step and a closed certified set (`cert_breaks`: step `p ↦ p + 1`, certificate `p ≥ 0`, jump at 0). | With a certificate that reads only the date's evidence and shock, every date's state is continuous (799 `gpath_cont`) and the whole later-date stream is priced forward (800). |
+| 801 (iv, v) | `SustainablePayout` | Every payout share above ρ* = min(1, (I − Tκ)/(T(1 − κ))) takes the steady fund below the reserve target (`feasible_iff`, `best_payout`). | Shares in [0, ρ*] meet the target; ρ* pays the most. |
+| 802 (iv) | `FairShares` | With no dividend (D = 0), fair payout shares but unfair claim shares, and claims actually paid, some member receives strictly less than it contributes (`unfair_loses`). | Fair shares ω = θ = τ/S: every member receives at least its contribution (`fair_voluntary`). |
+| 803 (iii) | `TrancheContract` | A tranche price above B₀ − T breaches the reserve at once; a new steady fund below T breaches it at some date (`reserve_sharp`). | Price in [v_s, B₀ − T] with steady fund ≥ T keeps the fund above T at every date (`reserve_safe`, `trade_exists`). |
+| 805 (i, iv) | `ClaimsIncentive` | With verification v < b/(b + k) every member without a loss files a false claim (`ic_iff`, `dishonest_excess`); honest claims E ≥ (1 − ρ)I cannot be covered by any cap κ < 1 (`kstar_lt_one`). | v ≥ b/(b + k) makes false claims unprofitable; κ ≥ κ* covers E when E < (1 − ρ)I. |
+| 806 (ii) | `ConstitutionEquilibrium` | No constitution that covers the honest claims E pays out more than I − E (`payout_bound`); the constitution attaining it is not unique. | (ρ̂, κ̂) = ((I − E)/(I + T), E/(T + E)) attains I − E with steady fund I + T. |
 
 ## Why these matter
 
@@ -44,6 +49,8 @@ dropped:
 - spanning for a common kernel (767);
 - strict slope bound (785);
 - a certificate that does not read the state, for forward valuation of later dates (800).
+- a payout share at most ρ* (801), fair claim shares without a dividend (802), a tranche price within the reserve slack (803);
+- verification at least b/(b + k) and honest claims below (1 − ρ)I (805); payout at most I − E for a covering constitution (806).
 
 Together with the positive results, they give the exact boundary of what holds.
 

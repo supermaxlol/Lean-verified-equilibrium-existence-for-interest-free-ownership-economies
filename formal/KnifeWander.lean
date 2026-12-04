@@ -48,7 +48,7 @@ theorem block_meas_of (M : MeasurableSpace Ω) (ω : ℕ → Ω → Sx) (s : Sx)
     MeasurableSet[M] (blockE ω s K j) :=
   Finset.measurableSet_biInter _ fun r hr => h r (Finset.mem_range.1 hr)
 
-omit mΩ in
+omit mΩ [Fintype Sx] [MeasurableSpace Sx] [MeasurableSingletonClass Sx] in
 theorem noBlock_meas_of (M : MeasurableSpace Ω) (ω : ℕ → Ω → Sx) (s : Sx) (K N : ℕ)
     (h : ∀ i < N * K, MeasurableSet[M] (ω i ⁻¹' {s})) :
     MeasurableSet[M] (noBlock ω s K N) := by
@@ -73,6 +73,7 @@ theorem block_prob {ω : ℕ → Ω → Sx} (hind : iIndepFun ω μ)
     fun r _ => (hid _).measure_mem_eq (measurableSet_singleton s)
   rw [Finset.prod_congr rfl this, Finset.prod_const, card_range]
 
+omit [Fintype Sx] in
 /-- (ii) No block among the first `N` has probability `(1 − p^K)^N`. -/
 theorem no_block_prob {ω : ℕ → Ω → Sx} (hm : ∀ i, Measurable (ω i)) (hind : iIndepFun ω μ)
     (hid : ∀ i, IdentDistrib (ω i) (ω 0) μ μ) (s : Sx) (K N : ℕ) :
@@ -128,6 +129,7 @@ theorem band_sub {f : Sx → ℝ} {ω : ℕ → Ω → Sx} {s : Sx} {B : ℝ} {K
   rw [abs_mul, Nat.abs_cast] at hd
   linarith
 
+omit [Fintype Sx] in
 /-- (iv) The band `[−B, B]` holds with probability zero. -/
 theorem band_null {f : Sx → ℝ} {ω : ℕ → Ω → Sx} (hm : ∀ i, Measurable (ω i))
     (hind : iIndepFun ω μ) (hid : ∀ i, IdentDistrib (ω i) (ω 0) μ μ) {s : Sx} (hfs : f s ≠ 0)
@@ -145,6 +147,7 @@ theorem band_null {f : Sx → ℝ} {ω : ℕ → Ω → Sx} (hm : ∀ i, Measura
     exact measure_mono (band_sub hK' N)
   exact le_antisymm (ge_of_tendsto' hlim hbound) zero_le
 
+omit [Fintype Sx] in
 /-- (iv) Almost every path leaves every bounded band. -/
 theorem ae_unbounded {f : Sx → ℝ} {ω : ℕ → Ω → Sx} (hm : ∀ i, Measurable (ω i))
     (hind : iIndepFun ω μ) (hid : ∀ i, IdentDistrib (ω i) (ω 0) μ μ) {s : Sx} (hfs : f s ≠ 0)

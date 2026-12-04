@@ -280,6 +280,7 @@ lemma pos_near (hM : CEI M g P) (_hx : Feas x) (hu : ∀ k, 0 < M k (x k)) (hin 
     hc.eventually (lt_mem_nhds (by simpa using hu k))
   simpa [Pi.add_apply, Pi.smul_apply] using this
 
+omit [Nonempty ι] in
 /-- (iii a) A holder of `j` has the highest weighted marginal value of `j`. -/
 theorem transfer (hM : CEI M g P) (_hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀ k, 0 < M k (x k))
     (hin : ∀ k, x k ∈ P k)
@@ -325,6 +326,7 @@ theorem transfer (hM : CEI M g P) (_hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀
   rw [hsum] at h
   linarith
 
+omit [Nonempty ι] in
 /-- (iii b) An issue with spare supply has zero marginal value for everyone. -/
 theorem unsold (hM : CEI M g P) (hB : ∀ k, 0 < B k) (hx : Feas x) (hu : ∀ k, 0 < M k (x k))
     (hin : ∀ k, x k ∈ P k)

@@ -134,6 +134,7 @@ theorem θn_preserves (hθ : MeasurePreserving θ μ μ) : ∀ n, MeasurePreserv
 
 variable [MeasurableSpace Y] [BorelSpace Y]
 
+omit [IsProbabilityMeasure μ] [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 /-- (ii) Forward chain and backward composition have the same law. -/
 theorem law_eq (hθ : MeasurePreserving θ μ μ) (hT : Measurable (Ψ T)) (x : Y) (n : ℕ) {F : Y → ℝ≥0∞}
     (hF : Measurable F) : ∫⁻ ω, F (Xf T n ω x) ∂μ = ∫⁻ ω, F (Zb T n (pst ω) x) ∂μ := by
@@ -172,6 +173,7 @@ theorem Zp_shift (hc : AeContracting T K Ω₀) (hθ : MeasurePreserving θ μ �
   rw [Zl_fixed hc hx₀ hω, h0, hs]
 
 omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y] in
+omit [IsProbabilityMeasure μ] in
 /-- One step back: `Z' ω = T (ω (−1)) (Z' (θ' ω))`. -/
 theorem back_step {Z' : (ℤ → A) → Y} (hθ : MeasurePreserving θ μ μ)
     (hZ' : ∀ᵐ ω ∂μ, Z' (θ ω) = T (ω 0) (Z' ω)) : ∀ᵐ ω ∂μ, Z' ω = T (ω (-1)) (Z' (θ' ω)) := by
@@ -180,6 +182,7 @@ theorem back_step {Z' : (ℤ → A) → Y} (hθ : MeasurePreserving θ μ μ)
   rw [hω]
   rfl
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y] [IsProbabilityMeasure μ] in
 /-- Unrolling a solution over the past. -/
 theorem unroll {Z' : (ℤ → A) → Y} (hθ : MeasurePreserving θ μ μ)
     (hZ' : ∀ᵐ ω ∂μ, Z' (θ ω) = T (ω 0) (Z' ω)) :
@@ -197,6 +200,7 @@ theorem unroll {Z' : (ℤ → A) → Y} (hθ : MeasurePreserving θ μ μ)
     show Z' ω = T (pst ω 0) (Zb T n (shift (pst ω)) (Z' ((θ')^[n + 1] ω)))
     rw [e0, e1, Function.iterate_succ_apply, ← h2, ← h1]
 
+omit [MeasurableSpace Y] [BorelSpace Y] [IsProbabilityMeasure μ] in
 /-- (v) Uniqueness of the stationary solution. -/
 theorem unique (hc : AeContracting T K Ω₀) (hu : UMerge T K Ω₀) (hθ : MeasurePreserving θ μ μ)
     (hfull : ∀ᵐ ω ∂μ, pst ω ∈ Ω₀) {x₀ : Y} (hx₀ : x₀ ∈ K) {Z' : (ℤ → A) → Y}

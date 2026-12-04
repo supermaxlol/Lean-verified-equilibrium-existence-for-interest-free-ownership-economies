@@ -33,6 +33,7 @@ lemma M_zero (e : E) : M e (fun _ => 0) = 0 := by
   have := hH e (fun _ => 0) 0 le_rfl
   simpa using this
 
+omit [Fintype E] in
 lemma M_nonneg (e : E) {f : E → ℝ} (hf : 0 ≤ f) : 0 ≤ M e f := by
   have := hM e (fun _ => 0) f hf
   rwa [M_zero hH] at this
@@ -65,6 +66,7 @@ theorem fixed_unique {B B' : E → ℝ} (hB : ∀ e, B e = 1 + M e B) (hB' : ∀
     (h0 : 0 ≤ B) (h0' : 0 ≤ B') : B = B' :=
   funext fun e => le_antisymm (fixed_le hM hH hB hB' h0' e) (fixed_le hM hH hB' hB h0 e)
 
+omit [Fintype E] in
 /-- (ii) The root coefficients increase. -/
 lemma Bm_mono : ∀ n e, Bm M n e ≤ Bm M (n + 1) e := by
   intro n

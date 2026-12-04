@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Lean-verified equilibrium existence for interest-free ownership economies"
-abstract: "A machine-checked (Lean 4 / Mathlib) proof that an economy can run on ownership instead of interest: competitive equilibrium exists with no interest rate, time value comes from patience, and profit-share settlement is exact. 644 modules, 4524 audited results."
+abstract: "A machine-checked (Lean 4 / Mathlib) proof that an economy can run on ownership instead of interest: competitive equilibrium exists with no interest rate, time value comes from patience, and profit-share settlement is exact. 650 modules, 4559 audited results."
 type: software
 authors:
   - family-names: Ahmed
@@ -10,7 +10,7 @@ authors:
 doi: 10.5281/zenodo.23836096
 repository-code: "https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies"
 license: MIT
-version: "2.10"
+version: "2.11"
 date-released: 2026-12-04
 keywords:
   - Lean 4

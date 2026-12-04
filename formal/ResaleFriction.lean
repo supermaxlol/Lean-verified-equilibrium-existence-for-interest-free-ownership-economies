@@ -34,6 +34,7 @@ variable {Sx J : Type*} [Fintype Sx] [Fintype J]
 /-- Net cash paid to sell `x` units of `j` at `(1 − f) q_j` and buy `x` units of `k` at `q_k`. -/
 def cashOut (q : J → ℝ) (f : ℝ) (j k : J) (x : ℝ) : ℝ := q k * x - (1 - f) * q j * x
 
+omit [Fintype Sx] in
 /-- (i) Churning keeps state wealth and costs `f q x`. -/
 theorem churn_cost [DecidableEq J] {R : Sx → J → ℝ} {q u : J → ℝ} {j k : J}
     (hjk : ∀ s, R s j = R s k) (hq : q j = q k) (f x : ℝ) :

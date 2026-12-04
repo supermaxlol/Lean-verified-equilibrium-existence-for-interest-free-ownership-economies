@@ -44,7 +44,7 @@ def wd (p δ E c : ℝ) : ℝ :=
 
 theorem wu_mid (h1 : δ ≤ c) (h2 : c ≤ E) : wu p δ E c = c ^ p / p := by
   unfold wu
-  split_ifs with h3 _h4
+  split_ifs with h3
   · have : c = δ := le_antisymm h3 h1
     subst this
     simp
@@ -149,7 +149,7 @@ theorem wd_pos (hδ : 0 < δ) (hδE : δ < E) (hc : 0 < c) : 0 < wd p δ E c := 
 
 theorem wd_ge (hp : 0 < p) (hc : 0 < c) (hcE : c ≤ E) : c ^ (p - 1) ≤ wd p δ E c := by
   unfold wd
-  split_ifs with h1 _h2
+  split_ifs with h1
   · rw [Real.rpow_sub_one hc.ne', div_eq_mul_inv]
     exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hc.le h1 hp.le) (inv_nonneg.2 hc.le)
   · exact le_rfl
@@ -372,6 +372,7 @@ theorem U_eq_W2 (V : Util) (w : ℝ → ℝ) {a E : ℝ} (hVw : ∀ c, a ≤ c �
   exact Finset.sum_congr rfl fun n _ => by rw [hVw _ (h1 n) (h2 n)]
 
 omit [DecidableEq J] in
+omit [DecidableEq Nd] in
 /-- Stage 577's lift when the objectives agree only on `[a, E]` and the plan lies in `(a, E)`. -/
 theorem lift2 (par : Nd → Option Nd) (d : J → Nd → ℝ) (q : Nd → J → ℝ) (tr : Nd → J → Bool)
     (V : Util) (w : ℝ → ℝ) (hw : Conc w) {a E : ℝ} (hVw : ∀ c, a ≤ c → c ≤ E → V.u c = w c)
@@ -418,6 +419,7 @@ theorem lift2 (par : Nd → Option Nd) (d : J → Nd → ℝ) (q : Nd → J → 
     nlinarith [mul_lt_mul_of_pos_left hcon ht0]
   linarith
 
+omit [DecidableEq J] [DecidableEq Nd] in
 /-- **One household with `γ < 1`.** If its plan is optimal for `lowU p δ E`, stays below `E`, and
 `δ` is small (`3δ ≤ E`, `(3δ)^{p−1}` above the explicit constants), then the plan stays above `2δ`
 and is optimal for `u c = c^p / p` itself. -/

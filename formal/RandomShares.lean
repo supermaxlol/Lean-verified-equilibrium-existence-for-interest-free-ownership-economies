@@ -61,6 +61,7 @@ theorem step_of_next {g : Hh → Sx → ℝ} (hg : ∀ h s, 0 < g h s) {x : Hh �
 variable [MeasurableSpace Sx] [MeasurableSingletonClass Sx]
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
+omit [Fintype Hh] in
 /-- (ii) The household with lower expected log return vanishes relative to the other, almost surely. -/
 theorem ratio_zero_ae {q : Sx → ℝ} {g : Hh → Sx → ℝ} (hg : ∀ h s, 0 < g h s) {h k : Hh}
     (hgap : ∑ s, q s * Real.log (g k s) < ∑ s, q s * Real.log (g h s))

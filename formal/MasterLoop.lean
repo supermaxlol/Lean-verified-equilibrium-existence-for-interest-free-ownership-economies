@@ -90,6 +90,7 @@ lemma obs_nonneg {A : Finset J} {R : Sx → A → ℝ} (hR : ∀ s i, 0 ≤ R s 
   · exact hR s _
   · exact (hm j).le
 
+omit [Fintype J] in
 /-- (i) Admissibility is preserved. -/
 theorem mstep_pos [Nonempty Hh] {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (Av X) Hh}
     {oc : ∀ X : J → ℝ, Ξ → Sx → Av X → ℝ} {ω : J → Icc (0 : ℝ) 1} {F : Sx → J → Prop}
@@ -130,6 +131,7 @@ theorem mstep_unique {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (Av
   simp only [Prod.mk.injEq]
   exact ⟨hx, hy, hr, hm⟩
 
+omit [Fintype J] in
 /-- (i) Exactly one path for every sequence of shocks and states. -/
 theorem mpath_exists_unique [Nonempty Hh] {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (Av X) Hh}
     {oc : ∀ X : J → ℝ, Ξ → Sx → Av X → ℝ} {ω : J → Icc (0 : ℝ) 1} {F : Sx → J → Prop}

@@ -57,6 +57,7 @@ lemma prodc_nonneg (hc0 : ∀ x a, 0 ≤ c x a) (hg0 : ∀ x, 0 ≤ gT x) (n : �
   | zero => intro x p; exact hg0 x
   | succ n ih => intro x p; exact mul_nonneg (hc0 _ _) (ih _ _)
 
+omit [TopologicalSpace X] [TopologicalSpace Act] in
 /-- (ii) Log of a positive product is the log sum. -/
 lemma log_eq (hc0 : ∀ x a, 0 ≤ c x a) (hg0 : ∀ x, 0 ≤ gT x) (n : ℕ) :
     ∀ x p, 0 < prodc c gT f n x p → lsum c gT f n x p = Real.log (prodc c gT f n x p) := by

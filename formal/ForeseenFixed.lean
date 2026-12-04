@@ -51,6 +51,7 @@ theorem big_weight (hw : ∀ k, 0 ≤ w k) {S : Finset ι} (hS : S ∈ big w) :
     linarith
   · exact (Finset.mem_filter.1 h).2
 
+omit [Nonempty ι] in
 theorem big_ne (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) {S : Finset ι} (hS : S ∈ big w) :
     S.Nonempty := by
   rw [Finset.nonempty_iff_ne_empty]
@@ -59,6 +60,7 @@ theorem big_ne (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) {S : Finset ι} (hS
   simp at this
   linarith
 
+omit [Nonempty ι] in
 theorem lmed_spec (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ) :
     ∃ S ∈ big w, ∃ hS : S.Nonempty, lmed w t = S.sup' hS t := by
   obtain ⟨S, hS, he⟩ := Finset.exists_mem_eq_inf' (big_nonempty w) (top t)
@@ -68,6 +70,7 @@ theorem lmed_spec (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ)
   rw [he]
   simp [top, hne]
 
+omit [Nonempty ι] in
 /-- (i) At least half the weight has favourite at or below the median. -/
 theorem lmed_lower (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ) :
     ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => t k ≤ lmed w t), w k := by
@@ -77,6 +80,7 @@ theorem lmed_lower (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ
   intro k hk
   exact Finset.mem_filter.2 ⟨Finset.mem_univ _, he ▸ Finset.le_sup' t hk⟩
 
+omit [Nonempty ι] in
 /-- (i) At least half the weight has favourite at or above the median. -/
 theorem lmed_upper (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ) :
     ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => lmed w t ≤ t k), w k := by
@@ -95,12 +99,14 @@ theorem lmed_upper (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ
   rw [top, dite_eq_left hLne, htop] at hle
   exact absurd (Finset.mem_filter.1 hi).2 (not_lt.2 hle)
 
+omit [Nonempty ι] in
 /-- (ii) The median is one of the favourites. -/
 theorem lmed_mem (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) (t : ι → ℝ) : ∃ i, lmed w t = t i := by
   obtain ⟨S, -, hne, he⟩ := lmed_spec hw hW t
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup' hne t
   exact ⟨i, he.trans hi⟩
 
+omit [Nonempty ι] in
 /-- (iii) Continuous favourites give a continuous median. -/
 theorem lmed_cont {f : ι → ℝ → ℝ} {D : Set ℝ} (hf : ∀ k, ContinuousOn (f k) D) :
     ContinuousOn (fun τ => lmed w (fun k => f k τ)) D := by
@@ -112,6 +118,7 @@ theorem lmed_cont {f : ι → ℝ → ℝ} {D : Set ℝ} (hf : ∀ k, Continuous
   · simp only [top, dite_eq_right hS]
     exact continuousOn_const
 
+omit [Nonempty ι] in
 /-- (iv) Some anticipated rate is the weighted median of the favourites it induces. -/
 theorem foreseen_fixed (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) {f : ι → ℝ → ℝ}
     (hf : ∀ k, ContinuousOn (f k) (Icc 0 1)) (hI : ∀ k, ∀ τ ∈ Icc (0 : ℝ) 1, f k τ ∈ Icc (0 : ℝ) 1) :

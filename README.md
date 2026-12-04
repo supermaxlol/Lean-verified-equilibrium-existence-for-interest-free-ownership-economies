@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 644 Lean modules and 4,524 audited results. Each one uses
+- **Every step is machine-checked.** 650 Lean modules and 4,559 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,26 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 795–800 (v2.10)
+## New in this release: Stages 801–806 (v2.11)
+
+6 modules (35 audited declarations), and the whole library now builds with 0 warnings. Per-stage statements and
+limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The release notes are
+[`docs/RELEASE_NOTES_2026-12-04_v2.11.md`](docs/RELEASE_NOTES_2026-12-04_v2.11.md).
+
+- **An endogenous fund constitution (801–806).** The fund's rules are now chosen inside the model, not supplied.
+  - The members choose the payout share unanimously: under a reserve target `T` it is the unique payout-maximising
+    feasible share `ρ*` (801).
+  - Joining is voluntary: with fair shares every member gets back at least its contribution (802).
+  - The production tranche is bought at a price the seller accepts and that never breaches the reserve (803).
+  - The productive probability is derived from production and the evidence test's error rates (804).
+  - False claims do not pay once verification is at least `b/(b + k)`, and the least cap paying honest claims in
+    full is explicit (805).
+  - A constitution `(ρ̂, κ̂)` meets all of these at once, and pays the most any covering constitution can, `I − E`
+    (806).
+- Not claimed: uniqueness or welfare optimality of the constitution; `T` and `E` are primitives; all results are
+  steady-state or in expectation.
+
+## Previous release: Stages 795–800 (v2.10)
 
 12 modules (66 audited declarations). Per-stage statements and limits are in [`docs/stages/`](docs/stages/)
 (`795_*.md` to `800_*.md`; Stage 800 spans seven modules). The release notes are
@@ -255,7 +274,7 @@ a model breaks outside a range. They are 542, 663, 666, 697, 731, 756, 758, 759,
 and 788 (iv). Each one shows that an assumption next to it is needed. The full table, with what holds
 instead, is [`docs/PROVED_LIMITS.md`](docs/PROVED_LIMITS.md).
 
-Open at v2.9 (the first item is closed in v2.10): a fully forward-looking formation valuation, where buyers at date 0 price the whole cycle
+Open at v2.9 (the first item is closed in v2.10; the fund rules are chosen in v2.11, 801–806): a fully forward-looking formation valuation, where buyers at date 0 price the whole cycle
 (an infinite-horizon fixed point); the exact concave decomposition for non-Lipschitz excess demand;
 step uniqueness with several states and increasing returns; the 746 optimality theorem for R ≥ 2 in
 general; uniqueness for non-CRRA overlap utilities; choosing the loss rule and the fund contribution
@@ -302,8 +321,7 @@ erratum to Stage 372.
   lump-sum income (759); the shock map is ill-posed when wealth can exceed 2 (762).
 
 All 602 modules use only `propext`, `Classical.choice` and `Quot.sound`. The new modules compile
-with 0 errors and no `sorry`. Some carry linter warnings (deprecated lemma names, unused variables or
-simp arguments); these are not errors and are counted per module in the manifest. Still open in the
+with 0 errors and no `sorry`. (Since v2.11 the whole library also builds with 0 linter warnings.) Still open in the
 mathematics: concave (not only strictly quasi-concave) utilities for equilibrium data; incomplete
 markets with different beliefs and different risk aversion under correlated failure; uniqueness of
 steps and rates without the monotone-ratio condition; continuous shock distributions and the Stage
@@ -510,7 +528,7 @@ underlying map is not a contraction there, so a degree argument is needed), and 
 
 ## What this contribution is
 
-This repository is a **sealed 644-module Lean formalization**, SHA-audited and kept to
+This repository is a **sealed 650-module Lean formalization**, SHA-audited and kept to
 standard foundations. It answers, with machine-checked proof, two questions the
 literature has left open or blurred together:
 
@@ -687,7 +705,7 @@ This checks source/log hashes, import closure, declaration/axiom correspondence,
 package pins and the independent exact escrow controls. A cold build of all 602
 v2.8 modules from source was completed on 3 December 2026: 8 h 45 m, 0 errors, no
 `sorryAx`, standard axioms only (`docs/COLD_BUILD_2026-12-03.md`). The v2.9 tree (632
-modules) and the v2.10 tree (644 modules) were built from source in CI before release; see their release notes. Running it
+modules), the v2.10 tree (644 modules) and the v2.11 tree (650 modules, 0 warnings) were built from source in CI before release; see their release notes. Running it
 yourself, with sufficient disk and memory, is separate:
 
 ```sh
@@ -705,7 +723,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–800).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–806).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

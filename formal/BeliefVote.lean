@@ -147,6 +147,7 @@ lemma V_cont {δ : ℝ} {π : Sx → ℝ} {A B : ℝ → Sx → ℝ} (hAc : ∀ 
     · rw [← h]; simpa using hA (cl p.1) s
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith [hm.2]) (hA _ s).le) (mul_pos h (hB _ s))
 
+omit [DecidableEq ι] in
 /-- (iii) A foreseen holding-weighted majority design exists when owners disagree. -/
 theorem foreseen_vote {δ : ι → ℝ} (hδ : ∀ k, -1 < δ k) {π : ι → Sx → ℝ} (hπ : ∀ k s, 0 ≤ π k s)
     {A B : ι → ℝ → Sx → ℝ} (hAc : ∀ k s, Continuous fun τ => A k τ s)

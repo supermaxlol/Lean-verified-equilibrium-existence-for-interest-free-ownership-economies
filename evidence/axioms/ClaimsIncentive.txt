@@ -1,0 +1,7 @@
+'ClaimsIncentive.ic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.least_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.dishonest_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimsIncentive.kstar_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

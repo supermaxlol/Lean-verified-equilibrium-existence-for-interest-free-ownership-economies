@@ -69,6 +69,7 @@ lemma hd_segN (a b : Sx → ℝ) (t : ℝ) (s : Sx) :
   unfold seg
   simpa using h
 
+omit [Fintype Sx] in
 lemma hd_seg (a b : Sx → ℝ) (y t : ℝ) (s : Sx) :
     HasDerivAt (fun t => seg a b t s + y) (b s - a s) t :=
   (hd_segN a b t s).add_const y

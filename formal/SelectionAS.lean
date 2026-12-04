@@ -68,6 +68,7 @@ theorem mean_eq {ω0 : Ω → Sx} (hm : Measurable ω0) {q : Sx → ℝ}
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [map_measureReal_apply hm (measurableSet_singleton s), hlaw, smul_eq_mul]
 
+omit [Fintype Hh] in
 /-- (iv) The wrong belief's wealth vanishes relative to the true one, almost surely. -/
 theorem ratio_zero_ae {q : Sx → ℝ} (hq : ∀ s, 0 < q s) (hq1 : ∑ s, q s = 1)
     {π : Hh → Sx → ℝ} (hπ : ∀ h s, 0 < π h s) (hπ1 : ∀ h, ∑ s, π h s = 1) {h k : Hh}

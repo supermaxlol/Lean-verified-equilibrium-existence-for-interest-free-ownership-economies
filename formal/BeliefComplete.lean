@@ -86,6 +86,7 @@ theorem value_one {θ : I → ℝ} {π : I → S → ℝ} {Y : S → ℝ} (hY : 
     have := (hY s).ne'; field_simp
   rw [sum_congr rfl fun s _ => e s, pibar_sum hθ1 hπ1]
 
+omit [Fintype S] in
 /-- (iii) Markets clear in every state. -/
 theorem clears {θ : I → ℝ} {π : I → S → ℝ} {Y : S → ℝ} [Nonempty I] (hθ : ∀ i, 0 < θ i)
     (hπ : ∀ i s, 0 < π i s) (hY : ∀ s, 0 < Y s) (s : S) :
@@ -97,6 +98,7 @@ theorem clears {θ : I → ℝ} {π : I → S → ℝ} {Y : S → ℝ} [Nonempty
   change pibar θ π s / (pibar θ π s / Y s) = Y s
   field_simp
 
+omit [Fintype S] in
 /-- (v) The same prices come from one log household with belief `π̄` holding all wealth. -/
 theorem representative {θ : I → ℝ} {π : I → S → ℝ} {Y : S → ℝ} [Nonempty I] (hθ : ∀ i, 0 < θ i)
     (hπ : ∀ i s, 0 < π i s) (hY : ∀ s, 0 < Y s) (s : S) :

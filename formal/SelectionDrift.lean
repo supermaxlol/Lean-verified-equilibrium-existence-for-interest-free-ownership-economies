@@ -42,6 +42,7 @@ theorem log_ratio_sum {π : Hh → Sx → ℝ} (hπ : ∀ h s, 0 < π h s) {T : 
 variable [MeasurableSpace Sx] [MeasurableSingletonClass Sx]
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
+omit [Fintype Hh] in
 /-- (ii) Positive total drift: `k`'s wealth vanishes relative to `h`'s, almost surely. -/
 theorem ratio_zero_ae {q : Sx → ℝ} (hq1 : ∑ s, q s = 1) {π : Hh → Sx → ℝ}
     (hπ : ∀ h s, 0 < π h s) {h k : Hh} {β : ℝ} (hβ : 0 < β)
@@ -77,6 +78,7 @@ theorem ratio_zero_ae {q : Sx → ℝ} (hq1 : ∑ s, q s = 1) {π : Hh → Sx �
   refine (tendsto_inv_atTop_zero.comp hrat).congr fun n => ?_
   simp only [Function.comp, inv_div]
 
+omit [Fintype Hh] in
 /-- (iii) Equal beliefs: the larger saver takes over. -/
 theorem saver_wins_ae {q : Sx → ℝ} (hq1 : ∑ s, q s = 1) {π : Hh → Sx → ℝ}
     (hπ : ∀ h s, 0 < π h s) {h k : Hh} (hsame : π h = π k) {β : ℝ} (hβ : 1 < β)

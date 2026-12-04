@@ -58,6 +58,7 @@ theorem nmstep_exists [Nonempty Hh] (P : ∀ X : J → ℝ, Ξ → (J → ℝ) �
     fun j => EffortLearning.upd lr p.2.2.2 (obs (P (Xc p.2.1) ξ p.2.2.2).E.R p.2.2.2 s) j),
     b, hk, rfl, fun _ => rfl⟩
 
+omit [Fintype J] in
 /-- (i) Admissibility is preserved. -/
 theorem nmstep_pos [Nonempty Hh] {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (Av X) Hh}
     {oc : ∀ X : J → ℝ, Ξ → Sx → Av X → ℝ} {ω : J → Icc (0 : ℝ) 1} {F : Sx → J → Prop}
@@ -98,6 +99,7 @@ theorem nmstep_unique {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (A
   simp only [Prod.mk.injEq]
   exact ⟨hx, hy, hr, hm⟩
 
+omit [Fintype J] in
 /-- (i) Exactly one path for every sequence of shocks and states. -/
 theorem nmpath_exists_unique [Nonempty Hh] {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup Sx (Av X) Hh}
     {oc : ∀ X : J → ℝ, Ξ → Sx → Av X → ℝ} {ω : J → Icc (0 : ℝ) 1} {F : Sx → J → Prop}

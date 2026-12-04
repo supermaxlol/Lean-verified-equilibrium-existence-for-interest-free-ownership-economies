@@ -107,6 +107,7 @@ lemma feas_closed (K : J → ℝ) : IsClosed {u : Hh → J → ℝ | Feas K u} :
     (isClosed_iInter fun j => isClosed_le (show Continuous fun u : Hh → J → ℝ => ∑ h, u h j by fun_prop)
       continuous_const)
 
+omit [Fintype J] in
 lemma feas_compact (K : J → ℝ) : IsCompact {u : Hh → J → ℝ | Feas K u} := by
   refine (isCompact_univ_pi fun _ => isCompact_univ_pi fun j => isCompact_Icc (a := 0) (b := K j)).of_isClosed_subset
     (feas_closed K) fun u hu h _ j _ => ⟨hu.1 h j, unit_le hu h j⟩

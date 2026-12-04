@@ -59,6 +59,7 @@ theorem nvstep_exists [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
     carry F dS s (fun i => ∑ h, u h i),
     fun j => EffortLearning.upd lr p.2.2 (MasterLoop.obs Q.R p.2.2 s) j), (w, q, u), hw, fun h => rfl, rfl, rfl⟩
 
+omit [Fintype J] in
 theorem nvstep_pos {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh} {y : Hh → ℝ} (hy : ∀ h, 0 < y h)
     {Lam : RSt Hh J → Ξ → Sx → ℝ} (hL : ∀ p ξ s, 0 < Lam p ξ s)
     {Inc : RSt Hh J → Ξ → Sx → (Hh → ℝ) → (J → ℝ) → Hh → ℝ} (hI : ∀ p ξ s Wv V h, 0 ≤ Inc p ξ s Wv V h)
@@ -105,6 +106,7 @@ theorem nvstep_unique {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (
   have hm' : p1.2.2 = p2.2.2 := by rw [l1, l2]
   exact Prod.ext hS' (Prod.ext hX' hm')
 
+omit [Fintype J] in
 theorem nvpath_exists_unique [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
     {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh} {y : Hh → ℝ} (hy : ∀ h, 0 < y h)
     {Lam : RSt Hh J → Ξ → Sx → ℝ} (hL : ∀ p ξ s, 0 < Lam p ξ s)

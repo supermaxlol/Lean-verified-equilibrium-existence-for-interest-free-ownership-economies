@@ -24,7 +24,7 @@ open MixedFisher FisherUnique
 variable {ι J : Type*} [Fintype ι] [Fintype J] [DecidableEq J] [Nonempty ι]
 variable {B : ι → ℝ} {M : ι → (J → ℝ) → ℝ} {g : ι → (J → ℝ) → J → ℝ}
 
-omit [DecidableEq J] in
+omit [DecidableEq J] [Nonempty ι] in
 /-- (i) Equilibrium prices support every equilibrium allocation. -/
 theorem swap (hM : CE M g) (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hB : ∀ k, 0 < B k)
     {x x' : ι → J → ℝ} {q q' : J → ℝ} (he : Eqm B M x q) (he' : Eqm B M x' q') : Eqm B M x' q := by
@@ -63,6 +63,7 @@ theorem swap (hM : CE M g) (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hB : ∀ k, 0
   refine ⟨he'.1, hq, hclear, hspend, he'.2.2.2.2.1, fun k z hz hbud => ?_⟩
   rw [← hu k]; exact he.2.2.2.2.2 k z hz hbud
 
+omit [Nonempty ι] in
 /-- (ii) A holder of `j` pins its price. -/
 theorem price_pin (hM : CE M g) (hB : ∀ k, 0 < B k) {x : ι → J → ℝ} {q : J → ℝ} (he : Eqm B M x q)
     {k : ι} {j : J} (hkj : 0 < x k j) : q j = B k * g k (x k) j / M k (x k) := by
@@ -106,6 +107,7 @@ theorem price_pin (hM : CE M g) (hB : ∀ k, 0 < B k) {x : ι → J → ℝ} {q 
   field_simp at hzero
   linarith
 
+omit [Nonempty ι] in
 /-- (iii) Equilibrium prices are unique. -/
 theorem prices_unique (hM : CE M g) (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hB : ∀ k, 0 < B k)
     {x x' : ι → J → ℝ} {q q' : J → ℝ} (he : Eqm B M x q) (he' : Eqm B M x' q') : q = q' := by

@@ -94,6 +94,7 @@ theorem hist_step {ρ β A y m : ℝ} (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0
     U ρ c + β * A * U ρ (Mt G a R z) ≤ nextA ρ β m A * U ρ y :=
   bellman_step hρ1 hρ0 hβ hA hm hy hbound hc hz hbud hMz
 
+omit [Fintype S] in
 /-- (iii) The explicit plan reaches it. -/
 theorem hist_attained {ρ β A y m : ℝ} (hρ1 : ρ < 1) (hβ : 0 < β) (hA : 0 < A) (hm : 0 < m)
     (hy : 0 < y) {G : (S → ℝ) → ℝ} {a : S → ℝ} {R : S → J → ℝ} {q : J → ℝ}

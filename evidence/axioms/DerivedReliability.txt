@@ -1,0 +1,4 @@
+'DerivedReliability.exp_floor_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedReliability.derived_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedReliability.derived_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedReliability.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -98,6 +98,7 @@ variable {w y θ : ℕ → H → ℝ} {φ : ℝ}
 omit [Nonempty H] in
 theorem Pull.ynn (P : Pull w y θ φ) (t : ℕ) (h : H) : 0 ≤ y t h := P.hφ.trans (P.hy t h)
 
+omit [Nonempty H] in
 /-- The mirror image: negating every ratio gives again a pull. -/
 theorem Pull.neg (P : Pull w y θ φ) : Pull (fun t h => -w t h) y θ φ where
   hφ := P.hφ
@@ -110,6 +111,7 @@ theorem Pull.neg (P : Pull w y θ φ) : Pull (fun t h => -w t h) y θ φ where
     rw [avg_neg, P.step t h]
     ring
 
+omit [Nonempty H] in
 /-- (i) The range never widens: upper bounds persist. -/
 theorem upper_inv (P : Pull w y θ φ) {u : ℝ} {t : ℕ} (hu : ∀ h, w t h ≤ u) :
     ∀ n h, w (t + n) h ≤ u := by
@@ -121,6 +123,7 @@ theorem upper_inv (P : Pull w y θ φ) {u : ℝ} {t : ℕ} (hu : ∀ h, w t h �
     rw [← add_assoc, P.step]
     exact comb_le (P.hθ0 _ _) (P.hθ1 _ _) (avg_le_of (P.ynn _) (P.hy1 _) ih) (ih h)
 
+omit [Nonempty H] in
 /-- (i) Lower bounds persist. -/
 theorem lower_inv (P : Pull w y θ φ) {ℓ : ℝ} {t : ℕ} (hℓ : ∀ h, ℓ ≤ w t h) :
     ∀ n h, ℓ ≤ w (t + n) h := by
@@ -207,6 +210,7 @@ omit [Nonempty H] in
 theorem S_succ (t : ℕ) : S x yy g e (t + 1)
     = S x yy g e t * ((∑ k, raw (x t) (g t) (e t) k) / ∑ k, raw (yy t) (g t) (e t) k) := rfl
 
+omit [Nonempty H] in
 /-- (v) Share paths are pulls in rescaled ratio coordinates. -/
 theorem bridge {φ gmin : ℝ} (hφ : 0 < φ) (hx : ∀ t h, 0 ≤ x t h) (hx1 : ∀ t, ∑ k, x t k = 1)
     (hyφ : ∀ t h, φ ≤ yy t h) (hy1 : ∀ t, ∑ k, yy t k = 1) (he : ∀ t h, 0 ≤ e t h) (hgmin : 0 < gmin)

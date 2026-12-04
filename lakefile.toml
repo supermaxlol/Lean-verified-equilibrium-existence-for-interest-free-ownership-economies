@@ -381,5 +381,6 @@ roots = [
   "ShareFloor", "DelayedClaims", "ConcaveApprox", "CommonSpan", "StepSlope", "LogContinuous", "FundedCycle", "FundedReturn",
   "DisputedFund", "FormedCycle", "HalfWeightTie", "DividendFloor", "FormedDispute", "AnticipatedCycle",
   "ForwardFormation", "RecurrentFloor", "SeededClaim", "ExpectedFloor", "LaterClaims", "ReducedContinuity", "ReducedGraph", "ReducedBox",
-  "LaterAssembly", "ReducedJoint", "LaterJoint", "LaterClose"
+  "LaterAssembly", "ReducedJoint", "LaterJoint", "LaterClose",
+  "SustainablePayout", "FairShares", "TrancheContract", "DerivedReliability", "ClaimsIncentive", "ConstitutionEquilibrium"
 ]

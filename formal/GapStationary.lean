@@ -163,6 +163,7 @@ theorem step_simplex (gb : GBounds gW eW gmin G Dt) (b : B) (s : ℕ) {x : H →
   unfold next raw
   exact div_nonneg (by nlinarith [hx.1 h, gb.hgmin.le.trans (gb.hg b s h), gb.he b s h]) hpos.le
 
+omit [Nonempty H] in
 theorem run_simplex (gb : GBounds gW eW gmin G Dt) (b : B) {x : H → ℝ} (hx : x ∈ Sx) :
     ∀ s, run gW eW b s x ∈ Sx := by
   intro s
@@ -201,6 +202,7 @@ theorem next_contOn (gb : GBounds gW eW gmin G Dt) (b : B) (s : ℕ) :
   exact (hraw h).continuousOn.div hsum.continuousOn fun x hx =>
     (raw_sum_pos hx.1 hx.2 (gb.he b s) gb.hgmin (gb.hg b s)).ne'
 
+omit [Nonempty H] in
 theorem run_contOn (gb : GBounds gW eW gmin G Dt) (b : B) : ∀ s, ContinuousOn (run gW eW b s) Sx := by
   intro s
   induction s with
@@ -271,6 +273,7 @@ theorem wb₂ (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd eW 
   hε := hε
   hwin := fun b h => (hgood b.1 b.2 h).2
 
+omit [Nonempty H] in
 /-- A good window is its first half followed by its second half. -/
 theorem good_split (b : Gd) (x : H → ℝ) :
     Tw gW eW (L + L) b.1 x
@@ -338,6 +341,7 @@ theorem cnt_good {ω : ℕ → B} {k : ℕ} (hk : ω k ∈ Gd) : cnt Gd k ω + 1
 /-- The constant of the reset bound. -/
 def C0 (gmin ε Dt : ℝ) (L : ℕ) : ℝ := 1 / φK gmin ε Dt L ^ 2 - 1
 
+omit [Nonempty H] in
 theorem Zb_simplex (gb : GBounds gW eW gmin G Dt) {x : H → ℝ} (hx : x ∈ Sx) :
     ∀ n ω, Zb (Tw gW eW (L + L)) n ω x ∈ Sx := by
   intro n
@@ -410,6 +414,7 @@ theorem back_dist (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd
   rw [Real.dist_eq]
   linarith [hcl h]
 
+omit [Nonempty H] in
 /-- Later backward compositions are earlier ones applied to another share vector. -/
 theorem Zb_later (gb : GBounds gW eW gmin G Dt) (n : ℕ) (ω : ℕ → B) :
     ∀ j, ∀ x ∈ Sx, ∃ y ∈ Sx, Zb (Tw gW eW (L + L)) (n + j) ω x = Zb (Tw gW eW (L + L)) n ω y := by
@@ -519,6 +524,7 @@ theorem full (hGd : MeasurableSet Gd) (hp : ν Gd ≠ 0) : ∀ᵐ ω ∂(μ∞),
 
 /-! (v) Stationary law, uniqueness, convergence in law. -/
 
+omit [Nonempty H] in
 theorem T_measurable
     (hΦ : ∀ s, Measurable fun p : B × (H → ℝ) => next p.2 (gW p.1 s) (eW p.1 s)) :
     Measurable (Ψ (Tw gW eW (L + L))) :=

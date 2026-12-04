@@ -171,6 +171,7 @@ theorem supp_null (hXm : ∀ i, Measurable (X i)) : μ (X 0 ⁻¹' (supp μ X)�
   rw [Measure.map_apply (hXm 0) measurableSet_ball]
   exact le_antisymm h0 zero_le
 
+omit [IsProbabilityMeasure μ] in
 /-- (iv) Almost surely every move lies in the support. -/
 theorem ae_supp (hXm : ∀ i, Measurable (X i)) (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) :
     ∀ᵐ x ∂μ, ∀ i, X i x ∈ supp μ X := by

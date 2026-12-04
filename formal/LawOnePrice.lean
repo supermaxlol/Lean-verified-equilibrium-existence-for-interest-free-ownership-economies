@@ -48,6 +48,7 @@ theorem cost_sub (q v w : J → ℝ) : cost q (v - w) = cost q v - cost q w := b
 
 variable {R : Sx → J → ℝ} {q : J → ℝ} {W : ℝ} {v₀ : J → ℝ} {U : (Sx → ℝ) → ℝ → ℝ}
 
+omit [Fintype Sx] [DecidableEq Sx] [DecidableEq J] in
 /-- (i) Zero payoff, zero cost. -/
 theorem zero_cost (o : Opt R q W v₀ U) {v : J → ℝ} (hv : ∀ s, pay R v s = 0) : cost q v = 0 := by
   by_contra hne
@@ -81,6 +82,7 @@ theorem hedge_cost (b : Sx → J) (j : J) (c : Sx → ℝ) :
   rw [Finset.sum_comm]
   simp [Finset.sum_ite_eq']
 
+omit [DecidableEq Sx] in
 /-- (ii) The law of one price. -/
 theorem lop (o : Opt R q W v₀ U) (b : Sx → J) (j : J) (c : Sx → ℝ)
     (hc : ∀ s, R s j = ∑ s', R s (b s') * c s') : q j = ∑ s', q (b s') * c s' := by
@@ -88,6 +90,7 @@ theorem lop (o : Opt R q W v₀ U) (b : Sx → J) (j : J) (c : Sx → ℝ)
   rw [hedge_cost] at this
   linarith
 
+omit [Fintype Sx] [DecidableEq Sx] [DecidableEq J] in
 /-- (iii) No arbitrage. -/
 theorem no_arb (o : Opt R q W v₀ U) {v : J → ℝ} (hnn : ∀ s, 0 ≤ pay R v s)
     (hpos : ∃ s, 0 < pay R v s) : 0 < cost q v := by

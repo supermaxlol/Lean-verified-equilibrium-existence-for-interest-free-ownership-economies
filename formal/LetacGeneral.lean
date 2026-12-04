@@ -118,6 +118,7 @@ theorem Zb_measurable₂ (hT : Measurable (Ψ T)) :
     exact hT.comp (((measurable_pi_apply 0).comp measurable_fst).prodMk
       (ih.comp ((measurable_shift.comp measurable_fst).prodMk measurable_snd)))
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem Zb_measurable (hT : Measurable (Ψ T)) (x : Y) (n : ℕ) :
     Measurable fun ω : ℕ → A => Zb T n ω x :=
   (Zb_measurable₂ hT n).comp (measurable_id.prodMk measurable_const)
@@ -167,6 +168,7 @@ theorem P_measurable (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measu
     hF.comp (hT.comp (measurable_snd.prodMk measurable_fst))
   exact this.lintegral_prod_right'
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem g_succ (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measurable F) (n : ℕ) (y : Y) :
     gn ν T (n + 1) F y = gn ν T n (P ν T F) y := by
   have hZ : Measurable fun ω : ℕ → A => Zb T n ω y := Zb_measurable hT y n
@@ -183,6 +185,7 @@ theorem g_succ (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measurable 
     _ = ∫⁻ ω', ∫⁻ a, F (Ψ T (a, Zb T n ω' y)) ∂ν ∂(μ∞) :=
         lintegral_prod_symm _ hG.aemeasurable
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem stat_iter (hT : Measurable (Ψ T)) {π' : Measure Y} [IsProbabilityMeasure π']
     (hst : π' = (ν.prod π').map (Ψ T)) :
     ∀ n (F : Y → ℝ≥0∞), Measurable F → ∫⁻ y, gn ν T n F y ∂π' = ∫⁻ y, F y ∂π' := by
@@ -274,6 +277,7 @@ theorem X_measurable₂ (hT : Measurable (Ψ T)) :
 /-- Forward average. -/
 def hn (T : A → Y → Y) (n : ℕ) (F : Y → ℝ≥0∞) (x : Y) : ℝ≥0∞ := ∫⁻ ω, F (X T n ω x) ∂(μ∞)
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem h_succ (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measurable F) (n : ℕ) (x : Y) :
     hn ν T (n + 1) F x = P ν T (hn ν T n F) x := by
   have hG : Measurable fun q : A × (ℕ → A) => F (X T n q.2 (Ψ T (q.1, x))) :=
@@ -289,6 +293,7 @@ theorem h_succ (hT : Measurable (Ψ T)) {F : Y → ℝ≥0∞} (hF : Measurable 
     _ = ∫⁻ q, F (X T n q.2 (Ψ T (q.1, x))) ∂(ν.prod (μ∞)) := by rw [head_shift_law ν]
     _ = ∫⁻ a, ∫⁻ ω', F (X T n ω' (Ψ T (a, x))) ∂(μ∞) ∂ν := lintegral_prod _ hG.aemeasurable
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem g_iter (hT : Measurable (Ψ T)) :
     ∀ n (F : Y → ℝ≥0∞), Measurable F → gn ν T n F = (P ν T)^[n] F := by
   intro n
@@ -302,6 +307,7 @@ theorem g_iter (hT : Measurable (Ψ T)) :
     funext y
     rw [g_succ ν hT hF n y, ih _ (P_measurable ν hT hF), Function.iterate_succ_apply]
 
+omit [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [BorelSpace Y] in
 theorem h_iter (hT : Measurable (Ψ T)) :
     ∀ n (F : Y → ℝ≥0∞), Measurable F → hn ν T n F = (P ν T)^[n] F := by
   intro n
