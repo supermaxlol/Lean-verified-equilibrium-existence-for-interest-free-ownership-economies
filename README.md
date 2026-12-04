@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 661 Lean modules and 4,631 audited results. Each one uses
+- **Every step is machine-checked.** 672 Lean modules and 4,693 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,31 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 807–817 (v2.12)
+## New in this release: Stages 818–828 (v2.13)
+
+11 modules (62 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`818_*.md` to `828_*.md`). The release notes
+are [`docs/RELEASE_NOTES_2026-12-04_v2.13.md`](docs/RELEASE_NOTES_2026-12-04_v2.13.md).
+
+- **A steady-state constitution derived from stated primitives in one theorem (818–823).** v2.11 took the
+  contributions, the dividend `D`, the expected claims `E`, the reserve target `T`, the seller's valuation, the
+  verification and penalty parameters as given, and specified no welfare objective. Now:
+  - `T` and `E` come from the loss law: `T* = max_ω (L(ω) − C)⁺` is the least reserve that pays every state (818);
+  - each household chooses its contribution `δ_h w_h/(1 + δ_h)`, and joining beats storage (819);
+  - the dividend, the seller's valuation and the Nash tranche price come from production and patience (820);
+  - one evidence test sets verification, the penalty threshold, the accepted claims and the 804 reliability floor (821);
+  - the welfare objective is stated, and the chosen test is best for every member (822);
+  - `constitution_from_primitives` (823) proves all of this in one statement and connects 804, 805 and 806.
+- **Companions (824–827).** A best test exists for any continuous evidence technology (824); the fund values the
+  tranche at its least patient member's valuation, which every member accepts (825); under repeated shocks the least
+  reserve is the largest run of excess claims (826); with other second-date income a self-fulfilling return exists
+  (827). These are proved separately, not inside the 823 theorem.
+- **828.** The 817 energy-fund capstone restated with a feasible allocation, `0 ≤ β* ≤ 1` and `0 ≤ r* ≤ 1`.
+- Still chosen: `C` and `T` within a derived set (welfare-neutral in the steady state); the welfare objective; in the
+  823 theorem one fund patience, a linear test family, steady state and one shock. This is not a dynamic general
+  equilibrium. Connecting the energy-to-compute fund (807–817) to this constitution is the next milestone.
+
+## Previous release: Stages 807–817 (v2.12)
 
 11 modules (72 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`807_*.md` to `817_*.md`). The release notes
@@ -208,7 +232,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.12.md`](docs/RELEASE_NOTES_2026-12-04_v2.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) now records which v2.11 constitution parameters are chosen and which are still
   supplied, and sets the next milestone: one productive-finance constitutional equilibrium.
 
-## Previous release: Stages 801–806 (v2.11)
+## Earlier release: Stages 801–806 (v2.11)
 
 6 modules (35 audited declarations), and the whole library now builds with 0 warnings. Per-stage statements and
 limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The release notes are
@@ -227,7 +251,7 @@ limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The rel
 - Not claimed: uniqueness or welfare optimality of the constitution; `T` and `E` are primitives; all results are
   steady-state or in expectation.
 
-## Earlier release: Stages 795–800 (v2.10)
+## Stages 795–800 (v2.10)
 
 12 modules (66 audited declarations). Per-stage statements and limits are in [`docs/stages/`](docs/stages/)
 (`795_*.md` to `800_*.md`; Stage 800 spans seven modules). The release notes are

@@ -1,0 +1,8 @@
+'ChosenContributions.tstar_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.optimal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.patient_save_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.S_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.fair_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.join_beats_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.chosen_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

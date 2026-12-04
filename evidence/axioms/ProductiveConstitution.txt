@@ -1,0 +1,2 @@
+'ProductiveConstitution.consistent_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveConstitution.constitution_from_primitives' depends on axioms: [propext, Classical.choice, Quot.sound]

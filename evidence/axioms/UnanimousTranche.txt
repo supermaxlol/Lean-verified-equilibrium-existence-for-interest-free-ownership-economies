@@ -1,0 +1,6 @@
+'UnanimousTranche.dmin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnanimousTranche.dmin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnanimousTranche.member_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnanimousTranche.val_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnanimousTranche.unanimous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnanimousTranche.unanimous_trade' depends on axioms: [propext, Classical.choice, Quot.sound]

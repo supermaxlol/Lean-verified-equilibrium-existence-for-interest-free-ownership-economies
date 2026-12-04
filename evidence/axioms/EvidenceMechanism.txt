@@ -1,0 +1,8 @@
+'EvidenceMechanism.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.s0_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.ic_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.least_penalty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.accepted_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.fl_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.best_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.evidence_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
