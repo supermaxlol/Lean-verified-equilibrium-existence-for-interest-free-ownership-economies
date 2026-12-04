@@ -1,0 +1,6 @@
+'GrossSubstitutes.unique_of_grossSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.limit_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
