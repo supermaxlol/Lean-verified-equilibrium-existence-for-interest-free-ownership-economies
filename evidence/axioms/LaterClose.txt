@@ -1,0 +1,3 @@
+'LaterClose.menu_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClose.cert_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClose.unit_forward' depends on axioms: [propext, Classical.choice, Quot.sound]

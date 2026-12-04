@@ -1,0 +1,6 @@
+'ReducedContinuity.slack_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedContinuity.spend_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedContinuity.price_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedContinuity.weight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedContinuity.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedContinuity.weight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

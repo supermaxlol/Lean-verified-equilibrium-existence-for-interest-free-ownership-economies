@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 632 Lean modules and 4,458 audited results. Each one uses
+- **Every step is machine-checked.** 644 Lean modules and 4,524 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,32 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 763–794 (v2.9)
+## New in this release: Stages 795–800 (v2.10)
+
+12 modules (66 audited declarations). Per-stage statements and limits are in [`docs/stages/`](docs/stages/)
+(`795_*.md` to `800_*.md`; Stage 800 spans seven modules). The release notes are
+[`docs/RELEASE_NOTES_2026-12-04_v2.10.md`](docs/RELEASE_NOTES_2026-12-04_v2.10.md).
+
+- **A fully forward-looking formation valuation (795–800).** Buyers at date 0 now price the whole funded cycle,
+  every later reserve payout and dividend, not only the date-1 savings.
+  - The forward-looking equilibrium is a fixed point of "holdings → payout stream → value → holdings". It exists
+    for any bounded payout stream continuous in holdings date by date. Price and holdings are unique given the
+    value (795).
+  - The date-1 claim is derived from the seeding rule (797). For later dates, the reduced date equilibrium is
+    continuous in incomes, savings and the date primitives (800), so the 788 date map is continuous and the whole
+    fund-payout stream is priced forward (799, 800). A claim to one unit of an issue is priced the same way.
+  - Proved limit: if the evidence certificate reads the state, the gated path can jump, so the forward valuation
+    needs a certificate that reads only the date's evidence and shock (800).
+- **The fund floor without output in every state (796, 798).** v2.9 assumed every issue yields `r₀ > 0` in every
+  state. One productive executed date in every window of `k` dates is enough for a floor that never decays (796).
+  Under i.i.d. joint failure that fails almost surely, so the floor is given in expectation under any shock law
+  (798). 796 also gives the least formation contribution that maximises the guaranteed floor.
+
+Still open: the exact concave decomposition for non-Lipschitz excess demand; step uniqueness with several states
+and increasing returns; the 746 optimality theorem for R ≥ 2 in general; uniqueness for non-CRRA overlap
+utilities; a welfare-optimal loss rule and fund contribution (the model has no welfare criterion).
+
+## Stages 763–794 (v2.9)
 
 30 modules (190 audited declarations). Per-stage statements and limits are in
 [`docs/stages/`](docs/stages/) (`763_*.md` to `794_*.md`; Stage 774 needed no new module, because
@@ -230,7 +255,7 @@ a model breaks outside a range. They are 542, 663, 666, 697, 731, 756, 758, 759,
 and 788 (iv). Each one shows that an assumption next to it is needed. The full table, with what holds
 instead, is [`docs/PROVED_LIMITS.md`](docs/PROVED_LIMITS.md).
 
-Still open: a fully forward-looking formation valuation, where buyers at date 0 price the whole cycle
+Open at v2.9 (the first item is closed in v2.10): a fully forward-looking formation valuation, where buyers at date 0 price the whole cycle
 (an infinite-horizon fixed point); the exact concave decomposition for non-Lipschitz excess demand;
 step uniqueness with several states and increasing returns; the 746 optimality theorem for R ≥ 2 in
 general; uniqueness for non-CRRA overlap utilities; choosing the loss rule and the fund contribution
@@ -485,7 +510,7 @@ underlying map is not a contraction there, so a degree argument is needed), and 
 
 ## What this contribution is
 
-This repository is a **sealed 632-module Lean formalization**, SHA-audited and kept to
+This repository is a **sealed 644-module Lean formalization**, SHA-audited and kept to
 standard foundations. It answers, with machine-checked proof, two questions the
 literature has left open or blurred together:
 
@@ -662,7 +687,7 @@ This checks source/log hashes, import closure, declaration/axiom correspondence,
 package pins and the independent exact escrow controls. A cold build of all 602
 v2.8 modules from source was completed on 3 December 2026: 8 h 45 m, 0 errors, no
 `sorryAx`, standard axioms only (`docs/COLD_BUILD_2026-12-03.md`). The v2.9 tree (632
-modules) was built from source in CI before release; see the v2.9 release notes. Running it
+modules) and the v2.10 tree (644 modules) were built from source in CI before release; see their release notes. Running it
 yourself, with sufficient disk and memory, is separate:
 
 ```sh
@@ -680,7 +705,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — the full development.
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–794).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–800).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

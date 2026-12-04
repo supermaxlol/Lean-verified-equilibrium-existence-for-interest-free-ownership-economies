@@ -1,0 +1,5 @@
+'ReducedJoint.ubox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedJoint.resvJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedJoint.closedJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedJoint.contOn_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedJoint.joint_cont' depends on axioms: [propext, Classical.choice, Quot.sound]

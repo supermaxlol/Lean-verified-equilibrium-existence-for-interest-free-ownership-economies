@@ -1,0 +1,5 @@
+'LaterAssembly.pay_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterAssembly.gnext_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterAssembly.Fx_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterAssembly.date_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterAssembly.later_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

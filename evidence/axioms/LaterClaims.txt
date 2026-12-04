@@ -1,0 +1,5 @@
+'LaterClaims.gpath_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClaims.fund_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClaims.div_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClaims.fund_path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterClaims.later_forward' depends on axioms: [propext, Classical.choice, Quot.sound]

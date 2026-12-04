@@ -181,7 +181,7 @@ median retention vote is strategy-proof (755, 757). Negishi prices with reserve 
 | Dated dispute register: due process, no overpayment, rejected claims never paid | 790 | **proved** |
 | Voluntary formation (399) as date 0 of the funded cycle | 791 | **proved** |
 | Formation, funded cycle and dispute register in one theorem from primitives | 793 | **proved** |
-| Formation and the cycle as one equilibrium, correct expectations at the handoff | 794 | **proved** in that form; a fully forward-looking formation valuation is **open** |
+| Formation and the cycle as one equilibrium, correct expectations at the handoff | 794 | **proved**; the fully forward-looking valuation is proved in v2.10 (795–800, section 2e) |
 | Equilibrium data rationalised by concave utilities | 763 (Lipschitz), 783 (any precision δ > 0) | **proved**; the exact non-Lipschitz statement is **open** |
 | Incomplete markets, different beliefs and risk aversion | 767 (no common kernel), 784 (what is shared) | **proved** |
 | Step uniqueness without the monotone ratio | 765 (fails), 785 (slope bound, sharp) | **proved**; several states with increasing returns is **open** |
@@ -189,6 +189,20 @@ median retention vote is strategy-proof (755, 757). Negishi prices with reserve 
 | Active lemons resale; outside claimants as households; scrapping idle units; household floors; dispute costs; delayed claims; non-CRRA overlap existence | 764, 776, 777, 778, 781, 779, 782, 780 | **proved** |
 
 Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
+
+## 2e. Stages 795–800 (v2.10): forward-looking formation valuation
+
+| Area | Stages | Status |
+|---|---|---|
+| Forward-looking formation equilibrium: buyers price the whole payout stream (Brouwer fixed point); uniqueness given the value; pro-rata case without a fixed point | 795 | **proved**; needs the cost-demand condition at every value in the box |
+| Fund floor without output in every state: recurrence of productive executed dates; least contribution `τ₀*` for the largest guaranteed floor | 796 | **proved**; recurrence is assumed |
+| Expected fund floor under any shock law, including i.i.d. joint failure | 798 | **proved**; the probability `p` and integrability are assumed |
+| Date-1 per-unit claim derived from 791's seeding (pro-rata fund shares) | 797 | **proved** |
+| Later-date claims reduced to continuity of the 788 date map | 799 | **proved** |
+| Reduced date equilibrium continuous in (reserve income, savings) and jointly in the primitives | 800 (parts 1–3, 5) | **proved** |
+| Whole later-date fund-payout stream priced forward; fixed or state-dependent primitives | 800 (parts 4, 6) | **proved**, given continuous planner rules and coupon |
+| One-unit issue claim priced forward; locally constant menu is constant | 800 (part 7) | **proved** |
+| State-dependent evidence certificate | 800 (part 7) | **proved limit**: the gated path can jump (`cert_breaks`) |
 
 ## 3. Alternative rules and counterexamples
 

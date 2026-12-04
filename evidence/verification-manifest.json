@@ -1,8 +1,8 @@
 {
   "release": "2026-12-04",
-  "latest_stage": 794,
+  "latest_stage": 800,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited.",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 632,
-  "audited_endpoints": 4458,
+  "module_count": 644,
+  "audited_endpoints": 4524,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -11254,6 +11254,204 @@
         "AnticipatedCycle.joint_iff"
       ],
       "lint_warnings": 0
+    },
+    "ForwardFormation": {
+      "stage": 795,
+      "title": "FORWARD_FORMATION",
+      "source": "formal/ForwardFormation.lean",
+      "source_sha256": "c1d4401a2122fdee6ea3213d4b2140fbbb827ca001d02af9fccf11d95d81a62b",
+      "audit_log": "evidence/axioms/ForwardFormation.txt",
+      "audit_log_sha256": "1bc7cebdaf1021f57cf7fa4e53b0e4b3dfa24875240474e7293371786d697fb5",
+      "audited_declarations": [
+        "ForwardFormation.lift_future",
+        "ForwardFormation.demand_jcont",
+        "ForwardFormation.price_cont",
+        "ForwardFormation.hold_cont",
+        "ForwardFormation.forward_exists",
+        "ForwardFormation.pv_mem",
+        "ForwardFormation.pv_continuous",
+        "ForwardFormation.forward_exists_stream",
+        "ForwardFormation.forward_formation_unique",
+        "ForwardFormation.forward_unique",
+        "ForwardFormation.forward_prorata"
+      ],
+      "lint_warnings": 0
+    },
+    "RecurrentFloor": {
+      "stage": 796,
+      "title": "RECURRENT_FLOOR",
+      "source": "formal/RecurrentFloor.lean",
+      "source_sha256": "9b66e2a5d868ad0ac49ac4de381f0cf1ef9e1ee74d250367404d72ab6c4e18ef",
+      "audit_log": "evidence/axioms/RecurrentFloor.txt",
+      "audit_log_sha256": "002ee11e4576306265eec3f799666b4e042e45cf0633ce76fd1266952b4bfb48",
+      "audited_declarations": [
+        "RecurrentFloor.seq_floor",
+        "RecurrentFloor.recurrent_floor",
+        "RecurrentFloor.recurrent_income_floor",
+        "RecurrentFloor.seed_fund_mono",
+        "RecurrentFloor.seed_savings_anti",
+        "RecurrentFloor.least_seed",
+        "RecurrentFloor.least_seed_floor"
+      ],
+      "lint_warnings": 1
+    },
+    "SeededClaim": {
+      "stage": 797,
+      "title": "SEEDED_CLAIM",
+      "source": "formal/SeededClaim.lean",
+      "source_sha256": "a8376cc6e26a85039e234d267c9b662fb68cee05adee59d1957d7a3c8b25cc37",
+      "audit_log": "evidence/axioms/SeededClaim.txt",
+      "audit_log_sha256": "64f1a7aa15c69305b57831b7bcc8a3cfdff6a475d2bfbcc570d52adee7e9b0aa",
+      "audited_declarations": [
+        "SeededClaim.seed_total",
+        "SeededClaim.prorata_income",
+        "SeededClaim.claim_nonneg",
+        "SeededClaim.claim_mem",
+        "SeededClaim.seeded_forward"
+      ],
+      "lint_warnings": 2
+    },
+    "ExpectedFloor": {
+      "stage": 798,
+      "title": "EXPECTED_FLOOR",
+      "source": "formal/ExpectedFloor.lean",
+      "source_sha256": "1a5152eede30ca9c3957889b6c8c04016822b3b8169fb4064f3576ab46e9b15d",
+      "audit_log": "evidence/axioms/ExpectedFloor.txt",
+      "audit_log_sha256": "bcfe3d0225a64796a3759ed023adcb74abea178c7ff47ae892f846071e303a67",
+      "audited_declarations": [
+        "ExpectedFloor.exp_floor",
+        "ExpectedFloor.path_step",
+        "ExpectedFloor.expected_floor"
+      ],
+      "lint_warnings": 2
+    },
+    "LaterClaims": {
+      "stage": 799,
+      "title": "LATER_CLAIMS",
+      "source": "formal/LaterClaims.lean",
+      "source_sha256": "b77ef033df696f0c62f9a2d3ab028907b7561651c5fe2667092cb00f746a9c37",
+      "audit_log": "evidence/axioms/LaterClaims.txt",
+      "audit_log_sha256": "014fa12e2b0fefed8d678cfe0ee52e0daeae0593e4918bcd946e5ae4975c960f",
+      "audited_declarations": [
+        "LaterClaims.gpath_cont",
+        "LaterClaims.fund_upper",
+        "LaterClaims.div_le",
+        "LaterClaims.fund_path_upper",
+        "LaterClaims.later_forward"
+      ],
+      "lint_warnings": 4
+    },
+    "ReducedContinuity": {
+      "stage": 800,
+      "title": "REDUCED_CONTINUITY",
+      "source": "formal/ReducedContinuity.lean",
+      "source_sha256": "65fc0c5be51051e46db9198ea1706a254f0551f53202d65c7e37c50c7a8792ce",
+      "audit_log": "evidence/axioms/ReducedContinuity.txt",
+      "audit_log_sha256": "e27fdb1a6e761e7a96f718312c32e22467fd07107d7513c537c728fff3bde92b",
+      "audited_declarations": [
+        "ReducedContinuity.slack_iff",
+        "ReducedContinuity.spend_total",
+        "ReducedContinuity.price_upper",
+        "ReducedContinuity.weight_ge",
+        "ReducedContinuity.price_lower",
+        "ReducedContinuity.weight_upper"
+      ],
+      "lint_warnings": 0
+    },
+    "ReducedGraph": {
+      "stage": 800,
+      "title": "REDUCED_GRAPH",
+      "source": "formal/ReducedGraph.lean",
+      "source_sha256": "4e677144fcd0972db32d9a3271acf8260bdc2e5e99bffd298b72feeed3ac7864",
+      "audit_log": "evidence/axioms/ReducedGraph.txt",
+      "audit_log_sha256": "1387e20cfd5c33e9cfd52e892826a095ca16870db1127a4f8ee518ebd3e8b963",
+      "audited_declarations": [
+        "ReducedGraph.red_continuous",
+        "ReducedGraph.red_eq",
+        "ReducedGraph.red_spec",
+        "ReducedGraph.cond_iff",
+        "ReducedGraph.closed_on",
+        "ReducedGraph.resv_contOn"
+      ],
+      "lint_warnings": 2
+    },
+    "ReducedBox": {
+      "stage": 800,
+      "title": "REDUCED_BOX",
+      "source": "formal/ReducedBox.lean",
+      "source_sha256": "f6de7bed966f1216d66179ea5fe7f616188172103929d9853818c37b4bafdfe1",
+      "audit_log": "evidence/axioms/ReducedBox.txt",
+      "audit_log_sha256": "7ad13ddb76ffbba8bb55a7511117a352d8f91f862825fae99fb38508f7262123",
+      "audited_declarations": [
+        "ReducedBox.eq_mem_box",
+        "ReducedBox.exists_box",
+        "ReducedBox.box_pos",
+        "ReducedBox.Eb_compact",
+        "ReducedBox.red_contOn_box",
+        "ReducedBox.reduced_cont"
+      ],
+      "lint_warnings": 13
+    },
+    "LaterAssembly": {
+      "stage": 800,
+      "title": "LATER_ASSEMBLY",
+      "source": "formal/LaterAssembly.lean",
+      "source_sha256": "e8652d0e3570d38c7ab51ea5113b4155272208374401a04c5290e8bbd5985d4e",
+      "audit_log": "evidence/axioms/LaterAssembly.txt",
+      "audit_log_sha256": "6b6366a73ede5c3d0c3656d20ca921749c91b506977da017848f9a678871ee5e",
+      "audited_declarations": [
+        "LaterAssembly.pay_contOn",
+        "LaterAssembly.gnext_eq",
+        "LaterAssembly.Fx_cont",
+        "LaterAssembly.date_cont",
+        "LaterAssembly.later_fixed"
+      ],
+      "lint_warnings": 7
+    },
+    "ReducedJoint": {
+      "stage": 800,
+      "title": "REDUCED_JOINT",
+      "source": "formal/ReducedJoint.lean",
+      "source_sha256": "971d1fc3359ffe51619f3bd7f3787cc0c9cfd3e451e9587cf1271da6634e55c5",
+      "audit_log": "evidence/axioms/ReducedJoint.txt",
+      "audit_log_sha256": "1f31ee00777843fec5ed1cbd2bff0435d2069e88bdc3b64a45519f4d16420d0a",
+      "audited_declarations": [
+        "ReducedJoint.ubox",
+        "ReducedJoint.resvJ",
+        "ReducedJoint.closedJ",
+        "ReducedJoint.contOn_compact",
+        "ReducedJoint.joint_cont"
+      ],
+      "lint_warnings": 14
+    },
+    "LaterJoint": {
+      "stage": 800,
+      "title": "LATER_JOINT",
+      "source": "formal/LaterJoint.lean",
+      "source_sha256": "b7a63535f337e4078cc961b399720d1f3237075afd21e6aa3299a60442446581",
+      "audit_log": "evidence/axioms/LaterJoint.txt",
+      "audit_log_sha256": "a29681f7363168c1aa7b2fa91f523c5637eff4bf9c0976390ae8757adb11da06",
+      "audited_declarations": [
+        "LaterJoint.gnext_eq",
+        "LaterJoint.Fx_cont",
+        "LaterJoint.date_cont",
+        "LaterJoint.later_joint"
+      ],
+      "lint_warnings": 8
+    },
+    "LaterClose": {
+      "stage": 800,
+      "title": "LATER_CLOSE",
+      "source": "formal/LaterClose.lean",
+      "source_sha256": "a3085ec01029577609d383d11d18778af59d3773a88c578e272aee06c788fdec",
+      "audit_log": "evidence/axioms/LaterClose.txt",
+      "audit_log_sha256": "220262c62f920503efc8a77f712811d369de2bcc0e2cc51410966cef1af4adb7",
+      "audited_declarations": [
+        "LaterClose.menu_const",
+        "LaterClose.cert_breaks",
+        "LaterClose.unit_forward"
+      ],
+      "lint_warnings": 3
     }
   },
   "controls": {

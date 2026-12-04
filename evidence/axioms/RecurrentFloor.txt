@@ -1,0 +1,7 @@
+'RecurrentFloor.seq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.recurrent_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.recurrent_income_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.seed_fund_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.seed_savings_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.least_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecurrentFloor.least_seed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,55 @@
+# Stage 795 — ForwardFormation (forward-looking formation (infinite-horizon fixed point))
+
+File: [`formal/ForwardFormation.lean`](../../formal/ForwardFormation.lean) (11). Status: **compiled** (fresh build of the release in CI: 0 errors, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
+
+## What it closes
+
+794 left one item open: buyers at formation price only the cycle's date-1 savings, not later reserve income and
+dividends. Here a formation unit also carries the claim to every later per-unit payout of the cycle. Its value at
+date 1 in state `s` is `V s`, the discounted sum of those payouts. Buyers value a unit by date-1 output plus
+`V s`. Their holdings in turn determine the cycle that follows, and so the payouts that `V` prices. That map is
+`C : holdings → continuation value`.
+
+A forward-looking equilibrium (`Forward`) is `(V, q, a)` such that:
+- `(q, a)` is 399's voluntary formation equilibrium when a unit pays `output + V`;
+- `C a = V`: the value buyers priced is the value the cycle pays, given the holdings they chose.
+
+## Proved
+
+- **(i) Continuity.** `demand_jcont`: CRRA demand is jointly continuous in the continuation value and the price.
+  `price_cont`: the clearing price is continuous in the continuation value. `hold_cont`: every buyer's holdings
+  are continuous in the continuation value.
+- **(ii) Existence.** `forward_exists`: a forward-looking equilibrium exists when three conditions hold.
+  - Every continuation value in the box `[0, M]^S` admits formation (399's cost-demand condition, `Admits`).
+  - `C` is continuous.
+  - `C` maps nonnegative holdings into the box.
+
+  The proof applies Brouwer (the accepted `FixedPointTheorems.brouwer`) to `V ↦ C(holdings(V))`.
+- **(iii) Infinite horizon.**
+  - Suppose the cycle pays per unit `d t a s ∈ [0, D]` at date `t`, and each date's payout is continuous in
+    holdings. Then the present value `pv = Σ_t βᵗ d t a s` (`0 ≤ β < 1`) lies in `[0, D/(1 − β)]` (`pv_mem`) and
+    is continuous in holdings (`pv_continuous`, via uniform convergence).
+  - So `forward_exists_stream` holds: buyers price the whole discounted stream, and an equilibrium exists with no
+    other assumption on `C`.
+- **(iv) Uniqueness.**
+  - `forward_formation_unique`: given `V`, price and holdings are unique.
+  - `forward_value_fixed`: every forward-looking equilibrium is the fixed point `V = C(holdings(V))` with 399's
+    price and holdings.
+  - `forward_unique`: if `V ↦ C(holdings(V))` is a contraction, the whole equilibrium is unique.
+- **(v) Pro-rata claims.** `forward_prorata`: suppose the per-unit payout depends on holdings only through their
+  total (`C a = c(Σ a)`). Then:
+  - `V` is pinned at `c(supply)`;
+  - an equilibrium exists iff 399's cost-demand condition holds at that value;
+  - it is unique.
+
+  No fixed-point theorem is needed.
+- `lift_future`: in the forward economy a buyer's planned date-1 wealth is `income + a · (output + V)`.
+
+## Not claimed here
+
+- Here the map `C`, or the stream `d`, is a supplied primitive with stated properties. It is derived from the 788
+  step later: the first date in 797, every later date in 799–800 (`LaterJoint.later_joint` for the fund-payout
+  stream, `LaterClose.unit_forward` for a one-unit issue claim).
+- Existence needs cost-demand at every `V` in the box, not only at `V = 0`. CRRA demand need not rise with the
+  payoff when `γ > 1`, so the condition at `V = 0` does not imply it at other values.
+- Uniqueness of the full equilibrium needs the contraction hypothesis. Without it only existence is proved.

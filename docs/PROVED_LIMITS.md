@@ -26,6 +26,7 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 767 | `KernelSplit` | With incomplete markets, households with different beliefs or risk aversion do **not** share one pricing kernel. Two log households, two states, one safe bond: their kernels differ. | Each holder prices by its own kernel (602). Kernels agree on every payoff built from commonly held projects and coincide when payoffs span the states (784). |
 | 773 | `HalfWeightTie` | At the half-weight knife edge of 658 the voted rate is not unique: every rate in [1/4, 3/4] is undefeated (`interval_undefeated`). | Off the knife edge the rate is unique. The tie rule of 653 is needed, not removable. |
 | 785 (part iv) | `StepSlope` | At the boundary Σ k_h/(1+γ_h) = 1 (increasing returns), the step is not unique: every A ∈ (0, 1) is a step (`continuum`, `continuum_opt`). | Below the boundary (Σ k_h/(1+γ_h) < 1) the step is unique (`step_unique`). |
+| 800 (part 7) | `LaterClose` | If the evidence certificate reads the state, the evidence-gated path is not continuous in the initial state, even with a continuous step and a closed certified set (`cert_breaks`: step `p ↦ p + 1`, certificate `p ≥ 0`, jump at 0). | With a certificate that reads only the date's evidence and shock, every date's state is continuous (799 `gpath_cont`) and the whole later-date stream is priced forward (800). |
 
 ## Why these matter
 
@@ -41,7 +42,8 @@ dropped:
 - the monotone ratio or a slope bound for a unique step (765);
 - a yield floor in every state for a positive dividend (788);
 - spanning for a common kernel (767);
-- strict slope bound (785).
+- strict slope bound (785);
+- a certificate that does not read the state, for forward valuation of later dates (800).
 
 Together with the positive results, they give the exact boundary of what holds.
 

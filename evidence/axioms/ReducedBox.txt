@@ -1,0 +1,6 @@
+'ReducedBox.eq_mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedBox.exists_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedBox.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedBox.Eb_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedBox.red_contOn_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReducedBox.reduced_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
