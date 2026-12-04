@@ -1,0 +1,6 @@
+'IncomeFixedPoint.ts_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.optimal_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.tau_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.S_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.S_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]

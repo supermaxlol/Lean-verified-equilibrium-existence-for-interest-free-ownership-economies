@@ -1,0 +1,5 @@
+'WelfareObjective.utility_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareObjective.R_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareObjective.every_member_prefers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareObjective.welfare_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareObjective.welfare_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

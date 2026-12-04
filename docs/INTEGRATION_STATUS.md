@@ -1,6 +1,6 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-04)
 
-Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11 and 807–817 in v2.12, under `formal/`. Each row is marked **proved** only after its log
+Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12 and 818–828 in v2.13, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in
 `evidence/verification-manifest.json`). Until then it reads *drafted*.
 
@@ -231,6 +231,22 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Members choose the optimum unanimously; levered owner may risk-shift | 816 | **proved**; risk-neutral over value (state dominance otherwise) |
 | Combined statement for one ownership fund, and the debt contrast | 817 | **proved**; no market clearing across funds |
 
+## 2h. Stages 818–828 (v2.13): the constitution derived from stated primitives
+
+| Area | Stages | Status |
+|---|---|---|
+| Least reserve `T*` and expected claims `E` from a finite loss law; Chebyshev tail bound | 818 | **proved**; one shock to a steady fund |
+| Contributions chosen by households (log utility); fair return; joining beats storage | 819 | **proved**; no other second-date income |
+| Dividend from profit maximisation; seller and fund valuations; Nash tranche price | 820 | **proved**; one fund patience, equal bargaining power |
+| One evidence test sets verification, false-claim threshold, accepted claims, 804 floor | 821 | **proved**; linear test family |
+| Stated welfare objective; the chosen test is best for every member | 822 | **proved**; objective stated, not derived |
+| One theorem from primitives connecting 804, 805, 806 and 818–822; consistent `E` | 823 | **proved**; `C`, `T` a derived set; steady state |
+| Best test for any continuous evidence technology | 824 | **proved**; no uniqueness |
+| Fund valuation = least patient member's; unanimous tranche trade | 825 | **proved** |
+| Repeated shocks: paid in full iff every run of excesses ≤ `T`; least reserve = largest run | 826 | **proved**; pathwise, no infinite-horizon probability |
+| Other second-date income: self-fulfilling return exists | 827 | **proved**; no uniqueness |
+| 817 restated: feasible allocation, `0 ≤ β* ≤ 1`, `0 ≤ r* ≤ 1` | 828 | **proved** |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -287,13 +303,12 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
   trade-off example; rule-dependent productivities (460, 461) and infinite-horizon welfare with feedback (462, 469) are now proved for the quadratic model.
   451 bounds discounted expected welfare for given resources; 450 is one-date.
 
-* Open after v2.12 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
+* Open after v2.13 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
   for non-Lipschitz excess demand; step uniqueness with several states and increasing returns; the 746 theorem
   for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795)
-  without a contraction condition; the reserve target derived from a loss distribution, welfare optimality and
-  uniqueness of the fund constitution (its steady-state existence is v2.11, §2f); one model producing the
-  constitution's inputs `T`, `E`, `D` and the contributions (the next milestone); endogenous prices and exchange
-  rates for the energy-to-compute fund (§2g) (see `docs/ROADMAP.md`).
+  without a contraction condition; uniqueness of the fund constitution (its steady-state derivation from
+  primitives is v2.13, §2h); the companions 824–827 inside one theorem; a dynamic (not steady-state) version;
+  connecting the energy-to-compute fund (§2g) to the constitution; endogenous prices and exchange rates (see `docs/ROADMAP.md`).
 
 ## 6. What is still required to implement and validate in the real world
 

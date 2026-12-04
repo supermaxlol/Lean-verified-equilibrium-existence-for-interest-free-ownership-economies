@@ -35,6 +35,9 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 811 (ii) | `ObsolescenceGap` | If obsolescence outpaces amortisation (m < δ), a collateral gap opens at some date however small the debt, and persists (`gap_opens`, `gap_persists`). | Amortisation at least the obsolescence rate (δ ≤ m) never has a gap (`gap_never`); an ownership share never has one (`own_no_gap`). |
 | 812 (ii, v) | `ObsolescenceReserve` | Retention r with r·y < δ̄ makes capacity fall every period at depreciation δ̄ (`own_sharp`); fixed debt service above the net yield exhausts capacity at a finite date (`debt_exhausts`). | Retention r ≥ δ̄/y keeps capacity on every path bounded by δ̄ (`rstar_protects`). |
 | 816 (iv) | `AllocationVote` | A levered owner (stake max(V − D, 0)) prefers a risky use of lower expected value: debt 10, safe use 10, risky use 0 or 18 (`risk_shift_example`). | Members paid in proportion to value rank allocations as value does and choose the optimum unanimously (`same_ranking`, `unanimous_opt`). |
+| 818 (ii) | `LossReserve` | A reserve target T < T* = max_ω (L(ω) − C)⁺ leaves some state underpaid (`short_iff`). | T ≥ T* pays every state in full (`full_iff`). |
+| 825 (ii) | `UnanimousTranche` | A tranche price above the least patient member's valuation D/(1 − δ_min) makes that member worse off (`unanimous_iff`). | A price at most D/(1 − δ_min) is accepted by every member (`unanimous_trade`). |
+| 826 (ii, iii) | `RepeatedShocks` | Under repeated claims, meeting the one-date condition is not enough: a run of consecutive excesses totalling more than T leaves a date underpaid (`all_paid_iff`). | T at least the largest run total pays every date (`least_dynamic_reserve`). |
 
 ## Why these matter
 
@@ -55,6 +58,7 @@ dropped:
 - a payout share at most ρ* (801), fair claim shares without a dividend (802), a tranche price within the reserve slack (803);
 - verification at least b/(b + k) and honest claims below (1 − ρ)I (805); payout at most I − E for a covering constitution (806).
 - amortisation at least the obsolescence rate (811), retention at least δ̄/y (812), payment in proportion to value (816).
+- a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826).
 
 Together with the positive results, they give the exact boundary of what holds.
 

@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (4 December 2026, v2.11)
+## Current position (4 December 2026, v2.13)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–806 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–828 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -58,23 +58,42 @@ compatibility (805) and enterprise acceptance (803) are companion theorems, and 
 proved on its own. No single model yet produces the `D` and `E` used in 806 from the probability in 804 and the
 verification in 805.
 
-### Next milestone: one productive-finance constitutional equilibrium
+### The constitution derived from stated primitives (818–828, v2.13)
 
-The next target is to connect these choices in one forward-looking equilibrium, not to add more parameters:
+The v2.12 milestone, in its steady-state form, is done. Each of its four steps is proved, and Stage 823 states them
+in one theorem:
 
-1. **Derive `T` and `E` from the loss distribution.** The reserve target and the expected honest claims should come
-   from the risk and claims process.
-2. **Make contributions endogenous.** Households and enterprises choose whether and how much to contribute, given
-   their preferences, risk and outside options.
-3. **Endogenize the production tranche.** Solve the dividend `D`, the acquisition price, capacity and enterprise
-   participation together.
-4. **Unify evidence and claims incentives.** One evidence mechanism should set the false-acceptance and
-   false-rejection rates, the verification probability, the penalties, the accepted claims and the fund's expected
-   losses.
+1. **`T` and `E` from the loss distribution (818).** `T* = max_ω (L(ω) − C)⁺` is the least reserve that pays every
+   state; the expected claims paid are the mean of the accepted-claims law.
+2. **Endogenous contributions (819).** Each household chooses `δ_h w_h/(1 + δ_h)`; joining beats storage.
+3. **The production tranche (820).** The dividend comes from profit maximisation, the seller's valuation from its
+   patience, and the price is the Nash bargaining price within the reserve cap.
+4. **One evidence mechanism (821).** One test sets the error rates, verification, the false-claim threshold at the
+   claimant's stake, the accepted claims and the 804 reliability floor.
 
-The target theorem would show that such a constitution and productive economy jointly exist, satisfy every
-participation constraint, preserve resource accounting and hold the stated reserve guarantees. It would still not
-show that every economic function of debt is replaced, or that the arrangement works as a real institution.
+Stage 822 states the welfare objective (utilitarian; the chosen test is also best for every member). Stages 824–827
+relax, one at a time, the linear test family, the single fund patience, the one-shock setting and the absence of
+other second-date income. Stage 828 tightens the 817 statement.
+
+What remains chosen: `C` and `T` within the derived set (welfare-neutral in the steady state), and the welfare
+objective. The main theorem is a steady state with one shock; it is not a dynamic general equilibrium.
+
+### Next milestone: the energy-to-compute fund inside the constitution
+
+The v2.12 energy model (807–817) and the v2.13 constitution (818–823) are still separate. The next target is one
+model with a common state and transition:
+
+1. **One production function** gives the project's cash yield, foreign surplus and hardware replacement cost, which
+   enter the constitution's inflow `I` and its dividend `D`.
+2. **Participation** of households, the enterprise and the foreign investor is chosen, with the foreign share `β*`
+   and the retention `r*` derived inside the same theorem.
+3. **The energy allocation, obsolescence reserve and loss reserve** are solved together, with the 826 repeated-shock
+   reserve in place of the one-shock reserve.
+4. **The companions 824–827 inside the main theorem**, and the debt comparison at equal expected investor
+   compensation under the same physical and price paths.
+
+The target theorem would show that such an institution exists and satisfies every participation constraint while
+preserving productive capacity. It would still not show that the arrangement works as a real institution.
 
 ### Still open in the mathematics
 

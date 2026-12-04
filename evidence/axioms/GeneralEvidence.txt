@@ -1,0 +1,5 @@
+'GeneralEvidence.ic_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralEvidence.feasible_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralEvidence.one_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralEvidence.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralEvidence.general_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

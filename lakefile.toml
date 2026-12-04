@@ -383,5 +383,6 @@ roots = [
   "ForwardFormation", "RecurrentFloor", "SeededClaim", "ExpectedFloor", "LaterClaims", "ReducedContinuity", "ReducedGraph", "ReducedBox",
   "LaterAssembly", "ReducedJoint", "LaterJoint", "LaterClose",
   "SustainablePayout", "FairShares", "TrancheContract", "DerivedReliability", "ClaimsIncentive", "ConstitutionEquilibrium",
-  "ShockIncidence", "RiskTransfer", "DebtCascade", "CurrencyMismatch", "ObsolescenceGap", "ObsolescenceReserve", "NetFX", "ImportedCapital", "EnergyAllocation", "AllocationVote", "EnergyFundEquilibrium"
+  "ShockIncidence", "RiskTransfer", "DebtCascade", "CurrencyMismatch", "ObsolescenceGap", "ObsolescenceReserve", "NetFX", "ImportedCapital", "EnergyAllocation", "AllocationVote", "EnergyFundEquilibrium",
+  "LossReserve", "ChosenContributions", "TrancheFromProduction", "EvidenceMechanism", "WelfareObjective", "ProductiveConstitution", "GeneralEvidence", "UnanimousTranche", "RepeatedShocks", "IncomeFixedPoint", "EnergyFundFeasible"
 ]
