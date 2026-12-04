@@ -1,0 +1,6 @@
+'CurrencyMismatch.fx_default_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.critical_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.depreciation_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.depreciation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.own_fx_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.investor_fx_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

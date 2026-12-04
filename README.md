@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 650 Lean modules and 4,559 audited results. Each one uses
+- **Every step is machine-checked.** 661 Lean modules and 4,631 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,32 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 801–806 (v2.11)
+## New in this release: Stages 807–817 (v2.12)
+
+11 modules (72 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`807_*.md` to `817_*.md`). The release notes
+are [`docs/RELEASE_NOTES_2026-12-04_v2.12.md`](docs/RELEASE_NOTES_2026-12-04_v2.12.md).
+
+- **Ownership against debt in an energy-to-compute fund (807–817).** The same project is financed both ways and
+  compared under four conditions.
+  - **The same shock (807–810).** A worse shock enlarges the debt default set and the expected (possibly public)
+    shortfall. The shortfall passes down a supply chain, and a depreciation alone can cause default. An ownership
+    claim never exceeds revenue, so it never defaults. The price: the investor carries the risk in bad states (808).
+  - **Obsolescence (811–812).** A collateral gap opens and persists exactly when obsolescence outpaces amortisation.
+    Retaining `r* = δ̄/y` of cash flow keeps capacity under every bounded depreciation path. Fixed debt service above
+    the net yield exhausts capacity at a finite date.
+  - **Foreign exchange (813–814).** Ownership sends out more foreign exchange in good states and less in bad ones, with
+    the same expected contribution at equal expected payment. The least foreign share and the exact condition for
+    imported hardware are given.
+  - **Competing energy uses (815–816).** An optimal split of energy exists and a shadow price certifies it. Members
+    paid in proportion to value choose it unanimously. A levered owner can prefer a lower-value risky use.
+  - 817 states the four together for one ownership fund, against debt.
+- Not claimed: revenue is assumed verifiable (with hidden effort debt can be optimal, Stage 327); prices and exchange
+  rates are exogenous; there is no market clearing across funds.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) now records which v2.11 constitution parameters are chosen and which are still
+  supplied, and sets the next milestone: one productive-finance constitutional equilibrium.
+
+## Previous release: Stages 801–806 (v2.11)
 
 6 modules (35 audited declarations), and the whole library now builds with 0 warnings. Per-stage statements and
 limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The release notes are
@@ -202,7 +227,7 @@ limits are in [`docs/stages/`](docs/stages/) (`801_*.md` to `806_*.md`). The rel
 - Not claimed: uniqueness or welfare optimality of the constitution; `T` and `E` are primitives; all results are
   steady-state or in expectation.
 
-## Previous release: Stages 795–800 (v2.10)
+## Earlier release: Stages 795–800 (v2.10)
 
 12 modules (66 audited declarations). Per-stage statements and limits are in [`docs/stages/`](docs/stages/)
 (`795_*.md` to `800_*.md`; Stage 800 spans seven modules). The release notes are

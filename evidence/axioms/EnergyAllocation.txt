@@ -1,0 +1,6 @@
+'EnergyAllocation.q_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyAllocation.more_H_useless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyAllocation.more_energy_useless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyAllocation.opt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyAllocation.shadow_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyAllocation.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]

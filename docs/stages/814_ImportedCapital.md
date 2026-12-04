@@ -1,0 +1,33 @@
+# Stage 814 — ImportedCapital (imported hardware replaced as it becomes obsolete, and the foreign-exchange balance)
+
+File: [`formal/ImportedCapital.lean`](../../formal/ImportedCapital.lean) (7 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+
+## Setting
+
+All amounts are per unit of installed capacity and per period, in foreign units:
+
+- export receipts `p`;
+- imported running inputs `o`;
+- hardware bought abroad at cost `c > 0` per unit and replaced at the obsolescence rate `δ ∈ [0, 1]`, so replacement
+  costs `δ c` per period (812);
+- forgone foreign earnings `f ≥ 0`.
+
+A foreign investor pays for the hardware. It is repaid out of a share `β` of the surplus `m = p − o − δ c` and requires
+the cost back over `T > 0` periods, with no interest: `c / T` per period per unit.
+
+## Proved
+
+- **(i) `surplus_anti`.** The sustainable surplus `m` falls as obsolescence rises and as the hardware price rises.
+- **(ii) `share_star`, `share_least`, `share_mono_delta`.** The least foreign share that repays the hardware is
+  `β* = (c / T) / m`, for `m > 0`. It is feasible exactly when `c / T ≤ m`, and it rises with `δ`.
+- **(iii) `home_retained`.** At `β*` the surplus kept at home is `m − c / T` per unit.
+- **(iv) `nfx_pos_iff`.** The project adds foreign exchange, after the hardware cycle, the investor and the forgone
+  alternative, exactly when `p − o − δ c − c / T > f`.
+- **(v) `example_site`.** Take receipts 1, running inputs 0.2, and hardware costing 1.5, replaced at 30% a period and
+  repaid over 5 periods. The surplus is 0.35, the foreign share is 6/7 (about 0.857), and the site keeps 0.05 per unit.
+  At 40% obsolescence the surplus falls to 0.2, which cannot repay the hardware within 5 periods.
+
+## Not claimed
+
+- Prices are constant over the cycle.
+- `T` stands for the investor's required payback period. It is a time preference, not an interest rate on a loan.

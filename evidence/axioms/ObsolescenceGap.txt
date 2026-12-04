@@ -1,0 +1,5 @@
+'ObsolescenceGap.gap_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObsolescenceGap.gap_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObsolescenceGap.gap_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObsolescenceGap.own_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObsolescenceGap.example_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
