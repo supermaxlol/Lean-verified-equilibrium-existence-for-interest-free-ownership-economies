@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 675 Lean modules and 4,701 audited results. Each one uses
+- **Every step is machine-checked.** 676 Lean modules and 4,702 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -183,7 +183,21 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 829–831 (v2.14)
+## New in this release: Stage 832 (v2.15)
+
+1 module (1 audited declaration); no earlier module changed, and the library still builds with 0 warnings. Statement
+and limits: [`docs/stages/832_UnifiedConstitution.md`](docs/stages/832_UnifiedConstitution.md); release notes:
+[`docs/RELEASE_NOTES_2026-12-04_v2.15.md`](docs/RELEASE_NOTES_2026-12-04_v2.15.md).
+
+- **One theorem for the fund constitution and the energy-to-compute fund.** The cash yield is the value of the
+  optimal energy allocation, the foreign share is the least share that meets the investor's required receipt, and
+  members choose contributions at a return that includes the energy dividend. The evidence test, the tranche price,
+  the capacity state, the claims and the reserve are in the same statement.
+- Stated, not derived: the primitives (endowments, patiences, technology, the evidence technology, energy uses and
+  their per-unit values, the depreciation bound, the investor's required receipt, the claims bound), the reserve
+  `T > 0` and the every-path payment criterion. No uniqueness, no price formation, no transition between steady states.
+
+## Previous release: Stages 829–831 (v2.14)
 
 3 modules (8 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`829_*.md` to `831_*.md`). The release notes
@@ -203,7 +217,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.14.md`](docs/RELEASE_NOTES_2026-12-04_v2.
   criterion; the welfare objective. 830 and 831 are two theorems, not one. Prices and exchange rates are exogenous,
   and there is no transition between steady states.
 
-## Previous release: Stages 818–828 (v2.13)
+## Earlier release: Stages 818–828 (v2.13)
 
 11 modules (62 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`818_*.md` to `828_*.md`). The release notes
@@ -227,7 +241,7 @@ are [`docs/RELEASE_NOTES_2026-12-04_v2.13.md`](docs/RELEASE_NOTES_2026-12-04_v2.
   823 theorem one fund patience, a linear test family, steady state and one shock. This is not a dynamic general
   equilibrium. Connecting the energy-to-compute fund (807–817) to this constitution is the next milestone.
 
-## Earlier release: Stages 807–817 (v2.12)
+## Stages 807–817 (v2.12)
 
 11 modules (72 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`807_*.md` to `817_*.md`). The release notes

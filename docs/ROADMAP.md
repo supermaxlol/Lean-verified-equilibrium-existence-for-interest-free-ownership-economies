@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (4 December 2026, v2.14)
+## Current position (4 December 2026, v2.15)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–831 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–832 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -89,15 +89,17 @@ The v2.13 milestone is done in part:
   its home dividend is the constitution's productive inflow; claims are paid, capacity is kept and the project never
   defaults on every depreciation and claims path.
 
-### Next milestone: one theorem for 830 and 831, with the yield and the foreign share derived
+### One theorem (832, v2.15)
 
-1. **The cash yield `y` from the energy allocation.** 815–816 choose the allocation; its value per unit of capacity
-   should be the `y` that enters 831.
-2. **The foreign share `β` from 813** inside the same statement, and the contributions at the 830 return `R*`.
-3. **830 and 831 as one theorem**, with the evidence test, the tranche, the contributions and the energy dividend
-   on one state.
-4. **A transition between steady states**, and the debt comparison at equal expected investor compensation under the
-   same physical and price paths.
+The v2.14 milestone's first three steps are done: Stage 832 derives the cash yield from the optimal energy allocation
+and the least foreign share for the investor's required receipt, lets members choose contributions at the return
+that includes the energy dividend, and states 830 and 831 as one theorem.
+
+### Next milestone: transition and prices
+
+1. **A transition between steady states**, so the constitution can change when primitives change.
+2. **Price formation** for the energy uses' per-unit values and the exchange rate.
+3. **The debt comparison** at equal expected investor compensation under the same physical and price paths.
 
 What stays a stated primitive in any such model: endowments, patiences, technology, the evidence technology, the loss
 or claims law, the payment criterion and the welfare objective. A model cannot derive these from nothing.
