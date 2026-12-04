@@ -1,0 +1,8 @@
+'StepMultiState.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.tang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.phi_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.phi_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.shift_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.step_unique_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.isOpt_of_V' depends on axioms: [propext, Classical.choice, Quot.sound]
