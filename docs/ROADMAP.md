@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (4 December 2026, v2.13)
+## Current position (4 December 2026, v2.14)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–828 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–831 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -78,22 +78,29 @@ other second-date income. Stage 828 tightens the 817 statement.
 What remains chosen: `C` and `T` within the derived set (welfare-neutral in the steady state), and the welfare
 objective. The main theorem is a steady state with one shock; it is not a dynamic general equilibrium.
 
-### Next milestone: the energy-to-compute fund inside the constitution
+### The companions and the energy fund inside the constitution (829–831, v2.14)
 
-The v2.12 energy model (807–817) and the v2.13 constitution (818–823) are still separate. The next target is one
-model with a common state and transition:
+The v2.13 milestone is done in part:
 
-1. **One production function** gives the project's cash yield, foreign surplus and hardware replacement cost, which
-   enter the constitution's inflow `I` and its dividend `D`.
-2. **Participation** of households, the enterprise and the foreign investor is chosen, with the foreign share `β*`
-   and the retention `r*` derived inside the same theorem.
-3. **The energy allocation, obsolescence reserve and loss reserve** are solved together, with the 826 repeated-shock
-   reserve in place of the one-shock reserve.
-4. **The companions 824–827 inside the main theorem**, and the debt comparison at equal expected investor
-   compensation under the same physical and price paths.
+- **Capacity and reserve (829).** Under the every-path criterion `C = Lmax` is derived and the reserve is never
+  drawn; any smaller capacity needs a stated tolerance for unpaid paths (a primitive).
+- **The companions inside one theorem (830).** 824, 825, 827 and 829 hold together with the 806 constitution.
+- **The energy fund inside the constitution (831).** The project's capacity is the common state (812 transition);
+  its home dividend is the constitution's productive inflow; claims are paid, capacity is kept and the project never
+  defaults on every depreciation and claims path.
 
-The target theorem would show that such an institution exists and satisfies every participation constraint while
-preserving productive capacity. It would still not show that the arrangement works as a real institution.
+### Next milestone: one theorem for 830 and 831, with the yield and the foreign share derived
+
+1. **The cash yield `y` from the energy allocation.** 815–816 choose the allocation; its value per unit of capacity
+   should be the `y` that enters 831.
+2. **The foreign share `β` from 813** inside the same statement, and the contributions at the 830 return `R*`.
+3. **830 and 831 as one theorem**, with the evidence test, the tranche, the contributions and the energy dividend
+   on one state.
+4. **A transition between steady states**, and the debt comparison at equal expected investor compensation under the
+   same physical and price paths.
+
+What stays a stated primitive in any such model: endowments, patiences, technology, the evidence technology, the loss
+or claims law, the payment criterion and the welfare objective. A model cannot derive these from nothing.
 
 ### Still open in the mathematics
 

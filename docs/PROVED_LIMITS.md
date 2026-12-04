@@ -38,6 +38,7 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 818 (ii) | `LossReserve` | A reserve target T < T* = max_ω (L(ω) − C)⁺ leaves some state underpaid (`short_iff`). | T ≥ T* pays every state in full (`full_iff`). |
 | 825 (ii) | `UnanimousTranche` | A tranche price above the least patient member's valuation D/(1 − δ_min) makes that member worse off (`unanimous_iff`). | A price at most D/(1 − δ_min) is accepted by every member (`unanimous_trade`). |
 | 826 (ii, iii) | `RepeatedShocks` | Under repeated claims, meeting the one-date condition is not enough: a run of consecutive excesses totalling more than T leaves a date underpaid (`all_paid_iff`). | T at least the largest run total pays every date (`least_dynamic_reserve`). |
+| 829 (ii) | `ReserveChoice` | A capacity below the largest claim leaves some claims path unpaid at some date, whatever the finite reserve (`covers_iff`, `drains`). | A capacity at least `Lmax` pays every path with any reserve `T ≥ 0` (`covers_any_T`). |
 
 ## Why these matter
 
@@ -58,7 +59,7 @@ dropped:
 - a payout share at most ρ* (801), fair claim shares without a dividend (802), a tranche price within the reserve slack (803);
 - verification at least b/(b + k) and honest claims below (1 − ρ)I (805); payout at most I − E for a covering constitution (806).
 - amortisation at least the obsolescence rate (811), retention at least δ̄/y (812), payment in proportion to value (816).
-- a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826).
+- a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826), a capacity at least the largest claim under the every-path criterion (829).
 
 Together with the positive results, they give the exact boundary of what holds.
 

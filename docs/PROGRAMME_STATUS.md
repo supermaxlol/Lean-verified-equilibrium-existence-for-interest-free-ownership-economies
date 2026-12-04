@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 4 December 2026 (release v2.13: 672 Lean modules, 4,693 audited declarations, Stages up to 828; 0 errors, 0 warnings).
+As of 4 December 2026 (release v2.14: 675 Lean modules, 4,701 audited declarations, Stages up to 831; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Since 6 November 2026: Stages 388–828
+## Since 6 November 2026: Stages 388–831
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -20,9 +20,10 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Fund constitution (801–806, v2.11) | The payout share is chosen unanimously (unique payout-maximising share under a reserve target); joining is voluntary under fair shares; the tranche is bought at a reserve-safe price the seller accepts; reliability derived from production and evidence error rates; incentive-compatible claims and the least covering cap; a constitution meeting all of these at once, paying the most any covering constitution can. | Steady state or in expectation; the reserve target `T` and honest claims `E` are primitives; the constitution is not unique and not shown welfare-optimal. |
 | Ownership against debt (807–817, v2.12) | For one energy-to-compute project financed both ways: a worse shock, a supply-chain default or a depreciation causes debt default and (if guaranteed) public cost, while an ownership claim never defaults; ownership moves bad-state risk to the investor; a collateral gap opens iff obsolescence outpaces amortisation; the least retention `δ̄/y` keeps capacity, while debt above the net yield exhausts it; net foreign exchange differs by state but not in expectation, with the least foreign share explicit; an optimal energy allocation exists, is certified by a shadow price and is chosen unanimously by members. | Revenue verifiable; prices, exchange rates and the energy price exogenous; linear returns per use; members risk-neutral over value for unanimity; no market clearing across funds. |
 | Constitution from primitives (818–828, v2.13) | One theorem derives the contributions (household optima), the dividend, the seller's valuation and the Nash tranche price (production and patience), verification and the false-claim threshold (one evidence test), the expected claims `E` and the least reserve `T*` (loss law), with a stated welfare objective that the chosen test maximises for every member, and connects 804, 805 and 806. Companions: any continuous test family, members of different patience, repeated shocks, other second-date income; 817 restated with feasible shares. | Steady state and one shock in the main theorem; `C` and `T` derived as a set; welfare objective stated; companions proved separately; not a dynamic general equilibrium; the energy fund not yet connected to the constitution. |
+| Joint constitution and energy fund (829–831, v2.14) | Under the every-path criterion the capacity is `C = Lmax` and the reserve is never drawn; the companions (any continuous test family, different patiences with a unanimous tranche price, other income with a self-fulfilling return, repeated claims) hold in one theorem; the energy project's capacity and home dividend feed the constitution date by date, with all claims paid, capacity kept and no default on every depreciation and claims path. | The every-path criterion is stated; in 831 the cash yield `y` and the foreign share `β` are given; 830 and 831 are separate theorems; exogenous prices and exchange rates; no transition between steady states. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
-evidence technology, the claimant's stake and the loss law) and the stated welfare objective. Since v2.11 the payout
+evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout
 share `ρ`, the claims cap `κ`, the fair shares and the tranche price are chosen (801–806); since v2.13 the
 contributions, `D`, `v_s`, the price, verification, `E` and the reserve set `T ≥ T*` are derived (818–823). Stage 796 derives the least initial contribution for the largest guaranteed floor; it is not a
 welfare-optimal fund constitution. Authentication, attester honesty, asset existence, custody, legal title, real
