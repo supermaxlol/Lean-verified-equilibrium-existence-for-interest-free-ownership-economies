@@ -1,0 +1,6 @@
+'ConcaveSMDImpossibility.concave_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.grid_second_diff_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.two_good_midpoint_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.two_good_midpoint_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.wave_grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]

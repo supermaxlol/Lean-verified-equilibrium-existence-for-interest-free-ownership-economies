@@ -1,8 +1,8 @@
 {
-  "release": "2026-12-05",
-  "latest_stage": 845,
+  "release": "2026-12-06",
+  "latest_stage": 851,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only).",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only).",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 689,
-  "audited_endpoints": 4798,
+  "module_count": 695,
+  "audited_endpoints": 4841,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -12219,6 +12219,115 @@
         "MultiFundUnique.Sf_lip",
         "MultiFundUnique.returns_unique",
         "MultiFundUnique.multi_fund_unique"
+      ],
+      "lint_warnings": 0
+    },
+    "IntegratedOwnershipEconomy": {
+      "stage": 846,
+      "title": "INTEGRATED_OWNERSHIP_ECONOMY",
+      "source": "formal/IntegratedOwnershipEconomy.lean",
+      "source_sha256": "6399df6a81932f29a73dd297cc7a6c184bd24d9d90debd74c02124e866f5213e",
+      "audit_log": "evidence/axioms/IntegratedOwnershipEconomy.txt",
+      "audit_log_sha256": "c4021924738e6564dcfde3022a38ca6dfdff3cddd80545bf97916e6a61d7e8d5",
+      "audited_declarations": [
+        "IntegratedOwnershipEconomy.OwnershipEconomy.integrated_bounded",
+        "IntegratedOwnershipEconomy.OwnershipEconomy.integrated_ownership_equilibrium",
+        "IntegratedOwnershipEconomy.fundSet_Y_op",
+        "IntegratedOwnershipEconomy.integrated_energy_ownership_equilibrium",
+        "IntegratedOwnershipEconomy.strict_monotone_clearing",
+        "IntegratedOwnershipEconomy.active_economy_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "DynamicIntegratedEconomy": {
+      "stage": 847,
+      "title": "DYNAMIC_INTEGRATED_ECONOMY",
+      "source": "formal/DynamicIntegratedEconomy.lean",
+      "source_sha256": "1a0d676f3d7488120dd149e6cafcca69f1e6daaba1796fd7d6454f6c7c39c5ea",
+      "audit_log": "evidence/axioms/DynamicIntegratedEconomy.txt",
+      "audit_log_sha256": "ab66e6eb9fbfc70e9ebdc9ae9d3b379786c711236f76f4233f30db59394d23bd",
+      "audited_declarations": [
+        "DynamicIntegratedEconomy.spread_finset",
+        "DynamicIntegratedEconomy.strict_debt_default_of_dispersion",
+        "DynamicIntegratedEconomy.integrated_operator_prefers_ownership",
+        "DynamicIntegratedEconomy.integrated_investor_prefers_debt",
+        "DynamicIntegratedEconomy.integrated_equilibrium_debt_comparison",
+        "DynamicIntegratedEconomy.integrated_dynamic_path",
+        "DynamicIntegratedEconomy.integrated_first_welfare",
+        "DynamicIntegratedEconomy.integrated_date_budgets_inefficient"
+      ],
+      "lint_warnings": 0
+    },
+    "IntegratedMonetaryFX": {
+      "stage": 848,
+      "title": "INTEGRATED_MONETARY_FX",
+      "source": "formal/IntegratedMonetaryFX.lean",
+      "source_sha256": "cd950b0bcc1a0ee2439c9b9716f3bd04883b30fd68c72f8945658e3994676073",
+      "audit_log": "evidence/axioms/IntegratedMonetaryFX.txt",
+      "audit_log_sha256": "5007333ef721ff8e67aa2021df29e645c55058a57adfd58acba7f91e4f8081fe",
+      "audited_declarations": [
+        "IntegratedMonetaryFX.foreign_receipt_on_finset",
+        "IntegratedMonetaryFX.integrated_foreign_receipt",
+        "IntegratedMonetaryFX.integrated_foreign_receipt_in_fx",
+        "IntegratedMonetaryFX.integrated_aggregate_spending_pos",
+        "IntegratedMonetaryFX.integrated_cash_in_advance_fx",
+        "IntegratedMonetaryFX.integrated_fiat_worthless",
+        "IntegratedMonetaryFX.eq_of_PFin_smul",
+        "IntegratedMonetaryFX.integrated_gross_substitutes"
+      ],
+      "lint_warnings": 0
+    },
+    "ConcaveSMDImpossibility": {
+      "stage": 849,
+      "title": "CONCAVE_SMD_IMPOSSIBILITY",
+      "source": "formal/ConcaveSMDImpossibility.lean",
+      "source_sha256": "96ee42e712a3531c30ebd49304b1290206dbe564323e5d942e8c6cfec07f233f",
+      "audit_log": "evidence/axioms/ConcaveSMDImpossibility.txt",
+      "audit_log_sha256": "2bdac4618f5589dde46f7fa1dbee052c1bd619f0cee94778a79c50b4101ccd6f",
+      "audited_declarations": [
+        "ConcaveSMDImpossibility.concave_multiplier",
+        "ConcaveSMDImpossibility.grid_second_diff_cancel",
+        "ConcaveSMDImpossibility.two_good_midpoint_pos",
+        "ConcaveSMDImpossibility.two_good_midpoint_neg",
+        "ConcaveSMDImpossibility.wave_grid_sum",
+        "ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp"
+      ],
+      "lint_warnings": 0
+    },
+    "LogShockUnboundedR": {
+      "stage": 850,
+      "title": "LOG_SHOCK_UNBOUNDED_R",
+      "source": "formal/LogShockUnboundedR.lean",
+      "source_sha256": "fb347429063716c741d880d5880eb3df6f975e64ee69b19eff513db5e4d08ad4",
+      "audit_log": "evidence/axioms/LogShockUnboundedR.txt",
+      "audit_log_sha256": "3439291987578ccabec98207a34269e53bdc319d5ddce7c877c2b51a6e0d1b04",
+      "audited_declarations": [
+        "LogShockUnboundedR.HS_R",
+        "LogShockUnboundedR.bell_undom_all",
+        "LogShockUnboundedR.V_strictMono",
+        "LogShockUnboundedR.bell_V_dominated_lt",
+        "LogShockUnboundedR.bell_all_R",
+        "LogShockUnboundedR.policy_optimal_all_R",
+        "LogShockUnboundedR.greedy_value_R",
+        "LogShockUnboundedR.optimal_stationary_policy_unbounded_R"
+      ],
+      "lint_warnings": 0
+    },
+    "UniquenessBoundaries": {
+      "stage": 851,
+      "title": "UNIQUENESS_BOUNDARIES",
+      "source": "formal/UniquenessBoundaries.lean",
+      "source_sha256": "3d1e404f9c2de0638b76daabf8fced0f9ab63f460e216e2092f5c8c9fba76b6f",
+      "audit_log": "evidence/axioms/UniquenessBoundaries.txt",
+      "audit_log_sha256": "50613adce81a0b98cbeaefff9d7986a2f1d5dde3701f6aeb42d7a894fcfbe292",
+      "audited_declarations": [
+        "UniquenessBoundaries.multi_state_bound_sharp",
+        "UniquenessBoundaries.fixed_unique_anti_multi",
+        "UniquenessBoundaries.forward_unique_anti_multi",
+        "UniquenessBoundaries.anti_multi_not_unique",
+        "UniquenessBoundaries.law_of_demand_core",
+        "UniquenessBoundaries.rra_le_one_sum_bound",
+        "UniquenessBoundaries.logplus_overlap_unique"
       ],
       "lint_warnings": 0
     }

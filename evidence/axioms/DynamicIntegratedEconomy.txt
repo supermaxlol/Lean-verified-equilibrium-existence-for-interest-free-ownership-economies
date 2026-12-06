@@ -1,0 +1,14 @@
+'DynamicIntegratedEconomy.spread_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIntegratedEconomy.strict_debt_default_of_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIntegratedEconomy.integrated_operator_prefers_ownership' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DynamicIntegratedEconomy.integrated_investor_prefers_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIntegratedEconomy.integrated_equilibrium_debt_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DynamicIntegratedEconomy.integrated_dynamic_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIntegratedEconomy.integrated_first_welfare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIntegratedEconomy.integrated_date_budgets_inefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

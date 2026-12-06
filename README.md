@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 689 Lean modules and 4,798 audited results. Each one uses
+- **Every step is machine-checked.** 695 Lean modules and 4,841 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -57,6 +57,22 @@ cleaned receipts and portable wrappers are listed separately in the docs.
 Start with [the detailed status table](docs/PROGRAMME_STATUS.md),
 [remaining gaps and claim upgrades](docs/ROADMAP.md), and
 [the primary funding constitution](docs/PRIMARY_FUNDING.md).
+
+## Flagship theorems (where to look first)
+
+> **Note on [`GEOverlap.lean`](GEOverlap.lean):** `GEOverlap.lean` is the **Stage-1 fixed-point core and warm-up file** (Kakutani/Brouwer, Berge's maximum theorem, Gale–Nikaido–Debreu, and single-consumer / two-state warm-up checks preserved unchanged for historical seal continuity). The repository's multi-household, multi-firm, incomplete-market, dynamic, SMD, and integrated-economy theorems live in [`formal/`](formal/).
+
+| Area (Stage) | Module & theorem(s) | Exact scope / quantifiers | Explicit limits |
+|---|---|---|---|
+| **Integrated ownership economy (846)** | [`formal/IntegratedOwnershipEconomy.lean`](formal/IntegratedOwnershipEconomy.lean): `OwnershipEconomy.integrated_ownership_equilibrium`, `integrated_energy_ownership_equilibrium`, `strict_monotone_clearing`, `active_economy_witness` | Finite households `I`, goods `G`, dates `D`, enterprises `J`, competing funds `F`; unbounded consumption `x i ≥ 0`, voluntary fund holdings `h i ≥ 0`, endogenous `(p, v) ∈ PFin D G J d₀`. Simultaneous equilibrium with date-by-date budgets, voluntary contributions, energy-fund value maximisation (815), fund ownership acquisition, physical claims reserves, IC evidence payouts, exact clearing under strict monotonicity, and an active 2-household CARA witness. | Preferences, technologies, evidence curves, claim baskets and objectives are supplied primitives; no general uniqueness or efficiency. |
+| **Ownership vs. debt, carry-over dynamics & efficiency boundary (847)** | [`formal/DynamicIntegratedEconomy.lean`](formal/DynamicIntegratedEconomy.lean): `integrated_equilibrium_debt_comparison`, `integrated_dynamic_path`, `integrated_first_welfare`, `integrated_date_budgets_inefficient` | Any Stage 846 equilibrium; infinite horizon `t : ℕ` with arbitrary non-negative physical storage `Λ` and endogenous fund-ownership inheritance (`μ ∈ [0, 1)`). At equal expected investor payout, ownership never defaults and risk-averse operators prefer ownership while risk-averse investors prefer debt; First Welfare holds under aligned intertemporal shadow prices; `ineffEconomy` proves date-by-date budgets can fail Pareto efficiency. | No cross-period perfect foresight in `integrated_dynamic_path`; ownership does not dominate debt for risk-averse investors. |
+| **Multi-household, multi-firm Arrow–Debreu & sequential GE without debt (261, 839–840)** | [`formal/ArrowDebreuGeneral.lean`](formal/ArrowDebreuGeneral.lean), [`formal/DynamicEconomy.lean`](formal/DynamicEconomy.lean), [`formal/SequentialEconomy.lean`](formal/SequentialEconomy.lean): `ArrowDebreu.Economy.efficient_equilibrium`, `DynamicEconomy.general_dynamic`, `SequentialEconomy.SeqEconomy.sequential_equilibrium` | Arbitrary finite `I, J, D, G`; compact convex production sets `Y j` (`0 ∈ Y j`); continuous semistrictly quasi-concave utilities. Proves Pareto-efficient dated/event-tree equilibrium with non-negative dividends (839) and date-by-date sequential equilibrium with funded capital calls and owner solvency (840). | Finite goods and dates; weak clearing (`≤`, exact on positive-price goods); date-by-date equilibrium need not be efficient. |
+| **Uncapped heterogeneous CRRA overlapping-payoff markets (189)** | [`formal/CRRAOwnershipLimit.lean`](formal/CRRAOwnershipLimit.lean): `OwnershipLimit.nonnegative_initial_ownership_equilibrium` | Arbitrary finite households `H`, assets `J`, states `S`, heterogeneous curvatures `γ_i > 0`, nonnegative initial shares `a0 i j ≥ 0` (including initially assetless households), full column-rank payoffs. Proves exact clearing (`=`), binding budgets, strictly positive prices, and global optimality with no portfolio caps or share floors. | Positive current endowments and background incomes; payoffs supplied; multiplicity proved possible in Stage 191 (`OverlapMultipleEquilibria`). |
+| **Sequential incomplete-market GEI on event trees for all `γ_i > 0` (390, 574–579)** | [`formal/LowRiskEquilibrium.lean`](formal/LowRiskEquilibrium.lean): `LowRiskEquilibrium.crra_equilibrium_exists` | Arbitrary finite households `I` with any `γ_i > 0` (`< 1`, `= 1`, `> 1`), arbitrary finite event tree `Nd`, arbitrary finite assets `J` with nonnegative dividends and node-wise non-redundant trade mask. Proves strictly positive traded prices, exact asset and goods clearing (`=`), positive consumption at every node, and global optimality over all masked plans. | Nonnegative dividends, positive node endowments, CRRA preferences. |
+| **Arbitrary-horizon equilibrium path uniqueness (586)** | [`formal/GapBAllN.lean`](formal/GapBAllN.lean): `GapBAllN.unique_all_N` | Arbitrary horizon `N ≥ 1`, arbitrary finite household classes `m` with arbitrary patience profiles `B j > 0`, curvature `p > 1`, and every issuance level `e ∈ [0, ē]`. Global uniqueness of positive equilibrium paths via a Z-matrix kernel proof. | Stated CRRA/issuance path class. |
+| **Continuous SMD: strict quasi-concave existence vs. concave impossibility (647–648, 763, 849)** | [`formal/StrictRevealed.lean`](formal/StrictRevealed.lean), [`formal/ConcaveRevealed.lean`](formal/ConcaveRevealed.lean), [`formal/ConcaveSMDImpossibility.lean`](formal/ConcaveSMDImpossibility.lean): `StrictRevealed.rational_strict`, `ConcaveRevealed.decomposition`, `ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp` | Finite goods `S` on price cap interior `Pε`; arbitrary finite consumer count `K` in the impossibility (`Fin 2`). Exact finite concave rationalisation for Lipschitz demand (763), strictly monotone strictly quasi-concave rationalisation for continuous demand (647–648), and unconditional impossibility of exact finite concave rationalisation for continuous non-Lipschitz demand (849). | Price cap interior `Pε`; impossibility witnessed on `Fin 2` (covers both `Set.univ` and `ℝ_+²`). |
+| **Stochastic control, ergodic recurrence & uniqueness boundaries (636, 850–851)** | [`formal/KnifeAtkinson.lean`](formal/KnifeAtkinson.lean), [`formal/LogShockUnboundedR.lean`](formal/LogShockUnboundedR.lean), [`formal/UniquenessBoundaries.lean`](formal/UniquenessBoundaries.lean): `KnifeAtkinson.path_dichotomy`, `LogShockUnboundedR.optimal_stationary_policy_unbounded_R`, `UniquenessBoundaries.multi_state_bound_sharp`, `UniquenessBoundaries.logplus_overlap_unique` | Any stationary ergodic integrable process (636); every finite shock bound `R ≥ 1` and `0 < β < 1` (850); every `γ > 0, k > 1` (sharp multi-state slope bound) and every finite `LogPlusOverlap` economy with `RRA ≤ 1` (851). | `LogShock` excludes ill-posed `(1 − κ) W ≥ 2` (Stage 762); `LogPlusOverlap` uniqueness does not cover `RRA > 1`. |
+| **Exact integer settlement & voluntary formation (213, 226)** | [`formal/PrimaryCRRAFormation.lean`](formal/PrimaryCRRAFormation.lean), [`formal/ConnectedPayoutPrice.lean`](formal/ConnectedPayoutPrice.lean): `PrimaryCRRAFormation.voluntary_formation_exists`, `IntegerPayouts.complete_certificate` | Arbitrary finite CRRA buyers (`γ_i > 0`) and exact integer minor-unit payouts after basis-point fees: fee plus owners conserved exactly, zero ownership pays zero, error `< 1` minor unit. | Declared ordered cumulative-quota rule; SQLite runtime persistence is tested, not kernel-proved. |
 
 **Where the mechanism fits in the real world — [technical-fit memos](docs/TECHNICAL_FIT_2026-11-06.md)** (69 memos, §Z failure matrix) and its companion synthesis, **[bigger picture](docs/BIGGER_PICTURE_2026-11-06.md)** (one maths for the last 50 and the next 50).
 
@@ -183,7 +199,47 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 841–845 (v2.17)
+## New in this release: Stages 846–851 (v2.18)
+
+6 modules (43 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`846_*.md` to `851_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-06_v2.18.md`](docs/RELEASE_NOTES_2026-12-06_v2.18.md).
+
+- **An integrated ownership-based financial economy (846).** One simultaneous Kakutani equilibrium couples voluntary
+  household contributions to competing funds, enterprise production (including the Stage 815 energy-to-compute fund),
+  fund ownership acquisition, physical claims reserves, incentive-compatible evidence payouts and date-by-date market
+  clearing under a single endogenous price system `(p, v)`. Includes exact clearing under strict monotonicity
+  (`strict_monotone_clearing`) and a concrete 2-household CARA witness (`active_economy_witness`) with positive
+  contributions, 100% ownership acquisition at `v > 0`, positive reserves, positive certified claims and strict IC.
+- **Ownership vs. debt, carry-over dynamics and efficiency boundary (847).** At endogenous equilibrium revenues and
+  equal expected investor payout, ownership never defaults while debt strictly defaults under dispersion; risk-averse
+  operators prefer ownership and risk-averse investors prefer debt. An infinite-horizon integrated path carries both
+  physical storage (`Λ`) and endogenous fund-intermediated ownership shares (`μ ∈ [0, 1)`). Efficiency is pinned down
+  sharply: Pareto efficient under aligned intertemporal shadow prices (`integrated_first_welfare`), and proved
+  inefficient in general under date-by-date budgets via the concrete 2-household counterexample `ineffEconomy`
+  (`integrated_date_budgets_inefficient`).
+- **Foreign investor receipt, nominal FX and gross substitutes inside the integrated economy (848).** Derives the
+  least foreign ownership share `β* = Q/M` and `NetFX` comparisons at endogenous equilibrium revenues (both numeraire
+  and foreign-good units), strictly positive aggregate real spending, unique cash-in-advance nominal price levels and
+  nominal exchange rates, monetary neutrality, finite-horizon fiat worthlessness, exact uniqueness on `PFin` under
+  strict gross substitutes, and Lyapunov price stability.
+- **Concave SMD impossibility for non-Lipschitz demand (849).** Settles the open concave-SMD question negatively:
+  the explicit continuous bounded Walrasian excess demand `zWave` on `Pε ⊂ Cap` (`Fin 2`) has no exact finite concave
+  rationalisation on any convex consumption domain (`Set.univ` or `ℝ_+²`). Together with Stages 763 and 783, this
+  closes the concave SMD problem.
+- **Unbounded log rewards with shocks for every `R ≥ 1` (850).** Closes Stage 746 for all `R ≥ 2` and both blockers
+  of Stage 771 via a fixed-interval `[0, 1]` reparameterisation of `[max ε (1 − 1/W), 1 − ε]`, proving strict
+  monotonicity of `VR` in wealth, strict Bellman failure for dominated rates, and an undominated stationary optimal
+  policy beating every well-posed history-dependent policy (`(1 − κ) W < 2`).
+- **Three uniqueness boundaries closed (851).** Proves Stage 836's multi-state slope bound `Σ_h k_h < 1` is sharp
+  across state distributions for every `γ > 0, k > 1`; proves multi-state antitone forward fixed-point uniqueness
+  under strict sub-inverse-homogeneity alongside the continuum boundary counterexample `Φ(v₁, v₂) = (1/v₂, 1/v₁)`;
+  and proves unique state wealth and active prices for non-CRRA `LogPlusOverlap` equilibria whenever `RRA ≤ 1`.
+- Not claimed: cross-period perfect foresight in `integrated_dynamic_path`; `LogPlusOverlap` uniqueness when `RRA > 1`;
+  gross substitutes derived from arbitrary preferences; positive valuation of finite-horizon or unbacked
+  infinite-horizon fiat money; real-world custody, attester honesty, legal title or Shariah review.
+
+## Previous release: Stages 841–845 (v2.17)
 
 5 modules (29 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`841_*.md` to `845_*.md`); release notes:
@@ -205,7 +261,7 @@ Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`841_*.md
   Not claimed elsewhere: goods carried between periods in 843; positive value of fiat money in an infinite horizon;
   necessity of the 845 condition; gross substitutes derived from preferences.
 
-## Previous release: Stages 833–840 (v2.16)
+## Earlier release: Stages 833–840 (v2.16)
 
 8 modules (67 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`833_*.md` to `840_*.md`); release notes:
@@ -748,11 +804,9 @@ To our knowledge this is the first machine-checked proof of equilibrium existenc
 for an interest-free ownership economy, and the first to connect it, in one
 verified chain, to executable settlement rules.
 
-## Original foundations module: what is proven
+## Stage-1 fixed-point core and warm-up module (`GEOverlap.lean`)
 
-The original `GEOverlap.lean` retains its 25 headline theorem audits. The other
-234 modules in `formal/` extend it; the original source and historical seal are
-preserved unchanged.
+The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, retaining its 25 headline theorem audits unchanged for historical seal continuity (several of its economic illustration theorems are one-consumer or one-asset proof-of-concept checks; the multi-household, multi-firm, incomplete-market, dynamic, and integrated theorems live in `formal/` — see [Flagship theorems](#flagship-theorems-where-to-look-first) above). The other modules in `formal/` build the full economic library on top of it.
 
 **The machinery**
 - **Kakutani** fixed-point theorem for correspondences; **Brouwer** fixed-point theorem.
@@ -859,10 +913,10 @@ must appear with only `propext`, `Classical.choice` and `Quot.sound`, with no er
 and no `sorryAx`. A cold build can run longer than one job's six-hour limit; the job
 saves its progress, and re-running it continues where it stopped.
 
-- `GEOverlap.lean` — the full development.
+- `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–806).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–851).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

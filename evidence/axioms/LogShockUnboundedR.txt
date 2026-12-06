@@ -1,0 +1,8 @@
+'LogShockUnboundedR.HS_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.bell_undom_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.V_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.bell_V_dominated_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.bell_all_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.policy_optimal_all_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.greedy_value_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShockUnboundedR.optimal_stationary_policy_unbounded_R' depends on axioms: [propext, Classical.choice, Quot.sound]

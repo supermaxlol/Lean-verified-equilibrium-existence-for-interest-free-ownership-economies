@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (5 December 2026, v2.17)
+## Current position (6 December 2026, v2.18)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–845 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–851 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -12,7 +12,7 @@ The 6 November roadmap below is kept as written. Since then, Stages 388–845 ha
 | Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard | 411, 417, 442, 452, 454, 458 |
 | Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register | 787–798 |
 | Dynamic incomplete markets | Event-tree equilibrium with incomplete markets for every risk aversion | 388, 390, 574–579 |
-| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; step uniqueness slope bound (sharp with one state; a sufficient bound with several states and increasing returns); forward fixed point unique without a contraction under monotone sub-homogeneity or, with one state, antitonicity | 573–586, 765, 785, 836, 837 |
+| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; sharp step uniqueness slope bounds (one state `Σ k_h/(1+γ_h) < 1`, several states `Σ k_h < 1`); forward fixed point unique without a contraction under monotone sub-homogeneity or multi-state antitone strict sub-inverse-homogeneity; non-CRRA `LogPlusOverlap` uniqueness under `RRA ≤ 1` | 573–586, 765, 785, 836, 837, 851 |
 | Distribution and governance | Welfare of payout rules; long-run ownership convergence or concentration by cost curvature; strategy-proof median retention vote | 432, 435, 462–486, 755, 757 |
 
 The model now runs **formation → funding → production → reserve income → protection claims → distribution →
@@ -133,7 +133,33 @@ that includes the energy dividend, and states 830 and 831 as one theorem.
 - **844.** Money: fiat worthless in a finite horizon; cash-in-advance price levels and nominal exchange rates.
 - **845.** Several-fund returns unique when `n_f L_f < m_f²`.
 
-### Next milestone (after v2.17)
+### Integrated ownership economy and mathematical boundaries (846–851, v2.18)
+
+The v2.17 milestone and five of the remaining mathematical frontier items are now closed:
+
+- **846 (`IntegratedOwnershipEconomy`).** Voluntary household contributions to competing funds, enterprise production
+  (including the 815 energy fund), fund ownership acquisition, physical claims reserves, IC evidence payouts and
+  date-by-date clearing hold in one simultaneous Kakutani equilibrium under `(p, v)`, with exact clearing under
+  strict monotonicity and a concrete active 2-household CARA witness.
+- **847 (`DynamicIntegratedEconomy`).** Ownership vs. debt at endogenous equilibrium revenues and equal expected
+  payout (no ownership default, strict debt default under dispersion, opposite risk-aversion rankings); infinite-horizon
+  integrated path carrying both physical storage (`Λ`) and endogenous fund-ownership inheritance (`μ ∈ [0, 1)`); and
+  the sharp efficiency boundary (First Welfare under aligned intertemporal shadow prices, concrete counterexample
+  `ineffEconomy` where date-by-date budgets fail Pareto efficiency).
+- **848 (`IntegratedMonetaryFX`).** Foreign investor required receipt `Q`, least foreign share `β* = Q/M` and `NetFX`
+  at endogenous revenues (numeraire and foreign-good units); strictly positive aggregate real spending, unique
+  cash-in-advance price levels and nominal FX, neutrality, finite-horizon fiat worthlessness; exact `PFin` uniqueness
+  under strict gross substitutes and Lyapunov stability.
+- **849 (`ConcaveSMDImpossibility`).** **Resolved negatively (proved limit):** continuous non-Lipschitz Walrasian
+  excess demand `zWave` on `Pε` (`Fin 2`) has no exact finite concave rationalisation on any convex consumption domain
+  (`Set.univ` or `ℝ_+²`). Closes the concave SMD problem together with 763 and 783.
+- **850 (`LogShockUnboundedR`).** **Resolved positively for every `R ≥ 1`:** closes Stage 746 for all `R ≥ 2` and
+  both blockers in Stage 771 via `[0, 1]` reparameterisation of undominated rates and direct strict monotonicity of `VR`.
+- **851 (`UniquenessBoundaries`).** Sharpness of Stage 836's multi-state bound `Σ k_h < 1` for every `γ > 0, k > 1`;
+  multi-state antitone forward uniqueness under strict sub-inverse-homogeneity + continuum counterexample
+  `Φ(v₁, v₂) = (1/v₂, 1/v₁)`; non-CRRA `LogPlusOverlap` state-wealth and active-price uniqueness under `RRA ≤ 1`.
+
+### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than
    paying pro-rata calls, so that 827/834 become equilibrium conditions.
@@ -158,10 +184,12 @@ or claims law, the payment criterion and the welfare objective. A model cannot d
 
 ### Still open in the mathematics
 
-The exact concave decomposition for non-Lipschitz excess demand; the sharp several-state step bound (836 proves a
-sufficient one); the Stage 746 theorem for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of
-the forward fixed point when the payout map is neither a contraction, nor monotone and sub-homogeneous, nor (with one
-state) antitone.
+Uniqueness for non-CRRA `LogPlusOverlap` utilities when `RRA > 1`; necessity of Stage 845's several-fund uniqueness
+condition; cross-period perfect-foresight dynamics combining storage and endogenous ownership inheritance; deriving
+gross substitutes from general household preferences; positive valuation of unbacked fiat money in an infinite horizon
+outside the OLG class (Stages 369–385); uniqueness of the forward fixed point (795) outside contraction, monotone
+strict sub-homogeneity, and antitone strict sub-inverse-homogeneity; and the multi-cycle endogenous trade/contribution
+questions noted in `docs/INTEGRATION_STATUS.md` §5.
 
 Outside the formal model, unchanged: authentication, attester honesty, asset existence, custody, legal title, real
 settlement, calibration and Shariah review.

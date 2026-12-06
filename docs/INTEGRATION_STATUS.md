@@ -284,6 +284,17 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 | Fiat money worthless in a finite horizon; cash-in-advance price level and nominal exchange rate unique; neutrality | 844 | **proved**; cash in advance supplied |
 | Several-fund returns unique when `n_f L_f < m_f²` | 845 | **proved**; sufficient only |
 
+## 2m. Stages 846–851 (v2.18): integrated ownership economy and resolved mathematical boundaries
+
+| Area | Stages | Status |
+|---|---|---|
+| Simultaneous Kakutani equilibrium coupling voluntary household contributions to competing funds, enterprise production (including 815 energy fund), fund ownership acquisition, physical claims reserves, IC evidence payouts and date-by-date clearing under one endogenous `(p, v)`; strict-monotone exact clearing; concrete active 2-household CARA witness | 846 | **proved**; primitives, evidence curves and claim baskets supplied; no general uniqueness or efficiency |
+| Ownership vs. fixed-claim debt at endogenous equilibrium revenues and equal expected payout (no ownership default, strict debt default under dispersion, opposite risk-aversion rankings); infinite-horizon integrated path with physical storage `Λ` and endogenous fund-ownership inheritance `μ ∈ [0, 1)`; First Welfare under aligned intertemporal shadow prices + concrete counterexample `ineffEconomy` where date-by-date budgets fail Pareto efficiency | 847 | **proved** (efficiency failure is a proved limit); no cross-period perfect foresight in dynamic path |
+| Foreign investor required receipt `Q`, least foreign share `β* = Q/M` and `NetFX` at endogenous equilibrium revenues (numeraire and foreign-good units); strictly positive aggregate real spending, unique cash-in-advance price levels and nominal FX, neutrality, finite-horizon fiat worthlessness; exact `PFin` uniqueness under strict gross substitutes and Lyapunov stability | 848 | **proved**; cash-in-advance and gross substitutes supplied |
+| Continuous non-Lipschitz Walrasian excess demand `zWave` on `Pε ⊂ Cap` (`Fin 2`) has no exact finite concave rationalisation on any convex consumption domain (`Set.univ` or `ℝ_+²`) | 849 | **proved limit**; closes the concave SMD problem with 763 and 783 |
+| Stage 746 unbounded log rewards with random shocks for every finite `R ≥ 1` (including all `R ≥ 2`), fixed-interval `[0, 1]` reparameterisation of undominated rates, strict monotonicity of `VR`, strict Bellman failure of dominated rates, stationary optimal policy beating every well-posed history-dependent policy (`(1 − κ) W < 2`) | 850 | **proved**; `(1 − κ) W ≥ 2` remains ill-posed (762) |
+| Sharpness of Stage 836's multi-state slope bound `Σ k_h < 1` for every `γ > 0, k > 1`; multi-state antitone forward fixed-point uniqueness under strict sub-inverse-homogeneity + continuum counterexample `Φ(v₁, v₂) = (1/v₂, 1/v₁)`; non-CRRA `LogPlusOverlap` state-wealth and active-price uniqueness under `RRA ≤ 1` | 851 | **proved** (bound sharpness and antitone boundary are proved limits); `LogPlusOverlap` for `RRA > 1` remains open |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -345,15 +356,8 @@ Proved limits (results, not gaps) are collected in `docs/PROVED_LIMITS.md`.
 * Closed in v2.17 (in the senses stated in §2l): the 832 constitution inside the 840 equilibrium, in part (841);
   uniqueness, stability and convergence under gross substitutes (842); an infinite horizon with date budgets (843);
   money and nominal exchange rates (844); uniqueness of the several-fund returns under a small-inflow condition (845).
-* Open after v2.17: the voluntary contribution schedule `S(R)` and the investor's exact receipt `Q` inside the
-  equilibrium; the evidence inflow and claims reserve as part of the economy; efficiency of the sequential
-  equilibrium; storage or production across periods in 843; the debt comparison.
-* Open after v2.16 (the v2.8 list was closed in v2.9 except as noted in §2d): the exact concave decomposition
-  for non-Lipschitz excess demand; the sharp several-state step bound (836 gives a sufficient one); the 746 theorem
-  for R ≥ 2 in general; uniqueness for non-CRRA overlap utilities; uniqueness of the forward fixed point (795) when
-  neither 795's contraction nor 837's conditions hold; uniqueness of the several-fund returns (834); the 832
-  constitution as the equilibrium of the 839/840 economy; uniqueness, stability and convergence of the dynamic
-  equilibrium; an infinite horizon with date-by-date budgets; money and nominal exchange rates (see `docs/ROADMAP.md`).
+* Closed in v2.18 (in the senses stated in §2m): voluntary contributions, competing funds, physical reserves and evidence payouts inside the sequential equilibrium (846); ownership vs. debt at endogenous revenues, cross-period physical storage + ownership inheritance in an infinite horizon, and the Pareto-efficiency boundary of date-by-date budgets (847); foreign investor receipt `Q`, nominal FX and exact `PFin` gross-substitutes uniqueness inside the integrated economy (848); exact concave SMD for non-Lipschitz demand settled negatively (849); Stage 746 unbounded log rewards for all `R ≥ 1` (850); sharpness of Stage 836's multi-state step bound, multi-state antitone forward uniqueness + boundary counterexample, and non-CRRA `LogPlusOverlap` uniqueness under `RRA ≤ 1` (851).
+* Open after v2.18: non-CRRA `LogPlusOverlap` uniqueness when `RRA > 1`; necessity of Stage 845's several-fund uniqueness condition; cross-period perfect-foresight dynamics with storage and ownership inheritance; gross substitutes derived from general household preferences; positive valuation of unbacked fiat money in an infinite horizon outside OLG (Stages 369–385); uniqueness of the forward fixed point (795) outside contraction, monotone sub-homogeneity, and antitone strict sub-inverse-homogeneity; and the multi-cycle holdings/contribution questions noted earlier in this section.
 
 ## 6. What is still required to implement and validate in the real world
 

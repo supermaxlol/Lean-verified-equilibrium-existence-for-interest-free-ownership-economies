@@ -1,0 +1,12 @@
+'IntegratedOwnershipEconomy.OwnershipEconomy.integrated_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IntegratedOwnershipEconomy.OwnershipEconomy.integrated_ownership_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IntegratedOwnershipEconomy.fundSet_Y_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedOwnershipEconomy.integrated_energy_ownership_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IntegratedOwnershipEconomy.strict_monotone_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedOwnershipEconomy.active_economy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

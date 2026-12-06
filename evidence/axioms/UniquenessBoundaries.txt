@@ -1,0 +1,7 @@
+'UniquenessBoundaries.multi_state_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.fixed_unique_anti_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.forward_unique_anti_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.anti_multi_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.law_of_demand_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.rra_le_one_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessBoundaries.logplus_overlap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'IntegratedMonetaryFX.foreign_receipt_on_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_foreign_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_foreign_receipt_in_fx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_aggregate_spending_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_cash_in_advance_fx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_fiat_worthless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.eq_of_PFin_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.integrated_gross_substitutes' depends on axioms: [propext, Classical.choice, Quot.sound]

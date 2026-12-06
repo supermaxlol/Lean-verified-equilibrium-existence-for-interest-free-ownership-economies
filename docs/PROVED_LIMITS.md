@@ -1,6 +1,6 @@
 # Proved limits: results that look like gaps but are not
 
-Last updated 2026-12-04.
+Last updated 2026-12-06.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,
 no `sorry`, and standard axioms only. Each one says that a stronger statement is **false** in general, or that a model
@@ -41,6 +41,9 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 829 (ii) | `ReserveChoice` | A capacity below the largest claim leaves some claims path unpaid at some date, whatever the finite reserve (`covers_iff`, `drains`). | A capacity at least `Lmax` pays every path with any reserve `T ≥ 0` (`covers_any_T`). |
 | 833 (iii) | `ConstitutionUnique` | The optimal energy allocation and the best evidence test need not be unique: two energy uses of equal value give two optimal allocations; with `α ≡ 0`, `β ≡ 0` every test gives the same inflow (`alloc_not_unique`, `test_not_unique`). | Every number paid out (value, yield, foreign share, dividend, inflow, return, contributions) is unique (`numbers_unique`). |
 | 835 (iii, iv) | `ConstitutionTransition` | Capacity that stays at least `a > 0` below the claims bound from some date on defeats every finite reserve (`persistent_gap_fails`); keeping the old capacity `k` dates after the bound rises from `L0` to `L1` fails when `k (L1 − L0) > T` (`phase_in`). | A phase-in with `k (L1 − L0) ≤ T` covers every claims path (`phase_in`); capacity at the bound always covers (`coversTV_of_le`). |
+| 847 (iii) | `DynamicIntegratedEconomy` | Date-by-date budgets without intertemporal credit can fail Pareto efficiency even when physical reserve storage is available inside a fund (`integrated_date_budgets_inefficient`: in `ineffEconomy`, every integrated equilibrium gives utilities `≤ (42, 16)` while a feasible reallocation gives `(45, 27)`). | Whenever households are also optimal on single intertemporal value budgets (aligned intertemporal shadow prices), the integrated equilibrium is Pareto efficient (`integrated_first_welfare`). |
+| 849 | `ConcaveSMDImpossibility` | Continuous, non-Lipschitz Walrasian excess demand need not admit an exact finite concave rationalisation (`non_lipschitz_no_concave_decomp`: `zWave` on `Pε ⊂ Cap` for `Fin 2` cannot be decomposed by any finite number of concave, strictly-increasing-in-`1` utilities on any convex domain, including `Set.univ` and `ℝ_+²`). | Every Lipschitz demand on `Pε` has an exact finite concave decomposition (763); every continuous demand is uniformly approximated by finite concave economies (783) and exactly rationalised by strictly monotone, strictly quasi-concave utilities (647–648). |
+| 851 (i, ii) | `UniquenessBoundaries` | Across state distributions, Stage 836's multi-state step bound `Σ k_h < 1` cannot be relaxed to `Σ k_h/(1+γ_h) < 1`: for every `γ > 0` and `k > 1` there is a two-state economy with two positive equilibria `A₁ = 1 < 2 = A₂` (`multi_state_bound_sharp`). On `S = Bool`, the antitone map `Φ(v₁, v₂) = (1/v₂, 1/v₁)` has a continuum of positive fixed points `{(t, 1/t)}` (`anti_multi_not_unique`). | Below `Σ k_h < 1` the multi-state step is unique (836); in one state `Σ k_h/(1+γ_h) < 1` is sharp (785). An antitone multi-state map satisfying strict sub-inverse-homogeneity `μ · Φ(μ • V) < Φ V` has a unique positive fixed point (`fixed_unique_anti_multi`, `forward_unique_anti_multi`). |
 
 ## Why these matter
 
@@ -61,7 +64,10 @@ dropped:
 - a payout share at most ρ* (801), fair claim shares without a dividend (802), a tranche price within the reserve slack (803);
 - verification at least b/(b + k) and honest claims below (1 − ρ)I (805); payout at most I − E for a covering constitution (806).
 - amortisation at least the obsolescence rate (811), retention at least δ̄/y (812), payment in proportion to value (816).
-- a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826), a capacity at least the largest claim under the every-path criterion (829).
+- a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826), a capacity at least the largest claim under the every-path criterion (829);
+- aligned intertemporal shadow prices for Pareto efficiency of sequential date-by-date equilibria (847);
+- Lipschitz regularity (or dropping concavity to strict quasi-concavity / approximation) for exact SMD rationalisation (849);
+- `Σ k_h < 1` across state distributions for multi-state step uniqueness, and strict sub-inverse-homogeneity for multi-state antitone forward uniqueness (851).
 
 Together with the positive results, they give the exact boundary of what holds.
 
