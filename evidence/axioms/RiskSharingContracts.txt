@@ -1,0 +1,8 @@
+'RiskSharingContracts.no_unbacked_safe_payoff_above_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.borch_wilson_default_free_foc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.nonlinear_dominates_linear_on_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.hetero_crra_nonlinear_dominates_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.reserve_backed_floor_zero_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.reserve_floor_capacity_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.integrated_nonlinear_dominates_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.integrated_risk_sharing_package' depends on axioms: [propext, Classical.choice, Quot.sound]

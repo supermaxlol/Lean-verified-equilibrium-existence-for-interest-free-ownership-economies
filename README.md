@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 695 Lean modules and 4,841 audited results. Each one uses
+- **Every step is machine-checked.** 701 Lean modules and 4,885 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -66,6 +66,7 @@ Start with [the detailed status table](docs/PROGRAMME_STATUS.md),
 |---|---|---|---|
 | **Integrated ownership economy (846)** | [`formal/IntegratedOwnershipEconomy.lean`](formal/IntegratedOwnershipEconomy.lean): `OwnershipEconomy.integrated_ownership_equilibrium`, `integrated_energy_ownership_equilibrium`, `strict_monotone_clearing`, `active_economy_witness` | Finite households `I`, goods `G`, dates `D`, enterprises `J`, competing funds `F`; unbounded consumption `x i ≥ 0`, voluntary fund holdings `h i ≥ 0`, endogenous `(p, v) ∈ PFin D G J d₀`. Simultaneous equilibrium with date-by-date budgets, voluntary contributions, energy-fund value maximisation (815), fund ownership acquisition, physical claims reserves, IC evidence payouts, exact clearing under strict monotonicity, and an active 2-household CARA witness. | Preferences, technologies, evidence curves, claim baskets and objectives are supplied primitives; no general uniqueness or efficiency. |
 | **Ownership vs. debt, carry-over dynamics & efficiency boundary (847)** | [`formal/DynamicIntegratedEconomy.lean`](formal/DynamicIntegratedEconomy.lean): `integrated_equilibrium_debt_comparison`, `integrated_dynamic_path`, `integrated_first_welfare`, `integrated_date_budgets_inefficient` | Any Stage 846 equilibrium; infinite horizon `t : ℕ` with arbitrary non-negative physical storage `Λ` and endogenous fund-ownership inheritance (`μ ∈ [0, 1)`). At equal expected investor payout, ownership never defaults and risk-averse operators prefer ownership while risk-averse investors prefer debt; First Welfare holds under aligned intertemporal shadow prices; `ineffEconomy` proves date-by-date budgets can fail Pareto efficiency. | No cross-period perfect foresight in `integrated_dynamic_path`; ownership does not dominate debt for risk-averse investors. |
+| **Secondary ownership liquidity & efficiency boundary (852)** | [`formal/OwnershipLiquidityEfficiency.lean`](formal/OwnershipLiquidityEfficiency.lean): `liquid_ownership_equilibrium`, `liquid_ownership_pareto_efficient`, `capitalized_liquid_efficient_witness` | Stage 846 economy extended by direct non-negative secondary equity holdings `s i j ≥ 0` (no shorting, no debt). Simultaneous equilibrium with exact clearing under strict monotonicity; Pareto efficiency derived endogenously under spanning and interior equity holdings, with a capitalized witness beating autarky for both households. | Two proved failures: inalienable future income (`inalienable_income_inefficient`) and incomplete state span (`incomplete_span_inefficient`). |
 | **Multi-household, multi-firm Arrow–Debreu & sequential GE without debt (261, 839–840)** | [`formal/ArrowDebreuGeneral.lean`](formal/ArrowDebreuGeneral.lean), [`formal/DynamicEconomy.lean`](formal/DynamicEconomy.lean), [`formal/SequentialEconomy.lean`](formal/SequentialEconomy.lean): `ArrowDebreu.Economy.efficient_equilibrium`, `DynamicEconomy.general_dynamic`, `SequentialEconomy.SeqEconomy.sequential_equilibrium` | Arbitrary finite `I, J, D, G`; compact convex production sets `Y j` (`0 ∈ Y j`); continuous semistrictly quasi-concave utilities. Proves Pareto-efficient dated/event-tree equilibrium with non-negative dividends (839) and date-by-date sequential equilibrium with funded capital calls and owner solvency (840). | Finite goods and dates; weak clearing (`≤`, exact on positive-price goods); date-by-date equilibrium need not be efficient. |
 | **Uncapped heterogeneous CRRA overlapping-payoff markets (189)** | [`formal/CRRAOwnershipLimit.lean`](formal/CRRAOwnershipLimit.lean): `OwnershipLimit.nonnegative_initial_ownership_equilibrium` | Arbitrary finite households `H`, assets `J`, states `S`, heterogeneous curvatures `γ_i > 0`, nonnegative initial shares `a0 i j ≥ 0` (including initially assetless households), full column-rank payoffs. Proves exact clearing (`=`), binding budgets, strictly positive prices, and global optimality with no portfolio caps or share floors. | Positive current endowments and background incomes; payoffs supplied; multiplicity proved possible in Stage 191 (`OverlapMultipleEquilibria`). |
 | **Sequential incomplete-market GEI on event trees for all `γ_i > 0` (390, 574–579)** | [`formal/LowRiskEquilibrium.lean`](formal/LowRiskEquilibrium.lean): `LowRiskEquilibrium.crra_equilibrium_exists` | Arbitrary finite households `I` with any `γ_i > 0` (`< 1`, `= 1`, `> 1`), arbitrary finite event tree `Nd`, arbitrary finite assets `J` with nonnegative dividends and node-wise non-redundant trade mask. Proves strictly positive traded prices, exact asset and goods clearing (`=`), positive consumption at every node, and global optimality over all masked plans. | Nonnegative dividends, positive node endowments, CRRA preferences. |
@@ -199,7 +200,46 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 846–851 (v2.18)
+## New in this release: Stages 852–857 (v2.19)
+
+6 modules (44 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`852_*.md` to `857_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-08_v2.19.md`](docs/RELEASE_NOTES_2026-12-08_v2.19.md).
+
+- **Secondary ownership liquidity and its exact efficiency boundary (852).** Direct non-negative secondary
+  equity trading (`s i j ≥ 0`, no shorting, no debt) inside Stage 846 proves a simultaneous equilibrium,
+  exact clearing under strict monotonicity, and an endogenous First Welfare Theorem under spanning and
+  interior holdings (`liquid_ownership_pareto_efficient`), with a capitalized Pareto-efficient witness
+  beating autarky for both households. Efficiency still fails, proved, with inalienable future income and
+  with incomplete state span.
+- **Default-free nonlinear risk sharing on endogenous revenues (853).** On Stage 846 operating revenues,
+  proves the unbacked default-free ceiling `min_d X d`, strictly Pareto-dominating default-free nonlinear
+  sharing rules over linear equity for both investor and operator when marginal-rate ratios differ, and
+  funded physical-reserve floors with the exact capacity-shortfall boundary.
+- **Endogenous entry, exit and investment scale (854).** Convex decreasing-returns entry/scale technologies
+  inside Stage 846 with exact entry threshold and unique optimal scale, an active selective-entry witness,
+  and the proved limit that competitive equilibrium can fail to exist under indivisible fixed costs.
+- **Adversarial evidence at equilibrium prices (855).** Attester stake-slashing and verified challenges
+  connected to Stage 846 prices: derived verification curves, the exact external-briber threshold
+  `L.card * (R + S)`, a unified equilibrium simultaneously challenger-profitable and collusion-proof, and
+  the sharp limits that unchallenged unanimous collusion persists at any stake and bribery breaks
+  attestation when false-claim value exceeds the threshold.
+- **The price of time without riba (856).** Theorems A–D inside the verified chain: no riba contract and
+  no shorting in equilibrium (Theorem A); the intertemporal own-rate derived from real equity returns
+  (`1 / lw d₁`), with no exogenous interest-rate parameter (Theorem B, formalising Zarqa 1983 and
+  Mirakhor 1993; see also Khan 1986); no unique implied risk-free rate in incomplete equity-only markets,
+  with a concrete two-household equilibrium whose shadow risk-free rates differ (Theorem C); and physically
+  backed prepaid *salam* delivery restoring efficiency, with the exact El-Gamal (2006) equivalence
+  boundary for complete salam markets (Theorem D).
+- **Scale-invariant firm and fund objectives (857).** Stage 846's fixed unit weights are proved not
+  invariant to per-date price rescaling; Drèze shareholder-MRS valuation restores exact per-date rescale
+  invariance for enterprise valuation, fund objectives and full sequential equilibria, while shareholder
+  unanimity still fails outside spanning in a concrete incomplete-market witness (Drèze 1974).
+- Not claimed: that intertemporal economies lack a price of time; ground truth observed without an
+  independent or trusted challenge check; removal of aggregate physical revenue risk by nonlinear
+  ownership; or real-world custody, legal title, or Shariah review.
+
+## Previous release: Stages 846–851 (v2.18)
 
 6 modules (43 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`846_*.md` to `851_*.md`); release notes:
@@ -239,7 +279,7 @@ Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`846_*.md
   gross substitutes derived from arbitrary preferences; positive valuation of finite-horizon or unbacked
   infinite-horizon fiat money; real-world custody, attester honesty, legal title or Shariah review.
 
-## Previous release: Stages 841–845 (v2.17)
+## Earlier release: Stages 841–845 (v2.17)
 
 5 modules (29 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`841_*.md` to `845_*.md`); release notes:
@@ -916,7 +956,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–851).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–857).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

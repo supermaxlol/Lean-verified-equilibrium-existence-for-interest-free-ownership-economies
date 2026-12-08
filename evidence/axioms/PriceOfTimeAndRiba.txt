@@ -1,0 +1,7 @@
+'PriceOfTimeAndRiba.no_riba_contract_in_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.price_of_time_from_ownership_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.no_unique_implied_riskfree_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.no_bond_no_short_crra_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.household_shadow_rates_strictly_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.salam_restores_efficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.salam_arrow_debreu_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]

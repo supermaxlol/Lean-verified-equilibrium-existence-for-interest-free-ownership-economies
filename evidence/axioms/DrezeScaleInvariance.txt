@@ -1,0 +1,7 @@
+'DrezeScaleInvariance.stage846_not_rescale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_val_rescale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_fund_rescale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_fisher_unanimity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_equilibrium_rescale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_sequential_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_heterogeneous_mrs_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

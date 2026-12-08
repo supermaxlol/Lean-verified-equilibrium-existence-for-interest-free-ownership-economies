@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (6 December 2026, v2.18)
+## Current position (8 December 2026, v2.19)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–851 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–857 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -158,6 +158,27 @@ The v2.17 milestone and five of the remaining mathematical frontier items are no
 - **851 (`UniquenessBoundaries`).** Sharpness of Stage 836's multi-state bound `Σ k_h < 1` for every `γ > 0, k > 1`;
   multi-state antitone forward uniqueness under strict sub-inverse-homogeneity + continuum counterexample
   `Φ(v₁, v₂) = (1/v₂, 1/v₁)`; non-CRRA `LogPlusOverlap` state-wealth and active-price uniqueness under `RRA ≤ 1`.
+
+### Ownership liquidity, risk sharing, entry, evidence, price of time and scale invariance (852–857, v2.19)
+
+- **852 (`OwnershipLiquidityEfficiency`).** Direct secondary equity trading inside Stage 846: simultaneous
+  equilibrium, exact clearing under strict monotonicity, endogenous First Welfare under spanning and
+  interior holdings, and sharp proved failures with inalienable income and incomplete span.
+- **853 (`RiskSharingContracts`).** Default-free nonlinear sharing on endogenous Stage 846 revenues:
+  the `min_d X d` unbacked ceiling, strict Pareto dominance over linear equity for both sides when
+  marginal-rate ratios differ, and funded reserve floors with the exact capacity boundary.
+- **854 (`EndogenousEntryScale`).** Entry, exit and unique investment scale inside Stage 846 with a
+  selective-entry witness; competitive equilibrium can fail to exist under indivisible fixed costs.
+- **855 (`AdversarialEvidenceGE`).** Stake-slashing and verified challenges at Stage 846 prices: the exact
+  external-briber threshold `L.card * (R + S)` and a unified collusion-proof equilibrium; unchallenged
+  collusion and low-stake bribery remain proved limits.
+- **856 (`PriceOfTimeAndRiba`).** Theorems A–D: no riba contract in equilibrium; the own-rate of time
+  value derived from real equity returns (Zarqa 1983; Mirakhor 1993; Khan 1986); no unique implied
+  risk-free rate in incomplete equity-only markets; prepaid *salam* delivery with the El-Gamal (2006)
+  Arrow–Debreu equivalence boundary.
+- **857 (`DrezeScaleInvariance`).** Stage 846's unit weights proved not rescale-invariant; Drèze
+  shareholder-MRS valuation restores exact per-date rescale invariance for valuation, fund objectives
+  and full sequential equilibria (Drèze 1974).
 
 ### Earlier next milestone (v2.17, kept as written)
 

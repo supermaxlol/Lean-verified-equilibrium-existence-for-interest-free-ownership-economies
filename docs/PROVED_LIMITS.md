@@ -1,6 +1,6 @@
 # Proved limits: results that look like gaps but are not
 
-Last updated 2026-12-06.
+Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,
 no `sorry`, and standard axioms only. Each one says that a stronger statement is **false** in general, or that a model
@@ -44,6 +44,12 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 847 (iii) | `DynamicIntegratedEconomy` | Date-by-date budgets without intertemporal credit can fail Pareto efficiency even when physical reserve storage is available inside a fund (`integrated_date_budgets_inefficient`: in `ineffEconomy`, every integrated equilibrium gives utilities `≤ (42, 16)` while a feasible reallocation gives `(45, 27)`). | Whenever households are also optimal on single intertemporal value budgets (aligned intertemporal shadow prices), the integrated equilibrium is Pareto efficient (`integrated_first_welfare`). |
 | 849 | `ConcaveSMDImpossibility` | Continuous, non-Lipschitz Walrasian excess demand need not admit an exact finite concave rationalisation (`non_lipschitz_no_concave_decomp`: `zWave` on `Pε ⊂ Cap` for `Fin 2` cannot be decomposed by any finite number of concave, strictly-increasing-in-`1` utilities on any convex domain, including `Set.univ` and `ℝ_+²`). | Every Lipschitz demand on `Pε` has an exact finite concave decomposition (763); every continuous demand is uniformly approximated by finite concave economies (783) and exactly rationalised by strictly monotone, strictly quasi-concave utilities (647–648). |
 | 851 (i, ii) | `UniquenessBoundaries` | Across state distributions, Stage 836's multi-state step bound `Σ k_h < 1` cannot be relaxed to `Σ k_h/(1+γ_h) < 1`: for every `γ > 0` and `k > 1` there is a two-state economy with two positive equilibria `A₁ = 1 < 2 = A₂` (`multi_state_bound_sharp`). On `S = Bool`, the antitone map `Φ(v₁, v₂) = (1/v₂, 1/v₁)` has a continuum of positive fixed points `{(t, 1/t)}` (`anti_multi_not_unique`). | Below `Σ k_h < 1` the multi-state step is unique (836); in one state `Σ k_h/(1+γ_h) < 1` is sharp (785). An antitone multi-state map satisfying strict sub-inverse-homogeneity `μ · Φ(μ • V) < Φ V` has a unique positive fixed point (`fixed_unique_anti_multi`, `forward_unique_anti_multi`). |
+| 852 | `OwnershipLiquidityEfficiency` | Liquidity-restored Pareto efficiency fails when future income is inalienable (`inalienable_income_inefficient`) or traded shares do not span operating states (`incomplete_span_inefficient`). | Under capitalization, spanning and strictly interior equity holdings, the liquid ownership equilibrium is Pareto efficient (`liquid_ownership_pareto_efficient`), witnessed by `capitalized_liquid_efficient_witness`. |
+| 853 | `RiskSharingContracts` | No unbacked default-free contract pays above `min_d X d` in some state (`no_unbacked_safe_payoff_above_min`); a promised floor above `X d + B d` in some state cannot be met from revenue plus reserves (`reserve_floor_capacity_boundary`). | Funded physical reserves raise the zero-default floor to `inf_d (X d + B d)`; nonlinear default-free sharing strictly Pareto-dominates linear equity for both sides when marginal-rate ratios differ. |
+| 854 | `EndogenousEntryScale` | Competitive price-taking equilibrium need not exist under indivisible fixed setup costs (`fixed_cost_nonexistence`). | With convex decreasing-returns technologies, entry has the exact threshold `a * C < R` and a unique optimal scale, witnessed by `selective_entry_witness`. |
+| 855 | `AdversarialEvidenceGE` | Without an active challenger, unanimous false reporting persists for arbitrarily large stake (`unchallenged_collusion_persists`); external bribery breaks attestation whenever false-claim value exceeds `k * (R_val + S_val)` (`bribery_breaks_under_low_stake`). | With an active challenger there is a unified equilibrium that is challenger-profitable, truth-dominant and bribe-proof (`integrated_collusion_proof_equilibrium`); the bribe threshold is exact (`bribe_proof_iff`). |
+| 856 | `PriceOfTimeAndRiba` | Incomplete equity-only markets admit no unique implied risk-free rate (`no_unique_implied_riskfree_rate`): two households can price one risky asset identically yet carry strictly different shadow rates (`household_shadow_rates_strictly_differ`). | In spanning markets the own-rate of time value is derived exactly from real equity returns (`price_of_time_from_ownership_return`, Theorem B); complete prepaid *salam* markets reproduce the Arrow–Debreu lifetime budget set (`salam_arrow_debreu_equivalence`, Theorem D). |
+| 857 | `DrezeScaleInvariance` | Stage 846's fixed cross-date unit weights are not invariant to per-date price rescaling: budgets are unchanged while the optimal production plan flips (`stage846_not_rescale_invariant`). | Drèze shareholder-MRS valuation is exactly per-date rescale invariant for valuation, fund objectives and full equilibria (`dreze_sequential_equilibrium_exists`); unanimity still needs spanning (`dreze_heterogeneous_mrs_witness`). |
 
 ## Why these matter
 
@@ -67,7 +73,13 @@ dropped:
 - a reserve at least T* (818), a price at most the least patient member's valuation (825), a reserve at least the largest run of excess claims (826), a capacity at least the largest claim under the every-path criterion (829);
 - aligned intertemporal shadow prices for Pareto efficiency of sequential date-by-date equilibria (847);
 - Lipschitz regularity (or dropping concavity to strict quasi-concavity / approximation) for exact SMD rationalisation (849);
-- `Σ k_h < 1` across state distributions for multi-state step uniqueness, and strict sub-inverse-homogeneity for multi-state antitone forward uniqueness (851).
+- `Σ k_h < 1` across state distributions for multi-state step uniqueness, and strict sub-inverse-homogeneity for multi-state antitone forward uniqueness (851);
+- spanning and interior equity holdings for liquidity-restored efficiency (852);
+- funded capacity `X d + B d` for default-free floors (853);
+- convexity (no indivisible fixed costs) for competitive entry equilibrium (854);
+- an active challenger and stake above the `k * (R + S)` threshold for attestation (855);
+- spanning/complete markets for a unique implied risk-free rate (856);
+- shareholder-MRS weights for per-date rescale invariance (857).
 
 Together with the positive results, they give the exact boundary of what holds.
 

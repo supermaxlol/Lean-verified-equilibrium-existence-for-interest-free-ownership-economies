@@ -1,0 +1,14 @@
+'OwnershipLiquidityEfficiency.liquid_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiquidityEfficiency.liquid_ownership_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiquidityEfficiency.liquid_individually_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiquidityEfficiency.liquid_strict_monotone_clearing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipLiquidityEfficiency.liquid_ownership_pareto_efficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipLiquidityEfficiency.capitalized_liquid_efficient_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipLiquidityEfficiency.inalienable_income_inefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiquidityEfficiency.incomplete_span_inefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
