@@ -1,0 +1,20 @@
+'RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_fixedPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_zero_of_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RadiiPolynomialCertifiedGE.symm_eq_self_of_unique_zero_clm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiiPolynomialCertifiedGE.existsUnique_zero_sq_sub_two_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RadiiPolynomialCertifiedGE.certified_equilibrium_ball_of_radiiPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RadiiPolynomialCertifiedGE.certified_symmetric_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiiPolynomialCertifiedGE.certified_two_state_log_crra_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

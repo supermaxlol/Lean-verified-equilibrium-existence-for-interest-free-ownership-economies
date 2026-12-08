@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (8 December 2026, v2.19)
+## Current position (8 December 2026, v2.20)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–857 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–870 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -12,7 +12,7 @@ The 6 November roadmap below is kept as written. Since then, Stages 388–857 ha
 | Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard | 411, 417, 442, 452, 454, 458 |
 | Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register | 787–798 |
 | Dynamic incomplete markets | Event-tree equilibrium with incomplete markets for every risk aversion | 388, 390, 574–579 |
-| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; sharp step uniqueness slope bounds (one state `Σ k_h/(1+γ_h) < 1`, several states `Σ k_h < 1`); forward fixed point unique without a contraction under monotone sub-homogeneity or multi-state antitone strict sub-inverse-homogeneity; non-CRRA `LogPlusOverlap` uniqueness under `RRA ≤ 1` | 573–586, 765, 785, 836, 837, 851 |
+| Broader uniqueness domains | Path uniqueness for every issuance level and horizon; sharp step uniqueness slope bounds (one state `Σ k_h/(1+γ_h) < 1`, several states `Σ k_h < 1`); forward fixed point unique without a contraction under monotone sub-homogeneity or multi-state antitone strict sub-inverse-homogeneity; non-CRRA `LogPlusOverlap` uniqueness under `RRA ≤ 1` with the exact sharp boundary at `RRA = 1` (three equilibria beyond it); several-fund uniqueness unconditional (Stage 845 bound not necessary); cross-period perfect-foresight path with storage and ownership inheritance; strict gross substitutes derived from heterogeneous CES preferences exactly for `σ ≥ 1` | 573–586, 765, 785, 836, 837, 851, 867–870 |
 | Distribution and governance | Welfare of payout rules; long-run ownership convergence or concentration by cost curvature; strategy-proof median retention vote | 432, 435, 462–486, 755, 757 |
 
 The model now runs **formation → funding → production → reserve income → protection claims → distribution →
@@ -180,6 +180,25 @@ The v2.17 milestone and five of the remaining mathematical frontier items are no
   shareholder-MRS valuation restores exact per-date rescale invariance for valuation, fund objectives
   and full sequential equilibria (Drèze 1974).
 
+### Certified and game-theoretic engines, and four closed boundaries (858–870, v2.20)
+
+Stages 858–866 port Apache-2.0 `PaperLib` engines to Lean 4.35 with ownership-equilibrium bridges
+(provenance in `NOTICE.md`): radii-polynomial certified computation (858), Boyd–Wong and monotone box
+convergence (859), supermodular fund competition (860), undiscounted average-reward control (861),
+convex order and Kelly portfolios (862), cooperative core and Shapley allocations (863), VCG funding
+and stable matching (864), `α`-fair distribution (865), and AMM liquidity with attester agreement (866).
+Stages 867–870 are original and close the four remaining pure-mathematics rows:
+
+- **867.** Stage 845's several-fund condition `n_f L_f < m_f²` is **not necessary**: several-fund returns
+  are unique unconditionally for every `n ≥ 0`.
+- **868.** `LogPlusOverlap` uniqueness under `RRA ≤ 1` (851) is **sharp**: for `RRA > 1` the Law of
+  Demand fails and a concrete economy has three distinct equilibria.
+- **869.** Cross-period perfect foresight combining physical storage and endogenous ownership
+  inheritance over arbitrary finite horizons, with exact Euler equations, no-bubble valuation, and a
+  stationary infinite-horizon equilibrium.
+- **870.** Strict gross substitutes are **derived** from heterogeneous CES preferences exactly when
+  every `σ_i ≥ 1`; for every `σ < 1` they fail, with a three-equilibrium `σ = 1/3` witness.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than
@@ -205,12 +224,11 @@ or claims law, the payment criterion and the welfare objective. A model cannot d
 
 ### Still open in the mathematics
 
-Uniqueness for non-CRRA `LogPlusOverlap` utilities when `RRA > 1`; necessity of Stage 845's several-fund uniqueness
-condition; cross-period perfect-foresight dynamics combining storage and endogenous ownership inheritance; deriving
-gross substitutes from general household preferences; positive valuation of unbacked fiat money in an infinite horizon
-outside the OLG class (Stages 369–385); uniqueness of the forward fixed point (795) outside contraction, monotone
-strict sub-homogeneity, and antitone strict sub-inverse-homogeneity; and the multi-cycle endogenous trade/contribution
-questions noted in `docs/INTEGRATION_STATUS.md` §5.
+Positive valuation of unbacked fiat money in an infinite horizon outside the OLG class (Stages 369–385);
+uniqueness of the forward fixed point (795) outside contraction, monotone strict sub-homogeneity, and antitone
+strict sub-inverse-homogeneity; general perfect-foresight uniqueness and non-stationary infinite-horizon existence
+for arbitrary non-additive preferences; gross substitutes beyond the CES `σ ≥ 1` class of Stage 870; and the
+multi-cycle endogenous trade/contribution questions noted in `docs/INTEGRATION_STATUS.md` §5.
 
 Outside the formal model, unchanged: authentication, attester honesty, asset existence, custody, legal title, real
 settlement, calibration and Shariah review.

@@ -1,0 +1,16 @@
+'PerfectForesightOwnershipPath.PFHorizonEconomy.pf_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectForesightOwnershipPath.PFHorizonEconomy.perfect_foresight_equilibrium_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PerfectForesightOwnershipPath.perfect_foresight_storage_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PerfectForesightOwnershipPath.perfect_foresight_equity_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PerfectForesightOwnershipPath.backward_fundamental_equity_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PerfectForesightOwnershipPath.infinite_horizon_stationary_perfect_foresight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -17,3 +17,27 @@ license. Underlying classical mathematics is not claimed as a new invention:
 the status documentation names its economic and mathematical predecessors.
 The historical foundation seal is retained unchanged; current scope and the
 extension inventory are stated in README.md and the release manifest.
+
+## Apache License 2.0 attribution (Stages 858–866)
+
+Portions of the following nine Lean 4 modules (Stages 858–866) are ported and adapted to
+Lean 4.35 from `PaperLib`, Copyright (c) 2026 **The PaperLib contributors**, licensed under
+the Apache License, Version 2.0:
+
+| Stage | Module | Upstream `PaperLib` source(s) |
+|---|---|---|
+| 858 | `formal/RadiiPolynomialCertifiedGE.lean` | `Analysis/FixedPoint/RadiiPolynomial.lean` |
+| 859 | `formal/MonotoneBoxConvergence.lean` | `Analysis/FixedPoint/BoydWong.lean`, `Dynamics/FixedPoint/MonotoneMap/OrthantOrder.lean` |
+| 860 | `formal/SupermodularFundCompetition.lean` | `Optimization/GameTheory/Basic.lean`, `Optimization/GameTheory/SupermodularGame.lean`, `Optimization/GameTheory/Topkis.lean`, `Optimization/GameTheory/PotentialGame.lean` |
+| 861 | `formal/AverageRewardReserveControl.lean` | `Probability/Control/SpanContraction.lean` |
+| 862 | `formal/ConvexOrderRiskSharing.lean` | `Probability/ConvexOrder/Basic.lean`, `Probability/Finance/KellyPortfolio/Optimality.lean`, `Probability/Finance/KellyPortfolio/Supermartingale.lean` |
+| 863 | `formal/OwnershipFundCore.lean` | `Optimization/GameTheory/CooperativeCore.lean`, `Optimization/GameTheory/ShapleyValue.lean`, `Optimization/GameTheory/EquitableAllocation.lean` |
+| 864 | `formal/StrategyProofAllocationVCG.lean` | `Optimization/GameTheory/VickreyClarkeGroves.lean`, `Optimization/GameTheory/QuasilinearVCG.lean`, `Optimization/GameTheory/StableMatching.lean` |
+| 865 | `formal/AlphaFairOwnershipDistribution.lean` | `Optimization/AlphaFairness.lean`, `Optimization/GameTheory/FairDivision.lean` |
+| 866 | `formal/OwnershipAMMAndConsensus.lean` | `Probability/Finance/MarketMaker.lean`, `Probability/Decision/AumannAgreement.lean` |
+
+Modifications from upstream: each module was adapted from Lean 4.36 module syntax to
+Lean 4.35 standard Mathlib imports (zero custom axioms and zero megatheorems, verified
+strictly on `[propext, Classical.choice, Quot.sound]`) and extended with original
+ownership general-equilibrium bridge theorems stated in each stage note. Stages 867–870
+are original to this repository and carry no third-party code.

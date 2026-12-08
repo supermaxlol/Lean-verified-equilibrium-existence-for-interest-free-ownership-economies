@@ -1,0 +1,24 @@
+'SupermodularFundCompetition.IsBestResponseOn.inf_mem_and_sup_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.IsSupermodularGameOn.exists_least_greatest_isNashEquilibriumOn_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.IsSupermodularGameOn.tendsto_simultaneousBR_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.IsSupermodularGameOn.tendsto_alternatingBR_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.exists_nontrivial_isWeightedPotentialOn_not_exists_isExactPotentialOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.competing_funds_extremal_equilibria' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.competing_funds_unique_br_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermodularFundCompetition.co_investment_funds_supermodular_and_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+'OwnershipFundCore.nonempty_coreSet_of_isSupermodularGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.isEfficient_shapleyValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.shapleyValue_eq_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.exists_isCBAFeasible_iff_coreSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.exists_isCBAOptimal_of_singleton_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.supermodular_fund_core_shapley_cba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.majority_blocking_empty_core_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

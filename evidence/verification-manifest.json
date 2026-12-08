@@ -1,8 +1,8 @@
 {
   "release": "2026-12-08",
-  "latest_stage": 857,
+  "latest_stage": 870,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only).",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only).",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 701,
-  "audited_endpoints": 4885,
+  "module_count": 714,
+  "audited_endpoints": 4976,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -12438,6 +12438,240 @@
         "DrezeScaleInvariance.dreze_equilibrium_rescale_invariant",
         "DrezeScaleInvariance.dreze_sequential_equilibrium_exists",
         "DrezeScaleInvariance.dreze_heterogeneous_mrs_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "RadiiPolynomialCertifiedGE": {
+      "stage": 858,
+      "title": "RADII_POLYNOMIAL_CERTIFIED_GE",
+      "source": "formal/RadiiPolynomialCertifiedGE.lean",
+      "source_sha256": "6611d8c7b057a4e151913e182290a6fefa84d1215f13c958d8ef5833d8ddaaa9",
+      "audit_log": "evidence/axioms/RadiiPolynomialCertifiedGE.txt",
+      "audit_log_sha256": "b88433e7a41906a8a6cae39855481875ca0df5cda9a1a10791f57aceca71839e",
+      "audited_declarations": [
+        "RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_fixedPoint",
+        "RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_zero",
+        "RadiiPolynomialCertifiedGE.radiiPolynomial_existsUnique_zero_of_secondDeriv",
+        "RadiiPolynomialCertifiedGE.symm_eq_self_of_unique_zero_clm",
+        "RadiiPolynomialCertifiedGE.existsUnique_zero_sq_sub_two_closedBall",
+        "RadiiPolynomialCertifiedGE.certified_equilibrium_ball_of_radiiPoly",
+        "RadiiPolynomialCertifiedGE.certified_symmetric_equilibrium",
+        "RadiiPolynomialCertifiedGE.certified_two_state_log_crra_equilibrium"
+      ],
+      "lint_warnings": 0
+    },
+    "MonotoneBoxConvergence": {
+      "stage": 859,
+      "title": "MONOTONE_BOX_CONVERGENCE",
+      "source": "formal/MonotoneBoxConvergence.lean",
+      "source_sha256": "2d7bd97ddca480244a81c4086e6673de0b7df71c579e26f27c1a684cec4b715d",
+      "audit_log": "evidence/axioms/MonotoneBoxConvergence.txt",
+      "audit_log_sha256": "13d19e48dc73ae5c78d3f42924c3ba1745ff04da04e754cc2ba2cd85c0004e08",
+      "audited_declarations": [
+        "MonotoneBoxConvergence.BoydWongCore.IsBoydWongGauge.existsUnique_fixedPoint",
+        "MonotoneBoxConvergence.BoydWongCore.IsBoydWongGauge.existsUnique_fixedPointOn",
+        "MonotoneBoxConvergence.BoydWongCore.not_lipschitzWith_sublinearBoydWongMap",
+        "MonotoneBoxConvergence.OrthantCore.existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc",
+        "MonotoneBoxConvergence.OrthantCore.existsUnique_fixedPt_and_tendsto_of_isCooperativeOn_box",
+        "MonotoneBoxConvergence.forward_ownership_boydWong_unique",
+        "MonotoneBoxConvergence.positive_monotone_forward_box_convergence",
+        "MonotoneBoxConvergence.cooperative_two_fund_return_convergence"
+      ],
+      "lint_warnings": 0
+    },
+    "SupermodularFundCompetition": {
+      "stage": 860,
+      "title": "SUPERMODULAR_FUND_COMPETITION",
+      "source": "formal/SupermodularFundCompetition.lean",
+      "source_sha256": "b0be2684ddf3121b6393fbbeab45c8576f43db14beffb6a8cc47badd448661f5",
+      "audit_log": "evidence/axioms/SupermodularFundCompetition.txt",
+      "audit_log_sha256": "cfb2d66c5b942637ce8740317e4c20cbe1cce1b9750b931ebf821c5868bbcdee",
+      "audited_declarations": [
+        "SupermodularFundCompetition.IsBestResponseOn.inf_mem_and_sup_mem",
+        "SupermodularFundCompetition.IsSupermodularGameOn.exists_least_greatest_isNashEquilibriumOn_Icc",
+        "SupermodularFundCompetition.IsSupermodularGameOn.tendsto_simultaneousBR_of_unique",
+        "SupermodularFundCompetition.IsSupermodularGameOn.tendsto_alternatingBR_of_unique",
+        "SupermodularFundCompetition.exists_nontrivial_isWeightedPotentialOn_not_exists_isExactPotentialOn",
+        "SupermodularFundCompetition.competing_funds_extremal_equilibria",
+        "SupermodularFundCompetition.competing_funds_unique_br_convergence",
+        "SupermodularFundCompetition.co_investment_funds_supermodular_and_potential"
+      ],
+      "lint_warnings": 0
+    },
+    "AverageRewardReserveControl": {
+      "stage": 861,
+      "title": "AVERAGE_REWARD_RESERVE_CONTROL",
+      "source": "formal/AverageRewardReserveControl.lean",
+      "source_sha256": "8e3687e4186e7f59d6351e299264a9d3ea975313e08391c699dcd20367a5c1f4",
+      "audit_log": "evidence/axioms/AverageRewardReserveControl.txt",
+      "audit_log_sha256": "044baae4f81ba91119f2024b59614a8ce7c26ca85be2d91fe9f55fe570a10f08",
+      "audited_declarations": [
+        "AverageRewardReserveControl.SpanCore.spanSeminorm_relBellmanOp_sub_le",
+        "AverageRewardReserveControl.SpanCore.exists_relBellmanOp_fixedPt_of_iterates",
+        "AverageRewardReserveControl.SpanCore.exists_relBellmanOp_fixedPt_of_nullMeasurable",
+        "AverageRewardReserveControl.SpanCore.exists_bool_nonminorized_swap_noncontractive",
+        "AverageRewardReserveControl.undiscounted_reserve_acoe_solution",
+        "AverageRewardReserveControl.two_regime_reserve_acoe_and_boundary"
+      ],
+      "lint_warnings": 0
+    },
+    "ConvexOrderRiskSharing": {
+      "stage": 862,
+      "title": "CONVEX_ORDER_RISK_SHARING",
+      "source": "formal/ConvexOrderRiskSharing.lean",
+      "source_sha256": "b7815dca979bfc0f9c1a72cd1281ed44d9b243cf7a1242156e6affa10e33644b",
+      "audit_log": "evidence/axioms/ConvexOrderRiskSharing.txt",
+      "audit_log_sha256": "dc9912ecd9a8fdade31a08edef3f923170a4abd09812e419b8ca7fc60110bd0d",
+      "audited_declarations": [
+        "ConvexOrderRiskSharing.IsConvexOrderLe.integral_id_eq",
+        "ConvexOrderRiskSharing.isConvexOrderLe_iff_forall_lipschitz",
+        "ConvexOrderRiskSharing.convexOrder_dirac_barycentricBalayageMeasure",
+        "ConvexOrderRiskSharing.isLogOptimalPortfolio_iff_integral_div_le_one",
+        "ConvexOrderRiskSharing.supermartingale_compoundedPortfolioWealth_div",
+        "ConvexOrderRiskSharing.integral_compoundedPortfolioWealth_div_le_one",
+        "ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller",
+        "ConvexOrderRiskSharing.kelly_equity_kuhn_tucker_and_numeraire"
+      ],
+      "lint_warnings": 0
+    },
+    "OwnershipFundCore": {
+      "stage": 863,
+      "title": "OWNERSHIP_FUND_CORE",
+      "source": "formal/OwnershipFundCore.lean",
+      "source_sha256": "3299b669ec418a73ceebed43fe410b9d90985cfbd0f37725bc919ef64c16404d",
+      "audit_log": "evidence/axioms/OwnershipFundCore.txt",
+      "audit_log_sha256": "02c90653a73c5a0aa49c8288c04d02fe4006ceefa7f71c8b127a368471adf234",
+      "audited_declarations": [
+        "OwnershipFundCore.nonempty_coreSet_of_isSupermodularGame",
+        "OwnershipFundCore.isEfficient_shapleyValue",
+        "OwnershipFundCore.shapleyValue_eq_of_symmetric",
+        "OwnershipFundCore.exists_isCBAFeasible_iff_coreSet_nonempty",
+        "OwnershipFundCore.exists_isCBAOptimal_of_singleton_nonneg",
+        "OwnershipFundCore.supermodular_fund_core_shapley_cba",
+        "OwnershipFundCore.majority_blocking_empty_core_limit"
+      ],
+      "lint_warnings": 0
+    },
+    "StrategyProofAllocationVCG": {
+      "stage": 864,
+      "title": "STRATEGY_PROOF_ALLOCATION_VCG",
+      "source": "formal/StrategyProofAllocationVCG.lean",
+      "source_sha256": "e087dd3912337372b3f7555e657404ed198424d8232686693ebdf372e95b7706",
+      "audit_log": "evidence/axioms/StrategyProofAllocationVCG.txt",
+      "audit_log_sha256": "6d3c976dac60232902cfbf65ae0ac3cdc6c6e2fdc27717b6a43fb1e2592018f8",
+      "audited_declarations": [
+        "StrategyProofAllocationVCG.VCGCore.ReverseProcurementVCG.procurement_informationRent_nonneg",
+        "StrategyProofAllocationVCG.QuasilinearCore.isDSIC_clarkePayment",
+        "StrategyProofAllocationVCG.QuasilinearCore.isExPostIROn_clarkePayment",
+        "StrategyProofAllocationVCG.QuasilinearCore.not_isDSIC_zero_of_maximizesWelfare",
+        "StrategyProofAllocationVCG.MatchingCore.nonempty_stableMatchings",
+        "StrategyProofAllocationVCG.MatchingCore.isSome_eq_of_isStableMatching",
+        "StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir",
+        "StrategyProofAllocationVCG.investor_enterprise_stable_matching_invariance"
+      ],
+      "lint_warnings": 0
+    },
+    "AlphaFairOwnershipDistribution": {
+      "stage": 865,
+      "title": "ALPHA_FAIR_OWNERSHIP_DISTRIBUTION",
+      "source": "formal/AlphaFairOwnershipDistribution.lean",
+      "source_sha256": "ce54865f546fa2f7fa2e0d8e7993c3fa09f44344be25bf881bd6acbb3e241e61",
+      "audit_log": "evidence/axioms/AlphaFairOwnershipDistribution.txt",
+      "audit_log_sha256": "e47122f8fa39995a04b103ce8b2cd8be12246fcdbcab59377905fe061e9284d9",
+      "audited_declarations": [
+        "AlphaFairOwnershipDistribution.AlphaFairCore.isMaxOn_alphaFairnessObj_iff_pos_and_forall_sum_le",
+        "AlphaFairOwnershipDistribution.AlphaFairCore.isMaxOn_alphaFairnessObj_budgetSimplexTwo_oneVec",
+        "AlphaFairOwnershipDistribution.AlphaFairCore.eq_oneVec_of_isMaxOn_budgetSimplexTwo",
+        "AlphaFairOwnershipDistribution.FairDivisionCore.exists_isAllocationOn_isEF1On_not_isMMS",
+        "AlphaFairOwnershipDistribution.FairDivisionCore.exists_isAllocationOn_isMMS_not_isEF1On",
+        "AlphaFairOwnershipDistribution.equal_ownership_unique_alpha_fair_opt",
+        "AlphaFairOwnershipDistribution.indivisible_share_ef1_mms_separation"
+      ],
+      "lint_warnings": 0
+    },
+    "OwnershipAMMAndConsensus": {
+      "stage": 866,
+      "title": "OWNERSHIP_AMM_AND_CONSENSUS",
+      "source": "formal/OwnershipAMMAndConsensus.lean",
+      "source_sha256": "55f506c4cac3be95e3d60e65c011637bd494070a4d74212b7200f73fa2a68231",
+      "audit_log": "evidence/axioms/OwnershipAMMAndConsensus.txt",
+      "audit_log_sha256": "cfb00a4b119901024571a04f4c8fc5535d372c639c695fb64289c0e840cb9885",
+      "audited_declarations": [
+        "OwnershipAMMAndConsensus.AMMCore.ConstantFunctionMarketMaker.buyRateAt_succ_eq_sellRateAt",
+        "OwnershipAMMAndConsensus.AMMCore.marginalRate_cpmmPriceGrid",
+        "OwnershipAMMAndConsensus.AMMCore.buyRate_cpmmPriceGrid",
+        "OwnershipAMMAndConsensus.AMMCore.sellRate_cpmmPriceGrid",
+        "OwnershipAMMAndConsensus.AumannCore.aumann_agreement",
+        "OwnershipAMMAndConsensus.AumannCore.exists_counterexample_without_common_knowledge",
+        "OwnershipAMMAndConsensus.interest_free_cfmm_liquidity_duality",
+        "OwnershipAMMAndConsensus.attester_common_knowledge_consensus_and_limit"
+      ],
+      "lint_warnings": 0
+    },
+    "SeveralFundSharpness": {
+      "stage": 867,
+      "title": "SEVERAL_FUND_SHARPNESS",
+      "source": "formal/SeveralFundSharpness.lean",
+      "source_sha256": "eedff1bb1753e8302dfcfe5136983569be8864f0e2490318be3e89c9965e8977",
+      "audit_log": "evidence/axioms/SeveralFundSharpness.txt",
+      "audit_log_sha256": "1e7f375154acaeab740769dcc34ec653400428d599443da54042388c86aef672",
+      "audited_declarations": [
+        "SeveralFundSharpness.tau_sum_sub_pos",
+        "SeveralFundSharpness.returns_monotone_in_inflow",
+        "SeveralFundSharpness.returns_unique_unconditional",
+        "SeveralFundSharpness.multi_fund_unconditionally_unique",
+        "SeveralFundSharpness.stage845_bound_not_necessary_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "LogPlusOverlapBoundary": {
+      "stage": 868,
+      "title": "LOG_PLUS_OVERLAP_BOUNDARY",
+      "source": "formal/LogPlusOverlapBoundary.lean",
+      "source_sha256": "dfb12adbb39d69a88cb69850af34348917420c9d20c2132f28b9911e2f3f3115",
+      "audit_log": "evidence/axioms/LogPlusOverlapBoundary.txt",
+      "audit_log_sha256": "a7abec0f9eaf2f62c838fc4e7de2a7845096e68ec45bdf4835d648b7e9d95a32",
+      "audited_declarations": [
+        "LogPlusOverlapBoundary.gRamp_bonus",
+        "LogPlusOverlapBoundary.gRamp_rra_gt_one",
+        "LogPlusOverlapBoundary.logplus_single_household_law_of_demand_fails",
+        "LogPlusOverlapBoundary.logplus_rra_gt_one_three_equilibria",
+        "LogPlusOverlapBoundary.logplus_rra_le_one_sharp_boundary"
+      ],
+      "lint_warnings": 0
+    },
+    "PerfectForesightOwnershipPath": {
+      "stage": 869,
+      "title": "PERFECT_FORESIGHT_OWNERSHIP_PATH",
+      "source": "formal/PerfectForesightOwnershipPath.lean",
+      "source_sha256": "b93031e34647ea84c9ea76a9fdf0ffb013ef214faeb0cce8c86dffdab0c3287d",
+      "audit_log": "evidence/axioms/PerfectForesightOwnershipPath.txt",
+      "audit_log_sha256": "e28341ee6d075f654a436e7f289c6f00d9d6c3c7ba3ed17eca67841a6077101e",
+      "audited_declarations": [
+        "PerfectForesightOwnershipPath.PFHorizonEconomy.pf_bounded",
+        "PerfectForesightOwnershipPath.PFHorizonEconomy.perfect_foresight_equilibrium_exists",
+        "PerfectForesightOwnershipPath.perfect_foresight_storage_euler",
+        "PerfectForesightOwnershipPath.perfect_foresight_equity_euler",
+        "PerfectForesightOwnershipPath.backward_fundamental_equity_value",
+        "PerfectForesightOwnershipPath.infinite_horizon_stationary_perfect_foresight"
+      ],
+      "lint_warnings": 0
+    },
+    "CESGrossSubstitutesBoundary": {
+      "stage": 870,
+      "title": "CES_GROSS_SUBSTITUTES_BOUNDARY",
+      "source": "formal/CESGrossSubstitutesBoundary.lean",
+      "source_sha256": "75a972d4b66ee95e39a4cc39e8e74c1395bcf9ca73766aad5767b6622b4753d1",
+      "audit_log": "evidence/axioms/CESGrossSubstitutesBoundary.txt",
+      "audit_log_sha256": "21378f2d48085f9327edffcab8fa7b0e666a655a129cfcd5522e4092701cf8ad",
+      "audited_declarations": [
+        "CESGrossSubstitutesBoundary.cesDemand_optimal",
+        "CESGrossSubstitutesBoundary.cesExcess_homog",
+        "CESGrossSubstitutesBoundary.cesExcess_walras",
+        "CESGrossSubstitutesBoundary.cesExcess_grossSub_of_ge_one",
+        "CESGrossSubstitutesBoundary.ces_unique_equilibrium_on_PFin",
+        "CESGrossSubstitutesBoundary.ces_below_one_fails_grossSub",
+        "CESGrossSubstitutesBoundary.ces_below_one_three_equilibria"
       ],
       "lint_warnings": 0
     }

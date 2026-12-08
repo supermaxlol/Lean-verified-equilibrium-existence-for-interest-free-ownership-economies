@@ -1,0 +1,21 @@
+'AlphaFairOwnershipDistribution.AlphaFairCore.isMaxOn_alphaFairnessObj_iff_pos_and_forall_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.AlphaFairCore.isMaxOn_alphaFairnessObj_budgetSimplexTwo_oneVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.AlphaFairCore.eq_oneVec_of_isMaxOn_budgetSimplexTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.FairDivisionCore.exists_isAllocationOn_isEF1On_not_isMMS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.FairDivisionCore.exists_isAllocationOn_isMMS_not_isEF1On' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.equal_ownership_unique_alpha_fair_opt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlphaFairOwnershipDistribution.indivisible_share_ef1_mms_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

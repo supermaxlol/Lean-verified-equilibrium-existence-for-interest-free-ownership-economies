@@ -1,0 +1,7 @@
+'CESGrossSubstitutesBoundary.cesDemand_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.cesExcess_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.cesExcess_walras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.cesExcess_grossSub_of_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.ces_unique_equilibrium_on_PFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.ces_below_one_fails_grossSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CESGrossSubstitutesBoundary.ces_below_one_three_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]

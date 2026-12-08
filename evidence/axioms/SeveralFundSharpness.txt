@@ -1,0 +1,5 @@
+'SeveralFundSharpness.tau_sum_sub_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeveralFundSharpness.returns_monotone_in_inflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeveralFundSharpness.returns_unique_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeveralFundSharpness.multi_fund_unconditionally_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeveralFundSharpness.stage845_bound_not_necessary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

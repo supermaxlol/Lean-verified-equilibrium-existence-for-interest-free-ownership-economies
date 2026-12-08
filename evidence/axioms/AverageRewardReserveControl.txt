@@ -1,0 +1,18 @@
+'AverageRewardReserveControl.SpanCore.spanSeminorm_relBellmanOp_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AverageRewardReserveControl.SpanCore.exists_relBellmanOp_fixedPt_of_iterates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AverageRewardReserveControl.SpanCore.exists_relBellmanOp_fixedPt_of_nullMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AverageRewardReserveControl.SpanCore.exists_bool_nonminorized_swap_noncontractive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AverageRewardReserveControl.undiscounted_reserve_acoe_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AverageRewardReserveControl.two_regime_reserve_acoe_and_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -50,6 +50,10 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 855 | `AdversarialEvidenceGE` | Without an active challenger, unanimous false reporting persists for arbitrarily large stake (`unchallenged_collusion_persists`); external bribery breaks attestation whenever false-claim value exceeds `k * (R_val + S_val)` (`bribery_breaks_under_low_stake`). | With an active challenger there is a unified equilibrium that is challenger-profitable, truth-dominant and bribe-proof (`integrated_collusion_proof_equilibrium`); the bribe threshold is exact (`bribe_proof_iff`). |
 | 856 | `PriceOfTimeAndRiba` | Incomplete equity-only markets admit no unique implied risk-free rate (`no_unique_implied_riskfree_rate`): two households can price one risky asset identically yet carry strictly different shadow rates (`household_shadow_rates_strictly_differ`). | In spanning markets the own-rate of time value is derived exactly from real equity returns (`price_of_time_from_ownership_return`, Theorem B); complete prepaid *salam* markets reproduce the Arrow–Debreu lifetime budget set (`salam_arrow_debreu_equivalence`, Theorem D). |
 | 857 | `DrezeScaleInvariance` | Stage 846's fixed cross-date unit weights are not invariant to per-date price rescaling: budgets are unchanged while the optimal production plan flips (`stage846_not_rescale_invariant`). | Drèze shareholder-MRS valuation is exactly per-date rescale invariant for valuation, fund objectives and full equilibria (`dreze_sequential_equilibrium_exists`); unanimity still needs spanning (`dreze_heterogeneous_mrs_witness`). |
+| 861 | `AverageRewardReserveControl` | Without a one-step minorization, average-reward Bellman iteration need not contract in span seminorm: a two-regime swap system oscillates (`exists_bool_nonminorized_swap_noncontractive`). | Under the Doeblin minorization the span contraction gives geometric convergence to the average-cost optimality equation. |
+| 867 | `SeveralFundSharpness` | Stage 845's condition `n_f L_f < m_f²` is not necessary for several-fund uniqueness: an explicit witness violates it (`49/9 < 500/3`) yet has a unique equilibrium (`stage845_bound_not_necessary_witness`). | Several-fund returns are unique unconditionally for every `n ≥ 0` (`returns_unique_unconditional`). |
+| 868 | `LogPlusOverlapBoundary` | For non-CRRA `LogPlusOverlap` with `RRA > 1`, equilibrium uniqueness fails inside `GEq`: the explicit `gRamp` economy has three distinct equilibria at `(1/2, 1/2)`, `(2/3, 1/3)`, `(1/3, 2/3)` (`logplus_rra_gt_one_three_equilibria`), and the single-household Law of Demand fails by `29/6936`. | Under `RRA ≤ 1` (`w ↦ w g'(w)` non-decreasing) state wealths and active prices are unique (851, `logplus_le_one_sharp_boundary` package). |
+| 870 | `CESGrossSubstitutesBoundary` | CES excess demand with `σ < 1` never satisfies strict gross substitutes on `PFin` (`ces_below_one_fails_grossSub`); at `σ = 1/3` there are three distinct strictly positive normalised equilibria (`ces_below_one_three_equilibria`). | For heterogeneous CES with every `σ_i ≥ 1`, gross substitutes hold and the equilibrium on `PFin` is unique (`cesExcess_grossSub_of_ge_one`, `ces_unique_equilibrium_on_PFin`). |
 
 ## Why these matter
 
@@ -79,7 +83,9 @@ dropped:
 - convexity (no indivisible fixed costs) for competitive entry equilibrium (854);
 - an active challenger and stake above the `k * (R + S)` threshold for attestation (855);
 - spanning/complete markets for a unique implied risk-free rate (856);
-- shareholder-MRS weights for per-date rescale invariance (857).
+- shareholder-MRS weights for per-date rescale invariance (857);
+- Doeblin minorization for average-reward span contraction (861);
+- `RRA ≤ 1` for `LogPlusOverlap` uniqueness, and `σ ≥ 1` for CES gross substitutes (868, 870).
 
 Together with the positive results, they give the exact boundary of what holds.
 

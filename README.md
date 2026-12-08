@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 701 Lean modules and 4,885 audited results. Each one uses
+- **Every step is machine-checked.** 714 Lean modules and 4,976 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -67,6 +67,8 @@ Start with [the detailed status table](docs/PROGRAMME_STATUS.md),
 | **Integrated ownership economy (846)** | [`formal/IntegratedOwnershipEconomy.lean`](formal/IntegratedOwnershipEconomy.lean): `OwnershipEconomy.integrated_ownership_equilibrium`, `integrated_energy_ownership_equilibrium`, `strict_monotone_clearing`, `active_economy_witness` | Finite households `I`, goods `G`, dates `D`, enterprises `J`, competing funds `F`; unbounded consumption `x i ≥ 0`, voluntary fund holdings `h i ≥ 0`, endogenous `(p, v) ∈ PFin D G J d₀`. Simultaneous equilibrium with date-by-date budgets, voluntary contributions, energy-fund value maximisation (815), fund ownership acquisition, physical claims reserves, IC evidence payouts, exact clearing under strict monotonicity, and an active 2-household CARA witness. | Preferences, technologies, evidence curves, claim baskets and objectives are supplied primitives; no general uniqueness or efficiency. |
 | **Ownership vs. debt, carry-over dynamics & efficiency boundary (847)** | [`formal/DynamicIntegratedEconomy.lean`](formal/DynamicIntegratedEconomy.lean): `integrated_equilibrium_debt_comparison`, `integrated_dynamic_path`, `integrated_first_welfare`, `integrated_date_budgets_inefficient` | Any Stage 846 equilibrium; infinite horizon `t : ℕ` with arbitrary non-negative physical storage `Λ` and endogenous fund-ownership inheritance (`μ ∈ [0, 1)`). At equal expected investor payout, ownership never defaults and risk-averse operators prefer ownership while risk-averse investors prefer debt; First Welfare holds under aligned intertemporal shadow prices; `ineffEconomy` proves date-by-date budgets can fail Pareto efficiency. | No cross-period perfect foresight in `integrated_dynamic_path`; ownership does not dominate debt for risk-averse investors. |
 | **Secondary ownership liquidity & efficiency boundary (852)** | [`formal/OwnershipLiquidityEfficiency.lean`](formal/OwnershipLiquidityEfficiency.lean): `liquid_ownership_equilibrium`, `liquid_ownership_pareto_efficient`, `capitalized_liquid_efficient_witness` | Stage 846 economy extended by direct non-negative secondary equity holdings `s i j ≥ 0` (no shorting, no debt). Simultaneous equilibrium with exact clearing under strict monotonicity; Pareto efficiency derived endogenously under spanning and interior equity holdings, with a capitalized witness beating autarky for both households. | Two proved failures: inalienable future income (`inalienable_income_inefficient`) and incomplete state span (`incomplete_span_inefficient`). |
+| **Cross-period perfect-foresight ownership path (869)** | [`formal/PerfectForesightOwnershipPath.lean`](formal/PerfectForesightOwnershipPath.lean): `perfect_foresight_equilibrium_exists`, `perfect_foresight_storage_euler`, `perfect_foresight_equity_euler`, `backward_fundamental_equity_value`, `infinite_horizon_stationary_perfect_foresight` | Arbitrary finite households/enterprises/goods and finite horizon; unbounded multi-period equilibrium with zero debt and zero forward sales, storage and ownership inheritance valued at actual future prices; stationary infinite-horizon price `v* = (β μ / (1 − β μ)) D` optimal among all non-negative paths. | No general perfect-foresight uniqueness; infinite-horizon result is the stated stationary log case. |
+| **CES gross-substitutes boundary (870)** | [`formal/CESGrossSubstitutesBoundary.lean`](formal/CESGrossSubstitutesBoundary.lean): `cesDemand_optimal`, `cesExcess_grossSub_of_ge_one`, `ces_unique_equilibrium_on_PFin`, `ces_below_one_fails_grossSub`, `ces_below_one_three_equilibria` | Heterogeneous CES households with every `σ_i ≥ 1`: homogeneity, Walras and strict gross substitutes derived from maximisation; exact global uniqueness on `PFin`. | `σ < 1` fails for every `σ ∈ (0, 1)`; `σ = 1/3` has three distinct normalised equilibria. |
 | **Multi-household, multi-firm Arrow–Debreu & sequential GE without debt (261, 839–840)** | [`formal/ArrowDebreuGeneral.lean`](formal/ArrowDebreuGeneral.lean), [`formal/DynamicEconomy.lean`](formal/DynamicEconomy.lean), [`formal/SequentialEconomy.lean`](formal/SequentialEconomy.lean): `ArrowDebreu.Economy.efficient_equilibrium`, `DynamicEconomy.general_dynamic`, `SequentialEconomy.SeqEconomy.sequential_equilibrium` | Arbitrary finite `I, J, D, G`; compact convex production sets `Y j` (`0 ∈ Y j`); continuous semistrictly quasi-concave utilities. Proves Pareto-efficient dated/event-tree equilibrium with non-negative dividends (839) and date-by-date sequential equilibrium with funded capital calls and owner solvency (840). | Finite goods and dates; weak clearing (`≤`, exact on positive-price goods); date-by-date equilibrium need not be efficient. |
 | **Uncapped heterogeneous CRRA overlapping-payoff markets (189)** | [`formal/CRRAOwnershipLimit.lean`](formal/CRRAOwnershipLimit.lean): `OwnershipLimit.nonnegative_initial_ownership_equilibrium` | Arbitrary finite households `H`, assets `J`, states `S`, heterogeneous curvatures `γ_i > 0`, nonnegative initial shares `a0 i j ≥ 0` (including initially assetless households), full column-rank payoffs. Proves exact clearing (`=`), binding budgets, strictly positive prices, and global optimality with no portfolio caps or share floors. | Positive current endowments and background incomes; payoffs supplied; multiplicity proved possible in Stage 191 (`OverlapMultipleEquilibria`). |
 | **Sequential incomplete-market GEI on event trees for all `γ_i > 0` (390, 574–579)** | [`formal/LowRiskEquilibrium.lean`](formal/LowRiskEquilibrium.lean): `LowRiskEquilibrium.crra_equilibrium_exists` | Arbitrary finite households `I` with any `γ_i > 0` (`< 1`, `= 1`, `> 1`), arbitrary finite event tree `Nd`, arbitrary finite assets `J` with nonnegative dividends and node-wise non-redundant trade mask. Proves strictly positive traded prices, exact asset and goods clearing (`=`), positive consumption at every node, and global optimality over all masked plans. | Nonnegative dividends, positive node endowments, CRRA preferences. |
@@ -200,7 +202,48 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 852–857 (v2.19)
+## New in this release: Stages 858–870 (v2.20)
+
+13 modules (91 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Stages 858–866 are Lean 4.35 ports of Apache-2.0 `PaperLib` engines (The PaperLib contributors; see
+[`NOTICE.md`](NOTICE.md)), each extended with original ownership-equilibrium bridge theorems. Per-stage
+statements and limits are in [`docs/stages/`](docs/stages/) (`858_*.md` to `870_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-08_v2.20.md`](docs/RELEASE_NOTES_2026-12-08_v2.20.md).
+
+- **Certified computation and convergence engines (858–859).** Radii-polynomial certification of exact
+  equilibrium prices in `ℝⁿ` with error bounds and local uniqueness (`certified_equilibrium_ball_of_radiiPoly`),
+  and Boyd–Wong nonlinear contractions plus global monotone/cooperative box convergence
+  (`existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc`) applied to forward ownership dynamics.
+- **Fund competition and undiscounted reserve control (860–861).** Topkis monotonicity, extremal Nash
+  equilibria and exact potential games for competing funds, with simultaneous/alternating best-response
+  convergence; and span-semigroup average-reward control extending Stage 850 to `β = 1` under a
+  one-step minorization condition, with a non-minorized oscillation counterexample.
+- **Risk order, cooperative core, mechanisms, fair allocation, liquidity and consensus (862–866).**
+  Rothschild–Stiglitz convex order for all concave utilities and the log-optimal Kelly equity-only
+  portfolio (862); nonempty Core and Shapley allocations for cooperative ownership funds (863);
+  dominant-strategy VCG project funding and stable investor–enterprise matching (864); `α`-fair
+  ownership distribution with envy-free/proportional division limits (865); interest-free secondary
+  equity market-making bounds and Aumann common-knowledge agreement for attester verification (866).
+- **Stage 845's several-fund bound is not necessary (867).** Several-fund returns are proved unique
+  unconditionally for every `n ≥ 0`, with a witness violating `n_f L_f < m_f²` that still has a unique
+  equilibrium — closing that boundary positively.
+- **The `RRA = 1` boundary is sharp for non-CRRA overlap economies (868).** An explicit `C¹` bonus with
+  `RRA > 1` makes the single-household Law of Demand fail, and a concrete symmetric two-household
+  economy satisfying every existence hypothesis admits three distinct equilibria at prices
+  `(1/2, 1/2)`, `(2/3, 1/3)` and `(1/3, 2/3)` — Stage 851's `RRA ≤ 1` condition cannot be dropped.
+- **Cross-period perfect foresight (869).** Unbounded multi-period equilibrium combining physical
+  storage and endogenous ownership inheritance over arbitrary finite horizons, exact storage/equity
+  Euler equations, backward no-bubble dividend valuation, and a stationary infinite-horizon
+  equilibrium (`v* = (β μ / (1 − β μ)) D`) optimal among all non-negative debt-free paths.
+- **Gross substitutes derived from CES preferences, with the sharp `σ = 1` boundary (870).** For
+  heterogeneous CES with every `σ_i ≥ 1`, strict gross substitutes, homogeneity and Walras' law are
+  derived from utility maximisation, unlocking global uniqueness on `PFin`; for every `σ < 1` gross
+  substitutes fail, and `σ = 1/3` exhibits three distinct normalised equilibria.
+- Not claimed: global uniqueness outside certified balls or the stated gross-substitutes conditions;
+  convergence without minorization in 861; general (non-CES, non-stationary) perfect-foresight
+  uniqueness; or real-world custody, attester honesty, legal title, calibration, or Shariah review.
+
+## Previous release: Stages 852–857 (v2.19)
 
 6 modules (44 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`852_*.md` to `857_*.md`); release notes:
@@ -239,7 +282,7 @@ Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`852_*.md
   independent or trusted challenge check; removal of aggregate physical revenue risk by nonlinear
   ownership; or real-world custody, legal title, or Shariah review.
 
-## Previous release: Stages 846–851 (v2.18)
+## Earlier release: Stages 846–851 (v2.18)
 
 6 modules (43 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`846_*.md` to `851_*.md`); release notes:
@@ -956,7 +999,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–857).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249 and 250–870).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

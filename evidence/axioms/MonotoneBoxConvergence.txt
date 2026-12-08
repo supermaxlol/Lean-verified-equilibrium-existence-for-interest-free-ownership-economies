@@ -1,0 +1,22 @@
+'MonotoneBoxConvergence.BoydWongCore.IsBoydWongGauge.existsUnique_fixedPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.BoydWongCore.IsBoydWongGauge.existsUnique_fixedPointOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.BoydWongCore.not_lipschitzWith_sublinearBoydWongMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.OrthantCore.existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.OrthantCore.existsUnique_fixedPt_and_tendsto_of_isCooperativeOn_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.forward_ownership_boydWong_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneBoxConvergence.positive_monotone_forward_box_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonotoneBoxConvergence.cooperative_two_fund_return_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

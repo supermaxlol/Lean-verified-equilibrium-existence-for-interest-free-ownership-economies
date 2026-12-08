@@ -1,0 +1,20 @@
+'ConvexOrderRiskSharing.IsConvexOrderLe.integral_id_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexOrderRiskSharing.isConvexOrderLe_iff_forall_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexOrderRiskSharing.convexOrder_dirac_barycentricBalayageMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConvexOrderRiskSharing.isLogOptimalPortfolio_iff_integral_div_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConvexOrderRiskSharing.supermartingale_compoundedPortfolioWealth_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConvexOrderRiskSharing.integral_compoundedPortfolioWealth_div_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConvexOrderRiskSharing.kelly_equity_kuhn_tucker_and_numeraire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

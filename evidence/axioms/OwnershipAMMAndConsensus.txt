@@ -1,0 +1,16 @@
+'OwnershipAMMAndConsensus.AMMCore.ConstantFunctionMarketMaker.buyRateAt_succ_eq_sellRateAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipAMMAndConsensus.AMMCore.marginalRate_cpmmPriceGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipAMMAndConsensus.AMMCore.buyRate_cpmmPriceGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipAMMAndConsensus.AMMCore.sellRate_cpmmPriceGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipAMMAndConsensus.AumannCore.aumann_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipAMMAndConsensus.AumannCore.exists_counterexample_without_common_knowledge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipAMMAndConsensus.interest_free_cfmm_liquidity_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipAMMAndConsensus.attester_common_knowledge_consensus_and_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

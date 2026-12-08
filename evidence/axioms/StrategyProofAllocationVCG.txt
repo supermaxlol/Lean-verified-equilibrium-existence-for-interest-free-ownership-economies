@@ -1,0 +1,24 @@
+'StrategyProofAllocationVCG.VCGCore.ReverseProcurementVCG.procurement_informationRent_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.QuasilinearCore.isDSIC_clarkePayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.QuasilinearCore.isExPostIROn_clarkePayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.QuasilinearCore.not_isDSIC_zero_of_maximizesWelfare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.MatchingCore.nonempty_stableMatchings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.MatchingCore.isSome_eq_of_isStableMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategyProofAllocationVCG.investor_enterprise_stable_matching_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
