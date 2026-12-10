@@ -1,0 +1,7 @@
+'SelfReproduction.leontief_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.reproduction_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.ownership_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.owner_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.no_reproduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.no_reproduction_one_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReproduction.one_good_stock' depends on axioms: [propext, Classical.choice, Quot.sound]

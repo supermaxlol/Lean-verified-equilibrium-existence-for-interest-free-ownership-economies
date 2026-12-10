@@ -1,0 +1,8 @@
+'ClosedProducedPath.PFClosedEconomy.perturb_budRHS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.PFClosedEconomy.wealth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.PFClosedEconomy.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.PFClosedEconomy.opt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.PFClosedEconomy.seq_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.PFClosedEconomy.closed_equilibrium_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

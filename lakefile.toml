@@ -388,5 +388,6 @@ roots = [
   "ReserveChoice", "JointConstitution", "EnergyConstitution", "UnifiedConstitution", "ConstitutionUnique", "MultiFund", "ConstitutionTransition", "StepMultiState", "ForwardUnique", "RegimeChange", "DynamicEconomy", "SequentialEconomy", "ProductiveOwnershipGE", "GrossSubstitutes", "InfiniteSequential", "MoneyFX", "MultiFundUnique",
   "IntegratedOwnershipEconomy", "DynamicIntegratedEconomy", "IntegratedMonetaryFX", "ConcaveSMDImpossibility", "LogShockUnboundedR", "UniquenessBoundaries",
   "OwnershipLiquidityEfficiency", "RiskSharingContracts", "EndogenousEntryScale", "AdversarialEvidenceGE", "PriceOfTimeAndRiba", "DrezeScaleInvariance",
-  "RadiiPolynomialCertifiedGE", "MonotoneBoxConvergence", "SupermodularFundCompetition", "AverageRewardReserveControl", "ConvexOrderRiskSharing", "OwnershipFundCore", "StrategyProofAllocationVCG", "AlphaFairOwnershipDistribution", "OwnershipAMMAndConsensus", "SeveralFundSharpness", "LogPlusOverlapBoundary", "PerfectForesightOwnershipPath", "CESGrossSubstitutesBoundary"
+  "RadiiPolynomialCertifiedGE", "MonotoneBoxConvergence", "SupermodularFundCompetition", "AverageRewardReserveControl", "ConvexOrderRiskSharing", "OwnershipFundCore", "StrategyProofAllocationVCG", "AlphaFairOwnershipDistribution", "OwnershipAMMAndConsensus", "SeveralFundSharpness", "LogPlusOverlapBoundary", "PerfectForesightOwnershipPath", "CESGrossSubstitutesBoundary",
+  "ProducedCapitalPath", "FundedProducedPath", "ClosedProducedPath", "HawkinsSimon", "SelfReproduction", "ReproducibleFundedEconomy"
 ]

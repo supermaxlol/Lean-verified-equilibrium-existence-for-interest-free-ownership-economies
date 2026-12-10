@@ -1,8 +1,8 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (8 December 2026, v2.20)
+## Current position (10 December 2026, v2.21)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–870 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–877 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -199,6 +199,21 @@ Stages 867–870 are original and close the four remaining pure-mathematics rows
 - **870.** Strict gross substitutes are **derived** from heterogeneous CES preferences exactly when
   every `σ_i ≥ 1`; for every `σ < 1` they fail, with a three-equilibrium `σ = 1/3` witness.
 
+### Produced capital, zero outside endowments and reproduction (872–877, v2.21)
+
+These stages build a self-reproducing ownership economy in four steps:
+
+- **872.** Goods are made from goods through a general non-negative input-output matrix `A`, and a
+  perfect-foresight equilibrium exists. Stage 869 is the case `A = diag γ`.
+- **873.** A pass-through fund sits in every date budget and balances at every date.
+- **874.** Outside endowments may be zero at every date, given survival.
+- **875–876.** Productive `A` (Hawkins–Simon) gives a stationary reproduction path from one initial
+  stock and ownership prices with a residual return; non-productive `A` gives no reproduction.
+- **877.** All of these are stated together for one `A`.
+
+Next in this line: prove that the equilibrium path of 874 follows the reproduction path of 876; carry
+fund reserves across dates through the technology; and extend to an infinite horizon.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than
@@ -227,7 +242,8 @@ or claims law, the payment criterion and the welfare objective. A model cannot d
 Positive valuation of unbacked fiat money in an infinite horizon outside the OLG class (Stages 369–385);
 uniqueness of the forward fixed point (795) outside contraction, monotone strict sub-homogeneity, and antitone
 strict sub-inverse-homogeneity; general perfect-foresight uniqueness and non-stationary infinite-horizon existence
-for arbitrary non-additive preferences; gross substitutes beyond the CES `σ ≥ 1` class of Stage 870; and the
+for arbitrary non-additive preferences; gross substitutes beyond the CES `σ ≥ 1` class of Stage 870; that the
+produced-capital equilibrium path (874) is the reproduction path (876), and an infinite horizon for it; and the
 multi-cycle endogenous trade/contribution questions noted in `docs/INTEGRATION_STATUS.md` §5.
 
 Outside the formal model, unchanged: authentication, attester honesty, asset existence, custody, legal title, real

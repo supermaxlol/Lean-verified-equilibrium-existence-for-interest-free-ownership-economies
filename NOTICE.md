@@ -41,3 +41,11 @@ Lean 4.35 standard Mathlib imports (zero custom axioms and zero megatheorems, ve
 strictly on `[propext, Classical.choice, Quot.sound]`) and extended with original
 ownership general-equilibrium bridge theorems stated in each stage note. Stages 867–870
 are original to this repository and carry no third-party code.
+
+## Reference (Stage 875)
+
+`formal/HawkinsSimon.lean` proves the Hawkins–Simon equivalence as stated in M. H. Trinh,
+N.-M. Le-Phan and H.-S. Ahn, *The networked input-output economic problem* (arXiv:2412.13564),
+which is also formalised in `google-deepmind/formal-papers-2024` (`hawkinsSimon_tfae`). The proofs
+in this repository are independent, use only Mathlib, and copy no code from that repository.
+Stages 872–874 and 876–877 are original to this repository and carry no third-party code.

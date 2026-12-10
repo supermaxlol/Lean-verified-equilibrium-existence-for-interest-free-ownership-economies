@@ -1,0 +1,3 @@
+'FundedProducedPath.fund_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundedProducedPath.fund_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundedProducedPath.funded_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

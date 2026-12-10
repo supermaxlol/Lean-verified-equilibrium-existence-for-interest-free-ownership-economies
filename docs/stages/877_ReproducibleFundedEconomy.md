@@ -1,0 +1,18 @@
+# Stage 877 — ReproducibleFundedEconomy (joining the funded closed equilibrium and reproduction)
+
+File: [`formal/ReproducibleFundedEconomy.lean`](../../formal/ReproducibleFundedEconomy.lean) (4 audited declarations; imports ClosedProducedPath, FundedProducedPath, HawkinsSimon, SelfReproduction). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+
+## Why this stage
+
+Stages 872 to 876 were proved one by one. This stage states them together for one technology `A`.
+
+## Proved
+
+- **Fund in the closed economy (`fund_wealth`, `fund_balancedC`)**: the Stage 873 fund pools the date-0 stock and the founding stakes of the Stage 874 economy. Each household's wealth obeys the funded identity, and the fund balances.
+- **Bridge (`productive_bridge`)**: Hawkins–Simon productivity of `A` gives the productivity used in Stage 876.
+- **Joined statement (`joined_economy`)**: for one productive `A`, (I) the funded closed economy has an equilibrium with the funded wealth identity and a balanced fund; (II) `1 - A` is invertible with a non-negative inverse, and quantities and prices are unique; (III) every non-negative consumption has a reproducing gross output.
+
+## Not claimed
+
+- That the equilibrium path of (I) is the reproduction path of (III). This is the main open item.
+- An infinite horizon, or production sets `Y` derived from `A`. `Y` is still a primitive.

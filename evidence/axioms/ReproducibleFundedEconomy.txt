@@ -1,0 +1,4 @@
+'ReproducibleFundedEconomy.fund_wealth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproducibleFundedEconomy.fund_balancedC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproducibleFundedEconomy.productive_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproducibleFundedEconomy.joined_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
