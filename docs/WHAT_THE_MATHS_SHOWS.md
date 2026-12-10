@@ -5,6 +5,51 @@ foundations to what the models say *against* the interest-free case. Stage numbe
 to `docs/stages/` (Stages 250 on) and to `docs/PROGRAMME_STATUS.md` (earlier stages).
 Each stage states its own setting and limits; read them before quoting a result.
 
+## Where we stand (v2.23, December 2026)
+
+**In one sentence:** we have built, and a computer has checked, a complete economy that runs on
+ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
+how new ownership is shared. Every step is proved, and so are the places where it fails.
+
+What has been proved, from the ground up:
+
+1. **Markets clear with no interest rate.** A competitive equilibrium exists with positive prices,
+   binding budgets and exact clearing. Both welfare theorems hold. Time value comes from patience,
+   not from a lending rate. This holds with many households, incomplete markets, many dates and
+   production (Stages 183–390).
+2. **One economy holds all the pieces at once.** Households, enterprises, competing funds, energy
+   allocation, reserves and secondary share trading sit in one simultaneous equilibrium. It runs
+   over time with perfect foresight and no debt or forward contracts (Stages 846, 852, 869).
+3. **The economy rebuilds its own capital.** Goods are made from goods. Outside endowments can be
+   zero. A productive technology reproduces its inputs from one initial stock, and the exact
+   condition for this (Hawkins–Simon) is proved (Stages 872–877).
+4. **It is a lasting equilibrium, and it grows.** Over an infinite horizon the reproduction path is
+   an equilibrium in which every household does as well as it possibly can. The economy grows at a
+   positive rate while a fund owns part of the capital and carries it forward as a reserve
+   (Stages 878–880).
+5. **It decides who owns the future.** Patient savers gain ownership under pro rata issuance. An
+   equal part in issuance puts a floor under everyone. A rule that responds to concentration
+   settles near equal shares, which no fixed rule can do. When households vote on the rule, the
+   vote picks one fixed rule and never switches, and who gets the votes decides the outcome
+   (Stages 356, 881–882).
+
+**Why this is not nothing.**
+
+- **Scale.** 725 Lean modules and 5,038 audited results, each resting only on the three standard
+  axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
+  economic theory. Anyone can rebuild it from source.
+- **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
+  kept the loan contract. This work takes it out and still gets equilibrium, efficiency, growth
+  and capital reproduction.
+- **It proves its own limits.** Each positive result comes with a proved failure case: where debt
+  appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
+  issuance rule works. A reviewer can see exactly where the claims stop.
+
+**Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
+Enterprise capacity and the labour growth rate are given, so the economy does not start from
+nothing. Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion
+or a Shariah ruling.
+
 ## 1. The economy is coherent without interest
 
 - **Equilibrium exists without a risk-free asset.** Brouwer and Kakutani give
