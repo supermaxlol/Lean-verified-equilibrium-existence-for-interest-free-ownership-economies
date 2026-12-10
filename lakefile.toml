@@ -389,5 +389,5 @@ roots = [
   "IntegratedOwnershipEconomy", "DynamicIntegratedEconomy", "IntegratedMonetaryFX", "ConcaveSMDImpossibility", "LogShockUnboundedR", "UniquenessBoundaries",
   "OwnershipLiquidityEfficiency", "RiskSharingContracts", "EndogenousEntryScale", "AdversarialEvidenceGE", "PriceOfTimeAndRiba", "DrezeScaleInvariance",
   "RadiiPolynomialCertifiedGE", "MonotoneBoxConvergence", "SupermodularFundCompetition", "AverageRewardReserveControl", "ConvexOrderRiskSharing", "OwnershipFundCore", "StrategyProofAllocationVCG", "AlphaFairOwnershipDistribution", "OwnershipAMMAndConsensus", "SeveralFundSharpness", "LogPlusOverlapBoundary", "PerfectForesightOwnershipPath", "CESGrossSubstitutesBoundary",
-  "ProducedCapitalPath", "FundedProducedPath", "ClosedProducedPath", "HawkinsSimon", "SelfReproduction", "ReproducibleFundedEconomy", "StationaryOwnershipEquilibrium", "BalancedGrowth", "GrowingFundedEquilibrium", "ReciprocalOwnership"
+  "ProducedCapitalPath", "FundedProducedPath", "ClosedProducedPath", "HawkinsSimon", "SelfReproduction", "ReproducibleFundedEconomy", "StationaryOwnershipEquilibrium", "BalancedGrowth", "GrowingFundedEquilibrium", "ReciprocalOwnership", "VotedOwnership"
 ]

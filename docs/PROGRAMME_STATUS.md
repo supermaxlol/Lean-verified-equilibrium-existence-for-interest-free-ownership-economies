@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.22: 724 Lean modules, 5,025 audited declarations, Stages up to 881, Stage 871 unused; 0 errors, 0 warnings).
+As of 11 December 2026 (release v2.23: 725 Lean modules, 5,038 audited declarations, Stages up to 882, Stage 871 unused; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Since 6 November 2026: Stages 388–881
+## Since 6 November 2026: Stages 388–882
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -31,6 +31,7 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Produced capital, zero outside endowments and reproduction (872–877, v2.21) | Perfect-foresight equilibrium with a general input-output matrix `A`, Stage 869 as `A = diag γ` (872); a pass-through fund with rates `τ` and evidence shares `σ` in every date budget, balanced at every date (873); equilibrium with zero outside endowments at every date under survival, by a `1/(n+1)` limit (874); Hawkins–Simon: `A` productive iff `1 - A` has a non-negative inverse, unique quantities and prices (875); a stationary reproduction path from one initial stock, ownership prices with a residual return `π`, and the exact failure boundary (876); all of these stated together for one `A` (877). | The equilibrium path of 874 is not proved to be the reproduction path of 876; finite horizon only; the fund keeps no reserves across dates; enterprise capacity `Y` is a primitive. |
 | Stationary equilibrium and balanced growth (878–879, v2.22) | Over an infinite horizon with `β (1 + π) = 1`, the reproduction path of 876 is an equilibrium: labour, goods and ownership clear at every date and each household's stationary plan beats every feasible debt-free path (878); a productive technology grows at a positive rate forever, with an exact failure boundary (879). | No convergence from 874 to 878; one basket and fixed labour; balanced growth is not shown to be an equilibrium. |
 | Growing funded equilibrium and reciprocal rules (880–881, v2.22) | With labour growth `γ` and `β (1 + π) = 1 + γ`, an equilibrium grows forever while a fund owns part of the capital and carries it as a reserve (880); an issuance rule that responds to concentration settles within the band and pro rata, which no fixed rule does; the concentration index is not an exact macro state when patience differs (881). | Growth rate given; one threshold rule; no convergence from 874 |
+| Voted ownership (882, v2.23) | Shares are a distribution; the saving rate equals patience, and pro rata compounding drives less patient shares to zero while an equal part floors them; a myopic majority vote on the issuance mix picks the most mixed rule or pure pro rata by weight below versus above the mean, and never switches. | Myopic voters; patience given; joint path with issuance not solved |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 724 Lean modules and 5,025 audited results. Each one uses
+- **Every step is machine-checked.** 725 Lean modules and 5,038 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -203,7 +203,27 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 878–881 (v2.22)
+## New in this release: Stage 882 (v2.23)
+
+1 module (13 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Statements and limits: [`docs/stages/882_VotedOwnership.md`](docs/stages/882_VotedOwnership.md); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.23.md`](docs/RELEASE_NOTES_2026-12-11_v2.23.md).
+
+- **Shares are a distribution.** The number of households is the size of the household type, and
+  issuance keeps shares non-negative and summing to one.
+- **Saving comes from patience.** The log saver's optimal rule saves the fraction `β` of wealth, so
+  saving rates are derived, not assumed. With optimal saving and pro rata compounding, every less
+  patient household's share tends to zero. An equal part in issuance puts a floor under every share.
+- **A vote on the rule.** Households below the equal share vote for more mixing and those above vote
+  for pro rata. So the most mixed rule or pure pro rata wins every pairwise vote, by weight below
+  versus above the mean. No household ever crosses the mean, so the voted rule never changes. With
+  shares `(3/5, 1/5, 1/5)`, one vote per household mixes; votes weighted by shares freeze the
+  distribution forever.
+- So a self-interested vote never reproduces the switch of Stage 881: it always picks a fixed rule.
+- Not claimed: voters look one date ahead; patience and the return are given; the joint path with
+  optimal saving and issuance at every date is not solved.
+
+## Previous release: Stages 878–881 (v2.22)
 
 4 modules (21 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`878_*.md` to `881_*.md`); release
@@ -226,9 +246,9 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.22.md`](docs/RELEASE_NOTES_2026-12-11_
   within the band and issuance is pro rata. No fixed rule does both. The concentration index alone is
   not an exact macro state when patience differs across households.
 - Not claimed: convergence of the finite-horizon equilibrium of 874 to these paths; the largest growth
-  rate; a modelled vote over the issuance rule. Tastes are one basket; labour growth is given.
+  rate; a modelled vote over the issuance rule (now Stage 882). Tastes are one basket; labour growth is given.
 
-## Previous release: Stages 872–877 (v2.21)
+## Earlier release: Stages 872–877 (v2.21)
 
 6 modules (28 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Stage 871 is not used. Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`872_*.md` to
@@ -1054,7 +1074,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–881).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–882).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

@@ -59,6 +59,7 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 879 | `BalancedGrowth` | If some `q` has `q ≤ (1 + γ) q A` and `q · c > 0`, no stock supports balanced growth at factor `1 + γ` (`no_balanced_growth`). | A productive `A` supports balanced growth at some `γ > 0` with positive stock and consumption (`positive_balanced_growth`). |
 | 880 | `GrowingFundedEquilibrium` | Without `β (1 + π) = 1 + γ` the growing plan is not shown optimal; the failure side of 879 applies to the growth hypothesis. | If `(1 + γ) A` is productive, `(1 + π) A` is productive by rows and `β (1 + π) = 1 + γ`, a growing equilibrium with a reserve-carrying fund exists (`growing_funded_equilibrium`). |
 | 881 | `ReciprocalOwnership` | If a share starts more than `c` from equal, no fixed issuance rule ends within `c` and pro rata (`no_fixed_rule`); the Herfindahl index has no exact transition rule when saving rates differ (`macro_not_exact`). | The reciprocal rule ends within `c` of equal and pro rata from any start (`reciprocal_settles`). |
+| 882 | `VotedOwnership` | Under pro rata compounding with optimal saving, a less patient household's share tends to zero (`impatient_share_vanishes`); a myopic vote never switches rules (`vote_constant_fixed_weights`, `vote_constant_share_weighted`), so it never reaches the 881 goal from outside the band. | An equal part floors every share (`equal_part_positive`); the most mixed rule wins every pairwise vote iff weight below the mean exceeds weight above (`low_beats_iff`). |
 
 ## Why these matter
 

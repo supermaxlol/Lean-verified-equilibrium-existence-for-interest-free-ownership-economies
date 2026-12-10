@@ -222,7 +222,15 @@ These stages build a self-reproducing ownership economy in four steps:
   fixed rule does both; the concentration index is not an exact macro state when patience differs.
 
 Next in this line: prove that the finite-horizon equilibrium of 874 converges to the stationary state
-of 878 and to the growing path of 880; let a modelled vote choose the issuance rule of 881.
+of 878 and to the growing path of 880.
+
+### Voted ownership (882, v2.23)
+
+- **882.** Shares are a distribution; saving rates come from patience; a myopic majority vote on the
+  issuance mix picks the most mixed rule or pure pro rata and never switches.
+
+Next in this line: solve the joint path with optimal saving and issuance at every date; let voters
+look ahead; put prices in the issuance step.
 
 ### Earlier next milestone (v2.17, kept as written)
 
