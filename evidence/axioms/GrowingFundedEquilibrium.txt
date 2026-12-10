@@ -1,0 +1,4 @@
+'GrowingFundedEquilibrium.mulVec_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingFundedEquilibrium.growth_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingFundedEquilibrium.growth_productive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingFundedEquilibrium.growing_funded_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

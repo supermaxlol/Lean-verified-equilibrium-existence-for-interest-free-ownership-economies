@@ -55,6 +55,10 @@ hold, usually under an extra condition. The extra condition is needed, not a wea
 | 868 | `LogPlusOverlapBoundary` | For non-CRRA `LogPlusOverlap` with `RRA > 1`, equilibrium uniqueness fails inside `GEq`: the explicit `gRamp` economy has three distinct equilibria at `(1/2, 1/2)`, `(2/3, 1/3)`, `(1/3, 2/3)` (`logplus_rra_gt_one_three_equilibria`), and the single-household Law of Demand fails by `29/6936`. | Under `RRA ≤ 1` (`w ↦ w g'(w)` non-decreasing) state wealths and active prices are unique (851, `logplus_le_one_sharp_boundary` package). |
 | 870 | `CESGrossSubstitutesBoundary` | CES excess demand with `σ < 1` never satisfies strict gross substitutes on `PFin` (`ces_below_one_fails_grossSub`); at `σ = 1/3` there are three distinct strictly positive normalised equilibria (`ces_below_one_three_equilibria`). | For heterogeneous CES with every `σ_i ≥ 1`, gross substitutes hold and the equilibrium on `PFin` is unique (`cesExcess_grossSub_of_ge_one`, `ces_unique_equilibrium_on_PFin`). |
 | 876 | `SelfReproduction` | If some row vector `q` has `q A ≥ q` and `q · c > 0`, no non-negative gross output meets `x = A x + c` (`no_reproduction`); a one-good economy with `A = 1` reproduces no positive consumption (`no_reproduction_one_good`). | If `A` is productive, every non-negative consumption has a reproducing stock (`leontief_solution`, `reproduction_path`); productivity is equivalent to a non-negative inverse of `1 - A` (875, `hawkins_simon`). |
+| 878 | `StationaryOwnershipEquilibrium` | If some `q` has `q A ≥ q` and `q · cb > 0`, no stock reproduces a positive multiple of the basket, so no stationary equilibrium with positive consumption exists (`no_stationary_equilibrium`). | If `A` and `(1 + π) A` are productive and `β (1 + π) = 1`, the reproduction path is a stationary ownership equilibrium (`stationary_ownership_equilibrium`). |
+| 879 | `BalancedGrowth` | If some `q` has `q ≤ (1 + γ) q A` and `q · c > 0`, no stock supports balanced growth at factor `1 + γ` (`no_balanced_growth`). | A productive `A` supports balanced growth at some `γ > 0` with positive stock and consumption (`positive_balanced_growth`). |
+| 880 | `GrowingFundedEquilibrium` | Without `β (1 + π) = 1 + γ` the growing plan is not shown optimal; the failure side of 879 applies to the growth hypothesis. | If `(1 + γ) A` is productive, `(1 + π) A` is productive by rows and `β (1 + π) = 1 + γ`, a growing equilibrium with a reserve-carrying fund exists (`growing_funded_equilibrium`). |
+| 881 | `ReciprocalOwnership` | If a share starts more than `c` from equal, no fixed issuance rule ends within `c` and pro rata (`no_fixed_rule`); the Herfindahl index has no exact transition rule when saving rates differ (`macro_not_exact`). | The reciprocal rule ends within `c` of equal and pro rata from any start (`reciprocal_settles`). |
 
 ## Why these matter
 
@@ -87,7 +91,7 @@ dropped:
 - shareholder-MRS weights for per-date rescale invariance (857);
 - Doeblin minorization for average-reward span contraction (861);
 - `RRA ≤ 1` for `LogPlusOverlap` uniqueness, and `σ ≥ 1` for CES gross substitutes (868, 870);
-- a productive input-output matrix for reproduction (876).
+- a productive input-output matrix for reproduction (876), stationary equilibrium (878) and balanced growth (879), the growing funded equilibrium (880).
 
 Together with the positive results, they give the exact boundary of what holds.
 

@@ -1,6 +1,6 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (10 December 2026, v2.21)
+## Current position (11 December 2026, v2.22)
 
 The 6 November roadmap below is kept as written. Since then, Stages 388–877 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
@@ -211,8 +211,18 @@ These stages build a self-reproducing ownership economy in four steps:
   stock and ownership prices with a residual return; non-productive `A` gives no reproduction.
 - **877.** All of these are stated together for one `A`.
 
-Next in this line: prove that the equilibrium path of 874 follows the reproduction path of 876; carry
-fund reserves across dates through the technology; and extend to an infinite horizon.
+### Stationary equilibrium, growth with a fund, reciprocal rules (878–881, v2.22)
+
+- **878.** Over an infinite horizon, with `β (1 + π) = 1`, the reproduction path of 876 is an
+  equilibrium: markets clear at every date and stationary plans beat every feasible debt-free path.
+- **879.** A productive technology grows at some positive rate forever; the failure boundary is exact.
+- **880.** With labour growing at `γ` and `β (1 + π) = 1 + γ`, an equilibrium grows forever while a
+  fund owns part of the capital and carries it across dates as a reserve.
+- **881.** An issuance rule that responds to concentration settles within the band and pro rata; no
+  fixed rule does both; the concentration index is not an exact macro state when patience differs.
+
+Next in this line: prove that the finite-horizon equilibrium of 874 converges to the stationary state
+of 878 and to the growing path of 880; let a modelled vote choose the issuance rule of 881.
 
 ### Earlier next milestone (v2.17, kept as written)
 

@@ -33,7 +33,7 @@ We proved that it can, and a computer checked every step.**
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 720 Lean modules and 5,004 audited results. Each one uses
+- **Every step is machine-checked.** 724 Lean modules and 5,025 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -69,7 +69,7 @@ Start with [the detailed status table](docs/PROGRAMME_STATUS.md),
 | **Secondary ownership liquidity & efficiency boundary (852)** | [`formal/OwnershipLiquidityEfficiency.lean`](formal/OwnershipLiquidityEfficiency.lean): `liquid_ownership_equilibrium`, `liquid_ownership_pareto_efficient`, `capitalized_liquid_efficient_witness` | Stage 846 economy extended by direct non-negative secondary equity holdings `s i j ≥ 0` (no shorting, no debt). Simultaneous equilibrium with exact clearing under strict monotonicity; Pareto efficiency derived endogenously under spanning and interior equity holdings, with a capitalized witness beating autarky for both households. | Two proved failures: inalienable future income (`inalienable_income_inefficient`) and incomplete state span (`incomplete_span_inefficient`). |
 | **Cross-period perfect-foresight ownership path (869)** | [`formal/PerfectForesightOwnershipPath.lean`](formal/PerfectForesightOwnershipPath.lean): `perfect_foresight_equilibrium_exists`, `perfect_foresight_storage_euler`, `perfect_foresight_equity_euler`, `backward_fundamental_equity_value`, `infinite_horizon_stationary_perfect_foresight` | Arbitrary finite households/enterprises/goods and finite horizon; unbounded multi-period equilibrium with zero debt and zero forward sales, storage and ownership inheritance valued at actual future prices; stationary infinite-horizon price `v* = (β μ / (1 − β μ)) D` optimal among all non-negative paths. | No general perfect-foresight uniqueness; infinite-horizon result is the stated stationary log case. |
 | **CES gross-substitutes boundary (870)** | [`formal/CESGrossSubstitutesBoundary.lean`](formal/CESGrossSubstitutesBoundary.lean): `cesDemand_optimal`, `cesExcess_grossSub_of_ge_one`, `ces_unique_equilibrium_on_PFin`, `ces_below_one_fails_grossSub`, `ces_below_one_three_equilibria` | Heterogeneous CES households with every `σ_i ≥ 1`: homogeneity, Walras and strict gross substitutes derived from maximisation; exact global uniqueness on `PFin`. | `σ < 1` fails for every `σ ∈ (0, 1)`; `σ = 1/3` has three distinct normalised equilibria. |
-| **Produced capital, zero outside endowments and reproduction (872–877)** | [`formal/ClosedProducedPath.lean`](formal/ClosedProducedPath.lean), [`formal/SelfReproduction.lean`](formal/SelfReproduction.lean), [`formal/ReproducibleFundedEconomy.lean`](formal/ReproducibleFundedEconomy.lean): `closed_equilibrium_exists`, `reproduction_path`, `no_reproduction`, `joined_economy` | Finite households, enterprises, goods and horizon; goods made from goods by a non-negative input-output matrix `A`; outside endowments may be zero at every date given survival (some enterprise can produce every good at every date); a pass-through fund in every date budget; productive `A` (Hawkins–Simon) gives a stationary reproduction path from one initial stock, with ownership prices carrying a residual return. | The equilibrium path is not proved to be the reproduction path; finite horizon only; enterprise capacity `Y` is a primitive. |
+| **Produced capital, zero outside endowments and reproduction (872–877)** | [`formal/ClosedProducedPath.lean`](formal/ClosedProducedPath.lean), [`formal/SelfReproduction.lean`](formal/SelfReproduction.lean), [`formal/ReproducibleFundedEconomy.lean`](formal/ReproducibleFundedEconomy.lean): `closed_equilibrium_exists`, `reproduction_path`, `no_reproduction`, `joined_economy` | Finite households, enterprises, goods and horizon; goods made from goods by a non-negative input-output matrix `A`; outside endowments may be zero at every date given survival (some enterprise can produce every good at every date); a pass-through fund in every date budget; productive `A` (Hawkins–Simon) gives a stationary reproduction path from one initial stock, with ownership prices carrying a residual return. | The finite-horizon equilibrium path is not proved to converge to the reproduction path; the reproduction path is an infinite-horizon stationary equilibrium (878) and can grow at a positive rate (879); enterprise capacity `Y` is a primitive. |
 | **Multi-household, multi-firm Arrow–Debreu & sequential GE without debt (261, 839–840)** | [`formal/ArrowDebreuGeneral.lean`](formal/ArrowDebreuGeneral.lean), [`formal/DynamicEconomy.lean`](formal/DynamicEconomy.lean), [`formal/SequentialEconomy.lean`](formal/SequentialEconomy.lean): `ArrowDebreu.Economy.efficient_equilibrium`, `DynamicEconomy.general_dynamic`, `SequentialEconomy.SeqEconomy.sequential_equilibrium` | Arbitrary finite `I, J, D, G`; compact convex production sets `Y j` (`0 ∈ Y j`); continuous semistrictly quasi-concave utilities. Proves Pareto-efficient dated/event-tree equilibrium with non-negative dividends (839) and date-by-date sequential equilibrium with funded capital calls and owner solvency (840). | Finite goods and dates; weak clearing (`≤`, exact on positive-price goods); date-by-date equilibrium need not be efficient. |
 | **Uncapped heterogeneous CRRA overlapping-payoff markets (189)** | [`formal/CRRAOwnershipLimit.lean`](formal/CRRAOwnershipLimit.lean): `OwnershipLimit.nonnegative_initial_ownership_equilibrium` | Arbitrary finite households `H`, assets `J`, states `S`, heterogeneous curvatures `γ_i > 0`, nonnegative initial shares `a0 i j ≥ 0` (including initially assetless households), full column-rank payoffs. Proves exact clearing (`=`), binding budgets, strictly positive prices, and global optimality with no portfolio caps or share floors. | Positive current endowments and background incomes; payoffs supplied; multiplicity proved possible in Stage 191 (`OverlapMultipleEquilibria`). |
 | **Sequential incomplete-market GEI on event trees for all `γ_i > 0` (390, 574–579)** | [`formal/LowRiskEquilibrium.lean`](formal/LowRiskEquilibrium.lean): `LowRiskEquilibrium.crra_equilibrium_exists` | Arbitrary finite households `I` with any `γ_i > 0` (`< 1`, `= 1`, `> 1`), arbitrary finite event tree `Nd`, arbitrary finite assets `J` with nonnegative dividends and node-wise non-redundant trade mask. Proves strictly positive traded prices, exact asset and goods clearing (`=`), positive consumption at every node, and global optimality over all masked plans. | Nonnegative dividends, positive node endowments, CRRA preferences. |
@@ -203,7 +203,32 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 872–877 (v2.21)
+## New in this release: Stages 878–881 (v2.22)
+
+4 modules (21 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`878_*.md` to `881_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.22.md`](docs/RELEASE_NOTES_2026-12-11_v2.22.md).
+
+- **The stationary equilibrium is the reproduction path (878).** Households with log utility over a
+  basket, fixed labour and ownership shares live over an infinite horizon. With `β (1 + π) = 1`, the
+  reproduction path of Stage 876 is an equilibrium. Labour, goods and ownership clear at every date.
+  Each household's stationary plan beats every feasible debt-free path. The only asset is ownership of
+  the capital advanced, paid as a residual return.
+- **Balanced growth (879).** A productive technology can grow at some positive rate forever, with
+  positive stock and consumption of every good at every date. The exact failure boundary is proved.
+- **A growing equilibrium with a fund that owns enterprises (880).** Labour grows at rate `γ`. With
+  `β (1 + π) = 1 + γ`, an equilibrium grows at that rate forever. A fund owns a fixed share of the
+  capital, carries that stake from date to date as a reserve, and pays out the rest of its return by
+  evidence shares. Markets clear and the fund's reserve balances at every date. Every household's
+  growing plan beats every feasible debt-free path.
+- **Issuance rules that respond to the distribution (881).** A rule that issues pro rata when shares
+  are near equal, and mixes in an equal part otherwise, settles: from some date on every share is
+  within the band and issuance is pro rata. No fixed rule does both. The concentration index alone is
+  not an exact macro state when patience differs across households.
+- Not claimed: convergence of the finite-horizon equilibrium of 874 to these paths; the largest growth
+  rate; a modelled vote over the issuance rule. Tastes are one basket; labour growth is given.
+
+## Previous release: Stages 872–877 (v2.21)
 
 6 modules (28 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Stage 871 is not used. Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`872_*.md` to
@@ -232,7 +257,7 @@ reproduce its own inputs. There is no loan, bond or forward contract anywhere.
   result for this economy; reserves carried across dates by the fund. Enterprise capacity `Y` remains
   a primitive, so the economy does not start from nothing.
 
-## Previous release: Stages 858–870 (v2.20)
+## Earlier release: Stages 858–870 (v2.20)
 
 13 modules (91 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Stages 858–866 are Lean 4.35 ports of Apache-2.0 `PaperLib` engines (The PaperLib contributors; see
@@ -1029,7 +1054,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–877).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–881).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

@@ -1,0 +1,6 @@
+'StationaryOwnershipEquilibrium.value_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryOwnershipEquilibrium.stationary_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryOwnershipEquilibrium.stationary_ownership_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryOwnershipEquilibrium.no_stationary_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
