@@ -1,0 +1,5 @@
+'TransitionEuler.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.cons_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.transversality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.cons_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

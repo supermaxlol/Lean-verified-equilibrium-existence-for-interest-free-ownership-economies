@@ -1,0 +1,6 @@
+'SolowStep.kss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.kss_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]

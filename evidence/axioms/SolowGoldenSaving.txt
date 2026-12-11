@@ -1,0 +1,3 @@
+'SolowGoldenSaving.log_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowGoldenSaving.golden_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowGoldenSaving.optimal_share_below' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.26, December 2026)
+## Where we stand (v2.27, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -39,11 +39,20 @@ What has been proved, from the ground up:
    tie at the top patience and save the same fraction, their ownership shares converge to equal
    from any start, driven by the equal part of issuance (Stages 939–942).
    Without the equal grant a less patient share tends to zero; with any equal grant nobody
-   vanishes (Stages 903–904) (Stages 356, 881–942).
+   vanishes (Stages 903–904). The transition is now traced holding by holding: with full depreciation the
+   optimal path invests the share αβ of output, satisfies the Euler equation and transversality,
+   and converges to the stationary stock from any start (Stages 945–950, 959); with partial
+   depreciation a fixed saving share converges to its rest stock from any start, and saving the
+   capital share α maximises rest consumption (Stages 951–952, 960). Labour is now chosen:
+   wage-only households work the same hours at any wage, while a capital holder works less and
+   not at all if the wage is low enough (Stages 953–958). With unequal saving fractions,
+   purely pro-rata issuance hands everything to the most frugal saver, while an equal part of
+   issuance gives two savers a unique steady split with the more frugal above half
+   (Stages 955–956, 961–962) (Stages 356, 881–962).
 
 **Why this is not nothing.**
 
-- **Scale.** 785 Lean modules and 5,359 audited results, each resting only on the three standard
+- **Scale.** 805 Lean modules and 5,436 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -260,7 +269,31 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 919–942 (v2.26)
+## New in this release: Stages 943–962 (v2.27)
+
+20 modules (77 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`943_*.md` to `962_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.27.md`](docs/RELEASE_NOTES_2026-12-11_v2.27.md).
+
+- **The transition, holding by holding.** Resources balance at every date from any holdings (943).
+  With full depreciation the optimal path invests the share `αβ` of output, meets Euler and
+  transversality, beats every feasible alternative and converges from any start (945–948, 959);
+  decentralised with wages it is the holder saving `β` of capital income (949), though workers may
+  want to save off the stationary state (950).
+- **Partial depreciation.** A fixed saving share converges to its rest stock from any start (951,
+  952); saving the capital share `α` maximises rest consumption (960).
+- **Labour is chosen.** Households pick hours against leisure, with a corner at zero and an income
+  effect (953, 954); wage-only households work the same hours at any wage, so earlier given labour
+  weights are derived (957), and the capital holder works less, or not at all if the wage is low
+  (958). The closed loop also holds with unequal given labour (944).
+- **Which tie split is reached.** With unequal saving fractions and purely pro-rata issuance the
+  most frugal saver takes everything (955, 956). With an equal part of issuance, two savers have a
+  steady split, it is unique, and the more frugal holds at least half but not everything (961, 962).
+- Not claimed: the optimal path with partial depreciation; convergence to the two-saver split from
+  any start, or with more than two savers; the joint fixed point where the holder's hours feed
+  back into output and wages.
+
+## Previous release: Stages 919–942 (v2.26)
 
 24 modules (84 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`919_*.md` to `942_*.md`); release
@@ -284,7 +317,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.26.md`](docs/RELEASE_NOTES_2026-12-11_
 - Not claimed: convergence from arbitrary wealth in general; tied savers saving unequal fractions;
   unequal patience with three or more households (unconstrained); labour supply chosen by households.
 
-## Previous release: Stages 907–918 (v2.25)
+## Earlier release: Stages 907–918 (v2.25)
 
 12 modules (63 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`907_*.md` to `918_*.md`); release
@@ -1200,7 +1233,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–906).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–962).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

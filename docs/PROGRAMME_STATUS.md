@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.26: 785 Lean modules, 5,359 audited declarations, Stages up to 942, Stage 871 unused; 0 errors, 0 warnings).
+As of 11 December 2026 (release v2.27: 805 Lean modules, 5,436 audited declarations, Stages up to 962, Stage 871 unused; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.26, December 2026)
+## Where we stand (v2.27, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -36,11 +36,11 @@ What has been proved, from the ground up:
    now wages paid from production, capital wears out, and at the stationary state one statement
    holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
    Tied savers saving the same fraction converge to equal shares from any start
-   (Stages 356, 881–942).
+   (Stages 356, 881–962).
 
 **Why this is not nothing.**
 
-- **Scale.** 785 Lean modules and 5,359 audited results, each resting only on the three standard
+- **Scale.** 805 Lean modules and 5,436 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -57,7 +57,7 @@ arbitrary starting wealth is open; the convergence proved covers ownership share
 saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
-## Since 6 November 2026: Stages 388–906
+## Since 6 November 2026: Stages 388–962
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -89,6 +89,8 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Cash shortfalls, transfers, credit, rank and changing rules (895-906, v2.24) | A cash shortfall is an exact zero-sum transfer (895) split by cash shares (896), linear in cash with an exact ceiling (899), closed exactly by interest-free credit `B*` (900); rank order, weak and strict, is kept for any patience (897, 901) and under rules that change every date (906); changing rules converge under equal patience (898, 905); without the grant a less patient share tends to zero, with any equal grant nobody vanishes (903-904); horizon gaps vanish (902). | Interest-bearing credit and who supplies credit not modelled; convergence with unequal patience under changing rules open; nothing claimed when the richer household is less patient. |
 | Saving with no borrowing and the ownership it produces (907-918, v2.25) | The limit `a_t ≥ 0` is imposed and saving is derived: an Euler test proves optimality (907); consuming the grant is optimal when grants grow fast enough (907, 913); extra wealth is spent down by an explicit one-date plan (915); in the stationary state the most patient household holds all capital and the others consume their grants (908), with the return and the unique capital stock set by production (916, 917); the share path from these choices is constant from date 1 with non-savers exactly on the floor (909, 910), strictly below their unconstrained resting shares (918); the unconstrained resting point is unique for any patience, equal exactly when patience is equal (911, 912); the holder's welfare is strictly higher (914). | Convergence with unequal patience and three or more households open; under no borrowing, ties at top patience, several savers, longer spend-down plans and convergence from arbitrary wealth open; grants are given, not wages. |
 | Wages, depreciation, the closed loop, ties and convergence (919-942, v2.26) | Grants are wages from production and resources clear, also with unequal labour (921, 925); with depreciation the stock is unique and consumption is output less replacement (922, 923); at the stationary state production, wages, optimal no-borrowing saving, ownership and reinvestment hold in one statement (927); only the most patient hold capital in a stationary state (924); under a tie any split is stationary and resting ownership is a continuum (919, 930); tied savers saving the same fraction converge to equal shares from any start, and do not under purely pro-rata issuance (939-942); factor shares, issuance levers, labour-weighted issuance, large-economy limits and comparative statics (928, 929, 931-938); longer spend-down plans (920, 926). | Convergence from arbitrary wealth in general open; tied savers with unequal saving fractions open; resource accounting off the stationary state open; labour supply given. |
+| Transition paths and partial depreciation (943-952, 959-960, v2.27) | Resources balance at every date from any holdings by aggregation of budgets (943); with full depreciation the αβ-investment path converges to the stationary stock from any start, meets Euler and transversality, and no feasible path beats it (945-948); decentralised with one holder and wages, while workers may want to save off the stationary state (949, 950); with partial depreciation a fixed saving share converges to its rest stock from any start, saving α maximises rest consumption, and the optimal full-depreciation path is the fixed-share αβ path (951, 952, 959, 960). | Optimal policy with partial depreciation open (fixed share only); several saving households along a transition open. |
+| Labour chosen, and which tie split (944, 953-958, 955-956, 961-962, v2.27) | Closed loop with unequal given labour (944); households choose hours against leisure with a corner and an income effect, holders work less (953, 954); wage-only households choose wage-independent hours, so given weights are derived (957), and the stationary holder works less, or not at all at low wages (958); with unequal saving fractions under pro-rata issuance the most frugal saver takes everything (955, 956), while an equal part gives two savers a unique steady split with the more frugal above half (961, 962). | Joint fixed point of hours, wages and ownership open; convergence to the two-saver split from any start open; more than two savers with unequal fractions open. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

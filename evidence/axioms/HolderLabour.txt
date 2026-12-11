@@ -1,0 +1,3 @@
+'HolderLabour.holder_income_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderLabour.holder_works_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderLabour.holder_idle' depends on axioms: [propext, Classical.choice, Quot.sound]

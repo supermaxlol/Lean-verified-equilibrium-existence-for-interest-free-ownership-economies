@@ -60,6 +60,26 @@
 | 940 | `TieConvergence` | Unequal saving fractions; that equal fractions are chosen. | `gap_vanishes`: the gap between tied savers tends to zero when `γ > 0`, `λ < 1`. |
 | 941 | `TieLimitShares` | The limit under unequal fractions. | `share_limit`: every tied saver's share tends to `M / k`. |
 | 942 | `TieNoMixing` | Unequal saving fractions. | `no_convergence`: with `λ = 1` a date-one gap never closes. |
+| 943 | `PathResources` | That the choices are optimal, or that consumption stays non-negative. Those are the household problem, not the accounting. | `income_total`: total household income is `(1 - δ) K + Y`. Production pays out exactly what it makes, and the undepreciated stock comes back to its owners. |
+| 944 | `ClosedLoopLabour` | Labour is still given, not chosen. The statement is at the stationary state; the date-by-date accounting off it is Stage 943. | the closed loop with unequal labour |
+| 945 | `TransitionPath` | Optimality of the policy is Stage 946 (Euler equation and transversality; sufficiency among all feasible paths is not proved). Depreciation below one and several households with unequal patience are not covered. | `path_pos`: the stock stays positive. |
+| 946 | `TransitionEuler` | That these conditions make the path optimal among all feasible paths (sufficiency) is not proved in this stage. Several households, depreciation below one, and wages are not covered. | `resources`: `c_t + K_{t+1} = A K_t^α` at every date. With `δ = 1` nothing is left of the old stock, so output splits into consumption and next-date capital. |
+| 947 | `TransitionOptimal` | The limit statement is Stage 948. | `rpow_concave`: `a^α ≤ b^α + α b^(α-1) (a - b)` for `a, b > 0`, `0 ≤ α ≤ 1`. |
+| 948 | `TransitionValue` | Depreciation below one, several households, and paths whose utility sums do not converge. | `log_cons`: `log c_t = log ((1 - α β) A) + α log K_t`. |
+| 949 | `TransitionWages` | That the other households are right not to save along the path. Stage 950 shows this fails when capital starts low. | `rgross_one`: with `δ = 1`, `R(K)` is the marginal product. |
+| 950 | `TransitionWorkersSave` | The equilibrium transition with several saving households. That is open. | `mpk_large`: if `K^(1-α) < b α A`, then `b · α A K^(α-1) > 1`. |
+| 951 | `SolowStep` | The saving share `s` is fixed, not chosen. Convergence is Stage 952. | `kss_pos`, `kss_pow`: the rest stock `K_s = (s A / δ)^(1/(1-α))` is positive and `K_s^(1-α) = s A / δ`. |
+| 952 | `SolowConverge` | That the fixed share `s` is optimal. With `δ < 1` the optimal policy has no closed form; its convergence is open. With `s = α β` and `δ = 1` this is the optimal path of Stages 945 to 948. | `up`: from below the rest stock, the path rises and stays below it. |
+| 953 | `LabourChoice` | Labour supply inside the full economy, where `w` and `m` depend on the capital stock. Stage 954 gives the corner case and how labour responds to non-labour income. | `lstar_mem`: when `φ m ≤ w`, the choice `ℓ* = (w - φ m) / ((1 + φ) w)` lies in `[0, 1)`. |
+| 954 | `LabourIncomeEffect` | The joint fixed point of labour choice, wages, saving and ownership. That is open. | `corner`: if non-labour income is large, `w ≤ φ m` with `m > 0`, then not working is optimal: `u(ℓ) ≤ u(0)` for every `ℓ ∈ [0, 1)`. |
+| 955 | `UnequalSaveClosed` | Issuance with an equal part (`λ < 1`) and unequal fractions. That is open. | `pos_mass`: if some starting share is positive, `∑ κ_j^t s_{0,j} > 0` at every date. |
+| 956 | `UnequalSaveTakeover` | Unequal fractions with an equal part of issuance (`λ < 1`). The issuance floor of Stage 909 still applies there, so no one is driven to zero, but the limit is open. | `bound`: `s_{t,j} ≤ (κ_j / κ_{i0})^t · s_{0,j} / s_{0,i0}`. |
+| 957 | `WorkersInelastic` | Households with capital income choose differently (Stages 954 and 958), so for them the weights are not wage-free. | `wage_free`: the chosen hours of a wage-only household are the same at every wage. |
+| 958 | `HolderLabour` | The joint fixed point in which the holder's hours feed back into output, wages and the stationary stock. That is open. | `holder_income_pos`: the holder's net capital income is positive. |
+| 959 | `SolowBridge` | That a fixed share is optimal when `δ < 1`. It is not, in general. | `step_eq`: with `δ = 1` and `s = αβ`, one step of the fixed-share rule is one step of the optimal path. |
+| 960 | `SolowGoldenSaving` | Anything about welfare along the path to the rest stock. | `log_cons`: `log c(s) = log(1 - s) + log A + α/(1-α) · log(s A / δ)`. |
+| 961 | `TwoSaverSplit` | Uniqueness of the split (Stage 962) and convergence to it from any start. | `step_fin2`: `g` is exactly the share step of Stage 909 for two households. |
+| 962 | `TwoSaverUnique` | Convergence of the share path to this split from any start. That is open. | `fixed_poly`: `g(x) = x` gives `h(x) = (1 + γ) x D(x) - (1 + λγ) κ₁ x - c D(x) = 0`. |
 Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,

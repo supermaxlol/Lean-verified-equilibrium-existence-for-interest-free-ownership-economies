@@ -1,0 +1,5 @@
+'LabourChoice.log_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.lstar_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.foc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.cons_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'TransitionWages.rgross_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.capital_income' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.holder_saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.holder_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.cons_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.decentralised' depends on axioms: [propext, Classical.choice, Quot.sound]

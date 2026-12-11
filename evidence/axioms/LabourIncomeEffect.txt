@@ -1,0 +1,4 @@
+'LabourIncomeEffect.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourIncomeEffect.no_income' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourIncomeEffect.income_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourIncomeEffect.holder_works_less' depends on axioms: [propext, Classical.choice, Quot.sound]

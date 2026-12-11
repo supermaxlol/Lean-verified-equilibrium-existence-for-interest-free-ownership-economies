@@ -1,0 +1,4 @@
+'TransitionOptimal.rpow_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionOptimal.log_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionOptimal.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionOptimal.gain_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

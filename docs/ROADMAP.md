@@ -281,6 +281,24 @@ stationary state; (2) transition dynamics from arbitrary starting wealth under n
 (3) which tie splits are reachable from given starting conditions and issuance rules; (4) labour
 supply chosen by households. Further comparative statics wait until these are done.
 
+### Transition paths, chosen labour and the tie split (943–962, v2.27)
+
+- **943, 944.** Resources balance at every date from any holdings; the closed loop holds with
+  unequal given labour at the stationary state.
+- **945–950, 959.** Full-depreciation transition: the αβ-investment path converges from any start,
+  meets Euler and transversality, is optimal against every feasible path, and decentralises with
+  wages; off the stationary state workers may want to save.
+- **951, 952, 960.** Partial depreciation with a fixed saving share converges from any start;
+  saving α maximises rest consumption.
+- **953–958.** Labour chosen: corner, income effect, wage-only hours independent of the wage
+  (weights derived), and the holder works less.
+- **955, 956, 961, 962.** Unequal saving fractions: pro-rata takeover by the most frugal; with an
+  equal part, a unique two-saver steady split above half for the more frugal.
+
+Next in this line: the optimal path with partial depreciation; convergence to the two-saver split
+from any start and with more than two savers; the joint fixed point where the holder's hours feed
+back into output and wages.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than
