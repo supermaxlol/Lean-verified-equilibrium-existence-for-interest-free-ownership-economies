@@ -299,6 +299,21 @@ Next in this line: the optimal path with partial depreciation; convergence to th
 from any start and with more than two savers; the joint fixed point where the holder's hours feed
 back into output and wages.
 
+### Many savers, joint labour equilibrium and Ramsey optimality (963–983, v2.28)
+
+- **963, 964.** The two-saver share path reaches the unique split from any start.
+- **967–973.** Many savers at fixed saving fractions: the stationary split exists, is unique,
+  orders shares by saving fraction, is floored and capped, and does not move under a common shock.
+- **965, 966, 974–978.** Chosen labour solved jointly at the stationary state: total-labour fixed
+  point, hours responses, exact resources accounting, deep-parameter work threshold, uniqueness.
+- **979–983.** Ramsey with partial depreciation: concavity, Euler plus transversality suffices,
+  the patient stock is optimal from its own start and below the golden-rule stock, and the
+  consumption direction field is exact.
+
+Next in this line: convergence of the many-saver path from any start (n > 2) and rates; the
+optimal path when δ < 1 from arbitrary starting capital; the transition with chosen labour to the
+joint stationary state; several saving households along a Ramsey transition.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than

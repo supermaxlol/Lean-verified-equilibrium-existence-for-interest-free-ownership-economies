@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.27: 805 Lean modules, 5,436 audited declarations, Stages up to 962, Stage 871 unused; 0 errors, 0 warnings).
+As of 11 December 2026 (release v2.28: 826 Lean modules, 5,519 audited declarations, Stages up to 983, Stage 871 unused; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.27, December 2026)
+## Where we stand (v2.28, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -36,11 +36,11 @@ What has been proved, from the ground up:
    now wages paid from production, capital wears out, and at the stationary state one statement
    holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
    Tied savers saving the same fraction converge to equal shares from any start
-   (Stages 356, 881–962).
+   (Stages 356, 881–983).
 
 **Why this is not nothing.**
 
-- **Scale.** 805 Lean modules and 5,436 audited results, each resting only on the three standard
+- **Scale.** 826 Lean modules and 5,519 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -57,7 +57,7 @@ arbitrary starting wealth is open; the convergence proved covers ownership share
 saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
-## Since 6 November 2026: Stages 388–962
+## Since 6 November 2026: Stages 388–983
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -91,6 +91,8 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Wages, depreciation, the closed loop, ties and convergence (919-942, v2.26) | Grants are wages from production and resources clear, also with unequal labour (921, 925); with depreciation the stock is unique and consumption is output less replacement (922, 923); at the stationary state production, wages, optimal no-borrowing saving, ownership and reinvestment hold in one statement (927); only the most patient hold capital in a stationary state (924); under a tie any split is stationary and resting ownership is a continuum (919, 930); tied savers saving the same fraction converge to equal shares from any start, and do not under purely pro-rata issuance (939-942); factor shares, issuance levers, labour-weighted issuance, large-economy limits and comparative statics (928, 929, 931-938); longer spend-down plans (920, 926). | Convergence from arbitrary wealth in general open; tied savers with unequal saving fractions open; resource accounting off the stationary state open; labour supply given. |
 | Transition paths and partial depreciation (943-952, 959-960, v2.27) | Resources balance at every date from any holdings by aggregation of budgets (943); with full depreciation the αβ-investment path converges to the stationary stock from any start, meets Euler and transversality, and no feasible path beats it (945-948); decentralised with one holder and wages, while workers may want to save off the stationary state (949, 950); with partial depreciation a fixed saving share converges to its rest stock from any start, saving α maximises rest consumption, and the optimal full-depreciation path is the fixed-share αβ path (951, 952, 959, 960). | Optimal policy with partial depreciation open (fixed share only); several saving households along a transition open. |
 | Labour chosen, and which tie split (944, 953-958, 955-956, 961-962, v2.27) | Closed loop with unequal given labour (944); households choose hours against leisure with a corner and an income effect, holders work less (953, 954); wage-only households choose wage-independent hours, so given weights are derived (957), and the stationary holder works less, or not at all at low wages (958); with unequal saving fractions under pro-rata issuance the most frugal saver takes everything (955, 956), while an equal part gives two savers a unique steady split with the more frugal above half (961, 962). | Joint fixed point of hours, wages and ownership open; convergence to the two-saver split from any start open; more than two savers with unequal fractions open. |
+| Two savers converge, many savers settle uniquely (963-964, 967-973, v2.28) | The two-saver share map is increasing and keeps shares in [0,1], and the path reaches the unique split from any start (963, 964); for any number of savers with fixed saving fractions the stationary split reduces to one number (967), exists (968) and is unique (969), orders shares by saving fraction with the equal-issuance floor (970), is equal exactly when saving is equal (971), is unmoved by a common saving shock (972), and every share is capped below 1 with the saving mass between the smallest and largest fractions (973). | Convergence to the many-saver split from any start (n>2) and any rate open; saving fractions fixed; no closed-form split in the fractions alone. |
+| Chosen labour solved jointly, and Ramsey optimality (965-966, 974-983, v2.28) | Total labour with the holder's feedback is pinned down interior or corner (965, 974); at the stationary state labour, wages and capital are solved together and output accounts exactly (966, 975); the holder works exactly under a deep-parameter threshold independent of productivity (976, 978), and the joint stationary state is unique (977); with partial depreciation Euler plus transversality suffices for optimality (979, 980), the patient stock is optimal from its own start (981), lies below the golden-rule stock (982), and consumption rises/falls along an Euler path exactly below/above it (983). | Joint loop off the stationary state and approach to it open; optimal path from K0≠k* at δ<1 (existence/convergence) open, sufficiency only (980). |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

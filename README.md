@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.27, December 2026)
+## Where we stand (v2.28, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -48,11 +48,17 @@ What has been proved, from the ground up:
    not at all if the wage is low enough (Stages 953–958). With unequal saving fractions,
    purely pro-rata issuance hands everything to the most frugal saver, while an equal part of
    issuance gives two savers a unique steady split with the more frugal above half
-   (Stages 955–956, 961–962) (Stages 356, 881–962).
+   (Stages 955–956, 961–962). The two-saver path now reaches its split from any start, and with
+   any number of savers the stationary split exists, is unique, and orders shares by saving
+   fraction (Stages 963–973), unmoved by a common saving shock (972). Labour, wages and capital
+   are solved together at the stationary state, uniquely, with the holder's hours decided by
+   deep parameters (Stages 965–966, 974–978); and with partial depreciation Euler plus
+   transversality is enough for optimality, the patient stock is optimal from its own start and
+   lies below the golden-rule stock (Stages 979–983) (Stages 356, 881–983).
 
 **Why this is not nothing.**
 
-- **Scale.** 805 Lean modules and 5,436 audited results, each resting only on the three standard
+- **Scale.** 826 Lean modules and 5,519 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -269,7 +275,29 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 943–962 (v2.27)
+## New in this release: Stages 963–983 (v2.28)
+
+21 modules (83 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`963_*.md` to `983_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.28.md`](docs/RELEASE_NOTES_2026-12-11_v2.28.md).
+
+- **Two savers converge.** The two-saver share map is increasing and keeps shares in `[0, 1]`, and
+  the path reaches the unique split from any start (963, 964).
+- **Many savers settle uniquely.** With any number of savers at fixed saving fractions, the
+  stationary split exists and is unique, orders shares by saving fraction, keeps everyone above
+  the issuance floor and below a ceiling strictly under 1, and does not move under a common saving
+  shock (967–973).
+- **Labour solved jointly.** Total labour with the holder's feedback is pinned down interior or
+  corner (965, 974); at the stationary state labour, wages and capital are solved together,
+  output accounts exactly, the holder works exactly under a deep-parameter threshold, and the
+  joint state is unique (966, 975–978).
+- **Ramsey with depreciation.** Euler plus transversality is enough for optimality, the patient
+  stock is optimal from its own start and lies below the golden-rule stock, and consumption moves
+  toward or away from it exactly on the stated sides (979–983).
+- Not claimed: convergence of the many-saver path from any start for more than two savers, or
+  rates; the optimal path from arbitrary starts when `δ < 1`; the transition with chosen labour.
+
+## Previous release: Stages 943–962 (v2.27)
 
 20 modules (77 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`943_*.md` to `962_*.md`); release
@@ -293,7 +321,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.27.md`](docs/RELEASE_NOTES_2026-12-11_
   any start, or with more than two savers; the joint fixed point where the holder's hours feed
   back into output and wages.
 
-## Previous release: Stages 919–942 (v2.26)
+## Earlier release: Stages 919–942 (v2.26)
 
 24 modules (84 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`919_*.md` to `942_*.md`); release
@@ -1233,7 +1261,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–962).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–983).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

@@ -80,6 +80,27 @@
 | 960 | `SolowGoldenSaving` | Anything about welfare along the path to the rest stock. | `log_cons`: `log c(s) = log(1 - s) + log A + α/(1-α) · log(s A / δ)`. |
 | 961 | `TwoSaverSplit` | Uniqueness of the split (Stage 962) and convergence to it from any start. | `step_fin2`: `g` is exactly the share step of Stage 909 for two households. |
 | 962 | `TwoSaverUnique` | Convergence of the share path to this split from any start. That is open. | `fixed_poly`: `g(x) = x` gives `h(x) = (1 + γ) x D(x) - (1 + λγ) κ₁ x - c D(x) = 0`. |
+| 963 | `TwoSaverMonotone` | The limit. That is Stage 964. | `ratio_mono`: the saving-weighted share `κ₁ x / (κ₁ x + κ₂ (1 - x))` is increasing on `[0, 1]`. |
+| 964 | `TwoSaverConverge` | A rate of convergence, and the case of three or more savers. | `limit_fixed`: if the share path converges, its limit is a fixed point of `g`. |
+| 965 | `HolderFixedPoint` | That the wage and `ρ` are themselves set by the same equilibrium. Stage 966 does this at the stationary state only. | `fixed`: `L* = w((1 + φ) L_w + 1) / ((1 + φ) w + φ ρ)` solves it. |
+| 966 | `LabourCapitalCRS` | The same loop off the stationary state, along a transition path. | `scale`: `A (k L)^α L^(1-α) = L · A k^α`. Output per unit of labour depends only on `k`. |
+| 967 | `ManySaverReduce` | That a solution exists (Stage 968) or is unique (Stage 969). | `mass_pos`: on the simplex, the saving mass `M = ∑ κ_j s_j` is positive. |
+| 968 | `ManySaverExist` | Uniqueness is Stage 969. Convergence of the `n`-saver path from any start is not proved for `n > 2`. | `den_mono`: each `den_i(M)` rises with the saving mass `M`. |
+| 969 | `ManySaverUnique` | That paths converge to it from every start (proved only for two savers, Stage 964). | `F_anti`: where every `den_i(M)` is positive, `F` strictly falls as the saving mass rises. |
+| 970 | `ManySaverOrder` | A formula for the split in terms of the `κ_i` alone. | `order`: a saver who saves a strictly larger fraction holds a strictly larger share. |
+| 971 | `ManySaverUnequal` | How large the gap is as a function of the `κ_i`. | `uniform`: if every household saves the same fraction, every share is `1/n`. |
+| 972 | `CommonSavingShock` | Anything about shocks that hit households in different proportions. | `saveStep_scale`: the saving step depends on the `κ_i` only through their ratios. |
+| 973 | `ManySaverBounds` | That the ceiling is reached. | `ceiling`: every share is at most `(1 + λγ + (1-λ)γ/n) / (1 + γ)`. This does not depend on the saving fractions: however frugal one household is, the equal part of issuance caps its share strictly below `1` when `n ≥ 2` and `λ < 1`. |
+| 974 | `HolderHoursResponse` | Responses of the wage or of `ρ` themselves (they are taken as given). | `hours_formula`: the holder's hours are `L* - L_w = (w - φρL_w)/((1+φ)w + φρ)`. |
+| 975 | `JointResources` | That consumption equals income out of steady state. | `resources`: holder consumption `ρL + w(L - L_w)`, worker consumption `w L_w` and replacement of worn capital `δ k L` add up exactly to output `A (kL)^α L^(1-α)`. |
+| 976 | `HolderIdleThreshold` | Any statement away from the stationary state. | `ratio`: `α w (1 - β) = (1 - α) ρ (1 - β(1-δ))`. The ratio `ρ / w` does not depend on `A`. |
+| 977 | `JointUnique` | That the economy reaches this state from any start (the transition with chosen labour is open). | `unique`: suppose `k > 0` satisfies the patient holder's Euler condition `β R(k) = 1`, and `L` satisfies the labour fixed point `L = L_w + ℓ*(w(k), ρ(k) L, φ)` with `ρ(k) = (R(k) - 1) k`. Then `k = k*` and `L = L*`. |
+| 978 | `JointHolderHours` | The corner case is not re-solved here: when the condition fails, the formula gives negative hours, and the true choice is zero hours (Stage 965, `idle_if`). | `hours_nonneg_iff`: the holder's stationary hours are non-negative exactly when `φ L_w α (1-β) ≤ (1-α)(1 - β(1-δ))`. |
+| 979 | `RamseyConcave` | Existence of an optimal path from an arbitrary start. | `fK_concave`: `f(a) ≤ f(b) + R(b)(a - b)` for `a, b > 0`, where `R(b) = 1 - δ + α A b^(α-1)` is the gross return of Stage 937. So `R` is the slope of `f`, and `f` lies below each tangent. |
+| 980 | `RamseySufficient` | That an Euler path with transversality exists from every `K_0`. | `gain_bound`: the discounted utility gain of `k` over `k^p` up to `T` is at most `-β^T (k_{T+1} - k^p_{T+1}) / c^p_T`. |
+| 981 | `RamseyStationary` | The optimal path from `K_0 ≠ k*` when `δ < 1` (no closed form is known to us, and existence is not proved here). | `cstar_pos`: `c* > 0`. |
+| 982 | `GoldenCompare` | Anything about paths away from the stationary state. | `kgold_pos`, `mpk_kgold`: `k_g > 0` and `α A k_g^(α-1) = δ`. |
+| 983 | `EulerDirection` | That an Euler path from a given `K_0` converges to `K*_δ` (the saddle path is not constructed here). | `mpk_anti`: the marginal product `α A K^(α-1)` strictly falls as `K` rises. |
 Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,

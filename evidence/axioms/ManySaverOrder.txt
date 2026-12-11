@@ -1,0 +1,6 @@
+'ManySaverOrder.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverOrder.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverOrder.equal_save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverOrder.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverOrder.above_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverOrder.below_avg' depends on axioms: [propext, Classical.choice, Quot.sound]

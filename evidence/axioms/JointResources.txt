@@ -1,0 +1,2 @@
+'JointResources.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointResources.holder_cons_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

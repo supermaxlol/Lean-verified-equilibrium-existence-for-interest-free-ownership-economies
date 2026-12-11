@@ -1,0 +1,5 @@
+'GoldenCompare.kgold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.mpk_kgold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.golden_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.below_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.cons_below_golden' depends on axioms: [propext, Classical.choice, Quot.sound]

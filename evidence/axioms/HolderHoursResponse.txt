@@ -1,0 +1,4 @@
+'HolderHoursResponse.hours_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderHoursResponse.hours_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderHoursResponse.total_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderHoursResponse.total_falls_rho' depends on axioms: [propext, Classical.choice, Quot.sound]

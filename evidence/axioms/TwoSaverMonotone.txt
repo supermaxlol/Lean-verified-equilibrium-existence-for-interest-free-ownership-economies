@@ -1,0 +1,8 @@
+'TwoSaverMonotone.D_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.ratio_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.g_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.g_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.g_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.path_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.path_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverMonotone.path_down' depends on axioms: [propext, Classical.choice, Quot.sound]
