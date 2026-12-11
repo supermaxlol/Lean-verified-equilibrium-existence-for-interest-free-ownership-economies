@@ -1,0 +1,6 @@
+'ConstrainedWelfare.const_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.htm_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.holder_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.holder_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.grant_floor_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.no_grant_htm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

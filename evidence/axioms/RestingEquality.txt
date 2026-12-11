@@ -1,0 +1,4 @@
+'RestingEquality.equal_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestingEquality.equal_split_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestingEquality.resting_equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestingEquality.strict_patience_order' depends on axioms: [propext, Classical.choice, Quot.sound]

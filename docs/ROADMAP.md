@@ -248,6 +248,23 @@ Next in this line: uniqueness and convergence with unequal patience for three or
 (fixed and changing rules); a finite-horizon clearing price sequence converging to the stationary
 state; priced issuance with market power or strategic bidding; who supplies credit, at what risk.
 
+### Saving with no borrowing (907–918, v2.25)
+
+The v2.24 joint path used the unconstrained saving step. Here the limit `a_t ≥ 0` is imposed.
+
+- **907, 913, 915.** Saving is derived: an Euler test proves optimality; consuming the grant is
+  optimal when grants grow fast enough; extra wealth is spent down by an explicit one-date plan.
+- **908, 916, 917.** In the stationary state the most patient household holds all capital, with the
+  return and a unique capital stock set by production; the others consume their grants.
+- **909, 910, 918.** The share path from these choices is constant from date 1, with non-savers
+  exactly on the issuance floor, strictly below their unconstrained resting shares.
+- **911, 912, 914.** The unconstrained resting point is unique for any patience (equal exactly
+  when patience is equal); the holder's welfare is strictly higher.
+
+Next in this line: convergence with unequal patience for three or more households; under no
+borrowing, ties at top patience, several savers, longer spend-down plans and convergence from
+arbitrary wealth; grants paid as wages from production.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than

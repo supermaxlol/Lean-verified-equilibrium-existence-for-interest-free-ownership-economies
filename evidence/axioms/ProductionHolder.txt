@@ -1,0 +1,4 @@
+'ProductionHolder.rstar_patient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionHolder.rstar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionHolder.rstar_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionHolder.production_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]

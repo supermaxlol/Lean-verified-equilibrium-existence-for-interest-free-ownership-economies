@@ -1,0 +1,6 @@
+'ConstrainedEuler.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedEuler.log_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedEuler.kkt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedEuler.kkt_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedEuler.hand_to_mouth_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedEuler.constant_grant_hand_to_mouth' depends on axioms: [propext, Classical.choice, Quot.sound]

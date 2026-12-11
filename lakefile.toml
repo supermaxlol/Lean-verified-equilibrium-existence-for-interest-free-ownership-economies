@@ -393,5 +393,6 @@ roots = [
   "ForwardVoting", "VotedPricedIssuance", "GrantSaving", "HorizonConvergence", "NoArbitrageIssue", "TwoHouseholdJoint",
   "HorizonGap", "SincereVoting", "ShareWeightedVoting", "TwoHouseholdRate", "EqualPatienceN", "CashLimitedIssue",
   "ZeroSumShortfall", "CashShareBidders", "RankPreservation", "VaryingIssueConvergence", "CashTransferFormula", "CreditClosesGap",
-  "RankStrict", "HorizonGapLimit", "NoGrantConcentration", "GrantKeepsEveryone", "VaryingJoint", "RankVarying"
+  "RankStrict", "HorizonGapLimit", "NoGrantConcentration", "GrantKeepsEveryone", "VaryingJoint", "RankVarying",
+  "ConstrainedEuler", "StationaryHolder", "ConstrainedShares", "ConstrainedJointState", "StationaryUniqueN", "RestingEquality", "GrowingGrantHandToMouth", "ConstrainedWelfare", "SpendDownOne", "ModifiedGoldenRule", "ProductionHolder", "ConstraintLowersShares"
 ]

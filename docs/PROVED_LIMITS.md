@@ -24,6 +24,18 @@
 | 904 | `GrantKeepsEveryone` | Where the shares settle with unequal patience and three or more households. | `floor_pos`: the Stage 885 floor `(1 - λ)γ / n / (1 + γ)` is strictly positive. |
 | 905 | `VaryingJoint` | Convergence with unequal patience. | `jointPathV_simplex`: the path stays a share distribution. |
 | 906 | `RankVarying` | Anything when the richer household is less patient. | `jointPathV_rank`: a household at least as patient and at least as rich stays at least as rich. |
+| 907 | `ConstrainedEuler` | Existence of an optimum in general, and the case `β R > 1`. | `kkt_bound`: a plan meeting the Euler inequality, with equality where it saves, beats every no-borrowing plan up to the end term. |
+| 908 | `StationaryHolder` | Ties at top patience and convergence from other starting wealth. | `stationary_forces_rate`: a household holding positive capital at a stationary point must have `β R = 1`. |
+| 909 | `ConstrainedShares` | Several savers with different saving fractions. | `floor_any_saving`: every share is at least the floor from date 1, whatever the saving. |
+| 910 | `ConstrainedJointState` | Convergence from other starting wealth; grants as wages. | `constrained_joint_state`: optimal plans and the share path they produce hold together. |
+| 911 | `StationaryUniqueN` | Convergence to the resting point with unequal patience. | `fixed_secular`: the resting condition is one equation in `B`, strictly falling, so it has one root. |
+| 912 | `RestingEquality` | Convergence under unequal patience. | `resting_equal_iff`: equal shares at rest exactly when patience is equal. |
+| 913 | `GrowingGrantHandToMouth` | The case `β R > 1 + γ`. | `growth_widens_hand_to_mouth`: faster grant growth keeps hand-to-mouth households hand-to-mouth. |
+| 914 | `ConstrainedWelfare` | Welfare comparisons across different discount factors. | `holder_gap`: at the same `β` the capital holder is strictly better off. |
+| 915 | `SpendDownOne` | Spend-down plans longer than one date. | `explicit_saving`: the date-0 Euler equation has the closed-form solution `s = (β R W0 - y) / (R (1 + β))`. |
+| 916 | `ModifiedGoldenRule` | Depreciation. | `golden_unique`: only one positive capital stock has `β R(K) = 1`. |
+| 917 | `ProductionHolder` | Grants equal to wages from production. | `rstar_others`: every less patient household has `β R* ≤ 1`, so it does not hold capital. |
+| 918 | `ConstraintLowersShares` | The size of the gap in closed form. | `unconstrained_above_floor`: without the limit every resting share is strictly above the floor. |
 Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,

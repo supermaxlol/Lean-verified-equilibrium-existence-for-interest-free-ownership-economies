@@ -1,0 +1,8 @@
+'StationaryUniqueN.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.fixed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.c_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.stationary_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.fixed_secular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.stationary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryUniqueN.stationary_patience_order' depends on axioms: [propext, Classical.choice, Quot.sound]

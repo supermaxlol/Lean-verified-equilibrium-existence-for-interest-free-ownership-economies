@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.24, December 2026)
+## Where we stand (v2.25, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -28,15 +28,18 @@ What has been proved, from the ground up:
 5. **It decides who owns the future.** Patient savers gain ownership under pro rata issuance. An
    equal part in issuance puts a floor under everyone. A rule that responds to concentration
    settles near equal shares, which no fixed rule can do. When households vote on the rule, the
-   vote picks one fixed rule and never switches, and who gets the votes decides the outcome. Saving and issuance are now also solved jointly: with two
-   households the joint path has exactly one resting share and reaches it from every start (Stage
-   888), and with equal patience any number of households reaches equal shares (Stage 893).
+   vote picks one fixed rule and never switches, and who gets the votes decides the outcome. Saving and issuance are also solved jointly with the unconstrained saving
+   step: with two households the joint path has exactly one resting share and reaches it from every
+   start (Stage 888), and for any number of households and any patience the resting share is unique
+   (Stage 911). With the no-borrowing limit imposed, saving is derived from each household's problem:
+   the most patient household holds all capital, the others consume their grant and sit exactly on
+   the issuance floor (Stages 907–918).
    Without the equal grant a less patient share tends to zero; with any equal grant nobody
-   vanishes (Stages 903–904) (Stages 356, 881–906).
+   vanishes (Stages 903–904) (Stages 356, 881–918).
 
 **Why this is not nothing.**
 
-- **Scale.** 749 Lean modules and 5,212 audited results, each resting only on the three standard
+- **Scale.** 761 Lean modules and 5,275 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -48,7 +51,8 @@ What has been proved, from the ground up:
 
 **Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
-nothing. Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion
+nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
+arbitrary starting wealth, ties at top patience and several savers are open. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## What was achieved (foundations)
@@ -81,7 +85,7 @@ or a Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 749 Lean modules and 5,212 audited results. Each one uses
+- **Every step is machine-checked.** 761 Lean modules and 5,275 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -251,13 +255,33 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 883–906 (v2.24)
+## New in this release: Stages 907–918 (v2.25)
+
+12 modules (63 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`907_*.md` to `918_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.25.md`](docs/RELEASE_NOTES_2026-12-11_v2.25.md).
+
+- **Saving with no borrowing.** The limit `a_t ≥ 0` is imposed and saving is derived. An Euler
+  test proves optimality (907). Households consume their grant when grants grow fast enough
+  (907, 913), and spend down extra wealth by an explicit plan (915).
+- **Who holds capital.** In the stationary state the most patient household holds all capital and
+  the others consume their grants, every plan optimal (908). The return comes from production
+  with a unique capital stock (916, 917).
+- **Ownership from those choices.** The share path they produce is constant from date 1: the saver
+  above the floor, every other household exactly on it (909, 910). The borrowing limit strictly
+  lowers non-savers' shares compared with the unconstrained path (918).
+- **The unconstrained resting point is unique** for any number of households and any patience,
+  in closed form. Shares are equal at rest exactly when patience is equal (911, 912).
+- Not claimed: convergence with unequal patience and three or more households; under no borrowing,
+  ties at top patience, several savers and longer spend-down plans; grants as wages.
+
+## Previous release: Stages 883–906 (v2.24)
 
 24 modules (174 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`883_*.md` to `906_*.md`); release
 notes: [`docs/RELEASE_NOTES_2026-12-11_v2.24.md`](docs/RELEASE_NOTES_2026-12-11_v2.24.md).
 
-- **The joint path is solved.** Saving and issuance on one path, grants counted as wealth (885): with
+- **The joint path is solved (unconstrained saving step).** Saving and issuance on one path, grants counted as wealth (885): with
   two households there is exactly one resting share and every path reaches it (888), at a bounded
   geometric rate (892); with equal patience any number of households reaches equal shares
   geometrically (893).
@@ -276,7 +300,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.24.md`](docs/RELEASE_NOTES_2026-12-11_
 - Not claimed: uniqueness or convergence with unequal patience for three or more households;
   convergence under changing rules with unequal patience; a finite-horizon clearing price sequence.
 
-## Previous release: Stage 882 (v2.23)
+## Earlier release: Stage 882 (v2.23)
 
 1 module (13 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Statements and limits: [`docs/stages/882_VotedOwnership.md`](docs/stages/882_VotedOwnership.md); release

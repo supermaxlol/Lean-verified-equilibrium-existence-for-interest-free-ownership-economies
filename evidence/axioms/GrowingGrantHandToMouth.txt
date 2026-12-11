@@ -1,0 +1,5 @@
+'GrowingGrantHandToMouth.grant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingGrantHandToMouth.htm_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingGrantHandToMouth.growing_grant_hand_to_mouth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingGrantHandToMouth.growing_grant_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingGrantHandToMouth.growth_widens_hand_to_mouth' depends on axioms: [propext, Classical.choice, Quot.sound]
