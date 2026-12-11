@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.25, December 2026)
+## Where we stand (v2.26, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -33,13 +33,17 @@ What has been proved, from the ground up:
    start (Stage 888), and for any number of households and any patience the resting share is unique
    (Stage 911). With the no-borrowing limit imposed, saving is derived from each household's problem:
    the most patient household holds all capital, the others consume their grant and sit exactly on
-   the issuance floor (Stages 907–918).
+   the issuance floor (Stages 907–918). The grants are now wages paid from production, capital
+   wears out, and at the stationary state one statement holds production, wages, optimal saving,
+   ownership and the reinvestment that rebuilds the stock (Stages 921–927). When several households
+   tie at the top patience and save the same fraction, their ownership shares converge to equal
+   from any start, driven by the equal part of issuance (Stages 939–942).
    Without the equal grant a less patient share tends to zero; with any equal grant nobody
-   vanishes (Stages 903–904) (Stages 356, 881–918).
+   vanishes (Stages 903–904) (Stages 356, 881–942).
 
 **Why this is not nothing.**
 
-- **Scale.** 761 Lean modules and 5,275 audited results, each resting only on the three standard
+- **Scale.** 785 Lean modules and 5,359 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -52,7 +56,8 @@ What has been proved, from the ground up:
 **Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
 nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth, ties at top patience and several savers are open. Nothing here is a calibration, a legal opinion
+arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
+saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## What was achieved (foundations)
@@ -255,7 +260,31 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 907–918 (v2.25)
+## New in this release: Stages 919–942 (v2.26)
+
+24 modules (84 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`919_*.md` to `942_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.26.md`](docs/RELEASE_NOTES_2026-12-11_v2.26.md).
+
+- **Grants are wages.** Output pays capital its marginal product and labour the rest; with every
+  grant equal to the wage share the no-borrowing stationary state holds and resources clear (921),
+  also with unequal labour (925).
+- **Depreciation.** With wear `δ` the capital stock is unique and falls as `δ` rises; consumption
+  is output less replacement (922, 923). The proofs need `δ ≥ 0`; the economic reading is `δ ≤ 1`.
+- **The loop closes at the stationary state.** Production, wages as grants, optimal saving, the
+  ownership path and reinvestment that rebuilds the stock exactly, in one statement (927).
+- **Who holds capital, and ties.** In a stationary state only the most patient hold capital (924).
+  Under a tie any split is stationary and resting ownership is a continuum (919, 930). When tied
+  savers save the same fraction, their shares converge to equal from any start; with purely
+  pro-rata issuance the starting split lasts forever (939–942).
+- **Shares, levers and comparisons.** The holder consumes `α + (1 - α)/n` of output (928); labour-
+  weighted issuance makes ownership track wage income (929, 934); how `λ` and `γ` move the floor
+  (933); a more patient holder or better technology raises wages (932, 935); the capital-output
+  ratio, no over-accumulation and the saving rate (936–938); longer spend-down plans (920, 926).
+- Not claimed: convergence from arbitrary wealth in general; tied savers saving unequal fractions;
+  unequal patience with three or more households (unconstrained); labour supply chosen by households.
+
+## Previous release: Stages 907–918 (v2.25)
 
 12 modules (63 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`907_*.md` to `918_*.md`); release
@@ -275,7 +304,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.25.md`](docs/RELEASE_NOTES_2026-12-11_
 - Not claimed: convergence with unequal patience and three or more households; under no borrowing,
   ties at top patience, several savers and longer spend-down plans; grants as wages.
 
-## Previous release: Stages 883–906 (v2.24)
+## Earlier release: Stages 883–906 (v2.24)
 
 24 modules (174 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`883_*.md` to `906_*.md`); release

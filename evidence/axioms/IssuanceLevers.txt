@@ -1,0 +1,4 @@
+'IssuanceLevers.saver_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceLevers.floor_anti_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceLevers.floor_mono_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceLevers.floor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

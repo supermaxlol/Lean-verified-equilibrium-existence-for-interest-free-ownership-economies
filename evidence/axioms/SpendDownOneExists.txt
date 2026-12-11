@@ -1,0 +1,2 @@
+'SpendDownOneExists.first_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpendDownOneExists.spend_down_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

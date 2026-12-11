@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.25: 761 Lean modules, 5,275 audited declarations, Stages up to 918, Stage 871 unused; 0 errors, 0 warnings).
+As of 11 December 2026 (release v2.26: 785 Lean modules, 5,359 audited declarations, Stages up to 942, Stage 871 unused; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.25, December 2026)
+## Where we stand (v2.26, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -32,12 +32,15 @@ What has been proved, from the ground up:
    vote picks one fixed rule and never switches, and who gets the votes decides the outcome.
    With the no-borrowing limit imposed, saving is derived from each household's problem: the most
    patient household holds all capital, the others consume their grant and sit exactly on the
-   issuance floor. Without the limit the resting share is unique for any patience
-   (Stages 356, 881–918).
+   issuance floor. Without the limit the resting share is unique for any patience. The grants are
+   now wages paid from production, capital wears out, and at the stationary state one statement
+   holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
+   Tied savers saving the same fraction converge to equal shares from any start
+   (Stages 356, 881–942).
 
 **Why this is not nothing.**
 
-- **Scale.** 761 Lean modules and 5,275 audited results, each resting only on the three standard
+- **Scale.** 785 Lean modules and 5,359 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -50,7 +53,8 @@ What has been proved, from the ground up:
 **Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
 nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth, ties at top patience and several savers are open. Nothing here is a calibration, a legal opinion
+arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
+saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## Since 6 November 2026: Stages 388–906
@@ -84,6 +88,7 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Votes looked ahead, priced issuance, and the joint path (883-894, v2.24) | Forward voters still pick constant plans (883); issuance sold at a unique clearing price, fair-sale neutrality when the price is fair (884); saving and issuance on one joint path with grants counted as wealth, using the unconstrained saving step (885); two households: exactly one resting share, reached from every start, with a geometric rate bound (888, 892); any number with equal patience reaches equal shares geometrically (893); price-taking bidders pick exactly the no-arbitrage price (887); strategic votes today gain nothing whoever votes later, also share-weighted (890-891); horizon plans converge with exact gaps (886, 889). | Strategic coalitions and votes that move shares outside issuance not modelled; unequal patience with three or more households open; the rate bound is not sharp; horizon convergence at stationary prices only. |
 | Cash shortfalls, transfers, credit, rank and changing rules (895-906, v2.24) | A cash shortfall is an exact zero-sum transfer (895) split by cash shares (896), linear in cash with an exact ceiling (899), closed exactly by interest-free credit `B*` (900); rank order, weak and strict, is kept for any patience (897, 901) and under rules that change every date (906); changing rules converge under equal patience (898, 905); without the grant a less patient share tends to zero, with any equal grant nobody vanishes (903-904); horizon gaps vanish (902). | Interest-bearing credit and who supplies credit not modelled; convergence with unequal patience under changing rules open; nothing claimed when the richer household is less patient. |
 | Saving with no borrowing and the ownership it produces (907-918, v2.25) | The limit `a_t ≥ 0` is imposed and saving is derived: an Euler test proves optimality (907); consuming the grant is optimal when grants grow fast enough (907, 913); extra wealth is spent down by an explicit one-date plan (915); in the stationary state the most patient household holds all capital and the others consume their grants (908), with the return and the unique capital stock set by production (916, 917); the share path from these choices is constant from date 1 with non-savers exactly on the floor (909, 910), strictly below their unconstrained resting shares (918); the unconstrained resting point is unique for any patience, equal exactly when patience is equal (911, 912); the holder's welfare is strictly higher (914). | Convergence with unequal patience and three or more households open; under no borrowing, ties at top patience, several savers, longer spend-down plans and convergence from arbitrary wealth open; grants are given, not wages. |
+| Wages, depreciation, the closed loop, ties and convergence (919-942, v2.26) | Grants are wages from production and resources clear, also with unequal labour (921, 925); with depreciation the stock is unique and consumption is output less replacement (922, 923); at the stationary state production, wages, optimal no-borrowing saving, ownership and reinvestment hold in one statement (927); only the most patient hold capital in a stationary state (924); under a tie any split is stationary and resting ownership is a continuum (919, 930); tied savers saving the same fraction converge to equal shares from any start, and do not under purely pro-rata issuance (939-942); factor shares, issuance levers, labour-weighted issuance, large-economy limits and comparative statics (928, 929, 931-938); longer spend-down plans (920, 926). | Convergence from arbitrary wealth in general open; tied savers with unequal saving fractions open; resource accounting off the stationary state open; labour supply given. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

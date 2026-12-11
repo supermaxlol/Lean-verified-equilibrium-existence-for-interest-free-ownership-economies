@@ -5,7 +5,7 @@ foundations to what the models say *against* the interest-free case. Stage numbe
 to `docs/stages/` (Stages 250 on) and to `docs/PROGRAMME_STATUS.md` (earlier stages).
 Each stage states its own setting and limits; read them before quoting a result.
 
-## Where we stand (v2.25, December 2026)
+## Where we stand (v2.26, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -33,12 +33,15 @@ What has been proved, from the ground up:
    vote picks one fixed rule and never switches, and who gets the votes decides the outcome.
    With the no-borrowing limit imposed, saving is derived from each household's problem: the most
    patient household holds all capital, the others consume their grant and sit exactly on the
-   issuance floor. Without the limit the resting share is unique for any patience
-   (Stages 356, 881–918).
+   issuance floor. Without the limit the resting share is unique for any patience. The grants are
+   now wages paid from production, capital wears out, and at the stationary state one statement
+   holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
+   Tied savers saving the same fraction converge to equal shares from any start
+   (Stages 356, 881–942).
 
 **Why this is not nothing.**
 
-- **Scale.** 761 Lean modules and 5,275 audited results, each resting only on the three standard
+- **Scale.** 785 Lean modules and 5,359 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -51,7 +54,8 @@ What has been proved, from the ground up:
 **Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
 nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth, ties at top patience and several savers are open. Nothing here is a calibration, a legal opinion
+arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
+saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## 1. The economy is coherent without interest

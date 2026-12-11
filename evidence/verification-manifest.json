@@ -1,8 +1,8 @@
 {
   "release": "2026-12-11",
-  "latest_stage": 918,
+  "latest_stage": 942,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library.",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 761,
-  "audited_endpoints": 5275,
+  "module_count": 785,
+  "audited_endpoints": 5359,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -13488,6 +13488,354 @@
       "audited_declarations": [
         "ConstraintLowersShares.unconstrained_above_floor",
         "ConstraintLowersShares.constraint_lowers_shares"
+      ],
+      "lint_warnings": 0
+    },
+    "TopTieSplit": {
+      "stage": 919,
+      "title": "TOP_TIE_SPLIT",
+      "source": "formal/TopTieSplit.lean",
+      "source_sha256": "87e20af8c8296a7cd4a89dd65cbfaa414cb9b010c34ed56a4342546a88cc8715",
+      "audit_log": "evidence/axioms/TopTieSplit.txt",
+      "audit_log_sha256": "2ba7fa588afa7987c89e3a525fc567e0854a7495dd84f005dd1f82b08c51c630",
+      "audited_declarations": [
+        "TopTieSplit.tie_stationary",
+        "TopTieSplit.tie_split_free"
+      ],
+      "lint_warnings": 0
+    },
+    "SpendDownGeometric": {
+      "stage": 920,
+      "title": "SPEND_DOWN_GEOMETRIC",
+      "source": "formal/SpendDownGeometric.lean",
+      "source_sha256": "c2888fc22cf76d0b08173af7d0b3dd9adbffe93b910d9c1575daaa364697fdcc",
+      "audit_log": "evidence/axioms/SpendDownGeometric.txt",
+      "audit_log_sha256": "e5a6cda750cf53f0e194a360664c4e74b0200868bfc60911670cd438ecb10c41",
+      "audited_declarations": [
+        "SpendDownGeometric.budget",
+        "SpendDownGeometric.geometric_spend_down",
+        "SpendDownGeometric.geometric_budget"
+      ],
+      "lint_warnings": 0
+    },
+    "WageGrant": {
+      "stage": 921,
+      "title": "WAGE_GRANT",
+      "source": "formal/WageGrant.lean",
+      "source_sha256": "214c9b5699b02b31e6061e980d05ee7457bf8bd6d65987412d4bcfbbab63eba5",
+      "audit_log": "evidence/axioms/WageGrant.txt",
+      "audit_log_sha256": "6f747313a2840a591ec1c47ee308c3e4271a7a97dc0bbf9e388fc55a849e1697",
+      "audited_declarations": [
+        "WageGrant.euler_exhaust",
+        "WageGrant.wage_pos",
+        "WageGrant.share_pos",
+        "WageGrant.wage_stationary",
+        "WageGrant.resources_clear"
+      ],
+      "lint_warnings": 0
+    },
+    "DepreciationGolden": {
+      "stage": 922,
+      "title": "DEPRECIATION_GOLDEN",
+      "source": "formal/DepreciationGolden.lean",
+      "source_sha256": "7bee90eee5cd09433901873b328fff2ba3f28c7022678617154723f565cae97f",
+      "audit_log": "evidence/axioms/DepreciationGolden.txt",
+      "audit_log_sha256": "1aec675406e1abb0d18a19e6e01c7fcf37176c7abb895e2f690fbc947f9fd0b0",
+      "audited_declarations": [
+        "DepreciationGolden.D_pos",
+        "DepreciationGolden.kstar_d_pos",
+        "DepreciationGolden.golden_rule_d",
+        "DepreciationGolden.golden_unique_d",
+        "DepreciationGolden.kstar_d_zero",
+        "DepreciationGolden.kstar_d_anti",
+        "DepreciationGolden.others_d"
+      ],
+      "lint_warnings": 0
+    },
+    "DepreciationWage": {
+      "stage": 923,
+      "title": "DEPRECIATION_WAGE",
+      "source": "formal/DepreciationWage.lean",
+      "source_sha256": "2bf8cbedff011467a2cdedf44a5f7eca344134a71f80919bfc8791b643dba8fc",
+      "audit_log": "evidence/axioms/DepreciationWage.txt",
+      "audit_log_sha256": "d20bb8d3c61603832ee24a2a658223666ee4410912167e445f595c34d6d0e3df",
+      "audited_declarations": [
+        "DepreciationWage.resources_d",
+        "DepreciationWage.stationary_d"
+      ],
+      "lint_warnings": 0
+    },
+    "OnlyTopHolds": {
+      "stage": 924,
+      "title": "ONLY_TOP_HOLDS",
+      "source": "formal/OnlyTopHolds.lean",
+      "source_sha256": "4bb55d9836bf725d2b954b9491772f9a5211f3358d74722015ef0acd48e6fe4c",
+      "audit_log": "evidence/axioms/OnlyTopHolds.txt",
+      "audit_log_sha256": "a783786d3e4ef93cde06166671c0ed445abf1e22c334d3fe05ab9bf82fa9bf04",
+      "audited_declarations": [
+        "OnlyTopHolds.impatient_saves_nothing",
+        "OnlyTopHolds.holders_are_top",
+        "OnlyTopHolds.several_savers_tied"
+      ],
+      "lint_warnings": 0
+    },
+    "UnequalLabour": {
+      "stage": 925,
+      "title": "UNEQUAL_LABOUR",
+      "source": "formal/UnequalLabour.lean",
+      "source_sha256": "a3c86d7343d0c8d8bb7cb5485a0ca8a3352f2fe153edfd666d4889399200dc72",
+      "audit_log": "evidence/axioms/UnequalLabour.txt",
+      "audit_log_sha256": "57cb7d011c1edb5174e801f76cabc28208873107c8869f18efa06fb94d31e187",
+      "audited_declarations": [
+        "UnequalLabour.unequal_stationary",
+        "UnequalLabour.resources_unequal",
+        "UnequalLabour.holder_gap_wage"
+      ],
+      "lint_warnings": 0
+    },
+    "SpendDownOneExists": {
+      "stage": 926,
+      "title": "SPEND_DOWN_ONE_EXISTS",
+      "source": "formal/SpendDownOneExists.lean",
+      "source_sha256": "4617579a6d0b61872d01ad575df3829693bf9470f493708f294bbf0bf168d3ef",
+      "audit_log": "evidence/axioms/SpendDownOneExists.txt",
+      "audit_log_sha256": "9a694a9dade205a7e706a6401d4b2276fa52ecd1946d4b1e700cb5dc1d76706f",
+      "audited_declarations": [
+        "SpendDownOneExists.first_cons",
+        "SpendDownOneExists.spend_down_exists"
+      ],
+      "lint_warnings": 0
+    },
+    "ClosedLoop": {
+      "stage": 927,
+      "title": "CLOSED_LOOP",
+      "source": "formal/ClosedLoop.lean",
+      "source_sha256": "565def6c4debb4e67ca0bc552db2d51ca0c6576957c260e8161a8f70d14e33d8",
+      "audit_log": "evidence/axioms/ClosedLoop.txt",
+      "audit_log_sha256": "18092076cec5a86a1ae7ffadea0e1fd5812f8f4fbf7292a690997db113c6c207",
+      "audited_declarations": [
+        "ClosedLoop.closed_loop"
+      ],
+      "lint_warnings": 0
+    },
+    "FactorShares": {
+      "stage": 928,
+      "title": "FACTOR_SHARES",
+      "source": "formal/FactorShares.lean",
+      "source_sha256": "cdd1fe4ad27154338b9cb6809fa1a18ddcc3be3c6bb53f759d01f6e48f965ae0",
+      "audit_log": "evidence/axioms/FactorShares.txt",
+      "audit_log_sha256": "bf27b9cf89beea528633c70c6ee37300696dd2ad65368af8f1eb5c73cd5a202f",
+      "audited_declarations": [
+        "FactorShares.capital_income",
+        "FactorShares.holder_income",
+        "FactorShares.holder_share",
+        "FactorShares.other_share",
+        "FactorShares.holder_ratio",
+        "FactorShares.capital_income_d"
+      ],
+      "lint_warnings": 0
+    },
+    "LabourIssuance": {
+      "stage": 929,
+      "title": "LABOUR_ISSUANCE",
+      "source": "formal/LabourIssuance.lean",
+      "source_sha256": "5e15afa0e4299eba3880491b4ae6b193ede69193dda4a15bd36091a715820d24",
+      "audit_log": "evidence/axioms/LabourIssuance.txt",
+      "audit_log_sha256": "bb38ed1587688959b3f0c88a726557554742748083d39fc8eeb7361ce03248a4",
+      "audited_declarations": [
+        "LabourIssuance.issueL_simplex",
+        "LabourIssuance.issueL_equal",
+        "LabourIssuance.labour_single_saver",
+        "LabourIssuance.labour_shares"
+      ],
+      "lint_warnings": 0
+    },
+    "TieContinuum": {
+      "stage": 930,
+      "title": "TIE_CONTINUUM",
+      "source": "formal/TieContinuum.lean",
+      "source_sha256": "ff36f479497e060f5dac208999cdf870983e1a2064928fc7aff40906fd2126b0",
+      "audit_log": "evidence/axioms/TieContinuum.txt",
+      "audit_log_sha256": "bab1e18a27975ec167cf6308d13ac792a91dab0e879d57960e876a896ceb894e",
+      "audited_declarations": [
+        "TieContinuum.issue_pos",
+        "TieContinuum.tie_rest",
+        "TieContinuum.tie_distinct"
+      ],
+      "lint_warnings": 0
+    },
+    "LargeEconomy": {
+      "stage": 931,
+      "title": "LARGE_ECONOMY",
+      "source": "formal/LargeEconomy.lean",
+      "source_sha256": "7880c2afd8b43c677d9b666a2abf576d9792aceef8f04292a683b773fd31543d",
+      "audit_log": "evidence/axioms/LargeEconomy.txt",
+      "audit_log_sha256": "97d206c082f7743efecd6df049f8d5acc6b58e40b88d51ee1979f84eed0c28e2",
+      "audited_declarations": [
+        "LargeEconomy.holder_share_falls",
+        "LargeEconomy.holder_share_limit",
+        "LargeEconomy.saver_share_limit",
+        "LargeEconomy.floor_limit"
+      ],
+      "lint_warnings": 0
+    },
+    "PatienceSpillover": {
+      "stage": 932,
+      "title": "PATIENCE_SPILLOVER",
+      "source": "formal/PatienceSpillover.lean",
+      "source_sha256": "49d551ab36a3752c97da0de0cb2ec040984cbf9d6562b756146dc414e3341730",
+      "audit_log": "evidence/axioms/PatienceSpillover.txt",
+      "audit_log_sha256": "79585c6521999bfa2ee90599bfcb4dac5d6cefc0c41a47adff35c94b01b06c2d",
+      "audited_declarations": [
+        "PatienceSpillover.kstar_mono",
+        "PatienceSpillover.wage_mono",
+        "PatienceSpillover.spillover",
+        "PatienceSpillover.return_falls"
+      ],
+      "lint_warnings": 0
+    },
+    "IssuanceLevers": {
+      "stage": 933,
+      "title": "ISSUANCE_LEVERS",
+      "source": "formal/IssuanceLevers.lean",
+      "source_sha256": "af5f5340581b480a2087d4eefbc988d69d447f6f3cc3456698785cd46f5185fa",
+      "audit_log": "evidence/axioms/IssuanceLevers.txt",
+      "audit_log_sha256": "ed8ad49eab77aaa99926928ccb28370f9eb9352ec39f543d1799717f51e05069",
+      "audited_declarations": [
+        "IssuanceLevers.saver_eq",
+        "IssuanceLevers.floor_anti_lam",
+        "IssuanceLevers.floor_mono_gamma",
+        "IssuanceLevers.floor_zero_iff"
+      ],
+      "lint_warnings": 0
+    },
+    "LabourAlignment": {
+      "stage": 934,
+      "title": "LABOUR_ALIGNMENT",
+      "source": "formal/LabourAlignment.lean",
+      "source_sha256": "3e108c01e6e78c9734f9fb1ee03d16617729039d4cb07fb8bfc557da1b91c51c",
+      "audit_log": "evidence/axioms/LabourAlignment.txt",
+      "audit_log_sha256": "20f16ebf7c32cd83693263c3cae83b388077d1c3c91192f95c79efe2a3b378ea",
+      "audited_declarations": [
+        "LabourAlignment.floor_is_income_share",
+        "LabourAlignment.aligned",
+        "LabourAlignment.no_labour_no_floor"
+      ],
+      "lint_warnings": 0
+    },
+    "TFPSpillover": {
+      "stage": 935,
+      "title": "TFP_SPILLOVER",
+      "source": "formal/TFPSpillover.lean",
+      "source_sha256": "1aa15f8503fe279d3fc2ec71473501298b113103d46aefb8a0b676dbf20f9e5d",
+      "audit_log": "evidence/axioms/TFPSpillover.txt",
+      "audit_log_sha256": "f29bf15c598dc0cceb6a007fb8f9de6621505e01ab30dc2286589e002d8dff07",
+      "audited_declarations": [
+        "TFPSpillover.kstar_mono_A",
+        "TFPSpillover.wage_mono_A",
+        "TFPSpillover.return_same"
+      ],
+      "lint_warnings": 0
+    },
+    "CapitalOutput": {
+      "stage": 936,
+      "title": "CAPITAL_OUTPUT",
+      "source": "formal/CapitalOutput.lean",
+      "source_sha256": "fdc2c848e96a31208cdcd70362d2d290d47004777e248a2b5321ebff1280514b",
+      "audit_log": "evidence/axioms/CapitalOutput.txt",
+      "audit_log_sha256": "4b89734cd98cc2b58e6c7604479edace5f72609765a03cf29aa78f4da18b59a3",
+      "audited_declarations": [
+        "CapitalOutput.kstar_pow",
+        "CapitalOutput.capital_output"
+      ],
+      "lint_warnings": 0
+    },
+    "DynamicEfficiency": {
+      "stage": 937,
+      "title": "DYNAMIC_EFFICIENCY",
+      "source": "formal/DynamicEfficiency.lean",
+      "source_sha256": "afcc67906d4c33ba45b5cfe517370ca82676e5b4e9e14a524d3e5f482db3ff79",
+      "audit_log": "evidence/axioms/DynamicEfficiency.txt",
+      "audit_log_sha256": "54ff8cb6c651c875930a347a0f8f35076b6cd73d0cefa6e9354bc67af5c278d7",
+      "audited_declarations": [
+        "DynamicEfficiency.net_return",
+        "DynamicEfficiency.above_wear",
+        "DynamicEfficiency.golden_mpk",
+        "DynamicEfficiency.below_golden"
+      ],
+      "lint_warnings": 0
+    },
+    "SavingRate": {
+      "stage": 938,
+      "title": "SAVING_RATE",
+      "source": "formal/SavingRate.lean",
+      "source_sha256": "bd1e61c05f9ad6632c280f70ae7085cfa407c6f0716c891a90096dccc9c6df6b",
+      "audit_log": "evidence/axioms/SavingRate.txt",
+      "audit_log_sha256": "3125022316081b30f5da7f5a88f106c82f4968c6458611533a897346b233f8ac",
+      "audited_declarations": [
+        "SavingRate.consumption_share",
+        "SavingRate.saving_rate_below_alpha"
+      ],
+      "lint_warnings": 0
+    },
+    "TieEqualStep": {
+      "stage": 939,
+      "title": "TIE_EQUAL_STEP",
+      "source": "formal/TieEqualStep.lean",
+      "source_sha256": "dbbd53a91f75997795de51f1abde46806b046b699f05054bd12590cf290bf87f",
+      "audit_log": "evidence/axioms/TieEqualStep.txt",
+      "audit_log_sha256": "f2be8d679c6efd68a6ff79f843384bfde07ba5da542be8da280f331d6165ee82",
+      "audited_declarations": [
+        "TieEqualStep.kS_out",
+        "TieEqualStep.sum_kS",
+        "TieEqualStep.save_in",
+        "TieEqualStep.save_out",
+        "TieEqualStep.step_in",
+        "TieEqualStep.step_out",
+        "TieEqualStep.diff_step",
+        "TieEqualStep.mass_step"
+      ],
+      "lint_warnings": 0
+    },
+    "TieConvergence": {
+      "stage": 940,
+      "title": "TIE_CONVERGENCE",
+      "source": "formal/TieConvergence.lean",
+      "source_sha256": "a75c975ad5d91270f1d27ac3e699240baabd6b4698b9dc06013a6768bcc6b1b7",
+      "audit_log": "evidence/axioms/TieConvergence.txt",
+      "audit_log_sha256": "c40bceb7d27b46110cc5c138334faf800cc5a7caee862a1d48e5d75ff9a0f063",
+      "audited_declarations": [
+        "TieConvergence.mass_pos",
+        "TieConvergence.mass_val",
+        "TieConvergence.gap_decay",
+        "TieConvergence.gap_vanishes"
+      ],
+      "lint_warnings": 0
+    },
+    "TieLimitShares": {
+      "stage": 941,
+      "title": "TIE_LIMIT_SHARES",
+      "source": "formal/TieLimitShares.lean",
+      "source_sha256": "99fe146b4608ce3d1f6c4e65338c6f4741a8cfdf7e4a2b7e45738a26d5266a1c",
+      "audit_log": "evidence/axioms/TieLimitShares.txt",
+      "audit_log_sha256": "42ca66a135019b25b8e118d9f1e585d2290f583b0a42cac65aca87784e23e871",
+      "audited_declarations": [
+        "TieLimitShares.share_identity",
+        "TieLimitShares.share_limit",
+        "TieLimitShares.floor_after_one"
+      ],
+      "lint_warnings": 0
+    },
+    "TieNoMixing": {
+      "stage": 942,
+      "title": "TIE_NO_MIXING",
+      "source": "formal/TieNoMixing.lean",
+      "source_sha256": "a05448851e344a3661de8586bfbc31ba36d88b6b22f85475b0e8eb72841af822",
+      "audit_log": "evidence/axioms/TieNoMixing.txt",
+      "audit_log_sha256": "796c3ac485d01c2b5c9350a69f4a757f508741b44f9872e378ea3b7e90a2602c",
+      "audited_declarations": [
+        "TieNoMixing.gap_frozen",
+        "TieNoMixing.no_convergence"
       ],
       "lint_warnings": 0
     }

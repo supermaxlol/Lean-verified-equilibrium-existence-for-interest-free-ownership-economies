@@ -1,0 +1,2 @@
+'SavingRate.consumption_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SavingRate.saving_rate_below_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]

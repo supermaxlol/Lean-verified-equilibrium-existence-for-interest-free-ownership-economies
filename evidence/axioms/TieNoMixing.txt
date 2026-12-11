@@ -1,0 +1,2 @@
+'TieNoMixing.gap_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieNoMixing.no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]

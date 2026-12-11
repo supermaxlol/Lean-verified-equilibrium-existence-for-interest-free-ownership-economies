@@ -36,6 +36,30 @@
 | 916 | `ModifiedGoldenRule` | Depreciation. | `golden_unique`: only one positive capital stock has `β R(K) = 1`. |
 | 917 | `ProductionHolder` | Grants equal to wages from production. | `rstar_others`: every less patient household has `β R* ≤ 1`, so it does not hold capital. |
 | 918 | `ConstraintLowersShares` | The size of the gap in closed form. | `unconstrained_above_floor`: without the limit every resting share is strictly above the floor. |
+| 919 | `TopTieSplit` | Which split is reached from given starting wealth. | `tie_split_free`: every split `(θK, (1-θ)K)` between two tied households is a stationary state. |
+| 920 | `SpendDownGeometric` | Existence of a nonnegative plan for every wealth; the choice of `n`. | `geometric_spend_down`: consumption falling at `β R` for `n` dates, then the grant, beats every no-borrowing plan. |
+| 921 | `WageGrant` | Unequal labour (925), depreciation (922). | `resources_clear`: with wage-share grants, total consumption equals output. |
+| 922 | `DepreciationGolden` | Wages with depreciation (923); paths. | `golden_unique_d`: one positive stock has `β R(K) = 1` with wear `δ`. |
+| 923 | `DepreciationWage` | Paths away from the stationary state. | `resources_d`: consumption equals `A K^α - δ K`. |
+| 924 | `OnlyTopHolds` | States that are not stationary. | `holders_are_top`: every holder in a stationary state has `β_i R = 1`. |
+| 925 | `UnequalLabour` | Labour supply chosen by households. | `holder_gap_wage`: at equal labour the holder consumes more by exactly `(R* - 1) K*`. |
+| 926 | `SpendDownOneExists` | That the ranges for all `n` cover every wealth. | `spend_down_exists`: on a closed-form range of wealth the one-date plan is optimal. |
+| 927 | `ClosedLoop` | Accounting and convergence off the stationary state. | `closed_loop`: production, wages, plans, ownership, consumption `Y - δK` and `(1-δ)K + (Y - C) = K` together. |
+| 928 | `FactorShares` | Welfare across different patience. | `holder_share`: the holder consumes `α + (1 - α)/n` of output. |
+| 929 | `LabourIssuance` | Which weights to choose. | `labour_shares`: non-savers hold `(1 - λ) γ ℓ_i / (1 + γ)`. |
+| 930 | `TieContinuum` | Which rest point is reached in general. | `tie_distinct`: distinct splits give distinct rest points. |
+| 931 | `LargeEconomy` | Infinitely many households. | `floor_limit`: each floor tends to zero as `n` grows. |
+| 932 | `PatienceSpillover` | Welfare ranking for the holder. | `spillover`: a more patient holder raises every non-holder's wage. |
+| 933 | `IssuanceLevers` | Which `(λ, γ)` to choose. | `floor_zero_iff`: the floor is zero exactly when `λ = 1` or `γ = 0`. |
+| 934 | `LabourAlignment` | Labour supply chosen. | `aligned`: non-savers' ownership stands in the ratio of their wage incomes. |
+| 935 | `TFPSpillover` | The transition between technologies. | `return_same`: productivity does not change `R*`. |
+| 936 | `CapitalOutput` | Paths. | `capital_output`: `K/Y = αβ/(1 - β(1 - δ))`. |
+| 937 | `DynamicEfficiency` | That `K_gold` maximises sustainable consumption. | `below_golden`: `K*_δ < K_gold` for `δ > 0`. |
+| 938 | `SavingRate` | Saving rates off the stationary state. | `saving_rate_below_alpha`: the investment rate is below `α`. |
+| 939 | `TieEqualStep` | Unequal saving fractions. | `diff_step`: one step scales the gap by `(1+λγ)/(1+γ)` over the savers' total. |
+| 940 | `TieConvergence` | Unequal saving fractions; that equal fractions are chosen. | `gap_vanishes`: the gap between tied savers tends to zero when `γ > 0`, `λ < 1`. |
+| 941 | `TieLimitShares` | The limit under unequal fractions. | `share_limit`: every tied saver's share tends to `M / k`. |
+| 942 | `TieNoMixing` | Unequal saving fractions. | `no_convergence`: with `λ = 1` a date-one gap never closes. |
 Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,

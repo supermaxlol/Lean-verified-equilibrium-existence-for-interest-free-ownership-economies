@@ -378,6 +378,19 @@ All six modules are original. Stage 875 follows the Hawkins–Simon statement of
 | Unconstrained resting point unique for any number and any patience, closed form; equal exactly when patience is equal; strictly ordered by patience | 911, 912 | **proved**; convergence with unequal patience and three or more households open |
 | The limit strictly lowers non-savers' shares to the floor; the holder's welfare strictly above a hand-to-mouth household's at the same patience | 914, 918 | **proved** |
 
+## 2u. Stages 919–942 (v2.26): wages, depreciation, the closed loop, ties and convergence
+
+| Area | Stages | Status |
+|---|---|---|
+| Grants equal to wage shares from `A K^α`; Euler exhaustion; the no-borrowing stationary state holds and resources clear; also with unequal labour | 921, 925 | **proved** at the stationary state; labour supply given |
+| Depreciation `δ ≥ 0` (economic reading `δ ≤ 1`): unique stock `K*_δ` with `β R = 1`, falling in `δ`; consumption `= Y - δK` | 922, 923 | **proved** |
+| Closed loop: production, wages as grants, optimal plans, ownership path, consumption and exact replacement of worn capital in one statement | 927 | **proved** at the stationary state; accounting off it open |
+| Only the most patient hold capital in a stationary state; two holders tie | 924 | **proved** for stationary states |
+| Ties: any capital split is stationary; continuum of resting ownership, distinct for distinct splits | 919, 930 | **proved**; link from a capital split to an ownership split not proved |
+| Tied savers with equal saving fractions: gap shrinks by `ρ < 1` per date from any start, every tied share tends to the same limit, others on the floor from date one; no convergence when `λ = 1` | 939–942 | **proved** for this class of paths; unequal fractions open |
+| Longer spend-down plans optimal, first consumption from the budget; the one-date range in closed form | 920, 926 | **proved**; that the ranges cover all wealth not proved |
+| Factor shares, issuance levers, labour-weighted issuance, large-economy limits; patience and productivity raise wages; capital-output ratio; stock below the golden rule; investment rate below `α` | 928, 929, 931–938 | **proved**; golden-rule consumption maximum not proved |
+
 ## 3. Alternative rules and counterexamples
 
 * **Control rules (406).** Share voting can concentrate full control in one household; capped voting bounds each weight; equal voting ignores ownership.
@@ -448,6 +461,8 @@ All six modules are original. Stage 875 follows the Hawkins–Simon statement of
 * Closed in v2.24 (in the senses stated in §2s): forward-looking and strategic votes (883, 890, 891); priced issuance and the no-arbitrage price (884, 887); the joint saving-and-issuance path with the unconstrained saving step, for two households and for any number with equal patience (885, 888, 892, 893); finite-horizon convergence with exact gaps at stationary prices (886, 889, 902); the cash-shortfall transfer exactly, and the exact interest-free credit that closes it (894–896, 899, 900); rank order under fixed and changing rules (897, 898, 901, 905, 906); and the grant contrast, no grant versus any grant (903, 904).
 * Closed in v2.25 (in the senses stated in §2t): saving derived with the no-borrowing limit imposed (907, 913, 915); the stationary state with the most patient household holding all capital, with the return from production (908, 916, 917); the ownership path from these constrained choices and how the limit lowers non-savers' shares (909, 910, 918); uniqueness of the unconstrained resting point for any number of households and any patience (911, 912); welfare in the stationary state (914). "The joint path" in v2.24 refers to the unconstrained saving step.
 * Open after v2.25: convergence of the unconstrained joint path with unequal patience and three or more households; under no borrowing, ties at top patience, several savers, spend-down plans longer than one date and convergence from arbitrary wealth; grants as wages from production.
+* Closed in v2.26 (in the senses stated in §2u): grants as wages from production (921, 925); depreciation (922, 923); the closed loop at the stationary state (927); several savers in a stationary state must tie, and ties leave a continuum (919, 924, 930); convergence of tied savers' shares when they save the same fraction (939–942); longer spend-down plans (920, 926).
+* Open after v2.26: resource accounting and convergence from arbitrary wealth off the stationary state; tied savers with unequal saving fractions and which split is reached in general; the unconstrained joint path with unequal patience and three or more households; labour supply chosen by households.
 * Open after v2.24: convergence of the finite-horizon produced-capital equilibrium (874) to the stationary state (878) at clearing prices (household plans at stationary prices converge, 886/889/902); uniqueness and convergence of the joint path with unequal patience and three or more households, fixed or changing rule; positive valuation of unbacked fiat money in an infinite horizon outside OLG (Stages 369–385); uniqueness of the forward fixed point (795) outside contraction, monotone sub-homogeneity, and antitone strict sub-inverse-homogeneity; general perfect-foresight uniqueness and non-stationary infinite-horizon existence for arbitrary non-additive preferences; gross substitutes beyond the CES `σ ≥ 1` class; and the multi-cycle holdings/contribution questions noted earlier in this section.
 ## 6. What is still required to implement and validate in the real world
 

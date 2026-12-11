@@ -1,0 +1,3 @@
+'UnequalLabour.unequal_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalLabour.resources_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalLabour.holder_gap_wage' depends on axioms: [propext, Classical.choice, Quot.sound]

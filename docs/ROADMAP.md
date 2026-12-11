@@ -1,6 +1,6 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (11 December 2026, v2.22)
+## Current position (11 December 2026, v2.26)
 
 The 6 November roadmap below is kept as written. Since then, Stages 388–877 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
@@ -264,6 +264,22 @@ The v2.24 joint path used the unconstrained saving step. Here the limit `a_t ≥
 Next in this line: convergence with unequal patience for three or more households; under no
 borrowing, ties at top patience, several savers, longer spend-down plans and convergence from
 arbitrary wealth; grants paid as wages from production.
+
+### Wages, depreciation, the closed loop and ties (919–942, v2.26)
+
+- **921, 925, 922, 923.** Grants are wages paid from production; depreciation is added; resources
+  clear with consumption equal to output less replacement.
+- **927.** At the stationary state, production, wages, optimal no-borrowing saving, ownership and
+  reinvestment hold in one statement.
+- **919, 924, 930.** Only the most patient hold capital; under a tie any split is stationary and
+  resting ownership is a continuum.
+- **939–942.** Tied savers saving the same fraction converge to equal shares from any start; with
+  purely pro-rata issuance they do not.
+
+Next in this line, in this order: (1) resource conservation along every path, not only at the
+stationary state; (2) transition dynamics from arbitrary starting wealth under no borrowing;
+(3) which tie splits are reachable from given starting conditions and issuance rules; (4) labour
+supply chosen by households. Further comparative statics wait until these are done.
 
 ### Earlier next milestone (v2.17, kept as written)
 

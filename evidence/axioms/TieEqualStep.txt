@@ -1,0 +1,8 @@
+'TieEqualStep.kS_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.sum_kS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.save_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.save_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.step_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.step_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.diff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]

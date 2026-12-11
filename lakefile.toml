@@ -394,5 +394,6 @@ roots = [
   "HorizonGap", "SincereVoting", "ShareWeightedVoting", "TwoHouseholdRate", "EqualPatienceN", "CashLimitedIssue",
   "ZeroSumShortfall", "CashShareBidders", "RankPreservation", "VaryingIssueConvergence", "CashTransferFormula", "CreditClosesGap",
   "RankStrict", "HorizonGapLimit", "NoGrantConcentration", "GrantKeepsEveryone", "VaryingJoint", "RankVarying",
-  "ConstrainedEuler", "StationaryHolder", "ConstrainedShares", "ConstrainedJointState", "StationaryUniqueN", "RestingEquality", "GrowingGrantHandToMouth", "ConstrainedWelfare", "SpendDownOne", "ModifiedGoldenRule", "ProductionHolder", "ConstraintLowersShares"
+  "ConstrainedEuler", "StationaryHolder", "ConstrainedShares", "ConstrainedJointState", "StationaryUniqueN", "RestingEquality", "GrowingGrantHandToMouth", "ConstrainedWelfare", "SpendDownOne", "ModifiedGoldenRule", "ProductionHolder", "ConstraintLowersShares",
+  "TopTieSplit", "SpendDownGeometric", "WageGrant", "DepreciationGolden", "DepreciationWage", "OnlyTopHolds", "UnequalLabour", "SpendDownOneExists", "ClosedLoop", "FactorShares", "LabourIssuance", "TieContinuum", "LargeEconomy", "PatienceSpillover", "IssuanceLevers", "LabourAlignment", "TFPSpillover", "CapitalOutput", "DynamicEfficiency", "SavingRate", "TieEqualStep", "TieConvergence", "TieLimitShares", "TieNoMixing"
 ]

@@ -1,0 +1,5 @@
+'WageGrant.euler_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WageGrant.wage_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WageGrant.share_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WageGrant.wage_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WageGrant.resources_clear' depends on axioms: [propext, Classical.choice, Quot.sound]

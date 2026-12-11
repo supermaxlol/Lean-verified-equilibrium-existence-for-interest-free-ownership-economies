@@ -1,0 +1,3 @@
+'TFPSpillover.kstar_mono_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TFPSpillover.wage_mono_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TFPSpillover.return_same' depends on axioms: [propext, Classical.choice, Quot.sound]
