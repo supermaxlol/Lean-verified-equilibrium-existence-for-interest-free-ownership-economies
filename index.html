@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can an economy run on ownership instead of interest? Proved, and machine-checked.">
-<meta property="og:description" content="805 Lean 4 modules, 5436 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
+<meta property="og:description" content="826 Lean 4 modules, 5519 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
 <meta property="og:url" content="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta name="twitter:card" content="summary">
 <meta name="citation_title" content="Lean-verified equilibrium existence for interest-free ownership economies">
@@ -40,7 +40,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 </head>
 <body><main>
 <h1>Can an economy run on ownership instead of interest?</h1>
-<p class="lede">We proved that it can, and a computer checked every step: 805 Lean 4 modules, 5,436 audited results, using only the three standard axioms of mathematics.</p>
+<p class="lede">We proved that it can, and a computer checked every step: 826 Lean 4 modules, 5,519 audited results, using only the three standard axioms of mathematics.</p>
 <div class="links">
 <a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies">Source on GitHub</a>
 <a href="https://doi.org/10.5281/zenodo.23836096">Archived release (DOI)</a>
@@ -68,7 +68,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li><strong>Saving with no borrowing (v2.25).</strong> With the no-borrowing limit imposed, saving is derived from each household&rsquo;s problem. The most patient household holds all capital, at a return and capital stock set by production; the others consume their grant and sit exactly on the issuance floor, strictly below where they would rest without the limit. Without the limit, the resting share is unique for any number of households and any patience.</li>
 <li><strong>Wages, depreciation and the closed loop (v2.26).</strong> Household grants are now wages paid from production, and capital wears out. At the stationary state one statement holds production, wages, every household&rsquo;s optimal no-borrowing plan, the ownership those plans produce, and the reinvestment that rebuilds the capital stock exactly. Only the most patient hold capital; when several tie and save the same fraction, their ownership shares converge to equal from any start, driven by the equal part of issuance.</li>
 <li><strong>Transition paths, chosen labour, and the tie split (v2.27).</strong> The economy can now be followed from any starting capital: with full depreciation the optimal path invests the share &alpha;&beta; of output and converges to the stationary stock, and with partial depreciation a fixed saving share does the same. Households choose their hours — wage-only households work the same hours at any wage, capital holders work less — and with unequal saving fractions the most frugal saver takes everything under pro-rata issuance, while an equal part gives two savers a unique steady split.</li>
-<li><strong>Checked from scratch.</strong> All 805 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
+<li><strong>Many savers settle, labour solved jointly, and Ramsey optimality (v2.28).</strong> The two-saver share path reaches its unique split from any start. With any number of savers, the stationary split exists, is unique, and orders shares by saving fraction. Labour, wages and capital are solved together at the stationary state, uniquely, with the holder&rsquo;s hours decided by deep parameters. And with partial depreciation, Euler plus transversality is enough for optimality.</li>
+<li><strong>Checked from scratch.</strong> All 826 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
 </ul>
 <h2>Why it matters</h2>
 <p>For Islamic finance, a price-setting rule that borrows from no interest benchmark. For an automated economy, where machines earn more of the income, proof that an economy of owners can clear. For economics, the loan contract removed and equilibrium still found.</p>
