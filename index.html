@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can an economy run on ownership instead of interest? Proved, and machine-checked.">
-<meta property="og:description" content="761 Lean 4 modules, 5275 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
+<meta property="og:description" content="785 Lean 4 modules, 5359 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
 <meta property="og:url" content="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta name="twitter:card" content="summary">
 <meta name="citation_title" content="Lean-verified equilibrium existence for interest-free ownership economies">
@@ -40,7 +40,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 </head>
 <body><main>
 <h1>Can an economy run on ownership instead of interest?</h1>
-<p class="lede">We proved that it can, and a computer checked every step: 761 Lean 4 modules, 5,275 audited results, using only the three standard axioms of mathematics.</p>
+<p class="lede">We proved that it can, and a computer checked every step: 785 Lean 4 modules, 5,359 audited results, using only the three standard axioms of mathematics.</p>
 <div class="links">
 <a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies">Source on GitHub</a>
 <a href="https://doi.org/10.5281/zenodo.23836096">Archived release (DOI)</a>
@@ -66,7 +66,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li><strong>Saving from patience and a vote on the rule (v2.23).</strong> Saving rates now follow from each household&rsquo;s patience, and pro rata compounding hands ownership to the most patient unless issuance has an equal part. When households vote on the issuance rule, the vote picks one fixed rule and never switches, so a self-interested vote does not reproduce the responsive rule.</li>
 <li><strong>The joint path, priced issuance, and the grant (v2.24).</strong> With the unconstrained saving step, saving and issuance are solved together: with two households the joint path has exactly one resting share reached from every start, and with equal patience any number of households reaches equal shares. Forward-looking and strategic votes still cannot steer later votes. Short of cash, the shortfall is an exact transfer closed by interest-free credit; without the equal grant a less patient share vanishes, with any equal grant nobody does.</li>
 <li><strong>Saving with no borrowing (v2.25).</strong> With the no-borrowing limit imposed, saving is derived from each household&rsquo;s problem. The most patient household holds all capital, at a return and capital stock set by production; the others consume their grant and sit exactly on the issuance floor, strictly below where they would rest without the limit. Without the limit, the resting share is unique for any number of households and any patience.</li>
-<li><strong>Checked from scratch.</strong> All 761 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
+<li><strong>Wages, depreciation and the closed loop (v2.26).</strong> Household grants are now wages paid from production, and capital wears out. At the stationary state one statement holds production, wages, every household&rsquo;s optimal no-borrowing plan, the ownership those plans produce, and the reinvestment that rebuilds the capital stock exactly. Only the most patient hold capital; when several tie and save the same fraction, their ownership shares converge to equal from any start, driven by the equal part of issuance.</li>
+<li><strong>Checked from scratch.</strong> All 785 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
 </ul>
 <h2>Why it matters</h2>
 <p>For Islamic finance, a price-setting rule that borrows from no interest benchmark. For an automated economy, where machines earn more of the income, proof that an economy of owners can clear. For economics, the loan contract removed and equilibrium still found.</p>
