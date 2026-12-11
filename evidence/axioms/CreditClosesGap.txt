@@ -1,0 +1,5 @@
+'CreditClosesGap.credit_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditClosesGap.min_credit_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditClosesGap.min_credit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditClosesGap.less_credit_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditClosesGap.credit_shrinks_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

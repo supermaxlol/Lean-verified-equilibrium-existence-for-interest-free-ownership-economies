@@ -1,0 +1,17 @@
+# Stage 899 — CashTransferFormula (the size of the cash-shortfall transfer)
+
+File: [`formal/CashTransferFormula.lean`](../../formal/CashTransferFormula.lean) (4 audited declarations; imports Mathlib, `ZeroSumShortfall`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+Stage 895 showed a cash shortfall is a pure transfer from holders to buyers. Here we give its
+size as a function of the bidders' cash `C`. Write `D = 1 + (1 - λ)γ`.
+
+* `transfer_linear`: when cash is short, the transfer is `D (λγ p* - C) / (1 + γ)`.
+  It falls linearly in `C` and reaches zero exactly where cash stops being short.
+* `transfer_antitone`: more cash means a smaller transfer.
+* `transfer_le_max`: the transfer never exceeds `D λγ p* / (1 + γ)`.
+* `max_eq`: that ceiling equals `λγ V₀ / (1 + γ)`, the whole value of the sold units at a zero
+  price.
+
+## Not claimed
+
+Any account of where the cash comes from.

@@ -1,0 +1,5 @@
+'RankPreservation.issue_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPreservation.patience_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPreservation.jointStep_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPreservation.jointPath_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPreservation.jointPath_tie' depends on axioms: [propext, Classical.choice, Quot.sound]

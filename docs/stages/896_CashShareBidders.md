@@ -1,0 +1,17 @@
+# Stage 896 — CashShareBidders (bidders who differ in cash)
+
+File: [`formal/CashShareBidders.lean`](../../formal/CashShareBidders.lean) (4 audited declarations; imports Mathlib, `CashLimitedIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+Stage 894 treated the bidders as one pool of cash `C`. Here bidder `j` holds cash `c j ≥ 0`, with
+`C = ∑ c j > 0`. Below `p*` every bidder spends all their cash, so bidder `j` gets `c j / p` units.
+
+* `total_bidderGain`: the bidders' gains add up to `(C / p)(v(p) - p)`.
+* `total_short`: when cash is short, that total is the Stage 894 buyer gain.
+* `bidder_share`: when cash is short, bidder `j` receives the fraction `c j / C` of the buyer gain.
+* `bidder_gain_pos`: every bidder with cash gains strictly.
+
+So the transfer from holders is split among bidders in proportion to cash.
+
+## Not claimed
+
+Bidders who differ in value estimates; strategic bidding (bidders here take the price as given).

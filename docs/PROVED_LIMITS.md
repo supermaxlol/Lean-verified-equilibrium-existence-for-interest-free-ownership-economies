@@ -1,5 +1,29 @@
 # Proved limits: results that look like gaps but are not
 
+| 883 | `ForwardVoting` | Voters who expect their own vote to change future votes strategically, and voting weights that change in ways the voter can exploit. | `below_best_plan`: a household below the equal share does best, at every date, under the constant plan `lo`. |
+| 884 | `VotedPricedIssuance` | Bids chosen optimally given the price (here bids are a fixed rule of patience and shares), and a price that also clears a secondary market in existing units. | `transfer_sum_zero`: transfers add up to zero. Issuance moves value, it does not create it. |
+| 885 | `GrantSaving` | The joint path with the borrowing limit binding (Part C uses the unconstrained patience step), uniqueness of the stationary distribution, and convergence to it. | `grant_total_wealth`: total wealth `X = W + H` moves by `X_{t+1} = R (X_t - c_t)`, with no grant term. |
+| 886 | `HorizonConvergence` | That the Stage 874 equilibrium prices, which come from a fixed-point argument with general utilities, converge to the Stage 878 prices. Here prices are held at their stationary values. | `horizon_budget0`, `horizon_budget`: it meets every budget with equality. |
+| 887 | `NoArbitrageIssue` | Bidders with market power, borrowing limits on bidders, and uncertainty about the firm's value. | `unitValue_sub`: `v(p) - p = (V₀ - p (1 + (1 - λ) γ)) / (1 + γ)`. |
+| 888 | `TwoHouseholdJoint` | Three or more households; the speed of convergence. | `jointStep_two`: this is Stage 885's `jointStep` for `I = Fin 2`. |
+| 889 | `HorizonGap` | A price sequence that clears the stock at every finite horizon, and its limit. | `holding_gap`: `a₀ - aH = a₀ (β^d - B) / (1 - B)`. Holdings fall short of `a₀` by this much. |
+| 890 | `SincereVoting` | Weights that change with shares (Stage 882's general `wt`); coalitions that transfer shares outside the issuance step. | `rule_frozen`: under every issuance plan with rules in `[0, ∞)`, the vote at every date equals the vote at date 0. Issuance moves every share toward `1/n` but never across it, so nobody changes side. Today's vote cannot change tomorrow's. |
+| 891 | `ShareWeightedVoting` | Other share-dependent weights, for example concave or capped votes. | `above_shrinks`, `below_grows`: under any issuance rule in `[0,1]`, the share weight above the equal share does not rise and the weight below does not fall. Issuance moves shares toward `1/n` and nobody crosses it. |
+| 892 | `TwoHouseholdRate` | A sharp rate; rates for three or more households with unequal patience. | `g_diff`: `g x - g y = β₁β₂ (x - y) / (D x · D y)`. |
+| 893 | `EqualPatienceN` | Unequal patience with three or more households. | `patience_equal`: with equal patience the saving step leaves shares unchanged. |
+| 894 | `CashLimitedIssue` | Borrowing to bid; bidders who differ in cash or in value estimates. | `unitValue_sub_unitValue`: the post-sale unit value rises with the price, `v(p*) - v(p) = λγ (p* - p) / (1 + γ)`. |
+| 895 | `ZeroSumShortfall` | Any welfare ranking of transfers. The model has no output, so a transfer is all a price can do here. | `holders_loss_eq_buyer_gain`: `(1 + (1 - λ)γ) (p* - v(p)) = λγ (v(p) - p)`. The holders' total loss against the no-arbitrage value equals the buyers' total gain. |
+| 896 | `CashShareBidders` | Bidders who differ in value estimates; strategic bidding (bidders here take the price as given). | `total_bidderGain`: the bidders' gains add up to `(C / p)(v(p) - p)`. |
+| 897 | `RankPreservation` | Any statement when the richer household is less patient; uniqueness of the resting point with unequal patience. | `issue_mono`: issuance keeps the order of shares. |
+| 898 | `VaryingIssueConvergence` | Convergence when `λ_k → 1`; the path then may or may not converge, depending on how fast. | `gap_upper`: the deviation from equal shares is at most `ρ(λ̄)^t` times the first deviation. |
+| 899 | `CashTransferFormula` | Any account of where the cash comes from. | `transfer_linear`: when cash is short, the transfer is `D (λγ p* - C) / (1 + γ)`. It falls linearly in `C` and reaches zero exactly where cash stops being short. |
+| 900 | `CreditClosesGap` | Credit that charges interest; who supplies the credit and at what risk. | `credit_closes`: if `C + B ≥ λγ p*`, the price is `p*` and nobody gains at holders' expense. |
+| 901 | `RankStrict` | Anything when the richer household is less patient. | `issue_strictMono`: issuance keeps strict order. |
+| 902 | `HorizonGapLimit` | A finite-horizon clearing price sequence. | `holding_gap_tendsto`: at any date `t`, the holdings gap goes to zero as the remaining horizon `d` grows. The bound `a₀ β^d / (1 - β)` does not depend on `t`, so the speed is the same at every date. |
+| 903 | `NoGrantConcentration` | That patience differences are fair or unfair; the model only shows the mechanics. | `jointStep_noGrant`: with `λ = 1` a date is just the saving step. |
+| 904 | `GrantKeepsEveryone` | Where the shares settle with unequal patience and three or more households. | `floor_pos`: the Stage 885 floor `(1 - λ)γ / n / (1 + γ)` is strictly positive. |
+| 905 | `VaryingJoint` | Convergence with unequal patience. | `jointPathV_simplex`: the path stays a share distribution. |
+| 906 | `RankVarying` | Anything when the richer household is less patient. | `jointPathV_rank`: a household at least as patient and at least as rich stays at least as rich. |
 Last updated 2026-12-08.
 
 Every entry below is a **proved fact**, mostly a counterexample, and each one is machine-checked in Lean with 0 errors,

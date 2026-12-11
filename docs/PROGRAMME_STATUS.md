@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.23: 725 Lean modules, 5,038 audited declarations, Stages up to 882, Stage 871 unused; 0 errors, 0 warnings).
+As of 11 December 2026 (release v2.24: 749 Lean modules, 5,212 audited declarations, Stages up to 906, Stage 871 unused; 0 errors, 0 warnings).
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.23, December 2026)
+## Where we stand (v2.24, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -30,11 +30,11 @@ What has been proved, from the ground up:
    equal part in issuance puts a floor under everyone. A rule that responds to concentration
    settles near equal shares, which no fixed rule can do. When households vote on the rule, the
    vote picks one fixed rule and never switches, and who gets the votes decides the outcome
-   (Stages 356, 881–882).
+   (Stages 356, 881–906).
 
 **Why this is not nothing.**
 
-- **Scale.** 725 Lean modules and 5,038 audited results, each resting only on the three standard
+- **Scale.** 749 Lean modules and 5,212 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -49,7 +49,7 @@ Enterprise capacity and the labour growth rate are given, so the economy does no
 nothing. Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
-## Since 6 November 2026: Stages 388–882
+## Since 6 November 2026: Stages 388–906
 
 Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
 `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
@@ -77,6 +77,8 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Stationary equilibrium and balanced growth (878–879, v2.22) | Over an infinite horizon with `β (1 + π) = 1`, the reproduction path of 876 is an equilibrium: labour, goods and ownership clear at every date and each household's stationary plan beats every feasible debt-free path (878); a productive technology grows at a positive rate forever, with an exact failure boundary (879). | No convergence from 874 to 878; one basket and fixed labour; balanced growth is not shown to be an equilibrium. |
 | Growing funded equilibrium and reciprocal rules (880–881, v2.22) | With labour growth `γ` and `β (1 + π) = 1 + γ`, an equilibrium grows forever while a fund owns part of the capital and carries it as a reserve (880); an issuance rule that responds to concentration settles within the band and pro rata, which no fixed rule does; the concentration index is not an exact macro state when patience differs (881). | Growth rate given; one threshold rule; no convergence from 874 |
 | Voted ownership (882, v2.23) | Shares are a distribution; the saving rate equals patience, and pro rata compounding drives less patient shares to zero while an equal part floors them; a myopic majority vote on the issuance mix picks the most mixed rule or pure pro rata by weight below versus above the mean, and never switches. | Myopic voters; patience given; joint path with issuance not solved |
+| Votes looked ahead, priced issuance, and the joint path (883-894, v2.24) | Forward voters still pick constant plans (883); issuance sold at a unique clearing price, fair-sale neutrality when the price is fair (884); saving and issuance on one joint path with grants counted as wealth (885); two households: exactly one resting share, reached from every start, with a geometric rate bound (888, 892); any number with equal patience reaches equal shares geometrically (893); price-taking bidders pick exactly the no-arbitrage price (887); strategic votes today gain nothing whoever votes later, also share-weighted (890-891); horizon plans converge with exact gaps (886, 889). | Strategic coalitions and votes that move shares outside issuance not modelled; unequal patience with three or more households open; the rate bound is not sharp; horizon convergence at stationary prices only. |
+| Cash shortfalls, transfers, credit, rank and changing rules (895-906, v2.24) | A cash shortfall is an exact zero-sum transfer (895) split by cash shares (896), linear in cash with an exact ceiling (899), closed exactly by interest-free credit `B*` (900); rank order, weak and strict, is kept for any patience (897, 901) and under rules that change every date (906); changing rules converge under equal patience (898, 905); without the grant a less patient share tends to zero, with any equal grant nobody vanishes (903-904); horizon gaps vanish (902). | Interest-bearing credit and who supplies credit not modelled; convergence with unequal patience under changing rules open; nothing claimed when the richer household is less patient. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

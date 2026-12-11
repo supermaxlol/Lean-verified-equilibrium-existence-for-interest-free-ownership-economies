@@ -1,0 +1,7 @@
+'VaryingIssueConvergence.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.prod_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.prod_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.gap_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.varying_converges' depends on axioms: [propext, Classical.choice, Quot.sound]

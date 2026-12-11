@@ -389,5 +389,9 @@ roots = [
   "IntegratedOwnershipEconomy", "DynamicIntegratedEconomy", "IntegratedMonetaryFX", "ConcaveSMDImpossibility", "LogShockUnboundedR", "UniquenessBoundaries",
   "OwnershipLiquidityEfficiency", "RiskSharingContracts", "EndogenousEntryScale", "AdversarialEvidenceGE", "PriceOfTimeAndRiba", "DrezeScaleInvariance",
   "RadiiPolynomialCertifiedGE", "MonotoneBoxConvergence", "SupermodularFundCompetition", "AverageRewardReserveControl", "ConvexOrderRiskSharing", "OwnershipFundCore", "StrategyProofAllocationVCG", "AlphaFairOwnershipDistribution", "OwnershipAMMAndConsensus", "SeveralFundSharpness", "LogPlusOverlapBoundary", "PerfectForesightOwnershipPath", "CESGrossSubstitutesBoundary",
-  "ProducedCapitalPath", "FundedProducedPath", "ClosedProducedPath", "HawkinsSimon", "SelfReproduction", "ReproducibleFundedEconomy", "StationaryOwnershipEquilibrium", "BalancedGrowth", "GrowingFundedEquilibrium", "ReciprocalOwnership", "VotedOwnership"
+  "ProducedCapitalPath", "FundedProducedPath", "ClosedProducedPath", "HawkinsSimon", "SelfReproduction", "ReproducibleFundedEconomy", "StationaryOwnershipEquilibrium", "BalancedGrowth", "GrowingFundedEquilibrium", "ReciprocalOwnership", "VotedOwnership",
+  "ForwardVoting", "VotedPricedIssuance", "GrantSaving", "HorizonConvergence", "NoArbitrageIssue", "TwoHouseholdJoint",
+  "HorizonGap", "SincereVoting", "ShareWeightedVoting", "TwoHouseholdRate", "EqualPatienceN", "CashLimitedIssue",
+  "ZeroSumShortfall", "CashShareBidders", "RankPreservation", "VaryingIssueConvergence", "CashTransferFormula", "CreditClosesGap",
+  "RankStrict", "HorizonGapLimit", "NoGrantConcentration", "GrantKeepsEveryone", "VaryingJoint", "RankVarying"
 ]

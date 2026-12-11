@@ -1,0 +1,7 @@
+'EqualPatienceN.patience_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.joint_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.jointPath_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.stationary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.uniform_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualPatienceN.jointPath_converges' depends on axioms: [propext, Classical.choice, Quot.sound]

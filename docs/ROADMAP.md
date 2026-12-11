@@ -232,6 +232,22 @@ of 878 and to the growing path of 880.
 Next in this line: solve the joint path with optimal saving and issuance at every date; let voters
 look ahead; put prices in the issuance step.
 
+### Joint path, priced issuance, transfers and rank (883–906, v2.24)
+
+- **883–894.** Voters who look ahead still pick constant plans; strategic or share-weighted voting
+  cannot steer later votes; issuance gets a price with a unique clearing and no-arbitrage price;
+  saving and issuance are solved on one joint path (two households: one resting share reached from
+  every start; equal patience: equal shares geometrically); finite-horizon gaps are exact.
+- **895–900.** A cash shortfall is an exact zero-sum transfer, linear in cash; the exact
+  interest-free credit line closes it.
+- **897–906.** Rank order by patience and wealth is preserved, strictly when it starts strict,
+  under fixed and under every-date-changing rules; without the equal grant a less patient share
+  vanishes, with any equal grant nobody does.
+
+Next in this line: uniqueness and convergence with unequal patience for three or more households
+(fixed and changing rules); a finite-horizon clearing price sequence converging to the stationary
+state; priced issuance with market power or strategic bidding; who supplies credit, at what risk.
+
 ### Earlier next milestone (v2.17, kept as written)
 
 1. **Voluntary contributions inside the equilibrium**: households choose `S` at the equilibrium return rather than

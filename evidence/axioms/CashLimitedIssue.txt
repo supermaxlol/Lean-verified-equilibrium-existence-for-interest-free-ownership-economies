@@ -1,0 +1,6 @@
+'CashLimitedIssue.unitValue_sub_unitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.buyerGain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.cash_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.cash_short_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.cash_short_buyers_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.cash_short_holders_lose' depends on axioms: [propext, Classical.choice, Quot.sound]

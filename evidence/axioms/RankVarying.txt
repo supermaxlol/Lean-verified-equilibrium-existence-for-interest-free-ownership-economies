@@ -1,0 +1,3 @@
+'RankVarying.jointPathV_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankVarying.jointPathV_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankVarying.jointPathV_tie' depends on axioms: [propext, Classical.choice, Quot.sound]

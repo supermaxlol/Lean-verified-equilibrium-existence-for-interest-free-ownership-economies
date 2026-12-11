@@ -1,0 +1,4 @@
+'ShareWeightedVoting.above_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareWeightedVoting.below_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareWeightedVoting.step_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareWeightedVoting.share_rule_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'CashShareBidders.total_bidderGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashShareBidders.total_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashShareBidders.bidder_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashShareBidders.bidder_gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

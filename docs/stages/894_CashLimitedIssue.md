@@ -1,0 +1,22 @@
+# Stage 894 — CashLimitedIssue (bidders with limited cash)
+
+File: [`formal/CashLimitedIssue.lean`](../../formal/CashLimitedIssue.lean) (6 audited declarations; imports Mathlib, `NoArbitrageIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+Stage 887 assumed bidders can pay any amount. Here the bidders together hold cash `C ≥ 0`. Below
+the no-arbitrage price `p*` they want unlimited units, so they bid all their cash. The price is
+`p_C = min(p*, C / (λγ))`.
+
+* `unitValue_sub_unitValue`: the post-sale unit value rises with the price,
+  `v(p*) - v(p) = λγ (p* - p) / (1 + γ)`.
+* `cash_enough`: if `C ≥ λγ p*`, the price is `p*` and buyers gain nothing.
+* `cash_short_price`: if `C < λγ p*`, the price is `C / (λγ)`, strictly below `p*`.
+* `cash_short_buyers_gain`: then buyers gain strictly,
+  `λγ (v(p) - p) = λγ (V₀ - p (1 + (1 - λ) γ)) / (1 + γ) > 0`.
+* `cash_short_holders_lose`: and each existing unit is worth strictly less than at `p*`.
+
+A cash shortage moves value from existing holders to buyers. With enough cash the only transfer
+is the equal grant (Stage 887).
+
+## Not claimed
+
+Borrowing to bid; bidders who differ in cash or in value estimates.

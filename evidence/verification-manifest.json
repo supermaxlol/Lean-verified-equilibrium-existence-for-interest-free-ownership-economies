@@ -1,8 +1,8 @@
 {
   "release": "2026-12-11",
-  "latest_stage": 882,
+  "latest_stage": 906,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library.",
   "dependency_revisions": {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 725,
-  "audited_endpoints": 5038,
+  "module_count": 749,
+  "audited_endpoints": 5212,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -12855,6 +12855,444 @@
         "VotedOwnership.voted_closed_form",
         "VotedOwnership.per_head_mixes",
         "VotedOwnership.share_weighted_frozen"
+      ],
+      "lint_warnings": 0
+    },
+    "ForwardVoting": {
+      "stage": 883,
+      "title": "FORWARD_VOTING",
+      "source": "formal/ForwardVoting.lean",
+      "source_sha256": "ce38cfdecb26e40cc3b0294f08bad2b3fe0c9924d86d8cd8e3b4a9d783c2c1f8",
+      "audit_log": "evidence/axioms/ForwardVoting.txt",
+      "audit_log_sha256": "e87962699c7a2e7a9441031c7aa8e7c47ae4b0d658f1f77b33e48dbd22defdd0",
+      "audited_declarations": [
+        "ForwardVoting.votedRule_le_one",
+        "ForwardVoting.lo_le_votedRule",
+        "ForwardVoting.votedPath_simplex",
+        "ForwardVoting.plan_dev",
+        "ForwardVoting.planPath_simplex",
+        "ForwardVoting.const_plan",
+        "ForwardVoting.rho_mono",
+        "ForwardVoting.rho_strictMono",
+        "ForwardVoting.prod_lower",
+        "ForwardVoting.prod_upper",
+        "ForwardVoting.below_best_plan",
+        "ForwardVoting.planPath_one",
+        "ForwardVoting.above_best_plan",
+        "ForwardVoting.forward_below_best",
+        "ForwardVoting.forward_above_best",
+        "ForwardVoting.fwd_const_gap",
+        "ForwardVoting.forward_prefers_lower_iff"
+      ],
+      "lint_warnings": 0
+    },
+    "VotedPricedIssuance": {
+      "stage": 884,
+      "title": "VOTED_PRICED_ISSUANCE",
+      "source": "formal/VotedPricedIssuance.lean",
+      "source_sha256": "0d6c737dc312f6aac4dbcaaee43f6c3f03411aab90af6e3e99ab554668cac792",
+      "audit_log": "evidence/axioms/VotedPricedIssuance.txt",
+      "audit_log_sha256": "6dff75709056eae55e3566bca3e34762a0f8e7bc35277fbb842e5df751e84397",
+      "audited_declarations": [
+        "PricedVote.price_clears",
+        "PricedVote.price_unique",
+        "PricedVote.units_sum",
+        "PricedVote.priced_simplex",
+        "PricedVote.proportional_bids",
+        "PricedVote.transfer_sum_zero",
+        "PricedVote.fair_transfer",
+        "PricedVote.fair_sale_neutral",
+        "PricedVote.patienceIssue_eq",
+        "PricedVote.patience_form",
+        "PricedVote.patience_pos_sum",
+        "PricedVote.patiencePath_pos_sum",
+        "PricedVote.priced_impatient_vanishes"
+      ],
+      "lint_warnings": 0
+    },
+    "GrantSaving": {
+      "stage": 885,
+      "title": "GRANT_SAVING",
+      "source": "formal/GrantSaving.lean",
+      "source_sha256": "c6ead0dd182594409e58a5f6c5d2fdd9f868ff69bba01a0411e308acc13094e2",
+      "audit_log": "evidence/axioms/GrantSaving.txt",
+      "audit_log_sha256": "7f4541f6f8723699349d4b5331b9ff7341ad0c4e8e73ef64ba1c81829f9acd62",
+      "audited_declarations": [
+        "GrantSaving.grant_total_wealth",
+        "GrantSaving.grant_rule_optimal",
+        "GrantSaving.grant_rule_value",
+        "GrantSaving.forced_binding",
+        "GrantSaving.weight_pos",
+        "GrantSaving.patienceStep_simplex",
+        "GrantSaving.jointStep_simplex",
+        "GrantSaving.jointPath_simplex",
+        "GrantSaving.joint_floor",
+        "GrantSaving.stationary_exists",
+        "GrantSaving.stationary_floor_pos"
+      ],
+      "lint_warnings": 0
+    },
+    "HorizonConvergence": {
+      "stage": 886,
+      "title": "HORIZON_CONVERGENCE",
+      "source": "formal/HorizonConvergence.lean",
+      "source_sha256": "ba9bbdd16a683367d76520bb58c1286255c6623d551975854105543f1fcfe577",
+      "audit_log": "evidence/axioms/HorizonConvergence.txt",
+      "audit_log_sha256": "6668d05dc47ff509f37619c875cce7421365c0de089040832e13598d84f87fb0",
+      "audited_declarations": [
+        "HorizonConvergence.denom_pos",
+        "HorizonConvergence.kH_mul",
+        "HorizonConvergence.kH_nonneg",
+        "HorizonConvergence.P_cH",
+        "HorizonConvergence.cH_pos",
+        "HorizonConvergence.horizon_budget0",
+        "HorizonConvergence.horizon_budget",
+        "HorizonConvergence.horizon_terminal",
+        "HorizonConvergence.horizon_nonneg",
+        "HorizonConvergence.kH_identity",
+        "HorizonConvergence.horizon_optimal",
+        "HorizonConvergence.bequest_stationary_optimal",
+        "HorizonConvergence.kH_eq",
+        "HorizonConvergence.kH_tendsto",
+        "HorizonConvergence.consumption_converges",
+        "HorizonConvergence.holdings_converge",
+        "HorizonConvergence.aggregate_converges"
+      ],
+      "lint_warnings": 0
+    },
+    "NoArbitrageIssue": {
+      "stage": 887,
+      "title": "NO_ARBITRAGE_ISSUE",
+      "source": "formal/NoArbitrageIssue.lean",
+      "source_sha256": "9c1296dcadf1ca097a9bec3cd7f241af971c04965b52e061d4a2afc3cfab6bb8",
+      "audit_log": "evidence/axioms/NoArbitrageIssue.txt",
+      "audit_log_sha256": "ff9531945cfd415fda45626c790b8defcca61f193a3e06d672bf84ef279b5526",
+      "audited_declarations": [
+        "NoArbitrageIssue.unitValue_sub",
+        "NoArbitrageIssue.denom_pos",
+        "NoArbitrageIssue.noArb_iff",
+        "NoArbitrageIssue.below_profitable",
+        "NoArbitrageIssue.above_unprofitable",
+        "NoArbitrageIssue.optimal_interior_price",
+        "NoArbitrageIssue.pstar_le",
+        "NoArbitrageIssue.pstar_lt",
+        "NoArbitrageIssue.pstar_one",
+        "NoArbitrageIssue.dilution_equals_grant",
+        "NoArbitrageIssue.unitValue_pstar"
+      ],
+      "lint_warnings": 0
+    },
+    "TwoHouseholdJoint": {
+      "stage": 888,
+      "title": "TWO_HOUSEHOLD_JOINT",
+      "source": "formal/TwoHouseholdJoint.lean",
+      "source_sha256": "472fe5aadcae8ea19a02739c40016f0873381c9913228a12ef752298c1c8dd9c",
+      "audit_log": "evidence/axioms/TwoHouseholdJoint.txt",
+      "audit_log_sha256": "2f8ab841e95bc7b35f7f247b18363bcd25a6302cb33b58231273b3e04ab230b1",
+      "audited_declarations": [
+        "TwoHouseholdJoint.jointStep_two",
+        "TwoHouseholdJoint.D_pos",
+        "TwoHouseholdJoint.g_nonneg",
+        "TwoHouseholdJoint.g_le_one",
+        "TwoHouseholdJoint.g_mono",
+        "TwoHouseholdJoint.F_mem",
+        "TwoHouseholdJoint.F_mono",
+        "TwoHouseholdJoint.quad_unique",
+        "TwoHouseholdJoint.fixed_poly",
+        "TwoHouseholdJoint.fixed_unique",
+        "TwoHouseholdJoint.path_mem",
+        "TwoHouseholdJoint.F_continuousAt",
+        "TwoHouseholdJoint.limit_fixed",
+        "TwoHouseholdJoint.path_converges",
+        "TwoHouseholdJoint.path_converges_unique"
+      ],
+      "lint_warnings": 0
+    },
+    "HorizonGap": {
+      "stage": 889,
+      "title": "HORIZON_GAP",
+      "source": "formal/HorizonGap.lean",
+      "source_sha256": "1d2c9e9dd84be95723bb1449ced0b3a2fd0ff7bca95955cee594f4369ae37dc1",
+      "audit_log": "evidence/axioms/HorizonGap.txt",
+      "audit_log_sha256": "f12d27073ebc18f64cb72b25d2259d3978d51ca2e473dc46166119d3c4ab4e11",
+      "audited_declarations": [
+        "HorizonGap.beta_lt_one",
+        "HorizonGap.holding_gap",
+        "HorizonGap.holding_gap_nonneg",
+        "HorizonGap.holding_gap_le",
+        "HorizonGap.aggregate_gap",
+        "HorizonGap.aggregate_gap_le",
+        "HorizonGap.consumption_gap",
+        "HorizonGap.consumption_gap_le"
+      ],
+      "lint_warnings": 0
+    },
+    "SincereVoting": {
+      "stage": 890,
+      "title": "SINCERE_VOTING",
+      "source": "formal/SincereVoting.lean",
+      "source_sha256": "e5811ab74a201ce03580dc781c8788588651003a57dab2dee7288259ef4f0af7",
+      "audit_log": "evidence/axioms/SincereVoting.txt",
+      "audit_log_sha256": "63cefea45361d58582d5492bbf7da008236bf59e72621a0650ca6655fd95e6cd",
+      "audited_declarations": [
+        "SincereVoting.rule_frozen",
+        "SincereVoting.votedPath_const",
+        "SincereVoting.switch_dev",
+        "SincereVoting.today_gap",
+        "SincereVoting.today_prefers_one_iff",
+        "SincereVoting.today_prefers_lo_iff"
+      ],
+      "lint_warnings": 0
+    },
+    "ShareWeightedVoting": {
+      "stage": 891,
+      "title": "SHARE_WEIGHTED_VOTING",
+      "source": "formal/ShareWeightedVoting.lean",
+      "source_sha256": "a1e18d4e704b3fe1dc5d984e949b1d7cf7e2d80702caf3fbc32ee13c2e2ccb2f",
+      "audit_log": "evidence/axioms/ShareWeightedVoting.txt",
+      "audit_log_sha256": "38639594d9bcf8f175e60be1a664ff14c2bda81581057afb4734bb6f009f0a69",
+      "audited_declarations": [
+        "ShareWeightedVoting.above_shrinks",
+        "ShareWeightedVoting.below_grows",
+        "ShareWeightedVoting.step_frozen",
+        "ShareWeightedVoting.share_rule_frozen"
+      ],
+      "lint_warnings": 0
+    },
+    "TwoHouseholdRate": {
+      "stage": 892,
+      "title": "TWO_HOUSEHOLD_RATE",
+      "source": "formal/TwoHouseholdRate.lean",
+      "source_sha256": "4d6e08903ba67d59a251bd5dcce6b64e9b039e63adcc34d40c0572fa4767c1eb",
+      "audit_log": "evidence/axioms/TwoHouseholdRate.txt",
+      "audit_log_sha256": "8c75b884ca0c820e027e8baea3cdd7a6879a870d0e237c3580c640f634527274",
+      "audited_declarations": [
+        "TwoHouseholdRate.D_ge",
+        "TwoHouseholdRate.g_diff",
+        "TwoHouseholdRate.g_lip",
+        "TwoHouseholdRate.F_diff",
+        "TwoHouseholdRate.F_lip",
+        "TwoHouseholdRate.path_rate",
+        "TwoHouseholdRate.path_geometric",
+        "TwoHouseholdRate.equal_patience_q",
+        "TwoHouseholdRate.equal_patience_q_lt_one"
+      ],
+      "lint_warnings": 0
+    },
+    "EqualPatienceN": {
+      "stage": 893,
+      "title": "EQUAL_PATIENCE_N",
+      "source": "formal/EqualPatienceN.lean",
+      "source_sha256": "f04935d5b652aa4ab9736b3495b774747385357361355de52843f03fcbd7bb3d",
+      "audit_log": "evidence/axioms/EqualPatienceN.txt",
+      "audit_log_sha256": "d60987bfcf84a88c5590905afbb0cd69a7ff963412b31422ceb54d9b8f1adccc",
+      "audited_declarations": [
+        "EqualPatienceN.patience_equal",
+        "EqualPatienceN.joint_equal",
+        "EqualPatienceN.rho_lt_one",
+        "EqualPatienceN.jointPath_dev",
+        "EqualPatienceN.stationary_unique",
+        "EqualPatienceN.uniform_stationary",
+        "EqualPatienceN.jointPath_converges"
+      ],
+      "lint_warnings": 0
+    },
+    "CashLimitedIssue": {
+      "stage": 894,
+      "title": "CASH_LIMITED_ISSUE",
+      "source": "formal/CashLimitedIssue.lean",
+      "source_sha256": "e7a2797e191ef3ec0e5fa47966fb1115ba91e26b132de2ccc6db2d7417cdc76b",
+      "audit_log": "evidence/axioms/CashLimitedIssue.txt",
+      "audit_log_sha256": "b8e65148751fa42e2e92e5efce361e5baf79e6b243fe9f981a3dd9fe58ad0e07",
+      "audited_declarations": [
+        "CashLimitedIssue.unitValue_sub_unitValue",
+        "CashLimitedIssue.buyerGain_eq",
+        "CashLimitedIssue.cash_enough",
+        "CashLimitedIssue.cash_short_price",
+        "CashLimitedIssue.cash_short_buyers_gain",
+        "CashLimitedIssue.cash_short_holders_lose"
+      ],
+      "lint_warnings": 0
+    },
+    "ZeroSumShortfall": {
+      "stage": 895,
+      "title": "ZERO_SUM_SHORTFALL",
+      "source": "formal/ZeroSumShortfall.lean",
+      "source_sha256": "49a06cf873f9deb2c5d14bcac504185d6af89c9954269ac5b35937c1bc2a9329",
+      "audit_log": "evidence/axioms/ZeroSumShortfall.txt",
+      "audit_log_sha256": "1e41c34fb887add47c073d80a1baa084981eada4b8398c2059f6b4182274b14c",
+      "audited_declarations": [
+        "ZeroSumShortfall.holders_loss_eq_buyer_gain",
+        "ZeroSumShortfall.buyerGain_closed",
+        "ZeroSumShortfall.buyerGain_zero_iff",
+        "ZeroSumShortfall.overpay_loss"
+      ],
+      "lint_warnings": 0
+    },
+    "CashShareBidders": {
+      "stage": 896,
+      "title": "CASH_SHARE_BIDDERS",
+      "source": "formal/CashShareBidders.lean",
+      "source_sha256": "a10a31052db0c5fccf5bcdbadca4d75558864b5186cd28d8d8a4c2f4f031bda3",
+      "audit_log": "evidence/axioms/CashShareBidders.txt",
+      "audit_log_sha256": "024ca0fbbf57d5818d4eabbfeab036a66fe016e8143af38902da23e824cbac69",
+      "audited_declarations": [
+        "CashShareBidders.total_bidderGain",
+        "CashShareBidders.total_short",
+        "CashShareBidders.bidder_share",
+        "CashShareBidders.bidder_gain_pos"
+      ],
+      "lint_warnings": 0
+    },
+    "RankPreservation": {
+      "stage": 897,
+      "title": "RANK_PRESERVATION",
+      "source": "formal/RankPreservation.lean",
+      "source_sha256": "b9fcb5c97c30a60c6aec58a0191de042677a127c96e4bae36711f05fb499ad88",
+      "audit_log": "evidence/axioms/RankPreservation.txt",
+      "audit_log_sha256": "4f092de6f28681cc08ea424f9067aa93b6ed1bc5172b14e39319cfd5fdaeb34a",
+      "audited_declarations": [
+        "RankPreservation.issue_mono",
+        "RankPreservation.patience_mono",
+        "RankPreservation.jointStep_mono",
+        "RankPreservation.jointPath_rank",
+        "RankPreservation.jointPath_tie"
+      ],
+      "lint_warnings": 0
+    },
+    "VaryingIssueConvergence": {
+      "stage": 898,
+      "title": "VARYING_ISSUE_CONVERGENCE",
+      "source": "formal/VaryingIssueConvergence.lean",
+      "source_sha256": "6394db013f549b971f1f3914a64eef8ee2303d48046e25c012be420a3574ebc3",
+      "audit_log": "evidence/axioms/VaryingIssueConvergence.txt",
+      "audit_log_sha256": "ee412f33af577dd1b27a574cad3b96a23fc6221f44d8c783f18e9cc239af4dbf",
+      "audited_declarations": [
+        "VaryingIssueConvergence.rho_lt_one",
+        "VaryingIssueConvergence.prod_le_pow",
+        "VaryingIssueConvergence.prod_nonneg'",
+        "VaryingIssueConvergence.gap_abs",
+        "VaryingIssueConvergence.gap_upper",
+        "VaryingIssueConvergence.gap_lower",
+        "VaryingIssueConvergence.varying_converges"
+      ],
+      "lint_warnings": 0
+    },
+    "CashTransferFormula": {
+      "stage": 899,
+      "title": "CASH_TRANSFER_FORMULA",
+      "source": "formal/CashTransferFormula.lean",
+      "source_sha256": "f0c04d9a3ecbc1d02c260c95b0dd6fbd26f241136fa95d35676696c15069abe0",
+      "audit_log": "evidence/axioms/CashTransferFormula.txt",
+      "audit_log_sha256": "c3aae31111ef2fbccb2746fc667ea3cb3b134f68ad7c50cd1f69557ad8a39868",
+      "audited_declarations": [
+        "CashTransferFormula.transfer_linear",
+        "CashTransferFormula.transfer_antitone",
+        "CashTransferFormula.transfer_le_max",
+        "CashTransferFormula.max_eq"
+      ],
+      "lint_warnings": 0
+    },
+    "CreditClosesGap": {
+      "stage": 900,
+      "title": "CREDIT_CLOSES_GAP",
+      "source": "formal/CreditClosesGap.lean",
+      "source_sha256": "e13b0285f9e36f8d41ae3e4a83afd846346cab5197b482e10b39f37bbbd75cc7",
+      "audit_log": "evidence/axioms/CreditClosesGap.txt",
+      "audit_log_sha256": "6f5c4c14d205b8ce45383f6d6606d037e4e9aec30846f3b865db6bfec99a928c",
+      "audited_declarations": [
+        "CreditClosesGap.credit_closes",
+        "CreditClosesGap.min_credit_suffices",
+        "CreditClosesGap.min_credit_nonneg",
+        "CreditClosesGap.less_credit_fails",
+        "CreditClosesGap.credit_shrinks_transfer"
+      ],
+      "lint_warnings": 0
+    },
+    "RankStrict": {
+      "stage": 901,
+      "title": "RANK_STRICT",
+      "source": "formal/RankStrict.lean",
+      "source_sha256": "ebce9b962aa493ef5c3aace5e159e7052f550d9e6d68349ee9f8148103d0ae1e",
+      "audit_log": "evidence/axioms/RankStrict.txt",
+      "audit_log_sha256": "36cd1d70e2e2f1c8987f91c8c4b3685a56bb28488d92e4ee81d0ef11cbb1f533",
+      "audited_declarations": [
+        "RankStrict.issue_strictMono",
+        "RankStrict.patience_strict",
+        "RankStrict.jointPath_strict"
+      ],
+      "lint_warnings": 0
+    },
+    "HorizonGapLimit": {
+      "stage": 902,
+      "title": "HORIZON_GAP_LIMIT",
+      "source": "formal/HorizonGapLimit.lean",
+      "source_sha256": "03704fc3d503d1f9aa27603aa10bb41a62cec599aff87442d52426e11b3ebdf9",
+      "audit_log": "evidence/axioms/HorizonGapLimit.txt",
+      "audit_log_sha256": "dfaff196901e053db17eaa5a1752a2cf65d462d9eaafb8ccdf3e830762bbc8c4",
+      "audited_declarations": [
+        "HorizonGapLimit.holding_gap_tendsto",
+        "HorizonGapLimit.consumption_gap_nonneg",
+        "HorizonGapLimit.consumption_gap_tendsto"
+      ],
+      "lint_warnings": 0
+    },
+    "NoGrantConcentration": {
+      "stage": 903,
+      "title": "NO_GRANT_CONCENTRATION",
+      "source": "formal/NoGrantConcentration.lean",
+      "source_sha256": "b4e469a903cc5d7fecb46259cf710edac654993d2d60e2c951aad80ec041110f",
+      "audit_log": "evidence/axioms/NoGrantConcentration.txt",
+      "audit_log_sha256": "3311d89e40e811ee167d23a2cb2589b0bc37e76a1fdb0f8be8d17cec729eef4b",
+      "audited_declarations": [
+        "NoGrantConcentration.jointStep_noGrant",
+        "NoGrantConcentration.ratio_identity",
+        "NoGrantConcentration.le_one_of_simplex",
+        "NoGrantConcentration.share_bound",
+        "NoGrantConcentration.less_patient_vanishes"
+      ],
+      "lint_warnings": 0
+    },
+    "GrantKeepsEveryone": {
+      "stage": 904,
+      "title": "GRANT_KEEPS_EVERYONE",
+      "source": "formal/GrantKeepsEveryone.lean",
+      "source_sha256": "9105e35cc4a6a31d2d51d7048062706ca5af65cb9e4ed642e84628bde25a8b7a",
+      "audit_log": "evidence/axioms/GrantKeepsEveryone.txt",
+      "audit_log_sha256": "c4be681d57955551802c6c01f2a724a6037505e15384c5c8416aeb49c49c3b39",
+      "audited_declarations": [
+        "GrantKeepsEveryone.floor_pos",
+        "GrantKeepsEveryone.not_vanish",
+        "GrantKeepsEveryone.grant_contrast"
+      ],
+      "lint_warnings": 0
+    },
+    "VaryingJoint": {
+      "stage": 905,
+      "title": "VARYING_JOINT",
+      "source": "formal/VaryingJoint.lean",
+      "source_sha256": "0f1833bd479b760cf583b9bab860616b5d17f976062fd997dd9cef48c23f9085",
+      "audit_log": "evidence/axioms/VaryingJoint.txt",
+      "audit_log_sha256": "6ca2904cfb035375950971d2ba644d58f56776c9948ab69ceffac3ed874f0f64",
+      "audited_declarations": [
+        "VaryingJoint.jointPathV_simplex",
+        "VaryingJoint.equal_patience_plan",
+        "VaryingJoint.equal_patience_converges",
+        "VaryingJoint.jointPathV_floor"
+      ],
+      "lint_warnings": 0
+    },
+    "RankVarying": {
+      "stage": 906,
+      "title": "RANK_VARYING",
+      "source": "formal/RankVarying.lean",
+      "source_sha256": "0710d4fab99ed80479b595b3cd689433adb782dec53a2ad51b9ce5b63b6c39e4",
+      "audit_log": "evidence/axioms/RankVarying.txt",
+      "audit_log_sha256": "4c413cca71b2254b2dad341575fefac99c3717a0874b190e645650b8e185d2ad",
+      "audited_declarations": [
+        "RankVarying.jointPathV_rank",
+        "RankVarying.jointPathV_strict",
+        "RankVarying.jointPathV_tie"
       ],
       "lint_warnings": 0
     }

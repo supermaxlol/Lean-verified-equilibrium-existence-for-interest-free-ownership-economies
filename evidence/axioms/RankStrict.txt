@@ -1,0 +1,3 @@
+'RankStrict.issue_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStrict.patience_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStrict.jointPath_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

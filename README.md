@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.23, December 2026)
+## Where we stand (v2.24, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -28,12 +28,15 @@ What has been proved, from the ground up:
 5. **It decides who owns the future.** Patient savers gain ownership under pro rata issuance. An
    equal part in issuance puts a floor under everyone. A rule that responds to concentration
    settles near equal shares, which no fixed rule can do. When households vote on the rule, the
-   vote picks one fixed rule and never switches, and who gets the votes decides the outcome
-   (Stages 356, 881–882).
+   vote picks one fixed rule and never switches, and who gets the votes decides the outcome. Saving and issuance are now also solved jointly: with two
+   households the joint path has exactly one resting share and reaches it from every start (Stage
+   888), and with equal patience any number of households reaches equal shares (Stage 893).
+   Without the equal grant a less patient share tends to zero; with any equal grant nobody
+   vanishes (Stages 903–904) (Stages 356, 881–906).
 
 **Why this is not nothing.**
 
-- **Scale.** 725 Lean modules and 5,038 audited results, each resting only on the three standard
+- **Scale.** 749 Lean modules and 5,212 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -78,7 +81,7 @@ or a Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 725 Lean modules and 5,038 audited results. Each one uses
+- **Every step is machine-checked.** 749 Lean modules and 5,212 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -248,7 +251,32 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stage 882 (v2.23)
+## New in this release: Stages 883–906 (v2.24)
+
+24 modules (174 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`883_*.md` to `906_*.md`); release
+notes: [`docs/RELEASE_NOTES_2026-12-11_v2.24.md`](docs/RELEASE_NOTES_2026-12-11_v2.24.md).
+
+- **The joint path is solved.** Saving and issuance on one path, grants counted as wealth (885): with
+  two households there is exactly one resting share and every path reaches it (888), at a bounded
+  geometric rate (892); with equal patience any number of households reaches equal shares
+  geometrically (893).
+- **Looking ahead changes no vote.** Forward-looking voters still pick constant plans (883), and
+  voting strategically today to steer later votes gains nothing, per head or share-weighted
+  (890–891).
+- **Issuance has a price.** The sold part clears at a unique price (884); price-taking bidders pick
+  exactly the no-arbitrage price (887). Short of cash, the price falls below it and the shortfall is
+  an exact zero-sum transfer, linear in cash (894–899), closed exactly by interest-free credit
+  (900).
+- **The grant is the difference.** With no equal grant a less patient share tends to zero (903);
+  with any equal grant every household stays above a fixed positive floor forever (904).
+- **Rules may change every date.** Under equal patience they still converge to equal shares with
+  saving included (898, 905), and no sequence of rules can reorder households by patience and
+  wealth (906). Finite-horizon gaps vanish at stationary prices (886, 889, 902).
+- Not claimed: uniqueness or convergence with unequal patience for three or more households;
+  convergence under changing rules with unequal patience; a finite-horizon clearing price sequence.
+
+## Previous release: Stage 882 (v2.23)
 
 1 module (13 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Statements and limits: [`docs/stages/882_VotedOwnership.md`](docs/stages/882_VotedOwnership.md); release
@@ -268,7 +296,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.23.md`](docs/RELEASE_NOTES_2026-12-11_
 - Not claimed: voters look one date ahead; patience and the return are given; the joint path with
   optimal saving and issuance at every date is not solved.
 
-## Previous release: Stages 878–881 (v2.22)
+## Earlier release: Stages 878–881 (v2.22)
 
 4 modules (21 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`878_*.md` to `881_*.md`); release
@@ -1119,7 +1147,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–882).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–906).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

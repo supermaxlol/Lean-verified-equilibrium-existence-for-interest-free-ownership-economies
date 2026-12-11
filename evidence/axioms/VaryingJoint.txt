@@ -1,0 +1,4 @@
+'VaryingJoint.jointPathV_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingJoint.equal_patience_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingJoint.equal_patience_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingJoint.jointPathV_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

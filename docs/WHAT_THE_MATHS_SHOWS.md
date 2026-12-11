@@ -5,7 +5,7 @@ foundations to what the models say *against* the interest-free case. Stage numbe
 to `docs/stages/` (Stages 250 on) and to `docs/PROGRAMME_STATUS.md` (earlier stages).
 Each stage states its own setting and limits; read them before quoting a result.
 
-## Where we stand (v2.23, December 2026)
+## Where we stand (v2.24, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -31,11 +31,11 @@ What has been proved, from the ground up:
    equal part in issuance puts a floor under everyone. A rule that responds to concentration
    settles near equal shares, which no fixed rule can do. When households vote on the rule, the
    vote picks one fixed rule and never switches, and who gets the votes decides the outcome
-   (Stages 356, 881–882).
+   (Stages 356, 881–906).
 
 **Why this is not nothing.**
 
-- **Scale.** 725 Lean modules and 5,038 audited results, each resting only on the three standard
+- **Scale.** 749 Lean modules and 5,212 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

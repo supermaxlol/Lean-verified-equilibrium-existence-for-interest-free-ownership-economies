@@ -1,0 +1,3 @@
+'HorizonGapLimit.holding_gap_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonGapLimit.consumption_gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonGapLimit.consumption_gap_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
