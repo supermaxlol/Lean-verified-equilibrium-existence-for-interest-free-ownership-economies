@@ -50,9 +50,10 @@ What has been proved, from the ground up:
    issuance gives two savers a unique steady split with the more frugal above half
    (Stages 955–956, 961–962). The two-saver path now reaches its split from any start, and with
    any number of savers the stationary split exists, is unique, and orders shares by saving
-   fraction (Stages 963–973), unmoved by a common saving shock (972). Labour, wages and capital
-   are solved together at the stationary state, uniquely, with the holder's hours decided by
-   deep parameters (Stages 965–966, 974–978); and with partial depreciation Euler plus
+   fraction (Stages 963–973), unmoved by a common saving shock (972). The holder's labour, wages
+   and capital are solved together at the stationary state, uniquely, with the holder's hours
+   decided by deep parameters and wage-only households' total hours `L_w` taken as given
+   (Stages 965–966, 974–978); and with partial depreciation Euler plus
    transversality is enough for optimality, the patient stock is optimal from its own start and
    lies below the golden-rule stock (Stages 979–983) (Stages 356, 881–983).
 
@@ -72,7 +73,10 @@ What has been proved, from the ground up:
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
 nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
 arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
-saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
+saving the same fraction. The capital holder's hours are chosen and solved jointly with wages and
+capital at the stationary state (Stages 965, 966, 974–978). Wage-only households' hours are derived
+and do not move with the wage (Stage 957), but their total `L_w` is taken as given in that joint
+result. The transition with chosen labour is open. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## What was achieved (foundations)
@@ -105,7 +109,7 @@ or a Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 761 Lean modules and 5,275 audited results. Each one uses
+- **Every step is machine-checked.** 826 Lean modules and 5,519 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters

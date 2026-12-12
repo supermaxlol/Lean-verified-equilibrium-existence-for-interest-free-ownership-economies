@@ -54,7 +54,10 @@ What has been proved, from the ground up:
 Enterprise capacity and the labour growth rate are given, so the economy does not start from
 nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
 arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
-saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
+saving the same fraction. The capital holder's hours are chosen and solved jointly with wages and
+capital at the stationary state (Stages 965, 966, 974–978). Wage-only households' hours are derived
+and do not move with the wage (Stage 957), but their total `L_w` is taken as given in that joint
+result. The transition with chosen labour is open. Nothing here is a calibration, a legal opinion
 or a Shariah ruling.
 
 ## Since 6 November 2026: Stages 388–983

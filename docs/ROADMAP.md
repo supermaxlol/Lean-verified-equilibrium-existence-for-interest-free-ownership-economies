@@ -1,8 +1,9 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (11 December 2026, v2.26)
+## Current position (11 December 2026, v2.28)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–877 have advanced several of its rows
+Release v2.28: 826 Lean modules, 5,519 audited declarations, Stages up to 983, Stage 871 unused.
+The 6 November roadmap below is kept as written. Since then, Stages 388–983 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -306,6 +307,7 @@ back into output and wages.
   orders shares by saving fraction, is floored and capped, and does not move under a common shock.
 - **965, 966, 974–978.** Chosen labour solved jointly at the stationary state: total-labour fixed
   point, hours responses, exact resources accounting, deep-parameter work threshold, uniqueness.
+  Wage-only households' total hours `L_w` are taken as given here.
 - **979–983.** Ramsey with partial depreciation: concavity, Euler plus transversality suffices,
   the patient stock is optimal from its own start and below the golden-rule stock, and the
   consumption direction field is exact.
