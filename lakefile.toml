@@ -403,5 +403,5 @@ roots = [
   "ReachableSplits", "RamseyBounded", "RamseyEuler", "RamseyUnique",
   "LabourAggregate", "FactorPrices", "LabourEquilibrium",
   "RamseyConverge", "RamseySpeed", "RamseyLimits", "RamseyDecentral",
-  "HouseholdState", "HouseholdPlan", "EnterpriseInvest", "LabourCorners", "LabourTransition", "LabourConverge", "IntegratedIssuance", "IntegratedFinite", "IntegratedStationary", "IntegratedStability", "IntegratedWelfare", "HorizonLimit", "InfiniteEquilibrium", "BalancedGrowthPath", "InfiniteBoundary", "DerivedOutput", "ReproductionBridge"
+  "HouseholdState", "HouseholdPlan", "EnterpriseInvest", "LabourCorners", "LabourTransition", "LabourConverge", "IntegratedIssuance", "IntegratedFinite", "IntegratedStationary", "IntegratedStability", "IntegratedWelfare", "HorizonLimit", "InfiniteEquilibrium", "BalancedGrowthPath", "InfiniteBoundary", "DerivedOutput", "ReproductionBridge", "ProductiveOwnershipEconomy", "HorizonOptimal", "InfiniteOptimal", "MainExistence", "DecentralWelfare"
 ]
