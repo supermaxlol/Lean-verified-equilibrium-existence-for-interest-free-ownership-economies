@@ -55,7 +55,7 @@ and at every date `t < T`,
 Status: **PARTIAL.** Existence and uniqueness are proved for the constant saving share `s` and
 given fractions `κ_i`, with the hours decision taking `m_i` as given.
 
-**Not covered.** (1) Optimal saving: `s` and `κ_i` are not derived from the households'
+**Not claimed here.** (1) Optimal saving: `s` and `κ_i` are not derived from the households'
 intertemporal problems (Stage 1011 gives sufficiency of Euler plus transversality at given
 prices, but the fixed point that makes the saving rule consistent with those prices is not
 built). (2) The non-labour income in the hours decision is the given `m_i`, not the dividend
