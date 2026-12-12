@@ -67,7 +67,7 @@ theorem rate_le_ratio (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 
   have ha : 0 < 1 + lam * γ := by have := mul_nonneg hl0 hγ.le; linarith
   obtain ⟨i0, -, hi0⟩ := exists_mem_eq_inf' (univ_nonempty (α := I)) κ
   have hmin : 0 < univ.inf' univ_nonempty κ := by rw [hi0]; exact hκ i0
-  have hmax : 0 < univ.sup' univ_nonempty κ := lt_of_lt_of_le hmin (inf'_le_sup' κ univ_nonempty)
+  have hmax : 0 < univ.sup' univ_nonempty κ := lt_of_lt_of_le (hκ i0) (le_sup' κ (mem_univ i0))
   have hle := min_le_mass κ s hs
   unfold rate
   rw [div_mul_div_comm, div_le_div_iff₀ (mul_pos hb hM) (mul_pos hb hmin)]
@@ -76,15 +76,14 @@ theorem rate_le_ratio (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 
     mul_le_mul_of_nonneg_left hle (by positivity)
   linarith
 
-theorem equal_rate (γ lam c : ℝ) (hc : 0 < c) (s : I → ℝ) (hs : Simplex s) (hγ : 0 < γ) :
-    rate γ lam (fun _ => c) (∑ j, (fun _ => c) j * s j) = (1 + lam * γ) / (1 + γ) := by
-  have hb : (0 : ℝ) < 1 + γ := by linarith
+theorem equal_rate (γ lam c : ℝ) (hc : 0 < c) (s : I → ℝ) (hs : Simplex s) :
+    rate γ lam (fun _ : I => c) (∑ j, (fun _ : I => c) j * s j) = (1 + lam * γ) / (1 + γ) := by
   have hsum : ∑ j, (fun _ : I => c) j * s j = c := by
-    simp only; rw [← mul_sum, hs.2, mul_one]
+    show ∑ j, c * s j = c
+    rw [← mul_sum, hs.2, mul_one]
   rw [hsum]
   unfold rate
-  rw [sup'_const]
-  field_simp
+  rw [sup'_const, mul_div_mul_right _ _ hc.ne']
 
 theorem equal_exact (γ lam c : ℝ) (hc : 0 < c) (s0 : I → ℝ) (hs0 : Simplex s0) (hγ : 0 ≤ γ)
     (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1) (t : ℕ) (i : I) :
@@ -98,14 +97,14 @@ theorem equal_exact (γ lam c : ℝ) (hc : 0 < c) (s0 : I → ℝ) (hs0 : Simple
     have hp := path_simplex γ lam (fun _ => c) s0 hγ hl0 hl1 (fun _ => hc) hs0 t
     rw [path_succ, step_eq]
     have hsum : ∑ j, (fun _ : I => c) j * path γ lam (fun _ => c) s0 t j = c := by
-      simp only; rw [← mul_sum, hp.2, mul_one]
+      show ∑ j, c * path γ lam (fun _ => c) s0 t j = c
+      rw [← mul_sum, hp.2, mul_one]
     rw [hsum, pow_succ]
     have e := ih i
     unfold cc
     have hpi : path γ lam (fun _ => c) s0 t i =
         ((1 + lam * γ) / (1 + γ)) ^ t * (s0 i - 1 / (Fintype.card I : ℝ)) +
           1 / (Fintype.card I : ℝ) := by linarith
-    simp only
     rw [hpi]
     field_simp
     ring

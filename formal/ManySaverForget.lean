@@ -98,18 +98,14 @@ theorem pair_step (γ lam : ℝ) (κ x y : I → ℝ) (hγ : 0 ≤ γ) (hl0 : 0 
         ((1 - η) * hi * My + η * Mx) / ((1 - η) * lo * My + η * Mx) := by
       have hMxne := hMx.ne'
       have hAne := hApos.ne'
-      first
-        | exact div_div_div_cancel_right₀ hMxne _ _
-        | field_simp
+      exact div_div_div_cancel_right₀ hMxne _ _
     rw [e, div_sub_one hApos.ne', div_le_iff₀ hApos]
     have hD0 : 0 ≤ (1 - η) * (hi / lo - 1) := by
       apply mul_nonneg (by linarith)
       rw [sub_nonneg, le_div_iff₀ hlo]
       linarith
     have hh : hi / lo * lo = hi := by
-      first
-        | exact div_mul_cancel₀ hi hlo.ne'
-        | field_simp
+      exact div_mul_cancel₀ hi hlo.ne'
     have hD : (1 - η) * (hi / lo - 1) * (lo * My) = (1 - η) * (hi - lo) * My := by
       calc (1 - η) * (hi / lo - 1) * (lo * My) = (1 - η) * (hi / lo * lo - lo) * My := by ring
         _ = (1 - η) * (hi - lo) * My := by rw [hh]

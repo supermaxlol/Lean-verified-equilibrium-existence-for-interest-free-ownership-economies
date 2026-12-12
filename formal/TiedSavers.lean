@@ -99,6 +99,7 @@ omit [DecidableEq I] in
 theorem path_succ (γ lam : ℝ) (κ s0 : I → ℝ) (t : ℕ) :
     pathK γ lam (fun _ => κ) s0 (t + 1) = stepK γ lam κ (pathK γ lam (fun _ => κ) s0 t) := rfl
 
+omit [DecidableEq I] in
 theorem Sstar_pos (P : Finset I) (γ lam : ℝ) (hγ : 0 ≤ γ) (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1) :
     0 < Sstar P γ lam := by
   have hb : (0 : ℝ) < 1 + γ := by linarith

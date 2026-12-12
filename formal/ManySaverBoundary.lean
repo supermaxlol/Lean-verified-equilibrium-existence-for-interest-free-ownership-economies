@@ -58,6 +58,7 @@ theorem save_vertex (κ : I → ℝ) (k : I) (hk : 0 < κ k) : saveStep κ (vert
   · subst h; field_simp
   · simp
 
+omit [DecidableEq I] in
 theorem issue_id (γ lam : ℝ) (s : I → ℝ) (hb : 1 + γ ≠ 0) (h : γ = 0 ∨ lam = 1) :
     issue γ lam s = s := by
   funext i
@@ -92,6 +93,7 @@ theorem not_unique (γ lam : ℝ) (κ : I → ℝ) (hκ : ∀ i, 0 < κ i) (hb :
   unfold vertex at this
   simp [hkl] at this
 
+omit [DecidableEq I] in
 theorem no_zero_share [Nonempty I] (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) (hs : Simplex s) (hf : stepK γ lam κ s = s) (i : I) :
     0 < s i :=

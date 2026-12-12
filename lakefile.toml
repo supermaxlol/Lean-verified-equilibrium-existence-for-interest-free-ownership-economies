@@ -399,5 +399,7 @@ roots = [
   "PathResources", "ClosedLoopLabour", "TransitionPath", "TransitionEuler", "TransitionOptimal", "TransitionValue", "TransitionWages", "TransitionWorkersSave", "SolowStep", "SolowConverge", "LabourChoice", "LabourIncomeEffect", "UnequalSaveClosed", "UnequalSaveTakeover", "WorkersInelastic", "HolderLabour", "SolowBridge", "SolowGoldenSaving", "TwoSaverSplit", "TwoSaverUnique",
   "TwoSaverMonotone", "TwoSaverConverge", "HolderFixedPoint", "LabourCapitalCRS", "ManySaverReduce", "ManySaverExist", "ManySaverUnique", "ManySaverOrder", "ManySaverUnequal", "CommonSavingShock", "ManySaverBounds", "HolderHoursResponse", "JointResources", "HolderIdleThreshold", "JointUnique", "JointHolderHours", "RamseyConcave", "RamseySufficient", "RamseyStationary", "GoldenCompare", "EulerDirection",
   "ManySaverMap", "ManySaverInvariant", "ManySaverRatio", "ManySaverStable", "ManySaverConverge", "ManySaverBoundary", "ManySaverRate",
-  "RamseyFinite", "LabourAllTypes", "ManySaverForget", "PatienceConverge", "TiedSavers"
+  "RamseyFinite", "LabourAllTypes", "ManySaverForget", "PatienceConverge", "TiedSavers",
+  "ReachableSplits", "RamseyBounded", "RamseyEuler", "RamseyUnique",
+  "LabourAggregate", "FactorPrices", "LabourEquilibrium"
 ]
