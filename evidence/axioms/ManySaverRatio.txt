@@ -1,0 +1,7 @@
+'ManySaverRatio.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.weight_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.weight_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.rate_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.step_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]

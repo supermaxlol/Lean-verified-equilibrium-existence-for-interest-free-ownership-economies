@@ -1,0 +1,8 @@
+'ManySaverBoundary.vertex_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.save_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.issue_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.vertex_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.equal_all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.no_zero_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverBoundary.vertex_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

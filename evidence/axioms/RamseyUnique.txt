@@ -1,0 +1,6 @@
+'RamseyUnique.fK_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyUnique.feasible_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyUnique.midpoint_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyUnique.mid_cons_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyUnique.cons_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyUnique.plan_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

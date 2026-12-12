@@ -1,0 +1,7 @@
+'LabourAggregate.lopt_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.lopt_monotone_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.Lsup_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.Lsup_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.Lsup_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.Lsup_lt_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourAggregate.Lsup_wage_only' depends on axioms: [propext, Classical.choice, Quot.sound]

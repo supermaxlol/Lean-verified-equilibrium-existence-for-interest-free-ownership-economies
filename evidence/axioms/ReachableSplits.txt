@@ -1,0 +1,7 @@
+'ReachableSplits.issue_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.possible_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.one_step_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.rest_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.possible_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.possible_not_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.reached_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

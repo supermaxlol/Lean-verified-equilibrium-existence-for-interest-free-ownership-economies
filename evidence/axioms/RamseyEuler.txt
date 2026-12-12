@@ -1,0 +1,4 @@
+'RamseyEuler.fK_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyEuler.value_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyEuler.update_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyEuler.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
