@@ -1,6 +1,6 @@
 # Stage 1016: IntegratedStability (stability of the integrated economy, and where it fails)
 
-File: [`formal/IntegratedStability.lean`](../../formal/IntegratedStability.lean) (17 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverForget`, `ManySaverRate`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/IntegratedStability.lean`](../../formal/IntegratedStability.lean) (17 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverForget`, `ManySaverRate`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stages 1014-1015: constant saving share `s > 0`, `0 < δ < 1`, given fractions
 `κ_i > 0`, `0 ≤ λ < 1`, incomes `m_i` in the hours decision held fixed. Stage 1014's equilibrium

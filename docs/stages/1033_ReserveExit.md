@@ -1,6 +1,6 @@
 # Stage 1033: ReserveExit (protection reserves with exit at net asset value)
 
-File: [`formal/ReserveExit.lean`](../../formal/ReserveExit.lean) (14 audited declarations; imports Mathlib, `LossReserve`). Status: **compiled locally** (`lake build ReserveExit`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ReserveExit.lean`](../../formal/ReserveExit.lean) (14 audited declarations; imports Mathlib, `LossReserve`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 689 (`Reserves`) carried a protection reserve across dates. Stage 818 (`LossReserve`) derived
 the least reserve target from the loss law, and Stage 829 (`ReserveChoice`) showed that a reserve

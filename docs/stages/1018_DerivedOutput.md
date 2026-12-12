@@ -1,6 +1,6 @@
 # Stage 1018: DerivedOutput (output derived from technology and labour)
 
-File: [`formal/DerivedOutput.lean`](../../formal/DerivedOutput.lean) (24 audited declarations; imports Mathlib, `ClosedProducedPath`, `IntegratedFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx; checked with `lake env lean` and `lake build DerivedOutput`).
+File: [`formal/DerivedOutput.lean`](../../formal/DerivedOutput.lean) (24 audited declarations; imports Mathlib, `ClosedProducedPath`, `IntegratedFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## The Stage 874 gap
 

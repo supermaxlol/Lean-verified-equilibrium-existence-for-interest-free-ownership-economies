@@ -1,0 +1,7 @@
+'RamseyBounded.kbar_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.fK_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.capital_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.inf_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.cons_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.inf_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.exists_optimal_inf' depends on axioms: [propext, Classical.choice, Quot.sound]

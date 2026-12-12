@@ -1,6 +1,6 @@
 # Stage 1013: IntegratedIssuance (endogenous ownership issuance and its price)
 
-File: [`formal/IntegratedIssuance.lean`](../../formal/IntegratedIssuance.lean) (17 audited declarations; imports Mathlib, `EnterpriseInvest`, `ManySaverStable`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/IntegratedIssuance.lean`](../../formal/IntegratedIssuance.lean) (17 audited declarations; imports Mathlib, `EnterpriseInvest`, `ManySaverStable`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 1012 lets the enterprise finance investment `I = K' - (1 - δ) K` by selling
 `γ = I / ((1 - δ) K)` new units per unit outstanding (`EnterpriseInvest.issueRate`) at the

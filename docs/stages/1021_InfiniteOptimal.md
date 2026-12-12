@@ -1,6 +1,6 @@
 # Stage 1021 supplement: InfiniteOptimal (principle of optimality, optimal policy, uniqueness)
 
-File: [`formal/InfiniteOptimal.lean`](../../formal/InfiniteOptimal.lean) (24 audited declarations; imports Mathlib, `HorizonOptimal`, `RamseyUnique`). Status: **compiled locally** (`lake build InfiniteOptimal`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InfiniteOptimal.lean`](../../formal/InfiniteOptimal.lean) (24 audited declarations; imports Mathlib, `HorizonOptimal`, `RamseyUnique`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Parts adapted from LeanEconomics (https://github.com/LeanEconomics/LeanEconomics), Apache License 2.0:
 the use of Berge's upper hemicontinuity plus single-valuedness to get a continuous policy

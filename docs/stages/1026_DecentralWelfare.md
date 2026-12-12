@@ -1,6 +1,6 @@
 # Stage 1026: DecentralWelfare (decentralisation and welfare)
 
-File: [`formal/DecentralWelfare.lean`](../../formal/DecentralWelfare.lean) (18 audited declarations; imports Mathlib, `MainExistence`). Status: **compiled locally** (`lake build DecentralWelfare`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DecentralWelfare.lean`](../../formal/DecentralWelfare.lean) (18 audited declarations; imports Mathlib, `MainExistence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: a valid economy `e` of Stage 1024. Write `n` for the number of household types. This
 stage restates the decentralisation and welfare results of Stages 1002, 1012-1017 for that one

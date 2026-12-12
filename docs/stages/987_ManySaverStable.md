@@ -1,6 +1,6 @@
 # Stage 987: ManySaverStable (many savers: the stationary split is stable, with a geometric bound near it)
 
-File: [`formal/ManySaverStable.lean`](../../formal/ManySaverStable.lean) (4 audited declarations; imports Mathlib, `ManySaverRatio`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverStable.lean`](../../formal/ManySaverStable.lean) (4 audited declarations; imports Mathlib, `ManySaverRatio`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stage 986: `κ_i > 0`, `γ > 0`, `0 ≤ λ < 1`, the stationary split `s*` with mass `M*`,
 and the factor `ρ < 1`.

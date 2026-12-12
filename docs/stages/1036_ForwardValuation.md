@@ -1,6 +1,6 @@
 # Stage 1036: ForwardValuation (forward valuation by contraction, beyond Stage 795)
 
-File: [`formal/ForwardValuation.lean`](../../formal/ForwardValuation.lean) (20 audited declarations; imports Mathlib). Status: **compiled locally** (`lake build ForwardValuation`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ForwardValuation.lean`](../../formal/ForwardValuation.lean) (20 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 795 priced a unit by the discounted value of its later payouts. There the payouts depend on
 the holdings that buyers choose, so the value is a fixed point of `V ↦ C(holdings(V))`. Existence

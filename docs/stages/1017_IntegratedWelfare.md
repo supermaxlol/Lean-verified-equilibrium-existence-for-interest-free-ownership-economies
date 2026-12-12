@@ -1,6 +1,6 @@
 # Stage 1017: IntegratedWelfare (welfare and distribution in the integrated economy)
 
-File: [`formal/IntegratedWelfare.lean`](../../formal/IntegratedWelfare.lean) (20 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverUnequal`, `ManySaverBounds`, `GoldenCompare`, `RamseyDecentral`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/IntegratedWelfare.lean`](../../formal/IntegratedWelfare.lean) (20 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverUnequal`, `ManySaverBounds`, `GoldenCompare`, `RamseyDecentral`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 1015: a stationary equilibrium `(K, L, w, r, γ, ℓ, x)` of the integrated
 economy with constant saving share `s`, `0 < δ < 1`, fractions `κ_i > 0`, `0 ≤ λ < 1`. Write

@@ -1,6 +1,6 @@
 # Stage 997: RamseyEuler (the Euler equation is necessary at an interior date of a finite-horizon optimum)
 
-File: [`formal/RamseyEuler.lean`](../../formal/RamseyEuler.lean) (4 audited declarations; imports Mathlib, `RamseyFinite`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/RamseyEuler.lean`](../../formal/RamseyEuler.lean) (4 audited declarations; imports Mathlib, `RamseyFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`
 with `0 ≤ k_{t+1} ≤ f(k_t)`, consumption `c_t = f(k_t) - k_{t+1}`, and value

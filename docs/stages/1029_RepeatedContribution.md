@@ -1,6 +1,6 @@
 # Stage 1029: RepeatedContribution (contributions chosen cycle by cycle)
 
-File: [`formal/RepeatedContribution.lean`](../../formal/RepeatedContribution.lean) (27 audited declarations; imports Mathlib, `RiskAverseContribution`, `DynamicContribution`). Status: **compiled locally** (`lake build RepeatedContribution`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RepeatedContribution.lean`](../../formal/RepeatedContribution.lean) (27 audited declarations; imports Mathlib, `RiskAverseContribution`, `DynamicContribution`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 442, 452 and 454 gave one-shot contribution choices. Stage 455 let contributions buy
 units, with contributions fixed. Stage 458 let contributions depend on holdings by an assumed

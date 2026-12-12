@@ -1,6 +1,6 @@
 # Stage 991: ManySaverForget (many savers with saving fractions that change over time: paths forget where they started)
 
-File: [`formal/ManySaverForget.lean`](../../formal/ManySaverForget.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverForget.lean`](../../formal/ManySaverForget.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stages 984 to 990, except that the saving fractions may change from date to date:
 `κ_t : I → ℝ`, with `0 < κmin ≤ κ_{t,i} ≤ κmax` at every date. There may be no stationary split at

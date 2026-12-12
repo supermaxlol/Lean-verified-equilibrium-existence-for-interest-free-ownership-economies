@@ -1,6 +1,6 @@
 # Stage 1004: LabourAggregate (aggregate labour supply over household types)
 
-File: [`formal/LabourAggregate.lean`](../../formal/LabourAggregate.lean) (7 audited declarations; imports Mathlib, `LabourAllTypes`). Status: **drafted, awaiting compile**.
+File: [`formal/LabourAggregate.lean`](../../formal/LabourAggregate.lean) (7 audited declarations; imports Mathlib, `LabourAllTypes`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Stage 1003 gave the hours `lopt w m φ = max 0 ℓ*` of one household type. Here there are finitely
 many types `i`, each with population mass `μ i ≥ 0`, leisure weight `φ i > 0` and non-labour

@@ -1,6 +1,6 @@
 # Stage 1021: InfiniteEquilibrium (infinite-horizon dynamic equilibrium with endogenous labour)
 
-File: [`formal/InfiniteEquilibrium.lean`](../../formal/InfiniteEquilibrium.lean) (10 audited declarations; imports Mathlib, `HorizonLimit`). Status: **compiled locally** (`lake build InfiniteEquilibrium`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InfiniteEquilibrium.lean`](../../formal/InfiniteEquilibrium.lean) (10 audited declarations; imports Mathlib, `HorizonLimit`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stages 1014-1016 (constant saving share `s > 0`, `0 < δ < 1`, fractions `κ_i > 0`,
 `λ ∈ [0, 1]`, incomes `m_i` given in the hours decision, Stage 1006's `Hyp`).

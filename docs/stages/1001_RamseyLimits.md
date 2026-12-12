@@ -1,6 +1,6 @@
 # Stage 1001: RamseyLimits (boundary cases of the stationary stock, and the full-depreciation bridge)
 
-File: [`formal/RamseyLimits.lean`](../../formal/RamseyLimits.lean) (18 audited declarations; imports Mathlib, `RamseySpeed`, `GoldenCompare`, `TransitionValue`, `TransitionWorkersSave`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/RamseyLimits.lean`](../../formal/RamseyLimits.lean) (18 audited declarations; imports Mathlib, `RamseySpeed`, `GoldenCompare`, `TransitionValue`, `TransitionWorkersSave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < α < 1`,
 `K*_δ = (α β A / (1 - β(1-δ)))^(1/(1-α))`.

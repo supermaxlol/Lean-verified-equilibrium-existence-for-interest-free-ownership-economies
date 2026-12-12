@@ -1,6 +1,6 @@
 # Stage 985: ManySaverInvariant (many savers: the simplex is invariant and the map's fixed point is the split of Stages 967 to 969)
 
-File: [`formal/ManySaverInvariant.lean`](../../formal/ManySaverInvariant.lean) (10 audited declarations; imports Mathlib, `ManySaverMap`, `ManySaverExist`, `ManySaverUnique`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverInvariant.lean`](../../formal/ManySaverInvariant.lean) (10 audited declarations; imports Mathlib, `ManySaverMap`, `ManySaverExist`, `ManySaverUnique`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stage 984, with fixed saving fractions `κ_i > 0`, `γ ≥ 0` and `0 ≤ λ ≤ 1`. The share
 path is `x_{t+1} = stepK γ λ κ x_t` (`path`).

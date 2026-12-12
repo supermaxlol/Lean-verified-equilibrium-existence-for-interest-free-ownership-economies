@@ -1,6 +1,6 @@
 # Stage 994: ReachableSplits (possible, reachable and resting ownership splits)
 
-File: [`formal/ReachableSplits.lean`](../../formal/ReachableSplits.lean) (7 audited declarations; imports Mathlib, `TieContinuum`, `ManySaverConverge`, `ManySaverUnequal`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ReachableSplits.lean`](../../formal/ReachableSplits.lean) (7 audited declarations; imports Mathlib, `TieContinuum`, `ManySaverConverge`, `ManySaverUnequal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Three sets of ownership splits are easy to confuse. A split is *possible* if it lies on the
 simplex and gives every household at least the floor `f = (1 - λ)γ/n/(1 + γ)`. It is *reachable

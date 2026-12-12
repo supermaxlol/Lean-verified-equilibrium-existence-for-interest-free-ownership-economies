@@ -1,6 +1,6 @@
 # Stage 1025: MainExistence (main dynamic equilibrium existence theorem)
 
-File: [`formal/MainExistence.lean`](../../formal/MainExistence.lean) (9 audited declarations; imports Mathlib, `ProductiveOwnershipEconomy`, `IntegratedWelfare`). Status: **compiled locally** (`lake build MainExistence`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/MainExistence.lean`](../../formal/MainExistence.lean) (9 audited declarations; imports Mathlib, `ProductiveOwnershipEconomy`, `IntegratedWelfare`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: a valid economy `e` of Stage 1024 (household types with `μ, φ, m, κ`, technology
 `A, α`, depreciation `δ`, saving share `s`, sold fraction `λ`, technology growth `g`, start

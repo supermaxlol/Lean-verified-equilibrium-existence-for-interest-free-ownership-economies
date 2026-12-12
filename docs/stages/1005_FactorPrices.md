@@ -1,6 +1,6 @@
 # Stage 1005: FactorPrices (factor prices away from the stationary state)
 
-File: [`formal/FactorPrices.lean`](../../formal/FactorPrices.lean) (7 audited declarations; imports Mathlib). Status: **drafted, awaiting compile**.
+File: [`formal/FactorPrices.lean`](../../formal/FactorPrices.lean) (8 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Output is `Y = A K^α L^(1-α)` with `0 < α < 1`, `A > 0`, capital `K > 0` and labour `L > 0`.
 Stage 966 worked with capital per unit of labour `k = K / L` at the stationary state. Here `K`

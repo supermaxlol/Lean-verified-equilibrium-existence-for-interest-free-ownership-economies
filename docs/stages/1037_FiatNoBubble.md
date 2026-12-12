@@ -1,6 +1,6 @@
 # Stage 1037: FiatNoBubble (fiat money in an infinite horizon outside overlapping generations)
 
-File: [`formal/FiatNoBubble.lean`](../../formal/FiatNoBubble.lean) (14 audited declarations; imports Mathlib, `ForwardValuation`, `OLGMoney`). Status: **compiled locally** (`lake build FiatNoBubble`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/FiatNoBubble.lean`](../../formal/FiatNoBubble.lean) (14 audited declarations; imports Mathlib, `ForwardValuation`, `OLGMoney`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 369 (`OLGMoney`) gave fiat money positive value in an overlapping-generations economy under
 the Samuelson condition. The roadmap asks for positive value in an infinite horizon outside that

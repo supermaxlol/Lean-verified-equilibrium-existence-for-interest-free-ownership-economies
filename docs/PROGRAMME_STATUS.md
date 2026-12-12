@@ -1,10 +1,10 @@
 # What has been constructed, proved and tested
 
-As of 11 December 2026 (release v2.28: 826 Lean modules, 5,519 audited declarations, Stages up to 983, Stage 871 unused; 0 errors, 0 warnings).
+As of 12 December 2026 (release v2.29: 884 Lean modules, 6,453 audited declarations, Stages up to 1039, Stage 871 unused). The library builds with 0 errors and 0 warnings in CI, and every audited declaration uses only the three standard axioms.
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.28, December 2026)
+## Where we stand (v2.29, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -35,12 +35,24 @@ What has been proved, from the ground up:
    issuance floor. Without the limit the resting share is unique for any patience. The grants are
    now wages paid from production, capital wears out, and at the stationary state one statement
    holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
-   Tied savers saving the same fraction converge to equal shares from any start
-   (Stages 356, 881–983).
+   Tied savers saving the same fraction converge to equal shares from any start, and with any
+   number of savers at fixed saving fractions the share path reaches the unique split from every
+   start at a geometric rate (Stages 356, 881–994).
+6. **One theorem holds the productive economy together.** Household types choose their hours and
+   labour clears at every date. Output comes from technology `A K^α L^(1-α)` and equilibrium
+   labour. Investment is financed by issuing ownership units at the unit price `(1 - δ) K_t`, and
+   no interest-bearing claim exists. For this economy, with `λ < 1`, the infinite-horizon
+   equilibrium exists and is unique, there is exactly one stationary equilibrium, and every
+   equilibrium converges to it from any start. Every share keeps a positive floor. With the
+   saving share `s*` the limit is the patient Ramsey state and ownership returns `1/β`. With
+   technical change at the given rate `g` there is a balanced growth path (Stage 1028,
+   `productive_ownership`, Stages 984–1028). This is proved with a constant saving share `s`,
+   given saving fractions `κ_i` and given incomes `m_i` in the hours decision. Those are its
+   limits.
 
 **Why this is not nothing.**
 
-- **Scale.** 826 Lean modules and 5,519 audited results, each resting only on the three standard
+- **Scale.** 884 Lean modules and 6,453 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -50,20 +62,24 @@ What has been proved, from the ground up:
   appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
   issuance rule works. A reviewer can see exactly where the claims stop.
 
-**Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
-Enterprise capacity and the labour growth rate are given, so the economy does not start from
-nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
-saving the same fraction. The capital holder's hours are chosen and solved jointly with wages and
-capital at the stationary state (Stages 965, 966, 974–978). Wage-only households' hours are derived
-and do not move with the wage (Stage 957), but their total `L_w` is taken as given in that joint
-result. The transition with chosen labour is open. Nothing here is a calibration, a legal opinion
-or a Shariah ruling.
+**Not yet claimed.** In the integrated economy the saving share `s`, the saving fractions `κ_i`
+and the incomes `m_i` used in the hours decision are given numbers. The fixed point that makes
+them the outcome of households' own problems at equilibrium prices is not built (Stage 1028,
+PARTIAL). Optimal saving is proved for one representative household with bounded utility
+(Stages 1020–1021); for log utility with `δ < 1` an optimal plan is not shown to exist. Growth is
+at the given rate `g`, and for this technology saving cannot change it (Stage 1022). The floor
+under every share is paid by the equal grant, which is a value transfer (Stage 1013); with
+`λ = 1` the floor and the unique split are lost. Welfare is proved for a representative
+household only. The Stage 874 equilibrium is not shown to be the reproduction path (Stage 1019).
+Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion or a
+Shariah ruling.
 
-## Since 6 November 2026: Stages 388–983
+## Since 6 November 2026: Stages 388–1039
 
-Every module listed is in `formal/`, builds in a fresh CI `lake build` of the whole library with 0 errors and no
-`sorry`, and every audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Stage-by-stage
+Every module listed is in `formal/`. Through Stage 983 each builds in a fresh CI `lake build` of the whole library
+with 0 errors and no `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and
+`Quot.sound`. Stages 984–1039 (v2.29) pass the same check in the CI build of the working branch, with axiom logs
+in `evidence/axioms/`. Stage-by-stage
 statements and limits are in `docs/stages/`; the full status table is `docs/INTEGRATION_STATUS.md`.
 
 | Layer | What is now proved | Boundary |
@@ -96,6 +112,13 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Labour chosen, and which tie split (944, 953-958, 955-956, 961-962, v2.27) | Closed loop with unequal given labour (944); households choose hours against leisure with a corner and an income effect, holders work less (953, 954); wage-only households choose wage-independent hours, so given weights are derived (957), and the stationary holder works less, or not at all at low wages (958); with unequal saving fractions under pro-rata issuance the most frugal saver takes everything (955, 956), while an equal part gives two savers a unique steady split with the more frugal above half (961, 962). | Joint fixed point of hours, wages and ownership open; convergence to the two-saver split from any start open; more than two savers with unequal fractions open. |
 | Two savers converge, many savers settle uniquely (963-964, 967-973, v2.28) | The two-saver share map is increasing and keeps shares in [0,1], and the path reaches the unique split from any start (963, 964); for any number of savers with fixed saving fractions the stationary split reduces to one number (967), exists (968) and is unique (969), orders shares by saving fraction with the equal-issuance floor (970), is equal exactly when saving is equal (971), is unmoved by a common saving shock (972), and every share is capped below 1 with the saving mass between the smallest and largest fractions (973). | Convergence to the many-saver split from any start (n>2) and any rate open; saving fractions fixed; no closed-form split in the fractions alone. |
 | Chosen labour solved jointly, and Ramsey optimality (965-966, 974-983, v2.28) | Total labour with the holder's feedback is pinned down interior or corner (965, 974); at the stationary state labour, wages and capital are solved together and output accounts exactly (966, 975); the holder works exactly under a deep-parameter threshold independent of productivity (976, 978), and the joint stationary state is unique (977); with partial depreciation Euler plus transversality suffices for optimality (979, 980), the patient stock is optimal from its own start (981), lies below the golden-rule stock (982), and consumption rises/falls along an Euler path exactly below/above it (983). | Joint loop off the stationary state and approach to it open; optimal path from K0≠k* at δ<1 (existence/convergence) open, sufficiency only (980). |
+| Many savers converge (984-994, v2.29) | The share map is a positive matrix then rescaling, keeping total ownership one (984); the simplex is invariant and the fixed point is the split of 967-969 (985); a Lyapunov ratio shrinks by `ρ < 1` each period (986); the split is stable (987) and reached from every start at a geometric rate (988); the rate lies between `θ` and `θ κ_max/κ_min` (990); with changing fractions paths forget their start (991); with the log rule `κ = β` the joint path of 885 converges, ordered by patience (992); tied savers at one fraction go to an equal split (993); possible, reachable and resting splits coincide (994). | `γ = 0` or `λ = 1` gives several resting splits (989); exact asymptotic rate, convergence of each path with moving fractions, unequal fractions among tied savers open. |
+| Ramsey with depreciation (995-1002, v2.29) | Finite-horizon optimum exists (995), is unique (998) and meets the Euler equation at interior dates (997); an infinite optimum exists for bounded utility (996); monotone policies converge from either side and the only interior Euler limit is `K*_δ` (999, PARTIAL); comparative statics and exact speed at `δ = 1` (1000); limits of `K*_δ` (1001); decentralisation for one household (1002). | 995-998 drafted, awaiting compile; optimal policy and speed for `δ < 1` open; log utility not covered by 995-998; `α` effect not signed (1000). |
+| Labour along the transition (1003-1009, v2.29) | Hours for every type (1003), aggregate supply (1004), factor prices off the stationary state (1005), one clearing labour level for given capital (1006), corners and comparative statics in capital (1007), the joint `(K, L)` transition (1008), and convergence to the 974-978 state exactly when `s = s*`, with the 978 corner solved (1009, PARTIAL). | 1003-1006 drafted, awaiting compile; incomes held fixed along the path; optimal saving and moving holder income open; `δ = 0`, `s = 0`, `s ≠ s*` fail (1009). |
+| The integrated economy (1010-1017, v2.29) | One household state (1010); hours and saving sufficiency (1011, PARTIAL); profit maximisation and investment financed by issuing units at value (1012); `λ = 1` financing gives the many-saver map with no transfer (1013); finite-horizon equilibrium exists and is unique (1014, PARTIAL); a unique stationary equilibrium (1015); global convergence for the stated economy (1016, PARTIAL); distribution and representative welfare (1017, PARTIAL). | Constant `s`, given `κ_i` and `m_i`; the equal grant is a transfer (1013); `δ = 1` breaks financing; optimal saving, dividend income in hours and many-household welfare open. |
+| Finite to infinite horizon (1018-1023, v2.29) | Capacity in 874 derived from technology and labour (1018); the stationary state is an 876 reproduction iff `s < 1` (1019, PARTIAL); horizon-`T` equilibria converge in the product topology (1020); Bellman contraction and value function for bounded utility (1020 supplement); infinite-horizon equilibrium exists, is unique and converges (1021, PARTIAL); unique continuous optimal policy for bounded strictly concave utility (1021 supplement); balanced growth at the given rate `g` (1022, PARTIAL); failure boundaries (1023). | Supplements adapt parts of LeanEconomics (Apache 2.0); 874 path as the reproduction path open; convergence not uniform in `t`; endogenous growth NEGATIVE for this technology; log utility open. |
+| One end-to-end theorem (1024-1028, v2.29) | The canonical economy (1024); existence, uniqueness, stationary equilibrium, global convergence, derived output, floor and balanced growth collected (1025, PARTIAL); decentralisation and transfers (1026, PARTIAL); uniqueness, stability and signed comparative statics on the domain `λ < 1` (1027); `productive_ownership`, ten components (1028, PARTIAL). Core scope frozen at 1028. | Saving share, fractions and hours incomes given; welfare representative only; `λ = 1`, `δ = 0`, `δ = 1`, `δ + g ≤ 0` fail (1027). |
+| Extensions (1029-1039, v2.29) | Repeated contributions (1029); secondary trading clears only at value (1030); strategic issuance (1031); interest-free funding against ownership finance (1032); reserves with exit at net asset value (1033); CRRA saving with overlap (1034); Stone-Geary complements unique inside capacity (1035); forward valuation by contraction (1036); fiat money without frictions is worth zero (1037, NEGATIVE); non-stationary equilibria (1038); boundary atlas B01-B52 (1039). | Forward-looking contributions open (1029); positive fiat value only with a supplied service flow (1037, PARTIAL); optimal class in 1038 not decentralised (PARTIAL); atlas covers theorem-level boundaries of 984-1038 only. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

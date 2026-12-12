@@ -1,6 +1,6 @@
 # Stage 1006: LabourEquilibrium (labour market equilibrium within a period)
 
-File: [`formal/LabourEquilibrium.lean`](../../formal/LabourEquilibrium.lean) (5 audited declarations; imports Mathlib, `LabourAggregate`, `FactorPrices`). Status: **drafted, awaiting compile**.
+File: [`formal/LabourEquilibrium.lean`](../../formal/LabourEquilibrium.lean) (5 audited declarations; imports Mathlib, `LabourAggregate`, `FactorPrices`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Capital `K > 0` is given, and so are the non-labour incomes `m i ≥ 0` of the household types of
 Stage 1004. Firms pay the wage of Stage 1005, `wage(L) = (1 - α) A K^α L^(-α)`. Labour clears when

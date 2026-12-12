@@ -1,6 +1,6 @@
 # Stage 1028: EndToEnd (end-to-end productive-ownership theorem)
 
-File: [`formal/EndToEnd.lean`](../../formal/EndToEnd.lean) (11 audited declarations; imports Mathlib, `DomainAtlas`). Status: **compiled locally** (`lake build EndToEnd`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EndToEnd.lean`](../../formal/EndToEnd.lean) (11 audited declarations; imports Mathlib, `DomainAtlas`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: a valid economy `e` of Stage 1024 with `λ < 1` (the domain of Stage 1027). The
 primitives are household types with masses `μ_i`, leisure weights `φ_i`, incomes `m_i` used in

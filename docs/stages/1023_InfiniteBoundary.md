@@ -1,6 +1,6 @@
 # Stage 1023: InfiniteBoundary (infinite-horizon failure boundaries)
 
-File: [`formal/InfiniteBoundary.lean`](../../formal/InfiniteBoundary.lean) (16 audited declarations; imports Mathlib, `BalancedGrowthPath`). Status: **compiled locally** (`lake build InfiniteBoundary`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InfiniteBoundary.lean`](../../formal/InfiniteBoundary.lean) (16 audited declarations; imports Mathlib, `BalancedGrowthPath`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stages 1021-1022. Earlier failure theorems are imported, not reproved.
 

@@ -1,6 +1,6 @@
 # Stage 1008: LabourTransition (the transition with labour chosen in every period)
 
-File: [`formal/LabourTransition.lean`](../../formal/LabourTransition.lean) (27 audited declarations; imports Mathlib, `LabourCorners`, `LabourCapitalCRS`). Status: **compiled locally** (`lake build` against the full `import Mathlib`: 0 errors, 0 warnings, standard axioms only, no sorryAx). Not yet checked by the repository CI.
+File: [`formal/LabourTransition.lean`](../../formal/LabourTransition.lean) (27 audited declarations; imports Mathlib, `LabourCorners`, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PROVED** for a constant saving share with incomes held fixed along the path.
 

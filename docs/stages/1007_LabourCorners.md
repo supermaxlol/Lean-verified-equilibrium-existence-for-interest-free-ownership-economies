@@ -1,6 +1,6 @@
 # Stage 1007: LabourCorners (who works at the equilibrium wage, and how the equilibrium moves with capital)
 
-File: [`formal/LabourCorners.lean`](../../formal/LabourCorners.lean) (22 audited declarations; imports Mathlib, `LabourEquilibrium`). Status: **compiled locally** (`lake build` against the full `import Mathlib`: 0 errors, 0 warnings, standard axioms only, no sorryAx). Not yet checked by the repository CI.
+File: [`formal/LabourCorners.lean`](../../formal/LabourCorners.lean) (22 audited declarations; imports Mathlib, `LabourEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PROVED** (in the setting of Stage 1006, where the incomes `m i` are given numbers).
 

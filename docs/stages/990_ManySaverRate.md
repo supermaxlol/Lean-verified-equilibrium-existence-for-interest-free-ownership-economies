@@ -1,6 +1,6 @@
 # Stage 990: ManySaverRate (many savers: what sets the speed of convergence)
 
-File: [`formal/ManySaverRate.lean`](../../formal/ManySaverRate.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverBounds`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverRate.lean`](../../formal/ManySaverRate.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverBounds`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stages 986 to 988. Write `θ = (1 + λγ) / (1 + γ)`, the weight that issuance leaves on old
 holdings, and `ρ = θ κ_max / M*` for the factor of Stage 986, so Stage 988 gives

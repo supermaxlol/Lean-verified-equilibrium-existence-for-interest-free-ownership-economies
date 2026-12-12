@@ -1,6 +1,6 @@
 # Stage 1034: CRRAOverlapSaving (CRRA saving with overlapping payoffs)
 
-File: [`formal/CRRAOverlapSaving.lean`](../../formal/CRRAOverlapSaving.lean) (16 audited declarations; imports Mathlib, `EISPlan`, `OverlappingPayoffs`). Status: **compiled locally** (`lake build CRRAOverlapSaving`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CRRAOverlapSaving.lean`](../../formal/CRRAOverlapSaving.lean) (16 audited declarations; imports Mathlib, `EISPlan`, `OverlappingPayoffs`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 480 (`OverlappingPayoffs`) solved the log household's portfolio when issue payoffs overlap
 across states and left non-log utility with overlap open. Stage 504 (`CrraOverlap`) gave the

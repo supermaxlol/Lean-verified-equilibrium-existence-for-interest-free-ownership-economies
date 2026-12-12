@@ -1,6 +1,6 @@
 # Stage 988: ManySaverConverge (many savers: the share path reaches the stationary split from any start)
 
-File: [`formal/ManySaverConverge.lean`](../../formal/ManySaverConverge.lean) (6 audited declarations; imports Mathlib, `ManySaverStable`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverConverge.lean`](../../formal/ManySaverConverge.lean) (6 audited declarations; imports Mathlib, `ManySaverStable`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stages 984 to 987: `n` households save fixed fractions `κ_i > 0`, new issuance grows the
 share base by `γ > 0`, and the part `1 - λ > 0` of it is shared equally. Let `f = c / (1 + γ)`

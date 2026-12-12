@@ -1,6 +1,6 @@
 # Stage 1011: HouseholdPlan (household optimisation with depreciation and labour)
 
-File: [`formal/HouseholdPlan.lean`](../../formal/HouseholdPlan.lean) (21 audited declarations; imports Mathlib, `HouseholdState`, `RamseyDecentral`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/HouseholdPlan.lean`](../../formal/HouseholdPlan.lean) (21 audited declarations; imports Mathlib, `HouseholdState`, `RamseyDecentral`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PARTIAL.** Sufficiency is proved for the joint hours and saving problem, with and
 without the no-borrowing limit. Necessity is proved at finite horizons, for the saving margin.

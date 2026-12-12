@@ -1,6 +1,6 @@
 # Stage 999: RamseyConverge (convergence to the stationary stock from below and from above)
 
-File: [`formal/RamseyConverge.lean`](../../formal/RamseyConverge.lean) (24 audited declarations; imports Mathlib, `TransitionPath`, `EulerDirection`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/RamseyConverge.lean`](../../formal/RamseyConverge.lean) (24 audited declarations; imports Mathlib, `TransitionPath`, `EulerDirection`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PARTIAL.** The general convergence theorem is proved for any policy with the
 properties below. Those properties are proved for the optimal policy only with `δ = 1` and

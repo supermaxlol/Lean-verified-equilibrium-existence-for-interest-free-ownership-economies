@@ -1,6 +1,6 @@
 # Stage 995: RamseyFinite (an optimal finite-horizon capital path exists, with partial depreciation)
 
-File: [`formal/RamseyFinite.lean`](../../formal/RamseyFinite.lean) (6 audited declarations; imports Mathlib, `RamseyConcave`). Status: **drafted, awaiting compile** (not yet checked by the compiler).
+File: [`formal/RamseyFinite.lean`](../../formal/RamseyFinite.lean) (6 audited declarations; imports Mathlib, `RamseyConcave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α`, `0 ≤ A` and `δ ≤ 1`. Fix a horizon
 `T` and a start `K_0 ≥ 0`. A plan is a vector of capital stocks `k_0, ..., k_T` with

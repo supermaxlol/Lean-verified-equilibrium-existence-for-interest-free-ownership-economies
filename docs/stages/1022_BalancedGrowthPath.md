@@ -1,6 +1,6 @@
 # Stage 1022: BalancedGrowthPath (balanced growth; endogenous growth open)
 
-File: [`formal/BalancedGrowthPath.lean`](../../formal/BalancedGrowthPath.lean) (28 audited declarations; imports Mathlib, `InfiniteEquilibrium`). Status: **compiled locally** (`lake build BalancedGrowthPath`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BalancedGrowthPath.lean`](../../formal/BalancedGrowthPath.lean) (28 audited declarations; imports Mathlib, `InfiniteEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 1021 plus **exogenous labour-augmenting technology** `E_t = (1 + g)^t`
 (`tech g t`), `1 + g > 0`: output `A K_t^α (E_t L_t)^(1-α)`, hour wage

@@ -1,6 +1,6 @@
 # Stage 998: RamseyUnique (the finite-horizon optimum is unique under strictly concave utility)
 
-File: [`formal/RamseyUnique.lean`](../../formal/RamseyUnique.lean) (6 audited declarations; imports Mathlib, `RamseyFinite`, `RamseyConcave`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/RamseyUnique.lean`](../../formal/RamseyUnique.lean) (6 audited declarations; imports Mathlib, `RamseyFinite`, `RamseyConcave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`
 with `0 ≤ k_{t+1} ≤ f(k_t)`, consumption `c_t = f(k_t) - k_{t+1}`, and value

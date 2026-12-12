@@ -49,3 +49,18 @@ N.-M. Le-Phan and H.-S. Ahn, *The networked input-output economic problem* (arXi
 which is also formalised in `google-deepmind/formal-papers-2024` (`hawkinsSimon_tfae`). The proofs
 in this repository are independent, use only Mathlib, and copy no code from that repository.
 Stages 872–874 and 876–877 are original to this repository and carry no third-party code.
+
+## Apache License 2.0 attribution (Stages 1020 and 1021)
+
+Parts of two Lean 4 modules are adapted from `LeanEconomics`
+(https://github.com/LeanEconomics/LeanEconomics), licensed under the Apache License,
+Version 2.0. `LeanEconomics` is not a dependency of this build; no file of it is imported.
+
+| Stage | Module | Upstream `LeanEconomics` source(s) |
+|---|---|---|
+| 1020 | `formal/HorizonOptimal.lean` | `Topology/Berge.lean`, `Topology/IccCorrespondence.lean`, `DynamicProgramming/Bellman.lean`, `DynamicProgramming/Blackwell.lean` |
+| 1021 | `formal/InfiniteOptimal.lean` | the concavity step of `concaveOn_bellman` |
+
+Modifications from upstream: the proofs were restated for Lean 4.35 and this repository's Mathlib,
+specialised to the Ramsey problem with bounded utility on the bounded capital interval, and joined
+to Stages 995–998. Each file carries an attribution line in its header.

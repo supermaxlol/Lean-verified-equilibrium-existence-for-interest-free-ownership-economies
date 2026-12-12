@@ -1,6 +1,6 @@
 # Stage 1019: ReproductionBridge (from produced-capital equilibrium to stationary reproduction)
 
-File: [`formal/ReproductionBridge.lean`](../../formal/ReproductionBridge.lean) (26 audited declarations; imports Mathlib, `DerivedOutput`, `IntegratedStationary`, `SelfReproduction`, `HawkinsSimon`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx; checked with `lake env lean` and `lake build ReproductionBridge`).
+File: [`formal/ReproductionBridge.lean`](../../formal/ReproductionBridge.lean) (26 audited declarations; imports Mathlib, `DerivedOutput`, `IntegratedStationary`, `SelfReproduction`, `HawkinsSimon`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## The two frameworks
 

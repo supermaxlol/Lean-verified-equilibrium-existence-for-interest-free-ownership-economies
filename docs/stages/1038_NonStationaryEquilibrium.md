@@ -1,6 +1,6 @@
 # Stage 1038: NonStationaryEquilibrium (non-stationary infinite-horizon equilibrium for stated classes)
 
-File: [`formal/NonStationaryEquilibrium.lean`](../../formal/NonStationaryEquilibrium.lean) (15 audited declarations; imports Mathlib, `InfiniteEquilibrium`, `InfiniteOptimal`). Status: **compiled locally** (`lake build NonStationaryEquilibrium`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/NonStationaryEquilibrium.lean`](../../formal/NonStationaryEquilibrium.lean) (15 audited declarations; imports Mathlib, `InfiniteEquilibrium`, `InfiniteOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 1021-1022 proved existence and uniqueness of infinite-horizon equilibria and convergence to
 a stationary state. This stage shows, for stated classes, that these equilibria include

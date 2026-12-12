@@ -1,6 +1,6 @@
 # Stage 1002: RamseyDecentral (decentralising the optimal path through ownership, wages and returns)
 
-File: [`formal/RamseyDecentral.lean`](../../formal/RamseyDecentral.lean) (17 audited declarations; imports Mathlib, `RamseySufficient`, `RamseyOwnership`, `LabourCapitalCRS`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/RamseyDecentral.lean`](../../formal/RamseyDecentral.lean) (17 audited declarations; imports Mathlib, `RamseySufficient`, `RamseyOwnership`, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < β < 1`. A firm uses capital
 and one unit of labour, output `A K^α L^(1-α)` (Stage 966). One household owns all capital

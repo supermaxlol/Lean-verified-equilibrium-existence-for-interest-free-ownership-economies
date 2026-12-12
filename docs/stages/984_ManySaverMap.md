@@ -1,6 +1,6 @@
 # Stage 984: ManySaverMap (many savers: the ownership map is a positive linear map, rescaled)
 
-File: [`formal/ManySaverMap.lean`](../../formal/ManySaverMap.lean) (7 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverMap.lean`](../../formal/ManySaverMap.lean) (7 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 There are `n` households. Household `i` saves the fixed fraction `κ_i`. New issuance grows the
 share base by `γ`, and the part `1 - λ` of it is shared equally (Stage 909). The share map of

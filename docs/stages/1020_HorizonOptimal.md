@@ -1,6 +1,6 @@
 # Stage 1020 supplement: HorizonOptimal (Bellman contraction, value function, finite horizons converge)
 
-File: [`formal/HorizonOptimal.lean`](../../formal/HorizonOptimal.lean) (22 audited declarations; imports Mathlib, `RamseyBounded`). Status: **compiled locally** (`lake build HorizonOptimal`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HorizonOptimal.lean`](../../formal/HorizonOptimal.lean) (22 audited declarations; imports Mathlib, `RamseyBounded`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Parts adapted from LeanEconomics (https://github.com/LeanEconomics/LeanEconomics), Apache License 2.0:
 Berge's maximum theorem (`Topology/Berge.lean`), hemicontinuity of intervals with continuous

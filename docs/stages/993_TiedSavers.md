@@ -1,6 +1,6 @@
 # Stage 993: TiedSavers (no borrowing with several most patient households: the path the shares take)
 
-File: [`formal/TiedSavers.lean`](../../formal/TiedSavers.lean) (15 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/TiedSavers.lean`](../../formal/TiedSavers.lean) (15 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Under the no-borrowing limit, the stationary state of Stage 908 has only the most patient
 households saving. The others save nothing. Stage 919 showed that when several households tie at

@@ -1,6 +1,6 @@
 # Stage 1031: StrategicIssuance (an issuer that chooses the issue price)
 
-File: [`formal/StrategicIssuance.lean`](../../formal/StrategicIssuance.lean) (16 audited declarations; imports Mathlib, `SecondaryTrading`). Status: **compiled locally** (`lake build StrategicIssuance`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StrategicIssuance.lean`](../../formal/StrategicIssuance.lean) (16 audited declarations; imports Mathlib, `SecondaryTrading`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 887 left bidders with market power out, and took the issue price as the one at which
 price-taking buyers buy. Here the issuer chooses the price. The question is how much value a

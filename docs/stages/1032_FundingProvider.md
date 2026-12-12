@@ -1,6 +1,6 @@
 # Stage 1032: FundingProvider (interest-free credit from a funding provider)
 
-File: [`formal/FundingProvider.lean`](../../formal/FundingProvider.lean) (18 audited declarations; imports Mathlib, `CostlyVerification`, `CreditClosesGap`). Status: **compiled locally** (`lake build FundingProvider`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/FundingProvider.lean`](../../formal/FundingProvider.lean) (18 audited declarations; imports Mathlib, `CostlyVerification`, `CreditClosesGap`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 301 (`CostlyVerification`) showed that interest-free debt breaks even only if output covers
 the principal on the support. Stage 900 (`CreditClosesGap`) gave bidders an interest-free credit

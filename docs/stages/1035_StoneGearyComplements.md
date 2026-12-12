@@ -1,6 +1,6 @@
 # Stage 1035: StoneGearyComplements (gross complements beyond CES)
 
-File: [`formal/StoneGearyComplements.lean`](../../formal/StoneGearyComplements.lean) (22 audited declarations; imports Mathlib, `CESComplementsUnique`, `GrossSubstitutes`). Status: **compiled locally** (`lake build StoneGearyComplements`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StoneGearyComplements.lean`](../../formal/StoneGearyComplements.lean) (22 audited declarations; imports Mathlib, `CESComplementsUnique`, `GrossSubstitutes`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 870 (`CESGrossSubstitutesBoundary`) derived gross substitutes from CES preferences for
 `σ ≥ 1` and showed that it fails for every `σ < 1`, with three equilibria at `σ = 1/3` in an

@@ -1,6 +1,6 @@
 # Stage 1009: LabourConverge (convergence to the joint stationary state, and when it fails)
 
-File: [`formal/LabourConverge.lean`](../../formal/LabourConverge.lean) (24 audited declarations; imports Mathlib, `LabourTransition`, `RamseyConverge`). Status: **compiled locally** (`lake build` against the full `import Mathlib`: 0 errors, 0 warnings, standard axioms only, no sorryAx). Not yet checked by the repository CI.
+File: [`formal/LabourConverge.lean`](../../formal/LabourConverge.lean) (24 audited declarations; imports Mathlib, `LabourTransition`, `RamseyConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PARTIAL.** Convergence is proved for the constant-share rule of Stage 1008 with incomes
 fixed along the path. The joint stationary state of Stages 974-978 is a rest point, and is

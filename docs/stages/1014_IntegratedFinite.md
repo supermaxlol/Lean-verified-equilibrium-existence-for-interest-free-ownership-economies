@@ -1,6 +1,6 @@
 # Stage 1014: IntegratedFinite (finite-horizon equilibrium of the integrated economy)
 
-File: [`formal/IntegratedFinite.lean`](../../formal/IntegratedFinite.lean) (19 audited declarations; imports Mathlib, `IntegratedIssuance`, `HouseholdPlan`, `LabourTransition`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/IntegratedFinite.lean`](../../formal/IntegratedFinite.lean) (19 audited declarations; imports Mathlib, `IntegratedIssuance`, `HouseholdPlan`, `LabourTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Household types `i` have mass `μ_i ≥ 0`, leisure weight `φ_i > 0`, non-labour income `m_i ≥ 0`
 used in the hours decision, and a saving fraction `κ_i > 0` that drives the ownership shares.

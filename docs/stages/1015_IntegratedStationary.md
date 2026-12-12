@@ -1,6 +1,6 @@
 # Stage 1015: IntegratedStationary (the integrated stationary equilibrium)
 
-File: [`formal/IntegratedStationary.lean`](../../formal/IntegratedStationary.lean) (15 audited declarations; imports Mathlib, `IntegratedFinite`, `LabourConverge`, `ManySaverStable`, `RamseyStationary`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/IntegratedStationary.lean`](../../formal/IntegratedStationary.lean) (15 audited declarations; imports Mathlib, `IntegratedFinite`, `LabourConverge`, `ManySaverStable`, `RamseyStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 1014: household types with masses `μ`, leisure weights `φ`, given non-labour
 incomes `m` in the hours decision (one wage-only type `i0`), saving fractions `κ > 0`, a constant

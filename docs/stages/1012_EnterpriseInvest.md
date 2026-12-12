@@ -1,6 +1,6 @@
 # Stage 1012: EnterpriseInvest (enterprise production and investment financed by issuing ownership)
 
-File: [`formal/EnterpriseInvest.lean`](../../formal/EnterpriseInvest.lean) (25 audited declarations; imports Mathlib, `HouseholdState`, `VotedPricedIssuance`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/EnterpriseInvest.lean`](../../formal/EnterpriseInvest.lean) (25 audited declarations; imports Mathlib, `HouseholdState`, `VotedPricedIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PROVED** for the claims below.
 

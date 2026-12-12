@@ -1,6 +1,6 @@
 # Stage 1030: SecondaryTrading (secondary trading from household choice)
 
-File: [`formal/SecondaryTrading.lean`](../../formal/SecondaryTrading.lean) (19 audited declarations; imports Mathlib, `NoArbitrageIssue`, `VotedPricedIssuance`). Status: **compiled locally** (`lake build SecondaryTrading`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/SecondaryTrading.lean`](../../formal/SecondaryTrading.lean) (19 audited declarations; imports Mathlib, `NoArbitrageIssue`, `VotedPricedIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 884 left open a price that also clears a secondary market in existing units. Stage 887
 derived the issue price from price-taking bidders. This stage derives the secondary price of

@@ -1,6 +1,6 @@
 # Stage 989: ManySaverBoundary (many savers: where convergence to one split fails)
 
-File: [`formal/ManySaverBoundary.lean`](../../formal/ManySaverBoundary.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/ManySaverBoundary.lean`](../../formal/ManySaverBoundary.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Stage 988 needs new issuance (`γ > 0`) and an equal part of it (`λ < 1`). Here is what fails
 without them. Write `e_k` for the split where household `k` owns everything.

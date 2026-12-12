@@ -1,6 +1,6 @@
 # Stage 1003: LabourAllTypes (labour for every household type)
 
-File: [`formal/LabourAllTypes.lean`](../../formal/LabourAllTypes.lean) (7 audited declarations; imports Mathlib, `LabourChoice`, `LabourIncomeEffect`). Status: **drafted, awaiting compile**.
+File: [`formal/LabourAllTypes.lean`](../../formal/LabourAllTypes.lean) (7 audited declarations; imports Mathlib, `LabourChoice`, `LabourIncomeEffect`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Stage 953 solved the interior case `φ m ≤ w` and Stage 954 the corner `w ≤ φ m`. Here both are
 put into one closed form. With wage `w > 0`, non-labour income `m ≥ 0` and leisure weight

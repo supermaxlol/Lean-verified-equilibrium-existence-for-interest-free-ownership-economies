@@ -1,0 +1,5 @@
+'LabourEquilibrium.wage_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.Lsup_ge_wage_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.equilibrium_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.exists_unique_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

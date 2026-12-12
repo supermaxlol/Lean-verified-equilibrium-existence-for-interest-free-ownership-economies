@@ -1,6 +1,6 @@
 # Stage 1010: HouseholdState (a canonical household state for the integrated economy)
 
-File: [`formal/HouseholdState.lean`](../../formal/HouseholdState.lean) (18 audited declarations; imports Mathlib, `ManySaverMap`, `RamseyConcave`, `LabourAggregate`, `FactorPrices`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/HouseholdState.lean`](../../formal/HouseholdState.lean) (18 audited declarations; imports Mathlib, `ManySaverMap`, `RamseyConcave`, `LabourAggregate`, `FactorPrices`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Result: **PROVED** (definitions and bridge lemmas).
 

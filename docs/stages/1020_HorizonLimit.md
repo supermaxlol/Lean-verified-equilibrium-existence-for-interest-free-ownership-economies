@@ -1,6 +1,6 @@
 # Stage 1020: HorizonLimit (finite horizons converge at equilibrium prices)
 
-File: [`formal/HorizonLimit.lean`](../../formal/HorizonLimit.lean) (18 audited declarations; imports Mathlib, `IntegratedStability`). Status: **compiled locally** (`lake build HorizonLimit`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HorizonLimit.lean`](../../formal/HorizonLimit.lean) (18 audited declarations; imports Mathlib, `IntegratedStability`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stages 1014-1016: constant saving share `s > 0`, `0 < δ < 1`, given fractions
 `κ_i > 0`, incomes `m_i` held fixed in the hours decision, a fraction `λ` of new units sold pro

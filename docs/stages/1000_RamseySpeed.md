@@ -1,6 +1,6 @@
 # Stage 1000: RamseySpeed (comparative statics of the stationary stock and the speed of convergence)
 
-File: [`formal/RamseySpeed.lean`](../../formal/RamseySpeed.lean) (23 audited declarations; imports Mathlib, `RamseyConverge`, `RamseyStationary`). Status: **drafted, awaiting compile** (not yet checked by the repository build). A local check against a narrowed Mathlib import (the modules the file uses, not `import Mathlib`) gave 0 errors, 0 warnings and standard axioms only.
+File: [`formal/RamseySpeed.lean`](../../formal/RamseySpeed.lean) (23 audited declarations; imports Mathlib, `RamseyConverge`, `RamseyStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 980: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < β < 1`,
 `K*_δ = (α β A / (1 - β(1-δ)))^(1/(1-α))`.

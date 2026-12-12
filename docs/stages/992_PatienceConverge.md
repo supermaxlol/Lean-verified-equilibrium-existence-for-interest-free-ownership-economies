@@ -1,6 +1,6 @@
 # Stage 992: PatienceConverge (households that save by patience: the share path converges, ordered by patience)
 
-File: [`formal/PatienceConverge.lean`](../../formal/PatienceConverge.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverOrder`). Status: **proved; checked by the repository draft build** (pending release audit).
+File: [`formal/PatienceConverge.lean`](../../formal/PatienceConverge.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverOrder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Stage 885 showed that a log saver with patience `β_i` carries the fraction `β_i` of its total
 wealth into the next date, and it put that rule on one path with issuance: the joint path

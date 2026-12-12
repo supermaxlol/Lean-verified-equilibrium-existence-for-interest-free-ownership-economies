@@ -1,6 +1,6 @@
 # Stage 996: RamseyBounded (capital stays bounded, and an optimal infinite-horizon path exists for bounded utility)
 
-File: [`formal/RamseyBounded.lean`](../../formal/RamseyBounded.lean) (7 audited declarations; imports Mathlib, `RamseyFinite`). Status: **drafted, awaiting compile** (not yet checked by the repository build).
+File: [`formal/RamseyBounded.lean`](../../formal/RamseyBounded.lean) (7 audited declarations; imports Mathlib, `RamseyFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α < 1`, `A > 0` and `0 < δ ≤ 1`. Let
 `Kbar = (A/δ)^(1/(1-α))`. This is the stock at which gross output just replaces depreciation:

@@ -1,6 +1,6 @@
 # Stage 1039: BoundaryAtlas (mathematical boundary atlas, Stages 984-1038)
 
-File: [`formal/BoundaryAtlas.lean`](../../formal/BoundaryAtlas.lean) (52 audited declarations; imports Mathlib, `DomainAtlas`, `RamseyLimits`, `StrategicIssuance`, `FundingProvider`, `ReserveExit`, `CRRAOverlapSaving`, `FiatNoBubble`, `StoneGearyComplements`). Status: **compiled locally** (`lake build BoundaryAtlas`: 0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BoundaryAtlas.lean`](../../formal/BoundaryAtlas.lean) (52 audited declarations; imports Mathlib, `DomainAtlas`, `RamseyLimits`, `StrategicIssuance`, `FundingProvider`, `ReserveExit`, `CRRAOverlapSaving`, `FiatNoBubble`, `StoneGearyComplements`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 This stage proves nothing new. It collects the boundary and counterexample theorems of Stages
 984-1038 into one indexed list. Each entry `BoundaryAtlas.bNN_…` is an `alias` of the original
