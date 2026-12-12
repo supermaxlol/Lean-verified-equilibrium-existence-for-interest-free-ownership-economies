@@ -72,6 +72,7 @@ theorem vertex_fixed (γ lam : ℝ) (κ : I → ℝ) (k : I) (hk : 0 < κ k) (hb
   unfold stepK
   rw [save_vertex κ k hk, issue_id γ lam _ hb h]
 
+omit [DecidableEq I] in
 theorem equal_all_fixed (γ lam c : ℝ) (hc : 0 < c) (s : I → ℝ) (hs : Simplex s)
     (hb : 1 + γ ≠ 0) (h : γ = 0 ∨ lam = 1) : stepK γ lam (fun _ => c) s = s := by
   unfold stepK

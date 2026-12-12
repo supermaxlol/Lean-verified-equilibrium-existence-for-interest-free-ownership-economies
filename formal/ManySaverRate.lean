@@ -5,6 +5,7 @@ Authors: Shehzad Ahmed
 -/
 import Mathlib
 import ManySaverConverge
+import ManySaverBounds
 
 /-!
 # Many savers: what sets the speed of convergence (Stage 990)
@@ -35,17 +36,12 @@ open VotedOwnership ConstrainedShares ManySaverReduce ManySaverInvariant ManySav
 variable {I : Type*} [Fintype I] [Nonempty I]
 
 theorem mass_le_max (κ s : I → ℝ) (hs : Simplex s) :
-    ∑ j, κ j * s j ≤ univ.sup' univ_nonempty κ := by
-  calc ∑ j, κ j * s j ≤ ∑ j, univ.sup' univ_nonempty κ * s j :=
-        sum_le_sum (fun j _ => mul_le_mul_of_nonneg_right (le_sup' κ (mem_univ j)) (hs.1 j))
-    _ = univ.sup' univ_nonempty κ := by rw [← mul_sum, hs.2, mul_one]
+    ∑ j, κ j * s j ≤ univ.sup' univ_nonempty κ :=
+  ManySaverBounds.mass_le κ s hs _ (fun j => le_sup' κ (mem_univ j))
 
 theorem min_le_mass (κ s : I → ℝ) (hs : Simplex s) :
-    univ.inf' univ_nonempty κ ≤ ∑ j, κ j * s j := by
-  calc univ.inf' univ_nonempty κ = ∑ j, univ.inf' univ_nonempty κ * s j := by
-        rw [← mul_sum, hs.2, mul_one]
-    _ ≤ ∑ j, κ j * s j :=
-        sum_le_sum (fun j _ => mul_le_mul_of_nonneg_right (inf'_le κ (mem_univ j)) (hs.1 j))
+    univ.inf' univ_nonempty κ ≤ ∑ j, κ j * s j :=
+  ManySaverBounds.le_mass κ s hs _ (fun j => inf'_le κ (mem_univ j))
 
 theorem theta_le_rate (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ lam)
     (hκ : ∀ i, 0 < κ i) (hs : Simplex s) :

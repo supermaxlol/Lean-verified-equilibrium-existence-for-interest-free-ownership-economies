@@ -401,5 +401,6 @@ roots = [
   "ManySaverMap", "ManySaverInvariant", "ManySaverRatio", "ManySaverStable", "ManySaverConverge", "ManySaverBoundary", "ManySaverRate",
   "RamseyFinite", "LabourAllTypes", "ManySaverForget", "PatienceConverge", "TiedSavers",
   "ReachableSplits", "RamseyBounded", "RamseyEuler", "RamseyUnique",
-  "LabourAggregate", "FactorPrices", "LabourEquilibrium"
+  "LabourAggregate", "FactorPrices", "LabourEquilibrium",
+  "RamseyConverge", "RamseySpeed", "RamseyLimits", "RamseyDecentral"
 ]

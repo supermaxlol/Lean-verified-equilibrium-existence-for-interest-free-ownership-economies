@@ -70,14 +70,12 @@ theorem possible_issue (γ lam : ℝ) (s : I → ℝ) (hγ : 0 ≤ γ) (hl0 : 0 
   · rw [← sum_div, sum_sub_distrib, hs.1.2, sum_const, card_univ, nsmul_eq_mul,
       div_eq_one_iff_eq hth.ne']
     unfold cc
-    first
-      | (field_simp; ring)
-      | field_simp
+    field_simp
+    ring
   · funext i
     unfold issue cc
-    first
-      | (field_simp; ring)
-      | field_simp
+    field_simp
+    ring
 
 theorem one_step_possible (γ lam : ℝ) (κ s0 : I → ℝ) (hγ : 0 ≤ γ) (hl0 : 0 ≤ lam)
     (hl1 : lam ≤ 1) (hκ : ∀ i, 0 ≤ κ i) (hs0 : ∀ i, 0 ≤ s0 i) (hpos : 0 < ∑ j, κ j * s0 j) :
@@ -101,7 +99,7 @@ theorem possible_not_single [DecidableEq I] (γ lam : ℝ) (hγ : 0 < γ) (hl0 :
     (hl1 : lam ≤ 1) (i j : I) (hij : i ≠ j) :
     ∃ s s' : I → ℝ, Possible γ lam s ∧ Possible γ lam s' ∧ s ≠ s' := by
   have hv : ∀ k : I, Simplex (fun m => if m = k then (1 : ℝ) else 0) := fun k =>
-    ⟨fun m => by split_ifs <;> norm_num, by simp⟩
+    ⟨fun m => by by_cases h : m = k <;> simp [h], by simp⟩
   refine ⟨issue γ lam (fun m => if m = i then 1 else 0),
     issue γ lam (fun m => if m = j then 1 else 0),
     issue_possible γ lam _ hγ.le hl0 hl1 (hv i), issue_possible γ lam _ hγ.le hl0 hl1 (hv j),

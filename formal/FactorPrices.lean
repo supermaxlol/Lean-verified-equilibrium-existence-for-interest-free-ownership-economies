@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
 import Mathlib
+import LabourCapitalCRS
 
 /-!
 # Factor prices away from the stationary state (Stage 1005)
@@ -37,6 +38,9 @@ namespace FactorPrices
 
 /-- Output. -/
 def output (A α K L : ℝ) : ℝ := A * K ^ α * L ^ (1 - α)
+
+/-- Output is the Cobb-Douglas map of Stage 966, written in `(K, L)` form. -/
+theorem output_eq (A α K L : ℝ) : output A α K L = LabourCapitalCRS.out α A K L := rfl
 
 /-- The wage: the marginal product of labour. -/
 def wage (A α K L : ℝ) : ℝ := (1 - α) * A * K ^ α * L ^ (-α)
@@ -124,6 +128,7 @@ end FactorPrices
 
 #print axioms FactorPrices.hasDerivAt_L
 #print axioms FactorPrices.hasDerivAt_K
+#print axioms FactorPrices.output_eq
 #print axioms FactorPrices.euler
 #print axioms FactorPrices.prices_pos
 #print axioms FactorPrices.wage_strictAntiOn_L

@@ -126,6 +126,7 @@ theorem tie_path_mass (P : Finset I) (γ lam k : ℝ) (s0 : I → ℝ) (hγ : 0 
   rw [path_succ]
   exact tie_step_mass P γ lam k _ hk (tie_path_pos P γ lam k s0 hγ hl0 hl1 hk hS0 t)
 
+omit [DecidableEq I] in
 theorem eqs_fixed (P : Finset I) (γ lam : ℝ) (hP : P.Nonempty) (hγ : 0 ≤ γ) (hl0 : 0 ≤ lam)
     (hl1 : lam ≤ 1) :
     th γ lam * (eqs P γ lam / Sstar P γ lam) + fl I γ lam = eqs P γ lam := by
@@ -161,6 +162,7 @@ theorem tie_exact (P : Finset I) (γ lam k : ℝ) (s0 : I → ℝ) (hP : P.Nonem
       _ = (th γ lam / Sstar P γ lam) ^ (n + 1) *
           (pathK γ lam (fun _ => tie P k) s0 1 i - eqs P γ lam) := by ring
 
+omit [DecidableEq I] in
 theorem rate_mem (P : Finset I) (γ lam : ℝ) (hP : P.Nonempty) (hγ : 0 < γ) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) :
     0 ≤ th γ lam / Sstar P γ lam ∧ th γ lam / Sstar P γ lam < 1 := by
