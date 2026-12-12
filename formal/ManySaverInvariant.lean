@@ -40,6 +40,7 @@ variable {I : Type*} [Fintype I] [Nonempty I]
 /-- The share path with fixed saving fractions. -/
 def path (γ lam : ℝ) (κ s0 : I → ℝ) : ℕ → I → ℝ := pathK γ lam (fun _ => κ) s0
 
+omit [Nonempty I] in
 theorem path_succ (γ lam : ℝ) (κ s0 : I → ℝ) (t : ℕ) :
     path γ lam κ s0 (t + 1) = stepK γ lam κ (path γ lam κ s0 t) := rfl
 
@@ -91,8 +92,8 @@ theorem fixed_iff_eigen (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 ≤ γ) (hκ 
     ring
   · intro h
     funext i
-    rw [step_lin γ lam κ s hγ hM, congrFun h i, mul_div_assoc, mul_comm, ← mul_div_assoc,
-      mul_div_assoc, div_self hp.ne', mul_one]
+    rw [step_lin γ lam κ s hγ hM, congrFun h i]
+    field_simp
 
 theorem fixed_iff_share (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ lam) (hl1 : lam < 1)
     (hκ : ∀ i, 0 < κ i) (hs : Simplex s) :

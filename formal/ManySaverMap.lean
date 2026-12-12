@@ -55,7 +55,7 @@ theorem lin_eq_mulVec [DecidableEq I] (γ lam : ℝ) (κ x : I → ℝ) :
     lin γ lam κ x = (mat γ lam κ).mulVec x := by
   funext i
   simp only [lin, mat, Matrix.mulVec, dotProduct, add_mul, sum_add_distrib, ite_mul, zero_mul,
-    sum_ite_eq, mem_univ, if_true]
+    sum_ite_eq, mem_univ, ite_true]
   rw [mul_sum]
   congr 1
   exact sum_congr rfl (fun j _ => by ring)
