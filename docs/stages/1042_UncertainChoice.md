@@ -1,0 +1,19 @@
+# Stage 1042: UncertainChoice (consumption, saving and labour under uncertainty)
+
+File: [`formal/UncertainChoice.lean`](../../formal/UncertainChoice.lean) (8 audited declarations; imports Mathlib, `StochasticEconomy`, `StochasticOpt`, `LogShock`, `LogShockUnboundedR`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+A log household consumes `c` from wealth `W` and owns the rest, which returns `R s` in state `s`.
+
+**Results.**
+
+* `log_saving_optimal`: consuming `W / (1 + β)` is optimal whatever the returns.
+* `risk_irrelevant_log`: the log saving rate does not depend on the return distribution.
+* `risk_value`: the value moves by `β` times the change in `E[log R]`.
+
+**Built on.** Stage 730 (`finite_horizon_730`), Stage 746 (`log_shock_746`), Stage 850 (`log_shock_any_R_850`).
+
+Status: **PARTIAL. PROVED for log utility; precautionary saving for other CRRA utility and labour that reacts to future risk are OPEN**.
+
+## Not claimed
+
+Saving under CRRA utility other than log.
