@@ -1,0 +1,6 @@
+'PatienceConverge.joint_eq_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.joint_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.joint_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.patience_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.patience_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.limit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

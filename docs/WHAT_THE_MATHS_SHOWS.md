@@ -5,7 +5,7 @@ foundations to what the models say *against* the interest-free case. Stage numbe
 to `docs/stages/` (Stages 250 on) and to `docs/PROGRAMME_STATUS.md` (earlier stages).
 Each stage states its own setting and limits; read them before quoting a result.
 
-## Where we stand (v2.28, December 2026)
+## Where we stand (v2.29, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -36,12 +36,24 @@ What has been proved, from the ground up:
    issuance floor. Without the limit the resting share is unique for any patience. The grants are
    now wages paid from production, capital wears out, and at the stationary state one statement
    holds production, wages, optimal saving, ownership and the reinvestment that rebuilds the stock.
-   Tied savers saving the same fraction converge to equal shares from any start
-   (Stages 356, 881–983).
+   Tied savers saving the same fraction converge to equal shares from any start, and with any
+   number of savers at fixed saving fractions the share path reaches the unique split from every
+   start at a geometric rate (Stages 356, 881–994).
+6. **One theorem holds the productive economy together.** Household types choose their hours and
+   labour clears at every date. Output comes from technology `A K^α L^(1-α)` and equilibrium
+   labour. Investment is financed by issuing ownership units at the unit price `(1 - δ) K_t`, and
+   no interest-bearing claim exists. For this economy, with `λ < 1`, the infinite-horizon
+   equilibrium exists and is unique, there is exactly one stationary equilibrium, and every
+   equilibrium converges to it from any start. Every share keeps a positive floor. With the
+   saving share `s*` the limit is the patient Ramsey state and ownership returns `1/β`. With
+   technical change at the given rate `g` there is a balanced growth path (Stage 1028,
+   `productive_ownership`, Stages 984–1028). This is proved with a constant saving share `s`,
+   given saving fractions `κ_i` and given incomes `m_i` in the hours decision. Those are its
+   limits.
 
 **Why this is not nothing.**
 
-- **Scale.** 826 Lean modules and 5,519 audited results, each resting only on the three standard
+- **Scale.** 884 Lean modules and 6,453 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -51,12 +63,17 @@ What has been proved, from the ground up:
   appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
   issuance rule works. A reviewer can see exactly where the claims stop.
 
-**Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
-Enterprise capacity and the labour growth rate are given, so the economy does not start from
-nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
-saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
-or a Shariah ruling.
+**Not yet claimed.** In the integrated economy the saving share `s`, the saving fractions `κ_i`
+and the incomes `m_i` used in the hours decision are given numbers. The fixed point that makes
+them the outcome of households' own problems at equilibrium prices is not built (Stage 1028,
+PARTIAL). Optimal saving is proved for one representative household with bounded utility
+(Stages 1020–1021); for log utility with `δ < 1` an optimal plan is not shown to exist. Growth is
+at the given rate `g`, and for this technology saving cannot change it (Stage 1022). The floor
+under every share is paid by the equal grant, which is a value transfer (Stage 1013); with
+`λ = 1` the floor and the unique split are lost. Welfare is proved for a representative
+household only. The Stage 874 equilibrium is not shown to be the reproduction path (Stage 1019).
+Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion or a
+Shariah ruling.
 
 ## 1. The economy is coherent without interest
 
@@ -272,6 +289,56 @@ access are what drive the concentration.
 - What is still missing relative to the textbook theorem is strictness: preferences here are weakly
   monotone and convex, not strictly.
 
+## 18. One productive-ownership economy, end to end (Stages 984–1039)
+
+What the new stages show, in plain words. Each claim holds in the stated setting; the stage notes
+give the exact conditions and labels.
+
+- **Ownership settles, whatever the start.** With any number of households saving fixed fractions,
+  and with new shares issued partly in equal parts, the distribution of ownership goes to one split
+  from every starting point, and fast: the gap shrinks by a fixed factor every period (988). More
+  frugal savers end up owning more, and nobody falls below a floor. If issuance is purely pro rata,
+  or there is none, this fails: many splits can persist (989).
+- **People choose how much to work, every period.** Each household picks its hours against leisure.
+  For a given stock of capital, exactly one level of employment clears the labour market when some
+  households live on wages alone (1006). With a fixed saving share, capital and employment then move
+  together to one long-run state (1009).
+- **One economy holds it all.** Households, one enterprise and the issuance of new ownership units
+  sit in one model. Output comes from capital and labour. The enterprise pays wages and rent, and
+  finances new investment by selling ownership units at the value of what it already holds. No loan
+  and no interest payment appears anywhere. This economy has exactly one equilibrium path from each
+  start. With an equal part in issuance it has exactly one long-run state, and every path goes to it
+  (1014–1016, 1021, 1028).
+- **The return on ownership is patience.** When the saving share is the one a patient household would
+  pick, the long-run capital stock is the patient Ramsey stock and owning capital returns `1/β`
+  (1015, 1028). The return is the rent on capital, not an interest rate.
+- **Growth.** With technical progress at a given rate, the economy has a balanced growth path and
+  every path approaches it (1022).
+- **Extensions.** Secondary trading of ownership units clears only at their value (1030). An
+  interest-free loan funds a risky project only if output always covers the principal; ownership
+  finance funds it whenever expected output covers the cost (1032). A reserve that lets holders exit
+  at net asset value has an exact least size, and below it a run pays (1033). Fiat money that pays
+  nothing is worth nothing when finitely many households each meet their own Euler equation and
+  transversality condition (1037).
+
+What they do not show:
+
+- **Saving is not yet chosen inside the full economy.** The saving share, each household's saving
+  fraction and the non-labour income used in the hours decision are given numbers. The step that
+  makes them the result of each household's own planning at the equilibrium prices is not built
+  (1028, PARTIAL). Optimal saving is proved for one representative household with bounded utility
+  (1020–1021 supplements), not with log utility and not inside the many-household economy.
+- **The floor is not free.** The equal part of new issuance is a transfer from holders above the
+  average share to those below (1013). The only transfer-free rule, pure pro rata, loses the floor
+  and the unique long-run split (1016, 1023).
+- **Saving does not set the growth rate here.** With diminishing returns to capital, the long-run
+  growth rate is the given rate of technical progress whatever households save (1022).
+- **Welfare is proved only for a representative household.** Nothing ranks the outcomes of the
+  many-household economy.
+- **Stability is proved for this economy only.** Global convergence holds with a constant saving
+  share, given saving fractions and incomes, `0 < δ < 1` and an equal part in issuance (`λ < 1`). It
+  is not claimed for other saving rules.
+
 ## Synthesis
 
 1. Interest is not needed for markets to work: equilibrium, time value, efficiency and
@@ -293,6 +360,10 @@ access are what drive the concentration.
 8. With the same resources, ownership shares a loss; debt concentrates it (361).
 9. With diminishing marginal utility, spreading ownership raises welfare from the same output,
    and with common patience it costs no growth (360, 362).
+10. One economy with chosen labour, derived output and investment financed by issuing ownership has
+    a unique equilibrium that converges to a unique long-run state, with a floor under every share
+    and no interest-bearing claim. This is proved with a given saving share, given saving fractions
+    and given incomes in the hours decision (984–1028).
 
 ## Where mathematics stops, and what comes next
 
@@ -304,6 +375,9 @@ foundation to work from. Inside mathematics, the open problems are:
   non-negative payoffs; log utility and below, and payoffs of either sign, remain open.
 - **Strictness in continuous Mantel.** Stage 395 gives strictly concave, strictly monotone utilities for
   bounded Lipschitz excess demand; for merely continuous excess demand this remains open.
+- **Saving chosen inside the integrated economy.** The fixed point that makes the saving share,
+  saving fractions and hours incomes of Stage 1028 the outcome of households' own problems at
+  equilibrium prices; optimal saving with log utility when capital only partly wears out.
 - **Path uniqueness** with different patience outside `(γ − 1)·tanh(Δ/4) < 1` (a contraction argument
   cannot reach it; a degree argument is needed), and with issuance and different patience for any `γ > 1`.
 

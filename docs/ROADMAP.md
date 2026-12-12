@@ -1,16 +1,19 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (11 December 2026, v2.26)
+## Current position (12 December 2026, v2.29)
 
-The 6 November roadmap below is kept as written. Since then, Stages 388–877 have advanced several of its rows
+Release v2.29: 884 Lean modules, 6,453 audited declarations, Stages up to 1039, Stage 871 unused.
+Core completion is Stage 1028, where
+the scope of the end-to-end theorem is frozen; Stages 1029–1039 are extensions.
+The 6 November roadmap below is kept as written. Since then, Stages 388–1039 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
 |---|---|---|
 | Multiple simultaneous primary issues | Joint multi-issue equilibrium exists; unique for log, CRRA and CES (σ > 0) households; fails at σ = 0 | 414, 415, 421, 446, 471, 477, 478, 482 |
 | Endogenous technology and scale | Production chosen optimally at each date; joint same-date equilibrium with proceeds-funded production; capacity and effort chosen | 407, 408, 704, 714, 750 |
-| Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard | 411, 417, 442, 452, 454, 458 |
-| Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register | 787–798 |
+| Voluntary mutual protection | Contribution responses to the payout rule (linear, convex, risk-averse, holdings-dependent), protection pricing under moral hazard; contributions chosen cycle by cycle as best responses to current shares | 411, 417, 442, 452, 454, 458, 1029 |
+| Dynamic protection and exit | Reserve fund in the state with income from a production tranche; fund floor pathwise under recurrence and in expectation under any shock law; dated dispute register; least reserve that pays claims and exits at net asset value, and the run below it | 787–798, 1033 |
 | Dynamic incomplete markets | Event-tree equilibrium with incomplete markets for every risk aversion | 388, 390, 574–579 |
 | Broader uniqueness domains | Path uniqueness for every issuance level and horizon; sharp step uniqueness slope bounds (one state `Σ k_h/(1+γ_h) < 1`, several states `Σ k_h < 1`); forward fixed point unique without a contraction under monotone sub-homogeneity or multi-state antitone strict sub-inverse-homogeneity; non-CRRA `LogPlusOverlap` uniqueness under `RRA ≤ 1` with the exact sharp boundary at `RRA = 1` (three equilibria beyond it); several-fund uniqueness unconditional (Stage 845 bound not necessary); cross-period perfect-foresight path with storage and ownership inheritance; strict gross substitutes derived from heterogeneous CES preferences exactly for `σ ≥ 1` | 573–586, 765, 785, 836, 837, 851, 867–870 |
 | Distribution and governance | Welfare of payout rules; long-run ownership convergence or concentration by cost curvature; strategy-proof median retention vote | 432, 435, 462–486, 755, 757 |
@@ -306,6 +309,7 @@ back into output and wages.
   orders shares by saving fraction, is floored and capped, and does not move under a common shock.
 - **965, 966, 974–978.** Chosen labour solved jointly at the stationary state: total-labour fixed
   point, hours responses, exact resources accounting, deep-parameter work threshold, uniqueness.
+  Wage-only households' total hours `L_w` are taken as given here.
 - **979–983.** Ramsey with partial depreciation: concavity, Euler plus transversality suffices,
   the patient stock is optimal from its own start and below the golden-rule stock, and the
   consumption direction field is exact.
@@ -313,6 +317,109 @@ back into output and wages.
 Next in this line: convergence of the many-saver path from any start (n > 2) and rates; the
 optimal path when δ < 1 from arbitrary starting capital; the transition with chosen labour to the
 joint stationary state; several saving households along a Ramsey transition.
+
+### The productive-ownership economy (984–1039, v2.29)
+
+The roadmap for this release is `STAGE_ROADMAP_984-1039`. Each item ended as below. Labels are the
+stage notes' own. Where a note gives no label, its status line is shown. The roadmap's item numbers
+are milestones; where the stage proved something other than the item as written, the difference is
+stated.
+
+**Part I. Ownership dynamics with many households (984–994).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 984 Transition map | proved (draft build) | Positive matrix then rescaling; total ownership kept |
+| 985 Simplex invariance and bridge to 967–973 | proved (draft build) | Unique fixed point is the split of 967–969 |
+| 986 Three-saver dynamics | proved (draft build) | Done for every `n` by a Lyapunov ratio; `n = 3` is a case of 988 |
+| 987 Local stability | proved (draft build) | Geometric bound near the split |
+| 988 Global convergence | proved (draft build) | From every start, needs `γ > 0`, `λ < 1` |
+| 989 Where convergence fails | proved (draft build) | `γ = 0` or `λ = 1`: more than one split |
+| 990 Rates | proved (draft build) | Factor between `θ` and `θ κ_max/κ_min`; exact asymptotic rate open |
+| 991 Time-varying saving fractions | proved (draft build) | Paths forget their start; convergence of each path open |
+| 992 Optimal saving with many households | proved (draft build) | For the log rule `κ = β` only; other utility open |
+| 993 Several most-patient households | proved (draft build) | Equal split at one shared fraction; unequal fractions open |
+| 994 Possible, reachable, optimal splits | proved (draft build) | Possible = reachable = resting; optimal split not addressed |
+
+**Part II. Optimal capital with partial depreciation (995–1002).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 995 Finite-horizon optimum | no label; drafted, awaiting compile | Continuous utility; log open |
+| 996 Infinite-horizon optimum | no label; drafted, awaiting compile | Bounded utility only |
+| 997 Necessary Euler and transversality | no label; drafted, awaiting compile | Euler at interior dates; corners and transversality not stated |
+| 998 Uniqueness | no label; drafted, awaiting compile | Finite horizon, strictly concave utility |
+| 999 Convergence to `K*_δ` | PARTIAL | Optimal policy for `δ < 1` open |
+| 1000 Speed and comparative statics | PROVED (`δ = 1`), OPEN (`δ < 1` rate) | `α` effect NEGATIVE without a condition |
+| 1001 Boundary cases | PROVED | Reproves 945–950 at `δ = 1` |
+| 1002 Decentralisation | PROVED | One representative household |
+
+**Part III. Labour along the transition (1003–1009).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 1003 Labour for every type | no label; drafted, awaiting compile | Interior and corner in one form |
+| 1004 Aggregate supply | no label; drafted, awaiting compile | Continuous, nondecreasing in the wage |
+| 1005 Factor prices off the stationary state | no label; drafted, awaiting compile | Marginal products, exhaustion |
+| 1006 Within-period existence | no label; drafted, awaiting compile | Needs one wage-only type |
+| 1007 Uniqueness and corners | PROVED | Incomes given |
+| 1008 Dynamic transition | PROVED | Constant saving share, incomes fixed |
+| 1009 Convergence to 974–978 | PARTIAL | Exactly when `s = s*`; moving holder income open |
+
+**Part IV. Integrated economy (1010–1017).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 1010 Household state | PROVED | Definitions and bridges |
+| 1011 Household optimisation | PARTIAL | Sufficiency; finite-horizon necessity |
+| 1012 Enterprise and investment | PROVED | Financed by issuing units at value |
+| 1013 Issuance and prices | PROVED | `λ = 1` transfer-free; equal grant is a transfer |
+| 1014 Finite-horizon existence | PARTIAL | Constant `s`, given `κ_i`, `m_i` |
+| 1015 Stationary equilibrium | PROVED | Unique; patient Ramsey state at `s*` |
+| 1016 Dynamic stability | PARTIAL | Global convergence PROVED for the stated economy; failures NEGATIVE |
+| 1017 Welfare and distribution | PARTIAL | Welfare in the representative case only |
+
+**Part V. Finite to infinite horizon (1018–1023).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 1018 Derived output (874 gap) | PROVED | Capital path given or from 1014 |
+| 1019 Bridge 874 to 876 | PARTIAL | Equilibrium path equal to reproduction path open |
+| 1020 Horizon convergence | PROVED; supplement PROVED | Product topology; not uniform in `t`; values converge for bounded utility |
+| 1021 Infinite-horizon equilibrium | PARTIAL; supplement PROVED, PARTIAL for the goal | Optimal saving open |
+| 1022 Endogenous balanced growth | PARTIAL | Exogenous growth proved; endogenous OPEN, NEGATIVE for this technology |
+| 1023 Failure boundaries | PROVED (NEGATIVE results) | `δ = 0`, `δ = 1`, `λ = 1`, `s ≠ s*`, `δ + g ≤ 0` |
+
+**Part VI. Final integrated economy (1024–1028).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 1024 Canonical economy | PROVED | Definitions and projections |
+| 1025 Main existence | PARTIAL | Saving share, fractions, incomes given |
+| 1026 Decentralisation and welfare | PARTIAL | Welfare representative only |
+| 1027 Domain atlas | PROVED; boundaries NEGATIVE | `α` not signed |
+| 1028 End-to-end theorem | PARTIAL | Every component PROVED; scope frozen |
+
+**Part VII. Extensions (1029–1039).**
+
+| Item | Ended | Note |
+|---|---|---|
+| 1029 Repeated contributions | PROVED | Forward-looking contributions OPEN |
+| 1030 Secondary trading | PROVED | Clears only at value |
+| 1031 Strategic issuance | PROVED; two NEGATIVE | No transfer-free price with an equal grant |
+| 1032 Funding providers | PROVED | Only ownership finance funds when `min y < I ≤ E y` |
+| 1033 Reserves and exit | PROVED; run NEGATIVE | Least reserve `ρ*` |
+| 1034 Overlap beyond log | PROVED; NEGATIVE for the log rule | Saving depends on the return |
+| 1035 Non-CES complements | PROVED; boundary NEGATIVE | Stone-Geary unique inside capacity |
+| 1036 Forward valuation | PROVED; boundaries NEGATIVE | Holdings-independent dividends |
+| 1037 Fiat money outside OLG | NEGATIVE (proved); PARTIAL | Positive value only with a supplied service flow |
+| 1038 Non-stationary equilibrium | PROVED (A, C); PARTIAL (B) | Optimal class not decentralised |
+| 1039 Boundary atlas | PROVED; PARTIAL | B01–B52 index theorem-level boundaries of 984–1038 |
+
+Next in this line, outside the frozen core: the fixed point that makes the saving share, the
+saving fractions and the hours incomes the outcome of households' problems at equilibrium prices;
+existence of an optimal plan for log utility when `δ < 1`; dividend income in the hours decision;
+welfare with several saving households; the Stage 874 equilibrium as the reproduction path.
 
 ### Earlier next milestone (v2.17, kept as written)
 

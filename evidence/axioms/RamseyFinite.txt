@@ -1,0 +1,6 @@
+'RamseyFinite.mem_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.fK_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.feasible_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.feasible_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.terminal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

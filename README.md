@@ -3,7 +3,7 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.28, December 2026)
+## Where we stand (v2.29, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -50,15 +50,29 @@ What has been proved, from the ground up:
    issuance gives two savers a unique steady split with the more frugal above half
    (Stages 955–956, 961–962). The two-saver path now reaches its split from any start, and with
    any number of savers the stationary split exists, is unique, and orders shares by saving
-   fraction (Stages 963–973), unmoved by a common saving shock (972). Labour, wages and capital
-   are solved together at the stationary state, uniquely, with the holder's hours decided by
-   deep parameters (Stages 965–966, 974–978); and with partial depreciation Euler plus
+   fraction (Stages 963–973), unmoved by a common saving shock (972). The holder's labour, wages
+   and capital are solved together at the stationary state, uniquely, with the holder's hours
+   decided by deep parameters and wage-only households' total hours `L_w` taken as given
+   (Stages 965–966, 974–978); and with partial depreciation Euler plus
    transversality is enough for optimality, the patient stock is optimal from its own start and
-   lies below the golden-rule stock (Stages 979–983) (Stages 356, 881–983).
+   lies below the golden-rule stock (Stages 979–983). With any number of savers at fixed saving
+   fractions, the share path now reaches the unique split from every start, at a geometric rate
+   (Stage 988) (Stages 356, 881–994).
+6. **One theorem holds the productive economy together.** Household types choose their hours and
+   labour clears at every date. Output comes from technology `A K^α L^(1-α)` and equilibrium
+   labour. Investment is financed by issuing ownership units at the unit price `(1 - δ) K_t`, and
+   no interest-bearing claim exists. For this economy, with `λ < 1`, the infinite-horizon
+   equilibrium exists and is unique, there is exactly one stationary equilibrium, and every
+   equilibrium converges to it from any start. Every share keeps a positive floor. With the
+   saving share `s*` the limit is the patient Ramsey state and ownership returns `1/β`. With
+   technical change at the given rate `g` there is a balanced growth path (Stage 1028,
+   `productive_ownership`, Stages 984–1028). This is proved with a constant saving share `s`,
+   given saving fractions `κ_i` and given incomes `m_i` in the hours decision. Those are its
+   limits.
 
 **Why this is not nothing.**
 
-- **Scale.** 826 Lean modules and 5,519 audited results, each resting only on the three standard
+- **Scale.** 884 Lean modules and 6,453 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -68,12 +82,17 @@ What has been proved, from the ground up:
   appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
   issuance rule works. A reviewer can see exactly where the claims stop.
 
-**Not yet claimed.** The finite-horizon equilibrium is not shown to converge to the long-run paths.
-Enterprise capacity and the labour growth rate are given, so the economy does not start from
-nothing. Voters in Stage 882 look one date ahead. Under the no-borrowing limit, convergence from
-arbitrary starting wealth is open; the convergence proved covers ownership shares of tied savers
-saving the same fraction. Labour supply is given. Nothing here is a calibration, a legal opinion
-or a Shariah ruling.
+**Not yet claimed.** In the integrated economy the saving share `s`, the saving fractions `κ_i`
+and the incomes `m_i` used in the hours decision are given numbers. The fixed point that makes
+them the outcome of households' own problems at equilibrium prices is not built (Stage 1028,
+PARTIAL). Optimal saving is proved for one representative household with bounded utility
+(Stages 1020–1021); for log utility with `δ < 1` an optimal plan is not shown to exist. Growth is
+at the given rate `g`, and for this technology saving cannot change it (Stage 1022). The floor
+under every share is paid by the equal grant, which is a value transfer (Stage 1013); with
+`λ = 1` the floor and the unique split are lost. Welfare is proved for a representative
+household only. The Stage 874 equilibrium is not shown to be the reproduction path (Stage 1019).
+Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion or a
+Shariah ruling.
 
 ## What was achieved (foundations)
 
@@ -105,7 +124,7 @@ or a Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 761 Lean modules and 5,275 audited results. Each one uses
+- **Every step is machine-checked.** 884 Lean modules and 6,453 audited results. Each one uses
   only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Why it matters
@@ -275,7 +294,45 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## New in this release: Stages 963–983 (v2.28)
+## New in this release: Stages 984–1039 (v2.29)
+
+58 modules (934 audited declarations) in 56 stages; Stages 1020 and 1021 each have a supplement module.
+No earlier module changed. The new modules build with 0 errors and 0 warnings and use only the three standard
+axioms; their axiom logs are in `evidence/axioms/`. Per-stage statements, labels and limits are in [`docs/stages/`](docs/stages/)
+(`984_*.md` to `1039_*.md`); release notes:
+[`docs/RELEASE_NOTES_2026-12-12_v2.29.md`](docs/RELEASE_NOTES_2026-12-12_v2.29.md).
+
+- **Many savers converge (984–994).** The share map keeps total ownership one. With new issuance and
+  an equal part (`γ > 0`, `λ < 1`) the path reaches the unique stationary split from every start, at
+  a geometric rate set by the issuance mix and by how unequal saving is (988, 990). Without them
+  more than one split rests (989). With changing saving fractions, paths forget their start (991).
+- **Ramsey with depreciation (995–1002).** Finite-horizon optima exist, are unique and meet the Euler
+  equation; an infinite optimum exists for bounded utility. Monotone policies converge from either
+  side, and the only interior limit is `K*_δ` (999, PARTIAL). The optimum decentralises through
+  ownership, wages and the rent for one household (1002).
+- **Labour at every date (1003–1009).** Hours for every household type, aggregate supply, factor
+  prices and one clearing labour level for given capital. With a constant saving share, capital and
+  labour converge to the joint stationary state of Stages 974–978 exactly when `s = s*` (1009, PARTIAL).
+- **The integrated economy (1010–1017).** Households, an enterprise and issuance at the unit price in
+  one state. Financing with `λ = 1` is transfer-free; the equal grant is a transfer (1013). The
+  equilibrium exists, is unique and converges globally for the stated economy (1014–1016).
+- **Finite to infinite horizon (1018–1023).** Output is derived from technology and labour (1018).
+  Horizon-`T` equilibria converge to the infinite-horizon equilibrium (1020). Balanced growth at the
+  exogenous rate `g`; endogenous growth fails for this technology (1022). The supplements
+  `HorizonOptimal` and `InfiniteOptimal` adapt parts of LeanEconomics (Apache 2.0), credited in
+  those files.
+- **One end-to-end theorem (1024–1028).** `EndToEnd.productive_ownership` joins ten components for a
+  valid economy with `λ < 1` (PARTIAL: saving share, fractions and incomes are given). Core scope is
+  frozen at Stage 1028.
+- **Extensions (1029–1039).** Repeated contributions, secondary trading, strategic issuance,
+  interest-free funding against ownership finance, reserves with exit, CRRA saving, Stone-Geary
+  complements, forward valuation, fiat money (NEGATIVE without a friction), non-stationary
+  equilibria, and the boundary atlas B01–B52 (1039).
+- Not claimed: saving, fractions or incomes derived from households' problems at equilibrium
+  prices; optimal saving with log utility when `δ < 1`; dividend income in the hours decision;
+  endogenous growth; welfare rankings of the many-household equilibrium.
+
+## Previous release: Stages 963–983 (v2.28)
 
 21 modules (83 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`963_*.md` to `983_*.md`); release
@@ -297,7 +354,7 @@ notes: [`docs/RELEASE_NOTES_2026-12-11_v2.28.md`](docs/RELEASE_NOTES_2026-12-11_
 - Not claimed: convergence of the many-saver path from any start for more than two savers, or
   rates; the optimal path from arbitrary starts when `δ < 1`; the transition with chosen labour.
 
-## Previous release: Stages 943–962 (v2.27)
+## Earlier release: Stages 943–962 (v2.27)
 
 20 modules (77 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
 Per-stage statements and limits are in [`docs/stages/`](docs/stages/) (`943_*.md` to `962_*.md`); release
@@ -1261,7 +1318,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–983).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1039).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

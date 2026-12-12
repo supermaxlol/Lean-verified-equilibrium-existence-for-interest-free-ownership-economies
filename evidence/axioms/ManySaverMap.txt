@@ -1,0 +1,7 @@
+'ManySaverMap.lin_eq_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.mat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.card_mul_cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.lin_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.step_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.step_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
