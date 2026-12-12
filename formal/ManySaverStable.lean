@@ -60,6 +60,7 @@ theorem ratio_path (γ lam : ℝ) (κ ss s0 : I → ℝ) (hγ : 0 < γ) (hl0 : 0
           mul_le_mul_of_nonneg_left hr hρ0.le
       _ = _ := by ring
 
+omit [Nonempty I] in
 theorem err_le (ss s : I → ℝ) (hss : Simplex ss) (hs : Simplex s) (lo hi : ℝ) (hlo : 0 < lo)
     (hb_lo : ∀ i, lo * ss i ≤ s i) (hb_hi : ∀ i, s i ≤ hi * ss i) (i : I) :
     |s i - ss i| ≤ (hi / lo - 1) * ss i := by

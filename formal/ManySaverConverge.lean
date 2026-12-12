@@ -40,6 +40,7 @@ open VotedOwnership ConstrainedShares ManySaverReduce ManySaverMap ManySaverInva
 
 variable {I : Type*} [Fintype I] [Nonempty I]
 
+omit [Nonempty I] in
 theorem path_shift (γ lam : ℝ) (κ s0 : I → ℝ) (k t : ℕ) :
     path γ lam κ s0 (t + k) = path γ lam κ (path γ lam κ s0 k) t := by
   induction t with
@@ -47,6 +48,7 @@ theorem path_shift (γ lam : ℝ) (κ s0 : I → ℝ) (k t : ℕ) :
   | succ t ih =>
     rw [show t + 1 + k = (t + k) + 1 by ring, path_succ, ih, path_succ]
 
+omit [Nonempty I] in
 theorem le_one_of_simplex (s : I → ℝ) (hs : Simplex s) (i : I) : s i ≤ 1 := by
   have := single_le_sum (fun j _ => hs.1 j) (mem_univ i)
   rwa [hs.2] at this
@@ -71,7 +73,7 @@ theorem global_rate (γ lam : ℝ) (κ ss s0 : I → ℝ) (hγ : 0 < γ) (hl0 : 
     exact (le_one_of_simplex s1 hs1 j).trans h1
   have h := interior_rate γ lam κ ss s1 hγ hl0 hl1 hκ hss hf hs1 f (1 / f) hfpos hlo hhi t i
   rw [← path_shift] at h
-  have e : 1 / f / f = (1 / f) ^ 2 := by ring
+  have e : 1 / f / f = 1 / f ^ 2 := by ring
   rwa [e] at h
 
 theorem converges (γ lam : ℝ) (κ ss s0 : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ lam)
