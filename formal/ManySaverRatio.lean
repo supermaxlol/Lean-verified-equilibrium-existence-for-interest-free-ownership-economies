@@ -107,10 +107,9 @@ theorem step_mix (γ lam : ℝ) (κ ss s : I → ℝ) (hγ : 0 < γ) (hl1 : lam 
   rw [step_eq, hc]
   unfold weight den
   field_simp
-  ring
 
 theorem ratio_step (γ lam : ℝ) (κ ss s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ lam) (hl1 : lam < 1)
-    (hκ : ∀ i, 0 < κ i) (hss : Simplex ss) (hf : stepK γ lam κ ss = ss) (hs0 : ∀ i, 0 ≤ s i)
+    (hκ : ∀ i, 0 < κ i) (hss : Simplex ss) (hf : stepK γ lam κ ss = ss) (_hs0 : ∀ i, 0 ≤ s i)
     (lo hi : ℝ) (hlo : 0 < lo) (hb_lo : ∀ i, lo * ss i ≤ s i) (hb_hi : ∀ i, s i ≤ hi * ss i) :
     ∃ lo' hi' : ℝ, 0 < lo' ∧ (∀ i, lo' * ss i ≤ stepK γ lam κ s i) ∧
       (∀ i, stepK γ lam κ s i ≤ hi' * ss i) ∧
@@ -164,7 +163,7 @@ theorem ratio_step (γ lam : ℝ) (κ ss s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 
     rw [div_sub_one hpos.ne', div_sub_one hlo.ne', div_le_iff₀ hpos]
     have hhl : lo ≤ hi := by
       by_contra h
-      push_neg at h
+      have h' : hi < lo := not_le.mp h
       nlinarith
     have key : ρ * (q * hi) + (1 - ρ) - (ρ * (q * lo) + (1 - ρ)) = ρ * q * (hi - lo) := by ring
     rw [key]

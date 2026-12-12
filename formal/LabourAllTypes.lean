@@ -67,7 +67,7 @@ theorem lopt_mem (hw : 0 < w) (hm : 0 ≤ m) (hφ : 0 < φ) :
 
 theorem lopt_optimal (hw : 0 < w) (hm : 0 ≤ m) (hφ : 0 < φ) (ℓ : ℝ) (hℓ0 : 0 ≤ ℓ)
     (hℓ1 : ℓ < 1) (hpos : 0 < m + w * ℓ) : util w m φ ℓ ≤ util w m φ (lopt w m φ) := by
-  rcases le_or_lt (φ * m) w with hint | hint
+  rcases le_or_gt (φ * m) w with hint | hint
   · rw [lopt_interior hw hm hφ hint]
     exact LabourChoice.optimal hw hm hφ hint ℓ hℓ1 hpos
   · have hm0 : 0 < m := by

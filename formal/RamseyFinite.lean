@@ -95,7 +95,7 @@ theorem feasible_compact (α A δ K0 : ℝ) (T : ℕ) (hα : 0 ≤ α) (hA : 0 �
       ⋂ t : Fin T, ({k : Fin (T + 1) → ℝ | 0 ≤ k t.succ} ∩
         {k : Fin (T + 1) → ℝ | k t.succ ≤ fK α A δ (k t.castSucc)}) := by
     ext k
-    simp only [mem_feasible, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [mem_feasible, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter]
   have hclosed : IsClosed (feasible α A δ K0 T) := by
     rw [e]
     exact (isClosed_eq (continuous_apply (0 : Fin (T + 1))) continuous_const).inter
@@ -121,9 +121,9 @@ theorem exists_optimal (α A δ β K0 : ℝ) (T : ℕ) (u : ℝ → ℝ) (hu : C
     linarith
   have hne : (feasible α A δ K0 T).Nonempty := by
     refine ⟨fun i => if i = 0 then K0 else 0,
-      (mem_feasible α A δ K0 T _).2 ⟨if_pos rfl, fun t => ?_⟩⟩
+      (mem_feasible α A δ K0 T _).2 ⟨by simp, fun t => ?_⟩⟩
     have h1 : (if t.succ = (0 : Fin (T + 1)) then K0 else 0) = 0 :=
-      if_neg (Fin.succ_ne_zero t)
+      by simp
     have h2 : 0 ≤ (if t.castSucc = (0 : Fin (T + 1)) then K0 else 0) := by
       split_ifs
       · exact hK0
@@ -163,9 +163,9 @@ theorem terminal_zero (α A δ β K0 : ℝ) (T : ℕ) (u : ℝ → ℝ) (hu : St
     intro i h
     exact (Fin.castSucc_lt_last i).ne (Fin.succ_inj.1 (h.trans hlast.symm))
   let k' : Fin (T + 1 + 1) → ℝ := fun i => if i = Fin.last (T + 1) then 0 else k i
-  have hk'L : k' (Fin.last (T + 1)) = 0 := if_pos rfl
+  have hk'L : k' (Fin.last (T + 1)) = 0 := by simp [k']
   have hk'ne : ∀ i : Fin (T + 1 + 1), i ≠ Fin.last (T + 1) → k' i = k i :=
-    fun i hi => if_neg hi
+    fun i hi => by simp [k', hi]
   have hfeas : k' ∈ feasible α A δ K0 (T + 1) := by
     refine (mem_feasible α A δ K0 (T + 1) k').2 ⟨?_, fun t => ?_⟩
     · rw [hk'ne 0 h0ne]
@@ -180,7 +180,7 @@ theorem terminal_zero (α A δ β K0 : ℝ) (T : ℕ) (u : ℝ → ℝ) (hu : St
       ∑ i : Fin T, β ^ (i : ℕ) * u (fK α A δ (m i.castSucc.castSucc) - m i.castSucc.succ) +
         β ^ T * u (fK α A δ (m (Fin.last T).castSucc) - m (Fin.last T).succ) := by
     intro m
-    simp only [value, Fin.sum_univ_castSucc, Fin.coe_castSucc, Fin.val_last]
+    simp only [value, Fin.sum_univ_castSucc, Fin.val_castSucc, Fin.val_last]
   have hs : (∑ i : Fin T, β ^ (i : ℕ) *
         u (fK α A δ (k' i.castSucc.castSucc) - k' i.castSucc.succ)) =
       ∑ i : Fin T, β ^ (i : ℕ) * u (fK α A δ (k i.castSucc.castSucc) - k i.castSucc.succ) :=
