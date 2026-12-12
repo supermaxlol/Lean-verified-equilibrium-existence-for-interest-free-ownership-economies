@@ -402,5 +402,6 @@ roots = [
   "RamseyFinite", "LabourAllTypes", "ManySaverForget", "PatienceConverge", "TiedSavers",
   "ReachableSplits", "RamseyBounded", "RamseyEuler", "RamseyUnique",
   "LabourAggregate", "FactorPrices", "LabourEquilibrium",
-  "RamseyConverge", "RamseySpeed", "RamseyLimits", "RamseyDecentral"
+  "RamseyConverge", "RamseySpeed", "RamseyLimits", "RamseyDecentral",
+  "HouseholdState", "HouseholdPlan", "EnterpriseInvest", "LabourCorners", "LabourTransition", "LabourConverge"
 ]
