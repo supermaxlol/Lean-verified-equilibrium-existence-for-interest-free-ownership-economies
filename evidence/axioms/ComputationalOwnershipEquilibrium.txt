@@ -1,0 +1,5 @@
+'ComputationalOwnershipEquilibrium.spending_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationalOwnershipEquilibrium.spending_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationalOwnershipEquilibrium.one_period_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationalOwnershipEquilibrium.no_compute_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationalOwnershipEquilibrium.owners_not_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
