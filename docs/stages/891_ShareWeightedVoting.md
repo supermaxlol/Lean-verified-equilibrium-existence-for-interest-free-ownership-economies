@@ -19,3 +19,5 @@ So under share-weighted voting too, today's vote cannot steer later votes.
 ## Not claimed
 
 Other share-dependent weights, for example concave or capped votes.
+
+Update (Stage 1127): inside the Stage 1024 economy with equal patience, the date-0 share-weighted vote stays the rule in force at every date (`GovernedEconomy.governed_vote_constant`). With unequal patience, saving can flip the vote (NEGATIVE).

@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 968,
-  "audited_endpoints": 6964,
+  "module_count": 969,
+  "audited_endpoints": 6968,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17454,6 +17454,21 @@
         "ComputeClaims.claim_bears_demand",
         "ComputeClaims.credit_fixed",
         "ComputeClaims.capped_unit_drifts"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernedEconomy": {
+      "stage": 1127,
+      "title": "GOVERNED_ECONOMY",
+      "source": "formal/GovernedEconomy.lean",
+      "source_sha256": "026042ed48f0969b8f62a54c90fb02290caf974bdfac2c7af1c1a4aff64fb439",
+      "audit_log": "evidence/axioms/GovernedEconomy.txt",
+      "audit_log_sha256": "631540f208d1de5496d3edf1a5b01f4784e1c4a9aaf40fa50b9842542c3bcb28",
+      "audited_declarations": [
+        "GovernedEconomy.equal_weights_keep",
+        "GovernedEconomy.governed_vote_constant",
+        "GovernedEconomy.governed_settlement",
+        "GovernedEconomy.saving_flips_vote"
       ],
       "lint_warnings": 0
     }
