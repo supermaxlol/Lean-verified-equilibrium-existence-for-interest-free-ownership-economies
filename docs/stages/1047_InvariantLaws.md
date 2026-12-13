@@ -12,8 +12,8 @@ Stationary laws of a finite Markov kernel.
 
 **Built on.** Stage 613 (`share_law_613`), Stage 614 (`share_law_unique_614`), Stage 615 (`share_law_converge_615`), Stage 638 (`ergodic_share_638`).
 
-Status: **PARTIAL. Existence for every finite kernel is not proved here**.
+Status: **PARTIAL here; existence is closed by Stage 1110** (`MarkovStationary.exists_stationary`). Together the two stages give existence for every finite kernel.
 
 ## Not claimed
 
-Existence of a stationary law for every finite kernel. Rates of convergence.
+Existence for every finite kernel (proved in Stage 1110). Uniqueness and rates of convergence.

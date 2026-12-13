@@ -1,0 +1,16 @@
+# Stage 1103: ContractsToProduction (contracts to funding, ownership, investment and production)
+
+File: [`formal/ContractsToProduction.lean`](../../formal/ContractsToProduction.lean) (2 audited declarations; imports `EventEconomy`, `CapacityReplacement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `claims_keep_total`: paid obligations turned into claims, and traded, keep their total.
+* `contracts_fund_production`: when the paid amount `F` buys an investment bundle `b`, units issued at value are worth `F`, capacity converges to `F / δ`, the network has exactly one gross output for demand `c0 + F b` with non-negative ownership prices, and the value of that demand is owners' residual plus wages. No interest is paid.
+
+**Built on.** Stage 1067 (`claims_total`, `total_assign`, `units_value`), Stage 1073 (`converges`), Stage 1079 (`network_equilibrium`, `income_identity`), Stage 1100 (`payable`).
+
+Status: **PROVED**.
+
+## Not claimed
+
+That `F`, the bundle `b` or the margin `π` are chosen in equilibrium. They are given.

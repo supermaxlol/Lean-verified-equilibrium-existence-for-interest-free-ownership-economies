@@ -1,0 +1,6 @@
+'StatesToRights.init_owes_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.paid_sourced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.rights_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.step_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.run_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.settled_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

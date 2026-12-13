@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 941,
-  "audited_endpoints": 6811,
+  "module_count": 948,
+  "audited_endpoints": 6834,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17004,6 +17004,106 @@
         "VerificationAtlas.g04_error_bound",
         "VerificationAtlas.g05_interval",
         "VerificationAtlas.g06_refinement"
+      ],
+      "lint_warnings": 0
+    },
+    "EventEconomy": {
+      "stage": 1100,
+      "title": "EVENT_ECONOMY",
+      "source": "formal/EventEconomy.lean",
+      "source_sha256": "0e82dd4e80e8250c6f0ebc7894b8c577fc674c8654c4e54dd684af97858425c3",
+      "audit_log": "evidence/axioms/EventEconomy.txt",
+      "audit_log_sha256": "c331ad1fb845a4d42489b32965603ad8ebdfdd7e42758fc196dcc0aa95a198cb",
+      "audited_declarations": [
+        "EventEconomy.total_append",
+        "EventEconomy.payable_mono",
+        "EventEconomy.institutional_consistent",
+        "EventEconomy.unified_economy"
+      ],
+      "lint_warnings": 0
+    },
+    "EventsToStates": {
+      "stage": 1101,
+      "title": "EVENTS_TO_STATES",
+      "source": "formal/EventsToStates.lean",
+      "source_sha256": "ac3118309cbad9798964991e4037fa405de56d75f3a5c0f7b7221ab786ed7237",
+      "audit_log": "evidence/axioms/EventsToStates.txt",
+      "audit_log_sha256": "7d32de9163ecbe0b2ceed74583652fa423391e073686a179dde362ba9e4f28e6",
+      "audited_declarations": [
+        "EventsToStates.state_valid",
+        "EventsToStates.recognised_happened",
+        "EventsToStates.recognition_not_truth_1069"
+      ],
+      "lint_warnings": 0
+    },
+    "StatesToRights": {
+      "stage": 1102,
+      "title": "STATES_TO_RIGHTS",
+      "source": "formal/StatesToRights.lean",
+      "source_sha256": "e56bd0864edb83852d4d48a7747a1947786b7387caae928c49522ffa0c540bb1",
+      "audit_log": "evidence/axioms/StatesToRights.txt",
+      "audit_log_sha256": "4fd9cd54642b0bf2747d85b497fd66e0b8ef083adc85bf8ede15a27c56401a36",
+      "audited_declarations": [
+        "StatesToRights.init_owes_nothing",
+        "StatesToRights.paid_sourced",
+        "StatesToRights.rights_balance",
+        "StatesToRights.step_paid",
+        "StatesToRights.run_paid",
+        "StatesToRights.settled_mono"
+      ],
+      "lint_warnings": 0
+    },
+    "ContractsToProduction": {
+      "stage": 1103,
+      "title": "CONTRACTS_TO_PRODUCTION",
+      "source": "formal/ContractsToProduction.lean",
+      "source_sha256": "314a819d75e30abbf81087ea1519b208a3a471bb71318d10b1c4be3f1f8c75f1",
+      "audit_log": "evidence/axioms/ContractsToProduction.txt",
+      "audit_log_sha256": "e2c3622b5bbfc679b7923f241e21955c96bcbf829687d749e9096048f2a1f727",
+      "audited_declarations": [
+        "ContractsToProduction.claims_keep_total",
+        "ContractsToProduction.contracts_fund_production"
+      ],
+      "lint_warnings": 0
+    },
+    "DynamicSettlement": {
+      "stage": 1104,
+      "title": "DYNAMIC_SETTLEMENT",
+      "source": "formal/DynamicSettlement.lean",
+      "source_sha256": "fac2359daf99b62b229806e2655399e7a64cb2a1d5e18a3809f55c89a739a5c2",
+      "audit_log": "evidence/axioms/DynamicSettlement.txt",
+      "audit_log_sha256": "f1198052c62a6474107b244ffd1e1c33f9d777ca12d85aa5b3be3f778f9fb837",
+      "audited_declarations": [
+        "DynamicSettlement.reach_run",
+        "DynamicSettlement.settlement_path",
+        "DynamicSettlement.distribution_total",
+        "DynamicSettlement.waterfall_total"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalFinance": {
+      "stage": 1105,
+      "title": "INSTITUTIONAL_FINANCE",
+      "source": "formal/InstitutionalFinance.lean",
+      "source_sha256": "85a8c83e89bafa4b1a537e62e6c22866e0b931e6ced1378bd8aa302a37b83870",
+      "audit_log": "evidence/axioms/InstitutionalFinance.txt",
+      "audit_log_sha256": "e0947090385549a33955c6163bc1ccf4f6326d06a7c89b4a3d85d307b6e1aef8",
+      "audited_declarations": [
+        "InstitutionalFinance.institutional_finance",
+        "InstitutionalFinance.recognition_not_truth_1069"
+      ],
+      "lint_warnings": 0
+    },
+    "MarkovStationary": {
+      "stage": 1110,
+      "title": "MARKOV_STATIONARY",
+      "source": "formal/MarkovStationary.lean",
+      "source_sha256": "d85e5235a867cca627041bef06cd63af6760014ee49fa0f56fd508dc27650881",
+      "audit_log": "evidence/axioms/MarkovStationary.txt",
+      "audit_log_sha256": "4082011924eaf209ae0a6fd4f0e9ec7d6ec70e58a18c48eb2f05c0349783fecb",
+      "audited_declarations": [
+        "MarkovStationary.step_law",
+        "MarkovStationary.exists_stationary"
       ],
       "lint_warnings": 0
     }
