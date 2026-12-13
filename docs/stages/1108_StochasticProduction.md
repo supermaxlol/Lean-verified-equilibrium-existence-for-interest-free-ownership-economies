@@ -23,3 +23,5 @@ Optimality against every history-dependent plan: only the Euler equation and tra
 Update (Stage 1118): saving `α β` is now shown optimal against every history-dependent plan that meets transversality, with the value `α / (1 - α β) · log k + B s`.
 
 Update (Stage 1123): with partial depreciation, the owner and worker economy has an explicit equilibrium under shocks. Owners' rule is optimal along every history, and the saving share is `α β - (1 - β)(1 - δ) k / Y` state by state (`StochasticOwnerSaving`). The planner with `δ < 1` stays OPEN.
+
+Update (Stage 1132): Stage 1132 (StochasticOwnerWorkerGE) adds workers to this economy. Along every history the worker's Euler condition holds state by state and every household is optimal.

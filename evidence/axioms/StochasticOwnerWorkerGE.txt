@@ -1,0 +1,8 @@
+'StochasticOwnerWorkerGE.rent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.wage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.each_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.capital_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.incomes_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.goods_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.wage_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
