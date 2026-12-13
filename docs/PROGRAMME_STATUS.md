@@ -6,9 +6,11 @@ The section directly below summarises what was added after 6 November. The rest 
 
 ## Where we stand (v2.30, December 2026)
 
-**In one sentence:** we have built, and a computer has checked, a complete economy that runs on
-ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
-how new ownership is shared. Every step is proved, and so are the places where it fails.
+**In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
+economy, within a stated class of models, that runs on ownership instead of interest. It clears its
+markets, rebuilds its own capital, grows, and decides how new ownership is shared. It has formal
+extensions into ESC finance institutions, stochastic economics and governance. Every step is proved,
+and so are the places where it fails.
 
 What has been proved, from the ground up:
 
