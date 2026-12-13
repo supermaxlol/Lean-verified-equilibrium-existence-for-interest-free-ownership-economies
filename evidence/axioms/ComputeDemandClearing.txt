@@ -1,0 +1,6 @@
+'ComputeDemandClearing.long_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.zero_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.owners_earn_patience' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.short_run_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.short_run_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.demand_fall_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -18,3 +18,5 @@ Status: **PARTIAL**.
 ## Not claimed
 
 The price of compute, energy, cooling, network and demand are given. Energy supply is not chosen. Nothing about real data centres, chips or energy prices, and nothing about energy or compute as money.
+
+Update (Stage 1133): Stage 1133 (ComputeDemandClearing) sets the price of compute by demand and cost. At that price owners earn exactly their patience rate.
