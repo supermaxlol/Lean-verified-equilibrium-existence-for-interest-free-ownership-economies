@@ -19,3 +19,5 @@ Status: **PARTIAL**.
 ## Not claimed
 
 Optimality against every history-dependent plan: only the Euler equation and transversality are shown. Partial depreciation `δ < 1`, which has no closed form. Other CRRA levels. A stationary law for capital, which takes a continuum of values.
+
+Update (Stage 1118): saving `α β` is now shown optimal against every history-dependent plan that meets transversality, with the value `α / (1 - α β) · log k + B s`.

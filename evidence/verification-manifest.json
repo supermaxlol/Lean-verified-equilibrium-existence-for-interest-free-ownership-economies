@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 959,
-  "audited_endpoints": 6904,
+  "module_count": 960,
+  "audited_endpoints": 6911,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17295,6 +17295,24 @@
         "OwnerSavingPath.full_depreciation",
         "OwnerSavingPath.share_eq_sstar_iff",
         "OwnerSavingPath.constant_share_negative"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticOptimal": {
+      "stage": 1118,
+      "title": "STOCHASTIC_OPTIMAL",
+      "source": "formal/StochasticOptimal.lean",
+      "source_sha256": "d5b52e98ce343065edb3d16e6247ac73c8976dd60d64dd3522d7828faee628dc",
+      "audit_log": "evidence/axioms/StochasticOptimal.txt",
+      "audit_log_sha256": "bf6fda2b5779d72703f84ad99e5b6e39c662e3096fe956389e881a5f8c80bd35",
+      "audited_declarations": [
+        "StochasticOptimal.log_step",
+        "StochasticOptimal.B_exists",
+        "StochasticOptimal.bellman_le",
+        "StochasticOptimal.bellman_eq",
+        "StochasticOptimal.val_le",
+        "StochasticOptimal.limit_le",
+        "StochasticOptimal.policy_attains"
       ],
       "lint_warnings": 0
     }
