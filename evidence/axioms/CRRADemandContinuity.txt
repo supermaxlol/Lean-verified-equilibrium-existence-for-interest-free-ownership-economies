@@ -1,0 +1,6 @@
+'CRRADemandContinuity.opt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.payoff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.portfolio_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]

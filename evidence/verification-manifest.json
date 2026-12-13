@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 952,
-  "audited_endpoints": 6862,
+  "module_count": 953,
+  "audited_endpoints": 6868,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17176,6 +17176,23 @@
         "CRRATree.every_holder_euler",
         "CRRATree.log_case",
         "CRRATree.crra_clears"
+      ],
+      "lint_warnings": 0
+    },
+    "CRRADemandContinuity": {
+      "stage": 1113,
+      "title": "C_R_R_A_DEMAND_CONTINUITY",
+      "source": "formal/CRRADemandContinuity.lean",
+      "source_sha256": "9b8aaf4e01f04c528e49e10a4bf569ef6fd776a5cef8d78f30618c0eb87ecbb3",
+      "audit_log": "evidence/axioms/CRRADemandContinuity.txt",
+      "audit_log_sha256": "22df234d397223c2e9b1808ae124ab61edaa40817349dbc9be4106703256a876",
+      "audited_declarations": [
+        "CRRADemandContinuity.opt_exists",
+        "CRRADemandContinuity.upper_bound",
+        "CRRADemandContinuity.floor_bound",
+        "CRRADemandContinuity.floor_pos",
+        "CRRADemandContinuity.payoff_continuous",
+        "CRRADemandContinuity.portfolio_continuous"
       ],
       "lint_warnings": 0
     }

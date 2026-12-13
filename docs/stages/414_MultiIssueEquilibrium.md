@@ -15,3 +15,6 @@ File: [`formal/MultiIssueEquilibrium.lean`](../../formal/MultiIssueEquilibrium.l
 For CRRA households in incomplete markets, it is still open whether demand is continuous jointly in all prices (see stage 380). So `multi_issue_exists` assumes it outside the log case.
 
 The same-date secondary market is not included, and uniqueness is not claimed.
+
+
+Update (Stage 1113): CRRA demand is now proved continuous in the state prices. Continuity in the asset prices themselves, which this stage assumes, stays OPEN when markets are incomplete.
