@@ -1,0 +1,7 @@
+'RightsObligations.triggered_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.book_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.total_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.duty_eq_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.duty_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.no_recognition_no_duty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.canonical_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]

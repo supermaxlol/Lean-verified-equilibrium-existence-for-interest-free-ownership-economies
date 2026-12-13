@@ -1,0 +1,4 @@
+'CapacityReplacement.replacement_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.gap_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.no_replacement_decays' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'RecognitionTransitions.reach_nodup' depends on axioms: [propext, Quot.sound]
+'RecognitionTransitions.reach_admitted' depends on axioms: [propext, Quot.sound]
+'RecognitionTransitions.step_extends' does not depend on any axioms
+'RecognitionTransitions.reach_prefix' depends on axioms: [propext]
+'RecognitionTransitions.recognised_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionTransitions.step_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionTransitions.gated_certified' depends on axioms: [propext, Classical.choice, Quot.sound]

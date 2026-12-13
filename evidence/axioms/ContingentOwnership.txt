@@ -1,0 +1,6 @@
+'ContingentOwnership.share_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.shares_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.risk_sharing_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.contingent_log_453' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.contingent_crra_453' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.convex_order_862' depends on axioms: [propext, Classical.choice, Quot.sound]

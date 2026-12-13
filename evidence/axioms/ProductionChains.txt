@@ -1,0 +1,4 @@
+'ProductionChains.tier_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionChains.chain_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionChains.chain_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionChains.deep_chain_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

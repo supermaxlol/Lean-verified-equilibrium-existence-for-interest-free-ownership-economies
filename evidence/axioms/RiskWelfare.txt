@@ -1,0 +1,6 @@
+'RiskWelfare.aggregate_risk_uninsurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.idiosyncratic_pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.pooling_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.expected_bound_450' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.discounted_bound_451' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.price_cov_598' depends on axioms: [propext, Classical.choice, Quot.sound]

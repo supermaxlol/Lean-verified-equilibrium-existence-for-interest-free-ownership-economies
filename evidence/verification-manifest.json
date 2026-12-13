@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 884,
-  "audited_endpoints": 6453,
+  "module_count": 924,
+  "audited_endpoints": 6722,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -16019,6 +16019,715 @@
         "StoneGearyComplements.les_exists_unique",
         "StoneGearyComplements.les_two_equilibria",
         "StoneGearyComplements.leontief_bridge"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticEconomy": {
+      "stage": 1040,
+      "title": "STOCHASTIC_ECONOMY",
+      "source": "formal/StochasticEconomy.lean",
+      "source_sha256": "14eb85e71caecd321a22354d939e4464605c6977aae407a768099a48e50967cc",
+      "audit_log": "evidence/axioms/StochasticEconomy.txt",
+      "audit_log_sha256": "16082598a11181be17d0ccbc18373913ea586de84926b72cce273e1edd8d13ec",
+      "audited_declarations": [
+        "StochasticEconomy.kernel_comp",
+        "StochasticEconomy.kpow_stochastic",
+        "StochasticEconomy.expect_const",
+        "StochasticEconomy.expect_mono",
+        "StochasticEconomy.expect_le_max",
+        "StochasticEconomy.expect_add",
+        "StochasticEconomy.expect_smul",
+        "StochasticEconomy.const_admissible",
+        "StochasticEconomy.markov_admissible",
+        "StochasticEconomy.admissible_comp",
+        "StochasticEconomy.markov_history_744",
+        "StochasticEconomy.bellman_contraction_739",
+        "StochasticEconomy.pro_rata_rule_436"
+      ],
+      "lint_warnings": 0
+    },
+    "MarkovShocks": {
+      "stage": 1041,
+      "title": "MARKOV_SHOCKS",
+      "source": "formal/MarkovShocks.lean",
+      "source_sha256": "f7a2c9bfd62c79debeadab37c1679f0ef6d111bbd7db680ec12019172d131fd3",
+      "audit_log": "evidence/axioms/MarkovShocks.txt",
+      "audit_log_sha256": "c1e02790951cb041c942bac23ff58ecdd7dfa2835a64e9bfe713583823d4e1c8",
+      "audited_declarations": [
+        "MarkovShocks.two_state_stochastic",
+        "MarkovShocks.stationary",
+        "MarkovShocks.stationary_unique",
+        "MarkovShocks.step_gap",
+        "MarkovShocks.iterate_gap",
+        "MarkovShocks.converges",
+        "MarkovShocks.stationary_mean",
+        "MarkovShocks.no_convergence_flip",
+        "MarkovShocks.persistence_449",
+        "MarkovShocks.markov_coeff_733",
+        "MarkovShocks.log_markov_732"
+      ],
+      "lint_warnings": 0
+    },
+    "UncertainChoice": {
+      "stage": 1042,
+      "title": "UNCERTAIN_CHOICE",
+      "source": "formal/UncertainChoice.lean",
+      "source_sha256": "b18d87f56490a4a236c1f70c151a914ded4f43c81e9ca78810a19237eb33e7fc",
+      "audit_log": "evidence/axioms/UncertainChoice.txt",
+      "audit_log_sha256": "07bc103444d0ab15ba62c216525e871c337e217c1887ed206861b3c23d98a95e",
+      "audited_declarations": [
+        "UncertainChoice.U_split",
+        "UncertainChoice.log_core",
+        "UncertainChoice.log_saving_optimal",
+        "UncertainChoice.risk_irrelevant_log",
+        "UncertainChoice.risk_value",
+        "UncertainChoice.finite_horizon_730",
+        "UncertainChoice.log_shock_746",
+        "UncertainChoice.log_shock_any_R_850"
+      ],
+      "lint_warnings": 0
+    },
+    "BeliefPrices": {
+      "stage": 1043,
+      "title": "BELIEF_PRICES",
+      "source": "formal/BeliefPrices.lean",
+      "source_sha256": "45ed90515c2992dc86f859ce0220d889595d5a49719fe5666a4eca6b4ec6a7ec",
+      "audit_log": "evidence/axioms/BeliefPrices.txt",
+      "audit_log_sha256": "976d8226f61f050508f268d4dc0557186770b97fa2666ee146b6876a25e305b4",
+      "audited_declarations": [
+        "BeliefPrices.pibar_common",
+        "BeliefPrices.pibar_between",
+        "BeliefPrices.beliefs_move_prices",
+        "BeliefPrices.wealth_moves_prices",
+        "BeliefPrices.representative_597",
+        "BeliefPrices.clears_597",
+        "BeliefPrices.failure_premium_602"
+      ],
+      "lint_warnings": 0
+    },
+    "DynamicIncomplete": {
+      "stage": 1044,
+      "title": "DYNAMIC_INCOMPLETE",
+      "source": "formal/DynamicIncomplete.lean",
+      "source_sha256": "97c2dcab3e229df959dacd49f30bfece7e68a6a87f26fa717c602c6fd209d1b3",
+      "audit_log": "evidence/axioms/DynamicIncomplete.txt",
+      "audit_log_sha256": "af2b1bf361fbd76232050da63b39d9802ca14f1a98ba252dc68f3e046472affd",
+      "audited_declarations": [
+        "DynamicIncomplete.span_mono",
+        "DynamicIncomplete.value_mono",
+        "DynamicIncomplete.closing_loses",
+        "DynamicIncomplete.incomplete_existence_386",
+        "DynamicIncomplete.sequential_390",
+        "DynamicIncomplete.state_prices_643"
+      ],
+      "lint_warnings": 0
+    },
+    "ContingentOwnership": {
+      "stage": 1045,
+      "title": "CONTINGENT_OWNERSHIP",
+      "source": "formal/ContingentOwnership.lean",
+      "source_sha256": "c98a45d13df4c1b70a39f550b56dc33c366db116e45a92d991cb2a5277af94fb",
+      "audit_log": "evidence/axioms/ContingentOwnership.txt",
+      "audit_log_sha256": "0d4a32fb1a4f0e0ac60177c22fe447724e34315d6c8740ffe30d4f7b5de41010",
+      "audited_declarations": [
+        "ContingentOwnership.share_optimal",
+        "ContingentOwnership.shares_feasible",
+        "ContingentOwnership.risk_sharing_optimal",
+        "ContingentOwnership.contingent_log_453",
+        "ContingentOwnership.contingent_crra_453",
+        "ContingentOwnership.convex_order_862"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticExistence": {
+      "stage": 1046,
+      "title": "STOCHASTIC_EXISTENCE",
+      "source": "formal/StochasticExistence.lean",
+      "source_sha256": "f84c5977d38a954cbf5a6f13bbc6f3e3f299558ca8f8dc47bf913fea95f5d8ee",
+      "audit_log": "evidence/axioms/StochasticExistence.txt",
+      "audit_log_sha256": "800175247c7fd3543d0a6f8d7eb8b041058d7cda81e55b6c80b0cd220712a567",
+      "audited_declarations": [
+        "StochasticExistence.budget_exact",
+        "StochasticExistence.clears",
+        "StochasticExistence.equilibrium_efficient",
+        "StochasticExistence.a3_hetero_749",
+        "StochasticExistence.overlap_490"
+      ],
+      "lint_warnings": 0
+    },
+    "InvariantLaws": {
+      "stage": 1047,
+      "title": "INVARIANT_LAWS",
+      "source": "formal/InvariantLaws.lean",
+      "source_sha256": "0543a4fcdee5a2d975e41bc5d1c32b4d033a84af039860b23af8b7edae4fdb06",
+      "audit_log": "evidence/axioms/InvariantLaws.txt",
+      "audit_log_sha256": "afb582a821e9867f53cedd27357a1499b5e4ce1f487cb30e8ab0774b9d782675",
+      "audited_declarations": [
+        "InvariantLaws.stationary_convex",
+        "InvariantLaws.uniform_doubly",
+        "InvariantLaws.two_state_law",
+        "InvariantLaws.share_law_613",
+        "InvariantLaws.share_law_unique_614",
+        "InvariantLaws.share_law_converge_615",
+        "InvariantLaws.ergodic_share_638"
+      ],
+      "lint_warnings": 0
+    },
+    "RiskWelfare": {
+      "stage": 1048,
+      "title": "RISK_WELFARE",
+      "source": "formal/RiskWelfare.lean",
+      "source_sha256": "f30117f80397a739d524327ab362ea23195543ed37b92952d92bcd4c3e0b757b",
+      "audit_log": "evidence/axioms/RiskWelfare.txt",
+      "audit_log_sha256": "2aa71b707abef09ba95576b75a825de1802de9b614e2e069990d44918913683e",
+      "audited_declarations": [
+        "RiskWelfare.aggregate_risk_uninsurable",
+        "RiskWelfare.idiosyncratic_pooled",
+        "RiskWelfare.pooling_gain",
+        "RiskWelfare.expected_bound_450",
+        "RiskWelfare.discounted_bound_451",
+        "RiskWelfare.price_cov_598"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticBoundaries": {
+      "stage": 1049,
+      "title": "STOCHASTIC_BOUNDARIES",
+      "source": "formal/StochasticBoundaries.lean",
+      "source_sha256": "4c9e381da30ec2232727e14fdedaefdf54b39ff149f34b3ceb0d99a9c3035a07",
+      "audit_log": "evidence/axioms/StochasticBoundaries.txt",
+      "audit_log_sha256": "703720ec967d649ad0ddcefcbf44d236fe3847c55ddbe911fad2c87ebea6f66e",
+      "audited_declarations": [
+        "StochasticBoundaries.ratio_vanishes",
+        "StochasticBoundaries.flip_boundary",
+        "StochasticBoundaries.knife_edge_1049",
+        "StochasticBoundaries.nonergodic_1049",
+        "StochasticBoundaries.ergodic_takeover_1049"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceEconomy": {
+      "stage": 1050,
+      "title": "EVIDENCE_ECONOMY",
+      "source": "formal/EvidenceEconomy.lean",
+      "source_sha256": "d11d529af353b3f6b3ff2799e815035e9bbe79cfa110ef5a1bc47c2a13f25504",
+      "audit_log": "evidence/axioms/EvidenceEconomy.txt",
+      "audit_log_sha256": "f9ac18caccc8edd1e08059a8e5ea9ceb8a000bc0616b53c6fe68795d1be73851",
+      "audited_declarations": [
+        "EvidenceEconomy.accuracy_mono_alpha",
+        "EvidenceEconomy.accuracy_mono_beta",
+        "EvidenceEconomy.perfect_test",
+        "EvidenceEconomy.uninformative",
+        "EvidenceEconomy.reads_only_reports_532",
+        "EvidenceEconomy.evidence_equilibrium_821"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceCost": {
+      "stage": 1051,
+      "title": "EVIDENCE_COST",
+      "source": "formal/EvidenceCost.lean",
+      "source_sha256": "a68ac2153061364cf1d255511c9c2132fa6a22d22c8e77fd5230dc64d28a6766",
+      "audit_log": "evidence/axioms/EvidenceCost.txt",
+      "audit_log_sha256": "8bab848303d67e4a50446d7dcf65bf2347e5e716aa841371a091255d5f420bc4",
+      "audited_declarations": [
+        "EvidenceCost.deters_iff",
+        "EvidenceCost.least_audit",
+        "EvidenceCost.least_audit_cost",
+        "EvidenceCost.no_audit_no_deterrence",
+        "EvidenceCost.random_audit_308",
+        "EvidenceCost.audit_saving_308",
+        "EvidenceCost.bounded_penalty_313",
+        "EvidenceCost.arbiter_audit_418",
+        "EvidenceCost.costly_verification_301"
+      ],
+      "lint_warnings": 0
+    },
+    "TruthfulReporting": {
+      "stage": 1052,
+      "title": "TRUTHFUL_REPORTING",
+      "source": "formal/TruthfulReporting.lean",
+      "source_sha256": "8799bec044ef26b163a081063f479ce33c58b2c65c10a430945c33f0082d0bea",
+      "audit_log": "evidence/axioms/TruthfulReporting.txt",
+      "audit_log_sha256": "2e21eea2e5ef88d55215ff9dae7523f43e5135cdb708d4d201895239a72d3049",
+      "audited_declarations": [
+        "TruthfulReporting.quadratic_proper",
+        "TruthfulReporting.quadratic_best",
+        "TruthfulReporting.slash_truthful",
+        "TruthfulReporting.truthful_541",
+        "TruthfulReporting.challenge_549",
+        "TruthfulReporting.coalition_553"
+      ],
+      "lint_warnings": 0
+    },
+    "OptimalAudit": {
+      "stage": 1053,
+      "title": "OPTIMAL_AUDIT",
+      "source": "formal/OptimalAudit.lean",
+      "source_sha256": "1523cbc5435c8c335c715146272e0789df988ba0ac33fc6ddd02ebb9b3ee8683",
+      "audit_log": "evidence/axioms/OptimalAudit.txt",
+      "audit_log_sha256": "846d6899d36c38312a0abf21a3d2fda6b8494c7fc6d6ec1e53fee8bf035f1100",
+      "audited_declarations": [
+        "OptimalAudit.deter_all_iff",
+        "OptimalAudit.budget_short",
+        "OptimalAudit.least_audit_418"
+      ],
+      "lint_warnings": 0
+    },
+    "CollusionWithholding": {
+      "stage": 1054,
+      "title": "COLLUSION_WITHHOLDING",
+      "source": "formal/CollusionWithholding.lean",
+      "source_sha256": "a9564bef80ec1b95d4a55f021d42ce0b72a4962e06e05bd455e1208a9f2f006b",
+      "audit_log": "evidence/axioms/CollusionWithholding.txt",
+      "audit_log_sha256": "1281cd789d81bb6be0114f424a97fbef0e4eb227b05a09403bf12be8b3892bac",
+      "audited_declarations": [
+        "CollusionWithholding.skeptical_default_discloses",
+        "CollusionWithholding.unravels",
+        "CollusionWithholding.favourable_default_withholds",
+        "CollusionWithholding.collusion_855",
+        "CollusionWithholding.low_stake_855",
+        "CollusionWithholding.collusion_proof_855",
+        "CollusionWithholding.collusive_541",
+        "CollusionWithholding.side_payments_560",
+        "CollusionWithholding.pivotal_547"
+      ],
+      "lint_warnings": 0
+    },
+    "CorrelatedAttesters": {
+      "stage": 1055,
+      "title": "CORRELATED_ATTESTERS",
+      "source": "formal/CorrelatedAttesters.lean",
+      "source_sha256": "c42aafd50ac6b91c7bdcd479ecdfdb8a57c50ae25dbd50226ca18641f983cedc",
+      "audit_log": "evidence/axioms/CorrelatedAttesters.txt",
+      "audit_log_sha256": "9d8fce73469fdd37dde2f763477aeca53f7547e794adae6e49a79ddfb139a489",
+      "audited_declarations": [
+        "CorrelatedAttesters.independent_all_wrong",
+        "CorrelatedAttesters.all_wrong_vanishes",
+        "CorrelatedAttesters.common_error_floor",
+        "CorrelatedAttesters.quorum_consistent_539",
+        "CorrelatedAttesters.quorum_truth_428",
+        "CorrelatedAttesters.aumann_866"
+      ],
+      "lint_warnings": 0
+    },
+    "AppealsCorrection": {
+      "stage": 1056,
+      "title": "APPEALS_CORRECTION",
+      "source": "formal/AppealsCorrection.lean",
+      "source_sha256": "a8b551072253350fbba49d9b1988b198cdc98035b17f13e2ebeedb9421c011e6",
+      "audit_log": "evidence/axioms/AppealsCorrection.txt",
+      "audit_log_sha256": "f0569a84723874d5b56e3379d92088eb06bca7e0d3b5236850e0375d36d9a8b5",
+      "audited_declarations": [
+        "AppealsCorrection.appeal_helps",
+        "AppealsCorrection.rounds_error",
+        "AppealsCorrection.rounds_vanish",
+        "AppealsCorrection.dispute_conservation_413",
+        "AppealsCorrection.no_pay_disputed_413",
+        "AppealsCorrection.reversed_unpaid_1068",
+        "AppealsCorrection.funded_dispute_793"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceSafety": {
+      "stage": 1057,
+      "title": "EVIDENCE_SAFETY",
+      "source": "formal/EvidenceSafety.lean",
+      "source_sha256": "7aa42b403b1b6c4e1b3594f74fba6606009c118d200f6f4c1c14af37640021d3",
+      "audit_log": "evidence/axioms/EvidenceSafety.txt",
+      "audit_log_sha256": "56c04de56eae1cb00a875d693fb9be258d2ff45f8d92aca2752bd66a4242164b",
+      "audited_declarations": [
+        "EvidenceSafety.invariant_reach",
+        "EvidenceSafety.safety_1068",
+        "EvidenceSafety.no_double_recognition_1063",
+        "EvidenceSafety.consistency_539",
+        "EvidenceSafety.esc_1069"
+      ],
+      "lint_warnings": 0
+    },
+    "ReputationAttestation": {
+      "stage": 1058,
+      "title": "REPUTATION_ATTESTATION",
+      "source": "formal/ReputationAttestation.lean",
+      "source_sha256": "6f44138315c97ddc545a1e3e603c87323220ed2a99e8c15473c746163f13a746",
+      "audit_log": "evidence/axioms/ReputationAttestation.txt",
+      "audit_log_sha256": "928454e9dffdd20ad4915056fbbda4ff27210ab0028493322b096a21d5927549",
+      "audited_declarations": [
+        "ReputationAttestation.honest_value",
+        "ReputationAttestation.reputation_deters",
+        "ReputationAttestation.patience_helps",
+        "ReputationAttestation.myopic_fails",
+        "ReputationAttestation.one_shot_541"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceFinancing": {
+      "stage": 1059,
+      "title": "EVIDENCE_FINANCING",
+      "source": "formal/EvidenceFinancing.lean",
+      "source_sha256": "cfdf55562333886af93241fd7e024a5e744c5342c1837f525f1a56644f0d00ef",
+      "audit_log": "evidence/axioms/EvidenceFinancing.txt",
+      "audit_log_sha256": "355b1dcfbc942c1be44cf65e20fff58deb235889acdfefe689c1e0e2ed1c339a",
+      "audited_declarations": [
+        "EvidenceFinancing.financed_honest",
+        "EvidenceFinancing.financing_feasible",
+        "EvidenceFinancing.evidence_821",
+        "EvidenceFinancing.general_824"
+      ],
+      "lint_warnings": 0
+    },
+    "EscPrimitives": {
+      "stage": 1060,
+      "title": "ESC_PRIMITIVES",
+      "source": "formal/EscPrimitives.lean",
+      "source_sha256": "6ee8bdb4b39a140801a57380217804aa0270e36d4a3693c9bcdd8e18bf9e044c",
+      "audit_log": "evidence/axioms/EscPrimitives.txt",
+      "audit_log_sha256": "a6e18f9e014c9f1c737a2b71e0313211dd7d9299e4caa900243edcc6a4d153e9",
+      "audited_declarations": [
+        "EscPrimitives.triggered_nil",
+        "EscPrimitives.triggered_empty",
+        "EscPrimitives.triggered_source",
+        "EscPrimitives.settle_of",
+        "EscPrimitives.triggered_length",
+        "EscPrimitives.reads_only_reports_532",
+        "EscPrimitives.span_basis_invariant",
+        "EscPrimitives.price_not_probability",
+        "EscPrimitives.state_prices_371"
+      ],
+      "lint_warnings": 0
+    },
+    "EventHistory": {
+      "stage": 1061,
+      "title": "EVENT_HISTORY",
+      "source": "formal/EventHistory.lean",
+      "source_sha256": "9c60d14ef8fd700008c52552dd54e170fc208f686f230c697cdb13f618938ee0",
+      "audit_log": "evidence/axioms/EventHistory.txt",
+      "audit_log_sha256": "23e365b6ef8fe5050698c3d7cfe0b1c4f7f4c89194821335274929fd04356871",
+      "audited_declarations": [
+        "EventHistory.wf_nil",
+        "EventHistory.wf_append",
+        "EventHistory.wf_prefix",
+        "EventHistory.id_determines",
+        "EventHistory.find_id",
+        "EventHistory.wf_time_mono",
+        "EventHistory.provenance_nonempty",
+        "EventHistory.gated_log_prefix",
+        "EventHistory.gated_replay",
+        "EventHistory.stored_event_identity"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceAdmission": {
+      "stage": 1062,
+      "title": "EVIDENCE_ADMISSION",
+      "source": "formal/EvidenceAdmission.lean",
+      "source_sha256": "09c32532130b471f0e5148de03f0fed87983441357be637a9a91735caec3e131",
+      "audit_log": "evidence/axioms/EvidenceAdmission.txt",
+      "audit_log_sha256": "f93e847afa5442fd1a1eb19de207465fa3a24b8b3b120a0567bb33a9f5cd00a6",
+      "audited_declarations": [
+        "EvidenceAdmission.admits_quorum",
+        "EvidenceAdmission.unauthorised_ignored",
+        "EvidenceAdmission.early_rejected",
+        "EvidenceAdmission.late_rejected",
+        "EvidenceAdmission.honest_quorum_true",
+        "EvidenceAdmission.false_recognised",
+        "EvidenceAdmission.reads_only_reports",
+        "EvidenceAdmission.admits_univ",
+        "EvidenceAdmission.quorum_truth_428",
+        "EvidenceAdmission.certified_not_true_428"
+      ],
+      "lint_warnings": 0
+    },
+    "RecognitionTransitions": {
+      "stage": 1063,
+      "title": "RECOGNITION_TRANSITIONS",
+      "source": "formal/RecognitionTransitions.lean",
+      "source_sha256": "7517d58cd5be99a108a6619f3ef182bffd6dbe06ff2c4613f9465a9d6f2e6e0b",
+      "audit_log": "evidence/axioms/RecognitionTransitions.txt",
+      "audit_log_sha256": "6077b0a599be899c009dc534102ce8979f88ebb972576080798c61242cacc91d",
+      "audited_declarations": [
+        "RecognitionTransitions.reach_nodup",
+        "RecognitionTransitions.reach_admitted",
+        "RecognitionTransitions.step_extends",
+        "RecognitionTransitions.reach_prefix",
+        "RecognitionTransitions.recognised_finset",
+        "RecognitionTransitions.step_card",
+        "RecognitionTransitions.gated_certified"
+      ],
+      "lint_warnings": 0
+    },
+    "RightsObligations": {
+      "stage": 1064,
+      "title": "RIGHTS_OBLIGATIONS",
+      "source": "formal/RightsObligations.lean",
+      "source_sha256": "b390818a4dcb6cbea42d6004ad3fdf20652ceef519ebfa1dbd77895795ecef09",
+      "audit_log": "evidence/axioms/RightsObligations.txt",
+      "audit_log_sha256": "f0f7eddf071328fe599ca909d75508db1ee65553e32ea29d5a3df1522375b4aa",
+      "audited_declarations": [
+        "RightsObligations.triggered_mono",
+        "RightsObligations.book_source",
+        "RightsObligations.total_fiber",
+        "RightsObligations.duty_eq_right",
+        "RightsObligations.duty_contract",
+        "RightsObligations.no_recognition_no_duty",
+        "RightsObligations.canonical_accounting"
+      ],
+      "lint_warnings": 0
+    },
+    "ContractFormation": {
+      "stage": 1065,
+      "title": "CONTRACT_FORMATION",
+      "source": "formal/ContractFormation.lean",
+      "source_sha256": "5caea1e14e96395b2207c4e59218f3369e3417b9000a002ebdca29d1f2a7194e",
+      "audit_log": "evidence/axioms/ContractFormation.txt",
+      "audit_log_sha256": "e8b68e5ddbb2af9787b2f415192f2cdc1e8ad8b2c276879cd61d9647b03715e6",
+      "audited_declarations": [
+        "ContractFormation.forms_both_consent",
+        "ContractFormation.no_self_acceptance",
+        "ContractFormation.third_party_no_form",
+        "ContractFormation.mismatch_no_form",
+        "ContractFormation.forms_enforceable",
+        "ContractFormation.forms_example",
+        "ContractFormation.escrow_consent"
+      ],
+      "lint_warnings": 0
+    },
+    "ContractLifecycle": {
+      "stage": 1066,
+      "title": "CONTRACT_LIFECYCLE",
+      "source": "formal/ContractLifecycle.lean",
+      "source_sha256": "58a03dec84a08cf834d4fec35651f3ce822365c6b7ebdcd6a3f1035b1712bbef",
+      "audit_log": "evidence/axioms/ContractLifecycle.txt",
+      "audit_log_sha256": "23b592bcb768d5b1a5434c296fdf1a74dd17ec689adbbedd88dc03136fe51d2e",
+      "audited_declarations": [
+        "ContractLifecycle.step_from_active",
+        "ContractLifecycle.terminal_absorbing",
+        "ContractLifecycle.run_terminal",
+        "ContractLifecycle.step_payer",
+        "ContractLifecycle.terms_change_consent",
+        "ContractLifecycle.transfer_amount",
+        "ContractLifecycle.step_version",
+        "ContractLifecycle.escrow_guarded_step"
+      ],
+      "lint_warnings": 0
+    },
+    "FinancingClaims": {
+      "stage": 1067,
+      "title": "FINANCING_CLAIMS",
+      "source": "formal/FinancingClaims.lean",
+      "source_sha256": "32c56ce10fabe6ce09ab73e4163af5f50c45c7e4b003826ac07e7838ddfff24c",
+      "audit_log": "evidence/axioms/FinancingClaims.txt",
+      "audit_log_sha256": "8727125fc78412f3440efa8ac50ae53e502a4fb002337f748d611803baf38670",
+      "audited_declarations": [
+        "FinancingClaims.assign_keeps",
+        "FinancingClaims.total_assign",
+        "FinancingClaims.claims_total",
+        "FinancingClaims.claims_source",
+        "FinancingClaims.sale_zero_sum",
+        "FinancingClaims.sale_gain_nonneg",
+        "FinancingClaims.units_value",
+        "FinancingClaims.issue_raises",
+        "FinancingClaims.waterfall_length",
+        "FinancingClaims.waterfall_sum",
+        "FinancingClaims.waterfall_le",
+        "FinancingClaims.senior_first",
+        "FinancingClaims.exhaustion",
+        "FinancingClaims.loss_conservation",
+        "FinancingClaims.par_trilemma",
+        "FinancingClaims.nav_total",
+        "FinancingClaims.reserved_par",
+        "FinancingClaims.pool_bound_502",
+        "FinancingClaims.pro_rata_502",
+        "FinancingClaims.full_run_1033",
+        "FinancingClaims.run_incentive_1033"
+      ],
+      "lint_warnings": 0
+    },
+    "DisputeFinality": {
+      "stage": 1068,
+      "title": "DISPUTE_FINALITY",
+      "source": "formal/DisputeFinality.lean",
+      "source_sha256": "3565aaa17db03b3d7926cce5bca09dbda780318499d0ce5f107d81b5d1da0ba3",
+      "audit_log": "evidence/axioms/DisputeFinality.txt",
+      "audit_log_sha256": "fb3c19473ba59087b76e35594218d23655ac2a1c4b951310588c4aca71933b61",
+      "audited_declarations": [
+        "DisputeFinality.inv_step",
+        "DisputeFinality.reach_inv",
+        "DisputeFinality.paid_final",
+        "DisputeFinality.step_final",
+        "DisputeFinality.run_inv",
+        "DisputeFinality.run_final",
+        "DisputeFinality.reversed_unpaid",
+        "DisputeFinality.reverse_needs_open",
+        "DisputeFinality.audit_conservation",
+        "DisputeFinality.audit_paid_attested",
+        "DisputeFinality.audit_paid_upheld",
+        "DisputeFinality.funded_dispute"
+      ],
+      "lint_warnings": 0
+    },
+    "EscTransition": {
+      "stage": 1069,
+      "title": "ESC_TRANSITION",
+      "source": "formal/EscTransition.lean",
+      "source_sha256": "b2dbfd6a9ce24554b1bfdc237a7f8cf0fd3e18d1c592c85511bad9ac40267dd8",
+      "audit_log": "evidence/axioms/EscTransition.txt",
+      "audit_log_sha256": "3ae5dc893a7a47fbb074b72d230adcf86395192cf455e904a041c2b80035ac52",
+      "audited_declarations": [
+        "EscTransition.esc_transition",
+        "EscTransition.total_mono",
+        "EscTransition.paid_le_final",
+        "EscTransition.payment_claims",
+        "EscTransition.recognition_not_truth",
+        "EscTransition.gated_interface_428"
+      ],
+      "lint_warnings": 0
+    },
+    "ProductiveNetwork": {
+      "stage": 1070,
+      "title": "PRODUCTIVE_NETWORK",
+      "source": "formal/ProductiveNetwork.lean",
+      "source_sha256": "2c8d891cf65163c7e2e2ae7827f6c1f670dd91f6fb162ac70e974cf627d3b546",
+      "audit_log": "evidence/axioms/ProductiveNetwork.txt",
+      "audit_log_sha256": "eb05e906d79016843ca7b0e31d6ab520fdd0d0e58f2d2f2e9b95062c392686ca",
+      "audited_declarations": [
+        "ProductiveNetwork.fixed_nonpos",
+        "ProductiveNetwork.fixed_zero",
+        "ProductiveNetwork.leontief_unique",
+        "ProductiveNetwork.network_output",
+        "ProductiveNetwork.value_added_identity"
+      ],
+      "lint_warnings": 0
+    },
+    "ProductionChains": {
+      "stage": 1071,
+      "title": "PRODUCTION_CHAINS",
+      "source": "formal/ProductionChains.lean",
+      "source_sha256": "54d874cd9aee55671ef5d19a0eba760ffe543f929af82babfe0cee25f7ac901d",
+      "audit_log": "evidence/axioms/ProductionChains.txt",
+      "audit_log_sha256": "9ed91ae93f03e1def054a65e7f33b9dbd0cad16e590a40c8781c785a2237a007",
+      "audited_declarations": [
+        "ProductionChains.tier_total",
+        "ProductionChains.chain_bounded",
+        "ProductionChains.chain_tendsto",
+        "ProductionChains.deep_chain_unbounded"
+      ],
+      "lint_warnings": 0
+    },
+    "IntermediateBottlenecks": {
+      "stage": 1072,
+      "title": "INTERMEDIATE_BOTTLENECKS",
+      "source": "formal/IntermediateBottlenecks.lean",
+      "source_sha256": "f03b1fa87ddb67c61ba4cfb7117f07b0b374c802d0c1c52eabbb326ec2294e70",
+      "audit_log": "evidence/axioms/IntermediateBottlenecks.txt",
+      "audit_log_sha256": "4102f16173218e6c8b7509ebc43191c276d7fcf4b3e74dd3cb2108c7564b9a22",
+      "audited_declarations": [
+        "IntermediateBottlenecks.out_mono",
+        "IntermediateBottlenecks.slack_useless",
+        "IntermediateBottlenecks.stock_closed",
+        "IntermediateBottlenecks.no_stockout_iff"
+      ],
+      "lint_warnings": 0
+    },
+    "CapacityReplacement": {
+      "stage": 1073,
+      "title": "CAPACITY_REPLACEMENT",
+      "source": "formal/CapacityReplacement.lean",
+      "source_sha256": "08c370b28d495059c43d08f637a23ce1c1068c55142f76ead1f178997fff9d4d",
+      "audit_log": "evidence/axioms/CapacityReplacement.txt",
+      "audit_log_sha256": "e601a96ad4c0dd14cd673f8eb17d71b85503da0db8e88612ceaaf0bb374d5cb0",
+      "audited_declarations": [
+        "CapacityReplacement.replacement_holds",
+        "CapacityReplacement.gap_closed",
+        "CapacityReplacement.converges",
+        "CapacityReplacement.no_replacement_decays"
+      ],
+      "lint_warnings": 0
+    },
+    "SectorInvestment": {
+      "stage": 1074,
+      "title": "SECTOR_INVESTMENT",
+      "source": "formal/SectorInvestment.lean",
+      "source_sha256": "41e69434d76af448edbdc85e369fc606d057923a64287dad949cf21711736cfc",
+      "audit_log": "evidence/axioms/SectorInvestment.txt",
+      "audit_log_sha256": "ec15e3eaa9b57fe88ac7ca026b33e87d87d6f8e35c6d40d5808ea9c7a2ef10e8",
+      "audited_declarations": [
+        "SectorInvestment.log_allocation",
+        "SectorInvestment.log_shares_feasible",
+        "SectorInvestment.log_more_savings",
+        "SectorInvestment.linear_le_best",
+        "SectorInvestment.linear_best_attained"
+      ],
+      "lint_warnings": 0
+    },
+    "EnterpriseOwnership": {
+      "stage": 1075,
+      "title": "ENTERPRISE_OWNERSHIP",
+      "source": "formal/EnterpriseOwnership.lean",
+      "source_sha256": "77d634987d63266bb2edb9a8a24aba0ecd5a2ef8c24f8480df121542d7d25a68",
+      "audit_log": "evidence/axioms/EnterpriseOwnership.txt",
+      "audit_log_sha256": "1ab347915f2854647169d4779402884bbd7966e9dceee29e465fd147543ff6bf",
+      "audited_declarations": [
+        "EnterpriseOwnership.values_exist_unique",
+        "EnterpriseOwnership.no_double_count",
+        "EnterpriseOwnership.gross_exceeds"
+      ],
+      "lint_warnings": 0
+    },
+    "SupplyChainRisk": {
+      "stage": 1076,
+      "title": "SUPPLY_CHAIN_RISK",
+      "source": "formal/SupplyChainRisk.lean",
+      "source_sha256": "8a01cca19f9a041e5dc1fa9ab4d1df84ab3936bba0f52e4014e73283ed41b924",
+      "audit_log": "evidence/axioms/SupplyChainRisk.txt",
+      "audit_log_sha256": "e9876790a1048b6351538b5914751727f3ff27b904f59796400b2c549f299773",
+      "audited_declarations": [
+        "SupplyChainRisk.own_total_le",
+        "SupplyChainRisk.own_reaches",
+        "SupplyChainRisk.debt_cut_off"
+      ],
+      "lint_warnings": 0
+    },
+    "FactorAllocation": {
+      "stage": 1077,
+      "title": "FACTOR_ALLOCATION",
+      "source": "formal/FactorAllocation.lean",
+      "source_sha256": "335822b1c858bb92b25cfaa16fb71359c4ee309c66cc1b6ef4454b6efbf0c866",
+      "audit_log": "evidence/axioms/FactorAllocation.txt",
+      "audit_log_sha256": "5364f65bf8932767503015a5246dedbbe8c4775021a0fdb3682ad29d0688b03a",
+      "audited_declarations": [
+        "FactorAllocation.factor_optimal",
+        "FactorAllocation.factor_cost_shares",
+        "FactorAllocation.factor_budget"
+      ],
+      "lint_warnings": 0
+    },
+    "NetworkResilience": {
+      "stage": 1078,
+      "title": "NETWORK_RESILIENCE",
+      "source": "formal/NetworkResilience.lean",
+      "source_sha256": "023f235ec6bda5c87f3a39c6533ed509e7f33d4b80086e1a6c79e07a8a7cdcdb",
+      "audit_log": "evidence/axioms/NetworkResilience.txt",
+      "audit_log_sha256": "34913823a9483f1817c3e9f5911d661ac8a72bf390b78a3bb83188c3c954e607",
+      "audited_declarations": [
+        "NetworkResilience.output_mono_demand",
+        "NetworkResilience.demand_drop_bounded",
+        "NetworkResilience.output_mono_technology",
+        "NetworkResilience.unproductive_fails"
+      ],
+      "lint_warnings": 0
+    },
+    "IntegratedNetwork": {
+      "stage": 1079,
+      "title": "INTEGRATED_NETWORK",
+      "source": "formal/IntegratedNetwork.lean",
+      "source_sha256": "6269c304d8308cd6f4a51e0ffdbd6036a219c50cfbeaef069593d2a965de3a42",
+      "audit_log": "evidence/axioms/IntegratedNetwork.txt",
+      "audit_log_sha256": "5428721a6e5fc4aea4a0ff2c675452bca815bdb8d8279a2df6c3527788ebe76f",
+      "audited_declarations": [
+        "IntegratedNetwork.network_equilibrium",
+        "IntegratedNetwork.income_identity",
+        "IntegratedNetwork.owners_get_residual"
       ],
       "lint_warnings": 0
     }

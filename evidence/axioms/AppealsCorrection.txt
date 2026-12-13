@@ -1,0 +1,7 @@
+'AppealsCorrection.appeal_helps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.rounds_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.rounds_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.dispute_conservation_413' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.no_pay_disputed_413' depends on axioms: [propext]
+'AppealsCorrection.reversed_unpaid_1068' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.funded_dispute_793' depends on axioms: [propext, Classical.choice, Quot.sound]

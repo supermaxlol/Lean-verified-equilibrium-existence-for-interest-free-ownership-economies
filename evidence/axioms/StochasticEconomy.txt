@@ -1,0 +1,13 @@
+'StochasticEconomy.kernel_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.kpow_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.const_admissible' does not depend on any axioms
+'StochasticEconomy.markov_admissible' depends on axioms: [propext]
+'StochasticEconomy.admissible_comp' depends on axioms: [propext]
+'StochasticEconomy.markov_history_744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.bellman_contraction_739' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.pro_rata_rule_436' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'DynamicIncomplete.span_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIncomplete.value_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIncomplete.closing_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIncomplete.incomplete_existence_386' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIncomplete.sequential_390' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicIncomplete.state_prices_643' depends on axioms: [propext, Classical.choice, Quot.sound]

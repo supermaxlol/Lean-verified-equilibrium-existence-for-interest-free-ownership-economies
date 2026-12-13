@@ -1,0 +1,7 @@
+'InvariantLaws.stationary_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.uniform_doubly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.two_state_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.share_law_613' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.share_law_unique_614' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.share_law_converge_615' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantLaws.ergodic_share_638' depends on axioms: [propext, Classical.choice, Quot.sound]

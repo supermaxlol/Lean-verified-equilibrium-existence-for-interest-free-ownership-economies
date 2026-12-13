@@ -1,0 +1,7 @@
+'ContractFormation.forms_both_consent' depends on axioms: [propext]
+'ContractFormation.no_self_acceptance' depends on axioms: [propext]
+'ContractFormation.third_party_no_form' depends on axioms: [propext]
+'ContractFormation.mismatch_no_form' does not depend on any axioms
+'ContractFormation.forms_enforceable' does not depend on any axioms
+'ContractFormation.forms_example' depends on axioms: [propext]
+'ContractFormation.escrow_consent' depends on axioms: [propext, Classical.choice, Quot.sound]

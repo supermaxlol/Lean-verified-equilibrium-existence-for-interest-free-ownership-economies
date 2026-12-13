@@ -1,0 +1,3 @@
+'IntegratedNetwork.network_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedNetwork.income_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedNetwork.owners_get_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
