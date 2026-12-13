@@ -1,0 +1,4 @@
+'IssuanceSettlement.settled_is_invest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceSettlement.settlement_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceSettlement.book_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceSettlement.grant_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
