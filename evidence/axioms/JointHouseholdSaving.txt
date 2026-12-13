@@ -1,0 +1,8 @@
+'JointHouseholdSaving.rent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.wage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.each_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.capital_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.incomes_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.goods_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.worker_owns_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
