@@ -4,8 +4,8 @@ File: [`formal/WorkerCapital.lean`](../../formal/WorkerCapital.lean) (11 audited
 
 **Results.**
 
-* `value_of_wages`: with full depreciation, returns `R_t = α Y_t / K_t`, wages `(1 - α) Y_t` and capital `K_{t+1} = α β Y_t`, the value of future wages is `β/(1 - β) (1 - α) Y_t` and meets Stage 1124's recursion.
-* `rule_eq`, `carry`: Stage 1124's rule `(1 - β)(a + H)` consumes the whole wage and `1 - β` of capital income, and carries `β R_t k_t`, never a negative amount.
+* `value_of_wages`: with full depreciation, returns `R_t = α Y_t / K_t`, wages `(1 - α) Y_t` per unit of labour and capital `K_{t+1} = α β Y_t`, the value of future wages is `β/(1 - β) (1 - α) Y_t` and meets Stage 1124's recursion.
+* A household holds capital `k_t` and `ℓ ≥ 0` units of labour; owners have `ℓ = 0`. `rule_eq`, `carry`: Stage 1124's rule `(1 - β)(a + H)` consumes the whole wage and `1 - β` of capital income, and carries `β R_t k_t`, never a negative amount.
 * `worker_optimal`: the rule is optimal among all no-borrowing plans, within Stage 1116's bound `β^n/(1 - β)`.
 * `holding_eq`, `market_clears`: every holding is `k_0/K_0 · K_t`, so holdings that add up to `K_0` add up to `K_t` at every date. The capital law is the households' own choice.
 * `boundary`, `zero_capital_optimal`: the path meets Stage 1128's condition with equality, so a worker with no capital is optimally hand-to-mouth, with no transversality condition.

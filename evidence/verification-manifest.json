@@ -17491,7 +17491,7 @@
       "stage": 1129,
       "title": "WORKER_CAPITAL",
       "source": "formal/WorkerCapital.lean",
-      "source_sha256": "b0f5606dfb42bf5c496ec669ceb745e8f647cb70b9974050ca8d1e3cb778ca3f",
+      "source_sha256": "2b614188ce1d5a310600088fd75483aef42342cc73c62c374ed63a5f734d51bf",
       "audit_log": "evidence/axioms/WorkerCapital.txt",
       "audit_log_sha256": "3222abd09ab89a4696b35590bfc91bbb983ac259d959e53efed4cfab76477ce8",
       "audited_declarations": [
