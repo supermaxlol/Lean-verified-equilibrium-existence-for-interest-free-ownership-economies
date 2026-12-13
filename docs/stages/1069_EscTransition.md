@@ -13,7 +13,7 @@ The chain put together: every payment of a formed contract traces to one recorde
 
 **Built on.** Stages 428 and 409 (`gated_interface_428`) and Stages 1060-1068.
 
-Status: **PROVED for the ESC chain. PARTIAL for the roadmap goal: the link to the productive economy of Stage 1024 is not proved**.
+Status: **PROVED for the ESC chain. PARTIAL for the roadmap goal.** Stages 1100-1105 link the chain to the productive network economy of Stage 1079. The link to the Stage 1024 economy itself is still not proved.
 
 ## Not claimed
 
