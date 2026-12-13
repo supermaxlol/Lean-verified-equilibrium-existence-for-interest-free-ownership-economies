@@ -18,3 +18,5 @@ Status: **PARTIAL**.
 ## Not claimed
 
 Optimality of holding the share against every plan for `γ ≠ 1`: only the Euler equation is shown (Stage 286 has the Bellman inequality for log). Households with different `γ`. The row-sum condition `∑ M s s' ≤ b < 1` is assumed, not derived.
+
+Update (Stage 1114): holding the share is now PROVED optimal for every `γ ≠ 1`. The value is `(1 + q s)^γ W^{1-γ}/(1-γ)`; no plan beats it (for `γ > 1`, among plans meeting transversality), and holding attains it.

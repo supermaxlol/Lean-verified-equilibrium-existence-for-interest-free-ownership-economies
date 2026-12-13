@@ -17,3 +17,5 @@ Limits: log utility only (no general CRRA); the value function `v` is assumed to
 
 
 Update (Stage 1112): the tree is now priced for every CRRA level, with one price-dividend ratio and the Euler equation for every holder. Optimality of holding against all plans for `γ ≠ 1` stays OPEN.
+
+Update (Stage 1114): holding the share is now proved optimal for every CRRA level, not only log, through the Bellman equation and a verification argument over all history-dependent plans.
