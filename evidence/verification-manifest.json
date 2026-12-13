@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 953,
-  "audited_endpoints": 6868,
+  "module_count": 954,
+  "audited_endpoints": 6880,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17193,6 +17193,29 @@
         "CRRADemandContinuity.floor_pos",
         "CRRADemandContinuity.payoff_continuous",
         "CRRADemandContinuity.portfolio_continuous"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticProduction": {
+      "stage": 1108,
+      "title": "STOCHASTIC_PRODUCTION",
+      "source": "formal/StochasticProduction.lean",
+      "source_sha256": "6b232961d5cf2de5b17e7eabf87e5bd8a937a1f17e7d8ce457d2d4d53c1785d3",
+      "audit_log": "evidence/axioms/StochasticProduction.txt",
+      "audit_log_sha256": "375af77d520acb12363e844aa1b990d87d9240602794a607e010a38c5c9cf240",
+      "audited_declarations": [
+        "StochasticProduction.next_pos",
+        "StochasticProduction.euler_rhs",
+        "StochasticProduction.euler_iff",
+        "StochasticProduction.sstar_full",
+        "StochasticProduction.path_pos",
+        "StochasticProduction.log_linear",
+        "StochasticProduction.band_invariant",
+        "StochasticProduction.path_band",
+        "StochasticProduction.transversality",
+        "StochasticProduction.income_exhausts",
+        "StochasticProduction.resources",
+        "StochasticProduction.investment_financed"
       ],
       "lint_warnings": 0
     }

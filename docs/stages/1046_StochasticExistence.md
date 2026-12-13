@@ -17,3 +17,6 @@ Status: **PARTIAL. PROVED for the exchange economy above; existence for the dyna
 ## Not claimed
 
 Existence with production, saving and shocks together.
+
+
+Update (Stage 1108): production and saving under shocks are now covered with log utility and full depreciation. The saving share `α β` is pinned by the stochastic Euler equation for every kernel. Optimality over all plans and `δ < 1` stay OPEN.
