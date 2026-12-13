@@ -64,3 +64,9 @@ Version 2.0. `LeanEconomics` is not a dependency of this build; no file of it is
 Modifications from upstream: the proofs were restated for Lean 4.35 and this repository's Mathlib,
 specialised to the Ramsey problem with bounded utility on the bounded capital interval, and joined
 to Stages 995–998. Each file carries an attribution line in its header.
+
+## OpenWorldRecursiveViabilityLib
+
+Stage 1139 (`formal/OWRVUpkeepBridge.lean`) imports `OpenWorldRecursiveViability.Resources.CapacityCost`
+from OpenWorldRecursiveViabilityLib (MIT license, by the same author), a Lake dependency pinned to
+commit adacdd46020588cdc3c6ae342604c82ca3940d18. Only its proved theorems are used.
