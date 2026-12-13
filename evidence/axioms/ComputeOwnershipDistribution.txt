@@ -1,0 +1,5 @@
+'ComputeOwnershipDistribution.fair_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.grant_dilutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.dividends_by_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.fee_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.losses_by_share' depends on axioms: [propext, Classical.choice, Quot.sound]
