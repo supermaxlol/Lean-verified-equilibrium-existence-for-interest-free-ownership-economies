@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 960,
-  "audited_endpoints": 6911,
+  "module_count": 961,
+  "audited_endpoints": 6918,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17313,6 +17313,24 @@
         "StochasticOptimal.val_le",
         "StochasticOptimal.limit_le",
         "StochasticOptimal.policy_attains"
+      ],
+      "lint_warnings": 0
+    },
+    "ConcaveDecentral": {
+      "stage": 1119,
+      "title": "CONCAVE_DECENTRAL",
+      "source": "formal/ConcaveDecentral.lean",
+      "source_sha256": "d72164cc49fa0203fb69ec58aeb381767c1acc3c9b2c8205a825e6df5ceb209b",
+      "audit_log": "evidence/axioms/ConcaveDecentral.txt",
+      "audit_log_sha256": "38115f573e2bf91a49d3ad4bdaf518901271d56c7edd3fce591d3ccbacc352db",
+      "audited_declarations": [
+        "ConcaveDecentral.tele_eq",
+        "ConcaveDecentral.gain_tele",
+        "ConcaveDecentral.household_optimal",
+        "ConcaveDecentral.planner_budget",
+        "ConcaveDecentral.planner_is_equilibrium",
+        "ConcaveDecentral.equilibrium_is_planner",
+        "ConcaveDecentral.equilibrium_is_optimum"
       ],
       "lint_warnings": 0
     }

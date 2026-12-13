@@ -44,3 +44,5 @@ which starts are fixed points of `g` is not computed, and the optimum is not dec
 Convergence or boundedness of the time-varying-technology path. Monotone convergence of the Class A
 path, or that it never reaches `K*` in finite time. Optimal saving in the economy with endogenous
 labour and shares (still **OPEN**, Stage 1021). Log or CRRA utility with `σ ≥ 1` in Class B.
+
+Update (Stage 1119): the decentralisation half of Class B. A positive path with Euler supergradients and transversality is both a competitive equilibrium and the unique optimum, for any concave utility. Existence of those supergradients for the optimum stays open.
