@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 924,
-  "audited_endpoints": 6722,
+  "module_count": 934,
+  "audited_endpoints": 6761,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -16728,6 +16728,155 @@
         "IntegratedNetwork.network_equilibrium",
         "IntegratedNetwork.income_identity",
         "IntegratedNetwork.owners_get_residual"
+      ],
+      "lint_warnings": 0
+    },
+    "ControlRights": {
+      "stage": 1080,
+      "title": "CONTROL_RIGHTS",
+      "source": "formal/ControlRights.lean",
+      "source_sha256": "a145da9e2d97e19d3a176bf281134462961c1a06b75882a0e06d53947ea2b927",
+      "audit_log": "evidence/axioms/ControlRights.txt",
+      "audit_log_sha256": "e008bf498aeff0be31004ad5a78c8e41ab9b49990587b1ecdd5b0eff75de9087",
+      "audited_declarations": [
+        "ControlRights.aligned_iff",
+        "ControlRights.wedge_destroys",
+        "ControlRights.outside_loss",
+        "ControlRights.no_stake_follows_benefit"
+      ],
+      "lint_warnings": 0
+    },
+    "VotingPower": {
+      "stage": 1081,
+      "title": "VOTING_POWER",
+      "source": "formal/VotingPower.lean",
+      "source_sha256": "7c5e04d1bb7fc7ac414bff9c397549762c6f42a4d3ac0675aed94e85dfc62c39",
+      "audit_log": "evidence/axioms/VotingPower.txt",
+      "audit_log_sha256": "d42e097f7ea1614bc0f0cd27ee52a0f9f22f504d39ede03e6bd48a19bc932cba",
+      "audited_declarations": [
+        "VotingPower.quota_proper",
+        "VotingPower.single_decisive_iff",
+        "VotingPower.complement_blocks",
+        "VotingPower.decisive_mono"
+      ],
+      "lint_warnings": 0
+    },
+    "CoalitionBargaining": {
+      "stage": 1082,
+      "title": "COALITION_BARGAINING",
+      "source": "formal/CoalitionBargaining.lean",
+      "source_sha256": "328a3c1fe46cbb5f611ea8e4b1f0693f5231a3abf1fcd5e921a11a43adbf291c",
+      "audit_log": "evidence/axioms/CoalitionBargaining.txt",
+      "audit_log_sha256": "28f0f0c9822334a310f3c2016e27330db9730d3f24b4715737ea97cd9e2db7f1",
+      "audited_declarations": [
+        "CoalitionBargaining.nash_split_best",
+        "CoalitionBargaining.nash_split_unique",
+        "CoalitionBargaining.nash_split_ir",
+        "CoalitionBargaining.outside_option_helps"
+      ],
+      "lint_warnings": 0
+    },
+    "CaptureConcentration": {
+      "stage": 1083,
+      "title": "CAPTURE_CONCENTRATION",
+      "source": "formal/CaptureConcentration.lean",
+      "source_sha256": "a328a4822860ca224864ecb761b8f0a8fb1867486fb280658bcffad36b9d70e1",
+      "audit_log": "evidence/axioms/CaptureConcentration.txt",
+      "audit_log_sha256": "f2aa0244b3bd131487249f2681ad3f1ad47ba4ddbbfd2a5e902cd29f579e8349",
+      "audited_declarations": [
+        "CaptureConcentration.herfindahl_ge",
+        "CaptureConcentration.herfindahl_le_max",
+        "CaptureConcentration.herfindahl_le_one",
+        "CaptureConcentration.majority_floor"
+      ],
+      "lint_warnings": 0
+    },
+    "UnilateralControl": {
+      "stage": 1084,
+      "title": "UNILATERAL_CONTROL",
+      "source": "formal/UnilateralControl.lean",
+      "source_sha256": "ff151912f2e6d04fbb424f4b7857661e8ff245e107bdc9ed55f66b8a74258f2d",
+      "audit_log": "evidence/axioms/UnilateralControl.txt",
+      "audit_log_sha256": "e0ad39021fd045877020070ef2c2412699a24321425ea8ed5e824e1c9bd6ba6b",
+      "audited_declarations": [
+        "UnilateralControl.no_dictator_of_bound",
+        "UnilateralControl.cap_blocks",
+        "UnilateralControl.cap_dictator_contrast"
+      ],
+      "lint_warnings": 0
+    },
+    "AccessFinance": {
+      "stage": 1085,
+      "title": "ACCESS_FINANCE",
+      "source": "formal/AccessFinance.lean",
+      "source_sha256": "05f1046e13dd87b85e98291af566d64d08f59abed404d12004b3613367564c01",
+      "audit_log": "evidence/axioms/AccessFinance.txt",
+      "audit_log_sha256": "fc8d40a1e20aedd558261fd9d6af529b2171ea2ed47aa577b924976ee877bfd6",
+      "audited_declarations": [
+        "AccessFinance.whole_unit_excludes",
+        "AccessFinance.fractional_access",
+        "AccessFinance.fractional_proportional",
+        "AccessFinance.pooled_access"
+      ],
+      "lint_warnings": 0
+    },
+    "Inheritance": {
+      "stage": 1086,
+      "title": "INHERITANCE",
+      "source": "formal/Inheritance.lean",
+      "source_sha256": "8145c0462b3ede179e9d31d1bd947b889a9f8b6415638b7754a51e57935b05ea",
+      "audit_log": "evidence/axioms/Inheritance.txt",
+      "audit_log_sha256": "6cb4b037bcf7628c805874a8375819d5efa6683b85dbf2923a486a871177c905",
+      "audited_declarations": [
+        "Inheritance.division_closed",
+        "Inheritance.division_vanishes",
+        "Inheritance.levy_closed",
+        "Inheritance.levy_converges",
+        "Inheritance.levy_total",
+        "Inheritance.no_levy_persists"
+      ],
+      "lint_warnings": 0
+    },
+    "TaxRedistribution": {
+      "stage": 1087,
+      "title": "TAX_REDISTRIBUTION",
+      "source": "formal/TaxRedistribution.lean",
+      "source_sha256": "2e2e40be65874578bb70b4f47374f999c17c082cd2a7cbd071658f5e8b8fa587",
+      "audit_log": "evidence/axioms/TaxRedistribution.txt",
+      "audit_log_sha256": "98ffb2519dcb484e91a893f4eaf127ff0435e732a9531aaad9549e9f3e1836e8",
+      "audited_declarations": [
+        "TaxRedistribution.post_total",
+        "TaxRedistribution.post_gap",
+        "TaxRedistribution.post_rank",
+        "TaxRedistribution.infrastructure_budget"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernanceComparison": {
+      "stage": 1088,
+      "title": "GOVERNANCE_COMPARISON",
+      "source": "formal/GovernanceComparison.lean",
+      "source_sha256": "4823705f23adf6314c63a92656f797dcaadcad4c2bca51343b8f2da9e63b7055",
+      "audit_log": "evidence/axioms/GovernanceComparison.txt",
+      "audit_log_sha256": "e891f590d039dde9d98a05bac566d6cbefd36f696b29dd2941130abd75a9fc87",
+      "audited_declarations": [
+        "GovernanceComparison.mix_total",
+        "GovernanceComparison.mix_floor",
+        "GovernanceComparison.mix_gap",
+        "GovernanceComparison.mix_tradeoff"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernanceWelfareTheorem": {
+      "stage": 1089,
+      "title": "GOVERNANCE_WELFARE_THEOREM",
+      "source": "formal/GovernanceWelfareTheorem.lean",
+      "source_sha256": "06687309d88e9587595f9d7232f001996276d15bb42a49f2703453af9715ff3b",
+      "audit_log": "evidence/axioms/GovernanceWelfareTheorem.txt",
+      "audit_log_sha256": "14dc128b1cdf92ed2e275652286f4690643cca0483307022cf2a447e5dbaa4cf",
+      "audited_declarations": [
+        "GovernanceWelfareTheorem.governance_welfare",
+        "GovernanceWelfareTheorem.capture_without_rules"
       ],
       "lint_warnings": 0
     }

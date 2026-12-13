@@ -1,0 +1,4 @@
+'ControlRights.aligned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.wedge_destroys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.outside_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.no_stake_follows_benefit' depends on axioms: [propext, Classical.choice, Quot.sound]
