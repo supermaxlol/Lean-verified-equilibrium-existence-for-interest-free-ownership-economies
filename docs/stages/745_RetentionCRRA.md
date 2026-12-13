@@ -18,3 +18,5 @@ CRRA level. Still OPEN: concavity of continuation values inside 711's infinite l
 reward, affine transitions). The limit of value iteration from a concave start is concave. So inside the loop the value of
 the retention rate is concave, and the median vote is strategy-proof and undefeated (`loop_vote`). Still open:
 convergence of value iteration for CRRA γ ≠ 1 on a continuum of states.
+
+Update (Stage 1115): the remaining open item is closed. Stage 768's CRRA value is the limit of value iteration on a continuum of wealth levels, and it is concave and continuous, so Stage 757's loop vote applies to CRRA households for every `γ ≠ 1`. Strategic voting beyond misreporting one's ideal rate stays OPEN.

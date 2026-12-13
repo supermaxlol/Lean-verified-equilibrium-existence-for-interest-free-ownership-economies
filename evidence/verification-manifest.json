@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 956,
-  "audited_endpoints": 6893,
+  "module_count": 957,
+  "audited_endpoints": 6895,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17251,6 +17251,19 @@
         "CRRATreeBellman.util_le",
         "CRRATreeBellman.limit_le",
         "CRRATreeBellman.hold_attains"
+      ],
+      "lint_warnings": 0
+    },
+    "RetentionLoopCRRA": {
+      "stage": 1115,
+      "title": "RETENTION_LOOP_C_R_R_A",
+      "source": "formal/RetentionLoopCRRA.lean",
+      "source_sha256": "3954703e5dd87073ad3578a53f2463702cd6aecd9498ccbec58eae02d197c1d9",
+      "audit_log": "evidence/axioms/RetentionLoopCRRA.txt",
+      "audit_log_sha256": "ff232eea6057e237c75acce5cd5c22670f5574d760d63760c8e10fa96022dbb4",
+      "audited_declarations": [
+        "RetentionLoopCRRA.value_concave_continuous",
+        "RetentionLoopCRRA.crra_loop_vote"
       ],
       "lint_warnings": 0
     }
