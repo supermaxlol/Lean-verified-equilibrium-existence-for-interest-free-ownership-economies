@@ -1,0 +1,5 @@
+'CertifiedAlgorithms.lower_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.upper_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.certified_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.iterate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.bisection_width' depends on axioms: [propext, Classical.choice, Quot.sound]

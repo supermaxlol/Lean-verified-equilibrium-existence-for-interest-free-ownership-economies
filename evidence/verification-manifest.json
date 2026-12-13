@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 934,
-  "audited_endpoints": 6761,
+  "module_count": 941,
+  "audited_endpoints": 6811,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -16877,6 +16877,133 @@
       "audited_declarations": [
         "GovernanceWelfareTheorem.governance_welfare",
         "GovernanceWelfareTheorem.capture_without_rules"
+      ],
+      "lint_warnings": 0
+    },
+    "CertifiedAlgorithms": {
+      "stage": 1090,
+      "title": "CERTIFIED_ALGORITHMS",
+      "source": "formal/CertifiedAlgorithms.lean",
+      "source_sha256": "3678c03dd0fc0be80a6ef7bd5206726314e5fd74af5ad28216bafbb1cdb14e0f",
+      "audit_log": "evidence/axioms/CertifiedAlgorithms.txt",
+      "audit_log_sha256": "6e02e57516da3d9ed0e21b93d5f2a9474f94ca4905f3ad7774546be674668c80",
+      "audited_declarations": [
+        "CertifiedAlgorithms.lower_certificate",
+        "CertifiedAlgorithms.upper_certificate",
+        "CertifiedAlgorithms.certified_bounds",
+        "CertifiedAlgorithms.iterate_lower",
+        "CertifiedAlgorithms.bisection_width"
+      ],
+      "lint_warnings": 0
+    },
+    "ErrorBounds": {
+      "stage": 1091,
+      "title": "ERROR_BOUNDS",
+      "source": "formal/ErrorBounds.lean",
+      "source_sha256": "4528ca93bfddab6ffbcb84d9a6b0f045ccc26ffb9779956d81dc70d1b51f695e",
+      "audit_log": "evidence/axioms/ErrorBounds.txt",
+      "audit_log_sha256": "7b98d0629ad34510f76b89f33637680e8babf00a9ef0a421cf0b8b386fb116a3",
+      "audited_declarations": [
+        "ErrorBounds.a_posteriori",
+        "ErrorBounds.a_priori",
+        "ErrorBounds.steps_suffice"
+      ],
+      "lint_warnings": 0
+    },
+    "IntervalParameters": {
+      "stage": 1092,
+      "title": "INTERVAL_PARAMETERS",
+      "source": "formal/IntervalParameters.lean",
+      "source_sha256": "b2d4cc4573ae2b7cfb9dd1b5fb6942928fe9d6fa87c918c20e997a8c7409522f",
+      "audit_log": "evidence/axioms/IntervalParameters.txt",
+      "audit_log_sha256": "cba200c0ac659b447df230f23b83bca7e2df37a93612054d6a3a306640cff115",
+      "audited_declarations": [
+        "IntervalParameters.add_mem",
+        "IntervalParameters.mul_mem_nonneg",
+        "IntervalParameters.mono_mem",
+        "IntervalParameters.steady_capacity_mem"
+      ],
+      "lint_warnings": 0
+    },
+    "ParameterRobustness": {
+      "stage": 1093,
+      "title": "PARAMETER_ROBUSTNESS",
+      "source": "formal/ParameterRobustness.lean",
+      "source_sha256": "abb8036186b6667ebee9bfc6affcaba8ce74bbb5c5ef5ca134290c881ee7457c",
+      "audit_log": "evidence/axioms/ParameterRobustness.txt",
+      "audit_log_sha256": "03968c0bec495e602217fe64228df48c27e0da06d8f0217ef09d68cdaa0396ca",
+      "audited_declarations": [
+        "ParameterRobustness.mulVec_add_smul",
+        "ParameterRobustness.output_upper_robust",
+        "ParameterRobustness.output_lower_robust",
+        "ParameterRobustness.output_robust"
+      ],
+      "lint_warnings": 0
+    },
+    "ConstitutionComparison": {
+      "stage": 1094,
+      "title": "CONSTITUTION_COMPARISON",
+      "source": "formal/ConstitutionComparison.lean",
+      "source_sha256": "c46973a4d857707185831b61743e60afac11d31f607d68a78559a05a8e1d5c45",
+      "audit_log": "evidence/axioms/ConstitutionComparison.txt",
+      "audit_log_sha256": "b8ccdd03dbac61a986d129c12c18af0463761619c428918207dddd18ddaa3cc6",
+      "audited_declarations": [
+        "ConstitutionComparison.no_dominance",
+        "ConstitutionComparison.ownership_vs_debt"
+      ],
+      "lint_warnings": 0
+    },
+    "SoftwareRefinement": {
+      "stage": 1097,
+      "title": "SOFTWARE_REFINEMENT",
+      "source": "formal/SoftwareRefinement.lean",
+      "source_sha256": "7521c9d7d7d34e12ca765a3263b30ffafa351b361ead17836bda44e6bcafab68",
+      "audit_log": "evidence/axioms/SoftwareRefinement.txt",
+      "audit_log_sha256": "3b12b5e7b3b15d9b9a5eae8804cef05e3c70d60561842d35e3398b26985a49ec",
+      "audited_declarations": [
+        "SoftwareRefinement.wfAcc_eq",
+        "SoftwareRefinement.wfImpl_eq",
+        "SoftwareRefinement.wfImpl_sum",
+        "SoftwareRefinement.wfImpl_senior",
+        "SoftwareRefinement.wf_example",
+        "SoftwareRefinement.mixQ_refines"
+      ],
+      "lint_warnings": 0
+    },
+    "VerificationAtlas": {
+      "stage": 1099,
+      "title": "VERIFICATION_ATLAS",
+      "source": "formal/VerificationAtlas.lean",
+      "source_sha256": "8dd82c67661294341bb4bb2d0285d00a1595d8d27edeea37aaa3e680bb8bf6d6",
+      "audit_log": "evidence/axioms/VerificationAtlas.txt",
+      "audit_log_sha256": "a1f1d6c4007e56f453e59e95ca7089b104640401ede294b1379e8eca9a50edc1",
+      "audited_declarations": [
+        "VerificationAtlas.n01_price_not_probability",
+        "VerificationAtlas.n02_false_recognised",
+        "VerificationAtlas.n03_par_trilemma",
+        "VerificationAtlas.n04_reversed_unpaid",
+        "VerificationAtlas.n05_no_convergence_flip",
+        "VerificationAtlas.n06_beliefs_move_prices",
+        "VerificationAtlas.n07_closing_loses",
+        "VerificationAtlas.n08_aggregate_risk",
+        "VerificationAtlas.n09_flip_boundary",
+        "VerificationAtlas.n10_uninformative",
+        "VerificationAtlas.n11_no_audit",
+        "VerificationAtlas.n12_budget_short",
+        "VerificationAtlas.n13_common_error_floor",
+        "VerificationAtlas.n14_myopic_fails",
+        "VerificationAtlas.n15_deep_chain",
+        "VerificationAtlas.n16_no_replacement",
+        "VerificationAtlas.n17_linear_corner",
+        "VerificationAtlas.n18_unproductive",
+        "VerificationAtlas.n19_capture",
+        "VerificationAtlas.n20_whole_units",
+        "VerificationAtlas.n21_no_levy",
+        "VerificationAtlas.n22_no_dominance",
+        "VerificationAtlas.g01_unique_output",
+        "VerificationAtlas.g04_error_bound",
+        "VerificationAtlas.g05_interval",
+        "VerificationAtlas.g06_refinement"
       ],
       "lint_warnings": 0
     }
