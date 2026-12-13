@@ -8,21 +8,21 @@
 <link rel="canonical" href="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can an economy run on ownership instead of interest? Proved, and machine-checked.">
-<meta property="og:description" content="884 Lean 4 modules, 6453 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
+<meta property="og:description" content="961 Lean 4 modules, 6918 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
 <meta property="og:url" content="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta name="twitter:card" content="summary">
 <meta name="citation_title" content="Lean-verified equilibrium existence for interest-free ownership economies">
 <meta name="citation_author" content="Ahmed, Shehzad">
-<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_publication_date" content="2026/12/13">
 <meta name="citation_doi" content="10.5281/zenodo.23836096">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareSourceCode",
  "name":"Lean-verified equilibrium existence for interest-free ownership economies",
- "description":"Machine-checked proof that an economy can run on ownership instead of interest: competitive equilibrium exists with no interest rate. Release 2.29: 884 Lean 4 modules, 6,453 audited declarations.",
+ "description":"Machine-checked proof that an economy can run on ownership instead of interest: competitive equilibrium exists with no interest rate. Release 2.30: 961 Lean 4 modules, 6,918 audited declarations.",
  "author":{"@type":"Person","name":"Shehzad Ahmed","identifier":"https://orcid.org/0009-0007-3538-6811"},
  "codeRepository":"https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies",
  "programmingLanguage":"Lean 4","license":"https://opensource.org/licenses/MIT",
- "identifier":"https://doi.org/10.5281/zenodo.23836096","version":"2.29","softwareVersion":"2.29","datePublished":"2026-12-12","dateModified":"2026-12-12",
+ "identifier":"https://doi.org/10.5281/zenodo.23836096","version":"2.30","softwareVersion":"2.30","datePublished":"2026-12-13","dateModified":"2026-12-13",
  "keywords":"Islamic finance, interest-free finance, riba-free, general equilibrium, Arrow-Debreu, Sonnenschein-Mantel-Debreu, Lean 4, formal verification"}
 </script>
 <style>
@@ -40,7 +40,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 </head>
 <body><main>
 <h1>Can an economy run on ownership instead of interest?</h1>
-<p class="lede">We proved that it can, and a computer checked every step: 884 Lean 4 modules, 6,453 audited results, using only the three standard axioms of mathematics.</p>
+<p class="lede">We proved that it can, and a computer checked every step: 961 Lean 4 modules, 6,918 audited results, using only the three standard axioms of mathematics.</p>
 <div class="links">
 <a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies">Source on GitHub</a>
 <a href="https://doi.org/10.5281/zenodo.23836096">Archived release (DOI)</a>
@@ -70,7 +70,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li><strong>Transition paths, chosen labour, and the tie split (v2.27).</strong> The economy can now be followed from any starting capital: with full depreciation the optimal path invests the share &alpha;&beta; of output and converges to the stationary stock, and with partial depreciation a fixed saving share does the same. Households choose their hours: wage-only households work the same hours at any wage, capital holders work less, and with unequal saving fractions the most frugal saver takes everything under pro-rata issuance, while an equal part gives two savers a unique steady split.</li>
 <li><strong>Many savers settle, labour solved jointly, and Ramsey optimality (v2.28).</strong> The two-saver share path reaches its unique split from any start. With any number of savers, the stationary split exists, is unique, and orders shares by saving fraction. Labour, wages and capital are solved together at the stationary state, uniquely, with the holder&rsquo;s hours decided by deep parameters. And with partial depreciation, Euler plus transversality is enough for optimality.</li>
 <li><strong>The ownership economy put together (v2.29).</strong> With any number of savers, the share path reaches its one resting split from every start, at a geometric rate. Households, the enterprise, issuance, wages and prices now sit in one economy: it has one stationary state, reaches it from every start, and keeps every share above a positive floor. This holds with a constant saving share and given saving fractions. Optimal saving is proved for one household with bounded utility; log utility is open, growth comes only from technology outside the model, and fiat money has no positive value outside overlapping generations.</li>
-<li><strong>Checked from scratch.</strong> All 884 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
+<li><strong>Finance, risk and chosen saving (v2.30).</strong> The institutions of interest-free finance are now proved to work together: when the evidence is honest, only events that happened are paid, settlement never goes backwards, and the settled amount funds production with no interest paid. Shocks follow a Markov chain, and every finite chain has a stationary law. Owners&rsquo; saving is now chosen: the saving share is pinned at the stationary state, owners save the fraction &beta; of wealth along any path of returns, and under shocks with full depreciation saving &alpha;&beta; of output is optimal. Risk aversion beyond log utility is covered for precaution, asset prices and demand. Saving by workers, the planner with partial depreciation under shocks, and one dynamic equilibrium that joins all parts are still open.</li>
+<li><strong>Checked from scratch.</strong> All 961 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
 </ul>
 <h2>Why it matters</h2>
 <p>For Islamic finance, a price-setting rule that borrows from no interest benchmark. For an automated economy, where machines earn more of the income, proof that an economy of owners can clear. For economics, the loan contract removed and equilibrium still found.</p>
