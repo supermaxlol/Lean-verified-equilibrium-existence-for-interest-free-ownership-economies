@@ -1,0 +1,7 @@
+'WorkerSaving.total_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.worker_gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.carry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.saves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.constant_saves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.no_borrowing_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.borrowing_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
