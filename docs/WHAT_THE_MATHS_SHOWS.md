@@ -5,7 +5,7 @@ foundations to what the models say *against* the interest-free case. Stage numbe
 to `docs/stages/` (Stages 250 on) and to `docs/PROGRAMME_STATUS.md` (earlier stages).
 Each stage states its own setting and limits; read them before quoting a result.
 
-## Where we stand (v2.29, December 2026)
+## Where we stand (v2.30, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, a complete economy that runs on
 ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
@@ -50,10 +50,18 @@ What has been proved, from the ground up:
    `productive_ownership`, Stages 984–1028). This is proved with a constant saving share `s`,
    given saving fractions `κ_i` and given incomes `m_i` in the hours decision. Those are its
    limits.
+7. **The given parts start to be chosen.** Saving and dividend income in hours now come from
+   households' problems at the stationary state (Stages 1106–1107). Along the transition, owners'
+   saving is derived and optimal for the returns the economy produces (1116–1117). Under shocks,
+   saving `αβ` beats every plan (1118), and for any concave utility the optimum is a market
+   equilibrium when Euler conditions hold (1119). Around the core, v2.30 adds uncertainty, evidence,
+   Event-State-Contract finance, productive networks and governance, and joins the ESC chain to
+   production and issuance (1040–1105). One dynamic equilibrium joining all of these is the next
+   milestone.
 
 **Why this is not nothing.**
 
-- **Scale.** 884 Lean modules and 6,453 audited results, each resting only on the three standard
+- **Scale.** 961 Lean modules and 6,918 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -338,6 +346,51 @@ What they do not show:
 - **Stability is proved for this economy only.** Global convergence holds with a constant saving
   share, given saving fractions and incomes, `0 < δ < 1` and an equal part in issuance (`λ < 1`). It
   is not claimed for other saving rules.
+
+## 19. Around the core, and the given parts chosen (Stages 1040–1119)
+
+What the v2.30 stages show, in plain words. Each claim holds in the stated setting; the stage notes
+give the exact conditions and labels.
+
+- **Uncertainty (1040–1049, 1108, 1110, 1118).** Markov shocks to productivity and depreciation, log
+  saving under uncertainty, beliefs, incomplete and contingent markets. Every finite Markov kernel has a
+  stationary law (1110). With production, full depreciation and log utility, saving `αβ` of output is
+  optimal against every plan that meets transversality (1118). Existence with many households and
+  production under uncertainty, and `δ < 1`, stay open (1046, 1108, PARTIAL).
+- **Evidence and trust (1050–1059).** Error rates, deterrence exactly when `G ≤ aF`, proper scoring,
+  audit budgets, unravelling of withheld evidence, correlated attesters, appeals and reputation. One
+  equilibrium for evidence quality and financing is PARTIAL (1059).
+- **Event-State-Contract finance (1060–1069).** Events, admission by an authorised quorum in time,
+  recognition, rights, contracts, claims and waterfalls, disputes and finality. Every payment traces
+  back to a formed contract, a recorded event admitted on evidence, consent and a final unreversed
+  event (1069). Recognition is not truth: a dishonest quorum can make a false event paid.
+- **Productive networks (1070–1079).** Leontief networks with unique gross output, chains,
+  bottlenecks, replacement, sector investment, cross-ownership values, factor allocation and
+  resilience. The return `π` and the wage `w` are given (1079, PARTIAL).
+- **Governance (1080–1089).** Control and cash-flow rights, voting quotas, Nash bargaining,
+  concentration, caps against unilateral control, inheritance, levies and payout floors, joined by
+  conjunction only (1089, PARTIAL).
+- **Verification tools (1090–1099).** Certified output bounds, a posteriori error bounds, interval
+  parameters and robustness; no single best constitution (1094, NEGATIVE); refinement to executable
+  code for two functions (1097); an atlas of 22 NEGATIVE boundaries (1099). Stages 1095, 1096 and 1098
+  are data and simulation work and are not in Lean.
+- **ESC finance in the productive economy (1100–1105).** Under the honesty bound every paid event
+  happened, claims keep their totals, settlement buys ownership units, investment funds capacity, and
+  no interest is paid. The settled amount is assumed equal to the investment (1105, PARTIAL).
+- **Household choice (1106–1107, 1109, 1116–1117, 1119).** Saving `s = s*` and dividends inside the
+  hours decision at the stationary state (1106, 1107). The stationary equilibrium is the reproduction
+  path at `s*` (1109, PARTIAL). A log owner's rule is optimal for any path of returns (1116). Along the
+  transition owners save `s_t = αβ - (1-β)(1-δ)K_t/Y_t`, so with `δ < 1` a constant share is not their
+  choice off the stationary state (1117, PARTIAL, with a NEGATIVE part). With any concave utility the
+  optimum and the market equilibrium coincide whenever Euler supergradients and transversality hold
+  (1119, PARTIAL).
+- **CRRA households (1111–1115).** Precautionary saving at every CRRA level; the ownership tree has a
+  unique price-dividend ratio, and holding it is optimal for every `γ ≠ 1` (1114); demand moves
+  continuously with state prices; the retention vote works inside the infinite loop.
+- Not claimed: one dynamic equilibrium joining ESC claims, production, household choice and
+  governance; the settled amount derived from market clearing (1105); the holdings `κ_i`, which the
+  Euler equality leaves undetermined; network prices from households' choices (1079); optimal saving
+  under shocks with `δ < 1`; Euler supergradients for the Class B optimum (1119).
 
 ## Synthesis
 
