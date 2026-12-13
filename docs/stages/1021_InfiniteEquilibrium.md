@@ -32,3 +32,5 @@ prices) is **OPEN**.
 
 Optimality of household consumption over the infinite horizon; transversality; dividend income
 in the hours decision; uniqueness of the stationary split with `λ = 1` (it fails, Stage 1023).
+
+Update (Stage 1117): the constant saving share used here agrees with log owners' choice only at the stationary capital-output ratio when `δ < 1` (NEGATIVE). Stage 1117 gives the owner-chosen path instead.

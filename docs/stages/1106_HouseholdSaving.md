@@ -16,3 +16,5 @@ Status: **PROVED (stationary state)**.
 ## Not claimed
 
 Saving along the transition: the fixed point that makes saving optimal at every date of a non-stationary path is OPEN. The fractions `κ_i` are not pinned: with `β R = 1` every constant holding is optimal, so any stationary split is consistent with choice.
+
+Update (Stage 1117): for owners who live on returns, saving along the transition is now derived at every date: `s_t = α β - (1 - β)(1 - δ) K_t / Y_t`, which equals `s*` exactly at the stationary capital-output ratio. A constant share is not the owners' choice off the stationary state when `δ < 1`. Workers' saving along the transition stays OPEN.

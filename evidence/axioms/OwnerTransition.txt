@@ -1,0 +1,4 @@
+'OwnerTransition.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerTransition.policy_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerTransition.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerTransition.policy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

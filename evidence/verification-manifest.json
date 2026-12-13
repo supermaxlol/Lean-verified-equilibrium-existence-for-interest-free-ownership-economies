@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 957,
-  "audited_endpoints": 6895,
+  "module_count": 959,
+  "audited_endpoints": 6904,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17264,6 +17264,37 @@
       "audited_declarations": [
         "RetentionLoopCRRA.value_concave_continuous",
         "RetentionLoopCRRA.crra_loop_vote"
+      ],
+      "lint_warnings": 0
+    },
+    "OwnerTransition": {
+      "stage": 1116,
+      "title": "OWNER_TRANSITION",
+      "source": "formal/OwnerTransition.lean",
+      "source_sha256": "16b558ac54a00642774188bbe5a00105aa76bdf6585b23621aeb1e21242b6242",
+      "audit_log": "evidence/axioms/OwnerTransition.txt",
+      "audit_log_sha256": "3ac7dd269646f0642513b8ea3ae64a996721927167cbf8b2883712b403b92ac6",
+      "audited_declarations": [
+        "OwnerTransition.budget",
+        "OwnerTransition.policy_euler",
+        "OwnerTransition.gain_bound",
+        "OwnerTransition.policy_optimal"
+      ],
+      "lint_warnings": 0
+    },
+    "OwnerSavingPath": {
+      "stage": 1117,
+      "title": "OWNER_SAVING_PATH",
+      "source": "formal/OwnerSavingPath.lean",
+      "source_sha256": "dfc51282533d807bc0b921ab19d80ec9a22ba26fa8bde50c577efd260200231a",
+      "audit_log": "evidence/axioms/OwnerSavingPath.txt",
+      "audit_log_sha256": "c353caccf83344691246e474af108dcc94bff859f184f5ec229417b02dfc6d9f",
+      "audited_declarations": [
+        "OwnerSavingPath.owner_optimal",
+        "OwnerSavingPath.saving_share",
+        "OwnerSavingPath.full_depreciation",
+        "OwnerSavingPath.share_eq_sstar_iff",
+        "OwnerSavingPath.constant_share_negative"
       ],
       "lint_warnings": 0
     }
