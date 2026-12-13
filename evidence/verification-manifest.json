@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 961,
-  "audited_endpoints": 6918,
+  "module_count": 962,
+  "audited_endpoints": 6925,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17331,6 +17331,24 @@
         "ConcaveDecentral.planner_is_equilibrium",
         "ConcaveDecentral.equilibrium_is_planner",
         "ConcaveDecentral.equilibrium_is_optimum"
+      ],
+      "lint_warnings": 0
+    },
+    "NetworkPrices": {
+      "stage": 1120,
+      "title": "NETWORK_PRICES",
+      "source": "formal/NetworkPrices.lean",
+      "source_sha256": "4a3bdc5328abee85dea0b2d7df09eb7da19362677a13c6a7d2111f0e793aa711",
+      "audit_log": "evidence/axioms/NetworkPrices.txt",
+      "audit_log_sha256": "40be3c2fa3162aa652eb7381f7626223c9cddf0f8c1a13a6d5fd7a870ef3d158",
+      "audited_declarations": [
+        "NetworkPrices.owners_stationary",
+        "NetworkPrices.prices_unique",
+        "NetworkPrices.prices_scale",
+        "NetworkPrices.wage_numeraire",
+        "NetworkPrices.frontier",
+        "NetworkPrices.wage_falls",
+        "NetworkPrices.network_prices"
       ],
       "lint_warnings": 0
     }
