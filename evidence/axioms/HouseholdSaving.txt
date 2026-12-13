@@ -1,0 +1,5 @@
+'HouseholdSaving.rent_capital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdSaving.stationary_rent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdSaving.saving_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdSaving.constant_plan_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdSaving.aggregate_consumption' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -38,6 +38,8 @@ Status: **PARTIAL.** Every component is **PROVED** for the economy of Stage 1024
 has a constant saving share `s` and given fractions `κ_i`, and the hours decision uses the given
 incomes `m_i`. These are the two places where the theorem is partial.
 
+Update (Stages 1106-1107): at the stationary state, `s` is derived from household choice (`s = s*` is the only saving share whose stationary state households keep), and `m_i` is each type's own dividend income. Saving and dividends along the transition remain OPEN, and `κ_i` are not pinned by choice.
+
 ## Not claimed (OPEN)
 
 That `s` and `κ_i` come from the households' intertemporal

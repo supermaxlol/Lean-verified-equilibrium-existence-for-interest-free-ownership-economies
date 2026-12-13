@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 948,
-  "audited_endpoints": 6835,
+  "module_count": 950,
+  "audited_endpoints": 6846,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17105,6 +17105,39 @@
       "audited_declarations": [
         "MarkovStationary.step_law",
         "MarkovStationary.exists_stationary"
+      ],
+      "lint_warnings": 0
+    },
+    "HouseholdSaving": {
+      "stage": 1106,
+      "title": "HOUSEHOLD_SAVING",
+      "source": "formal/HouseholdSaving.lean",
+      "source_sha256": "fa840fb910212ae1b0a919735dccded337796961c80dc95b00142a6e8b57ed8e",
+      "audit_log": "evidence/axioms/HouseholdSaving.txt",
+      "audit_log_sha256": "69e9931429b96719e1da2c58ae7fc1ecd1e4fdb94b913c0181b7bf65ded5df38",
+      "audited_declarations": [
+        "HouseholdSaving.rent_capital",
+        "HouseholdSaving.stationary_rent",
+        "HouseholdSaving.saving_pinned",
+        "HouseholdSaving.constant_plan_optimal",
+        "HouseholdSaving.aggregate_consumption"
+      ],
+      "lint_warnings": 0
+    },
+    "DividendHours": {
+      "stage": 1107,
+      "title": "DIVIDEND_HOURS",
+      "source": "formal/DividendHours.lean",
+      "source_sha256": "ef8b99dac10a8349fcfb84b32f2a0328cf227b0fd6c8c5bda7bc6c665bc2951e",
+      "audit_log": "evidence/axioms/DividendHours.txt",
+      "audit_log_sha256": "a81ba94fcb03dbc3cb9caf0132b2b06dcfe491d142b11e78a5cd4169754fcfc7",
+      "audited_declarations": [
+        "DividendHours.lopt_continuous_income",
+        "DividendHours.supply_continuous",
+        "DividendHours.supply_antitone",
+        "DividendHours.labour_fixed",
+        "DividendHours.output_scale",
+        "DividendHours.dividend_equilibrium"
       ],
       "lint_warnings": 0
     }

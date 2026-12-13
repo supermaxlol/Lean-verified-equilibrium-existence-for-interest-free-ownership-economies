@@ -1,0 +1,18 @@
+# Stage 1106: HouseholdSaving (saving from household choice at the stationary state)
+
+File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (5 audited declarations; imports `IntegratedStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `rent_capital`, `stationary_rent`: rent times capital is `α` times output, so at a stationary state `r = α δ / s`.
+* `saving_pinned`: households' Euler equation holds with constant holdings, `β (1 - δ + r) = 1`, exactly when `s = s* = α β δ / (1 - β (1 - δ))`. Household choice pins down the saving share.
+* `constant_plan_optimal`: when `β R = 1`, each household's constant plan (keep holdings, consume the net return plus wages, work `lopt` hours) is optimal among all no-borrowing plans with the same start (Stage 1011's sufficiency theorem at the stationary prices).
+* `aggregate_consumption`: net returns plus wages add up to `(1 - s)` times output.
+
+**Built on.** Stage 1011 (`HouseholdPlan.optimal`, `lopt_intra`), Stage 1015 (`IsStationary`), Stage 1003 (`lopt_mem`), Stage 1005 (`euler`).
+
+Status: **PROVED (stationary state)**.
+
+## Not claimed
+
+Saving along the transition: the fixed point that makes saving optimal at every date of a non-stationary path is OPEN. The fractions `κ_i` are not pinned: with `β R = 1` every constant holding is optimal, so any stationary split is consistent with choice.
