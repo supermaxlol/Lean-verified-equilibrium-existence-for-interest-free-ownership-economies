@@ -16,7 +16,7 @@
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
   "module_count": 948,
-  "audited_endpoints": 6834,
+  "audited_endpoints": 6835,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -2095,7 +2095,7 @@
       "stage": 261,
       "title": "ARROW_DEBREU_GENERAL",
       "source": "formal/ArrowDebreuGeneral.lean",
-      "source_sha256": "c9ba4c62746359f6b3ace5f8f6e05b3d45dee951b9f5e63b0f1b9e61ca05a59d",
+      "source_sha256": "3efedce3bdb237a0d3379bc1cd269b7ea17eb6c95e14f701cf4fab3b65ac62cf",
       "audit_log": "evidence/axioms/ArrowDebreuGeneral.txt",
       "audit_log_sha256": "d526063f18e226e5ff66723beca4f67e2713fb248bbd1398d3c36cb22b87481e",
       "audited_declarations": [
@@ -17085,11 +17085,12 @@
       "stage": 1105,
       "title": "INSTITUTIONAL_FINANCE",
       "source": "formal/InstitutionalFinance.lean",
-      "source_sha256": "85a8c83e89bafa4b1a537e62e6c22866e0b931e6ced1378bd8aa302a37b83870",
+      "source_sha256": "0960da40e70ce2c39ae7dd25cbcd4f3d7905fb158ab1c93ab27d4dbe08107ee6",
       "audit_log": "evidence/axioms/InstitutionalFinance.txt",
-      "audit_log_sha256": "e0947090385549a33955c6163bc1ccf4f6326d06a7c89b4a3d85d307b6e1aef8",
+      "audit_log_sha256": "5f41d79e8bd64359d9d71098ee3a0e6f7bdd4d8bd456f9d20e43ad6a57dfe898",
       "audited_declarations": [
         "InstitutionalFinance.institutional_finance",
+        "InstitutionalFinance.settlement_finances_issuance",
         "InstitutionalFinance.recognition_not_truth_1069"
       ],
       "lint_warnings": 0

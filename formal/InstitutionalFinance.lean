@@ -6,6 +6,7 @@ Authors: Shehzad Ahmed
 import EventsToStates
 import ContractsToProduction
 import DynamicSettlement
+import EndToEnd
 
 /-!
 # End-to-end institutional-finance theorem (Stage 1105)
@@ -37,9 +38,10 @@ pay on an event that did not happen.
 **Status: PARTIAL.** Every link above is proved. Three gaps remain.
 * The settled amount enters production as a given investment stream. It is not derived from
   household choice. Targets 1106 and 1107 address this.
-* The economy here is the network economy of Stage 1079, not the Stage 1024 economy of
-  Stage 1028. A direct import of Stage 1028 beside the institutional chain fails on a name
-  clash between two older modules (`ArrowDebreuGeneral` and `MaximumTheorem`).
+* The link to the Stage 1024 economy of Stage 1028 is \`settlement_finances_issuance\`: when
+  the settled amount at a date equals that date's investment, it equals the saving share of
+  output, it is positive, and it buys exactly the issued units \`γ_t\` at the unit price
+  \`p_t\`. That the settled amount matches investment is assumed, not derived.
 * Disputes need not end. Termination is not assumed or proved.
 
 **Not claimed.** That reporters are honest, that any real platform meets these assumptions, or
@@ -88,10 +90,21 @@ theorem institutional_finance {h : List (Event K)} {auth : Finset A} {k wd : ℕ
   exact ⟨hrec, hpaid, ⟨h1, h2⟩, ⟨h3, h4⟩,
     ContractsToProduction.claims_keep_total cs h t.paid sold f, u, cap, net⟩
 
+theorem settlement_finances_issuance {I : Type*} [Fintype I] {e : ProductiveOwnershipEconomy I}
+    (V : e.Valid) {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ}
+    (hE : e.Equilibrium K L w r γ ℓ x) (t : ℕ) {F : ℝ}
+    (hF : F = EnterpriseInvest.invest e.δ (K t) (K (t + 1))) :
+    F = IntegratedIssuance.price e.δ (K t) * γ t ∧
+      F = e.s * FactorPrices.output e.A e.α (K t) (L t) ∧ 0 < F := by
+  obtain ⟨hp, hγ, hpγ, hgoods, -, -⟩ := EndToEnd.issuanceFinances V K L w r γ ℓ x hE t
+  refine ⟨hF.trans hpγ.symm, by rw [hF]; linarith, ?_⟩
+  rw [hF, ← hpγ]; exact mul_pos hp hγ
+
 /-- Stage 1101 (NEGATIVE): recognition is not truth. -/
 alias recognition_not_truth_1069 := EventsToStates.recognition_not_truth_1069
 
 end InstitutionalFinance
 
 #print axioms InstitutionalFinance.institutional_finance
+#print axioms InstitutionalFinance.settlement_finances_issuance
 #print axioms InstitutionalFinance.recognition_not_truth_1069

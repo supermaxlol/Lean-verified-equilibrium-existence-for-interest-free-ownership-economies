@@ -1,2 +1,3 @@
 'InstitutionalFinance.institutional_finance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalFinance.settlement_finances_issuance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalFinance.recognition_not_truth_1069' depends on axioms: [propext, Quot.sound]
