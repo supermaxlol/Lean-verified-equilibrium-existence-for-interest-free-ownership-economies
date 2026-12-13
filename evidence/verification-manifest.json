@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 966,
-  "audited_endpoints": 6950,
+  "module_count": 967,
+  "audited_endpoints": 6958,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17418,6 +17418,25 @@
         "WorkerSaving.constant_saves_iff",
         "WorkerSaving.no_borrowing_optimal",
         "WorkerSaving.borrowing_needed"
+      ],
+      "lint_warnings": 0
+    },
+    "ComputeInvestment": {
+      "stage": 1125,
+      "title": "COMPUTE_INVESTMENT",
+      "source": "formal/ComputeInvestment.lean",
+      "source_sha256": "24ac412038e18d66ef49ef08f0f1bae1095cddcd6404043bf67db8f7f78205b0",
+      "audit_log": "evidence/axioms/ComputeInvestment.txt",
+      "audit_log_sha256": "232116a6be23deba41523e0ca9f4f2a95f477a3bafadd6d55657ae0520572eab",
+      "audited_declarations": [
+        "ComputeInvestment.output_eq",
+        "ComputeInvestment.cap_nonneg",
+        "ComputeInvestment.hardware_optimal",
+        "ComputeInvestment.no_investment",
+        "ComputeInvestment.threshold_iff",
+        "ComputeInvestment.reserve_keeps",
+        "ComputeInvestment.reserve_converges",
+        "ComputeInvestment.demand_loss_shared"
       ],
       "lint_warnings": 0
     }
