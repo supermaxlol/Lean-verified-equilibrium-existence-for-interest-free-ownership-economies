@@ -18,3 +18,5 @@ Status: **PARTIAL**.
 ## Not claimed
 
 Wages and returns are given paths here. Feeding workers' saving back into capital, and the equilibrium path when the no-borrowing limit binds, are OPEN.
+
+Update (Stage 1128): Stage 1128 (HandToMouth) proves that consuming the wage is optimal among no-borrowing plans whenever `β R_{t+1} w_t ≤ w_{t+1}` at every date.
