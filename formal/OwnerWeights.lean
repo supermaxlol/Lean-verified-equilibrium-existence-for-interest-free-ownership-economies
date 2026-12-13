@@ -32,8 +32,8 @@ the next date.
   the share-weighted average patience gains share next date. Stage 908 says who then holds the
   capital.
 
-**Built on.** Stage 1116 (`polW`, `D`, `policy_plan`), Stage 909 (`saveStep`, `stepK`), Stage 882
-(`issue`), Stage 1121 (`saveStep_simplex'`), Stage 908 (who holds capital at a stationary point).
+**Built on.** Stage 1116 (`polW`, `polC`, `D`), Stage 909 (`saveStep`, `stepK`), Stage 882
+(`issue`), Stage 1024 (`Equilibrium`), Stage 908 (who holds capital at a stationary point).
 
 **Status: PARTIAL.** The weights are pinned for owners who live on returns. Saving out of wages,
 and saving when grants are income (Stage 885 shows the no-debt limit then binds), are not covered.

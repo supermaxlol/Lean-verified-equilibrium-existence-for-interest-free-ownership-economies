@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 964,
-  "audited_endpoints": 6937,
+  "module_count": 965,
+  "audited_endpoints": 6943,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17371,7 +17371,7 @@
       "stage": 1122,
       "title": "OWNER_WEIGHTS",
       "source": "formal/OwnerWeights.lean",
-      "source_sha256": "ce4c58440b9dc9f9e03bc6fb47a3951e699243f5ec674b653cb229cd1e894a6d",
+      "source_sha256": "0e62fa0000129e8cd11a60a3f1f7585853082f653a7edb6e2681fad81ad6b89b",
       "audit_log": "evidence/axioms/OwnerWeights.txt",
       "audit_log_sha256": "158c3de3cc2e5b5c34bfffb1c14b1d07257d1debaf6c5609d7dc87860da2585a",
       "audited_declarations": [
@@ -17383,6 +17383,23 @@
         "OwnerWeights.issue_one",
         "OwnerWeights.interior_stationary_iff",
         "OwnerWeights.patient_grows"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticOwnerSaving": {
+      "stage": 1123,
+      "title": "STOCHASTIC_OWNER_SAVING",
+      "source": "formal/StochasticOwnerSaving.lean",
+      "source_sha256": "5d68f1e89c975bc21299295763ec3dd3820862620bbd8fcb6ce1a2cd96d5418b",
+      "audit_log": "evidence/axioms/StochasticOwnerSaving.txt",
+      "audit_log_sha256": "fc368bfd487203417b1f475a10ced1c17420f43d75426b10dda92b0467405272",
+      "audited_declarations": [
+        "StochasticOwnerSaving.owner_path_eq_policy",
+        "StochasticOwnerSaving.owner_pathwise_optimal",
+        "StochasticOwnerSaving.expected_gain",
+        "StochasticOwnerSaving.owner_euler",
+        "StochasticOwnerSaving.saving_share",
+        "StochasticOwnerSaving.resources"
       ],
       "lint_warnings": 0
     }

@@ -21,3 +21,5 @@ Status: **PARTIAL**.
 Optimality against every history-dependent plan: only the Euler equation and transversality are shown. Partial depreciation `δ < 1`, which has no closed form. Other CRRA levels. A stationary law for capital, which takes a continuum of values.
 
 Update (Stage 1118): saving `α β` is now shown optimal against every history-dependent plan that meets transversality, with the value `α / (1 - α β) · log k + B s`.
+
+Update (Stage 1123): with partial depreciation, the owner and worker economy has an explicit equilibrium under shocks. Owners' rule is optimal along every history, and the saving share is `α β - (1 - β)(1 - δ) k / Y` state by state (`StochasticOwnerSaving`). The planner with `δ < 1` stays OPEN.

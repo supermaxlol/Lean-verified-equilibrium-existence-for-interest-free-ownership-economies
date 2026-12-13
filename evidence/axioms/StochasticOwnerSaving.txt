@@ -1,0 +1,6 @@
+'StochasticOwnerSaving.owner_path_eq_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.owner_pathwise_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.expected_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.owner_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.saving_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
