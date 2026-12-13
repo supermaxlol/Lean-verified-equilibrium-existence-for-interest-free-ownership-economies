@@ -1,0 +1,19 @@
+# Stage 1126: ComputeClaims (compute cash flow, ownership claims and the settlement unit)
+
+File: [`formal/ComputeClaims.lean`](../../formal/ComputeClaims.lean) (6 audited declarations; imports `ComputeInvestment`, `OLGMoney`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `cash_flow`: with hardware at the binding capacity `B`, cash flow after the replacement reserve is `(p - q δh) B - c`.
+* `owner_return`: with no operating cost, the owners' return on the hardware they fund is `p / q - δh`, and it exceeds their patience rate `ρ` exactly when investment pays (Stage 1125's threshold). The return is a share of cash flow, not interest.
+* `claims_conserve`: ownership shares of the cash flow add up to the cash flow.
+* `claim_bears_demand`, `credit_fixed`: when demand falls below capacity, an ownership claim's payout falls by its share of `p (B - D')`, while an energy credit, a claim to a fixed quantity of energy, pays the same. The two are different objects.
+* `capped_unit_drifts` (NEGATIVE): a settlement unit with fixed supply used for real balances that grow at rate `G` has a price level that falls by the factor `G` each period. Its purchasing power is constant exactly when `G = 1`. A capped supply does not by itself give a stable unit.
+
+**Built on.** Stage 1125 (`threshold_iff`), Stage 205 (`ownership_allocation_conservation`), Stage 369 (`OLGMoney.price`, `price_return`).
+
+Status: **PARTIAL**.
+
+## Not claimed
+
+One enterprise with given prices. The energy credit is only a fixed quantity claim. No market for the settlement unit is derived. That any currency, token or energy unit is or should be money. Any number about real markets.

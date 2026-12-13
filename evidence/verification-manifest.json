@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 967,
-  "audited_endpoints": 6958,
+  "module_count": 968,
+  "audited_endpoints": 6964,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17437,6 +17437,23 @@
         "ComputeInvestment.reserve_keeps",
         "ComputeInvestment.reserve_converges",
         "ComputeInvestment.demand_loss_shared"
+      ],
+      "lint_warnings": 0
+    },
+    "ComputeClaims": {
+      "stage": 1126,
+      "title": "COMPUTE_CLAIMS",
+      "source": "formal/ComputeClaims.lean",
+      "source_sha256": "dd21dc34f333a83687d21f8624e97f8c5c23c55d43c7937474b4f9584d8d0d41",
+      "audit_log": "evidence/axioms/ComputeClaims.txt",
+      "audit_log_sha256": "3cf0af615c6fe2df14b20fab723912d1f3149f788c96f174ff5fbd97a06f0894",
+      "audited_declarations": [
+        "ComputeClaims.cash_flow",
+        "ComputeClaims.owner_return",
+        "ComputeClaims.claims_conserve",
+        "ComputeClaims.claim_bears_demand",
+        "ComputeClaims.credit_fixed",
+        "ComputeClaims.capped_unit_drifts"
       ],
       "lint_warnings": 0
     }
