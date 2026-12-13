@@ -1,0 +1,20 @@
+# Stage 1117: OwnerSavingPath (saving chosen by owners along the transition)
+
+File: [`formal/OwnerSavingPath.lean`](../../formal/OwnerSavingPath.lean) (5 audited declarations; imports `HouseholdSaving`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `Ko`, `Ko_pos`: the owner path `K_{t+1} = β (1 - δ + r_t) K_t` stays positive from every `K_0 > 0`, with labour set by households' hours at every date.
+* `owner_wealth`, `owner_cons`, `owner_optimal`: along it the owners' wealth and consumption are the Stage 1116 rule for the return path the economy produces, so no plan of the owners beats it. Saving is a perfect-foresight choice at every date, not only at the stationary state.
+* `saving_share`: the implied saving share is `s_t = α β - (1 - β)(1 - δ) K_t / Y_t`.
+* `full_depreciation`: with `δ = 1` it is `α β` at every date.
+* `share_eq_sstar_iff`: with `δ < 1`, `s_t = s*` exactly at the stationary capital-output ratio `s* / δ`.
+* `rule_iff`, `constant_share_negative`: a constant saving share agrees with the owners' rule at two dates only if the capital-output ratio is the same at both. Off the stationary state, Stage 1021's constant share is not the owners' choice when `δ < 1` (NEGATIVE).
+
+**Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `policy_optimal`), Stage 1106 (`rent_capital`), Stage 1009 (`sstar`), Stage 1005 (`output`, `rent`, `prices_pos`), Stage 1007 (`Leq`, `Leq_spec`).
+
+Status: **PARTIAL**.
+
+## Not claimed
+
+Workers' saving: workers consume their pay here. Stage 1014's share and issuance mechanics along this path (investment can be negative when capital starts high). Convergence of the owner path for `δ < 1`. Linking the incomes `m_i` to the owners' dividends along the path.

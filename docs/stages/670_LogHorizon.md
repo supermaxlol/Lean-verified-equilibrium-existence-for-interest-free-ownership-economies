@@ -14,3 +14,5 @@ Stages 509, 510 and 517 value consumption now plus the log certainty equivalent 
 **Consequence:** a household that looks n periods ahead behaves exactly like the one-period household of 509/510/517 with γ = β·a_n. Its portfolio is the same z*; only the consumption rate changes. The infinite-horizon limit is γ = β/(1−β). So for log utility with i.i.d. states, looking one period ahead loses no generality, and 510's cycle carries over with γ replaced by β·a_n.
 
 **Not claimed:** infinite-horizon optimality as a separate theorem (only the limit of the finite-horizon rates); time-varying prices or Markov states; other utilities.
+
+Update (Stage 1116): infinite-horizon optimality of the rate `1 - β` is now a separate theorem, for any deterministic positive return path.

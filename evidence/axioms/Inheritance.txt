@@ -1,0 +1,6 @@
+'Inheritance.division_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.division_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.no_levy_persists' depends on axioms: [propext, Classical.choice, Quot.sound]

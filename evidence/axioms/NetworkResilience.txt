@@ -1,0 +1,4 @@
+'NetworkResilience.output_mono_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkResilience.demand_drop_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkResilience.output_mono_technology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkResilience.unproductive_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

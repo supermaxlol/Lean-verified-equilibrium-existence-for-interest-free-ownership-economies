@@ -1,0 +1,4 @@
+'CoalitionBargaining.nash_split_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionBargaining.nash_split_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionBargaining.nash_split_ir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionBargaining.outside_option_helps' depends on axioms: [propext, Classical.choice, Quot.sound]

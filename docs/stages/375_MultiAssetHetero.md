@@ -32,3 +32,6 @@ attainable and the many-asset heterogeneous-CRRA existence remains open (stage 3
 assets, stage 371 a common coefficient). Existence of each household's optimum at arbitrary
 arbitrage-free prices and continuity of portfolio demand in prices are not proved here.
 Uniqueness of the equilibrium is not proved.
+
+
+Update (Stage 1113): the second missing ingredient, continuity of CRRA demand in the state prices, is now PROVED. The fixed point over prices stays OPEN, so existence here is still OPEN.

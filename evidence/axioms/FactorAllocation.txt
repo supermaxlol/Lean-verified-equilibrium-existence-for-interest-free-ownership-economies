@@ -1,0 +1,3 @@
+'FactorAllocation.factor_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorAllocation.factor_cost_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorAllocation.factor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

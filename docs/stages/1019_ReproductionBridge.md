@@ -51,3 +51,5 @@ horizon with a zero terminal share price, so its allocation cannot be constant t
 Stage 876 runs forever. Stage 877's main open item (the equilibrium path is the reproduction path)
 therefore stays open. The multi-good correspondence uses the recipe's rank-one matrix, not the
 general input-output matrix of Stage 874.
+
+Update (Stage 1109): at `s = s*` the conditions `s < 1` and `s ≤ α` hold by themselves, and the infinite-horizon equilibrium is the reproduction path with optimal households. Only the finite-horizon Stage 874 identity stays OPEN.

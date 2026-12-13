@@ -58,3 +58,5 @@ is not an equilibrium on every path, and the equilibrium transition with several
 households is open. For `δ < 1`, existence of a planner path meeting Euler and
 transversality from an arbitrary `K_0` is not proved in this library (Stage 999), so these
 results are conditional on such a path.
+
+Update (Stage 1119): the planner-market equivalence now holds for any concave utility, using supergradients in place of log derivatives.

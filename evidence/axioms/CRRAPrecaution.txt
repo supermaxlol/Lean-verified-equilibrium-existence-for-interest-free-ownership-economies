@@ -1,0 +1,8 @@
+'CRRAPrecaution.sstar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.sstar_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.moment_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.precautionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.risk_lowers_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.log_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.saving_continuous_R' depends on axioms: [propext, Classical.choice, Quot.sound]

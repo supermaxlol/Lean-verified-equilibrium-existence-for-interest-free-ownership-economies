@@ -1,0 +1,4 @@
+'IntermediateBottlenecks.out_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermediateBottlenecks.slack_useless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermediateBottlenecks.stock_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermediateBottlenecks.no_stockout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

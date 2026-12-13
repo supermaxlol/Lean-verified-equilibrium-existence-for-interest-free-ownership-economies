@@ -1,0 +1,5 @@
+'SectorInvestment.log_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorInvestment.log_shares_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorInvestment.log_more_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorInvestment.linear_le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorInvestment.linear_best_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

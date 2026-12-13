@@ -14,3 +14,8 @@ Setting: finitely many Markov states `S`, transition weights `π s s'` summing t
 Reading: in an infinite-horizon economy with Markov output, every household holding a constant share of the tree forever, and consuming that share of output each period, is an equilibrium, with the tree price in closed form. Ownership needs no debt in the dynamic setting either.
 
 Limits: log utility only (no general CRRA); the value function `v` is assumed to solve its linear equation (existence follows from stage 258's contraction but is not re-derived here); optimality is shown through the Bellman inequality, and the step from the Bellman inequality to optimality against whole plans with a transversality condition is not re-proved in this file (see stages 264, 277 for the saver side); uniqueness of equilibrium is not claimed.
+
+
+Update (Stage 1112): the tree is now priced for every CRRA level, with one price-dividend ratio and the Euler equation for every holder. Optimality of holding against all plans for `γ ≠ 1` stays OPEN.
+
+Update (Stage 1114): holding the share is now proved optimal for every CRRA level, not only log, through the Bellman equation and a verification argument over all history-dependent plans.

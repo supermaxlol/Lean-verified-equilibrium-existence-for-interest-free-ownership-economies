@@ -16,3 +16,5 @@ Asks when an economy can reproduce itself. The only things given are the technol
 ## Not claimed
 
 - Household optimisation along the reproduction path, balanced growth at a positive rate, or uniqueness of the stationary state.
+
+Update (Stage 1109): household optimisation along the reproduction path and uniqueness of the stationary state are now PROVED for the one-good produced-capital economy at the patient saving share. Balanced growth at a positive rate stays OPEN.

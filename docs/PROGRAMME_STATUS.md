@@ -1,14 +1,16 @@
 # What has been constructed, proved and tested
 
-As of 12 December 2026 (release v2.29: 884 Lean modules, 6,453 audited declarations, Stages up to 1039, Stage 871 unused). The library builds with 0 errors and 0 warnings in CI, and every audited declaration uses only the three standard axioms.
+As of 13 December 2026 (release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused). The library builds with 0 errors and 0 warnings in CI, and every audited declaration uses only the three standard axioms.
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.29, December 2026)
+## Where we stand (v2.30, December 2026)
 
-**In one sentence:** we have built, and a computer has checked, a complete economy that runs on
-ownership instead of interest. It clears its markets, rebuilds its own capital, grows, and decides
-how new ownership is shared. Every step is proved, and so are the places where it fails.
+**In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
+economy, within a stated class of models, that runs on ownership instead of interest. It clears its
+markets, rebuilds its own capital, grows, and decides how new ownership is shared. It has formal
+extensions into ESC finance institutions, stochastic economics and governance. Every step is proved,
+and so are the places where it fails.
 
 What has been proved, from the ground up:
 
@@ -49,10 +51,18 @@ What has been proved, from the ground up:
    `productive_ownership`, Stages 984–1028). This is proved with a constant saving share `s`,
    given saving fractions `κ_i` and given incomes `m_i` in the hours decision. Those are its
    limits.
+7. **The given parts start to be chosen.** Saving and dividend income in hours now come from
+   households' problems at the stationary state (Stages 1106–1107). Along the transition, owners'
+   saving is derived and optimal for the returns the economy produces (1116–1117). Under shocks,
+   saving `αβ` beats every plan (1118), and for any concave utility the optimum is a market
+   equilibrium when Euler conditions hold (1119). Around the core, v2.30 adds uncertainty, evidence,
+   Event-State-Contract finance, productive networks and governance, and joins the ESC chain to
+   production and issuance (1040–1105). One dynamic equilibrium joining all of these is the next
+   milestone.
 
 **Why this is not nothing.**
 
-- **Scale.** 884 Lean modules and 6,453 audited results, each resting only on the three standard
+- **Scale.** 961 Lean modules and 6,918 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -74,11 +84,11 @@ household only. The Stage 874 equilibrium is not shown to be the reproduction pa
 Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion or a
 Shariah ruling.
 
-## Since 6 November 2026: Stages 388–1039
+## Since 6 November 2026: Stages 388–1119
 
 Every module listed is in `formal/`. Through Stage 983 each builds in a fresh CI `lake build` of the whole library
 with 0 errors and no `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and
-`Quot.sound`. Stages 984–1039 (v2.29) pass the same check in the CI build of the working branch, with axiom logs
+`Quot.sound`. Stages 984–1039 (v2.29) and 1040–1119 (v2.30) pass the same check in the CI build of the release branch, with axiom logs
 in `evidence/axioms/`. Stage-by-stage
 statements and limits are in `docs/stages/`; the full status table is `docs/INTEGRATION_STATUS.md`.
 
@@ -119,6 +129,14 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Finite to infinite horizon (1018-1023, v2.29) | Capacity in 874 derived from technology and labour (1018); the stationary state is an 876 reproduction iff `s < 1` (1019, PARTIAL); horizon-`T` equilibria converge in the product topology (1020); Bellman contraction and value function for bounded utility (1020 supplement); infinite-horizon equilibrium exists, is unique and converges (1021, PARTIAL); unique continuous optimal policy for bounded strictly concave utility (1021 supplement); balanced growth at the given rate `g` (1022, PARTIAL); failure boundaries (1023). | Supplements adapt parts of LeanEconomics (Apache 2.0); 874 path as the reproduction path open; convergence not uniform in `t`; endogenous growth NEGATIVE for this technology; log utility open. |
 | One end-to-end theorem (1024-1028, v2.29) | The canonical economy (1024); existence, uniqueness, stationary equilibrium, global convergence, derived output, floor and balanced growth collected (1025, PARTIAL); decentralisation and transfers (1026, PARTIAL); uniqueness, stability and signed comparative statics on the domain `λ < 1` (1027); `productive_ownership`, ten components (1028, PARTIAL). Core scope frozen at 1028. | Saving share, fractions and hours incomes given; welfare representative only; `λ = 1`, `δ = 0`, `δ = 1`, `δ + g ≤ 0` fail (1027). |
 | Extensions (1029-1039, v2.29) | Repeated contributions (1029); secondary trading clears only at value (1030); strategic issuance (1031); interest-free funding against ownership finance (1032); reserves with exit at net asset value (1033); CRRA saving with overlap (1034); Stone-Geary complements unique inside capacity (1035); forward valuation by contraction (1036); fiat money without frictions is worth zero (1037, NEGATIVE); non-stationary equilibria (1038); boundary atlas B01-B52 (1039). | Forward-looking contributions open (1029); positive fiat value only with a supplied service flow (1037, PARTIAL); optimal class in 1038 not decentralised (PARTIAL); atlas covers theorem-level boundaries of 984-1038 only. |
+| Uncertainty (1040-1049, 1108, 1110, 1118, v2.30) | Markov kernels and shocks (1040, 1041); log saving under uncertainty (1042, PARTIAL); beliefs, incomplete and contingent markets (1043-1045); exchange existence (1046, PARTIAL); stationary laws for every finite kernel (1047, 1110); risk welfare and stability boundaries (1048, 1049); stochastic production with saving `αβ` (1108, PARTIAL), optimal against every plan meeting transversality (1118). | Existence with production and many households open (1046); `δ < 1` under shocks open (1108); other CRRA levels with labour reacting to risk open (1042). |
+| Evidence and trust (1050-1059, v2.30) | Accuracy, deterrence iff `G ≤ aF`, proper scoring, audit budgets, unravelling, correlated attesters, appeals, safety invariants, reputation (1050-1058); financing accounting (1059, PARTIAL). | One equilibrium for evidence quality, audit rates and financing open (1059). |
+| ESC finance (1060-1069, v2.30) | Primitives, histories, quorum admission, recognition, rights, contracts, lifecycle, claims and waterfalls, disputes and finality (1060-1068); every payment traces to a formed contract, a recorded admitted event, consent and a final unreversed event (1069). | Recognition is not truth (a dishonest quorum can make a false event paid); 1069 PARTIAL for the roadmap goal. |
+| Productive networks (1070-1079, v2.30) | Unique gross output, chains, bottlenecks, replacement, sector investment, cross-ownership values, factor allocation, resilience (1070-1078); network equilibrium with ownership prices and the income identity (1079, PARTIAL). | `π` and `w` given (1079); one theorem with all choices together open. |
+| Governance (1080-1089, v2.30) | Control vs cash-flow rights, quotas, Nash bargaining, Herfindahl bounds, caps, access, inheritance, levies, payout floors (1080-1088); joined by conjunction (1089, PARTIAL). | Rules as households' own choice, ranking whole systems open. |
+| Verification tools (1090-1099, v2.30) | Certified bounds, error bounds, intervals, robustness (1090-1093); no single best constitution (1094, NEGATIVE); refinement of two functions (1097); atlas of 22 NEGATIVE boundaries (1099). | 1095, 1096, 1098 are data/simulation, outside Lean; refinement beyond two functions open. |
+| ESC in the productive economy (1100-1105, v2.30) | Events to states, states to rights, contracts to production, dynamic settlement (1100-1104); the end-to-end institutional-finance theorem (1105, PARTIAL). | Settled amount assumed equal to investment; disputes need not terminate. |
+| Household choice and CRRA (1106-1107, 1109, 1111-1117, 1119, v2.30) | `s = s*` and dividends in hours at the stationary state (1106, 1107); stationary equilibrium is the reproduction path at `s*` (1109, PARTIAL); CRRA precaution, tree, continuity, tree optimality for `γ ≠ 1`, retention loop (1111-1115); log owner's rule optimal for any returns (1116); owners' transition saving in closed form, constant share NEGATIVE off the stationary state for `δ < 1` (1117, PARTIAL); optimum = equilibrium for any concave utility given Euler supergradients (1119, PARTIAL). | `κ_i` not pinned at the Euler equality; convergence of the owner path for `δ < 1`; supergradients for the Class B optimum; one dynamic equilibrium joining ESC, production, households and governance. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout

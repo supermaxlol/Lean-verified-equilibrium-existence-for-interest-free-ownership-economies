@@ -1,0 +1,8 @@
+'ContractLifecycle.step_from_active' does not depend on any axioms
+'ContractLifecycle.terminal_absorbing' does not depend on any axioms
+'ContractLifecycle.run_terminal' does not depend on any axioms
+'ContractLifecycle.step_payer' does not depend on any axioms
+'ContractLifecycle.terms_change_consent' does not depend on any axioms
+'ContractLifecycle.transfer_amount' does not depend on any axioms
+'ContractLifecycle.step_version' does not depend on any axioms
+'ContractLifecycle.escrow_guarded_step' depends on axioms: [propext, Classical.choice, Quot.sound]

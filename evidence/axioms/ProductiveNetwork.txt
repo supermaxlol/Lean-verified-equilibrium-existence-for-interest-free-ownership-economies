@@ -1,0 +1,5 @@
+'ProductiveNetwork.fixed_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveNetwork.fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveNetwork.leontief_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveNetwork.network_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveNetwork.value_added_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -26,3 +26,5 @@ Goods are made from goods by a non-negative matrix `A`, with labour coefficients
 - The return `π` is tied to patience by `β (1 + π) = 1`; it is not derived from a market for the advance.
 - That the finite-horizon equilibrium of Stage 874 converges to this state.
 - Enterprise capacity is not modelled here; the technology is linear.
+
+Update (Stage 1109): in the one-good produced-capital economy, `β (1 + π) = 1` is no longer assumed. With `π = r - δ` the net rent set in the capital market, it holds at the unique stationary state at the patient saving share, households choose hours as well as saving, and the constant plan is optimal. Convergence of the Stage 874 finite-horizon equilibrium to this state stays OPEN.

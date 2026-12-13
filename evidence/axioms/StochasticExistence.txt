@@ -1,0 +1,5 @@
+'StochasticExistence.budget_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.equilibrium_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.a3_hetero_749' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.overlap_490' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'DividendHours.lopt_continuous_income' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.supply_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.supply_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.labour_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.output_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.dividend_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

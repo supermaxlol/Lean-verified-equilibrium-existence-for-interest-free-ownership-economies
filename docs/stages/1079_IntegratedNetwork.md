@@ -1,0 +1,17 @@
+# Stage 1079: IntegratedNetwork (integrated network equilibrium)
+
+File: [`formal/IntegratedNetwork.lean`](../../formal/IntegratedNetwork.lean) (3 audited declarations; imports Mathlib, `NetworkResilience`, `EnterpriseOwnership`, `BalancedGrowth`, `GrowingFundedEquilibrium`, `EnergyFundEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `network_equilibrium`: a productive network with productive `(1 + π) A` has exactly one gross output for each demand and non-negative ownership prices.
+* `income_identity`: the value of final demand is owners' residual `π ∑ (p A) j x j` plus wages `w ∑ l j x j`. No interest is paid to anyone.
+* `owners_get_residual`: owners receive `1 + π` times what they advance.
+
+**Built on.** Stages 1070, 1075 (`no_double_count_1075`), 1078 (`resilience_1078`), 878 (`stationary_878`), 879 (`balanced_growth_879`), 880 (`growing_funded_880`), 817 (`energy_fund_817`).
+
+Status: **PARTIAL. One theorem in which enterprises, cross-holdings, factor choice and household saving are all chosen together is OPEN**.
+
+## Not claimed
+
+That `π` and `w` are determined here; they are given, as in Stage 876.

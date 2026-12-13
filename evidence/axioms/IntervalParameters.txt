@@ -1,0 +1,4 @@
+'IntervalParameters.add_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParameters.mul_mem_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParameters.mono_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParameters.steady_capacity_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

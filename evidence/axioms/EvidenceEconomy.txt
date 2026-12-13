@@ -1,0 +1,6 @@
+'EvidenceEconomy.accuracy_mono_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.accuracy_mono_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.perfect_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.uninformative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.reads_only_reports_532' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.evidence_equilibrium_821' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -96,6 +96,8 @@ not change the statement of `productive_ownership`.
 Status: **PARTIAL.** Every component is **PROVED** for the economy of Stage 1024. The partial
 points are the given saving share, fractions and incomes, as listed above.
 
+Update (Stages 1106-1107): at the stationary state, `s` is derived from household choice (`s = s*` is the only saving share whose stationary state households keep), and `m_i` is each type's own dividend income. Saving and dividends along the transition remain OPEN, and `κ_i` are not pinned by choice.
+
 ## Not claimed
 
 That saving, the fractions `κ_i` or the incomes `m_i` are endogenous.

@@ -1,0 +1,8 @@
+'CRRATree.T_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.T_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.ratio_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.ratio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.crra_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.every_holder_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.log_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRATree.crra_clears' depends on axioms: [propext, Classical.choice, Quot.sound]

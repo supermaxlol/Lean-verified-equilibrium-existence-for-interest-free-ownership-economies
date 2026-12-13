@@ -1,11 +1,11 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (12 December 2026, v2.29)
+## Current position (13 December 2026, v2.30)
 
-Release v2.29: 884 Lean modules, 6,453 audited declarations, Stages up to 1039, Stage 871 unused.
+Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
 Core completion is Stage 1028, where
 the scope of the end-to-end theorem is frozen; Stages 1029–1039 are extensions.
-The 6 November roadmap below is kept as written. Since then, Stages 388–1039 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–1119 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -317,6 +317,57 @@ back into output and wages.
 Next in this line: convergence of the many-saver path from any start (n > 2) and rates; the
 optimal path when δ < 1 from arbitrary starting capital; the transition with chosen labour to the
 joint stationary state; several saving households along a Ramsey transition.
+
+### Around the core, and the given parts chosen (1040–1119, v2.30)
+
+The roadmap for 1040–1105 is `STAGE_ROADMAP_1040-1105`; Stages 1106–1119 close gaps it left. Stages
+1095, 1096 and 1098 are data and simulation work and were removed from Lean. Labels are the stage
+notes' own; the full list is in `docs/RELEASE_NOTES_2026-12-13_v2.30.md`.
+
+- **Uncertainty (1040–1049, 1108, 1110, 1118).** Markov shocks to productivity and depreciation, log
+  saving under uncertainty, beliefs, incomplete and contingent markets. Every finite Markov kernel has a
+  stationary law (1110). With production, full depreciation and log utility, saving `αβ` of output is
+  optimal against every plan that meets transversality (1118). Existence with many households and
+  production under uncertainty, and `δ < 1`, stay open (1046, 1108, PARTIAL).
+- **Evidence and trust (1050–1059).** Error rates, deterrence exactly when `G ≤ aF`, proper scoring,
+  audit budgets, unravelling of withheld evidence, correlated attesters, appeals and reputation. One
+  equilibrium for evidence quality and financing is PARTIAL (1059).
+- **Event-State-Contract finance (1060–1069).** Events, admission by an authorised quorum in time,
+  recognition, rights, contracts, claims and waterfalls, disputes and finality. Every payment traces
+  back to a formed contract, a recorded event admitted on evidence, consent and a final unreversed
+  event (1069). Recognition is not truth: a dishonest quorum can make a false event paid.
+- **Productive networks (1070–1079).** Leontief networks with unique gross output, chains,
+  bottlenecks, replacement, sector investment, cross-ownership values, factor allocation and
+  resilience. The return `π` and the wage `w` are given (1079, PARTIAL).
+- **Governance (1080–1089).** Control and cash-flow rights, voting quotas, Nash bargaining,
+  concentration, caps against unilateral control, inheritance, levies and payout floors, joined by
+  conjunction only (1089, PARTIAL).
+- **Verification tools (1090–1099).** Certified output bounds, a posteriori error bounds, interval
+  parameters and robustness; no single best constitution (1094, NEGATIVE); refinement to executable
+  code for two functions (1097); an atlas of 22 NEGATIVE boundaries (1099). Stages 1095, 1096 and 1098
+  are data and simulation work and are not in Lean.
+- **ESC finance in the productive economy (1100–1105).** Under the honesty bound every paid event
+  happened, claims keep their totals, settlement buys ownership units, investment funds capacity, and
+  no interest is paid. The settled amount is assumed equal to the investment (1105, PARTIAL).
+- **Household choice (1106–1107, 1109, 1116–1117, 1119).** Saving `s = s*` and dividends inside the
+  hours decision at the stationary state (1106, 1107). The stationary equilibrium is the reproduction
+  path at `s*` (1109, PARTIAL). A log owner's rule is optimal for any path of returns (1116). Along the
+  transition owners save `s_t = αβ - (1-β)(1-δ)K_t/Y_t`, so with `δ < 1` a constant share is not their
+  choice off the stationary state (1117, PARTIAL, with a NEGATIVE part). With any concave utility the
+  optimum and the market equilibrium coincide whenever Euler supergradients and transversality hold
+  (1119, PARTIAL).
+- **CRRA households (1111–1115).** Precautionary saving at every CRRA level; the ownership tree has a
+  unique price-dividend ratio, and holding it is optimal for every `γ ≠ 1` (1114); demand moves
+  continuously with state prices; the retention vote works inside the infinite loop.
+
+**Next milestone.** One dynamic equilibrium that joins ESC claims, production, household choice
+and governance. Saving along the transition path (1116–1117) and decentralisation with any concave
+utility (1119) are the first steps. Still open on the way:
+
+- one dynamic equilibrium joining ESC claims, production, household choice and
+  governance; the settled amount derived from market clearing (1105); the holdings `κ_i`, which the
+  Euler equality leaves undetermined; network prices from households' choices (1079); optimal saving
+  under shocks with `δ < 1`; Euler supergradients for the Class B optimum (1119).
 
 ### The productive-ownership economy (984–1039, v2.29)
 

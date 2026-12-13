@@ -1,0 +1,6 @@
+'SoftwareRefinement.wfAcc_eq' depends on axioms: [propext]
+'SoftwareRefinement.wfImpl_eq' depends on axioms: [propext]
+'SoftwareRefinement.wfImpl_sum' depends on axioms: [propext, Quot.sound]
+'SoftwareRefinement.wfImpl_senior' depends on axioms: [propext, Quot.sound]
+'SoftwareRefinement.wf_example' does not depend on any axioms
+'SoftwareRefinement.mixQ_refines' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SupplyChainRisk.own_total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupplyChainRisk.own_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupplyChainRisk.debt_cut_off' depends on axioms: [propext, Classical.choice, Quot.sound]

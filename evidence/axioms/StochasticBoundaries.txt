@@ -1,0 +1,5 @@
+'StochasticBoundaries.ratio_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.flip_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.knife_edge_1049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.nonergodic_1049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.ergodic_takeover_1049' depends on axioms: [propext, Classical.choice, Quot.sound]

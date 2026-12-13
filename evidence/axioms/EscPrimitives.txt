@@ -1,0 +1,9 @@
+'EscPrimitives.triggered_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.triggered_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.triggered_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.settle_of' does not depend on any axioms
+'EscPrimitives.triggered_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.reads_only_reports_532' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.span_basis_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.price_not_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.state_prices_371' depends on axioms: [propext, Classical.choice, Quot.sound]

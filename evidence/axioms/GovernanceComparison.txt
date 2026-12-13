@@ -1,0 +1,4 @@
+'GovernanceComparison.mix_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
