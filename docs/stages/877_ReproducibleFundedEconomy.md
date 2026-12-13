@@ -16,3 +16,5 @@ Stages 872 to 876 were proved one by one. This stage states them together for on
 
 - That the equilibrium path of (I) is the reproduction path of (III). This is the main open item.
 - An infinite horizon, or production sets `Y` derived from `A`. `Y` is still a primitive.
+
+Update (Stage 1109): on the infinite horizon the main open item is now PROVED in the produced-capital economy. At the patient saving share the unique stationary equilibrium is a Stage 876 reproduction, ownership prices exist with `β (1 + π) = 1`, and each household's constant plan is optimal. The identity for the finite-horizon Stage 874 allocation stays OPEN, because its terminal share price is zero.

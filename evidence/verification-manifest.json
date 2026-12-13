@@ -15,8 +15,8 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c"
   },
-  "module_count": 954,
-  "audited_endpoints": 6880,
+  "module_count": 955,
+  "audited_endpoints": 6884,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -17216,6 +17216,21 @@
         "StochasticProduction.income_exhausts",
         "StochasticProduction.resources",
         "StochasticProduction.investment_financed"
+      ],
+      "lint_warnings": 0
+    },
+    "ReproductionEquilibrium": {
+      "stage": 1109,
+      "title": "REPRODUCTION_EQUILIBRIUM",
+      "source": "formal/ReproductionEquilibrium.lean",
+      "source_sha256": "1154a9c68146992048c24836b5e2d68a19dbb00c6803ffd568187eeee118cabd",
+      "audit_log": "evidence/axioms/ReproductionEquilibrium.txt",
+      "audit_log_sha256": "a959fea008b1f41e47cb90446d53969a815d2f853ebb0aed96fe4d7dd4db58ce",
+      "audited_declarations": [
+        "ReproductionEquilibrium.sstar_lt_alpha",
+        "ReproductionEquilibrium.holders_optimal",
+        "ReproductionEquilibrium.reproduction_path",
+        "ReproductionEquilibrium.reproduction_equilibrium"
       ],
       "lint_warnings": 0
     }
