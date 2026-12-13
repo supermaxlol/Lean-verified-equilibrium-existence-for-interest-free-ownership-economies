@@ -17,3 +17,6 @@ Status: **PARTIAL. PROVED for log utility; precautionary saving for other CRRA u
 ## Not claimed
 
 Saving under CRRA utility other than log.
+
+
+Update (Stage 1111): precautionary saving for other CRRA utility is now PROVED for return risk. The saving rate is `κ^{1/γ}`; for `γ > 1` risk raises it, for `γ < 1` risk lowers it. Labour that reacts to future risk stays OPEN.
