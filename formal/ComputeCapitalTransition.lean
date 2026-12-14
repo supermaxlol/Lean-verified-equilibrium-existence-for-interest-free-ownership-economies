@@ -238,14 +238,11 @@ theorem tendsto_zero_of_recursion {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
         simpa [dist_eq_norm, Real.norm_eq_abs] using this
       calc |r (N + k) * e (N + k) + u (N + k)|
           ≤ ρ * |e (N + k)| + |u (N + k)| := by
-            refine (abs_add _ _).trans (add_le_add ?_ le_rfl)
-            rw [abs_mul, abs_of_nonneg (hr (N + k)).1]
-            exact mul_le_mul_of_nonneg_right (hr (N + k)).2 (abs_nonneg _)
+            refine (abs_add_le _ _).trans (add_le_add ?_ le_rfl)
+            · rw [abs_mul, abs_of_nonneg (hr (N + k)).1]
+              exact mul_le_mul_of_nonneg_right (hr (N + k)).2 (abs_nonneg _)
         _ ≤ ρ * (ρ ^ k * |e N| + ε / 2) + ε * (1 - ρ) / 2 := by
             gcongr
-            · exact hρ0
-            · exact ih
-            · exact hu'.le
         _ = ρ ^ (k + 1) * |e N| + ε / 2 := by rw [pow_succ]; ring
   have hpow : Tendsto (fun k : ℕ => ρ ^ k * |e N|) atTop (𝓝 0) := by
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).mul_const |e N|
@@ -266,7 +263,7 @@ theorem tendsto_zero_of_recursion {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
 Goods output settles at Stage 1131's stationary capital, derived investment settles with it,
 and compute capital settles at investment over outflow. -/
 theorem kc_converges (hA : 0 < A) (hα : 0 < α) (hα1 : α < 1) (hβ : 0 < β) (hK0 : 0 < K0)
-    (θ lam q Kc0 δstar : ℝ) (δw δr δo : ℕ → ℝ) (hq : q ≠ 0)
+    (θ lam q Kc0 δstar : ℝ) (δw δr δo : ℕ → ℝ) (_hq : q ≠ 0)
     (hδlim : Tendsto (δc δw δr δo) atTop (𝓝 δstar)) (hδ0 : 0 < δstar) (hδ1 : δstar ≤ 1)
     (hδle : ∀ t, δc δw δr δo t ≤ 1) (h : Households ι K0) :
     Tendsto (Kc A α β K0 θ lam q Kc0 δw δr δo h) atTop
@@ -281,6 +278,7 @@ theorem kc_converges (hA : 0 < A) (hα : 0 < α) (hα1 : α < 1) (hβ : 0 < β) 
         (Or.inl (ne_of_gt (EndogenousStationaryGE.Ks_pos hA hα hβ))))
     have := hcont.tendsto.comp hKp
     refine this.congr fun t => ?_
+    simp only [Function.comp_apply]
     rw [Yp, output_one]
   have hI : Tendsto (inv A α β K0 θ lam q h) atTop (𝓝 Istar) := by
     have heq : inv A α β K0 θ lam q h =
@@ -294,7 +292,7 @@ theorem kc_converges (hA : 0 < A) (hα : 0 < α) (hα1 : α < 1) (hβ : 0 < β) 
       have := hI.sub_const Istar
       simpa using this
     have h2 : Tendsto (fun t => (δstar - δc δw δr δo t) * Kstar) atTop (𝓝 0) := by
-      have := (tendsto_const_nhds.sub hδlim).mul_const Kstar
+      have := ((tendsto_const_nhds (x := δstar)).sub hδlim).mul_const Kstar
       simpa using this
     simpa using h1.add h2
   obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hδlim (δstar / 2) (by linarith)
@@ -314,25 +312,24 @@ theorem kc_converges (hA : 0 < A) (hα : 0 < α) (hα1 : α < 1) (hβ : 0 < β) 
     have hstep : Kc A α β K0 θ lam q Kc0 δw δr δo h (N + (k + 1)) =
         (1 - δc δw δr δo (N + k)) * Kc A α β K0 θ lam q Kc0 δw δr δo h (N + k) +
           inv A α β K0 θ lam q h (N + k) := by
-      have := congrFun (rfl : Kc A α β K0 θ lam q Kc0 δw δr δo h =
-        Kc A α β K0 θ lam q Kc0 δw δr δo h) (N + k + 1)
-      rw [show N + k + 1 = N + (k + 1) by omega] at this
-      rw [Kc] at this
-      exact this
+      rw [show N + (k + 1) = (N + k) + 1 by omega, Kc]
     rw [hstep, hKstar]
     field_simp
     ring
   have hu' : Tendsto (fun k => (inv A α β K0 θ lam q h (N + k) - Istar) +
       (δstar - δc δw δr δo (N + k)) * Kstar) atTop (𝓝 0) :=
-    hu.comp (tendsto_add_atTop_nat N)
-  have hzero := tendsto_zero_of_recursion (by linarith : (0:ℝ) ≤ 1 - δstar / 2)
-    (by linarith : (1:ℝ) - δstar / 2 < 1) hρ hu' he
+    hu.comp ((tendsto_add_atTop_nat N).congr fun k => add_comm k N)
+  have hzero := tendsto_zero_of_recursion (ρ := 1 - δstar / 2)
+    (r := fun k => 1 - δc δw δr δo (N + k))
+    (u := fun k => (inv A α β K0 θ lam q h (N + k) - Istar) +
+      (δstar - δc δw δr δo (N + k)) * Kstar)
+    (e := fun k => Kc A α β K0 θ lam q Kc0 δw δr δo h (N + k) - Kstar)
+    (by linarith) (by linarith) hρ hu' he
   have hshift : Tendsto (fun t => Kc A α β K0 θ lam q Kc0 δw δr δo h t - Kstar)
       atTop (𝓝 0) := by
-    have := (tendsto_add_atTop_iff_nat N).mp (f :=
-      fun t => Kc A α β K0 θ lam q Kc0 δw δr δo h t - Kstar) ?_
-    · exact this
-    · exact hzero.congr fun k => by rw [add_comm N k]
+    refine (tendsto_add_atTop_iff_nat (f :=
+      fun t => Kc A α β K0 θ lam q Kc0 δw δr δo h t - Kstar) N).mp ?_
+    exact hzero.congr fun k => by rw [add_comm N k]
   have := hshift.add_const Kstar
   rw [zero_add] at this
   refine this.congr fun t => ?_
@@ -366,22 +363,17 @@ theorem no_demand_decays (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hK0 : 0 < K
       rw [Kc, hI n, add_zero, pow_succ]
       calc |(1 - δc δw δr δo n) * Kc A α β K0 0 lam q Kc0 δw δr δo h n|
           ≤ (1 - d) * |Kc A α β K0 0 lam q Kc0 δw δr δo h n| := by
-            rw [abs_mul]
-            gcongr
-            · exact abs_nonneg _
-            · rw [abs_of_nonneg (by linarith [(hδ n).2])]
-              linarith [(hδ n).1]
-        _ ≤ (1 - d) * ((1 - d) ^ n * |Kc0|) := by
-            gcongr
-            · linarith [(hδ n).1, (hδ n).2]
-            · exact ih
+            rw [abs_mul, abs_of_nonneg (by linarith [(hδ n).2] : (0:ℝ) ≤ 1 - δc δw δr δo n)]
+            exact mul_le_mul_of_nonneg_right (by linarith [(hδ n).1]) (abs_nonneg _)
+        _ ≤ (1 - d) * ((1 - d) ^ n * |Kc0|) :=
+            mul_le_mul_of_nonneg_left ih (by linarith [(hδ n).1, (hδ n).2])
         _ = (1 - d) ^ n * (1 - d) * |Kc0| := by ring
   have hpow : Tendsto (fun t : ℕ => (1 - d) ^ t * |Kc0|) atTop (𝓝 0) := by
     have hd1 : d ≤ 1 := le_trans (hδ 0).1 (hδ 0).2
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one (by linarith : (0:ℝ) ≤ 1 - d)
       (by linarith : (1:ℝ) - d < 1)).mul_const |Kc0|
     simpa using this
-  exact squeeze_zero (fun t => abs_nonneg _) hbound hpow
+  exact squeeze_zero_norm (fun t => by simpa [Real.norm_eq_abs] using hbound t) hpow
 
 end ComputeCapitalTransition
 
