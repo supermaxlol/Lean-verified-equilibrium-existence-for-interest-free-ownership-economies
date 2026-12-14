@@ -257,7 +257,8 @@ theorem constraint_wedge {H : Type*} [Fintype H]
     refine ⟨hwedge, ?_⟩
     rw [max_eq_right (by linarith : (0:ℝ) ≤ -desiredSaving β R (W i) (y i))]
     unfold desiredSaving wedge
-    field_simp
+    field_simp [(hW i).ne', (hy i).ne', hR.ne',
+      (show (1 : ℝ) + β ≠ 0 by linarith)]
     ring
 
 /-- **No debt is needed.** With no-borrowing constraints binding, funded

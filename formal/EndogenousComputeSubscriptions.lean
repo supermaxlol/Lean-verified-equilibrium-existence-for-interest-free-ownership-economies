@@ -427,7 +427,6 @@ theorem rationing_rule_incidence {cap : ℝ} (d : ι → ℝ) (A : Finset ι)
       (∑ i, if i ∈ A then cap * d i / (∑ k ∈ A, d k) else 0) = cap := by
     rw [Finset.sum_ite_mem, Finset.univ_inter, ← Finset.sum_div,
       ← Finset.mul_sum, div_eq_iff hDA.ne']
-    ring
   have hpos : 0 < cap * d j / (∑ k, d k) :=
     div_pos (mul_pos hcap hjd) hD
   have hzero : (if j ∈ A then cap * d j / (∑ k ∈ A, d k) else 0) = 0 :=

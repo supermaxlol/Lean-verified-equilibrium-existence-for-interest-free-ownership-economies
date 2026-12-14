@@ -208,9 +208,8 @@ theorem stationary_aggregates (A α γ uc β δ : ℝ)
     have hratio : Kstar A α γ uc β δ
           / Y A α γ (Kstar A α γ uc β δ) 1 (Cstar A α γ uc β δ)
         = LabourConverge.sstar α β δ / δ := by
-      rw [hKkappa,
-        show Y A α γ (Kstar A α γ uc β δ) 1 (Cstar A α γ uc β δ)
-          = Ystar A α γ uc β δ from rfl]
+      rw [show Y A α γ (Kstar A α γ uc β δ) 1 (Cstar A α γ uc β δ)
+          = Ystar A α γ uc β δ from rfl, hKkappa]
       exact mul_div_cancel_right₀ _ hY.ne'
     exact (PartialDepreciationHouseholdSaving.stationary_share
       (A := A) (α := α) (γ := γ) (β := β) (δ := δ)
