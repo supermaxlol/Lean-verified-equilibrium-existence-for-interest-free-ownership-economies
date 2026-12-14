@@ -171,7 +171,8 @@ theorem capacity_rent (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {ε : 
       FeasibleOp a cap j t Q X → JointComputeFactorChoice.profit p q Q X ≤ 0) := by
   refine ⟨?_, ?_, ?_⟩
   · rw [JointComputeFactorChoice.profit_prop]; rfl
-  · rw [JointComputeFactorChoice.profit_prop, JointComputeFactorChoice.profit_prop]
+  · unfold unitCostOp
+    rw [JointComputeFactorChoice.profit_prop, JointComputeFactorChoice.profit_prop]
     ring
   · intro hc Q X hF
     have h := frontier_cost hq hF
@@ -304,7 +305,7 @@ theorem cheapest_cannot_serve_all {Q : J → ℝ} {j₀ : J} {t : ℕ}
     have hsum : ∑ j, Q j = Q j₀ := by
       rw [Finset.sum_eq_single j₀]
       · intro j _ hj
-        exact le_antisymm (not_lt.1 (h j hj)) (hQ j)
+        exact le_antisymm (h j hj) (hQ j)
       · intro hmem
         exact absurd (mem_univ j₀) hmem
     have := hcapQ j₀
@@ -314,7 +315,7 @@ theorem cheapest_cannot_serve_all {Q : J → ℝ} {j₀ : J} {t : ℕ}
   have hterm : ∀ j, unitCostOp q a j₀ * Q j ≤ unitCostOp q a j * Q j := by
     intro j
     by_cases hj : j = j₀
-    · subst hj
+    · subst hj; exact le_rfl
     · exact mul_le_mul_of_nonneg_right (hcheap j hj).le (hQ j)
   rw [Finset.mul_sum]
   refine sum_lt_sum (fun j _ => hterm j) ⟨j₁, mem_univ j₁, ?_⟩

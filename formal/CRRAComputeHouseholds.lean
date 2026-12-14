@@ -158,7 +158,6 @@ theorem crra_demand {σ θ p e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
     calc θ ^ (1 / σ) * p ^ (1 - 1 / σ) / denom σ θ p * e / p
         = e * θ ^ (1 / σ) * (p ^ (1 - 1 / σ) / p) / denom σ θ p := by
           field_simp
-          ring
       _ = e * θ ^ (1 / σ) * p ^ (-1 / σ) / denom σ θ p := by rw [hpp]
   have hg_pos : 0 < goodsDemand σ θ p e := by
     rw [hgoods]; positivity
@@ -194,7 +193,6 @@ theorem crra_demand {σ θ p e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
         (Real.rpow_nonneg hp.le _),
       Real.mul_rpow he.le (Real.rpow_nonneg hθ0.le _), hθσ, hpσ]
     field_simp
-    ring
   have hlam : 0 < (denom σ θ p) ^ σ / e ^ σ :=
     div_pos (Real.rpow_pos_of_pos hD _) (Real.rpow_pos_of_pos he _)
   have hfoc_g : (1 - θ) * (goodsDemand σ θ p e) ^ (-σ)
@@ -212,7 +210,6 @@ theorem crra_demand {σ θ p e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
     have h3 : (denom σ θ p) ^ σ ≠ 0 := (Real.rpow_pos_of_pos hD _).ne'
     have h4 : p ≠ 0 := hp.ne'
     field_simp
-    ring
   refine ⟨hbudget, hg_pos, hc_pos, hspend, fun g' c' hg' hc' hbud' => ?_⟩
   have he1 : (1 : ℝ) - σ < 1 := by linarith
   have he0 : (1 : ℝ) - σ ≠ 0 := fun h => hσ1 (by linarith)
@@ -235,7 +232,10 @@ theorem crra_demand {σ θ p e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
           (c' - computeDemand σ θ p e))
         = ((denom σ θ p) ^ σ / e ^ σ) *
           (p * c' - p * computeDemand σ θ p e) := by
-      rw [← hfoc_c]; ring
+      have hfoc_c' : θ * (computeDemand σ θ p e) ^ (-σ)
+          = ((denom σ θ p) ^ σ / e ^ σ) * p := by
+        rw [hfoc_c]; ring
+      rw [← hfoc_c']; ring
     rw [e1, e2, ← mul_add]
     have : (g' - goodsDemand σ θ p e)
         + (p * c' - p * computeDemand σ θ p e) = 0 := by linarith
@@ -321,7 +321,7 @@ theorem saving_elasticity_sign {σ β R₁ R₂ : ℝ} (hσ : 0 < σ) (hβ : 0 <
     rw [Real.mul_rpow hβ.le (Real.rpow_nonneg hR.le _),
       ← Real.rpow_mul hR.le]
     congr 2
-    rw [div_eq_mul_inv, one_div]
+    simp only [div_eq_mul_inv, one_div]
   have hβ' : 0 < β ^ (1 / σ) := Real.rpow_pos_of_pos hβ _
   refine ⟨fun hσ1 => ?_, fun hσ1 => ?_, fun hσ1 => ?_⟩
   · rw [hform R₁ hR₁, hform R₂ hR₂]
@@ -355,8 +355,9 @@ theorem compute_share_price_response {σ θ p₁ p₂ : ℝ} (hσ : 0 < σ)
   have hmono : ∀ b₁ b₂ : ℝ, 0 < b₁ → b₁ < b₂ →
       b₁ / (a + b₁) < b₂ / (a + b₂) := by
     intro b₁ b₂ hb₁ hb
-    rw [div_lt_div_iff (by linarith [hb₁, hb]) (by linarith [hb₁, hb])]
-    nlinarith [mul_pos ha (sub_pos.mpr hb)]
+    rw [div_lt_div_iff₀ (by linarith [hb₁, hb]) (by linarith [hb₁, hb])]
+    have h := mul_lt_mul_of_pos_left hb ha
+    nlinarith [h]
   have hb : ∀ p : ℝ, 0 < p → 0 < θ ^ (1 / σ) * p ^ (1 - 1 / σ) :=
     fun p hp => mul_pos hθ' (Real.rpow_pos_of_pos hp _)
   refine ⟨fun hσ1 => ?_, fun hσ1 => ?_, fun hσ1 => ?_⟩
@@ -394,7 +395,7 @@ theorem precautionary_bridge {J : Type*} [Fintype J] {σ β R : ℝ}
       (σ < 1 → CRRAVerification.sstar σ β R p ρ
         ≤ CRRAVerification.sstar σ β R p (CRRAPrecaution.sure p ρ)) ∧
       (let v := CRRAValueIteration.hom σ
-          (CRRAValueIteration.Astar σ (CRRAValueIteration.kap σ β R p ρ))
+          (CRRAValueIteration.Astar σ (CRRAValueIteration.kap σ β R p ρ));
         ConcaveOn ℝ (Set.Ioi 0) v ∧ ContinuousOn v (Set.Ioi 0)) := by
   refine ⟨fun hσ => CRRAPrecaution.precautionary (γ := σ) (β := β)
       (R := R) (p := p) (ρ := ρ) H Hs hσ,
@@ -424,9 +425,8 @@ theorem log_not_generic {σ θ e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
     apply hshare
     unfold computeDemand at hdem
     have h : share σ θ p * e = θ * e := by
-      have hp' := hp.ne'
-      field_simp at hdem
-      linarith [hdem]
+      have h2 := congrArg (fun z => z * p) hdem
+      rwa [div_mul_cancel₀ _ hp.ne', div_mul_cancel₀ _ hp.ne'] at h2
     exact mul_right_cancel₀ he.ne' h
   by_cases h1 : share σ θ 1 = θ
   · have h2 : share σ θ 2 ≠ θ := fun h2 => hne (by rw [h1, h2])

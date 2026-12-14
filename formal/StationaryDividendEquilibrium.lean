@@ -70,9 +70,9 @@ open Finset Filter Topology FactorPrices IntegratedStationary LabourAllTypes Lab
 
 variable {I : Type*} [Fintype I]
 
+omit [Fintype I] in
 /-- Bridge: Stage 1106's constant-plan hours at holdings `x i * K / μ i` are Stage 1107's
 chosen hours on dividend income `(r - δ) * (x i * K) / μ i`. -/
-omit [Fintype I] in
 theorem hoursAt_eq {w r δ K : ℝ} {x μ φ : I → ℝ} (i : I) :
     HouseholdSaving.hoursAt (1 - δ + r) w (φ i) (x i * K / μ i)
       = lopt w ((r - δ) * (x i * K) / μ i) (φ i) := by

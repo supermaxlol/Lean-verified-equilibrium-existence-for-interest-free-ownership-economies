@@ -116,13 +116,13 @@ noncomputable def available (a : ι → ℝ) (r : Register J) (X : J → ι → 
 
 /-- Idle capacity caused by an input bottleneck: serviceable hardware the
 inputs cannot run. -/
-def bottleneckIdle (a : ι → ℝ) (r : Register J) (X : J → ι → ℕ → ℝ)
+noncomputable def bottleneckIdle (a : ι → ℝ) (r : Register J) (X : J → ι → ℕ → ℝ)
     (j : J) (t : ℕ) : ℝ :=
   r.serviceable j t - available a r X j t
 
 /-- Idle capacity caused by insufficient demand: available capacity not
 dispatched. -/
-def demandIdle (a : ι → ℝ) (Q : J → ℕ → ℝ) (r : Register J)
+noncomputable def demandIdle (a : ι → ℝ) (Q : J → ℕ → ℝ) (r : Register J)
     (X : J → ι → ℕ → ℝ) (j : J) (t : ℕ) : ℝ :=
   available a r X j t - Q j t
 
@@ -139,6 +139,7 @@ theorem available_bounds (ha : ∀ k, 0 < a k) (j : J) (t : ℕ) :
   have h1 : available a r X j t ≤ X j k t / a k :=
     le_trans (min_le_right _ _)
       (Finset.inf'_le _ (Finset.mem_univ k))
+  rw [mul_comm]
   exact (le_div_iff₀ (ha k)).mp h1
 
 /-- **Feasibility is output within available capacity.** The dated,
@@ -152,9 +153,10 @@ theorem feasible_iff_le_available (ha : ∀ k, 0 < a k) {j : J} {t : ℕ} {q : �
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨h1, Finset.le_inf' _ _ fun k _ => ?_⟩
-    exact (le_div_iff₀ (ha k)).mpr (h2 k)
+    exact (le_div_iff₀ (ha k)).mpr (by rw [mul_comm]; exact h2 k)
   · rintro ⟨h1, h2⟩
     refine ⟨h1, fun k => ?_⟩
+    rw [mul_comm]
     exact (le_div_iff₀ (ha k)).mp
       (le_trans h2 (Finset.inf'_le _ (Finset.mem_univ k)))
 
@@ -248,7 +250,6 @@ theorem demand_bound_idle {v M p Qtot : ℝ} {t : ℕ}
     linarith
   · rw [hQ]
     field_simp
-    ring
   · rw [div_lt_one hB]
     rw [hQ, div_lt_iff₀ hv]
     linarith [mul_comm v (∑ j, available a r X j t)]

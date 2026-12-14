@@ -259,9 +259,9 @@ theorem unrecognised_cannot_fund {adm upholds closed : ℕ → Prop} {s : ℝ} (
       Finset.sum_le_sum fun t _ => hnet t
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
     linarith [hsum]
-  refine ⟨hbound, ?_, fun n => ?_⟩
-  · obtain ⟨T, hT⟩ := exists_nat_gt (lines.cash0 / s)
-    refine ⟨T, fun hsolv => ?_⟩
+  obtain ⟨T, hT⟩ := exists_nat_gt (lines.cash0 / s)
+  refine ⟨hbound, T, ?_, fun n => ?_⟩
+  · intro hsolv
     have hclose : 0 ≤ (escBudget b lines).cash T := hsolv T (le_refl T)
     have hTs : lines.cash0 < T * s := by
       have h := (div_lt_iff₀ hs).mp hT
@@ -310,7 +310,13 @@ theorem receivables_overstate (T : ℕ) :
     have hnet : ∀ t, ({ lines with receipts := owedReceipts b } : Budget).net t
         - (escBudget b lines).net t
         = owedReceipts b t - RecognisedReceipts.receipts b t := fun t => by
-      simp only [Budget.net]
+      show (owedReceipts b t + lines.resaleProceeds t + lines.financeIn t
+          - lines.inputCost t - lines.wages t - lines.maintenance t
+          - lines.capex t - lines.distributions t)
+        - (RecognisedReceipts.receipts b t + lines.resaleProceeds t
+          + lines.financeIn t - lines.inputCost t - lines.wages t
+          - lines.maintenance t - lines.capex t - lines.distributions t)
+        = owedReceipts b t - RecognisedReceipts.receipts b t
       ring
     have h1 : ({ lines with receipts := owedReceipts b } : Budget).cash T
         = lines.cash0
@@ -326,7 +332,12 @@ theorem receivables_overstate (T : ℕ) :
             (owedReceipts b t - RecognisedReceipts.receipts b t) := by
       rw [← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun t _ => hnet t
-    linarith [hsub, hsum]
+    have hdiffsum : (∑ t ∈ Finset.range T,
+          (owedReceipts b t - RecognisedReceipts.receipts b t))
+        = (∑ t ∈ Finset.range T, owedReceipts b t)
+          - ∑ t ∈ Finset.range T, RecognisedReceipts.receipts b t :=
+      Finset.sum_sub_distrib _ _
+    linarith [hsub, hsum, hdiffsum]
   refine ⟨hcash, fun hlt hsolv => ?_⟩
   have hclose : 0 ≤ (escBudget b lines).cash T := hsolv T (le_refl T)
   linarith [hcash, hlt, hclose]

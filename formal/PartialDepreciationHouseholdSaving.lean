@@ -116,7 +116,11 @@ theorem euler_partial (A α γ β δ a0 : ℝ) (L C : ℕ → ℝ) (t : ℕ) :
     policyCons A α γ β δ a0 L C (t + 1)
       = β * grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t)
         * policyCons A α γ β δ a0 L C t := by
-  unfold policyCons policyWealth
+  have heq : policyWealth A α γ β δ a0 L C (t + 1)
+      = β * grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t)
+        * policyWealth A α γ β δ a0 L C t := rfl
+  unfold policyCons
+  rw [heq]
   ring
 
 /-- The policy wealth path is Stage 1116's `polW` for the return path
@@ -130,16 +134,21 @@ theorem wealth_eq_polW (A α γ β δ a0 : ℝ) (L C : ℕ → ℝ) (t : ℕ) :
   induction t with
   | zero => simp [policyWealth, OwnerTransition.polW, OwnerTransition.D]
   | succ t ih =>
-    unfold OwnerTransition.polW at ih ⊢
-    rw [OwnerTransition.D_succ, pow_succ]
-    have hshift : (fun s => grossReturn A α γ δ
-        (policyWealth A α γ β δ a0 L C (s - 1)) (L (s - 1)) (C (s - 1))) (t + 1)
-        = grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t) := by
-      simp
-    rw [hshift]
-    unfold policyWealth
-    rw [← ih]
-    ring
+    have heq : policyWealth A α γ β δ a0 L C (t + 1)
+        = β * grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t)
+          * policyWealth A α γ β δ a0 L C t := rfl
+    have hstep : OwnerTransition.polW β a0
+          (fun s => grossReturn A α γ δ
+            (policyWealth A α γ β δ a0 L C (s - 1)) (L (s - 1)) (C (s - 1))) (t + 1)
+        = β * grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t)
+          * OwnerTransition.polW β a0
+            (fun s => grossReturn A α γ δ
+              (policyWealth A α γ β δ a0 L C (s - 1)) (L (s - 1)) (C (s - 1))) t := by
+      unfold OwnerTransition.polW
+      rw [OwnerTransition.D_succ, pow_succ]
+      simp only [Nat.add_sub_cancel]
+      ring
+    rw [heq, hstep, ih]
 
 /-- **The policy is optimal for the return path the economy produces.**
 Facing the dated gross returns from the state paths, no feasible plan beats
@@ -204,7 +213,11 @@ theorem saving_share_partial {A α γ β δ a0 : ℝ} {L C : ℕ → ℝ}
       (ComputeAugmentedProduction.Y A α γ
         (policyWealth A α γ β δ a0 L C t) (L t) (C t)))
     (β := β) (δ := δ) hY hrK).2 rfl
-  unfold policyWealth grossReturn
+  have heq : policyWealth A α γ β δ a0 L C (t + 1)
+      = β * grossReturn A α γ δ (policyWealth A α γ β δ a0 L C t) (L t) (C t)
+        * policyWealth A α γ β δ a0 L C t := rfl
+  rw [heq]
+  unfold grossReturn
   linarith [h]
 
 /-- **The policy share is not constant off the stationary state.** If one
@@ -270,13 +283,34 @@ theorem stationary_share {A α γ β δ K L C : ℝ}
     rw [hr]
     constructor
     · intro h
-      rw [eq_div_iff hd.ne', div_eq_iff hY.ne']
-      field_simp at h
-      nlinarith [h, mul_pos hα hβ]
+      have h' : β * (1 - δ) * K
+          + α * β * ComputeAugmentedProduction.Y A α γ K L C = K := by
+        have h3 := congrArg (fun x => x * K) h
+        simp only [one_mul] at h3
+        have h4 : β * (1 - δ
+              + α * ComputeAugmentedProduction.Y A α γ K L C / K) * K
+            = β * ((1 - δ) * K
+              + α * ComputeAugmentedProduction.Y A α γ K L C) := by
+          field_simp
+        rw [h4] at h3
+        linear_combination h3
+      rw [div_div, div_eq_div_iff hY.ne' (mul_ne_zero hd.ne' hδ.ne')]
+      linear_combination (-δ) * h'
     · intro h
-      rw [div_eq_iff hY.ne'] at h
-      field_simp
-      nlinarith [h]
+      rw [div_div, div_eq_div_iff hY.ne' (mul_ne_zero hd.ne' hδ.ne')] at h
+      have h' : K * (1 - β * (1 - δ))
+          = α * β * ComputeAugmentedProduction.Y A α γ K L C := by
+        have h2 : (K * (1 - β * (1 - δ))) * δ
+            = (α * β * ComputeAugmentedProduction.Y A α γ K L C) * δ := by
+          linear_combination h
+        exact mul_right_cancel₀ hδ.ne' h2
+      have key : β * (1 - δ
+            + α * ComputeAugmentedProduction.Y A α γ K L C / K)
+          = (β * ((1 - δ) * K
+            + α * ComputeAugmentedProduction.Y A α γ K L C)) / K := by
+        field_simp
+      rw [key, div_eq_iff hK.ne']
+      linear_combination (-1) * h'
 
 /-- **Full depreciation recovers Stage 1130.** At `δ = 1`, `γ = 0` and unit
 labour and compute, the policy wealth path is Stage 1130's capital path,
