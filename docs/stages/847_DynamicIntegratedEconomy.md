@@ -1,5 +1,7 @@
 # Stage 847 — DynamicIntegratedEconomy (ownership vs. debt, storage and ownership dynamics, and efficiency)
 
+Status: PROVED
+
 File: [`formal/DynamicIntegratedEconomy.lean`](../../formal/DynamicIntegratedEconomy.lean) (8 audited declarations; imports IntegratedOwnershipEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

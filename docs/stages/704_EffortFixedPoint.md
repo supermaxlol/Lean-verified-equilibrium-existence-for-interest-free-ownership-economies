@@ -1,5 +1,7 @@
 # Stage 704 — EffortFixedPoint
 
+Status: PARTIAL
+
 File: [`formal/EffortFixedPoint.lean`](../../formal/EffortFixedPoint.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes 681's within-period effort item: a contract value `m` consistent with the effort and equilibrium it induces.

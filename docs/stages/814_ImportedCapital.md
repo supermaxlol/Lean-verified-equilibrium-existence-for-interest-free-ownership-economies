@@ -1,5 +1,7 @@
 # Stage 814 — ImportedCapital (imported hardware replaced as it becomes obsolete, and the foreign-exchange balance)
 
+Status: PROVED
+
 File: [`formal/ImportedCapital.lean`](../../formal/ImportedCapital.lean) (7 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

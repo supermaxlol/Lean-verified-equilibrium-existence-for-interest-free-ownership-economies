@@ -1,5 +1,7 @@
 # Stage 825 — UnanimousTranche (the fund's valuation from its members, without a representative patience)
 
+Status: PROVED
+
 File: [`formal/UnanimousTranche.lean`](../../formal/UnanimousTranche.lean) (6 theorems; imports TrancheFromProduction). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

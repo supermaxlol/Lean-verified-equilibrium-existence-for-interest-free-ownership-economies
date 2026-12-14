@@ -1,5 +1,7 @@
 # Stage 730 — StochasticOpt
 
+Status: PROVED
+
 File: [`formal/StochasticOpt.lean`](../../formal/StochasticOpt.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Extends 726 to random transitions with finitely many shocks. The values are continuous (`V_cont`), no policy beats

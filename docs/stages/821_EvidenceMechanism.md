@@ -1,5 +1,7 @@
 # Stage 821 — EvidenceMechanism (one evidence test sets verification, the penalty, accepted claims and reliability)
 
+Status: PROVED
+
 File: [`formal/EvidenceMechanism.lean`](../../formal/EvidenceMechanism.lean) (8 theorems; imports DerivedReliability, ClaimsIncentive). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

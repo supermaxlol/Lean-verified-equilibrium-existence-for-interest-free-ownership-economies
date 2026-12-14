@@ -1,5 +1,7 @@
 # 739 StochasticInfinite — infinite horizon with finitely many random shocks (D5 extension, 736's open item)
 
+Status: PARTIAL
+
 File: [`formal/StochasticInfinite.lean`](../../formal/StochasticInfinite.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 1 linter warning, not errors).
 
 736 proved the infinite-horizon Bellman results for deterministic transitions. 739 repeats them with a finite shock

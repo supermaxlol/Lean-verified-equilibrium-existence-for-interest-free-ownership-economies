@@ -1,5 +1,7 @@
 # 734 ResaleBoundary (D3: 717 boundary signs)
 
+Status: PROVED
+
 File: [`formal/ResaleBoundary.lean`](../../formal/ResaleBoundary.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 - `zero_of_antitone`: a strictly concave use value that does not rise as the unit is sold has its best holding at 0.

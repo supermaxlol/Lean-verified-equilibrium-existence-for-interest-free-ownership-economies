@@ -1,5 +1,7 @@
 # Stage 746 — LogShock: log rewards on the infinite horizon with random shocks
 
+Status: PROVED
+
 File: [`formal/LogShock.lean`](../../formal/LogShock.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 ## Model

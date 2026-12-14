@@ -1,5 +1,7 @@
 # 742 NegishiPrice (D1: price step and assembled A3 equilibrium)
 
+Status: PARTIAL
+
 File: [`formal/NegishiPrice.lean`](../../formal/NegishiPrice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Built only from existing theorems (nothing new mathematically in (i)):

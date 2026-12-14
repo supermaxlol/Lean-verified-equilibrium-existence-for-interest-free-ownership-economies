@@ -1,5 +1,7 @@
 # Stage 722 — KellyClosed
 
+Status: PROVED
+
 File: [`formal/KellyClosed.lean`](../../formal/KellyClosed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 14 linter warnings, not errors).
 
 B3 part 1: closed graph of the period equilibrium once prices and wealth are floored.

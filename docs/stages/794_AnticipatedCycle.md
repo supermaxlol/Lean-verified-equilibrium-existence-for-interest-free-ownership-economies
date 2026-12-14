@@ -1,5 +1,7 @@
 # Stage 794 — AnticipatedCycle (formation and the cycle solved together, correct expectations at the handoff)
 
+Status: PROVED
+
 File: [`formal/AnticipatedCycle.lean`](../../formal/AnticipatedCycle.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **What it changes.** In 791 formation is solved first, and the cycle starts from its result. Buyers value date 1 at

@@ -1,5 +1,7 @@
 # Stage 755 — MedianStrategyProof: the median retention vote is strategy-proof
 
+Status: PROVED
+
 File: [`formal/MedianStrategyProof.lean`](../../formal/MedianStrategyProof.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 ## Statement

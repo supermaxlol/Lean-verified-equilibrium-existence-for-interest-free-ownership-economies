@@ -1,5 +1,7 @@
 # 744 StochasticHistory (history-dependent policies, 739's open item)
 
+Status: PROVED
+
 File: [`formal/StochasticHistory.lean`](../../formal/StochasticHistory.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 A policy `τ : List Sx → X → Act` picks the action from the shock history and the current state; from a fixed start

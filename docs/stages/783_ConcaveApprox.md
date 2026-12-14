@@ -1,5 +1,7 @@
 # Stage 783 — ConcaveApprox: concave utilities for continuous excess demand, to any precision (Gap D, concave variant)
 
+Status: PROVED
+
 File: [`formal/ConcaveApprox.lean`](../../formal/ConcaveApprox.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What was open

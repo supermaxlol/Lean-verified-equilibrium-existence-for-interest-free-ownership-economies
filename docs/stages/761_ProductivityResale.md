@@ -1,5 +1,7 @@
 # Stage 761 — ProductivityResale
 
+Status: PROVED
+
 File: [`formal/ProductivityResale.lean`](../../formal/ProductivityResale.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 701's open item: installed units of a different productivity.

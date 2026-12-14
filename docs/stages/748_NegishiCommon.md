@@ -1,5 +1,7 @@
 # Stage 748 — NegishiCommon: the A3 equilibrium with reserve income exists (common beliefs)
 
+Status: PROVED
+
 File: [`formal/NegishiCommon.lean`](../../formal/NegishiCommon.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 3 linter warnings, not errors).
 
 The fixed point is Brouwer's, from harfe/fixed-point-theorems-lean4 (MIT).

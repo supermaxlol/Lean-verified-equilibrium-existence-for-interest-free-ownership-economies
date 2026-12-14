@@ -1,5 +1,7 @@
 # Stage 828 — EnergyFundFeasible (the 817 capstone with every share feasible and the allocation constructed)
 
+Status: PROVED
+
 File: [`formal/EnergyFundFeasible.lean`](../../formal/EnergyFundFeasible.lean) (1 theorem; imports EnergyFundEquilibrium). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

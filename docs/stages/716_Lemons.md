@@ -1,5 +1,7 @@
 # Stage 716 — Lemons
 
+Status: NEGATIVE
+
 File: [`formal/Lemons.lean`](../../formal/Lemons.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 C2: resale with privately known unit quality (710's open item).

@@ -1,5 +1,7 @@
 # Stage 756: learning from the bottom reaches the least foreseen profile (`LeastFromBottom`)
 
+Status: PROVED
+
 File: [`formal/LeastFromBottom.lean`](../../formal/LeastFromBottom.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 ## What is proved

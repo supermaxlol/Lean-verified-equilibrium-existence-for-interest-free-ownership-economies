@@ -1,5 +1,7 @@
 # Stage 762 — ShockRange
 
+Status: PARTIAL
+
 File: [`formal/ShockRange.lean`](../../formal/ShockRange.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 746's open item: shocks with ρ > 1, where wealth leaves (0,1].

@@ -1,5 +1,7 @@
 # Stage 698 — JointFailure
 
+Status: PARTIAL
+
 File: [`formal/JointFailure.lean`](../../formal/JointFailure.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Every project failing in the same state (683 open item).

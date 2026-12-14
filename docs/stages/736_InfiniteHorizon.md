@@ -1,5 +1,7 @@
 # 736 InfiniteHorizon (D5: 708 infinite horizon)
 
+Status: PROVED
+
 File: [`formal/InfiniteHorizon.lean`](../../formal/InfiniteHorizon.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Compact action set, continuous bounded reward (`|r| ≤ Rb`), continuous deterministic transition, `0 ≤ β < 1`.

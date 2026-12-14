@@ -1,5 +1,7 @@
 # Stage 795 — ForwardFormation (forward-looking formation (infinite-horizon fixed point))
 
+Status: PARTIAL
+
 File: [`formal/ForwardFormation.lean`](../../formal/ForwardFormation.lean) (11). Status: **compiled** (fresh build of the release in CI: 0 errors, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

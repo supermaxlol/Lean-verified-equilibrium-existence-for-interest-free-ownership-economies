@@ -1,5 +1,7 @@
 # Stage 749 — NegishiHetero: the A3 equilibrium with reserve income exists (heterogeneous beliefs)
 
+Status: PROVED
+
 File: [`formal/NegishiHetero.lean`](../../formal/NegishiHetero.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 The fixed point is Brouwer's, from harfe/fixed-point-theorems-lean4 (MIT).

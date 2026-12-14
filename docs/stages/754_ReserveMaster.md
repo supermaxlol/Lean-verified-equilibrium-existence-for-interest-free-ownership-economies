@@ -1,5 +1,7 @@
 # Stage 754 — ReserveMaster: the master loop with reserve income instead of a storage asset
 
+Status: PROVED
+
 File: [`formal/ReserveMaster.lean`](../../formal/ReserveMaster.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 ## Statement

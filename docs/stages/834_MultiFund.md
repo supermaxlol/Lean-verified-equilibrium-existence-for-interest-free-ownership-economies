@@ -1,5 +1,7 @@
 # Stage 834 — MultiFund (several funds, joint contributions, returns fulfilled in every fund at once)
 
+Status: PROVED
+
 File: [`formal/MultiFund.lean`](../../formal/MultiFund.lean) (9 theorems; imports IncomeFixedPoint, EffortFixedPoint). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

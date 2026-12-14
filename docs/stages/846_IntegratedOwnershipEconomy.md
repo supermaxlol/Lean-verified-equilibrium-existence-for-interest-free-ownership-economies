@@ -1,5 +1,7 @@
 # Stage 846 — IntegratedOwnershipEconomy (simultaneous equilibrium of voluntary contributions, funds, reserves, and evidence)
 
+Status: PROVED
+
 File: [`formal/IntegratedOwnershipEconomy.lean`](../../formal/IntegratedOwnershipEconomy.lean) (6 audited declarations; imports ProductiveOwnershipGE, ClaimsIncentive). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

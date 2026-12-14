@@ -1,5 +1,7 @@
 # Stage 840 — SequentialEconomy (a sequential economy with a budget at every date)
 
+Status: PROVED
+
 File: [`formal/SequentialEconomy.lean`](../../formal/SequentialEconomy.lean) (16 audited declarations; imports ArrowDebreuGeneral). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 16 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Why this stage

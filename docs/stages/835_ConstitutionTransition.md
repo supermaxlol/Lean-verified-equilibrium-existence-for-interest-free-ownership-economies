@@ -1,5 +1,7 @@
 # Stage 835 — ConstitutionTransition (time-varying primitives and the transition between steady states)
 
+Status: PROVED
+
 File: [`formal/ConstitutionTransition.lean`](../../formal/ConstitutionTransition.lean) (7 theorems; imports ReserveChoice, ConstitutionEquilibrium). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

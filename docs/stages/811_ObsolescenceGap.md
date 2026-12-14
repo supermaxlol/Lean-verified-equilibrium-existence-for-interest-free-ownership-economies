@@ -1,5 +1,7 @@
 # Stage 811 — ObsolescenceGap (hardware obsolescence against a debt schedule)
 
+Status: PROVED
+
 File: [`formal/ObsolescenceGap.lean`](../../formal/ObsolescenceGap.lean) (5 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

@@ -1,5 +1,7 @@
 # Stage 702 — CombinedLoop
 
+Status: PROVED
+
 File: [`formal/CombinedLoop.lean`](../../formal/CombinedLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Reserve (689), operating cost (690), installed votes (691) and outside claims (700) in ONE loop; 699 included via oc = f.

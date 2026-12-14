@@ -1,5 +1,7 @@
 # Stage 759: 751's savings rule derived from an intertemporal log problem (`ReserveSaving`)
 
+Status: PROVED
+
 File: [`formal/ReserveSaving.lean`](../../formal/ReserveSaving.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 ## What is proved

@@ -1,5 +1,7 @@
 # Stage 798 — ExpectedFloor (the expected reserve floor under random shocks, including i.i.d. joint failure)
 
+Status: PROVED
+
 File: [`formal/ExpectedFloor.lean`](../../formal/ExpectedFloor.lean) (3). Status: **compiled** (fresh build of the release in CI: 0 errors, 3 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

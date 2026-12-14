@@ -1,5 +1,7 @@
 # Stage 725 — ValueCoeffDated
 
+Status: PROVED
+
 File: [`formal/ValueCoeffDated.lean`](../../formal/ValueCoeffDated.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Covers the deterministic part of 719's open item.

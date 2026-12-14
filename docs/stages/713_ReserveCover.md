@@ -1,5 +1,7 @@
 # Stage 713 — ReserveCover
 
+Status: PARTIAL
+
 File: [`formal/ReserveCover.lean`](../../formal/ReserveCover.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 3 linter warnings, not errors).
 
 Attempt at A3: can a carried reserve, paid out in every state, replace 698's storage asset under joint failure?

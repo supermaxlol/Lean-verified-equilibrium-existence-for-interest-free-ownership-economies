@@ -1,5 +1,7 @@
 # Stage 697 — ProfileUnique
 
+Status: NEGATIVE
+
 File: [`formal/ProfileUnique.lean`](../../formal/ProfileUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Is 684's anticipated vote profile unique? (684 open item)

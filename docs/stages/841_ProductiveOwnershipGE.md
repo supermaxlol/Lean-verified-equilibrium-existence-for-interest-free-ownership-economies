@@ -1,5 +1,7 @@
 # Stage 841 — ProductiveOwnershipGE (the constitution as an equilibrium of the sequential economy)
 
+Status: PARTIAL
+
 File: [`formal/ProductiveOwnershipGE.lean`](../../formal/ProductiveOwnershipGE.lean) (10 audited declarations; imports SequentialEconomy, DynamicEconomy, EnergyAllocation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

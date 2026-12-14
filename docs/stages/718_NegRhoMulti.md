@@ -1,5 +1,7 @@
 # Stage 718 — NegRhoMulti
 
+Status: NEGATIVE
+
 File: [`formal/NegRhoMulti.lean`](../../formal/NegRhoMulti.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 C4: saving uniqueness for ρ < 0 with return elasticity below −1 (706's open item).

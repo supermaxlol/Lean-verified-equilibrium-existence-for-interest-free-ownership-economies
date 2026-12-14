@@ -1,5 +1,7 @@
 # 743 MarkovHom (persistent-Markov coefficient without Blackwell discounting)
 
+Status: PROVED
+
 File: [`formal/MarkovHom.lean`](../../formal/MarkovHom.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Closes the open case of 741 (certainty equivalents where Blackwell discounting fails, e.g. power mean with

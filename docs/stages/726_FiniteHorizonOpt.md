@@ -1,5 +1,7 @@
 # Stage 726 — FiniteHorizonOpt
 
+Status: PROVED
+
 File: [`formal/FiniteHorizonOpt.lean`](../../formal/FiniteHorizonOpt.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Covers 708's open item (existence of optimal policies in size-reactive environments). Setup: deterministic

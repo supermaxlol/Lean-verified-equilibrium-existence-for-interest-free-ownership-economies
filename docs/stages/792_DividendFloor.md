@@ -1,5 +1,7 @@
 # Stage 792 — DividendFloor (a dividend floor from primitives)
 
+Status: PROVED
+
 File: [`formal/DividendFloor.lean`](../../formal/DividendFloor.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **What it closes.** Stage 788 bounds the fund from below by `min(B₀, d / (1 − (1 − ρ)(1 − κ)))` whenever every

@@ -1,5 +1,7 @@
 # Stage 729 — EqContinuity
 
+Status: PROVED
+
 File: [`formal/EqContinuity.lean`](../../formal/EqContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 This is the B3 wiring. `eq_continuous`: under 724's uniform primitive bounds and continuous beliefs, payoffs and

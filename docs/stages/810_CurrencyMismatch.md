@@ -1,5 +1,7 @@
 # Stage 810 — CurrencyMismatch (foreign-currency debt against domestic revenue)
 
+Status: PROVED
+
 File: [`formal/CurrencyMismatch.lean`](../../formal/CurrencyMismatch.lean) (6 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

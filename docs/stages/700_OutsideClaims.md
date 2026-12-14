@@ -1,5 +1,7 @@
 # Stage 700 — OutsideClaims
 
+Status: PROVED
+
 File: [`formal/OutsideClaims.lean`](../../formal/OutsideClaims.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Outside claims on installed output (678 open item).

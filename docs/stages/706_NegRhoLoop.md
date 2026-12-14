@@ -1,5 +1,7 @@
 # Stage 706 — NegRhoLoop
 
+Status: PARTIAL
+
 File: [`formal/NegRhoLoop.lean`](../../formal/NegRhoLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Closes 696's two open items in part: uniqueness for EIS below one (ρ<0) and wiring the return to the period equilibrium.

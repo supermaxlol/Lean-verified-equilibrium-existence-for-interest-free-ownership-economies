@@ -1,5 +1,7 @@
 # Stage 707 — SelectProfile
 
+Status: PROVED
+
 File: [`formal/SelectProfile.lean`](../../formal/SelectProfile.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 4 linter warnings, not errors).
 
 A selection rule for 684's anticipated vote profile (697 showed it is not unique in general).

@@ -1,5 +1,7 @@
 # Stage 784 — CommonSpan: what households share under incomplete markets with different beliefs and different γ
 
+Status: PROVED
+
 File: [`formal/CommonSpan.lean`](../../formal/CommonSpan.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## Context

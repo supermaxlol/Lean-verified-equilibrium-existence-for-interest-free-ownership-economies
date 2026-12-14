@@ -1,5 +1,7 @@
 # Stage 724 — EqFloors
 
+Status: PROVED
+
 File: [`formal/EqFloors.lean`](../../formal/EqFloors.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Closes B3 part 2 (floors from primitives). With uniform bounds on savings, beliefs, payoffs, costs, slopes and

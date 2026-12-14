@@ -1,5 +1,7 @@
 # Stage 719 — ValueCoeff
 
+Status: PROVED
+
 File: [`formal/ValueCoeff.lean`](../../formal/ValueCoeff.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 695's value coefficient `C(n, e)`.

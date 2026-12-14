@@ -1,5 +1,7 @@
 # Stage 732 — LogMarkov
 
+Status: PROVED
+
 File: [`formal/LogMarkov.lean`](../../formal/LogMarkov.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 - `aeff_log`: at ρ=0 the effective discount factor is β.

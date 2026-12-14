@@ -1,5 +1,7 @@
 # Stage 815 — EnergyAllocation (allocating scarce energy between competing uses)
 
+Status: PROVED
+
 File: [`formal/EnergyAllocation.lean`](../../formal/EnergyAllocation.lean) (6 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

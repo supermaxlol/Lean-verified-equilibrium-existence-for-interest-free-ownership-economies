@@ -1,5 +1,7 @@
 # Stage 753: uniqueness with reserve income for any number of issues
 
+Status: PROVED
+
 File: [`formal/MultiIssueUnique.lean`](../../formal/MultiIssueUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 9 linter warnings, not errors).
 
 Closes the open item of 749, 751 and 752: uniqueness of the A3 equilibrium with reserve income y > 0 when there are two

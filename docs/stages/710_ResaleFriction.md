@@ -1,5 +1,7 @@
 # Stage 710 — ResaleFriction
 
+Status: PROVED
+
 File: [`formal/ResaleFriction.lean`](../../formal/ResaleFriction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 701's open item: resale with frictions (seller receives (1−f) of the price).

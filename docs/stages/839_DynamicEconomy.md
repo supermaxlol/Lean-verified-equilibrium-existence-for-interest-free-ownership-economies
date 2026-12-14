@@ -1,5 +1,7 @@
 # Stage 839 — DynamicEconomy (a general dynamic economy with every price derived)
 
+Status: PROVED
+
 File: [`formal/DynamicEconomy.lean`](../../formal/DynamicEconomy.lean) (15 theorems; imports ArrowDebreuGeneral). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 15 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

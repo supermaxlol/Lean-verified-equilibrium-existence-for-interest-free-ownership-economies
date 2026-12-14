@@ -1,5 +1,7 @@
 # 741 MarkovLimit — persistent-Markov value coefficient for ρ ≠ 0 (733's open item)
 
+Status: PARTIAL
+
 File: [`formal/MarkovLimit.lean`](../../formal/MarkovLimit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Reused: 733 `Bm`, `Bm_bounds`; 264/265 `BellmanContraction.blackwell_fixed_point` (finite state space).

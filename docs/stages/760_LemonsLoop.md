@@ -1,5 +1,7 @@
 # Stage 760 — LemonsLoop
 
+Status: PARTIAL
+
 File: [`formal/LemonsLoop.lean`](../../formal/LemonsLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 716's open item: lemons resale inside the loops.

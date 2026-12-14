@@ -1,5 +1,7 @@
 # 745 RetentionCRRA (723's concavity derived for CRRA households, affine payouts)
 
+Status: PROVED
+
 File: [`formal/RetentionCRRA.lean`](../../formal/RetentionCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 Built only from existing theorems: 524 `VC_concave`, `VC_continuousOn` (CombinedCycle) and 723 `ideal_exists`,

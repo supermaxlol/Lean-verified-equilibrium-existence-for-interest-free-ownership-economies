@@ -1,5 +1,7 @@
 # Stage 709 — CostFloor
 
+Status: PROVED
+
 File: [`formal/CostFloor.lean`](../../formal/CostFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 688's open item: the investment floor when EVERY project has positive unit cost. 688's note said this holds "only above a threshold"; that was too pessimistic. In equilibrium, savings must be spent on new units (`budget_sum`), so investment cannot stop while savings are positive.

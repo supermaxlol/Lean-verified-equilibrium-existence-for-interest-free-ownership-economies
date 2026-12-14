@@ -1,5 +1,7 @@
 # Stage 747 — NegishiFace: D1 with a top-face condition
 
+Status: PARTIAL
+
 File: [`formal/NegishiFace.lean`](../../formal/NegishiFace.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 ## Why

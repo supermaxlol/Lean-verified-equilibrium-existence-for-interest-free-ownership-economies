@@ -1,5 +1,7 @@
 # Stage 817 — EnergyFundEquilibrium (capstone: an energy-to-compute fund financed by ownership)
 
+Status: PROVED
+
 File: [`formal/EnergyFundEquilibrium.lean`](../../formal/EnergyFundEquilibrium.lean) (2 theorems; imports `ObsolescenceReserve`, `NetFX`, `AllocationVote`, `CurrencyMismatch`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 2 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Proved

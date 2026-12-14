@@ -1,5 +1,7 @@
 # Stage 802 — FairShares (joining the fund voluntarily)
 
+Status: PROVED
+
 File: [`formal/FairShares.lean`](../../formal/FairShares.lean) (4; imports `SustainablePayout`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

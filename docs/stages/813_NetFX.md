@@ -1,5 +1,7 @@
 # Stage 813 — NetFX (net foreign-exchange contribution under ownership and under debt)
 
+Status: PROVED
+
 File: [`formal/NetFX.lean`](../../formal/NetFX.lean) (11 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

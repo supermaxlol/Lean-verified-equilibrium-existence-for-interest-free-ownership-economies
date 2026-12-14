@@ -1,5 +1,7 @@
 # Stage 832 — UnifiedConstitution (830 and 831 in one theorem, with the cash yield and the foreign share derived)
 
+Status: PROVED
+
 File: [`formal/UnifiedConstitution.lean`](../../formal/UnifiedConstitution.lean) (1 theorem; imports JointConstitution, EnergyConstitution). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

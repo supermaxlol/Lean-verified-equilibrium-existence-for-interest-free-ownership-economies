@@ -1,5 +1,7 @@
 # Stage 827 — IncomeFixedPoint (chosen contributions with other second-date income: a fixed point)
 
+Status: PROVED
+
 File: [`formal/IncomeFixedPoint.lean`](../../formal/IncomeFixedPoint.lean) (6 theorems; imports ChosenContributions). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

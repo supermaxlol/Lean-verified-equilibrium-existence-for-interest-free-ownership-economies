@@ -1,5 +1,7 @@
 # Stage 731 — ResaleUnique
 
+Status: PARTIAL
+
 File: [`formal/ResaleUnique.lean`](../../formal/ResaleUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 Covers uniqueness for 727. With quasilinear households, b·g falls with price whatever the sign of b

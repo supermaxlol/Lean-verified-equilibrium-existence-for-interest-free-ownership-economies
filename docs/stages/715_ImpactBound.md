@@ -1,5 +1,7 @@
 # Stage 715 — ImpactBound
 
+Status: PROVED
+
 File: [`formal/ImpactBound.lean`](../../formal/ImpactBound.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 C1: how far the rate moves under small price impact (708's open item).

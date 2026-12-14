@@ -1,5 +1,7 @@
 # Stage 836 — StepMultiState (uniqueness of the foreseen-surplus step with several states and increasing returns)
 
+Status: PROVED
+
 File: [`formal/StepMultiState.lean`](../../formal/StepMultiState.lean) (8 theorems; imports ForeseenSurplus, StepSlope). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting
