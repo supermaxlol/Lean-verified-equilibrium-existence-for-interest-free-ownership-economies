@@ -1,5 +1,7 @@
 # Stage 297: Transversality derived from position limits
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

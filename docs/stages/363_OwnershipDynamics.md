@@ -1,5 +1,7 @@
 # Stage 363: convergence, equilibrium paths, and wealth-dependent patience
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 19 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OwnershipDynamics.lean`](../../formal/OwnershipDynamics.lean).
 
 Continues stage 357 (definitions restated so the file stands alone). With full access, the

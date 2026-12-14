@@ -1,5 +1,7 @@
 # Stage 356: the issuance equilibrium with different patience and unequal access
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 25 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Stage 263 assumed that every household has the same patience, the same saving rate and the same

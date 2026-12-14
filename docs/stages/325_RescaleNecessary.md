@@ -1,5 +1,7 @@
 # Stage 325: The rescaling in stage 323 is necessary
 
+Status: NEGATIVE
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

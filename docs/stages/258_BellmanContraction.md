@@ -1,5 +1,7 @@
 # Stage 258 — Blackwell contraction and the Bellman equation
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`.
 Mathlib-only.
 

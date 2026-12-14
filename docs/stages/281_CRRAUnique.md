@@ -1,5 +1,7 @@
 # Stage 281 — With any CRRA utility, every interior equilibrium is a division of ownership
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268, 270, 275, 279 and 280
 sources are inlined.
 

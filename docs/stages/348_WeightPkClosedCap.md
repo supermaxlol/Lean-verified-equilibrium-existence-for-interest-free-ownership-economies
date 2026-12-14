@@ -1,5 +1,7 @@
 # Stage 348: unique demand up to the boundary of the closed cap
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 47 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file is stage 347 in full, with the two results below added.
 
 ## Results

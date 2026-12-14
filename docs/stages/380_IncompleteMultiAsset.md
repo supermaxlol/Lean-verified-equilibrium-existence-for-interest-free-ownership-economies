@@ -1,5 +1,7 @@
 # Stage 380: incomplete markets with many assets: the household optimum exists at every arbitrage-free price
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMultiAsset.lean`](../../formal/IncompleteMultiAsset.lean).
 
 Stages 366, 371 and 375 left open the existence of equilibrium with many assets, incomplete

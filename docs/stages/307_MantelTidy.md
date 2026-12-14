@@ -1,5 +1,7 @@
 # Stage 307: Mantel/Debreu with unique demand from compactness and continuity alone
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Statement (`MantelTidy.mantel_compact`)

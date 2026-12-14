@@ -1,5 +1,7 @@
 # Stage 262 — Sonnenschein–Mantel–Debreu in revealed-preference form
 
+Status: NEGATIVE
+
 Lean 4.35 / Mathlib, 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-256 source (Debreu
 decomposition) is inlined.
 

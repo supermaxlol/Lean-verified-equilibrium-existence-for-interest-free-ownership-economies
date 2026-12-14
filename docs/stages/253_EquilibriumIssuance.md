@@ -1,5 +1,7 @@
 # Stage 253 — Issuance dynamics as a trading equilibrium
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 11 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: the unit stock grows by `1 + g` each period; a fraction `σ` of new units is issued

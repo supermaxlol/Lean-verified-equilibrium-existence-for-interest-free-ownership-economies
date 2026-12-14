@@ -1,5 +1,7 @@
 # Stage 314: Stiglitz–Weiss screening without interest
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Types share mean output μ and differ in risk.

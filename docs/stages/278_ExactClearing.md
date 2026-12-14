@@ -1,5 +1,7 @@
 # Stage 278 — Exact market clearing in the general Arrow–Debreu economy
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 1 audited declaration, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-261 source is inlined.
 
 Setting: the stage-261 private-ownership economy (several firms, compact convex

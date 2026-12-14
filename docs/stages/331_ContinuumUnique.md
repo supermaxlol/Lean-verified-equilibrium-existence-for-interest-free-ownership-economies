@@ -1,5 +1,7 @@
 # Stage 331: unique demand on a continuum for Debreu's constant-weight consumer
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 35 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

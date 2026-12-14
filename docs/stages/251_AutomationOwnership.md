@@ -1,5 +1,7 @@
 # Stage 251 — Automation, ownership and issuance (Study C)
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 11 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: revenue `R` split into labour share `lam` and capital share `1 - lam`.

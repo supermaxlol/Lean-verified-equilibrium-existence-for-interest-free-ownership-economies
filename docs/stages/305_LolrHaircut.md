@@ -1,5 +1,7 @@
 # Stage 305: An interest-free lender of last resort: haircut in place of penalty rate
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

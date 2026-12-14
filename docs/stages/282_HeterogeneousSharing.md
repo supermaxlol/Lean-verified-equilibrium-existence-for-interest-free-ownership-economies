@@ -1,5 +1,7 @@
 # Stage 282 — Heterogeneous risk attitudes: shifted linear sharing
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, common beliefs, aggregate output `Y s > 0`. Households differ in a shift `a` of a common-slope (HARA-type) felicity whose marginal utility depends on `y + a`.

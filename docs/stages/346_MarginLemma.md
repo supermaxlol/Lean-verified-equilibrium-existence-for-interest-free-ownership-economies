@@ -1,5 +1,7 @@
 # Stage 346: a quantitative margin for the weight p_k, and Debreu's weight A p_k + Z_k
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 29 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 339 (the explicit `L`, `F`) and stage 342 (perturbation with a margin) in full, and adds the results below.
 
 ## Results

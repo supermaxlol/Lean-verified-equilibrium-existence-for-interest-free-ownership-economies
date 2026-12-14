@@ -1,5 +1,7 @@
 # Stage 322: Pooling a finite number of correlated risks
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/CorrelatedPooling.lean`. The finite-N companion to stage 310.
 

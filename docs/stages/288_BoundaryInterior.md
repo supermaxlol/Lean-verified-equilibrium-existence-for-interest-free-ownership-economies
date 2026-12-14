@@ -1,5 +1,7 @@
 # Stage 288 — Boundary allocations: non-negative optima are interior
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, positive probabilities and prices. Bundles only need to be non-negative. Felicity `u` satisfies an Inada condition at zero (for every `K` there is `δ0 > 0` with `K * δ ≤ u δ - u 0` for `0 < δ ≤ δ0`) and is Lipschitz from above away from zero.

@@ -1,5 +1,7 @@
 # Stage 280 — Every interior equilibrium is a division of ownership
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 1 audited declaration, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268, 270 and 275 sources are
 inlined.
 

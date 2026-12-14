@@ -1,5 +1,7 @@
 # Stage 300: Mantel on finite price sets with strictly concave utilities and unique demand
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

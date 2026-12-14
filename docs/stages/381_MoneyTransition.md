@@ -1,5 +1,7 @@
 # Stage 381: transition dynamics of the money-growth economy of stage 377
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyTransition.lean`](../../formal/MoneyTransition.lean).
 
 Stage 377 studied stationary equilibria of the overlapping-generations economy with a money

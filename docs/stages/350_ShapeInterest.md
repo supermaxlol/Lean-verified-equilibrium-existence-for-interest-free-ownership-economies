@@ -1,5 +1,7 @@
 # Stage 350: the shape of debt and the interest on it are separable
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Mathlib-only.
 
 Setting: finite states, probabilities `π`, output `y`. Debt with face `D` repays `min (y s) D`; the state is verified at cost `c ≥ 0` exactly in default (`y s < D`). The lender's outside option is cash at zero return. `D0` is a face that returns the principal `I` (`I ≤ lender D0`), and `D ≥ D0` is any face that carries a premium.

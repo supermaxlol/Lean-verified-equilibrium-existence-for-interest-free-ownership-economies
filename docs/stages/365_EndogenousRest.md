@@ -1,5 +1,7 @@
 # Stage 365: a long-run distribution with wealth-dependent patience and access
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/EndogenousRest.lean`](../../formal/EndogenousRest.lean).
 
 Continues stages 356, 363 and 364 (definitions restated). Ownership shares `x` lie in the simplex.

@@ -1,5 +1,7 @@
 # Stage 319: The Border–Sobel program with repayments chosen
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/BorderSobelJoint.lean`. Extends stage 315.
 

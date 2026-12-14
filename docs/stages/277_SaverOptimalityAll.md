@@ -1,5 +1,7 @@
 # Stage 277 — The saving rule is optimal with no tail condition
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 2 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-264 source is inlined.
 
 Setting: stage 264 — log saver, discount `0 < β < 1`, gross return `R > 0`, wealth

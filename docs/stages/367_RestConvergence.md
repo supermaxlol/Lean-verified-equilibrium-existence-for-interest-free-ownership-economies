@@ -1,5 +1,7 @@
 # Stage 367: uniqueness of the rest point and convergence to it, when the update is a contraction
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RestConvergence.lean`](../../formal/RestConvergence.lean).
 
 Stage 365 proved that the ownership dynamics have a rest point for every continuous

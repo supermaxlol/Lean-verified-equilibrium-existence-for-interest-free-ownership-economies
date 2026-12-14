@@ -1,5 +1,7 @@
 # Stage 254 — Production equilibrium with convex-valued demand and supply
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib + `GEOverlap`, 3 audited declarations, all
 `[propext, Classical.choice, Quot.sound]`. The stage-242 source is inlined.
 

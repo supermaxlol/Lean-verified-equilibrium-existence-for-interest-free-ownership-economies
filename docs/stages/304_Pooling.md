@@ -1,5 +1,7 @@
 # Stage 304: Pooling (takaful) for interest-free lending
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

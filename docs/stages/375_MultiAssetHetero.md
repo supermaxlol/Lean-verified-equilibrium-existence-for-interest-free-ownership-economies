@@ -1,5 +1,7 @@
 # Stage 375: equilibrium with many assets and heterogeneous CRRA (complete markets)
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MultiAssetHetero.lean`](../../formal/MultiAssetHetero.lean).
 
 Stage 366 proved existence with two assets (equity and a bond) and heterogeneous CRRA; stage 371

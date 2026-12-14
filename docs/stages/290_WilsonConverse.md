@@ -1,5 +1,7 @@
 # Stage 290 — Wilson's converse: linear sharing forces common cautiousness
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: two households with differentiable marginal utilities `gi`, `gj` (derivatives `hi`, `hj`, `hi` never zero) share output by affine rules `bi Y + ki` and `bj Y + kj` (`bi, bj ≠ 0`) satisfying the efficiency conditions `λi gi(bi Y + ki) = μ Y = λj gj(bj Y + kj)` for all `Y` in an open set `U`. Risk tolerance `T` is defined by `T x · g'(x) = -g(x)` and is differentiable with derivative `T'` (cautiousness).

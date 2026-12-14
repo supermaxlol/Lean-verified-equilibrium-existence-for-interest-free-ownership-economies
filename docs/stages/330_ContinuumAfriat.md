@@ -1,5 +1,7 @@
 # Stage 330: Afriat's construction on a continuum of prices
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

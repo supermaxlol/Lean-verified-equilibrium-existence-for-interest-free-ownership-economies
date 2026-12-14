@@ -1,5 +1,7 @@
 # Stage 289 — Lucas tree with general CRRA: price derived, optimality against all plans
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finitely many Markov states, transition weights `π s s'` (non-negative, rows sum to one), output `Y s > 0`, discount `0 ≤ β < 1`, felicity `c ^ p / p` with `p < 1`, `p ≠ 0` (any constant relative risk aversion `1 - p > 0` other than log, which is stage 286).

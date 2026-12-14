@@ -1,5 +1,7 @@
 # Stage 287 — Mantel utilities: monotone and quasi-concave
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file inlines stage 262; only the new declarations are audited here.)
 
 Setting: the utilities `Mantel.util i` constructed in stage 262, which rationalise any Walras-law excess demand on strictly positive prices as one maximising agent per good.

@@ -1,5 +1,7 @@
 # Stage 276 — The ownership state prices are the only supporting prices
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 2 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: states `S`, weights `π`, a felicity `u` differentiable on the positive reals

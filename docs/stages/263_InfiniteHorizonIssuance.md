@@ -1,5 +1,7 @@
 # Stage 263 — Issuance dynamics with infinite-horizon savers
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: every household consumes the fraction `1 - β` of wealth and holds the rest in

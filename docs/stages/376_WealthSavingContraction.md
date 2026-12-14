@@ -1,5 +1,7 @@
 # Stage 376: wealth-dependent saving that still gives a unique, globally stable rest point
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/WealthSavingContraction.lean`](../../formal/WealthSavingContraction.lean).
 
 Stage 365 proved that the ownership dynamics have a rest point for any continuous rule that makes

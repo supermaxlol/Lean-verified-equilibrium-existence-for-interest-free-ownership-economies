@@ -1,5 +1,7 @@
 # Stage 329: Finite Mantel with continuous utilities and endowments
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 31 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 326 in full and adds 7 declarations.)
 
 ## Results

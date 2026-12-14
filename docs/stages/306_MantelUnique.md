@@ -1,5 +1,7 @@
 # Stage 306: Mantel/Debreu on a continuum of prices with unique demand
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Statement (`MantelUnique.mantel_unique`)

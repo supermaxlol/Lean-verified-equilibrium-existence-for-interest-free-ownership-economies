@@ -1,5 +1,7 @@
 # Stage 326: Mantel on finite price sets with unique demand
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 24 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 296 in full and adds the declarations below.)
 
 ## Results

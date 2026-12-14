@@ -1,5 +1,7 @@
 # Stage 359: control and inheritance under issuance rules
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ControlInheritance.lean`](../../formal/ControlInheritance.lean).
 
 Voting weight equals ownership share. New units are issued at rate `g`, a fraction `σ` equally

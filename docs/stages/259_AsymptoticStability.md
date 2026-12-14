@@ -1,5 +1,7 @@
 # Stage 259 — Convergence of price adjustment under the weak axiom
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`.
 Mathlib-only. The stage-255 source is inlined.
 

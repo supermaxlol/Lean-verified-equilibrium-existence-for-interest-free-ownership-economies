@@ -1,5 +1,7 @@
 # Stage 355: why a uniform Lipschitz bound cannot close continuous Mantel
 
+Status: NEGATIVE
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

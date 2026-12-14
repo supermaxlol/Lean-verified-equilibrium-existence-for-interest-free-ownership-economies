@@ -1,5 +1,7 @@
 # Stage 378: a unique path at every finite horizon, heterogeneous patience, `γ` near one
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessN.lean`](../../formal/PathUniquenessN.lean).
 
 Stage 373 proved uniqueness of the stage 364 equilibrium path with heterogeneous patience and

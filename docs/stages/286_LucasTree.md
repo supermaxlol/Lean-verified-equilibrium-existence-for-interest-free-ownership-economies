@@ -1,5 +1,7 @@
 # Stage 286 — Dynamic ownership equilibrium: a Lucas tree with log utility
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finitely many Markov states `S`, transition weights `π s s'` summing to one, output `Y s > 0`, discount `0 < β < 1`, log felicity. One asset, the claim to all future output, priced at `p s = β / (1 - β) * Y s`. Value function `V θ s = log θ / (1 - β) + v s`, where `v` solves `v s = log (Y s) + β * ∑ π s s' * v s'`.

@@ -1,5 +1,7 @@
 # Stage 298: CRRA optimum in closed form for every p < 1, p ≠ 0
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

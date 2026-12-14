@@ -1,5 +1,7 @@
 # Stage 372: Debreu's decomposition for continuous excess demand, with revealed-preference rationalisation of each consumer
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousMantel.lean`](../../formal/ContinuousMantel.lean).
 
 Stage 353 writes a Walras excess demand `z` on unit prices as a sum of `n` consumers' trades

@@ -1,5 +1,7 @@
 # Stage 361: a loss under ownership versus debt, with the same resources
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ShockSharing.lean`](../../formal/ShockSharing.lean).
 
 An enterprise has assets `V = E + F`: the entrepreneur puts in `E > 0` and an outside party

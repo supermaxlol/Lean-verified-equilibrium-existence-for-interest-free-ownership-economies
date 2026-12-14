@@ -1,5 +1,7 @@
 # Stage 349: the compactness step of the grid route
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Stage 343 (`GridLimit`) took grid economies and **assumed** that the grid utilities converge. This stage proves the compactness step that supplies a limit, under explicit uniform bounds.

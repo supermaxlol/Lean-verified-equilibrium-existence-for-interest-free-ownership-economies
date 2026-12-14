@@ -1,5 +1,7 @@
 # Stage 315: The Border–Sobel optimal audit schedule
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/BorderSobel.lean`.
 

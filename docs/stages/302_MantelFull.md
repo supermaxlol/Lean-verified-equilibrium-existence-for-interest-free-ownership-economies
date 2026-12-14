@@ -1,5 +1,7 @@
 # Stage 302: Mantel/Debreu on a continuum of prices (weak-preference form)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

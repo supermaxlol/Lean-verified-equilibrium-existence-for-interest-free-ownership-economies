@@ -1,5 +1,7 @@
 # Stage 382: incomplete markets with one good per state: continuity of demand and the reduction of equilibrium to clearing of payoffs
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMarketsExistence.lean`](../../formal/IncompleteMarketsExistence.lean).
 
 SCOPE: ONE GOOD PER STATE. Everything here is for a single consumption good in each state, so

@@ -1,5 +1,7 @@
 # Stage 269 — Every division of ownership is Pareto efficient (homothetic utility)
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 2 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: as in stage 268 — felicity `u` with a supergradient `m ≥ 0` that is homogeneous

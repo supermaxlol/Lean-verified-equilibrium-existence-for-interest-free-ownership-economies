@@ -1,5 +1,7 @@
 # Stage 335: unique demand for Debreu's consumer with slowly varying weights
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 27 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

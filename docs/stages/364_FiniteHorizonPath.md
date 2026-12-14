@@ -1,5 +1,7 @@
 # Stage 364: an equilibrium path with forward-looking saving, finite and infinite horizon
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/FiniteHorizonPath.lean`](../../formal/FiniteHorizonPath.lean).
 
 Continues stages 357 and 363 (definitions restated). Households have CRRA utility with curvature

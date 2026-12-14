@@ -1,5 +1,7 @@
 # Stage 354: equity and debt with heterogeneous CRRA — the fixed claim is traded
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Extends stage 285 (equity + a fixed claim, common homothetic felicity, where the fixed claim is never traded).
 
 ## Results

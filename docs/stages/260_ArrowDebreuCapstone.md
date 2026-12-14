@@ -1,5 +1,7 @@
 # Stage 260 — Arrow–Debreu existence with production, from primitives
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib + `GEOverlap`, 7 audited declarations, all
 `[propext, Classical.choice, Quot.sound]`. The stage-242 and stage-257 sources are inlined.
 

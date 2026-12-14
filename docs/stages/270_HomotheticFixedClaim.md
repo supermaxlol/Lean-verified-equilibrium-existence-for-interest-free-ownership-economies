@@ -1,5 +1,7 @@
 # Stage 270 — Strict cost of a fixed claim for strictly concave homothetic utility
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: stage 268 with the supergradient inequality strict off the diagonal

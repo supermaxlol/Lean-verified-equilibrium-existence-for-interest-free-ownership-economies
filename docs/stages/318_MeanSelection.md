@@ -1,5 +1,7 @@
 # Stage 318: Selection on the mean under profit sharing
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/MeanSelection.lean`. Completes stage 314 (risk selection removed, mean selection remains).
 

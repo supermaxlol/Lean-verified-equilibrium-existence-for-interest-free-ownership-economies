@@ -1,5 +1,7 @@
 # Stage 273 — At the ownership prices every optimal bundle is a share of output
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 1 audited declaration, `[propext, Classical.choice, Quot.sound]`, no
 errors, no warnings. The stage-270 source is inlined.
 

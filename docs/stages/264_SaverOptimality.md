@@ -1,5 +1,7 @@
 # Stage 264 — The log saver's rule is optimal against whole plans
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
 no errors, no warnings. The stage-258 source (Bellman contraction and the closed-form
 saver value) is inlined.

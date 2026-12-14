@@ -1,5 +1,7 @@
 # Stage 256 — Debreu decomposition of excess demand
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 5 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: a price `p` and a vector `z` with `p · z = 0`. `proj p i` is the projection of the

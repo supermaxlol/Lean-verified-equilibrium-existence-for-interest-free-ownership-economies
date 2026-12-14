@@ -1,5 +1,7 @@
 # Stage 252 — Cobb–Douglas demand derived from utility maximisation
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 5 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: weights `α s > 0` summing to one, prices `p s > 0`, wealth `w > 0`, utility

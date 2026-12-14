@@ -1,5 +1,7 @@
 # Stage 279 — Every constant-relative-risk-aversion utility
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268 source is inlined.
 
 Setting: exponent `p < 1`, `p ≠ 0` (relative risk aversion `1 - p`), felicity

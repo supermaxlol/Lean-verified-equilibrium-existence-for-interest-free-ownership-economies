@@ -1,5 +1,7 @@
 # Stage 311: The interest-free intermediation stack (capstone)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

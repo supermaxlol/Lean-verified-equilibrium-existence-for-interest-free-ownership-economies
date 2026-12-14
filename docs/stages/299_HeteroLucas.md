@@ -1,5 +1,7 @@
 # Stage 299: Heterogeneous Lucas economy with debt
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

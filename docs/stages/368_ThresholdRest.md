@@ -1,5 +1,7 @@
 # Stage 368: long-run distributions under threshold (discontinuous) access
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ThresholdRest.lean`](../../formal/ThresholdRest.lean).
 
 Stage 365 proved that a long-run distribution exists when saving and access rules are

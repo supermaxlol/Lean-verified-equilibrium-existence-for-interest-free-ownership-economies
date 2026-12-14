@@ -1,5 +1,7 @@
 # Stage 370: when the transition path is unique
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniqueness.lean`](../../formal/PathUniqueness.lean).
 
 Stage 364 proved that a finite-horizon perfect-foresight equilibrium path exists for every

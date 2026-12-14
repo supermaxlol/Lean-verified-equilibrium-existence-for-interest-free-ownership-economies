@@ -1,5 +1,7 @@
 # Stage 341: unique demand at boundary prices via one-sided arcs
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 32 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 335 in full and adds the results below.
 
 ## Results

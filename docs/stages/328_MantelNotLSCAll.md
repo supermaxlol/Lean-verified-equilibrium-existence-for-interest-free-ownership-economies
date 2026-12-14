@@ -1,5 +1,7 @@
 # Stage 328: The Mantel utility is not lower semicontinuous on any compact price set, including `S_ε`
 
+Status: NEGATIVE
+
 Lean 4.35 + Mathlib. 34 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stages 316 and 324 in full and adds 6 declarations.)
 
 ## Results
