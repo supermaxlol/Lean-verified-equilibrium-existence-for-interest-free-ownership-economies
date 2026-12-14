@@ -1,6 +1,8 @@
 # Stage 1290 — FinalCapstone
 
-Label: **PARTIAL** (assembly only). Module:
+Label: **PARTIAL** (assembly; headline hypothesis inhabited
+at two holders and two states, witness panel for the
+boundary regimes). Module:
 `formal/FinalCapstone.lean` (draft at
 `drafts/1290/FinalCapstone.lean`). Seventh assembly capstone
 (1246, 1256, 1263, 1270, 1276, 1284, 1290); what is new is
@@ -17,7 +19,7 @@ regime (`lam = 1`) is a boundary leg evaluated at the Stage
 floor and concentration to one cannot both hold and are
 never conjoined about one path.
 
-## Declarations (7)
+## Declarations (7 + joint witness)
 
 - `FinalAssumptions` — supplied packages, each field own
   line/type. Milestone 2, 5 and 6 packages are separate
@@ -51,6 +53,16 @@ never conjoined about one path.
 - `final_regressions` — 1285 constant-rule/equal-patience
   forms; 1288 finite cycle not channel-realisable; 1289
   quota-one paralysis, appeal theatre, cap veto player.
+- `final_assumptions_witness` / `final_capstone_witness` —
+  joint witness at `I = Fin 2`, `S = Fin 2`: duplicated
+  stationary economy (shares `![1/2, 1/2]`, unit stocks,
+  labour `1/4`), duplicated two-state stochastic agent
+  (`B = 5`), governance compatibility at the same
+  parameters/bounds with constitution moving (both holders
+  decisive together at quota `1/2`), `γ = 1/4`, `lam = 0`,
+  Markov discount `1/2`, entrenchment floor `1/4`, quota
+  `3/4`. Headline applied; successor `![3/8, 5/8]`, price
+  `1`, governance move evaluated.
 - `no_complete_economy_claim` — NEGATIVE honesty bundle:
   cycle never settles, no canonical clearing price
   (1283), floor welfare sign ambiguous (1286), pure fixed
@@ -64,22 +76,37 @@ section-implicit citations (`floorOf (I := …)`,
 `entrenchment_regressions (I := I)`,
 `cycle_is_stationary_equilibrium (β := 1/2)`).
 
-## Witness panel, not one economy
+## Joint witness, and witness panel for the boundaries
 
-Landed witnesses are incompatible by proved dichotomies:
-M4/M5 chain at a singleton holder, unit stocks, zero
-issuance; ownership at two holders with unequal patience;
-majority cycle at three holders, equal shares, abstract
-payoff; safeguards at four holders; equal vs unequal
-patience; `lam = 1` concentration vs `lam < 1` floor;
-majority cycle vs supermajority stability vs quota-one
-paralysis; closure absorbing vs unsustainable under entry
-floor; stationary constant path vs grant/amendment/luck
-movement; degenerate kernel vs two-state shocks; curvature
-above one multiplicity vs unit curvature; taste interior vs
-full taste; forever-viable vs shock below upkeep. A unified
-nondegenerate witness would be its own stage; not attempted
-here, per design.
+`final_assumptions_witness` inhabits `FinalAssumptions` at
+`I = Fin 2`, `S = Fin 2`, `κ = J = Fin 1`, `P = Unit`,
+`SG = Fin 2`, `G = Fin 3`. Construction: duplicate the
+singleton stationary holder into two identical holders
+(masses/shares `![1/2, 1/2]`, hours `1/4` each; per-type
+formulas read masses only through `x i / μ i = 1`, so every
+aggregate keeps its singleton value: labour `1/4`, compute
+quantity `1`, output `4`, expenditure `7/2`, allocation
+`1/2`, funds `1`, unit stocks); duplicate the two-state
+stochastic witness agent (`B = 5` rechecked); governance
+game at the same parameters/bounds, challenger adopted at
+date 0 by the full pair (quota `1/2` unchanged, both
+strictly prefer through the distribution channel), resting
+thereafter; `γ = 1/4`, `lam = 0`; Markov discount `1/2`,
+quota `1/2`; entrenchment equal shares, floor `1/4`, quota
+`3/4`, constant constitution. `final_capstone_witness`
+applies the headline and evaluates successor
+`![3/8, 5/8]`, price `1`, governance move. One correction
+against the duplication specification: aggregate saving
+share `s = 1/2`, not `0` — validity requires `0 < s`; no
+other field reads `s`.
+
+The panel remains for boundary regimes, incompatible by
+proved dichotomies: equal vs unequal patience; `lam = 1`
+concentration vs `lam < 1` floor; majority cycle vs
+supermajority stability vs quota-one paralysis; closure
+absorbing vs unsustainable under entry floor. Packages are
+separate instantiations at shared types beyond the stated
+joins; no single economy at panel numbers is claimed.
 
 ## Hypothesis table (item / source / status)
 
@@ -120,7 +147,8 @@ here, per design.
   remaining conjunction.
 - Unused-import lint: all ten imports cited by qualified
   name.
-- `FinalAssumptions` packages are separate instantiations
-  by design (panel honesty); if a single-economy join is
-  wanted it is a new stage, not a silent identification
-  here.
+- Joint-witness blocks mirror the singleton proofs with
+  `Fin.sum_univ_two`; main risks are vector evaluation at
+  variable index, defeq transfers (regime at challenger
+  state, package defeq across blocks), and `rfl` legs
+  through let-bound basin/stationary objects.

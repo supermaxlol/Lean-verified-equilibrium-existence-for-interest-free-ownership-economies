@@ -65,7 +65,7 @@ Stage 1107 (`dividend_equilibrium`, `labour_fixed`, `supply`), Stage 1106
 `stationary_rent`, `hoursAt`), Stage 1015 (`IsStationary`, `gamma_star`,
 `gamma_eq`, `invest_stationary`), Stage 1008 (`ks`, `psi_ks`,
 `psi_pos_of_lt`, `psi_neg_of_gt`), Stage 1005 (`prices_per_worker`,
-`prices_pos`), Stages 961–973 (`exists_unique_fixed`). Nothing from those
+`prices_pos`), Stage 985 (`exists_unique_fixed`, assembling Stages 968–969). Nothing from those
 stages is re-proved; the new content is `ratio_eq_ks`, the uniqueness
 assembly, and the packaging.
 

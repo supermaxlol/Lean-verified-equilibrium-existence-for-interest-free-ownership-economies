@@ -12,7 +12,7 @@ positive capital holdings — proved in GE capital with clearing,
 not only in share space. Fixed type `I`; zero is a holdings
 value, not an entrant type. Population entry/exit named open.
 
-## Declarations (11)
+## Declarations (13)
 
 - `holdings` — share times aggregate capital.
 - `zero_absorbing_no_grant` (NEGATIVE) — full pro rata keeps a
@@ -35,8 +35,16 @@ value, not an entrant type. Population entry/exit named open.
   capital − recipient holdings (signed incidence, aggregate
   unchanged).
 - `threshold_exit_partial_depreciation` — Stage 1180 threshold
-  iterated from any date; hypothesis named, not derived from
-  state (recorded in header).
+  iterated from an initial date where wealth equals the wage;
+  invariant `w t ≤ a t` by induction; hypothesis named, not
+  derived from state (recorded in header). Repaired in place:
+  the earlier statement quantified the initial equality over
+  every date, contradicting its own conclusion, and was
+  vacuous.
+- `threshold_exit_witness` — every hypothesis of the repaired
+  threshold theorem at explicit numbers (`β = 1/2`, wage `2`,
+  `H = 1`, return `1`, capital `4`): carry `1/2`, next wealth
+  `5/2`, share of next capital `1/8`.
 - `below_threshold_stays_zero` — hand-to-mouth optimal path +
   trichotomy at `β*Rc = 1`, cited from 1180.
 - `exit_not_insurance` (NEGATIVE) — Stage 1180 transported.
@@ -46,7 +54,10 @@ value, not an entrant type. Population entry/exit named open.
 - `zero_exit_witness` — non-vacuity: `Fin 2`, `![0,1]`, weights
   `![1/2,5/6]`, `γi = 1/4`, `lam = 0` ⇒ worker share exactly
   `1/10`, holdings `1` at capital `10`; `lam = 1` ⇒ zero at
-  every date.
+  every date. The hypotheses of `grant_exit_capital` hold at
+  this instance; `floor_exit_limit`'s further parameters
+  (`par`, state, `L`, `C`, rent positivity, positive mass) are
+  not supplied, so its dividend leg is not witnessed here.
 
 ## Corrections / deviations from design
 
@@ -58,6 +69,11 @@ value, not an entrant type. Population entry/exit named open.
   constant parameters, stated exactly.
 - Threshold derivation from state not attempted; hypothesis
   named per design fallback.
+- Repair (Part A): `threshold_exit_partial_depreciation`
+  restated with the initial condition `a T = w T` only, in
+  place of the contradictory quantified equality; proof by
+  invariant induction; witness added. Hypothesis change
+  recorded for the fix-round change log.
 - 1259 ratio-identity lower bound replaced by
   `grant_share_can_vanish` (1181 concentration): the decay side
   stated as a limit, not a geometric bound.
