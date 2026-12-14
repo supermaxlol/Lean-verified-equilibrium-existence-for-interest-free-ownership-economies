@@ -314,14 +314,14 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
         apply List.filter_eq_self.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        rfl
+        simp [ComputeEventStateContracts.useContract]
       have hserv : (triggered
             (ComputeEventStateContracts.serviceContract b.op b.buyer b.penalty)
             h R).filter (fun o => o.payee = b.op) = [] := by
-        apply List.filter_eq_nil.2
+        apply List.filter_eq_nil_iff.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        exact fun hcontra => hne hcontra
+        simp [ComputeEventStateContracts.serviceContract, hne]
       rw [huse, hserv]
       simp [RightsObligations.total]
     have hduty : ∀ (h : List (Event ComputeEventStateContracts.JobKind)) (R : Finset ℕ),
@@ -336,10 +336,10 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
       rw [hbook, RightsObligations.duty, List.filter_append, EventEconomy.total_append]
       have huse : (triggered (ComputeEventStateContracts.useContract b.buyer b.op b.price)
             h R).filter (fun o => o.payer = b.op) = [] := by
-        apply List.filter_eq_nil.2
+        apply List.filter_eq_nil_iff.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        exact fun hcontra => hne hcontra
+        simp [ComputeEventStateContracts.useContract, hne]
       have hserv : (triggered
             (ComputeEventStateContracts.serviceContract b.op b.buyer b.penalty)
             h R).filter (fun o => o.payer = b.op)
@@ -348,7 +348,7 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
         apply List.filter_eq_self.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        rfl
+        simp [ComputeEventStateContracts.serviceContract]
       rw [huse, hserv]
       simp [RightsObligations.total]
     simp only [netReceipts, RecognisedReceipts.receipts, RecognisedReceipts.settledDone,
@@ -377,14 +377,14 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
         apply List.filter_eq_self.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        rfl
+        simp [ComputeEventStateContracts.useContract]
       have hserv : (triggered
             (ComputeEventStateContracts.serviceContract b.op b.buyer b.penalty)
             h R).filter (fun o => o.payee = b.op) = [] := by
-        apply List.filter_eq_nil.2
+        apply List.filter_eq_nil_iff.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        exact fun hcontra => hne hcontra
+        simp [ComputeEventStateContracts.serviceContract, hne]
       rw [huse, hserv]
       simp [RightsObligations.total]
     have hduty : ∀ (h : List (Event ComputeEventStateContracts.JobKind)) (R : Finset ℕ),
@@ -399,10 +399,10 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
       rw [hbook, RightsObligations.duty, List.filter_append, EventEconomy.total_append]
       have huse : (triggered (ComputeEventStateContracts.useContract b.buyer b.op b.price)
             h R).filter (fun o => o.payer = b.op) = [] := by
-        apply List.filter_eq_nil.2
+        apply List.filter_eq_nil_iff.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        exact fun hcontra => hne hcontra
+        simp [ComputeEventStateContracts.useContract, hne]
       have hserv : (triggered
             (ComputeEventStateContracts.serviceContract b.op b.buyer b.penalty)
             h R).filter (fun o => o.payer = b.op)
@@ -411,7 +411,7 @@ theorem ledger_budget_join [DecidableEq P] (L : RevenueLedger P K)
         apply List.filter_eq_self.2
         intro o ho
         obtain ⟨e, -, -, -, rfl⟩ := triggered_source ho
-        rfl
+        simp [ComputeEventStateContracts.serviceContract]
       rw [huse, hserv]
       simp [RightsObligations.total]
     simp only [RecognisedReceipts.receivables, RecognisedReceipts.owedDone,
@@ -455,10 +455,9 @@ theorem history_discipline (L : RevenueLedger P K) (t : ℕ)
       intro c
       simp only [triggered, List.filter_append, List.map_append]
       have hnil : (h₂.filter fun e => decide (Fires c (L.state t).paid e)) = [] := by
-        apply List.filter_eq_nil.2
+        apply List.filter_eq_nil_iff.2
         intro e he
-        simp only [decide_eq_true_eq, Fires]
-        exact fun hf => h₂paid e he hf.1
+        simp [Fires, h₂paid e he]
       rw [hnil]
       simp
     have hbook : ∀ cs : List (Contract P K),

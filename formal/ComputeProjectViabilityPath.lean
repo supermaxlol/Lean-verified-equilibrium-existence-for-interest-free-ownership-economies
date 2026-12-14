@@ -263,8 +263,8 @@ theorem constraints_independent :
     simp [Budget.reserve, zeroBudget]
   refine ⟨?_, ?_, ?_⟩
   · -- Clearing, capacity and reserve hold; cash fails.
-    refine ⟨{ zeroBudget with maintenance := fun _ => 1,
-              reserve0 := -1 },
+    refine ⟨({ zeroBudget with maintenance := fun _ => 1,
+              reserve0 := -1 } : Budget),
       fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
       fun _ => True, 1, fun _ _ => trivial, fun _ _ => le_rfl, ?_, ?_⟩
     · intro t ht
@@ -445,7 +445,6 @@ theorem constant_case_1139 {δ g r X : ℝ}
       apply Finset.sum_congr rfl
       intro s _
       rw [hnet s, hI s]
-      ring
     rw [hsum]
     simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     have hnn : 0 ≤ g - q * (δ * B) := by nlinarith [hg]

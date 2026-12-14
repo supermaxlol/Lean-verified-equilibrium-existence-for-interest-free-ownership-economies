@@ -121,6 +121,7 @@ is truthful, or any number about a real economy.
 namespace ComputeCommonModeAttestationEquilibrium
 
 open Filter Topology
+open scoped Classical
 
 /-- An attestation regime: authorised attesters, quorum, shared common-mode failure
 mass, idiosyncratic error rate, and the reward, slash and private gain of the

@@ -93,10 +93,10 @@ open Finset Filter Topology
 variable {K D I : ℕ → ℝ} {δ g ι : ℝ}
 
 /-- Capacity per unit of demand at date `t`. -/
-def ratio (K D : ℕ → ℝ) (t : ℕ) : ℝ := K t / D t
+noncomputable def ratio (K D : ℕ → ℝ) (t : ℕ) : ℝ := K t / D t
 
 /-- Demand per unit of capacity at date `t`: utilisation of the stock. -/
-def utilisation (K D : ℕ → ℝ) (t : ℕ) : ℝ := D t / K t
+noncomputable def utilisation (K D : ℕ → ℝ) (t : ℕ) : ℝ := D t / K t
 
 /-- **Growing demand in closed form.** -/
 theorem demand_explicit (hD : ∀ t, D (t + 1) = (1 + g) * D t) (t : ℕ) :
@@ -124,7 +124,6 @@ theorem ratio_step (hg : 0 ≤ g) (hD0 : 0 < D 0)
   unfold ratio
   rw [hK t, hI t, hD t]
   field_simp
-  ring
 
 /-- **The ratio path in closed form.** Deviation from the tracking ratio
 `ι / (δ + g)` decays by the factor `(1 - δ) / (1 + g)` each date: outflow
@@ -140,7 +139,7 @@ theorem ratio_explicit (hδ : 0 < δ) (hg : 0 ≤ g) (hD0 : 0 < D 0)
   induction t with
   | zero => simp
   | succ t ih =>
-    rw [ratio_step hg hD0 hD hK hI t, ih]
+    rw [ratio_step hg hD0 hD hK hI t, ih, pow_succ]
     field_simp
     ring
 
@@ -335,7 +334,6 @@ theorem ratio_le_of_intensity_le {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
           ((1 - δ) * K t + ιmax * D t) / ((1 + g) * D t) := by
         unfold ratio
         field_simp
-        ring
       rw [heq1, heq2]
       exact div_le_div_of_nonneg_right (by linarith [hI t])
         (mul_nonneg (by linarith) hDt.le)
@@ -351,6 +349,7 @@ theorem ratio_le_of_intensity_le {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
             ιmax) / (1 + g) =
           ιmax / (δ + g) +
             ((1 - δ) / (1 + g)) ^ (t + 1) * (ratio K D 0 - ιmax / (δ + g)) := by
+        rw [pow_succ]
         field_simp
         ring
       rw [← heq]
@@ -375,7 +374,11 @@ theorem growth_outruns_finance {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (fun t => ιmax / (δ + g) +
         ((1 - δ) / (1 + g)) ^ t * (ratio K D 0 - ιmax / (δ + g)))
       atTop (𝓝 (ιmax / (δ + g))) := by
-    have h := tendsto_const_nhds.add (hpow.mul tendsto_const_nhds)
+    have h : Tendsto
+        (fun t => ιmax / (δ + g) +
+          ((1 - δ) / (1 + g)) ^ t * (ratio K D 0 - ιmax / (δ + g)))
+        atTop (𝓝 (ιmax / (δ + g) + 0 * (ratio K D 0 - ιmax / (δ + g)))) :=
+      tendsto_const_nhds.add (hpow.mul tendsto_const_nhds)
     simpa using h
   have hlt : ιmax / (δ + g) < 1 := by
     rw [div_lt_one (by positivity : (0:ℝ) < δ + g)]
@@ -405,7 +408,11 @@ theorem outrun_margin_eventually {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (fun t => ιmax / (δ + g) +
         ((1 - δ) / (1 + g)) ^ t * (ratio K D 0 - ιmax / (δ + g)))
       atTop (𝓝 (ιmax / (δ + g))) := by
-    have h := tendsto_const_nhds.add (hpow.mul tendsto_const_nhds)
+    have h : Tendsto
+        (fun t => ιmax / (δ + g) +
+          ((1 - δ) / (1 + g)) ^ t * (ratio K D 0 - ιmax / (δ + g)))
+        atTop (𝓝 (ιmax / (δ + g) + 0 * (ratio K D 0 - ιmax / (δ + g)))) :=
+      tendsto_const_nhds.add (hpow.mul tendsto_const_nhds)
     simpa using h
   set ρ := (ιmax / (δ + g) + 1) / 2 with hρ
   have hlt : ιmax / (δ + g) < ρ := by

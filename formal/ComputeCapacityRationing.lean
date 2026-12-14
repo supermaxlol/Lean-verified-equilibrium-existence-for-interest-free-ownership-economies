@@ -137,7 +137,7 @@ theorem cumDemand_succ (d : ℕ → ℝ) (i : ℕ) :
 
 theorem cumDemand_mono {d : ℕ → ℝ} (hd : ∀ i, 0 ≤ d i) {i j : ℕ}
     (h : i ≤ j) : cumDemand d i ≤ cumDemand d j :=
-  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr h)
+  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h)
     fun k _ _ => hd k
 
 /-- The water-filling formula in residual-capacity form. -/
@@ -173,7 +173,7 @@ theorem priority_alloc_exists (hd : ∀ i, 0 ≤ d i) (hC : 0 ≤ C) :
     PriorityAlloc n d C (waterfill d C) := by
   have hsum : ∑ i ∈ Finset.range n, waterfill d C i = min (cumDemand d n) C := by
     rw [sum_waterfill]
-    simp [cumDemand, min_eq_right hC]
+    simp [cumDemand, min_eq_left hC]
   refine ⟨fun i => ?_, by rw [hsum]; exact min_le_right _ _, fun i k hki hi => ?_,
     fun hlt i hi => ?_⟩
   · rw [waterfill_eq (hd i)]
@@ -227,7 +227,7 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
       exact lt_irrefl _ hk
     have htotC : ∑ j ∈ Finset.range n, y j = C := by
       rcases eq_or_lt_of_le htot with h | h
-      · exact h.symm
+      · exact h
       · have := hwork h k (lt_trans hki hi)
         rw [this] at hk
         exact absurd hk (lt_irrefl _)
@@ -237,7 +237,7 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
         have hsplit : ∑ j ∈ Finset.range n, y j =
             ∑ j ∈ Finset.range i, y j := by
           apply Eq.symm
-          apply Finset.sum_subset (Finset.range_subset.mpr (Nat.le_of_lt hi))
+          apply Finset.sum_subset (Finset.range_subset_range.mpr (Nat.le_of_lt hi))
           intro j _ hji
           simp only [Finset.mem_range, not_lt] at hji
           by_contra hne
@@ -257,8 +257,7 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
           intro j _
           by_cases hjk : j = k
           · subst hjk
-            simp only [if_pos rfl]
-            linarith
+            simp
           · simp only [if_neg hjk, sub_zero]
             exact (hb j).2
         exact h2
@@ -277,7 +276,7 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
       have h1 : ∑ j ∈ Finset.range (i + 1), y j ≤
           ∑ j ∈ Finset.range n, y j :=
         Finset.sum_le_sum_of_subset_of_nonneg
-          (Finset.range_subset.mpr hi) fun j _ _ => (hb j).1
+          (Finset.range_subset_range.mpr hi) fun j _ _ => (hb j).1
       rw [Finset.sum_range_succ, hcum] at h1
       linarith
     have hge : min (d i) (max (C - cumDemand d i) 0) ≤ y i := by
@@ -292,14 +291,14 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
           linarith [(hb i).1]
       have htotC : ∑ j ∈ Finset.range n, y j = C := by
         rcases eq_or_lt_of_le htot with h | h
-        · exact h.symm
+        · exact h
         · have := hwork h i hi
           rw [this] at hdi
           exact absurd hdi (lt_irrefl _)
       have hsplit : ∑ j ∈ Finset.range n, y j =
           ∑ j ∈ Finset.range (i + 1), y j := by
         apply Eq.symm
-        apply Finset.sum_subset (Finset.range_subset.mpr hi)
+        apply Finset.sum_subset (Finset.range_subset_range.mpr hi)
         intro j _ hji
         simp only [Finset.mem_range, not_lt] at hji
         by_contra hne
@@ -311,8 +310,8 @@ theorem priority_alloc_unique (hd : ∀ i, 0 ≤ d i)
       linarith
     apply le_antisymm _ hge
     apply le_min (hb i).2
-    rw [max_eq_left (by linarith)]
-    linarith
+    rw [max_eq_left (by linarith [(hb i).1])]
+    linarith [(hb i).1]
 
 /-- At most one class is partially served: a partial class blocks every
 lower class, and is itself fully served if any lower class receives
@@ -375,13 +374,15 @@ theorem priority_protection (hd : ∀ i, 0 ≤ d i)
       ∑ k ∈ Finset.range (i + 1), shortfall d y k := by
   constructor
   · intro hfit
-    rw [priority_alloc_unique hd hy hi, cumDemand_succ] at *
-    rw [min_eq_left (by linarith : d i ≤ max (C - cumDemand d i) 0)]
+    rw [cumDemand_succ] at hfit
+    rw [priority_alloc_unique hd hy hi,
+      min_eq_left (le_trans (by linarith : d i ≤ C - cumDemand d i)
+        (le_max_left _ _))]
   · have h1 : ∑ k ∈ Finset.range (i + 1), y k ≤ C := by
       have h2 : ∑ k ∈ Finset.range (i + 1), y k ≤
           ∑ k ∈ Finset.range n, y k :=
         Finset.sum_le_sum_of_subset_of_nonneg
-          (Finset.range_subset.mpr hi) fun k _ _ => (hy.1 k).1
+          (Finset.range_subset_range.mpr hi) fun k _ _ => (hy.1 k).1
       linarith [hy.2.1]
     have hsum : ∑ k ∈ Finset.range (i + 1), shortfall d y k =
         cumDemand d (i + 1) - ∑ k ∈ Finset.range (i + 1), y k := by
@@ -468,9 +469,11 @@ theorem dated_backlog_by_class {W B S : ℕ → ℕ → ℝ} {C : ℕ → ℝ}
     rw [hcum, hshort] at hcons
     rcases le_total ((∑ i ∈ Finset.range n, B i t) +
         ∑ i ∈ Finset.range n, W i t) (C t) with h | h
-    · rw [max_eq_right (by linarith), min_eq_left h] at hcons ⊢
+    · rw [max_eq_right (sub_nonpos.mpr h)] at hcons
+      rw [min_eq_left h]
       linarith
-    · rw [max_eq_left (by linarith), min_eq_right h] at hcons ⊢
+    · rw [max_eq_left (sub_nonneg.mpr h)] at hcons
+      rw [min_eq_right h]
       linarith
   have hsched : ComputeWorkloadScheduling.Schedule
       (fun t => ∑ i ∈ Finset.range n, W i t) C
@@ -481,7 +484,9 @@ theorem dated_backlog_by_class {W B S : ℕ → ℕ → ℝ} {C : ℕ → ℝ}
       Finset.sum_nonneg fun i _ => hB i t⟩, fun t => ?_, fun t => ?_,
       fun t => ?_⟩
     · exact (halloc t).2.1
-    · rw [hserved t]
+    · change (∑ i ∈ Finset.range n, S i t) ≤
+          (∑ i ∈ Finset.range n, B i t) + ∑ i ∈ Finset.range n, W i t
+      rw [hserved t]
       exact min_le_left _ _
     · show (∑ i ∈ Finset.range n, B i (t + 1)) =
           (∑ i ∈ Finset.range n, B i t) + (∑ i ∈ Finset.range n, W i t) -
@@ -554,8 +559,11 @@ theorem proportional_misreport {i : ℕ} {δ : ℝ} (hi : i < n) (hδ : 0 < δ)
   have hDpos : 0 < D := lt_trans hC hbind
   have hupd : ∑ k ∈ Finset.range n, Function.update d i (d i + δ) k =
       D + δ := by
-    rw [Finset.sum_update_of_mem (Finset.mem_range.mpr hi), ← hD]
-    ring
+    rw [Finset.sum_update_of_mem (Finset.mem_range.mpr hi)]
+    have herase : d i + ∑ k ∈ Finset.range n \ {i}, d k = D := by
+      rw [Finset.sdiff_singleton_eq_erase, hD]
+      exact Finset.add_sum_erase _ _ (Finset.mem_range.mpr hi)
+    linarith
   unfold propAlloc
   rw [hupd]
   have h1 : min 1 (C / D) = C / D :=
@@ -567,8 +575,8 @@ theorem proportional_misreport {i : ℕ} {δ : ℝ} (hi : i < n) (hδ : 0 < δ)
   rw [h1, h2, Function.update_self]
   calc d i * (C / D) = d i * C / D := by ring
     _ < (d i + δ) * C / (D + δ) := by
-        rw [div_lt_div_iff hDpos (by linarith : (0:ℝ) < D + δ)]
-        nlinarith [mul_pos hδ (sub_pos.mpr hothers), hC]
+        rw [div_lt_div_iff₀ hDpos (by linarith : (0:ℝ) < D + δ)]
+        nlinarith [mul_pos (mul_pos hδ (sub_pos.mpr hothers)) hC]
     _ = (d i + δ) * (C / (D + δ)) := by ring
 
 /-- **Priority residual bound.** A class never receives more than the

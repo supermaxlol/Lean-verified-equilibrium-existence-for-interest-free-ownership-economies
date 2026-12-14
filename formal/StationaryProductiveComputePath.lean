@@ -188,7 +188,8 @@ theorem stationary_equations (A α β γ uc : ℝ) (hA : 0 < A) (hα : 0 < α)
   have hbill : uc * Cs A α β γ uc = γ * Ys A α β γ uc := by
     have h1 : uc * Cs A α β γ uc
         = Cs A α β γ uc ^ (α + γ) * (γ * A * ratio α β γ uc ^ α) := by
-      rw [hCsplit, Cs_pow A α β γ uc hA hα hβ hγ hγ1 hαγ huc]
+      nth_rewrite 1 [hCsplit]
+      rw [Cs_pow A α β γ uc hA hα hβ hγ hγ1 hαγ huc]
       field_simp [huc.ne']
     linear_combination h1 - γ * hY
   have hKeq : KsC A α β γ uc = α * β * (1 - γ) * Ys A α β γ uc := by

@@ -129,6 +129,7 @@ choice is Stage 1230's constitutional question.
 namespace ComputeGovernanceCoalitions
 
 open VotingPower
+open scoped Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -221,7 +222,7 @@ theorem minimal_winning_exists {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) {q : ℝ
       refine ⟨(single_decisive_iff w q i).mpr h, fun j hj hdec => ?_⟩
       rw [Finset.mem_singleton] at hj
       subst hj
-      have herase : ({i} : Finset ι).erase i = ∅ := by simp
+      have herase : ({j} : Finset ι).erase j = ∅ := by simp
       rw [herase] at hdec
       have htot : 0 ≤ weight w Finset.univ := by
         unfold weight
@@ -357,8 +358,18 @@ theorem quota_tradeoff {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) :
     unfold weight
     exact Finset.sum_nonneg fun j _ => hw j
   refine ⟨?_, ?_, ?_, fun q S T hq hST => quota_proper hw hq hST, ?_,
-    fun k hk => QuorumConsistency.contradiction_possible (A := ι) hk,
-    fun k f y no heq hk => QuorumConsistency.no_contradiction (A := ι) heq hk⟩
+    fun k hk => by
+      obtain ⟨y, no, h1, h2, h3⟩ :=
+        QuorumConsistency.contradiction_possible (A := ι) hk
+      refine ⟨y, no, ?_, h2, h3⟩
+      convert h1 using 1
+      ext a
+      simp only [Finset.mem_inter],
+    fun k f y no heq hk => by
+      apply QuorumConsistency.no_contradiction (A := ι) _ hk
+      convert heq using 2
+      ext a
+      simp only [Finset.mem_inter]⟩
   · intro q₁ q₂ S hq hdec
     unfold Decisive at *
     have hle := mul_le_mul_of_nonneg_right hq htot
@@ -427,6 +438,7 @@ theorem concentration_power_link {s : ι → ℝ} (hs0 : ∀ i, 0 ≤ s i)
         exact h))
     exact ⟨hle, CaptureConcentration.herfindahl_le_max hs0 hs hle⟩
 
+open Classical in
 /-- **Core boundary.** At equal weights on three owners and quota
 `1/2` the decisive coalitions are exactly the Stage 863 majority
 game's winning coalitions, and that game's core is empty: no
@@ -489,9 +501,9 @@ theorem blocking_minority_veto :
     have hS : weight ![2, 2, 3] {2} = 3 := by
       norm_num [weight]
     have hcompl : weight ![2, 2, 3] ({2} : Finset (Fin 3))ᶜ = 4 := by
-      have h := Finset.sum_add_sum_compl ({2} : Finset (Fin 3)) ![2, 2, 3]
-      unfold weight at *
-      linarith
+      have hset : ({2} : Finset (Fin 3))ᶜ = {0, 1} := by decide
+      rw [hset]
+      norm_num [weight, Finset.sum_pair]
     refine ⟨?_, ?_, ?_, by rw [hS, htot]; norm_num,
       by rw [hcompl, htot]; norm_num⟩
     · intro hdec
@@ -560,14 +572,16 @@ theorem coalition_not_stable :
     have hx0 : VotedOwnership.Simplex ![3 / 5, 2 / 5] := by
       refine ⟨fun j => ?_, by norm_num [Fin.sum_univ_two]⟩
       fin_cases j <;> norm_num
-    have hi0 : 0 < ![3 / 5, 2 / 5] 1 := by norm_num
+    have hi0 : 0 < ![3 / 5, 2 / 5] 1 := by
+      norm_num [Matrix.cons_val_one, Matrix.head_cons]
     have hmax : ∀ j, j ≠ 1 → ![1, 2] j < ![1, 2] 1 := by
       intro j hj
       fin_cases j
       · norm_num
       · exact absurd rfl hj
     exact (hgen 0 ![1, 2] ![3 / 5, 2 / 5] 1 {0} (le_refl 0) hβ hx0 hi0
-      hmax (by decide) (1 / 2) (le_refl _) (by norm_num)).exists
+      hmax (by decide) (1 / 2 : ℝ) (le_refl (1 / 2 : ℝ))
+        (by norm_num : (1 / 2 : ℝ) < 1)).exists
 
 #print axioms Blocking
 #print axioms MinimalWinning
