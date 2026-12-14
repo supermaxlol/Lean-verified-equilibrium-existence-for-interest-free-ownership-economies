@@ -59,7 +59,8 @@ This stage proves the three joins.
   date the system state lies in Stage 1204's viability kernel
   under the stated reserve condition. Cited alongside:
   `recoveryTime_spec`, the refill trade-off priced inside the
-  budget identity (`reserve_refill_tradeoff`), ownership
+  budget identity (`reserve_refill_tradeoff`, restated with
+  earmarking less draws on the right-hand side), ownership
   drift during recovery (`ownership_drift_recovery`),
   `recovery_not_restoration` retained — capital viability is
   restored, the distribution is not — and

@@ -33,9 +33,10 @@ criterion on each side, and exhibits hysteresis.
 - `reserve_refill_tradeoff` — Stage 1199's optimal reserve exists as
   the refill target, and refilling is paid for inside Stage 1149's
   budget identity: distributions + capex + refill = net inflows −
-  change in cash + reserve draws. A refill of at least `r` with
-  non-falling cash caps distributions + capex at net inflows − `r` +
-  draws.
+  change in cash + reserve earmarking − reserve draws. A refill of
+  at least `r` with non-falling cash caps distributions + capex at
+  net inflows − `r` + earmarking − draws. (Restated: the earlier
+  form carried draws with the wrong sign and omitted earmarking.)
 - `ownership_drift_recovery` — capital converging back to target
   coexists with ownership concentrating on the most patient type
   (Stage 1181 `patient_concentration`, `lam = 1`): less patient

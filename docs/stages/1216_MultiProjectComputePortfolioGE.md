@@ -96,7 +96,7 @@ only as boundary comparisons.
 | Funding clearing | 1209 | `replacement_funded_at_clearing` | Replacement fundable iff its cost fits saving plus retained less goods investment; gap priced as shortfall |
 | Valuation | 1210 | `value_state_price` | Equity value is the state-price sum of owner cash flow, exhausted by shares |
 | Liquidity | 1211 | `call_clears_iff_liquid` | A capital call clears iff every owner's liquid wealth covers their share; shortfall is the sum of binding caps |
-| Retention | 1212 | `optimal_retention_exists` | Least retention holding the target fund exists, is unique, and maximises payout among feasible policies |
+| Retention | 1212 | `optimal_retention_exists` | Least retention holding the target fund exists, is unique, and maximises payout among feasible policies; retention below it misses the target for non-negative rates (`0 ≤ r`, matching Stage 1212's restatement) |
 | Secondary market | 1213 | `secondary_creates_no_funding` | Secondary cash nets to zero; no top-up to investment is funded by trading at any volume |
 | Loss priority | 1214 | `waterfall_exhausts` | Waterfall payments exhaust receipts up to total dues; shortfalls sum to the statewise shortfall |
 | Resolution | 1215 | `limited_liability_accounting` | Owner loss capped at equity, excess is write-off, assets plus write-offs equal dues plus residual |

@@ -1582,7 +1582,7 @@ prefer the challenger through the distribution channel below. -/
 def gov2C0 : ComputeConstitutionalAmendments.Constitution :=
   ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩
 
-#print axioms gov2C0
+#print axioms FinalCapstone.gov2C0
 
 /-- Two-holder challenger constitution: identical ranges, version
 one. The distribution channel reads the version, so each holder's
@@ -1590,7 +1590,7 @@ payoff rises from `(1 / 2) * 0` to `(1 / 2) * 1` at equal shares. -/
 def gov2C1 : ComputeConstitutionalAmendments.Constitution :=
   ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 1⟩
 
-#print axioms gov2C1
+#print axioms FinalCapstone.gov2C1
 
 /-- The challenger differs from the status quo, by version. -/
 theorem gov2C1_ne_gov2C0 : gov2C1 ≠ gov2C0 := by
@@ -1599,7 +1599,7 @@ theorem gov2C1_ne_gov2C0 : gov2C1 ≠ gov2C0 := by
     ComputeConstitutionalAmendments.Constitution.version h
   norm_num [gov2C0, gov2C1] at hv
 
-#print axioms gov2C1_ne_gov2C0
+#print axioms FinalCapstone.gov2C1_ne_gov2C0
 
 /-- Two-holder access regime: the Stage 1270 witness regime over
 `Fin 2`. -/
@@ -1607,7 +1607,7 @@ def gov2R0 :
     ComputeParticipationAccessGovernance.AccessRegime (Fin 2) :=
   ⟨∅, ∅, 1 / 2, 0⟩
 
-#print axioms gov2R0
+#print axioms FinalCapstone.gov2R0
 
 /-- Two-holder two-constitution menu: agenda proposes the
 challenger against the status quo and itself thereafter, access
@@ -1624,7 +1624,7 @@ def gov2Menu :
   auditIncidence := fun _ => 0
   accessValue := fun _ => 0
 
-#print axioms gov2Menu
+#print axioms FinalCapstone.gov2Menu
 
 /-- Two-holder governance game at the supplied menu: majority rule
 (quota `1 / 2`, kept as in `gov2C0`), equal supplied shares,
@@ -1641,7 +1641,7 @@ def gov2Game
   discount := 0
   horizon := 2
 
-#print axioms gov2Game
+#print axioms FinalCapstone.gov2Game
 
 /-- The full pair is decisive at equal shares and quota `1 / 2`:
 total weight `1`, coalition weight `1`, and `1 / 2 * 1 < 1`.
@@ -1654,7 +1654,7 @@ theorem gov2_decisive_univ :
   rw [Fin.sum_univ_two]
   norm_num
 
-#print axioms gov2_decisive_univ
+#print axioms FinalCapstone.gov2_decisive_univ
 
 /-- **Adoption computation at equal shares.** For any game with
 the two-holder menu, majority rule and zero discount, evaluated
@@ -1833,7 +1833,7 @@ theorem gov2Successor
           = VotingRulesOnMenu.majorityRule from hrule] at hacc
       exact hnoAccess gov2C1 hacc
 
-#print axioms gov2Successor
+#print axioms FinalCapstone.gov2Successor
 
 /-- The challenger state over a supplied two-holder state: every
 field of the supplied state, constitution replaced by `gov2C1`.
@@ -1846,7 +1846,7 @@ def gov2ChallengerState
   ⟨⟨s.K, s.Kc, s.x, s.ℓ, s.budget, gov2C1, s.access, s.book⟩,
     s.stocks⟩
 
-#print axioms gov2ChallengerState
+#print axioms FinalCapstone.gov2ChallengerState
 
 /-- **Governed compatibility at two holders.** From the sibling
 block's supplied two-holder economy — parameters `par2` with
@@ -2012,7 +2012,7 @@ theorem governed_compatibility_fin2
   exact ⟨gov2Game menu2, state2, rfl, rfl, hcomp, hconst2, hmove,
     by rw [hconst2]; exact gov2C1_ne_gov2C0⟩
 
-#print axioms governed_compatibility_fin2
+#print axioms FinalCapstone.governed_compatibility_fin2
 
 /-- **Joint non-vacuity witness for the final assembly.**
 Two holders and two states: the Milestone 2 package at its
