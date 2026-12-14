@@ -1,11 +1,15 @@
 # Remaining gaps and the claims they would enable
 
-## Current position (13 December 2026, v2.30)
+## Current position (14 December 2026; v2.30 released, Stages 1120–1146 unreleased)
 
 Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+This branch (`closure-1060`) adds Stages 1120–1146, unreleased: 988 Lean modules and 7,101
+audited declarations in total, with 12 PROVED and 15 PARTIAL among the 27 new stages by
+their stage notes' own labels. The OWRV library is linked as a pinned dependency (Stage
+1139), not copied. Stage 1146, a one-period computational ownership equilibrium, is PARTIAL.
 Core completion is Stage 1028, where
 the scope of the end-to-end theorem is frozen; Stages 1029–1039 are extensions.
-The 6 November roadmap below is kept as written. Since then, Stages 388–1119 have advanced several of its rows
+The 6 November roadmap below is kept as written. Since then, Stages 388–1146 have advanced several of its rows
 (details and exact limits in `docs/INTEGRATION_STATUS.md` and `docs/stages/`):
 
 | 6 November row | Now | Where |
@@ -368,6 +372,35 @@ utility (1119) are the first steps. Still open on the way:
   governance; the settled amount derived from market clearing (1105); the holdings `κ_i`, which the
   Euler equality leaves undetermined; network prices from households' choices (1079); optimal saving
   under shocks with `δ < 1`; Euler supergradients for the Class B optimum (1119).
+
+### Unreleased on this branch (1120–1146) and the next block
+
+Stages 1120–1146 are done on this branch and unreleased (12 PROVED, 15 PARTIAL; see
+`docs/PROGRAMME_STATUS.md`). In brief: v2.30 gaps partly closed (1120–1124, PARTIAL);
+compute ownership opened (1125–1127, PARTIAL); household saving chosen inside the economy,
+with the stationary ownership equilibrium and its NEGATIVE ownership-split part (1128–1131,
+PROVED); shocks and the compute industry (1132–1137); compute finance, ESC evidence and
+ownership distribution (1138–1144, PROVED), including the OWRV upkeep bridge (1139);
+governance and the one-period computational ownership equilibrium (1145–1146, PARTIAL).
+
+Next block, planned and not yet claimed:
+
+- **Stage 1147 — dynamic computational ownership.** Link dates through compute capital:
+  investment, replacement and obsolescence carry the one-period equilibrium of Stage 1146
+  across time, so compute capacity at one date is chosen with its effect on later dates in
+  view. Partial depreciation and CRRA in the capstone belong here or in a stated follow-on,
+  not in Stage 1146.
+- **Stage 1148 — dynamic ownership emergence.** Start from a given ownership split and
+  follow it: household saving, worker income, issuance, dividends, fees and losses move the
+  shares date by date. Prove where the split ends up — convergence to a stated limit, a
+  floor that survives, or concentration — or prove that it stays stuck where it started.
+  This turns Stage 1131's NEGATIVE result (the stationary equilibrium does not determine
+  the split) into a dynamics result: equilibrium alone does not choose the owners, but the
+  path from a given split might.
+- After those: workers under shocks with `δ < 1` (1132), the vote retaken each date with
+  unequal patience (1127, 1145), and one dynamic equilibrium joining ESC claims, production,
+  household choice and governance. Labels will be the stage notes' own, PROVED or PARTIAL
+  as the work earns.
 
 ### The productive-ownership economy (984–1039, v2.29)
 

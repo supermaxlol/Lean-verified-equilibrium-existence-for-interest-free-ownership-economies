@@ -1,6 +1,11 @@
 # What has been constructed, proved and tested
 
-As of 13 December 2026 (release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused). The library builds with 0 errors and 0 warnings in CI, and every audited declaration uses only the three standard axioms.
+As of 14 December 2026. Release v2.30 (Stages up to 1119, Stage 871 unused) has 961 Lean
+modules and 6,918 audited declarations. This branch (`closure-1060`) adds the unreleased
+Stages 1120–1146, for 988 modules and 7,101 audited declarations in total; of those 27
+stages, 12 are PROVED and 15 are PARTIAL by their stage notes' own labels. Every audited
+declaration uses only the three standard axioms. The summary directly below describes
+v2.30; the unreleased stages are in the last rows of the table further down.
 The section directly below summarises what was added after 6 November. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
@@ -62,8 +67,9 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** 961 Lean modules and 6,918 audited results, each resting only on the three standard
-  axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
+- **Scale.** Release v2.30 has 961 Lean modules and 6,918 audited results; this branch has
+  988 modules and 7,101 audited declarations, each resting only on the three standard axioms
+  of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
   kept the loan contract. This work takes it out and still gets equilibrium, efficiency, growth
@@ -84,12 +90,12 @@ household only. The Stage 874 equilibrium is not shown to be the reproduction pa
 Voters in Stage 882 look one date ahead. Nothing here is a calibration, a legal opinion or a
 Shariah ruling.
 
-## Since 6 November 2026: Stages 388–1119
+## Since 6 November 2026: Stages 388–1146 (1120–1146 unreleased)
 
 Every module listed is in `formal/`. Through Stage 983 each builds in a fresh CI `lake build` of the whole library
 with 0 errors and no `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and
 `Quot.sound`. Stages 984–1039 (v2.29) and 1040–1119 (v2.30) pass the same check in the CI build of the release branch, with axiom logs
-in `evidence/axioms/`. Stage-by-stage
+in `evidence/axioms/`. Stages 1120–1146 are unreleased work on this branch. Stage-by-stage
 statements and limits are in `docs/stages/`; the full status table is `docs/INTEGRATION_STATUS.md`.
 
 | Layer | What is now proved | Boundary |
@@ -137,6 +143,12 @@ statements and limits are in `docs/stages/`; the full status table is `docs/INTE
 | Verification tools (1090-1099, v2.30) | Certified bounds, error bounds, intervals, robustness (1090-1093); no single best constitution (1094, NEGATIVE); refinement of two functions (1097); atlas of 22 NEGATIVE boundaries (1099). | 1095, 1096, 1098 are data/simulation, outside Lean; refinement beyond two functions open. |
 | ESC in the productive economy (1100-1105, v2.30) | Events to states, states to rights, contracts to production, dynamic settlement (1100-1104); the end-to-end institutional-finance theorem (1105, PARTIAL). | Settled amount assumed equal to investment; disputes need not terminate. |
 | Household choice and CRRA (1106-1107, 1109, 1111-1117, 1119, v2.30) | `s = s*` and dividends in hours at the stationary state (1106, 1107); stationary equilibrium is the reproduction path at `s*` (1109, PARTIAL); CRRA precaution, tree, continuity, tree optimality for `γ ≠ 1`, retention loop (1111-1115); log owner's rule optimal for any returns (1116); owners' transition saving in closed form, constant share NEGATIVE off the stationary state for `δ < 1` (1117, PARTIAL); optimum = equilibrium for any concave utility given Euler supergradients (1119, PARTIAL). | `κ_i` not pinned at the Euler equality; convergence of the owner path for `δ < 1`; supergradients for the Class B optimum; one dynamic equilibrium joining ESC, production, households and governance. |
+| Closing v2.30 gaps (1120-1124, unreleased) | Network return and wage from owners and a numeraire (1120, PARTIAL); settlement equal to investment in the cases stated (1121, PARTIAL); owners' choice pins saving weights (1122, PARTIAL); owners' saving under shocks with partial depreciation (1123, PARTIAL); workers' saving along any wage and return path (1124, PARTIAL). | Transition and off-stationary behaviour, saving out of wages and grants, and workers under shocks with `δ < 1` remain open in the parts the notes state. |
+| Compute ownership, first pass (1125-1127, unreleased) | Owners choose compute hardware (1125, PARTIAL); compute cash flow, ownership claims and settlement unit as separate objects (1126, PARTIAL); governance sets the issuance rule inside the economy (1127, PARTIAL). | Prices and inputs still given in parts; vote retaken each date with unequal patience open. |
+| Households choose saving (1128-1131, unreleased) | Consuming the wage optimal under no borrowing in the stated case (1128); workers' saving becomes capital (1129); owners and workers saving in one production economy (1130); stationary ownership equilibrium with chosen saving (1131). All PROVED. | Stage 1131 NEGATIVE part: the stationary equilibrium does not determine the ownership split. Dynamics from a given split are planned as Stage 1148. |
+| Shocks and compute industry (1132-1137, unreleased) | Owner and worker economy under productivity shocks (1132, PARTIAL); compute price from demand, energy supply chosen, bottleneck rents (1133-1135, PARTIAL); hardware, energy, cooling and network chosen together (1136, PROVED); one competitive compute industry (1137, PARTIAL). | Stationary law for capital under shocks and the operator shares remain open in the parts the notes state. |
+| Compute finance, evidence, distribution (1138-1144, unreleased) | Obsolescence, resale and reserves (1138); OWRV upkeep bridge through a pinned dependency, proved theorems only (1139); project financeability and lifecycle reserves (1140, 1141); compute jobs as ESC events, states and rights (1142); adversarial evidence (1143); ownership distribution of the compute firm (1144). All PROVED. | Evidence recognition is not truth; real custody, legal title and demonstrated outcomes are outside the model. |
+| Compute capstone so far (1145-1146, unreleased) | Governing the compute firm (1145, PARTIAL); one-period computational ownership equilibrium, log utility and full depreciation (1146, PARTIAL). | Dates linked by compute capital (planned Stage 1147), partial depreciation and CRRA in the capstone, and ownership-share dynamics (planned Stage 1148) are not claimed. |
 
 What is supplied rather than chosen: the primitives of the 823 theorem (endowments, patiences, technology, the
 evidence technology, the claimant's stake and the loss law) the stated welfare objective and (v2.14) the every-path payment criterion. Since v2.11 the payout
