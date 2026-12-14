@@ -213,7 +213,7 @@ theorem dispatch_optimal_statewise {c cap : J → S → ℝ} {M : S → ℝ}
         (fun j => y j s) := by
     intro s
     exact CostBasedComputeDispatch.merit_order_optimal
-      (J := J) (ι := Fin 1) (c := fun j => c j s)
+      (J := J) (c := fun j => c j s)
       (cap := fun j => cap j s)
       (D := min (M s) (∑ j, cap j s))
       (x := fun j => x j s) (y := fun j => y j s)
@@ -249,7 +249,7 @@ theorem expected_cost_decomposition {c cap : J → S → ℝ} {M : S → ℝ}
         (fun j => c j s) (fun j => x j s)
       = lam s * (∑ j, x j s) - ∑ j, (lam s - c j s) * x j s := by
     intro s
-    have hfeas : CostBasedComputeDispatch.FeasibleDispatch
+    have hfeas : CostBasedComputeDispatch.FeasibleDispatch (ι := Fin 1)
         (fun j => cap j s) (fun _ _ => (0 : ℝ)) (fun _ => (0 : ℝ))
         (∑ j, x j s) (fun j => x j s) :=
       ⟨fun j => hxb s j, rfl, fun k => by simp⟩
@@ -265,7 +265,7 @@ theorem expected_cost_decomposition {c cap : J → S → ℝ} {M : S → ℝ}
         - meanS μ (fun s => ∑ j, (lam s - c j s) * x j s) := by
     unfold meanS
     rw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun s _ => by rw [hpoint s, mul_sub]
+    exact Finset.sum_congr rfl fun s _ => by linear_combination μ s * hpoint s
   have hcov := CorrelatedComputeShockLaw.cov_decomposition
     (S := S) μ lam (fun s => ∑ j, x j s)
   refine ⟨?_, fun hnn => by
@@ -313,7 +313,7 @@ theorem shortfall_states {c cap : J → S → ℝ} {M : S → ℝ}
       = max (M s - capTot cap s) 0 := by
     intro s
     rw [hserved s]
-    rcases le_or_lt (M s) (capTot cap s) with h | h
+    rcases le_or_gt (M s) (capTot cap s) with h | h
     · rw [min_eq_left h, max_eq_right (by linarith : M s - capTot cap s ≤ 0)]
       ring
     · rw [min_eq_right h.le, max_eq_left (by linarith : (0 : ℝ) ≤ M s - capTot cap s)]
@@ -325,7 +325,7 @@ theorem shortfall_states {c cap : J → S → ℝ} {M : S → ℝ}
       (ComputeCapacityRationing.shortfall_conservation
         (n := n) (d := d) (y := y) (C := C) hd hb htot hwork).1⟩
   · unfold shortfallMass meanS
-    exact Finset.sum_congr rfl fun s _ => by rw [hunserved s]
+    exact Finset.sum_congr rfl fun s _ => by rw [← hunserved s]
   · constructor
     · intro hpos
       by_contra hnone
@@ -335,7 +335,7 @@ theorem shortfall_states {c cap : J → S → ℝ} {M : S → ℝ}
         refine Finset.sum_eq_zero fun s _ => ?_
         rcases eq_or_lt_of_le (hμ s) with h0 | h0
         · rw [← h0]; ring
-        · have hle : M s ≤ capTot cap s := le_of_not_lt (hnone s h0)
+        · have hle : M s ≤ capTot cap s := le_of_not_gt (hnone s h0)
           rw [max_eq_right (by linarith : M s - capTot cap s ≤ 0)]
           ring
       rw [hzero] at hpos
@@ -347,6 +347,7 @@ theorem shortfall_states {c cap : J → S → ℝ} {M : S → ℝ}
         linarith
       refine lt_of_lt_of_le (mul_pos hμs hmax) ?_
       exact Finset.single_le_sum
+        (f := fun s' => μ s' * max (M s' - capTot cap s') 0)
         (fun s' _ => mul_nonneg (hμ s') (le_max_right _ _))
         (Finset.mem_univ s)
 
@@ -369,11 +370,11 @@ theorem price_state_contingent {c cap : J → S → ℝ} {M Mspend : S → ℝ}
           (fun j => c j s) (fun j => x j s) ∧
       0 ≤ ∑ j, (lam s - c j s) * x j s) ∧
     (∀ s, capTot cap s < M s → ∀ (p : ℝ) (z : J → ℝ),
-      ¬ DynamicOperatorMarketClearing.ClearsAt (fun j => c j s)
+      ¬ DynamicOperatorMarketClearing.ClearsAt (ι := Fin 1) (fun j => c j s)
         (fun j => cap j s) (fun _ _ => (0 : ℝ)) (fun _ => (0 : ℝ))
         (Mspend s) p (M s) z) := by
   refine ⟨fun s => ?_, fun s hshort p z => ?_⟩
-  · have hfeas : CostBasedComputeDispatch.FeasibleDispatch
+  · have hfeas : CostBasedComputeDispatch.FeasibleDispatch (ι := Fin 1)
         (fun j => cap j s) (fun _ _ => (0 : ℝ)) (fun _ => (0 : ℝ))
         (∑ j, x j s) (fun j => x j s) :=
       ⟨fun j => hxb s j, rfl, fun k => by simp⟩
@@ -473,9 +474,10 @@ theorem idle_decomposition_stochastic
   unfold meanS
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun s _ => ?_
-  rw [ComputeCapacityUtilisation.idle_decomposition_aggregate
+  have h := ComputeCapacityUtilisation.idle_decomposition_aggregate
     (J := J) (ι := ι) (a := a) (r := r) (X := X) (Q := Q)
-    (t := t s) (fun j => hQ s j), mul_add]
+    (t := t s) (fun j => hQ s j)
+  linear_combination μ s * h
 
 /-- **Degenerate-kernel regression.** With state-independent costs,
 capacities, demand, threshold and dispatch, state-contingent dispatch
@@ -484,7 +486,7 @@ cost under any law is the deterministic dispatch cost: the stochastic
 layer contains Stage 1154 exactly. -/
 theorem degenerate_recovers [Nonempty S] {c₀ cap₀ x₀ : J → ℝ} {M₀ lam₀ : ℝ}
     {μ : S → ℝ} (hμ : MarkovStationary.Law μ)
-    (hx : dispatchS (fun j _ => c₀ j) (fun j _ => cap₀ j)
+    (hx : dispatchS (J := J) (S := S) (fun j _ => c₀ j) (fun j _ => cap₀ j)
       (fun _ => M₀) (fun j _ => x₀ j) (fun _ => lam₀)) :
     CostBasedComputeDispatch.MeritOrder c₀ cap₀ x₀ lam₀ ∧
     ∑ j, x₀ j = min M₀ (∑ j, cap₀ j) ∧
@@ -522,13 +524,12 @@ theorem expected_dispatch_not_feasible_dispatch :
           (fun j => ∑ s', μ s' * x j s') := by
   refine ⟨fun s => ⟨?_, ?_⟩, fun s => ?_, fun j => ?_, fun s => ?_⟩
   · fin_cases s <;> intro j <;> fin_cases j <;>
-      simp [CostBasedComputeDispatch.MeritOrder]
+      norm_num [CostBasedComputeDispatch.MeritOrder]
   · fin_cases s <;> norm_num [Fin.sum_univ_two]
   · fin_cases s <;>
       norm_num [CostBasedComputeDispatch.dispatchCost, Fin.sum_univ_two]
   · fin_cases j <;> norm_num [Fin.sum_univ_two]
-  · intro s
-    fin_cases s <;> refine ⟨?_, ?_⟩ <;>
+  · fin_cases s <;> refine ⟨?_, ?_⟩ <;>
       norm_num [CostBasedComputeDispatch.dispatchCost, Fin.sum_univ_two]
 
 /-- **NEGATIVE (retained): ties remain unpinned statewise.** Two
@@ -553,7 +554,7 @@ theorem ties_unpinned_statewise {c cap : J → S → ℝ} {M : S → ℝ}
         ∑ l, y l = ∑ l, x l s₀ →
         CostBasedComputeDispatch.dispatchCost (fun j => c j s₀) z
           ≤ CostBasedComputeDispatch.dispatchCost (fun j => c j s₀) y := by
-  have hfeas : CostBasedComputeDispatch.FeasibleDispatch
+  have hfeas : CostBasedComputeDispatch.FeasibleDispatch (ι := Fin 1)
       (fun j => cap j s₀) (fun _ _ => (0 : ℝ)) (fun _ => (0 : ℝ))
       (∑ j, x j s₀) (fun j => x j s₀) :=
     ⟨fun j => hxb s₀ j, rfl, fun k => by simp⟩
@@ -564,7 +565,7 @@ theorem ties_unpinned_statewise {c cap : J → S → ℝ} {M : S → ℝ}
     (x := fun j => x j s₀) hij hcost rfl hfeas (hx s₀).1 hi hj hε
   exact ⟨Function.update (Function.update (fun j => x j s₀) i
       (x i s₀ + ε)) j (x j s₀ - ε),
-    h.1, h.2.1.1, h.2.1.2.1, h.2.2.1, h.2.2.2⟩
+    h.1, h.2.1.1.1, h.2.1.1.2.1, h.2.2.1, h.2.2.2⟩
 
 end StochasticComputeDispatch
 

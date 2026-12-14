@@ -5,6 +5,7 @@ Authors: Shehzad Ahmed
 -/
 import StationaryProductiveComputePath
 import ComputationalOwnershipEquilibrium
+import FirmComputeInvestmentFunding
 
 /-!
 # Productive-compute equilibrium (Stage 1176)
@@ -106,7 +107,7 @@ theorem productive_compute_equilibrium (A α β γ uc lam ph δw δr δo : ℝ)
     (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ) (hγ1 : γ < 1)
     (hαγ : α + γ < 1) (hαβ : α * β < 1) (huc : 0 < uc)
     (hqa : unitCost q a = uc)
-    (hlam : 0 ≤ lam) (hph : 0 < ph) (hδ : 0 < δw + δr + δo) :
+    (hlam : 0 < lam) (hph : 0 < ph) (hδ : 0 < δw + δr + δo) :
     ∃ eq : ProductiveComputeEq A α β γ uc lam ph δw δr δo q a,
       eq.K = KsC A α β γ uc ∧ eq.C = Cs A α β γ uc ∧
       eq.Kc = Kcs A α β γ uc lam ph (δw + δr + δo) ∧
@@ -118,7 +119,7 @@ theorem productive_compute_equilibrium (A α β γ uc lam ph δw δr δo : ℝ)
     stationary_clearing A α β γ uc q a hA hα hβ hγ hγ1 hαγ hαβ huc hqa
   have hKc : 0 < Kcs A α β γ uc lam ph (δw + δr + δo) := by
     unfold Kcs
-    positivity
+    exact div_pos (div_pos (mul_pos hlam (mul_pos hγ hYpos)) hph) hδ
   have hshort := (compute_reproduction A α β γ uc lam ph δw δr δo
     hph hδ 0).2.1
   refine ⟨⟨KsC A α β γ uc, Kcs A α β γ uc lam ph (δw + δr + δo),
@@ -225,8 +226,9 @@ theorem boundaries (A α β γ uc lam ph δw δr δo : ℝ) (q a : κ → ℝ)
     eq.clearing.goods eq.C_pos (by rw [hqa]; exact huc)
   have hspend := HouseholdComputeDemand.spending_not_quantity
     hθ he hp₁ hp₂ hpne
-  have hunfunded := (FirmComputeInvestmentFunding
-    .unfunded_investment_impossible shares hshares hgt).1
+  have hunfunded :=
+    (FirmComputeInvestmentFunding.unfunded_investment_impossible
+      shares hshares hgt).1
   have hclear := clearing_without_funding A α γ eq.K 1 eq.C eq.w eq.r
     uc eq.cons eq.K (γ * Y A α γ eq.K 1 eq.C) q a
     hA eq.K_pos one_pos hγ huc eq.clearing

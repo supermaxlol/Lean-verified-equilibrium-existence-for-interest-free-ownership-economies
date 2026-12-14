@@ -263,8 +263,7 @@ theorem constraints_independent :
     simp [Budget.reserve, zeroBudget]
   refine ⟨?_, ?_, ?_⟩
   · -- Clearing, capacity and reserve hold; cash fails.
-    refine ⟨({ zeroBudget with maintenance := fun _ => 1,
-              reserve0 := -1 } : Budget),
+    refine ⟨({ zeroBudget with maintenance := (fun _ => 1), reserve0 := -1 } : Budget),
       fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
       fun _ => True, 1, fun _ _ => trivial, fun _ _ => le_rfl, ?_, ?_⟩
     · intro t ht

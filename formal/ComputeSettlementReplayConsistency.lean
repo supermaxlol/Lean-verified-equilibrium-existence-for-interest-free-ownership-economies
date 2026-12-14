@@ -172,7 +172,7 @@ replay consistency is correctness; or any number about a real economy.
 
 namespace ComputeSettlementReplayConsistency
 
-open scoped BigOperators
+open scoped BigOperators Classical
 
 open EscPrimitives
 
@@ -490,7 +490,8 @@ theorem regressions :
           (x : ℕ → CanonicalState.Inputs H J S)
           (s0 : CanonicalState.State H J N),
           EvidenceGate.log G x 0 = []
-            ∧ EvidenceGate.replay hN s0 [] = s0
+            ∧ EvidenceGate.replay hN s0
+                ([] : List (ℕ × CanonicalState.Inputs H J S)) = s0
             ∧ EvidenceGate.gatedRun hN G x s0 0 = s0)
       ∧ (∀ {n : ℕ} (expected : EscrowSnapshot.Wire)
           (cc sc : Fin n → ℕ → ℕ → Bool) (s : AtomicEscrow.Store n),
@@ -602,7 +603,7 @@ theorem consistency_not_liveness {H J S A : Type*} [Fintype H] [Fintype J]
           then EvidenceGate.log G x t ++ [(t, x t)]
           else EvidenceGate.log G x t) = []
       rw [if_neg (hnever t), ih]
-  exact ⟨hrun, hlog, fun t => by rw [hlog t],
+  exact ⟨hrun, hlog, fun t => by simp [hlog t, EvidenceGate.replay],
     fun t => EvidenceGate.replay_log hN G x s0 t,
     fun t k => EvidenceGate.log_prefix G x t k⟩
 

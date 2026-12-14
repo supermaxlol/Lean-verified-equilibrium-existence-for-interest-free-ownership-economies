@@ -150,7 +150,7 @@ theorem appeal_error_decay (p : AppealProcess) (h1 : 0 ≤ p.e₁)
       exact mul_le_of_le_one_right (pow_nonneg h0 r) (pow_le_one₀ h0 h2)
     exact mul_le_mul_of_nonneg_left hle h1
   · intro hlt
-    simpa only [residualError] using AppealsCorrection.rounds_vanish p.e₁ h0 hlt
+    exact AppealsCorrection.rounds_vanish p.e₁ h0 hlt
   · intro hone r
     simp [residualError, hone]
 
@@ -267,7 +267,7 @@ theorem optimal_appeal_length (p : AppealProcess) (v : ℝ) (hv : 0 ≤ v)
     (h1 : 0 ≤ p.e₁) (h0 : 0 ≤ p.e₂) (h2 : p.e₂ < 1)
     (hdelay : Filter.Tendsto p.delayCost Filter.atTop Filter.atTop) :
     (∃ r : ℕ, ∀ s : ℕ, totalAppealCost p v r ≤ totalAppealCost p v s)
-      ∧ (p.delayCost = fun _ => 0 → ∀ r s : ℕ, r ≤ s →
+      ∧ (p.delayCost = (fun _ : ℕ => (0 : ℝ)) → ∀ r s : ℕ, r ≤ s →
           totalAppealCost p v s ≤ totalAppealCost p v r)
       ∧ (v = 0 → Monotone p.delayCost → ∀ s : ℕ,
           totalAppealCost p v 0 ≤ totalAppealCost p v s) := by
@@ -333,16 +333,18 @@ theorem regressions (p : AppealProcess) (h0 : 0 ≤ p.e₂) :
             (∀ i ∈ s.recog, happened i) ∧ ∀ i ∈ s.paid, happened i) := by
   refine ⟨by simp [residualError],
     fun b T => RecognisedReceipts.receipts_telescope b T, fun price m => ?_,
-    fun hs happened honest htruth hfew =>
-      EventsToStates.recognised_happened hs happened honest htruth hfew⟩
-  constructor
-  · intro k
-    rw [AppealsCorrection.rounds_error]
-    rfl
-  · intro hlt
-    obtain ⟨-, hlim⟩ := AdversarialComputeEvidence.appeals_clear_errors
-      (e₂ := p.e₂) price m p.e₁ h0 hlt
-    simpa only [residualError] using hlim
+    ?_⟩
+  · constructor
+    · intro k
+      rw [AppealsCorrection.rounds_error]
+      rfl
+    · intro hlt
+      obtain ⟨-, hlim⟩ := AdversarialComputeEvidence.appeals_clear_errors
+        (e₂ := p.e₂) price m p.e₁ h0 hlt
+      simpa only [residualError] using hlim
+  · intro A K h auth k w r tf upholds closed s hs happened _ honest _
+      htruth hfew
+    exact EventsToStates.recognised_happened hs happened honest htruth hfew
 
 /-- **NEGATIVE: appeals delay funding.** Exhibited parameters: a net path
 losing `1` at the first date and gaining `2` at the second needs a buffer

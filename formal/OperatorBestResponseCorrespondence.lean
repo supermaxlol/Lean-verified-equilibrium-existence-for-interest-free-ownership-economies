@@ -168,7 +168,7 @@ Stage 1153 unit costs, one date: bounded output maximising
 def supplyBR (q : ι → ℝ) (a : J → ι → ℝ) (cap : J → ℝ) (p : ℝ) :
     Set (J → ℝ) :=
   {x | (∀ j, 0 ≤ x j ∧ x j ≤ cap j) ∧
-    ∀ y, (∀ j, 0 ≤ y j ∧ y j ≤ cap j) →
+    ∀ y : J → ℝ, (∀ j, 0 ≤ y j ∧ y j ≤ cap j) →
       ∑ j, (p - HeterogeneousComputeOperators.unitCostOp q a j) * y j
         ≤ ∑ j, (p - HeterogeneousComputeOperators.unitCostOp q a j) * x j}
 
@@ -214,10 +214,11 @@ theorem dispatchBR_properties (c cap : J → ℝ) (a : J → ι → ℝ)
         exact tendsto_const_nhds
       exact tendsto_nhds_unique hsum hconst
     · intro k
-      apply le_of_tendsto_of_tendsto' _ tendsto_const_nhds
-        (fun n => (hu n).2.2 k)
-      exact tendsto_finsetSum _ fun j _ =>
-        tendsto_const_nhds.mul (hcoord j)
+      exact le_of_tendsto_of_tendsto'
+        (tendsto_finsetSum _ fun j _ =>
+          tendsto_const_nhds.mul (hcoord j))
+        tendsto_const_nhds
+        (Filter.Eventually.of_forall fun n => (hu n).2.2 k)
   have hcompact :
       IsCompact {x : J → ℝ |
         CostBasedComputeDispatch.FeasibleDispatch cap a X D x} :=
@@ -294,16 +295,16 @@ identical costs recover Stage 1137; distinct costs plus pairwise
 merit pin the dispatch. -/
 theorem dispatchBR_identification (c cap : J → ℝ) (a : J → ι → ℝ)
     (X : ι → ℝ) (D : ℝ) :
-    (∀ x, x ∈ dispatchBR c cap a X D ↔
+    (∀ x : J → ℝ, x ∈ dispatchBR c cap a X D ↔
       CostBasedComputeDispatch.FeasibleDispatch cap a X D x ∧
-      ∀ y, CostBasedComputeDispatch.FeasibleDispatch cap a X D y →
+      ∀ y : J → ℝ, CostBasedComputeDispatch.FeasibleDispatch cap a X D y →
         CostBasedComputeDispatch.dispatchCost c x
           ≤ CostBasedComputeDispatch.dispatchCost c y) ∧
     (∀ x lam, CostBasedComputeDispatch.MeritOrder c cap x lam →
       CostBasedComputeDispatch.FeasibleDispatch cap a X D x →
       x ∈ dispatchBR c cap a X D) ∧
-    (∀ x, x ∈ dispatchBR c cap a X D →
-      (∀ y, (∀ j, 0 ≤ y j ∧ y j ≤ cap j) → ∑ j, y j = D →
+    (∀ x : J → ℝ, x ∈ dispatchBR c cap a X D →
+      (∀ y : J → ℝ, (∀ j, 0 ≤ y j ∧ y j ≤ cap j) → ∑ j, y j = D →
         CostBasedComputeDispatch.dispatchCost c x
           ≤ CostBasedComputeDispatch.dispatchCost c y) →
       CostBasedComputeDispatch.PairwiseMerit c cap x ∧
@@ -314,16 +315,16 @@ theorem dispatchBR_identification (c cap : J → ℝ) (a : J → ι → ℝ)
         ∃ μ lam,
           TiedBottleneckRentAllocation.ShadowPrices c cap a X x μ lam) ∧
     (∑ j, cap j < D → dispatchBR c cap a X D = ∅) ∧
-    (∀ c₀ : ℝ, (∀ j, c j = c₀) → ∀ x,
+    (∀ c₀ : ℝ, (∀ j, c j = c₀) → ∀ x : J → ℝ,
       x ∈ dispatchBR c cap a X D ↔
         CostBasedComputeDispatch.FeasibleDispatch cap a X D x) ∧
-    (∀ x y, x ∈ dispatchBR c cap a X D → y ∈ dispatchBR c cap a X D →
+    (∀ x y : J → ℝ, x ∈ dispatchBR c cap a X D → y ∈ dispatchBR c cap a X D →
       CostBasedComputeDispatch.PairwiseMerit c cap x →
       CostBasedComputeDispatch.PairwiseMerit c cap y →
       (∀ i j, i ≠ j → c i ≠ c j) → x = y) := by
-  have hmem : ∀ x, x ∈ dispatchBR c cap a X D ↔
+  have hmem : ∀ x : J → ℝ, x ∈ dispatchBR c cap a X D ↔
       CostBasedComputeDispatch.FeasibleDispatch cap a X D x ∧
-      ∀ y, CostBasedComputeDispatch.FeasibleDispatch cap a X D y →
+      ∀ y : J → ℝ, CostBasedComputeDispatch.FeasibleDispatch cap a X D y →
         CostBasedComputeDispatch.dispatchCost c x
           ≤ CostBasedComputeDispatch.dispatchCost c y := by
     intro x
@@ -374,7 +375,7 @@ theorem dispatchBR_identification (c cap : J → ℝ) (a : J → ι → ℝ)
       refine ⟨hfeas, fun y hy => ?_⟩
       exact (CostBasedComputeDispatch.identical_costs_recover_1137
         (c := c) (cap := cap) (D := D) hc hfeas.1 hfeas.2.1
-        hy.1 hy.2.1).2.1
+        hy.1 hy.2.1).2.1.le
   · intro x y hx hy hpairx hpairy hdist
     have hfx := ((hmem x).mp hx).1
     have hfy := ((hmem y).mp hy).1
@@ -539,11 +540,12 @@ theorem supplyBR_properties (q : ι → ℝ) (a : J → ι → ℝ)
         (hl2 j) (fun n => ((hu n).1 j).1),
       le_of_tendsto_of_tendsto' (hl2 j) tendsto_const_nhds
         (fun n => ((hu n).1 j).2)⟩, fun y hy => ?_⟩
-    apply le_of_tendsto_of_tendsto' _ _ (fun n => (hu n).2 y hy)
-    · exact tendsto_finsetSum _ fun j _ =>
-        (hl1.sub tendsto_const_nhds).mul tendsto_const_nhds
-    · exact tendsto_finsetSum _ fun j _ =>
-        (hl1.sub tendsto_const_nhds).mul (hl2 j)
+    exact le_of_tendsto_of_tendsto'
+      (tendsto_finsetSum _ fun j _ =>
+        (hl1.sub tendsto_const_nhds).mul tendsto_const_nhds)
+      (tendsto_finsetSum _ fun j _ =>
+        (hl1.sub tendsto_const_nhds).mul (hl2 j))
+      (Filter.Eventually.of_forall fun n => (hu n).2 y hy)
   · intro j₀ t ht0 ht1
     refine ⟨Function.update
       (fun j => if HeterogeneousComputeOperators.unitCostOp q a j
@@ -646,14 +648,14 @@ strategic equilibrium exists. Asymmetric existence is not
 claimed. -/
 theorem strategic_identification (c cap : J → ℝ) (A B M w u : ℝ)
     (hB : 0 < B) (hM : 0 < M) (hw : 0 < w + u) :
-    (∀ x, StrategicComputeCompetition.NashEq c cap A B x ↔
+    (∀ x : J → ℝ, StrategicComputeCompetition.NashEq c cap A B x ↔
       (∀ j, 0 ≤ x j ∧ x j ≤ cap j) ∧
       ∀ j, (0 < x j → x j < cap j →
               A - B * ∑ i, x i - c j = B * x j) ∧
             (x j = 0 → 0 < cap j → A - B * ∑ i, x i - c j ≤ 0) ∧
             (x j = cap j → 0 < cap j →
               B * cap j ≤ A - B * ∑ i, x i - c j)) ∧
-    (∀ K, (∀ i, 0 ≤ K i) → ∀ j,
+    (∀ K : J → ℝ, (∀ i, 0 ≤ K i) → ∀ j,
       (∀ y, 0 ≤ y →
         OperatorCapacityInvestment.investPayoff M w u
             (Function.update K j y) j
@@ -661,7 +663,7 @@ theorem strategic_identification (c cap : J → ℝ) (A B M w u : ℝ)
       (K j = 0 ∧ M ≤ (w + u) * ∑ i, K i) ∨
       (0 < K j ∧ M * ∑ i ∈ Finset.univ.erase j, K i
         = (w + u) * (∑ i, K i) ^ 2)) ∧
-    (∀ K j, (∀ i, K i = 0) →
+    (∀ (K : J → ℝ) j, (∀ i, K i = 0) →
       OperatorCapacityInvestment.investPayoff M w u K j = 0) ∧
     ([Nonempty J] → ∀ c₀ : ℝ, c₀ < A → (∀ j, c j = c₀) →
       (∀ j, (A - c₀) / (B * ((Fintype.card J : ℝ) + 1)) ≤ cap j) →
@@ -692,7 +694,7 @@ split of a fixed total equally profitable. -/
 theorem supply_not_function (q : ι → ℝ) (a : J → ι → ℝ)
     (cap : J → ℝ) (hcap : ∀ j, 0 ≤ cap j) :
     (∀ j₀, 0 < cap j₀ →
-      ∃ x y, x ∈ supplyBR q a cap
+      ∃ x y : J → ℝ, x ∈ supplyBR q a cap
           (HeterogeneousComputeOperators.unitCostOp q a j₀) ∧
         y ∈ supplyBR q a cap
           (HeterogeneousComputeOperators.unitCostOp q a j₀) ∧ x ≠ y) ∧

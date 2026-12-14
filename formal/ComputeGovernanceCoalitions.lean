@@ -535,14 +535,15 @@ theorem coalition_not_stable :
      ∃ t, ¬ Decisive
        (UnequalPatienceComputeGE.sharePath 0 1 ![1, 2] ![3 / 5, 2 / 5] t)
        (1 / 2) {0}) := by
-  have hgen : ∀ (γ : ℝ) (β x0 : ι → ℝ) (i : ι) (S : Finset ι),
+  have hgen : ∀ (κ : Type*) [Fintype κ] [DecidableEq κ]
+      (γ : ℝ) (β x0 : κ → ℝ) (i : κ) (S : Finset κ),
       0 ≤ γ → (∀ j, 0 < β j) → VotedOwnership.Simplex x0 → 0 < x0 i →
       (∀ j, j ≠ i → β j < β i) → i ∉ S →
       ∀ q : ℝ, 1 / 2 ≤ q → q < 1 →
       ∀ᶠ t in Filter.atTop,
         ¬ Decisive (UnequalPatienceComputeGE.sharePath γ 1 β x0 t) q S := by
-    intro γ β x0 i S hγ hβ hx0 hi0 hmax hiS q hq1 hq2
-    haveI : Nonempty ι := ⟨i⟩
+    intro κ _ _ γ β x0 i S hγ hβ hx0 hi0 hmax hiS q hq1 hq2
+    haveI : Nonempty κ := ⟨i⟩
     obtain ⟨hsimplex, -, -⟩ := UnequalPatienceComputeGE.share_dynamics
       (γ := γ) (lam := 1) (β := β) (x0 := x0) hγ (by norm_num)
       (le_refl 1) hβ hx0
@@ -556,7 +557,7 @@ theorem coalition_not_stable :
     apply ht
     intro hcompl
     exact quota_proper (fun j => (hsimplex t).1 j) hq1 hdisj ⟨hdec, hcompl⟩
-  refine ⟨hgen, ?_, ?_⟩
+  refine ⟨hgen ι, ?_, ?_⟩
   · refine ⟨?_, fun j hj hdec => ?_⟩
     · unfold Decisive
       norm_num [weight, Fin.sum_univ_two]
@@ -573,13 +574,13 @@ theorem coalition_not_stable :
       refine ⟨fun j => ?_, by norm_num [Fin.sum_univ_two]⟩
       fin_cases j <;> norm_num
     have hi0 : 0 < ![3 / 5, 2 / 5] 1 := by
-      norm_num [Matrix.cons_val_one, Matrix.head_cons]
+      norm_num [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
     have hmax : ∀ j, j ≠ 1 → ![1, 2] j < ![1, 2] 1 := by
       intro j hj
       fin_cases j
       · norm_num
       · exact absurd rfl hj
-    exact (hgen 0 ![1, 2] ![3 / 5, 2 / 5] 1 {0} (le_refl 0) hβ hx0 hi0
+    exact (hgen (Fin 2) 0 ![1, 2] ![3 / 5, 2 / 5] 1 {0} (le_refl 0) hβ hx0 hi0
       hmax (by decide) (1 / 2 : ℝ) (le_refl (1 / 2 : ℝ))
         (by norm_num : (1 / 2 : ℝ) < 1)).exists
 
