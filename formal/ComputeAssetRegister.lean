@@ -400,11 +400,13 @@ theorem no_double_count (hr : r.Valid) (q : ℝ) (t : ℕ)
   have hdeg : (∑ j, r.degraded j t) =
       (∑ j, r.installed j t) - ∑ j, r.serviceable j t := by
     unfold Register.degraded
-    exact Finset.sum_sub_distrib
+    exact Finset.sum_sub_distrib (fun j => r.installed j t)
+      (fun j => r.serviceable j t)
   have hidle : (∑ j, r.idle j t) =
       (∑ j, r.serviceable j t) - ∑ j, r.dispatched j t := by
     unfold Register.idle
-    exact Finset.sum_sub_distrib
+    exact Finset.sum_sub_distrib (fun j => r.serviceable j t)
+      (fun j => r.dispatched j t)
   refine ⟨fun hcon => by linarith [hgap, hpos, hcon], hgap, ?_, ?_⟩
   · rw [hdeg]
     unfold Register.Kreg

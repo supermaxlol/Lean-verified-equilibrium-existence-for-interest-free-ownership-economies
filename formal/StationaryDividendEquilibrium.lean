@@ -72,6 +72,7 @@ variable {I : Type*} [Fintype I]
 
 /-- Bridge: Stage 1106's constant-plan hours at holdings `x i * K / μ i` are Stage 1107's
 chosen hours on dividend income `(r - δ) * (x i * K) / μ i`. -/
+omit [Fintype I] in
 theorem hoursAt_eq {w r δ K : ℝ} {x μ φ : I → ℝ} (i : I) :
     HouseholdSaving.hoursAt (1 - δ + r) w (φ i) (x i * K / μ i)
       = lopt w ((r - δ) * (x i * K) / μ i) (φ i) := by
@@ -178,7 +179,7 @@ theorem equilibrium_exists_unique [Nonempty I] {μ φ κ : I → ℝ} {A α δ l
       DividendHours.supply w μ φ θ L₁ = L₁ := by
     intro K₁ L₁ w₁ r₁ γ₁ ℓ₁ x₁ m₁ S₁ hm₁ hℓ₁ hw₁ hr₁ hx₁ hKL₁
     unfold DividendHours.supply
-    rw [S₁.clear]
+    conv_rhs => rw [S₁.clear]
     apply Finset.sum_congr rfl
     intro i _
     have hθL : θ i * L₁ = m₁ i := by
@@ -187,7 +188,6 @@ theorem equilibrium_exists_unique [Nonempty I] {μ φ κ : I → ℝ} {A α δ l
       have hμi := (hμ i).ne'
       have hL₁ := S₁.L_pos.ne'
       field_simp
-      ring
     rw [hθL, ← hw₁, ← hℓ₁ i]
   obtain ⟨L0, -, huL⟩ := DividendHours.labour_fixed hwpos hμ hφ hθ
   have hL0 : L = L0 := huL L ⟨S.L_pos,

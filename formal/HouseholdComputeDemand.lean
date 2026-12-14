@@ -121,26 +121,35 @@ theorem demand_derived {θ p e : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hp : 0 < 
     simp only [div_one] at hle_g
     have hsum : g' / e + p * c' / e = 1 := by
       rw [← add_div, hbud']; exact div_self he.ne'
+    have heq : utility θ g' c' -
+          utility θ (goodsDemand θ e) (computeDemand θ p e) =
+        ((1 - θ) * Real.log g' - (1 - θ) * Real.log ((1 - θ) * e)) +
+          (θ * Real.log c' - θ * Real.log (θ * e / p)) := by
+      unfold utility goodsDemand computeDemand
+      ring
+    have hrhs : (1 * g' / e - (1 - θ)) + (p * c' / e - θ) = 0 := by
+      rw [one_mul]
+      linarith [hsum]
     have hutil : utility θ g' c' -
         utility θ (goodsDemand θ e) (computeDemand θ p e) ≤ 0 := by
-      unfold utility goodsDemand computeDemand
-      linarith
+      rw [heq]
+      exact le_trans (add_le_add hle_g hle_c) (le_of_eq hrhs)
     refine ⟨by linarith, fun hne => ?_⟩
     rcases hne with hg | hc
     · have hlt_g := CobbDouglasDemand.term_lt (1 - θ) 1 g' e h1θ one_pos he hg'
         (by simpa [goodsDemand] using hg)
       simp only [div_one] at hlt_g
-      have : utility θ g' c' -
+      have hdiff : utility θ g' c' -
           utility θ (goodsDemand θ e) (computeDemand θ p e) < 0 := by
-        unfold utility goodsDemand computeDemand
-        linarith
+        rw [heq]
+        exact lt_of_lt_of_le (add_lt_add_of_lt_of_le hlt_g hle_c) (le_of_eq hrhs)
       linarith
     · have hlt_c := CobbDouglasDemand.term_lt θ p c' e hθ0 hp he hc'
         (by simpa [computeDemand] using hc)
-      have : utility θ g' c' -
+      have hdiff : utility θ g' c' -
           utility θ (goodsDemand θ e) (computeDemand θ p e) < 0 := by
-        unfold utility goodsDemand computeDemand
-        linarith
+        rw [heq]
+        exact lt_of_lt_of_le (add_lt_add_of_le_of_lt hle_g hlt_c) (le_of_eq hrhs)
       linarith
   refine ⟨⟨hbudget, mul_pos h1θ he, le_of_lt (div_pos (mul_pos hθ0 he) hp),
     fun g' c' hg' hc' hbud' => (key g' c' hg' hc' hbud').1⟩,
@@ -185,8 +194,8 @@ theorem demand_elasticity {θ e p₁ p₂ : ℝ} (hθ : 0 < θ) (he : 0 < e)
   have hpos : 0 < θ * e := mul_pos hθ he
   refine ⟨?_, ?_⟩
   · unfold computeDemand
-    rw [div_lt_div_iff hp₂ hp₁]
-    nlinarith
+    rw [div_lt_div_iff₀ hp₂ hp₁]
+    nlinarith [mul_pos hpos (sub_pos.mpr hlt)]
   · have hp₁' := hp₁.ne'
     have hp₂' := hp₂.ne'
     unfold computeDemand

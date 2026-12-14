@@ -93,7 +93,7 @@ theorem wage_level_rises_cheap_compute (A α γ K L p p' : ℝ) (hA : 0 < A)
     wageC A α γ K L (Cstar A α γ K L p)
       < wageC A α γ K L (Cstar A α γ K L p') := by
   have hdem : Cstar A α γ K L p < Cstar A α γ K L p' :=
-    demand_strictAntiOn_price A α γ K L hA hK hL hγ hγ1 hp hp' hpp
+    demand_strictAntiOn_price A α γ K L hA hK hL hγ hγ1 hp' hp hpp
   exact wageC_strictMonoOn_C A α γ K L hA hK hL hγ hαγ
     (cstar_pos A α γ K L p hA hK hL hγ hp)
     (cstar_pos A α γ K L p' hA hK hL hγ hp') hdem
@@ -117,7 +117,7 @@ theorem shares_not_policy (A α γ K L p p' : ℝ) (hA : 0 < A) (hK : 0 < K)
 theorem leontief_bound {ι : Type*} (a X : ι → ℝ) (C : ℝ) (k : ι)
     (ha : 0 < a k) (hF : JointComputeFactorChoice.Feasible a C X) :
     C ≤ X k / a k := by
-  rw [le_div_iff₀ ha]
+  rw [le_div_iff₀ ha, mul_comm]
   exact hF k
 
 theorem output_mono_C (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K) (hL : 0 < L)

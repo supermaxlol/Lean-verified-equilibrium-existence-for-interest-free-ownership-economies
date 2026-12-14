@@ -160,7 +160,13 @@ theorem converges_of_abs_lt_one {δ γ Kstar K0 : ℝ}
     simp only [gap_multiplier]
     have hlim := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one h).mul_const (K0 - Kstar)
     simpa using hlim
-  have hK := tendsto_const_nhds.add hgap
+  have hK : Tendsto (fun t => Kstar + (cycleK δ γ Kstar K0 t - Kstar))
+      atTop (𝓝 (Kstar + 0)) := tendsto_const_nhds.add hgap
+  have hfun : (fun t => Kstar + (cycleK δ γ Kstar K0 t - Kstar))
+      = fun t => cycleK δ γ Kstar K0 t := by
+    funext t
+    ring
+  rw [hfun] at hK
   simpa using hK
 
 /-- **The stability boundary, both ways.** Capacity, the Stage 1155
@@ -177,7 +183,7 @@ theorem stability_boundary {δ γ Kstar K0 M : ℝ}
   constructor
   · intro h
     by_contra hr
-    push_neg at hr
+    push Not at hr
     have hd' : 0 < |K0 - Kstar| :=
       abs_pos.mpr (sub_ne_zero.mpr hd)
     have hgap : Tendsto (fun t => cycleK δ γ Kstar K0 t - Kstar)
@@ -192,7 +198,8 @@ theorem stability_boundary {δ γ Kstar K0 M : ℝ}
     have hpow : (1 : ℝ) ≤ |1 - δ - γ| ^ N := one_le_pow₀ hr
     nlinarith [mul_le_mul_of_nonneg_right hpow hd'.le]
   · intro h
-    have hK := converges_of_abs_lt_one h
+    have hK : Tendsto (fun t => cycleK δ γ Kstar K0 t) atTop (𝓝 Kstar) :=
+      converges_of_abs_lt_one h
     refine ⟨hK, tendsto_const_nhds.div hK hKs, ?_⟩
     have hI : Tendsto (fun t => δ * Kstar
         + γ * (Kstar - cycleK δ γ Kstar K0 t))
@@ -326,9 +333,9 @@ theorem floor_truncates_cycle :
     rw [Function.iterate_one]
     exact ha
   have h2 : flooredK (1 / 2) 3 10 (140 / 9) 2 = 140 / 9 := by
-    unfold flooredK
-    rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply',
-      Function.iterate_one, ha]
+    show flooredStep (1 / 2) 3 10 (flooredStep (1 / 2) 3 10 (140 / 9))
+      = 140 / 9
+    rw [ha]
     exact hb
   refine ⟨h1, h2, ?_, ?_, by norm_num⟩
   · intro t
@@ -379,7 +386,13 @@ theorem damped_rule_stabilises {δ θ Kstar K0 : ℝ} :
       have hlim := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one habs).mul_const
         (K0 - Kstar)
       simpa using hlim
-    have hK := tendsto_const_nhds.add hgap
+    have hK : Tendsto (fun t => Kstar + (adjustK θ Kstar K0 t - Kstar))
+        atTop (𝓝 (Kstar + 0)) := tendsto_const_nhds.add hgap
+    have hfun : (fun t => Kstar + (adjustK θ Kstar K0 t - Kstar))
+        = fun t => adjustK θ Kstar K0 t := by
+      funext t
+      ring
+    rw [hfun] at hK
     simpa using hK
   · intro t
     have h := hadj 0 t
@@ -415,8 +428,14 @@ theorem cycle_welfare_accounts {δ M Kstar d : ℝ}
     have h1 : Kstar + d ≠ 0 := by positivity
     have h2 : Kstar - d ≠ 0 := by linarith
     have h3 : Kstar ≠ 0 := ne_of_gt hK
+    have h4 : Kstar ^ 2 - d ^ 2 ≠ 0 := by
+      have hpos2 : (0 : ℝ) < Kstar ^ 2 - d ^ 2 := by
+        nlinarith [mul_pos (sub_pos.mpr hdK)
+          (show (0 : ℝ) < Kstar + d by linarith)]
+      exact ne_of_gt hpos2
+    have h5 : Kstar * (Kstar ^ 2 - d ^ 2) ≠ 0 := mul_ne_zero h3 h4
     field_simp
-    ring_nf
+    ring
   have hpos : 0 < M * d ^ 2 / (Kstar * (Kstar ^ 2 - d ^ 2)) :=
     div_pos (mul_pos hM (pow_pos hd 2))
       (mul_pos hK (by nlinarith))
