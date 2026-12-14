@@ -45,7 +45,7 @@ pins the rent accounts in aggregate even when the split is not pinned.
   on it, with sufficiency cited from Stage 1154, not re-proved.
 * `rent_accounting_identity`: threshold revenue splits exactly into
   dispatch cost, shared-input shadow rent and operator capacity rent,
-  `λ * D = dispatchCost c x + ∑ k, μ k * X k + ∑ j, ν j * cap j`.
+  `lam * D = dispatchCost c x + ∑ k, μ k * X k + ∑ j, ν j * cap j`.
   Only the capacity-rent part can fund operator replacement; the
   shared-input part accrues to input owners.
 * `shadow_price_support_tied`: a positive shadow price occurs only
@@ -100,22 +100,22 @@ variable {c cap : J → ℝ} {a : J → ι → ℝ} {X : ι → ℝ} {D : ℝ}
 /-- Inputs whose capacity equals the bottleneck output `Q`. -/
 def TieSet (X : ι → ℝ) (Q : ℝ) : Set ι := {k | X k = Q}
 
-/-- Dual-feasible shadow prices for dispatch at threshold `λ`:
+/-- Dual-feasible shadow prices for dispatch at threshold `lam`:
 nonnegative, complementary slackness, and merit order in effective
 cost `c j + ∑ k, μ k * a j k`. Merit order in effective cost already
 encodes the sign pattern: full operators have effective cost at most
-`λ`, idle operators at least `λ`, partial operators exactly `λ`. -/
+`lam`, idle operators at least `lam`, partial operators exactly `lam`. -/
 def ShadowPrices (c cap : J → ℝ) (a : J → ι → ℝ) (X : ι → ℝ)
-    (x : J → ℝ) (μ : ι → ℝ) (λ : ℝ) : Prop :=
+    (x : J → ℝ) (μ : ι → ℝ) (lam : ℝ) : Prop :=
   (∀ k, 0 ≤ μ k) ∧
   (∀ k, μ k * (X k - ∑ j, a j k * x j) = 0) ∧
-  MeritOrder (fun j => c j + ∑ k, μ k * a j k) cap x λ
+  MeritOrder (fun j => c j + ∑ k, μ k * a j k) cap x lam
 
 /-- Operator capacity rent per unit of capacity: the margin of the
 threshold over effective cost, floored at zero. -/
-def capacityRent (c : J → ℝ) (a : J → ι → ℝ) (μ : ι → ℝ) (λ : ℝ)
+def capacityRent (c : J → ℝ) (a : J → ι → ℝ) (μ : ι → ℝ) (lam : ℝ)
     (j : J) : ℝ :=
-  max (λ - (c j + ∑ k, μ k * a j k)) 0
+  max (lam - (c j + ∑ k, μ k * a j k)) 0
 
 /-- **General shadow-price existence, as a named interface.** Every
 cost-minimal feasible dispatch admits dual-feasible shadow prices.
@@ -128,7 +128,7 @@ def ShadowPriceExistence (c cap : J → ℝ) (a : J → ι → ℝ) (X : ι → 
   ∀ x, FeasibleDispatch cap a X D x →
     (∀ y, FeasibleDispatch cap a X D y →
       dispatchCost c x ≤ dispatchCost c y) →
-    ∃ μ λ, ShadowPrices c cap a X x μ λ
+    ∃ μ lam, ShadowPrices c cap a X x μ lam
 
 /-- **The tied case of Stage 1135, exact.** With smallest capacity
 `Q₀ > 0` and spending `M > 0`, clearing holds iff output is `Q₀`,
@@ -187,7 +187,7 @@ theorem tied_rent_total_pinned {M p Q Q₀ : ℝ} {w : ι → ℝ}
   · rw [hterm k]
     exact mul_nonneg hQ.le (hw k)
   · have hle : w k * X k ≤ ∑ i, w i * X i :=
-      single_le_sum (fun i _ => by
+      Finset.single_le_sum (f := fun i => w i * X i) (fun i _ => by
         rw [hterm i]; exact mul_nonneg hQ.le (hw i)) (mem_univ k)
     rw [htotal] at hle
     exact hle
@@ -242,9 +242,13 @@ theorem tied_split_not_pinned [DecidableEq ι] {M Q₀ : ℝ} {k₁ k₂ : ι}
     split_ifs
     · exact (div_pos hM hQ).le
     · exact le_rfl
-  have hchar := tied_equilibria_characterised (X := X) hM hQ hmin ⟨k₁, hk₁⟩
-  refine ⟨hchar.mpr ⟨rfl, rfl, hnonneg₁, hsupp₁, hsum₁⟩,
-    hchar.mpr ⟨rfl, rfl, hnonneg₂, hsupp₂, hsum₂⟩, ?_, ?_⟩
+  have hchar : ∀ w' : ι → ℝ, ShortRun X M (M / Q₀) Q₀ w' ↔
+      Q₀ = Q₀ ∧ M / Q₀ = M / Q₀ ∧ (∀ k, 0 ≤ w' k) ∧
+      (∀ k, X k ≠ Q₀ → w' k = 0) ∧ ∑ k, w' k = M / Q₀ :=
+    fun w' => tied_equilibria_characterised (X := X) (M := M)
+      (p := M / Q₀) (Q := Q₀) (Q₀ := Q₀) (w := w') hM hQ hmin ⟨k₁, hk₁⟩
+  refine ⟨(hchar w₁).mpr ⟨rfl, rfl, hnonneg₁, hsupp₁, hsum₁⟩,
+    (hchar w₂).mpr ⟨rfl, rfl, hnonneg₂, hsupp₂, hsum₂⟩, ?_, ?_⟩
   · intro h
     have h1 : w₁ k₁ = M / Q₀ := by simp [w₁]
     have h2 : w₂ k₁ = 0 := by simp [w₂, hne]
@@ -252,7 +256,7 @@ theorem tied_split_not_pinned [DecidableEq ι] {M Q₀ : ℝ} {k₁ k₂ : ι}
     rw [h2] at h1
     exact (div_pos hM hQ).ne' h1.symm
   · intro t ht0 ht1
-    refine hchar.mpr ⟨rfl, rfl, fun k => ?_, fun k hk => ?_, ?_⟩
+    refine (hchar _).mpr ⟨rfl, rfl, fun k => ?_, fun k hk => ?_, ?_⟩
     · exact add_nonneg (mul_nonneg ht0 (hnonneg₁ k))
         (mul_nonneg (by linarith) (hnonneg₂ k))
     · rw [hsupp₁ k hk, hsupp₂ k hk]; ring
@@ -310,28 +314,28 @@ theorem optimal_iff_shadow_prices {x : J → ℝ}
     (hfeas : FeasibleDispatch cap a X D x) :
     (∀ y, FeasibleDispatch cap a X D y →
       dispatchCost c x ≤ dispatchCost c y) ↔
-    ∃ μ λ, ShadowPrices c cap a X x μ λ := by
+    ∃ μ lam, ShadowPrices c cap a X x μ lam := by
   constructor
   · exact hdual x hfeas
-  · rintro ⟨μ, λ, hμ, hcs, hmerit⟩
+  · rintro ⟨μ, lam, hμ, hcs, hmerit⟩
     exact shadow_price_sufficient hμ hfeas hcs hmerit
 
 /-- **Rent accounting identity.** Threshold revenue splits exactly
 into dispatch cost, shared-input shadow rent and operator capacity
 rent. Shared-input rent is at most threshold revenue minus dispatch
 cost, with equality iff no operator earns capacity rent. -/
-theorem rent_accounting_identity {x : J → ℝ} {μ : ι → ℝ} {λ : ℝ}
+theorem rent_accounting_identity {x : J → ℝ} {μ : ι → ℝ} {lam : ℝ}
     (hfeas : FeasibleDispatch cap a X D x)
-    (hsp : ShadowPrices c cap a X x μ λ) :
-    λ * D = dispatchCost c x + ∑ k, μ k * X k +
-        ∑ j, capacityRent c a μ λ j * cap j ∧
-    ∑ k, μ k * X k ≤ λ * D - dispatchCost c x ∧
-    (∑ k, μ k * X k = λ * D - dispatchCost c x ↔
-      ∀ j, capacityRent c a μ λ j * cap j = 0) := by
+    (hsp : ShadowPrices c cap a X x μ lam) :
+    lam * D = dispatchCost c x + ∑ k, μ k * X k +
+        ∑ j, capacityRent c a μ lam j * cap j ∧
+    ∑ k, μ k * X k ≤ lam * D - dispatchCost c x ∧
+    (∑ k, μ k * X k = lam * D - dispatchCost c x ↔
+      ∀ j, capacityRent c a μ lam j * cap j = 0) := by
   obtain ⟨hxb, hxD, -⟩ := hfeas
   obtain ⟨-, hcs, hmerit⟩ := hsp
-  have hper : ∀ j, λ * x j = c j * x j +
-      (∑ k, μ k * (a j k * x j)) + capacityRent c a μ λ j * cap j := by
+  have hper : ∀ j, lam * x j = c j * x j +
+      (∑ k, μ k * (a j k * x j)) + capacityRent c a μ lam j * cap j := by
     intro j
     have heff : (∑ k, μ k * (a j k * x j)) =
         (∑ k, μ k * a j k) * x j := by
@@ -339,16 +343,16 @@ theorem rent_accounting_identity {x : J → ℝ} {μ : ι → ℝ} {λ : ℝ}
       exact sum_congr rfl fun k _ => by ring
     rw [heff]
     unfold capacityRent
-    rcases lt_trichotomy (c j + ∑ k, μ k * a j k) λ with h | h | h
+    rcases lt_trichotomy (c j + ∑ k, μ k * a j k) lam with h | h | h
     · have hxj : x j = cap j := (hmerit j).1 h
       rw [max_eq_left (by linarith : (0:ℝ) ≤
-        λ - (c j + ∑ k, μ k * a j k)), hxj]
+        lam - (c j + ∑ k, μ k * a j k)), hxj]
       ring
-    · rw [max_eq_right (by linarith : λ - (c j + ∑ k, μ k * a j k) ≤ 0)]
-      have : λ = c j + ∑ k, μ k * a j k := h.symm
+    · rw [max_eq_right (by linarith : lam - (c j + ∑ k, μ k * a j k) ≤ 0)]
+      have : lam = c j + ∑ k, μ k * a j k := h.symm
       rw [this]; ring
     · have hxj : x j = 0 := (hmerit j).2 h
-      rw [max_eq_right (by linarith : λ - (c j + ∑ k, μ k * a j k) ≤ 0),
+      rw [max_eq_right (by linarith : lam - (c j + ∑ k, μ k * a j k) ≤ 0),
         hxj]
       ring
   have hinput : ∑ j, ∑ k, μ k * (a j k * x j) = ∑ k, μ k * X k := by
@@ -361,26 +365,26 @@ theorem rent_accounting_identity {x : J → ℝ} {μ : ι → ℝ} {λ : ℝ}
     have h2 := hcs k
     have h3 := mul_sub (μ k) (X k) (∑ j, a j k * x j)
     linarith
-  have hsum : λ * D = dispatchCost c x + ∑ k, μ k * X k +
-      ∑ j, capacityRent c a μ λ j * cap j := by
+  have hsum : lam * D = dispatchCost c x + ∑ k, μ k * X k +
+      ∑ j, capacityRent c a μ lam j * cap j := by
     have h := congrArg (fun s => s) (sum_congr rfl
       (s₁ := Finset.univ) fun j _ => hper j)
     rw [← Finset.mul_sum, hxD] at h
     rw [h, Finset.sum_add_distrib, Finset.sum_add_distrib, hinput]
     unfold dispatchCost
     ring
-  have hcap_nonneg : ∀ j, 0 ≤ capacityRent c a μ λ j * cap j := by
+  have hcap_nonneg : ∀ j, 0 ≤ capacityRent c a μ lam j * cap j := by
     intro j
     apply mul_nonneg _ (le_trans (hxb j).1 (hxb j).2)
     unfold capacityRent
     exact le_max_right _ _
   refine ⟨hsum, by
-    have hnn : 0 ≤ ∑ j, capacityRent c a μ λ j * cap j :=
+    have hnn : 0 ≤ ∑ j, capacityRent c a μ lam j * cap j :=
       Finset.sum_nonneg fun j _ => hcap_nonneg j
     linarith, ?_⟩
   constructor
   · intro heq j
-    have htot : ∑ i, capacityRent c a μ λ i * cap i = 0 := by
+    have htot : ∑ i, capacityRent c a μ lam i * cap i = 0 := by
       linarith
     exact (Finset.sum_eq_zero_iff_of_nonneg
       (fun i _ => hcap_nonneg i)).mp htot j (mem_univ j)
@@ -391,8 +395,8 @@ theorem rent_accounting_identity {x : J → ℝ} {μ : ι → ℝ} {λ : ℝ}
 /-- **Positive shadow prices only where the input binds** — the
 dispatch form of Stage 1135 `slack_free`. Only binding capacity
 earns rent. -/
-theorem shadow_price_support_tied {x : J → ℝ} {μ : ι → ℝ} {λ : ℝ}
-    (hsp : ShadowPrices c cap a X x μ λ) {k : ι} (hk : 0 < μ k) :
+theorem shadow_price_support_tied {x : J → ℝ} {μ : ι → ℝ} {lam : ℝ}
+    (hsp : ShadowPrices c cap a X x μ lam) {k : ι} (hk : 0 < μ k) :
     ∑ j, a j k * x j = X k := by
   have h := hsp.2.1 k
   rcases mul_eq_zero.mp h with hμ | hsub

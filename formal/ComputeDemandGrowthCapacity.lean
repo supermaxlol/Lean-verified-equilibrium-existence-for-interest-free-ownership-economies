@@ -233,41 +233,43 @@ variable {M I' : ℕ → ℝ} {q : ℝ} {serv : J → ℕ → ℝ}
 
 /-- **Price response, slack side.** In a Stage 1155 equilibrium, demand
 below total capacity forces the slack regime: price equals marginal cost
-`λ`, and no dispatched operator sells below cost. Combined with
+`lam`, and no dispatched operator sells below cost. Combined with
 `eventual_slack_of_intensity_gt`, intensity above `δ + g` makes this the
 eventual price. -/
 theorem slack_price_of_demand_lt_capacity
     (E : DynamicOperatorMarketClearing.DynamicEq c a X M q I' serv) (t : ℕ)
     (hlt : E.D t < ∑ j, E.cap j t) :
-    (∃ λ, CostBasedComputeDispatch.MeritOrder (fun j => c j t)
-        (fun j => E.cap j t) (fun j => E.x j t) λ ∧ E.p t = λ) ∧
+    (∃ lam, CostBasedComputeDispatch.MeritOrder (fun j => c j t)
+        (fun j => E.cap j t) (fun j => E.x j t) lam ∧ E.p t = lam) ∧
       ∀ j, 0 < E.x j t → c j t ≤ E.p t := by
   rcases DynamicOperatorMarketClearing.price_regimes E t with
-    ⟨-, hλ, hcost⟩ | ⟨-, hDcap, -, -⟩
-  · exact ⟨hλ, hcost⟩
+    ⟨-, hlam, hcost⟩ | ⟨-, hDcap, -, -⟩
+  · exact ⟨hlam, hcost⟩
   · rw [hDcap] at hlt
     exact absurd hlt (lt_irrefl _)
 
-/-- **Price response, binding side.** Full dispatch prices at spending over
-total capacity, at least marginal cost, and aggregate rent is spending
-minus dispatch cost — the scarcity premium is exactly what demand growth
-beyond capacity pays operators. -/
+/-- **Price response, binding side.** Full dispatch prices so that price
+times total capacity equals spending (product form, as in Stage 1155
+`price_regimes`; the division form `p = M / ∑ cap` is false at zero total
+capacity and zero spending, where price is unpinned), at least marginal
+cost, and aggregate rent is spending minus dispatch cost — the scarcity
+premium is exactly what demand growth beyond capacity pays operators. -/
 theorem full_price_and_rent
     (E : DynamicOperatorMarketClearing.DynamicEq c a X M q I' serv) (t : ℕ)
     (hfull : ∀ j, E.x j t = E.cap j t) :
-    E.D t = ∑ j, E.cap j t ∧ E.p t = M t / ∑ j, E.cap j t ∧
-      (∃ λ, CostBasedComputeDispatch.MeritOrder (fun j => c j t)
-          (fun j => E.cap j t) (fun j => E.x j t) λ ∧ λ ≤ E.p t) ∧
+    E.D t = ∑ j, E.cap j t ∧ E.p t * ∑ j, E.cap j t = M t ∧
+      (∃ lam, CostBasedComputeDispatch.MeritOrder (fun j => c j t)
+          (fun j => E.cap j t) (fun j => E.x j t) lam ∧ lam ≤ E.p t) ∧
       ∑ j, (E.p t - c j t) * E.x j t =
         M t - CostBasedComputeDispatch.dispatchCost (fun j => c j t)
           (fun j => E.x j t) := by
   have hrent :=
     (DynamicOperatorMarketClearing.clearing_identities E t).2.2.2
   rcases DynamicOperatorMarketClearing.price_regimes E t with
-    ⟨⟨j, hj⟩, -, -⟩ | ⟨-, hDcap, hp, hλ⟩
+    ⟨⟨j, hj⟩, -, -⟩ | ⟨-, hDcap, hp, hlam⟩
   · rw [hfull j] at hj
     exact absurd hj (lt_irrefl _)
-  · exact ⟨hDcap, hp, hλ, hrent⟩
+  · exact ⟨hDcap, hp, hlam, hrent⟩
 
 /-- **Growth raises required investment.** Growing the stock at the demand
 growth rate requires investment `(δ + g) K t`: stationary replacement

@@ -123,7 +123,7 @@ def spend (θ : ℝ) (d : DemandShock S) (s : S) : ℝ := θ * d.e s
 
 /-- State-contingent quantity demanded at price `p`: Stage 1172's `computeDemand`
 at expenditure `e s`. -/
-def qty (θ p : ℝ) (d : DemandShock S) (s : S) : ℝ := θ * d.e s / p
+noncomputable def qty (θ p : ℝ) (d : DemandShock S) (s : S) : ℝ := θ * d.e s / p
 
 /-- Mean spending under a law `μ` on states (stationary-law quantifier when `μ` is
 stationary for `d.P`). -/
@@ -218,7 +218,13 @@ theorem persistence_gap {p q a b x : ℝ} (h : 0 < p + q) (n : ℕ) :
     ring
   · intro h2
     have hc := MarkovShocks.converges (p := p) (q := q) h h2 x
-    have hlim := (hc.mul_const a).add ((tendsto_const_nhds.sub hc).mul_const b)
+    have hlim : Filter.Tendsto
+        (fun m => ((MarkovShocks.step p q)^[m] x) * a
+          + (1 - (MarkovShocks.step p q)^[m] x) * b)
+        Filter.atTop
+        (nhds (MarkovShocks.pstar p q * a
+          + (1 - MarkovShocks.pstar p q) * b)) :=
+      (hc.mul_const a).add ((hc.const_sub 1).mul_const b)
     simpa [MarkovShocks.mean] using hlim
 
 /-- **Spending is not quantity, in expectation.** Two distinct prices give equal
@@ -252,7 +258,7 @@ theorem spending_not_quantity_stochastic {θ p₁ p₂ : ℝ} (hθ : 0 < θ)
     intro r hr
     simp only [StochasticEconomy.expect, qty]
     rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun s _ => by field_simp; ring
+    exact Finset.sum_congr rfl fun s _ => by field_simp
   refine ⟨?_, ?_, ?_⟩
   · rw [hqty p₁ hp₁.ne', hqty p₂ hp₂.ne']
     field_simp
@@ -288,8 +294,7 @@ theorem overload_probability_mass {μ a : S → ℝ} (hμ : MarkovStationary.Law
       calc ∑ s, μ s * a s ≤ ∑ s, μ s * C :=
             Finset.sum_le_sum fun s _ => by
               by_cases hs : 0 < μ s
-              · exact mul_le_mul_of_nonneg_left
-                  (le_of_not_gt (hcon s hs)) (hμ.1 s)
+              · exact mul_le_mul_of_nonneg_left (hcon s hs) (hμ.1 s)
               · have hμs : μ s = 0 := le_antisymm (le_of_not_gt hs) (hμ.1 s)
                 simp [hμs]
         _ = C := by rw [← Finset.sum_mul, hμ.2, one_mul]
@@ -325,7 +330,8 @@ theorem mean_demand_not_demand :
         (by norm_num) (by norm_num),
       ![1, 3], fun s => by fin_cases s <;> norm_num⟩,
     ![1 / 2, 1 / 2],
-    ⟨fun s => by fin_cases s <;> norm_num, by simp [Fin.sum_univ_two]⟩, ?_, ?_⟩
+    ⟨fun s => by fin_cases s <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩, ?_, ?_⟩
   · simp [meanSpend, spend, Fin.sum_univ_two]
     norm_num
   · intro s

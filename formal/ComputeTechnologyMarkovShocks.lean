@@ -141,7 +141,9 @@ structure TechShock (S : Type*) [Fintype S] where
   hP : StochasticEconomy.Stochastic P
   A : S → ℝ
   hA : ∀ s, 0 < A s
-  δw δr δo : S → ℝ
+  δw : S → ℝ
+  δr : S → ℝ
+  δo : S → ℝ
   hδ : ∀ s, 0 ≤ δw s ∧ 0 ≤ δr s ∧ 0 ≤ δo s ∧ δw s + δr s + δo s < 1
 
 /-- Total outflow rate in state `s`: wear plus retirement plus
@@ -164,7 +166,7 @@ def meanUnder (μ : S → ℝ) (f : S → ℝ) : ℝ := ∑ s, μ s * f s
 
 /-- Stationary mass on the scrap region `{s | c s < u}`: law mass, not
 an almost-sure frequency. -/
-def scrapMass (μ : S → ℝ) (c : S → ℝ) (u : ℝ) : ℝ :=
+noncomputable def scrapMass (μ : S → ℝ) (c : S → ℝ) (u : ℝ) : ℝ :=
   ∑ s, if c s < u then μ s else 0
 
 /-- **Pathwise transition.** Along any history the stock obeys the Stage
@@ -231,7 +233,6 @@ theorem replacement_state_contingent (tech : TechShock S) (h : ℕ → S)
     constructor <;> intro h' <;> linarith
   · unfold requiredS δcS ComputeReplacementPolicy.required
     dsimp only
-    ring
   · intro Ibar Kc s₁ s₂ hKc h₁ h₂
     unfold requiredS at h₁ h₂
     exact mul_right_cancel₀ hKc (by linarith)
@@ -305,7 +306,7 @@ theorem scrap_region (_tech : TechShock S) (c : S → ℝ) (q u δh ρ : ℝ)
       _ = 1 := hμ.2
   · have hle := Finset.single_le_sum (f := fun s => if c s < u then μ s else 0)
       (fun s _ => hterm s) (Finset.mem_univ s)
-    rw [if_pos hs] at hle
+    simp only [hs, ↓reduceIte] at hle
     unfold scrapMass
     linarith
 
@@ -328,7 +329,7 @@ theorem stationary_mean_depreciation [Nonempty S] (tech : TechShock S) :
     tech.hP.1 tech.hP.2
   have hex : ∃ s, 0 < μ s := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hzero : ∑ s, μ s = 0 :=
       Finset.sum_eq_zero fun s _ => le_antisymm (hcon s) (hμ.1 s)
     rw [hμ.2] at hzero
@@ -362,6 +363,7 @@ theorem stationary_mean_depreciation [Nonempty S] (tech : TechShock S) :
       (fun s _ => mul_nonneg (hμ.1 s) (tech.hA s).le)
       ⟨s₀, Finset.mem_univ s₀, mul_pos hs₀ (tech.hA s₀)⟩
 
+omit [Fintype S] in
 /-- **The frontier shifts across states (statewise).** If the unit-cost
 order of two operators flips across two states, neither operator is
 cheapest in both, so a fixed dispatch priority is optimal in at most the
@@ -543,8 +545,7 @@ theorem degenerate_regression (tech : TechShock S) (s₀ : S) (μ : S → ℝ)
     by simp [δcS, ComputeCapitalTransition.δc], hmean_const,
     fun Kc => by
       unfold requiredS δcS ComputeReplacementPolicy.required
-      dsimp only
-      ring,
+      dsimp only,
     fun hall => ?_⟩
   have heq : meanUnder μ (δcS tech) = meanUnder μ (fun _ => δcS tech s₀) := by
     unfold meanUnder

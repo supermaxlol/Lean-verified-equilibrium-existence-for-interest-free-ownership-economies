@@ -324,8 +324,7 @@ theorem saving_elasticity_sign {σ β R₁ R₂ : ℝ} (hσ : 0 < σ) (hβ : 0 <
     unfold savingShare
     rw [Real.mul_rpow hβ.le (Real.rpow_nonneg hR.le _),
       ← Real.rpow_mul hR.le,
-      show (1 - σ) * (1 / σ) = (1 - σ) / σ by
-        rw [div_eq_mul_inv, one_div]]
+      show (1 - σ) * (1 / σ) = (1 - σ) / σ by ring]
   have hβ' : 0 < β ^ (1 / σ) := Real.rpow_pos_of_pos hβ _
   refine ⟨fun hσ1 => ?_, fun hσ1 => ?_, fun hσ1 => ?_⟩
   · rw [hform R₁ hR₁, hform R₂ hR₂]

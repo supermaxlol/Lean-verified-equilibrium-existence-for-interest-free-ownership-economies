@@ -93,7 +93,7 @@ variable {I : Type*} [Fintype I]
 
 /-- Ownership shares along the transition: differential saving at the heterogeneous
 patience weights `β`, then issuance `(γ, lam)`, each date. -/
-def sharePath (γ lam : ℝ) (β x0 : I → ℝ) : ℕ → I → ℝ :=
+noncomputable def sharePath (γ lam : ℝ) (β x0 : I → ℝ) : ℕ → I → ℝ :=
   pathK γ lam (fun _ => β) x0
 
 /-- The aggregate saving weight: the share-weighted mean of the type carry shares. -/
@@ -174,7 +174,7 @@ theorem patient_concentration [Nonempty I] {γ : ℝ} {β x0 : I → ℝ} {i : I
             (β i * sharePath γ 1 β x0 t i /
               aggPatience β (sharePath γ 1 β x0 t)) =
             (β j / β i) * (sharePath γ 1 β x0 t j / sharePath γ 1 β x0 t i) := by
-          rw [div_div_div_cancel_right, ← div_mul_div_comm]
+          rw [div_div_div_cancel_right₀ (hagg_pos t).ne', ← div_mul_div_comm]
         rw [h1, ih]
         ring
     have hr0 : (0 : ℝ) ≤ β j / β i := div_nonneg (hβ j).le (hβ i).le
@@ -201,18 +201,19 @@ theorem patient_concentration [Nonempty I] {γ : ℝ} {β x0 : I → ℝ} {i : I
           mul_le_mul_of_nonneg_left hi_le hratio_nonneg
       _ = sharePath γ 1 β x0 t j / sharePath γ 1 β x0 t i := mul_one _
   have hlim_i : Tendsto (fun t => sharePath γ 1 β x0 t i) atTop (𝓝 1) := by
+    classical
     have hEq : ∀ t, sharePath γ 1 β x0 t i =
-        1 - ∑ j ∈ univ \ {i}, sharePath γ 1 β x0 t j := by
+        1 - ∑ j ∈ univ.erase i, sharePath γ 1 β x0 t j := by
       intro t
-      have h := sum_eq_add_sum_diff_singleton (mem_univ i) (sharePath γ 1 β x0 t)
+      have h := Finset.add_sum_erase univ (sharePath γ 1 β x0 t) (mem_univ i)
       rw [(hsimplex t).2] at h
       linarith
-    have hlim : Tendsto (fun t => ∑ j ∈ univ \ {i}, sharePath γ 1 β x0 t j)
+    have hlim : Tendsto (fun t => ∑ j ∈ univ.erase i, sharePath γ 1 β x0 t j)
         atTop (𝓝 0) := by
-      have h0 : ∀ j ∈ univ \ {i},
+      have h0 : ∀ j ∈ univ.erase i,
           Tendsto (fun t => sharePath γ 1 β x0 t j) atTop (𝓝 0) := by
         intro j hj
-        exact hvanish j (by simpa using (mem_sdiff.mp hj).2)
+        exact hvanish j (Finset.ne_of_mem_erase hj)
       simpa using tendsto_finset_sum _ h0
     have hsub := tendsto_const_nhds.sub hlim
     simp only [sub_zero] at hsub
@@ -273,15 +274,21 @@ theorem vote_weights_follow [Nonempty I] {γ lam lo c : ℝ} {β x0 : I → ℝ}
   induction t with
   | zero => rfl
   | succ t ih =>
+    have hsave : ∀ s : I → ℝ, Simplex s → saveStep β s = s := by
+      intro s hs
+      have h := GovernedEconomy.equal_weights_keep (c := c) (x := s) hc.ne' hs
+      rwa [show (fun _ => c) = β from (funext hβeq).symm] at h
     have hstep' : sharePath γ lam β x0 (t + 1) =
         issue γ lam (sharePath γ lam β x0 t) := by
       funext k
-      rw [hstep t k, show β = fun _ => c from funext hβeq,
-        GovernedEconomy.equal_weights_keep (c := c)
-          (x := sharePath γ lam β x0 t) hc.ne' (hsimplex t)]
+      rw [hstep t k, hsave _ (hsimplex t)]
     have hlam_t : lam = votedRule lo (sharePath γ lam β x0 t)
-        (sharePath γ lam β x0 t) := by rw [hlam, ih]
-    rw [hstep', hlam_t]
+        (sharePath γ lam β x0 t) := hlam.trans ih.symm
+    have hissue : issue γ lam (sharePath γ lam β x0 t) =
+        issue γ (votedRule lo (sharePath γ lam β x0 t)
+          (sharePath γ lam β x0 t)) (sharePath γ lam β x0 t) :=
+      congrArg (fun l => issue γ l (sharePath γ lam β x0 t)) hlam_t
+    rw [hstep', hissue]
     exact (ShareWeightedVoting.step_frozen γ lo (sharePath γ lam β x0 t)
       hγ hlo0 hlo1).trans ih
 
@@ -295,6 +302,7 @@ theorem vote_can_flip {lo : ℝ} (hlo : lo ≠ 1) :
       votedRule lo (saveStep κ x) (saveStep κ x) ≠ votedRule lo x x :=
   GovernedEconomy.saving_flips_vote (lo := lo) hlo
 
+open Classical in
 /-- **Aggregate saving is share-weighted, hence distribution-dependent.** The
 aggregate weight is trapped between the extreme type weights, equals `β i` at the
 vertex on `i`, and each type obeys Stage 1177's Euler equation with its own factor.
@@ -317,10 +325,16 @@ theorem aggregate_saving_heterogeneous {β : I → ℝ} :
                 a0 L C t) (L t) (C t) *
             PartialDepreciationHouseholdSaving.policyCons A α γc (β i) δ a0
               L C t) := by
+  classical
   have hvertex : ∀ i, aggPatience β (fun j => if j = i then (1 : ℝ) else 0) =
       β i := by
     intro i
-    simp [aggPatience]
+    unfold aggPatience
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hji
+      simp [hji]
+    · simp
   refine ⟨fun x hx B hB => ?_, fun x hx b hb => ?_, hvertex,
     fun i j hij => ?_, fun A α γc δ a0 L C t i => ?_⟩
   · calc aggPatience β x ≤ ∑ i, B * x i :=
@@ -362,7 +376,7 @@ theorem cap_binds_eventually [Nonempty I] {γ κ : ℝ} {β x0 : I → ℝ} {i :
   refine ⟨?_, fun lam hl0 hl1 hγ' t j => ?_⟩
   · have hlim := (patient_concentration (γ := γ) (β := β) (x0 := x0) (i := i)
       hγ hβ hx0 hi0 hmax).2.2
-    exact (hlim.eventually (gt_mem_nhds hκ)).exists
+    exact (hlim.eventually (eventually_gt_nhds hκ)).exists
   · obtain ⟨hsimplex, -, hstep⟩ := share_dynamics (γ := γ) (lam := lam)
       (β := β) (x0 := x0) hγ'.le hl0 hl1.le hβ hx0
     have hn : (0 : ℝ) < (Fintype.card I : ℝ) := card_pos_real (I := I)

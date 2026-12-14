@@ -90,15 +90,15 @@ open Finset CostBasedComputeDispatch ComputeFirmBudgetPath
 variable {J ι : Type*} [Fintype J] [Fintype ι] [DecidableEq J]
 
 /-- One date of operator-market clearing, spending mode: demand equals
-dispatch, dispatch is merit-order at marginal cost `λ`, price is at least
-`λ`, with equality when any operator has slack capacity. The price clause
+dispatch, dispatch is merit-order at marginal cost `lam`, price is at least
+`lam`, with equality when any operator has slack capacity. The price clause
 is the dated form of Stage 1133's two short-run regimes. -/
 def ClearsAt (c cap : J → ℝ) (a : J → ι → ℝ) (X : ι → ℝ)
     (M p D : ℝ) (x : J → ℝ) : Prop :=
   0 < p ∧ D = M / p ∧
   FeasibleDispatch cap a X D x ∧
-  (∃ λ, MeritOrder c cap x λ ∧ λ ≤ p ∧
-    ((∃ j, x j < cap j) → p = λ))
+  (∃ lam, MeritOrder c cap x lam ∧ lam ≤ p ∧
+    ((∃ j, x j < cap j) → p = lam))
 
 /-- A dynamic operator-market equilibrium path, spending mode. Parameters
 are the economy: dated costs `c`, requirements `a`, shared inputs `X`,
@@ -150,22 +150,25 @@ theorem clearing_identities (E : DynamicEq c a X M q I serv) (t : ℕ) :
 /-- **The dated 1133 regimes.** At each date exactly one shape holds:
 slack — some operator below capacity, price is marginal cost, and no
 dispatched operator sells below cost; or full — every operator at
-capacity, demand is total capacity, and price is spending over total
-capacity, at least marginal cost. Price is determined by marginal cost
-when capacity is slack and by spending over capacity when it binds. -/
+capacity, demand is total capacity, and spending is price times total
+capacity (so price is spending over total capacity when that is
+positive), at least marginal cost. Price is determined by marginal cost
+when capacity is slack and by spending over capacity when it binds. The
+product form is stated because at zero spending and zero capacity the
+division form would pin price to zero, which clearing does not. -/
 theorem price_regimes (E : DynamicEq c a X M q I serv) (t : ℕ) :
     ((∃ j, E.x j t < E.cap j t) ∧
-      (∃ λ, MeritOrder (fun j => c j t) (fun j => E.cap j t)
-        (fun j => E.x j t) λ ∧ E.p t = λ) ∧
+      (∃ lam, MeritOrder (fun j => c j t) (fun j => E.cap j t)
+        (fun j => E.x j t) lam ∧ E.p t = lam) ∧
       ∀ j, 0 < E.x j t → c j t ≤ E.p t) ∨
     ((∀ j, E.x j t = E.cap j t) ∧ E.D t = ∑ j, E.cap j t ∧
-      E.p t = M t / ∑ j, E.cap j t ∧
-      ∃ λ, MeritOrder (fun j => c j t) (fun j => E.cap j t)
-        (fun j => E.x j t) λ ∧ λ ≤ E.p t) := by
-  obtain ⟨hp, hD, hfeas, λ, hmerit, hλp, hslack⟩ := E.clears t
+      E.p t * ∑ j, E.cap j t = M t ∧
+      ∃ lam, MeritOrder (fun j => c j t) (fun j => E.cap j t)
+        (fun j => E.x j t) lam ∧ lam ≤ E.p t) := by
+  obtain ⟨hp, hD, hfeas, lam, hmerit, hlamP, hslack⟩ := E.clears t
   obtain ⟨hxb, hxD, -⟩ := hfeas
   by_cases h : ∃ j, E.x j t < E.cap j t
-  · refine Or.inl ⟨h, ⟨λ, hmerit, hslack h⟩, fun j hj => ?_⟩
+  · refine Or.inl ⟨h, ⟨lam, hmerit, hslack h⟩, fun j hj => ?_⟩
     by_contra hlt
     push_neg at hlt
     have hx0 : E.x j t = 0 := (hmerit j).2 (by rw [← hslack h]; exact hlt)
@@ -178,15 +181,9 @@ theorem price_regimes (E : DynamicEq c a X M q I serv) (t : ℕ) :
       exact sum_congr rfl fun j _ => hfull j
     have hM : E.p t * E.D t = M t := by
       rw [hD]; field_simp
-    have hcap_ne : (∑ j, E.cap j t) ≠ 0 := by
-      intro h0
-      rw [hDcap, h0, mul_zero] at hM
-      rw [← hM, hD] at hp
-      simp at hp
-    refine Or.inr ⟨hfull, hDcap, ?_, λ, hmerit, hλp⟩
+    refine Or.inr ⟨hfull, hDcap, ?_, lam, hmerit, hlamP⟩
     rw [← hDcap]
-    field_simp
-    linarith [hM]
+    exact hM
 
 /-- **Budgets fed by the market, aggregated.** Over any horizon, aggregate
 operator receipts are cumulative spending and aggregate operator capex is
@@ -331,8 +328,8 @@ theorem price_cannot_create_capacity
         (fun _ => ∑ j, cap j) S B →
       ∀ t, B t + W t - ∑ j, cap j ≤ B (t + 1) := by
   refine ⟨fun p x hclear => ?_, fun W S B hSched t => ?_⟩
-  · exact CostBasedComputeDispatch.infeasible_above_capacity.1 hD x
-      hclear.2.2.1
+  · exact (CostBasedComputeDispatch.infeasible_above_capacity
+      (cap := cap) (a := a) (X := X) (D := D)).1 hD x hclear.2.2.1
   · have hle : S t ≤ ∑ j, cap j := hSched.2.1 t
     have hid : B (t + 1) = B t + W t - S t := hSched.2.2.2 t
     linarith

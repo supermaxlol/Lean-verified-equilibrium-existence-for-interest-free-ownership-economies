@@ -268,7 +268,8 @@ theorem compute_raises_wage (A α γ K L p p' : ℝ) (hA : 0 < A)
         wageC A α γ K L (FirmOptimalComputeDemand.Cstar A α γ K L p') := by
   have hmono := ComputeFactorSubstitution.wageC_strictMonoOn_C
     A α γ K L hA hK hL hγ hαγ
-  refine ⟨fun C D hC hCD => hmono hC (by linarith) hCD, ?_⟩
+  refine ⟨fun C D hC hCD => hmono (Set.mem_Ioi.mpr hC)
+    (Set.mem_Ioi.mpr (by linarith)) hCD, ?_⟩
   exact ComputeFactorSubstitution.wage_level_rises_cheap_compute
     A α γ K L p p' hA hK hL hγ hγ1 hαγ hp hp' hpp
 
