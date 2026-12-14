@@ -111,14 +111,14 @@ open Finset Filter Topology
 
 /-- The wage path read off the state path: Stage 1167's `wageC` at each
 date's capital, labour and compute. Not supplied. -/
-def wagePath (A α γ : ℝ) (K L C : ℕ → ℝ) (t : ℕ) : ℝ :=
+noncomputable def wagePath (A α γ : ℝ) (K L C : ℕ → ℝ) (t : ℕ) : ℝ :=
   ComputeAugmentedProduction.wageC A α γ (K t) (L t) (C t)
 
 /-- The return path read off the state path, indexed as Stages 1124 and
 1128 index it: `retPath (t + 1)` is Stage 1177's gross return at the
 date-`t` state, surviving capital `1 - δ` plus the compute-augmented
 rent. -/
-def retPath (A α γ δ : ℝ) (K L C : ℕ → ℝ) (s : ℕ) : ℝ :=
+noncomputable def retPath (A α γ δ : ℝ) (K L C : ℕ → ℝ) (s : ℕ) : ℝ :=
   PartialDepreciationHouseholdSaving.grossReturn A α γ δ
     (K (s - 1)) (L (s - 1)) (C (s - 1))
 

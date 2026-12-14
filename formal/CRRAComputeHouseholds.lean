@@ -235,7 +235,11 @@ theorem crra_demand {σ θ p e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
       have hfoc_c' : θ * (computeDemand σ θ p e) ^ (-σ)
           = ((denom σ θ p) ^ σ / e ^ σ) * p := by
         rw [hfoc_c]; ring
-      rw [← hfoc_c']; ring
+      rw [show θ * ((computeDemand σ θ p e) ^ (-σ) *
+            (c' - computeDemand σ θ p e))
+          = (θ * (computeDemand σ θ p e) ^ (-σ)) *
+            (c' - computeDemand σ θ p e) by ring, hfoc_c']
+      ring
     rw [e1, e2, ← mul_add]
     have : (g' - goodsDemand σ θ p e)
         + (p * c' - p * computeDemand σ θ p e) = 0 := by linarith
@@ -319,9 +323,9 @@ theorem saving_elasticity_sign {σ β R₁ R₂ : ℝ} (hσ : 0 < σ) (hβ : 0 <
     intro R hR
     unfold savingShare
     rw [Real.mul_rpow hβ.le (Real.rpow_nonneg hR.le _),
-      ← Real.rpow_mul hR.le]
-    congr 2
-    simp only [div_eq_mul_inv, one_div]
+      ← Real.rpow_mul hR.le,
+      show (1 - σ) * (1 / σ) = (1 - σ) / σ by
+        rw [div_eq_mul_inv, one_div]]
   have hβ' : 0 < β ^ (1 / σ) := Real.rpow_pos_of_pos hβ _
   refine ⟨fun hσ1 => ?_, fun hσ1 => ?_, fun hσ1 => ?_⟩
   · rw [hform R₁ hR₁, hform R₂ hR₂]

@@ -281,13 +281,17 @@ theorem drain_bound (h : WorkConserving W C S B) {c : ℝ} {t₀ : ℕ}
       · rw [max_eq_left (by linarith : (0:ℝ) ≤ -c)]
         have hcast : ((n + 1 : ℕ) : ℝ) = n + 1 := by push_cast; ring
         rw [hcast]
-        apply le_max_of_le_right
-        nlinarith [Nat.cast_nonneg (α := ℝ) n]
+        apply le_max_of_le_left
+        have hB0 := (h.1.1 t₀).2.2.2
+        nlinarith [mul_nonpos_of_nonneg_of_nonpos
+          (Nat.cast_nonneg (α := ℝ) n) hc]
     · rw [max_eq_left hle] at ih
-      refine le_max_of_le_left ?_
       have hcast : ((n + 1 : ℕ) : ℝ) = n + 1 := by push_cast; ring
       rw [hcast]
-      linarith
+      apply max_le
+      · apply le_max_of_le_left
+        linarith
+      · exact le_max_right _ _
 
 /-- **Delay lower bound.** Backlog present at date `t` cannot drain faster
 than maximal capacity: `n` dates later at least `B t - n * Cmax` remains. -/
@@ -326,7 +330,8 @@ theorem idle_capacity_cannot_be_banked (h : Schedule W C S B)
     ∑ s ∈ Finset.range t, S s ≤
       ∑ s ∈ Finset.range t, C s - (C t₀ - S t₀) := by
   have hidle : C t₀ - S t₀ ≤ ∑ s ∈ Finset.range t, (C s - S s) :=
-    Finset.single_le_sum (fun s _ => by linarith [h.2.1 s])
+    Finset.single_le_sum (f := fun s => C s - S s)
+      (fun s _ => by linarith [h.2.1 s])
       (Finset.mem_range.mpr ht)
   rw [Finset.sum_sub_distrib] at hidle
   linarith
@@ -374,21 +379,14 @@ theorem served_bounds_recognised {P : Type*} (buyer op : P) (price : ℕ)
         e.kind = ComputeEventStateContracts.JobKind.done)) ≤
       hist.countP (fun e =>
         decide (e.kind = ComputeEventStateContracts.JobKind.done)) := by
-    induction hist with
-    | nil => simp
-    | cons e hist ih =>
-      simp only [List.countP_cons]
-      by_cases hdone : e.kind = ComputeEventStateContracts.JobKind.done
-      · by_cases hid : e.id ∈ R <;> simp [hdone, hid] <;> omega
-      · have : ¬ (e.id ∈ R ∧
-            e.kind = ComputeEventStateContracts.JobKind.done) :=
-          fun hcon => hdone hcon.2
-        simp [hdone, this, ih]
+    apply List.countP_mono_left
+    intro e _ hfe
+    simp only [decide_eq_true_eq] at hfe ⊢
+    exact hfe.2
   rw [ComputeEventStateContracts.buyer_owes]
   push_cast
-  gcongr
-  · exact Nat.cast_nonneg price
-  · exact le_trans (by exact_mod_cast hmono) hcount
+  exact mul_le_mul_of_nonneg_left
+    (le_trans (by exact_mod_cast hmono) hcount) (Nat.cast_nonneg price)
 
 /-- **Capacity from the register (Stages 1148/1151 instantiation).**
 Per-operator served quantities within available capacity aggregate to a
@@ -415,7 +413,7 @@ theorem capacity_from_register {J ι : Type*} [Fintype J] [Fintype ι]
       ComputeCapacityUtilisation.inputCap
     apply le_min
     · exact (hr.1 j t).2.1
-    · obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_inf' Finset.univ
+    · obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_inf'
         Finset.univ_nonempty (fun k => X j k t / a k)
       rw [hk]
       exact div_nonneg (hX j k t) (ha k).le

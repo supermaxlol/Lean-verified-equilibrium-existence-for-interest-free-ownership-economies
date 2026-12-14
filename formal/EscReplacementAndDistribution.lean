@@ -217,8 +217,10 @@ theorem replacement_funded_from_receipts {Kc I δw δr δo : ℕ → ℝ} {q : �
         = ∑ s ∈ Finset.range t, lines.capex s :=
       Finset.sum_congr rfl fun s _ => (hpolicy s).2.1
     rw [hin, hdraw] at hacct
+    have hr0 : (EscFinancedProject.escBudget b lines).reserve0
+        = lines.reserve0 := rfl
     have hreserve : (EscFinancedProject.escBudget b lines).reserve t
-        = lines.reserve0 := by linarith [hacct]
+        = lines.reserve0 := by linarith [hacct, hr0]
     exact ⟨by rw [hreserve]; exact hreserve0, hreserve⟩
 
 /-- **The constant case is Stage 1141's sinking fund**, with rent identified as
@@ -250,7 +252,9 @@ theorem distributions_only_free {H : Type*} [Fintype H] (α : H → ℝ)
       (∑ i, α i * lines.distributions t) = lines.distributions t ∧
       ∀ i, 0 ≤ α i * lines.distributions t := by
   obtain ⟨hsafe, hsplit, hnonneg⟩ :=
-    ComputeOwnershipDistribution.dividends_by_share α hα hsum xs hd0 hd
+    ComputeOwnershipDistribution.dividends_by_share
+      (b := (EscFinancedProject.escBudget b lines).freeCash t)
+      (d := lines.distributions t) α hα hsum xs hd0 hd
   exact ⟨by linarith [hd, buffer_nonnegative xs], hsafe, hsplit, hnonneg⟩
 
 /-- **NEGATIVE: paying owners before the reserve unfunds replacement.** Distributing
@@ -298,9 +302,11 @@ theorem obsolescence_not_covered_by_receipts_reserve {H : Type*} [Fintype H]
         = q - HardwareObsolescenceShocks.V u δh ρ c' ∧
       ∀ i, 0 ≤ α i * (q - HardwareObsolescenceShocks.V u δh ρ c') := by
   obtain ⟨hloss, hnonneg⟩ :=
-    ComputeOwnershipDistribution.losses_by_share α hα hsum hr hc'
+    ComputeOwnershipDistribution.losses_by_share
+      (q := q) (u := u) (δh := δh) (ρ := ρ) (c' := c') α hα hsum hr hc'
   exact ⟨OWRVUpkeepBridge.obsolete_unsustainable hq hδ hB hX hr0 hshock,
-    (HardwareObsolescenceShocks.reserve_not_insurance hr B c' t).1,
+    (HardwareObsolescenceShocks.reserve_not_insurance
+      (q := q) (u := u) (δh := δh) (ρ := ρ) hr B c' t).1,
     hloss, hnonneg⟩
 
 /-- **Deterrence is the only bridge from settlement-financed to not

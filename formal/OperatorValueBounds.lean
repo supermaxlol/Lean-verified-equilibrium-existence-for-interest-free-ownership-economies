@@ -116,11 +116,18 @@ theorem value_bounds (hK : ∀ v, 0 ≤ KcV v t) :
   · rw [totalStock, Finset.mul_sum]
     exact Finset.sum_le_sum fun v _ =>
       mul_le_mul_of_nonneg_right
-        (Finset.inf'_le _ (Finset.mem_univ v)) (hK v)
+        (Finset.inf'_le
+          (fun v => HardwareObsolescenceShocks.V (u v) δ ρ p)
+          (Finset.mem_univ v)) (hK v)
   · rw [totalStock, Finset.mul_sum]
-    exact Finset.sum_le_sum fun v _ =>
-      mul_le_mul_of_nonneg_right
-        (Finset.le_sup' _ (Finset.mem_univ v)) (hK v)
+    refine Finset.sum_le_sum fun v _ => ?_
+    have hle : HardwareObsolescenceShocks.V (u v) δ ρ p ≤
+        Finset.univ.sup' Finset.univ_nonempty
+          (fun v => HardwareObsolescenceShocks.V (u v) δ ρ p) :=
+      Finset.le_sup'
+        (fun v => HardwareObsolescenceShocks.V (u v) δ ρ p)
+        (Finset.mem_univ v)
+    exact mul_le_mul_of_nonneg_right hle (hK v)
 
 /-- **Concentrated stock attains its vintage's value exactly.** If all
 serviceable stock is vintage `v₀`, value is that vintage's unit value times
@@ -129,10 +136,13 @@ theorem value_eq_of_concentrated {v₀ : ι}
     (hconc : ∀ v, v ≠ v₀ → KcV v t = 0) :
     Val KcV u δ ρ t p =
       HardwareObsolescenceShocks.V (u v₀) δ ρ p * totalStock KcV t := by
-  rw [Val, totalStock, Finset.mul_sum]
-  rw [Finset.sum_eq_single v₀]
-  · intro v _ hv; rw [hconc v hv, mul_zero, mul_zero]
-  · intro h; exact absurd (Finset.mem_univ v₀) h
+  rw [Val, totalStock, Finset.mul_sum,
+    Finset.sum_eq_single v₀
+      (fun v _ hv => by rw [hconc v hv, mul_zero])
+      (fun h => absurd (Finset.mem_univ v₀) h),
+    Finset.sum_eq_single v₀
+      (fun v _ hv => by rw [hconc v hv, mul_zero])
+      (fun h => absurd (Finset.mem_univ v₀) h)]
 
 /-- **One vintage at the pre-shock price recovers Stage 1138.** Concentrated
 on vintage `v₀` at its competitive price `u v₀ + q (δ + ρ)`, operator value
@@ -180,7 +190,7 @@ theorem wave_loss_decomposition {p' : ℝ} :
   · rw [Val, Val, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun v _ => by ring
   · rw [Val, Val, ← Finset.sum_sub_distrib, totalStock, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun v _ => by rw [← sub_mul, hdiff v]
+    exact Finset.sum_congr rfl fun v _ => by rw [← sub_mul, hdiff v, mul_comm]
 
 /-- **A price-cutting wave loses strictly, in proportion to stock.** With
 positive serviceable stock and `p' < p`, the wave loss is positive and
@@ -203,7 +213,8 @@ theorem scrapped_vintage_exits (hr : 0 < δ + ρ) {v : ι} {p' q : ℝ}
     unitValue u δ ρ p' v = 0 ∧
       unitValue u δ ρ p' v * KcV v t = 0 ∧
       q * KcV v t - unitValue u δ ρ p' v * KcV v t = q * KcV v t := by
-  have h := (HardwareObsolescenceShocks.scrapped (q := q) hr hc).2.2.1
+  have h : unitValue u δ ρ p' v = 0 :=
+    (HardwareObsolescenceShocks.scrapped (q := q) hr hc).2.2.1
   refine ⟨h, by rw [h, zero_mul], by rw [h, zero_mul, sub_zero]⟩
 
 /-- **NEGATIVE: book value overstates post-wave value by exactly the wave

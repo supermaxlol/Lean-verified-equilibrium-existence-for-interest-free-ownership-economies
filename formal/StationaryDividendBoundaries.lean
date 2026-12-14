@@ -112,21 +112,13 @@ theorem idle_type_possible {μ φ κ : I → ℝ} {A α δ lam β : ℝ} {K L w 
     · intro h0
       by_contra hc
       push_neg at hc
-      have hlt : φ i * m i ≤ w := hc.le
-      have hm0 : 0 ≤ m i := by
-        by_contra hneg
-        push_neg at hneg
-        have : φ i * m i < 0 := mul_neg_of_pos_of_neg (hφ i) hneg
-        linarith
-      rw [hℓ i, lopt_interior hwpos hm0 (hφ i) hlt] at h0
-      unfold lstar at h0
-      have hd : (0 : ℝ) < (1 + φ i) * w := mul_pos (by linarith [hφ i]) hwpos
-      have hnum : w - φ i * m i = 0 := by
-        have := div_eq_zero_iff.mp h0
-        rcases this with h | h
-        · exact h
-        · linarith [hd.ne']
-      linarith
+      have hℓpos : 0 < ℓ i := by
+        rw [hℓ i]
+        unfold lopt lstar
+        exact lt_max_of_lt_right
+          (div_pos (by linarith) (mul_pos (by linarith [hφ i]) hwpos))
+      rw [h0] at hℓpos
+      exact lt_irrefl 0 hℓpos
     · intro hc
       rw [hℓ i]
       exact lopt_corner hwpos (hφ i) hc
@@ -138,14 +130,10 @@ theorem idle_type_possible {μ φ κ : I → ℝ} {A α δ lam β : ℝ} {K L w 
         rw [hℓ i, lopt_corner hwpos (hφ i) hc] at hpos
         exact lt_irrefl 0 hpos
       · intro hc
-        have hm0 : 0 ≤ m i := by
-          by_contra hneg
-          push_neg at hneg
-          have : φ i * m i < 0 := mul_neg_of_pos_of_neg (hφ i) hneg
-          linarith
-        rw [hℓ i, lopt_interior hwpos hm0 (hφ i) hc.le]
-        unfold lstar
-        exact div_pos (by linarith) (mul_pos (by linarith [hφ i]) hwpos)
+        rw [hℓ i]
+        unfold lopt lstar
+        exact lt_max_of_lt_right
+          (div_pos (by linarith) (mul_pos (by linarith [hφ i]) hwpos))
     · exact S.L_pos
 
 /-- **Boundary: full depreciation.** The saving rule agrees with Stage 1131 at
