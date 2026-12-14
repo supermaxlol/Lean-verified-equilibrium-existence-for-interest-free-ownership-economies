@@ -342,11 +342,11 @@ theorem refinement_boundary :
       ∀ n : ℕ,
         gridMean (fun _ : Fin 1 => 1)
             ⟨fun _ => (n : ℝ), fun _ => 0,
-              fun _ => by exact_mod_cast Nat.zero_le n⟩ = n := by
+              fun _ => Nat.cast_nonneg n⟩ = n := by
     intro n
     simp [gridMean]
   refine ⟨fun n => ⟨fun _ => (n : ℝ), fun _ => 0,
-      fun _ => by exact_mod_cast Nat.zero_le n⟩,
+      fun _ => Nat.cast_nonneg n⟩,
     fun _ _ => 1, fun n => ⟨⟨fun s => by norm_num, by simp⟩, ?_⟩,
     hmean, ?_⟩
   · intro s'
@@ -355,7 +355,7 @@ theorem refinement_boundary :
     have hfun :
         (fun n => gridMean (fun _ : Fin 1 => 1)
             ⟨fun _ => (n : ℝ), fun _ => 0,
-              fun _ => by exact_mod_cast Nat.zero_le n⟩)
+              fun _ => Nat.cast_nonneg n⟩)
           = fun n : ℕ => (n : ℝ) :=
       funext hmean
     rw [hfun] at hL

@@ -406,12 +406,14 @@ theorem worked_example_wave4 :
   have hprod : (8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4) = 4 := by
     have h8 : (8 : ℝ) ^ ((1 : ℝ) / 2) = (2 : ℝ) ^ ((3 : ℝ) / 2) := by
       rw [show (8 : ℝ) = 2 ^ (3 : ℕ) by norm_num, ← Real.rpow_natCast,
-        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-        show ((3 : ℝ) * (1 / 2)) = 3 / 2 by norm_num]
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
     have h4 : (4 : ℝ) ^ ((1 : ℝ) / 4) = (2 : ℝ) ^ ((1 : ℝ) / 2) := by
       rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
-        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-        show ((2 : ℝ) * (1 / 4)) = 1 / 2 by norm_num]
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
     rw [h8, h4, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
       show ((3 : ℝ) / 2 + 1 / 2) = 2 by norm_num,
       show ((2 : ℝ) : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
@@ -567,7 +569,7 @@ theorem boundaries [Nonempty I]
     {γi : ℝ} {βi x : I → ℝ}
     {Rg Rc F salloc : ℝ}
     {uc δc lam ph savings retained : ℝ}
-    {Kcstar Kc0 M : ℝ}
+    {Kcst Kc0 M : ℝ}
     {q a : κ → ℝ} {σo σo' : J → ℝ} {Mt : ℝ} {k : κ}
     (hβ : 0 < β) (hβ1 : β < 1) (hδ1 : δ < 1) (hA : 0 < A)
     (hK : 0 < K) (hL : 0 < L) (hC : 0 < C)
@@ -583,7 +585,7 @@ theorem boundaries [Nonempty I]
     (hbill : savings + retained
       < δ * Kstar A α γ uc β δ
         + ph * δc * Kcstar A α γ uc β δ lam ph δc)
-    (hd : Kc0 ≠ Kcstar)
+    (hd : Kc0 ≠ Kcst)
     (hσo : ∑ j, σo j = 1) (hσo' : ∑ j, σo' j = 1) :
     ((s ≠ PartialDepreciationHouseholdSaving.saveShare α β δ K
           (Y A α γ K L C)
@@ -621,13 +623,13 @@ theorem boundaries [Nonempty I]
     ∧ ¬ FirmComputeInvestmentFunding.Funding savings retained
         (δ * Kstar A α γ uc β δ)
         (ph * δc * Kcstar A α γ uc β δ lam ph δc)
-    ∧ ((∀ t, ComputeCapacityCycles.cycleK δc (2 - δc) Kcstar Kc0 (t + 1)
+    ∧ ((∀ t, ComputeCapacityCycles.cycleK δc (2 - δc) Kcst Kc0 (t + 1)
           = (1 - δc)
-              * ComputeCapacityCycles.cycleK δc (2 - δc) Kcstar Kc0 t
-            + ComputeCapacityCycles.cycleI δc (2 - δc) Kcstar Kc0 t)
+              * ComputeCapacityCycles.cycleK δc (2 - δc) Kcst Kc0 t
+            + ComputeCapacityCycles.cycleI δc (2 - δc) Kcst Kc0 t)
         ∧ ¬ Tendsto
-            (fun t => ComputeCapacityCycles.cycleK δc (2 - δc) Kcstar Kc0 t)
-            atTop (𝓝 Kcstar))
+            (fun t => ComputeCapacityCycles.cycleK δc (2 - δc) Kcst Kc0 t)
+            atTop (𝓝 Kcst))
     ∧ (∑ j, ComputeIndustryGE.out q a Mt σo j
         = ∑ j, ComputeIndustryGE.out q a Mt σo' j) := by
   have h1177 := PartialDepreciationHouseholdSaving.fixed_share_suboptimal
@@ -650,7 +652,7 @@ theorem boundaries [Nonempty I]
     StationaryPartialDepreciationComputeGE.stationary_not_free_wave4
       A α γ uc β δ δc lam ph savings retained hsav hret hbill
   have h1185 := ComputeTransitionStability.clearing_not_stability
-    (δc := δc) (Kcstar := Kcstar) (Kc0 := Kc0) (M := M) hd
+    (δc := δc) (Kcstar := Kcst) (Kc0 := Kc0) (M := M) hd
   have h1146 := (ComputationalOwnershipEquilibrium.owners_not_pinned
     (κ := κ) (J := J) (a := a) (q := q) (σ := σo) (σ' := σo')
     hσo hσo' Mt k).1

@@ -281,7 +281,7 @@ theorem optimal_reserve_exists {μ L : S → ℝ} (hμ : MarkovStationary.Law μ
       rw [h1]; ring
     rw [hcost 0 le_rfl, hcost R hR]
     have : 0 ≤ R * (κ - 1) :=
-      mul_nonneg_of_nonpos_of_nonpos hR (by linarith [hκ] : κ - 1 ≤ 0)
+      mul_nonneg_of_nonpos_of_nonpos hR (by linarith [hκ1] : κ - 1 ≤ 0)
     linarith
   · rcases le_total R B with hRB | hRB
     · exact hmin ⟨hR, hRB⟩
@@ -353,14 +353,16 @@ theorem quantile_rule [Nonempty S] {μ L : S → ℝ} (hμ : MarkovStationary.La
                 rw [hsumr]
         rw [h1]; ring
       rw [hcost 0 le_rfl, hcost Rstar hR]
-      have : 0 ≤ Rstar * (κ - 1) :=
-        mul_nonneg_of_nonpos_of_nonpos hR (by linarith [hκ] : κ - 1 ≤ 0)
+      have hmin' := hmin (Rstar - 1)
+      rw [hcost (Rstar - 1) (by linarith), hcost Rstar hR] at hmin'
+      have hprod : 0 ≤ Rstar * (κ - 1) :=
+        mul_nonneg_of_nonpos_of_nonpos hR (by linarith)
       linarith
     · have hslope := (cost_slope (μ := μ) (L := L) hμ κ (R1 := (0 : ℝ)) (R2 := Rstar) hR).1
       rw [sub_zero] at hslope
+      have htail0 : LossReserve.tailp μ L 0 ≤ 1 := tailp_le_one hμ 0
       have hprod : 0 ≤ Rstar * (κ - LossReserve.tailp μ L 0) :=
-        mul_nonneg hR (by linarith [hκ, tailp_le_one hμ (0 : ℝ)] :
-          0 ≤ κ - LossReserve.tailp μ L 0)
+        mul_nonneg hR (by linarith)
       linarith
   · subst hκ
     unfold reserveCost shortfallAt
