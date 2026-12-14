@@ -184,17 +184,16 @@ theorem stationary_equations (A α β γ uc : ℝ) (hA : 0 < A) (hα : 0 < α)
       = Cs A α β γ uc ^ (α + γ) * Cs A α β γ uc ^ (1 - α - γ) := by
     have h := Real.rpow_add hC (α + γ) (1 - α - γ)
     rw [show α + γ + (1 - α - γ) = 1 by ring, Real.rpow_one] at h
-    exact h.symm
+    exact h
   have hbill : uc * Cs A α β γ uc = γ * Ys A α β γ uc := by
     have h1 : uc * Cs A α β γ uc
         = Cs A α β γ uc ^ (α + γ) * (γ * A * ratio α β γ uc ^ α) := by
       rw [hCsplit, Cs_pow A α β γ uc hA hα hβ hγ hγ1 hαγ huc]
-      field_simp
-      ring
+      field_simp [huc.ne']
     linear_combination h1 - γ * hY
   have hKeq : KsC A α β γ uc = α * β * (1 - γ) * Ys A α β γ uc := by
     unfold KsC ratio
-    rw [div_mul_eq_mul_div, eq_div_iff hγ.ne']
+    rw [div_mul_eq_mul_div, div_eq_iff hγ.ne']
     linear_combination (α * β * (1 - γ)) * hbill
   have hCstar : Cs A α β γ uc
       = FirmOptimalComputeDemand.Cstar A α γ (KsC A α β γ uc) 1 uc := by
@@ -210,7 +209,6 @@ theorem stationary_equations (A α β γ uc : ℝ) (hA : 0 < A) (hα : 0 < α)
     rw [Real.mul_rpow hr.le hC.le]
     simp only [Real.one_rpow, mul_one]
     field_simp
-    ring
   exact ⟨hC, hK, hYpos, hbill, hKeq, hCstar⟩
 
 /-- **A positive stationary state exists** in the parameter region, by
@@ -283,10 +281,11 @@ theorem stationary_unique (A α β γ uc K C : ℝ) (hA : 0 < A) (hα : 0 < α)
   have hCsplit : C = C ^ (α + γ) * C ^ (1 - α - γ) := by
     have h := Real.rpow_add hC (α + γ) (1 - α - γ)
     rw [show α + γ + (1 - α - γ) = 1 by ring, Real.rpow_one] at h
-    exact h.symm
+    exact h
   have hpow_eq : C ^ (1 - α - γ) = γ * A * ratio α β γ uc ^ α / uc := by
     have h1 : uc * C = C ^ (α + γ) * (γ * A * ratio α β γ uc ^ α) := by
-      linear_combination hbill - γ * hY
+      rw [hbill, hY]
+      ring
     have h2 : C ^ (α + γ) * (uc * C ^ (1 - α - γ))
         = C ^ (α + γ) * (γ * A * ratio α β γ uc ^ α) := by
       have h3 : uc * (C ^ (α + γ) * C ^ (1 - α - γ))
@@ -324,7 +323,6 @@ theorem compute_reproduction (A α β γ uc lam ph δw δr δo : ℝ)
       = lam * (γ * Ys A α β γ uc) / ph := by
     unfold ComputeReplacementPolicy.required Kcs
     field_simp [hph.ne', hδ.ne']
-    ring
   refine ⟨hreq, ?_, fun _ => rfl⟩
   unfold ComputeReplacementPolicy.shortfall
   rw [hreq]

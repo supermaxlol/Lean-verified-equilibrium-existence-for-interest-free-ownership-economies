@@ -161,7 +161,7 @@ theorem dividend_income_effect {μ φ : I → ℝ} {w ρ K : ℕ → ℝ}
       hours w m' φ i t ≤ hours w m φ i t := by
   constructor
   · unfold dividend
-    exact (div_le_div_right (hμ i)).mpr
+    exact (div_le_div_iff_of_pos_right (hμ i)).mpr
       (mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right (hx t i) (hK t)) (hρ t))
   · exact LabourAllTypes.lopt_antitone_income (w := w t) (φ := φ i)
@@ -191,8 +191,10 @@ theorem stationary_recovers_A1 {μ φ κ : I → ℝ}
           = (1 - γ₂) * ComputeAugmentedProduction.Y A₂ α₂ γ₂ K₂ L₂ C₂) := by
   refine ⟨fun i _ => (hℓ i).symm, fun _ => ?_, ?_, ?_⟩
   · unfold labourAgg hours
-    rw [← S.clear]
-    exact Finset.sum_congr rfl fun i _ => by rw [← hℓ i]
+    rw [S.clear]
+    exact Finset.sum_congr rfl fun i _ => by
+      congr 1
+      exact (hℓ i).symm
   · exact StationaryDividendEquilibrium.resources (I := I) (μ := μ)
       (φ := φ) (κ := κ) (A := A) (α := α) (δ := δ) (lam := lam)
       (β := β) (K := K) (L := L) (w := w) (r := r) (γ := gam)

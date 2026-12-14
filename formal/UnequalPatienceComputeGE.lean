@@ -215,7 +215,10 @@ theorem patient_concentration [Nonempty I] {γ : ℝ} {β x0 : I → ℝ} {i : I
         intro j hj
         exact hvanish j (Finset.ne_of_mem_erase hj)
       simpa using tendsto_finset_sum _ h0
-    have hsub := tendsto_const_nhds.sub hlim
+    have hsub : Tendsto
+        (fun t => (1 : ℝ) - ∑ j ∈ univ.erase i, sharePath γ 1 β x0 t j)
+        atTop (𝓝 (1 - 0)) :=
+      tendsto_const_nhds.sub hlim
     simp only [sub_zero] at hsub
     exact hsub.congr (fun t => (hEq t).symm)
   exact ⟨hmono, hvanish, hlim_i⟩

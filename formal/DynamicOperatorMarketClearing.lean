@@ -111,7 +111,8 @@ structure DynamicEq (c : J → ℕ → ℝ) (a : J → ι → ℝ) (X : ι → �
     (M : ℕ → ℝ) (q : ℝ) (I : ℕ → ℝ) (serv : J → ℕ → ℝ) where
   cap : J → ℕ → ℝ
   x : J → ℕ → ℝ
-  p D : ℕ → ℝ
+  p : ℕ → ℝ
+  D : ℕ → ℝ
   additions : J → ℕ → ℝ
   budget : J → Budget
   clears : ∀ t, ClearsAt (fun j => c j t) (fun j => cap j t) a

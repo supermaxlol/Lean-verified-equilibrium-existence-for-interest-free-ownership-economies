@@ -321,15 +321,16 @@ theorem common_shock_no_diversification {J J' : Type*} [Fintype J] [Fintype J']
   refine ⟨?_, CorrelatedCRRA.aggregate_discount (pr := pr) (W := W) (X := Y)
     (e := e) (m := m) hp hp1 hY he1 hm h0p h0 h1p h1 hr,
     CommonSavingShock.path_scale (I := J) gam lam θp hθp κ s0'⟩
-  set c : ℝ := Fintype.card J with hc
-  have hagg : ∀ s : S, (∑ _j : J, X s) = c * X s := by
+  have hagg : ∀ s : S, (∑ _j : J, X s) = (Fintype.card J : ℝ) * X s := by
     intro s
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h1 : (∑ s, μ s * (c * X s) * (c * X s))
-      = c ^ 2 * ∑ s, μ s * X s * X s := by
+  have h1 : (∑ s, μ s * ((Fintype.card J : ℝ) * X s)
+        * ((Fintype.card J : ℝ) * X s))
+      = (Fintype.card J : ℝ) ^ 2 * ∑ s, μ s * X s * X s := by
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun s _ => by ring
-  have h2 : (∑ s, μ s * (c * X s)) = c * ∑ s, μ s * X s := by
+  have h2 : (∑ s, μ s * ((Fintype.card J : ℝ) * X s))
+      = (Fintype.card J : ℝ) * ∑ s, μ s * X s := by
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun s _ => by ring
   unfold cov
