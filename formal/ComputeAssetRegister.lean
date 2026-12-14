@@ -226,9 +226,10 @@ theorem register_matches_1147 {ι : Type*} [Fintype ι] {A α β K0 : ℝ}
   · exact h0
   · exact hdec
   · intro t
-    have hs := ComputeCapitalTransition.stock_flow θ lam q Kc0 δw δr δo h t
-    have hd := ComputeCapitalTransition.outflow_decomposition θ lam q Kc0
-      δw δr δo h t
+    have hs := ComputeCapitalTransition.stock_flow (A := A) (α := α) (β := β)
+      (K0 := K0) θ lam q Kc0 δw δr δo h t
+    have hd := ComputeCapitalTransition.outflow_decomposition (A := A) (α := α)
+      (β := β) (K0 := K0) θ lam q Kc0 δw δr δo h t
     have hexp : (1 - ComputeCapitalTransition.δc δw δr δo t) *
         ComputeCapitalTransition.Kc A α β K0 θ lam q Kc0 δw δr δo h t =
         ComputeCapitalTransition.Kc A α β K0 θ lam q Kc0 δw δr δo h t -
@@ -304,9 +305,11 @@ theorem additions_funded {ι : Type*} [Fintype ι] {A α β K0 : ℝ}
         ∑ j, σ j * ComputeCapitalTransition.inv A α β K0 θ lam q h t :=
       Finset.sum_congr rfl fun j _ => hadd j
     rw [hcong]
-    exact ComputeClaims.claims_conserve σ hσ _
+    exact ComputeClaims.claims_conserve σ hσ
+        (ComputeCapitalTransition.inv A α β K0 θ lam q h t)
   refine ⟨hsum, ?_⟩
-  have hs := ComputeCapitalTransition.spending_split hq θ lam h t
+  have hs := ComputeCapitalTransition.spending_split (A := A) (α := α) (β := β)
+      (K0 := K0) hq θ lam h t
   unfold ComputeCapitalTransition.resourceCost at hs
   rw [hsum]
   linarith [hs]
@@ -322,7 +325,7 @@ theorem claims_reconcile (α : H → ℝ) (hα : ∑ i, α i = 1)
       ComputeClaims.cashFlow p q (δc t) c (Kc t) =
         p * Kc t - q * ((∑ j, r.wear j t) + (∑ j, r.retired j t)
           + (∑ j, r.resold j t)) - c := by
-  refine ⟨ComputeClaims.claims_conserve α hα _, ?_⟩
+  refine ⟨ComputeClaims.claims_conserve α hα (q * r.Kreg t), ?_⟩
   have hexp : (p - q * δc t) * Kc t = p * Kc t - q * (δc t * Kc t) := by
     ring
   rw [ComputeClaims.cash_flow, hexp, hdec]
@@ -349,7 +352,8 @@ theorem resale_proceeds_and_loss (hr : r.Valid) (α : H → ℝ)
       q - HardwareObsolescenceShocks.V u δh ρ c' ∧
     c' - u - δh * HardwareObsolescenceShocks.V u δh ρ c' =
       ρ * HardwareObsolescenceShocks.V u δh ρ c' := by
-  refine ⟨?_, ComputeClaims.claims_conserve α hαsum _,
+  refine ⟨?_, ComputeClaims.claims_conserve α hαsum
+      ((∑ j, r.resold j t) * (q - HardwareObsolescenceShocks.V u δh ρ c')),
     (ComputeOwnershipDistribution.losses_by_share α hα hαsum hρ hc).1,
     HardwareObsolescenceShocks.used_buyer_earns hρ c'⟩
   rw [aggregate_transition hr t]
@@ -365,8 +369,9 @@ theorem scrapped_units_must_retire (α : H → ℝ) (hαsum : ∑ i, α i = 1)
       (∑ i, α i * (q * S)) = q * S ∧
       q * S - S * max (HardwareObsolescenceShocks.V u δh ρ c') 0 =
         q * S := by
-  have hs := HardwareObsolescenceShocks.scrapped (q := q) hρ hc
-  refine ⟨hs.2.2.1, ComputeClaims.claims_conserve α hαsum _, ?_⟩
+  have hs := HardwareObsolescenceShocks.scrapped (q := q) (u := u) (δh := δh)
+      (ρ := ρ) (c' := c') hρ hc
+  refine ⟨hs.2.2.1, ComputeClaims.claims_conserve α hαsum (q * S), ?_⟩
   rw [hs.2.2.1]
   ring
 

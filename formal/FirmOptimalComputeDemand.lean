@@ -135,7 +135,7 @@ theorem demand_derived (A α γ K L p : ℝ) (hA : 0 < A) (hK : 0 < K)
   rw [hY]
   calc p * s = p * (s ^ γ * s ^ (1 - γ)) := by rw [hsplit]
     _ = p * (s ^ γ * (γ * base A α γ K L / p)) := by rw [hpow]
-    _ = γ * (base A α γ K L * s ^ γ) := by field_simp [hp.ne']; ring
+    _ = γ * (base A α γ K L * s ^ γ) := by field_simp [hp.ne']
 
 /-- Marginal product of compute at derived demand equals the price. -/
 theorem marginal_at_cstar (A α γ K L p : ℝ) (hA : 0 < A) (hK : 0 < K)
@@ -144,7 +144,7 @@ theorem marginal_at_cstar (A α γ K L p : ℝ) (hA : 0 < A) (hK : 0 < K)
   have hspos : 0 < Cstar A α γ K L p := cstar_pos A α γ K L p hA hK hL hγ hp
   rw [ComputeAugmentedProduction.rC_eq A α γ K L _ hK hL hspos,
     ← demand_derived A α γ K L p hA hK hL hγ hγ1 hp]
-  exact mul_div_cancel_left₀ p hspos.ne'
+  rw [mul_div_assoc, div_self hspos.ne', mul_one]
 
 /-- `Cstar` is the unique global profit maximiser over feasible compute. -/
 theorem profit_max (A α γ K L p rent wage : ℝ) (hA : 0 < A) (hK : 0 < K)
@@ -193,7 +193,7 @@ theorem profit_max (A α γ K L p rent wage : ℝ) (hA : 0 < A) (hK : 0 < K)
         (mul_pos hb (Real.rpow_pos_of_pos hspos γ)).le
       calc base A α γ K L * C ^ γ
           = base A α γ K L * s ^ γ * (C ^ γ / s ^ γ) := by
-            field_simp [hsγne]
+            rw [← mul_div_assoc, eq_div_iff hsγne]; ring
         _ ≤ base A α γ K L * s ^ γ * z := hmul
     have hscale_lt : ∀ z : ℝ, (C / s) ^ γ * (1 : ℝ) ^ (1 - γ) < z →
         base A α γ K L * C ^ γ < base A α γ K L * s ^ γ * z := by
@@ -203,13 +203,15 @@ theorem profit_max (A α γ K L p rent wage : ℝ) (hA : 0 < A) (hK : 0 < K)
         (mul_pos hb (Real.rpow_pos_of_pos hspos γ))
       calc base A α γ K L * C ^ γ
           = base A α γ K L * s ^ γ * (C ^ γ / s ^ γ) := by
-            field_simp [hsγne]
+            rw [← mul_div_assoc, eq_div_iff hsγne]; ring
         _ < base A α γ K L * s ^ γ * z := hmul
     have hrhs : base A α γ K L * s ^ γ * (γ * (C / s) + (1 - γ) * 1)
         = p * C + (1 - γ) * (base A α γ K L * s ^ γ) := by
       have hγY : γ * (base A α γ K L * s ^ γ) = p * s := by
-        rw [← hY s] at hexp
-        linarith [hexp]
+        have hexp' : p * s = γ * (base A α γ K L * s ^ γ) := by
+          rw [← hY s]
+          exact hexp
+        linarith [hexp']
       calc base A α γ K L * s ^ γ * (γ * (C / s) + (1 - γ) * 1)
           = (γ * (base A α γ K L * s ^ γ)) * C / s
             + (1 - γ) * (base A α γ K L * s ^ γ) := by ring
@@ -232,8 +234,10 @@ theorem profit_max (A α γ K L p rent wage : ℝ) (hA : 0 < A) (hK : 0 < K)
       = (1 - γ) * (base A α γ K L * s ^ γ) - rent * K - wage * L := by
     rw [hprofit s]
     have hγY : γ * (base A α γ K L * s ^ γ) = p * s := by
-      rw [← hY s] at hexp
-      linarith [hexp]
+      have hexp' : p * s = γ * (base A α γ K L * s ^ γ) := by
+        rw [← hY s]
+        exact hexp
+      linarith [hexp']
     linarith [hγY]
   constructor
   · intro C hC
@@ -262,8 +266,8 @@ theorem optimal_iff_marginal (A α γ K L p rent wage C : ℝ) (hA : 0 < A)
       intro hEq
       apply hne
       rw [hEq, ← demand_derived A α γ K L p hA hK hL hγ hγ1 hp]
-      exact mul_div_cancel_left₀ p
-        (cstar_pos A α γ K L p hA hK hL hγ hp).ne'
+      rw [mul_div_assoc,
+        div_self (cstar_pos A α γ K L p hA hK hL hγ hp).ne', mul_one]
     have h1 := hopt (Cstar A α γ K L p)
       (cstar_pos A α γ K L p hA hK hL hγ hp).le
     have h2 := hstrict C hC.le hCne
@@ -321,7 +325,7 @@ theorem output_strictAntiOn_price (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K)
     intro C
     unfold ComputeAugmentedProduction.Y base
     ring
-  rw [hY, hY]
+  simp only [hY]
   apply mul_lt_mul_of_pos_left _ hb
   exact Real.rpow_lt_rpow
     (cstar_pos A α γ K L q hA hK hL hγ (mem_Ioi.mp hq)).le hdem hγ
@@ -335,10 +339,9 @@ theorem demand_scaling (A α γ K L p t : ℝ) (hA : 0 < A) (hK : 0 < K)
   have hnum : 0 < γ * base A α γ K L := mul_pos hγ hb
   unfold Cstar
   have harg : γ * base A α γ K L / (t * p)
-      = t⁻¹ * (γ * base A α γ K L / p) := by field_simp [ht.ne', hp.ne']; ring
-  rw [harg, Real.mul_rpow ht.le.inv_nonneg (div_pos hnum hp).le,
+      = t⁻¹ * (γ * base A α γ K L / p) := by field_simp [ht.ne', hp.ne']
+  rw [harg, Real.mul_rpow (inv_nonneg.mpr ht.le) (div_pos hnum hp).le,
     Real.inv_rpow ht.le, Real.rpow_neg ht.le]
-  ring
 
 /-- Doubling the price: exact demand and output responses. -/
 theorem price_output_tradeoff (A α γ K L p : ℝ) (hA : 0 < A) (hK : 0 < K)
@@ -360,7 +363,6 @@ theorem price_output_tradeoff (A α γ K L p : ℝ) (hA : 0 < A) (hK : 0 < K)
     rw [← Real.rpow_mul (by norm_num : (0:ℝ) ≤ 2)]
     congr 1
     field_simp [(sub_ne_zero.mpr (ne_of_gt hγ1))]
-    ring
   rw [hY, hY, hdem, Real.mul_rpow (Real.rpow_pos_of_pos (by norm_num) _).le
     hspos.le, hexp]
   ring
@@ -394,7 +396,8 @@ theorem demand_vanishes_high_price (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K)
       = (γ * base A α γ K L) ^ (1 / (1 - γ)) * p ^ (-(1 / (1 - γ))) := by
     intro p hp
     unfold Cstar
-    rw [Real.div_rpow hnum.le hp.le, Real.rpow_neg hp.le, div_eq_mul_inv]
+    rw [Real.div_rpow hnum.le hp.le, Real.rpow_neg hp.le]
+    exact div_eq_mul_inv _ _
   have hdem : Tendsto (fun p => Cstar A α γ K L p) atTop (𝓝 0) := by
     have h := (tendsto_rpow_neg_atTop he).const_mul
       ((γ * base A α γ K L) ^ (1 / (1 - γ)))
@@ -415,7 +418,7 @@ theorem demand_vanishes_high_price (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K)
     rwa [mul_zero] at h2
   have hcomp := hcont.comp hdem
   refine hcomp.congr (fun p => ?_)
-  rw [hY]
+  simp only [Function.comp_apply, hY]
 
 /-- **NEGATIVE: demand is unbounded at low price.** The firm side alone
 does not pin the price. -/
@@ -429,8 +432,11 @@ theorem demand_unbounded_low_price (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K)
       = (γ * base A α γ K L) ^ (1 / (1 - γ)) * p ^ (-(1 / (1 - γ))) := by
     intro p hp
     unfold Cstar
-    rw [Real.div_rpow hnum.le hp.le, Real.rpow_neg hp.le, div_eq_mul_inv]
-  have h := (tendsto_rpow_neg_nhdsGT_zero (neg_neg_of_pos he)).const_mul_atTop (Real.rpow_pos_of_pos hnum _)
+    rw [Real.div_rpow hnum.le hp.le, Real.rpow_neg hp.le]
+    exact div_eq_mul_inv _ _
+  have h := (tendsto_rpow_neg_nhdsGT_zero (y := -(1 / (1 - γ)))
+      (neg_lt_zero.mpr he)).const_mul_atTop
+      (Real.rpow_pos_of_pos hnum (1 / (1 - γ)))
   refine h.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with p hp
   exact (hform p (mem_Ioi.mp hp)).symm

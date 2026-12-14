@@ -158,7 +158,8 @@ theorem converges_of_abs_lt_one {δ γ Kstar K0 : ℝ}
   have hgap : Tendsto (fun t => cycleK δ γ Kstar K0 t - Kstar)
       atTop (𝓝 0) := by
     simp only [gap_multiplier]
-    exact (tendsto_pow_atTop_nhds_zero_of_abs_lt_one h).mul_const _
+    have hlim := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one h).mul_const (K0 - Kstar)
+    simpa using hlim
   have hK := tendsto_const_nhds.add hgap
   simpa using hK
 
@@ -181,8 +182,9 @@ theorem stability_boundary {δ γ Kstar K0 M : ℝ}
       abs_pos.mpr (sub_ne_zero.mpr hd)
     have hgap : Tendsto (fun t => cycleK δ γ Kstar K0 t - Kstar)
         atTop (𝓝 0) := by
-      have := h.1.sub tendsto_const_nhds
-      simpa using this
+      have hsub : Tendsto (fun t => cycleK δ γ Kstar K0 t - Kstar)
+          atTop (𝓝 (Kstar - Kstar)) := h.1.sub tendsto_const_nhds
+      simpa using hsub
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hgap _ hd'
     have hlt := hN N le_rfl
     rw [dist_zero_right, Real.norm_eq_abs, gap_multiplier, abs_mul,
@@ -330,8 +332,9 @@ theorem floor_truncates_cycle :
     exact hb
   refine ⟨h1, h2, ?_, ?_, by norm_num⟩
   · intro t
-    unfold flooredK at h2 ⊢
-    rw [Function.iterate_add_apply, h2]
+    unfold flooredK
+    rw [Function.iterate_add_apply]
+    exact congrArg (fun y => (flooredStep (1 / 2) 3 10)^[t] y) h2
   · rw [h1]
     unfold flooredK
     simp only [Function.iterate_zero, id_eq]
@@ -370,9 +373,12 @@ theorem damped_rule_stabilises {δ θ Kstar K0 : ℝ} :
     have hgap : Tendsto (fun t => adjustK θ Kstar K0 t - Kstar)
         atTop (𝓝 0) := by
       simp only [hadj]
-      apply (tendsto_pow_atTop_nhds_zero_of_abs_lt_one _).mul_const
-      rw [abs_lt]
-      constructor <;> linarith
+      have habs : |(1 : ℝ) - θ| < 1 := by
+        rw [abs_lt]
+        constructor <;> linarith
+      have hlim := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one habs).mul_const
+        (K0 - Kstar)
+      simpa using hlim
     have hK := tendsto_const_nhds.add hgap
     simpa using hK
   · intro t
@@ -410,7 +416,7 @@ theorem cycle_welfare_accounts {δ M Kstar d : ℝ}
     have h2 : Kstar - d ≠ 0 := by linarith
     have h3 : Kstar ≠ 0 := ne_of_gt hK
     field_simp
-    ring
+    ring_nf
   have hpos : 0 < M * d ^ 2 / (Kstar * (Kstar ^ 2 - d ^ 2)) :=
     div_pos (mul_pos hM (pow_pos hd 2))
       (mul_pos hK (by nlinarith))
@@ -421,7 +427,6 @@ theorem cycle_welfare_accounts {δ M Kstar d : ℝ}
   refine ⟨by ring, by linarith, ?_, (hcyc 0).2.2.2.2⟩
   rw [hs0, hs1]
   simp
-  ring
 
 end ComputeCapacityCycles
 

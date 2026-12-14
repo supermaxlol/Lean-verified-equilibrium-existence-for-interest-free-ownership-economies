@@ -131,7 +131,7 @@ theorem net_accounting_closes {A α β K0 : ℝ} (γ K L C θ lam q : ℝ) (hq :
     Ynet A α γ K L C (ComputeCapitalTransition.resourceCost A α β K0 θ lam h t) +
         ComputationalOwnershipEquilibrium.M A α β K0 θ h t =
       Y A α γ K L C + q * ComputeCapitalTransition.inv A α β K0 θ lam q h t := by
-  have hs := ComputeCapitalTransition.spending_split hq θ lam h t
+  have hs := ComputeCapitalTransition.spending_split (A := A) (α := α) (β := β) hq θ lam h t
   unfold Ynet
   linarith
 
@@ -189,7 +189,11 @@ theorem resource_share_iff (A α γ K L C rc : ℝ) (w a : κ → ℝ)
     rc ≤ γ * Y A α γ K L C ↔ unitCost w a ≤ rC A α γ K L C := by
   have h3 := (factor_shares A α γ K L C hK hL hC).2.2
   rw [hrc, ← h3]
-  exact mul_le_mul_right hC
+  constructor
+  · intro hle
+    exact le_of_mul_le_mul_right hle hC
+  · intro hle
+    exact mul_le_mul_of_nonneg_right hle hC.le
 
 theorem net_pos_of_unitCost_le_rC (A α γ K L C rc : ℝ) (w a : κ → ℝ)
     (hA : 0 < A) (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) (hγ : γ < 1)

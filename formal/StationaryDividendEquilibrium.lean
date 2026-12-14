@@ -76,8 +76,8 @@ theorem hoursAt_eq {w r δ K : ℝ} {x μ φ : I → ℝ} (i : I) :
     HouseholdSaving.hoursAt (1 - δ + r) w (φ i) (x i * K / μ i)
       = lopt w ((r - δ) * (x i * K) / μ i) (φ i) := by
   unfold HouseholdSaving.hoursAt
-  congr 2
-  ring
+  have he : (1 - δ + r - 1) * (x i * K / μ i) = (r - δ) * (x i * K) / μ i := by ring
+  rw [he]
 
 /-- Exact replacement alone pins capital per unit of labour: at any stationary state
 with saving share `s > 0`, `K / L = ks A α s δ`. -/
@@ -178,7 +178,7 @@ theorem equilibrium_exists_unique [Nonempty I] {μ φ κ : I → ℝ} {A α δ l
       DividendHours.supply w μ φ θ L₁ = L₁ := by
     intro K₁ L₁ w₁ r₁ γ₁ ℓ₁ x₁ m₁ S₁ hm₁ hℓ₁ hw₁ hr₁ hx₁ hKL₁
     unfold DividendHours.supply
-    rw [← S₁.clear]
+    rw [S₁.clear]
     apply Finset.sum_congr rfl
     intro i _
     have hθL : θ i * L₁ = m₁ i := by
@@ -251,7 +251,6 @@ theorem resources {μ φ κ : I → ℝ} {A α δ lam β : ℝ} {K L w r γ : �
           rw [hm i]
           have hμi := (hμ i).ne'
           field_simp
-          ring
       _ = (r - δ) * K * ∑ i, x i := by rw [Finset.mul_sum]
       _ = (r - δ) * K := by rw [S.simplex.2, mul_one]
   have h2 : ∑ i, μ i * (w * ℓ i) = w * L := by

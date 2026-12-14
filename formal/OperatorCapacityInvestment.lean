@@ -122,7 +122,7 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 /-- Operator payoff from chosen capacities `K`, full regime: revenue share
 of spending at clearing price `M / ∑ K`, net of unit capacity cost `c + u`
 (operating cost plus holding/replacement charge). -/
-def investPayoff (M c u : ℝ) (K : J → ℝ) (j : J) : ℝ :=
+noncomputable def investPayoff (M c u : ℝ) (K : J → ℝ) (j : J) : ℝ :=
   M * K j / ∑ i, K i - (c + u) * K j
 
 /-- Nash equilibrium of the capacity game: capacities non-negative, total
@@ -134,7 +134,7 @@ def InvestNash (M c u : ℝ) (K : J → ℝ) : Prop :=
 
 /-- Own payoff as a function of own capacity `k` against rivals' total `R`,
 at unit capacity cost `w = c + u`. -/
-def ownPayoff (M w R k : ℝ) : ℝ := M * k / (k + R) - w * k
+noncomputable def ownPayoff (M w R k : ℝ) : ℝ := M * k / (k + R) - w * k
 
 /-- Payoff under a unilateral deviation, in terms of rivals' total. -/
 theorem investPayoff_update {M c u : ℝ} {K : J → ℝ} {j : J} {y : ℝ} :
@@ -149,12 +149,11 @@ theorem investPayoff_update {M c u : ℝ} {K : J → ℝ} {j : J} {y : ℝ} :
         = ∑ i ∈ Finset.univ.erase j, K i := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [Function.update_noteq (Finset.ne_of_mem_erase hi)]
+      rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
     rw [herase] at h
     linarith
   unfold investPayoff ownPayoff
   rw [Function.update_self, hsum]
-  ring_nf
 
 /-- **The engine: exact payoff-difference factorisation.** Against rivals'
 total `R`, own payoff differences factor as the capacity difference times
@@ -173,7 +172,7 @@ cost, `K j` is a best response to rivals iff it is the corner
 `K j = 0` with spending covered by unit cost times total capacity, or it is
 positive and marginal revenue equals unit cost,
 `M * (∑ i ≠ j, K i) = (c + u) * (∑ i, K i)^2`. -/
-theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
+theorem best_response_iff {M c u : ℝ} (_hM : 0 < M) (hw : 0 < c + u)
     {K : J → ℝ} (hK : ∀ i, 0 ≤ K i) (j : J) :
     (∀ y : ℝ, 0 ≤ y →
       investPayoff M c u (Function.update K j y) j
@@ -191,14 +190,13 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
   have hcur : investPayoff M c u K j = ownPayoff M (c + u) R (K j) := by
     unfold investPayoff ownPayoff
     rw [hsum]
-    ring_nf
   constructor
   · intro hBR
     by_cases hKj : K j = 0
     · left
       refine ⟨hKj, ?_⟩
       by_contra hgt
-      push_neg at hgt
+      have hgt : (c + u) * ∑ i, K i < M := lt_of_not_ge hgt
       -- deviation δ = (M - wR) / 2w strictly improves on zero
       set δ := (M - (c + u) * R) / (2 * (c + u)) with hδdef
       have hδeq : 2 * (c + u) * δ = M - (c + u) * R := by
@@ -219,7 +217,8 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
           rw [hsum, hKj] at hgt; simpa using hgt
         nlinarith [mul_pos hδ (sub_pos.mpr h2), mul_pos hw hδ,
           sq_nonneg δ]
-      simp [ownPayoff] at hdev
+      have hzero : ownPayoff M (c + u) R 0 = 0 := by simp [ownPayoff]
+      rw [hzero] at hdev
       linarith
     · right
       have hKjpos : 0 < K j := lt_of_le_of_ne (hK j) (Ne.symm hKj)
@@ -245,12 +244,13 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
         rw [hown, hcur] at hdev
         have hfact := payoff_difference_factorisation
           (M := M) (w := c + u) (R := R) (k := K j - δ) (k' := K j)
-          (by rw [hSdef] at hS ⊢; linarith) (by linarith)
+          (ne_of_gt (by linarith)) (ne_of_gt (by linarith))
         have hbracket : M * R / ((K j - δ + R) * (K j + R)) - (c + u) < 0 := by
-          rw [sub_neg, div_lt_iff₀ (by positivity : (0:ℝ) < (K j - δ + R) * (K j + R))]
+          rw [sub_neg, div_lt_iff₀ (mul_pos (by linarith) (by linarith))]
           have hδ' : 2 * (c + u) * S * δ ≤ (c + u) * S ^ 2 - M * R := by
-            rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * (c + u) * S)] at hδle
-            linarith [hδle]
+            rw [le_div_iff₀ (by positivity : (0:ℝ) < 2 * (c + u) * S)] at hδle
+            have hcomm : δ * (2 * (c + u) * S) = 2 * (c + u) * S * δ := by ring
+            linarith [hδle, hcomm]
           nlinarith [hδ', hlt, hw, hS, hKjpos, hR]
         have : (0:ℝ) < ownPayoff M (c + u) R (K j - δ)
             - ownPayoff M (c + u) R (K j) := by
@@ -267,7 +267,7 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
           rw [hδdef]
           apply div_pos (by linarith) (by positivity)
         have hδeq : 2 * (c + u) * S * δ = M * R - (c + u) * S ^ 2 := by
-          rw [hδdef]; field_simp; ring
+          rw [hδdef]; field_simp
         have hdev := hBR (K j + δ) (by linarith)
         rw [hown, hcur] at hdev
         have hfact := payoff_difference_factorisation
@@ -289,7 +289,6 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
     · -- corner: no deviation beats zero
       rw [hKj]
       simp only [ownPayoff, zero_add, mul_zero, zero_div, sub_zero]
-      unfold ownPayoff
       rcases eq_or_lt_of_le hy with rfl | hypos
       · simp
       · rw [sub_nonpos, div_le_iff₀ (by linarith : (0:ℝ) < y + R)]
@@ -302,7 +301,7 @@ theorem best_response_iff {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
       have hRpos : 0 < R := by
         rcases eq_or_lt_of_le hR with hR0 | hRpos
         · rw [← hR0] at heq
-          simp at heq
+          simp only [mul_zero] at heq
           have : (0:ℝ) < (c + u) * (K j + 0) ^ 2 := by positivity
           linarith
         · exact hRpos
@@ -330,14 +329,14 @@ profit `M / n^2`. Existence by construction; asymmetric existence is not
 claimed. -/
 theorem symmetric_nash_exists {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
     (hn : 2 ≤ Fintype.card J) :
-    InvestNash M c u (fun _ => M * ((Fintype.card J : ℝ) - 1)
+    InvestNash M c u (fun _ : J => M * ((Fintype.card J : ℝ) - 1)
         / ((Fintype.card J : ℝ) ^ 2 * (c + u))) ∧
     ∑ _i : J, M * ((Fintype.card J : ℝ) - 1)
         / ((Fintype.card J : ℝ) ^ 2 * (c + u))
       = M * ((Fintype.card J : ℝ) - 1) / ((Fintype.card J : ℝ) * (c + u)) ∧
     M / (M * ((Fintype.card J : ℝ) - 1) / ((Fintype.card J : ℝ) * (c + u)))
       = (Fintype.card J : ℝ) * (c + u) / ((Fintype.card J : ℝ) - 1) ∧
-    ∀ j : J, investPayoff M c u (fun _ => M * ((Fintype.card J : ℝ) - 1)
+    ∀ j : J, investPayoff M c u (fun _ : J => M * ((Fintype.card J : ℝ) - 1)
         / ((Fintype.card J : ℝ) ^ 2 * (c + u))) j
       = M / (Fintype.card J : ℝ) ^ 2 := by
   set n := Fintype.card J with hndef
@@ -350,30 +349,24 @@ theorem symmetric_nash_exists {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
   have hsum : ∑ _i : J, k0 = n * k0 := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have htotal : n * k0 = M * (n - 1) / (n * (c + u)) := by
-    rw [hk0def]; field_simp; ring
+    rw [hk0def]; field_simp
   refine ⟨⟨fun _ => hk0.le, ?_, ?_⟩, ?_, ?_, ?_⟩
   · rw [hsum]; positivity
   · intro j y hy
-    have hBR := (best_response_iff hM hw (K := fun _ => k0)
-      (fun _ => hk0.le) j).mpr
-    apply hBR
-    right
-    constructor
-    · exact hk0
-    · have herase : ∑ i ∈ Finset.univ.erase j, (fun _ => k0) i
+    refine (best_response_iff hM hw (K := fun _ => k0)
+      (fun _ => hk0.le) j).mpr (Or.inr ⟨hk0, ?_⟩) y hy
+    have herase : ∑ i ∈ Finset.univ.erase j, (fun _ => k0) i
           = (n - 1) * k0 := by
         rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ j),
           Finset.card_univ, nsmul_eq_mul]
         have : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by
           rw [Nat.cast_sub (by omega : 1 ≤ n)]; simp
         rw [this]
-      rw [herase, hsum, hk0def]
-      field_simp
-      ring
-  · exact htotal
-  · rw [← htotal]
+    rw [herase, hsum, hk0def]
     field_simp
-    ring
+  · rw [hsum]; exact htotal
+  · rw [← htotal, hk0def]
+    field_simp
   · intro j
     unfold investPayoff
     simp only []
@@ -381,6 +374,7 @@ theorem symmetric_nash_exists {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
     field_simp
     ring
 
+omit [DecidableEq J] in
 /-- **Markup and underinvestment.** At symmetric Nash the price exceeds
 full unit cost by exactly `(c+u)/(n-1)`, and total capacity is the fraction
 `(n-1)/n` of competitive capacity `M/(c+u)`, strictly below it. The exact
@@ -399,10 +393,11 @@ theorem nash_markup_and_underinvestment {M c u : ℝ} (hM : 0 < M)
   have hnpos : (0:ℝ) < Fintype.card J := by linarith
   refine ⟨?_, by positivity, ?_, ?_⟩
   · field_simp; ring
-  · field_simp; ring
+  · field_simp
   · rw [div_lt_div_iff₀ (by positivity) hw]
     nlinarith [hM, hw, hn1, hnpos]
 
+omit [DecidableEq J] in
 /-- **NEGATIVE: Nash is not the planner's allocation, in either
 direction.** Joint profit at any positive total capacity is exactly
 `M - (c+u) * ∑ K`, decreasing in total capacity: any allocation with total
@@ -410,7 +405,7 @@ below Nash total earns joint profit above the Nash joint profit `M / n`
 (a cartel restricts further), while Nash total is below competitive
 capacity (buyers get less than Stage 1163). -/
 theorem nash_not_planner {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
-    (hn : 2 ≤ Fintype.card J) {K : J → ℝ} (hK : ∀ i, 0 ≤ K i)
+    (hn : 2 ≤ Fintype.card J) {K : J → ℝ} (_hK : ∀ i, 0 ≤ K i)
     (hsumpos : 0 < ∑ i, K i) :
     ∑ j, investPayoff M c u K j = M - (c + u) * ∑ i, K i ∧
     (∑ i, K i < M * ((Fintype.card J : ℝ) - 1)
@@ -437,7 +432,7 @@ theorem nash_not_planner {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
   have heq : (c + u) * (M * ((Fintype.card J : ℝ) - 1)
         / ((Fintype.card J : ℝ) * (c + u)))
       = M - M / (Fintype.card J : ℝ) := by
-    field_simp; ring
+    field_simp
   linarith
 
 /-- **Entry-deterrence boundary.** An inactive operator's zero capacity is
@@ -456,6 +451,7 @@ theorem entry_deterrence_boundary {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
   · intro h
     exact Or.inl ⟨hj, h⟩
 
+omit [DecidableEq J] in
 /-- **Instantiation: additions, capex, irreversibility.** If additions are
 chosen capacity minus surviving stock, they aggregate exactly, price at
 hardware price `q` exactly, and are non-negative under irreversibility.
@@ -478,7 +474,7 @@ theorem investment_instantiation {M c q δc holding : ℝ} {K cap add : J → �
 
 /-- Payoff when a shared input caps dispatched output at `B`: revenue is
 earned only on `min k B`, cost is paid on all installed capacity `k`. -/
-def cappedPayoff (M w R B k : ℝ) : ℝ := M * min k B / (min k B + R) - w * k
+noncomputable def cappedPayoff (M w R B k : ℝ) : ℝ := M * min k B / (min k B + R) - w * k
 
 /-- **NEGATIVE: a tied input blocks hardware investment.** Above the input
 bound `B`, capped payoff is strictly decreasing in own capacity, so no
@@ -516,9 +512,9 @@ theorem monopoly_degenerate {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
     unfold ownPayoff at hdev
     rw [add_zero] at hdev
     have hy : (0:ℝ) < M / (2 * (c + u)) := by positivity
-    rw [mul_div_cancel_left₀ _ hy.ne'] at hdev
+    rw [mul_div_cancel_right₀ _ hy.ne'] at hdev
     have : (c + u) * (M / (2 * (c + u))) = M / 2 := by
-      field_simp; ring
+      field_simp
     rw [this] at hdev
     linarith
   · -- halve: revenue is still all of M, cost halves
@@ -535,7 +531,7 @@ theorem monopoly_degenerate {M c u : ℝ} (hM : 0 < M) (hw : 0 < c + u)
     unfold ownPayoff at hdev
     rw [add_zero, add_zero] at hdev
     have hhalf : (0:ℝ) < K j / 2 := by linarith
-    rw [mul_div_cancel_left₀ _ hhalf.ne', mul_div_cancel_left₀ _ hpos.ne']
+    rw [mul_div_cancel_right₀ _ hhalf.ne', mul_div_cancel_right₀ _ hpos.ne']
       at hdev
     nlinarith [mul_pos hw hpos]
 
