@@ -1,5 +1,7 @@
 # Stage 442: contributions respond to the payout rule
 
+Status: PROVED
+
 File: [`formal/EndogenousContribution.lean`](../../formal/EndogenousContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Setup

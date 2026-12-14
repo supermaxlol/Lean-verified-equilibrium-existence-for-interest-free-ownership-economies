@@ -1,5 +1,7 @@
 # Stage 507: FullCycle
 
+Status: PROVED
+
 File: [`formal/FullCycle.lean`](../../formal/FullCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 13 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

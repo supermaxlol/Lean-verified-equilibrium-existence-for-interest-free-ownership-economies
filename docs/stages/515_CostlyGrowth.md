@@ -1,5 +1,7 @@
 # Stage 515: CostlyGrowth
 
+Status: PROVED
+
 File: [`formal/CostlyGrowth.lean`](../../formal/CostlyGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

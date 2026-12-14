@@ -1,5 +1,7 @@
 # Stage 447: claims and disputes wired into the growing stochastic run
 
+Status: PARTIAL
+
 File: [`formal/DisputedGrowth.lean`](../../formal/DisputedGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits).
 
 ## Setup

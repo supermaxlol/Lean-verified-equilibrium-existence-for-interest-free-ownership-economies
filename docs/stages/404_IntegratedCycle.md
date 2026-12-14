@@ -1,5 +1,7 @@
 # Stage 404: the integrated productive-ownership cycle
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/IntegratedCycle.lean`](../../formal/IntegratedCycle.lean).
 
 ## What is proved

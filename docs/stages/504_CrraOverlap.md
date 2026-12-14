@@ -1,5 +1,7 @@
 # Stage 504: CrraOverlap
 
+Status: PROVED
+
 File: [`formal/CrraOverlap.lean`](../../formal/CrraOverlap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

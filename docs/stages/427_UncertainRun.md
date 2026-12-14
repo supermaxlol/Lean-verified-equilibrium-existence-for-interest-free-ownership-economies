@@ -1,5 +1,7 @@
 # Stage 427: uncertain outcomes and state-dependent governance in the canonical run
 
+Status: PROVED
+
 File: [`formal/UncertainRun.lean`](../../formal/UncertainRun.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits).
 
 ## Results

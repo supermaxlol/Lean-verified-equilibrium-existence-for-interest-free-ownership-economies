@@ -1,5 +1,7 @@
 # Stage 437: long-run ownership dynamics composed with the integrated run
 
+Status: PARTIAL
+
 File: [`formal/OwnershipComposition.lean`](../../formal/OwnershipComposition.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## What it composes

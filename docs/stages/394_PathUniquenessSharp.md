@@ -1,5 +1,7 @@
 # Stage 394: path uniqueness, heterogeneous patience, sharp constant (γ − 1)·tanh(Δ/4) < 1
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessSharp.lean`](../../formal/PathUniquenessSharp.lean).
 
 ## What is proved

@@ -1,5 +1,7 @@
 # Stage 505: MultiGrowth
 
+Status: PROVED
+
 File: [`formal/MultiGrowth.lean`](../../formal/MultiGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

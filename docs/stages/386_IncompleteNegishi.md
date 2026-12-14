@@ -1,5 +1,7 @@
 # Stage 386: existence of equilibrium with incomplete markets and heterogeneous CRRA
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteNegishi.lean`](../../formal/IncompleteNegishi.lean).
 
 Stage 375 proved existence with many assets and heterogeneous CRRA only under COMPLETE markets;

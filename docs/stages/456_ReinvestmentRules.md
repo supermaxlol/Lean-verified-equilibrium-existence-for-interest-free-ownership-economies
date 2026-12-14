@@ -1,5 +1,7 @@
 # Stage 456: how distribution rules change future resources through reinvestment
 
+Status: PROVED
+
 File: [`formal/ReinvestmentRules.lean`](../../formal/ReinvestmentRules.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

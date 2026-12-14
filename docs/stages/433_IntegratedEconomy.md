@@ -1,5 +1,7 @@
 # Stage 433: the integrated economy in one environment
 
+Status: PROVED
+
 File: [`formal/IntegratedEconomy.lean`](../../formal/IntegratedEconomy.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 1 clean audit).
 
 ## Results

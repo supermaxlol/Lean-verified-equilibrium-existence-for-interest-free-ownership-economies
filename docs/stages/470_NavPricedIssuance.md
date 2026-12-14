@@ -1,5 +1,7 @@
 # Stage 470: issue prices set jointly with contributions (value-per-unit pricing)
 
+Status: PROVED
+
 File: [`formal/NavPricedIssuance.lean`](../../formal/NavPricedIssuance.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

@@ -1,5 +1,7 @@
 # Stage 469: discounted infinite-horizon welfare under mixed payout rules
 
+Status: PROVED
+
 File: [`formal/DiscountedMixedWelfare.lean`](../../formal/DiscountedMixedWelfare.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits, no sorryAx).
 
 ## Setup

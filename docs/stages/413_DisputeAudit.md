@@ -1,5 +1,7 @@
 # Stage 413 (draft): audit attestation and dispute resolution
 
+Status: PROVED
+
 File: [`formal/DisputeAudit.lean`](../../formal/DisputeAudit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
 
 ## Model

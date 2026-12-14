@@ -1,5 +1,7 @@
 # Stage 426: CRRA households in the multi-issue equilibrium (existence, uniqueness, optimality)
 
+Status: PROVED
+
 File: [`formal/CRRAMultiIssue.lean`](../../formal/CRRAMultiIssue.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Results

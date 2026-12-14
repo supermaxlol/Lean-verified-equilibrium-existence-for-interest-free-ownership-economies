@@ -1,5 +1,7 @@
 # Stage 473: the limit of the risk-averse holdings dynamic
 
+Status: PARTIAL
+
 File: [`formal/RiskAverseLimit.lean`](../../formal/RiskAverseLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 12 clean audits, no sorryAx).
 
 ## Setup

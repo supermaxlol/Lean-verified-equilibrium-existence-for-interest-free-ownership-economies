@@ -1,5 +1,7 @@
 # Stage 474: the limit of the power-cost holdings dynamic
 
+Status: PARTIAL
+
 File: [`formal/PowerCostLimit.lean`](../../formal/PowerCostLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

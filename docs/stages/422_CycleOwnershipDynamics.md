@@ -1,5 +1,7 @@
 # Stage 422: concentration, exclusion and convergence of ownership
 
+Status: PROVED
+
 File: [`formal/CycleOwnershipDynamics.lean`](../../formal/CycleOwnershipDynamics.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 16 clean audits).
 
 ## Results

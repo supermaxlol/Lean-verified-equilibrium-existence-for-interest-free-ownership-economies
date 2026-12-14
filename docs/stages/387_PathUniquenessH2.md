@@ -1,5 +1,7 @@
 # Stage 387: uniqueness of the horizon-two equilibrium path for every γ > 0
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessH2.lean`](../../formal/PathUniquenessH2.lean).
 
 Stage 383 (`PathUniquenessGS.lean`) proved path uniqueness for the stage 364 model only for

@@ -1,5 +1,7 @@
 # Stage 486: secondary trade that responds to holdings
 
+Status: PROVED
+
 File: [`formal/TradeFeedback.lean`](../../formal/TradeFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
 
 ## Setup

@@ -1,5 +1,7 @@
 # Stage 489: existence of the joint issue equilibrium with overlapping payoffs
 
+Status: PROVED
+
 File: [`formal/OverlapExistence.lean`](../../formal/OverlapExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 1 clean audit, no sorryAx).
 
 ## Setup

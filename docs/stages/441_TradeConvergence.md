@@ -1,5 +1,7 @@
 # Stage 441: long-run ownership with secondary trading
 
+Status: PROVED
+
 File: [`formal/TradeConvergence.lean`](../../formal/TradeConvergence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## Setup

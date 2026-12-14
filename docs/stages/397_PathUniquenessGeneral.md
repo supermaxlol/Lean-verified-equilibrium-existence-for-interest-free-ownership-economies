@@ -1,5 +1,7 @@
 # Stage 397: path uniqueness for every patience profile, every γ > 1, every horizon
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessGeneral.lean`](../../formal/PathUniquenessGeneral.lean).
 
 ## What is proved

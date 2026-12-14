@@ -1,5 +1,7 @@
 # Stage 502: ClaimsCycle
 
+Status: PROVED
+
 File: [`formal/ClaimsCycle.lean`](../../formal/ClaimsCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

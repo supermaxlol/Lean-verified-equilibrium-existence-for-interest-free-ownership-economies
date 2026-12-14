@@ -1,5 +1,7 @@
 # Stage 453: outcome-dependent payoffs inside the multi-issue equilibrium
 
+Status: PROVED
+
 File: [`formal/StateContingentIssues.lean`](../../formal/StateContingentIssues.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## Setup

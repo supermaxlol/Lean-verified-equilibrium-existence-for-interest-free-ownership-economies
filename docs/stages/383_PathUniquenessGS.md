@@ -1,5 +1,7 @@
 # Stage 383: gross substitutes and the equilibrium path at every finite horizon
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessGS.lean`](../../formal/PathUniquenessGS.lean).
 
 Stages 370, 373 and 378 proved uniqueness of the stage 364 equilibrium path in special cases:

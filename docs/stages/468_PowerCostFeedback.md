@@ -1,5 +1,7 @@
 # Stage 468: non-quadratic (power) contribution costs in the holdings-feedback dynamic
 
+Status: PROVED
+
 File: [`formal/PowerCostFeedback.lean`](../../formal/PowerCostFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits, no sorryAx). Helper lemmas (`x_pos`, `xN`, `x_mono`, `pstep_pos`, `pos_iter`) are covered transitively by the audited theorems.
 
 ## Setup

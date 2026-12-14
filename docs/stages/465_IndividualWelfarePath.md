@@ -1,5 +1,7 @@
 # Stage 465: individual households' surplus paths under mixed payout rules
 
+Status: PROVED
+
 File: [`formal/IndividualWelfarePath.lean`](../../formal/IndividualWelfarePath.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

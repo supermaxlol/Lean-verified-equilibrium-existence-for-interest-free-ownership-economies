@@ -1,5 +1,7 @@
 # Stage 400: the ownership cycle at every date
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleIterate.lean`](../../formal/CycleIterate.lean).
 
 ## What is proved

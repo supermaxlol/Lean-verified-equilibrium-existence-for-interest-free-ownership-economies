@@ -1,5 +1,7 @@
 # Stage 434: worked example under uncertainty, comparing alternative governance rules
 
+Status: PROVED
+
 File: [`formal/UncertainExample.lean`](../../formal/UncertainExample.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 15 clean audits).
 
 The economy is the one from stage 423: three households, a farm and a workshop. Date 2 is uncertain, with two states of equal probability:

@@ -1,5 +1,7 @@
 # Stage 513: HonestClaims
 
+Status: PROVED
+
 File: [`formal/HonestClaims.lean`](../../formal/HonestClaims.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

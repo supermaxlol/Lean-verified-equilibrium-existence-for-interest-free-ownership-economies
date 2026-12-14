@@ -1,5 +1,7 @@
 # Stage 384: local dynamics, inflation along collapsing paths, and the case `γ > 1`
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 30 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyDynamics.lean`](../../formal/MoneyDynamics.lean).
 
 This file continues stage 381 (`MoneyTransition`) for the overlapping-generations economy with

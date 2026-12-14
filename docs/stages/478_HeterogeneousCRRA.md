@@ -1,5 +1,7 @@
 # Stage 478: households with different risk aversion and beliefs
 
+Status: PARTIAL
+
 File: [`formal/HeterogeneousCRRA.lean`](../../formal/HeterogeneousCRRA.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup

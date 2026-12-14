@@ -1,5 +1,7 @@
 # Stage 449: serially correlated (Markov) shocks in the growing run
 
+Status: PROVED
+
 File: [`formal/MarkovGrowth.lean`](../../formal/MarkovGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
 
 ## Setup

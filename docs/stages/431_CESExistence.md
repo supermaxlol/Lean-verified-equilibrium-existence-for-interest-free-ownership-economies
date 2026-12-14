@@ -1,5 +1,7 @@
 # Stage 431: existence of the CES multi-issue equilibrium
 
+Status: PROVED
+
 File: [`formal/CESExistence.lean`](../../formal/CESExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## Results

@@ -1,5 +1,7 @@
 # Stage 415: a new issue and the same-date secondary market
 
+Status: PROVED
+
 File: [`formal/SecondaryJoint.lean`](../../formal/SecondaryJoint.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Question

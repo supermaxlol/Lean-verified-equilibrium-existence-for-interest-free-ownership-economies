@@ -1,5 +1,7 @@
 # Stage 391: strictly concave, strictly monotone rationalisation from Afriat potentials
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/StrictRationalisation.lean`](../../formal/StrictRationalisation.lean).
 
 ## What is proved

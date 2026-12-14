@@ -1,5 +1,7 @@
 # Stage 423: exact three-household, two-enterprise, multi-date trace
 
+Status: PROVED
+
 File: [`formal/MultiPeriodTrace.lean`](../../formal/MultiPeriodTrace.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 14 clean audits).
 
 ## Results

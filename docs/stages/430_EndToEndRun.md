@@ -1,5 +1,7 @@
 # Stage 430: general end-to-end run
 
+Status: PROVED
+
 File: [`formal/EndToEndRun.lean`](../../formal/EndToEndRun.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits).
 
 ## Setup

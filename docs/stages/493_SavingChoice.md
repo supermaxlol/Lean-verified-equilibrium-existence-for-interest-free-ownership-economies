@@ -1,5 +1,7 @@
 # Stage 493: SavingChoice
 
+Status: PROVED
+
 File: [`formal/SavingChoice.lean`](../../formal/SavingChoice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

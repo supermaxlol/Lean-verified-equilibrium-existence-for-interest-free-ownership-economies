@@ -1,5 +1,7 @@
 # Stage 425: uniqueness of the multi-issue equilibrium beyond log households
 
+Status: PROVED
+
 File: [`formal/BeyondLogUniqueness.lean`](../../formal/BeyondLogUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Results

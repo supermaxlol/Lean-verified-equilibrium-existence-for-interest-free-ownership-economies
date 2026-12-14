@@ -1,5 +1,7 @@
 # Stage 409: one canonical state with verified interfaces
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CanonicalState.lean`](../../formal/CanonicalState.lean).
 
 ## What is proved

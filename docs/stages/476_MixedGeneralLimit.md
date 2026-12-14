@@ -1,5 +1,7 @@
 # Stage 476: equalisation under mixed payout rules with general contribution responses
 
+Status: PROVED
+
 File: [`formal/MixedGeneralLimit.lean`](../../formal/MixedGeneralLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

@@ -1,5 +1,7 @@
 # Stage 416: several creditors with legal priority
 
+Status: PROVED
+
 File: [`formal/CreditorPriority.lean`](../../formal/CreditorPriority.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Question

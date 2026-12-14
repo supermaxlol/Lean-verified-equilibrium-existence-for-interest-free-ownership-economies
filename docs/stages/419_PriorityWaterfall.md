@@ -1,5 +1,7 @@
 # Stage 419: any number of creditor classes; priority versus pro rata
 
+Status: PROVED
+
 File: [`formal/PriorityWaterfall.lean`](../../formal/PriorityWaterfall.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
 
 ## Results

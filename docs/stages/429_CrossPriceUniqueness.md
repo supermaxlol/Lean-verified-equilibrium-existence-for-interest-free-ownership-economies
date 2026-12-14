@@ -1,5 +1,7 @@
 # Stage 429: uniqueness with cross-price effects
 
+Status: PROVED
+
 File: [`formal/CrossPriceUniqueness.lean`](../../formal/CrossPriceUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Results

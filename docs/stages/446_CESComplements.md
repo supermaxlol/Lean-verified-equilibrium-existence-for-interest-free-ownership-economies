@@ -1,5 +1,7 @@
 # Stage 446: CES equilibrium existence for gross complements (0 ≤ σ ≤ 1)
 
+Status: PROVED
+
 File: [`formal/CESComplements.lean`](../../formal/CESComplements.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## Idea

@@ -1,5 +1,7 @@
 # Stage 475: rate of convergence under mixed payout rules
 
+Status: PROVED
+
 File: [`formal/MixedRate.lean`](../../formal/MixedRate.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup

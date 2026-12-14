@@ -1,5 +1,7 @@
 # Stage 389: path uniqueness at every horizon without issuance (one patience level, or γ < 2)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessNoIssuance.lean`](../../formal/PathUniquenessNoIssuance.lean).
 
 ## What is proved

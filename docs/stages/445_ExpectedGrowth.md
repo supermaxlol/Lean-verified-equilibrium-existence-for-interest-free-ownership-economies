@@ -1,5 +1,7 @@
 # Stage 445: a probability law on shocks, and expectations
 
+Status: PROVED
+
 File: [`formal/ExpectedGrowth.lean`](../../formal/ExpectedGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

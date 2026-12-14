@@ -1,5 +1,7 @@
 # Stage 451: discounted expected household welfare over many dates
 
+Status: PROVED
+
 File: [`formal/DiscountedWelfare.lean`](../../formal/DiscountedWelfare.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits).
 
 ## Setup

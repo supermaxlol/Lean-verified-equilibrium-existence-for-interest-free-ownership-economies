@@ -1,5 +1,7 @@
 # Stage 487: the exact constant in the mixed-payout convergence rate
 
+Status: PROVED
+
 File: [`formal/GammaRate.lean`](../../formal/GammaRate.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
 
 ## Setup

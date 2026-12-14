@@ -1,5 +1,7 @@
 # Stage 436: ownership over two uncertain dates under alternative rules
 
+Status: PROVED
+
 File: [`formal/StochasticOwnership.lean`](../../formal/StochasticOwnership.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

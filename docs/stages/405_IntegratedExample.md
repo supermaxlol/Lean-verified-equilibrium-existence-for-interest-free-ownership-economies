@@ -1,5 +1,7 @@
 # Stage 405: an exact two-household instance
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/IntegratedExample.lean`](../../formal/IntegratedExample.lean).
 
 ## What is proved

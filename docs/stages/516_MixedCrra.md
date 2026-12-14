@@ -1,5 +1,7 @@
 # Stage 516: MixedCrra
 
+Status: PROVED
+
 File: [`formal/MixedCrra.lean`](../../formal/MixedCrra.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

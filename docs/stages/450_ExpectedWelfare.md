@@ -1,5 +1,7 @@
 # Stage 450: expected household welfare under uncertainty
 
+Status: PROVED
+
 File: [`formal/ExpectedWelfare.lean`](../../formal/ExpectedWelfare.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Setup

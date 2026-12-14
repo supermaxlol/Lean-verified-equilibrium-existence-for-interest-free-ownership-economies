@@ -1,5 +1,7 @@
 # Stage 455: contributions that feed later-period ownership
 
+Status: PROVED
+
 File: [`formal/DynamicContribution.lean`](../../formal/DynamicContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

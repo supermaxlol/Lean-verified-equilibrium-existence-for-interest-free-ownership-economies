@@ -1,5 +1,7 @@
 # Stage 463: mixed payout rules in the holdings-feedback dynamic
 
+Status: PROVED
+
 File: [`formal/MixedPayoutFeedback.lean`](../../formal/MixedPayoutFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup

@@ -1,5 +1,7 @@
 # Stage 414 (draft): joint equilibrium of several issues
 
+Status: PARTIAL
+
 File: [`formal/MultiIssueEquilibrium.lean`](../../formal/MultiIssueEquilibrium.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Results

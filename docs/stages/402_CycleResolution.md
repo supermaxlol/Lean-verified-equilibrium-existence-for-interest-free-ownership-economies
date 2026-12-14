@@ -1,5 +1,7 @@
 # Stage 402: resolution and two liability rules
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleResolution.lean`](../../formal/CycleResolution.lean).
 
 ## What is proved

@@ -1,5 +1,7 @@
 # Stage 466: the path of payouts received under mixed payout rules
 
+Status: PROVED
+
 File: [`formal/PayoutPath.lean`](../../formal/PayoutPath.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup

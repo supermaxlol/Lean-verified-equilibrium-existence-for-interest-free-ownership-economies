@@ -1,5 +1,7 @@
 # Stage 485: mixed payout does not always equalise under strongly convex costs
 
+Status: NEGATIVE
+
 File: [`formal/PowerTrap.lean`](../../formal/PowerTrap.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
 
 ## Setup

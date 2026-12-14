@@ -1,5 +1,7 @@
 # Stage 440: paid reinvestment (the cash side of issuance)
 
+Status: PROVED
+
 File: [`formal/FundedIssuance.lean`](../../formal/FundedIssuance.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits).
 
 ## What it adds

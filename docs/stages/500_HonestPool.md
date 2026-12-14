@@ -1,5 +1,7 @@
 # Stage 500: HonestPool
 
+Status: PROVED
+
 File: [`formal/HonestPool.lean`](../../formal/HonestPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

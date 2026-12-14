@@ -1,5 +1,7 @@
 # Stage 408: joint same-date equilibrium of production and ownership demand
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/JointProduction.lean`](../../formal/JointProduction.lean).
 
 ## What is proved
