@@ -1,5 +1,7 @@
 # Stage 573: SmallIssuanceModel
 
+Status: PROVED
+
 File: [`formal/SmallIssuanceModel.lean`](../../formal/SmallIssuanceModel.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.

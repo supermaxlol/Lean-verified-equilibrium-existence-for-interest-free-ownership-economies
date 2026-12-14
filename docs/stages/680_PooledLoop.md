@@ -1,5 +1,7 @@
 # Stage 680 — PooledLoop
 
+Status: PROVED
+
 File: [`formal/PooledLoop.lean`](../../formal/PooledLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes 679's open item. In 679, installed units paid their owners after both pools, so protection covered only new units.

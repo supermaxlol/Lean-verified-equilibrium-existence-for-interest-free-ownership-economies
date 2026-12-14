@@ -1,5 +1,7 @@
 # Stage 687 — SelfSustaining
 
+Status: PARTIAL
+
 File: [`formal/SelfSustaining.lean`](../../formal/SelfSustaining.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 - `savings_floor`: if saving propensities are at least `a` and income is at least `α + g·ΣS` with `ag < 1`, then total savings stay at least `min(ΣS_0, aα/(1−ag))`. This is positive when `α > 0`.

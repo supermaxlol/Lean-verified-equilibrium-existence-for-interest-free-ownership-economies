@@ -1,5 +1,7 @@
 # Stage 580: IssuanceContinuation
 
+Status: PARTIAL
+
 File: [`formal/IssuanceContinuation.lean`](../../formal/IssuanceContinuation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

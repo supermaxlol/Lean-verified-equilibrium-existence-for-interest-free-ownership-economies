@@ -1,5 +1,7 @@
 # Stage 577: MixedEquilibrium
 
+Status: PROVED
+
 File: [`formal/MixedEquilibrium.lean`](../../formal/MixedEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 4 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

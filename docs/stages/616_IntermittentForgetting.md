@@ -1,5 +1,7 @@
 # Stage 616 — IntermittentForgetting
 
+Status: PARTIAL
+
 File: [`formal/IntermittentForgetting.lean`](../../formal/IntermittentForgetting.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 13 linter warnings, not errors).
 
 It imports 610, 611.

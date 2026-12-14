@@ -1,5 +1,7 @@
 # Stage 540: ScaleVote
 
+Status: PROVED
+
 File: [`formal/ScaleVote.lean`](../../formal/ScaleVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.

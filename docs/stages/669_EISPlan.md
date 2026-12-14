@@ -1,5 +1,7 @@
 # Stage 669: consumption and saving with any elasticity of intertemporal substitution (517's EIS = 1 limit, household level)
 
+Status: PROVED
+
 File: [`formal/EISPlan.lean`](../../formal/EISPlan.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Stage 517 valued consumption now and wealth later by log c + γ·log CE, which fixes the elasticity at one. Here the felicity is U(c) = c^ρ/ρ with ρ = 1 − 1/ψ, for any elasticity ψ > 0, ψ ≠ 1. Wealth later is any certainty equivalent M that is homogeneous of degree one: CRRA (516/660), risk neutral (659), or mixed (661/668). m is the best certainty equivalent per unit spent at prices q, attained by a portfolio z* (from 660/668).

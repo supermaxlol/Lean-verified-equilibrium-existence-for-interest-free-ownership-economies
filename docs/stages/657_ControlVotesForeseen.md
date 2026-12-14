@@ -1,5 +1,7 @@
 # Stage 657: ControlVotesForeseen
 
+Status: PARTIAL
+
 File: [`formal/ControlVotesForeseen.lean`](../../formal/ControlVotesForeseen.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 9 linter warnings, not errors).
 
 **Question (524 limit, beyond 645):** In stage 524 every project has its own control vote. Each holder's favourite design for one project depends on the designs anticipated for all projects, through prices and incomes. Holders also have different beliefs, and their voting weights are holdings that move with prices. Can all the votes be foreseen at once? Stage 645 handled one project, using a 1-D argument.

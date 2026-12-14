@@ -1,5 +1,7 @@
 # Stage 612 — StationaryShares
 
+Status: PARTIAL
+
 File: [`formal/StationaryShares.lean`](../../formal/StationaryShares.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 It imports 610, 611.

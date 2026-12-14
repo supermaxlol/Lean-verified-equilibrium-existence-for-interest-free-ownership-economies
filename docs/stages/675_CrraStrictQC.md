@@ -1,5 +1,7 @@
 # Stage 675: CRRA certainty equivalents are strictly quasi-concave (removes 674's on-paper step)
 
+Status: PARTIAL
+
 File: [`formal/CrraStrictQC.lean`](../../formal/CrraStrictQC.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 - **(i) `strictQC_of_ce` (general).** Suppose:

@@ -1,5 +1,7 @@
 # Stage 619 — WindowStationary
 
+Status: PROVED
+
 File: [`formal/WindowStationary.lean`](../../formal/WindowStationary.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 13 linter warnings, not errors).
 
 Setting: periods are grouped into windows of length `D`. Windows are i.i.d. with any law `ν`. Inside a window,

@@ -1,5 +1,7 @@
 # Stage 532: EvidenceInterface
 
+Status: PROVED
+
 File: [`formal/EvidenceInterface.lean`](../../formal/EvidenceInterface.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

@@ -1,5 +1,7 @@
 # Stage 642 — RandomGrowthRate
 
+Status: PROVED
+
 File: [`formal/RandomGrowthRate.lean`](../../formal/RandomGrowthRate.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 **Closes:** stage 522's stated limit. With output varying across states and incomplete pooling, 522 proved only bounds; "the exact rate is then a growth rate of a product of random matrices."

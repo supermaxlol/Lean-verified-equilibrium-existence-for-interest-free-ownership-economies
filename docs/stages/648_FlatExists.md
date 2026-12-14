@@ -1,5 +1,7 @@
 # Stage 648: FlatExists. Closes Gap D (strictly quasi-concave version)
 
+Status: PROVED
+
 File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 14 linter warnings, not errors).
 
 **Construction of the flattening `h`:**

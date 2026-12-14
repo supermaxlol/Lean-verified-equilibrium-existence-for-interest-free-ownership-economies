@@ -1,5 +1,7 @@
 # Stage 521: DesignCycle
 
+Status: NEGATIVE
+
 File: [`formal/DesignCycle.lean`](../../formal/DesignCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

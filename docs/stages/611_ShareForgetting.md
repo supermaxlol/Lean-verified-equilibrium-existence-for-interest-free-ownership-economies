@@ -1,5 +1,7 @@
 # Stage 611 — ShareForgetting
 
+Status: PROVED
+
 File: [`formal/ShareForgetting.lean`](../../formal/ShareForgetting.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 It imports stage 608.

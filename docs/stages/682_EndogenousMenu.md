@@ -1,5 +1,7 @@
 # Stage 682 — EndogenousMenu
 
+Status: PROVED
+
 File: [`formal/EndogenousMenu.lean`](../../formal/EndogenousMenu.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 The open projects are `Av X`, a function of installed capacity. The setup `P X` is a 507 setup on the open projects only, and the period is 680's on that menu.

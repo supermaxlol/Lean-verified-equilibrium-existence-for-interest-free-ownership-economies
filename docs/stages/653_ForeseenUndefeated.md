@@ -1,5 +1,7 @@
 # Stage 653: ForeseenUndefeated
 
+Status: PROVED
+
 File: [`formal/ForeseenUndefeated.lean`](../../formal/ForeseenUndefeated.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 **Question:** Is the foreseen rate from stage 652 one of the rates that stage 524's own pool vote can return?

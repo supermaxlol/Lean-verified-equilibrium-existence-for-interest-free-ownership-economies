@@ -1,5 +1,7 @@
 # Stage 624 — BirkhoffBounded
 
+Status: PROVED
+
 File: [`formal/BirkhoffBounded.lean`](../../formal/BirkhoffBounded.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 9 linter warnings, not errors).
 
 Birkhoff's pointwise ergodic theorem for bounded measurable functions (not in Mathlib), and its use for shares.

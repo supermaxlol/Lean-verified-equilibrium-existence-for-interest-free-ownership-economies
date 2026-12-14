@@ -1,5 +1,7 @@
 # Stage 605 — RandomShares
 
+Status: PROVED
+
 File: [`formal/RandomShares.lean`](../../formal/RandomShares.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 Closes stage 531's open item "convergence of shares under random returns" (no new contributions).

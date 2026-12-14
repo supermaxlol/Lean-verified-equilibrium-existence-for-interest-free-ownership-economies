@@ -1,5 +1,7 @@
 # Stage 651: EquilibriumContinuity
 
+Status: PARTIAL
+
 File: [`formal/EquilibriumContinuity.lean`](../../formal/EquilibriumContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Question:** Stage 645 (BeliefVote) assumes that incomes and voting weights move continuously with the anticipated design τ. Can that assumption be removed?

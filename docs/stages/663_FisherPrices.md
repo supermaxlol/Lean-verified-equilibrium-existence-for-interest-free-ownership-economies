@@ -1,5 +1,7 @@
 # Stage 663: unique equilibrium prices in the mixed market (closes 662's open item)
 
+Status: PROVED
+
 File: [`formal/FisherPrices.lean`](../../formal/FisherPrices.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 This covers any certainty equivalents satisfying stage 661's `CE` (continuous, homogeneous, supergradients, directional derivatives at positive value) that are also concave. That includes risk-neutral and CRRA households with different beliefs in one market.

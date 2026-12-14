@@ -1,5 +1,7 @@
 # Stage 684 — ForeseenLoop
 
+Status: PARTIAL
+
 File: [`formal/ForeseenLoop.lean`](../../formal/ForeseenLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 At each date the setup is `P X τ`, with prices formed under the anticipated control profile `τ`. `τ` must lie in `Fore X`: for every project it is a holding-weighted median of the favourites it induces (657, Kakutani). Beliefs may differ.

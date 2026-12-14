@@ -1,5 +1,7 @@
 # Stage 692 — EZLimit
 
+Status: PROVED
+
 File: [`formal/EZLimit.lean`](../../formal/EZLimit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 The infinite-horizon limit of 676's value coefficient A_n (676 open item).

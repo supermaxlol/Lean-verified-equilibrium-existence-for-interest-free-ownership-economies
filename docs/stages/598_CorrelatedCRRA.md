@@ -1,5 +1,7 @@
 # Stage 598 — CorrelatedCRRA
 
+Status: PROVED
+
 File: [`formal/CorrelatedCRRA.lean`](../../formal/CorrelatedCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 CRRA version of stage 595 (utility c^e/e, e = 1 − γ < 1, e ≠ 0; with 595 this covers every γ > 0).

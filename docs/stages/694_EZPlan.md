@@ -1,5 +1,7 @@
 # Stage 694 — EZPlan
 
+Status: PROVED
+
 File: [`formal/EZPlan.lean`](../../formal/EZPlan.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 The history-by-history plan theorem (677 open item).

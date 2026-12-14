@@ -1,5 +1,7 @@
 # Stage 666: uniqueness of the portfolio in stage 660 (closes 660's "only saving is unique")
 
+Status: PROVED
+
 File: [`formal/PortfolioUnique.lean`](../../formal/PortfolioUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 Setting (stage 660): holdings z ≥ 0 with q·z < y maximise log(y − q·z) + γ L(Rz + τ). Here L is the log of the CRRA certainty equivalent (ρ < 1, ρ ≠ 0), or Σ π log w in the log case.

@@ -1,5 +1,7 @@
 # Stage 679: production, financing, protection and governance jointly determine the next state
 
+Status: PROVED
+
 File: [`formal/JointLoop.lean`](../../formal/JointLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Joins 507's full period to 678's installed capital.

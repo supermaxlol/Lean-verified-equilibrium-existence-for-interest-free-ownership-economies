@@ -1,5 +1,7 @@
 # Stage 597 — BeliefComplete
 
+Status: PROVED
+
 File: [`formal/BeliefComplete.lean`](../../formal/BeliefComplete.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 Households with different beliefs π_i, endowment shares θ_i, log utility, one claim per state (complete markets),

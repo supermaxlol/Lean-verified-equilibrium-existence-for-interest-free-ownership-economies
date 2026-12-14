@@ -1,5 +1,7 @@
 # Stage 674: unique holdings and unique prices for strictly quasi-concave values (662's open item)
 
+Status: PARTIAL
+
 File: [`formal/PriceUnique.lean`](../../formal/PriceUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Stage 662 showed that every equilibrium of the 659/661 Fisher markets gives each household the same certainty equivalent. Prices were proved unique only in the risk-neutral (linear) case, and holdings were not claimed unique.

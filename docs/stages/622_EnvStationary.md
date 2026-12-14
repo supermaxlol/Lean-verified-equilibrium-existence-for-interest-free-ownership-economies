@@ -1,5 +1,7 @@
 # Stage 622 — EnvStationary
 
+Status: PARTIAL
+
 File: [`formal/EnvStationary.lean`](../../formal/EnvStationary.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 21 linter warnings, not errors).
 
 Share dynamics in a stationary, dependent environment (Loynes–Brandt construction).

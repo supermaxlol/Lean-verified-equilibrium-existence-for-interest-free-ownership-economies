@@ -1,5 +1,7 @@
 # Stage 662: uniqueness in the markets of stages 659 and 661
 
+Status: PARTIAL
+
 File: [`formal/FisherUnique.lean`](../../formal/FisherUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 `Eqm B M x q` is ANY competitive equilibrium: prices are positive, markets clear, budgets bind, every holding is optimal among affordable holdings, and every value is positive. It is not only the equilibrium constructed in stages 659 and 661.

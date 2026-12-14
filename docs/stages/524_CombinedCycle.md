@@ -1,5 +1,7 @@
 # Stage 524: CombinedCycle
 
+Status: PROVED
+
 File: [`formal/CombinedCycle.lean`](../../formal/CombinedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 15 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

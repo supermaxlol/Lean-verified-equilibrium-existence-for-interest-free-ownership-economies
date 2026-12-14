@@ -1,5 +1,7 @@
 # Stage 668: the Inada argument for the mixed Fisher market (closes 661's "risk aversion below one" item)
 
+Status: PARTIAL
+
 File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 22 linter warnings, not errors).
 
 **The gap.** 661 assumed supergradients and directional derivatives at every holding of positive value. With CRRA risk aversion below one, this fails. A holding can have positive value but pay nothing in a state the household thinks possible, and there the marginal value is infinite.

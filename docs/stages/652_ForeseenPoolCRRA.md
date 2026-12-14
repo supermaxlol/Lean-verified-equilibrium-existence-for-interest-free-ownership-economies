@@ -1,5 +1,7 @@
 # Stage 652: ForeseenPoolCRRA
 
+Status: PARTIAL
+
 File: [`formal/ForeseenPoolCRRA.lean`](../../formal/ForeseenPoolCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 **Question (524 limits; 554 OPEN):** In stage 524, can households foresee the pooling rate when they buy, if their beliefs and risk aversions differ?

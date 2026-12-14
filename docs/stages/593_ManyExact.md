@@ -1,5 +1,7 @@
 # Stage 593: ManyExact — exact equalisation boundary for any n
 
+Status: PROVED
+
 File: [`formal/ManyExact.lean`](../../formal/ManyExact.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 16 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

@@ -1,5 +1,7 @@
 # Stage 665: uniqueness of the foreseen-surplus step under dilution (special case of stage 656)
 
+Status: PROVED
+
 File: [`formal/StepUnique.lean`](../../formal/StepUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Setting (stage 654): each household saves σ_h(A), its unique optimum given the anticipated aggregate A. A step is a fixed point A = Σ_h σ_h(A).

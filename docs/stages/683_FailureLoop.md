@@ -1,5 +1,7 @@
 # Stage 683 — FailureLoop
 
+Status: PARTIAL
+
 File: [`formal/FailureLoop.lean`](../../formal/FailureLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Failure `F s j` is part of the realised state. Failed projects have depreciation 1 (`Dd`): all their units are wound down after paying the period's payoff. With 649's technology that payoff is the wind-down value (`Rf_fail`).

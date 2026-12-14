@@ -1,5 +1,7 @@
 # Stage 673: the box condition for 669's saving functions (removes 672's last hypothesis)
 
+Status: PROVED
+
 File: [`formal/EISBox.lean`](../../formal/EISBox.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 A household in stage 669 saves sav(m) = y·κ/(1+κ), where κ = (γ·m^ρ)^(1/(1−ρ)) and m is its certainty equivalent per unit spent.

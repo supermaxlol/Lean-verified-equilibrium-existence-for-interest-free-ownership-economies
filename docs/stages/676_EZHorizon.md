@@ -1,5 +1,7 @@
 # Stage 676: long-horizon saving for any elasticity and any homogeneous risk attitude (670's "other utilities")
 
+Status: PARTIAL
+
 File: [`formal/EZHorizon.lean`](../../formal/EZHorizon.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Stages 670 and 671 solved the n-period plan for log utility only. Here the household has recursive (Epstein–Zin) preferences:

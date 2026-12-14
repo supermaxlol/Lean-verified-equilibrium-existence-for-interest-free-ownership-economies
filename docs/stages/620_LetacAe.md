@@ -1,5 +1,7 @@
 # Stage 620 — LetacAe
 
+Status: PROVED
+
 File: [`formal/LetacAe.lean`](../../formal/LetacAe.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 An almost-sure Letac principle. Stage 618 required backward compositions to merge at a uniform geometric rate on

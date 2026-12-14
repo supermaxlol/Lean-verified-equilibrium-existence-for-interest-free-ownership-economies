@@ -1,5 +1,7 @@
 # Stage 644 — BeliefLink
 
+Status: PARTIAL
+
 File: [`formal/BeliefLink.lean`](../../formal/BeliefLink.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 **Closes:** two items, under spanning.

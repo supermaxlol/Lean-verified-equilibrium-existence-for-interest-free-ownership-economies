@@ -1,5 +1,7 @@
 # Stage 649: WindDownEmbed
 
+Status: PARTIAL
+
 File: [`formal/WindDownEmbed.lean`](../../formal/WindDownEmbed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 **Question (538/543/552 OPEN):** Can the wind-down branch be embedded in the equilibrium economy, so that failure is priced?

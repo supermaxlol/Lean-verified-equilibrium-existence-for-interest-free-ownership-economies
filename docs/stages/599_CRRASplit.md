@@ -1,5 +1,7 @@
 # Stage 599 — CRRASplit
 
+Status: PROVED
+
 File: [`formal/CRRASplit.lean`](../../formal/CRRASplit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 Stage 598 with households of any wealth (same γ, same beliefs). Final wealth scales (596 `scale`) and

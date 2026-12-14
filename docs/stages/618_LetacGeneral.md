@@ -1,5 +1,7 @@
 # Stage 618 — LetacGeneral
 
+Status: PROVED
+
 File: [`formal/LetacGeneral.lean`](../../formal/LetacGeneral.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 General Letac principle for an i.i.d. random map `T : A → Y → Y` on a complete metric space `Y`.

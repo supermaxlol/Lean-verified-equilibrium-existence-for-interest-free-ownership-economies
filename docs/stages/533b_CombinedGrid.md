@@ -1,5 +1,7 @@
 # Stage 533b: CombinedGrid
 
+Status: PROVED
+
 File: [`formal/CombinedGrid.lean`](../../formal/CombinedGrid.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 Label: **proved**, under the assumptions below.

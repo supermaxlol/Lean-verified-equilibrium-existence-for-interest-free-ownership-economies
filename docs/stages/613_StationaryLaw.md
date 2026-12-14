@@ -1,5 +1,7 @@
 # Stage 613 — StationaryLaw
 
+Status: PROVED
+
 File: [`formal/StationaryLaw.lean`](../../formal/StationaryLaw.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 It imports 612 and

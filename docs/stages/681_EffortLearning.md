@@ -1,5 +1,7 @@
 # Stage 681 — EffortLearning
 
+Status: PARTIAL
+
 File: [`formal/EffortLearning.lean`](../../formal/EffortLearning.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Managers' contract value `m_j` becomes a state variable, learned from realised unit payoffs:

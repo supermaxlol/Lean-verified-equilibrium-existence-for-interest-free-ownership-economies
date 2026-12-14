@@ -1,5 +1,7 @@
 # Stage 640 — StationaryDependent
 
+Status: PROVED
+
 File: [`formal/StationaryDependent.lean`](../../formal/StationaryDependent.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 **Setting.** Every household contributes ≥ ε; states form a two-sided sequence ω : ℤ → A with ANY dependence. X ω t = Zlim(past ω t), where past ω t lists the states before t (612's backward limit).

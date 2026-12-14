@@ -1,5 +1,7 @@
 # Stage 647: StrictRevealed
 
+Status: PARTIAL
+
 File: [`formal/StrictRevealed.lean`](../../formal/StrictRevealed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 12 linter warnings, not errors).
 
 **Question (Gap D):** Stage 637 rationalised each Debreu consumer `x_k(p) = w(p)(e_k − p_k p)` with a utility that is continuous, monotone and quasi-concave. Can that utility be made STRICTLY quasi-concave, so that each choice is unique?

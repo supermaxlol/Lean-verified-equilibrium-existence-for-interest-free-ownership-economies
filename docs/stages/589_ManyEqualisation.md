@@ -1,5 +1,7 @@
 # Stage 589: ManyEqualisation
 
+Status: PROVED
+
 File: [`formal/ManyEqualisation.lean`](../../formal/ManyEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 21 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

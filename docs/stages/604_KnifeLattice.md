@@ -1,5 +1,7 @@
 # Stage 604 — KnifeLattice
 
+Status: PARTIAL
+
 File: [`formal/KnifeLattice.lean`](../../formal/KnifeLattice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Exact return for every lattice knife edge (moves k·h, k ∈ ℤ, mean zero, some move nonzero), including moves that

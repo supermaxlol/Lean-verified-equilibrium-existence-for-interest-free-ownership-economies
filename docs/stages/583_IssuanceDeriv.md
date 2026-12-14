@@ -1,5 +1,7 @@
 # Stage 583: IssuanceDeriv
 
+Status: PARTIAL
+
 File: [`formal/IssuanceDeriv.lean`](../../formal/IssuanceDeriv.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved** (a reduction theorem).

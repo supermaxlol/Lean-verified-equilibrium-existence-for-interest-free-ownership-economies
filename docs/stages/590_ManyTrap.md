@@ -1,5 +1,7 @@
 # Stage 590: ManyTrap
 
+Status: PROVED
+
 File: [`formal/ManyTrap.lean`](../../formal/ManyTrap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.

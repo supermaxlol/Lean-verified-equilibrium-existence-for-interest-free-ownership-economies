@@ -1,5 +1,7 @@
 # Stage 689 — Reserves
 
+Status: PROVED
+
 File: [`formal/Reserves.lean`](../../formal/Reserves.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 In stage 680 the claims fund is only the period's contributions, and whatever it does not pay out is handed back in the same period. Protection had no balance sheet over time. Here the fund keeps a share `lam ∈ [0,1]` of its unspent balance as a reserve `r ≥ 0`, which is added to the next period's fund.

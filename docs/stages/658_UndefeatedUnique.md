@@ -1,5 +1,7 @@
 # Stage 658: UndefeatedUnique
 
+Status: PROVED
+
 File: [`formal/UndefeatedUnique.lean`](../../formal/UndefeatedUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 **Question (653's tie rule):** Stage 524's `csel` chooses arbitrarily among the pooling rates that no rival defeats. Stage 653 needed an extra rule, "keep the anticipated rate", to make sure `csel` returns the foreseen rate. Is that rule needed?

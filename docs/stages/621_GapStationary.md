@@ -1,5 +1,7 @@
 # Stage 621 — GapStationary
 
+Status: PROVED
+
 File: [`formal/GapStationary.lean`](../../formal/GapStationary.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 25 linter warnings, not errors).
 
 Unique stationary share law and convergence in law when contribution gaps are unbounded.

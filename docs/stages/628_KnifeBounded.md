@@ -1,5 +1,7 @@
 # Stage 628 — KnifeBounded (any bounded move law)
 
+Status: PROVED
+
 File: [`formal/KnifeBounded.lean`](../../formal/KnifeBounded.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 **Statement.** Let the one-period log ratios X_i be real, i.i.d. and bounded by c, with mean zero and P(X_0 ≠ 0) > 0. Their law is otherwise arbitrary. Then almost surely the walk S_n:

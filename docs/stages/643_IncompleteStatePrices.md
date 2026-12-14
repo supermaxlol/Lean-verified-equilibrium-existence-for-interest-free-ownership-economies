@@ -1,5 +1,7 @@
 # Stage 643 — IncompleteStatePrices
 
+Status: PROVED
+
 File: [`formal/IncompleteStatePrices.lean`](../../formal/IncompleteStatePrices.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 ## What it corrects

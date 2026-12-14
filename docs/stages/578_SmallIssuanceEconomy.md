@@ -1,5 +1,7 @@
 # Stage 578: SmallIssuanceEconomy
 
+Status: PROVED
+
 File: [`formal/SmallIssuanceEconomy.lean`](../../formal/SmallIssuanceEconomy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
