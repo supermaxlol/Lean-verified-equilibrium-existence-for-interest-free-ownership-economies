@@ -1,5 +1,7 @@
 # Stage 890 — SincereVoting (strategic voters gain nothing from voting strategically)
 
+Status: PROVED
+
 File: [`formal/SincereVoting.lean`](../../formal/SincereVoting.lean) (6 audited declarations; imports Mathlib, `ForwardVoting`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 883 compared constant plans. A strategic voter might instead vote today to steer

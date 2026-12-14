@@ -1,5 +1,7 @@
 # Stage 858 — RadiiPolynomialCertifiedGE (Banach-space radii-polynomial certified equilibrium computation)
 
+Status: PROVED
+
 File: [`formal/RadiiPolynomialCertifiedGE.lean`](../../formal/RadiiPolynomialCertifiedGE.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.RadiiPolynomial`, The PaperLib contributors, Apache 2.0 license, with original ownership-GE bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

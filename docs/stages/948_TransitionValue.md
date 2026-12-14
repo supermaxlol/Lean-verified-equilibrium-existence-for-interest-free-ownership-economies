@@ -1,5 +1,7 @@
 # Stage 948: TransitionValue (the transition path is optimal)
 
+Status: PROVED
+
 File: [`formal/TransitionValue.lean`](../../formal/TransitionValue.lean) (3 audited declarations; imports Mathlib, `TransitionOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `log_cons`: `log c_t = log ((1 - α β) A) + α log K_t`.

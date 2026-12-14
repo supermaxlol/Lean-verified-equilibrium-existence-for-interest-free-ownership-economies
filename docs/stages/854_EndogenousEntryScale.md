@@ -1,5 +1,7 @@
 # Stage 854 — EndogenousEntryScale (endogenous enterprise entry, exit, scale, and the non-convex fixed-cost boundary)
 
+Status: PROVED
+
 File: [`formal/EndogenousEntryScale.lean`](../../formal/EndogenousEntryScale.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

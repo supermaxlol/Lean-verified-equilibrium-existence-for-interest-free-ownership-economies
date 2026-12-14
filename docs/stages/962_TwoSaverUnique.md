@@ -1,5 +1,7 @@
 # Stage 962: TwoSaverUnique (the two-saver split is unique)
 
+Status: PROVED
+
 File: [`formal/TwoSaverUnique.lean`](../../formal/TwoSaverUnique.lean) (2 audited declarations; imports Mathlib, `TwoSaverSplit`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Continuing Stage 961. Write `D(x) = κ₁ x + κ₂ (1 - x)` and `c = (1 - λ) γ / 2`.

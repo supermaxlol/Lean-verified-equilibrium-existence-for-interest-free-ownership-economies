@@ -1,5 +1,7 @@
 # Stage 925: UnequalLabour (wages with unequal labour)
 
+Status: PROVED
+
 File: [`formal/UnequalLabour.lean`](../../formal/UnequalLabour.lean) (3 audited declarations; imports Mathlib, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 921 split one unit of labour equally. Here household `i` supplies `ℓ_i > 0`, with

@@ -1,5 +1,7 @@
 # Stage 954: LabourIncomeEffect (who works less: the corner and the income effect)
 
+Status: PROVED
+
 File: [`formal/LabourIncomeEffect.lean`](../../formal/LabourIncomeEffect.lean) (4 audited declarations; imports Mathlib, `LabourChoice`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Continuing Stage 953.

@@ -1,5 +1,7 @@
 # Stage 896 — CashShareBidders (bidders who differ in cash)
 
+Status: PROVED
+
 File: [`formal/CashShareBidders.lean`](../../formal/CashShareBidders.lean) (4 audited declarations; imports Mathlib, `CashLimitedIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 894 treated the bidders as one pool of cash `C`. Here bidder `j` holds cash `c j ≥ 0`, with

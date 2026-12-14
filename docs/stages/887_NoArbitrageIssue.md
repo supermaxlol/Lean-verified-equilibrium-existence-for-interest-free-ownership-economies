@@ -1,5 +1,7 @@
 # Stage 887 — NoArbitrageIssue (the no-arbitrage issue price)
 
+Status: PROVED
+
 File: [`formal/NoArbitrageIssue.lean`](../../formal/NoArbitrageIssue.lean) (11 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 884 sold the pro-rata part of issuance at a price. The bids were a fixed rule. Here bidders

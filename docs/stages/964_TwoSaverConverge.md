@@ -1,5 +1,7 @@
 # Stage 964: TwoSaverConverge (the two-saver share path reaches the unique split from any start)
 
+Status: PROVED
+
 File: [`formal/TwoSaverConverge.lean`](../../formal/TwoSaverConverge.lean) (3 audited declarations; imports Mathlib, `TwoSaverMonotone`, `TwoSaverUnique`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Two households save the fractions `κ₁, κ₂ > 0`. New issuance grows the share base by `γ > 0`, and

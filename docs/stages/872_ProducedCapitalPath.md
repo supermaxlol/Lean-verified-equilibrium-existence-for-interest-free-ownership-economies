@@ -1,5 +1,7 @@
 # Stage 872 — ProducedCapitalPath (perfect-foresight ownership economy with an input-output technology)
 
+Status: PROVED
+
 File: [`formal/ProducedCapitalPath.lean`](../../formal/ProducedCapitalPath.lean) (2 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

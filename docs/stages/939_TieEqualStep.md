@@ -1,5 +1,7 @@
 # Stage 939: TieEqualStep (tied savers with equal saving fractions: one step)
 
+Status: PROVED
+
 File: [`formal/TieEqualStep.lean`](../../formal/TieEqualStep.lean) (8 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 930 showed that under a tie at the top patience, resting ownership is not pinned down by

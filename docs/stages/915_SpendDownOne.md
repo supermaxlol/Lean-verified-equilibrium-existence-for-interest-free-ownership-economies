@@ -1,5 +1,7 @@
 # Stage 915: SpendDownOne (spending down wealth above the grant)
 
+Status: PARTIAL
+
 File: [`formal/SpendDownOne.lean`](../../formal/SpendDownOne.lean) (5 audited declarations; imports Mathlib, `ConstrainedEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 The plan saves `s` at date 0 and nothing after: consumption `W0 - s`, then `R s + y`, then `y`.

@@ -1,5 +1,7 @@
 # Stage 895 — ZeroSumShortfall (a cash shortfall is a pure transfer)
 
+Status: PROVED
+
 File: [`formal/ZeroSumShortfall.lean`](../../formal/ZeroSumShortfall.lean) (4 audited declarations; imports Mathlib, `CashLimitedIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 894 showed that when bidders are short of cash, buyers gain and existing units lose value.

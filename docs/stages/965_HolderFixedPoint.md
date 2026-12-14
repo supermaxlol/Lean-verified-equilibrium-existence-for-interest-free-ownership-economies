@@ -1,5 +1,7 @@
 # Stage 965: HolderFixedPoint (total labour when the holder's hours feed back into its income)
 
+Status: PROVED
+
 File: [`formal/HolderFixedPoint.lean`](../../formal/HolderFixedPoint.lean) (6 audited declarations; imports Mathlib, `LabourIncomeEffect`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Wage-only households supply the total `L_w > 0` (Stage 957). The capital holder chooses hours as

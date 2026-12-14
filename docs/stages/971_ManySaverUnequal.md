@@ -1,5 +1,7 @@
 # Stage 971: ManySaverUnequal (many savers: equal saving gives equal shares, unequal saving does not)
 
+Status: PROVED
+
 File: [`formal/ManySaverUnequal.lean`](../../formal/ManySaverUnequal.lean) (3 audited declarations; imports Mathlib, `ManySaverOrder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stages 967 and 970, with a stationary split `s` on the simplex.

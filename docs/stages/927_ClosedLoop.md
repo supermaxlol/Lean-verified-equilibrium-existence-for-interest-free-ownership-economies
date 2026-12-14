@@ -1,5 +1,7 @@
 # Stage 927: ClosedLoop (production, wages, saving, ownership and reinvestment in one stationary state)
 
+Status: PROVED
+
 File: [`formal/ClosedLoop.lean`](../../formal/ClosedLoop.lean) (1 audited declarations; imports Mathlib, `ConstrainedJointState`, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 This stage puts the stationary pieces on one statement, with nothing about prices or incomes

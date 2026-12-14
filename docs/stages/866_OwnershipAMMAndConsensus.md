@@ -1,5 +1,7 @@
 # Stage 866 — OwnershipAMMAndConsensus (interest-free CFMM secondary-share liquidity and Aumann attester consensus)
 
+Status: PROVED
+
 File: [`formal/OwnershipAMMAndConsensus.lean`](../../formal/OwnershipAMMAndConsensus.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Probability.Finance.MarketMaker` and `PaperLib.Probability.AumannAgreement`, The PaperLib contributors, Apache 2.0 license, with CFMM liquidity and attester consensus bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

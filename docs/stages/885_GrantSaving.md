@@ -1,5 +1,7 @@
 # Stage 885 — GrantSaving (saving and issuance on one path)
 
+Status: PARTIAL
+
 File: [`formal/GrantSaving.lean`](../../formal/GrantSaving.lean) (11 audited declarations; imports Mathlib, `FixedPointTheorems.brouwer`, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 882 had households save optimally, and it had issuance with an equal grant. It did not put

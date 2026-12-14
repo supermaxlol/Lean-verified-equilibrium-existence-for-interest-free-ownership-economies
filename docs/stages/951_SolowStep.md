@@ -1,5 +1,7 @@
 # Stage 951: SolowStep (partial depreciation: the one-step map)
 
+Status: PROVED
+
 File: [`formal/SolowStep.lean`](../../formal/SolowStep.lean) (6 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 945 to 948 needed full depreciation. Here `0 < δ ≤ 1`. Reinvest a fixed share `s` of

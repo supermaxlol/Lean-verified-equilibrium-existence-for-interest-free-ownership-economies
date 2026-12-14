@@ -1,5 +1,7 @@
 # Stage 978: JointHolderHours (the holder's hours in the joint stationary state)
 
+Status: PROVED
+
 File: [`formal/JointHolderHours.lean`](../../formal/JointHolderHours.lean) (3 audited declarations; imports Mathlib, `HolderIdleThreshold`, `HolderHoursResponse`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Combine Stage 974 (holder hours `L* - L_w = (w - φρL_w)/((1+φ)w + φρ)`) with Stage 976 (`ρ/w`

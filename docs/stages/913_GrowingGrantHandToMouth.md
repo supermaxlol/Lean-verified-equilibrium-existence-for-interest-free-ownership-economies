@@ -1,5 +1,7 @@
 # Stage 913: GrowingGrantHandToMouth (consuming growing grants)
 
+Status: PROVED
+
 File: [`formal/GrowingGrantHandToMouth.lean`](../../formal/GrowingGrantHandToMouth.lean) (5 audited declarations; imports Mathlib, `ConstrainedEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Grants `g_t = y (1 + γ)^t`.

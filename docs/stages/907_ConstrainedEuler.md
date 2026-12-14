@@ -1,5 +1,7 @@
 # Stage 907: ConstrainedEuler (saving under the no-borrowing limit)
 
+Status: PROVED
+
 File: [`formal/ConstrainedEuler.lean`](../../formal/ConstrainedEuler.lean) (6 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 A household chooses savings `a_t ≥ 0` (no borrowing). Consumption is `c_0 = W_0 - a_0` and

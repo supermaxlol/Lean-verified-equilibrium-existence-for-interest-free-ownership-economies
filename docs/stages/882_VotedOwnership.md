@@ -1,5 +1,7 @@
 # Stage 882 — VotedOwnership (shares as a distribution, saving from patience, a vote on the rule)
 
+Status: PROVED
+
 File: [`formal/VotedOwnership.lean`](../../formal/VotedOwnership.lean) (13 audited declarations; imports Mathlib and `SaverOptimalityAll`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

@@ -1,5 +1,7 @@
 # Stage 856 — PriceOfTimeAndRiba (price of time without ribā: Theorems A–D and incomplete equity-only markets)
 
+Status: PROVED
+
 File: [`formal/PriceOfTimeAndRiba.lean`](../../formal/PriceOfTimeAndRiba.lean) (7 audited declarations; imports OwnershipLiquidityEfficiency, RiskSharingContracts, CRRAOwnershipLimit, PriceSeparation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

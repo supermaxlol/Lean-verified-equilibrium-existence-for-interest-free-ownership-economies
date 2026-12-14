@@ -1,5 +1,7 @@
 # Stage 900 — CreditClosesGap (interest-free credit closes the gap)
 
+Status: PROVED
+
 File: [`formal/CreditClosesGap.lean`](../../formal/CreditClosesGap.lean) (5 audited declarations; imports Mathlib, `CashTransferFormula`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 894 left borrowing to bid open. Here bidders may add an interest-free credit line `B ≥ 0`

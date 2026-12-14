@@ -1,5 +1,7 @@
 # Stage 958: HolderLabour (the capital holder works less)
 
+Status: PROVED
+
 File: [`formal/HolderLabour.lean`](../../formal/HolderLabour.lean) (3 audited declarations; imports Mathlib, `LabourIncomeEffect`, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 At the stationary state of Stage 922 the most patient household holds `K = K*_δ` and earns the net

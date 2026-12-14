@@ -1,5 +1,7 @@
 # Stage 891 — ShareWeightedVoting (one share, one vote: the voted rule still never changes)
 
+Status: PROVED
+
 File: [`formal/ShareWeightedVoting.lean`](../../formal/ShareWeightedVoting.lean) (4 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 890 fixed the voting weights. Here each household votes with its current share, so the

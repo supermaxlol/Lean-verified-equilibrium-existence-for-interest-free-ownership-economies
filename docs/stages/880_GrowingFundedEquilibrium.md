@@ -1,5 +1,7 @@
 # Stage 880 — GrowingFundedEquilibrium (a growing equilibrium with a fund that owns enterprises)
 
+Status: PROVED
+
 File: [`formal/GrowingFundedEquilibrium.lean`](../../formal/GrowingFundedEquilibrium.lean) (4 audited declarations; imports Stages 876, 878 and 879). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

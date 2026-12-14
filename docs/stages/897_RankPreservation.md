@@ -1,5 +1,7 @@
 # Stage 897 — RankPreservation (the joint path keeps rank order)
 
+Status: PROVED
+
 File: [`formal/RankPreservation.lean`](../../formal/RankPreservation.lean) (5 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 893 settled equal patience. With unequal patience and three or more households,

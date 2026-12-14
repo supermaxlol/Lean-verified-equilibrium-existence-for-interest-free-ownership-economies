@@ -1,5 +1,7 @@
 # Stage 983: EulerDirection (which way consumption moves along an Euler path)
 
+Status: PROVED
+
 File: [`formal/EulerDirection.lean`](../../formal/EulerDirection.lean) (5 audited declarations; imports Mathlib, `RamseySufficient`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 980, with `0 ≤ δ` and `0 < β < 1`.

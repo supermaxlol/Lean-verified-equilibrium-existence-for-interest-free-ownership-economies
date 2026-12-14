@@ -1,5 +1,7 @@
 # Stage 864 — StrategyProofAllocationVCG (strategy-proof VCG / Clarke project allocation and Gale–Shapley stable matching)
 
+Status: PROVED
+
 File: [`formal/StrategyProofAllocationVCG.lean`](../../formal/StrategyProofAllocationVCG.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.VickreyClarkeGroves`, `PaperLib.GameTheory.QuasilinearVCG`, and `PaperLib.GameTheory.StableMatching`, The PaperLib contributors, Apache 2.0 license, with ownership allocation and matching bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

@@ -1,5 +1,7 @@
 # Stage 972: CommonSavingShock (a common shock to saving does not move ownership)
 
+Status: PROVED
+
 File: [`formal/CommonSavingShock.lean`](../../formal/CommonSavingShock.lean) (4 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Households save the fractions `θ_t κ_i`: a common factor `θ_t ≠ 0` that may change every period,

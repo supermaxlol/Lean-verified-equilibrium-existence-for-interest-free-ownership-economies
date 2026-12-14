@@ -1,5 +1,7 @@
 # Stage 893 — EqualPatienceN (equal patience with any number of households)
 
+Status: PROVED
+
 File: [`formal/EqualPatienceN.lean`](../../formal/EqualPatienceN.lean) (7 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 885 proved a resting share distribution exists for any number of households. Stage 888

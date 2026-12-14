@@ -1,5 +1,7 @@
 # Stage 956: UnequalSaveTakeover (under pro-rata issuance the most frugal saver takes everything)
 
+Status: PROVED
+
 File: [`formal/UnequalSaveTakeover.lean`](../../formal/UnequalSaveTakeover.lean) (3 audited declarations; imports Mathlib, `UnequalSaveClosed`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Continuing Stage 955 (`λ = 1`, fixed saving fractions `κ i > 0`). Let household `i0` save the

@@ -1,5 +1,7 @@
 # Stage 879 — BalancedGrowth (growth at a positive rate)
 
+Status: PROVED
+
 File: [`formal/BalancedGrowth.lean`](../../formal/BalancedGrowth.lean) (4 audited declarations; imports Mathlib and Stage 876). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

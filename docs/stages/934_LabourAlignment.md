@@ -1,5 +1,7 @@
 # Stage 934: LabourAlignment (ownership follows labour income)
 
+Status: PROVED
+
 File: [`formal/LabourAlignment.lean`](../../formal/LabourAlignment.lean) (3 audited declarations; imports Mathlib, `LabourIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Combine Stage 925 (household `i` earns `ℓ_i w`) with Stage 929 (issuance weighted by `ℓ`). In the

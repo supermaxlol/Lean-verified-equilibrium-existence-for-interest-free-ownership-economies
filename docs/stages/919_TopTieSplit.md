@@ -1,5 +1,7 @@
 # Stage 919: TopTieSplit (ties at the top patience)
 
+Status: NEGATIVE
+
 File: [`formal/TopTieSplit.lean`](../../formal/TopTieSplit.lean) (2 audited declarations; imports Mathlib, `StationaryHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 908 built the stationary state with one most patient household. Here several households

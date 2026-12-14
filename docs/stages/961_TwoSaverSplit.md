@@ -1,5 +1,7 @@
 # Stage 961: TwoSaverSplit (two savers, unequal fractions, an equal part of issuance: a stationary split)
 
+Status: PROVED
+
 File: [`formal/TwoSaverSplit.lean`](../../formal/TwoSaverSplit.lean) (3 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 956 left open the case of unequal saving fractions when part of new issuance is shared

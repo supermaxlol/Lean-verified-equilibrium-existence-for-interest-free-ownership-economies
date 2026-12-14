@@ -1,5 +1,7 @@
 # Stage 883 — ForwardVoting (forward-looking voters on the issuance rule)
 
+Status: PROVED
+
 File: [`formal/ForwardVoting.lean`](../../formal/ForwardVoting.lean) (17 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 882 let households vote on the issuance rule one date at a time. Each voter looked only at

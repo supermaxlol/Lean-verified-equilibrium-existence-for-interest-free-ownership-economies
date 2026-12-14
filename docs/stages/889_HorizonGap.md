@@ -1,5 +1,7 @@
 # Stage 889 — HorizonGap (the finite-horizon gap, exactly, and how fast it closes)
 
+Status: PROVED
+
 File: [`formal/HorizonGap.lean`](../../formal/HorizonGap.lean) (8 audited declarations; imports Mathlib, `HorizonConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 886 proved that the horizon-`N` plans converge to the long-run plans as `N` grows. It

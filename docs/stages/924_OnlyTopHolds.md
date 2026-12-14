@@ -1,5 +1,7 @@
 # Stage 924: OnlyTopHolds (only the most patient hold capital)
 
+Status: NEGATIVE
+
 File: [`formal/OnlyTopHolds.lean`](../../formal/OnlyTopHolds.lean) (3 audited declarations; imports Mathlib, `StationaryHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 908 showed that the most patient household holding all capital is a stationary state.

@@ -1,5 +1,7 @@
 # Stage 912: RestingEquality (unequal shares at rest come only from unequal patience)
 
+Status: PROVED
+
 File: [`formal/RestingEquality.lean`](../../formal/RestingEquality.lean) (4 audited declarations; imports Mathlib, `StationaryUniqueN`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `equal_simplex`, `equal_split_fixed`: with equal patience the equal split is at rest.

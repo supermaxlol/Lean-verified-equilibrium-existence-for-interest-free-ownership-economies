@@ -1,5 +1,7 @@
 # Stage 920: SpendDownGeometric (spending down over many dates)
 
+Status: PARTIAL
+
 File: [`formal/SpendDownGeometric.lean`](../../formal/SpendDownGeometric.lean) (3 audited declarations; imports Mathlib, `ConstrainedEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 915 proved a one-date spend-down plan optimal. Here the household may save for any number

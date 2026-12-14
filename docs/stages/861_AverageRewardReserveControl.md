@@ -1,5 +1,7 @@
 # Stage 861 — AverageRewardReserveControl (undiscounted average-reward Bellman span contractions for reserve control)
 
+Status: PROVED
+
 File: [`formal/AverageRewardReserveControl.lean`](../../formal/AverageRewardReserveControl.lean) (6 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Control.MarkovDecision.SpanContraction`, The PaperLib contributors, Apache 2.0 license, with undiscounted reserve-control bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

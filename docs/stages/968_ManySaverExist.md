@@ -1,5 +1,7 @@
 # Stage 968: ManySaverExist (many savers: a stationary split exists)
 
+Status: PROVED
+
 File: [`formal/ManySaverExist.lean`](../../formal/ManySaverExist.lean) (3 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 967: `n` households with saving fractions `κ_i > 0`, issuance `γ > 0`, and the

@@ -1,5 +1,7 @@
 # Stage 873 — FundedProducedPath (a constitutional fund inside the produced-capital path)
 
+Status: PROVED
+
 File: [`formal/FundedProducedPath.lean`](../../formal/FundedProducedPath.lean) (3 audited declarations; imports ProducedCapitalPath). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

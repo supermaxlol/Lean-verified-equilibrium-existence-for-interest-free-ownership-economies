@@ -1,5 +1,7 @@
 # Stage 888 — TwoHouseholdJoint (two households: one resting point, reached from every start)
 
+Status: PROVED
+
 File: [`formal/TwoHouseholdJoint.lean`](../../formal/TwoHouseholdJoint.lean) (15 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 885 proved that the joint saving-and-issuance map has a resting share distribution, by

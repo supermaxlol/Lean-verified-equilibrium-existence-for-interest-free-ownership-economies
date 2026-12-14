@@ -1,5 +1,7 @@
 # Stage 979: RamseyConcave (resources with partial depreciation are concave in capital)
 
+Status: PROVED
+
 File: [`formal/RamseyConcave.lean`](../../formal/RamseyConcave.lean) (2 audited declarations; imports Mathlib, `TransitionOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 With depreciation `0 ≤ δ`, capital `K` yields the resources `f(K) = A K^α + (1 - δ) K` for

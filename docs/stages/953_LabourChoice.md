@@ -1,5 +1,7 @@
 # Stage 953: LabourChoice (labour chosen, not given)
 
+Status: PROVED
+
 File: [`formal/LabourChoice.lean`](../../formal/LabourChoice.lean) (5 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 So far labour weights were primitives. Here a household chooses how much to work. It has

@@ -1,5 +1,7 @@
 # Stage 926: SpendDownOneExists (when the one-date spend-down applies)
 
+Status: PROVED
+
 File: [`formal/SpendDownOneExists.lean`](../../formal/SpendDownOneExists.lean) (2 audited declarations; imports Mathlib, `SpendDownOne`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 915 proved the one-date plan optimal under conditions on the saving `s`. Here the

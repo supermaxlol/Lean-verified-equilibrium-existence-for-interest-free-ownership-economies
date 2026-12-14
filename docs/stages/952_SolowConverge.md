@@ -1,5 +1,7 @@
 # Stage 952: SolowConverge (partial depreciation: convergence from any start)
 
+Status: PROVED
+
 File: [`formal/SolowConverge.lean`](../../formal/SolowConverge.lean) (4 audited declarations; imports Mathlib, `SolowStep`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Iterate the map of Stage 951, `K_{t+1} = s A K_t^α + (1 - δ) K_t`, from any `K_0 > 0`.

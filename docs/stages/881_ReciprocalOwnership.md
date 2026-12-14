@@ -1,5 +1,7 @@
 # Stage 881 — ReciprocalOwnership (issuance rules that respond to the distribution they create)
 
+Status: PROVED
+
 File: [`formal/ReciprocalOwnership.lean`](../../formal/ReciprocalOwnership.lean) (9 audited declarations; imports Mathlib only). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

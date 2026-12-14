@@ -1,5 +1,7 @@
 # Stage 937: DynamicEfficiency (no over-accumulation)
 
+Status: PROVED
+
 File: [`formal/DynamicEfficiency.lean`](../../formal/DynamicEfficiency.lean) (4 audited declarations; imports Mathlib, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 The golden-rule stock `K_gold = (α A / δ)^(1 / (1 - α))` is where the marginal product of capital
