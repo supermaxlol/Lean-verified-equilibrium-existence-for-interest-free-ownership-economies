@@ -75,7 +75,10 @@ named, checkable hypothesis with a witness.
    supply attainability, 1251 funding by construction, 1252
    receipts/haircut identities, 1253 menu successor validity,
    1255 consistency and clearing as conclusions.
-5. `boundaries_wave11` (NEGATIVE) — bundled retained opens in
+5. `boundaries_wave11` (NEGATIVE) — bundled retained opens,
+   including the Stage 1247 audit (`SuppliedConsistencyAudit`:
+   supplied consistency contradictory, boundary signs degenerate),
+   in
    landed form: condition necessity (1255), median blocking
    (1253), equalisation non-persistence (1251), slack not
    entry-stable (1250), recognition gap unfundable (1252),

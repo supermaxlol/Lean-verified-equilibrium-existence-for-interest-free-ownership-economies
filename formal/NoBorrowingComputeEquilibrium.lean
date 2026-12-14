@@ -240,7 +240,7 @@ theorem constraint_wedge {H : Type*} [Fintype H]
   refine ⟨?_, ?_, fun i hi => ?_⟩
   · rw [← sum_add_distrib]
     exact sum_congr rfl fun i _ => by
-      rcases le_or_lt 0 (desiredSaving β R (W i) (y i)) with h | h
+      rcases le_or_gt 0 (desiredSaving β R (W i) (y i)) with h | h
       · rw [max_eq_right h, max_eq_left (by linarith : -desiredSaving β R (W i) (y i) ≤ 0)]
         ring
       · rw [max_eq_left h.le, max_eq_right (by linarith : (0:ℝ) ≤ -desiredSaving β R (W i) (y i))]
@@ -306,7 +306,7 @@ theorem relaxation_limit {H : Type*} [Fintype H]
     (Rg := Rg) (Rc := Rc) (savings := savings) (retained := retained)
     (g := g) (c := c) hfund hg hc hden hopt
   exact ⟨fun i => max_eq_right (hdes i),
-    Set.eq_empty_of_forall_not_mem fun i hi => not_lt.2 (hdes i) hi,
+    Set.eq_empty_iff_forall_notMem.2 fun i hi => not_lt.2 (hdes i) hi,
     halloc.1, halloc.2.1, halloc.2.2.1⟩
 
 /-- **NEGATIVE: Euler equality is false for a constrained household.** When

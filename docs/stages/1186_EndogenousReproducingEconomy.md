@@ -39,7 +39,8 @@ wedge, complementary slackness).
   log not generic, 1179 fixed labour, 1180 ownership not insurance,
   1181 no interior stationary distribution, 1182 supplied allocation,
   1184 stationary not free, 1185 clearing not stability, 1146 owners
-  not pinned. The 1183 boundary is deferred with that stage.
+  not pinned. The 1183 boundary is `no_borrowing_boundary`, by
+  citation of Stage 1183.
 - `regressions`: full depreciation / log / `γ = 0` predecessor forms
   (1184); `γ = 0` recovers Stage 1131 capital, `C = 0` with `γ > 0`
   does not recover the two-factor economy (1176).
@@ -55,14 +56,14 @@ wedge, complementary slackness).
 | Endogenous households: labour | proved, aggregate supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
 | Endogenous households: portfolio allocation | proved | 1182 return equalisation + interior optimum |
 | Endogenous households: worker saving feedback | proved (dated), not bound into stationary tuple | 1180 `saving_feedback`, `worker_policy` |
-| No-borrowing KKT in equilibrium | **supplied** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183, **not landed** — flagged for binding |
+| No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_equilibrium` (landed), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
 | Endogenous firms: compute input demand | proved | 1169 firm-optimal demand in clearing |
 | Endogenous firms: dispatch/clearing of operators | proved at predecessor level, not re-joined | 1154/1155 stand separately; not fields of `Wave4Eq` |
 | Ownership issuance/retained/distributions/claims | proved at predecessor level; distribution supplied | 1126/1144/1181/1182; shares, patience types and aggregate patience supplied to 1184 |
 | Financing from actual saving + retained, no debt, no external inflow | proved | 1173 funding identity in 1184; `acceptance_tests` |
 | Joint clearing goods/labour/compute | proved | 1174 `JointClearing` field; spending = Euler share derived |
 | Positive stationary reproduction path | proved | 1184 `stationary_exists`, aggregates unique |
-| Dynamic consistency | proved for landed margins | 1185 via `dynamic_leg`; borrowing wedge conjunct deferred to 1183 |
+| Dynamic consistency | proved for landed margins | 1185 via `dynamic_leg`; borrowing wedge cited in `no_borrowing_boundary`, binding to dated leg supplied |
 | Convergence to stationary state | **partially proved / binding deferred** | 1185 leg limits via `convergence_leg`; identification of limits with the 1184 tuple not yet proved |
 | Worked example, explicit parameters | proved | `worked_example_wave4` |
 | Verification: joint compile, axiom audit, fresh full build, manifest | release gate | not a theorem; run at freeze |
@@ -97,19 +98,21 @@ identities, acceptance properties, worked-example values, boundaries.
    `ProductiveComputeEq`. The landed Stage 1184 `Wave4Eq` is strictly
    richer (partial depreciation, CRRA, chosen hours, distribution,
    portfolio) and is what the structure wraps.
-2. Stage 1183 has not landed (no `NoBorrowingComputeEquilibrium` in
-   `formal/`), so the no-borrowing leg is a supplied hypothesis
-   (wealth/wedge/complementary slackness), flagged for binding. Stage
-   1180's `worker_policy` does provide single-agent KKT optimality;
-   equilibrium coexistence of constrained and unconstrained households
-   remains Stage 1183.
+2. Stage 1183 has landed (`NoBorrowingComputeEquilibrium`:
+   `kkt_equilibrium`, `constraint_wedge`,
+   `unconstrained_euler_false`) and is imported here;
+   `no_borrowing_boundary` cites its NEGATIVE leg. The remaining
+   supplied step is binding Stage 1183's equilibrium plans to this
+   stage's stationary tuple, so the `wealth`/`wedge` fields stay
+   named hypotheses. Stage 1180's `worker_policy` provides
+   single-agent KKT optimality.
 3. Stage 1185's convergence limits are the inherited legs' own limits,
    with binding to the Stage 1184 tuple explicitly deferred there.
    The capstone therefore does not claim convergence to the stationary
    tuple; that identification is an open binding step, scored above.
 4. Welfare is stated at landed strength (intratemporal optimality +
    wedge accounting), not transition-versus-stationary utility
-   comparison, which binds with Stage 1183.
+   comparison, which binds with Stage 1183's plans.
 
 ## Not claimed
 
