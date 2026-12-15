@@ -589,7 +589,7 @@ theorem constant_regression
   refine ⟨fun s => ⟨by rw [hconst], by simp [contingentLam, hconst]⟩,
     fun σ t => by rw [datedRule, hconst],
     fun w a T =>
-      ((ComputeConstitutionalAmendments.amendment_validity
+      ((ComputeConstitutionalAmendments.amendment_validity.{u_2, 0, 0}
         (ι := ι)).2.1 w k a T).1,
     fun c' s => by
       have hs : s = 0 := Subsingleton.elim s 0
