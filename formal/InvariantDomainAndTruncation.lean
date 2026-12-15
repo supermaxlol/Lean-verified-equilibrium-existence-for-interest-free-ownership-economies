@@ -474,6 +474,7 @@ theorem domain_not_attracting
         (fun t => ComputeCapacityCycles.cycleK δc (2 - δc) Kcstar
           Kc0 t)
         Filter.atTop (𝓝 Kcstar) := by
+  classical
   obtain ⟨σ, hσ0, hσfeas, hσstep, hdecay, -⟩ :=
     ComputeFeasibleStateInvariant.feasible_not_viable par V tr s0 hs0
       hx hKc0
@@ -532,12 +533,12 @@ theorem domain_regressions :
       hA hα hβ hγ hγ1 hαγ huc hK hC hbill hKeq, ?_⟩
   intro S instS tech π h Kc0 Ilo Ihi δlo δhi hδlo hδle hδhi hδ hIlo
     hIhi hI hK0lo hK0hi t
-  exact (StochasticComputeCapitalPolicy.band_invariant_compute tech π
+  exact ⟨(StochasticComputeCapitalPolicy.band_invariant_compute tech π
     h Kc0 Ilo Ihi δlo δhi hδlo hδle hδhi hδ hIlo hIhi hI
-    ⟨hK0lo, hK0hi⟩ t).1 ∧
+    ⟨hK0lo, hK0hi⟩ t).1,
     (StochasticComputeCapitalPolicy.band_invariant_compute tech π h
       Kc0 Ilo Ihi δlo δhi hδlo hδle hδhi hδ hIlo hIhi hI
-      ⟨hK0lo, hK0hi⟩ t).2.1
+      ⟨hK0lo, hK0hi⟩ t).2.1⟩
 
 #print axioms InvariantDomainAndTruncation.domain_regressions
 
