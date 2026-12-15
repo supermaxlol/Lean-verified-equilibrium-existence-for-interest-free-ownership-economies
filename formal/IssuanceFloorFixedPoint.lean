@@ -279,6 +279,7 @@ theorem floor_eq_iff
   rw [← hi]
   constructor
   · intro h
+    rw [hi]
     have h1 : (1 + lam * γ) * (β i * x i / ∑ j, β j * x j) = 0 := by
       have h2 := (div_eq_div_iff
         (by linarith : (1 : ℝ) + γ ≠ 0)
@@ -290,6 +291,8 @@ theorem floor_eq_iff
     · nlinarith
     · exact (div_eq_zero_iff.1 h3).resolve_right hB.ne'
   · intro h
+    rw [hi] at h
+    dsimp only
     rw [h]
     simp
 
@@ -587,7 +590,7 @@ theorem smoothed_vote_fixed_point
     refine continuousOn_pi.2 fun i => ?_
     have hsave : ContinuousOn
         (fun s : I → ℝ => β i * s i / ∑ j, β j * s j) S :=
-      (continuousOn_const.mul (continuousOn_apply i)).div
+      (continuousOn_const.mul (continuous_apply i).continuousOn).div
         hBc.continuousOn
         fun s hs => (GrantSaving.weight_pos β s hβ hs).ne'
     have hstep : ContinuousOn

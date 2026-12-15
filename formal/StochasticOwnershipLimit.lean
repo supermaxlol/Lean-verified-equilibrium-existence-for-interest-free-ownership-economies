@@ -186,7 +186,9 @@ theorem luck_concentrates :
   refine ⟨by
     norm_num [CaptureConcentration.herf, luckStart,
       Fin.sum_univ_two], fun s => ?_⟩
-  fin_cases s
+  have hs : s = 0 ∨ s = 1 :=
+    Fin.exists_fin_two.mp ⟨s, rfl⟩
+  obtain rfl | rfl := hs
   · rw [luck_step_values.1]
     refine ⟨by
       norm_num [CaptureConcentration.herf, Fin.sum_univ_two],
@@ -278,7 +280,9 @@ theorem floor_blocks_luck {f : ℝ} (hf : 1 / 3 < f) :
       ¬ ∀ i : Fin 2,
         f ≤ returnStep (luckReturns s) luckStart i := by
   intro s hall
-  fin_cases s
+  have hs : s = 0 ∨ s = 1 :=
+    Fin.exists_fin_two.mp ⟨s, rfl⟩
+  obtain rfl | rfl := hs
   · have h := hall 1
     rw [luck_step_values.1] at h
     norm_num at h

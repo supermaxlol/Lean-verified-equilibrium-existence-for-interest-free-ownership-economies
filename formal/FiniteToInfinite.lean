@@ -277,7 +277,7 @@ theorem canonical_path
           rule.nextOf (canonicalState par b Good rule s0 t) := by
         show rule.nextOf^[t + 1] s0 =
           rule.nextOf (rule.nextOf^[t] s0)
-        rw [Function.iterate_succ_apply]
+        rw [Function.iterate_succ_apply']
       rw [hsucc]
       exact (rule.good _ iht).2.2
   intro t
@@ -292,7 +292,7 @@ theorem canonical_path
         rule.nextOf (canonicalState par b Good rule s0 t) := by
       show rule.nextOf^[t + 1] s0 =
         rule.nextOf (rule.nextOf^[t] s0)
-      rw [Function.iterate_succ_apply]
+      rw [Function.iterate_succ_apply']
     rw [hsucc]
     exact (rule.good _ ht).2.1
   exact ⟨ht, hdom, hregime,
@@ -355,7 +355,7 @@ theorem finite_family_coherent
       ∀ (T T' t : ℕ), t ≤ min T T' →
         (eq T).state t = (eq T').state t ∧
         (eq T).sel t = (eq T').sel t ∧
-        projState (eq T).state t = projState (eq T').state t := by
+        projState ((eq T).state t) = projState ((eq T').state t) := by
   have hpath := canonical_path par V menu b Good hGood rule s0
     hs0 hbK hbKc
   refine ⟨fun T => ⟨canonicalState par b Good rule s0,
@@ -395,7 +395,7 @@ theorem finite_to_infinite_limit
       (inf : InfiniteEndogenousEquilibrium (P := P) par menu b),
       inf.state 0 = s0 ∧
       (∀ (T t : ℕ), t ≤ T →
-        projState (eq T).state t = projState (inf.state t)) ∧
+        projState ((eq T).state t) = projState (inf.state t)) ∧
       ∀ t : ℕ,
         Filter.Tendsto (fun T : ℕ => ((eq T).state t).K)
           Filter.atTop (nhds (inf.state t).K) ∧
@@ -621,6 +621,7 @@ theorem infinite_existence_uniqueness_scope
     menu b Good hGood rule s0 hs0 hbK hbKc
   refine ⟨⟨inf, hinf0⟩, fun rule inf inf' h h' t => ?_⟩
   rw [h, h']
+  exact ⟨rfl, rfl⟩
 
 #print axioms FiniteToInfinite.infinite_existence_uniqueness_scope
 
@@ -647,8 +648,8 @@ theorem finite_to_infinite_witness :
       (∃ eq : ∀ T : ℕ, EndogenousEquilibrium (P := Unit) par menu b T,
         (∀ T : ℕ, (eq T).state 0 = s0) ∧
         ∀ (T T' t : ℕ), t ≤ min T T' →
-          projState (eq T).state t =
-            projState (eq T').state t) ∧
+          projState ((eq T).state t) =
+            projState ((eq T').state t)) ∧
       (∃ inf : InfiniteEndogenousEquilibrium (P := Unit) par menu b,
         inf.state 0 = s0 ∧
         ∀ t : ℕ, inf.price t =

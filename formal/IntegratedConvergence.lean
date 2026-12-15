@@ -127,11 +127,10 @@ theorem gap_tendsto {v : ℕ → ℝ} {L q : ℝ} (hq0 : 0 ≤ q)
     have h := (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const
       |v 0 - L|
     simpa using h
-  have hsqueeze : Tendsto (fun t => |v t - L|) atTop (𝓝 0) :=
-    squeeze_zero (fun t => abs_nonneg _) hbound hlim
   have hsub : Tendsto (fun t => v t - L) atTop (𝓝 0) :=
-    tendsto_zero_iff_abs_tendsto_zero.mpr hsqueeze
-  have := hsub.add tendsto_const_nhds (x := L)
+    squeeze_zero_norm
+      (fun t => by rw [Real.norm_eq_abs]; exact hbound t) hlim
+  have := hsub.add (tendsto_const_nhds (x := L))
   simpa using this
 
 #print axioms IntegratedConvergence.gap_tendsto
@@ -288,7 +287,8 @@ theorem convergence_rate (par : ComputeEquilibriumParams I κ J)
     intro t
     rw [B.reduced t]
     exact B.map_contract _ (B.K_pos t)
-  refine ⟨(gap_tendsto B.q_nonneg B.q_lt_one hgap).2 t,
+  refine ⟨(gap_tendsto (v := fun t => (B.state t).K)
+      (L := st.sStar.K) B.q_nonneg B.q_lt_one hgap).2 t,
     ComputeTransitionStability.goods_log_gap (A := A) (α := α)
       (β := β) (K0 := K0) hA hα hα1 hβ hK0 t,
     ComputeCapacityCycles.gap_multiplier δc γ Kcstar Kc0 t⟩
