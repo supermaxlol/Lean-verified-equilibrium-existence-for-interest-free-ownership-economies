@@ -136,7 +136,7 @@ theorem equal_returns_frozen {c : ℝ} (hc : 0 < c)
   funext i
   unfold returnStep
   rw [← Finset.sum_mul, hx.2, one_mul]
-  field_simp
+  exact mul_div_cancel_right₀ _ hc.ne'
 
 #print axioms StochasticOwnershipLimit.equal_returns_frozen
 
@@ -162,7 +162,8 @@ theorem luck_step_values :
         = ![1 / 3, 2 / 3] := by
   constructor <;> funext i <;> fin_cases i <;>
     norm_num [returnStep, luckReturns, luckStart,
-      Fin.sum_univ_two]
+      Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
 
 #print axioms StochasticOwnershipLimit.luck_step_values
 
@@ -251,7 +252,16 @@ theorem concentration_probability_positive :
     intro s
     rw [(luck_concentrates.2 s).1]
     norm_num
-  rw [Finset.sum_congr rfl (fun s _ => by rw [if_pos (h s)])]
+  have hsum : (∑ s : Fin 2, (1 / 2 : ℝ)
+        * (if 1 / 2 + 1 / 36
+              < CaptureConcentration.herf
+                (returnStep (luckReturns s) luckStart)
+            then 1 else 0))
+      = ∑ _s : Fin 2, (1 / 2 : ℝ) :=
+    Finset.sum_congr rfl fun s _ => by
+      rw [if_pos (h s)]
+      norm_num
+  rw [hsum]
   norm_num [Fin.sum_univ_two]
 
 #print axioms StochasticOwnershipLimit.concentration_probability_positive

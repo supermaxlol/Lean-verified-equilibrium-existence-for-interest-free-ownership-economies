@@ -540,8 +540,8 @@ theorem acceptance_tests_final :
               ![2 / 5, 3 / 10, 3 / 10])
             ![5 / 6, 1 / 2, 1 / 2] ![2 / 5, 3 / 10, 3 / 10]
           = ![2 / 5, 3 / 10, 3 / 10])
-    ∧ ((∀ c i, 0 ≤ (fun _ _ => (1 : ℝ) / 3) c i) ∧
-        (∀ c, 1 / 2 ≤ (fun _ => (1 : ℝ) / 2) c) ∧
+    ∧ ((∀ c i : Fin 3, 0 ≤ (fun _ _ => (1 : ℝ) / 3) c i) ∧
+        (∀ c : Fin 3, 1 / 2 ≤ (fun _ => (1 : ℝ) / 2) c) ∧
         (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 < 1 ∧
         (∀ c i, |MarkovGovernance.cyclePayG c i| ≤ 2) ∧
         ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium

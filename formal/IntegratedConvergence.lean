@@ -147,7 +147,7 @@ return equalisation is not a clause (Stage 1254). -/
 structure Basin (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b) where
+    (st : StationaryIntegrated (P := P) par menu b) where
   state : ℕ → ESCBookBudgetDynamics.EndogenousState I P J
   sel : ℕ → DerivedSelection J
   alloc : ℝ → ℝ

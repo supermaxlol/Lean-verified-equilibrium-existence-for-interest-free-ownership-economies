@@ -406,7 +406,7 @@ theorem threshold_exit_witness :
     (fun _ _ => by norm_num)
     (fun t _ => by push_cast; ring)
     (fun _ _ => by norm_num) t ht
-  exact h
+  simpa only [Nat.cast_add, Nat.cast_one] using h
 
 #print axioms ZeroCapitalExit.threshold_exit_witness
 

@@ -823,6 +823,7 @@ theorem governed_witness :
             (ge.eq.state 0).access) ∧
         (∀ t : ℕ, (realisedGame game ge.eq.state).shares t
           = (ge.eq.state t).x) := by
+  have hpow : (1 / 4 : ℝ) ^ (1 / 2 : ℝ) = 1 / 2 := by
     rw [show (1 / 4 : ℝ) = ((1 / 2 : ℝ)) ^ 2 by norm_num,
       ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one]
@@ -1240,5 +1241,3 @@ theorem governed_witness :
 #print axioms GovernedEconomyFinite.governed_witness
 
 end GovernedEconomyFinite
-
-end

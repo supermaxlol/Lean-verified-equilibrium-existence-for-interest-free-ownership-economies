@@ -250,7 +250,7 @@ theorem frozen_iff
           rw [Finset.sum_eq_single i]
           · simp
           · intro k _ hk
-            exact Pi.single_eq_of_ne hk
+            simp [hk]
           · simp⟩
     have hj := congrFun (h (Pi.single i 1) hx) j
     unfold ConstrainedShares.stepK at hj

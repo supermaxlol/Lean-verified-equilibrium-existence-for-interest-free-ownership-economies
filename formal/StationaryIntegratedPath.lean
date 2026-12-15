@@ -217,6 +217,13 @@ theorem stationary_balances
     st.sStar.stocks = st.sStar.stocks := by
   obtain ⟨hstep, -⟩ := st.step_self
   obtain ⟨-, hK, hKc, hx, -, -, -, -, -⟩ := hstep
+  change st.sStar.K = (1 - par.δ) * st.sStar.K + st.sel.alloc
+    at hK
+  change st.sStar.Kc = (1 - outflowRate par) * st.sStar.Kc
+      + FundingPortfolioAndGoodsClosure.invCOf par.ph
+          (FundingPortfolioAndGoodsClosure.fundsOf
+            (savingsAt par st.sStar st.sel) st.sel.retained)
+          st.sel.alloc at hKc
   refine ⟨by linarith, by linarith, hx, rfl, rfl, rfl, rfl⟩
 
 #print axioms StationaryIntegratedPath.stationary_balances
@@ -336,7 +343,7 @@ without a floor regime (Stage 1184 `distribution_leg`). The
 1186 aggregates' adequacy failure is the exhibited instance
 behind the first leg's region: stationarity in the derived
 economy is a restriction, not a default. -/
-theorem stationary_not_free_integrated [Nonempty I]
+theorem stationary_not_free_integrated
     (A α γ uc β δ δc lam ph savings retained : ℝ)
     (hα : 0 < α) (hβ : 0 < β) (hβ1 : β < 1)
     (hδ : 0 < δ) (hδ1 : δ < 1) (hA : 0 < A)

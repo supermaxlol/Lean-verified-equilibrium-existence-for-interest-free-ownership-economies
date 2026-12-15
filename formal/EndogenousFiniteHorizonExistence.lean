@@ -665,7 +665,7 @@ theorem boundaries_wave11 :
       (FiniteHorizonComputeEquilibriumExistence.existence_not_viability par tr T Terminal eq).2⟩
   obtain ⟨g, q, s, hg, hψ, hcash, hesc, hD⟩ :=
     ESCBookBudgetDynamics.recognition_gap_unfundable (J := J)
-  exact ⟨g, q, s, hg, hψ, hcash, hesc, fun D hD => (hD D hD).1⟩
+  exact ⟨g, q, s, hg, hψ, hcash, hesc, fun D hDnn => (hD D hDnn).1⟩
 
 #print axioms EndogenousFiniteHorizonExistence.boundaries_wave11
 

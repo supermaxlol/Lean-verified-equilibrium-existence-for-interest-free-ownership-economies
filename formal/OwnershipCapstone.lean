@@ -515,10 +515,10 @@ theorem worked_example_ownership :
   · exact hsuccval
   · intro i
     have h := hfloor i
-    norm_num at h ⊢
+    norm_num [Fintype.card_fin] at h ⊢
     exact h
   · have h := hexit
-    norm_num at h ⊢
+    norm_num [Fintype.card_fin] at h ⊢
     exact h
 
 #print axioms OwnershipCapstone.worked_example_ownership

@@ -162,7 +162,7 @@ theorem holding_bounded
     (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) (i : I) (t : ℕ) :
     0 ≤ (eq.state t).x i ∧ (eq.state t).x i ≤ 1 := by
-  have hsimplex := (eq.inDomain t).2.2.2.2.2
+  have hsimplex := (eq.inDomain t).2.2.2.2.2.1
   refine ⟨hsimplex.1 i, ?_⟩
   calc (eq.state t).x i
       ≤ ∑ j, (eq.state t).x j :=
@@ -309,7 +309,7 @@ theorem bubble_without_tvc {β p0 : ℝ} (hβ0 : 0 < β)
     fun p hp hT t => FiatNoBubble.no_bubble
       (fun s => pow_pos hβ0 s) hp hT t⟩
   exact (FiatNoBubble.euler_path_not_tvc hβ0
-    (FiatNoBubble.euler_path hβ0)).2 hp0
+    (FiatNoBubble.euler_path hβ0)).2 (by simpa using hp0)
 
 #print axioms TransversalityNoBubble.bubble_without_tvc
 
@@ -364,7 +364,7 @@ theorem tvc_sufficiency_joined (β φ : ℝ)
           mul_le_mul_of_nonneg_left (hB _)
             (pow_nonneg hβ.le T)
       _ = β ^ T * (B / cmin) * cmin := by
-          field_simp
+          rw [mul_assoc, div_mul_cancel₀ _ hcmin0.ne']
       _ ≤ β ^ T * (B / cmin) *
             HouseholdPlan.cons R w ℓ a T :=
           mul_le_mul_of_nonneg_left (hcmin T)
@@ -388,6 +388,8 @@ theorem stationary_regression {β d : ℝ} (hβ0 : 0 < β)
     p = fun _ => β * d / (1 - β) ∧
     β * d / (1 - β) = d / (β⁻¹ - 1) := by
   have hform : β * d / (1 - β) = d / (β⁻¹ - 1) := by
+    have hβ' : β ≠ 0 := hβ0.ne'
+    have h1β : (1 : ℝ) - β ≠ 0 := (sub_pos.mpr hβ1).ne'
     field_simp
     ring
   constructor
@@ -434,9 +436,12 @@ theorem transversality_witness :
   refine ⟨⟨par, V, menu, b, inf,
       tvc_derived par V menu b inf⟩, ?_, ?_, fun ph => ?_⟩
   · unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
+    rw [max_eq_right (by norm_num :
+      (0 : ℝ) ≤ (1 / 2 * 3 - 1) / (3 * (1 + 1 / 2)))]
     norm_num
   · unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
-    norm_num
+    rw [max_eq_left (by norm_num :
+      ((1 / 4 * 3 - 1) / (3 * (1 + 1 / 4)) : ℝ) ≤ 0)]
   · exact ⟨by ring, by ring, by ring, by ring, by ring,
       by ring⟩
 

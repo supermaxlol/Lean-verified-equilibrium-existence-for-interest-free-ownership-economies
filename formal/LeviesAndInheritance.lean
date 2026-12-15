@@ -346,7 +346,7 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
   refine le_trans (abs_add _ _) ?_
   have hterm1 : |w i * (x i - y i) / Dx| ≤ wmax * B / wmin := by
     rw [abs_div, abs_of_pos hDxpos]
-    refine div_le_div ?_ hDxlo hwminpos (mul_nonneg hwmaxpos.le hB)
+    refine div_le_div₀ (mul_nonneg hwmaxpos.le hB) ?_ hwminpos hDxlo
     rw [abs_mul]
     exact mul_le_mul (le_trans (le_abs_self (w i))
       (by rw [abs_of_pos (lt_of_lt_of_le hwminpos (hwmin i))]
@@ -354,8 +354,8 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
   have hterm2 : |w i * y i * (Dy - Dx) / (Dx * Dy)|
       ≤ (Fintype.card I : ℝ) * wmax ^ 2 * B / wmin ^ 2 := by
     rw [abs_div, abs_of_pos (mul_pos hDxpos hDypos)]
-    refine div_le_div ?_ ?_ (by positivity)
-      (by positivity)
+    refine div_le_div₀ (by positivity) ?_ (by positivity)
+      ?_
     · rw [abs_mul, abs_mul]
       have hwi : |w i| ≤ wmax :=
         le_trans (le_abs_self (w i))
@@ -993,5 +993,3 @@ theorem levy_witness :
 #print axioms LeviesAndInheritance.levy_witness
 
 end LeviesAndInheritance
-
-end
