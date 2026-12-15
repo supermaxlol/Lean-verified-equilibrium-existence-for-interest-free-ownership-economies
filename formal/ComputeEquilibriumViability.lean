@@ -671,9 +671,9 @@ theorem governance_decision_preserves_viability
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
     exact ⟨h.1, h.2.1⟩
   · intro par σ hstep hcons T
-    exact ⟨(ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).1,
-      (ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).2.1,
-      (ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).2.2.2.1⟩
+    exact ⟨(ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).2.1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).2.2.2.1⟩
 
 #print axioms ComputeEquilibriumViability.governance_decision_preserves_viability
 
@@ -1652,7 +1652,7 @@ theorem acceptance_tests_wave10 :
     exact ComputeEquilibriumMultiplicityBoundaries.fibre_characterisation obs f a p₀
   · intro A α β γ uc K C K' C' hA hα hβ hγ hγ1 hαγ huc hK
       hC hK' hC' h1 h2 h3 h4
-    exact ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free.1
+    exact (ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free (ι := Fin 1) (J := Fin 1) (S := Fin 1) (I := Fin 1)).1
       A α β γ uc K C K' C' hA hα
       hβ hγ hγ1 hαγ huc hK hC hK' hC' h1 h2 h3 h4
   · intro S' J' _ _ d ψ
@@ -1947,7 +1947,7 @@ theorem boundaries_wave10 :
     exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras par ctx s t p hA hK hL hγ
       hγ1 hp).1
   · intro par ι' _ _ X M Q₀ k₁ k₂ hM hQ hX hk1 hk2 hkne
-    exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness (P := Fin 1) (ι := Fin 1) par).2 X hM hQ hX hk1 hk2
+    exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness (P := Fin 1) par).2 X hM hQ hX hk1 hk2
       hkne
   · intro par tr T Terminal eq
     exact FiniteHorizonComputeEquilibriumExistence.existence_not_viability par tr T Terminal eq
