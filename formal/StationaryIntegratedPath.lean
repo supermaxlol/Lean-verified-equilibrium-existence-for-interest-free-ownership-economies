@@ -276,8 +276,7 @@ theorem stationary_identification
     rw [st.regime.hspend, mul_comm par.θ _,
       div_mul_cancel₀ _ st.regime.hθ0.ne']
   obtain ⟨hKstar, hCstar⟩ :=
-    StationaryPartialDepreciationComputeGE
-      .stationary_unique_aggregates par.A par.α par.γ
+    StationaryPartialDepreciationComputeGE.stationary_unique_aggregates par.A par.α par.γ
       (JointComputeFactorChoice.unitCost par.q par.a) β par.δ
       st.sStar.K (computeQty par st.sStar st.sel.L)
       hA hα hγ hγ1 hαγ hβ hβ1 hδ hδ1 huc hK hC hbill hKeq
@@ -316,12 +315,10 @@ theorem stationary_unique_aggregates
     K = StationaryPartialDepreciationComputeGE.Kstar A α γ uc β δ ∧
     C = StationaryPartialDepreciationComputeGE.Cstar A α γ uc β δ := by
   obtain ⟨h1, h2⟩ :=
-    StationaryPartialDepreciationComputeGE
-      .stationary_unique_aggregates A α γ uc β δ K C
+    StationaryPartialDepreciationComputeGE.stationary_unique_aggregates A α γ uc β δ K C
       hA hα hγ hγ1 hαγ hβ hβ1 hδ hδ1 huc hK hC hbill hKeq
   obtain ⟨h3, h4⟩ :=
-    StationaryPartialDepreciationComputeGE
-      .stationary_unique_aggregates A α γ uc β δ K' C'
+    StationaryPartialDepreciationComputeGE.stationary_unique_aggregates A α γ uc β δ K' C'
       hA hα hγ hγ1 hαγ hβ hβ1 hδ hδ1 huc hK' hC' hbill' hKeq'
   exact ⟨h1.trans h3.symm, h2.trans h4.symm, h1, h2⟩
 
@@ -364,11 +361,9 @@ theorem stationary_not_free_integrated [Nonempty I]
     (lamI = 1 → (∀ i, 0 < x i) →
       ConstrainedShares.stepK γi lamI βi x = x →
       ∀ i j, βi i = βi j) := by
-  refine ⟨StationaryPartialDepreciationComputeGE
-      .stationary_not_free_wave4 A α γ uc β δ δc lam ph
+  refine ⟨StationaryPartialDepreciationComputeGE.stationary_not_free_wave4 A α γ uc β δ δc lam ph
       savings retained hsav hret hbill, fun K C hK hC hαγ =>
-    (StationaryPartialDepreciationComputeGE
-      .parameter_region_boundary A α γ β δ K C 0
+    (StationaryPartialDepreciationComputeGE.parameter_region_boundary A α γ β δ K C 0
       hα hβ hβ1 hδ hδ1 hA hK hC).1 hαγ, fun hlam hxpos hfix =>
     (StationaryPartialDepreciationComputeGE.distribution_leg
       (γi := γi) (lamI := lamI) (βi := βi) (x := x)

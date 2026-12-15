@@ -511,11 +511,9 @@ theorem boundaries_m6 :
     StochasticCRRAInfinite.limit_not_stationary,
     fun E hα hα1 hβ hK0 h h' hi hℓ t hagree hdiff hbelow hhtm
         hmove =>
-      StochasticWorkerOwnerGEPartialDepreciation
-        .ownership_does_not_insure_wage_risk E hα hα1 hβ hK0 h h'
+      StochasticWorkerOwnerGEPartialDepreciation.ownership_does_not_insure_wage_risk E hα hα1 hβ hK0 h h'
         hi hℓ t hagree hdiff hbelow hhtm hmove,
-    (StochasticProductiveComputeGE
-      .no_complete_stochastic_economy_claim 0 (by norm_num)).1,
+    (StochasticProductiveComputeGE.no_complete_stochastic_economy_claim 0 (by norm_num)).1,
     StochasticFiniteCRRA.zero_price_no_extension (θ := 1 / 4)
       (e := 2) (p := 1 / 2) (by norm_num) (by norm_num)
       (by norm_num)⟩
@@ -721,8 +719,7 @@ theorem no_complete_stochastic_claim :
                 (ESCBookBudgetDynamics.stepStocks
                   (ESCBookBudgetDynamics.recognitionFraction g)
                   { q with distributions := D } st).cash < 0) :=
-  ⟨(StochasticProductiveComputeGE
-      .no_complete_stochastic_economy_claim 0 (by norm_num)).1,
+  ⟨(StochasticProductiveComputeGE.no_complete_stochastic_economy_claim 0 (by norm_num)).1,
     StochasticContextFromChoices.expected_context_not_pathwise_context,
     ComputeCapitalInvariantLaw.refinement_boundary,
     CRRAMultiplicity.selection_not_canonical,

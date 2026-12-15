@@ -317,8 +317,7 @@ theorem final_capstone (A : FinalAssumptions (S := S)
               (ge.eq.state 0).access i
             = ∑ s ∈ Finset.range A.game.horizon,
                 A.game.discount ^ s
-                  * GovernanceFeedbackAndAmendment
-                      .amendmentPayoff A.game.menu
+                  * GovernanceFeedbackAndAmendment.amendmentPayoff A.game.menu
                       (ge.eq.state s).x
                       (AmendmentBackwardInduction.govPath
                         (GovernedEconomyFinite.realisedGame
@@ -383,13 +382,11 @@ theorem final_capstone (A : FinalAssumptions (S := S)
             (Finset.univ \ {i})) := by
   have hown := (OwnershipCapstone.ownership_capstone
     A.own).1 A.γ A.hγ.le
-  have hgov := GovernedEconomyFinite
-    .governed_equilibrium_exists A.inf.par A.inf.V A.inf.b
+  have hgov := GovernedEconomyFinite.governed_equilibrium_exists A.inf.par A.inf.V A.inf.b
     A.game A.s0 A.inf.hbK A.inf.hbKc A.hcomp
   obtain ⟨infEq, hstate, hsel, hprice, -, htvc, -⟩ :=
     InfiniteCapstone.infinite_capstone A.inf
-  have hstoch := StochasticCapstone
-    .stochastic_crra_capstone A.stoch
+  have hstoch := StochasticCapstone.stochastic_crra_capstone A.stoch
   refine ⟨hown, hgov, ⟨infEq, hstate, hsel, hprice, htvc⟩,
     ⟨hstoch.2.1.2.1, hstoch.2.2.1, hstoch.2.2.2.1⟩,
     fun β x hβ hx hxpos hfix i =>
@@ -401,7 +398,7 @@ theorem final_capstone (A : FinalAssumptions (S := S)
       A.hβ0 A.hβ1,
     Entrenchment.entrenchment_headline A.entPay A.entX
       A.entSum A.entF A.entQ A.entFloor A.entQlo A.entQhi
-      A.entC A.entStep⟩
+      A.entC (Set.toFinite _) A.entStep⟩
 
 #print axioms FinalCapstone.final_capstone
 
@@ -662,12 +659,10 @@ theorem boundaries_final :
           ComputeConstitutionalAmendments.Amends x c
               ⟨fun c' => { c' with amendQuota := q' }, 0,
                 true⟩ S ∧
-            (ComputeConstitutionalAmendments
-                .applyAmendment c
+            (ComputeConstitutionalAmendments.applyAmendment c
                 ⟨fun c' => { c' with amendQuota := q' }, 0,
                   true⟩).amendQuota = q' ∧
-            (ComputeConstitutionalAmendments
-                .applyAmendment c
+            (ComputeConstitutionalAmendments.applyAmendment c
                 ⟨fun c' => { c' with amendQuota := q' }, 0,
                   true⟩).version = c.version + 1)
     ∧ (∀ (prop : G → G) (p : G → ℝ),
@@ -712,12 +707,10 @@ theorem worked_example_final :
       InfiniteAmendmentCycles.cycleValueβ (1 / 2) 0 0
         = 18 / 7 :=
   ⟨OwnershipCapstone.worked_example_ownership.2.2.2.1,
-    IssuanceFloorFixedPoint
-      .governance_witness_fin3.2.2.2.2.2.1,
+    IssuanceFloorFixedPoint.governance_witness_fin3.2.2.2.2.2.1,
     FloorDesignCosts.floor_cost_witness.2.2.2.1,
     FloorDesignCosts.floor_cost_witness.2.2.2.2.1,
-    InfiniteAmendmentCycles
-      .infinite_cycles_witness.2.2.2.1⟩
+    InfiniteAmendmentCycles.infinite_cycles_witness.2.2.2.1⟩
 
 #print axioms FinalCapstone.worked_example_final
 
@@ -756,22 +749,19 @@ theorem final_regressions
               (Fin 3),
           VotingRulesOnMenu.Beats
               VotingRulesOnMenu.majorityRule
-              (GovernanceFeedbackAndAmendment
-                .amendmentPayoff menu
+              (GovernanceFeedbackAndAmendment.amendmentPayoff menu
                 AmendmentCycles.cycleShares)
               AmendmentCycles.cycleShares
               AmendmentCycles.cycleA AmendmentCycles.cycleB ∧
           VotingRulesOnMenu.Beats
               VotingRulesOnMenu.majorityRule
-              (GovernanceFeedbackAndAmendment
-                .amendmentPayoff menu
+              (GovernanceFeedbackAndAmendment.amendmentPayoff menu
                 AmendmentCycles.cycleShares)
               AmendmentCycles.cycleShares
               AmendmentCycles.cycleB AmendmentCycles.cycleC ∧
           VotingRulesOnMenu.Beats
               VotingRulesOnMenu.majorityRule
-              (GovernanceFeedbackAndAmendment
-                .amendmentPayoff menu
+              (GovernanceFeedbackAndAmendment.amendmentPayoff menu
                 AmendmentCycles.cycleShares)
               AmendmentCycles.cycleShares
               AmendmentCycles.cycleC
@@ -840,13 +830,11 @@ theorem no_complete_economy_claim :
         ConstrainedShares.stepK (1 / 3)
           (VotedOwnership.votedRule 0 x x) ![1 / 2, 5 / 6]
           x = x :=
-  ⟨(InfiniteAmendmentCycles
-      .cycle_is_stationary_equilibrium (β := 1 / 2)
+  ⟨(InfiniteAmendmentCycles.cycle_is_stationary_equilibrium (β := 1 / 2)
       (by norm_num) (by norm_num)).2.2.2,
     CRRAMultiplicity.selection_not_canonical,
     FloorDesignCosts.welfare_sign_not_unambiguous,
-    IssuanceFloorFixedPoint
-      .pure_fixed_point_may_not_exist.2.2.2.2⟩
+    IssuanceFloorFixedPoint.pure_fixed_point_may_not_exist.2.2.2.2⟩
 
 #print axioms FinalCapstone.no_complete_economy_claim
 
@@ -996,8 +984,7 @@ theorem infinite_assumptions_witness2 :
       = 4 := by
     unfold EndogenousDateConsistency.outputAt
       ComputeAugmentedProduction.Y
-    rw [show EndogenousFiniteHorizonExistence
-        .stationarySelection.L = 1 / 4 from rfl, hCqty]
+    rw [show EndogenousFiniteHorizonExistence.stationarySelection.L = 1 / 4 from rfl, hCqty]
     show 8 * (1 : ℝ) ^ (1 / 4 : ℝ)
         * (1 / 4 : ℝ) ^ (1 - 1 / 4 - 1 / 4) * (1 : ℝ) ^ (1 / 4 : ℝ)
       = 4
@@ -1021,16 +1008,13 @@ theorem infinite_assumptions_witness2 :
       outflowRate
     rw [hucostVal]
     norm_num [witnessParams2]
-  have hfix : EndogenousFiniteHorizonExistence
-        .stationarySelection.L
+  have hfix : EndogenousFiniteHorizonExistence.stationarySelection.L
       = EndogenousLabourAndHours.labourMap witnessParams2
         witnessState2.toDynamicState
         (EndogenousDateConsistency.computeQty witnessParams2
           witnessState2
-          EndogenousFiniteHorizonExistence
-            .stationarySelection.L)
-        EndogenousFiniteHorizonExistence
-          .stationarySelection.L := by
+          EndogenousFiniteHorizonExistence.stationarySelection.L)
+        EndogenousFiniteHorizonExistence.stationarySelection.L := by
     have hhours : ∀ i, EndogenousLabourAndHours.hoursOf
         witnessParams2 witnessState2.toDynamicState (1 / 4)
         (EndogenousDateConsistency.computeQty witnessParams2
@@ -1050,8 +1034,7 @@ theorem infinite_assumptions_witness2 :
     unfold EndogenousLabourAndHours.labourMap
     rw [Fin.sum_univ_two, hhours 0, hhours 1, hμ2 0, hμ2 1]
     norm_num
-  have hid := EndogenousIncomeExpenditureSaving
-    .savings_nonneg_identity witnessParams2
+  have hid := EndogenousIncomeExpenditureSaving.savings_nonneg_identity witnessParams2
     witnessState2.toDynamicState (1 / 4)
     (EndogenousDateConsistency.computeQty witnessParams2
       witnessState2 (1 / 4))
@@ -1068,8 +1051,7 @@ theorem infinite_assumptions_witness2 :
     unfold EndogenousIncomeExpenditureSaving.savingsAgg
     rw [Fin.sum_univ_two, (hid.1 0 (by norm_num)).2,
       (hid.1 1 (by norm_num)).2, hμ2 0, hμ2 1]
-    unfold EndogenousIncomeExpenditureSaving
-      .marginalSavingRate
+    unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
     rw [hRgVal]
     norm_num [witnessParams2]
   have hexp : EndogenousDateConsistency.expenditureAt
@@ -1139,16 +1121,12 @@ theorem infinite_assumptions_witness2 :
       (EndogenousDateConsistency.savingsAt witnessParams2
         witnessState2
         EndogenousFiniteHorizonExistence.stationarySelection)
-      EndogenousFiniteHorizonExistence
-        .stationarySelection.retained = 1 := by
+      EndogenousFiniteHorizonExistence.stationarySelection.retained = 1 := by
     unfold FundingPortfolioAndGoodsClosure.fundsOf
       EndogenousDateConsistency.savingsAt
-    rw [show EndogenousFiniteHorizonExistence
-        .stationarySelection.L = 1 / 4 from rfl,
-      show EndogenousFiniteHorizonExistence
-        .stationarySelection.D = 1 / 2 from rfl, hsavings]
-    norm_num [EndogenousFiniteHorizonExistence
-      .stationarySelection]
+    rw [show EndogenousFiniteHorizonExistence.stationarySelection.L = 1 / 4 from rfl,
+      show EndogenousFiniteHorizonExistence.stationarySelection.D = 1 / 2 from rfl, hsavings]
+    norm_num [EndogenousFiniteHorizonExistence.stationarySelection]
   have hr : EndogenousDateConsistency.DerivedRegime
       witnessParams2 EndogenousDateConsistency.witnessBounds
       witnessState2
@@ -1157,87 +1135,67 @@ theorem infinite_assumptions_witness2 :
       by rw [Fin.sum_univ_two, hμ2 0, hμ2 1]; norm_num,
       by norm_num [witnessParams2],
       by norm_num [witnessParams2], by rw [hucostVal]; norm_num,
-      by norm_num [EndogenousFiniteHorizonExistence
-        .stationarySelection], by
+      by norm_num [EndogenousFiniteHorizonExistence.stationarySelection], by
         show (1 / 4 : ℝ)
           = ∑ i, witnessParams2.μ i * witnessState2.ℓ i
         rw [Fin.sum_univ_two, hμ2 0, hμ2 1]
         norm_num [witnessState2],
       hfix,
-      by norm_num [EndogenousFiniteHorizonExistence
-        .stationarySelection], ?_, ?_, ?_,
+      by norm_num [EndogenousFiniteHorizonExistence.stationarySelection], ?_, ?_, ?_,
       by norm_num [witnessParams2,
         EndogenousDateConsistency.witnessBounds,
         EndogenousFiniteHorizonExistence.stationarySelection],
-      by norm_num [EndogenousFiniteHorizonExistence
-        .stationarySelection], ?_,
-      by norm_num [EndogenousFiniteHorizonExistence
-        .stationarySelection], Or.inl rfl, ?_, ?_⟩
+      by norm_num [EndogenousFiniteHorizonExistence.stationarySelection], ?_,
+      by norm_num [EndogenousFiniteHorizonExistence.stationarySelection], Or.inl rfl, ?_, ?_⟩
     · rw [hexp, hY]
       norm_num [witnessParams2]
-    · show EndogenousFiniteHorizonExistence
-          .stationarySelection.alloc
+    · show EndogenousFiniteHorizonExistence.stationarySelection.alloc
         = FundingPortfolioAndGoodsClosure.allocRequired
           witnessParams2.θ
           (EndogenousDateConsistency.outputAt witnessParams2
             witnessState2
-            EndogenousFiniteHorizonExistence
-              .stationarySelection)
+            EndogenousFiniteHorizonExistence.stationarySelection)
           (EndogenousDateConsistency.expenditureAt
             witnessParams2 witnessState2
-            EndogenousFiniteHorizonExistence
-              .stationarySelection)
+            EndogenousFiniteHorizonExistence.stationarySelection)
           (GoodsComputeResourceConstraint.resourceCostOf
             witnessParams2.q witnessParams2.a
             (EndogenousDateConsistency.computeQty witnessParams2
               witnessState2
-              EndogenousFiniteHorizonExistence
-                .stationarySelection.L))
-      rw [hY, hexp, show EndogenousFiniteHorizonExistence
-          .stationarySelection.L = 1 / 4 from rfl, hCqty]
+              EndogenousFiniteHorizonExistence.stationarySelection.L))
+      rw [hY, hexp, show EndogenousFiniteHorizonExistence.stationarySelection.L = 1 / 4 from rfl, hCqty]
       unfold FundingPortfolioAndGoodsClosure.allocRequired
         GoodsComputeResourceConstraint.resourceCostOf
       rw [hucostVal]
       norm_num [witnessParams2,
         EndogenousFiniteHorizonExistence.stationarySelection]
-    · show EndogenousFiniteHorizonExistence
-          .stationarySelection.alloc
+    · show EndogenousFiniteHorizonExistence.stationarySelection.alloc
         ∈ HouseholdBestResponseCorrespondence.portfolioBR
           (EndogenousDateConsistency.goodsReturn witnessParams2
             witnessState2
-            EndogenousFiniteHorizonExistence
-              .stationarySelection.L)
+            EndogenousFiniteHorizonExistence.stationarySelection.L)
           (EndogenousDateConsistency.computeReturnOf
             witnessParams2)
           (FundingPortfolioAndGoodsClosure.fundsOf
             (EndogenousDateConsistency.savingsAt witnessParams2
               witnessState2
-              EndogenousFiniteHorizonExistence
-                .stationarySelection)
-            EndogenousFiniteHorizonExistence
-              .stationarySelection.retained)
-      rw [show EndogenousFiniteHorizonExistence
-          .stationarySelection.L = 1 / 4 from rfl, hRgVal,
+              EndogenousFiniteHorizonExistence.stationarySelection)
+            EndogenousFiniteHorizonExistence.stationarySelection.retained)
+      rw [show EndogenousFiniteHorizonExistence.stationarySelection.L = 1 / 4 from rfl, hRgVal,
         hRcVal, hfunds,
-        (HouseholdBestResponseCorrespondence
-          .portfolioBR_interval
+        (HouseholdBestResponseCorrespondence.portfolioBR_interval
           (Rg := (3 / 2 : ℝ)) (Rc := (3 / 2 : ℝ)) (F := (1 : ℝ))
           (by norm_num)).2.2.1 rfl]
-      exact ⟨by norm_num [EndogenousFiniteHorizonExistence
-          .stationarySelection],
-        by norm_num [EndogenousFiniteHorizonExistence
-          .stationarySelection]⟩
+      exact ⟨by norm_num [EndogenousFiniteHorizonExistence.stationarySelection],
+        by norm_num [EndogenousFiniteHorizonExistence.stationarySelection]⟩
     · show FundingPortfolioAndGoodsClosure.invCOf
           witnessParams2.ph
           (FundingPortfolioAndGoodsClosure.fundsOf
             (EndogenousDateConsistency.savingsAt witnessParams2
               witnessState2
-              EndogenousFiniteHorizonExistence
-                .stationarySelection)
-            EndogenousFiniteHorizonExistence
-              .stationarySelection.retained)
-          EndogenousFiniteHorizonExistence
-            .stationarySelection.alloc
+              EndogenousFiniteHorizonExistence.stationarySelection)
+            EndogenousFiniteHorizonExistence.stationarySelection.retained)
+          EndogenousFiniteHorizonExistence.stationarySelection.alloc
         ≤ outflowRate witnessParams2
           * EndogenousDateConsistency.witnessBounds.Kcmax
       rw [hfunds]
@@ -1245,17 +1203,13 @@ theorem infinite_assumptions_witness2 :
       norm_num [witnessParams2,
         EndogenousDateConsistency.witnessBounds,
         EndogenousFiniteHorizonExistence.stationarySelection]
-    · show (∑ j, EndogenousFiniteHorizonExistence
-          .stationarySelection.x j)
+    · show (∑ j, EndogenousFiniteHorizonExistence.stationarySelection.x j)
         = EndogenousDateConsistency.computeQty witnessParams2
           witnessState2
-          EndogenousFiniteHorizonExistence
-            .stationarySelection.L
-      rw [show EndogenousFiniteHorizonExistence
-          .stationarySelection.L = 1 / 4 from rfl, hCqty]
+          EndogenousFiniteHorizonExistence.stationarySelection.L
+      rw [show EndogenousFiniteHorizonExistence.stationarySelection.L = 1 / 4 from rfl, hCqty]
       simp [EndogenousFiniteHorizonExistence.stationarySelection]
-    · show EndogenousFiniteHorizonExistence
-          .stationarySelection.x
+    · show EndogenousFiniteHorizonExistence.stationarySelection.x
         ∈ OperatorBestResponseCorrespondence.supplyBR
           witnessParams2.q (fun _ => witnessParams2.a)
           (OperatorSupplyAttainability.capOf
@@ -1263,11 +1217,9 @@ theorem infinite_assumptions_witness2 :
           (JointComputeFactorChoice.unitCost witnessParams2.q
             witnessParams2.a)
       rw [hucostVal,
-        OperatorBestResponseCorrespondence
-          .supplyBR_characterisation]
+        OperatorBestResponseCorrespondence.supplyBR_characterisation]
       refine ⟨fun j => ⟨by norm_num
-          [EndogenousFiniteHorizonExistence
-            .stationarySelection], ?_⟩,
+          [EndogenousFiniteHorizonExistence.stationarySelection], ?_⟩,
         fun j => ⟨fun hlt => ?_, fun hgt => ?_⟩⟩
       · unfold OperatorSupplyAttainability.capOf
         norm_num [witnessState2,
@@ -1292,8 +1244,7 @@ theorem infinite_assumptions_witness2 :
       witnessState2 witnessState2 := by
     refine ⟨⟨by
         show (∑ i, witnessParams2.μ i * witnessState2.ℓ i)
-          = EndogenousFiniteHorizonExistence
-            .stationarySelection.L
+          = EndogenousFiniteHorizonExistence.stationarySelection.L
         rw [Fin.sum_univ_two, hμ2 0, hμ2 1]
         norm_num [witnessState2,
           EndogenousFiniteHorizonExistence.stationarySelection],
@@ -1309,22 +1260,17 @@ theorem infinite_assumptions_witness2 :
             (FundingPortfolioAndGoodsClosure.fundsOf
               (EndogenousDateConsistency.savingsAt witnessParams2
                 witnessState2
-                EndogenousFiniteHorizonExistence
-                  .stationarySelection)
-              EndogenousFiniteHorizonExistence
-                .stationarySelection.retained)
-            EndogenousFiniteHorizonExistence
-              .stationarySelection.alloc
+                EndogenousFiniteHorizonExistence.stationarySelection)
+              EndogenousFiniteHorizonExistence.stationarySelection.retained)
+            EndogenousFiniteHorizonExistence.stationarySelection.alloc
       rw [hfunds]
       unfold FundingPortfolioAndGoodsClosure.invCOf outflowRate
       norm_num [witnessParams2, witnessState2,
         EndogenousFiniteHorizonExistence.stationarySelection]
     · show witnessState2.x
         = ConstrainedShares.stepK
-          EndogenousFiniteHorizonExistence
-            .stationarySelection.γi
-          EndogenousFiniteHorizonExistence
-            .stationarySelection.lamUsed witnessParams2.κ
+          EndogenousFiniteHorizonExistence.stationarySelection.γi
+          EndogenousFiniteHorizonExistence.stationarySelection.lamUsed witnessParams2.κ
           witnessState2.x
       funext i
       rw [hx2 i]

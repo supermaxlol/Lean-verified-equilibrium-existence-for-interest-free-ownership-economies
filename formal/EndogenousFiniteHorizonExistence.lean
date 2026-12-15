@@ -521,8 +521,7 @@ theorem acceptance_tests_wave11 :
         s C V hμ hμsum hx hK hC,
     fun par s L C Rg Dmax V hμ hx hK hC hL hfix hRg hθ0 hθ1
         hDmax =>
-      (EndogenousIncomeExpenditureSaving
-        .distribution_meets_spending par s L C Rg V hμ hx hK hC hL
+      (EndogenousIncomeExpenditureSaving.distribution_meets_spending par s L C Rg V hμ hx hK hC hL
         hfix hRg hθ0 hθ1 Dmax hDmax).1,
     fun par s L hC0 hadeq hp => ?_,
     fun savings retained alloc Rg Rc ph hsav hret hph halloc =>
@@ -663,11 +662,9 @@ theorem boundaries_wave11 :
     FundingPortfolioAndGoodsClosure.equalisation_not_persistent,
     OperatorSupplyAttainability.slack_not_entry_stable.1,
     ?_,
-    ComputeEquilibriumMultiplicityBoundaries
-      .identification_not_existence,
+    ComputeEquilibriumMultiplicityBoundaries.identification_not_existence,
     fun par tr T Terminal eq =>
-      (FiniteHorizonComputeEquilibriumExistence
-        .existence_not_viability par tr T Terminal eq).2⟩
+      (FiniteHorizonComputeEquilibriumExistence.existence_not_viability par tr T Terminal eq).2⟩
   obtain ⟨g, q, s, hg, hψ, hcash, hesc, hD⟩ :=
     ESCBookBudgetDynamics.recognition_gap_unfundable (J := J)
   exact ⟨g, q, s, hg, hψ, hcash, hesc, fun D hD => (hD D hD).1⟩
@@ -882,8 +879,7 @@ theorem equilibrium_witness :
     simp only [Fin.sum_univ_one]
     rw [hhours]
     norm_num [stationaryParams, witnessState]
-  have hid := EndogenousIncomeExpenditureSaving
-    .savings_nonneg_identity stationaryParams
+  have hid := EndogenousIncomeExpenditureSaving.savings_nonneg_identity stationaryParams
     witnessState.toDynamicState (1 / 4)
     (computeQty stationaryParams witnessState (1 / 4))
     (goodsReturn stationaryParams witnessState (1 / 4)) hV
@@ -1027,8 +1023,7 @@ theorem equilibrium_witness :
           (JointComputeFactorChoice.unitCost stationaryParams.q
             stationaryParams.a)
       rw [hucostVal,
-        OperatorBestResponseCorrespondence
-          .supplyBR_characterisation]
+        OperatorBestResponseCorrespondence.supplyBR_characterisation]
       refine ⟨fun j => ⟨by norm_num [stationarySelection], ?_⟩,
         fun j => ⟨fun hlt => ?_, fun hgt => ?_⟩⟩
       · unfold OperatorSupplyAttainability.capOf

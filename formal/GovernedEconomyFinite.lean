@@ -915,8 +915,7 @@ theorem governed_witness :
     simp only [Fin.sum_univ_one]
     rw [hhours]
     norm_num [stationaryParams, witnessState]
-  have hid := EndogenousIncomeExpenditureSaving
-    .savings_nonneg_identity stationaryParams
+  have hid := EndogenousIncomeExpenditureSaving.savings_nonneg_identity stationaryParams
     witnessState.toDynamicState (1 / 4)
     (computeQty stationaryParams witnessState (1 / 4))
     (goodsReturn stationaryParams witnessState (1 / 4)) hV
@@ -1061,8 +1060,7 @@ theorem governed_witness :
           (JointComputeFactorChoice.unitCost stationaryParams.q
             stationaryParams.a)
       rw [hucostVal,
-        OperatorBestResponseCorrespondence
-          .supplyBR_characterisation]
+        OperatorBestResponseCorrespondence.supplyBR_characterisation]
       refine ⟨fun j => ⟨by norm_num [stationarySelection], ?_⟩,
         fun j => ⟨fun hlt => ?_, fun hgt => ?_⟩⟩
       · unfold OperatorSupplyAttainability.capOf
