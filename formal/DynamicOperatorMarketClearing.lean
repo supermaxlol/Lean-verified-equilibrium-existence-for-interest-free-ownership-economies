@@ -127,6 +127,7 @@ structure DynamicEq (c : J → ℕ → ℝ) (a : J → ι → ℝ) (X : ι → �
 variable {c : J → ℕ → ℝ} {a : J → ι → ℝ} {X : ι → ℕ → ℝ}
 variable {M I : ℕ → ℝ} {q : ℝ} {serv : J → ℕ → ℝ}
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Per-date accounts.** In equilibrium every date: dispatch sums to
 demand, receipts aggregate to spending, input requirements respect shared
 inputs, and aggregate rent is spending minus dispatch cost. Dispatch
@@ -148,6 +149,7 @@ theorem clearing_identities (E : DynamicEq c a X M q I serv) (t : ℕ) :
   rw [sum_congr rfl fun j _ => hterm j, Finset.sum_sub_distrib, hrev]
   rfl
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **The dated 1133 regimes.** At each date exactly one shape holds:
 slack — some operator below capacity, price is marginal cost, and no
 dispatched operator sells below cost; or full — every operator at
@@ -171,10 +173,10 @@ theorem price_regimes (E : DynamicEq c a X M q I serv) (t : ℕ) :
   by_cases h : ∃ j, E.x j t < E.cap j t
   · refine Or.inl ⟨h, ⟨lam, hmerit, hslack h⟩, fun j hj => ?_⟩
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hx0 : E.x j t = 0 := (hmerit j).2 (by rw [← hslack h]; exact hlt)
     linarith
-  · push_neg at h
+  · push Not at h
     have hfull : ∀ j, E.x j t = E.cap j t :=
       fun j => le_antisymm (hxb j).2 (h j)
     have hDcap : E.D t = ∑ j, E.cap j t := by
@@ -207,6 +209,7 @@ theorem operator_budget_path (E : DynamicEq c a X M q I serv) (T : ℕ) :
     rw [sum_congr rfl fun j _ => E.capex_eq j t, ← Finset.mul_sum,
       E.additions_sum t]
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Capacity evolves from the stock, capex enters it.** Total capacity
 never exceeds the serviceable stock, and each date's budget capex is
 exactly the hardware bill `q * I t` for derived investment. No capacity
@@ -219,6 +222,7 @@ theorem capacity_path (E : DynamicEq c a X M q I serv) (t : ℕ) :
   rw [sum_congr rfl fun j _ => E.capex_eq j t, ← Finset.mul_sum,
     E.additions_sum t]
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Net cash flow is rent plus named lines.** Each operator's net flow
 is rent `(p t - c j t) * x j t`, plus resale and finance-in, less wages,
 maintenance, capex and distributions. Replacement is funded from the
@@ -233,6 +237,7 @@ theorem net_eq_rent (E : DynamicEq c a X M q I serv) (j : J) (t : ℕ) :
   rw [E.receipts_eq j t, E.inputCost_eq j t]
   ring
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Existence, conditional and finite-horizon in content.** Given
 per-date clearing witnesses, capacity and additions consistency, and
 solvent operator budgets fed by the market, a dynamic equilibrium exists
@@ -314,6 +319,7 @@ theorem clearing_not_reproduction {b : Budget} {c₀ : ℝ} (hc : 0 < c₀)
     linarith [h]
   linarith [hbound T, hclose, hTc]
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **NEGATIVE: price cannot create capacity.** Demand above total
 capacity admits no clearing dispatch at any price (Stage 1154
 infeasibility), and in physical mode work present above total capacity

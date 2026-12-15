@@ -222,13 +222,14 @@ structure MenuEquilibrium
   valueOf : ComputeConstitutionalAmendments.Constitution →
     ComputeParticipationAccessGovernance.AccessRegime I → I → ℝ
   value_mem : ∀ (c : ComputeConstitutionalAmendments.Constitution)
-    (hc : c ∈ menu.constitutions)
+    (_hc : c ∈ menu.constitutions)
     (r : ComputeParticipationAccessGovernance.AccessRegime I)
-    (hr : r ∈ menu.accessRegimes) (i : I),
+    (_hr : r ∈ menu.accessRegimes) (i : I),
     valueOf c r i ∈ menuEquilibriumValues (P := P) par b menu β T c r i
 
 #print axioms ConstitutionMenu.MenuEquilibrium
 
+omit [Nonempty I] in
 /-- **The singleton successor is fixed.** At a singleton menu the
 Stage 1253 rule successor returns the menu item itself, whatever
 coalitions prefer: the agenda is the identity and the only
@@ -328,6 +329,7 @@ theorem menu_values_nonempty
 -- Classical decidability for the menu finset membership tests
 -- in the selection below; statement unchanged.
 open Classical in
+omit [DecidableEq J] [Nonempty I] in
 /-- **A selection over the finite menu exists.** Given a
 fixed-rule equilibrium at every menu item, choice over the
 finite menu gives one equilibrium and one value per item, the
@@ -344,7 +346,7 @@ theorem value_selection_exists
       c ∈ menu.constitutions →
       ∀ (r : ComputeParticipationAccessGovernance.AccessRegime I),
         r ∈ menu.accessRegimes →
-        ∃ eq : FixedRuleEquilibrium (P := P) par b menu c r, True) :
+        ∃ _eq : FixedRuleEquilibrium (P := P) par b menu c r, True) :
     ∃ _sel : MenuEquilibrium (P := P) par b menu β T, True := by
   choose eqOf _heq using h
   refine ⟨⟨eqOf,
@@ -360,11 +362,12 @@ theorem value_selection_exists
         (hc : c ∈ menu.constitutions)
         (r : ComputeParticipationAccessGovernance.AccessRegime I)
         (hr : r ∈ menu.accessRegimes) (i : I) => ?_⟩, trivial⟩
-  simp only [dif_pos hc, dif_pos hr]
+  simp only [dite_eq_left hc, dite_eq_left hr]
   exact ⟨eqOf c hc r hr, rfl⟩
 
 #print axioms ConstitutionMenu.value_selection_exists
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Value formula at the fixed rule.** The discounted value is
 the annuity factor times the per-date payoff, because neither
 the constitution nor the shares move inside the sum; at discount
@@ -463,6 +466,7 @@ theorem menu_value_not_unique
 
 #print axioms ConstitutionMenu.menu_value_not_unique
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Regressions.** (1) Null case: constant payoff channels
 make every constitution payoff-equal at the same shares, so menu
 choice is payoff-irrelevant exactly when the channels are — the

@@ -141,6 +141,7 @@ def sharePathOf (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EqualPatienceFrozen.sharePathOf
 
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- Equal patience makes the derived log weights constant. -/
 theorem weightsOf_eq_const
     (par : ComputeEquilibriumParams I κ J) {c : ℝ}
@@ -169,6 +170,7 @@ theorem successor_eq_issue
 
 #print axioms EqualPatienceFrozen.successor_eq_issue
 
+omit [DecidableEq I] [Nonempty I] in
 /-- A constitution with low rule `1` always uses rule `1`,
 whatever the vote: both branches of `votedRule` are `1`. -/
 theorem lamUsed_lo_one
@@ -220,7 +222,7 @@ theorem frozen_lo_one
     (hx0 : VotedOwnership.Simplex x0) :
     ∀ t, sharePathOf par con γi x0 t = x0 :=
   frozen_no_grant par hc hβeq con γi hγi x0 hx0
-    (fun t => lamUsed_lo_one con hlo _)
+    (fun _t => lamUsed_lo_one con hlo _)
 
 #print axioms EqualPatienceFrozen.frozen_lo_one
 
@@ -374,6 +376,7 @@ theorem grant_moves_shares
 
 #print axioms EqualPatienceFrozen.grant_moves_shares
 
+omit [DecidableEq I] in
 /-- **Only the vote is frozen under grant.** At equal patience
 the share-weighted vote along the constant-rule path equals
 its initial value at every date (Stage 1181
@@ -394,6 +397,7 @@ theorem vote_frozen {γi lam lo c : ℝ} {x0 : I → ℝ}
 
 #print axioms EqualPatienceFrozen.vote_frozen
 
+omit [DecidableEq I] in
 /-- **Retaken-vote form.** Stage 1228
 `equal_patience_regression`, first leg: at constant patience
 the retaken vote is its initial value at every date. Cited in
@@ -449,7 +453,7 @@ theorem grant_rule_attainable :
           (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ))
         (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
     then (0 : ℝ) else 1) = 0
-  rw [hcapped, if_pos hab]
+  rw [hcapped, ite_eq_left hab]
 
 #print axioms EqualPatienceFrozen.grant_rule_attainable
 
@@ -485,7 +489,7 @@ theorem indeterminacy_dynamic
       EqualPatienceN.stationary_unique γi lam c hγi hlam1 hc x
         hx hstep i⟩
   ext x
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   exact ⟨fun h => h.1, fun hx => ⟨hx, hfix x hx⟩⟩
 
 #print axioms EqualPatienceFrozen.indeterminacy_dynamic
@@ -525,6 +529,7 @@ theorem ge_regression
 
 #print axioms EqualPatienceFrozen.ge_regression
 
+omit [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Curvature does not thaw equal patience.** CRRA weights
 at equal patience are the constant `c ^ (1 / par.σ)`, the CRRA
 successor is bare issuance, and at low rule `1` every split

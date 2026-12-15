@@ -186,6 +186,7 @@ private theorem cov_affine {μ f : S → ℝ} (hμ : MarkovStationary.Law μ)
   rw [h1, h2, h3]
   ring
 
+omit [DecidableEq J] in
 /-- **Aggregate capacity is headline capacity times `1 - g s`, and shortfall
 mass is monotone in the common component (statewise, in expectation).**
 Pointwise larger impairment weakly raises Stage 1191 `shortfallMass`; at
@@ -270,6 +271,7 @@ theorem redundancy_bounded_by_correlation {n : ℕ} (hn : 0 < n)
     nlinarith [mul_nonneg hfactor (sub_nonneg.mpr hn1)]
   linarith
 
+omit [DecidableEq J] in
 /-- **Pool and dispatch fail together (statewise, in expectation).** At
 constant demand, maximal common impairment is maximal shortfall and maximal
 pool payout, minimal premium income, with positive shortfall mass when the
@@ -334,6 +336,7 @@ theorem pool_and_dispatch_fail_together {cap : J → ℝ} {g μ : S → ℝ}
   exact ⟨hmono, fun s => by linarith [hmono s], hmass,
     cov_self_nonneg hμ, hcov⟩
 
+omit [DecidableEq J] in
 /-- **Common-mode failure is priced as aggregate risk (in expectation).**
 Operator revenue claims together sell strictly below total expected payoff
 (`aggregate_discount`), prices sum to `W - m` (`sum_price`), and each price
@@ -364,6 +367,7 @@ theorem failure_pricing {p : S → ℝ} {W m : ℝ} {X : J → S → ℝ}
     fun j => CorrelatedFailure.price_cov
       (p := p) (W := W) (X := X) (m := m) hp1 hW hr j⟩
 
+omit [DecidableEq J] in
 /-- **Attester common mode (in expectation, bridge to Wave 8).** Recognition
 error proportional to the common factor covaries with shortfall at exactly
 `a * (∑ j, cap j) * cov μ g g ≥ 0` when shortfall is positive in every
@@ -399,6 +403,7 @@ theorem attester_common_mode {cap : J → ℝ} {g μ : S → ℝ} {M0 a : ℝ}
     rw [hcov]
     exact mul_nonneg (mul_nonneg ha hK) (cov_self_nonneg hμ)⟩
 
+omit [DecidableEq J] in
 /-- **More operators is not more safety (NEGATIVE).** At `ρ = 1` the
 variance share is invariant to operator count, headline capacity overstates
 state capacity by exactly the common component, and aggregate variance
@@ -459,6 +464,7 @@ theorem independence_assumption_understates_reserve :
         hμS hμT hρm hf hgg).1 R,
     ⟨hex.2.2.2.1, hex.2.2.2.2.1, hex.2.2.2.2.2.1, hex.2.2.2.2.2.2⟩⟩
 
+omit [DecidableEq J] in
 /-- **Degenerate recovery (regression).** Zero common factor is headline
 capacity, covariance against a constant vanishes, and `ρ = 0` is the
 independent pooling share. -/

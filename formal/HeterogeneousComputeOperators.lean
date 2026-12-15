@@ -97,12 +97,14 @@ def FeasibleOp (a : J → ι → ℝ) (cap : J → ℕ → ℝ)
     (j : J) (t : ℕ) (Q : ℝ) (X : ι → ℝ) : Prop :=
   0 ≤ Q ∧ Q ≤ cap j t ∧ JointComputeFactorChoice.Feasible (a j) Q X
 
+omit [Fintype J] in
 /-- **The frontier is cheapest.** Feasible output `Q` costs at least `c j * Q`. -/
 theorem frontier_cost (hq : ∀ k, 0 ≤ q k) {j : J} {t : ℕ} {Q : ℝ} {X : ι → ℝ}
     (hF : FeasibleOp a cap j t Q X) :
     unitCostOp q a j * Q ≤ ∑ k, q k * X k :=
   JointComputeFactorChoice.cost_bound hq hF.2.2
 
+omit [Fintype J] in
 /-- **The frontier plan is the only cheapest plan** (strict input prices). -/
 theorem frontier_unique (hq : ∀ k, 0 < q k) {j : J} {t : ℕ} {Q : ℝ} {X : ι → ℝ}
     (hF : FeasibleOp a cap j t Q X)
@@ -160,7 +162,7 @@ theorem supply_strict (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {Q : �
 and relaxing capacity by `ε ≥ 0` adds exactly `(p - c j) * ε` to frontier profit; at
 `p ≤ c j` no feasible plan beats zero, so extra capacity is worth nothing. -/
 theorem capacity_rent (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {ε : ℝ}
-    (hε : 0 ≤ ε) (hcap : 0 ≤ cap j t) :
+    (_hε : 0 ≤ ε) (_hcap : 0 ≤ cap j t) :
     JointComputeFactorChoice.profit p q (cap j t) (fun k => a j k * cap j t)
       = (p - unitCostOp q a j) * cap j t ∧
     JointComputeFactorChoice.profit p q (cap j t + ε)
@@ -227,7 +229,7 @@ theorem cheaper_operator_dominates (hq : ∀ k, 0 < q k) {p : ℝ} {j j' : J} {t
   refine ⟨?_, ?_, ?_⟩
   · intro Q X hF hQ hπ
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := (supply_strict (fun k => (hq k).le) hF).2 hc hQ
     linarith
   · intro hc Q X hF heq
@@ -240,7 +242,7 @@ for the Stage 1137 allocation: unit costs coincide, outputs and inputs clear, pr
 are zero, and aggregate cost collapses to the single-technology form. -/
 theorem identical_recovers_1137 {a₀ : ι → ℝ} {σ : J → ℝ} {M : ℝ} {t : ℕ}
     (ha : ∀ j, a j = a₀) (hσ : ∑ j, σ j = 1)
-    (hcap : ∀ j, ComputeIndustryGE.out q a₀ M σ j ≤ cap j t) :
+    (_hcap : ∀ j, ComputeIndustryGE.out q a₀ M σ j ≤ cap j t) :
     (∀ j, unitCostOp q a j = JointComputeFactorChoice.unitCost q a₀) ∧
     (∑ j, ComputeIndustryGE.out q a₀ M σ j
       = M / JointComputeFactorChoice.unitCost q a₀) ∧
@@ -268,6 +270,7 @@ theorem identical_recovers_1137 {a₀ : ι → ℝ} {σ : J → ℝ} {M : ℝ} {
           * (M / JointComputeFactorChoice.unitCost q a₀) := by
         rw [ComputeIndustryGE.outputs_clear hσ]
 
+omit [Fintype J] in
 /-- **Scalar productivity is the proportional special case.** If `a j k = a₀ k / θ j`
 then unit cost is `unitCost q a₀ / θ j`: cost order is productivity order. -/
 theorem proportional_productivity {a₀ : ι → ℝ} {θ : J → ℝ} {j : J}
@@ -301,7 +304,7 @@ theorem cheapest_cannot_serve_all {Q : J → ℝ} {j₀ : J} {t : ℕ}
     unitCostOp q a j₀ * (∑ j, Q j) < ∑ j, unitCostOp q a j * Q j := by
   have hex : ∃ j, j ≠ j₀ ∧ 0 < Q j := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hsum : ∑ j, Q j = Q j₀ := by
       rw [Finset.sum_eq_single j₀]
       · intro j _ hj

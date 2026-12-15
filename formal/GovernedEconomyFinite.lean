@@ -149,6 +149,7 @@ def realisedGame (game : GovernanceGame I)
 
 #print axioms GovernedEconomyFinite.realisedGame
 
+omit [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- Share consistency is definitional for the realised game, and
 the governance primitives pass through unchanged. -/
 theorem shares_realised (game : GovernanceGame I)
@@ -553,7 +554,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
         exact hbeats
       unfold adoptStep
       dsimp only
-      rw [if_pos hcond]
+      rw [ite_eq_left hcond]
       exact hag0
     · show (adoptStep (realisedGame game state)
           (continuationPayoff (realisedGame game state) t k)
@@ -577,7 +578,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
         exact hnoAccess govC0 hacc
       unfold adoptStep
       dsimp only
-      rw [if_neg hcond]
+      rw [ite_eq_right hcond]
   · apply Prod.ext
     · show (adoptStep (realisedGame game state)
           (continuationPayoff (realisedGame game state) t k)
@@ -599,7 +600,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
         exact hnoBeats hbeats'
       unfold adoptStep
       dsimp only
-      rw [if_neg hcond]
+      rw [ite_eq_right hcond]
     · show (adoptStep (realisedGame game state)
           (continuationPayoff (realisedGame game state) t k)
           ((realisedGame game state).shares t) govC1 govR0).2
@@ -622,7 +623,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
         exact hnoAccess govC1 hacc
       unfold adoptStep
       dsimp only
-      rw [if_neg hcond]
+      rw [ite_eq_right hcond]
 #print axioms GovernedEconomyFinite.govSuccessor_witness
 
 /-- **NEGATIVE: compatibility is not automatic.** At the witness
@@ -752,6 +753,7 @@ theorem acceptance_tests_milestone3 :
 #print axioms GovernedEconomyFinite.acceptance_tests_milestone3
 
 open Classical in
+omit [Nonempty I] in
 /-- **NEGATIVE: boundaries of the governed economy.** The retained
 opens, bundled in landed form: the agenda determines the adopted
 constitution and its value (1266); majority cycles with no
@@ -850,7 +852,7 @@ there. Governance actually moves, so the loop is tested; Stage
 1244's vacuity, audited in Stage 1247, is not repeated. -/
 theorem governed_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (b : InvariantDomainAndTruncation.DomainBounds)
       (game : GovernanceGame (Fin 1))
       (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
@@ -1222,9 +1224,9 @@ theorem governed_witness :
   set path : ℕ → ESCBookBudgetDynamics.EndogenousState (Fin 1)
       Unit (Fin 1) :=
     fun t => if t = 0 then witnessState else s1 with hpathdef
-  have hpath0 : path 0 = witnessState := if_pos rfl
+  have hpath0 : path 0 = witnessState := ite_eq_left rfl
   have hpath1 : ∀ t : ℕ, t ≠ 0 → path t = s1 :=
-    fun t ht => if_neg ht
+    fun t ht => ite_eq_right ht
   have hx1 : witnessState.x = fun _ => 1 := rfl
   have hsucc0 := (govSuccessor_witness govGame path 0 1 rfl rfl
     rfl (by rw [hpath0]; exact hx1)).1
