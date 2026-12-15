@@ -671,8 +671,9 @@ theorem governance_decision_preserves_viability
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
     exact ⟨h.1, h.2.1⟩
   · intro par σ hstep hcons T
-    have h := ComputeBudgetWalrasConsistency.budget_consistency_telescope.{_, _, _, _, _, 0} par σ hstep hcons T
-    exact ⟨h.1, h.2.1, h.2.2.2.1⟩
+    exact ⟨(ComputeBudgetWalrasConsistency.budget_consistency_telescope.{_, _, _, _, _, 0} par σ hstep hcons T).1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope.{_, _, _, _, _, 0} par σ hstep hcons T).2.1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope.{_, _, _, _, _, 0} par σ hstep hcons T).2.2.2.1⟩
 
 #print axioms ComputeEquilibriumViability.governance_decision_preserves_viability
 
