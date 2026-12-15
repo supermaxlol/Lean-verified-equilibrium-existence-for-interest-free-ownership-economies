@@ -661,19 +661,19 @@ theorem governance_decision_preserves_viability
     exact ⟨(ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).1,
       (ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).2.1⟩
   · intro ι' _ m lines t fee delay hfee hdelay hF hg hc hex
-    exact ⟨(ComputeGovernanceAppeals.appeal_financing
+    exact ⟨(ComputeGovernanceAppeals.appeal_financing.{0, _}
         (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).1,
-      (ComputeGovernanceAppeals.appeal_financing
+      (ComputeGovernanceAppeals.appeal_financing.{0, _}
         (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.1,
-      (ComputeGovernanceAppeals.appeal_financing
+      (ComputeGovernanceAppeals.appeal_financing.{0, _}
         (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
   · intro ι' _ m hF hg hc
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
     exact ⟨h.1, h.2.1⟩
   · intro par σ hstep hcons T
-    exact ⟨(ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).1,
-      (ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).2.1,
-      (ComputeBudgetWalrasConsistency.budget_consistency_telescope par σ hstep hcons T).2.2.2.1⟩
+    exact ⟨(ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).2.1,
+      (ComputeBudgetWalrasConsistency.budget_consistency_telescope (ι := Fin 1) par σ hstep hcons T).2.2.2.1⟩
 
 #print axioms ComputeEquilibriumViability.governance_decision_preserves_viability
 
@@ -1616,7 +1616,7 @@ theorem acceptance_tests_wave10 :
     have h := HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous (θ := θ) (pmin := pmin) (pmax := pmax) hθ0 hθ1 hpmin
     exact ⟨h.1, h.2.1⟩
   · intro Rg Rc F hF
-    have h := HouseholdBestResponseCorrespondence.portfolioBR_interval hF
+    have h := HouseholdBestResponseCorrespondence.portfolioBR_interval (Rg := Rg) (Rc := Rc) (F := F) hF
     exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
   · intro ι' K' _ _ _ m reg kap r hagree hF hg hc hc1 he0
       he1
@@ -1947,7 +1947,7 @@ theorem boundaries_wave10 :
     exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras par ctx s t p hA hK hL hγ
       hγ1 hp).1
   · intro par ι' _ _ X M Q₀ k₁ k₂ hM hQ hX hk1 hk2 hkne
-    exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness par).2 X hM hQ hX hk1 hk2
+    exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness (P := Fin 1) (ι := Fin 1) par).2 X hM hQ hX hk1 hk2
       hkne
   · intro par tr T Terminal eq
     exact FiniteHorizonComputeEquilibriumExistence.existence_not_viability par tr T Terminal eq
