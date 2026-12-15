@@ -637,9 +637,11 @@ theorem boundaries_final :
             (MarkovGovernance.kernelOf
               (fun c : Fin 2 => 1 - c) (fun _ => 0))
             (fun _ => (1 : ℝ) / 2)
-        ∧ MarkovGovernance.BeatsG (fun _ _ => (1 : ℝ))
-            (fun _ => 1 / 2)
-            (fun c _ => if c = 0 then 0 else 1) 1 0)
+        ∧ MarkovGovernance.BeatsG
+            ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 2 → ℝ)
+            ((fun _ => 1 / 2) : Fin 2 → ℝ)
+            ((fun c _ => if c = 0 then 0 else 1) :
+              Fin 2 → Fin 2 → ℝ) (1 : Fin 2) (0 : Fin 2))
     ∧ (∀ q : ℝ, 0 ≤ q → q < 1 →
           ∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
             VotingPower.Decisive x q {0} ∧
@@ -2004,7 +2006,7 @@ theorem governed_compatibility_fin2
       rw [hpath1 2 (by norm_num), hpath1 1 (by norm_num),
         show s1.constitution = gov2C1 from rfl,
         show s1.access = gov2R0 from hacc2, hsucc1]
-      exact ⟨rfl, hacc2⟩
+      exact ⟨rfl, rfl⟩
   have hmove : (AmendmentBackwardInduction.govSuccessor
         (GovernedEconomyFinite.realisedGame (gov2Game menu2)
           (fun _ => state2)) 0 1 state2.constitution
