@@ -226,6 +226,9 @@ jobs:
               if str(draft.get("metadata", {}).get("version", "")).lstrip("v") != VERSION:
                   show(draft, "The pending draft is for another version")
                   sys.exit("Nothing published.")
+              draft = call("GET", f"/deposit/depositions/{draft['id']}")
+              show(draft, "Draft to publish")
+              say(f"Draft files: {[f.get('filename') for f in draft.get('files', [])]}")
               if not draft.get("files"):
                   sys.exit("The draft has no files. Nothing published.")
               done = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish")
