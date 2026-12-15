@@ -1,6 +1,6 @@
 # Stage 707 — SelectProfile
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/SelectProfile.lean`](../../formal/SelectProfile.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 4 linter warnings, not errors).
 

@@ -1,6 +1,6 @@
 # Stage 908: StationaryHolder (who holds capital in the no-borrowing stationary state)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/StationaryHolder.lean`](../../formal/StationaryHolder.lean) (4 audited declarations; imports Mathlib, `ConstrainedEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
