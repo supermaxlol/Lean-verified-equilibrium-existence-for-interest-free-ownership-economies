@@ -638,7 +638,7 @@ theorem boundaries_final :
               (fun c : Fin 2 => 1 - c) (fun _ => 0))
             (fun _ => (1 : ℝ) / 2)
         ∧ MarkovGovernance.BeatsG
-            ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 2 → ℝ)
+            ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 1 → ℝ)
             ((fun _ => 1 / 2) : Fin 2 → ℝ)
             ((fun c _ => if c = 0 then 0 else 1) :
               Fin 2 → Fin 2 → ℝ) (1 : Fin 2) (0 : Fin 2))
