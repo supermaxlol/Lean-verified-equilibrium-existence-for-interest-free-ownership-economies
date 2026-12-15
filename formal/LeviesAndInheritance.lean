@@ -254,6 +254,7 @@ theorem levyStep_simplex_floor {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
 
 #print axioms LeviesAndInheritance.levyStep_simplex_floor
 
+omit [DecidableEq I] in
 /-- One composed step preserves the simplex: Stage 909 saving
 step, Stage 882 issuance, then the levy floor. -/
 theorem levySuccessor_simplex_floor {γi lam τ : ℝ} {w x : I → ℝ}
@@ -382,6 +383,7 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
 
 #print axioms LeviesAndInheritance.saveStep_diff_bound
 
+omit [DecidableEq I] in
 /-- Coordinate-difference bound for the composed successor:
 issuance is affine with factor at most one, the levy scales
 differences by `1 - τ`. -/
@@ -742,6 +744,7 @@ theorem levyPath_zero (γi lam : ℝ) (w x0 : I → ℝ) (t : ℕ) :
 
 #print axioms LeviesAndInheritance.levyPath_zero
 
+omit [DecidableEq I] in
 /-- **NEGATIVE: a small levy does not stop concentration.**
 On `Fin 2` with weights `a < b`, every stationary top share is
 at least any bound `B ∈ (1/2, 1)` when the levy is at or below

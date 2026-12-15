@@ -431,7 +431,7 @@ theorem gammaI_ctxOf [Nonempty J] (par : ComputeEquilibriumParams I κ J)
 
 #print axioms OwnershipShareMap.gammaI_ctxOf
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Simplex and floor.** The successor stays on the simplex
 (Stage 985 `step_simplex` at the derived weights), every share
 is at least the equal-part floor (Stage 882
@@ -516,7 +516,7 @@ theorem lamUsed_eq_votedRule
 
 #print axioms OwnershipShareMap.lamUsed_eq_votedRule
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- Vote agreement with the parameter's low rule, when the
 constitution's low rule is the parameter's. -/
 theorem lamUsed_agreement (par : ComputeEquilibriumParams I κ J)
@@ -609,7 +609,7 @@ theorem vote_cap_changes_rule :
 
 #print axioms OwnershipShareMap.vote_cap_changes_rule
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Regression to bare issuance.** Stage 1253's successor
 `issue γi (lamUsed c x) x` equals the share successor exactly
 when the saving step is the identity, characterised pointwise
@@ -794,6 +794,7 @@ theorem pro_rata_unfinanceable :
 
 #print axioms OwnershipShareMap.pro_rata_unfinanceable
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Regressions.** Stage 1181 `share_dynamics` step form at
 the derived weights; Stage 1228 `patience_path` step with the
 retaken-vote rule identified as `lamUsed` under a non-binding

@@ -269,6 +269,7 @@ structure DateConsistency
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.DateConsistency
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **One date clears.** At a feasible state with positive goods
 capital, interior taste, a positive price floor and per-date
 consistency, some boxed price clears the Stage 1242 map and the
@@ -586,6 +587,7 @@ theorem equilibrium_identification
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.equilibrium_identification
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **Stationary regression.** A constant feasible state that
 steps to itself and clears at a boxed price is a
 finite-horizon equilibrium at every horizon, with constant
@@ -782,6 +784,7 @@ theorem existence_not_uniqueness
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **Existence is not viability (NEGATIVE).** A finite-horizon
 equilibrium clears at every date before its horizon by
 construction; that does not imply it survives. With finite

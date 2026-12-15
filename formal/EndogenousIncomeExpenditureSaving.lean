@@ -191,7 +191,7 @@ noncomputable def expenditureOf (par : ComputeEquilibriumParams I κ J)
     (s : DynamicState I P) (L C D Rg : ℝ) : ℝ :=
   (∑ i, par.μ i * incomeOf par s L C D i) - savingsAgg par s L C D Rg
 
-omit [Fintype κ] in
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- Aggregate income is the wage bill plus the rent bill plus the
 distribution: factor income and distributions are received by
 households and nothing else is created. -/
@@ -223,6 +223,7 @@ theorem income_aggregate (par : ComputeEquilibriumParams I κ J)
     dividendIncome_aggregate par s L C hμ hx, ← Finset.sum_mul, hx.2,
     one_mul]
 
+omit [Fintype κ] in
 /-- Saving derived: income is non-negative at non-negative
 distributions and saving is the marginal rate times income;
 aggregate saving is non-negative; expenditure plus saving exhausts

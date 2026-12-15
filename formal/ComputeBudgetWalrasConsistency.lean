@@ -214,6 +214,7 @@ structure BudgetConsistent
 
 #print axioms ComputeBudgetWalrasConsistency.BudgetConsistent
 
+omit [DecidableEq I] [DecidableEq J] [Fintype ι] in
 /-- **The Walras identity.** At a household and firm best
 response tied to the budget lines, the value of the selection's
 excess-demand point is exactly the household income excess, less
@@ -428,6 +429,7 @@ theorem walras_inequality
 
 #print axioms ComputeBudgetWalrasConsistency.walras_inequality
 
+omit [DecidableEq I] [Fintype κ] [DecidableEq J] [Fintype ι] in
 /-- **Budget consistency telescopes.** Along a Stage 1237 `Step`
 path with per-date budget consistency, budget and book persist,
 so the dated identities accumulate into Stage 1149 horizon and
@@ -602,6 +604,7 @@ theorem walras_redundancy_joined (p : ℝ) (hp : 0 < p)
 
 #print axioms ComputeBudgetWalrasConsistency.walras_redundancy_joined
 
+omit [DecidableEq J] in
 /-- **The funding leg at par.** The funding component contributes
 exactly saving plus retained less investment; aggregated over
 Stage 1216 projects that is the aggregate funding identity;
@@ -669,6 +672,7 @@ theorem funding_walras_leg
 
 #print axioms ComputeBudgetWalrasConsistency.funding_walras_leg
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **NEGATIVE: Walras is not clearing.** The Walras value is a
 linear functional with nontrivial kernel at every price: value
 zero and value negative both occur at nonzero excess-demand

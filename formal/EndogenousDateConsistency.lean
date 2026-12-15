@@ -313,6 +313,7 @@ structure DerivedRegime (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.DerivedRegime
 
+omit [Nonempty I] in
 /-- **Consistency derived, clause by clause.** On the Stage 1254
 invariant domain, at a derived selection satisfying the regime
 conditions, the literal Stage 1244 `DateConsistency` holds for the
@@ -519,6 +520,7 @@ theorem derived_clearing (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.derived_clearing
 
+omit [Nonempty I] in
 /-- **Identification with hypotheses discharged.** The derived
 clearing tuple satisfies Stage 1174 `JointClearing` at the state
 stocks, Stage 1155 `ClearsAt` dispatch form and Stage 1173
@@ -539,7 +541,7 @@ theorem derived_clearing_identification
     (s : ESCBookBudgetDynamics.EndogenousState I P J)
     (sel : DerivedSelection J)
     (hs : s ∈ InvariantDomainAndTruncation.InvariantStates par menu b)
-    (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
+    (hbK : 0 < b.Kmin) (_hbKc : 0 ≤ b.Kcmin)
     (hr : DerivedRegime par b s sel) :
     ∃ (gc : ℝ × ℝ) (C : ℝ) (x : J → ℝ) (alloc w r : ℝ),
       gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
@@ -880,6 +882,7 @@ theorem derived_selection_exists (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.derived_selection_exists
 
+omit [Nonempty I] in
 /-- **The domain and regime conditions are necessary (NEGATIVE).**
 Drop each condition and a clause fails, in exhibited form:
 capacity below firm demand admits no supply best response
@@ -1119,7 +1122,7 @@ clearing conclusions therefore hold at a concrete economy; the
 Stage 1244 vacuity audited in Stage 1247 is not repeated. -/
 theorem consistency_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (s : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit

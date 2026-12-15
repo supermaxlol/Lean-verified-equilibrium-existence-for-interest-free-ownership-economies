@@ -264,6 +264,7 @@ def excessBox (E : Economy S I) : Set (S → ℝ) :=
 
 #print axioms StochasticFiniteCRRA.excessBox
 
+omit [Nonempty S] in
 /-- **Excess demand values.** Nonempty and convex values, contained in
 the compact convex `excessBox`. Convexity is componentwise: a convex
 combination of selections is a selection, by per-type convexity. -/
@@ -322,6 +323,7 @@ theorem excessDemand_values {E : Economy S I} (hV : Valid E) :
 
 #print axioms StochasticFiniteCRRA.excessDemand_values
 
+omit [Nonempty S] in
 /-- **Excess demand closed graph.** Selections live in the compact
 product box across types, so a subsequence of selections converges;
 per-type closed graph identifies the limit selection, and the
@@ -614,6 +616,7 @@ theorem concaveOn_sum {ι : Type*} {B : Set (S → ℝ)} (hB : Convex ℝ B)
 
 #print axioms StochasticFiniteCRRA.concaveOn_sum
 
+omit [Nonempty S] in
 /-- **Shifted CRRA utility is quasiconcave on capped budgets.** On the
 budget box consumption is nonnegative, the clip is inactive, and each
 state term is a nonnegative multiple of the concave CRRA utility of

@@ -129,6 +129,7 @@ theorem value_bounds (hK : ∀ v, 0 ≤ KcV v t) :
         (Finset.mem_univ v)
     exact mul_le_mul_of_nonneg_right hle (hK v)
 
+omit [Nonempty ι] in
 /-- **Concentrated stock attains its vintage's value exactly.** If all
 serviceable stock is vintage `v₀`, value is that vintage's unit value times
 total stock — the equality case of `value_bounds`. -/
@@ -153,6 +154,7 @@ theorem value_recovers_single_vintage (hr : 0 < δ + ρ) {v₀ : ι} {q : ℝ}
   rw [value_eq_of_concentrated hconc,
     HardwareObsolescenceShocks.value_before hr]
 
+omit [Fintype ι] [Nonempty ι] in
 /-- **Cheaper vintages are worth more, by the capitalised cost gap.** Unit
 value is antitone in running cost; the scarcity rent of the cheaper vintage
 over the dearer is `(u w - u v) / (δ + ρ)`. -/
@@ -168,6 +170,7 @@ theorem cheaper_vintage_worth_more (hr : 0 < δ + ρ) {v w : ι}
   · exact div_le_div_of_nonneg_right (by linarith) hr.le
   · rw [← sub_div]; congr 1; ring
 
+omit [Nonempty ι] in
 /-- **Wave loss decomposes by vintage and collapses to stock times the
 capitalised price gap.** A wave resetting price `p` to `p'` loses, per
 vintage, `KcV v t` times that vintage's Stage 1138 capital loss; since `V`
@@ -204,6 +207,7 @@ theorem wave_loss_pos (hr : 0 < δ + ρ) {p' : ℝ}
   rw [(wave_loss_decomposition).2]
   exact mul_pos hK (div_pos (by linarith) hr)
 
+omit [Fintype ι] [Nonempty ι] in
 /-- **Scrapped vintages exit.** When the post-wave price is below vintage
 `v`'s running cost, its floored unit value is zero (Stage 1138 `scrapped`),
 it contributes nothing to floored value, and carrying it on the register at
@@ -261,6 +265,7 @@ theorem register_value_bounds (r : ComputeAssetRegister.Register J)
   rw [← hrefine]
   exact value_bounds hK
 
+omit [Nonempty ι] in
 /-- **Floored value never exceeds raw value's scrap adjustment.** Floored
 value equals raw value plus the scrapped vintages' negative running values
 written back: the floor only ever adds back losses on units that exit. -/

@@ -365,6 +365,7 @@ theorem endogenous_identification
 
 #print axioms EndogenousFiniteHorizonExistence.endogenous_identification
 
+omit [DecidableEq J] in
 /-- **Viability joined to existence.** Every date of an
 equilibrium path, terminal date included, is above the Stage
 1254 floor: compute capacity at or above its floor, cash and
@@ -638,7 +639,7 @@ theorem boundaries_wave11 :
     (∀ (par : ComputeEquilibriumParams I κ J)
         (tr : ComputeFeasibleStateInvariant.Truncation) (T : ℕ)
         (Terminal : DynamicState I P → Prop)
-        (eq : FiniteHorizonComputeEquilibriumExistence.FiniteHorizonEquilibrium (ι := ι) par tr T Terminal)
+        (_eq : FiniteHorizonComputeEquilibriumExistence.FiniteHorizonEquilibrium (ι := ι) par tr T Terminal)
         (b : ComputeFirmBudgetPath.Budget)
         (Kc Iu δw δr δo : ℕ → ℝ) (Clearing : ℕ → Prop)
         (q B : ℝ),
@@ -766,7 +767,7 @@ stocks, labour `1/4`, compute quantity `1`, output `4` — and
 Stage 1244's vacuity, audited in Stage 1247, is not repeated. -/
 theorem equilibrium_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (Good : Set (ESCBookBudgetDynamics.EndogenousState (Fin 1)

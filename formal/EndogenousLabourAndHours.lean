@@ -185,6 +185,7 @@ theorem hoursOf_eq (par : ComputeEquilibriumParams I κ J)
     positivity
   field_simp [hL.ne', (hμ i).ne', hY.ne', hlab.ne', hφ1]
 
+omit [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- The labour map is antitone on positive aggregate labour: more
 aggregate labour means a lower wage and higher dividend income, and
 both reduce every type's hours. -/
@@ -223,6 +224,7 @@ theorem labourMap_antitone (par : ComputeEquilibriumParams I κ J)
     exact mul_le_mul_of_nonneg_left h hc
   linarith
 
+omit [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- The labour map is continuous on `(0, ∞)` and bounded: values
 lie between zero and the wage-only aggregate
 `∑ i, par.μ i / (1 + φ i)`, which is below one when masses sum to
@@ -463,6 +465,7 @@ theorem hours_optimal (par : ComputeEquilibriumParams I κ J)
       (V.toValid.hφ i) hnn).mpr rfl
   · exact hfix.symm
 
+omit [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- Wage and rent consistency at derived labour: factor prices are
 positive, factor bills exhaust output, and aggregate dividend
 income is the capital share of output. -/

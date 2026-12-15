@@ -108,6 +108,7 @@ operator by operator. -/
 def infraRent (c : J → ℝ) (lam : ℝ) (x : J → ℝ) : ℝ :=
   ∑ j, (lam - c j) * x j
 
+omit [DecidableEq J] in
 /-- **Rent splits into premium plus infra-marginal rent.** For any
 reference marginal cost `λ` and any dispatch serving `D`, total rent is
 exactly the scarcity premium plus infra-marginal rent. The split is an
@@ -184,6 +185,7 @@ theorem entry_dissipates_rents {c cap F S : J → ℝ} {a : J → ι → ℝ}
     rw [hpj]
     ring
 
+omit [DecidableEq J] in
 /-- **Withholding loss is strictly positive.** In the symmetric Stage
 1158 equilibrium with slack capacity, served output is strictly below
 the competitive quantity `(A - c₀) / B` at a price strictly above cost,
@@ -268,6 +270,7 @@ theorem rationing_welfare_order {d y z : ℕ → ℝ} {C : ℝ} {v : ℕ → ℝ
       · have h1 : z 1 = y 1 := by linarith
         rw [h, h1]
 
+omit [DecidableEq J] in
 /-- **Tied rents inside the decomposition.** With Stage 1160 shadow
 prices, threshold spending splits into dispatch cost, shared-input rent
 and capacity rent, and shared-input rent alone never exceeds total
@@ -299,7 +302,7 @@ theorem competition_funds_replacement_iff {K I : ℕ → ℝ}
     {δ g s p c₀ : ℝ} {t : ℕ}
     (hK : ∀ t, K (t + 1) = (1 - δ) * K t + I t)
     (hgrow : ∀ t, K (t + 1) = (1 + g) * K t)
-    (hKt : 0 < K t) :
+    (_hKt : 0 < K t) :
     (I t ≤ s * ((p - c₀) * K t) ↔
       (δ + g) * K t ≤ s * ((p - c₀) * K t)) ∧
     I t = (δ + g) * K t ∧

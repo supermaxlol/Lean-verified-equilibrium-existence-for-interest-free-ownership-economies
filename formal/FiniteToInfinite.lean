@@ -190,6 +190,7 @@ structure SelectionRule (par : ComputeEquilibriumParams I κ J)
 
 #print axioms FiniteToInfinite.SelectionRule
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **A selection rule exists on any closed good set**, by
 dependent choice on the Stage 1256 good-set closure. Existence
 is not uniqueness: different rules give different paths
@@ -201,7 +202,7 @@ theorem selection_rule_exists
     (b : InvariantDomainAndTruncation.DomainBounds)
     (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J))
     (hGood : GoodStates par menu b Good) :
-    ∃ rule : SelectionRule par b Good, True := by
+    ∃ _rule : SelectionRule par b Good, True := by
   have hex : ∀ s : ESCBookBudgetDynamics.EndogenousState I P J,
       ∃ (sel : DerivedSelection J)
         (s' : ESCBookBudgetDynamics.EndogenousState I P J),
@@ -440,6 +441,7 @@ theorem finite_to_infinite_limit
 
 #print axioms FiniteToInfinite.finite_to_infinite_limit
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **The infinite equilibrium restricts to every finite
 horizon**, with state, selection and price unchanged, so Stage
 1256 `endogenous_identification` applies to the infinite path
@@ -635,7 +637,7 @@ date, and initial goods and compute capital are both one.
 Stage 1244's vacuity is not repeated. -/
 theorem finite_to_infinite_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
         (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
