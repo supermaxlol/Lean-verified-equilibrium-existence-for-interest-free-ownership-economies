@@ -661,11 +661,11 @@ theorem governance_decision_preserves_viability
     exact ⟨(ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).1,
       (ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).2.1⟩
   · intro ι' _ m lines t fee delay hfee hdelay hF hg hc hex
-    exact ⟨(ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+    exact ⟨(ComputeGovernanceAppeals.appeal_financing.{0, _, 0}
         (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).1,
-      (ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+      (ComputeGovernanceAppeals.appeal_financing.{0, _, 0}
         (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).2.1,
-      (ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+      (ComputeGovernanceAppeals.appeal_financing.{0, _, 0}
         (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
   · intro ι' _ m hF hg hc
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
@@ -1613,14 +1613,14 @@ theorem acceptance_tests_wave10 :
       pmin pmax hA hK hL hγ hγ1 hpmin
     exact ⟨h.1, h.2.1, h.2.2.2.2⟩
   · intro θ pmin pmax hθ0 hθ1 hpmin
-    have h := HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous (θ := θ) (pmin := pmin) (pmax := pmax) hθ0 hθ1 hpmin
+    have h := HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous.{0} (θ := θ) (pmin := pmin) (pmax := pmax) hθ0 hθ1 hpmin
     exact ⟨h.1, h.2.1⟩
   · intro Rg Rc F hF
     have h := HouseholdBestResponseCorrespondence.portfolioBR_interval (Rg := Rg) (Rc := Rc) (F := F) hF
     exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
   · intro ι' K' _ _ _ m reg kap r hagree hF hg hc hc1 he0
       he1
-    have h := ContractGovernanceCorrespondence.fixed_rule_esc_determinate (K := K') m reg kap r hagree
+    have h := ContractGovernanceCorrespondence.fixed_rule_esc_determinate.{_, _, 0} (ι := ι') (K := K') m reg kap r hagree
       hF hg hc hc1 he0 he1
     exact ⟨h.1, h.2.1, h.2.2.1⟩
   · intro ι' _ _ menu accessMenu w r hw
@@ -1944,7 +1944,7 @@ theorem boundaries_wave10 :
       (ι := Fin 1)
     exact ⟨h.1, h.2.1⟩
   · intro par ctx s t p hA hK hL hγ hγ1 hp
-    exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras.{_, _, _, _, _, 0} par ctx s t p hA hK hL hγ
+    exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras.{_, _, _, _, _, 0, 0} par ctx s t p hA hK hL hγ
       hγ1 hp).1
   · intro par ι' _ _ X M Q₀ k₁ k₂ hM hQ hX hk1 hk2 hkne
     exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness (P := Fin 1) par).2 X hM hQ hX hk1 hk2
