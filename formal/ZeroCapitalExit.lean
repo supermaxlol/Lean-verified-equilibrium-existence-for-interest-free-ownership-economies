@@ -516,8 +516,8 @@ theorem zero_exit_witness :
       ConstrainedShares.saveStep
     norm_num [Finset.sum_fin_eq_sum_range, Finset.sum_range_succ]
   refine ⟨hstep, by unfold holdings; rw [hstep]; norm_num,
-    fun t => (zero_absorbing_no_grant (1 / 4) (by norm_num)
-      ![1 / 2, 5 / 6] ![0, 1] 0 (by norm_num) t), ?_⟩
+    fun t => (zero_absorbing_no_grant.{0, 0} (1 / 4) (by norm_num)
+      ![1 / 2, 5 / 6] ![0, 1] 0 (by norm_num)).1 t, ?_⟩
   constructor
   · intro i
     fin_cases i <;> norm_num

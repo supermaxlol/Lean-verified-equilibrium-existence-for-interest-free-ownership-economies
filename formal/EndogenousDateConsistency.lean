@@ -488,7 +488,7 @@ theorem derived_clearing (par : ComputeEquilibriumParams I κ J)
       ∈ HouseholdBestResponseCorrespondence.householdDemandBR par.θ
         (JointComputeFactorChoice.unitCost par.q par.a)
         (expenditureAt par s sel) := by
-    rw [((HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous hr.hθ0 hr.hθ1
+    rw [((HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous.{0} hr.hθ0 hr.hθ1
       hr.hucost).1 (JointComputeFactorChoice.unitCost par.q par.a)
       (expenditureAt par s sel) ⟨le_refl _, le_refl _⟩ hexpPos).1]
     exact Set.mem_singleton _
@@ -622,7 +622,7 @@ theorem derived_clearing_identification
       ∈ HouseholdBestResponseCorrespondence.householdDemandBR par.θ
         (JointComputeFactorChoice.unitCost par.q par.a)
         (expenditureAt par s sel) := by
-    rw [((HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous hr.hθ0 hr.hθ1
+    rw [((HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous.{0} hr.hθ0 hr.hθ1
       hr.hucost).1 (JointComputeFactorChoice.unitCost par.q par.a)
       (expenditureAt par s sel) ⟨le_refl _, le_refl _⟩ hexpPos).1]
     exact Set.mem_singleton _
@@ -1045,7 +1045,7 @@ theorem consistency_regressions (par : ComputeEquilibriumParams I κ J)
       (ctxOf par s sel) s.toDynamicState hK hr.hθ0 hr.hθ1 hr.hucost
       (le_refl _)
       (ctxOf_consistency par V menu b s sel hs hbK hbKc hr),
-    InvariantDomainAndTruncation.domain_regressions.1, fun D' hD'
+    InvariantDomainAndTruncation.domain_regressions.{0}.1, fun D' hD'
       hD'eq => ?_⟩
   exact (EndogenousIncomeExpenditureSaving.distribution_meets_spending par s.toDynamicState sel.L
     (computeQty par s sel.L) (goodsReturn par s sel.L) V hr.hμ
@@ -1265,7 +1265,7 @@ theorem consistency_witness :
       (goodsReturn witnessParams witnessState (1 / 4)) = 4
     have h := hid.2.2.1
     rw [hsavings] at h
-    rw [hα, hγ] at hfs
+    rw [hα, hγ] at hfs h
     linarith [h, hfs.1, hfs.2.1]
   have hs : witnessState
       ∈ InvariantDomainAndTruncation.InvariantStates witnessParams

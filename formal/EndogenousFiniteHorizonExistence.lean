@@ -346,7 +346,8 @@ theorem endogenous_identification
     eq.price t = JointComputeFactorChoice.unitCost par.q par.a := by
   have hdom := eq.inDomain t ht.le
   have hr := eq.regime t ht
-  obtain ⟨hKmin, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hdom
+  obtain ⟨hKmin, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ :=
+    eq.inDomain t ht.le
   have hK : 0 < (eq.state t).K := lt_of_lt_of_le hbK hKmin
   have hC : 0 < computeQty par (eq.state t) (eq.sel t).L :=
     FirmOptimalComputeDemand.cstar_pos par.A par.α par.γ
@@ -395,7 +396,7 @@ theorem viability_joined
         (eq.state t).budget t) := by
   have hdom := eq.inDomain t ht
   obtain ⟨-, -, hKcmin, -, -, -, hcash, hres, hresle, hesc, -,
-    -, -, -, -⟩ := hdom
+    -, -, -, -⟩ := eq.inDomain t ht
   refine ⟨hKcmin, hcash, hres, hresle, hesc, fun hcashId hresId =>
     (InvariantDomainAndTruncation.terminal_floor par menu b
       (eq.state t) hdom hcashMin0 t hcashId hresId).2.2.2.2.1⟩
