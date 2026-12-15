@@ -505,6 +505,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
       simp only [realisedGame, hx] at hdecS
       unfold VotingPower.Decisive VotingPower.weight at hdecS
       simp [VotingRulesOnMenu.majorityRule] at hdecS
+      norm_num at hdecS
     obtain ⟨i, hi⟩ := hne
     exact lt_irrefl _ (hlt i hi)
   have hnoAccess : ∀ c :
@@ -522,6 +523,7 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
       simp only [realisedGame, hx] at hdecS
       unfold VotingPower.Decisive VotingPower.weight at hdecS
       simp [VotingRulesOnMenu.majorityRule] at hdecS
+      norm_num at hdecS
     obtain ⟨i, hi⟩ := hne
     exact lt_irrefl _ (hlt i hi)
   have hc10 : govC1 ≠ govC0 := by
@@ -1012,8 +1014,7 @@ theorem governed_witness :
       by norm_num [witnessBounds, witnessState],
       by norm_num [witnessBounds, witnessState],
       by norm_num [witnessState], by norm_num [witnessState],
-      by show govC0 ∈ govMenu2.constitutions;
-        simp [govMenu2],
+      by show govC0 ∈ govMenu2.constitutions; simp [govMenu2],
       by simp [govMenu2, govR0, witnessState],
       ⟨by norm_num [witnessState], by norm_num [witnessState],
         by norm_num [witnessState], by norm_num [witnessState],
@@ -1171,8 +1172,8 @@ theorem governed_witness :
     obtain ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, -, hcash, hres,
       hresle, hesc, -, hrmem, -, hreceipts, hκpos⟩ := hs
     refine ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash,
-      hres, hresle, hesc, by show govC1 ∈ govMenu2.constitutions;
-        simp [govMenu2], hrmem, ?_,
+      hres, hresle, hesc, by show govC1 ∈ govMenu2.constitutions; simp [govMenu2],
+      hrmem, ?_,
       hreceipts, hκpos⟩
     show ComputeFeasibleStateInvariant.GovRanges govC1
       witnessState.access

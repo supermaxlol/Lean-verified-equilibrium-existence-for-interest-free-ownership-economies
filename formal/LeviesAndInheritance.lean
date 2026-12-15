@@ -329,9 +329,9 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
     refine le_trans (sum_le_sum (g := fun _ => wmax * B)
       fun j _ => ?_) ?_
     · rw [abs_mul, abs_sub_comm (y j) (x j)]
-      exact mul_le_mul (le_trans (le_abs_self (w j))
+      exact mul_le_mul
         (by rw [abs_of_pos (lt_of_lt_of_le hwminpos (hwmin j))]
-            exact hwmax j)) (hdiff j) (abs_nonneg _)
+            exact hwmax j) (hdiff j) (abs_nonneg _)
         hwmaxpos.le
     · rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
         mul_assoc]
@@ -349,9 +349,9 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
     rw [abs_div, abs_of_pos hDxpos]
     refine div_le_div₀ (mul_nonneg hwmaxpos.le hB) ?_ hwminpos hDxlo
     rw [abs_mul]
-    exact mul_le_mul (le_trans (le_abs_self (w i))
+    exact mul_le_mul
       (by rw [abs_of_pos (lt_of_lt_of_le hwminpos (hwmin i))]
-          exact hwmax i)) (hdiff i) (abs_nonneg _) hwmaxpos.le
+          exact hwmax i) (hdiff i) (abs_nonneg _) hwmaxpos.le
   have hterm2 : |w i * y i * (Dy - Dx) / (Dx * Dy)|
       ≤ (Fintype.card I : ℝ) * wmax ^ 2 * B / wmin ^ 2 := by
     rw [abs_div, abs_of_pos (mul_pos hDxpos hDypos)]
@@ -359,10 +359,9 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
       (mul_nonneg (mul_nonneg hcard.le (pow_nonneg hwmaxpos.le 2))
         hB) ?_ (pow_pos hwminpos 2) ?_
     · rw [abs_mul, abs_mul]
-      have hwi : |w i| ≤ wmax :=
-        le_trans (le_abs_self (w i))
-          (by rw [abs_of_pos (lt_of_lt_of_le hwminpos (hwmin i))]
-              exact hwmax i)
+      have hwi : |w i| ≤ wmax := by
+        rw [abs_of_pos (lt_of_lt_of_le hwminpos (hwmin i))]
+        exact hwmax i
       have hyi' : |y i| ≤ 1 := by
         rw [abs_of_nonneg (hy.1 i)]; exact hyi
       calc |w i| * |y i| * |Dy - Dx|
@@ -377,7 +376,6 @@ theorem saveStep_diff_bound {w x y : I → ℝ} {wmin wmax B : ℝ}
   refine le_trans (add_le_add hterm1 hterm2) (le_of_eq ?_)
   have hwminne : wmin ≠ 0 := hwminpos.ne'
   field_simp
-  ring
 
 #print axioms LeviesAndInheritance.saveStep_diff_bound
 
@@ -701,7 +699,6 @@ theorem levy_funds_grant {τ V γi lam : ℝ} {x : I → ℝ} {j : I}
   · unfold grantPerCapita levyRevenue
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     field_simp
-    ring
   · rw [← Finset.sum_mul]
     have hsum : ∑ i, levyStep τ x i = 1 :=
       (levyStep_simplex_floor hτ0 hτ1 hx).1.2
@@ -812,7 +809,7 @@ theorem small_levy_concentration {a b B τ γi : ℝ}
       rw [e, e']
       have hmul : (b - a) * x 1 ≤ (b - a) * B :=
         mul_le_mul_of_nonneg_left hlt.le (by linarith)
-      exact add_le_add_left hmul a
+      exact add_le_add_right hmul a
     have hsave : b * x 1 / DB ≤ b * x 1 / D :=
       div_le_div_of_nonneg_left (mul_nonneg hb.le hx1nn) hDpos hDle
     have hthresh : DB ≤ (1 - τ) * b := by
@@ -840,8 +837,8 @@ theorem small_levy_concentration {a b B τ γi : ℝ}
             have hmul : (1 - τ) * (b * x 1 / DB)
                 ≤ (1 - τ) * (b * x 1 / D) :=
               mul_le_mul_of_nonneg_left hsave (by linarith)
-            exact add_le_add_right hmul _
-        _ = x 1 := by rw [← hcoord]; ring_nf
+            exact add_le_add_left hmul _
+        _ = x 1 := by rw [← hcoord]
     linarith
   · intro w x0 i hγi' hw hx0 hi0 hmax
     have h := (UnequalPatienceComputeGE.patient_concentration
@@ -919,8 +916,9 @@ theorem levy_vs_grant_equivalence {τ γi lam : ℝ}
         · rw [hk, Pi.single_eq_same]
           norm_num
         · rw [Pi.single_eq_of_ne hk]
-      · rw [Finset.sum_pi_single]
-        simp
+      · rw [Finset.sum_eq_single i
+          (fun b _ hb => Pi.single_eq_of_ne hb) (by simp),
+          Pi.single_eq_same]
     have hcoord := congrFun (h (Pi.single i 1) hsingle) j
     unfold levyStep VotedOwnership.issue at hcoord
     rw [Pi.single_eq_of_ne (Ne.symm hij)] at hcoord

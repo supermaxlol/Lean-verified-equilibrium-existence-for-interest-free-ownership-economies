@@ -385,7 +385,7 @@ theorem stationary_regression {β d : ℝ} (hβ0 : 0 < β)
     (hβ1 : β < 1) (p : ℕ → ℝ) :
     (FiatNoBubble.Prices (fun t => β ^ t) p (fun _ => d) ∧
       FiatNoBubble.TVC (fun t => β ^ t) p) ↔
-    p = fun _ => β * d / (1 - β) ∧
+    p = (fun _ => β * d / (1 - β)) ∧
     β * d / (1 - β) = d / (β⁻¹ - 1) := by
   have hform : β * d / (1 - β) = d / (β⁻¹ - 1) := by
     have hβ' : β ≠ 0 := hβ0.ne'
