@@ -661,12 +661,12 @@ theorem governance_decision_preserves_viability
     exact ⟨(ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).1,
       (ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).2.1⟩
   · intro ι' _ m lines t fee delay hfee hdelay hF hg hc hex
-    exact ⟨(ComputeGovernanceAppeals.appeal_financing.{0, _}
-        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).1,
-      (ComputeGovernanceAppeals.appeal_financing.{0, _}
-        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.1,
-      (ComputeGovernanceAppeals.appeal_financing.{0, _}
-        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
+    exact ⟨(ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+        (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).1,
+      (ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+        (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).2.1,
+      (ComputeGovernanceAppeals.appeal_financing.{1, _, 0}
+        (I := PUnit.{1}) (ι := ι') m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
   · intro ι' _ m hF hg hc
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
     exact ⟨h.1, h.2.1⟩
@@ -1652,7 +1652,7 @@ theorem acceptance_tests_wave10 :
     exact ComputeEquilibriumMultiplicityBoundaries.fibre_characterisation obs f a p₀
   · intro A α β γ uc K C K' C' hA hα hβ hγ hγ1 hαγ huc hK
       hC hK' hC' h1 h2 h3 h4
-    exact (ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free (ι := Fin 1) (J := Fin 1) (S := Fin 1) (I := Fin 1)).1
+    exact (ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free (ι := Fin 1) (J := Fin 1) (I := Fin 1)).1
       A α β γ uc K C K' C' hA hα
       hβ hγ hγ1 hαγ huc hK hC hK' hC' h1 h2 h3 h4
   · intro S' J' _ _ d ψ
@@ -1944,7 +1944,7 @@ theorem boundaries_wave10 :
       (ι := Fin 1)
     exact ⟨h.1, h.2.1⟩
   · intro par ctx s t p hA hK hL hγ hγ1 hp
-    exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras par ctx s t p hA hK hL hγ
+    exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras.{_, _, _, _, _, 0} par ctx s t p hA hK hL hγ
       hγ1 hp).1
   · intro par ι' _ _ X M Q₀ k₁ k₂ hM hQ hX hk1 hk2 hkne
     exact (FiniteHorizonComputeEquilibriumExistence.existence_not_uniqueness (P := Fin 1) par).2 X hM hQ hX hk1 hk2
