@@ -386,8 +386,8 @@ theorem acceptance_tests_m5 :
       (∃ eq : ∀ T : ℕ, EndogenousEquilibrium (P := Unit) par menu b T,
         (∀ T : ℕ, (eq T).state 0 = s0) ∧
         ∀ (T T' t : ℕ), t ≤ min T T' →
-          FiniteToInfinite.projState (eq T).state t =
-            FiniteToInfinite.projState (eq T').state t) ∧
+          FiniteToInfinite.projState ((eq T).state t) =
+            FiniteToInfinite.projState ((eq T').state t)) ∧
       s0.K = 1 ∧ s0.Kc = 1) ∧
     (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
       (V : ParamsValid par)
