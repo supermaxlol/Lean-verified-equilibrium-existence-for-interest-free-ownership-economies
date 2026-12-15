@@ -1,6 +1,6 @@
 # Stage 479: equalisation under mixed payout rules without monotone contributions
 
-Status: PARTIAL
+Status: PROVED
 
 File: [`formal/BoundedMixedLimit.lean`](../../formal/BoundedMixedLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 clean audits, no sorryAx).
 
