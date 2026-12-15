@@ -129,7 +129,7 @@ jobs:
           latest_id = str(latest["id"])
           say(f"Work: concept record {concept}, concept DOI {rec.get('conceptdoi', 'unknown')}, latest published version {latest_id} ({latest.get('metadata', {}).get('version', 'no version')})")
 
-          q = urllib.parse.urlencode({"q": f'conceptrecid:"{concept}"', "allversions": "true", "all_versions": "true", "size": "100"})
+          q = urllib.parse.urlencode({"q": f'conceptrecid:"{concept}"', "allversions": "true", "all_versions": "true", "size": "25"})
           versions = call("GET", f"/records?{q}", auth=False).get("hits", {}).get("hits", [])
 
           def pending_draft():
