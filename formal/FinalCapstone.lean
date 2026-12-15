@@ -628,9 +628,10 @@ theorem boundaries_final :
             -|p - ![0, 0, 1] i|
               < -|(0 : ℝ) - ![0, 0, 1] i|)
     ∧ (∃ eq₀ eq₁ : MarkovGovernance.MixedStationaryVotingEquilibrium
-          (fun _ _ => (1 : ℝ)) (fun _ => 1 / 2)
-          (fun c : Fin 2 => 1 - c) (fun _ _ => 0) (1 / 2),
-        (∀ c, eq₀.p c = 0) ∧ (∀ c, eq₁.p c = 1))
+          ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 2 → ℝ)
+          ((fun _ => 1 / 2) : Fin 2 → ℝ) (fun c : Fin 2 => 1 - c)
+          ((fun _ _ => 0) : Fin 2 → Fin 2 → ℝ) (1 / 2),
+        (∀ c : Fin 2, eq₀.p c = 0) ∧ (∀ c : Fin 2, eq₁.p c = 1))
     ∧ (MarkovStationary.Law (fun _ : Fin 2 => (1 : ℝ) / 2)
         ∧ InvariantLaws.Stationary
             (MarkovGovernance.kernelOf
@@ -726,10 +727,10 @@ theorem final_regressions
           ¬ ∃ x : I → ℝ, VotedOwnership.Simplex x ∧
             (∀ i, 0 < x i) ∧
             ConstrainedShares.stepK γ 1 β x = x) ∧
-        (∀ i j, β i = β j) →
+        ((∀ i j, β i = β j) →
           ∃ x : I → ℝ, VotedOwnership.Simplex x ∧
             (∀ i, 0 < x i) ∧
-            ConstrainedShares.stepK γ 1 β x = x)
+            ConstrainedShares.stepK γ 1 β x = x))
     ∧ (VotingRulesOnMenu.Beats
           VotingRulesOnMenu.majorityRule
           AmendmentCycles.cyclePay
@@ -1049,18 +1050,17 @@ theorem infinite_assumptions_witness2 :
       = 7 / 2 := by
     have hfs := ComputeAugmentedProduction.factor_shares
       witnessParams2.A witnessParams2.α witnessParams2.γ
-      witnessState2.K (1 / 4)
+      witnessState2.toDynamicState.K (1 / 4)
       (EndogenousDateConsistency.computeQty witnessParams2
         witnessState2 (1 / 4))
       (by norm_num [witnessState2]) (by norm_num)
       (by rw [hCqty]; norm_num)
     have hY' : ComputeAugmentedProduction.Y witnessParams2.A
-        witnessParams2.α witnessParams2.γ witnessState2.K
-        (1 / 4)
+        witnessParams2.α witnessParams2.γ witnessState2.toDynamicState.K (1 / 4)
         (EndogenousDateConsistency.computeQty witnessParams2
           witnessState2 (1 / 4)) = 4 := hY
     rw [hY'] at hfs
-    norm_num only [witnessParams2] at hfs
+    have hγ : witnessParams2.γ = 1 / 4 := rfl
     show EndogenousIncomeExpenditureSaving.expenditureOf
       witnessParams2 witnessState2.toDynamicState (1 / 4)
       (EndogenousDateConsistency.computeQty witnessParams2
@@ -1069,7 +1069,7 @@ theorem infinite_assumptions_witness2 :
         witnessState2 (1 / 4)) = 7 / 2
     have h := hid.2.2.1
     rw [hsavings] at h
-    linarith [h, hfs.1, hfs.2.1]
+    linarith [h, hfs.1, hfs.2.1, hγ]
   have hs : witnessState2
       ∈ InvariantDomainAndTruncation.InvariantStates
         witnessParams2 witnessMenu2
@@ -1387,7 +1387,8 @@ theorem economy2_valid : StochasticFiniteCRRA.Valid economy2 :=
       StochasticFiniteCRRA.crraUtility_continuous 2 (fun _ => 1 / 2)
     hUq := fun _ q =>
       StochasticFiniteCRRA.crraUtility_quasiconcaveOn_budget
-        (by norm_num) (fun _ => by norm_num) 5 (fun _ => 2) q }
+        (σ := 2) (w := fun _ => 1 / 2) (by norm_num)
+        (fun _ => by norm_num) 5 (fun _ => 2) q }
 
 /-- Duplicated stationary parameters over two agents. Positional, in
 the `witnessParams` order: `⟨μ, φ, m, κ, i0, A, α, δ, s, lam, g, K0,
@@ -1545,6 +1546,7 @@ def gov2R0 :
 
 #print axioms FinalCapstone.gov2R0
 
+open Classical in
 /-- Two-holder two-constitution menu: agenda proposes the
 challenger against the status quo and itself thereafter, access
 agenda is the identity, distribution channel is the constitution
@@ -1630,8 +1632,8 @@ theorem gov2Successor
     intro c' r' i
     unfold AmendmentBackwardInduction.continuationPayoff
       GovernanceFeedbackAndAmendment.amendmentPayoff
-    rw [hmenu]
-    simp [GovernedEconomyFinite.realisedGame, hx', gov2Menu, hdisc]
+    simp [GovernedEconomyFinite.realisedGame, hmenu, hx', gov2Menu,
+      hdisc]
   have hempty : ¬ VotingPower.Decisive
       (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2) ∅ := by
     unfold VotingPower.Decisive VotingPower.weight
@@ -1653,7 +1655,13 @@ theorem gov2Successor
         VotingRulesOnMenu.majorityRule.quota Finset.univ
       simp only [GovernedEconomyFinite.realisedGame, hx']
       exact gov2_decisive_univ
-    · rw [hpay gov2C0 gov2R0 i, hpay gov2C1 gov2R0 i]
+    · show AmendmentBackwardInduction.continuationPayoff
+            (GovernedEconomyFinite.realisedGame game state) t k
+            gov2C0 gov2R0 i
+          < AmendmentBackwardInduction.continuationPayoff
+            (GovernedEconomyFinite.realisedGame game state) t k
+            gov2C1 gov2R0 i
+      rw [hpay gov2C0 gov2R0 i, hpay gov2C1 gov2R0 i]
       norm_num [gov2C0, gov2C1]
   have hnoBeats : ¬ VotingRulesOnMenu.Beats
       VotingRulesOnMenu.majorityRule
@@ -1701,20 +1709,33 @@ theorem gov2Successor
           ((GovernedEconomyFinite.realisedGame game state).shares
             t) gov2C0 gov2R0).1
         = gov2C1
+      have hag0 : (GovernedEconomyFinite.realisedGame game
+            state).menu.agenda gov2C0 = gov2C1 := by
+        simp [GovernedEconomyFinite.realisedGame, hmenu, gov2Menu]
+      have hcond : (GovernedEconomyFinite.realisedGame game
+              state).menu.agenda gov2C0
+            ∈ (GovernedEconomyFinite.realisedGame game
+              state).menu.constitutions ∧
+          VotingRulesOnMenu.Beats
+            (GovernedEconomyFinite.realisedGame game state).rule
+            (fun c' i =>
+              AmendmentBackwardInduction.continuationPayoff
+                (GovernedEconomyFinite.realisedGame game state) t k
+                c' gov2R0 i)
+            ((GovernedEconomyFinite.realisedGame game state).shares
+              t)
+            ((GovernedEconomyFinite.realisedGame game
+              state).menu.agenda gov2C0) gov2C0 := by
+        refine ⟨by simp [GovernedEconomyFinite.realisedGame, hmenu,
+          gov2Menu], ?_⟩
+        rw [hag0, show (GovernedEconomyFinite.realisedGame game
+            state).rule
+            = VotingRulesOnMenu.majorityRule from hrule]
+        exact hbeats
       unfold AmendmentBackwardInduction.adoptStep
-      rw [if_pos]
-      · simp [GovernedEconomyFinite.realisedGame, hmenu, gov2Menu]
-      · refine ⟨?_, ?_⟩
-        · simp [GovernedEconomyFinite.realisedGame, hmenu,
-            gov2Menu]
-        · have hag0 : (GovernedEconomyFinite.realisedGame game
-              state).menu.agenda gov2C0 = gov2C1 := by
-            simp [GovernedEconomyFinite.realisedGame, hmenu,
-              gov2Menu]
-          rw [hag0, show (GovernedEconomyFinite.realisedGame game
-              state).rule
-              = VotingRulesOnMenu.majorityRule from hrule]
-          exact hbeats
+      dsimp only
+      rw [if_pos hcond]
+      exact hag0
     · show (AmendmentBackwardInduction.adoptStep
           (GovernedEconomyFinite.realisedGame game state)
           (AmendmentBackwardInduction.continuationPayoff
@@ -1722,16 +1743,31 @@ theorem gov2Successor
           ((GovernedEconomyFinite.realisedGame game state).shares
             t) gov2C0 gov2R0).2
         = gov2R0
-      unfold AmendmentBackwardInduction.adoptStep
-      rw [if_neg]
-      rintro ⟨-, hacc⟩
       have hagR : (GovernedEconomyFinite.realisedGame game
             state).menu.agendaAccess gov2R0 = gov2R0 := by
         simp [GovernedEconomyFinite.realisedGame, hmenu, gov2Menu]
-      rw [hagR, show (GovernedEconomyFinite.realisedGame game
-          state).rule
-          = VotingRulesOnMenu.majorityRule from hrule] at hacc
-      exact hnoAccess gov2C0 hacc
+      have hcond : ¬ ((GovernedEconomyFinite.realisedGame game
+              state).menu.agendaAccess gov2R0
+            ∈ (GovernedEconomyFinite.realisedGame game
+              state).menu.accessRegimes ∧
+          AmendmentBackwardInduction.AccessBeats
+            (GovernedEconomyFinite.realisedGame game state).rule
+            (fun r' i =>
+              AmendmentBackwardInduction.continuationPayoff
+                (GovernedEconomyFinite.realisedGame game state) t k
+                gov2C0 r' i)
+            ((GovernedEconomyFinite.realisedGame game state).shares
+              t)
+            ((GovernedEconomyFinite.realisedGame game
+              state).menu.agendaAccess gov2R0) gov2R0) := by
+        rintro ⟨-, hacc⟩
+        rw [hagR, show (GovernedEconomyFinite.realisedGame game
+            state).rule
+            = VotingRulesOnMenu.majorityRule from hrule] at hacc
+        exact hnoAccess gov2C0 hacc
+      unfold AmendmentBackwardInduction.adoptStep
+      dsimp only
+      rw [if_neg hcond]
   · apply Prod.ext
     · show (AmendmentBackwardInduction.adoptStep
           (GovernedEconomyFinite.realisedGame game state)
@@ -1740,17 +1776,32 @@ theorem gov2Successor
           ((GovernedEconomyFinite.realisedGame game state).shares
             t) gov2C1 gov2R0).1
         = gov2C1
-      unfold AmendmentBackwardInduction.adoptStep
-      rw [if_neg]
-      rintro ⟨hagenda, hbeats'⟩
       have hag : (GovernedEconomyFinite.realisedGame game
             state).menu.agenda gov2C1 = gov2C1 := by
         simp [GovernedEconomyFinite.realisedGame, hmenu, gov2Menu,
           gov2C1_ne_gov2C0]
-      rw [hag, show (GovernedEconomyFinite.realisedGame game
-          state).rule
-          = VotingRulesOnMenu.majorityRule from hrule] at hbeats'
-      exact hnoBeats hbeats'
+      have hcond : ¬ ((GovernedEconomyFinite.realisedGame game
+              state).menu.agenda gov2C1
+            ∈ (GovernedEconomyFinite.realisedGame game
+              state).menu.constitutions ∧
+          VotingRulesOnMenu.Beats
+            (GovernedEconomyFinite.realisedGame game state).rule
+            (fun c' i =>
+              AmendmentBackwardInduction.continuationPayoff
+                (GovernedEconomyFinite.realisedGame game state) t k
+                c' gov2R0 i)
+            ((GovernedEconomyFinite.realisedGame game state).shares
+              t)
+            ((GovernedEconomyFinite.realisedGame game
+              state).menu.agenda gov2C1) gov2C1) := by
+        rintro ⟨-, hbeats'⟩
+        rw [hag, show (GovernedEconomyFinite.realisedGame game
+            state).rule
+            = VotingRulesOnMenu.majorityRule from hrule] at hbeats'
+        exact hnoBeats hbeats'
+      unfold AmendmentBackwardInduction.adoptStep
+      dsimp only
+      rw [if_neg hcond]
     · show (AmendmentBackwardInduction.adoptStep
           (GovernedEconomyFinite.realisedGame game state)
           (AmendmentBackwardInduction.continuationPayoff
@@ -1758,16 +1809,31 @@ theorem gov2Successor
           ((GovernedEconomyFinite.realisedGame game state).shares
             t) gov2C1 gov2R0).2
         = gov2R0
-      unfold AmendmentBackwardInduction.adoptStep
-      rw [if_neg]
-      rintro ⟨-, hacc⟩
       have hagR : (GovernedEconomyFinite.realisedGame game
             state).menu.agendaAccess gov2R0 = gov2R0 := by
         simp [GovernedEconomyFinite.realisedGame, hmenu, gov2Menu]
-      rw [hagR, show (GovernedEconomyFinite.realisedGame game
-          state).rule
-          = VotingRulesOnMenu.majorityRule from hrule] at hacc
-      exact hnoAccess gov2C1 hacc
+      have hcond : ¬ ((GovernedEconomyFinite.realisedGame game
+              state).menu.agendaAccess gov2R0
+            ∈ (GovernedEconomyFinite.realisedGame game
+              state).menu.accessRegimes ∧
+          AmendmentBackwardInduction.AccessBeats
+            (GovernedEconomyFinite.realisedGame game state).rule
+            (fun r' i =>
+              AmendmentBackwardInduction.continuationPayoff
+                (GovernedEconomyFinite.realisedGame game state) t k
+                gov2C1 r' i)
+            ((GovernedEconomyFinite.realisedGame game state).shares
+              t)
+            ((GovernedEconomyFinite.realisedGame game
+              state).menu.agendaAccess gov2R0) gov2R0) := by
+        rintro ⟨-, hacc⟩
+        rw [hagR, show (GovernedEconomyFinite.realisedGame game
+            state).rule
+            = VotingRulesOnMenu.majorityRule from hrule] at hacc
+        exact hnoAccess gov2C1 hacc
+      unfold AmendmentBackwardInduction.adoptStep
+      dsimp only
+      rw [if_neg hcond]
 
 #print axioms FinalCapstone.gov2Successor
 
@@ -1850,7 +1916,11 @@ theorem governed_compatibility_fin2
         by norm_num [gov2C1], by norm_num [gov2C1],
         by norm_num [gov2R0], by norm_num [gov2R0]⟩
   have hr1 : EndogenousDateConsistency.DerivedRegime par2 bounds
-      s1 sel2 := hr
+      s1 sel2 :=
+    ⟨hr.hμ, hr.hμsum, hr.hθ0, hr.hθ1, hr.hucost, hr.hLpos,
+      hr.hLeq, hr.hfix, hr.hD, hr.hspend, hr.hallocReq,
+      hr.hallocBR, hr.hallocLe, hr.hret, hr.hinvCLe, hr.hγi,
+      hr.hlam, hr.hxsum, hr.hxBR⟩
   obtain ⟨hstepWith, ψ, q, hstocks⟩ := hstep
   obtain ⟨hlab, hKstep, hKcstep, hxstep, hlam, hbudget, hbook,
     -, haccess⟩ := hstepWith
@@ -1915,8 +1985,7 @@ theorem governed_compatibility_fin2
       exact ⟨rfl, hacc2⟩
     · refine ⟨by rw [hpath1 t ht0]; exact hdom1,
         by rw [hpath1 t ht0]; exact hr1,
-        by rw [hpath1 t ht0, hpath1 (t + 1) (by omega)];
-          exact hstep11,
+        by rw [hpath1 t ht0, hpath1 (t + 1) (by omega)]; exact hstep11,
         fun ht => ?_⟩
       have ht1 : t = 1 := by
         have hlt : t < 2 := ht
@@ -1990,6 +2059,29 @@ theorem final_assumptions_witness :
     hr, hstep⟩ := infinite_assumptions_witness2
   obtain ⟨Astoch, hB5, -⟩ :=
     StochasticTwoAgentWitness.assumptions_two_agent hV hs hr
+  -- The final assembly reads the grid type as the governance type
+  -- `Fin 3`; every stochastic field is unchanged and only the grid
+  -- is replaced, by the constant zero grid on `Fin 3`.
+  let Astoch3 : StochasticCapstone.Assumptions (Fin 2) (Fin 2)
+      (Fin 1) (Fin 1) Unit (Fin 2) (Fin 3) :=
+    { E := Astoch.E
+      hV := Astoch.hV
+      B := Astoch.B
+      hB := Astoch.hB
+      par := Astoch.par
+      Vpar := Astoch.Vpar
+      menu := Astoch.menu
+      b := Astoch.b
+      sd := Astoch.sd
+      hs := Astoch.hs
+      hbK := Astoch.hbK
+      hbKc := Astoch.hbKc
+      hr := Astoch.hr
+      tech := Astoch.tech
+      policy := Astoch.policy
+      grid := { point := fun _ => 0
+                project := fun _ => 0
+                point_nonneg := fun _ => le_rfl } }
   have hdomGov : witnessState2
       ∈ InvariantDomainAndTruncation.InvariantStates
         witnessParams2 gov2Menu
@@ -2018,7 +2110,7 @@ theorem final_assumptions_witness :
       (G := Fin 3) :=
     { own := OwnershipCapstone.witnessAssumptions
       inf := Ainf
-      stoch := Astoch
+      stoch := Astoch3
       game := game
       s0 := s0
       hcomp := hcomp'
@@ -2054,11 +2146,15 @@ theorem final_assumptions_witness :
       entStep := fun _ => Or.inl rfl }
   refine ⟨A, rfl, hpar, ?_, hB5, hs0, ?_, rfl, rfl, ?_, ?_⟩
   · exact hxinf
-  · rw [hs0]
+  · show s0.x = ![1 / 2, 1 / 2]
+    rw [hs0]
     rfl
-  · rw [hs0] at hmove ⊢
+  · show (AmendmentBackwardInduction.govSuccessor
+        (GovernedEconomyFinite.realisedGame game
+          (fun _ => witnessState2)) 0 1 s0.constitution
+        s0.access).1 = gov2C1
     exact hmove
-  · rw [hs0] at hne ⊢
+  · show gov2C1 ≠ s0.constitution
     exact hne
 
 #print axioms FinalCapstone.final_assumptions_witness
