@@ -641,7 +641,7 @@ theorem boundaries_final :
             ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 1 → ℝ)
             ((fun _ => 1 / 2) : Fin 2 → ℝ)
             ((fun c _ => if c = 0 then 0 else 1) :
-              Fin 2 → Fin 2 → ℝ) (1 : Fin 2) (0 : Fin 2))
+              Fin 2 → Fin 1 → ℝ) (1 : Fin 2) (0 : Fin 2))
     ∧ (∀ q : ℝ, 0 ≤ q → q < 1 →
           ∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
             VotingPower.Decisive x q {0} ∧
