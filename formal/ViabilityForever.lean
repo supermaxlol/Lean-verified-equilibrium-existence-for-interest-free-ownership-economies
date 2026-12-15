@@ -866,6 +866,7 @@ theorem governance_cost_preserves_forever (c : ℕ → ℝ)
           ∀ t ≤ T, ∑ s ∈ Finset.range t, c s
             ≤ ComputeEquilibriumViability.viabilitySlack b t :=
     fun T => (ComputeEquilibriumViability.governance_decision_preserves_viability.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+      (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Fin 1) (ι := Fin 1)
       b Kc I δw δr δo
       Clearing B T c hc).1
   constructor

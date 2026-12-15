@@ -480,7 +480,7 @@ theorem domain_not_attracting
       hx hKc0
   obtain ⟨T, hT⟩ := hdecay b.Kcmin hfloor
   exact ⟨⟨σ, hσ0, hσfeas, hσstep, T, hT⟩,
-    fun hd => (ComputeTransitionStability.clearing_not_stability
+    fun {δc Kcstar Kc0 M} hd => (ComputeTransitionStability.clearing_not_stability
       (M := M) hd).2⟩
 
 #print axioms InvariantDomainAndTruncation.domain_not_attracting
