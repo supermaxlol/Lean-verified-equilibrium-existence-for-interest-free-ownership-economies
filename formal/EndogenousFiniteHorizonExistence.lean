@@ -653,8 +653,9 @@ theorem boundaries_wave11 :
           ¬ ComputeProjectViabilityPath.Viable b Kc Iu δw δr
               δo Clearing B T' ∧
           b.cash0 + q * (Kc 0 - B) < T' * s) := by
-  refine ⟨⟨domain_conditions_necessary.1,
-      domain_conditions_necessary.2.1⟩,
+  have hdom := domain_conditions_necessary (I := I) (κ := κ)
+    (J := J) (P := P) (ι := ι)
+  refine ⟨⟨hdom.1, hdom.2.1⟩,
     GovernanceFeedbackAndAmendment.median_blocks_clearing,
     FundingPortfolioAndGoodsClosure.equalisation_not_persistent,
     OperatorSupplyAttainability.slack_not_entry_stable.1,
@@ -897,22 +898,23 @@ theorem equilibrium_witness :
       stationarySelection = 7 / 2 := by
     have hfs := ComputeAugmentedProduction.factor_shares
       stationaryParams.A stationaryParams.α stationaryParams.γ
-      witnessState.K (1 / 4)
+      witnessState.toDynamicState.K (1 / 4)
       (computeQty stationaryParams witnessState (1 / 4))
       (by norm_num [witnessState]) (by norm_num)
       (by rw [hCqty]; norm_num)
     have hY' : ComputeAugmentedProduction.Y stationaryParams.A
-        stationaryParams.α stationaryParams.γ witnessState.K (1 / 4)
+        stationaryParams.α stationaryParams.γ
+        witnessState.toDynamicState.K (1 / 4)
         (computeQty stationaryParams witnessState (1 / 4)) = 4 := hY
     rw [hY'] at hfs
-    norm_num only [stationaryParams] at hfs
+    have hγ : stationaryParams.γ = 1 / 4 := rfl
     show EndogenousIncomeExpenditureSaving.expenditureOf
       stationaryParams witnessState.toDynamicState (1 / 4)
       (computeQty stationaryParams witnessState (1 / 4)) (1 / 2)
       (goodsReturn stationaryParams witnessState (1 / 4)) = 7 / 2
     have h := hid.2.2.1
     rw [hsavings] at h
-    linarith [h, hfs.1, hfs.2.1]
+    linarith [h, hfs.1, hfs.2.1, hγ]
   have hs : witnessState
       ∈ InvariantDomainAndTruncation.InvariantStates
         stationaryParams witnessMenu witnessBounds := by

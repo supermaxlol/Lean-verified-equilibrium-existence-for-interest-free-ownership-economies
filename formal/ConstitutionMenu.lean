@@ -325,6 +325,9 @@ theorem menu_values_nonempty
 
 #print axioms ConstitutionMenu.menu_values_nonempty
 
+-- Classical decidability for the menu finset membership tests
+-- in the selection below; statement unchanged.
+open Classical in
 /-- **A selection over the finite menu exists.** Given a
 fixed-rule equilibrium at every menu item, choice over the
 finite menu gives one equilibrium and one value per item, the
@@ -582,7 +585,7 @@ theorem constitution_menu_witness :
   have hs' : s' ∈ InvariantDomainAndTruncation.InvariantStates
       par menu b :=
     ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10,
-      Finset.mem_insert_right _ (Finset.mem_singleton_self _),
+      Finset.mem_insert_of_mem (Finset.mem_singleton_self _),
       h12, h13, h14, h15⟩
   have hr' : EndogenousDateConsistency.DerivedRegime par b s'
       sel :=
@@ -610,12 +613,11 @@ theorem constitution_menu_witness :
       = 2 * (s.constitution.version + 1)
     rw [hx0, hc']
     simp
-    ring
   refine ⟨par, V, menu, b, s.constitution, c', s.access,
     equilibriumValue menu 1 2 s.constitution eq 0,
     equilibriumValue menu 1 2 c' eq' 0,
     Finset.mem_insert_self _ _,
-    Finset.mem_insert_right _ (Finset.mem_singleton_self _), h12,
+    Finset.mem_insert_of_mem (Finset.mem_singleton_self _), h12,
     rfl, ⟨eq, rfl⟩, ⟨eq', rfl⟩, hv, hv', ?_,
     ⟨eq, eq.hconst⟩, ⟨eq', eq'.hconst⟩⟩
   rw [hv, hv']

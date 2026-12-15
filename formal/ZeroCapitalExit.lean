@@ -390,7 +390,7 @@ by computation: initial wealth equals the wage, the threshold
 is `1 / 2 < 1`, carry at date zero is `1 / 2`, wealth at date
 one is `5 / 2`, and the share of next capital is `1 / 8`. -/
 theorem threshold_exit_witness :
-    (∀ t, 0 ≤ t → 0 < (fun t => 2 + (t : ℝ) / 2) t - 3 / 2
+    (∀ t : ℕ, 0 ≤ t → 0 < (fun t => 2 + (t : ℝ) / 2) t - 3 / 2
       ∧ 2 < (fun t => 2 + (t : ℝ) / 2) (t + 1)
       ∧ 0 < ((fun t => 2 + (t : ℝ) / 2) (t + 1) - 2) / 4)
     ∧ (2 + (0 : ℝ) / 2) - 3 / 2 = 1 / 2
@@ -512,9 +512,13 @@ theorem zero_exit_witness :
       ∧ VotedOwnership.Simplex ![0, 1] := by
   have hstep : ConstrainedShares.stepK (1 / 4) 0
       ![1 / 2, 5 / 6] ![0, 1] 0 = 1 / 10 := by
+    have hsave : ConstrainedShares.saveStep ![1 / 2, 5 / 6]
+        ![0, 1] 0 = 0 := by
+      unfold ConstrainedShares.saveStep
+      norm_num [Fin.sum_univ_two]
     unfold ConstrainedShares.stepK VotedOwnership.issue
-      ConstrainedShares.saveStep
-    norm_num [Finset.sum_fin_eq_sum_range, Finset.sum_range_succ]
+    rw [hsave]
+    norm_num [Fintype.card_fin]
   refine ⟨hstep, by unfold holdings; rw [hstep]; norm_num,
     fun t => (zero_absorbing_no_grant.{0, 0} (1 / 4) (by norm_num)
       ![1 / 2, 5 / 6] ![0, 1] 0 (by norm_num)).1 t, ?_⟩

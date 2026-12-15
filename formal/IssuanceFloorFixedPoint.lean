@@ -12,7 +12,7 @@ import UnequalPatienceComputeVoting
 import ManySaverBoundary
 import ManySaverInvariant
 import OwnershipShareMap
-import FixedPointToolkit
+import FixedPointTheorems.brouwer
 
 /-!
 # Issuance floor fixed point (Stage 1285)
@@ -97,7 +97,10 @@ labelled as such. **Derived:** everything below.
 (`UnequalPatienceComputeVoting.no_interior_governance_steady_state`),
 Stage 1257 (`OwnershipShareMap.shareSuccessor`,
 `lamUsed_agreement`), Stage 1277
-(`FixedPointToolkit.brouwer_interface`).
+(`brouwer_fixed_point`,
+Stage 1277 interface form; the toolkit module itself cannot be
+imported here because its `SetValuedGND` lineage duplicates the
+copy already carried by the Stage 1257 chain).
 
 **Status: PARTIAL.** Constant `(γ, lam)` throughout: the joined
 economy's issuance rate is state-dependent (Stage 1257 `gammaIOf`)
@@ -589,7 +592,7 @@ theorem smoothed_vote_fixed_point
         hmaps p.1 p.2⟩,
     hFc.domRestrict.subtype_mk _⟩
   obtain ⟨p, hp⟩ :=
-    FixedPointToolkit.brouwer_interface S hconv hcomp hne f
+    brouwer_fixed_point S hconv hcomp hne f
   have hfix : ConstrainedShares.stepK γ (lamOf p.1) β p.1 = p.1 :=
     congrArg Subtype.val hp
   refine ⟨p.1, p.2, hfix, fun hγpos hlam i => ?_⟩
