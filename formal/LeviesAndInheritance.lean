@@ -207,6 +207,7 @@ def grantPerCapita (τ V : ℝ) : ℝ :=
 
 #print axioms LeviesAndInheritance.grantPerCapita
 
+omit [DecidableEq I] in
 /-- Identification, not new algebra: the levy step is one step
 of Stage 1086 `Inheritance.levy`, is Stage 1087
 `TaxRedistribution.post` on simplex shares, and is Stage 1088
@@ -230,6 +231,7 @@ theorem levyStep_identifications (τ : ℝ) (x : I → ℝ)
 
 #print axioms LeviesAndInheritance.levyStep_identifications
 
+omit [DecidableEq I] in
 /-- The levy step preserves the simplex and floors every share
 at `τ / card I`. Sum preservation is Stage 1086 `levy_total`. -/
 theorem levyStep_simplex_floor {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
@@ -263,7 +265,7 @@ theorem levySuccessor_simplex_floor {γi lam τ : ℝ} {w x : I → ℝ}
           ≤ levySuccessor γi lam w τ x i := by
   obtain ⟨i0, hi0⟩ : ∃ i, 0 < x i := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hsum : ∑ i, x i = 0 :=
       sum_eq_zero fun i _ => le_antisymm (h i) (hx.1 i)
     rw [hx.2] at hsum
@@ -283,6 +285,7 @@ theorem levySuccessor_simplex_floor {γi lam τ : ℝ} {w x : I → ℝ}
 
 #print axioms LeviesAndInheritance.levySuccessor_simplex_floor
 
+omit [DecidableEq I] in
 /-- Sup-norm Lipschitz bound for the saving step on the
 simplex, in bound form: coordinate differences bounded by `B`
 before the step are bounded by `L * B` after it, with
@@ -385,7 +388,7 @@ differences by `1 - τ`. -/
 theorem levySuccessor_diff_bound {γi lam τ : ℝ} {w x y : I → ℝ}
     {wmin wmax B : ℝ}
     (hγi : 0 ≤ γi) (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1)
-    (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
+    (_hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
     (hwmin : ∀ i, wmin ≤ w i) (hwmax : ∀ i, w i ≤ wmax)
     (hwminpos : 0 < wmin)
     (hx : VotedOwnership.Simplex x)
@@ -720,6 +723,7 @@ theorem levy_funds_grant {τ V γi lam : ℝ} {x : I → ℝ} {j : I}
 
 #print axioms LeviesAndInheritance.levy_funds_grant
 
+omit [DecidableEq I] [Nonempty I] in
 /-- At zero levy the composed path is the Stage 1181 share
 path. -/
 theorem levyPath_zero (γi lam : ℝ) (w x0 : I → ℝ) (t : ℕ) :
@@ -771,12 +775,12 @@ theorem small_levy_concentration {a b B τ γi : ℝ}
         ConstrainedShares.saveStep at h
       rw [VotedOwnership.issue_one γi _ hγi] at h
       simp only [Fin.sum_univ_two, Matrix.cons_val_one,
-        Matrix.head_cons, Matrix.cons_val_zero] at h
+        Matrix.cons_val_zero] at h
       have hcard : (Fintype.card (Fin 2) : ℝ) = 2 := by norm_num
       rw [hcard] at h
       linarith [h]
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     set D := a * x 0 + b * x 1 with hDdef
     set DB := a * (1 - B) + b * B with hDBdef
     have hDpos : 0 < D := by
@@ -784,7 +788,7 @@ theorem small_levy_concentration {a b B τ γi : ℝ}
       have h1 : 0 ≤ a * x 0 := mul_nonneg ha.le (hx.1 0)
       have h2 : 0 ≤ b * x 1 := mul_nonneg hb.le hx1nn
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have e1 : a * x 0 = 0 := le_antisymm (by linarith) h1
       have e2 : b * x 1 = 0 := le_antisymm (by linarith) h2
       have : x 0 = 0 := by
@@ -857,7 +861,7 @@ tends to zero in that regime. Pure division (Stage 1086
 theorem inheritance_division_limit {k wmin wmax : ℝ}
     {x : ℕ → ℝ}
     (hk : wmax < k * wmin) (hk2 : 2 ≤ k) (hwminpos : 0 < wmin)
-    (hwmaxpos : 0 < wmax) (hx0 : 0 ≤ x 0)
+    (hwmaxpos : 0 < wmax) (_hx0 : 0 ≤ x 0)
     (hstep : ∀ t, x (t + 1) ≤ (wmax / (k * wmin)) * x t)
     (hxnn : ∀ t, 0 ≤ x t) :
     Tendsto x atTop (𝓝 0)
@@ -866,7 +870,7 @@ theorem inheritance_division_limit {k wmin wmax : ℝ}
           → ControlInheritance.iter g 0 (1 / 2) s0 n = s0 := by
   have hkpos : 0 < k := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : k * wmin ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg h hwminpos.le
     linarith
