@@ -413,7 +413,7 @@ theorem gammaI_defined (ph savings retained alloc Kc : ℝ)
 context: funds are saving plus retained at the derived
 selection, so the defined rate at context fields is the rate at
 Stage 1251 funding fields. -/
-theorem gammaI_ctxOf (par : ComputeEquilibriumParams I κ J)
+theorem gammaI_ctxOf [Nonempty J] (par : ComputeEquilibriumParams I κ J)
     (s : ESCBookBudgetDynamics.EndogenousState I P J)
     (sel : EndogenousDateConsistency.DerivedSelection J) :
     gammaIOf par.ph

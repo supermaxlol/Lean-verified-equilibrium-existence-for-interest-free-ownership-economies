@@ -208,7 +208,7 @@ its own line. -/
 structure GovernedEquilibrium (par : ComputeEquilibriumParams I κ J)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : GovernanceGame I) where
-  eq : EndogenousEquilibrium par game.menu b game.horizon
+  eq : EndogenousEquilibrium (P := P) par game.menu b game.horizon
   governance : ∀ t : ℕ, t ≤ game.horizon →
     (eq.state t).constitution
       = (govPath (realisedGame game eq.state)
@@ -239,7 +239,7 @@ theorem governed_equilibrium_exists
     (s0 : ESCBookBudgetDynamics.EndogenousState I P J)
     (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
     (hcomp : GovernedCompatibility par b game s0) :
-    ∃ ge : GovernedEquilibrium par b game,
+    ∃ ge : GovernedEquilibrium (P := P) par b game,
       ge.eq.state 0 = s0 ∧
       SubgamePerfect (realisedGame game ge.eq.state)
         (govPath (realisedGame game ge.eq.state)
@@ -320,7 +320,7 @@ Stage 1245 via Stage 1264. -/
 theorem governed_identification
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (game : GovernanceGame I) (ge : GovernedEquilibrium par b game)
+    (game : GovernanceGame I) (ge : GovernedEquilibrium (P := P) par b game)
     (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
     (hcashMin0 : 0 ≤ b.cashMin) (t : ℕ) (ht : t < game.horizon) :
     (∃ (gc : ℝ × ℝ) (C : ℝ) (x : J → ℝ) (alloc w r : ℝ),
@@ -626,15 +626,15 @@ theorem acceptance_tests_milestone3 :
         (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
         (c : ComputeConstitutionalAmendments.Constitution)
         (r : ComputeParticipationAccessGovernance.AccessRegime I)
-        (eq : ConstitutionMenu.FixedRuleEquilibrium par b menu c r),
-      (∃ eq' : ConstitutionMenu.FixedRuleEquilibrium par b menu
+        (eq : ConstitutionMenu.FixedRuleEquilibrium (P := P) par b menu c r),
+      (∃ eq' : ConstitutionMenu.FixedRuleEquilibrium (P := P) par b menu
             c r,
           eq'.sel ≠ eq.sel ∧
           ∀ (β : ℝ) (T : ℕ) (i : I),
             ConstitutionMenu.equilibriumValue menu β T c eq' i
               = ConstitutionMenu.equilibriumValue menu β T c eq
                   i) ∧
-      (∀ (eq₁ eq₂ : ConstitutionMenu.FixedRuleEquilibrium par b
+      (∀ (eq₁ eq₂ : ConstitutionMenu.FixedRuleEquilibrium (P := P) par b
               menu c r) (T : ℕ) (i : I), 0 < T →
           GovernanceFeedbackAndAmendment.amendmentPayoff menu
               eq₁.s.x c i
@@ -811,7 +811,7 @@ theorem governed_witness :
         (Fin 1)),
       0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
       GovernedCompatibility par b game s0 ∧
-      ∃ ge : GovernedEquilibrium par b game,
+      ∃ ge : GovernedEquilibrium (P := Unit) par b game,
         ge.eq.state 0 = s0 ∧
         (ge.eq.state 0).constitution = govC0 ∧
         (ge.eq.state 1).constitution = govC1 ∧

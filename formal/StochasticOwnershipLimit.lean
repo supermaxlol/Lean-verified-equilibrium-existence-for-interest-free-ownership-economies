@@ -322,8 +322,7 @@ theorem luck_witness :
             (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
               (Fin 1))
             (b : InvariantDomainAndTruncation.DomainBounds)
-            (sd : StochasticContextFromChoices
-              .StochasticDerivedSelection (Fin 2) (Fin 1) Unit
+            (sd : StochasticContextFromChoices.StochasticDerivedSelection (Fin 2) (Fin 1) Unit
               (Fin 1)),
           StochasticFiniteCRRA.Valid
               StochasticFiniteCRRA.witnessEconomy

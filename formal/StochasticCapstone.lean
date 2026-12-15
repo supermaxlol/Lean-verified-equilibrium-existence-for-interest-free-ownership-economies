@@ -328,8 +328,7 @@ theorem acceptance_tests_m6 :
           (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
             (Fin 1))
           (b : InvariantDomainAndTruncation.DomainBounds)
-          (sd : StochasticContextFromChoices
-            .StochasticDerivedSelection (Fin 2) (Fin 1) Unit
+          (sd : StochasticContextFromChoices.StochasticDerivedSelection (Fin 2) (Fin 1) Unit
             (Fin 1)),
           StochasticFiniteCRRA.Valid
               StochasticFiniteCRRA.witnessEconomy
@@ -554,8 +553,7 @@ theorem deterministic_regression :
             ∧ DerivedRegime par b s0 sel
             ∧ EndogenousFiniteHorizonExistence.Step' par sel s0 s0
             ∧ (∀ T : ℕ, ∃ eq :
-                EndogenousFiniteHorizonExistence
-                  .EndogenousEquilibrium par menu b T,
+                EndogenousFiniteHorizonExistence.EndogenousEquilibrium (P := Unit) par menu b T,
                 eq.state 0 = s0)
             ∧ sel.L = 1 / 4 ∧ computeQty par s0 sel.L = 1
             ∧ outputAt par s0 sel = 4 ∧ s0.K = 1 ∧ s0.Kc = 1)
@@ -568,7 +566,7 @@ theorem deterministic_regression :
           0 < b.Kmin ∧ 0 ≤ b.Kcmin
             ∧ GovernedEconomyFinite.GovernedCompatibility par b game
                 s0
-            ∧ ∃ ge : GovernedEconomyFinite.GovernedEquilibrium par
+            ∧ ∃ ge : GovernedEconomyFinite.GovernedEquilibrium (P := Unit) par
                 b game,
               ge.eq.state 0 = s0
                 ∧ (ge.eq.state 0).constitution

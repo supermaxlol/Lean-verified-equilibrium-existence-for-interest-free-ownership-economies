@@ -298,7 +298,7 @@ theorem final_capstone (A : FinalAssumptions (S := S)
           / (Fintype.card I : ℝ) / (1 + A.γ)
           ≤ OwnershipShareMap.shareSuccessor A.own.par
             A.own.con A.γ A.own.x0 i)
-    ∧ (∃ ge : GovernedEconomyFinite.GovernedEquilibrium
+    ∧ (∃ ge : GovernedEconomyFinite.GovernedEquilibrium (P := P)
           A.inf.par A.inf.b A.game,
         ge.eq.state 0 = A.s0 ∧
         AmendmentBackwardInduction.SubgamePerfect
@@ -325,7 +325,7 @@ theorem final_capstone (A : FinalAssumptions (S := S)
                         (ge.eq.state 0).constitution
                         (ge.eq.state 0).access (s + 1)).1 i)
     ∧ (∃ infEq :
-          FiniteToInfinite.InfiniteEndogenousEquilibrium
+          FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
             A.inf.par A.inf.menu A.inf.b,
         infEq.state = A.inf.B.state ∧
         infEq.sel = A.inf.B.sel ∧
@@ -356,11 +356,9 @@ theorem final_capstone (A : FinalAssumptions (S := S)
           ConstrainedShares.stepK A.γ A.lam β x = x →
           ∀ i, IssuanceFloorFixedPoint.floorOf (I := I)
             A.γ A.lam < x i)
-    ∧ Nonempty (MarkovGovernance
-        .MixedStationaryVotingEquilibrium A.govW A.govQ
+    ∧ Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium A.govW A.govQ
         A.govProp A.govPay A.govBeta)
-    ∧ ((∃ eq : MarkovGovernance
-            .MixedStationaryVotingEquilibrium
+    ∧ ((∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
             (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
             MarkovGovernance.cyclePropG
             MarkovGovernance.cyclePayG A.govBeta,
@@ -456,14 +454,13 @@ theorem acceptance_tests_final :
             (Fin 1))
           (V : ParamsValid par)
           (b : InvariantDomainAndTruncation.DomainBounds)
-          (game : AmendmentBackwardInduction
-            .GovernanceGame (Fin 1))
+          (game : AmendmentBackwardInduction.GovernanceGame (Fin 1))
           (s0 : ESCBookBudgetDynamics.EndogenousState
             (Fin 1) Unit (Fin 1)),
           0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
           GovernedEconomyFinite.GovernedCompatibility par b
             game s0 ∧
-          ∃ ge : GovernedEconomyFinite.GovernedEquilibrium
+          ∃ ge : GovernedEconomyFinite.GovernedEquilibrium (P := Unit)
               par b game,
             ge.eq.state 0 = s0 ∧
             (ge.eq.state 0).constitution
@@ -497,8 +494,7 @@ theorem acceptance_tests_final :
             = JointComputeFactorChoice.unitCost A.par.q
               A.par.a) ∧
           ∀ T : ℕ, ∃ eq :
-              EndogenousFiniteHorizonExistence
-                .EndogenousEquilibrium A.par A.menu A.b T,
+              EndogenousFiniteHorizonExistence.EndogenousEquilibrium (P := Unit) A.par A.menu A.b T,
             eq.state = A.B.state ∧ eq.sel = A.B.sel)
     ∧ (∃ A : StochasticCapstone.Assumptions (Fin 2) (Fin 1)
             (Fin 1) (Fin 1) Unit (Fin 2) (Fin 2),
@@ -507,10 +503,8 @@ theorem acceptance_tests_final :
                 ∧ (A.E t).M = 5
                 ∧ ∀ i : Fin 1, (A.E t).σ i = 2
                     ∧ (A.E t).θ i = 1 / 4)
-            ∧ StochasticContextFromChoices
-                .PathwiseConsistent A.par A.b A.sd
-            ∧ (∃ eq : StochasticCRRAInfinite
-                  .InfiniteEquilibrium A.E,
+            ∧ StochasticContextFromChoices.PathwiseConsistent A.par A.b A.sd
+            ∧ (∃ eq : StochasticCRRAInfinite.InfiniteEquilibrium A.E,
                 (∀ (t : ℕ) (s : Fin 2),
                     0 ≤ eq.q t s ∧ eq.q t s ≤ 1)
                   ∧ ∀ (t : ℕ) (s : Fin 2),
@@ -550,8 +544,7 @@ theorem acceptance_tests_final :
         (∀ c, 1 / 2 ≤ (fun _ => (1 : ℝ) / 2) c) ∧
         (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 < 1 ∧
         (∀ c i, |MarkovGovernance.cyclePayG c i| ≤ 2) ∧
-        ∃ eq : MarkovGovernance
-            .MixedStationaryVotingEquilibrium
+        ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
             (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
             MarkovGovernance.cyclePropG
             MarkovGovernance.cyclePayG (1 / 2),
@@ -634,8 +627,7 @@ theorem boundaries_final :
           ∀ i ∈ ({0, 1} : Finset (Fin 3)),
             -|p - ![0, 0, 1] i|
               < -|(0 : ℝ) - ![0, 0, 1] i|)
-    ∧ (∃ eq₀ eq₁ : MarkovGovernance
-          .MixedStationaryVotingEquilibrium
+    ∧ (∃ eq₀ eq₁ : MarkovGovernance.MixedStationaryVotingEquilibrium
           (fun _ _ => (1 : ℝ)) (fun _ => 1 / 2)
           (fun c : Fin 2 => 1 - c) (fun _ _ => 0) (1 / 2),
         (∀ c, eq₀.p c = 0) ∧ (∀ c, eq₁.p c = 1))
@@ -652,8 +644,7 @@ theorem boundaries_final :
             VotingPower.Decisive x q {0} ∧
             x 1 < (1 - q) / 2)
     ∧ (∀ (x : I → ℝ)
-          (c : ComputeConstitutionalAmendments
-            .Constitution)
+          (c : ComputeConstitutionalAmendments.Constitution)
           (S : Finset I) (q' : ℝ),
           VotingPower.Decisive x c.amendQuota S →
           ComputeConstitutionalAmendments.Amends x c
@@ -766,11 +757,9 @@ theorem final_regressions
               AmendmentCycles.cycleShares
               AmendmentCycles.cycleC
               AmendmentCycles.cycleA)
-    ∧ ((∀ (pay : ComputeConstitutionalAmendments
-              .Constitution → I → ℝ)
+    ∧ ((∀ (pay : ComputeConstitutionalAmendments.Constitution → I → ℝ)
             (x : I → ℝ), (∀ i, 0 ≤ x i) →
-            ∀ c c' : ComputeConstitutionalAmendments
-              .Constitution,
+            ∀ c c' : ComputeConstitutionalAmendments.Constitution,
             ¬ VotingRulesOnMenu.Beats
               (VotingRulesOnMenu.supermajorityRule 1) pay x
               c' c) ∧
@@ -1282,7 +1271,7 @@ theorem infinite_assumptions_witness2 :
     · simp [ESCBookBudgetDynamics.stepStocks,
         ESCBookBudgetDynamics.netOf,
         ESCBookBudgetDynamics.budgetLinesOf, witnessState2]
-  let st2 : StationaryIntegratedPath.StationaryIntegrated
+  let st2 : StationaryIntegratedPath.StationaryIntegrated (P := Unit)
       witnessParams2 witnessMenu2
       EndogenousDateConsistency.witnessBounds :=
     ⟨witnessState2,
@@ -1291,7 +1280,7 @@ theorem infinite_assumptions_witness2 :
   have hδ0 : 0 < witnessParams2.δ := hV.toValid.hδ
   have hδ1 : witnessParams2.δ < 1 := hV.toValid.hδ1
   have hKstar : st2.sStar.K = 1 := rfl
-  let B2 : IntegratedConvergence.Basin witnessParams2
+  let B2 : IntegratedConvergence.Basin (P := Unit) witnessParams2
       witnessMenu2 EndogenousDateConsistency.witnessBounds
       st2 :=
     { state := fun _ => st2.sStar
@@ -1812,8 +1801,7 @@ of the initial governance pair is the challenger pair. Validity
 is part of the supplied interface; compatibility itself does not
 consume it. -/
 theorem governed_compatibility_fin2
-    (par2 : DynamicComputeEquilibriumState
-      .ComputeEquilibriumParams (Fin 2) κ J)
+    (par2 : DynamicComputeEquilibriumState.ComputeEquilibriumParams (Fin 2) κ J)
     (_hV : DynamicComputeEquilibriumState.ParamsValid par2)
     (menu2 : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 2))
     (hmenu2 : menu2 = gov2Menu)
@@ -2095,7 +2083,7 @@ theorem final_capstone_witness :
           ≤ OwnershipShareMap.shareSuccessor A.own.par
             A.own.con A.γ A.own.x0 i) ∧
       (∃ infEq :
-          FiniteToInfinite.InfiniteEndogenousEquilibrium
+          FiniteToInfinite.InfiniteEndogenousEquilibrium (P := Unit)
             A.inf.par A.inf.menu A.inf.b,
         ∀ t, infEq.price t = 1) ∧
       A.stoch.B = 5 ∧

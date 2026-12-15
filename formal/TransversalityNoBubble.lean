@@ -122,7 +122,7 @@ formation away from `par.ph` is not claimed. -/
 def claimPrice (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) : ℕ → ℝ :=
   fun _ => par.ph
 
@@ -134,7 +134,7 @@ dividend of the whole ownership claim. -/
 def dividendOf (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) : ℕ → ℝ :=
   fun t => (eq.sel t).D
 
@@ -145,7 +145,7 @@ terminal claim value of the type's holding vanishes. -/
 def HouseholdTVC (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) (i : I) : Prop :=
   Tendsto (fun t => sdfOf par i t * claimPrice par menu b eq t *
     (eq.state t).x i) atTop (𝓝 0)
@@ -159,7 +159,7 @@ theorem holding_bounded
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) (i : I) (t : ℕ) :
     0 ≤ (eq.state t).x i ∧ (eq.state t).x i ≤ 1 := by
   have hsimplex := (eq.inDomain t).2.2.2.2.2
@@ -183,7 +183,7 @@ theorem tvc_derived
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) :
     (∀ i : I, HouseholdTVC par menu b eq i) ∧
     ∀ i : I, FiatNoBubble.TVC (sdfOf par i)
@@ -270,7 +270,7 @@ theorem claim_price_fundamental
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+    (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := P)
       par menu b) (i : I)
     (hprice : FiatNoBubble.Prices (sdfOf par i)
       (claimPrice par menu b eq) (dividendOf par menu b eq))
@@ -413,7 +413,7 @@ theorem transversality_witness :
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
         (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
-      (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+      (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium (P := Unit)
         par menu b),
       (∀ i, HouseholdTVC par menu b eq i) ∧
       ∀ i, FiatNoBubble.TVC (sdfOf par i)

@@ -207,8 +207,8 @@ goods capital there (Stage 1273 `stationary_balances` form). -/
 theorem reducedMap_fix (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b)
-    (B : Basin par menu b st) :
+    (st : StationaryIntegrated (P := P) par menu b)
+    (B : Basin (P := P) par menu b st) :
     reducedMap par B.alloc st.sStar.K = st.sStar.K := by
   unfold reducedMap
   rw [B.alloc_fix]
@@ -226,8 +226,8 @@ through the derived selection is not landed. -/
 theorem integrated_converges (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b)
-    (B : Basin par menu b st) :
+    (st : StationaryIntegrated (P := P) par menu b)
+    (B : Basin (P := P) par menu b st) :
     Tendsto (fun t => (B.state t).K) atTop (𝓝 st.sStar.K) ∧
     Tendsto (fun t => (B.state t).Kc) atTop (𝓝 st.sStar.Kc) ∧
     (∀ i : I, Tendsto (fun t => (B.state t).x i) atTop
@@ -271,8 +271,8 @@ coupled rate claimed only as the common basin rate. -/
 theorem convergence_rate (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b)
-    (B : Basin par menu b st)
+    (st : StationaryIntegrated (P := P) par menu b)
+    (B : Basin (P := P) par menu b st)
     {A α β K0 δc γ Kcstar Kc0 : ℝ} (hA : 0 < A) (hα : 0 < α)
     (hα1 : α < 1) (hβ : 0 < β) (hK0 : 0 < K0) (t : ℕ) :
     |(B.state t).K - st.sStar.K|
@@ -304,8 +304,8 @@ the stationary point — the two are kept separate, as in Stage
 theorem limit_identified (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b)
-    (B : Basin par menu b st)
+    (st : StationaryIntegrated (P := P) par menu b)
+    (B : Basin (P := P) par menu b st)
     {k : ℕ → ℝ} {L : ℝ} (hL : 0 < L)
     (hstep : ∀ t, k (t + 1) = reducedMap par B.alloc (k t))
     (hlim : Tendsto k atTop (𝓝 L)) :
@@ -391,8 +391,8 @@ theorem convergence_witness :
       (V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
-      (st : StationaryIntegrated par menu b)
-      (B : Basin par menu b st),
+      (st : StationaryIntegrated (P := Unit) par menu b)
+      (B : Basin (P := Unit) par menu b st),
       st.sel.L = 1 / 4 ∧ st.sStar.K = 1 ∧ st.sStar.Kc = 1 ∧
       B.q = 1 - par.δ ∧
       reducedMap par B.alloc 1 = 1 ∧
@@ -402,7 +402,7 @@ theorem convergence_witness :
     stationary_witness
   have hδ0 : 0 < par.δ := V.toValid.hδ
   have hδ1 : par.δ < 1 := V.toValid.hδ1
-  let B : Basin par menu b st :=
+  let B : Basin (P := Unit) par menu b st :=
     { state := fun _ => st.sStar
       sel := fun _ => st.sel
       alloc := fun _ => par.δ

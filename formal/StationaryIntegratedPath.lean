@@ -159,9 +159,9 @@ theorem stationary_integrated_exists
       par menu b)
     (hr : DerivedRegime par b s sel)
     (hstep : Step' par sel s s) :
-    ∃ st : StationaryIntegrated par menu b,
+    ∃ st : StationaryIntegrated (P := P) par menu b,
       st.sStar = s ∧ st.sel = sel ∧
-      (∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
+      (∀ T : ℕ, ∃ eq : EndogenousEquilibrium (P := P) par menu b T,
         (∀ t : ℕ, eq.state t = s) ∧
         (∀ t : ℕ, eq.sel t = sel) ∧
         ∀ t : ℕ, projState (eq.state t) = projState s) ∧
@@ -202,7 +202,7 @@ theorem stationary_balances
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b) :
+    (st : StationaryIntegrated (P := P) par menu b) :
     st.sel.alloc = par.δ * st.sStar.K ∧
     FundingPortfolioAndGoodsClosure.invCOf par.ph
         (FundingPortfolioAndGoodsClosure.fundsOf
@@ -234,7 +234,7 @@ theorem stationary_identification
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (st : StationaryIntegrated par menu b)
+    (st : StationaryIntegrated (P := P) par menu b)
     (β : ℝ)
     (hA : 0 < par.A) (hα : 0 < par.α) (hγ : 0 < par.γ)
     (hγ1 : par.γ < 1) (hαγ : par.α + par.γ < 1)
@@ -415,9 +415,9 @@ theorem stationary_witness :
       (V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
-      (st : StationaryIntegrated par menu b),
+      (st : StationaryIntegrated (P := Unit) par menu b),
       0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
-      (∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
+      (∀ T : ℕ, ∃ eq : EndogenousEquilibrium (P := Unit) par menu b T,
         ∀ t : ℕ, eq.state t = st.sStar) ∧
       st.sel.L = 1 / 4 ∧
       computeQty par st.sStar st.sel.L = 1 ∧
