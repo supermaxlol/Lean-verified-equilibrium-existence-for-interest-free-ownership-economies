@@ -1,6 +1,6 @@
 # Stage 859 — MonotoneBoxConvergence (Boyd–Wong nonlinear contractions and positive orthant box convergence)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/MonotoneBoxConvergence.lean`](../../formal/MonotoneBoxConvergence.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.BoydWong` and `PaperLib.Analysis.FixedPoint.OrthantOrder`, The PaperLib contributors, Apache 2.0 license, with original forward-ownership bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

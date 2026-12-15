@@ -1,6 +1,6 @@
 # Stage 889 — HorizonGap (the finite-horizon gap, exactly, and how fast it closes)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/HorizonGap.lean`](../../formal/HorizonGap.lean) (8 audited declarations; imports Mathlib, `HorizonConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

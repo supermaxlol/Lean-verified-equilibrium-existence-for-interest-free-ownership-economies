@@ -1,6 +1,6 @@
 # Stage 902 — HorizonGapLimit (the horizon gaps vanish)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/HorizonGapLimit.lean`](../../formal/HorizonGapLimit.lean) (3 audited declarations; imports Mathlib, `HorizonGap`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

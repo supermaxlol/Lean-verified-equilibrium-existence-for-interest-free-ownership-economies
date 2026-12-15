@@ -1,6 +1,6 @@
 # Stage 842 — GrossSubstitutes (uniqueness and convergence of equilibrium prices)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/GrossSubstitutes.lean`](../../formal/GrossSubstitutes.lean) (6 audited declarations). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 

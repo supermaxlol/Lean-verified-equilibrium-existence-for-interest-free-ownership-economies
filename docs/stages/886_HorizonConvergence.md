@@ -1,6 +1,6 @@
 # Stage 886 — HorizonConvergence (finite horizons converge to the stationary plan)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/HorizonConvergence.lean`](../../formal/HorizonConvergence.lean) (17 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
