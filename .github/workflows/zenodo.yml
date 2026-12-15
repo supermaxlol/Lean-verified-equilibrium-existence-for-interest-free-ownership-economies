@@ -206,6 +206,8 @@ jobs:
                        data=fh.read(), ctype="application/octet-stream")
               call("PUT", draft_url, body={"metadata": metadata})
               d = call("GET", draft_url)
+              for f in call("GET", f"{draft_url}/files") or []:
+                  say(f"File in draft: {f.get('filename')} ({f.get('filesize')} bytes)")
               show(d, "Draft made, not published")
               say("Check it on Zenodo. To publish, run this workflow again with publish-draft.")
 
@@ -215,7 +217,14 @@ jobs:
               if str(draft.get("metadata", {}).get("version", "")).lstrip("v") != VERSION:
                   show(draft, "The pending draft is for another version")
                   sys.exit("Nothing published.")
-              if not draft.get("files"):
+              files = call("GET", f"/deposit/depositions/{draft['id']}/files") or []
+              if not files:
+                  bucket = draft.get("links", {}).get("bucket")
+                  if bucket:
+                      files = call("GET", bucket).get("contents", [])
+              for f in files:
+                  say(f"File in draft: {f.get('filename') or f.get('key')} ({f.get('filesize') or f.get('size')} bytes)")
+              if not files:
                   sys.exit("The draft has no files. Nothing published.")
               done = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish")
               say(f"Published version {VERSION}: DOI {done.get('doi', doi_of(done))}")
