@@ -115,8 +115,8 @@ jobs:
                       break
                   except urllib.error.HTTPError as e:
                       text = e.read().decode(errors="replace")[:2000]
-                      if method == "GET" and e.code >= 500 and attempt < 5:
-                          print(f"GET retry {attempt + 1} after HTTP {e.code}")
+                      if method in ("GET", "PUT") and e.code >= 500 and attempt < 5:
+                          print(f"{method} retry {attempt + 1} after HTTP {e.code}")
                           time.sleep(20 * (attempt + 1))
                           continue
                       sys.exit(f"{method} {url.split('?')[0]} failed: HTTP {e.code}\n{text}")
@@ -168,8 +168,7 @@ jobs:
                   if str(v.get("metadata", {}).get("version", "")).lstrip("v") == VERSION:
                       sys.exit(f"Version {VERSION} is already on Zenodo as record {v.get('id')} (DOI {v.get('doi')}). Nothing done.")
               if draft:
-                  show(draft, "An unpublished draft already exists")
-                  sys.exit("Zenodo allows one draft at a time. Publish or discard it first.")
+                  show(draft, "Resuming the unpublished draft already present")
 
               import yaml
               cff = yaml.safe_load(open("CITATION.cff"))
@@ -203,9 +202,13 @@ jobs:
                   }],
               }
 
-              made = call("POST", f"/deposit/depositions/{latest_id}/actions/newversion")
-              draft_url = made.get("links", {}).get("latest_draft") or made["links"]["self"]
-              d = call("GET", draft_url)
+              if draft:
+                  draft_url = draft.get("links", {}).get("self") or f"/deposit/depositions/{draft['id']}"
+                  d = call("GET", draft_url)
+              else:
+                  made = call("POST", f"/deposit/depositions/{latest_id}/actions/newversion")
+                  draft_url = made.get("links", {}).get("latest_draft") or made["links"]["self"]
+                  d = call("GET", draft_url)
               for f in d.get("files", []):
                   call("DELETE", f"{draft_url}/files/{f['id']}")
               path = glob.glob("dist/*.zip")[0]
