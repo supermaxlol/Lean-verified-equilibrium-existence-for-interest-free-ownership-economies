@@ -662,11 +662,11 @@ theorem governance_decision_preserves_viability
       (ComputeControllerPrivateBenefits.fee_incidence_dated.{_, _, _, 0} c L lines t dV).2.1⟩
   · intro ι' _ m lines t fee delay hfee hdelay hF hg hc hex
     exact ⟨(ComputeGovernanceAppeals.appeal_financing
-        (I := PUnit) m lines t fee delay hfee hdelay hF hg hc hex).1,
+        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).1,
       (ComputeGovernanceAppeals.appeal_financing
-        (I := PUnit) m lines t fee delay hfee hdelay hF hg hc hex).2.1,
+        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.1,
       (ComputeGovernanceAppeals.appeal_financing
-        (I := PUnit) m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
+        (I := PUnit.{1}) m lines t fee delay hfee hdelay hF hg hc hex).2.2.1⟩
   · intro ι' _ m hF hg hc
     have h := ComputeAuditBudgetEquilibrium.deterrence_budget_exact m hF hg hc
     exact ⟨h.1, h.2.1⟩
@@ -1613,7 +1613,7 @@ theorem acceptance_tests_wave10 :
       pmin pmax hA hK hL hγ hγ1 hpmin
     exact ⟨h.1, h.2.1, h.2.2.2.2⟩
   · intro θ pmin pmax hθ0 hθ1 hpmin
-    have h := HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous hθ0 hθ1 hpmin
+    have h := HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous (θ := θ) (pmin := pmin) (pmax := pmax) hθ0 hθ1 hpmin
     exact ⟨h.1, h.2.1⟩
   · intro Rg Rc F hF
     have h := HouseholdBestResponseCorrespondence.portfolioBR_interval hF
@@ -1939,8 +1939,10 @@ theorem boundaries_wave10 :
   · intro par tr ctx s p hA hK hL hγ hp
     exact ComputeMarketClearingMap.boundary_price_not_clearing par tr ctx s p hA hK hL hγ
       hp
-  · exact ⟨ComputeBudgetWalrasConsistency.walras_not_clearing.1,
-      ComputeBudgetWalrasConsistency.walras_not_clearing.2.1⟩
+  · have h := ComputeBudgetWalrasConsistency.walras_not_clearing
+      (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Fin 1)
+      (ι := Fin 1)
+    exact ⟨h.1, h.2.1⟩
   · intro par ctx s t p hA hK hL hγ hγ1 hp
     exact (ComputeBudgetWalrasConsistency.par_accounting_breaks_walras par ctx s t p hA hK hL hγ
       hγ1 hp).1
