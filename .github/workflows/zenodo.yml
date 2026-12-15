@@ -105,13 +105,21 @@ jobs:
                   ctype = "application/json"
               if ctype:
                   headers["Content-Type"] = ctype
-              req = urllib.request.Request(url, data=data, method=method, headers=headers)
-              try:
-                  with urllib.request.urlopen(req, timeout=600) as r:
-                      raw = r.read()
-              except urllib.error.HTTPError as e:
-                  text = e.read().decode(errors="replace")[:2000]
-                  sys.exit(f"{method} {url.split('?')[0]} failed: HTTP {e.code}\n{text}")
+              import time
+              raw = None
+              for attempt in range(6):
+                  req = urllib.request.Request(url, data=data, method=method, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req, timeout=600) as r:
+                          raw = r.read()
+                      break
+                  except urllib.error.HTTPError as e:
+                      text = e.read().decode(errors="replace")[:2000]
+                      if method == "GET" and e.code >= 500 and attempt < 5:
+                          print(f"GET retry {attempt + 1} after HTTP {e.code}")
+                          time.sleep(20 * (attempt + 1))
+                          continue
+                      sys.exit(f"{method} {url.split('?')[0]} failed: HTTP {e.code}\n{text}")
               return json.loads(raw) if raw else {}
 
           def say(line):
