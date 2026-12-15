@@ -443,7 +443,8 @@ theorem derived_clearing (par : ComputeEquilibriumParams I κ J)
       (InvariantDomainAndTruncation.truncationOf par b)
       (ctxOf par s sel) s.toDynamicState
       (JointComputeFactorChoice.unitCost par.q par.a) := by
-  obtain ⟨hKmin, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := id hs
+  have hs₀ := hs
+  obtain ⟨hKmin, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs₀
   have hK : 0 < s.K := lt_of_lt_of_le hbK hKmin
   have hC : 0 < computeQty par s sel.L :=
     FirmOptimalComputeDemand.cstar_pos par.A par.α par.γ s.K sel.L
@@ -644,8 +645,7 @@ theorem derived_clearing_identification
       (expenditureAt par s sel)
     unfold HouseholdComputeDemand.goodsDemand
     exact mul_nonneg (by linarith [hr.hθ1]) hexpPos.le
-  · symm
-    show HouseholdComputeDemand.goodsDemand par.θ
+  · show HouseholdComputeDemand.goodsDemand par.θ
         (expenditureAt par s sel) + sel.alloc
         + GoodsComputeResourceConstraint.resourceCostOf par.q par.a
           (computeQty par s sel.L) = outputAt par s sel
@@ -822,8 +822,9 @@ theorem derived_selection_exists (par : ComputeEquilibriumParams I κ J)
         (InvariantDomainAndTruncation.truncationOf par b)
         (ctxOf par s sel) s.toDynamicState
         (JointComputeFactorChoice.unitCost par.q par.a) := by
+  have hs₀ := hs
   obtain ⟨hKmin, -, -, -, hadeq, hsimplex, -, -, -, -, -, -, -, -, -⟩
-    := id hs
+    := hs₀
   have hK : 0 < s.K := lt_of_lt_of_le hbK hKmin
   have hC : 0 < computeQty par s
       (InvariantDomainAndTruncation.labourOf par s) :=
@@ -1029,7 +1030,8 @@ theorem consistency_regressions (par : ComputeEquilibriumParams I κ J)
           (goodsReturn par s sel.L)
         = par.γ * outputAt par s sel / par.θ →
       D' = sel.D) := by
-  obtain ⟨hKmin, -, -, -, -, hsimplex, -, -, -, -, -, -, -, -, -⟩ := id hs
+  have hs₀ := hs
+  obtain ⟨hKmin, -, -, -, -, hsimplex, -, -, -, -, -, -, -, -, -⟩ := hs₀
   have hK : 0 < s.K := lt_of_lt_of_le hbK hKmin
   have hC : 0 < computeQty par s sel.L :=
     FirmOptimalComputeDemand.cstar_pos par.A par.α par.γ s.K sel.L
@@ -1255,13 +1257,15 @@ theorem consistency_witness :
         witnessParams.α witnessParams.γ witnessState.K (1 / 4)
         (computeQty witnessParams witnessState (1 / 4)) = 4 := hY
     rw [hY'] at hfs
-    norm_num only [witnessParams] at hfs
+    have hα : witnessParams.α = 1 / 4 := rfl
+    have hγ : witnessParams.γ = 1 / 4 := rfl
     show EndogenousIncomeExpenditureSaving.expenditureOf
       witnessParams witnessState.toDynamicState (1 / 4)
       (computeQty witnessParams witnessState (1 / 4)) 1
       (goodsReturn witnessParams witnessState (1 / 4)) = 4
     have h := hid.2.2.1
     rw [hsavings] at h
+    rw [hα, hγ] at hfs
     linarith [h, hfs.1, hfs.2.1]
   have hs : witnessState
       ∈ InvariantDomainAndTruncation.InvariantStates witnessParams

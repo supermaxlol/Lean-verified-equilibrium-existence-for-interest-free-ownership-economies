@@ -565,7 +565,7 @@ theorem entrenchment_witness :
     (fun _ => hsum) (1 / 3) (3 / 4) (fun _ => hfloor)
     (by norm_num) (by norm_num)
     (fun _ : ℕ => AmendmentCycles.cycleA)
-    (Set.finite_range_const ▸ Set.finite_singleton _)
+    Set.finite_range_const
     (fun _ => Or.inl rfl)
   obtain ⟨x, hxsimplex, hxdec, -⟩ :=
     no_floor_fixed_quota_fails (2 / 3) (by norm_num)
