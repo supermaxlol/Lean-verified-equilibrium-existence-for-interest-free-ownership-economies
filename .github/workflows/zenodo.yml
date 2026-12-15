@@ -1,0 +1,232 @@
+name: zenodo
+
+# Archives a release tag on Zenodo as a new version of this work.
+# The token lives only in the repository secret ZENODO_TOKEN
+# (scopes deposit:write and deposit:actions). It is never printed.
+#
+# create-draft  builds a zip of the tag, makes an unpublished draft and
+#               prints the draft link and the reserved DOI. Safe to run.
+# publish-draft makes that draft public. Publishing is permanent.
+# discard-draft deletes the unpublished draft for the tag.
+#
+# Zenodo allows one unpublished draft per work at a time, so publish or
+# discard one draft before making the next.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v2.30"
+        required: true
+        type: string
+      action:
+        description: "create-draft (safe), publish-draft (public and permanent), discard-draft"
+        required: true
+        type: choice
+        default: create-draft
+        options:
+          - create-draft
+          - publish-draft
+          - discard-draft
+      record:
+        description: "Any published Zenodo record id of this work. New versions attach to it."
+        required: true
+        type: string
+        default: "23836096"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenodo
+  cancel-in-progress: false
+
+jobs:
+  zenodo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ inputs.tag }}
+      ACTION: ${{ inputs.action }}
+      RECORD: ${{ inputs.record }}
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*$ ]] || { echo "Tag must look like v2.30"; exit 1; }
+          [[ "$RECORD" =~ ^[0-9]+$ ]] || { echo "Record must be a number"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build archive from the tag
+        if: inputs.action == 'create-draft'
+        run: |
+          pip install --quiet pyyaml==6.0.2
+          name="$(basename "$GITHUB_REPOSITORY")"
+          mkdir -p dist
+          git archive --format=zip --prefix="$name-$TAG/" -o "dist/$name-$TAG.zip" "refs/tags/$TAG"
+          sha256sum dist/*.zip
+
+      - name: Zenodo
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, sys
+          import urllib.error, urllib.parse, urllib.request
+
+          API = "https://zenodo.org/api"
+          TOKEN = os.environ.get("ZENODO_TOKEN", "")
+          TAG = os.environ["TAG"]
+          ACTION = os.environ["ACTION"]
+          RECORD = os.environ["RECORD"]
+          REPO = os.environ["GITHUB_REPOSITORY"]
+          SERVER = os.environ["GITHUB_SERVER_URL"]
+          VERSION = TAG[1:]
+          SUMMARY = os.environ.get("GITHUB_STEP_SUMMARY")
+
+          if not TOKEN:
+              sys.exit("The repository secret ZENODO_TOKEN is not set.")
+
+          def call(method, url, body=None, data=None, ctype=None, auth=True):
+              if not url.startswith("http"):
+                  url = API + url
+              headers = {"Accept": "application/json"}
+              if auth:
+                  headers["Authorization"] = "Bearer " + TOKEN
+              if body is not None:
+                  data = json.dumps(body).encode()
+                  ctype = "application/json"
+              if ctype:
+                  headers["Content-Type"] = ctype
+              req = urllib.request.Request(url, data=data, method=method, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=600) as r:
+                      raw = r.read()
+              except urllib.error.HTTPError as e:
+                  text = e.read().decode(errors="replace")[:2000]
+                  sys.exit(f"{method} {url.split('?')[0]} failed: HTTP {e.code}\n{text}")
+              return json.loads(raw) if raw else {}
+
+          def say(line):
+              print(line)
+              if SUMMARY:
+                  with open(SUMMARY, "a") as f:
+                      f.write(line + "\n\n")
+
+          # Find the work and its latest published version.
+          rec = call("GET", f"/records/{RECORD}", auth=False)
+          concept = str(rec.get("conceptrecid") or rec.get("parent", {}).get("id") or "")
+          if not concept:
+              sys.exit("Could not read the concept id of the record.")
+          latest = call("GET", f"/records/{rec['id']}/versions/latest", auth=False)
+          latest_id = str(latest["id"])
+          say(f"Work: concept record {concept}, concept DOI {rec.get('conceptdoi', 'unknown')}, latest published version {latest_id} ({latest.get('metadata', {}).get('version', 'no version')})")
+
+          q = urllib.parse.urlencode({"q": f'conceptrecid:"{concept}"', "allversions": "true", "all_versions": "true", "size": "100"})
+          versions = call("GET", f"/records?{q}", auth=False).get("hits", {}).get("hits", [])
+
+          def pending_draft():
+              dep = call("GET", f"/deposit/depositions/{latest_id}")
+              link = dep.get("links", {}).get("latest_draft", "")
+              m = re.search(r"/(\d+)$", link)
+              if m and m.group(1) != latest_id:
+                  d = call("GET", f"/deposit/depositions/{m.group(1)}")
+                  if not d.get("submitted"):
+                      return d
+              for d in call("GET", "/deposit/depositions?status=draft&size=100"):
+                  if str(d.get("conceptrecid")) == concept and not d.get("submitted"):
+                      return d
+              return None
+
+          def doi_of(d):
+              md = d.get("metadata", {})
+              return md.get("prereserve_doi", {}).get("doi") or md.get("doi") or d.get("doi") or "not shown"
+
+          def show(d, label):
+              say(f"{label}: version {d.get('metadata', {}).get('version')}, DOI {doi_of(d)}")
+              say(f"Draft link: {d.get('links', {}).get('html', 'not shown')}")
+
+          draft = pending_draft()
+
+          if ACTION == "create-draft":
+              for v in versions:
+                  if str(v.get("metadata", {}).get("version", "")).lstrip("v") == VERSION:
+                      sys.exit(f"Version {VERSION} is already on Zenodo as record {v.get('id')} (DOI {v.get('doi')}). Nothing done.")
+              if draft:
+                  show(draft, "An unpublished draft already exists")
+                  sys.exit("Zenodo allows one draft at a time. Publish or discard it first.")
+
+              import yaml
+              cff = yaml.safe_load(open("CITATION.cff"))
+              creators = []
+              for a in cff["authors"]:
+                  c = {"name": f"{a['family-names']}, {a['given-names']}"}
+                  if a.get("orcid"):
+                      c["orcid"] = a["orcid"].rsplit("/", 1)[-1]
+                  creators.append(c)
+              abstract = re.sub(r"\s*[\d,]+ modules.*$", "", cff.get("abstract", "")).strip()
+              subject = subprocess.run(["git", "log", "-1", "--format=%s", f"refs/tags/{TAG}"],
+                                       capture_output=True, text=True, check=True).stdout.strip()
+              changes = subject.split(":", 1)[1].strip() if ":" in subject else subject
+              date = subprocess.run(["git", "log", "-1", "--format=%cs", f"refs/tags/{TAG}"],
+                                    capture_output=True, text=True, check=True).stdout.strip()
+              description = f"<p>{abstract}</p><p>Version {VERSION}: {changes}.</p>"
+              metadata = {
+                  "upload_type": "software",
+                  "title": cff["title"],
+                  "version": VERSION,
+                  "publication_date": date,
+                  "description": description,
+                  "creators": creators,
+                  "license": str(cff.get("license", "MIT")).lower(),
+                  "keywords": cff.get("keywords", []),
+                  "related_identifiers": [{
+                      "identifier": f"{SERVER}/{REPO}/tree/{TAG}",
+                      "relation": "isSupplementTo",
+                      "scheme": "url",
+                      "resource_type": "software",
+                  }],
+              }
+
+              made = call("POST", f"/deposit/depositions/{latest_id}/actions/newversion")
+              draft_url = made.get("links", {}).get("latest_draft") or made["links"]["self"]
+              d = call("GET", draft_url)
+              for f in d.get("files", []):
+                  call("DELETE", f"{draft_url}/files/{f['id']}")
+              path = glob.glob("dist/*.zip")[0]
+              with open(path, "rb") as fh:
+                  call("PUT", d["links"]["bucket"] + "/" + os.path.basename(path),
+                       data=fh.read(), ctype="application/octet-stream")
+              call("PUT", draft_url, body={"metadata": metadata})
+              d = call("GET", draft_url)
+              show(d, "Draft made, not published")
+              say("Check it on Zenodo. To publish, run this workflow again with publish-draft.")
+
+          elif ACTION == "publish-draft":
+              if not draft:
+                  sys.exit("No unpublished draft found for this work.")
+              if str(draft.get("metadata", {}).get("version", "")).lstrip("v") != VERSION:
+                  show(draft, "The pending draft is for another version")
+                  sys.exit("Nothing published.")
+              if not draft.get("files"):
+                  sys.exit("The draft has no files. Nothing published.")
+              done = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish")
+              say(f"Published version {VERSION}: DOI {done.get('doi', doi_of(done))}")
+              say(f"Record: {done.get('links', {}).get('record_html') or done.get('links', {}).get('html')}")
+
+          elif ACTION == "discard-draft":
+              if not draft:
+                  sys.exit("No unpublished draft found for this work.")
+              if str(draft.get("metadata", {}).get("version", "")).lstrip("v") != VERSION:
+                  show(draft, "The pending draft is for another version")
+                  sys.exit("Nothing discarded.")
+              call("DELETE", f"/deposit/depositions/{draft['id']}")
+              say(f"Discarded the unpublished draft for version {VERSION}.")
+          PY
