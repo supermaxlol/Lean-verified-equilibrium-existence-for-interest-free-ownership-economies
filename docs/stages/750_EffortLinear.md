@@ -1,6 +1,6 @@
 # Stage 750 — EffortLinear: the 507 valuation is monotone with fixed control, and consistency is degenerate
 
-Status: PROVED
+Status: NEGATIVE
 
 File: [`formal/EffortLinear.lean`](../../formal/EffortLinear.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 

@@ -1,6 +1,6 @@
 # Stage 714 — EffortSelect
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/EffortSelect.lean`](../../formal/EffortSelect.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 

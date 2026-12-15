@@ -4,7 +4,7 @@ Status: PARTIAL
 
 File: [`formal/BeliefGrowth.lean`](../../formal/BeliefGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below.
 
 Exact growth with different beliefs, under log utility.
 

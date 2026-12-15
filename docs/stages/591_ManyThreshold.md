@@ -1,10 +1,10 @@
 # Stage 591: ManyThreshold
 
-Status: PROVED
+Status: NEGATIVE
 
 File: [`formal/ManyThreshold.lean`](../../formal/ManyThreshold.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **NEGATIVE**, under the assumptions below.
 
 **For n ≥ 3 a lead persists strictly below the local value, at an explicit threshold.** With m = n − 1,
 

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/SecondaryJoint.lean`](../../formal/SecondaryJoint.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
+File: [`formal/SecondaryJoint.lean`](../../formal/SecondaryJoint.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Question
 Existing shares trade on the same date as a new issue. Holders are richer when the secondary
