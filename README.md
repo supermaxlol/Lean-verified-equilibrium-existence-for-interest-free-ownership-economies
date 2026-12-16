@@ -3,12 +3,13 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.30 released; Stages 1120–1146 unreleased on this branch)
+## Where we stand (v2.30 released; Stages 1120–1290 unreleased on this branch)
 
 Release v2.30 (Stages up to 1119) has 961 Lean modules and 6,918 audited declarations.
-This branch (`closure-1060`) adds Stages 1120–1146, for 988 modules and 7,101 audited
-declarations in total. That work is **unreleased**: of Stages 1120–1146, 12 are PROVED and
-15 are PARTIAL by their stage notes' own labels. The account below describes v2.30 unless
+This branch (`closure-1060`) adds Stages 1120–1290, for 1,136 modules in total (7,101
+audited declarations through Stage 1146; the Stage 1147–1290 declaration total has not
+been re-audited). That work is **unreleased**: of Stages 1120–1290, 13 are PROVED and
+158 are PARTIAL by their stage notes' own labels. The account below describes v2.30 unless
 it says otherwise; the unreleased stages are summarised under
 [Unreleased on this branch](#unreleased-on-this-branch-stages-11201146).
 
@@ -90,9 +91,9 @@ What has been proved, from the ground up:
 **Why this is not nothing.**
 
 - **Scale.** Release v2.30 has 961 Lean modules and 6,918 audited results; this branch has
-  988 modules and 7,101 audited declarations, each resting only on the three standard axioms
-  of mathematics. To our knowledge this is one of the largest machine-checked bodies of
-  economic theory. Anyone can rebuild it from source.
+  1,136 modules and, through Stage 1146, 7,101 audited declarations, each resting only on
+  the three standard axioms of mathematics. To our knowledge this is one of the largest
+  machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
   kept the loan contract. This work takes it out and still gets equilibrium, efficiency, growth
   and capital reproduction.
@@ -143,8 +144,9 @@ Shariah ruling.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
 - **Every step is machine-checked.** Release v2.30 has 961 Lean modules and 6,918 audited
-  results; this branch has 988 modules and 7,101 audited declarations. Each one uses only
-  the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
+  results; this branch has 1,136 modules and 7,101 audited declarations through Stage 1146.
+  Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
+  `Quot.sound`).
 
 ## Why it matters
 
@@ -315,10 +317,15 @@ not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.m
 
 ## Unreleased on this branch: Stages 1120–1146
 
-27 modules (183 audited declarations) in 27 stages, on top of v2.30: 988 modules and 7,101
-audited declarations in total. Labels are the stage notes' own: 12 PROVED (1128–1131, 1136,
-1138–1144) and 15 PARTIAL (1120–1127, 1132–1135, 1137, 1145, 1146). Per-stage statements,
-labels and limits are in [`docs/stages/`](docs/stages/) (`1120_*.md` to `1146_*.md`).
+27 modules (183 audited declarations) in 27 stages, on top of v2.30: 1,136 modules in
+total at Stage 1290 (7,101 audited declarations through Stage 1146). Labels are the stage
+notes' own: 12 PROVED (1128–1131, 1136, 1138–1144) and 15 PARTIAL (1120–1127,
+1132–1135, 1137, 1145, 1146). Per-stage statements, labels and limits are in
+[`docs/stages/`](docs/stages/) (`1120_*.md` to `1146_*.md`). Stages 1147–1290
+(1 PROVED, 143 PARTIAL by the same first-label count) are documented per-stage in
+[`docs/stages/`](docs/stages/) (`1147_*.md` to `1290_*.md`); their tranche summary has
+not yet been written into this README, and their audited-declaration total has not been
+re-audited into the headline figures above.
 Nothing in this section is part of a release.
 
 - **Closing v2.30 gaps (1120–1124, PARTIAL).** Network return and wage set by owners and a
