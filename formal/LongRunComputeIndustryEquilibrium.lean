@@ -78,6 +78,9 @@ fixed-entry-cost band, the cycle bridge, and Stage 1133/1137 recovery.
   per-operator cost `F > 0`, exact zero economic profit cannot also
   cover `F`; price must lie in the band `p ≥ c + u + F / cap`. The
   frictionless long run is the `F = 0` case, labelled as such.
+* `binding_shared_input_no_long_run_NEGATIVE` (NEGATIVE): dropping
+  shared-input slack `hX` blocks existence. The symmetric split
+  needs dispatch `4`. The shared input allows `1`.
 * `cycles_around_long_run`: the long-run capacity is the rest point of
   Stage 1162; myopic investment converges to it exactly inside the
   stability boundary, and at `γ = 2 - δ` the industry cycles around
@@ -376,6 +379,46 @@ theorem recover_1133_1137 {c₀ : ℝ} (hc : 0 < c₀) (hM : 0 < M)
   obtain ⟨hp', hD'⟩ := (ComputeDemandClearing.long_run_iff hc hM).mp hEq
   exact ⟨hp', hD', hEq⟩
 
+/-- **NEGATIVE: a binding shared input blocks the long run.**
+`long_run_exists_symmetric` needs the shared-input slack hypothesis
+`hX`. Here spending, costs and the capacity split meet every other
+hypothesis. The split totals `12 / (2 + 1)`. The shared input allows
+only `1` unit of dispatch. No long-run equilibrium exists. -/
+theorem binding_shared_input_no_long_run_NEGATIVE :
+    (∑ j : Fin 1, (fun _ => (4 : ℝ)) j = 12 / (2 + 1)) ∧
+    (¬ ∀ k : Fin 1,
+      ∑ j : Fin 1, (fun _ _ => (1 : ℝ)) j k * (fun _ => (4 : ℝ)) j
+        ≤ (fun _ => (1 : ℝ)) k) ∧
+    ¬ Nonempty (LongRunEq (J := Fin 1) (ι := Fin 1)
+      (fun _ => 2) (fun _ => 1) (fun _ _ => 1) (fun _ => 1)
+      12 (1 / 4)) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num [Fin.sum_univ_one] at h0
+  · rintro ⟨E⟩
+    obtain ⟨hp, hD, hfeas, -⟩ := E.clears
+    obtain ⟨-, hxD, hshared⟩ := hfeas
+    have hx : E.x 0 = E.cap 0 := E.full 0
+    have hsumx : E.x 0 = E.D := by
+      simpa [Fin.sum_univ_one] using hxD
+    have hshared0 : E.x 0 ≤ 1 := by
+      have h := hshared 0
+      simpa [Fin.sum_univ_one] using h
+    by_cases hcap : E.cap 0 = 0
+    · have hD0 : E.D = 0 := by rw [← hsumx, hx, hcap]
+      rw [hD] at hD0
+      have hpos : (0 : ℝ) < 12 / E.p := div_pos (by norm_num) hp
+      linarith
+    · have hzp := E.zero_econ_profit 0
+      have hp3 : E.p = 3 := by
+        rcases mul_eq_zero.mp hzp with h | h
+        · linarith [sub_eq_zero.mp h]
+        · exact absurd h hcap
+      rw [hD, hp3] at hsumx
+      norm_num at hsumx
+      linarith
+
 end LongRunComputeIndustryEquilibrium
 
 #print axioms LongRunComputeIndustryEquilibrium.long_run_characterisation
@@ -387,3 +430,4 @@ end LongRunComputeIndustryEquilibrium
 #print axioms LongRunComputeIndustryEquilibrium.fixed_entry_cost_breaks_exact_zero_profit
 #print axioms LongRunComputeIndustryEquilibrium.cycles_around_long_run
 #print axioms LongRunComputeIndustryEquilibrium.recover_1133_1137
+#print axioms LongRunComputeIndustryEquilibrium.binding_shared_input_no_long_run_NEGATIVE

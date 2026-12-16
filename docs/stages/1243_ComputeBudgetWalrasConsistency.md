@@ -79,6 +79,10 @@ plus retained less investment, the excess supply of funds.
   drives closing cash to minus the escrow balance (Stage 1223
   `escrow_not_reserve`).
 
+- `income_clause_dropped_walras_positive_NEGATIVE` (NEGATIVE):
+  dropping the income clause by a positive gap `g` makes the Walras
+  value exactly `g`. The non-positive conclusion fails.
+
 ## Corrections and adaptations to the design
 
 - The map has four components (Stage 1242 as integrated), not the

@@ -115,6 +115,10 @@ risk Stages 1218–1221 shrink but do not remove (`span_and_residual`).
   their amount is what manufactures default; the interest-free form
   of financeable cash flow is the contingent one.
 
+* `share_above_one_defaults_NEGATIVE` (NEGATIVE): dropping
+  `share ≤ 1` makes the claim exceed receipts. Default-freedom
+  fails and the shortfall is positive.
+
 **Supplied:** state prices (or the traded span), shares, the
 settled-receipts payoff process, the pool and its priority order, the
 dated inflow and claim filings. **Derived:** obligation-to-claim
@@ -495,6 +499,27 @@ theorem fixed_right_reintroduces_default (r : PaymentRight P S)
     hsenior.2.2.2.1 r.share hshare1 (hpay s), fun hdf => ?_⟩
   exact not_lt_of_ge (hdf s (Finset.mem_univ s)).2 hD
 
+/-- **NEGATIVE: a share above one defaults.**
+`contingent_never_defaults` needs the share hypothesis
+`hshare1 : r.share ≤ 1`. Non-negative share and non-negative
+receipts are retained. At `1 < r.share` the claim exceeds
+receipts in a positive-receipt state. Default-freedom fails and
+the shortfall is positive. -/
+theorem share_above_one_defaults_NEGATIVE (r : PaymentRight P S)
+    (_hshare0 : 0 ≤ r.share) (_hpay : ∀ s, 0 ≤ r.payoff s)
+    (hshare : 1 < r.share) (s : S) (hs : 0 < r.payoff s) :
+    r.payoff s < rightClaim r s ∧
+    ¬ RiskSharingContracts.IsDefaultFree Finset.univ r.payoff
+      (rightClaim r) ∧
+    0 < ShockIncidence.shortfall (rightClaim r s) (r.payoff s) := by
+  have hgt : r.payoff s < rightClaim r s := by
+    unfold rightClaim
+    nlinarith [mul_pos (show (0 : ℝ) < r.share - 1 by linarith) hs]
+  refine ⟨hgt,
+    fun hdf => not_lt_of_ge (hdf s (Finset.mem_univ s)).2 hgt, ?_⟩
+  unfold ShockIncidence.shortfall
+  exact lt_max_of_lt_left (by linarith)
+
 end ContingentComputePaymentRights
 
 #print axioms ContingentComputePaymentRights.PaymentRight
@@ -508,3 +533,4 @@ end ContingentComputePaymentRights
 #print axioms ContingentComputePaymentRights.delayed_rights_backlog
 #print axioms ContingentComputePaymentRights.contingent_right_not_cash
 #print axioms ContingentComputePaymentRights.fixed_right_reintroduces_default
+#print axioms ContingentComputePaymentRights.share_above_one_defaults_NEGATIVE

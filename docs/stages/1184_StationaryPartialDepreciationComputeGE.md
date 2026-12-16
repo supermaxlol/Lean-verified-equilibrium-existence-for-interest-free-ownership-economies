@@ -50,6 +50,10 @@ shares with `aggPatience βi x = β` (1181), zero compute shortfall
 8. `stationary_not_free_wave4` (NEGATIVE): funds below the two
    replacement bills ⇒ no internal funding identity at those funds.
 
+9. `shares_above_one_no_positive_wage_NEGATIVE` (NEGATIVE): dropping
+   `α + γ < 1` kills the positive-wage leg at the closed-form stocks.
+   Every other parameter hypothesis is retained.
+
 ## Supplied vs derived
 
 Supplied: parameters; distribution primitives `μ, φ, βi, x, m, ℓ` with

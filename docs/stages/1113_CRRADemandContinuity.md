@@ -1,6 +1,6 @@
 # Stage 1113: CRRADemandContinuity (CRRA demand moves continuously with state prices)
 
-File: [`formal/CRRADemandContinuity.lean`](../../formal/CRRADemandContinuity.lean) (6 audited declarations; imports `IncompleteMultiAsset`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CRRADemandContinuity.lean`](../../formal/CRRADemandContinuity.lean) (7 audited declarations; imports `IncompleteMultiAsset`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PROVED**. CRRA demand continuity at positive state prices. Price fixed point and equilibrium existence are OPEN.
 
@@ -11,6 +11,8 @@ Status: **PROVED**. CRRA demand continuity at positive state prices. Price fixed
 * `upper_bound`: consumption is at most `W / c` in every state.
 * `payoff_continuous`: if positive state prices `ψ_n` converge to positive `ψ`, the optimal payoffs at `ψ_n` converge to the optimal payoff at `ψ`, for any CRRA coefficient `γ > 0` and any (possibly incomplete) asset payoffs.
 * `portfolio_continuous`: with non-redundant assets the optimal portfolios themselves converge.
+
+* `payoff_without_probability_NEGATIVE` (NEGATIVE): without positive state probabilities, optimal payoffs need not converge. Every affordable payoff is then optimal.
 
 **Built on.** Stage 380 (`exists_optimum`, `optimum_payoff_unique`, `hasDeriv_line`, `deriv_nonpos`, `isClosed_Mset`, `payL`, `cost_qp`, `pay_line`, `cost_line`), Stage 768 (`root_pow`).
 

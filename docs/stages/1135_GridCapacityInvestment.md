@@ -1,6 +1,6 @@
 # Stage 1135: GridCapacityInvestment (grid, cooling and network capacity: who earns the bottleneck rent)
 
-File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (6 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (7 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PARTIAL**. Short run at given capacities.
 
@@ -9,7 +9,8 @@ Status: **PARTIAL**. Short run at given capacities.
 * Setting: inputs (hardware, energy, grid, cooling, network), each a capacity `X_k > 0` held by its own owners, measured so a unit of compute needs one unit of each. Input prices `w_k ≥ 0`. Compute firms have constant returns; buyers spend `M`. Input markets clear: use is at most capacity, and an input with unused capacity has price zero.
 * `zero_profit`: the price of compute is the sum of input prices.
 * `bottleneck`: some capacity binds, and output is the smallest capacity.
-* `slack_free` (NEGATIVE): an input with unused capacity has price zero; its owners earn nothing. Adding capacity where it does not bind has no return.
+* `slack_free`: an input with unused capacity has price zero; its owners earn nothing. Adding capacity where it does not bind has no return.
+* `slack_input_takes_rent_NEGATIVE` (NEGATIVE): with every other `ShortRun` field kept and complementary slackness dropped, a slack input takes half of spending and the strict bottleneck does not take all of it. Complementary slackness cannot be dropped.
 * `unique_bottleneck`, `exists_equilibrium`: when one input has strictly the smallest capacity, its owners receive all spending `M`, the others earn nothing, and the price of compute is `M / X_k0`; this allocation is an equilibrium.
 * `bottleneck_pays_iff`: adding bottleneck capacity pays exactly when `M / X_k0` beats its holding cost.
 

@@ -32,8 +32,8 @@ run from `s` to a later state `t`; a productive network `A` with ownership margi
   one gross output for demand `c0 + F b`, and the value of that demand is owners' residual plus
   wages, with no interest paid (Stage 1103).
 
-`recognition_not_truth_1069` (NEGATIVE): drop assumption 1 and a quorum can make the economy
-pay on an event that did not happen.
+`settlement_identity_needed_NEGATIVE` (NEGATIVE): drop the identity between the settled
+amount and investment. The conclusion of `settlement_finances_issuance` can then fail.
 
 **Status: PARTIAL. Settlement financing assumes validity, equilibrium and the investment identity. Stage 1121 defines bids from investment. It does not derive independent settlement.
 * The settled amount enters production as a given investment stream. It is not derived from
@@ -169,8 +169,31 @@ theorem settlement_finances_issuance_witness :
     settlement_finances_issuance witnessEconomy_valid
       witnessEconomy_valid.equilibrium 0 rfl⟩
 
-/-- Stage 1101 (NEGATIVE): recognition is not truth. -/
-alias recognition_not_truth_1069 := EventsToStates.recognition_not_truth_1069
+/-- NEGATIVE. Drop the settlement identity in `settlement_finances_issuance`.
+Use the witness economy and its equilibrium path. Take the settled amount to be zero.
+Investment at date zero is positive. So zero is not investment.
+The positivity part of the conclusion also fails. -/
+theorem settlement_identity_needed_NEGATIVE :
+    witnessEconomy.Valid ∧
+      witnessEconomy.Equilibrium witnessEconomy.capital witnessEconomy.labour
+        witnessEconomy.wagePath witnessEconomy.rentPath witnessEconomy.issuePath
+        witnessEconomy.hoursPath witnessEconomy.sharesPath ∧
+      ¬ (0 : ℝ) = EnterpriseInvest.invest witnessEconomy.δ
+        (witnessEconomy.capital 0) (witnessEconomy.capital (0 + 1)) ∧
+      ¬ ((0 : ℝ) = IntegratedIssuance.price witnessEconomy.δ
+            (witnessEconomy.capital 0) * witnessEconomy.issuePath 0 ∧
+          (0 : ℝ) = witnessEconomy.s *
+            FactorPrices.output witnessEconomy.A witnessEconomy.α
+              (witnessEconomy.capital 0) (witnessEconomy.labour 0) ∧
+          0 < (0 : ℝ)) := by
+  obtain ⟨-, -, hpos⟩ := settlement_finances_issuance witnessEconomy_valid
+    witnessEconomy_valid.equilibrium 0 rfl
+  refine ⟨witnessEconomy_valid, witnessEconomy_valid.equilibrium, ?_, ?_⟩
+  · intro h
+    rw [← h] at hpos
+    exact lt_irrefl 0 hpos
+  · intro h
+    exact lt_irrefl 0 h.2.2
 
 end InstitutionalFinance
 
@@ -179,4 +202,4 @@ end InstitutionalFinance
 #print axioms InstitutionalFinance.witnessEconomy
 #print axioms InstitutionalFinance.witnessEconomy_valid
 #print axioms InstitutionalFinance.settlement_finances_issuance_witness
-#print axioms InstitutionalFinance.recognition_not_truth_1069
+#print axioms InstitutionalFinance.settlement_identity_needed_NEGATIVE

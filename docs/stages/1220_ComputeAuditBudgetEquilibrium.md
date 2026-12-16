@@ -71,6 +71,10 @@ were supplied remain a false-recognition channel, named open.
   some gain is and every deterring allocation spends at least that
   much. The budget is a real claim on receipts or subscriptions.
 
+- `zero_unit_cost_no_unique_audit_NEGATIVE` (NEGATIVE): dropping
+  positive unit cost breaks unique least-cost audit. A larger
+  deterring allocation spends the same at zero unit cost.
+
 ## Supplied vs derived
 
 Supplied: per-job gains, common penalty, unit audit cost, financed

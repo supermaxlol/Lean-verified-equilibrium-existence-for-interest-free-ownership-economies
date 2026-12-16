@@ -153,3 +153,22 @@ Stale text check. Exact pattern: `v2\.36|Integrated and compiled in the library 
 ## Changed statements, stages 1147 to 1246
 
 No Lean hypothesis or conclusion was changed. Labels and prose only.
+
+## Batch E NEGATIVEs, stages 1100 to 1246
+
+Same-model NEGATIVE theorems were added for stages 1100, 1102 to 1104, 1106 to 1116, 1118 to 1120, 1123 and 1128.
+Trivial or off-model NEGATIVEs were replaced for stages 1101, 1105, 1124, 1135, 1163, 1165, 1166, 1184, 1193, 1220, 1222, 1243 and 1245.
+Each new theorem drops one named headline hypothesis in the same model.
+Stage 1181 was preserved unchanged.
+Labels were not upgraded. No headline hypothesis or conclusion was weakened.
+
+## Changed statements, Batch E
+
+Stage 1101. The alias `recognition_not_truth_1069` was removed.
+It was replaced by `recognised_not_happened_NEGATIVE` in the same file.
+Stage 1105. The alias `recognition_not_truth_1069` was removed.
+It was replaced by `settlement_identity_needed_NEGATIVE` in the same file.
+Stage 1124. `borrowing_needed` remains as a plain lemma.
+Its NEGATIVE label was removed. `consume_beyond_total_wealth_NEGATIVE` is the stage NEGATIVE.
+Stage 1135. `slack_free` remains as a plain lemma.
+Its NEGATIVE label was removed. `slack_input_takes_rent_NEGATIVE` is the stage NEGATIVE.

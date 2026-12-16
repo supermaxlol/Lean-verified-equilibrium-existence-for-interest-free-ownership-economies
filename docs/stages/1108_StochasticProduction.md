@@ -1,6 +1,6 @@
 # Stage 1108: StochasticProduction (a stochastic economy with production and saving)
 
-File: [`formal/StochasticProduction.lean`](../../formal/StochasticProduction.lean) (12 audited declarations; imports `StochasticEconomy`, `EnterpriseInvest`, `LabourConverge`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StochasticProduction.lean`](../../formal/StochasticProduction.lean) (13 audited declarations; imports `StochasticEconomy`, `EnterpriseInvest`, `LabourConverge`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PARTIAL**. Log utility and full depreciation in this stage. Euler pinning and transversality are stated. Owner worker equilibrium with partial depreciation is OPEN. Worker optimality with partial depreciation is OPEN. The planner problem with partial depreciation is OPEN.
 
@@ -13,6 +13,8 @@ Status: **PARTIAL**. Log utility and full depreciation in this stage. Euler pinn
 * `band_invariant`, `path_band`: with productivity between `Zlo` and `Zhi`, the band `[(s Zlo)^{1/(1-α)}, (s Zhi)^{1/(1-α)}]` is invariant.
 * `transversality`: `β^t k_{t+1} / c_t → 0` along every history.
 * `income_exhausts`, `resources`, `investment_financed`: rent plus wage is output in every state, consumption plus investment is output, and investment is the saved share of output, matched by the investment identity.
+
+* `euler_without_kernel_NEGATIVE` (NEGATIVE): without a stochastic kernel, `s = α β` need not satisfy the Euler equation.
 
 **Built on.** Stage 1040 (`Stochastic`, `expect`, `expect_const`), Stage 1005 (`output`, `rent`, `wage`), Stage 1012 (`rent_mul`, `wage_mul`, `invest`), Stage 1009 (`sstar`), Stage 768 (`root_pow`).
 

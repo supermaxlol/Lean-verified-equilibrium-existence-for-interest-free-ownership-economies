@@ -20,6 +20,8 @@ fixed bundle `b` of investment goods. Final demand is `c0 + F b`.
   - capacity with wear rate `δ ∈ (0, 1]` converges to `F / δ`;
   - the network has exactly one gross output for this demand, non-negative ownership prices, and
     the value of final demand is owners' residual plus wages. No interest is paid.
+* `scaled_productivity_needed_NEGATIVE` (NEGATIVE): productivity of `A` alone is not enough.
+  If `(1 + π) A` is not productive, ownership prices can have no non-negative solution.
 
 **Built on.** Stage 1067 (`claims_total`, `total_assign`, `units_value`), Stage 1073
 (`converges`), Stage 1079 (`network_equilibrium`, `income_identity`), Stage 1100
@@ -59,7 +61,43 @@ theorem contracts_fund_production (F : ℕ) {v δ : ℝ} (hv : 0 < v) (hδ0 : 0 
   exact ⟨FinancingClaims.units_value hv, CapacityReplacement.converges hδ0 hδ1 _ _, x, p, hx0, hx,
     fun y hy0 hy => hxu y ⟨hy0, hy⟩, hp0, hp, IntegratedNetwork.income_identity hp hx⟩
 
+/-- NEGATIVE. Drop productivity of `(1 + π) A` in `contracts_fund_production`.
+Here `A = 3 / 4` and `π = 1`. So `A` is productive.
+The scaled matrix is `3 / 2`. It is not productive.
+With wage and labour equal to one, the price equation forces a negative price. -/
+theorem scaled_productivity_needed_NEGATIVE :
+    Productive (fun _ _ : Unit => (3 : ℝ) / 4) ∧
+      ¬ Productive (fun j g : Unit => (1 + (1 : ℝ)) *
+        (fun _ _ : Unit => (3 : ℝ) / 4) g j) ∧
+      ¬ ∃ x p : Unit → ℝ, (∀ g, 0 ≤ x g) ∧
+        (∀ g, x g = mulVec (fun _ _ : Unit => (3 : ℝ) / 4) x g +
+          ((0 : ℝ) + ((1 : ℕ) : ℝ) * 1)) ∧
+        (∀ y : Unit → ℝ, (∀ g, 0 ≤ y g) →
+          (∀ g, y g = mulVec (fun _ _ : Unit => (3 : ℝ) / 4) y g +
+            ((0 : ℝ) + ((1 : ℕ) : ℝ) * 1)) → y = x) ∧
+        (∀ j, 0 ≤ p j) ∧
+        (∀ j, p j = (1 + (1 : ℝ)) *
+          vecMul p (fun _ _ : Unit => (3 : ℝ) / 4) j + 1 * 1) ∧
+        ∑ g, p g * ((0 : ℝ) + ((1 : ℕ) : ℝ) * 1) =
+          (1 : ℝ) * ∑ j, vecMul p (fun _ _ : Unit => (3 : ℝ) / 4) j * x j +
+            1 * ∑ j, (1 : ℝ) * x j := by
+  refine ⟨⟨fun _ => 1, fun _ => one_pos, fun _ => by
+    simp [mulVec]; norm_num⟩, ?_, ?_⟩
+  · rintro ⟨xb, hxb, hlt⟩
+    have h := hlt ()
+    simp only [mulVec, Finset.univ_unique, Finset.sum_singleton] at h
+    have hx := hxb ()
+    norm_num at h
+    linarith
+  · rintro ⟨x, p, -, -, -, hp0, hp, -⟩
+    have h := hp ()
+    simp only [vecMul, Finset.univ_unique, Finset.sum_singleton] at h
+    have hp00 := hp0 ()
+    norm_num at h
+    linarith
+
 end ContractsToProduction
 
+#print axioms ContractsToProduction.scaled_productivity_needed_NEGATIVE
 #print axioms ContractsToProduction.claims_keep_total
 #print axioms ContractsToProduction.contracts_fund_production

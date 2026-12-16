@@ -74,6 +74,10 @@ price is not cash, and recognition is not truth.
   1214 `senior_fixed_claim_reintroduces_default`), fixed claim not
   default-free: while the share form's shortfall there is zero.
 
+- `share_above_one_defaults_NEGATIVE` (NEGATIVE): dropping
+  `share ≤ 1` makes the claim exceed receipts. Default-freedom
+  fails. The shortfall is positive.
+
 ## Supplied versus derived
 
 Supplied: state prices (or span), shares, settled-receipts payoff

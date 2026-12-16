@@ -32,6 +32,9 @@ the unit of account.
 * `network_prices`: at `π = 1/β - 1` there is exactly one wage and one price vector with
   non-negative prices, the price equations, a unit-cost basket, and owners' wealth constant. Stage
   1079's income identity then holds at these prices.
+* `zero_labour_value_no_numeraire_NEGATIVE` (NEGATIVE): with every other `network_prices`
+  hypothesis kept, a basket with zero labour value cannot be made to cost one. The positive
+  labour value hypothesis cannot be dropped.
 
 **What this closes.** Stage 1079's "`π` and `w` are given", at the stationary state.
 
@@ -184,6 +187,43 @@ theorem network_prices {A : G → G → ℝ} (hA : ∀ g j, 0 ≤ A g j) {β : �
 wages. -/
 alias income_identity_1079 := IntegratedNetwork.income_identity
 
+/-- **NEGATIVE: a basket with zero labour value cannot be the numeraire.**
+One good. It needs no inputs and no labour. The basket is one unit of it.
+Discounting is `β = 1 / 2`, so the stationary return is `1`.
+Every `network_prices` hypothesis holds except positive labour value.
+Labour-value prices are zero. Every price vector meeting the price equations is zero.
+So no wage and price vector make the basket cost one. -/
+theorem zero_labour_value_no_numeraire_NEGATIVE :
+    (∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (0 : ℝ)) g j) ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) ≤ 1 ∧
+      Productive (M (1 / (1 / 2 : ℝ) - 1) (fun _ _ : Unit => (0 : ℝ))) ∧
+      (∀ j : Unit, 0 ≤ (fun _ : Unit => (0 : ℝ)) j) ∧ 0 < (1 : ℝ) ∧
+      ¬ (∀ p₁ : Unit → ℝ,
+        Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) 1
+            (fun _ : Unit => (0 : ℝ)) p₁ →
+          0 < ∑ g, p₁ g * (fun _ : Unit => (1 : ℝ)) g) ∧
+      ¬ ∃! wp : ℝ × (Unit → ℝ), (∀ j, 0 ≤ wp.2 j) ∧
+        Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) wp.1
+          (fun _ : Unit => (0 : ℝ)) wp.2 ∧
+        ∑ g, wp.2 g * (fun _ : Unit => (1 : ℝ)) g = 1 := by
+  have hprice : ∀ (w : ℝ) (p : Unit → ℝ),
+      Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) w
+          (fun _ : Unit => (0 : ℝ)) p →
+        p () = 0 := by
+    intro w p hp
+    have h := hp ()
+    simp [SelfReproduction.vecMul] at h
+    exact h
+  refine ⟨fun _ _ => le_rfl, by norm_num, by norm_num,
+    ⟨fun _ => 1, fun _ => by norm_num, fun g => by
+      simp [M, SelfReproduction.mulVec]⟩,
+    fun _ => le_rfl, by norm_num, ?_, ?_⟩
+  · intro hv
+    have h := hv (fun _ => 0) (fun j => by simp [SelfReproduction.vecMul])
+    simp at h
+  · rintro ⟨⟨w, p⟩, ⟨-, hp, hunit⟩, -⟩
+    simp [hprice w p hp] at hunit
+
 end NetworkPrices
 
 #print axioms NetworkPrices.owners_stationary
@@ -193,3 +233,4 @@ end NetworkPrices
 #print axioms NetworkPrices.frontier
 #print axioms NetworkPrices.wage_falls
 #print axioms NetworkPrices.network_prices
+#print axioms NetworkPrices.zero_labour_value_no_numeraire_NEGATIVE

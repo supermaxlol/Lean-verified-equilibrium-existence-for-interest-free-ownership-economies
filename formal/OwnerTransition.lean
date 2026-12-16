@@ -22,6 +22,8 @@ Utility is `∑ β^t log c_t` with `0 < β < 1`.
 * `gain_bound`: every other plan gains at most `β^n / (1 - β)` in discounted log utility up to
   date `n`.
 * `policy_optimal`: so if both utilities converge, no plan beats the policy.
+* `borrowing_gain_NEGATIVE` (NEGATIVE): without the no-borrowing clause, `gain_bound` can
+  fail in one period.
 
 **What this closes.** Stage 670 and Stage 671 show the rate `1 - β` only as the limit of
 finite-horizon rates. Stage 947 shows optimality for the planner's path with full depreciation.
@@ -159,8 +161,51 @@ theorem policy_optimal {R : ℕ → ℝ} (hR : ∀ t, 0 < R t) {β W0 : ℝ} (h�
     exact this
   linarith
 
+/-- NEGATIVE. Drop no borrowing in `gain_bound`.
+Take `β = 1 / 2`, returns equal to one and initial wealth one.
+Consume two at date zero and one after that. Wealth is `1 - t`.
+The budget law and positive consumption hold. No borrowing fails at date zero.
+The one-period gain is `2 * log 2`. It exceeds `β / (1 - β) = 1`. -/
+theorem borrowing_gain_NEGATIVE :
+    (fun t : ℕ => (1 : ℝ) - t) 0 = 1 ∧
+      (∀ t, (fun t : ℕ => (1 : ℝ) - t) (t + 1) =
+        (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          ((fun t : ℕ => (1 : ℝ) - t) t -
+            (fun t : ℕ => if t = 0 then (2 : ℝ) else 1) t)) ∧
+      (∀ t, 0 < (fun t : ℕ => if t = 0 then (2 : ℝ) else 1) t) ∧
+      ¬ (fun t : ℕ => if t = 0 then (2 : ℝ) else 1) 0 ≤
+        (fun t : ℕ => (1 : ℝ) - t) 0 ∧
+      ¬ ∑ t ∈ range 1, (1 / 2 : ℝ) ^ t *
+          (Real.log ((fun t : ℕ => if t = 0 then (2 : ℝ) else 1) t) -
+            Real.log (polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)) t)) ≤
+        (1 / 2 : ℝ) ^ 1 / (1 - 1 / 2) := by
+  refine ⟨by norm_num, fun t => ?_, fun t => ?_, by norm_num, ?_⟩
+  · cases t with
+    | zero => norm_num
+    | succ t =>
+      have ht : ¬ t + 1 = 0 := Nat.succ_ne_zero t
+      simp only [ht, if_false]
+      push_cast
+      ring
+  · by_cases ht : t = 0 <;> simp [ht]
+  · have hlog : (1 : ℝ) / 2 < Real.log 2 := by
+      have h := Real.log_two_gt_d9
+      linarith
+    have hpol : polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)) 0 = 1 / 2 := by
+      norm_num [polC, polW, D]
+    have hrhs : (1 / 2 : ℝ) ^ 1 / (1 - 1 / 2) = 1 := by
+      norm_num
+    simp only [range_one, sum_singleton, pow_zero, one_mul, pow_one]
+    rw [hpol, hrhs]
+    simp only [eq_self_iff_true, if_true]
+    have hloghalf : Real.log (1 / 2 : ℝ) = -Real.log 2 := by
+      rw [show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ by norm_num, Real.log_inv]
+    rw [hloghalf]
+    linarith
+
 end OwnerTransition
 
+#print axioms OwnerTransition.borrowing_gain_NEGATIVE
 #print axioms OwnerTransition.budget
 #print axioms OwnerTransition.policy_euler
 #print axioms OwnerTransition.gain_bound

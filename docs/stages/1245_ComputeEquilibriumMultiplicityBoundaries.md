@@ -86,6 +86,10 @@ goods-capital, compute-capital and price paths, a supplied list),
   identification, both exhibited. Neither property implies the
   other.
 
+- `log_curvature_saving_rate_not_identified_NEGATIVE` (NEGATIVE):
+  dropping `ρ ≠ 0` makes the saving rate equal at distinct returns.
+  Return identification fails at log curvature `ρ = 0`.
+
 ## Corrections and adaptations to the design
 
 1. **Stage 1244 is integrated but not imported here; binding is OPEN.** `FiniteHorizonEquilibrium` and
@@ -111,8 +115,8 @@ goods-capital, compute-capital and price paths, a supplied list),
    fixed points of the Bellman operator; `beta_ge_one_not_unique`
    is about pointwise `Solves` paths. Both are stated in their
    integrated forms and not merged into a single iff.
-5. Ten declarations (three definitions, seven theorems), inside
-   the design's 10–12.
+5. Eleven declarations (three definitions, eight theorems), inside
+   the design's 10-12.
 
 ## Supplied versus derived
 

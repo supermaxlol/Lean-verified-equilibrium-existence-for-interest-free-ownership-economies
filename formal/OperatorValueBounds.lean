@@ -56,6 +56,9 @@ exit condition, and the book-value overstatement.
   is positive and the wave cuts the price, the loss is strictly positive for
   every vintage composition. Diversification bounds the loss share; it
   cannot make it zero.
+* `price_rise_no_wave_loss_NEGATIVE` (NEGATIVE): dropping the
+  price-cut hypothesis reverses the loss sign. A price rise gives
+  a strictly negative value difference.
 * `register_value_bounds`: when the vintage split refines Stage 1148's
   register, `∑ v, KcV v t = Kreg t`, the bounds are stated on the register's
   own serviceable stock.
@@ -279,6 +282,22 @@ theorem valFloor_ge_val (hK : ∀ v, 0 ≤ KcV v t) :
   exact Finset.sum_le_sum fun v _ =>
     mul_le_mul_of_nonneg_right (le_max_left _ _) (hK v)
 
+omit [Nonempty ι] in
+/-- **NEGATIVE: a price rise is not a wave loss.**
+`wave_loss_pos` needs the price-cut hypothesis `hp : p' < p`.
+The capitalisation rate and the positive stock are retained.
+With `p < p'` the same value difference is strictly negative.
+The positive-loss conclusion fails. -/
+theorem price_rise_no_wave_loss_NEGATIVE (hr : 0 < δ + ρ) {p' : ℝ}
+    (hK : 0 < totalStock KcV t) (hp : p < p') :
+    Val KcV u δ ρ t p - Val KcV u δ ρ t p' < 0 ∧
+    ¬ 0 < Val KcV u δ ρ t p - Val KcV u δ ρ t p' := by
+  have hneg : Val KcV u δ ρ t p - Val KcV u δ ρ t p' < 0 := by
+    rw [(wave_loss_decomposition (p' := p')).2]
+    exact mul_neg_of_pos_of_neg hK
+      (div_neg_of_neg_of_pos (by linarith) hr)
+  exact ⟨hneg, not_lt_of_ge hneg.le⟩
+
 end OperatorValueBounds
 
 #print axioms OperatorValueBounds.value_bounds
@@ -292,3 +311,4 @@ end OperatorValueBounds
 #print axioms OperatorValueBounds.diversification_cannot_zero_loss
 #print axioms OperatorValueBounds.register_value_bounds
 #print axioms OperatorValueBounds.valFloor_ge_val
+#print axioms OperatorValueBounds.price_rise_no_wave_loss_NEGATIVE

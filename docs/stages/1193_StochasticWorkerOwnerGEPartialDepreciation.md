@@ -87,6 +87,10 @@ retained NEGATIVE.
   proportionally; it does not share wage risk. Insurance requires Stage
   1194's state-contingent instruments, not shares alone.
 
+- `taste_above_one_no_household_demand_NEGATIVE` (NEGATIVE): dropping
+  `θ < 1` makes goods demand negative. The household clearing leg
+  fails in the same `StochGE` economy.
+
 ## Built on
 
 Stage 1132 (`boundary`, `capital_clears`, `goods_clear`,

@@ -27,7 +27,7 @@ Supplied: spending path, entry/salvage costs, rationing priorities and
 class values, retained share of rents. Derived: decomposition, rent
 bounds, withholding loss sign/size, rationing order, funding condition.
 
-## Results (11 audited declarations)
+## Results (12 audited declarations)
 
 - `rents_decompose`, `spending_decomposition`: `M t = dispatchCost +
   (p t - λ) * D t + ∑ j, (λ - c j t) * x j t` every date under 1155
@@ -54,6 +54,10 @@ bounds, withholding loss sign/size, rationing order, funding condition.
 - `competition_not_viability` (NEGATIVE): zero rent every date with
   recurring replacement capex is compatible with finite-time
   insolvency, hence failure of 1156 viability at some horizon.
+
+- `reversed_class_values_NEGATIVE` (NEGATIVE): dropping the
+  class-value order `v 1 ≤ v 0` reverses the rationing order.
+  Priority allocation is strictly worse at equal totals.
 
 ## Not claimed
 

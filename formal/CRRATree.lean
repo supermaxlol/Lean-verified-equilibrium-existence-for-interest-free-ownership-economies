@@ -27,6 +27,8 @@ to at most `b < 1` (the CRRA version of `β < 1`).
   for every household.
 * `log_case`: at `γ = 1` the ratio is the constant `β / (1 - β)` of Stage 286.
 * `crra_clears`: constant shares summing to one consume exactly output (Stage 286).
+* `no_ratio_without_discount_NEGATIVE` (NEGATIVE): without the row bound below one, the
+  pricing operator can have no fixed point.
 
 **What this closes.** Stage 286 priced the tree for log utility only. This stage prices it for
 every CRRA level, with existence and uniqueness of the price.
@@ -153,8 +155,32 @@ theorem log_case (hsum : ∀ s, ∑ s', π s s' = 1) (hβ1 : β < 1)
 /-- Constant shares summing to one consume exactly output (Stage 286). -/
 alias crra_clears := LucasTree.tree_clears
 
+/-- NEGATIVE. Drop `b < 1` in `ratio_exists`.
+There is one state. Take `β = γ = π = Y = b = 1`.
+The row sum is one. The pricing operator sends `q` to `q + 1`.
+It has no fixed point. -/
+theorem no_ratio_without_discount_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧ (∀ s s' : Unit, 0 ≤ (fun _ _ : Unit => (1 : ℝ)) s s') ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧ (0 : ℝ) ≤ 1 ∧
+      ¬ (1 : ℝ) < 1 ∧
+      (∀ s : Unit, ∑ s', M 1 1 (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) s s' ≤ 1) ∧
+      ¬ ∃ q : Unit → ℝ, T 1 1 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) q = q ∧
+        (∀ w, T 1 1 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) w = w →
+          w = q) ∧
+        ∀ v0, Tendsto (fun n => (T 1 1 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)))^[n] v0) atTop (𝓝 q) := by
+  refine ⟨by norm_num, fun s s' => by norm_num, fun s => one_pos, by norm_num, by norm_num,
+    fun s => by simp [M], ?_⟩
+  rintro ⟨q, hq, -, -⟩
+  have h := congrFun hq ()
+  have h' := h
+  simp [T, M] at h'
+
 end CRRATree
 
+#print axioms CRRATree.no_ratio_without_discount_NEGATIVE
 #print axioms CRRATree.T_mono
 #print axioms CRRATree.T_disc
 #print axioms CRRATree.ratio_exists

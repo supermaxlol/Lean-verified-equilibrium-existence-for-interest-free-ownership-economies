@@ -34,11 +34,14 @@ equilibrium existence.
 - `fixed_entry_cost_breaks_exact_zero_profit` (NEGATIVE): `F > 0`
   cannot be covered under exact zero economic profit; price band
   `p ≥ c + u + F / cap`.
+- `binding_shared_input_no_long_run_NEGATIVE` (NEGATIVE): dropping
+  shared-input slack `hX` blocks existence. The symmetric split needs
+  dispatch `4`. The shared input allows `1`. No equilibrium exists.
 - `cycles_around_long_run`: rest point of Stage 1162, convergence iff
   `|1 - δ - γ| < 1`, exact two-cycle at `γ = 2 - δ`.
 - `recover_1133_1137`: `u = 0` recovers Stage 1133 `long_run_iff`.
 
-9 audited declarations, `#print axioms` each, no sorry/admit.
+10 audited declarations, `#print axioms` each, no sorry/admit.
 
 ## Supplied vs derived
 

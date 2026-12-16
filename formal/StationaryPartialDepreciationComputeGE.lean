@@ -80,6 +80,10 @@ hypotheses; binding them is deferred, not claimed.
   is not fundable from inside; scarcity of funds does not stabilise
   either stock.
 
+* `shares_above_one_no_positive_wage_NEGATIVE` (NEGATIVE):
+  dropping `α + γ < 1` kills the positive-wage leg at the
+  closed-form stocks. Every other parameter hypothesis stays.
+
 **Status: PARTIAL.** Cobb-Douglas, deterministic, conditional parameter
 region, unit-labour normalisation, distribution/hours/price consistency
 supplied, Stages 1180/1183 legs deferred as hypotheses. General
@@ -485,6 +489,43 @@ theorem stationary_not_free_wave4 (A α γ uc β δ δc lam ph
   rw [hfund.identity] at hbill
   exact absurd hbill (not_lt_of_ge le_rfl)
 
+/-- **NEGATIVE: factor shares at or above one kill the wage.**
+`stationary_aggregates` needs the share hypothesis
+`hαγ : α + γ < 1` for its positive-wage leg. Every other
+parameter hypothesis is retained. The closed-form stocks stay
+positive. At `1 ≤ α + γ` the wage at those stocks is not
+positive. -/
+theorem shares_above_one_no_positive_wage_NEGATIVE
+    (A α γ uc β δ : ℝ)
+    (hA : 0 < A) (hα : 0 < α) (hγ : 0 < γ) (hγ1 : γ < 1)
+    (hαγ : 1 ≤ α + γ) (hβ : 0 < β) (hβ1 : β < 1)
+    (hδ : 0 < δ) (hδ1 : δ < 1) (huc : 0 < uc) :
+    wageC A α γ (Kstar A α γ uc β δ) 1 (Cstar A α γ uc β δ) ≤ 0 ∧
+    ¬ 0 < wageC A α γ (Kstar A α γ uc β δ) 1
+      (Cstar A α γ uc β δ) := by
+  have hk : 0 < kappa α β δ := by
+    unfold kappa
+    exact div_pos (LabourConverge.sstar_pos hα hβ hβ1 hδ) hδ
+  have hbe : 0 < betaEff α γ β δ := by
+    unfold betaEff
+    exact div_pos hk (mul_pos hα (by linarith))
+  have hratio : 0 < ratio α (betaEff α γ β δ) γ uc := by
+    unfold ratio
+    exact div_pos
+      (mul_pos (mul_pos (mul_pos hα hbe) (by linarith)) huc) hγ
+  have hC : 0 < Cstar A α γ uc β δ := by
+    unfold Cstar Cs
+    apply Real.rpow_pos_of_pos
+    exact div_pos
+      (mul_pos (mul_pos hγ hA) (Real.rpow_pos_of_pos hratio α)) huc
+  have hK : 0 < Kstar A α γ uc β δ := by
+    unfold Kstar KsC
+    exact mul_pos hratio hC
+  have hw := (parameter_region_boundary A α γ β δ
+    (Kstar A α γ uc β δ) (Cstar A α γ uc β δ) 0
+    hα hβ hβ1 hδ hδ1 hA hK hC).1 hαγ
+  exact ⟨hw, not_lt_of_ge hw⟩
+
 end StationaryPartialDepreciationComputeGE
 
 #print axioms StationaryPartialDepreciationComputeGE.stationary_aggregates
@@ -495,3 +536,4 @@ end StationaryPartialDepreciationComputeGE
 #print axioms StationaryPartialDepreciationComputeGE.regressions
 #print axioms StationaryPartialDepreciationComputeGE.parameter_region_boundary
 #print axioms StationaryPartialDepreciationComputeGE.stationary_not_free_wave4
+#print axioms StationaryPartialDepreciationComputeGE.shares_above_one_no_positive_wage_NEGATIVE

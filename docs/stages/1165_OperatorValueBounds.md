@@ -24,7 +24,7 @@ Supplied: vintage composition, running costs, `δ`, `ρ`, wave prices.
 Derived: value bounds, wave-loss decomposition, scrapped-vintage exit,
 book-value overstatement.
 
-## Results (11 audited declarations)
+## Results (12 audited declarations)
 
 - `value_bounds`: least/greatest vintage unit value times total stock bound
   operator value; composition moves value only inside the bounds.
@@ -46,6 +46,9 @@ book-value overstatement.
   `reserve_not_insurance`, cited).
 - `diversification_cannot_zero_loss` (NEGATIVE): positive serviceable stock
   plus a price-cutting wave ⇒ strictly positive loss for every composition.
+- `price_rise_no_wave_loss_NEGATIVE` (NEGATIVE): dropping the
+  price-cut hypothesis `p' < p` reverses the sign. The same value
+  difference is strictly negative. Positive loss fails.
 - `register_value_bounds`: vintage split refining Stage 1148's register
   states the bounds on `Kreg t` directly.
 - `valFloor_ge_val`: floored value is raw value plus scrapped vintages'

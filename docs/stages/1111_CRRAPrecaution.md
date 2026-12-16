@@ -1,6 +1,6 @@
 # Stage 1111: CRRAPrecaution (precautionary saving for every CRRA level)
 
-File: [`formal/CRRAPrecaution.lean`](../../formal/CRRAPrecaution.lean) (8 audited declarations; imports `CRRAVerification`, `UncertainChoice`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CRRAPrecaution.lean`](../../formal/CRRAPrecaution.lean) (9 audited declarations; imports `CRRAVerification`, `UncertainChoice`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PROVED**. Finite return risk comparison only. Labour income risk and infinite support are not covered.
 
@@ -13,6 +13,8 @@ Status: **PROVED**. Finite return risk comparison only. Labour income risk and i
 * `risk_lowers_saving`: for `γ < 1`, it saves at most as much.
 * `log_neutral`: at log utility the saving rate does not depend on risk (Stage 1042).
 * `saving_continuous_R`: the saving rate is a continuous function of the sure return `R > 0`, through `κ` alone.
+
+* `precautionary_needs_gamma_NEGATIVE` (NEGATIVE): at `γ = 1 / 2`, risk lowers saving. The precautionary inequality for `γ > 1` fails.
 
 **Built on.** Stage 768 (`kap`, `Astar`, `key`, `pow_root`, `kap_pos`), Stage 769 (`sstar`), Stage 1042 (`risk_irrelevant_log`).
 

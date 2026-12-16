@@ -29,6 +29,9 @@ it is shown optimal against every history-dependent plan.
 * `limit_le`: a plan meeting transversality has limiting utility at most `V`.
 * `policy_tail`, `policy_attains`: the `α β` rule meets transversality (its terminal part is at
   most `β^n M`), and its expected utility converges to `V`.
+* `undiscounted_no_state_part_NEGATIVE` (NEGATIVE): with `β = 1` and every other `B_exists`
+  hypothesis kept, no state part `B` solves `TB P Z α β B = B`. The discount bound `β < 1`
+  cannot be dropped.
 
 So `V` is the value and saving `α β` is optimal among all plans meeting transversality.
 
@@ -375,6 +378,33 @@ theorem policy_attains (hP : Stochastic P) (hZ : ∀ s, 0 < Z s) (hα : 0 < α) 
 
 end
 
+/-- **NEGATIVE: without `β < 1` the state part need not exist.**
+One state. The kernel is stochastic. Productivity is `1`. The capital share is `1 / 2`.
+Discounting is `β = 1`, so `0 ≤ β` holds and `β < 1` fails.
+Then `g` is `2 log (1 / 2)`, which is not zero.
+A fixed point would force `g = 0`. So `B_exists` fails without its discount bound. -/
+theorem undiscounted_no_state_part_NEGATIVE :
+    Stochastic (fun _ _ : Unit => (1 : ℝ)) ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 ≤ (1 : ℝ) ∧ ¬ (1 : ℝ) < 1 ∧
+      ¬ ∃ B : Unit → ℝ,
+        TB (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) 1 B = B := by
+  refine ⟨⟨fun _ _ => by norm_num, fun _ => by simp⟩, fun _ => by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  rintro ⟨B, hB⟩
+  have h := congrFun hB ()
+  have hlog : Real.log (1 / 2 : ℝ) < 0 := Real.log_neg (by norm_num) (by norm_num)
+  have hexp : StochasticEconomy.expect (fun _ _ : Unit => (1 : ℝ)) B () = B () := by
+    simp [StochasticEconomy.expect]
+  have hg : g (fun _ : Unit => (1 : ℝ)) (1 / 2) 1 () = 2 * Real.log (1 / 2) := by
+    norm_num [g, C0]
+    ring
+  have hTB : TB (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) 1 B () =
+      g (fun _ : Unit => (1 : ℝ)) (1 / 2) 1 () + B () := by
+    simp [TB, hexp]
+  rw [hTB, hg] at h
+  linarith
+
 end StochasticOptimal
 
 #print axioms StochasticOptimal.log_step
@@ -384,3 +414,4 @@ end StochasticOptimal
 #print axioms StochasticOptimal.val_le
 #print axioms StochasticOptimal.limit_le
 #print axioms StochasticOptimal.policy_attains
+#print axioms StochasticOptimal.undiscounted_no_state_part_NEGATIVE

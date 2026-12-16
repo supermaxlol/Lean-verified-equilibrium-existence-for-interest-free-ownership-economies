@@ -91,6 +91,10 @@ and the financing identity.
   receipts or subscriptions; it cannot be covered by the false jobs
   it deters.
 
+* `zero_unit_cost_no_unique_audit_NEGATIVE` (NEGATIVE): dropping
+  positive unit cost breaks unique least-cost audit. A larger
+  deterring allocation then spends the same.
+
 **Built on.** Stage 1143 (`audit_budget_iff`,
 `budget_short_someone_cheats`, `false_job_unprofitable`,
 `underaudit_profits`), Stage 1053 (`deter_all_iff`, `budget_short`),
@@ -414,6 +418,37 @@ theorem audit_not_self_financing (m : AuditMarket ι) (hF : 0 < m.penalty)
   show m.gain i - m.gain i / m.penalty * m.penalty = 0
   rw [div_mul_cancel₀ _ hF.ne', sub_self]
 
+/-- **NEGATIVE: zero unit cost breaks audit uniqueness.**
+`audit_allocation_equilibrium` needs the positive-cost hypothesis
+`hc : 0 < m.unitCost` for its unique least-cost leg. The positive
+penalty and a positive gain are retained. At zero unit cost a
+strictly larger deterring allocation spends the same. Uniqueness
+fails. -/
+theorem zero_unit_cost_no_unique_audit_NEGATIVE (m : AuditMarket ι)
+    (hF : 0 < m.penalty) (hc : m.unitCost = 0)
+    (hex : ∃ i, 0 < m.gain i) :
+    ∃ a : ι → ℝ, (∀ i, m.gain i ≤ a i * m.penalty) ∧
+      auditSpend m a ≤ auditSpend m (requiredAudit m) ∧
+      ∃ i, a i ≠ requiredAudit m i := by
+  classical
+  obtain ⟨i, -⟩ := hex
+  refine ⟨Function.update (requiredAudit m) i
+      (requiredAudit m i + 2), ?_, ?_, i, ?_⟩
+  · intro j
+    have hreq : requiredAudit m j * m.penalty = m.gain j := by
+      unfold requiredAudit
+      exact div_mul_cancel₀ _ hF.ne'
+    by_cases hj : j = i
+    · subst hj
+      rw [Function.update_self]
+      nlinarith [hreq, hF]
+    · rw [Function.update_of_ne hj]
+      exact le_of_eq hreq.symm
+  · unfold auditSpend
+    simp [hc]
+  · rw [Function.update_self]
+    exact ne_of_gt (by linarith)
+
 #print axioms ComputeAuditBudgetEquilibrium.AuditMarket
 #print axioms ComputeAuditBudgetEquilibrium.requiredAudit
 #print axioms ComputeAuditBudgetEquilibrium.auditSpend
@@ -425,5 +460,6 @@ theorem audit_not_self_financing (m : AuditMarket ι) (hF : 0 < m.penalty)
 #print axioms ComputeAuditBudgetEquilibrium.regressions
 #print axioms ComputeAuditBudgetEquilibrium.underfunded_audit_theatre
 #print axioms ComputeAuditBudgetEquilibrium.audit_not_self_financing
+#print axioms ComputeAuditBudgetEquilibrium.zero_unit_cost_no_unique_audit_NEGATIVE
 
 end ComputeAuditBudgetEquilibrium
