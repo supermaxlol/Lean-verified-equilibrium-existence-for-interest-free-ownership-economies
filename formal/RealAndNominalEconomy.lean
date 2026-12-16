@@ -667,8 +667,7 @@ theorem nominal_units_create_nothing_NEGATIVE
   unfold nominalOutput
   nlinarith [mul_pos (sub_pos.mpr hc) (mul_pos hP hY)]
 
-#print axioms
-  RealAndNominalEconomy.nominal_units_create_nothing_NEGATIVE
+#print axioms RealAndNominalEconomy.nominal_units_create_nothing_NEGATIVE
 
 /-- **NEGATIVE: claims cannot exceed production.** Nominal
 claims exceed nominal output exactly when real claims exceed
@@ -760,8 +759,7 @@ theorem positive_nominal_rate_NEGATIVE {e : NominalEconomy}
     rw [hnet]
     exact div_pos (by linarith) h1π
 
-#print axioms
-  RealAndNominalEconomy.positive_nominal_rate_NEGATIVE
+#print axioms RealAndNominalEconomy.positive_nominal_rate_NEGATIVE
 
 /-- **NEGATIVE: the quantity identity determines no price
 level.** Every positive level fits at some velocity; doubled

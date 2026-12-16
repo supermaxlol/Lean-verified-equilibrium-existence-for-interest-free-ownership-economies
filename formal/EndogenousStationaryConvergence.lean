@@ -441,8 +441,7 @@ theorem endogenous_stationary_converges
     exact (limit_identified par menu b st
       (toBasin par menu b st D) hL hstep hlim).2
 
-#print axioms
-  EndogenousStationaryConvergence.endogenous_stationary_converges
+#print axioms EndogenousStationaryConvergence.endogenous_stationary_converges
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Limit identified with the closed-form stationary tuple.**
@@ -503,8 +502,7 @@ theorem limit_is_stationary_tuple
   rw [← hKform]
   exact (endogenous_stationary_converges par menu b st D).1
 
-#print axioms
-  EndogenousStationaryConvergence.limit_is_stationary_tuple
+#print axioms EndogenousStationaryConvergence.limit_is_stationary_tuple
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Limit as a Stage 1186 reproducing-economy stock.** A Stage
@@ -554,8 +552,7 @@ theorem limit_is_reproducing_economy_stock
   rw [heconK, huc_eq]
   exact hlim
 
-#print axioms
-  EndogenousStationaryConvergence.limit_is_reproducing_economy_stock
+#print axioms EndogenousStationaryConvergence.limit_is_reproducing_economy_stock
 
 /-- **Clearing is not convergence, retained (NEGATIVE).** At
 boundary gain `γ = 2 - δc` the compute path satisfies its dated
@@ -578,8 +575,7 @@ theorem clearing_not_convergence_retained
   clearing_not_convergence_integrated (δc := δc) (Kcstar := Kcstar)
     (Kc0 := Kc0) (M := M) hd
 
-#print axioms
-  EndogenousStationaryConvergence.clearing_not_convergence_retained
+#print axioms EndogenousStationaryConvergence.clearing_not_convergence_retained
 
 omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- **The slope region is sharp (NEGATIVE).** For an affine

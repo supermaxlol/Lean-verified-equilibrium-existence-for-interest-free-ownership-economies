@@ -329,8 +329,7 @@ theorem uniform_bounds_of_coherent_family
     have htT' : t ≤ T' := le_trans ht (min_le_right T T')
     rw [hagree T t htT, hagree T' t htT']
 
-#print axioms
-  UniformFiniteHorizonBounds.uniform_bounds_of_coherent_family
+#print axioms UniformFiniteHorizonBounds.uniform_bounds_of_coherent_family
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Headline: canonical uniform bounds with consistent
@@ -521,8 +520,7 @@ theorem per_horizon_bounds_not_uniform :
     rw [abs_of_nonneg (Nat.cast_nonneg T)] at hle
     linarith [hT, hle]
 
-#print axioms
-  UniformFiniteHorizonBounds.per_horizon_bounds_not_uniform
+#print axioms UniformFiniteHorizonBounds.per_horizon_bounds_not_uniform
 
 /-- **NEGATIVE: a floor is not a ceiling.** No constant caps
 every quantity above a given floor. The Stage 1254 domain
@@ -581,8 +579,7 @@ theorem abstract_supplied_cap_witness :
       (fun (_ _ : ℕ) => by norm_num)
   exact ⟨φ, L, hφ, hlim⟩
 
-#print axioms
-  UniformFiniteHorizonBounds.abstract_supplied_cap_witness
+#print axioms UniformFiniteHorizonBounds.abstract_supplied_cap_witness
 
 /-- **Non-vacuity witness.** The Stage 1256 stationary
 economy — one type, one input, one operator, unit stocks,

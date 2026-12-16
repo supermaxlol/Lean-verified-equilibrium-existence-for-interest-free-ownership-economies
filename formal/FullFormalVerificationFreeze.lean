@@ -509,8 +509,7 @@ theorem extend_frontier_breaks_freeze {e : FreezeEvidence}
   · simp [extendFrontier]
   · exact hs
 
-#print axioms
-  FullFormalVerificationFreeze.extend_frontier_breaks_freeze
+#print axioms FullFormalVerificationFreeze.extend_frontier_breaks_freeze
 
 /-- Extending frontier and manifest together preserves a
 freeze: the same evidence, carried forward in step, still
@@ -532,8 +531,7 @@ theorem extend_both_preserves_freeze {e : FreezeEvidence}
     · exact Or.inl rfl
     · exact Or.inr (h.manifest_exact hx)
 
-#print axioms
-  FullFormalVerificationFreeze.extend_both_preserves_freeze
+#print axioms FullFormalVerificationFreeze.extend_both_preserves_freeze
 
 /-- Re-heading a record: the same evidence presented at a
 different build head. -/
@@ -604,8 +602,7 @@ theorem print_more_preserves_complete {e : FreezeEvidence}
     e.declared ⊆ insert d e.printed :=
   h.trans (Finset.subset_insert d e.printed)
 
-#print axioms
-  FullFormalVerificationFreeze.print_more_preserves_complete
+#print axioms FullFormalVerificationFreeze.print_more_preserves_complete
 
 /-- **NEGATIVE: printing an undeclared endpoint breaks
 exactness.** Completeness is monotone in the printed set, but
@@ -617,8 +614,7 @@ theorem extra_print_breaks_exactness {e : FreezeEvidence}
   intro h
   exact hd (h (Finset.mem_insert_self d e.printed))
 
-#print axioms
-  FullFormalVerificationFreeze.extra_print_breaks_exactness
+#print axioms FullFormalVerificationFreeze.extra_print_breaks_exactness
 
 /-- Coverage is monotone in the manifest: enlarging the
 manifest toward the frontier never uncovers a covered stage.
@@ -628,8 +624,7 @@ theorem manifest_growth_preserves_coverage
     (s : ℕ) : e.frontier ⊆ insert s e.manifest :=
   h.trans (Finset.subset_insert s e.manifest)
 
-#print axioms
-  FullFormalVerificationFreeze.manifest_growth_preserves_coverage
+#print axioms FullFormalVerificationFreeze.manifest_growth_preserves_coverage
 
 /-- An interval record: manifest through stage `m`, frontier
 through stage `f`, every other leg satisfied. The stale record
