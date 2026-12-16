@@ -1,0 +1,3 @@
+'JointEquilibriumStability.joint_equilibrium_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointEquilibriumStability.clearing_not_stability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointEquilibriumStability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

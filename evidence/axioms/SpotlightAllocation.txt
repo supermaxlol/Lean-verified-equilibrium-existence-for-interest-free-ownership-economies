@@ -1,0 +1,6 @@
+'SpotlightAllocation.allocatedAmount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpotlightAllocation.allocated_mono_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpotlightAllocation.ranking_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpotlightAllocation.zero_weight_allocates_nothing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpotlightAllocation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpotlightAllocation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

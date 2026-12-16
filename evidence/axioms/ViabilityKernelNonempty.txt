@@ -1,0 +1,5 @@
+'ViabilityKernelNonempty.KernelMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityKernelNonempty.weakestMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityKernelNonempty.boundary_not_interior_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityKernelNonempty.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityKernelNonempty.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

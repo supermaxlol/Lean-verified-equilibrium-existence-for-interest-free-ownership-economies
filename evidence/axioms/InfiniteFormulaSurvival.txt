@@ -1,0 +1,4 @@
+'InfiniteFormulaSurvival.halvingBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteFormulaSurvival.positive_below_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteFormulaSurvival.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteFormulaSurvival.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

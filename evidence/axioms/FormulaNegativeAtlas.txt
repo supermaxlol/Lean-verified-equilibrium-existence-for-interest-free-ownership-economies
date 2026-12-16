@@ -1,0 +1,3 @@
+'FormulaNegativeAtlas.negative_atlas_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaNegativeAtlas.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaNegativeAtlas.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

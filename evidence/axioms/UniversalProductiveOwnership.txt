@@ -1,0 +1,8 @@
+'UniversalProductiveOwnership.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProductiveOwnership.equal_shares_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProductiveOwnership.equal_dividend_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProductiveOwnership.equal_issuance_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProductiveOwnership.pro_rata_never_equalises_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalProductiveOwnership.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

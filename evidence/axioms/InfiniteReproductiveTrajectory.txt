@@ -1,0 +1,8 @@
+'InfiniteReproductiveTrajectory.trajectoryBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteReproductiveTrajectory.trajectoryBuffer_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfiniteReproductiveTrajectory.infinite_reproductive_trajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfiniteReproductiveTrajectory.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

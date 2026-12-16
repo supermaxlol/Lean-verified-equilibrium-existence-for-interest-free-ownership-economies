@@ -1,0 +1,3 @@
+'FullFormulaCapstone.one_leg_fails_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFormulaCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFormulaCapstone.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

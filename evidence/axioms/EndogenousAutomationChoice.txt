@@ -1,0 +1,7 @@
+'EndogenousAutomationChoice.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAutomationChoice.cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAutomationChoice.aStar_minimises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAutomationChoice.no_automation_when_machine_dearer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousAutomationChoice.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

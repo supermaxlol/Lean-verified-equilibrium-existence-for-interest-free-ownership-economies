@@ -1,0 +1,7 @@
+'AuditReconciliation.auditedDetachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.auditRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.repair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.audited_le_of_rate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.zero_audit_no_repair_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditReconciliation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

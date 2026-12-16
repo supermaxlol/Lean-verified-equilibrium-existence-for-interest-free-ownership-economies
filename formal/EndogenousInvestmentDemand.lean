@@ -155,8 +155,6 @@ theorem witness_concrete :
 
 end EndogenousInvestmentDemand
 
-#print axioms
-  EndogenousInvestmentDemand.endogenous_investment_demand_coordinates
-#print axioms
-  EndogenousInvestmentDemand.unfunded_investment_demand_NEGATIVE
+#print axioms EndogenousInvestmentDemand.endogenous_investment_demand_coordinates
+#print axioms EndogenousInvestmentDemand.unfunded_investment_demand_NEGATIVE
 #print axioms EndogenousInvestmentDemand.witness_concrete

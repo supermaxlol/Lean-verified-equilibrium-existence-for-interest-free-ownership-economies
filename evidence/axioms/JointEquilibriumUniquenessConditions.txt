@@ -1,0 +1,7 @@
+'JointEquilibriumUniquenessConditions.joint_uniqueness_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointEquilibriumUniquenessConditions.equal_fractions_full_sale_not_unique_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointEquilibriumUniquenessConditions.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

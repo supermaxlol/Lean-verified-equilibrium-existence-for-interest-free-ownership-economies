@@ -299,8 +299,6 @@ theorem witness_concrete :
 
 end DerivedAggregateSavingShare
 
-#print axioms
-  DerivedAggregateSavingShare.derived_aggregate_saving_share_PARTIAL
-#print axioms
-  DerivedAggregateSavingShare.aggregate_share_distribution_dependent_NEGATIVE
+#print axioms DerivedAggregateSavingShare.derived_aggregate_saving_share_PARTIAL
+#print axioms DerivedAggregateSavingShare.aggregate_share_distribution_dependent_NEGATIVE
 #print axioms DerivedAggregateSavingShare.witness_concrete

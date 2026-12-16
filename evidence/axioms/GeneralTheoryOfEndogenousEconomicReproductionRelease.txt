@@ -1,0 +1,12 @@
+'GeneralTheoryOfEndogenousEconomicReproductionRelease.releaseMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralTheoryOfEndogenousEconomicReproductionRelease.releaseMargin_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralTheoryOfEndogenousEconomicReproductionRelease.general_theory_of_endogenous_economic_reproduction_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralTheoryOfEndogenousEconomicReproductionRelease.witness_concrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

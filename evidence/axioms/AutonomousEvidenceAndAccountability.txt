@@ -1,0 +1,5 @@
+'AutonomousEvidenceAndAccountability.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousEvidenceAndAccountability.accuracy_without_correction_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AutonomousEvidenceAndAccountability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

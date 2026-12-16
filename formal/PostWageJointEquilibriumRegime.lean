@@ -142,6 +142,5 @@ theorem witness_concrete :
 end PostWageJointEquilibriumRegime
 
 #print axioms PostWageJointEquilibriumRegime.post_wage_regime_restriction
-#print axioms
-  PostWageJointEquilibriumRegime.assetless_post_wage_zero_income_NEGATIVE
+#print axioms PostWageJointEquilibriumRegime.assetless_post_wage_zero_income_NEGATIVE
 #print axioms PostWageJointEquilibriumRegime.witness_concrete

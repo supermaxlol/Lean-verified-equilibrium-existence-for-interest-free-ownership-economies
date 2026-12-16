@@ -1,0 +1,7 @@
+'JointEquilibriumIdentification.joint_equilibrium_falsifiable_predictions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointEquilibriumIdentification.accounting_viable_not_joint_equilibrium_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointEquilibriumIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

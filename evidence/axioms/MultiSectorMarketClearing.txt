@@ -1,0 +1,3 @@
+'MultiSectorMarketClearing.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiSectorMarketClearing.not_over_clearing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiSectorMarketClearing.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'InstitutionalStateTransition.InstitutionalMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.weakestInstitutionalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.weakest_le_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.weakest_le_legitimacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.weakest_pos_of_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.zero_legitimacy_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalStateTransition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

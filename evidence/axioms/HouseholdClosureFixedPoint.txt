@@ -1,0 +1,5 @@
+'HouseholdClosureFixedPoint.household_closure_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdClosureFixedPoint.kappa_doubling_not_identified_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouseholdClosureFixedPoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

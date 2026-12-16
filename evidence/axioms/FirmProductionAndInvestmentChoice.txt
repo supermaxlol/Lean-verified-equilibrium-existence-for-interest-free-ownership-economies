@@ -1,0 +1,7 @@
+'FirmProductionAndInvestmentChoice.retainedProfit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.replacementGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.replacement_covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.retained_add_investment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.underinvestment_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmProductionAndInvestmentChoice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

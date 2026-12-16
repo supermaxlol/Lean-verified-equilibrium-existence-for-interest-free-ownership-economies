@@ -1,0 +1,9 @@
+'RecognitionErrorAndContestation.contestedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionErrorAndContestation.contestGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionErrorAndContestation.contested_le_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionErrorAndContestation.contest_gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionErrorAndContestation.ineffective_contestation_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RecognitionErrorAndContestation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionErrorAndContestation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

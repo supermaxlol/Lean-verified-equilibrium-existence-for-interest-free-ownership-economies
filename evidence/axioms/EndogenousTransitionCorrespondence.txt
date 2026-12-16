@@ -1,0 +1,7 @@
+'EndogenousTransitionCorrespondence.SuccessorMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousTransitionCorrespondence.weakestSuccessorMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousTransitionCorrespondence.successor_financially_boundary_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousTransitionCorrespondence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousTransitionCorrespondence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

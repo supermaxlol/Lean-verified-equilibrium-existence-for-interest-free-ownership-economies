@@ -1,0 +1,7 @@
+'FirmIssuanceOwnershipFixedPoint.firm_issuance_ownership_fixed_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FirmIssuanceOwnershipFixedPoint.grant_regime_settlement_shortfall_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FirmIssuanceOwnershipFixedPoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

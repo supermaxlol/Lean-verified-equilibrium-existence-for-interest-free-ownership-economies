@@ -260,6 +260,5 @@ theorem witness_concrete :
 end DividendWageDerivationJoint
 
 #print axioms DividendWageDerivationJoint.dividend_wage_from_one_state
-#print axioms
-  DividendWageDerivationJoint.wage_rent_bills_do_not_exhaust_with_compute_NEGATIVE
+#print axioms DividendWageDerivationJoint.wage_rent_bills_do_not_exhaust_with_compute_NEGATIVE
 #print axioms DividendWageDerivationJoint.witness_concrete

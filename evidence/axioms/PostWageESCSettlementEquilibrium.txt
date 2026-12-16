@@ -1,0 +1,5 @@
+'PostWageESCSettlementEquilibrium.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageESCSettlementEquilibrium.single_leg_failures_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageESCSettlementEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

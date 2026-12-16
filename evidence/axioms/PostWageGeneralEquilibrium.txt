@@ -1,0 +1,5 @@
+'PostWageGeneralEquilibrium.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageGeneralEquilibrium.clearing_without_replacement_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageGeneralEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ClaimPriorityAndAssetEncumbrance.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimPriorityAndAssetEncumbrance.short_resources_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimPriorityAndAssetEncumbrance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+'PreregisteredFalsifier.falsificationMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreregisteredFalsifier.falsifiedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreregisteredFalsifier.falsified_iff_margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreregisteredFalsifier.exact_not_falsified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreregisteredFalsifier.inside_tolerance_not_falsified_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PreregisteredFalsifier.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreregisteredFalsifier.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

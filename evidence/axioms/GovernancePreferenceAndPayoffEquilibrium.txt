@@ -1,0 +1,16 @@
+'GovernancePreferenceAndPayoffEquilibrium.GovernancePayoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.stabilityMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.stabilityMargin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.chosen_gt_of_margin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.stabilityMargin_le_payoff_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.profitable_deviation_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernancePreferenceAndPayoffEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

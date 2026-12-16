@@ -1,0 +1,8 @@
+'AssembledTransition.LayerErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.totalError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.total_error_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.state_error_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.total_error_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.one_exact_layer_not_exact_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssembledTransition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

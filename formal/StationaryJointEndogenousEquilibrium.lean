@@ -227,8 +227,6 @@ theorem witness_concrete :
 
 end StationaryJointEndogenousEquilibrium
 
-#print axioms
-  StationaryJointEndogenousEquilibrium.stationary_joint_recovers_PARTIAL
-#print axioms
-  StationaryJointEndogenousEquilibrium.dividend_income_not_supplied_income_NEGATIVE
+#print axioms StationaryJointEndogenousEquilibrium.stationary_joint_recovers_PARTIAL
+#print axioms StationaryJointEndogenousEquilibrium.dividend_income_not_supplied_income_NEGATIVE
 #print axioms StationaryJointEndogenousEquilibrium.witness_concrete

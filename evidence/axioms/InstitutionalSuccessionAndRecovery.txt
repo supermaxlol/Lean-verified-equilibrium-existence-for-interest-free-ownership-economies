@@ -1,0 +1,10 @@
+'InstitutionalSuccessionAndRecovery.RecoveryPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.recoveredCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.recovered_gt_damaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.recovered_eq_damaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.recovered_lt_damaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.recovery_below_decay_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalSuccessionAndRecovery.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalSuccessionAndRecovery.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

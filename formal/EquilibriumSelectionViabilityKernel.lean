@@ -209,10 +209,7 @@ theorem witness_concrete :
 
 end EquilibriumSelectionViabilityKernel
 
-#print axioms
-  EquilibriumSelectionViabilityKernel.joint_equilibrium_selected_iff_kernel
-#print axioms
-  EquilibriumSelectionViabilityKernel.selected_kernel_maximal
-#print axioms
-  EquilibriumSelectionViabilityKernel.feasible_domain_not_selected_NEGATIVE
+#print axioms EquilibriumSelectionViabilityKernel.joint_equilibrium_selected_iff_kernel
+#print axioms EquilibriumSelectionViabilityKernel.selected_kernel_maximal
+#print axioms EquilibriumSelectionViabilityKernel.feasible_domain_not_selected_NEGATIVE
 #print axioms EquilibriumSelectionViabilityKernel.witness_concrete

@@ -266,8 +266,6 @@ theorem witness_concrete :
 
 end JointEndogenousEquilibriumCapstone
 
-#print axioms
-  JointEndogenousEquilibriumCapstone.joint_endogenous_equilibrium_capstone_PARTIAL
-#print axioms
-  JointEndogenousEquilibriumCapstone.feasible_not_selected_NEGATIVE
+#print axioms JointEndogenousEquilibriumCapstone.joint_endogenous_equilibrium_capstone_PARTIAL
+#print axioms JointEndogenousEquilibriumCapstone.feasible_not_selected_NEGATIVE
 #print axioms JointEndogenousEquilibriumCapstone.witness_concrete

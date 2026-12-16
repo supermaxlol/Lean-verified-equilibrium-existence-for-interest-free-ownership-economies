@@ -218,6 +218,5 @@ theorem witness_concrete :
 end OwnershipTransitionJoint
 
 #print axioms OwnershipTransitionJoint.next_distribution_joint
-#print axioms
-  OwnershipTransitionJoint.zero_issuance_no_equal_part_floor_NEGATIVE
+#print axioms OwnershipTransitionJoint.zero_issuance_no_equal_part_floor_NEGATIVE
 #print axioms OwnershipTransitionJoint.witness_concrete

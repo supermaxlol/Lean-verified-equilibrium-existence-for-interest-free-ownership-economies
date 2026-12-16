@@ -1,0 +1,3 @@
+'FormulaCapstoneInfinite.finite_checks_not_infinite_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneInfinite.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneInfinite.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

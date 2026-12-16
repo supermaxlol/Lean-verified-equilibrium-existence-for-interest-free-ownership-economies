@@ -1,0 +1,3 @@
+'EndogenousOwnershipExpansion.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousOwnershipExpansion.no_issuance_no_entry_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousOwnershipExpansion.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

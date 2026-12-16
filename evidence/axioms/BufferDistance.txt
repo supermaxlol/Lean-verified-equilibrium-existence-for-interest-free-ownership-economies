@@ -1,0 +1,8 @@
+'BufferDistance.bufferDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.persistenceMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.margin_eq_distance_sub_shock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.persists_of_shock_le_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.distance_mono_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.positive_buffer_below_threshold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferDistance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

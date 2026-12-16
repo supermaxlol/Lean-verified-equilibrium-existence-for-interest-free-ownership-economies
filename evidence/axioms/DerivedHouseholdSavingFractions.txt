@@ -1,0 +1,10 @@
+'DerivedHouseholdSavingFractions.derived_household_saving_fractions_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DerivedHouseholdSavingFractions.crra_saving_fractions_up_to_common_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DerivedHouseholdSavingFractions.kappa_scale_not_identified_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DerivedHouseholdSavingFractions.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

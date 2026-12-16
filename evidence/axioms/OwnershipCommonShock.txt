@@ -1,0 +1,5 @@
+'OwnershipCommonShock.ownershipLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCommonShock.survivingValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCommonShock.full_ownership_full_shock_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCommonShock.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCommonShock.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

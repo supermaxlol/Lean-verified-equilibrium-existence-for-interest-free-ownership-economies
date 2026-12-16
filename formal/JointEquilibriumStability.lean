@@ -186,6 +186,5 @@ theorem witness_concrete :
 end JointEquilibriumStability
 
 #print axioms JointEquilibriumStability.joint_equilibrium_stability
-#print axioms
-  JointEquilibriumStability.clearing_not_stability_NEGATIVE
+#print axioms JointEquilibriumStability.clearing_not_stability_NEGATIVE
 #print axioms JointEquilibriumStability.witness_concrete

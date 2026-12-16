@@ -1,0 +1,10 @@
+'PostWageFiniteEquilibrium.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.household_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.aggregate_expenditure_eq_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.clearing_at_supplied_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.clearing_supply_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.zero_profit_zero_demand_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFiniteEquilibrium.assetless_household_excluded_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageFiniteEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

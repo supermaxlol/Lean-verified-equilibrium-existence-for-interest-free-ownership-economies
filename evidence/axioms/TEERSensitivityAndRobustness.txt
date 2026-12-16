@@ -1,0 +1,8 @@
+'TEERSensitivityAndRobustness.robustnessMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEERSensitivityAndRobustness.robustnessMargin_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TEERSensitivityAndRobustness.teer_sensitivity_and_robustness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TEERSensitivityAndRobustness.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

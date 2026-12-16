@@ -1,0 +1,10 @@
+'GovernanceInsideJointEquilibrium.governance_inside_joint_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernanceInsideJointEquilibrium.stationary_governance_at_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernanceInsideJointEquilibrium.version_mismatch_no_governed_step_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernanceInsideJointEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

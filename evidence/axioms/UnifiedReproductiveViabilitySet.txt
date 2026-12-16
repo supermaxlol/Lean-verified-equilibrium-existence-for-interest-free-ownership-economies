@@ -1,0 +1,7 @@
+'UnifiedReproductiveViabilitySet.JointMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedReproductiveViabilitySet.weakestJointMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedReproductiveViabilitySet.physical_without_financial_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnifiedReproductiveViabilitySet.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedReproductiveViabilitySet.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

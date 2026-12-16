@@ -236,8 +236,6 @@ theorem witness_concrete :
 
 end JointEquilibriumFlagshipTheorem
 
-#print axioms
-  JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL
-#print axioms
-  JointEquilibriumFlagshipTheorem.flagship_boundary_NEGATIVE
+#print axioms JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL
+#print axioms JointEquilibriumFlagshipTheorem.flagship_boundary_NEGATIVE
 #print axioms JointEquilibriumFlagshipTheorem.witness_concrete

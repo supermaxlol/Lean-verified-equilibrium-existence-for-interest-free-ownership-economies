@@ -1,0 +1,11 @@
+'EndogenousCapitalDepreciation.DepreciationLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.depreciationTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.depreciationSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousCapitalDepreciation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCapitalDepreciation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

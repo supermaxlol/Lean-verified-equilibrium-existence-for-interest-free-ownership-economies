@@ -1,0 +1,6 @@
+'ReflexiveGamma.iterateRedesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveGamma.iterate_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveGamma.identityRedesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveGamma.identity_redesign_no_gain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveGamma.reflexive_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveGamma.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

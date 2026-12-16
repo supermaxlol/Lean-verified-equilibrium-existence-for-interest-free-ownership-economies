@@ -204,8 +204,6 @@ theorem witness_concrete :
 
 end TransitionJointEquilibriumPath
 
-#print axioms
-  TransitionJointEquilibriumPath.transition_joint_equilibrium_path_PARTIAL
-#print axioms
-  TransitionJointEquilibriumPath.constant_share_not_owner_rule_NEGATIVE
+#print axioms TransitionJointEquilibriumPath.transition_joint_equilibrium_path_PARTIAL
+#print axioms TransitionJointEquilibriumPath.constant_share_not_owner_rule_NEGATIVE
 #print axioms TransitionJointEquilibriumPath.witness_concrete

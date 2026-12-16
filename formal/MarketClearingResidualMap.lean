@@ -246,9 +246,7 @@ end MarketClearingResidualMap
 
 #print axioms MarketClearingResidualMap.residualVector
 #print axioms MarketClearingResidualMap.residualVector_eq_zero_iff
-#print axioms
-  MarketClearingResidualMap.claim_residual_not_discharged_NEGATIVE
-#print axioms
-  MarketClearingResidualMap.market_clearing_residual_map_bridge
+#print axioms MarketClearingResidualMap.claim_residual_not_discharged_NEGATIVE
+#print axioms MarketClearingResidualMap.market_clearing_residual_map_bridge
 #print axioms MarketClearingResidualMap.witness_derived_tuple
 #print axioms MarketClearingResidualMap.witness_concrete

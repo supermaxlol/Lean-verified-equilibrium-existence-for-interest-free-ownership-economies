@@ -1,0 +1,5 @@
+'InstitutionalEventRecognition.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalEventRecognition.unrecognised_not_paid_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalEventRecognition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'DisputeAppealAndEconomicResolution.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAppealAndEconomicResolution.below_threshold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeAppealAndEconomicResolution.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

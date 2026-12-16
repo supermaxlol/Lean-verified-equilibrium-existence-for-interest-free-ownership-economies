@@ -185,8 +185,6 @@ theorem witness_concrete :
 
 end JointEquilibriumIdentification
 
-#print axioms
-  JointEquilibriumIdentification.joint_equilibrium_falsifiable_predictions
-#print axioms
-  JointEquilibriumIdentification.accounting_viable_not_joint_equilibrium_NEGATIVE
+#print axioms JointEquilibriumIdentification.joint_equilibrium_falsifiable_predictions
+#print axioms JointEquilibriumIdentification.accounting_viable_not_joint_equilibrium_NEGATIVE
 #print axioms JointEquilibriumIdentification.witness_concrete

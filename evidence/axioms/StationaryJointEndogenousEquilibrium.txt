@@ -1,0 +1,7 @@
+'StationaryJointEndogenousEquilibrium.stationary_joint_recovers_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryJointEndogenousEquilibrium.dividend_income_not_supplied_income_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryJointEndogenousEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

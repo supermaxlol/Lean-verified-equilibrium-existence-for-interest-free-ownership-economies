@@ -1,0 +1,6 @@
+'StableBroadBasedOwnership.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableBroadBasedOwnership.floor_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableBroadBasedOwnership.floor_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableBroadBasedOwnership.converges_above_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableBroadBasedOwnership.no_floor_mechanism_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableBroadBasedOwnership.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

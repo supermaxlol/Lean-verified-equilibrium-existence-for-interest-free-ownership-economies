@@ -1,0 +1,7 @@
+'TransitionJointEquilibriumPath.transition_joint_equilibrium_path_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TransitionJointEquilibriumPath.constant_share_not_owner_rule_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TransitionJointEquilibriumPath.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

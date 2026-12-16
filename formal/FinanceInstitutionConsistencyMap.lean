@@ -289,12 +289,9 @@ theorem witness_concrete :
 end FinanceInstitutionConsistencyMap
 
 #print axioms FinanceInstitutionConsistencyMap.financeResidualVector
-#print axioms
-  FinanceInstitutionConsistencyMap.financeResidualVector_eq_zero
-#print axioms
-  FinanceInstitutionConsistencyMap.recognition_residual_nonzero_NEGATIVE
-#print axioms
-  FinanceInstitutionConsistencyMap.finance_institution_consistency_map
+#print axioms FinanceInstitutionConsistencyMap.financeResidualVector_eq_zero
+#print axioms FinanceInstitutionConsistencyMap.recognition_residual_nonzero_NEGATIVE
+#print axioms FinanceInstitutionConsistencyMap.finance_institution_consistency_map
 #print axioms FinanceInstitutionConsistencyMap.witnessQuantities
 #print axioms FinanceInstitutionConsistencyMap.witnessStocks
 #print axioms FinanceInstitutionConsistencyMap.witness_concrete

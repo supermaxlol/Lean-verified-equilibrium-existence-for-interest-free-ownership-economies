@@ -1,0 +1,7 @@
+'HumanMachineTaskSubstitution.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HumanMachineTaskSubstitution.saving_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HumanMachineTaskSubstitution.labour_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HumanMachineTaskSubstitution.full_automation_residual_labour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HumanMachineTaskSubstitution.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

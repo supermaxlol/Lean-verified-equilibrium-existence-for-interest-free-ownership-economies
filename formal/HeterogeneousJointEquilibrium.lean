@@ -168,8 +168,6 @@ theorem witness_concrete :
 
 end HeterogeneousJointEquilibrium
 
-#print axioms
-  HeterogeneousJointEquilibrium.heterogeneous_joint_equilibrium_composition
-#print axioms
-  HeterogeneousJointEquilibrium.heterogeneous_consumption_share_not_wealth_share_NEGATIVE
+#print axioms HeterogeneousJointEquilibrium.heterogeneous_joint_equilibrium_composition
+#print axioms HeterogeneousJointEquilibrium.heterogeneous_consumption_share_not_wealth_share_NEGATIVE
 #print axioms HeterogeneousJointEquilibrium.witness_concrete

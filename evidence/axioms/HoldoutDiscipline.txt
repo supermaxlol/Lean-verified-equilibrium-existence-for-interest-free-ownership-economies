@@ -1,0 +1,7 @@
+'HoldoutDiscipline.adjustedThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.adjusted_le_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.adjusted_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.holdout_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.unadjusted_pass_adjusted_fail_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.holdout_discipline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

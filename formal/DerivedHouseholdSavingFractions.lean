@@ -265,10 +265,7 @@ theorem witness_concrete :
 
 end DerivedHouseholdSavingFractions
 
-#print axioms
-  DerivedHouseholdSavingFractions.derived_household_saving_fractions_PARTIAL
-#print axioms
-  DerivedHouseholdSavingFractions.crra_saving_fractions_up_to_common_factor
-#print axioms
-  DerivedHouseholdSavingFractions.kappa_scale_not_identified_NEGATIVE
+#print axioms DerivedHouseholdSavingFractions.derived_household_saving_fractions_PARTIAL
+#print axioms DerivedHouseholdSavingFractions.crra_saving_fractions_up_to_common_factor
+#print axioms DerivedHouseholdSavingFractions.kappa_scale_not_identified_NEGATIVE
 #print axioms DerivedHouseholdSavingFractions.witness_concrete

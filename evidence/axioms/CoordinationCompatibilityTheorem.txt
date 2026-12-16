@@ -1,0 +1,8 @@
+'CoordinationCompatibilityTheorem.jointSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationCompatibilityTheorem.jointly_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationCompatibilityTheorem.slack_mono_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationCompatibilityTheorem.individually_feasible_jointly_not_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoordinationCompatibilityTheorem.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationCompatibilityTheorem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

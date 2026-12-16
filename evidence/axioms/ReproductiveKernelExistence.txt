@@ -1,0 +1,5 @@
+'ReproductiveKernelExistence.ExistenceMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductiveKernelExistence.weakestExistenceMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductiveKernelExistence.boundary_not_interior_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductiveKernelExistence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductiveKernelExistence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

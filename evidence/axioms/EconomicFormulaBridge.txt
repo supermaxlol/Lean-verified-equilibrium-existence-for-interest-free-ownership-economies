@@ -1,0 +1,7 @@
+'EconomicFormulaBridge.componentTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicFormulaBridge.component_total_eq_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicFormulaBridge.positive_total_negative_reserve_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EconomicFormulaBridge.economic_formula_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicFormulaBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

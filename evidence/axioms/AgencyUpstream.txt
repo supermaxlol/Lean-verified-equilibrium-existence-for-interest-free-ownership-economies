@@ -1,0 +1,4 @@
+'AgencyUpstream.upstreamSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgencyUpstream.short_horizon_upstream_fails_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgencyUpstream.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgencyUpstream.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

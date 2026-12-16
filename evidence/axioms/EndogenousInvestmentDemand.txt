@@ -1,0 +1,7 @@
+'EndogenousInvestmentDemand.endogenous_investment_demand_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousInvestmentDemand.unfunded_investment_demand_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousInvestmentDemand.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

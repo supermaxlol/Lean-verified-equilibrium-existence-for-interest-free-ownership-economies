@@ -1,0 +1,3 @@
+'AutonomousContractFormation.headline_bridge' does not depend on any axioms
+'AutonomousContractFormation.formed_but_underfunded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousContractFormation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

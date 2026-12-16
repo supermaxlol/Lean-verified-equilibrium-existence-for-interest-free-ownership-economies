@@ -279,8 +279,6 @@ theorem witness_concrete :
 
 end IssuanceSupplyFromSaving
 
-#print axioms
-  IssuanceSupplyFromSaving.issuance_supply_from_derived_saving_PARTIAL
-#print axioms
-  IssuanceSupplyFromSaving.grant_regime_settlement_shortfall_NEGATIVE
+#print axioms IssuanceSupplyFromSaving.issuance_supply_from_derived_saving_PARTIAL
+#print axioms IssuanceSupplyFromSaving.grant_regime_settlement_shortfall_NEGATIVE
 #print axioms IssuanceSupplyFromSaving.witness_concrete

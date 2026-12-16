@@ -1,0 +1,4 @@
+'AutonomousCapitalOwnershipDynamics.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalOwnershipDynamics.shares_sum_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalOwnershipDynamics.pro_rata_frozen_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalOwnershipDynamics.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'MultiSectorJointEquilibrium.multi_sector_joint_equilibrium_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiSectorJointEquilibrium.productive_not_feasible_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiSectorJointEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

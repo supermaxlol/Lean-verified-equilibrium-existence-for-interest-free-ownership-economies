@@ -1,0 +1,3 @@
+'AutomationTransitionPath.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutomationTransitionPath.no_automation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutomationTransitionPath.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

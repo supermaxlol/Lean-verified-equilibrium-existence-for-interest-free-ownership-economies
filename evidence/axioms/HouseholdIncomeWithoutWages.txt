@@ -1,0 +1,3 @@
+'HouseholdIncomeWithoutWages.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdIncomeWithoutWages.no_claims_no_income_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdIncomeWithoutWages.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'HeterogeneousJointEquilibrium.heterogeneous_joint_equilibrium_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneousJointEquilibrium.heterogeneous_consumption_share_not_wealth_share_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneousJointEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

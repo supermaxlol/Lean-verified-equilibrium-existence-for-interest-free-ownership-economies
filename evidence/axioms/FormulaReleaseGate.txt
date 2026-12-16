@@ -1,0 +1,6 @@
+'FormulaReleaseGate.releaseGate' does not depend on any axioms
+'FormulaReleaseGate.gate_total_zero' does not depend on any axioms
+'FormulaReleaseGate.gate_of_zero' does not depend on any axioms
+'FormulaReleaseGate.warning_blocks_release_NEGATIVE' depends on axioms: [propext]
+'FormulaReleaseGate.formula_release_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaReleaseGate.witness_concrete' does not depend on any axioms

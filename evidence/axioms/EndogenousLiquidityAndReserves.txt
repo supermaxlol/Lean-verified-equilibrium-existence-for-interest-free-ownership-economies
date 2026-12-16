@@ -1,0 +1,5 @@
+'EndogenousLiquidityAndReserves.LiquidityPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityAndReserves.liquidityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityAndReserves.reserves_below_need_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityAndReserves.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityAndReserves.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
