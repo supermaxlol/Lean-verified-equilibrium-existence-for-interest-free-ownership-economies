@@ -1,0 +1,15 @@
+'EmpiricalIdentificationAndCalibration.IdentificationFibre' does not depend on any axioms
+'EmpiricalIdentificationAndCalibration.mem_fibre_iff' does not depend on any axioms
+'EmpiricalIdentificationAndCalibration.ApproxConsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.approxFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.exact_fibre_subset_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.approx_fibre_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.calibration_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.approx_fibre_empty_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.chi_calibration_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.ConsistentWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.ConfirmsRegime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.consistent_not_confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.regime_not_identified_from_observables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.nothing_in_hand_status' depends on axioms: [propext]
+'EmpiricalIdentificationAndCalibration.calibration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

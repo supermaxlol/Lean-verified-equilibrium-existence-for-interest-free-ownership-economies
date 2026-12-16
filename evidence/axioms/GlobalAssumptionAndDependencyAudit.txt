@@ -1,0 +1,54 @@
+'GlobalAssumptionAndDependencyAudit.Reach' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.reach_of_dep' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.reach_trans' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.rank_lt_of_reach' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.no_self_reach_of_rank' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.no_cycle_of_rank' depends on axioms: [propext, Quot.sound]
+'GlobalAssumptionAndDependencyAudit.cycle_no_rank_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'GlobalAssumptionAndDependencyAudit.AllReachableClean' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.allReachableClean_of_step' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.Impacted' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.impacted_self' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.impacted_of_reach' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.impacted_trans_of_reach' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.vacuous_implication' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.stage1244_package_vacuous_audit_exhibit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalAssumptionAndDependencyAudit.AssumptionKind' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.StageLabel' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.AssumptionEntry' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.TheoremEntry' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.Ledger' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.allowedAxiom' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.axiomsClean' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.assumptionById' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.theoremById' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.assumptionClean' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.expandOnce' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.closureIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.transitiveTheoremIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.transitiveAssumptionIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.directAssumptionsClean' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.allTransitiveAssumptionsClean' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.assumptionsListed' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.dependenciesListed' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.labelHonest' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.theoremAuditPass' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.manifestSync' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.noDuplicateTheoremIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.noDuplicateAssumptionIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.ledgerAuditPass' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.orphanIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.impactedIds' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.rankRespects' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.suppliedCount' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.derivedCount' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.openCount' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.negativeCount' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.proved_label_transitive_clean' depends on axioms: [propext, Quot.sound]
+'GlobalAssumptionAndDependencyAudit.manifest_sync_of_ledger_pass' depends on axioms: [propext, Quot.sound]
+'GlobalAssumptionAndDependencyAudit.flags_of_theorem_pass' depends on axioms: [propext]
+'GlobalAssumptionAndDependencyAudit.witnessLedger' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.audit_witness' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.hiddenLedger' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.hidden_assumption_NEGATIVE' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.audit_failure_modes_NEGATIVE' does not depend on any axioms

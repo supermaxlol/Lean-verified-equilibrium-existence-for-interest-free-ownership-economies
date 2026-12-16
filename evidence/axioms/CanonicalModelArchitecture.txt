@@ -1,0 +1,62 @@
+'CanonicalModelArchitecture.OrphanSort' does not depend on any axioms
+'CanonicalModelArchitecture.ModuleRecord' does not depend on any axioms
+'CanonicalModelArchitecture.IsOrphan' does not depend on any axioms
+'CanonicalModelArchitecture.Wired' does not depend on any axioms
+'CanonicalModelArchitecture.orphan_iff_not_wired' does not depend on any axioms
+'CanonicalModelArchitecture.orphanCheck' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.orphans' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.countSort' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.filter_sort_partition' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.orphan_sort_partition' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.DuplicateName' does not depend on any axioms
+'CanonicalModelArchitecture.CanonicalRegistry' does not depend on any axioms
+'CanonicalModelArchitecture.canonical_no_duplicate' does not depend on any axioms
+'CanonicalModelArchitecture.duplicate_not_canonical' does not depend on any axioms
+'CanonicalModelArchitecture.Acyclic' does not depend on any axioms
+'CanonicalModelArchitecture.acyclic_no_self_import' does not depend on any axioms
+'CanonicalModelArchitecture.Reaches' does not depend on any axioms
+'CanonicalModelArchitecture.rank_lt_of_reaches' does not depend on any axioms
+'CanonicalModelArchitecture.reaches_irrefl_of_acyclic' does not depend on any axioms
+'CanonicalModelArchitecture.addImport' does not depend on any axioms
+'CanonicalModelArchitecture.addImport_length' depends on axioms: [propext]
+'CanonicalModelArchitecture.mem_addImport_exists' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.mem_addImport_of_mem' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.wired_addImport_of_wired' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.provider_wired_addImport' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.provider_not_orphan_addImport' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.canonical_addImport' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.acyclic_addImport' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.architecture_acceptance' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.IdentifiedCopy' does not depend on any axioms
+'CanonicalModelArchitecture.IdentifiedCopy.transport' does not depend on any axioms
+'CanonicalModelArchitecture.copies_eq' does not depend on any axioms
+'CanonicalModelArchitecture.non_survivor_of_witness' does not depend on any axioms
+'CanonicalModelArchitecture.canonicalSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.simplex_eq_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.simplex_convex_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.simplex_compact_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.simplex_nonempty_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.canonicalVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.canonicalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budget_eq_budgetW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budgetW_compact_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budget_convex_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budget_subset_budgetU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budgetU_not_boxed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budgetU_unbounded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.budget_not_eq_budgetU_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.priceAdjust_eq_auctioneer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.priceAdjust_eq_argmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.auctioneer_nonempty_rerouted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.supply_eq_argmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.demand_eq_argmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.val_pos_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalModelArchitecture.toolkitRecord' does not depend on any axioms
+'CanonicalModelArchitecture.consumerRecord' does not depend on any axioms
+'CanonicalModelArchitecture.auditRecord' does not depend on any axioms
+'CanonicalModelArchitecture.capstoneRecord' does not depend on any axioms
+'CanonicalModelArchitecture.cleanRegistry' does not depend on any axioms
+'CanonicalModelArchitecture.duplicateRegistry' does not depend on any axioms
+'CanonicalModelArchitecture.duplicate_registry_NEGATIVE' depends on axioms: [propext]
+'CanonicalModelArchitecture.cleanRegistry_counts' depends on axioms: [propext, Quot.sound]
+'CanonicalModelArchitecture.witness_1362' depends on axioms: [propext, Classical.choice, Quot.sound]
