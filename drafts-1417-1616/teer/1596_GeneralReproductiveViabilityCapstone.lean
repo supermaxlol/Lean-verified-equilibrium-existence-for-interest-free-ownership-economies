@@ -77,7 +77,7 @@ theorem general_reproductive_viability_capstone (m n : UnifiedBoundaryAndFailure
     (hcap : required ≤ available) :
     UnifiedBoundaryAndFailureAtlas.AllHold n ∧
       0 ≤ capstoneMargin available required :=
-  ⟨cited_leg m n hle hm, (capstoneMargin_nonneg_iff available required).2 hm⟩
+  ⟨cited_leg m n hle hm, (capstoneMargin_nonneg_iff available required).2 hcap⟩
 
 theorem witness_concrete :
     capstoneMargin 12 5 = 7 ∧ 0 ≤ capstoneMargin 12 5 ∧ (5 : ℝ) ≤ 12 := by
