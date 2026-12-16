@@ -33,7 +33,7 @@ funding, reproduction identities.
 - `ProductiveComputeEq`: stationary equilibrium object: joint
   clearing (1174), funding identity (1173), zero compute replacement
   shortfall (1150), positive stocks.
-- `productive_compute_equilibrium` (headline): existence in the
+- `productive_compute_assembly_supplied_allocation` (headline): existence in the
   Stage 1175 parameter region at the closed-form state
   `(KsC, Cs, Kcs)`, clearing every date on the constant path.
   Construction by assembly; no new analysis.
@@ -70,3 +70,7 @@ joint import build, axiom audit, manifest, full-library build.
 Integrated in v2.31, compiled in the library: Stages 1174–1175 are not in `formal/`,
 so integration build / CI compiles the integrated library. No sorry/admit;
 `#print axioms` per declaration.
+
+## Batch F hollow audit
+
+PARTIAL assembly. Saving allocation between stocks is supplied, with log utility, full goods depreciation, common patience and fixed labour. Coupled transition convergence is OPEN.

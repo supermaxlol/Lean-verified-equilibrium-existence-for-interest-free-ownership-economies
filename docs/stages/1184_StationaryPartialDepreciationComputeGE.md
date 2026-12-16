@@ -87,3 +87,7 @@ claimed.
 grep; section-implicit arguments supplied by name. No sorry/admit;
 `#print axioms` per theorem. Manifest/lakefile/axiom-log entries follow
 CI confirmation.
+
+## Batch F hollow audit
+
+PARTIAL stationary assembly. Distribution, hours and claim-price consistency are supplied. Aggregates are closed form in the parameter region. General existence and transition binding are OPEN here.

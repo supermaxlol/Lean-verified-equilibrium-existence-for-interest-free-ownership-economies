@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN.
+
 -/
 import StochasticComputeCapitalPolicy
 import ComputeWorkloadScheduling

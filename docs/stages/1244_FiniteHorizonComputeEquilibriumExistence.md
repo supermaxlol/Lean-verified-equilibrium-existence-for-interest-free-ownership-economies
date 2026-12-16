@@ -74,7 +74,7 @@ attainability and goods consistency are supplied where Stage
   attainability for supply, goods and funding; explicit
   successor stepping at the supplied issuance rule, constitution
   and access unchanged, investment within invariance bounds.
-- `finite_horizon_equilibrium_exists` (vacuous): per-date
+- `finite_horizon_equilibrium_of_unsatisfiable_consistency` (vacuous): per-date
   clearing plus induction through Stage 1238
   `feasible_invariant`, via choice of successor at every date
   and state. Fixed rule by construction. Hypotheses: parameter
@@ -153,3 +153,7 @@ standard in this repo); unused-import lint if any import
 resolves only transitively. Proofs otherwise direct citations,
 intermediate value, induction and elementary arithmetic; no
 statement gaps known beyond the named hypotheses.
+
+## Batch F hollow audit
+
+NEGATIVE-superseded. VACUOUS headline. Consistency hypothesis is unsatisfiable by Stage 1247. Existence is OPEN. Per-date clearing remains conditional on supplied attainability and boundary signs.

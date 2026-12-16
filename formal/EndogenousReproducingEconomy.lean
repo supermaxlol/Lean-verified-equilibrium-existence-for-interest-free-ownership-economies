@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example applies the headline at concrete parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.
+
 -/
 import StationaryPartialDepreciationComputeGE
 import ComputeTransitionStability
@@ -32,7 +35,7 @@ unit labour, compute-claim return `1 / β`, input prices pricing the
 compute unit cost); and the no-borrowing KKT data `wealth`, `wedge`
 (non-negative wealth, non-negative wedge, complementary slackness).
 Stage 1183 (`NoBorrowingComputeEquilibrium`) has landed: its
-`kkt_equilibrium` gives constrained and unconstrained households
+`kkt_of_supplied_clearing` gives constrained and unconstrained households
 coexisting at clearing prices, and `no_borrowing_boundary` below
 cites its NEGATIVE leg by name. What remains supplied here is the
 binding of that equilibrium KKT data to this stage's stationary

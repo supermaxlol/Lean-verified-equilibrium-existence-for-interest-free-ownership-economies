@@ -19,7 +19,7 @@ design's recorded decision point, resolved for Cobb–Douglas.
 **Convention, fixed here once.** Stationary household compute spending
 is compute's Euler share `γ * Ys` and is exactly the resource bill:
 price equals unit cost `uc`, `uc * Cs = γ * Ys` (Stage 1171
-`cost_deducted_once`). Hardware replacement is funded separately from
+`resource_cost_identity_of_supplied_prices`). Hardware replacement is funded separately from
 saving and retained cash (Stage 1173) at cash cost `ph * I*`, with
 Stage 1147's hardware-share rule retained as `I* = lam * (γ * Ys) / ph`
 and reproducing stock `Kcs = I* / (δw + δr + δo)`. Goods investment is

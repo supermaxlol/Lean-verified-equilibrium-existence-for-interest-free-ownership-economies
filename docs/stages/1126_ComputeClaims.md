@@ -18,3 +18,7 @@ Status: **PARTIAL**. Compute claims restrictions remain.
 ## Not claimed
 
 One enterprise with given prices. The energy credit is only a fixed quantity claim. No market for the settlement unit is derived. That any currency, token or energy unit is or should be money. Any number about real markets.
+
+## Batch F hollow audit
+
+PARTIAL corollary bundle. Cash flow and fixed credit are definitions unfolded. Owner return and claim conservation use supplied prices, capacity and shares. No claim market or settlement-unit equilibrium is derived.

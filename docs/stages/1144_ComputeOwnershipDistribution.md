@@ -19,3 +19,7 @@ Status: **PARTIAL**. Corollary bundle. One issue at a time, known firm value, gi
 ## Not claimed
 
 Who chooses `λ`, `γ` and the fee (Stage 1145, governance). Uncertain firm value.
+
+## Batch F hollow audit
+
+PARTIAL corollary bundle. Issue terms, firm value, shares and fee are supplied. Behavioural holding and governance choice are OPEN here.

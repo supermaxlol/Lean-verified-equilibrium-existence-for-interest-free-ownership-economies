@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** NEGATIVE-superseded. VACUOUS headline. Consistency hypothesis is unsatisfiable by Stage 1247. Existence is OPEN. Per-date clearing remains conditional on supplied attainability and boundary signs.
+
 -/
 import ComputeBudgetWalrasConsistency
 import ContractGovernanceCorrespondence
@@ -10,11 +13,10 @@ import TiedBottleneckRentAllocation
 import StationaryProductiveComputePath
 
 /-!
-Status: NEGATIVE-superseded. VACUOUS. Existence is OPEN. Stage 1247 audit shows the consistency hypothesis is unsatisfiable. This is not a principal theorem.
+Status: NEGATIVE-superseded. VACUOUS. Existence is OPEN. Stage 1247 audit shows the consistency hypothesis is unsatisfiable. This is not a former headline.
 # Finite-horizon compute equilibrium existence (Stage 1244)
 
-The principal existence theorem of the programme, in restricted
-form. Stages 1237–1243 built the joined state, the feasible set
+The former existence headline, in restricted form. It is VACUOUS as stated. Stage 1247 proves its consistency hypothesis unsatisfiable. Existence is OPEN. Stages 1237–1243 built the joined state, the feasible set
 and its invariance, the best-response correspondences, the
 excess-demand map and its Walras identity. This stage joins them
 over a finite horizon: feasible states, a clearing price at every
@@ -85,7 +87,7 @@ Stage 1173 `Funding`, the derived spending share, and the Stage
   goods and funding components, and an explicit successor state
   stepping at the supplied issuance rule with constitution and
   access unchanged.
-* `finite_horizon_equilibrium_exists` (principal): induction
+* `finite_horizon_equilibrium_of_unsatisfiable_consistency` (VACUOUS, not a former headline): induction
   over the horizon through Stage 1238 invariance. Every
   hypothesis is named; the hypothesis list is part of the
   theorem's honesty.
@@ -135,7 +137,7 @@ per date, but attainability and goods consistency are supplied
 where Stage 1216 supplies its demand system. Neither is general
 equilibrium existence.
 
-**Status: PARTIAL.** Restricted form throughout: fixed
+**Status: NEGATIVE-superseded. VACUOUS headline. Existence OPEN.** Restricted form throughout: fixed
 constitution and access within the horizon (endogenous amendment
 is Stage 1241's discrete correspondence, where convexity fails);
 supplied context path, shock and history path inside the budget
@@ -213,7 +215,7 @@ identity, the funding identity, and compute investment in units
 non-negative, within the invariance bound, and costing exactly
 the compute allocation of funds at the hardware price. Every
 clause traces to a Stage 1239–1243 boundary failure; none is
-hidden in the principal theorem's proof. Each field carries its
+hidden in the former headline's proof. Each field carries its
 own type on its own line. -/
 structure DateConsistency
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -387,7 +389,7 @@ induction through Stage 1238 invariance; constitution and
 access never change, so the fixed-rule hypothesis is met by
 construction rather than by amendment. Every hypothesis is
 named; none is discharged by the fixed point. -/
-theorem finite_horizon_equilibrium_exists [Nonempty I]
+theorem finite_horizon_equilibrium_of_unsatisfiable_consistency [Nonempty I]
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
       I κ J)
     (V : DynamicComputeEquilibriumState.ParamsValid par)
@@ -485,7 +487,7 @@ theorem finite_horizon_equilibrium_exists [Nonempty I]
       fun t _ => ⟨(hinv t).2.1, (hinv t).2.2⟩,
       hterm _ (hinv T).1⟩, rfl, rfl⟩
 
-#print axioms FiniteHorizonComputeEquilibriumExistence.finite_horizon_equilibrium_exists
+#print axioms FiniteHorizonComputeEquilibriumExistence.finite_horizon_equilibrium_of_unsatisfiable_consistency
 
 omit [DecidableEq I] in
 /-- **Identification.** A finite-horizon equilibrium is the
@@ -638,7 +640,7 @@ theorem stationary_regression
 #print axioms FiniteHorizonComputeEquilibriumExistence.stationary_regression
 
 omit [DecidableEq I] in
-/-- **Existence scope.** The boundary of the principal theorem,
+/-- **Existence scope.** The boundary of the former headline,
 stated as theorems: an equilibrium restricts to every shorter
 horizon at which the terminal condition holds; a boundary
 price away from unit cost is not joint clearing, and below
@@ -745,7 +747,7 @@ two distinct feasible dispatches of identical cost are both
 optimal alongside one and the same state transition (Stage
 1237 determinacy boundary); and tied bottleneck rents form a
 segment of short-run equilibria at identical aggregates (Stage
-1160). The principal theorem's path exists; its dispatch, rent
+1160). The former headline's path exists; its dispatch, rent
 split and ownership split are not pinned by existence. -/
 theorem existence_not_uniqueness
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams

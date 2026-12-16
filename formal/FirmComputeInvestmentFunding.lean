@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL funding identity. Allocated saving and retained reserve are supplied, and subscriptions are defined from them. Household allocation choice is OPEN.
+
 -/
 import ComputeCapitalTransition
 import ComputeFirmBudgetPath
@@ -41,7 +44,7 @@ the replacement fundability condition against Stage 1150's requirement.
   (goods plus aggregate capex) equals household saving plus aggregate retained
   operating cash. Stage 1149 is one firm's budget; this consolidates firms and
   households.
-* `subscriptions_derived`: Stage 1140's `S` for a project is allocated
+* `subscriptions_defined_from_supplied_parts`: Stage 1140's `S` for a project is allocated
   household saving plus retained reserve, so `financeable_iff` (through Stage
   1149's `financeable_budget`) reads: financeable exactly when construction,
   the outside option and the buffer fit inside actual funds. `S` is derived,
@@ -156,7 +159,7 @@ after construction `K` and the outside option `R`, solvency over the horizon
 is exactly construction, outside option and buffer fitting inside actual
 funds (Stage 1140 `financeable_iff` through Stage 1149
 `financeable_budget`). -/
-theorem subscriptions_derived (b : ComputeFirmBudgetPath.Budget)
+theorem subscriptions_defined_from_supplied_parts (b : ComputeFirmBudgetPath.Budget)
     (alloc retainedReserve K R : ℝ) (T : ℕ)
     (hcash : b.cash0 = (alloc + retainedReserve) - (K + R)) :
     ∃ S : ℝ, S = alloc + retainedReserve ∧
@@ -299,7 +302,7 @@ theorem double_funded {savings retained invGoods invComputeCash reserve : ℝ}
 end FirmComputeInvestmentFunding
 
 #print axioms FirmComputeInvestmentFunding.funding_identity
-#print axioms FirmComputeInvestmentFunding.subscriptions_derived
+#print axioms FirmComputeInvestmentFunding.subscriptions_defined_from_supplied_parts
 #print axioms FirmComputeInvestmentFunding.replacement_funded_iff
 #print axioms FirmComputeInvestmentFunding.no_external_funds
 #print axioms FirmComputeInvestmentFunding.distribution_crowds_out

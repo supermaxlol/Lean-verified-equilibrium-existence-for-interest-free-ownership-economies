@@ -20,3 +20,7 @@ Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given. S
 ## Not claimed
 
 That the subscriptions `S` are chosen here; subscriptions are given. Any number about a real project.
+
+## Batch F hollow audit
+
+PARTIAL corollary bundle. Subscriptions and dated cash are supplied. Subscription choice and Stage 1121 settlement binding are OPEN here.

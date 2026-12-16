@@ -78,3 +78,7 @@ speed under a smoothing cost (frontier identity plus target existence
 only); partial-issuance (`lam < 1`) drift rates; system-level
 viability (Stage 1204, integrated but not imported here; binding is OPEN at integrateding); any number about a
 real economy.
+
+## Batch F hollow audit
+
+PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN.

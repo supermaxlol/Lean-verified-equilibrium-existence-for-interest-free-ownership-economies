@@ -67,3 +67,7 @@ cost of compute not deducted from goods output (Stage 1168).
 Cobb–Douglas essentiality of compute is a modelling choice, flagged;
 relaxing it is a later substitution question. Any number about a real
 economy.
+
+## Batch F hollow audit
+
+PROVED for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.

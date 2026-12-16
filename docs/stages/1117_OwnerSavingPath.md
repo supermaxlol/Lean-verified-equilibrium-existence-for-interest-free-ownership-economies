@@ -21,3 +21,7 @@ Status: **PARTIAL**. Owner saving path restrictions remain. Stage 1124 bounds co
 Workers' saving: workers consume their pay here. Stage 1014's share and issuance mechanics along this path (investment can be negative when capital starts high). Convergence of the owner path for `δ < 1`. Linking the incomes `m_i` to the owners' dividends along the path.
 
 Update (Stage 1124): workers' saving is now derived for any given path of wages and returns: the rule `c = (1 - β)(a + H)` is optimal when borrowing against wages is allowed, and also under no borrowing whenever it never carries a negative amount (`WorkerSaving`). Feeding it back into capital is OPEN.
+
+## Batch F hollow audit
+
+PARTIAL. Owner optimality is substantive along the generated return path. Non-labour incomes and the return path construction remain supplied or conditional. Joint feeding into issuance, investment, ownership and clearing is OPEN.

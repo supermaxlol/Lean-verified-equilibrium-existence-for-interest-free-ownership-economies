@@ -28,7 +28,7 @@ rest of the wave on a vacuous base without saying so would be
 dishonest; the NEGATIVEs here are the content.
 
 **Finding 1: the horizon hypothesis is unsatisfiable.**
-`finite_horizon_equilibrium_exists` assumes consistency at every
+`finite_horizon_equilibrium_of_unsatisfiable_consistency` assumes consistency at every
 feasible state with the initial constitution and access, together
 with `0 < s.K`. But Stage 1238 `FeasibleStates` constrains only
 the share simplex, `0 ≤ K ≤ Kmax`, `0 ≤ Kc ≤ Kcmax`, budget
@@ -109,7 +109,7 @@ through the distribution margin.
   necessary, not a convenience.
 
 **Built on.** Stage 1244 (`DateConsistency`,
-`finite_horizon_equilibrium_exists` hypothesis shape); Stage 1238
+`finite_horizon_equilibrium_of_unsatisfiable_consistency` hypothesis shape); Stage 1238
 (`FeasibleStates`, `Truncation`); Stage 1237
 (`ComputeEquilibriumParams`, `DynamicState`, `ParamsValid`);
 Stage 1242 (`ClearingContext`); Stage 1239
@@ -164,7 +164,7 @@ omit [DecidableEq I] [DecidableEq J] in
 /-- **NEGATIVE, headline: the Stage 1244 horizon hypothesis is
 unsatisfiable.** At every feasible initial state, consistency at
 every feasible state with the initial constitution and access —
-the `hcons` shape of `finite_horizon_equilibrium_exists` — is
+the `hcons` shape of `finite_horizon_equilibrium_of_unsatisfiable_consistency` is
 false: `{s0 with K := 0}` is feasible with the initial rule and
 violates `0 < s.K`. And no `DateConsistency` holds at zero
 hours, where `labour_eq` forces aggregate labour to zero against

@@ -8,7 +8,7 @@ Status: **PARTIAL**. One period at a time, log utility and full depreciation. Bu
 
 * spending_derived: compute spending is derived from households, M_t = theta (1 - alpha beta) Y_t (Stage 1130 goods_clear and law).
 * spending_pos: spending is positive when theta > 0.
-* one_period_equilibrium: at every date, capital and goods clear and incomes exhaust output (1130); spending is derived; the compute industry clears at unit cost with zero profits (1137); projects at the competitive rent need no buffer (1140); the buyer's book owes price times recognised finished jobs (1142).
+* one_period_bundle_supplied_parts: at every date, capital and goods clear and incomes exhaust output (1130); spending is derived; the compute industry clears at unit cost with zero profits (1137); projects at the competitive rent need no buffer (1140); the buyer's book owes price times recognised finished jobs (1142).
 * no_compute_demand (NEGATIVE): with theta = 0 nobody buys compute.
 * owners_not_pinned (NEGATIVE): the operators' shares are not determined (1137 split_free; compare 1131).
 
@@ -19,4 +19,8 @@ Status: **PARTIAL**. One period at a time, log utility and full depreciation. Bu
 
 Dates linked by compute capital (Stage 1147). Partial depreciation or CRRA in this capstone. Compute as an input to goods, and compute input costs taken out of goods output. Any number about a real economy.
 
-Witness status: OPEN. Headline form is decided in Batch F before a witness is added. No bundle witness is claimed here.
+Witness status: `one_period_linked_core_witness` applies the linked core at concrete parameters and exports positive derived spending. No witness is claimed for unlinked legs 4 and 5 as equilibrium links.
+
+## Batch F hollow audit
+
+PARTIAL. Linked core legs 1 to 3 share households and derived spending. Operator split is supplied. Project and buyer-book legs are unlinked cited parts. Taste range and unit-cost positivity are not in the bundle hypotheses.

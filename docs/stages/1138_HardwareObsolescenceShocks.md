@@ -22,3 +22,7 @@ Status: **PARTIAL**. Corollary bundle for a defined value, one known shock and c
 ## Not claimed
 
 Priced obsolescence risk before the new technology arrives. Changing running costs or decay rates. Any number about real hardware prices.
+
+## Batch F hollow audit
+
+PARTIAL corollary bundle for a defined value, one known shock and constant parameters. No scrapping or resale equilibrium choice is derived.

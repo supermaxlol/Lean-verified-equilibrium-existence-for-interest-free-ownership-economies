@@ -51,7 +51,7 @@ legs are fields, per the design.
 
 ## Theorems, with quantifiers
 
-1. `stochastic_economy_exists_restricted`: existence by the explicit
+1. `assembly_of_supplied_stochastic_parts`: existence by the explicit
    Stage 1193 policy construction (log households, partial
    depreciation, finite Markov shocks), not a fixed-point theorem:
    the assembly exists, dispatch is cost-minimal in every state
@@ -160,7 +160,7 @@ must land first. Likely fix-forward spots: (1) worked-example
 `fin_cases`/`norm_num [Fin.sum_univ_two]` evaluation of `if s = 0`
 on `Fin 2` literals, and the `LawSolvent` negation step;
 (2) anonymous-constructor field order in
-`stochastic_economy_exists_restricted` (33 fields, checked by count);
+`assembly_of_supplied_stochastic_parts` (33 fields, checked by count);
 (3) projection reduction `econ.c`/`econ.cash` in the existence
 conclusion; (4) `obtain` flattening of Stage 1186
 `worked_example_wave4` existential; (5) `welfare_leg` `show` beta
@@ -174,3 +174,7 @@ All citations were verified by grep against `formal/` (1187–1192,
 entries follow CI confirmation; v2.33 gate after this stage.
 
 Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The worked example is not a headline witness.
+
+## Batch F hollow audit
+
+PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Links between kernel, law and economy are OPEN. Worked example is arithmetic, not a structure witness.

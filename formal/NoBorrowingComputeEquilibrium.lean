@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL conditional KKT. A supplied clearing tuple is assumed. Wedge accounting is derived from supplied wealth, income and prices. Existence of the clearing tuple is OPEN here.
+
 -/
 import ConstrainedEuler
 import HandToMouth
@@ -48,7 +51,7 @@ constrained. The worker-saving feedback of Stage 1180 and the share dynamics of
 Stage 1181 are integrated but not imported here; binding is OPEN and are not imported; incomes and shares enter as
 supplied paths, so those citations are deferred.
 
-* `kkt_equilibrium` (headline): given a Stage 1174 `JointClearing` tuple and, for
+* `kkt_of_supplied_clearing` (headline): given a Stage 1174 `JointClearing` tuple and, for
   every household, a no-borrowing plan satisfying the Stage 907 KKT conditions
   (Euler inequality, equality where saving is positive), clearing holds, every
   household plan is optimal among no-borrowing plans at every finite horizon
@@ -118,7 +121,7 @@ with per-household no-borrowing plans satisfying the Stage 907 KKT conditions:
 clearing holds, each plan is optimal among no-borrowing plans at every finite
 horizon up to the explicit end term, wedges are non-negative, and complementary
 slackness holds at every date. -/
-theorem kkt_equilibrium {H κ J : Type*} [Fintype H] [Fintype κ] [Fintype J]
+theorem kkt_of_supplied_clearing {H κ J : Type*} [Fintype H] [Fintype κ] [Fintype J]
     [DecidableEq J]
     (A α γ K L C w r p cons invG Mh : ℝ) (q a : κ → ℝ)
     (hclear : JointGoodsLabourComputeClearing.JointClearing
@@ -333,7 +336,7 @@ end NoBorrowingComputeEquilibrium
 
 #print axioms NoBorrowingComputeEquilibrium.wedge
 #print axioms NoBorrowingComputeEquilibrium.desiredSaving
-#print axioms NoBorrowingComputeEquilibrium.kkt_equilibrium
+#print axioms NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing
 #print axioms NoBorrowingComputeEquilibrium.constrained_share
 #print axioms NoBorrowingComputeEquilibrium.constrained_worker_hand_to_mouth
 #print axioms NoBorrowingComputeEquilibrium.constraint_wedge

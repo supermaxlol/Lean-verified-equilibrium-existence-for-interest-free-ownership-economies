@@ -112,7 +112,7 @@ lineage, chosen there.
    operator cost inside the box), not merely distinct costs: at a
    cost tie inside the box supply is genuinely set-valued
    (NEGATIVE), so no continuous function exists there.
-7. Stage 1209 `funding_clearing_exists` is not restated; the
+7. Stage 1209 `funding_split_of_supplied_funds` is not restated; the
    residual-claimant form is constructed directly as a
    `FundingClearing` from the vanishing component. Stage 1241
    (integrated) is not cited; fixed rule is stated as supplied.

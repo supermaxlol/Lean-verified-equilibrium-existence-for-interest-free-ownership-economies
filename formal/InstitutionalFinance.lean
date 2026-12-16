@@ -91,7 +91,7 @@ theorem institutional_finance {h : List (Event K)} {auth : Finset A} {k wd : ℕ
   obtain ⟨h1, h2, -, -⟩ := institutional_consistent ht cs h
   obtain ⟨h3, -, h4⟩ := DynamicSettlement.settlement_path hs hrun cs h
   obtain ⟨u, cap, net⟩ :=
-    ContractsToProduction.contracts_fund_production F hv hδ0 hδ1 K0 hM hP hπ hPπ hw hl hc0 hb
+    ContractsToProduction.supplied_funding_network_bundle F hv hδ0 hδ1 K0 hM hP hπ hPπ hw hl hc0 hb
   exact ⟨hrec, hpaid, ⟨h1, h2⟩, ⟨h3, h4⟩,
     ContractsToProduction.claims_keep_total cs h t.paid sold f, u, cap, net⟩
 

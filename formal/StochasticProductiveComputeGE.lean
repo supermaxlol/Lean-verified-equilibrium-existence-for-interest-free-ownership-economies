@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Links between kernel, law and economy are OPEN. Worked example is arithmetic, not a structure witness.
+
 -/
 import ComputeDemandMarkovProcess
 import ComputeTechnologyMarkovShocks
@@ -17,7 +20,7 @@ import StochasticOwnerWorkerGE
 /-!
 # Stochastic productive compute general equilibrium (Stage 1196, Wave 5 capstone)
 
-Assembly stage: the stochastic counterpart of Stage 1186's endogenous
+Assembly of supplied parts: the stochastic counterpart of Stage 1186's endogenous
 reproducing economy, and the v2.33 gate stage. Wave 4 closed at Stage
 1186 with a deterministic economy that reproduces itself from its own
 saving and retained cash. Wave 5 put that economy under finite-state
@@ -55,13 +58,12 @@ risk-sharing leg data carried as fields, and the leg-specific plans,
 prices and bounds in each theorem. **Derived:** the assembly, the
 acceptance table, the worked two-state example, and the regressions.
 
-* `stochastic_economy_exists_restricted`: in the restricted form —
+* `assembly_of_supplied_stochastic_parts`: assembly only, not existence from primitives. In the restricted form,
   log households, partial depreciation, finite Markov shocks — the
   supplied Stage 1193 construction assembles into a
   `StochasticComputeEconomy` whose dispatch is cost-minimal in every
   state and whose solvency quantifiers chain pathwise, then
-  stationary-law, then in expectation. Existence is by the explicit
-  policy construction of Stage 1193, not by a fixed-point theorem.
+  stationary-law, then in expectation. The Stage 1193 economy and all leg data are supplied. No joint kernel, stationary law, cash, dispatch or sharing leg is derived or linked to that economy here.
 * `acceptance_tests_stochastic`: the milestone C acceptance table.
   Clearing on every history with the compute bill `γ * Y` state by
   state (pathwise), the state-contingent saving share (pathwise),
@@ -130,9 +132,7 @@ pathwise core, CRRA only as saving-sign legs, finite states, no
 measure on histories, no invariant law for capital, no general CRRA
 stochastic existence. The stationary-aggregate leg is carried by
 Stages 1187 and 1188 stationary means joined to the supplied law;
-Stage 1195's stationary-distribution module is not yet drafted, so it
-is not imported here and its aggregates slot into this structure when
-it lands.
+Stage 1195 is integrated but not imported here. Binding its stationary distribution to this structure is OPEN. Acceptance stationary legs state that some law exists. They do not state stationarity of `econ.μ` for the economy kernels.
 
 **Not claimed.** That ownership or dividends insure wage risk.
 General stochastic general-equilibrium existence. An invariant
@@ -188,15 +188,12 @@ structure StochasticComputeEconomy (S ι J : Type*) [Fintype S] [Fintype ι]
   L_pos : ∀ h t, 0 < ge.L h t
   C_pos : ∀ h t, 0 < ge.C h t
 
-/-- **Existence in restricted form.** Given the Stage 1193 policy
+/-- **Assembly of supplied stochastic parts.** Given the Stage 1193 policy
 construction (log households, partial depreciation, finite Markov
 shocks) and supplied joint kernel, law, cash, dispatch and sharing
-data, the assembly exists, its dispatch is cost-minimal in every
-state, and its solvency quantifiers chain pathwise, then
-stationary-law, then in expectation. Existence is by explicit
-construction, not by a fixed-point theorem; Stage 1046's general
-existence item stays open. -/
-theorem stochastic_economy_exists_restricted
+data, the supplied parts pack into the structure, dispatch is cost-minimal in every
+state by the supplied dispatch leg, and solvency quantifiers chain by the generic Stage 1192 result. This is not existence from primitives. Stage 1046 general existence stays OPEN. -/
+theorem assembly_of_supplied_stochastic_parts
     (ge : StochasticWorkerOwnerGEPartialDepreciation.StochGE S ι)
     (joint : S × S → S × S → ℝ)
     (hjoint : StochasticEconomy.Stochastic joint)
@@ -667,7 +664,7 @@ theorem no_complete_stochastic_economy_claim (xflip : ℝ)
 
 end StochasticProductiveComputeGE
 
-#print axioms StochasticProductiveComputeGE.stochastic_economy_exists_restricted
+#print axioms StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts
 #print axioms StochasticProductiveComputeGE.acceptance_tests_stochastic
 #print axioms StochasticProductiveComputeGE.euler_and_precautionary_leg
 #print axioms StochasticProductiveComputeGE.boundaries_stochastic

@@ -20,3 +20,7 @@ Status: **PARTIAL**. Short run at given capacities.
 ## Not claimed
 
 Long-run choice of all capacities (Stage 1136). The split of the rent between tied bottlenecks. Any number about real grids, cooling or networks.
+
+## Batch F hollow audit
+
+PARTIAL. Short-run equilibrium is constructed for a strict bottleneck. Other results assume a supplied ShortRun record, including clearing and complementary slackness. Long-run capacity choice is OPEN here.

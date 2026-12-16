@@ -19,7 +19,7 @@ external-funds term and no debt instrument anywhere in the identity.
   the compute bill, total investment equals saving plus aggregate retained
   operating cash (`retainedOf`: receipts and resale less operating lines and
   distributions).
-- `subscriptions_derived`: Stage 1140's `S` is allocated saving plus
+- `subscriptions_defined_from_supplied_parts`: Stage 1140's `S` is allocated saving plus
   retained reserve; solvency is exactly construction, outside option and
   buffer fitting inside actual funds (`financeable_iff` through Stage 1149
   `financeable_budget`). `S` is derived, not supplied.
@@ -78,3 +78,7 @@ the integrated library build. A stub-signature check of the exact module body (c
 results as axioms with their checked signatures) compiled clean with no
 warnings; residual risk is real-import signature drift only. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
+
+## Batch F hollow audit
+
+PARTIAL funding identity. Allocated saving and retained reserve are supplied, and subscriptions are defined from them. Household allocation choice is OPEN.

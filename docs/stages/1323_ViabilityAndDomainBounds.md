@@ -137,7 +137,7 @@ Built on Stage 1156 (`Viable`, `viable_iff_cumulative`,
 (`SystemViable`, `system_viable_iff_cumulative`), Stage 1246
 (`viabilitySlack`, `governanceBudget`,
 `governance_decision_preserves_viability`,
-`viable_equilibrium_exists_iff_cumulative`), Stage 1275
+`viable_iff_cumulative_of_supplied_equilibrium`), Stage 1275
 (`prefixDeficit`, `reserve_criterion`), Stage 1237
 (`ComputeEquilibriumParams`, `ParamsValid`, `outflowRate`,
 `Selection`, `StepWith`), Stage 1252 (`EndogenousState`,

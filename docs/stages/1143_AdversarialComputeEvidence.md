@@ -21,3 +21,7 @@ Status: **PARTIAL**. Corollary bundle. Arithmetic and probability formulas only.
 ## Not claimed
 
 That real fines can be collected. Any number about real meters.
+
+## Batch F hollow audit
+
+PARTIAL corollary bundle. Audit, budget, meter and appeal formulas are cited arithmetic or probability legs. Collusion and job falsity are not modelled in the threshold result.

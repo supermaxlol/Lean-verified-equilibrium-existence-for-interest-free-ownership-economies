@@ -47,7 +47,7 @@ gap, rationing incidence, and the access boundary.
 * `subscriptions_endogenous`: subscribed funds are Stage 1173's derived
   `S`, allocated saving plus retained reserve, and solvency is exactly
   construction, outside option and buffer fitting inside them
-  (`subscriptions_derived`). An interior funded split forces return
+  (`subscriptions_defined_from_supplied_parts`). An interior funded split forces return
   equalisation and exhausts saving plus retained with shares summing to
   one (Stage 1182 `allocation_derived`); at equalised returns an interior
   optimum exists (Stage 1182 `portfolio_optimal`), and when the compute
@@ -110,7 +110,7 @@ gap, rationing incidence, and the access boundary.
   least the signed shortfall. At clearing, the amount sought itself is
   below the financeability requirement.
 
-**Built on.** Stage 1173 (`Funding`, `subscriptions_derived`,
+**Built on.** Stage 1173 (`Funding`, `subscriptions_defined_from_supplied_parts`,
 `no_external_funds`, `unfunded_investment_impossible`), Stage 1182
 (`allocation_derived`, `portfolio_optimal`, `corner_characterisation`),
 Stage 1178 (`crra_demand`, `log_recovers`), Stage 1140
@@ -227,7 +227,7 @@ theorem subscriptions_endogenous (m : SubscriptionMarket ι)
   have hcash' : bgt.cash0
       = ((∑ i, m.alloc i * m.saving i) + m.retained) - (K + R) := hcash
   obtain ⟨S, hS, hsolv⟩ :=
-    FirmComputeInvestmentFunding.subscriptions_derived bgt
+    FirmComputeInvestmentFunding.subscriptions_defined_from_supplied_parts bgt
       (∑ i, m.alloc i * m.saving i) m.retained K R T hcash'
   obtain ⟨heq, hgc, hshares, -⟩ :=
     HouseholdPortfolioComputeEquilibrium.allocation_derived

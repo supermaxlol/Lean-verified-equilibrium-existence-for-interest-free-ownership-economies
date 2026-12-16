@@ -26,7 +26,7 @@ rent, slack-regime price, quantity, and all consistency identities.
   `w * L + r * K = netOutput`; household spending is pinned to compute's
   Euler share, `Mh = γ * Y`; the split divides factor incomes,
   `cons + invG = w * L + r * K`; the priced input bill equals `Mh`
-  exactly (Stage 1171 `cost_deducted_once`). Spending, quantity and
+  exactly (Stage 1171 `resource_cost_identity_of_supplied_prices`). Spending, quantity and
   output cannot be chosen independently.
 - `walras_redundancy`: given factor pricing and the compute bill equal
   to the resource cost, the goods leg holds exactly when the split
@@ -61,7 +61,7 @@ rent, slack-regime price, quantity, and all consistency identities.
 
 ## Built on
 
-Stage 1171 (`ResourceFeasible`, `netOutput`, `cost_deducted_once`,
+Stage 1171 (`ResourceFeasible`, `netOutput`, `resource_cost_identity_of_supplied_prices`,
 `resource_identity`), Stage 1167 (`Y`, `wageC`, `rentC`, `rC`,
 `euler_augmented`), Stage 1169 (`Cstar`, `demand_derived`,
 `marginal_at_cstar`, `cstar_pos`), Stage 1172 (`computeDemand`,

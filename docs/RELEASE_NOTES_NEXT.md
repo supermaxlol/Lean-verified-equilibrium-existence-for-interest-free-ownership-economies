@@ -172,3 +172,36 @@ Stage 1124. `borrowing_needed` remains as a plain lemma.
 Its NEGATIVE label was removed. `consume_beyond_total_wealth_NEGATIVE` is the stage NEGATIVE.
 Stage 1135. `slack_free` remains as a plain lemma.
 Its NEGATIVE label was removed. `slack_input_takes_rent_NEGATIVE` is the stage NEGATIVE.
+
+## Batch F hollow headlines and capstones, stages 1100 to 1246
+
+Stage 1244 remains NEGATIVE-superseded and VACUOUS. Existence is OPEN.
+Stage 1246 is a characterisation of a supplied equilibrium path.
+Stage 1146 is split into a linked core and unlinked cited parts.
+A concrete linked-core witness was added.
+Stage 1186 wealth and wedge remain supplied KKT data.
+Its worked example applies the headline at concrete parameters.
+Stage 1596 is a capital projection of Stage 1186, not viability.
+Stage 1196 is an assembly of supplied stochastic parts.
+Stages 1100 and 1103 changed from PROVED to PARTIAL bundles.
+Hypothesis-as-conclusion and funding-construction stages were audited.
+Supplied legs and OPEN links are named in each module and note.
+Stages 1138, 1140, 1143 and 1144 remain PARTIAL corollary bundles.
+Stage 1167 remains PROVED for the production function objective only.
+
+## Changed statements, Batch F
+
+No hypothesis or conclusion was weakened. Names changed as follows.
+Stage 1100. `unified_economy` is now `institutional_and_network_bundle`.
+Stage 1103. `contracts_fund_production` is now `supplied_funding_network_bundle`.
+Stage 1146. `one_period_equilibrium` is now `one_period_bundle_supplied_parts`.
+New `one_period_linked_core` exports only linked legs 1 to 3.
+Stage 1171. `cost_deducted_once` is now `resource_cost_identity_of_supplied_prices`.
+Stage 1173. `subscriptions_derived` is now `subscriptions_defined_from_supplied_parts`.
+Stage 1176. `productive_compute_equilibrium` is now `productive_compute_assembly_supplied_allocation`.
+Stage 1183. `kkt_equilibrium` is now `kkt_of_supplied_clearing`.
+Stage 1196. `stochastic_economy_exists_restricted` is now `assembly_of_supplied_stochastic_parts`.
+Stage 1209. `funding_clearing_exists` is now `funding_split_of_supplied_funds`.
+Stage 1244. `finite_horizon_equilibrium_exists` is now `finite_horizon_equilibrium_of_unsatisfiable_consistency`.
+Stage 1246. `viable_equilibrium_exists_iff_cumulative` is now `viable_iff_cumulative_of_supplied_equilibrium`.
+Stage 1596. `general_reproductive_viability_capstone` is now `endogenous_reproduction_capital_projection`.

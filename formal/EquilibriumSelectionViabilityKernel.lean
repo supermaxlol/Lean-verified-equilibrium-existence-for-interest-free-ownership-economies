@@ -17,7 +17,7 @@ kernel itself is imported, never redefined: it is Stage 1324
 `WholeDomainSuccessorClosure.SuccessorViabilityKernel`, the union of
 all Stage 1256 good sets. Drafts 1587--1591 are names only (themselves
 duplicates of Stages 1324/1326) and are not composed. Stage 1246
-`ComputeEquilibriumViability.viable_equilibrium_exists_iff_cumulative`
+`ComputeEquilibriumViability.viable_iff_cumulative_of_supplied_equilibrium`
 is a cumulative cash/shortfall criterion at a Stage 1244 tuple, a
 different tuple from the Stage 1256 endogenous state used here; no
 identification of the two viability notions is supplied or claimed.

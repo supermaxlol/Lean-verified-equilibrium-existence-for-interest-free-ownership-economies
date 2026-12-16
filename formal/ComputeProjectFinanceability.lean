@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL corollary bundle. Subscriptions and dated cash are supplied. Subscription choice and Stage 1121 settlement binding are OPEN here.
+
 -/
 import FormationLedgerCore
 import OWRVUpkeepBridge

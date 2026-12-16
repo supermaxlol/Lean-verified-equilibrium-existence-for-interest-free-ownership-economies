@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL bundle. Paid amount, investment bundle, margin and productive matrix are supplied. Units, capacity convergence and network legs are cited or derived from those supplied objects. Equilibrium choice of funding is OPEN.
+
 -/
 import EventEconomy
 import CapacityReplacement
@@ -15,7 +18,7 @@ fixed bundle `b` of investment goods. Final demand is `c0 + F b`.
 **Results.**
 * `claims_keep_total`: turning the paid obligations into tradable claims, and selling any of
   them, keeps their total at `F`.
-* `contracts_fund_production`: with `F` spent on investment,
+* `supplied_funding_network_bundle`: with `F` spent on investment,
   - ownership units issued at value `v > 0` are worth exactly `F`;
   - capacity with wear rate `δ ∈ (0, 1]` converges to `F / δ`;
   - the network has exactly one gross output for this demand, non-negative ownership prices, and
@@ -43,7 +46,7 @@ theorem claims_keep_total (cs : List (Contract P K)) (h : List (Event K)) (R : F
       fun cl => if sold cl then FinancingClaims.assign cl f else cl) = payable cs h R := by
   rw [FinancingClaims.total_assign, FinancingClaims.claims_total]; rfl
 
-theorem contracts_fund_production (F : ℕ) {v δ : ℝ} (hv : 0 < v) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
+theorem supplied_funding_network_bundle (F : ℕ) {v δ : ℝ} (hv : 0 < v) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
     (K0 : ℝ) {G : Type*} [Fintype G] {A : G → G → ℝ} (hA : ∀ g j, 0 ≤ A g j)
     (hP : Productive A) {π : ℝ} (hπ : 0 ≤ π) (hPπ : Productive (fun j g => (1 + π) * A g j))
     {w : ℝ} (hw : 0 ≤ w) {l : G → ℝ} (hl : ∀ j, 0 ≤ l j) {c0 b : G → ℝ}
@@ -61,7 +64,7 @@ theorem contracts_fund_production (F : ℕ) {v δ : ℝ} (hv : 0 < v) (hδ0 : 0 
   exact ⟨FinancingClaims.units_value hv, CapacityReplacement.converges hδ0 hδ1 _ _, x, p, hx0, hx,
     fun y hy0 hy => hxu y ⟨hy0, hy⟩, hp0, hp, IntegratedNetwork.income_identity hp hx⟩
 
-/-- NEGATIVE. Drop productivity of `(1 + π) A` in `contracts_fund_production`.
+/-- NEGATIVE. Drop productivity of `(1 + π) A` in `supplied_funding_network_bundle`.
 Here `A = 3 / 4` and `π = 1`. So `A` is productive.
 The scaled matrix is `3 / 2`. It is not productive.
 With wage and labour equal to one, the price equation forces a negative price. -/
@@ -100,4 +103,4 @@ end ContractsToProduction
 
 #print axioms ContractsToProduction.scaled_productivity_needed_NEGATIVE
 #print axioms ContractsToProduction.claims_keep_total
-#print axioms ContractsToProduction.contracts_fund_production
+#print axioms ContractsToProduction.supplied_funding_network_bundle

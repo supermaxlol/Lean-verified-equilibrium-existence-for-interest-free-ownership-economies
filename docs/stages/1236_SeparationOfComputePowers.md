@@ -183,3 +183,7 @@ citations throughout.
 theorems, each with `#print axioms`. No sorry/admit, no variable
 named with the lambda symbol, structure fields each on their own
 line with their own type.
+
+## Batch F hollow audit
+
+PARTIAL supplied-assignment result. Separation is a property of a supplied role assignment. Arising or persistence of separated assignments in equilibrium is OPEN.

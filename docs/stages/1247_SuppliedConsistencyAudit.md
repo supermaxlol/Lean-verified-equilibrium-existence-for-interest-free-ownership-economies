@@ -11,7 +11,7 @@ axiom-log entries follow CI confirmation.
 ## The two findings
 
 1. **The horizon hypothesis is unsatisfiable.**
-   `finite_horizon_equilibrium_exists` assumes, at every
+   `finite_horizon_equilibrium_of_unsatisfiable_consistency` assumes, at every
    feasible state with the initial constitution and access,
    `0 < s.K` together with `DateConsistency`. Stage 1238
    `FeasibleStates` allows `K = 0` and does not constrain hours

@@ -94,9 +94,9 @@ supply attainability); Stage 1240 (`portfolioBR`,
 `portfolioBR_interval`); Stage 1182 (`allocation_derived`,
 `stationary_portfolio`, `computeReturn`); Stage 1173 (`Funding`,
 `funding_identity`, `no_external_funds`, `replacement_funded_iff`);
-Stage 1209 (`funding_clearing_exists`); Stage 1172
+Stage 1209 (`funding_split_of_supplied_funds`); Stage 1172
 (`goodsDemand`); Stage 1171 (`resourceCostOf`,
-`cost_deducted_once`); Stage 1243 (`walrasValue`,
+`resource_cost_identity_of_supplied_prices`); Stage 1243 (`walrasValue`,
 `walras_identity`); Stage 1150 (replacement requirement form);
 Stage B3 (`distributions_only_free`).
 
@@ -459,7 +459,7 @@ theorem closure_regressions
     (savings := savings) (retained := retained) (δ := δ) (K := K)
     (q := q) (δc := δc) (Kc := Kc) (p := p) (c₀ := c₀)
     (holding := holding) hfund hKc hden Kcp δw δr δo t
-  have hclearing := ComputeInvestmentFundingClearing.funding_clearing_exists
+  have hclearing := ComputeInvestmentFundingClearing.funding_split_of_supplied_funds
     m hclear e hgi hlam savings retained g0 c0 hsav hret hg0 hc0
     hg0le hc0le htotal A α γ δ K L C δc p q heq
   obtain ⟨f, f', hf1, -, hf2, -, -, -, -, -, hf3, -, -, -, hsub,

@@ -24,7 +24,7 @@ This stage proves the three joins.
 - `equilibrium_paths`: the investment path and budget/book
   persistence are extracted from an equilibrium's steps, not
   supplied.
-- `viable_equilibrium_exists_iff_cumulative` (headline join):
+- `viable_iff_cumulative_of_supplied_equilibrium` (headline join):
   an equilibrium is viable to horizon `T` exactly when the
   cumulative shortfall, cumulative cash and reserve-integrity
   conditions hold along its path (Stage 1156
@@ -104,7 +104,7 @@ in the leg; derived means the cited stage proved it.
 | 1242 | `excessDemand_nonempty_convex_closed` | parameter/state/context positivity | excess demand nonempty, convex, closed graph in price |
 | 1242 | `clearing_identification` | unit-cost price, funding signs, dispatch merit order | clearing selection iff integrated clearing bundle |
 | 1243 | `walras_inequality` | positivity, price box, budget consistency | Walras value non-positive |
-| 1244 | `finite_horizon_equilibrium_exists` | feasible start, date consistency, terminal condition | finite-horizon equilibrium exists |
+| 1244 | `finite_horizon_equilibrium_of_unsatisfiable_consistency` | feasible start, date consistency, terminal condition | finite-horizon equilibrium exists |
 | 1244 | `stationary_regression` | feasible stationary state, clearing selection | constant equilibrium at every horizon; stationary aggregates pinned |
 | 1245 | `fibre_characterisation` | observables map | identified set is the exact fibre |
 | 1245 | `aggregates_unique_splits_free` | stationary equations, positivity | aggregates unique |
@@ -184,3 +184,7 @@ metering truth, almost-sure ruin, and every hypothesis Stage
 1244 names.
 
 Witness status: OPEN. A witness waits for Stage 1244 repair or the renamed characterisation form in Batch F. No True-clearing witness is claimed.
+
+## Batch F hollow audit
+
+PARTIAL characterisation of a supplied equilibrium path. No equilibrium existence is proved. Worked example is not an equilibrium witness. Witness is OPEN until a real equilibrium instance exists.

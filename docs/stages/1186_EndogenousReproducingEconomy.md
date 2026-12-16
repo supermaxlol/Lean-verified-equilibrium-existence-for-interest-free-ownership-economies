@@ -56,7 +56,7 @@ wedge, complementary slackness).
 | Endogenous households: labour | proved, aggregate supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
 | Endogenous households: portfolio allocation | proved | 1182 return equalisation + interior optimum |
 | Endogenous households: worker saving feedback | proved (dated), not bound into stationary tuple | 1180 `saving_feedback`, `worker_policy` |
-| No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_equilibrium` (integrated), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
+| No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_of_supplied_clearing` (integrated), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
 | Endogenous firms: compute input demand | proved | 1169 firm-optimal demand in clearing |
 | Endogenous firms: dispatch/clearing of operators | proved at predecessor level, not re-joined | 1154/1155 stand separately; not fields of `Wave4Eq` |
 | Ownership issuance/retained/distributions/claims | proved at predecessor level; distribution supplied | 1126/1144/1181/1182; shares, patience types and aggregate patience supplied to 1184 |
@@ -99,7 +99,7 @@ identities, acceptance properties, worked-example values, boundaries.
    richer (partial depreciation, CRRA, chosen hours, distribution,
    portfolio) and is what the structure wraps.
 2. Stage 1183 is integrated (`NoBorrowingComputeEquilibrium`:
-   `kkt_equilibrium`, `constraint_wedge`,
+   `kkt_of_supplied_clearing`, `constraint_wedge`,
    `unconstrained_euler_false`) and is imported here;
    `no_borrowing_boundary` cites its NEGATIVE leg. The remaining
    supplied step is binding Stage 1183's equilibrium plans to this
@@ -134,4 +134,8 @@ explicitly on section-implicit citations throughout. Manifest, lakefile
 and axiom-log entries follow CI confirmation; freeze as release after
 joint compile, axiom audit and fresh full build.
 
-Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The worked example is not a headline witness.
+Witness status: worked example applies `endogenous_reproduction` at explicit parameters. It is a headline witness for the supplied-consistency assembly.
+
+## Batch F hollow audit
+
+PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example applies the headline at concrete parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.

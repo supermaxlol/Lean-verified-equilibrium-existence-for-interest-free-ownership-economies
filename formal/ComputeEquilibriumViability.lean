@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL characterisation of a supplied equilibrium path. No equilibrium existence is proved. Worked example is not an equilibrium witness. Witness is OPEN until a real equilibrium instance exists.
+
 -/
 import FiniteHorizonComputeEquilibriumExistence
 import ComputeFeasibleStateInvariant
@@ -25,9 +28,8 @@ Status: PARTIAL. Characterisation of viability for a supplied equilibrium path. 
 # Compute equilibrium viability (Stage 1246)
 
 The last stage of the programme, and deliberately not a capstone
-restatement. Equilibrium (Stage 1244), viability (Stages
-1156/1204) and recovery (Stage 1205) exist separately in the
-base, with no joins between them: Stage 1244's own NEGATIVE
+restatement. A supplied equilibrium path, viability (Stages
+1156/1204) and recovery (Stage 1205) are separate objects. Stage 1244 existence is VACUOUS as stated, so no equilibrium instance is supplied by that stage. Its NEGATIVE
 records that clearing at every date does not imply surviving,
 and Stage 1205's recovery path has no link back to `Viable` at
 all. This stage proves the three joins. When is a Stage 1244
@@ -80,7 +82,7 @@ re-entry date, and the constant-case regressions.
   persistence are extracted from an equilibrium's steps, not
   supplied: every equilibrium carries the paths viability is
   stated about.
-* `viable_equilibrium_exists_iff_cumulative`: an equilibrium
+* `viable_iff_cumulative_of_supplied_equilibrium`: a supplied equilibrium
   is viable to horizon `T` exactly when the cumulative
   shortfall, cumulative cash and reserve-integrity conditions
   hold along its path (Stage 1156 `viable_iff_cumulative`),
@@ -138,7 +140,7 @@ re-entry date, and the constant-case regressions.
   and not welfare.
 
 **Built on.** Stage 1244 (`FiniteHorizonEquilibrium`,
-`finite_horizon_equilibrium_exists`,
+`finite_horizon_equilibrium_of_unsatisfiable_consistency`,
 `equilibrium_identification`, `stationary_regression`,
 `existence_not_uniqueness`, `existence_not_viability`); Stage
 1237 (`DynamicState`, `Step`, `StepWith`,
@@ -212,7 +214,7 @@ clearing predicate and the supplied floor. The kernel form is
 not folded into the definition: Stage 1204's kernel does not
 know the Stage 1237 state type, and kernel membership of the
 path's feasible states is proved in
-`viable_equilibrium_exists_iff_cumulative` instead of
+`viable_iff_cumulative_of_supplied_equilibrium` instead of
 pretended. -/
 def ViableEquilibrium
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -296,7 +298,7 @@ financeable form prices the horizon in subscriptions; every
 feasible state on the path above the floor lies in Stage
 1204's kernel form; and when viability fails, Stage 1156
 names the first failure date and the binding constraint. -/
-theorem viable_equilibrium_exists_iff_cumulative
+theorem viable_iff_cumulative_of_supplied_equilibrium
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
       I κ J)
     (tr : ComputeFeasibleStateInvariant.Truncation) (T : ℕ)
@@ -448,7 +450,7 @@ theorem viable_equilibrium_exists_iff_cumulative
           (eq.ctx t) (eq.state t) (eq.price t))
       (B := B) h
 
-#print axioms ComputeEquilibriumViability.viable_equilibrium_exists_iff_cumulative
+#print axioms ComputeEquilibriumViability.viable_iff_cumulative_of_supplied_equilibrium
 
 /-- A budget with a dated governance cost path booked on the
 maintenance line: an amendment's audit spend, a controller
@@ -1647,7 +1649,7 @@ theorem acceptance_tests_wave10 :
       hcons).1
   · intro _ par V tr T Terminal ctx s0 hs0 hθ0 hθ1 hpmin hp
       hcons hterm
-    exact FiniteHorizonComputeEquilibriumExistence.finite_horizon_equilibrium_exists par V tr T Terminal
+    exact FiniteHorizonComputeEquilibriumExistence.finite_horizon_equilibrium_of_unsatisfiable_consistency par V tr T Terminal
       ctx s0 hs0 hθ0 hθ1 hpmin hp hcons hterm
   · intro par tr Terminal s p ctx hs hstep hpbox hclear
       hterm

@@ -54,7 +54,7 @@ Theorems:
   interior split optimal under equalisation, suboptimal under
   either strict gap.
 - `closure_regressions` — Stage 1182 `stationary_portfolio` and
-  Stage 1209 `funding_clearing_exists` as special cases.
+  Stage 1209 `funding_split_of_supplied_funds` as special cases.
 
 ## Corrections to the design sketch
 
@@ -91,7 +91,7 @@ slack-price required-split computation; `le_div_iff₀` plus
 `linarith` product-atom matching in `fundable_interval`;
 anonymous-constructor flattening of `portfolioBR` membership and
 `Funding`; the 16-component destructuring of
-`funding_clearing_exists` in regressions; unused-import lint if
+`funding_split_of_supplied_funds` in regressions; unused-import lint if
 any import resolves only transitively (all cited by qualified
 name). Citations verified by grep against `formal/`.
 

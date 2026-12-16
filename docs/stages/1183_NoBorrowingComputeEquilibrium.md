@@ -34,7 +34,7 @@ are integrated but not imported here; binding is OPEN and not imported; those ci
 
 - `wedge`, `desiredSaving`: Euler wedge (log case) and
   Euler-equality saving.
-- `kkt_equilibrium` (headline): Stage 1174 `JointClearing` plus
+- `kkt_of_supplied_clearing` (headline): Stage 1174 `JointClearing` plus
   per-household Stage 907 KKT plans gives clearing, finite-horizon
   optimality among no-borrowing plans (Stage 907 `kkt_bound`, end
   term explicit), non-negative wedges, complementary slackness.
@@ -66,3 +66,7 @@ state (Stage 1184), CRRA wedge accounting beyond the log case,
 worker-saving price feedback (Stage 1180, integrated but not imported here; binding is OPEN), share dynamics
 under constraints (Stage 1181, integrated but not imported here; binding is OPEN), any number about a real
 economy.
+
+## Batch F hollow audit
+
+PARTIAL conditional KKT. A supplied clearing tuple is assumed. Wedge accounting is derived from supplied wealth, income and prices. Existence of the clearing tuple is OPEN here.

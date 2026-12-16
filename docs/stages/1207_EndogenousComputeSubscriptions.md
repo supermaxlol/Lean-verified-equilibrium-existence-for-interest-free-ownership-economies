@@ -37,7 +37,7 @@ signed gap, rationing incidence, the access boundary.
   the amount sought.
 - `subscriptions_endogenous`: subscribed funds are Stage 1173's derived
   `S` and solvency is exactly construction, outside option and buffer
-  fitting inside them (`subscriptions_derived`). An interior funded
+  fitting inside them (`subscriptions_defined_from_supplied_parts`). An interior funded
   split forces return equalisation, exhausts saving plus retained with
   shares summing to one (Stage 1182 `allocation_derived`), and admits
   an interior optimum (`portfolio_optimal`); a strictly dominating
@@ -89,7 +89,7 @@ signed gap, rationing incidence, the access boundary.
 
 ## Built on
 
-Stage 1173 (`Funding`, `subscriptions_derived`, `no_external_funds`,
+Stage 1173 (`Funding`, `subscriptions_defined_from_supplied_parts`, `no_external_funds`,
 `unfunded_investment_impossible`), Stage 1182 (`allocation_derived`,
 `portfolio_optimal`, `corner_characterisation`), Stage 1178
 (`crra_demand`, `log_recovers`), Stage 1140 (`financeable_iff`),

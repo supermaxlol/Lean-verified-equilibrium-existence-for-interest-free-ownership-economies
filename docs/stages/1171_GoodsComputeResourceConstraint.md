@@ -18,7 +18,7 @@ gross output.
 - `resource_identity`: a feasible split (`ResourceFeasible`) divides net
   output between consumption and goods investment: Stage 1130's goods
   identity with gross output replaced by net.
-- `cost_deducted_once` (headline): with spending `M = p * C` booked inside
+- `resource_cost_identity_of_supplied_prices` (headline): with spending `M = p * C` booked inside
   consumption (Stage 1146) and `p = unitCost q a` (Stage 1137 zero profit),
   `cons + invG + M = Y`, the priced input bill equals `M` exactly, and
   deducting both overstates the deduction by exactly `M`. The money paid
@@ -70,3 +70,7 @@ Compile status: integrated, compiled in the library
 elementary (`linarith`/`ring`/`linear_combination` over the cited
 identities); a stub-signature check of the core proofs was run at integrateding
 time. Manifest, lakefile and axiom-log entries follow CI confirmation.
+
+## Batch F hollow audit
+
+PARTIAL identity. Spending equals price times quantity and price equals unit cost are supplied hypotheses. The theorem rearranges them. Price and quantity choice are not derived here.

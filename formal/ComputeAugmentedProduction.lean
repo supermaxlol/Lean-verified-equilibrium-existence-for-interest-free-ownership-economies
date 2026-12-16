@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PROVED for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.
+
 -/
 import FactorPrices
 

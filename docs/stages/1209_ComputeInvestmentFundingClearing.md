@@ -40,7 +40,7 @@ stationary regression, maximal solvent investment.
 - `FundingClearing`: goods investment, compute investment in money
   terms, saving, retained cash, and the Stage 1173 `Funding` identity
   joining them. No external-funds term.
-- `funding_clearing_exists`: under either supplied priority a clearing
+- `funding_split_of_supplied_funds`: under either supplied priority a clearing
   split exists — priority leg at its desired level, other leg residual
   claimant on saving plus retained cash — with the Stage 1207 market
   clearing (`subscribed = sought`), Stage 1208 proceeds inside
@@ -119,3 +119,7 @@ here, not re-derived; the multi-issue existence result is cited as a
 template, not specialised to compute demand; recognition quality
 behind subscribed cash is supplied (Wave 8). No number about a real
 economy.
+
+## Batch F hollow audit
+
+PARTIAL funding split. Saving, retained cash, subscription quantity and issue terms are supplied inputs to the split. Funding does not create saving or capacity. Endogenous fund supply is OPEN.
