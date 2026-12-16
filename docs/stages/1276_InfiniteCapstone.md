@@ -2,8 +2,8 @@
 
 **Label: PARTIAL.** Milestones 2 + 5 assembly: ownership limit
 on the infinite derived-context path in one named regime, every
-remaining assumption listed. Draft, not yet compiled; CI is the
-first compiler (no local oleans for the formal modules).
+remaining assumption listed. Integrated in v2.31, compiled in the library; CI is the
+integrated library build (no local oleans for the formal modules).
 Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 

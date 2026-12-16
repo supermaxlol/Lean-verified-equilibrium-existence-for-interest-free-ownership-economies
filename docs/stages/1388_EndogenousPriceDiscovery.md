@@ -10,7 +10,7 @@ incumbent viability
 `formal/`, cited whole in `cited_price_discovery_legs`.
 Stage 1155 (price cannot create capacity) and
 `TatonnementStability` (continuous adjustment stability)
-prose-cited only. Separate draft only; not integrated,
+prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
 no repo edits or commits. Neighbouring Milestone 15
 stages prose-cited only, not imported.
 
@@ -109,7 +109,7 @@ game (1390); planner equivalence (1391); inventories,
 intertemporal arbitrage; nominal level (1380); join to
 landed GE beyond citation; no real-economy numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check
 with the landed import. A local Mathlib-only
 stripped-copy check (landed import has no local olean

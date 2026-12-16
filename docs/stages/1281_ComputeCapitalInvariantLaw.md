@@ -127,7 +127,7 @@ vanishing rounding error.
 ## Risks
 
 Not compiled locally (no oleans for the import chain in this tree; CI
-is the first compiler). Main fix-forward spots: `Fintype.sum_prod_type`
+compiles the integrated library). Main fix-forward spots: `Fintype.sum_prod_type`
 calc steps and `Finset.sum_ite_eq'` simp closings in
 `gridKernel_stochastic` / `grid_law_moments`; the sum-swap
 `simp_rw [Finset.mul_sum, Finset.sum_mul]` + `Finset.sum_comm` step in

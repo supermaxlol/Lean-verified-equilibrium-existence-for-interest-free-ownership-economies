@@ -13,8 +13,8 @@ import IssuanceSettlement
 # Finite-horizon joint equilibrium (Stage 1647)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1647:
-`FiniteHorizonJointEquilibrium`. Separate draft; not integrated into
-the formal library and not published. Classified COMPOSE by the
+`FiniteHorizonJointEquilibrium`. Integrated stage; integrated into
+the formal library and integrated. Classified COMPOSE by the
 overlap audit, with the highest duplicate risk in the programme:
 finite-horizon endogenous existence at a same-legs tuple is already
 proved in the compute regime (Stages 1256, 1321, 1326), and

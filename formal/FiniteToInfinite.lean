@@ -113,7 +113,7 @@ selection rule. Governed-family coherence under backward
 induction, the exact Stage 1021 regression, uniqueness across
 rules, convergence of the excluded state components, and
 uniform convergence remain open or false as stated. Draft, not
-yet compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** Coherence of arbitrary finite equilibria;

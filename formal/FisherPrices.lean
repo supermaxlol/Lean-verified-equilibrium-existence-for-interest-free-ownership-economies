@@ -14,7 +14,7 @@ directional derivatives at positive value) and concave: risk-neutral and CRRA ho
 (iii) `prices_unique`: hence `q j` is fixed by the allocation; by (i) `q` and `q'` both support `x'`, so `q = q'`.
 
 Not claimed: uniqueness of allocations (fails with identical households). Status: PROVED ON PAPER,
-Lean draft not yet compiled. -/
+Lean draft compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

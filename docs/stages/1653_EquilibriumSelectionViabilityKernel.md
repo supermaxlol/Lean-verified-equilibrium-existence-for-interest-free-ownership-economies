@@ -3,8 +3,8 @@
 # Equilibrium selection by the viability kernel (Stage 1653)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1653: `EquilibriumSelectionViabilityKernel`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1653: `EquilibriumSelectionViabilityKernel`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 COMPOSE by the overlap audit: which joint equilibria lie inside the
 reproductive viability kernel is the new selection statement. The
 kernel itself is imported, never redefined: it is Stage 1324

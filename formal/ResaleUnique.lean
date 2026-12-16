@@ -12,7 +12,7 @@ paying `p` per unit, `b k < 0` a seller receiving it), `u k` continuous with the
       `[0, q]` (727 existence + 717 `clearing_unique`).
 Not claimed: the boundary signs (still assumed); strictness without a strictly increasing outside supply (with only
 household sellers, `E` is weakly decreasing and the clearing set is an interval).
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: partly closed by later stages: boundary signs derived (734). The rest stays OPEN.
 -/
 noncomputable section

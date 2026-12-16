@@ -1,5 +1,7 @@
 # Stage 1781 — ClosedConditionalCapstone
 
+Status: PARTIAL.
+
 # Closed conditional capstone (Stage 1781)
 
 Integrated in v2.34. Final stage of
@@ -65,11 +67,11 @@ honest label is PARTIAL with the survivors named.
 `ConstrainedShares.saveStep (κ s : I → ℝ) : I → ℝ :=
 fun i => κ i * s i / ∑ j, κ j * s j` (exact base definition;
 the scale-fibre exhibit restates the Stage 1677 NEGATIVE from
-the base definition, importing no separate draft). Residual
+the base definition, importing no neighbouring stage). Residual
 list, classes, kill criteria and stage plan from
 `RESIDUAL_FEASIBILITY_AUDIT.md` and `ROADMAP_1770_PLUS.md`;
 scope/process gate shape from Stage 1780's design (restated as
-evidence hypotheses here, since separate drafts do not import
+evidence hypotheses here, since stages integrated in the v2.34 candidate do not import
 each other).
 
 ## Supplied vs derived

@@ -9,8 +9,8 @@ import WholeDomainSuccessorClosure
 # Infinite formula capstone (Stage 1512)
 
 Roadmap 1467--1516 (Full Formula), Stage 1512: `FormulaCapstoneInfinite`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+Integrated stage for that roadmap; it is integrated into the formal
+library and it does not claim the neighbouring stages, which are
 mentioned in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -27,7 +27,7 @@ numbers. The landed leg is used in the bridge headline, not re-derived.
 **Supplied:** a stated buffer sequence non-negative at every horizon and the landed approximation antitonicity, bridge_headline.
 **Derived:** the all-horizons assembly and the NEGATIVE separating finite checks from all horizons.
 
-**Built on.** `WholeDomainSuccessorClosure`, wired into `bridge_headline`; neighbouring draft stages
+**Built on.** `WholeDomainSuccessorClosure`, wired into `bridge_headline`; neighbouring stages
 1467--1516 are prose-mentioned only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

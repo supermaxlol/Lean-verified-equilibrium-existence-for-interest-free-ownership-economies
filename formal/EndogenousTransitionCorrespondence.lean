@@ -8,7 +8,7 @@ import WholeDomainSuccessorClosure
 /-!
 # EndogenousTransitionCorrespondence (Stage 1588)
 
-TEER roadmap 1517--1616, Stage 1588: `EndogenousTransitionCorrespondence`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1588: `EndogenousTransitionCorrespondence`. Integrated stage, not
 integrated into the formal library. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

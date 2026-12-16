@@ -132,8 +132,8 @@ conditional on the named Stage 1324 successor-closure hypothesis,
 whose discharge — successor adequacy, successor labour
 consistency, distribution endpoints and return-regime persistence
 at kernel states — is open, as is deriving Stage 1270 governance
-compatibility from kernel membership. Draft, not yet compiled;
-CI is the first compiler. Manifest, lakefile and axiom-log
+compatibility from kernel membership. Integrated in the integrated library, compiled in the library;
+CI compiles the integrated library. Manifest, lakefile and axiom-log
 entries follow CI confirmation.
 
 **Not claimed.** Existence from arbitrary feasible or domain

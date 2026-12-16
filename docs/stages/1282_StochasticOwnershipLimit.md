@@ -22,8 +22,7 @@ renormalisation `x i ↦ x i * R i / ∑ j, x j * R j`.
 - `equal_returns_frozen` — equal realised returns give the identity:
   stochasticity alone does not concentrate; return dispersion does.
 - `luck_concentrates` (**headline NEGATIVE**) — two types, two states,
-  identical ex-ante shares `(1/2, 1/2)`, returns `(2,1)` / `(1,2)`. Every
-  realised path: top share `2/3`, Herfindahl (`CaptureConcentration.herf`,
+  identical ex-ante shares `(1/2, 1/2)`, returns `(2,1)` / `(1,2)`. In each of the two states, after one step, top share `2/3`, Herfindahl (`CaptureConcentration.herf`,
   single lineage) `1/2 → 5/9`. Deterministic counterpart frozen.
 - `expected_share_frozen` — expected share vector is exactly the initial
   split, expected concentration `5/9 > 1/2`. Expectation frozen, pathwise
@@ -44,8 +43,8 @@ renormalisation `x i ↦ x i * R i / ∑ j, x j * R j`.
 
 Supplied: the realised return profile `R` as the state-dependent object,
 equal patience, pro-rata/no-grant regime. Derived: simplex preservation,
-freeze under equal returns, pathwise concentration, expectation contrast,
-probability, floor boundary.
+freeze under equal returns, one-step concentration in both states, expectation contrast,
+probability, floor boundary. The headline covers one step only.
 
 ## Not claimed
 
@@ -71,7 +70,7 @@ plus transitively `VotedOwnership.Simplex`,
 
 ## Risks
 
-Not compiled locally (no oleans); CI is first compiler. Main fix-forward
+Not compiled locally (no oleans); CI compiles the integrated library. Main fix-forward
 spots: matrix-entry `norm_num` evaluation in `luck_step_values` /
 `luck_witness`; `Finset.sum_congr` rewrite shape in
 `concentration_probability_positive`; anonymous-constructor flattening of

@@ -14,7 +14,7 @@ profit sharing not selecting on risk among equal-mean types
 (`Screening.ps_no_selection`, Stage 314) — all cited whole
 in `cited_mechanism_legs`. Neighbours 1387, 1388, 1390,
 1391 and 1383/1384 prose-cited only, not imported.
-Separate draft only; not integrated, no repo edits or
+stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits.
 
 ## Model
@@ -120,7 +120,7 @@ screening technology behind q (1383); hidden effort after
 allocation (1384); repeated allocation/reputation; join to
 landed GE; no real-economy numbers.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check with landed
 imports. A local Mathlib-only stripped-copy check (landed
 imports have no local oleans for these modules, cited

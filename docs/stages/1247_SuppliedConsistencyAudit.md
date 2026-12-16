@@ -5,7 +5,7 @@ Stage 1244's supplied `DateConsistency`): the two defects in
 Stage 1244 as landed stated as theorems, the exact aggregate
 supply interval, and the crossing-price boundary that forces
 the slack-regime route. No existence claim. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## The two findings
@@ -120,7 +120,7 @@ Stage 1153 (`unitCostOp`), Stage 1137 (`unitCost`), Stage
 section-implicit citations (`fixed_labour_overstates` type and
 parameter implicits supplied by name).
 
-Not compiled; CI is the first compiler. Main fix-forward
+Not compiled; CI compiles the integrated library. Main fix-forward
 spots: anonymous-constructor flattening through the
 `FeasibleStates` definition and `supplyInterval` membership;
 structure-update projection reduction in the two witnesses;

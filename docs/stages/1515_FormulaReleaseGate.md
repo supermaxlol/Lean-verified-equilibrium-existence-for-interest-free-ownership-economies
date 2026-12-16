@@ -3,8 +3,8 @@
 # Release gate (Stage 1515)
 
 Roadmap 1467--1516 (Full Formula), Stage 1515: `FormulaReleaseGate`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+stage integrated in v2.33 for that roadmap; it is integrated in v2.33 into the formal
+library and it does not claim the neighbouring stages, which are
 headline in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -21,7 +21,7 @@ numbers. The headline landed leg is composed, not re-derived.
 **Supplied:** stated error, warning and nonstandard-axiom counts.
 **Derived:** the release implication from all counts at zero and the NEGATIVE.
 
-**Built on.** `WholeDomainSuccessorClosure`, wired into the headline; neighbouring draft stages
+**Built on.** `WholeDomainSuccessorClosure`, wired into the headline; neighbouring stages
 1467--1516 are prose-headline only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

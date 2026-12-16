@@ -147,7 +147,7 @@ bounds derived from the transition rules on the canonical
 state (Stage 1323); regularity of the equilibrium
 correspondence on this domain (Stage 1325); existence from the
 characterised domain rather than a supplied good set (Stage
-1326). Draft, not yet compiled; CI is the first compiler.
+1326). Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 

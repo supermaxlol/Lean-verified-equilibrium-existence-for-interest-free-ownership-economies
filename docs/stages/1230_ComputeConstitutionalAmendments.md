@@ -7,7 +7,7 @@ are supplied, not modelled; there is no amendment equilibrium, and
 the target-function form of an amendment makes "changes only field
 X" a hypothesis per theorem rather than a type. Priority order and
 access rule are supplied predicates, typed in Stage 1233 if
-needed. Draft, not yet compiled; CI is the first compiler.
+needed. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 
 ## What is proved
 

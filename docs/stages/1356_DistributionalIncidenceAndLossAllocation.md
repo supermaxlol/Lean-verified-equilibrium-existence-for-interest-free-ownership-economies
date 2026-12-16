@@ -6,7 +6,7 @@ draft 1296 regime incidence; cite, canonical port only. This
 stage therefore rebuilds nothing: it audits coverage against the
 landed modules, joins the cited legs at one package tuple, and
 adds only identification glue, one capped-leg sum, and two
-derived shielding NEGATIVEs. Draft, not integrated.
+derived shielding NEGATIVEs. Integrated in v2.32.
 
 ## Coverage mapping
 
@@ -33,7 +33,7 @@ unchanged so the mapping is compiler-checked, not prose:
 | Four landed NEGATIVEs | 1201/1214, below | restated by citation |
 | Regime incidence (1296) | draft `LossIncidenceRegimes` | prose only, not imported |
 
-Draft 1296 is not integrated and is never imported. Its
+Draft 1296 is integrated in v2.32 and is never imported. Its
 ownership-only arm is this module's equity leg and its
 fixed-claim arm is the capped leg with the buffer as cushion;
 the identification lemma between its regime functions and these
@@ -124,8 +124,8 @@ no number about a real economy.
 
 ## CI risks
 
-No local compile is possible; CI is the first compiler, and
-this draft stays separate until integration. Main risks, in
+No local compile is possible; CI compiles the integrated library, and
+this stage is integrated until integration. Main risks, in
 order: (1) the `cited_*` restatements must match landed
 signatures exactly — names and binders were grep-verified
 against `formal/` and section-implicit arguments supplied by

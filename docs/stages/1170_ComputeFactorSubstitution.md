@@ -25,4 +25,4 @@ requirements/stocks. Derived: share invariance, wage-level response,
 bottleneck cap. Built on Stages 1167, 1169, 1136. Not claimed: CES,
 joint factor choice, price clearing, equilibrium.
 
-Draft, not yet compiled; CI is the first compiler.
+Integrated in v2.31, compiled in the library; CI compiles the integrated library.

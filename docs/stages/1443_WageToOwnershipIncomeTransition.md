@@ -47,7 +47,7 @@ bounds, the no-fall condition, limits and both NEGATIVEs.
 
 **Built on.** `AutomationOwnership` (Stage 251),
 `OwnershipDistribution` (Stage 250), cited as proved there, not
-re-derived. Stage 1442 is prose-cited only; the drafts are separate.
+re-derived. Stage 1442 is prose-cited only; the stages are integrated.
 
 **Status: PARTIAL.** The stated-blend transition arithmetic is complete
 as stated. Not yet joined: endogenous ownership acquisition, saving out

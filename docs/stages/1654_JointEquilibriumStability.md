@@ -3,8 +3,8 @@
 # Joint equilibrium stability (Stage 1654)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1654: `JointEquilibriumStability`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1654: `JointEquilibriumStability`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: stability machinery exists and is
 transported to the joint fixed point, not re-proved. The transport
 used here is Stage 1330

@@ -13,8 +13,8 @@ income distributed in proportion to ownership, total wealth
 `total_wealth`, 250); units recover amount raised, NAV
 payment pays exactly assets, par claims above assets leave
 a holder short (`FinancingClaims.units_value`, `nav_total`,
-`par_trilemma`) — grep-verified in `formal/`. Separate draft
-only; not integrated, no repo edits or commits. Neighbours
+`par_trilemma`) — grep-verified in `formal/`. stage integrated in v2.32
+only; integrated in v2.32, no repo edits or commits. Neighbours
 1407, 1408, 1410, 1411 prose-cited only, not imported.
 **No data in hand and none claimed**; counts are supplied
 numbers in a stated dataset description.
@@ -140,7 +140,7 @@ identification/calibration (1408); architecture comparison
 deduplication, missingness mechanisms, measurement error,
 disclosure control; join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `EvidenceInterface` citations
 with implicit `{A}`/`[Fintype A]` and `@`-explicit instance

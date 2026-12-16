@@ -65,8 +65,8 @@ PARTIAL: the identity and deducted-once headline are closed, but `C` and
 market clears `q`, and the consumption/investment split is not chosen.
 Joint clearing is Stage 1174. No equilibrium is claimed.
 
-Compile status: draft, not yet compiled against the real import chain
-(1167–1169 are drafts; CI is the first compiler). Proof scripts are
+Compile status: draft, compiled in the library
+(1167–1169 are drafts; CI compiles the integrated library). Proof scripts are
 elementary (`linarith`/`ring`/`linear_combination` over the cited
 identities); a stub-signature check of the core proofs was run at drafting
 time. Manifest, lakefile and axiom-log entries follow CI confirmation.

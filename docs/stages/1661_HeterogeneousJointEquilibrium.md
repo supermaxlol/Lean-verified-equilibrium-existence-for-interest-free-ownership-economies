@@ -3,14 +3,14 @@
 # Heterogeneous joint equilibrium (Stage 1661)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1661: `HeterogeneousJointEquilibrium`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1661: `HeterogeneousJointEquilibrium`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 COMPOSE by the overlap audit: the separate heterogeneity layers exist
 -- heterogeneous issuance/owners (Stage 356), heterogeneous firm
 technology (Stage 1368), heterogeneous household welfare (Stage
-1353), heterogeneous patience transported in draft Stage 1635
+1353), heterogeneous patience transported in Stage 1635
 (`heterogeneous_patience_household_bridge`, a draft, cited by name
-only and not imported), and draft Stage 1598
+only and not imported), and Stage 1598
 `HeterogeneousOwnershipAgents` (name only, not imported). What is new
 here is only their composition at one tuple: the same household
 saving/wealth profile `(s, x)` whose wealth-weighted aggregate
@@ -42,7 +42,7 @@ dominance across types is transitive).
 
 | Object | Status in this stage |
 | --- | --- |
-| Household saving rates `s`, wealth shares `x`, rate bounds `lo`, `hi` with `hi < 1` | Supplied; `s` is not derived from patience/utility here (draft Stage 1635 / Stage 1636 territory) |
+| Household saving rates `s`, wealth shares `x`, rate bounds `lo`, `hi` with `hi < 1` | Supplied; `s` is not derived from patience/utility here (Stage 1635 / Stage 1636 territory) |
 | Dividends `D`, issuance growth `g`, equal fraction `σ`, equal share `c`, access set `A` | Supplied institution/issuance data; the rule is not chosen here |
 | Firm population `P` (productivity, fixed cost, capacity, entry, salvage per firm) and common prices `p`, `w` | Supplied; prices are not derived from clearing against household demand here |
 | Type utilities `u` and allocations `cAlloc`, `dAlloc`, `eAlloc` with the two Pareto dominances | Supplied; the criterion is chosen, not derived (Stage 1353) |
@@ -74,3 +74,6 @@ fixed-point existence theorem: saving rates, wealth shares, prices,
 dividends, the access institution and the allocations remain supplied
 exactly as tabled above, and joining them into the single endogenous
 tuple is Stage 1656, not this stage.
+
+
+Correction: no joint fixed point is proved in this stage. The headline is a composition under supplied saving rates, shares and prices.

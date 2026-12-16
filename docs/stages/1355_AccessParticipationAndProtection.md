@@ -7,7 +7,7 @@ participation derived, not supplied floor only). This stage
 derives the minimum participation count, the minimum external
 funding for full voluntary participation, and the minimum levy
 rate from primitives, and joins them to the cited floor, levy
-and access legs in one package. Draft, not integrated; draft
+and access legs in one package. Integrated in v2.32; draft
 Stage 1306 is context only and is not imported.
 
 ## Model
@@ -140,7 +140,7 @@ section-implicit parameters (`S`, `ι`, `I`, `τ`, `V`, `γi`,
 statements: `ConstrainedShares.stepK`/`pathK`,
 `VotedOwnership.Simplex`/`issue`,
 `StochasticComputeSolvency.insolventMass`,
-`VotingPower.Decisive`. Draft Stage 1306 (buffer starvation)
+`VotingPower.Decisive`. Stage 1306 (buffer starvation)
 is prose context: liquidity below the premium can bind
 separately from willingness; not imported, not depended on.
 
@@ -160,9 +160,9 @@ participation only through the cited Stage 1198 legs;
 liquidity (draft 1306), dynamics, and boundary governance
 remain outside the threshold theorems.
 
-CI risk: draft stays separate, not integrated, not compiled;
+CI risk: stage is integrated, integrated in v2.32, not compiled;
 no local oleans, so the integration build and axiom harvest
-are the first compiler check. Main risks: anonymous scheme
+are the integrated library build check. Main risks: anonymous scheme
 literals matching `Scheme` field order in the headline and
 witness; `fin_cases` plus `norm_num` evaluating `![a, b] j`
 and `![1, 3] j` entries; definitional unfolding of

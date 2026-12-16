@@ -108,7 +108,7 @@ rankings of limit distributions; date-varying-regime limits.
 
 ## Risks
 
-Not compiled; CI is first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 defeq of `witnessAssumptions` projections against Stage
 1257/1258 witness terms in `worked_example_ownership`
 (`exact hsuccval`, `norm_num [witnessAssumptions]` on

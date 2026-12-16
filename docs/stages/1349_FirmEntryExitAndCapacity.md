@@ -4,7 +4,7 @@ File: `drafts/1349/FirmEntryExitAndCapacity.lean` (890 lines; 26 declarations in
 `FirmCapacityEq` structure, 26 qualified `#print axioms` lines; imports
 `ComputeOperatorEntryExit`, `OperatorCapacityInvestment`, `LongRunComputeIndustryEquilibrium`,
 `ComputeReplacementPolicy`, `HardwareObsolescenceShocks`, `Mathlib.Tactic` — all landed
-modules, no draft imports). Status: **PARTIAL**, draft, not integrated.
+modules, no draft imports). Status: **PARTIAL**, draft, integrated in v2.32.
 
 Closure-map target (Milestone 7, firms/production/markets): base Stage 1157 entry/exit
 hysteresis, Stage 1161 capacity investment, Stage 1163 long-run industry; gap entry/exit inside
@@ -15,8 +15,8 @@ the post-entry price, no profitable exit at salvage) and satisfy the Stage 1163 
 conditions (dispatch at capacity, replacement-exact additions, zero economic profit after the
 holding/replacement charge `u`, no inactive firm facing a price above full unit cost), with
 capacity zero off the active set. Entry, exit and capacity are statements about the same
-equilibrium object. The canonical state of Stage 1317, firm joint optimality of draft Stage
-1319, the production network of draft Stage 1347 and endogenous prices of draft Stage 1348 are
+equilibrium object. The canonical state of Stage 1317, firm joint optimality of Stage
+1319, the production network of Stage 1347 and endogenous prices of Stage 1348 are
 referenced in prose only, not imported; deriving `a`, `X`, `M` and the tuple inside that state
 is the named open interface.
 
@@ -116,7 +116,7 @@ salvage only (no insolvency/resolution); thresholds are undiscounted; no dynamic
 convergence of entry/exit; no welfare ranking. No false statement found in the prior draft; the
 fixed-entry-cost iff was parenthesised, nothing weakened.
 
-CI risks (no local build run; CI is first compiler): witness and split proofs rely on
+CI risks (no local build run; CI compiles the integrated library): witness and split proofs rely on
 `fin_cases`/`simp` reducing `![1, 0]`/`![0, 1]` applications and `Finset.sum_fin_eq_sum_range`
 sums; `change`/`show` steps in `exists_firm_capacity_eq_symmetric` rely on beta/delta defeq of
 `rent` and the constant cost functions; `cum_rent_const` relies on

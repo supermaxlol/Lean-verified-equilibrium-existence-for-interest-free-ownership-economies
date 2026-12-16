@@ -26,7 +26,7 @@ Failure is an event `F s j` of the realised state. In state `s`:
 Not claimed: what the stage-507 layers (effort scaling, claims net, tilt) do to the wind-down value is 507's own
 transform, not re-derived here; joint failure of every project in a state is excluded by `hcov` (storage, 600/601,
 is not in this loop); the probability of failure responding to effort or capacity.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

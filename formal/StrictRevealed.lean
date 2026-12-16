@@ -26,7 +26,7 @@ With `φ(t) = t − h(t)` (strictly concave, strictly increasing) and `ψ(t) = t
 So Gap D is reduced to the existence of a compatible flattening `h`. The quadratic `h(t) = c t²` works only if
 `w` is Lipschitz; for merely continuous `w`, `h` must be flatter than any quadratic near `0` at a rate set by the
 modulus of continuity of `x`. That existence is stage 648.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset Set

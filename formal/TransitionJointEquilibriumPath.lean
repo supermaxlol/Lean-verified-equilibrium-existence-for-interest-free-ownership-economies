@@ -11,14 +11,14 @@ import TransitionDividendLabour
 # Transition joint equilibrium path (Stage 1650)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1650: `TransitionJointEquilibriumPath`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1650: `TransitionJointEquilibriumPath`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: the non-stationary path itself is the
 equilibrium object, and the paths Stage 1179 supplied are to be
 derived here. This file joins the three named base results at one
 Stage 1024 economy and states exactly how far that derivation
 goes. It redefines no equilibrium predicate, capital path, saving
-rule or labour supply. Draft stages 1628--1649 are separate drafts
+rule or labour supply. Draft stages 1628--1649 are integrated stages
 and are not imported; their named published base theorems are
 composed directly.
 

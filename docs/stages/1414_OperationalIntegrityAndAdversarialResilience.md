@@ -15,8 +15,8 @@ condition, short budget leaves claim under-checked
 (`OptimalAudit.deter_all_iff`, `budget_short`, 1053);
 exaggeration gains at most exaggerated amount, truthful filing
 optimal under stated conditions (`HonestClaims.exaggerate_le`,
-`truthful`, 513) — grep-verified in `formal/`. Separate draft
-only; not integrated, no repo edits or commits. Neighbours
+`truthful`, 513) — grep-verified in `formal/`. stage integrated in v2.32
+only; integrated in v2.32, no repo edits or commits. Neighbours
 1410–1413, 1415–1416 prose-cited only, not imported. **No
 system in hand and none claimed; operational integrity, fraud
 resistance, identity assurance, cyber security and Shariah
@@ -145,7 +145,7 @@ authentication/key management/cryptography as implemented;
 attacker adaptation; causal attribution; join to landed GE;
 no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 compile verdict (attempted Mathlib-only stripped copy, killed
 under CPU starvation before verdict) — first full check is
 integration build + axiom harvest. Main risks:

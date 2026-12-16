@@ -17,7 +17,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `path_identification1650_PARTIAL` restates the Stage 1650 join (1038 non-constant path, 1117 dated owner rule, 1179 labour clearing at the path wage) and adds the identification obstruction in-headline: the supplied constant share `e.s` cannot agree with the owner rule at two capital-output ratios. Identification of the three paths is therefore characterised as blocked, not achieved.

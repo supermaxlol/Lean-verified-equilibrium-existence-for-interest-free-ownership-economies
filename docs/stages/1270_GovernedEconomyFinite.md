@@ -1,8 +1,8 @@
 # Stage 1270 — GovernedEconomyFinite
 
 **Label: PARTIAL.** 16 declarations (6 definitions/structures,
-10 theorems), each with `#print axioms`. Draft, not yet compiled;
-CI is the first compiler. Manifest, lakefile and axiom-log entries
+10 theorems), each with `#print axioms`. Integrated in v2.31, compiled in the library;
+CI compiles the integrated library. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 ## Objective

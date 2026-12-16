@@ -1,8 +1,8 @@
 # Stage 1363: Global assumption and dependency audit
 
-Status: PARTIAL. Draft, not integrated. Compiler verification is by CI;
+Status: PARTIAL. Integrated in v2.32. Compiler verification is by CI;
 no local compile was available when this draft was written (no oleans
-for the import chain), so CI is the first compiler and the risks listed
+for the import chain), so CI compiles the integrated library and the risks listed
 below are live until it runs. The ledger logic was additionally
 mirrored and checked numerically outside Lean (witness pass, hidden
 assumption, stale manifest, orphans, impact sets, transitive
@@ -96,7 +96,7 @@ named arguments for its section-implicit type parameters. Stage 1244
 named through that statement. Closure-map row 1363 for the target and
 gap. Boundary-atlas index practice (Stage 1039) and the programme's
 supplied-versus-derived labelling discipline govern the entry format
-(prose only). No draft stage (1317–1366, 1291–1316) is imported.
+(prose only). No Stage (1317–1366, 1291–1316) is imported.
 
 ## Assumptions supplied vs derived
 
@@ -141,7 +141,7 @@ empirical content.
 
 ## CI risks
 
-- First compiler is CI. Fix-forward spots: the `suffices key` induction
+- integrated library build is CI. Fix-forward spots: the `suffices key` induction
   in `allReachableClean_of_step` (motive shape over the indexed `Reach`
   family, underscore types in the step-case lambda);
   `Bool.and_eq_true_iff`, `List.all_eq_true` and

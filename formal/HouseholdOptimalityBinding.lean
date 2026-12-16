@@ -147,7 +147,7 @@ along the path; stored hours are bound only in aggregate —
 pointwise equality of stored and chosen hours is not a regime
 clause and is not claimed; the price is unit cost in the slack
 regime (Stage 1255), not formed by household demand. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That every feasible state or every selection

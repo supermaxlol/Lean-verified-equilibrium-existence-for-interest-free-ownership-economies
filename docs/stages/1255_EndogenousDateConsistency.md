@@ -1,15 +1,12 @@
 # Stage 1255 — EndogenousDateConsistency
 
 **Label: PARTIAL.** 21 declarations, `#print axioms` on each.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 ## Objective
 
-Assemble `ctxOf` and prove every Stage 1244 `DateConsistency`
-clause from primitives on the Stage 1254 invariant domain. The
-clause map becomes theorems; no clause is proved for an arbitrary
-supplied context or arbitrary feasible state.
+Assemble `ctxOf` and prove every Stage 1244 `DateConsistency` clause on the Stage 1254 invariant domain. `DerivedRegime` supplies `hspend`, `hxsum` and `hfix`. The proof uses a one-point price box. No clause is proved for an arbitrary supplied context or arbitrary feasible state.
 
 ## Decision recorded
 
@@ -116,7 +113,7 @@ the named conditions, witness.
 ## Risks for CI
 
 Not compiled locally (no oleans for the import chain); CI is the
-first compiler. Main fix-forward spots: defeq `show` forms for
+integrated library build. Main fix-forward spots: defeq `show` forms for
 `ctxOf`/`truncationOf` projections in boundary and attainable
 clauses; anonymous-constructor flattening for `DateConsistency`,
 `DerivedRegime`, `ParamsValid` (extends `Valid`) and the witness

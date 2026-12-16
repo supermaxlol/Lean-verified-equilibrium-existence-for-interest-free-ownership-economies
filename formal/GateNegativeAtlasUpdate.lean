@@ -19,7 +19,7 @@ constant-share obstruction). Stages 1725--1727 each stopped at the
 kill criterion: a new supplied field or identification would have
 been needed to claim more. This gate updates the atlas with the
 negatives that forced those stops, composed from published base
-theorems only (no separate draft is imported), so the gate verdict
+theorems only (no neighbouring stage is imported), so the gate verdict
 rests on base proofs, not on draft claims.
 
 **Gate verdict: NOT PASSED for unconditional closure.** Each leg

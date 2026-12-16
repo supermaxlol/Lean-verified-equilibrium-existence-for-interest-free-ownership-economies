@@ -6,7 +6,7 @@ hypothesis whose two inequality clauses are exactly the content of
 the Walras inequality once the identity is proved, and their
 failure is priced rather than assumed away; the price regime is
 price at or above unit cost, with the rent term explicit. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 ## What is proved
@@ -112,7 +112,7 @@ state is Stage 1244's content; any number about a real economy.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 `obtain` on the setOf form of `excessDemand` and `hpbox.1`
 projection through `PriceBox`; `hgc.1.budget` projection through
 the Stage 1240 setOf definition; `dsimp only` plus `ring`

@@ -13,7 +13,7 @@ import EZHorizonHist
       and homogeneous on nonnegative vectors and positive on positive ones, the weights `a` are positive and some
       asset pays in every state. So 677's step holds with no assumption on `m`: `hist_value`.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset Set
 

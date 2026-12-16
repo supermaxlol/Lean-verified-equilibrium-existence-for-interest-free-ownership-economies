@@ -3,8 +3,8 @@
 # Claim conversion and power at joint equilibrium (Stage 1658)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1658: `ClaimConversionPowerJoint`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1658: `ClaimConversionPowerJoint`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: the P9 reading -- productive,
 institutional and constitutional power are separate levels, and
 control over assets is not control over the system -- is transported

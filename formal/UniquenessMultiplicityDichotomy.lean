@@ -20,7 +20,7 @@ supplied; equilibrium paths, stationary coordinates and ballot /
 adoption coordinates are constrained state coordinates of the
 named equilibrium predicates, never free outcome fields. Stated
 on the base equilibrium predicates because the Stage 1770
-canonical tuple is a separate draft and is not imported;
+canonical tuple is a Integrated stage and is not imported;
 identification with that tuple is not claimed.
 
 **Results.** The dichotomy, both sides at full equilibrium level

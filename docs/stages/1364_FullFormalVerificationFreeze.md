@@ -8,7 +8,7 @@ release), row 1364 of `CLOSURE_1317_1366_MAP.md`: base is
 at 1146; gap is a green full build plus harvest at the freeze
 head. This stage formalises the freeze criteria and proves each
 leg necessary. It does not perform the build, regenerate the
-manifest, or claim a freeze. Draft only: not integrated, not
+manifest, or claim a freeze. Draft only: integrated in v2.32, not
 committed, not pushed.
 
 ## The position, plainly

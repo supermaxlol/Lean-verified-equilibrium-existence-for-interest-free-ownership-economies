@@ -16,7 +16,7 @@ import Mathlib
 
 Not claimed: monotonicity of the 507 valuation in `m` (assumed; it says effort and payoffs rise with the promised
 contract value); which consistent value adaptive learning (681) converges to.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: partly closed by later stages: valuation monotone in m: fixed-control case only (vote-reactive case OPEN) (750). The rest stays OPEN.
 -/
 noncomputable section

@@ -24,7 +24,7 @@ is pathwise. `past ω t i = ω (t − 1 − i)` (stage 640).
 Relation to stage 622 (EnvStationary): 622 already settles dependent windows a.s. and in law (Loynes–Brandt).
 This stage is the PATHWISE complement: deterministic statements on each path (forward distance bound, uniqueness
 among two-sided solutions on the path, the dynamics for every t ∈ ℤ). Not claimed: an explicit formula for the law.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Filter MeasureTheory

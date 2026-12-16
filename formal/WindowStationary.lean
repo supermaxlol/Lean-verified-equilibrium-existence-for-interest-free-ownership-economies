@@ -22,7 +22,7 @@ The window map is `Tw b = next(·, b, D−1) ∘ … ∘ next(·, b, 0)`.
       carried by `K` (every stationary law is, by (ii)), and from every start in `K` the chain converges to `π` in law.
 
 This closes, in the bounded-gaps case, the item left on paper in stage 616. Unbounded gaps remain OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory Filter Finset

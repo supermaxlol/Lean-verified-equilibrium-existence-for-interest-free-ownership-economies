@@ -19,7 +19,7 @@ holding-weighted vote, given the other projects at `τ`. So prices formed at `τ
 
 Not claimed: uniqueness; robustness to joint deviations across projects (each vote is held project by project, as in
 524). Continuity of favourites and holdings uses 651's conditions (verified on paper).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

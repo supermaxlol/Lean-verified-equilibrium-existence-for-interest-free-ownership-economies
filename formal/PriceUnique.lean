@@ -24,7 +24,7 @@ and strictly quasi-concave: equal values at distinct `z ≠ w` force `R z, R w` 
 and the CES aggregator is strictly concave off rays (on paper, not formalised here). So CRRA Fisher markets
 with independent payoffs have unique holdings and unique prices. Linear `M` (risk neutral) is excluded:
 holdings need not be unique there (662), though prices are (662 `prices_unique`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

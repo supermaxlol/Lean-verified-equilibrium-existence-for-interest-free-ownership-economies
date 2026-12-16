@@ -14,7 +14,7 @@ Roadmap closure 1667--1696, Milestone 47, Stage 1685:
 `Decentralisation1119Discharged`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Stage
 1119 `ConcaveDecentral.planner_is_equilibrium` /
 `equilibrium_is_planner` are conditional on a supplied
-supergradient sequence; draft Stage 1634 derived that sequence
+supergradient sequence; Stage 1634 derived that sequence
 only for interior CRRA. This stage derives it for every concave
 utility differentiable at interior consumption along the path
 (Stage 1680's argument, restated since sibling drafts are not

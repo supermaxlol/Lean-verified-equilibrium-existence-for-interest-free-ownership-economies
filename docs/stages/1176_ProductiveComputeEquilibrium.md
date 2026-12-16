@@ -67,6 +67,6 @@ joint import build, axiom audit, manifest, full-library build.
 
 ## Verification
 
-Draft, not yet compiled: Stages 1174–1175 are not yet in `formal/`,
-so integration build / CI is the first compiler. No sorry/admit;
+Integrated in v2.31, compiled in the library: Stages 1174–1175 are not yet in `formal/`,
+so integration build / CI compiles the integrated library. No sorry/admit;
 `#print axioms` per declaration.

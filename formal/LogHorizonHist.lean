@@ -16,7 +16,7 @@ exogenous dependence. Prices are taken as given (not affected by the household's
 So the consumption rate `1/(1 + β a n)` does not depend on prices, payoffs or beliefs at all, and 670's limit
 `1 − β` (`LogHorizon.rate_limit`) applies unchanged; only the portfolio `z* h` follows the current environment.
 Not claimed: environments that react to the household's own plan; other utilities.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset
 

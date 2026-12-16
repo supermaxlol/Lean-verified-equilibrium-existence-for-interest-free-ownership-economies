@@ -54,4 +54,4 @@ with binding inputs beyond the Stage 1160 interface, dated
 stationarity re-proof (Stage 1155), dynamic stability beyond the
 Stage 1162 boundary.
 
-Compile status: draft, not yet compiled; CI is the first compiler.
+Compile status: draft, compiled in the library; CI compiles the integrated library.

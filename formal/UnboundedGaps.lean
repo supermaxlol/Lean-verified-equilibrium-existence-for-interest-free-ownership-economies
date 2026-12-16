@@ -16,7 +16,7 @@ unbounded gaps OPEN. Both directions are settled here.
 
 With 610 (bounded gaps ⇒ uniform floor) this is the complete answer: a uniform floor needs bounded gaps in general,
 and with unbounded gaps the floor is the explicit gap-dependent one of (i). CLOSED.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

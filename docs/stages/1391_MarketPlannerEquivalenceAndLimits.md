@@ -9,7 +9,7 @@ aggregate better set (`SecondWelfare`, Stage 237),
 efficient allocations as ownership divisions under
 homothetic utility (`EfficientIsOwnership`, Stage 268) —
 both grep-verified in `formal/`, cited whole in
-`cited_welfare_legs`. Separate draft only; not integrated,
+`cited_welfare_legs`. stage integrated in v2.32 only; integrated in v2.32,
 no repo edits or commits. Neighbouring stages 1387–1390
 prose-cited only, not imported.
 
@@ -126,7 +126,7 @@ non-negativity/transfer construction from separation
 inside this module; join to landed GE; no real-economy
 numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check with
 landed imports. Local Mathlib-only stripped-copy check
 (landed imports and `cited_welfare_legs` removed for

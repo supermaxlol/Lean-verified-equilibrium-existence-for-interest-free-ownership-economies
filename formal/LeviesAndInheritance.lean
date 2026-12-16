@@ -149,7 +149,7 @@ prices and the aggregate claims value `V`, heir identity, and
 successor adequacy (Stage 1254). Convergence below the
 contraction threshold, the patience order of the stationary
 vector, and capital-stock-at-death are not proved here. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That any `τ > 0` bounds concentration (refuted

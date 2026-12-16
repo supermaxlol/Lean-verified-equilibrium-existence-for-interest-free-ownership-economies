@@ -68,7 +68,7 @@ one-good, one-sector constant path is a joint equilibrium for
 every positive scale, so the predicate is non-vacuous.
 
 **Built on.** Stage 909 `ConstrainedShares.saveStep` (ownership
-successor and the scale NEGATIVE). No separate draft is imported;
+successor and the scale NEGATIVE). no neighbouring stage is imported;
 Stages 1677--1679 (κ scale fibre and normalisation), 1749
 (residual list) and 1656 (PARTIAL compute-regime tuple) are the
 audit context this definition answers, not dependencies.

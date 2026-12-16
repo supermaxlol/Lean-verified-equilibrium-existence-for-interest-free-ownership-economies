@@ -4,8 +4,8 @@
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
 Stage 1626: `SubsystemSolutionsNeedNotCompose`. This is a separate
-draft in `drafts-1617-1666/`; it is not integrated into the formal
-library and not published. It is the NEGATIVE capstone of Gate A:
+draft in `drafts-1617-1666/`; it is integrated in v2.33 into the formal
+library and integrated in v2.33. It is the NEGATIVE capstone of Gate A:
 household, firm and issuance solutions can each exist, uniquely, for
 every supplied input, and pairwise, with no common fixed point.
 Stage 1625 is dropped as a duplicate and is not created here.
@@ -68,8 +68,7 @@ exactly that the three solution conditions have no common point.
   `α = β = δ = 1 / 2` the stationary saving share pinned by
   household choice is `LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)
   = 1 / 6`, while stationary capital replacement at capital-output
-  ratio `1` requires saving share `δ * 1 = 1 / 2`. No stationary
-  joint equilibrium at that ratio satisfies both, although each
+  ratio `1` requires saving share `δ * 1 = 1 / 2`. The stationary ratio in the pin is `1 / 3`. This check uses `K / Y = 1`. It shows only that the two stated share requirements differ at that checked ratio, although each
   subsystem trajectory exists on its own. This is stated as a
   numeric obstruction only; the stationary pinning theorem itself
   is Stage 1106 and is not re-derived here.

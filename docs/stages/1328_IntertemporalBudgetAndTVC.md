@@ -1,6 +1,6 @@
 # Stage 1328 — IntertemporalBudgetAndTVC
 
-**Status: PARTIAL.** Draft only, not compiled; CI is the first compiler.
+**Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library.
 Milestone 3 (1327–1331), target 1328, per
 `CLOSURE_1317_1366_MAP.md`: base 1272 TVC derived on 1271 paths,
 1149 budget path; gap was budget-to-stock linkage on the canonical

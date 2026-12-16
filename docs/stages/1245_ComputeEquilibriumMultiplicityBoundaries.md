@@ -4,7 +4,7 @@
 identification boundaries at the landed results. No sampling or
 statistical identification is claimed: identification here is the
 fibre of a named observables map inside the model. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation at the v2.36 candidate
 gate.
 
@@ -134,7 +134,7 @@ number about a real economy.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 `obtain` destructuring the `let`-form conclusions of
 `tied_split_not_pinned` and `ties_not_pinned`, with the exhibited
 update terms then matched against let-bound variables by defeq;

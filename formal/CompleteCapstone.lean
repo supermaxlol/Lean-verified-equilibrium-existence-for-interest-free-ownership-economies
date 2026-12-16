@@ -11,13 +11,13 @@ import FormulaReleaseGate
 # Complete capstone, honest label (Stage 1758)
 
 Integrated in v2.34. Base is v2.33 through
-Stage 1666 plus separate drafts 1667--1725 in this directory. Verdicts
+Stage 1666 plus integrated stages 1667--1725 in this directory. Verdicts
 for Stages 1726--1748 (extension/scope/generality) were not in evidence
 when this block was drafted, so no stage here certifies them closed.
 Kill criterion throughout: a coordinate that is supplied, residual, or
 uncertified makes the relevant label PARTIAL; unidentified tuples are
 never conjoined to manufacture completeness. This file imports no
-separate draft; exact base module/theorem reuse is recorded in
+Integrated stage; exact base module/theorem reuse is recorded in
 `OVERLAP_AUDIT_1749_1758.md`.
 
 **Headline.** `complete_capstone_PARTIAL`: what is proved, and what
@@ -50,7 +50,7 @@ interface restatement, counted as bridge reuse in
 9. Heterogeneous agents/firms, dynamic entry/exit with free-entry condition, and ESC canonical join inside the closure tuple (gap-audit scope items; 1718/1719/1722 drafts uncertified here).
 10. Multi-sector and post-wage coordinates and stability/convergence restated at derived s/kappa/m and binding price in closure coordinates (1723--1725 drafts uncertified here).
 11. Extension 1726--1728, scope 1729--1738 (continuum, money/banking, open economy, demographics, resources, AI agents, calibration, measurement, complexity) and generality 1739--1748 verdicts not in evidence at drafting.
-12. Process gates unearned in a separate draft: docs/About sync at integration, CI cache-sequence fix in the workflow, external review, empirical protocol (stopped scope), full build/axiom/manifest/release gates.
+12. Process gates unearned in a Integrated stage: docs/About sync at integration, CI cache-sequence fix in the workflow, external review, empirical protocol (stopped scope), full build/axiom/manifest/release gates.
 
 **Supplied vs derived.**
 

@@ -1,8 +1,10 @@
 # Stage 1591 — ReproductiveKernelExistence
 
-# ReproductiveKernelExistence (Stage 1591)
+# Reproductive kernel statement (Stage 1591)
 
-TEER roadmap 1517--1616, Stage 1591: `ReproductiveKernelExistence`. Separate draft, not
+Status: PARTIAL. The headline assumes `s0 ∈ KernelAt T`. It does not prove kernel existence from primitives.
+
+TEER roadmap 1517--1616, Stage 1591: `ReproductiveKernelExistence`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

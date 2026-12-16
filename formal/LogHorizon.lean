@@ -23,7 +23,7 @@ So a household that looks `n` periods ahead behaves exactly like the one-period 
 limit `γ = β/(1−β)`. Looking one period ahead is no loss of generality for log utility with i.i.d. states.
 Not claimed: infinite-horizon optimality as a separate statement (only the limit of the finite-horizon rates);
 time-varying prices; other utilities.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset Filter Topology
 

@@ -15,7 +15,7 @@ unrelated stages). This stage makes population a state
 variable: three age stocks, Leslie transition, replacement
 threshold, stationary age structure, dependency, household
 formation, migration, demographic transition, dilution.
-Separate draft only; not integrated, not compiled locally
+stage integrated in v2.32 only; integrated in v2.32, not compiled locally
 (no local Lean toolchain/oleans), no compile claim.
 Neighbouring Milestone 12 stages prose-cited only, not
 imported.
@@ -151,7 +151,7 @@ optimal population/migration policy; empirical calibration.
 Net migration proportional to adults; a constant absolute
 inflow appears only in the one-off NEGATIVE fixed point.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check. Main risks:
 `div_lt_div_iff`/`lt_div_iff₀`/`div_eq_iff` names and
 argument order; structure-update projections in

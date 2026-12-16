@@ -6,7 +6,7 @@ Integrated in v2.34. Base is v2.33 through Stage 1666:
 Stage 1118 is Markov/full-depreciation, Stage 1193 is stochastic
 partial depreciation. This file composes named published base
 theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft.
+imports no neighbouring stage.
 
 **Kill criterion applied.** A general stochastic joint fixed point
 with `σ ≠ 1`, heterogeneous patience and history-dependent

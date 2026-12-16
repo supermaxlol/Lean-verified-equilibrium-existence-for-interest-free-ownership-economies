@@ -3,8 +3,8 @@
 # Firm best-response correspondence (Stage 1620)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1620:
-`FirmBestResponseCorrespondence`. Separate draft; not integrated into
-the formal library and not published. Classified BRIDGE by the overlap
+`FirmBestResponseCorrespondence`. stage integrated in v2.33; integrated in v2.33 into
+the formal library and integrated in v2.33. Classified BRIDGE by the overlap
 audit: the firm/operator correspondence already exists (Stage 1239),
 joint firm-operator optimality already exists (Stage 1319), and
 continuous production-set supply already exists (Stage 248). This file

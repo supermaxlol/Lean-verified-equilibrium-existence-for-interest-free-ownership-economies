@@ -1,6 +1,6 @@
 # Stage 1158 — Strategic compute competition
 
-**Status: PARTIAL.** Draft; not yet compiled in the library (Stage 1154
+**Status: PARTIAL.** Integrated in v2.31; compiled in the library (Stage 1154
 must land first for `CostBasedComputeDispatch`). The module was checked
 against stubbed signatures of the Stage 1154/1133 imports it cites and
 compiled clean there; CI on the integrated tree is the real check. No

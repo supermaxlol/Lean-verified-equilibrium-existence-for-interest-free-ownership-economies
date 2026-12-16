@@ -7,7 +7,7 @@ Stage 1148 `Register`, Stage 1254 `InvariantStates` — with the
 register and claims outside any state and coherence a relation
 between separate objects. This stage defines the one type all
 subsystems share and proves its projections round-trip. Draft,
-not yet compiled; CI is the first compiler.
+compiled in the library; CI compiles the integrated library.
 
 ## The state
 

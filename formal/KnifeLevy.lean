@@ -26,7 +26,7 @@ which Mathlib does not have. It does not: fixed times suffice.
       `0` infinitely often, almost surely.
 
 With stage 604 this closes exact return for lattice knife edges in Lean, except for 594's window recurrence,
-which enters as the hypothesis `hio`. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+which enters as the hypothesis `hio`. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology Finset

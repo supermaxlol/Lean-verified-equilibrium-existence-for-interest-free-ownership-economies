@@ -19,7 +19,7 @@ So households with different risk attitudes AND different beliefs meet in the sa
 Hypotheses are abstract (continuity, supergradient, directional derivative at points with positive value); for the
 CRRA certainty equivalent they hold where state wealth is positive (on paper; with risk aversion at least one this is
 automatic at positive value, below one it needs the usual Inada argument). Not claimed: price uniqueness.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

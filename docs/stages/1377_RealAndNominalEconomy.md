@@ -11,8 +11,8 @@ pool (`FinancingClaims.par_trilemma`,
 `FinancingClaims.units_value`) — all grep-verified in
 `formal/`, cited whole with named arguments in
 `cited_nominal_legs`. No landed stage states the real/nominal
-dictionary itself; this stage builds it. Separate draft only;
-not integrated, not compiled locally (no local Lean
+dictionary itself; this stage builds it. stage integrated in v2.32 only;
+integrated in v2.32, not compiled locally (no local Lean
 toolchain/oleans), no compile claim. Neighbouring Milestone
 13 stages prose-cited only, not imported.
 
@@ -117,7 +117,7 @@ redenomination — non-neutrality enters via fixed nominal
 claims, measured); no optimal inflation; quantity equation
 not claimed false, only undetermining alone.
 
-CI risk: draft separate, not integrated; integration build +
+CI risk: stage integrated, integrated in v2.32; integration build +
 axiom harvest are first full compiler check. Main risks:
 `show`-reduction of `redenominated`/structure-update
 projections (neutrality, quantity scaling, wage share);

@@ -19,7 +19,7 @@ graph: the equilibrium conditions (`CEq`: positive prices, Kuhn–Tucker, cleari
 weak inequalities in functions continuous where state wealth is positive. Compact range: holdings lie in
 `[0, K]`. Prices lie in the bounded supply-inverse range. State wealth is bounded above by output, and below by
 516's interior bound, which is continuous in the payoffs and so uniform on `τ ∈ [0, 1]`.
-Status: (i)–(iii) PROVED ON PAPER, Lean draft not yet compiled; instance verification PROVED ON PAPER. -/
+Status: (i)–(iii) PROVED ON PAPER, Lean draft compiled in the library; instance verification PROVED ON PAPER. -/
 noncomputable section
 open Set Filter Topology
 

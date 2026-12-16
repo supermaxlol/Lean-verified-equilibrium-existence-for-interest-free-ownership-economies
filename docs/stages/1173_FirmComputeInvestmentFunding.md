@@ -73,8 +73,8 @@ consolidation assumes aggregate operator cash is unchanged across the date
 and finance-in is exactly the allocated saving; relaxing either adds a
 cash-change term to the identity rather than changing its content.
 
-Compile status: draft, not yet compiled against the real import chain; CI is
-the first compiler. A stub-signature check of the exact module body (cited
+Compile status: draft, compiled in the library; CI is
+the integrated library build. A stub-signature check of the exact module body (cited
 results as axioms with their checked signatures) compiled clean with no
 warnings; residual risk is real-import signature drift only. Manifest,
 lakefile and axiom-log entries follow CI confirmation.

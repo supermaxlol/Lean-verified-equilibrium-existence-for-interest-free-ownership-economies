@@ -4,8 +4,7 @@
 input price vector `q` that Stage 1174 and the Stage 1320 draft
 take as supplied is derived here as the goods price vector of
 an input-producing network, and goods, labour and compute clear
-at that vector. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+at that vector. Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 ## Objective and division of labour with Stage 1320
@@ -132,8 +131,7 @@ named for 1120). 1247/1255 and the 1320 draft are prose only.
 - Fixed proportions `a`; no substitution between inputs, so
   relative input prices do not move quantities within the date.
 - One date; no dynamics, no chosen labour or basket.
-- Not compiled; no local Lean toolchain, CI is the first
-  compiler. Main fix-forward spots: definitional unfolding of
+- Not compiled; no local Lean toolchain, CI compiles the integrated library. Main fix-forward spots: definitional unfolding of
   `vecMul` in `show` steps; `Finset.sum_pos'` argument form;
   anonymous-constructor flattening in the headline and package
   `refine`s and the `∃!` destructuring of `network_prices`;

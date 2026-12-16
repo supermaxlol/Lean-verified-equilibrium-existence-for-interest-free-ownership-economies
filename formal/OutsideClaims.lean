@@ -16,7 +16,7 @@ still evolve with the full units.
 (iv)  `balanceC`: over time, owners' accounts close net of operating costs AND outside claims.
 
 The outside claimants are outside the household sector (as in 507). Their receipts leave the loop.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

@@ -3,13 +3,13 @@
 # Firm, issuance and ownership fixed point (Stage 1646, Gate C)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1646:
-`FirmIssuanceOwnershipFixedPoint`. Separate draft; not integrated
-into the formal library and not published. Classified COMPOSE by
+`FirmIssuanceOwnershipFixedPoint`. stage integrated in v2.33; integrated in v2.33
+into the formal library and integrated in v2.33. Classified COMPOSE by
 the overlap audit, and the second stopping point: new only if
 investment is financed by derived saving and issuance and ownership
 reproduces at the same tuple with clearing prices, differentiated
 from the compute-regime same-tuple legs of Stage 1321. The draft
-stages 1637--1645 are separate drafts and are not imported; this
+stages 1637--1645 are stages integrated in v2.33 and are not imported; this
 file composes their named published base theorems directly, at one
 date `t` of one Stage 1321 deterministic equilibrium tuple, joined
 to the Stage 1024 economy by one named identification hypothesis.

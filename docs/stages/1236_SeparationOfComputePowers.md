@@ -5,8 +5,8 @@ form. Separation is proved as a property of a supplied role
 assignment, with each gate leg carried in quantified form; it is
 not a general equilibrium existence theorem with endogenous rules
 (Wave 10, Stage 1244), and it does not prove that separated
-assignments arise or persist. Draft, not yet compiled; CI is the
-first compiler. Manifest, lakefile and axiom-log entries follow CI
+assignments arise or persist. Integrated in v2.31, compiled in the library; CI is the
+integrated library build. Manifest, lakefile and axiom-log entries follow CI
 confirmation at the v2.35 gate.
 
 ## What is proved

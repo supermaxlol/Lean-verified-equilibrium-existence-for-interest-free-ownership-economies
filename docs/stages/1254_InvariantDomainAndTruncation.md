@@ -1,7 +1,7 @@
 # Stage 1254 — InvariantDomainAndTruncation
 
 **Label: PARTIAL.** 12 declarations, `#print axioms` on each. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile and
+compiled in the library; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective

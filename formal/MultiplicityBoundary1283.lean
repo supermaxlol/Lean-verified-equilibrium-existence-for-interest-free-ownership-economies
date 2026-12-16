@@ -9,7 +9,7 @@ import CRRAMultiplicity
 # Multiplicity boundary 1283 (Stage 1691)
 
 Roadmap closure 1667--1696, Milestone 48, Stage 1691:
-`MultiplicityBoundary1283`. Integrated in v2.34. Classified BRIDGE by the overlap audit: draft Stage
+`MultiplicityBoundary1283`. Integrated in v2.34. Classified BRIDGE by the overlap audit: Stage
 1652 already downgraded the Stage 1283 exhibit inside the joint
 sequence. This stage states the price-side boundary exactly: the
 scalar exhibit has two zeros, neither is an equilibrium (goods

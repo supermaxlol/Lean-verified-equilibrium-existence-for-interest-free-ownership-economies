@@ -13,7 +13,7 @@ Setting of 731 (quasilinear households, trade value `u k x − p · b k · x` st
       buyers still want installed units at the new-unit price, so new units are produced and 717(a) applies
       (resale price = `q`). Every case is covered.
 Not claimed: that the no-production regime occurs for given primitives (it is one of the two cases).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Set

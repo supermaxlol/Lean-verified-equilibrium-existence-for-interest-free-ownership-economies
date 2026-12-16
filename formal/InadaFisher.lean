@@ -23,7 +23,7 @@ For CRRA with risk aversion `γ ∈ (0, 1)`: `P k` = holdings with positive weal
 concavity is 660 `M_concave`; at a holding with zero wealth in such a state `s`, any issue `j` paying in `s` has
 `z j = 0`, and `M(z + t e_j) − M z ≥ c t^{1−γ}` with `c > 0` (convexity of `S ↦ S^{1/(1−γ)}`), so the slope is at
 least `c t^{−γ} → ∞` (on paper; the abstract theorem is in Lean). This closes 661's "Inada argument (paper only)".
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

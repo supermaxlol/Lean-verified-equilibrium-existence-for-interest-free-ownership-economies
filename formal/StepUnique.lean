@@ -17,7 +17,7 @@ In 654 household `h` facing anticipated aggregate `A` saves `σ_h(A)`, the uniqu
       step exists and is unique.
 
 Not claimed: uniqueness when `a` rises with `A` (increasing returns to pooling); then multiple steps are possible.
-No derivatives are used. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+No derivatives are used. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

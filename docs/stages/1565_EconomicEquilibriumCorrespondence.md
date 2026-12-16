@@ -2,7 +2,7 @@
 
 # EconomicEquilibriumCorrespondence (Stage 1565)
 
-TEER roadmap 1517--1616, Stage 1565: `EconomicEquilibriumCorrespondence`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1565: `EconomicEquilibriumCorrespondence`. stage integrated in v2.33, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
 `OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
 the existing programme, so this file is reduced to a bridge/interface

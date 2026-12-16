@@ -16,7 +16,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `supplied_derived_final_audit_PARTIAL` composes Stage 1318 `kappa_not_identified_on_path` (κ only up to scale / alternative weights) with the constant-share obstruction: the final audit verdict is that `κ` and constant `s` are not derived on path.

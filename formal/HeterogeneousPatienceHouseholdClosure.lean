@@ -11,8 +11,8 @@ import HeterogeneousCRRA
 # Heterogeneous-patience household closure (Stage 1635)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1635:
-`HeterogeneousPatienceHouseholdClosure`. Separate draft; not integrated
-into the formal library and not published. Classified BRIDGE by the
+`HeterogeneousPatienceHouseholdClosure`. Integrated stage; integrated
+into the formal library and integrated. Classified BRIDGE by the
 overlap audit: heterogeneous-patience dynamics already exist (Stage
 1181), their identification with the joint saving path already exists
 (Stage 1259), and heterogeneous-CRRA equilibrium uniqueness already

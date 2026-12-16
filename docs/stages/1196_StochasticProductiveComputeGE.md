@@ -155,7 +155,7 @@ shock law is derived except stationary laws/means from Stages
 
 ## Risks / not compiled
 
-No local build attempted; CI is the first compiler, and Stage 1193
+No local build attempted; CI compiles the integrated library, and Stage 1193
 must land first. Likely fix-forward spots: (1) worked-example
 `fin_cases`/`norm_num [Fin.sum_univ_two]` evaluation of `if s = 0`
 on `Fin 2` literals, and the `LawSolvent` negation step;

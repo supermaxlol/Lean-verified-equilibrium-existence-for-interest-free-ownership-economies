@@ -14,7 +14,7 @@ payoff) and/or raises the lump sum (pooled share of others' savings, surplus).
 
 With 654 (existence) and 655 (`A > 0`), the step with foreseen surplus exists, is positive and is unique when the
 lump-sum-to-return ratio is nondecreasing in the aggregate. Not claimed: uniqueness without that monotonicity.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

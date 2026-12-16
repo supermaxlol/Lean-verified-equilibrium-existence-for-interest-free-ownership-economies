@@ -2,8 +2,8 @@
 
 **Status: PARTIAL.** Restricted-form multi-project clearing given
 supplied demand forms, cash-flow processes, state prices and the
-institutional rules of Stages 1207–1215. Draft, not yet compiled;
-CI is the first compiler. This stage closes Wave 7 (endogenous
+institutional rules of Stages 1207–1215. Integrated in v2.31, compiled in the library;
+CI compiles the integrated library. This stage closes Wave 7 (endogenous
 productive finance); the v2.34 release gate follows it and is not
 executed here.
 

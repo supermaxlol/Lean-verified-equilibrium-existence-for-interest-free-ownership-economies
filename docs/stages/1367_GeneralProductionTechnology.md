@@ -1,7 +1,7 @@
 # Stage 1367: General production technology
 
 **Status: PARTIAL.** Milestone 11 (general production theory),
-first stage. Separate draft only: not integrated, no repo
+first stage. stage integrated in v2.32 only: integrated in v2.32, no repo
 edits. The landed programme's production side is Cobb--Douglas
 (Stage 1005 two-factor, Stage 1167 three-factor with compute);
 this stage states the general technology axioms that form is an
@@ -138,7 +138,7 @@ owners.
 
 ## CI risks
 
-Not compiled: no local oleans, draft stays separate; the
+Not compiled: no local oleans, stage is integrated; the
 integration build and axiom harvest are the first full compiler
 check. 1,126 lines, 28 declarations, 28 qualified
 `#print axioms` lines. Main risks, in order:

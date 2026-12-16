@@ -17,7 +17,7 @@ or the log case `Σ π log w`. 660's `saving_unique` gives a unique amount saved
 (iv)  `portfolio_unique`: if no portfolio is redundant (`Rz = Rz'` forces `z = z'`), the portfolio is unique.
 
 Not claimed: uniqueness with redundant issues (then only state wealth is pinned down, which is all that matters
-for payoffs). Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+for payoffs). Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

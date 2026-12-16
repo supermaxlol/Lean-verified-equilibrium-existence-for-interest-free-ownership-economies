@@ -3,8 +3,8 @@
 # Firm production and investment choice (Stage 1558)
 
 TEER roadmap 1517--1616, Milestone 35 (1557--1566), endogenous economic coordination, Stage 1558: `FirmProductionAndInvestmentChoice`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Derive firms' production, factor demand, investment and retained earnings.
 
 Overlap: landed `FirmSupply`, `CapacityReplacement` and `ContractsToProduction` already derive firm supply and replacement; this file is a bridge/interface layer joining retained-profit and replacement-gap accounting to the landed replacement path.

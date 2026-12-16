@@ -3,8 +3,8 @@
 # Transition saving rule bridge (Stage 1629)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1629: `TransitionSavingRule1117Bridge`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1629: `TransitionSavingRule1117Bridge`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: the nonconstant transition saving rule
 already exists (Stage 1117), its log-policy engine already exists
 (Stage 1116), feeding that rule into household budgets and aggregate

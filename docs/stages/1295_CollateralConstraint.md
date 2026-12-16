@@ -74,7 +74,7 @@ rounds, any number about a real economy.
 
 ## Risks
 
-Not compiled; CI is the first compiler (1292 is itself a draft).
+Not compiled; CI compiles the integrated library (1292 is itself a draft).
 Fix-forward spots: `norm_num` matrix-entry reduction in
 `collateral_witness` (including `DebtTermsValid` membership and the
 `Fin 1` subscription sum), `simp [min_eq_right …]` closings in the

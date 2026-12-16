@@ -105,7 +105,7 @@ at matched primitives. Not proved here: comparison inside the canonical joined e
 rankings across benchmarks beyond stationary consumption; Ramsey/golden existence beyond
 the landed stationary statements; incomplete-markets or OLG results beyond the landed
 one-date and stationary forms; comparisons with endogenous price, share or ownership-path
-adjustment across benchmarks. Draft, not integrated; compiler verification is by CI.
+adjustment across benchmarks. Integrated; compiler verification is by CI.
 
 **Not claimed.** No welfare ranking of the benchmarks: higher golden stationary
 consumption is not a welfare statement, and the Ramsey stock below it is not an
@@ -567,7 +567,7 @@ to the power minus one. -/
 theorem log_hasDeriv (c : ℝ) (hc : 0 < c) :
     HasDerivAt Real.log (c ^ (-(1 : ℝ))) c := by
   have h := Real.hasDerivAt_log hc.ne'
-  rwa [Real.rpow_neg_one] 
+  rwa [Real.rpow_neg_one]
 #print axioms BenchmarkEconomicModels.log_hasDeriv
 
 /-- **OLG existence is exactly the Samuelson condition** (Stage 369 `exists_iff`, cited,

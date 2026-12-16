@@ -16,7 +16,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `common_correspondence_PARTIAL` extracts settlement, unit-cost price and simplex legs at one date/tuple from Stage 1321 `same_tuple_legs` (the Stage 1617 tuple legs). A correspondence fixed-point theorem beyond these legs is not proved here.

@@ -4,7 +4,7 @@
 
 Integrated in v2.34. Residual 4 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1779. This file
-imports no separate draft; in particular the canonical joint tuple
+imports no neighbouring stage; in particular the canonical joint tuple
 of Stage 1770 and the deterministic existence theorem of
 Stage 1771 are not available to import, so the degenerate
 restriction below is proved for the derived objects themselves

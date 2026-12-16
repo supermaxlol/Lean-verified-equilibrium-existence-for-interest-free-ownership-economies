@@ -3,7 +3,7 @@
 # Regime comparison kernel (Stage 1472)
 
 Full Formula roadmap 1467--1516, Stage 1472: `RegimeComparisonKernel`. Separate
-draft, not integrated into the formal library. It composes the
+draft, integrated into the formal library in v2.33. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
 overlaps a landed result, that result is bridge_headline as a bridge leg

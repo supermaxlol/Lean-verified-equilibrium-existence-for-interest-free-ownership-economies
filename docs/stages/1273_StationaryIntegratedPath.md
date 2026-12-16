@@ -52,7 +52,7 @@ uniqueness, governance inside loop, 1186 aggregates stationary.
 
 ## Risks
 
-Not compiled; CI first compiler. `stationary_balances`
+Not compiled; CI integrated library build. `stationary_balances`
 `linarith` relies on anonymous-selection projections reducing
 to `alloc`/`invCOf` atoms in the `StepWith` equations.
 Component index for Euler leg of 1184 `stationary_aggregates`

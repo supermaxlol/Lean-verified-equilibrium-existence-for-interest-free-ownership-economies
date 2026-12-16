@@ -1,8 +1,8 @@
 # Stage 1358: Comparative statics and sensitivity
 
-Status: PARTIAL. Draft, not integrated. Compiler verification is by CI;
+Status: PARTIAL. Integrated in v2.32. Compiler verification is by CI;
 no local compile was available when this draft was written, so CI is the
-first compiler and the risks listed below are live until it runs.
+integrated library build and the risks listed below are live until it runs.
 
 ## What this stage does
 
@@ -144,7 +144,7 @@ Stage 922 `DepreciationGolden` (`kstar_d`, `kstar_d_pos`,
 
 ## CI risks
 
-No local compile was possible; CI is the first compiler. Specific
+No local compile was possible; CI compiles the integrated library. Specific
 risks, in rough order: `StrictAntiOn` application at `Set.Ioi`
 membership in `cstar_anti_price`; `field_simp` normal forms in the
 Lipschitz and floor-bound proofs; `nlinarith` hints in the threshold

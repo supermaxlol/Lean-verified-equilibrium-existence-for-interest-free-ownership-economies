@@ -5,7 +5,7 @@ discount supplied; floor preservation, closure exclusion, the unanimity
 condition and the appeal/separation join derived). 20 declarations
 (3 definitions, 1 structure, 9 theorems, 7 witness definitions),
 `#print axioms` on each. Not compiled at drafting — the import chain's
-oleans are not built locally, so CI is the first compiler. Imports
+oleans are not built locally, so CI compiles the integrated library. Imports
 `EndogenousAccess` (1268), `ComputeGovernanceAppeals` (1234),
 `SeparationOfComputePowers` (1236), `ComputeConstitutionalAmendments`
 (1230), `AmendmentCycles` (1267), plus `VotingRulesOnMenu` (1265) for

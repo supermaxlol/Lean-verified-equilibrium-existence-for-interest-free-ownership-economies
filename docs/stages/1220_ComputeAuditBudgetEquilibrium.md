@@ -5,8 +5,8 @@ payment form are supplied; the exact deterrence budget, least-cost
 allocation, short-budget incidence and financing identity are derived
 given them. Endogenous gain from Stage 1217 prices, a per-job penalty
 schedule, auditor market structure, and collectability of the slash
-against reachable assets are named open. Draft, not yet compiled; CI
-is the first compiler.
+against reachable assets are named open. Integrated in v2.31, compiled in the library; CI
+compiles the integrated library.
 
 ## What is proved
 

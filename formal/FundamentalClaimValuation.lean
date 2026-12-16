@@ -134,8 +134,8 @@ discounting, endogenous claim-price formation away from
 `par.ph`, and the join of the Stage 1210 state-price
 covariance leg to the canonical distribution (no
 identification of `sel.D` with the Stage 1126 owner claim is
-proved in the base) remain open. Draft, not yet compiled; CI
-is the first compiler. Manifest, lakefile and axiom-log
+proved in the base) remain open. Integrated in the integrated library, compiled in the library; CI
+compiles the integrated library. Manifest, lakefile and axiom-log
 entries follow CI confirmation.
 
 **Not claimed.** That the canonical equilibrium's

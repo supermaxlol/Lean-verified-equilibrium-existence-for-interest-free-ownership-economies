@@ -11,8 +11,8 @@ import LabourConverge
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
 Stage 1626: `SubsystemSolutionsNeedNotCompose`. This is a separate
-draft in `drafts-1617-1666/`; it is not integrated into the formal
-library and not published. It is the NEGATIVE capstone of Gate A:
+draft in `drafts-1617-1666/`; it is integrated into the formal
+library and integrated. It is the NEGATIVE capstone of Gate A:
 household, firm and issuance solutions can each exist, uniquely, for
 every supplied input, and pairwise, with no common fixed point.
 Stage 1625 is dropped as a duplicate and is not created here.

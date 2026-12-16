@@ -4,8 +4,8 @@
 1286 welfare sign flip, 1206 frontier no-scalarisation, draft
 1299 criterion dependence; gap: criteria comparison stated
 once, normatively explicit). This stage states the comparison
-once over a common allocation space. Draft, not integrated;
-draft Stage 1299 is context only and is not imported.
+once over a common allocation space. Integrated in v2.32;
+Stage 1299 is context only and is not imported.
 
 **Normatively explicit.** The choice of criterion —
 utilitarian sum, which weights, maximin floor, Pareto
@@ -164,9 +164,9 @@ maximin, no leximin; weighted threshold is two-agent;
 scalarisation NEGATIVE is the three-point nonconvex exhibit,
 not a general nonconvex-frontier theorem.
 
-CI risk: draft stays separate, not integrated, not compiled;
+CI risk: stage is integrated, integrated in v2.32, not compiled;
 no local oleans, so the integration build and axiom harvest
-are the first compiler check. Main risks: the quantified
+are the integrated library build check. Main risks: the quantified
 restatements in `cited_frontier_no_scalar_ranking` and
 `cited_welfare_sign_flip` matching their sources exactly
 (instance binders, implicit `κ`/`T`, transitive names

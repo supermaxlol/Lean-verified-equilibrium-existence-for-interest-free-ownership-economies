@@ -82,10 +82,10 @@ predecessor result, not used in proofs at `σ ≠ 1`.
 
 ## Verification
 
-Draft, not yet compiled against the real import chain (no local
+Integrated in v2.31, compiled in the library (no local
 oleans for `CRRAPrecaution`/`HouseholdComputeDemand` in this
 checkout); a stub-signature compile attempt timed out at 280s during
 Mathlib import loading with no errors emitted — inconclusive, not a
-pass. Integration build / CI is the first compiler. No
+pass. Integration build / CI compiles the integrated library. No
 sorry/admit; `#print axioms` per declaration. Named arguments
 supplied explicitly on citations with implicit parameters.

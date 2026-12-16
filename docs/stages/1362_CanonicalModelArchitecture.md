@@ -1,9 +1,9 @@
 # Stage 1362: Canonical model architecture
 
-Status: PARTIAL. Draft, not integrated. Compiler verification is by CI;
+Status: PARTIAL. Integrated in v2.32. Compiler verification is by CI;
 no local compile was available when this draft was written (no Lean
 binary and no oleans for the landed modules on this machine), so CI is
-the first compiler and the risks listed below are live until it runs.
+the integrated library build and the risks listed below are live until it runs.
 
 ## What this stage does
 
@@ -13,9 +13,9 @@ consolidation 1317/1318 completion plus orphan wiring. The measured
 audit behind the map counts 292 orphans sorted 196 intended leaves /
 23 superseded / 73 should-import, 105 stage modules in Stages 250–355
 of which 104 import no local module, and 184 identical one-line
-definition bodies shared by two or more modules. Draft Stage 1317
+definition bodies shared by two or more modules. Stage 1317
 explicitly leaves the copy-equality lemmas for the 250–355 copies to
-this stage; draft Stage 1318 is household binding, not the
+this stage; Stage 1318 is household binding, not the
 consolidation re-route (the closure map absorbs consolidation
 1317/1318 into 1317 and this stage, with NEGATIVE non-survivors listed
 here). Neither draft is imported; both are prose antecedents only.
@@ -157,7 +157,7 @@ not imported (name collision with 257, itself a finding above).
 
 ## CI risks
 
-No local compile was possible; CI is the first compiler. Specific
+No local compile was possible; CI compiles the integrated library. Specific
 risks, in rough order: `decide` discharging `cleanRegistry_counts`,
 the duplicate-registry memberships and the witness rank/membership
 hypotheses (decidable bounded quantification over records with string

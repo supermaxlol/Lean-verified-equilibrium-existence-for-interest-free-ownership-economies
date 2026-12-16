@@ -21,7 +21,7 @@ of past states, and every start converges to it geometrically on every path. Wit
 stationary-law item. Not claimed: an explicit formula for the law.
 Note: stage 622 (EnvStationary) already gives the a.s./in-law version via windows; this stage is the
 pathwise, every-period-contribution special case.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Finset Filter MeasureTheory

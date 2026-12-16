@@ -105,7 +105,7 @@ indeterminacy join. Supplied throughout: constitution and
 menu, agenda and payoff channels (Stage 1253), identity
 assignment behind the vote cap (Stage 1231), the issuance-rate
 path, and the `par.κ = par.βi` identification where Stage 1257
-uses it. Draft, not yet compiled; CI is the first compiler.
+uses it. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 

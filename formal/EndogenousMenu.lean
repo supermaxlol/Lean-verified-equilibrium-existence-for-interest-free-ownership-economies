@@ -23,7 +23,7 @@ from outside.
 Not claimed: resale or salvage of written-off units (failure-priced wind-down with recovery is 683); projects
 opening because of prices rather than capacity; a menu that never shrinks (capacity can fall through depreciation,
 and then projects can close).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

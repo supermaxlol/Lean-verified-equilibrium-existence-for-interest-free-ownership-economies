@@ -9,7 +9,7 @@ savings, beliefs and the covering payoff `r0`; ceilings on payoffs, total saving
 capacities), if every `τ` has exactly one period equilibrium `f τ`, then `f` is continuous.
 Proof: 724 puts every equilibrium above the floor `ε` and inside a compact box; 722 makes the floored equilibrium
 graph closed; 651 `cont_of_unique` does the rest. No continuity or compactness hypothesis on equilibria is left.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Set

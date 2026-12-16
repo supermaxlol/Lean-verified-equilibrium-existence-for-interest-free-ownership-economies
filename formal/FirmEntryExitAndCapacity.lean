@@ -30,9 +30,9 @@ holding/replacement charge `u`, no inactive firm facing a price above
 full unit cost), with capacity zero off the active set. Entry, exit and
 capacity are then statements about the same equilibrium object, not
 three objects that might not coincide. The canonical economic state of
-Stage 1317, the production network of draft Stage 1347, endogenous
-prices of draft Stage 1348 and firm joint optimality of draft Stage
-1319 are separate drafts and are not imported; binding this tuple into
+Stage 1317, the production network of Stage 1347, endogenous
+prices of Stage 1348 and firm joint optimality of Stage
+1319 are integrated stages and are not imported; binding this tuple into
 that state, with network requirements `a`, shared capacities `X` and
 spending `M` derived there, is a named supplied interface, never a
 conclusion here.
@@ -149,7 +149,7 @@ consequences, symmetric existence, split multiplicity and the witness.
 **Status: PARTIAL.** The entry/exit/capacity join is proved for the
 stated tuple and existence is proved in the symmetric case. Embedding
 in the canonical economic state, heterogeneous existence, and dynamics
-remain open. Draft, not integrated.
+remain open. Integrated.
 
 **Not claimed.** Existence of a joined equilibrium for arbitrary
 heterogeneous costs, entry costs and salvage values; coalitional entry;

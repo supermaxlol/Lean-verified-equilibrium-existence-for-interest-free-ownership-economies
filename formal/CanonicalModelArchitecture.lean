@@ -121,7 +121,7 @@ outside a draft), deleting/renaming the Stage 260/278 inlined
 copies, wiring the 73 should-import orphans, confirming the
 23 superseded ones, or that the four records here are the
 repository's actual import graph -- they model it, with audit
-counts in prose. Draft, not integrated; CI is first compiler.
+counts in prose. Integrated; CI compiles the integrated library.
 
 **Not claimed.** Not every duplicated definition equals its
 canonical form (the unboxed budget is proved not to; other

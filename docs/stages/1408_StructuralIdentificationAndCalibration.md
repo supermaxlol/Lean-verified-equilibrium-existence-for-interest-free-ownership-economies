@@ -9,7 +9,7 @@ covering capacity unique (`ReserveChoice.covers_iff`,
 payment pays exactly assets (`FinancingClaims.units_value`,
 `nav_total`); money's price return and real wealth identity
 (`EndogenousMoney.price_return`, `cons_id`) — grep-verified
-in `formal/`. Separate draft only; not integrated, no repo
+in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1407, 1409–1411 prose-cited
 only, not imported. **No data in hand and none claimed**;
 moments are supplied numbers under stated equations.
@@ -125,7 +125,7 @@ matched comparison at calibrated parameters (1410);
 out-of-sample validation (1411); join to landed GE; no real
 numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `ReserveChoice.covers`/
 `covers_iff`/`best_worst_case` implicit-binder transcription;

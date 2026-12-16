@@ -12,7 +12,7 @@ stage deriving the payment medium as an equilibrium object.
 This stage derives it, keeping unit of account (face one),
 means of settlement (acceptance, circulation, netting,
 finality) and financing (productive backing whose return
-funds the issuer) apart. Separate draft only; not
+funds the issuer) apart. stage integrated in v2.32 only; not
 integrated, not compiled locally (no local Lean
 toolchain/oleans), no compile claim. Neighbouring stages
 prose-cited only, not imported.
@@ -131,7 +131,7 @@ medium; join to landed GE; any optimal issuance/fee/reserve/
 netting policy or real payment-system number. Linear network
 benefit and expected-loss discount are modelling choices.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check. Main risks:
 `div_lt_div_iff₀`/`le_div_iff₀`/`div_lt_div_of_pos_right`
 forms; `field_simp`+`ring` on threshold factorisation,

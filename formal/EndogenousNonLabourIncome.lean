@@ -9,8 +9,8 @@ import EndogenousLabourAndHours
 # Endogenous non-labour income (Stage 1628)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1628: `EndogenousNonLabourIncome`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1628: `EndogenousNonLabourIncome`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: dated dividend income inside the hours
 decision already exists (Stage 1179), mass-weighted dividend income
 exhausting the rent bill already exists (Stage 1248), and stationary

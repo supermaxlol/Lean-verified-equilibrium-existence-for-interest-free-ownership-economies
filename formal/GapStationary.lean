@@ -25,7 +25,7 @@ unbounded (they are geometric when good windows are the only ones with contribut
       stationary law of share vectors, and from every share vector the chain converges to it in law.
 
 This closes the unbounded-gaps case left OPEN in stages 610 and 619, for i.i.d. windows. Dependence across windows
-is not covered. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+is not covered. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter Finset

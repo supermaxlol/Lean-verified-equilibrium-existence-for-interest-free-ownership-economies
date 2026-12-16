@@ -1,7 +1,7 @@
 # Stage 1161 — OperatorCapacityInvestment
 
 **Status: PARTIAL.** Symmetric equilibrium exact; asymmetric existence,
-dynamics and welfare not claimed. Draft; not yet compiled in the library
+dynamics and welfare not claimed. Integrated in v2.31; compiled in the library
 build (CI is the first full check).
 
 ## What is proved

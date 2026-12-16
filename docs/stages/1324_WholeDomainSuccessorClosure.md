@@ -8,8 +8,7 @@ core gap of the programme. This stage characterises the
 viability kernel (maximal successor-closed subset) instead of
 forcing every feasible state viable, and shows whole-domain
 closure over the unmodified Stage 1254 domain is false, not
-merely unproved. Draft, not compiled; CI is the first
-compiler.
+merely unproved. Draft, not compiled; CI compiles the integrated library.
 
 ## Kernel characterisation
 

@@ -20,7 +20,7 @@ grep-verified in `formal/`, cited whole with named
 arguments for section-implicit parameters in
 `cited_agency_legs`. No landed stage states the
 principal–agent problem as one object; this stage builds
-it. Separate draft only; not integrated, no repo edits
+it. stage integrated in v2.32 only; integrated in v2.32, no repo edits
 or commits. Neighbouring Milestone 14 stages
 prose-cited only, not imported.
 
@@ -153,7 +153,7 @@ reputation, adverse selection, agent–auditor collusion,
 competition for agents; no join to landed GE; no
 real-economy numbers.
 
-CI risk: draft separate, not integrated, not compiled
+CI risk: stage integrated, integrated in v2.32, not compiled
 locally (no Lean toolchain / landed oleans in this
 workspace); integration build + axiom harvest are the
 first full compiler check. Main risks:

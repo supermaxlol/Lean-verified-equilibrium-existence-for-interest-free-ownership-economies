@@ -4,7 +4,7 @@
 
 Integrated in v2.34. Residual 10 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1778. This file
-imports no separate draft; in particular the canonical joint tuple
+imports no neighbouring stage; in particular the canonical joint tuple
 of Stage 1770 is not available to import, so the projection
 discipline below is stated locally and must be re-stated as a
 projection of that tuple at integration. Legs proved in draft

@@ -4,7 +4,7 @@ Label: **PARTIAL** (funding threshold and transports proved as
 stated; buffer, values and exit cost supplied primitives, no
 buffer accumulation dynamics derived).
 16 declarations, each with qualified `#print axioms`.
-Module: `BufferStarvation.lean` (draft; CI is first compiler).
+Module: `BufferStarvation.lean` (draft; CI compiles the integrated library).
 
 ## Question
 

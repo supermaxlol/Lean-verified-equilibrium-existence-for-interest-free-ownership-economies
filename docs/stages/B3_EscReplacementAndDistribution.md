@@ -3,8 +3,7 @@
 **Status: PARTIAL.** The milestone theorem is closed under its stated hypotheses,
 but prices, metering, admission, the reserve policy shape and ownership shares are
 supplied, the buyer is assumed to pay what settles, and settlement is not truth
-without the Stage 1143 audit condition. Draft, not yet compiled; CI is the first
-compiler.
+without the Stage 1143 audit condition. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
 
 ## What is proved
 

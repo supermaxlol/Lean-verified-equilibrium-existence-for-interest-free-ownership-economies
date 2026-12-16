@@ -1,8 +1,10 @@
 # Stage 1586 — InstitutionalReproductionProposition
 
-# InstitutionalReproductionProposition (Stage 1586)
+# Institutional reproduction proposition (Stage 1586)
 
-TEER roadmap 1517--1616, Stage 1586: `InstitutionalReproductionProposition`. Separate draft, not
+Status: PARTIAL. The proved headline is an energy-allocation optimum. It is not a general institutional reproduction theorem.
+
+TEER roadmap 1517--1616, Stage 1586: `InstitutionalReproductionProposition`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

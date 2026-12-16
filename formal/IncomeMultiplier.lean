@@ -14,7 +14,7 @@ So with income, decentralising the planner needs household weights `S_h / φ_h`,
 allocation: a fixed point in the weights (Negishi), not 492's direct argument. Equilibrium existence with reserve
 income therefore stays OPEN; the storage asset (698/JointFailure) remains the proved route. This stage records the
 exact obstruction.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: A3 equilibrium with reserve income (748, 749).
 Update 2026-12-02: equilibrium with reserve income is proved in 748/749. Storage is no longer the only proved route.
 -/

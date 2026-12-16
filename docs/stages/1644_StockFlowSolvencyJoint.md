@@ -3,8 +3,8 @@
 # Stock-flow solvency, joint (Stage 1644)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1644:
-`StockFlowSolvencyJoint`. Separate draft; not integrated into the
-formal library and not published. Classified BRIDGE by the overlap
+`StockFlowSolvencyJoint`. stage integrated in v2.33; integrated in v2.33 into the
+formal library and integrated in v2.33. Classified BRIDGE by the overlap
 audit: the balance-sheet and no-double-counting interface over the
 ESC book already exists, and solvency machinery is not rebuilt.
 This file defines no stock, budget, reserve, liability or solvency

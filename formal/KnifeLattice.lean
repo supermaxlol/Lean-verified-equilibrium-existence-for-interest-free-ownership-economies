@@ -18,7 +18,7 @@ So for every lattice knife edge (moves `k h`, `k ∈ ℤ`, mean zero, some move 
 start infinitely often, almost surely; with stage 603, exact return holds exactly when moves are commensurate
 (lattice) and fails for incommensurate moves.
 
-Status: PROVED ON PAPER. Lean: (a) and (b) drafted here (not yet compiled); (c) needs the strong Markov property for
+Status: PROVED ON PAPER. Lean: (a) and (b) drafted here (compiled in the library); (c) needs the strong Markov property for
 independent periods, not in Mathlib, and is not formalized. -/
 noncomputable section
 open scoped BigOperators

@@ -4,7 +4,7 @@
 price regimes, budget feeding, conditional/stationary existence and both
 negative boundaries proved for the stated model; general existence (1244),
 strategic bidding (1158) and household demand feedback beyond 1146 are not
-claimed. Draft, not yet compiled in CI.
+claimed. Integrated in v2.31, compiled in CI.
 
 ## What it proves
 
@@ -56,7 +56,7 @@ Not claimed: entry (1157), bidding (1158), rationing (1159), tied rents
 separate theorem (full/slack regimes give its shapes; a named corollary
 can be added at integration), tie multiplicity along the path.
 
-## Compile risks (uncompiled draft)
+## Compile risks (integrated stage)
 
 - `price_regimes` full-regime algebra (`field_simp` then `linarith`) and
   the `hcap_ne` contradiction step may need reshaping.

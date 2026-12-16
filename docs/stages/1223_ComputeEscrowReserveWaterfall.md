@@ -7,7 +7,7 @@ parameters, waterfall dues and priority order, and owner shares.
 Custody and authentication of gate decisions are outside the model, as
 the escrow headers state; who sets the gate list, quorum and deadlines,
 and how those rules are amended, is Wave 9 governance. Draft, not yet
-compiled; CI is the first compiler.
+compiled; CI compiles the integrated library.
 
 ## What is proved
 

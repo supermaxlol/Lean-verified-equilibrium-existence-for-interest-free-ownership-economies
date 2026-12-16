@@ -107,7 +107,7 @@ shift. Derived: optimal reserve, quantile bracket, quantifier price gap,
 correlation cost monotonicity and its reserve counterexample, Chebyshev
 over-reserve gap, insolvent mass of the optimum.
 
-## Risks (not compiled; CI is first compiler)
+## Risks (not compiled; CI compiles the integrated library)
 
 - `cost_slope` pointwise case split and `Finset.sum_filter` tail
   conversion; `hdiff` sum manipulation.

@@ -16,7 +16,7 @@ bind, each holding is optimal among affordable holdings, values positive), not o
 
 Not claimed: price uniqueness for general concave `M` (true for CRRA by a dual argument on paper, not formalised);
 uniqueness of the allocation (it need not be unique: households with identical linear values can swap).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

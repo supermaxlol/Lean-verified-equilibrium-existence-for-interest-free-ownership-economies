@@ -14,7 +14,7 @@ import UnequalPatienceComputeGE
 Integrated in v2.34. Base is v2.33 through Stage 1666
 plus the 1667--1716 closure drafts (not imported). This file
 composes named published base theorems in-proof; it redefines no
-network, clearing or saving object and imports no separate draft.
+network, clearing or saving object and imports no neighbouring stage.
 
 **Headline.** `multi_sector_derived_coordinates_PARTIAL` restates
 Stage 1660 `multi_sector_joint_equilibrium_bridge` with the

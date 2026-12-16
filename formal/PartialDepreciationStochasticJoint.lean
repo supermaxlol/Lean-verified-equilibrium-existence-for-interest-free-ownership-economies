@@ -15,7 +15,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `partial_depreciation_stochastic_PARTIAL` composes Stage 1193 `clearing_every_history` (factor exhaustion at every history) with `saving_share_state_contingent` (full-depreciation regression of the state-contingent share). The stochastic tuple is not identified with the 1656 tuple.

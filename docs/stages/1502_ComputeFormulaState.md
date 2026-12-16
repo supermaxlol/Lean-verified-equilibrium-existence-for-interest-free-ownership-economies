@@ -3,8 +3,8 @@
 # Compute ownership inside the state (Stage 1502)
 
 Roadmap 1467--1516 (Full Formula), Stage 1502: `ComputeFormulaState`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+stage integrated in v2.33 for that roadmap; it is integrated in v2.33 into the formal
+library and it does not claim the neighbouring stages, which are
 mentioned in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -21,7 +21,7 @@ numbers. The landed leg is used in the bridge headline, not re-derived.
 **Supplied:** stated ordinary capital and stated compute capacity, read through landed accessors in prose.
 **Derived:** the compute share bounds and the NEGATIVE.
 
-**Built on.** `CanonicalEconomicState`, wired into the headline; neighbouring draft stages
+**Built on.** `CanonicalEconomicState`, wired into the headline; neighbouring stages
 1467--1516 are prose-mentioned only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

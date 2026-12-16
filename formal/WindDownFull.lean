@@ -23,7 +23,7 @@ bucket of size `φD`:
 
 So failure, its wind-down and its pricing are inside stage 524 for every risk aversion, tilt and pooling rate.
 This closes the item left OPEN by 538/543/552 and the 524 re-check left by 649.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

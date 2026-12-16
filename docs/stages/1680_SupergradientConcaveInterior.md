@@ -3,7 +3,7 @@
 # Supergradient, concave interior (Stage 1680)
 
 Roadmap closure 1667--1696, Milestone 47, Stage 1680:
-`SupergradientConcaveInterior`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Draft Stage
+`SupergradientConcaveInterior`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Stage
 1634 discharged supergradient existence only on the interior CRRA
 subclass (Stage 297 `LucasTransversality.power_sg_nonneg`), and
 Stage 1119 `ConcaveDecentral.planner_is_equilibrium` needs a

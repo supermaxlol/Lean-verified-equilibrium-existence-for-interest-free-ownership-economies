@@ -10,8 +10,8 @@ import MarkovPerfectGovernanceExistence
 # Governance inside joint equilibrium (Stage 1657)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1657: `GovernanceInsideJointEquilibrium`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1657: `GovernanceInsideJointEquilibrium`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: governed equilibrium exists (Stage
 1270), Markov-perfect governance existence exists (Stage 1337), and
 governance-production feedback closure exists (Stage 1339); the new

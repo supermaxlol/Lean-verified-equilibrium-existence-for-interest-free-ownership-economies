@@ -5,9 +5,9 @@
 Author: Shehzad Ahmed
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1622: `MarketClearingResidualMap`. Separate draft in
-`drafts-1617-1666/`; not integrated into the formal library, not
-published, and no neighbouring draft stage is claimed.
+Stage 1622: `MarketClearingResidualMap`. stage integrated in v2.33 in
+`drafts-1617-1666/`; integrated into the formal library in v2.33, not
+published, and no neighbouring Stage is claimed.
 
 **Classification: BRIDGE.** The excess-demand correspondence, its
 regularity, the derived clearing selection and the joint

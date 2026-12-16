@@ -7,8 +7,8 @@ read the bounds off the transition rules of one state. This
 stage does that reading: positivity, capacity, cash, reserve
 and solvency bounds derived from the Stage 1237 stock
 transitions and the Stage 1252 dated-stock transition, with
-each bound's exact hypothesis named. Draft, not yet compiled;
-CI is the first compiler.
+each bound's exact hypothesis named. Integrated in v2.32, compiled in the library;
+CI compiles the integrated library.
 
 ## The canonical-path interface
 

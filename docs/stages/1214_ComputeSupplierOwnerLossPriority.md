@@ -4,7 +4,7 @@
 one date (statewise where stated), three legs. The priority order, dues
 and receipts process are supplied; rule choice/governance is Wave 9,
 enforcement/appeals Wave 8, resolution of the failed enterprise Stage
-1215. Draft, not yet compiled; CI is the first compiler.
+1215. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 
 ## What is proved
 

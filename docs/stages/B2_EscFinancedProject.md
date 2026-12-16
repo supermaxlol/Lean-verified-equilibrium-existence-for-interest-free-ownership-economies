@@ -4,8 +4,8 @@
 but prices, costs and construction subscriptions are supplied, the buyer is assumed
 to pay what settles, and settlement is not truth (a certified false job funds the
 project identically to a real one, Stage B1 `false_job_funds`; joining financeability
-to truth needs the Stage 1143 audit deterrence condition). Draft, not yet compiled;
-CI is the first compiler.
+to truth needs the Stage 1143 audit deterrence condition). Integrated in the integrated library, compiled in the library;
+CI compiles the integrated library.
 
 ## What is proved
 

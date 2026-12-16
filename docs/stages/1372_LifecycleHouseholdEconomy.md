@@ -12,7 +12,7 @@ no landed stage assembles one age-indexed household that is
 young, then at peak earnings, then retired. This stage does
 that assembly: three ages (young, peak, retired) over
 general age-indexed wealth and ownership-share paths.
-Separate draft only; not integrated, not compiled locally.
+stage integrated in v2.32 only; integrated in v2.32, not compiled locally.
 
 ## Model
 
@@ -133,7 +133,7 @@ supplied profile describe any real household; that
 smoothing is optimal (budget-exact, and shown sometimes
 infeasible); any empirical number.
 
-CI risk: draft stays separate, not integrated; no local
+CI risk: stage is integrated, integrated in v2.32; no local
 oleans, so the integration build and axiom harvest are the
 first full compiler check. Main risks: definitional
 unfolding of the recursive `wealthPath` / `sharePath`

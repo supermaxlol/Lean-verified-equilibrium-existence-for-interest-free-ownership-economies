@@ -9,7 +9,7 @@ isolation — `Inheritance.division_vanishes`,
 `majority_dissolves` (all grep-verified in `formal/`, cited
 whole with named arguments in `cited_inheritance_legs`).
 This stage joins them to the wealth reproduction map itself.
-Separate draft only; not integrated. Neighbouring Milestone
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring Milestone
 12 stages prose-cited only, not imported.
 
 ## Model
@@ -114,7 +114,7 @@ responses absent by construction — rebate result and
 NEGATIVEs are identities/signs inside the map, not policy
 rankings.
 
-CI risk: draft separate, not integrated. A local compile
+CI risk: stage integrated, integrated in v2.32. A local compile
 was attempted (Lean 4.35.0, Mathlib oleans present;
 `ControlInheritance` built, `Inheritance` still building
 under heavy parallel CPU sharing when this note was

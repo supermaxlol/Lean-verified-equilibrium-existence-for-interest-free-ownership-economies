@@ -1,6 +1,6 @@
 # Stage 1272 — TransversalityNoBubble
 
-**Label: PARTIAL.** Draft, not yet compiled; CI is the first compiler.
+**Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 Stage 1271 (`FiniteToInfinite`) is a draft at writing time; this stage
 imports its interface (`InfiniteEndogenousEquilibrium`,

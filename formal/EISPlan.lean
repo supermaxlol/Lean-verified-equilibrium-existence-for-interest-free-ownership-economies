@@ -24,7 +24,7 @@ Let `m > 0` be the best certainty equivalent per unit spent at prices `q` (`M z 
 So every household's plan exists, is explicit and its consumption is unique, for every elasticity and every
 homogeneous certainty equivalent. Unlike the log case the saving rate depends on prices through `m`; existence of the
 market step with price-dependent budgets is NOT claimed here (OPEN).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset
 

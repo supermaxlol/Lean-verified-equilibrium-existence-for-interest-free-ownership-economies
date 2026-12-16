@@ -36,3 +36,7 @@ Stage headers updated from separate-draft to integrated wording
 (comment-only). Stage 1686 fragile rewrites replaced by term-mode
 proofs of the same statements. No hypotheses or conclusions
 weakened.
+
+Erratum. Changed statement: `gammaI_ctxOf` in `OwnershipShareMap.lean` now requires `[Nonempty J]`. The old form had no such instance hypothesis. The new form adds it.
+
+Priority 0 honesty fixes. CITATION abstract now states PARTIAL capstones and named residuals. Stale draft wording was replaced with integrated wording. Stage 1244 is marked NEGATIVE-superseded and VACUOUS. Stage 1366 `currentEvidence` now records the v2.34 candidate. Its `current_not_release` proof now uses the unrecorded DOI decision. Changed statements in Stage 1366: `current_missing_card` now states card 0. `current_failing_legs` now states only the unrecorded DOI decision. `release_witness` now states missing card 0 after completing 1331. No other hypotheses or conclusions were changed in Priority 0.

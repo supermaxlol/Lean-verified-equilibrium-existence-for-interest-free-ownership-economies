@@ -16,7 +16,7 @@ and pro-rata same total, worked examples
 `example_priority`, `example_prorata`, 419); paid item
 admissible/final/unreversed, reversed unpaid
 (`DisputeFinality.paid_final`, `reversed_unpaid`, 1068) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours 1410–1412,
 1414–1416 prose-cited only, not imported. **No legal system in
 hand and none claimed; legal enforceability and Shariah
@@ -144,7 +144,7 @@ constitutional comparison (1412); matched comparison (1410);
 out-of-sample validation (1411); causal attribution; join to
 landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 compile verdict (attempted Mathlib-only stripped copy, killed
 under CPU starvation before verdict) — first full check is
 integration build + axiom harvest. Main risks:

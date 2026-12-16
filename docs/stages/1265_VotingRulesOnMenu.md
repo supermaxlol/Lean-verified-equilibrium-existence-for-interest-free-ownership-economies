@@ -3,8 +3,7 @@
 **Label: PARTIAL** (rule, payoff function and shares supplied; beat
 relation and its rule-dependence derived). 18 declarations
 (11 definitions including 4 witness definitions, 7 theorems),
-`#print axioms` on each. Not compiled at drafting; CI is the first
-compiler.
+`#print axioms` on each. Not compiled at drafting; CI compiles the integrated library.
 
 ## What is proved
 

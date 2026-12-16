@@ -16,7 +16,7 @@ What does NOT follow (recorded, OPEN): the period EQUILIBRIUM of 490/680 is prov
 asset payoffs. With the income term `y` the household's first-order conditions change (Kelly with an endowment), and
 490's existence and uniqueness arguments have to be redone; this is not done. So in the loops, storage (703
 `storage_cov`) remains the proved way to allow joint failure; the reserve does the job at the household level only.
-Status: PROVED ON PAPER (household level), Lean draft not yet compiled. 
+Status: PROVED ON PAPER (household level), Lean draft compiled in the library.
 Update 2026-12-02: partly closed by later stages: reserve replaces storage: period equilibrium (748/749), path (751), uniqueness for one issue (752) (748, 749, 751, 752). The rest stays OPEN.
 Update 2026-12-02: equilibrium with reserve income is proved in 748/749. Storage is no longer the only proved route.
 -/

@@ -11,7 +11,7 @@ target) and 1346, with the DOI decision still open and not to be
 invented. This stage formalises the release criteria and proves
 each leg necessary. It does not perform the release, integrate
 any milestone, choose a DOI, or claim a complete economy.
-Draft only: not integrated, not committed, not pushed.
+Draft only: integrated in v2.32, committed, not pushed.
 
 ## The position, plainly
 
@@ -169,7 +169,7 @@ and a green build with a current manifest.
 Not compiled locally (no Lean toolchain or oleans available in
 this environment; the imports are the landed
 `EndogenousReproducingEconomy` and `InfiniteCapstone`, both
-heavy). CI at integration is the first compiler. Fix-forward
+heavy). CI at integration compiles the integrated library. Fix-forward
 spots: conjunction projections `.2.2.1` / `.2.2.2.1` /
 `.2.2.2.2.1` into `worked_example_wave4` (component order
 kappa, betaEff, Kstar, Cstar, Ystar, Kcstar, existence, as

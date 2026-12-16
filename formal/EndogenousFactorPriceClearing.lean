@@ -139,7 +139,7 @@ rent to owners, funding of next date's investment (Stage 1174
 household side enters through the spending identity
 `Mh = γ * Y`; binding that spending to household optimisation at
 the derived price is Stage 1318/1321 work. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** Heterogeneous-technology price formation,

@@ -9,8 +9,8 @@ state, genuine economic and institutional constraints from
 truncation artefacts. This stage makes that separation, proves
 the invariant domain is exactly the admissible domain plus two
 caps, and keeps feasible, admissible and viable distinct: no
-feasible state is forced to be viable. Draft, not yet compiled;
-CI is the first compiler.
+feasible state is forced to be viable. Integrated in v2.32, compiled in the library;
+CI compiles the integrated library.
 
 ## The domain
 

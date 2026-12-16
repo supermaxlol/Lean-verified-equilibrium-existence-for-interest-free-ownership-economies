@@ -9,7 +9,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `retained_earnings_derived_rule_PARTIAL` composes Stage 1645 base `OptimalComputeRetentionPayout.optimal_retention_exists` with `FundingPortfolioAndGoodsClosure.retained_distribution_split`: the least-retention target-meeting policy pays the distribution in an exact surplus split. Target, inflow and surplus remain supplied; the retained coordinate is derived only as this split, not yet inside the 1656 tuple.

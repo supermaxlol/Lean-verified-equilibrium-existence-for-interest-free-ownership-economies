@@ -18,7 +18,7 @@ Primitives (uniform over parameters): savings `Smin ≤ S h`, `Σ S ≤ Sb`; bel
 So every equilibrium lies in the compact box `q ∈ [εq, Qm]`, `u ∈ [0, K]`, and 722's floors hold with
 `ε = min(price floor, wealth floor)`. With 722 (closed graph) and 651 `cont_of_unique` this gives continuity of
 unique equilibria in parameters without extra hypotheses (wiring on paper).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

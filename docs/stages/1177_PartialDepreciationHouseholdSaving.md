@@ -61,10 +61,10 @@ of `policy_optimal_partial`/`saving_share_partial`, not derived here.
 
 ## Verification
 
-Draft, not yet compiled: no oleans for the import chain
+Integrated in v2.31, compiled in the library: no oleans for the import chain
 (`OwnerSavingPath`, `JointHouseholdSaving`,
 `ComputeAugmentedProduction`, `FirmComputeInvestmentFunding`) in the
-local build tree, so CI is the first compiler. Named arguments are
+local build tree, so CI compiles the integrated library. Named arguments are
 supplied explicitly on citations with section-implicit parameters
 (`rule_iff`, `constant_share_negative`, `share_eq_sstar_iff`,
 `policy_optimal`, `Kp_pos`, `law`, `replacement_funded_iff`).

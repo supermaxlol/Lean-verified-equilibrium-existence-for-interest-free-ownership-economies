@@ -24,7 +24,7 @@ households' income, in the private losses that are claimed on the fund, and in t
 Not claimed: costs that must be committed before the state is known (then income can fall below zero in bad states
 and a limited-liability rule is needed); costs on NEW units beyond 495's real cost (unchanged); scrapping a unit
 permanently when it is idle (it still depreciates at `d`, and may run again later).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

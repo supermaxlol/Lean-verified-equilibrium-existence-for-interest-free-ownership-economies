@@ -14,7 +14,7 @@ integrable functions, with no limit theory.
       has negative mean on every invariant event, a non-contributor `k` is driven out against `h` almost surely.
 (v)   `shares_ergodic_int`: the ergodic case, assuming only `E[log G k − log G h] < 0` (integrable, unbounded).
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open MeasureTheory Filter Finset

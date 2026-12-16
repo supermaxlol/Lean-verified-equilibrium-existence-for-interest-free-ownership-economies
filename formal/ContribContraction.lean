@@ -23,7 +23,7 @@ exponentially, on EVERY path. With i.i.d. returns from a finite law, the share p
 uniform contractions. By the classical theorem for such systems (Diaconis–Freedman 1999, iterated random functions),
 it has a unique stationary law, and the law of the shares converges to it from every start.
 
-Status: (i)–(iii) PROVED ON PAPER, Lean draft not yet compiled. Uniform κ, stationary law and convergence in law:
+Status: (i)–(iii) PROVED ON PAPER, Lean draft compiled in the library. Uniform κ, stationary law and convergence in law:
 PROVED ON PAPER, relying on the classical contraction theorem, not formalized. -/
 noncomputable section
 open scoped BigOperators

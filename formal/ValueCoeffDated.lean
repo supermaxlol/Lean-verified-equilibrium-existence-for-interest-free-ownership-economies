@@ -16,7 +16,7 @@ to the household's scale-free choices, or changes by date, but without uncertain
 Not claimed: a closed form when the next environment state is random and depends on the state (Markov reaction);
 there the continuation is a certainty equivalent over next states and the recursion for `B` is not linear unless
 that certainty equivalent is (OPEN).
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: Markov reaction: limit theorem (no closed form expected) (733, 741, 743).
 -/
 noncomputable section

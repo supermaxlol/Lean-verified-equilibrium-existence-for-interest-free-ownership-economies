@@ -106,8 +106,8 @@ Stage 1238 (governance ranges inside the domain).
 
 **Status: PARTIAL.** Fixed-rule, per-date equilibrium object
 pending Stage 1256's path existence; selection-dependent
-values; payoff channels supplied. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+values; payoff channels supplied. Integrated in the integrated library, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** That fixed-rule values survive switching voting

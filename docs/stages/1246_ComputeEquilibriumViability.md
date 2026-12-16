@@ -3,8 +3,8 @@
 **Status: PARTIAL.** The final stage, and deliberately not a
 capstone restatement. Finite horizon, fixed constitution and
 access within the horizon, supplied floor, reserve, shock and
-cost paths, constant-case OWRV only. Draft, not yet compiled;
-CI is the first compiler. Manifest, lakefile and axiom-log
+cost paths, constant-case OWRV only. Integrated in v2.31, compiled in the library;
+CI compiles the integrated library. Manifest, lakefile and axiom-log
 entries follow CI confirmation at the v2.36 candidate gate.
 No complete-economy claim is made.
 

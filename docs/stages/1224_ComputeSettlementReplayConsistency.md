@@ -2,8 +2,8 @@
 
 **Status: PARTIAL.** Consistency of the specified settlement machine,
 given supplied log, gate and dispatch rules, snapshot context, and check
-functions with soundness hypotheses. Draft, not yet compiled; CI is the
-first compiler. Wave 8 (ESC events to financeable cash flows); no
+functions with soundness hypotheses. Integrated in v2.31, compiled in the library; CI is the
+integrated library build. Wave 8 (ESC events to financeable cash flows); no
 release gate follows this stage — the next gate is v2.35 after Stage
 1236, with manifest/axiom-log sync at the wave boundary.
 
@@ -153,7 +153,7 @@ entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 anonymous-constructor flattening in the multi-leg conjunctions and the
 concrete `DatedBook` exhibit; projection reduction in the exhibit's
 `rfl` hypotheses (history, paid sets) and in

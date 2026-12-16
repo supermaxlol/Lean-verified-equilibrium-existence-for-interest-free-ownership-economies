@@ -5,7 +5,7 @@
 Integrated in v2.34. Base is v2.33 through Stage 1666
 plus the 1667--1716 closure drafts (not imported). This file
 composes named published base theorems in-proof; it redefines no
-income, wealth or share object and imports no separate draft.
+income, wealth or share object and imports no neighbouring stage.
 
 **Headline.** `post_wage_derived_coordinates_PARTIAL` restates
 Stage 1662 `post_wage_regime_restriction` with the ownership

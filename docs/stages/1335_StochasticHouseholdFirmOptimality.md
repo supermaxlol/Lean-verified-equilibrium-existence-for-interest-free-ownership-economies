@@ -1,7 +1,6 @@
 # Stage 1335: StochasticHouseholdFirmOptimality
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 Milestone 4, target 1335. The base has the pieces in separate

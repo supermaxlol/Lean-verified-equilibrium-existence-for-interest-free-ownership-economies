@@ -73,4 +73,4 @@ rather than hidden. Design import
 `ComputeInvestmentFundingClearing` (1209) trimmed: no
 statement from it is used, avoiding unused-import lint.
 Existence in either arm and welfare ranking (1299) are not
-claimed. Not compiled locally; CI is first compiler.
+claimed. Not compiled locally; CI compiles the integrated library.

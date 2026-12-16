@@ -174,7 +174,7 @@ here is the Stage 1281 finite-grid law, and passing from
 grid laws to a continuum law needs the tightness and Feller
 control named for Stage 1333, of which fixed-cap tightness
 for means is only the first, weakest piece. Draft, not yet
-compiled; CI is the first compiler.
+compiled; CI compiles the integrated library.
 
 **Supplied:** the caps `c.Kmax` and `c.Rmax`; the technology
 shocks and replacement policy; the outflow floor `d` and the

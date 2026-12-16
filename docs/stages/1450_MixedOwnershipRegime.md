@@ -4,8 +4,8 @@
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 27 (1447--1451), alternative institutional distribution systems, Stage 1450: `MixedOwnershipRegime`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in v2.33
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 Private, cooperative or mutual, and public productive ownership
@@ -32,7 +32,7 @@ proved, so mixture is neither assumed protective nor assumed fragile.
 **Supplied:** the three sector components of a household claim, sector shares of surplus, the surplus and the stated floor. No legal form, governance rule or entry condition for any sector is supplied.
 **Derived:** the mixed claim and its decomposition, the sector total, the single-sector shock loss, the floor-by-sum form, the common-shock scaling, and the NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for landed distribution identities; neighbouring draft stages 1447--1449 and 1451 are prose-cited only, not imported.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for landed distribution identities; neighbouring stages 1447--1449 and 1451 are prose-cited only, not imported.
 
 **Status: PARTIAL.** The three-component stated-numbers layer is complete as stated. Not yet joined: interaction between sectors through prices and investment, conversion of claims between sectors, governance differences between private, cooperative and public holders, and general-equilibrium closure.
 

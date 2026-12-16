@@ -13,7 +13,7 @@ revenue contracts state by state
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_contract_legs`. No landed stage states
 the family as one object; this stage builds it. Separate
-draft only; not integrated, no repo edits or commits.
+draft only; integrated in v2.32, no repo edits or commits.
 Neighbouring Milestone 14 stages prose-cited only, not
 imported.
 
@@ -116,7 +116,7 @@ competition for savings (1386); default/resolution beyond
 capped fixed payoff; join to landed GE; no real-economy
 numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check. A
 local Mathlib-only stripped-copy check (landed imports
 have no local oleans, cited theorem removed for that

@@ -76,7 +76,7 @@ characterisation is proved as stated for the supplied
 threshold form; where `vB` comes from — how thickness is
 produced, whether a coordinator or agenda can select the
 better equilibrium — is not modelled. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** That all-leave is reached by any dynamic

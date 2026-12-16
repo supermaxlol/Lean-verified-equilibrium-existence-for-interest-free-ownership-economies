@@ -15,7 +15,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `institutional_selection_derived_PARTIAL` composes `MarkovPerfectGovernanceExistence.admissible_equilibrium_exists`, `equilibrium_value_bound` and `adoption_dichotomy` (Stage 1657 stationary leg): admissible institutional data select a stationary voting equilibrium with invariant law. Admissibility itself is supplied, so selection is derived relative to it, not from primitives.

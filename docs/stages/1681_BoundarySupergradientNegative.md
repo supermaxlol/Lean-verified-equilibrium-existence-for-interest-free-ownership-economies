@@ -3,7 +3,7 @@
 # Boundary supergradient, NEGATIVE (Stage 1681)
 
 Roadmap closure 1667--1696, Milestone 47, Stage 1681:
-`BoundarySupergradientNegative`. Integrated in v2.34. Classified BRIDGE by the overlap audit: draft Stage
+`BoundarySupergradientNegative`. Integrated in v2.34. Classified BRIDGE by the overlap audit: Stage
 1634 already proved the corner and log-boundary failures inside the
 CRRA stage; this stage collects the boundary of Stage 1680 in one
 place and adds the interior kink, separating three distinct

@@ -11,8 +11,8 @@ import FirmComputeInvestmentFunding
 # Endogenous investment demand (Stage 1637)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
-Stage 1637: `EndogenousInvestmentDemand`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1637: `EndogenousInvestmentDemand`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: investment demand derived from prices
 and finance terms already exists in the compute regime. This file
 re-derives no demand function and defines no new investment object.

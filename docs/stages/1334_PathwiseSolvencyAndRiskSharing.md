@@ -1,7 +1,7 @@
 # Stage 1334 — PathwiseSolvencyAndRiskSharing
 
 **Label: PARTIAL.** Milestone 4 (stochastic closure), target
-1334. Draft, not yet compiled; CI is the first compiler.
+1334. Integrated in v2.32, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation. No local Lean compile is claimed.
 
@@ -15,7 +15,7 @@ results at one state type, household type, bearer type and law,
 states exactly what each covering stage discharges, proves the
 small glue the separate statements do not contain, and carries
 the canonical-state restatement as a named supplied interface
-(Stage 1317 is a separate draft, not imported), following the
+(Stage 1317 is a stage integrated in v2.32, not imported), following the
 Stage 1331 pattern.
 
 ## Coverage audit

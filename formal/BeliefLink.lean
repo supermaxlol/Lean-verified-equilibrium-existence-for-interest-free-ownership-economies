@@ -22,7 +22,7 @@ Here households buy firm shares `v h` at share prices `q` (any payoff matrix `R 
 So under spanning, stage 528's market (and everything built on it: 535's selection, 545's a.s. selection, 528's exact
 growth) is the equilibrium of the firm-share economy with log households, not an assumption. Without spanning,
 (i) still holds household by household, but state prices may differ across households and 528's formula need not hold.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

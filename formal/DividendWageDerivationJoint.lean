@@ -10,8 +10,8 @@ import EndogenousLabourAndHours
 # Dividend and wage derivation, joint reading (Stage 1641)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
-Stage 1641: `DividendWageDerivationJoint`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1641: `DividendWageDerivationJoint`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: rent and wage as marginal products
 already exist (Stage 1130, on Stage 966 `FactorPrices`),
 wage/rent consistency with aggregate dividend income already

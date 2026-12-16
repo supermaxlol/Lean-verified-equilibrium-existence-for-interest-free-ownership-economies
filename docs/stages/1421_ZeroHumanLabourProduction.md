@@ -15,8 +15,7 @@ conventional capital together, resources and energy each cap output,
 and human labour adds output at a supplied marginal rate without
 being essential:
 `Y = A * min (Kai + Kh) (min (R / r) (E / e)) + b * L`.
-The exact positivity condition at `L = 0`, monotonicity in every
-input, and the boundaries are derived. The contrast technology is
+The exact positivity condition at `L = 0` and the boundaries are derived. Monotonicity is proved only in labour and energy. Labour is inessential by the choice of technology. The contrast technology is
 Stage 1167's Cobb--Douglas form, in which labour carries a positive
 exponent and is therefore essential: there, zero labour is zero
 output. Zero-labour production is thus a property of a technology,

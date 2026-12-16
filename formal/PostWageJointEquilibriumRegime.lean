@@ -10,15 +10,15 @@ import OwnershipDistribution
 # Post-wage joint-equilibrium regime (Stage 1662)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1662: `PostWageJointEquilibriumRegime`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1662: `PostWageJointEquilibriumRegime`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: special-case identification only. The
 post-wage economics already exists in drafts 1441
 `PostWageGeneralEquilibrium`, 1446
 `PostWageDynamicEquilibriumCapstone`, 1498 and 1604
 `PostWageDistributionalReproduction` (names only; the first two are
 flagged duplicate capstones in their own audit, and none is imported
-here), and draft Stage 1427 `HouseholdIncomeWithoutWages` with
+here), and Stage 1427 `HouseholdIncomeWithoutWages` with
 `income_zero_wage` (a draft, cited by name only and not imported).
 This file adds no new post-wage economics. It identifies the
 post-wage/autonomous-capital regime as the restriction of the joint
@@ -59,7 +59,7 @@ income however large revenue `R > 0` is, by Stage 251
 `assetless_income`. Production alone creates no household claim in
 the post-wage regime; without the ownership coordinate the joint
 tuple assigns the assetless household nothing. This is the formal
-counterpart of draft Stage 1427's `no_claims_no_income_NEGATIVE`,
+counterpart of Stage 1427's `no_claims_no_income_NEGATIVE`,
 stated here from the formal base only.
 
 **Non-vacuity.** `witness_concrete`: two households with equal wage

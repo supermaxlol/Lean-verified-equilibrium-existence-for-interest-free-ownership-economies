@@ -12,8 +12,8 @@ import HouseholdSaving
 # Derived aggregate saving share (Stage 1631)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1631: `DerivedAggregateSavingShare`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1631: `DerivedAggregateSavingShare`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: derive `s_t` from heterogeneous
 household rules along the transition, with Stage 1106's stationary
 pin recovered as the special case. The pieces exist at separate

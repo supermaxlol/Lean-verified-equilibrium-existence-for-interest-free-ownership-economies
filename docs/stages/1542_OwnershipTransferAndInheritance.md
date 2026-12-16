@@ -3,8 +3,8 @@
 # Ownership transfer and inheritance (Stage 1542)
 
 TEER roadmap 1517--1616, Milestone 33 (1537--1546), productive ownership, Stage 1542: `OwnershipTransferAndInheritance`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Model transfer, succession, inheritance and asset reallocation.
 
 Overlap: landed `Inheritance` and `ControlInheritance`, and the separate post-wage draft `IntergenerationalProductiveOwnership`, already cover estate division; this file is a bridge/interface layer joining a two-party transfer identity to the landed division formula, not a rival succession model.

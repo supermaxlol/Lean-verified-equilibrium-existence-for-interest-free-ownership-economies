@@ -2,7 +2,7 @@
 
 # StationaryReproductiveEquilibrium (Stage 1593)
 
-TEER roadmap 1517--1616, Stage 1593: `StationaryReproductiveEquilibrium`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1593: `StationaryReproductiveEquilibrium`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

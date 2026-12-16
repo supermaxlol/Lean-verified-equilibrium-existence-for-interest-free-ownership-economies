@@ -14,7 +14,7 @@ stock (`SelfReproduction.leontief_solution`,
 `one_good_stock`, 872–877); bottleneck ≤ each input,
 non-binding input useless (`EnergyAllocation.q_le`,
 `more_energy_useless`, 815) — grep-verified in
-`formal/`. Separate draft only; not integrated, no repo
+`formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1401 and 1403–1406
 prose-cited only, not imported.
 
@@ -128,7 +128,7 @@ sovereign/currency risk (1405), open-economy equilibrium
 economy distribution, intergenerational incidence
 (1401), join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; local toolchain
+CI risk: stage integrated, integrated in v2.32; local toolchain
 exists but Mathlib import / dependency build timed out on
 this host (280s), so no compile claim — first full check
 is integration build + axiom harvest. Main risks:

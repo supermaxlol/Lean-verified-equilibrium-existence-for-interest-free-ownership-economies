@@ -8,7 +8,7 @@ against the interest-free regime, composing the exact published
 base `CrossBorderOwnershipAndSettlement` (Stage 1404; trade /
 exchange-rate / open-economy legs 1402, 1403, 1406 and the 1731
 bridge are cited, not reproved). No equilibrium predicate is
-redefined and no separate draft is imported.
+redefined and no neighbouring stage is imported.
 
 **Headline.** An extra foreign inflow `extra` (foreign currency)
 is not free funding: it raises the overall balance by exactly

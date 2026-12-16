@@ -26,7 +26,7 @@ Hypotheses kept: incomes `A`, `B` positive and holdings of the voted firm positi
 given data; e.g. payoffs nonnegative and no short positions), and the designs differ in some state.
 So 514's different-beliefs case is CLOSED for log holders under spanning; general CRRA or incomplete spanning would
 need continuity of a non-explicit equilibrium, still OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset Matrix

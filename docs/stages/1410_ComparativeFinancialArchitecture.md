@@ -12,8 +12,8 @@ by share gap (`GovernanceComparison.mix_total`, `mix_floor`,
 no bond outstanding (`EquityDebt.equity_debt_clears`, 285);
 par claims above assets leave a holder short, NAV payment
 pays exactly assets (`FinancingClaims.par_trilemma`,
-`nav_total`) — grep-verified in `formal/`. Separate draft
-only; not integrated, no repo edits or commits. Neighbours
+`nav_total`) — grep-verified in `formal/`. stage integrated in v2.32
+only; integrated in v2.32, no repo edits or commits. Neighbours
 1407–1409, 1411 prose-cited only, not imported. **No data
 in hand and none claimed**; outcomes are supplied numbers
 at a stated matched baseline.
@@ -133,7 +133,7 @@ calibration (1408); out-of-sample comparison (1411);
 causal attribution; heterogeneity; dynamics/transition/GE
 feedback; join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `GovernanceComparison.mix`
 citations with implicit `{ι}`/`[Fintype ι]`/`[Nonempty ι]`

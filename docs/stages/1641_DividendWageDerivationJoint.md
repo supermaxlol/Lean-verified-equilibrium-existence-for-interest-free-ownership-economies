@@ -3,8 +3,8 @@
 # Dividend and wage derivation, joint reading (Stage 1641)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
-Stage 1641: `DividendWageDerivationJoint`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1641: `DividendWageDerivationJoint`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: rent and wage as marginal products
 already exist (Stage 1130, on Stage 966 `FactorPrices`),
 wage/rent consistency with aggregate dividend income already
@@ -17,7 +17,7 @@ goods, labour, capital-service and claim prices at the
 derived-saving tuple is Stage 1643; the common fixed point is
 Stage 1646; neither is claimed here.
 
-**Headline.** `dividend_wage_from_one_state` composes, inside its
+**Headline.** `dividend_wage_from_one_state (name only; the models are disconnected)` composes, inside its
 proof, `JointHouseholdSaving.rent_eq` and
 `JointHouseholdSaving.wage_eq` (Stage 1130: the return households
 face is `FactorPrices.rent` and labour income is the endowment
@@ -38,7 +38,7 @@ identification is supplied or claimed between the dated paths
 share no common state, so the headline is an identification of
 what the dividend and the wage are in each reading, not a proof
 that the three readings coincide at one tuple. That coincidence
-is exactly the joint fixed point of Stages 1643 and 1646.
+would be part of a joint fixed point. No joint fixed point is proved here.
 
 **Supplied vs derived.**
 

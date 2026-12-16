@@ -3,8 +3,8 @@
 # Derived aggregate saving share (Stage 1631)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1631: `DerivedAggregateSavingShare`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1631: `DerivedAggregateSavingShare`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 COMPOSE by the overlap audit: derive `s_t` from heterogeneous
 household rules along the transition, with Stage 1106's stationary
 pin recovered as the special case. The pieces exist at separate
@@ -94,3 +94,6 @@ representative path at the moving `βbar`, nor convergence to
 `sstar`; those need the household closure of Stage 1636, the
 transition path of Stage 1650 and the stability of Stage 1654.
 Gate B inherits this residual exactly as tabled.
+
+
+Correction: aggregate patience `βbar` is held fixed in the headline legs. Its law of motion is not derived here.

@@ -24,7 +24,7 @@ would be a fixed, predetermined excess (money for more money): that case is excl
 (iv)  `storage_floor`: in a joint-failure state every household's income is its holding of storage plus its share of
       the surplus; nothing is created or owed.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. This removes `hcov` from the stage-491 cycle. Carrying storage
+Status: PARTIAL. Integrated and compiled in the library. This removes `hcov` from the stage-491 cycle. Carrying storage
 through stage 507's claims and effort (`FullCycle.Setup`, whose `hcov` concerns payoffs net of claims) up to stage 524
 remains OPEN; it needs storage to carry no claims and no effort, which is a modelling choice, not a new argument. -/
 noncomputable section

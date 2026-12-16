@@ -21,7 +21,7 @@ With `ρ = −δ < 1`, `ρ ≠ 0`, the log certainty equivalent is `L w = (1/ρ)
 
 So the step of 517 exists with later transfers foreseen, for every risk aversion `1 + δ`, `δ > −1`.
 Not claimed: uniqueness of the portfolio itself (only of saving), uniqueness of the step, and the continuity of the
-transfer in `A` (a hypothesis, as in 654). Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+transfer in `A` (a hypothesis, as in 654). Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

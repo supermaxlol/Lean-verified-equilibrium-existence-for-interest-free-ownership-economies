@@ -136,7 +136,7 @@ Named arguments supplied on section-implicit citations
 
 ## Risks
 
-Not compiled; CI is the first compiler (1237 must land first).
+Not compiled; CI compiles the integrated library (1237 must land first).
 Main fix-forward spots: `shareSet_eq_priceSimplex` by `rfl`
 (definition unfolding of `Simplex` against `priceSimplex`);
 anonymous-constructor projection reduction in the worked-example

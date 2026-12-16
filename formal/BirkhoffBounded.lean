@@ -18,7 +18,7 @@ bounded measurable functions under an ergodic, measure-preserving map of a proba
       contributions of the others (stage 623 with its law-of-large-numbers hypothesis discharged).
 
 Integrable unbounded functions are not covered (bounded suffices for returns bounded away from `0` and `∞`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open MeasureTheory Filter Finset

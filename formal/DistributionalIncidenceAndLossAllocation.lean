@@ -47,7 +47,7 @@ NEGATIVEs. No landed proof is duplicated.
 | Priority is not elimination (NEGATIVE) | 1214 | `ComputeSupplierOwnerLossPriority` | `priority_not_elimination` |
 | Regime incidence, debt banned vs allowed | 1296 (draft) | `LossIncidenceRegimes` | prose citation only, not imported |
 
-The draft Stage 1296 regime comparison is not integrated, so it is cited in prose only and never imported.
+The Stage 1296 regime comparison is integrated, so it is cited in prose only and never imported.
 Its two arms are the two allocation forms ported here: the ownership-only arm is the
 equity leg (`equityLeg`, Stage 1201 `equityIncidence`) and the fixed-claim arm is the capped leg
 (`cappedLeg`, Stage 1201 `cappedIncidence` with the buffer read as the equity cushion). When
@@ -103,7 +103,7 @@ Stage 1317, so bearer classes, shares, dues and the buffer are supplied rather t
 an ownership register, budget lines and a reserve account in one transition; that port is
 pending integration of the canonical state. The Stage 1296 regime identification is likewise
 pending its integration. Equilibrium incidence response — prices feeding back into which structure
-is chosen — remains open where Stage 1201 left it. Draft, not integrated; compiler
+is chosen — remains open where Stage 1201 left it. Integrated; compiler
 verification is pending, so every cited signature here is a claim the integration build must
 check.
 

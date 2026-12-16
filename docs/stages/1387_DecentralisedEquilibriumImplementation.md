@@ -17,7 +17,7 @@ ownership (`EquityImplementsAD.shares_sum`,
 `equity_equilibrium`, Stage 266) — the last two modules
 grep-verified in `formal/`, cited whole in
 `cited_implementation_legs`; Stages 1002/1119/1026
-prose-cited only. Separate draft only; not integrated,
+prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
 no repo edits or commits. Neighbouring stages 1388–1391
 prose-cited only, not imported.
 
@@ -126,9 +126,9 @@ coalitions/entry (1390); planner-equivalence boundary
 join to Stages 1002/1119/1026 decentralisation; no
 real-economy numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain was available, so no compile claim — integration
-build + axiom harvest are the first compiler check.
+build + axiom harvest are the integrated library build check.
 Main risks: `field_simp`+`ring` quadratic/division
 identities (payoff/surplus completions, gap and loss
 formulas); `clearing_price_compatibility` cross-multiplied

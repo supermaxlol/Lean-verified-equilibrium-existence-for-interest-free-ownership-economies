@@ -25,7 +25,7 @@ return that falls with saving pushes saving up, and the monotone argument of 696
 
 Not claimed: uniqueness for `ρ < 0` when the total return FALLS with saving (no counterexample constructed); the
 instance check of uniqueness + closed graph + compact range for every 507 setup in Lean (on paper, as in 651).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset Set
 

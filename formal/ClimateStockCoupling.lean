@@ -16,7 +16,7 @@ irreversibility NEGATIVE. Composes exact named base theorems
 in-proof (`NaturalCapitalAndClimateTransition.carbon_stock_and_budget`,
 `sequestration_requirement`, `carbon_budget_exceeded_NEGATIVE`;
 `ExternalitiesAndCommonResources.pigouvian_internalisation`); imports
-no separate draft and redefines no equilibrium predicate. The
+no neighbouring stage and redefines no equilibrium predicate. The
 iterated stock path and stock-damage coordinate below are interface
 definitions over base primitives, not a new equilibrium concept.
 

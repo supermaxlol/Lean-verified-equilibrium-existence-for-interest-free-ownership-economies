@@ -125,7 +125,7 @@ Stage 1167 (`Y`, `wageC`, `rentC`); Stage 1171
 attainable-dispatch interface and shadow prices (Stage 1160,
 inherited from Stage 1239) are named hypotheses, not proved;
 closed graph in the state is not claimed; existence is Stage
-1244. Draft, not yet compiled; CI is the first compiler. Manifest,
+1244. Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Any existence, uniqueness, identification or

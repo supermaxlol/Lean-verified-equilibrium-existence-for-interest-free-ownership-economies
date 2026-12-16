@@ -12,7 +12,7 @@ each pay total, pro-rata rewards larger stake
 `pro_rata_incentive`, 432); bottleneck quantity ≤ each
 input, more of non-binding input leaves it unchanged
 (`EnergyAllocation.q_le`, `more_energy_useless`, 815) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours 1397,
 1398, 1400, 1401 prose-cited only, not imported.
 
@@ -114,7 +114,7 @@ investment (1397), fiscal collection (1398), natural
 capital (1400), intergenerational (1401); join to landed
 GE; no real numbers.
 
-CI risk: draft separate, not integrated. No local compile claim: a /tmp Mathlib-import
+CI risk: stage integrated, integrated in v2.32. No local compile claim: a /tmp Mathlib-import
 variant timed out importing Mathlib on this host, so
 first full check is integration build + axiom harvest.
 Main risks: named-argument citations

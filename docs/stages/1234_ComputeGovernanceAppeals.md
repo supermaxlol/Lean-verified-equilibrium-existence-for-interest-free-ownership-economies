@@ -5,8 +5,7 @@ arbiter deterrence, finality accounting and appeal financing
 are proved given supplied standing rule, bond, arbiter
 selection, error model and window. Arbiter selection governance
 is Stage 1236; Stages 1230/1233 decision types are not cited
-(see corrections). Draft, not yet compiled; CI is the first
-compiler.
+(see corrections). Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 
 ## What is proved
 
@@ -144,7 +143,7 @@ section-implicit citations (`budget_identity` `b`,
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward
+Not compiled; CI compiles the integrated library. Main fix-forward
 spots: `norm_num [Standing]` evaluating `![3/5, 2/5]` /
 `![1/2, 1/2]` entries and the `simp only [Standing,
 Matrix.cons_val_one, Matrix.head_cons]` threshold exhibit;

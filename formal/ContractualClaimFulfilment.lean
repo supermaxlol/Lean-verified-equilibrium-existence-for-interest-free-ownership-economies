@@ -9,8 +9,8 @@ import StatesToRights
 # Contractual claim fulfilment (Stage 1553)
 
 TEER roadmap 1517--1616, Milestone 34 (1547--1556), events, recognition and contractual claims, Stage 1553: `ContractualClaimFulfilment`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+Integrated stage in `workspace/drafts-1517-1616/`; integrated into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Establish conditions for obligations to be fulfilled, discharged or remain outstanding.
 
 Overlap: landed `ContractLifecycle`, `RecognisedReceipts` and `FinancingClaims` already treat fulfilment and settlement; this file is a bridge/interface layer joining a scalar paid/outstanding split to the landed waterfall total.

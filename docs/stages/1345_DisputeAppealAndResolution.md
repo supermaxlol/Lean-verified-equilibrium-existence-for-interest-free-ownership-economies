@@ -1,7 +1,7 @@
 # Stage 1345: DisputeAppealAndResolution
 
-**Status: PARTIAL.** Draft only, separate from the programme, not integrated,
-not compiled locally (no local oleans; CI is the first compiler).
+**Status: PARTIAL.** Draft only, separate from the programme, integrated in v2.32,
+not compiled locally (no local oleans; CI compiles the integrated library).
 
 ## Target
 
@@ -10,7 +10,7 @@ Closure map: 1345 DisputeAppealAndResolution, partial — base 1219 appeals,
 appeals. Gap: one dispute-to-resolution path in the canonical economy. This
 draft states that path at one package over the landed subsystem records.
 Binding to the Stage 1317 canonical state awaits its integration (1317 is
-itself a separate draft and is not imported; neither are the 1343–1344
+itself a stage integrated in v2.32 and is not imported; neither are the 1343–1344
 drafts).
 
 ## Module

@@ -19,7 +19,7 @@ the anticipated rate", which refers to anticipations. Here the tie rule is FIXED
 
 So 653's anticipation-dependent tie rule is not needed: the anticipation-free rule "lowest undefeated rate" gives a
 foreseen rate for every weight vector. Any other fixed rule that picks a continuous selection works the same way;
-the "highest undefeated rate" (upper median) is symmetric. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+the "highest undefeated rate" (upper median) is symmetric. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 open scoped Classical

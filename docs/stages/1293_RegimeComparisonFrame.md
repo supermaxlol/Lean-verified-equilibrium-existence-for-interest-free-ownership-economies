@@ -92,7 +92,7 @@ identical across arms by `SameEconomy`.
 ## Risks
 
 Not compiled: no oleans for the import chain locally (1291/1292 are
-drafts), CI is first compiler. Fix-forward spots: projection
+drafts), CI compiles the integrated library. Fix-forward spots: projection
 defeq in `equityReplacement` funding/`replacement_funding_gap`
 `show`; `Finset.mul_sum` direction in `replacement_preserves_value`;
 matrix-entry `norm_num` in the witness share computation;

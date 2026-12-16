@@ -91,7 +91,7 @@ headline -- provided the exclusion is stated in that headline.
 exact base signature). Stage titles/dispositions audited from
 the Stage 1726--1769 draft headers in `drafts-1667-closure/`
 and `RESIDUAL_FEASIBILITY_AUDIT.md` residuals 11--12. No
-separate draft (1770--1779 included) is imported.
+Integrated stage (1770--1779 included) is imported.
 
 ## Supplied vs derived
 

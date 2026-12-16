@@ -16,7 +16,7 @@ No rate is needed. The closed set `K`, invariance and continuity on `K` are as i
 
 The averaging operators `P`, `gn`, `hn` and the identities `gₙ = hₙ = Pⁿ` are reused from 618; they need no
 contraction. Stage 621 applies this to share chains whose contribution gaps are unbounded.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter

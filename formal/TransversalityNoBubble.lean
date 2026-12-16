@@ -87,7 +87,7 @@ regime condition, bounded assets and consumption floor for
 sufficiency. General consumption-path discounting, endogenous
 claim-price formation away from `par.ph`, Euler equality at
 the corner, and general CRRA optimality remain open. Draft,
-not yet compiled; CI is the first compiler. Manifest,
+compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 Stage 1271 is a draft at writing time; if its landed interface
 differs, this stage absorbs the difference and says so.

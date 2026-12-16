@@ -17,7 +17,7 @@ So intermittent contributors are never squeezed out, however the returns fall, p
 contributions are bounded. A household whose gaps grow without bound has no such guarantee. With stage 607 (iii)
 (a household that never contributes vanishes against a higher expected log return), this leaves only the case of
 unbounded gaps between contributions, which depends on how fast the gaps grow, and is not treated here.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

@@ -21,7 +21,7 @@ cover only the period's new units. Here installed output passes through the same
 Not claimed: claims by outside claimants on installed units' payoff (507's `paidT` covers new units; installed
 units pay owners' net payoff after them); the voting weight of installed units in control votes (votes are by new
 units, as in 679); a resale market; forward-looking saving.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

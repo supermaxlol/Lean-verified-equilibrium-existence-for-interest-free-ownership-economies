@@ -19,7 +19,7 @@ all pay nothing in the same state.
       never receives a fixed gain (no riba), as in stage 600.
 
 Assumed, not derived: the payoff columns including storage are independent (`hinj`, as stage 507 requires of any
-setup). Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+setup). Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

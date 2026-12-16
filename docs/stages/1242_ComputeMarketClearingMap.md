@@ -6,8 +6,8 @@ feasibility and merit order for supply best responses) and shadow
 prices (Stage 1160, inherited from Stage 1239) are named
 hypotheses, not proved; closed graph in the state is not claimed
 (Stage 1238 gives budget/book/constitution no topology); existence
-is Stage 1244, Walras Stage 1243. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+is Stage 1244, Walras Stage 1243. Integrated in v2.31, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 ## What is proved
@@ -143,7 +143,7 @@ demand leg).
 
 Not compiled (no oleans for the import chain locally; a Mathlib
 stub compile of the topology lemma shapes timed out inconclusive
-under local contention — CI is the first compiler). Main
+under local contention — CI compiles the integrated library). Main
 fix-forward spots: anonymous-constructor flattening in the
 nonempty/identification/regression witnesses; `Prod.ext` +
 `dsimp only` component reduction and `linear_combination` closings

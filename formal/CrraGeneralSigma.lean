@@ -9,7 +9,7 @@ import LucasTransversality
 # CRRA general sigma (Stage 1682)
 
 Roadmap closure 1667--1696, Milestone 47, Stage 1682:
-`CrraGeneralSigma`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Draft Stage
+`CrraGeneralSigma`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Stage
 1634 used CRRA exponent `p ∈ (0, 1)`, i.e. relative risk aversion
 `σ = 1 - p ∈ (0, 1)` only. This stage states the general-`σ`
 utility `(x ^ (1 - σ) - 1) / (1 - σ)` and its supergradient
@@ -84,7 +84,7 @@ theorem crra_supergradient_general {σ c : ℝ} (hσ : 0 < σ)
   linarith [h]
 
 /-- **Stage 1119 domain for `σ < 1`.** Support extends to
-`x ≥ 0`, recovering draft Stage 1634. -/
+`x ≥ 0`, recovering Stage 1634. -/
 theorem crra_supergradient_nonneg_domain {σ c : ℝ} (hσ : 0 < σ)
     (hσ1 : σ < 1) (hc : 0 < c) :
     ∀ x : ℝ, 0 ≤ x →

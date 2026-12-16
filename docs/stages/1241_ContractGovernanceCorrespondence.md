@@ -5,8 +5,7 @@ governance correspondence is finite-valued and closed in the
 discrete topology, and the ESC legs are determinate under the
 agreement map, but existence with endogenous rule choice inside
 the horizon is open and, by the two NEGATIVEs, not obtainable by
-convexification. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+convexification. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation at the v2.36 candidate gate.
 
 ## What is proved
@@ -155,7 +154,7 @@ discontinuity exhibits.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 `rcases`/`unfold` on `governanceBR` and `admissibleContracts`
 membership (setOf unfolding); the `show` defeq steps reducing
 `Amends` at the exhibited constitution/amendment to

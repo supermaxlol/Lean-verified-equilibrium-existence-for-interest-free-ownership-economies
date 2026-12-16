@@ -17,7 +17,7 @@ with the discrete σ-algebra, or when `g`, `e` are continuous).
 
 This closes the product-measure step left on paper in stage 612. Uniqueness of the stationary law and convergence in
 law from every start follow on paper from 612's `Z_close` (coupling); they are not in Lean.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory

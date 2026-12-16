@@ -13,7 +13,7 @@ import ForeseenSurplus
 Condition (ii) at `A = 0`: next period's lump sum `c t` is then only the surplus share `ς h · surplus`, so it says the
 household's foreseen surplus is small relative to `γ · y ·` its expected return; it always holds when foreseen
 surplus is small (as `c → 0` the right side diverges).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

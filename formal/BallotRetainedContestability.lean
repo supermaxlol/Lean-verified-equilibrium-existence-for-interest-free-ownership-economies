@@ -22,7 +22,7 @@ supplied; ballot weights, successor shares, the dated floor
 coordinate and the retained coordinate are constrained state
 coordinates derived by the named successor/split rules, never
 free outcome fields. Stated on the base predicates because the
-Stage 1770 canonical tuple is a separate draft and is not
+Stage 1770 canonical tuple is a Integrated stage and is not
 imported; identification with that tuple is not claimed.
 
 **Results.** `ballot_at_derived_shares`: a mixed stationary

@@ -149,7 +149,7 @@ tuple to that state is the Stage 1321 assembly.
   capacity profile uniqueness and entry/exit stability not claimed.
 - Shared-input feasibility of the attaining dispatch is supplied,
   not derived — the Stage 1250 obstruction stands.
-- Draft, not yet compiled; CI is the first compiler. Manifest,
+- Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest,
   lakefile and axiom-log entries follow CI confirmation.
 
 **Status: PARTIAL.**

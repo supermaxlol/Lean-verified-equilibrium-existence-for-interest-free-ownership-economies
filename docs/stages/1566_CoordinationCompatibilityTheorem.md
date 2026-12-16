@@ -3,8 +3,8 @@
 # Coordination compatibility theorem (Stage 1566)
 
 TEER roadmap 1517--1616, Milestone 35 (1557--1566), endogenous economic coordination, Stage 1566: `CoordinationCompatibilityTheorem`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Establish sufficient conditions under which individual decisions form a jointly feasible economic allocation.
 
 Overlap: landed `DecentralisedEquilibriumImplementation` and `EquilibriumCore` already characterise coordination and clearing compatibility; this file is a bridge/interface layer joining joint-feasibility accounting to the landed clearing-price compatibility. Gate C content beyond this layer is not claimed.

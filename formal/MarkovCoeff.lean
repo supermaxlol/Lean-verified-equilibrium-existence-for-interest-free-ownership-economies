@@ -12,7 +12,7 @@ properties of `M_e` are used: it is monotone, and on constants it lies between `
       depend on `e`), then `B_n(e) = 1 + a + … + aⁿ` exactly: 719's closed form survives the random reaction.
 Not claimed: an exact closed form for general (persistent) Markov reaction with `ρ ≠ 0` (only the bounds); the
 derivation of the recursion from the Bellman equation is on paper.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: closed form replaced by limit theorem (closed form: none expected) (741, 743).
 -/
 noncomputable section

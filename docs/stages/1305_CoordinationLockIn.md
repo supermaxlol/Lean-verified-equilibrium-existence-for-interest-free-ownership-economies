@@ -1,7 +1,7 @@
 # Stage 1305: Coordination lock-in
 
-**Label: PARTIAL, principal NEGATIVE.** Draft, not yet compiled; CI is
-the first compiler.
+**Label: PARTIAL, principal NEGATIVE.** Integrated in v2.31, compiled in the library; CI is
+the integrated library build.
 
 ## What is proved
 

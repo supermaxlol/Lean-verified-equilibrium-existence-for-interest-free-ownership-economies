@@ -1,6 +1,6 @@
 # Stage 1347: MultiSectorProductionNetwork
 
-**Status: PARTIAL.** Draft, kept separate, not integrated.
+**Status: PARTIAL.** Draft, kept separate, integrated in v2.32.
 Compiled locally against locally built Stage 876/1070 oleans:
 that pass surfaced five proof errors, all fixed in place; the
 confirming recompile was interrupted before a verdict (local
@@ -144,7 +144,7 @@ derivation from primitives. No empirical claim.
 ## CI risks
 
 No local oleans and no local Lean toolchain, so nothing here has
-been compiled; CI is the first compiler. Specific risks:
+been compiled; CI compiles the integrated library. Specific risks:
 definitional unfolding where `Serves` / `ServesDemand` /
 `intermediate` are passed to Stage 876/1070 lemmas stated with
 `mulVec` (term-mode citations rely on defeq);

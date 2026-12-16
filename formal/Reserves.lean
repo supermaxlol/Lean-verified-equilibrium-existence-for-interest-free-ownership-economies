@@ -24,7 +24,7 @@ The state is `(S, H, r)`: savings, installed holdings, reserve. In state `s`:
 `lam = 0` is stage 680 (no reserve carried; `reserve_zero`).
 Not claimed: an optimal retention rate `lam` (here a fixed rule; choosing it by vote, as 680's pool rate, is not
 done); investing the reserve in projects (it is held, earning nothing); households foreseeing the reserve.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

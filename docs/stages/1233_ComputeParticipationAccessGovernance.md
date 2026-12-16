@@ -6,7 +6,7 @@ quota, versioned in the Stage 1230 form — with incidence derived
 from the proved consequences in Stages 356/357, 1062, 1157, 1198,
 1207, 1210, 1221, 1229, 1230 and 1231. Identity assignment, quotas,
 thresholds and admission preferences are supplied. Draft, not yet
-compiled; CI is the first compiler.
+compiled; CI compiles the integrated library.
 
 ## What is proved
 

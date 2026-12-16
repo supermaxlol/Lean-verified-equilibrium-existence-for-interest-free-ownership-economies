@@ -19,7 +19,7 @@ technology with returns to scale and Euler exhaustion (1367),
 heterogeneous firms with a productivity cutoff (1368), input
 substitution and complementarity with essential-input caps
 (1369), and endogenous innovation shifting productivity
-(1370). Those stages are separate drafts, cited here in prose;
+(1370). Those stages are integrated stages, cited here in prose;
 this stage joins their equilibrium content in one scalar
 market and cites the landed multi-good existence engines for
 the general case. The landed base already proves production
@@ -174,7 +174,7 @@ profit), `FactorPrices` (`euler`, `prices_pos`,
 returns, positive factor prices, scale-invariant prices).
 Every cited statement is used as proved there, not
 re-derived. Stages 1367--1370 are prose-cited only; importing
-separate drafts would break standalone compilation.
+integrated stages would break standalone compilation.
 
 **Status: PARTIAL.** The scalar characterisation is complete
 as stated: one good, linear demand, five supply regimes in

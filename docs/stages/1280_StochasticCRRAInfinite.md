@@ -35,9 +35,7 @@ existence, and the two claims must not be confused.
   demand selections at one clearing price (Stage 1278
   `existence_not_uniqueness`); horizon-parity selection alternates,
   coherence fails. Coherence has content.
-- NEGATIVE `limit_not_stationary` — witness economy clears every
-  date along capital path `K t = t`, equal to no constant path;
-  no stationary law is manufactured (Stage 1281 separate).
+- NEGATIVE `limit_not_stationary` — the capital path `K t = t` is unrelated to the equilibrium in `limit_not_stationary`. It does not show that the equilibrium clears along that path. No stationary law is manufactured.
 - `finite_regression` — restriction to dates `≤ T` is Stage
   1278-form clearing at each date; selection non-uniqueness named.
 - `infinite_witness` — non-vacuity: Stage 1278 witness economy
@@ -67,7 +65,7 @@ route/prose, avoiding unused-import lint).
 
 ## Risks
 
-Not compiled; CI is first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 `IsCompact.tendsto_subseq` argument/result shape and
 `tendsto_pi_nhds` direction in `diagonal_subsequence`;
 `IsClosed.mem_of_tendsto` argument order in

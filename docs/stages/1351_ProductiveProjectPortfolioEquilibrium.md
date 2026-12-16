@@ -10,7 +10,7 @@ and the subscription, issue-proceeds and multi-project clearing
 legs joined at the pool. The canonical-economy join remains
 open: the pool is supplied, not derived from canonical saving,
 goods and labour clearing, and the project set does not form
-endogenously. Draft only, not integrated.
+endogenously. Draft only, integrated in v2.32.
 
 ## Model
 
@@ -148,7 +148,7 @@ welfare ranking of rationing rules, derived priority order,
 amounts sought, retained cash or returns, empirical validity,
 or any number about a real project portfolio.
 
-CI risk: draft stays separate, not integrated; no local oleans,
+CI risk: stage is integrated, integrated in v2.32; no local oleans,
 so the integration build and axiom harvest are the first full
 compiler check. Main risks are the cited-bundle restatement in
 `cited_base_legs` matching its sources exactly, the

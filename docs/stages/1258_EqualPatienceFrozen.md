@@ -2,7 +2,7 @@
 
 **Label: PARTIAL** (assembly). Milestone 2, who owns what.
 Module: `formal/EqualPatienceFrozen.lean` (draft, not yet
-compiled; CI is the first compiler). Manifest, lakefile and
+compiled; CI compiles the integrated library). Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective
@@ -98,7 +98,7 @@ partial-depreciation constancy; governance inside the loop
 ## Risks for CI
 
 Not compiled locally (no oleans for the import chain); CI is
-the first compiler. Main fix-forward spots: `Pi.single`
+the integrated library build. Main fix-forward spots: `Pi.single`
 simplex sum and evaluation in `frozen_iff`; `field_simp` in
 the vertex-split step; `Tendsto.congr` direction in
 `grant_moves_shares`; capped-weight and above/below simp in

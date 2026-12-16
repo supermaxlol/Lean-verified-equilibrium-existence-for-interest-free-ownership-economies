@@ -9,7 +9,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `original1028_instantiation_PARTIAL` restates Stage 1028 `productive_ownership` ten components. It is explicitly not unconditional: validity and `lam < 1` are supplied and `e.s/κ/m` inside validity are not derived, exactly the Stage 1618 audit residual.

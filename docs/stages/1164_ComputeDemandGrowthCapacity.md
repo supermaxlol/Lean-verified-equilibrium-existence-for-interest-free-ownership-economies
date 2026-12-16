@@ -2,7 +2,7 @@
 
 Module: `formal/ComputeDemandGrowthCapacity.lean`
 Namespace: `ComputeDemandGrowthCapacity`
-Status: **PARTIAL** (draft; not yet compiled — CI is the first compiler)
+Status: **PARTIAL** (integrated in v2.31; compiled in the library — CI compiles the integrated library)
 
 Naming: the design name `LongRunComputeIndustryEquilibrium` was taken by
 Stage 1163's stationary long-run equilibrium, so this stage uses the

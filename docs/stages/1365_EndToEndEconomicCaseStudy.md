@@ -8,7 +8,7 @@ release), row 1365 of `CLOSURE_1317_1366_MAP.md`: base is the
 is one economy through all subsystems with stress tests. This
 stage builds that case at aggregate level. It does not join the
 landed packages into one canonical economy, and does not claim
-to. Draft only: not integrated, not committed, not pushed.
+to. Draft only: integrated in v2.32, committed, not pushed.
 
 ## The position, plainly
 
@@ -143,7 +143,7 @@ named gap.
 Not compiled locally (no Lean toolchain or oleans available in
 this environment; the only import is the landed
 `EndogenousReproducingEconomy`). CI at integration is the
-first compiler. Fix-forward spots: anonymous-constructor
+integrated library build. Fix-forward spots: anonymous-constructor
 flattening in `ready_iff`, `end_to_end`, `scale_ready`,
 `witness_ready` and `case_witness` against the eighteen-field
 `CaseReady` and the conjunctions; definitional projection

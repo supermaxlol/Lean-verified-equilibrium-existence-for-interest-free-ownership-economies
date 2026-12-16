@@ -19,7 +19,7 @@ Household `h`'s return factor in state `s` is `g h s > 0`; its long-run log retu
 So 605/607's convergence results hold verbatim for dependent returns; the criterion remains the long-run
 expected LOG return. Closes "Convergence of 605/607 under non-i.i.d. returns needs an ergodic theorem".
 Not claimed: the stationary law of shares among contributors under dependent returns (619 covers i.i.d. windows).
-Status: PROVED ON PAPER (given 634/635), Lean draft not yet compiled. -/
+Status: PROVED ON PAPER (given 634/635), Lean draft compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

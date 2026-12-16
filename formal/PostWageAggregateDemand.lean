@@ -58,7 +58,7 @@ the demand gap, its zero and shortfall conditions, and both NEGATIVEs.
 **Built on.** `AutomationOwnership` (Stage 251),
 `OwnershipDistribution` (Stage 250), cited as proved there, not
 re-derived. Neighbouring stages 1427--1436 are prose-cited only, not
-imported; their drafts are separate and unintegrated.
+imported; their stages are integrated and unintegrated.
 
 **Status: PARTIAL.** The scalar zero-wage demand arithmetic is complete
 as stated. Not yet joined: heterogeneous households and consumption

@@ -3,8 +3,8 @@
 # Household closure fixed point (Stage 1636, Gate B capstone)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1636:
-`HouseholdClosureFixedPoint`. Separate draft; not integrated into the
-formal library and not published. Classified COMPOSE by the overlap
+`HouseholdClosureFixedPoint`. stage integrated in v2.33; integrated in v2.33 into the
+formal library and integrated in v2.33. Classified COMPOSE by the overlap
 audit, and the first stopping point: new only if dividends, wages,
 returns and ownership are consistent at one tuple with `s`, `κ_i`,
 `m_i` derived there, differentiated from the compute-regime household

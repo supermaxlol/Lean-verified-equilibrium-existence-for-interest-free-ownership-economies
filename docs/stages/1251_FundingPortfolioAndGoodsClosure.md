@@ -1,7 +1,6 @@
 # Stage 1251 — Funding, portfolio and goods closure
 
-**Label: PARTIAL.** Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+**Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 ## Objective

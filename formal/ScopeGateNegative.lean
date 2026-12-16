@@ -12,7 +12,7 @@ import EmpiricalIdentificationAndCalibration
 Integrated in v2.34. Scope block 1729--1738 of
 `ROADMAP_COMPLETE_1667_1758.md`. This file composes exact named
 published base theorems in-proof; it redefines no equilibrium
-predicate and imports no separate draft. Duplicate handling:
+predicate and imports no neighbouring stage. Duplicate handling:
 BRIDGE only -- where the base already proves the scope statement,
 this stage names and extracts it, it does not reprove it.
 

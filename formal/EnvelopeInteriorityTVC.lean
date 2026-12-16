@@ -16,7 +16,7 @@ patience `β`, curvature `σ`, utility `u`, Inada behaviour) are
 supplied; consumption, marginal utility and gross return are
 constrained state coordinates (`Constrained` below), never free
 outcome fields. This stage is stated on its own constrained state
-because the Stage 1770 canonical tuple is a separate draft and is
+because the Stage 1770 canonical tuple is a Integrated stage and is
 not imported; identification with that tuple is not claimed.
 
 **Results.** `envelope_euler_finite_optimum`: at an interior date
@@ -59,7 +59,7 @@ Mathlib `ConcaveOn.le_slope_of_hasDerivAt` /
 | Absence of a corner supergradient under Inada | Derived |
 | Ramsey TVC | Derived only under bounded `d T * k (T + 1)`; unbounded case is the NEGATIVE |
 | Interiority of the infinite-horizon Class B optimum itself | Not claimed; Inada excludes a supergradient-carrying corner, it does not construct the optimum |
-| Identification with the Stage 1770 canonical tuple / Stage 1656 tuple | Not claimed; separate draft |
+| Identification with the Stage 1770 canonical tuple / Stage 1656 tuple | Not claimed; Integrated stage |
 
 **NEGATIVE.** `corner_supergradient_NEGATIVE`: square-root
 utility at zero consumption has no finite non-negative

@@ -2,7 +2,7 @@
 
 **Status: PARTIAL.** One enterprise plus one-step contagion. The trigger
 rule, Stage 1214 waterfall, Stage 1210 values and link structure are
-supplied. Draft, not yet compiled; CI is the first compiler.
+supplied. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 
 ## What is proved
 

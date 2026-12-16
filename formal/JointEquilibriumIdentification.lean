@@ -11,8 +11,8 @@ import StructuralIdentificationAndCalibration
 # Joint equilibrium identification (Stage 1664)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1664: `JointEquilibriumIdentification`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1664: `JointEquilibriumIdentification`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: the new content is a falsifiable
 observable prediction distinguishing a joint equilibrium from mere
 viable-path or accounting existence, together with the exact

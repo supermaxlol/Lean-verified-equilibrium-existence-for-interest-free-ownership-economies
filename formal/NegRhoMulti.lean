@@ -19,7 +19,7 @@ and the return does not rise with saving. For `ρ < 0` (EIS below one) uniquenes
 
 Not claimed: which fixed point adaptive expectations reach; conditions on `m` (e.g. elasticity of `m·S` in `S`)
 that restore uniqueness for `ρ < 0`.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset Set
 

@@ -8,7 +8,7 @@ import WholeDomainSuccessorClosure
 /-!
 # JointViabilityInvariance (Stage 1589)
 
-TEER roadmap 1517--1616, Stage 1589: `JointViabilityInvariance`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1589: `JointViabilityInvariance`. Integrated stage, not
 integrated into the formal library. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

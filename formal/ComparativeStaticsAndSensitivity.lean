@@ -102,7 +102,7 @@ landed quantities, one parameter at a time. Not proved here: statics of the cano
 equilibrium objects in its parameters (the closure-map gap, pending integration of the canonical
 economy stages), statics through endogenous prices or through the ownership path, local derivative
 formulae beyond the exact scaling and difference identities stated, and any static in which two
-parameters move together. Draft, not integrated; compiler verification is by CI.
+parameters move together. Integrated; compiler verification is by CI.
 
 **Not claimed.** No sign is claimed outside the stated parameter ranges; in particular the levy and
 compute-share statics are proved to have no regime-free sign. No empirical magnitude, no welfare

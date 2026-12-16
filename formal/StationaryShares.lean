@@ -19,7 +19,7 @@ The share step is `F a x = next x (g a) (e a)`, for states `a ∈ A`, with `0 �
 With (v) and (vi), and `ω 0` independent of `shift ω` (i.i.d. states), the law of `Zlim` is invariant under one share
 step: it is a stationary law. The last sentence (the product-measure step) is PROVED ON PAPER only; (i)–(vi) are
 Lean drafts. Uniqueness and convergence in law from every start follow from (ii) on paper.
-Status: PROVED ON PAPER, Lean draft (i)–(vi) not yet compiled. -/
+Status: PROVED ON PAPER, Lean draft (i)–(vi) compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Finset Filter MeasureTheory

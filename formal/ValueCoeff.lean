@@ -16,7 +16,7 @@ This holds for every `ρ < 1`, including the log case `ρ = 0` (then `a = β`, t
 Under reaction (695) the coefficient depends on the environment state `e`, and wealth drops out of the Bellman
 equation (695 `best_scale`), so `C(n, e)` solves a recursion on `(n, e)` alone: PROVED ON PAPER from 695. A closed
 form for general reaction stays OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: value coefficient: dated, Markov, ρ≠0 limit (725, 733, 741).
 -/
 noncomputable section

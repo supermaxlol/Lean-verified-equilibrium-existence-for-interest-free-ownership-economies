@@ -152,7 +152,7 @@ concentration leg); a ranking of regimes (draft 1299's
 exhibits, not imported); desirability or otherwise of
 concentration; any number about a real economy.
 
-CI risk: draft stays separate, not integrated; no local oleans,
+CI risk: stage is integrated, integrated in v2.32; no local oleans,
 so the integration build and axiom harvest are the first full
 compiler check. Main risks are the cited-bundle restatements
 matching their sources exactly (including instance-implicit

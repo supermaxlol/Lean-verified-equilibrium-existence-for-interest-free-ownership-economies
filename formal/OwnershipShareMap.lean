@@ -161,7 +161,7 @@ constitution and menu, agenda and payoff channels (Stage 1253),
 identity assignment behind the vote cap (Stage 1231), prices
 and returns at each date, successor adequacy (Stage 1254), and
 the `par.κ = par.βi` identification where used. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** A fourth share dynamics; that saving amounts

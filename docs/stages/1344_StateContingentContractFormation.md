@@ -4,7 +4,7 @@
 PARTIAL stage (952 lines, 44 declarations, 44 qualified
 `#print axioms`, 8 NEGATIVEs, no `sorry`/`admit`). Not
 integrated; draft only, separate from the repo. Not compiled
-locally (no local oleans) — CI is the first compiler.
+locally (no local oleans) — CI compiles the integrated library.
 
 ## Gap and what closes it
 
@@ -136,7 +136,7 @@ derived payoff equals true receipts; state prices unique
 outside the span; any market clears at the derived value;
 any number about a real economy.
 
-## CI risks (first compiler)
+## CI risks (integrated library build)
 
 - Definitional unfolding: `priced_from_recognised`,
   `never_defaults_from_recognised`,

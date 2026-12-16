@@ -1,12 +1,6 @@
 # Stage 1244: FiniteHorizonComputeEquilibriumExistence — finite-horizon existence, restricted form
 
-**Status: PARTIAL.** Principal theorem of Wave 10, restricted
-form: fixed constitution and access within the horizon, supplied
-context path, supplied terminal condition form, truncation with
-named boundary signs, per-date consistency named as a structure
-rather than hidden in the proof. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
-follow CI confirmation at the v2.36 candidate gate.
+**Status: NEGATIVE-superseded. VACUOUS as landed.** The Stage 1247 audit showed hypothesis `hcons` is unsatisfiable. This stage is not a principal theorem. See Stage 1247. Integrated in v2.31.
 
 ## The engine correction
 
@@ -143,7 +137,7 @@ uniqueness and viability boundaries in theorem form.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 `intermediate_value_Icc'` argument and image-membership shape;
 `Nat.rec` motive and successor reduction in the principal
 theorem's invariant induction and field assembly; anonymous

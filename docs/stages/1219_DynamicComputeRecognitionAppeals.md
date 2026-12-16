@@ -1,8 +1,8 @@
 # Stage 1219: DynamicComputeRecognitionAppeals — appeal rounds, delay priced, finality bounds correction
 
 **Status: PARTIAL.** Error technology and appeal rule supplied; strategic
-appeal filing and rule governance are Wave 9. Draft, not yet compiled; CI
-is the first compiler. Requires Stage 1217 (`ComputeEventRevenueLedger`)
+appeal filing and rule governance are Wave 9. Integrated in v2.31, compiled in the library; CI
+compiles the integrated library. Requires Stage 1217 (`ComputeEventRevenueLedger`)
 landed first — it is cited for the correctable-stock identity. No release
 gate follows this stage; the next gate is v2.35 after Stage 1236.
 
@@ -112,7 +112,7 @@ economy.
 
 ## Risks (not compiled)
 
-CI is the first compiler. Main fix-forward spots: `Finset.exists_min_image`
+CI compiles the integrated library. Main fix-forward spots: `Finset.exists_min_image`
 argument order and `Filter.Tendsto.eventually_ge_atTop` name/form in
 `optimal_appeal_length`; `pow_le_one₀` name; `simpa only [residualError]`
 unfolding in the limit legs; `show` defeq steps unfolding

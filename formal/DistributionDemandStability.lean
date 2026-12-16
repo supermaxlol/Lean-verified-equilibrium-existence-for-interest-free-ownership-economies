@@ -58,7 +58,7 @@ comparison and both NEGATIVEs.
 
 **Built on.** `OwnershipDistribution` (Stage 250),
 `AutomationOwnership` (Stage 251), cited as proved there, not
-re-derived. Stages 1437--1438 are prose-cited only; drafts are separate.
+re-derived. Stages 1437--1438 are prose-cited only; stages are integrated.
 
 **Status: PARTIAL.** The two-group, stated-share stability arithmetic is
 complete as stated. Not yet joined: many groups, endogenous consumption
