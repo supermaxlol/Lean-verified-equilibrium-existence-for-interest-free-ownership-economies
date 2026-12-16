@@ -1,6 +1,6 @@
 # Release v2.32 — 2026-12-16
 
-Stages up to 1416 integrated. 1,262 Lean modules, 12,483 audited
+Stages up to 1416 integrated. 1,262 Lean modules, 12,561 audited
 declarations. Fresh CI build of the whole library: 0 errors,
 0 warnings in formal modules, no sorryAx, standard axioms only.
 

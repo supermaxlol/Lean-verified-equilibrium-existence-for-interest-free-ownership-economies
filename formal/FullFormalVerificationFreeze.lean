@@ -60,7 +60,7 @@ theorems proved here, and the frontier has since moved past
   cannot freeze (`missing_audit_not_freeze`,
   `extra_audit_not_freeze`), a non-standard axiom cannot freeze
   (`nonstandard_axiom_not_freeze`, with `sorryAx` as the concrete
-  case `sorryAx_not_freeze`), and an unpinned toolchain cannot
+  case `sorry_axiom_not_freeze`), and an unpinned toolchain cannot
   freeze (`toolchain_not_freeze`).
 * `missingStages` and its cardinality: the missing set is the
   frontier minus the manifest; under coverage its card is the
@@ -88,7 +88,7 @@ theorems proved here, and the frontier has since moved past
 * `standardAxioms` with its membership characterisation
   (`mem_standardAxioms_iff`): exactly `propext`,
   `Classical.choice` and `Quot.sound`; `sorryAx` is not among
-  them (`sorryAx_not_standard`).
+  them (`sorry_axiom_not_standard`).
 * `exemplar_width`: one landed audited declaration at numbers,
   Stage 1090 `CertifiedAlgorithms.bisection_width` giving width
   `8 / 2 ^ 3 = 1`, as the kind of endpoint a harvest records.
@@ -147,10 +147,10 @@ theorem mem_standardAxioms_iff (a : String) :
 
 /-- `sorryAx` is not a standard axiom: a declaration depending on
 it can never pass the harvest whitelist. -/
-theorem sorryAx_not_standard : "sorryAx" ∉ standardAxioms := by
+theorem sorry_axiom_not_standard : "sorryAx" ∉ standardAxioms := by
   decide
 
-#print axioms FullFormalVerificationFreeze.sorryAx_not_standard
+#print axioms FullFormalVerificationFreeze.sorry_axiom_not_standard
 
 /-- The evidence record a freeze is judged on. Stage and
 declaration sets are finite sets of natural-number identifiers;
@@ -324,11 +324,11 @@ theorem nonstandard_axiom_not_freeze {e : FreezeEvidence}
 non-standard axiom a `sorry` leaves behind: its presence among
 the used axioms disqualifies the record, matching the
 `sorryAx` rejection in `check_build_log.py`. -/
-theorem sorryAx_not_freeze {e : FreezeEvidence}
+theorem sorry_axiom_not_freeze {e : FreezeEvidence}
     (ha : "sorryAx" ∈ e.axiomsUsed) : ¬ FreezeReady e :=
-  nonstandard_axiom_not_freeze ha sorryAx_not_standard
+  nonstandard_axiom_not_freeze ha sorry_axiom_not_standard
 
-#print axioms FullFormalVerificationFreeze.sorryAx_not_freeze
+#print axioms FullFormalVerificationFreeze.sorry_axiom_not_freeze
 
 /-- **NEGATIVE: an unpinned toolchain cannot freeze.** A build
 under any toolchain other than the pinned one is evidence about
