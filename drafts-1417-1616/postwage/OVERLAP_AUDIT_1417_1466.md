@@ -394,3 +394,122 @@ overlap problem is composition, not overclaiming: the branch
 re-proves in scalars what the programme already proves in general,
 and integration should convert duplicates into bridges rather than
 adding a parallel layer.
+
+## Completed reuse counts — COMPOSE / BRIDGE / DROP-DUPLICATE (47 Lean stages)
+
+Added 2026-12-16 from the audit above plus draft headers/imports/code
+references. The 3 notes (1463, 1464, 1466) are excluded, so the counts
+sum to the 47 Lean stages, not 50. Definitions match the Full Formula
+audit: **COMPOSE** = an existing theorem/type is used in a non-`cited_*`
+theorem feeding the headline results; **BRIDGE** = a genuinely new
+interface/regime quantity with no exact counterpart already proved, but
+as drafted a scalar/token layer beside the base, kept only after wiring
+to the named existing module; **DROP-DUPLICATE** = generic scalar
+arithmetic, a scalar restatement of a stronger existing result, a copy
+of a sibling draft, or a capstone conjunction of supplied legs — drop
+as a stage and fold any residual lemma into the named keeper. A stage
+can compose existing names and still be DROP-DUPLICATE when those names
+are restated verbatim (1432, 1434, 1428).
+
+| Class | Count | Stages |
+| --- | ---: | --- |
+| COMPOSE | 4 | 1429, 1430, 1431, 1436 |
+| BRIDGE | 23 | 1417, 1418, 1419, 1420, 1421, 1422, 1423, 1425, 1426, 1433, 1435, 1437, 1438, 1439, 1440, 1443, 1445, 1447, 1449, 1450, 1451, 1458, 1462 |
+| DROP-DUPLICATE | 20 | 1424, 1427, 1428, 1432, 1434, 1441, 1442, 1444, 1446, 1448, 1452, 1453, 1454, 1455, 1456, 1457, 1459, 1460, 1461, 1465 |
+| Total | 47 | Lean stages in 1417-1466 (1463/1464/1466 notes excluded) |
+
+Cross-check against the earlier classes: NEW 3 + EXTENDS 24 Lean stages
+split COMPOSE 4 / BRIDGE 23; DUPLICATE 20 = DROP-DUPLICATE 20.
+Token evidence: `cited_*_legs` in all 10 stages 1437-1446 and the
+identical `cited_distribution_leg` in all 17 Lean stages 1447-1465;
+none feeds a headline proof. Imports are only the nine older modules
+listed in finding 1; no draft imports Stages 1317-1416, the canonical
+state, any ESC package, or a neighbouring draft.
+
+### Flagged redefinitions and scalar copies
+
+- **State:** roadmap `S_t = (K^AI_t, K^H_t, R_t, E_t, X_t, B_t)` plus
+  twelve parallel records (`AIProductiveCapital.Stock` 1417,
+  `HouseholdBudget` 1427, `DemandSystem` 1437, `ClearingSystem` 1438,
+  `DistributionSystem` 1439, `LiquiditySystem` 1440,
+  `EquilibriumSystem` 1441, `TransitionSystem` 1442,
+  `IncomeTransition` 1443, `AccumulationSystem` 1444,
+  `ReproductionSystem` 1445, `CapstoneSystem` 1446), none shown to be a
+  projection of `CanonicalEconomicState.State` (1317). Smallest safe
+  fix: one post-wage projection/refinement of the canonical state with
+  the capital split explicit; delete the other records.
+- **Kernel/viability:** no kernel is defined or composed; 1426, 1445,
+  1459, 1460 are reserve/upkeep-forever scalars beside
+  `ViabilityForever` (1275), `WholeDomainSuccessorClosure` kernel
+  (1324), and `OWRVUpkeepBridge.sustainable_iff` (1139). 1445 imports
+  `ViabilityForever` and never references it. Fix per table: bridge
+  1426/1445, drop 1459/1460.
+- **ESC:** 1452-1456 redefine recognition/claims/formation/evidence/
+  settlement as scalars (`recognised`, `holderClaim`, `contractClaim`,
+  `uncorrected`, `settlementPay`) beside 1060/1062/1065, 1142, and
+  packages 1342-1346. All five DROP-DUPLICATE as stages.
+- **Organs/Gamma:** no organ or Gamma operator is defined in code and
+  no withdrawn memory/reflexive claim is revived; equally, no bridge
+  to the five-organ architecture exists in this branch. Do not claim
+  organ instantiation (e.g. 1452/1455 as Watcher, 1457 as Brake)
+  without building that mapping.
+- **Rights/claims:** `herfindahl` redefined (1433, use
+  `CaptureConcentration.herf`), `holderClaim` (1453), `contractClaim`
+  (1454), `canBlock` (1457), restated regime payoffs (1451). Fixes in
+  table.
+- **Scalar copies:** quadratic choice 1419/1422; share dynamics
+  1432/1434/1448 copying 251/1429; labour-share path 1442 copying
+  1420; affine stock recursion 1444/1460; conjunction capstones
+  1441/1446/1461/1465; token `cited_distribution_leg` x17.
+
+### Per-stage completed classification
+
+| Stage | Module | Class | Exact existing module/theorem reused or to compose | Flag + smallest safe edit |
+| ---: | --- | --- | --- | --- |
+| 1417 | `AIProductiveCapital` | BRIDGE | `ComputeAugmentedProduction.output_pos`; should compose `GeneralProductionTechnology.weightedLinear` | `Stock`/`effective` parallel capital record; `bridge_compute_augmented` is a side leg. Edit: state `effective` as a `GeneralProductionTechnology.Technology` / projection of `CanonicalEconomicState.State.capital`+`computeCapacity`; move bridge leg into headline. |
+| 1418 | `HumanMachineTaskSubstitution` | BRIDGE | prose only `AutomationOwnership.income`; nearest `InputSubstitutionAndComplementarity.compute_labour_threshold` | New task layer, import unused in code. Edit: import/wire automated fraction into 1419/1420; delete unused import or use `income` in headline. |
+| 1419 | `EndogenousAutomationChoice` | BRIDGE | prose only `AutomationOwnership.income_total`; `InputSubstitutionAndComplementarity.compute_labour_threshold`, `FirmOperatorJointOptimality.compute_eq_cstar` | Quadratic-choice scalar copy of 1422 pattern. Edit: factor one quadratic-choice lemma shared with 1422; derive `aStar` from firm choice, not supplied costs alone. |
+| 1420 | `LabourShareTransition` | BRIDGE | `AutomationOwnership.income`, `.income_total` in `total_income_bridge` (side leg); limit already `AutomationOwnership.income_tendsto` | `labourShare` scalar path; 1442 copies it. Edit: cite `income_tendsto` for income limit, keep share path only; absorb 1442 dated path here. |
+| 1421 | `ZeroHumanLabourProduction` | BRIDGE | contrast `ComputeAugmentedProduction.Y`/`no_compute_no_output`; should compose `GeneralProductionTechnology.Essential` | Core new claim, `output` parallel to 1417 `effective`. Edit: define over 1417 stock and prove negation of `Essential`, not a parallel essentiality notion. |
+| 1422 | `AutonomousCapitalInvestment` | BRIDGE | `CapitalOutput.capital_output`, `DepreciationGolden.kstar_d` in side bridge; should compose `ComputeCapitalTransition.investment_derived` | Quadratic copy of 1419. Edit: shared quadratic lemma; feed `xStar` into `ComputeCapitalTransition` stock-flow. |
+| 1423 | `MachineMaintenanceAndDepreciation` | BRIDGE | `DepreciationGolden.D_pos` in side bridge; should compose `CapacityReplacement.replacement_holds`, `ComputeCapitalTransition.replacement_iff` | `nextStock`/`decayStock` recursion restated. Edit: keep `effectiveWear` only; derive next-stock results from 1073/1147. |
+| 1424 | `AutonomousEnergyAndComputeSupply` | DROP-DUPLICATE | `EnergyAllocation.q_le`, `EnergyAllocation.Q` | DROP: `computeServices = min H (E/e)` is two-cap case of `Q`. Edit: drop stage; fold `target_feasible_iff`/`generation_threshold` into `EnergyAllocation`/`EnergySupplyInvestment` if wanted. |
+| 1425 | `AutonomousCapitalFinancing` | BRIDGE | `FinancingClaims.units_value` (verbatim `issuance_recovers`); should compose `EscReplacementAndDistribution.distributions_only_free` | Funds/gap scalars beside reserve-first layer. Edit: state residual/gap over `EscReplacementAndDistribution.operatingSurplus`; delete verbatim issuance leg or make it headline. |
+| 1426 | `SelfReproducingAutonomousProduction` | BRIDGE | `SelfReproduction.one_good_stock` side bridge; should compose `OWRVUpkeepBridge.sustainable_iff`, `ViabilityForever.reserve_criterion` | Kernel/upkeep shadow: steady threshold not shown equal to upkeep condition. Edit: prove threshold iff `q * δB ≤ g` / reserve criterion; otherwise drop. |
+| 1427 | `HouseholdIncomeWithoutWages` | DROP-DUPLICATE | none in code; restates `AutomationOwnership.income`/`income_floor`, `LifecycleHouseholdEconomy.income_decomposition` | DROP: `HouseholdBudget`/`income`/`Feasible` parallel budget. Edit: drop stage or reduce to corollary of 1372 at zero wage. |
+| 1428 | `OwnershipDividendDistribution` | DROP-DUPLICATE | `AutomationOwnership.income`; restates `.income_total` at zero labour, `ComputeOwnershipDistribution.dividends_by_share` | DROP: `dividend`/`total_dividends`/`dividend_floor` corollaries. Edit: fold as named corollaries of 251/1144, no independent stage. |
+| 1429 | `UniversalProductiveOwnership` | COMPOSE | `AutomationOwnership.universal_issuance_converges`, `.pro_rata_preserves`, `.shareAt` in headline results | COMPOSE keeper for universal ownership; 1448/1434 copy it. Edit: absorb 1448 dilution/floor and 1434 entrant lemmas here; delete token legs elsewhere. |
+| 1430 | `NonEmploymentHouseholdEquilibrium` | COMPOSE | `OwnershipDistribution.cdDemand`, `.cd_budget`, `.pure_capital_consumption`, `.assetless_no_labour_zero` | COMPOSE zero-labour specialisation. Edit: label specialisation; cite `HouseholdOptimalityBinding.equilibrium_household_binding` for integrated optimality. |
+| 1431 | `PostWageFiniteEquilibrium` | COMPOSE | `OwnershipDistribution.cdDemand`, `.cd_budget`; should compose `FiniteHorizonEndogenousExistence.kernelAt_iff_exists_equilibrium` | Clearing at supplied prices, not finite-horizon existence. Edit: rename/relabel; show clearing supply is `KernelAt` witness or state why not. |
+| 1432 | `AutonomousCapitalOwnershipDynamics` | DROP-DUPLICATE | `AutomationOwnership.shareAt_dev`, `.universal_issuance_converges`, `.pro_rata_preserves` verbatim | DROP compose-but-duplicate: deviation/convergence/pro-rata are 251 verbatim. Edit: drop stage; move only `shares_sum_preserved` to 1429/1436. |
+| 1433 | `OwnershipConcentrationUnderAutomation` | BRIDGE | `AutomationOwnership.pro_rata_preserves` in NEGATIVE only; should compose `CaptureConcentration.herf`, `ConcentrationBounds.herf_eq_hhi` | Rights/concentration copy: `herfindahl` redefined. Edit: replace with `CaptureConcentration.herf` via `herf_eq_hhi`; keep dividend-gap only. |
+| 1434 | `EndogenousOwnershipExpansion` | DROP-DUPLICATE | `AutomationOwnership.universal_issuance_converges`, `.pro_rata_preserves`; `ComputeOwnershipDistribution.fair_issue` | DROP: entrant corollaries of 251/1429. Edit: merge into 1429; delete stage. |
+| 1435 | `IntergenerationalProductiveOwnership` | BRIDGE | `AutomationOwnership.pro_rata_preserves` in NEGATIVE only; should compose `Inheritance.divide`, `IntergenerationalOwnershipReproduction.inheritance_joined` | `heirShare` scalar beside dynasty layer. Edit: derive `heirShare` from `Inheritance.divide`; compose 1376 persistence threshold. |
+| 1436 | `StableBroadBasedOwnership` | COMPOSE | `AutomationOwnership.shareAt_dev`, `.universal_issuance_converges`, `.rate_lt_one`, `.rate_nonneg` in headline results | COMPOSE floor preservation. Edit: bridge floor to `ConstitutionalIntegrityAndSafeguards.integrity_floor_forever`/`EndogenousWealthDistribution.successor_floor_joined`; absorb `shares_sum_preserved`. |
+| 1437 | `PostWageAggregateDemand` | BRIDGE | cited legs only `AutomationOwnership.income_total`, `OwnershipDistribution.total_wealth`; should compose `OwnershipDistribution.aggregate_demand_eq` | State copy `DemandSystem`. Edit: delete `DemandSystem`/`cited_demand_legs`; state demand gap over 250 aggregate demand / canonical state projection. |
+| 1438 | `OwnershipIncomeAndMarketClearing` | BRIDGE | cited legs only as 1437; should compose `OwnershipDistribution.clearing_ownership_neutral`, `EndogenousFactorPriceClearing.clearing_price_unique` | State copy `ClearingSystem`. Edit: keep `requiredDividend` as one-good specialisation; price formation cited from 1320 in headline. |
+| 1439 | `DistributionDemandStability` | BRIDGE | cited legs only as 1437; escapes `OwnershipDistribution.aggregate_demand_ownership_neutral` | New heterogeneous-share mechanism in `DistributionSystem` record. Edit: delete record/cited legs; state transfer effect over 250 demand with heterogeneous shares. |
+| 1440 | `LiquidityWithoutEmploymentIncome` | BRIDGE | cited legs only `FinancingClaims.nav_total`, `.par_trilemma`; should compose `EndogenousLiquidityDemand.optimal_balance` | State copy `LiquiditySystem`. Edit: keep `requiredBuffer` timing only; derive liquidity demand from 1378/1379 settlement layer. |
+| 1441 | `PostWageGeneralEquilibrium` | DROP-DUPLICATE | cited legs only; restates `DeterministicEndogenousEquilibrium.deterministic_exists`, `GeneralProductionEquilibrium.equilibrium_package` | DROP: `EquilibriumSystem`/`equilibriumConditions` conjunction checklist, imports no neighbour. Edit: drop, or rebuild as 1321 instantiation at zero labour share. |
+| 1442 | `AutomationTransitionPath` | DROP-DUPLICATE | cited legs only; copies draft 1420 `share_tendsto_zero`; `TransitionDividendLabour.labour_transition_exists` | DROP: `TransitionSystem`/`labourShareAt` dated copy of 1420. Edit: merge dated path into 1420; delete stage. |
+| 1443 | `WageToOwnershipIncomeTransition` | BRIDGE | cited legs only; should compose `AutomationOwnership.income_tendsto` | `IncomeTransition` record; `full_replacement` threshold is new. Edit: delete record/cited legs; derive blend limit from 251. |
+| 1444 | `PostWageCapitalAccumulation` | DROP-DUPLICATE | cited legs only; restates `CapacityReplacement.gap_closed`, `ComputeCapitalTransition.kc_converges` | DROP: `AccumulationSystem`/`stockAt` affine recursion copy. Edit: drop or restate as corollary of 1147 at post-wage investment rule. |
+| 1445 | `PostWageInfiniteReproduction` | BRIDGE | cited legs only `SelfReproduction.one_good_stock`; imports `ViabilityForever` unused; should compose `ViabilityForever.viable_forever_iff_cumulative`, `.reserve_criterion` | Kernel shadow `ReproductionSystem`/`reserveAt`. Edit: prove `viable_forever` is `ViabilityForever`/`InfiniteKernel` membership for this reserve process; delete unused import if not. |
+| 1446 | `PostWageDynamicEquilibriumCapstone` | DROP-DUPLICATE | cited legs only; restates drafts 1442-1445, `InfiniteReproducingEconomy.infinite_reproducing_economy` | DROP: `CapstoneSystem` redefines income/share/stock/reserve paths. Edit: drop, or rebuild importing surviving 1437-1445 + 1331. |
+| 1447 | `ConcentratedPrivateOwnershipRegime` | BRIDGE | token `OwnershipDistribution.total_wealth` only; should compose `DistributionalIncidenceAndLossAllocation.IncidencePackage`, `.totalIncidence` | Two-group scalars beside incidence accounting. Edit: delete token leg/unused import; state owner/non-owner split over `IncidencePackage`. |
+| 1448 | `UniversalOwnershipRegime` | DROP-DUPLICATE | token only; copies draft 1429, `AutomationOwnership.income_floor` | DROP: `equalDividend = Y/n` scalar copy of 1429. Edit: merge dilution/floor into 1429; 1451 cites 1429 for this regime. |
+| 1449 | `PublicProductiveCapitalRegime` | BRIDGE | token only; should compose `PublicGoodsAndCollectiveInvestment.nextPublicStock`, `.collectiveResidual` | `publicTransfer` scalar beside public-stock/levy layer. Edit: keep leakage tolerance; derive transfer from 1397/1398. |
+| 1450 | `MixedOwnershipRegime` | BRIDGE | token only; should compose `ComparativeFinancialArchitecture.weightedMixOf`, `.mixedOutputResidual` | `mixedClaim` scalar beside mix accounting. Edit: keep common-shock NEGATIVE; state claim via `weightedMixOf`. |
+| 1451 | `InstitutionalDistributionComparison` | BRIDGE | token only; should compose `RegimeComparisonFrame.SameEconomy`, `BenchmarkEconomicModels.MatchedPrimitives` | Restates 1447-1450 as `universalPay`/`publicPay`/`concentratedNonOwner`. Edit: import surviving regime stages + matched-economy frame; delete restated payoffs. |
+| 1452 | `AutonomousProductionEventRecognition` | DROP-DUPLICATE | token only; restates `EconomicEventRecognition.package_nothing_unrecognised`, `ComputeEventStateContracts.nothing_unrecognised` | DROP ESC copy `recognised = true + FP - FN`. Edit: drop scalar; machine events only as instantiation of 1342/1343 error rates. |
+| 1453 | `MachineAssetOwnershipAndClaims` | DROP-DUPLICATE | token only; restates `FinancingClaims.waterfall`, `.senior_first`, `.loss_conservation` | DROP claims copy `residual`/`holderClaim`. Edit: drop scalar; machine-asset claims as `FinancingClaims` waterfall over asset register. |
+| 1454 | `AutonomousContractFormation` | DROP-DUPLICATE | token only; restates `ContractFormation.Forms`, `.forms_enforceable`, formal `StateContingentContractFormation.FormationPackage` | DROP ESC copy `contractClaim`/`escrowShortfall`. Edit: drop scalar; machine offers as 1065 `Offer`/`Acceptance` feeding 1344. |
+| 1455 | `AutonomousEvidenceAndAccountability` | DROP-DUPLICATE | token only; restates `AdversarialEvidenceAndTruth.TruthPackage`, `DisputeAppealAndResolution.residualAt`, `AppealsCorrection.appeal_helps` | DROP ESC/evidence copy `uncorrected`/`allocated` (same shrinkage shape as 1477/1550). Edit: drop scalar; accountability as 1345 residual under 1343 quality. |
+| 1456 | `PostWageESCSettlementEquilibrium` | DROP-DUPLICATE | token only; restates `ESCIntegratedSettlementEquilibrium.SettlementPackage`, `.package_funding_identity` | DROP ESC copy `settlementPay` conjunction. Edit: drop scalar; instantiate 1346 package at zero wage share if kept as corollary. |
+| 1457 | `PostWageOwnershipGovernance` | DROP-DUPLICATE | token only; restates `ComputeGovernance.cap_no_dictator`, `DynamicOwnershipVoteCaps.cappedWeights` | DROP rights/governance copy `canBlock`. Edit: drop scalar or corollary of `cap_no_dictator` at post-wage shares. |
+| 1458 | `AutonomousProductionSystemicRisk` | BRIDGE | token only; should compose `SystemicCrisisAndContagion.cascade_containment_threshold` | `roundLoss` geometric decay beside cascade layer. Edit: delete token leg; identify decay-below-one with 1394 containment threshold. |
+| 1459 | `PostWageDistributionalViability` | DROP-DUPLICATE | token only; restates `EscReplacementAndDistribution.distributions_only_free`, `.ReserveFirst` | DROP kernel/reserve copy `requiredSurplus = floor + maintenance`, `nextCapital`. Edit: derive from 1150/1396 `ViableAt` or drop. |
+| 1460 | `AutonomousEconomyCrisisRecovery` | DROP-DUPLICATE | token only; restates draft 1444 affine recursion, `ViabilityForever.recovery_then_forever` | DROP `capitalAfter`/`recovery_iff` copy. Edit: merge recovery bound into bridged 1445; delete stage. |
+| 1461 | `PostWageConstitutionalEquilibrium` | DROP-DUPLICATE | token only; restates `ConstitutionalIntegrityAndSafeguards.IntegrityPackage`, `.constitutional_integrity_headline` | DROP `constitutionalConditions` conjunction checklist. Edit: drop, or instantiate 1340 package at post-wage parameters. |
+| 1462 | `PostWageEconomicIdentification` | BRIDGE | token only; should compose `EmpiricalIdentificationAndCalibration.IdentificationFibre`, `.regime_not_identified_from_observables` | `dividendOf` identification scalars beside fibre layer. Edit: delete token leg; express share/surplus identification in 1360 fibre language. |
+| 1465 | `PostWageFormalTheoryCapstone` | DROP-DUPLICATE | token only; restates drafts 1447-1462 in prose, not imported | DROP `capstonePay`/`capstoneSettlement`/`joint_theory_statement` conjunction. Edit: drop, or rebuild importing surviving stages; release note carries assembly claim. |

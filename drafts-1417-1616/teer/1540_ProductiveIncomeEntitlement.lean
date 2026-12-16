@@ -78,13 +78,13 @@ theorem positive_total_negative_slack_NEGATIVE :
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
-    Function.const Unit 1 () * 80 / (∑ k : Unit, Function.const Unit 1 k * 80) =
-      Function.const Unit 1 () :=
-  OwnershipDistribution.capital_income_share (Function.const Unit 1) 80 (by norm_num) (by simp) ()
+    Function.const Unit (1 : ℝ) () * 80 / (∑ k : Unit, Function.const Unit (1 : ℝ) k * 80) =
+      Function.const Unit (1 : ℝ) () :=
+  OwnershipDistribution.capital_income_share (Function.const Unit (1 : ℝ)) 80 (by norm_num) (by simp) ()
 
 theorem headline (a : EntitlementLedger) (h : a.consumptionDue < entitlementTotal a) :
-    0 < entitlementSlack a ∧ Function.const Unit 1 () * 80 / (∑ k : Unit, Function.const Unit 1 k * 80) =
-      Function.const Unit 1 () :=
+    0 < entitlementSlack a ∧ Function.const Unit (1 : ℝ) () * 80 / (∑ k : Unit, Function.const Unit (1 : ℝ) k * 80) =
+      Function.const Unit (1 : ℝ) () :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :

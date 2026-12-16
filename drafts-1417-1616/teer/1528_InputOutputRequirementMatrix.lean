@@ -83,8 +83,8 @@ theorem cited_leg :
   HawkinsSimon.productive_iff_solution (by intro i j; simp)
 
 theorem headline (a : RequirementLedger) (h : a.finalDemand < requirementTotal a) :
-    0 < requirementSlack a ∧ HawkinsSimon.Productive (0 : Matrix Unit Unit ℝ) ↔
-      ∃ c x : Unit → ℝ, (∀ i, 0 < c i) ∧ (∀ i, 0 ≤ x i) ∧ x = Matrix.mulVec (0 : Matrix Unit Unit ℝ) x + c :=
+    0 < requirementSlack a ∧ (HawkinsSimon.Productive (0 : Matrix Unit Unit ℝ) ↔
+      ∃ c x : Unit → ℝ, (∀ i, 0 < c i) ∧ (∀ i, 0 ≤ x i) ∧ x = Matrix.mulVec (0 : Matrix Unit Unit ℝ) x + c) :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :

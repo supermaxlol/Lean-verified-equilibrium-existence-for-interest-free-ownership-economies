@@ -77,7 +77,10 @@ theorem positive_total_negative_slack_NEGATIVE :
   simp only [viabilityTotal, viabilitySlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
-theorem cited_leg :=
+theorem cited_leg :
+    (∀ t, 0 ≤ (0 : ℝ) + ∑ s ∈ Finset.range t, Function.const ℕ (1 : ℝ) s) ↔
+      BddAbove (Set.range fun t => -(∑ s ∈ Finset.range t, Function.const ℕ (1 : ℝ) s)) ∧
+        ViabilityForever.prefixDeficit (Function.const ℕ (1 : ℝ)) ≤ 0 :=
   ViabilityForever.reserve_criterion (Function.const ℕ 1) 0
 
 theorem headline (a : ViabilityLedger) (h : a.shockDue < viabilityTotal a) :

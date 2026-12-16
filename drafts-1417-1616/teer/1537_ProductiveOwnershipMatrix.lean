@@ -82,11 +82,11 @@ theorem matrix_entries_sum :
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
-    ∀ t, ∑ i : Unit, ShareConvergence.path (Function.const ℕ 0) 0 1 (Function.const Unit 1 i) t = 1 :=
+    ∀ t, ∑ i : Unit, ShareConvergence.path (Function.const ℕ 0) 0 (↑(Fintype.card Unit)) (Function.const Unit 1 i) t = 1 :=
   OwnershipComposition.vec_sum (Function.const ℕ 0) (by intro t; simp [Function.const]) 0 (Function.const Unit 1) (by simp)
 
 theorem headline (a : OwnershipMatrixLedger) (h : a.claimsDue < matrixTotal a) :
-    0 < matrixSlack a ∧ ∀ t, ∑ i : Unit, ShareConvergence.path (Function.const ℕ 0) 0 1 (Function.const Unit 1 i) t = 1 :=
+    0 < matrixSlack a ∧ ∀ t, ∑ i : Unit, ShareConvergence.path (Function.const ℕ 0) 0 (↑(Fintype.card Unit)) (Function.const Unit 1 i) t = 1 :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :

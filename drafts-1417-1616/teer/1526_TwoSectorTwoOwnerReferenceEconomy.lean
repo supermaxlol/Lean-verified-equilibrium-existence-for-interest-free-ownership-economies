@@ -81,11 +81,12 @@ theorem owner_shares_sum : (1 / 2 : ℝ) + 1 / 2 = 1 := by norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
-    ∑ j : Unit, Function.const Unit 1 j / (∑ i : Unit, Function.const Unit 1 i) * 10 = 10 :=
-  SectorInvestment.log_shares_feasible (by intro j; simp [Function.const]) 10
+    ∑ j : Unit, Function.const Unit (1 : ℝ) j / (∑ i : Unit, Function.const Unit (1 : ℝ) i) * 10 = 10 :=
+  SectorInvestment.log_shares_feasible (w := Function.const Unit (1 : ℝ))
+    (by intro j; norm_num [Function.const]) (10 : ℝ)
 
 theorem headline (a : ReferenceEconomy) (h : a.consumptionNeed < referenceTotal a) :
-    0 < referenceSlack a ∧ ∑ j : Unit, Function.const Unit 1 j / (∑ i : Unit, Function.const Unit 1 i) * 10 = 10 :=
+    0 < referenceSlack a ∧ ∑ j : Unit, Function.const Unit (1 : ℝ) j / (∑ i : Unit, Function.const Unit (1 : ℝ) i) * 10 = 10 :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :

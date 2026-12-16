@@ -82,7 +82,7 @@ theorem cited_leg :
   ControlRights.aligned_iff (by norm_num)
 
 theorem headline (a : ControlLedger) (h : a.accountabilityDue < controlTotal a) :
-    0 < controlSlack a ∧ 0 < ControlRights.gain (1 / 4) 8 0 ↔ 0 < (8 : ℝ) :=
+    0 < controlSlack a ∧ (0 < ControlRights.gain (1 / 4) 8 0 ↔ 0 < (8 : ℝ)) :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :
