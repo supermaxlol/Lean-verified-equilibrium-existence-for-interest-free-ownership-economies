@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ActorLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < totalActorClaims ⟨10, 10, 10, 10, 10, 60⟩ ∧ actorSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold totalActorClaims actorSlack; norm_num
+  simp only [totalActorClaims, actorSlack]; norm_num
 
 inductive ActorKind where
   | household
@@ -104,7 +104,7 @@ theorem headline (a : ActorLedger) (h : a.obligationsDue < totalActorClaims a) :
 
 theorem witness_concrete :
     0 < actorSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ actorSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold totalActorClaims actorSlack; norm_num
+  simp only [totalActorClaims, actorSlack]; norm_num
 
 end
 

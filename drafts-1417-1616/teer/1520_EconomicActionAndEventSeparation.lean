@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : SeparationLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < separationTotal ⟨10, 10, 10, 10, 2, 60⟩ ∧ recognitionSlack ⟨10, 10, 10, 10, 2, 60⟩ < 0 := by
-  unfold separationTotal recognitionSlack; norm_num
+  simp only [separationTotal, recognitionSlack]; norm_num
 
 /-- Unrecorded events: occurred minus recorded. -/
 def unrecordedEvents (a : SeparationLedger) : ℝ :=
@@ -91,7 +91,7 @@ theorem headline (a : SeparationLedger) (h : a.recordsRejected < separationTotal
 
 theorem witness_concrete :
     0 < recognitionSlack ⟨10, 10, 10, 10, 9, 1⟩ ∧ 0 ≤ recognitionSlack ⟨10, 10, 10, 10, 9, 1⟩ := by
-  unfold separationTotal recognitionSlack; norm_num
+  simp only [separationTotal, recognitionSlack]; norm_num
 
 end
 

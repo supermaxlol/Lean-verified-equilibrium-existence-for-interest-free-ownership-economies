@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : OwnershipMatrixLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < matrixTotal ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 0, 2⟩ ∧ matrixSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 0, 2⟩ < 0 := by
-  unfold matrixTotal matrixSlack; norm_num
+  simp only [matrixTotal, matrixSlack]; norm_num
 
 /-- Matrix entries at the witness sum to one. -/
 theorem matrix_entries_sum :
@@ -91,7 +91,7 @@ theorem headline (a : OwnershipMatrixLedger) (h : a.claimsDue < matrixTotal a) :
 
 theorem witness_concrete :
     0 < matrixSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 0, 1 / 2⟩ ∧ 0 ≤ matrixSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 0, 1 / 2⟩ := by
-  unfold matrixTotal matrixSlack; norm_num
+  simp only [matrixTotal, matrixSlack]; norm_num
 
 end
 

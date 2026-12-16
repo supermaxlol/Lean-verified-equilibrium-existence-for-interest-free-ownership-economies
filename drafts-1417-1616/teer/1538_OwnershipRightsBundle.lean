@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : BundleLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < bundleTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ bundleSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold bundleTotal bundleSlack; norm_num
+  simp only [bundleTotal, bundleSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : BundleLedger) (h : a.liabilityShare < bundleTotal a) :
 
 theorem witness_concrete :
     0 < bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold bundleTotal bundleSlack; norm_num
+  simp only [bundleTotal, bundleSlack]; norm_num
 
 end
 

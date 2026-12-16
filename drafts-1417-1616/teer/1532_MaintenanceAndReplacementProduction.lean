@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : MaintenanceLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < maintenanceTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ maintenanceSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold maintenanceTotal maintenanceSlack; norm_num
+  simp only [maintenanceTotal, maintenanceSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : MaintenanceLedger) (h : a.maintenanceDue < maintenanceTota
 
 theorem witness_concrete :
     0 < maintenanceSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ maintenanceSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold maintenanceTotal maintenanceSlack; norm_num
+  simp only [maintenanceTotal, maintenanceSlack]; norm_num
 
 end
 

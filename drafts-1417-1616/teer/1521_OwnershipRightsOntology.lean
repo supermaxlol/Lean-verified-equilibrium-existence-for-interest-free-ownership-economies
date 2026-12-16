@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : RightsLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < totalRights ⟨10, 10, 10, 10, 10, 60⟩ ∧ rightsSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold totalRights rightsSlack; norm_num
+  simp only [totalRights, rightsSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -82,12 +82,12 @@ theorem cited_leg :
   ControlRights.aligned_iff (by norm_num)
 
 theorem headline (a : RightsLedger) (h : a.liabilityBorne < totalRights a) :
-    0 < rightsSlack a ∧ 0 < ControlRights.gain (1 / 2) 4 0 ↔ 0 < (4 : ℝ) :=
+    0 < rightsSlack a ∧ (0 < ControlRights.gain (1 / 2) 4 0 ↔ 0 < (4 : ℝ)) :=
   ⟨(slack_pos_iff a).2 h, cited_leg⟩
 
 theorem witness_concrete :
     0 < rightsSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ rightsSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold totalRights rightsSlack; norm_num
+  simp only [totalRights, rightsSlack]; norm_num
 
 end
 

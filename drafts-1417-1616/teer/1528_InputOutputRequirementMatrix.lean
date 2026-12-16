@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : RequirementLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < requirementTotal ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 40, 50⟩ ∧ requirementSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 40, 50⟩ < 0 := by
-  unfold requirementTotal requirementSlack; norm_num
+  simp only [requirementTotal, requirementSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -89,7 +89,7 @@ theorem headline (a : RequirementLedger) (h : a.finalDemand < requirementTotal a
 
 theorem witness_concrete :
     0 < requirementSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 40, 30⟩ ∧ 0 ≤ requirementSlack ⟨1 / 4, 1 / 4, 1 / 4, 1 / 4, 40, 30⟩ := by
-  unfold requirementTotal requirementSlack; norm_num
+  simp only [requirementTotal, requirementSlack]; norm_num
 
 end
 

@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ControlLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < controlTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ controlSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold controlTotal controlSlack; norm_num
+  simp only [controlTotal, controlSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : ControlLedger) (h : a.accountabilityDue < controlTotal a) 
 
 theorem witness_concrete :
     0 < controlSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ controlSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold controlTotal controlSlack; norm_num
+  simp only [controlTotal, controlSlack]; norm_num
 
 end
 

@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ConversionLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < conversionTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ conversionSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold conversionTotal conversionSlack; norm_num
+  simp only [conversionTotal, conversionSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -91,7 +91,7 @@ theorem headline (a : ConversionLedger) (h : a.capacityRetired < conversionTotal
 
 theorem witness_concrete :
     0 < conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold conversionTotal conversionSlack; norm_num
+  simp only [conversionTotal, conversionSlack]; norm_num
 
 end
 

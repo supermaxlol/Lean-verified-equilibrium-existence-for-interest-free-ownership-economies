@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ReferenceEconomy)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < referenceTotal ⟨30, 20, 1 / 2, 1 / 2, 25, 90⟩ ∧ referenceSlack ⟨30, 20, 1 / 2, 1 / 2, 25, 90⟩ < 0 := by
-  unfold referenceTotal referenceSlack; norm_num
+  simp only [referenceTotal, referenceSlack]; norm_num
 
 /-- Owner shares in the reference economy sum to one at the witness. -/
 theorem owner_shares_sum : (1 / 2 : ℝ) + 1 / 2 = 1 := by norm_num
@@ -90,7 +90,7 @@ theorem headline (a : ReferenceEconomy) (h : a.consumptionNeed < referenceTotal 
 
 theorem witness_concrete :
     0 < referenceSlack ⟨30, 20, 1 / 2, 1 / 2, 25, 40⟩ ∧ 0 ≤ referenceSlack ⟨30, 20, 1 / 2, 1 / 2, 25, 40⟩ := by
-  unfold referenceTotal referenceSlack; norm_num
+  simp only [referenceTotal, referenceSlack]; norm_num
 
 end
 

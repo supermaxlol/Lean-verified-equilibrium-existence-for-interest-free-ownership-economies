@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ClaimLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < totalClaims ⟨10, 10, 10, 10, 10, 60⟩ ∧ claimSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold totalClaims claimSlack; norm_num
+  simp only [totalClaims, claimSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -89,7 +89,7 @@ theorem headline (a : ClaimLedger) (h : a.claimsFulfilled < totalClaims a) :
 
 theorem witness_concrete :
     0 < claimSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ claimSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold totalClaims claimSlack; norm_num
+  simp only [totalClaims, claimSlack]; norm_num
 
 end
 

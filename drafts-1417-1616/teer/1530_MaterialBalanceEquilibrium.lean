@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : BalanceLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < balanceTotal ⟨30, 20, 10, 10, 10, 90⟩ ∧ balanceSlack ⟨30, 20, 10, 10, 10, 90⟩ < 0 := by
-  unfold balanceTotal balanceSlack; norm_num
+  simp only [balanceTotal, balanceSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : BalanceLedger) (h : a.materialDue < balanceTotal a) :
 
 theorem witness_concrete :
     0 < balanceSlack ⟨30, 20, 10, 10, 10, 70⟩ ∧ 0 ≤ balanceSlack ⟨30, 20, 10, 10, 10, 70⟩ := by
-  unfold balanceTotal balanceSlack; norm_num
+  simp only [balanceTotal, balanceSlack]; norm_num
 
 end
 

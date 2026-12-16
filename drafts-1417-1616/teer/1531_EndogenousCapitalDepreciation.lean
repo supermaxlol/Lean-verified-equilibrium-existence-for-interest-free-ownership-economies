@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : DepreciationLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < depreciationTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ depreciationSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold depreciationTotal depreciationSlack; norm_num
+  simp only [depreciationTotal, depreciationSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : DepreciationLedger) (h : a.replacementDue < depreciationTo
 
 theorem witness_concrete :
     0 < depreciationSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ depreciationSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold depreciationTotal depreciationSlack; norm_num
+  simp only [depreciationTotal, depreciationSlack]; norm_num
 
 end
 

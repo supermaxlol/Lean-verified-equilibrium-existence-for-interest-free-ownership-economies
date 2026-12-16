@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : TransitionLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < transitionTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ transitionSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold transitionTotal transitionSlack; norm_num
+  simp only [transitionTotal, transitionSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : TransitionLedger) (h : a.upkeepDue < transitionTotal a) :
 
 theorem witness_concrete :
     0 < transitionSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ transitionSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold transitionTotal transitionSlack; norm_num
+  simp only [transitionTotal, transitionSlack]; norm_num
 
 end
 

@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : SectorTechnology)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < technologyTotal ⟨30, 20, 10, 10, 10, 90⟩ ∧ technologySlack ⟨30, 20, 10, 10, 10, 90⟩ < 0 := by
-  unfold technologyTotal technologySlack; norm_num
+  simp only [technologyTotal, technologySlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -91,7 +91,7 @@ theorem headline (a : SectorTechnology) (h : a.inputCostDue < technologyTotal a)
 
 theorem witness_concrete :
     0 < technologySlack ⟨30, 20, 10, 10, 10, 70⟩ ∧ 0 ≤ technologySlack ⟨30, 20, 10, 10, 10, 70⟩ := by
-  unfold technologyTotal technologySlack; norm_num
+  simp only [technologyTotal, technologySlack]; norm_num
 
 end
 

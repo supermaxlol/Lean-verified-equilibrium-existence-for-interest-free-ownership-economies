@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : AssetLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < totalAssetStock ⟨10, 10, 10, 10, 10, 60⟩ ∧ assetSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold totalAssetStock assetSlack; norm_num
+  simp only [totalAssetStock, assetSlack]; norm_num
 
 inductive AssetKind where
   | productivePlant
@@ -101,7 +101,7 @@ theorem headline (a : AssetLedger) (h : a.retirementDue < totalAssetStock a) :
 
 theorem witness_concrete :
     0 < assetSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ assetSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold totalAssetStock assetSlack; norm_num
+  simp only [totalAssetStock, assetSlack]; norm_num
 
 end
 

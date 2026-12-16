@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : ViabilityLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < viabilityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ viabilitySlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold viabilityTotal viabilitySlack; norm_num
+  simp only [viabilityTotal, viabilitySlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :=
@@ -88,7 +88,7 @@ theorem headline (a : ViabilityLedger) (h : a.shockDue < viabilityTotal a) :
 
 theorem witness_concrete :
     0 < viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold viabilityTotal viabilitySlack; norm_num
+  simp only [viabilityTotal, viabilitySlack]; norm_num
 
 end
 

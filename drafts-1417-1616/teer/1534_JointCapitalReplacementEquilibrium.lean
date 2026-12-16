@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : JointReplacement)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < jointTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ jointSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold jointTotal jointSlack; norm_num
+  simp only [jointTotal, jointSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -89,7 +89,7 @@ theorem headline (a : JointReplacement) (h : a.jointDue < jointTotal a) :
 
 theorem witness_concrete :
     0 < jointSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ jointSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold jointTotal jointSlack; norm_num
+  simp only [jointTotal, jointSlack]; norm_num
 
 end
 

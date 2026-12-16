@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : StateReadOff)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < readOffTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ readOffSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold readOffTotal readOffSlack; norm_num
+  simp only [readOffTotal, readOffSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -89,7 +89,7 @@ theorem headline (a : StateReadOff) (h : a.reserveRead < readOffTotal a) :
 
 theorem witness_concrete :
     0 < readOffSlack ⟨2, 3, 1 / 2, 4, 1, 2⟩ ∧ 0 ≤ readOffSlack ⟨2, 3, 1 / 2, 4, 1, 2⟩ := by
-  unfold readOffTotal readOffSlack; norm_num
+  simp only [readOffTotal, readOffSlack]; norm_num
 
 end
 

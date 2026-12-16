@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : EntitlementLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < entitlementTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ entitlementSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold entitlementTotal entitlementSlack; norm_num
+  simp only [entitlementTotal, entitlementSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -89,7 +89,7 @@ theorem headline (a : EntitlementLedger) (h : a.consumptionDue < entitlementTota
 
 theorem witness_concrete :
     0 < entitlementSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ entitlementSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold entitlementTotal entitlementSlack; norm_num
+  simp only [entitlementTotal, entitlementSlack]; norm_num
 
 end
 

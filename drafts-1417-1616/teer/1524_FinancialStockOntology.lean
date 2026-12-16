@@ -74,7 +74,7 @@ theorem slack_nonneg_of_due_le_total (a : StockLedger)
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
     0 < totalStocks ⟨10, 10, 10, 10, 10, 60⟩ ∧ stockSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  unfold totalStocks stockSlack; norm_num
+  simp only [totalStocks, stockSlack]; norm_num
 
 /-- Cited existing leg, instantiated; used in `headline`. -/
 theorem cited_leg :
@@ -87,7 +87,7 @@ theorem headline (a : StockLedger) (h : a.settlementDue < totalStocks a) :
 
 theorem witness_concrete :
     0 < stockSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ stockSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  unfold totalStocks stockSlack; norm_num
+  simp only [totalStocks, stockSlack]; norm_num
 
 end
 
