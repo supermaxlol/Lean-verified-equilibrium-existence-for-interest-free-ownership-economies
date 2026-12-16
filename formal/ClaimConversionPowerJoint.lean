@@ -9,8 +9,8 @@ import CaptureConcentration
 # Claim conversion and power at joint equilibrium (Stage 1658)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1658: `ClaimConversionPowerJoint`. Integrated stage; not
-integrated into the formal library. Classified
+Stage 1658: `ClaimConversionPowerJoint`. Integrated stage.
+Classified
 BRIDGE by the overlap audit: the P9 reading -- productive,
 institutional and constitutional power are separate levels, and
 control over assets is not control over the system -- is transported
@@ -51,15 +51,25 @@ nothing in the statement identifies one level with another.
 | Conversion gaps `herf w - herf x`, `herf v - herf w` and their sum | Derived arithmetic; no conversion law, rate or mechanism is claimed |
 | Derivation of `x`, `w`, `v` from equilibrium shares, voting rule and amendment quota; claim conversion as a dynamic process; capture from a high index (Stage 1083 itself does not claim this); P9 levels measured in a real economy | Not claimed; Stages 1656, 1659 |
 
-**NEGATIVE.** `productive_majority_not_institutional_NEGATIVE`: a
-productive majority holder (`3 / 4` of shares, index `5 / 8`) coexists
-with equal institutional weights (index `1 / 2`, no majority holder)
-and a negative productive-to-institutional conversion gap `-1 / 8`.
-Concentration of productive claims does not convert, by itself, into
-institutional control; the levels must be read separately, which is
-the P9 boundary at the equilibrium tuple.
+**NEGATIVE (same model, supplied distributions).**
+`productive_majority_not_institutional_NEGATIVE` works inside the
+headline's own model: explicit simplex distributions at the three
+levels, to which the headline itself is applied in the proof. A
+productive majority holder (`3 / 4` of shares, index `5 / 8`)
+coexists with equal institutional weights (index `1 / 2`, no
+majority holder at any coordinate) and a negative
+productive-to-institutional conversion gap `-1 / 8`, while the
+headline bounds and gap-sum identity hold at the same
+distributions. Concentration of productive claims does not
+convert, by itself, into institutional control; the levels must
+be read separately, which is the P9 boundary at the equilibrium
+tuple. What remains OPEN is everything dynamic: deriving the
+three distributions from an equilibrium tuple and any conversion
+mechanism between levels. Hollow test: the gap-sum leg is a ring
+identity and the bounds are Stage 1083 applied three times; the
+content is the separation of levels, not a conversion law.
 
-**Non-vacuity.** `witness_concrete` evaluates the three levels at
+**Non-vacuity.** `witness_concrete` applies the headline at
 explicit distributions: productive `![3 / 4, 1 / 4]` (index `5 / 8`),
 institutional `![1 / 2, 1 / 2]` (index `1 / 2`), constitutional
 `![1, 0]` (index `1`), with conversion gaps `-1 / 8` and `1 / 2`
@@ -109,25 +119,89 @@ theorem claim_conversion_power_at_equilibrium {ι : Type*}
     fun k hk => CaptureConcentration.majority_floor hk, ?_⟩
   ring
 
-/-- **NEGATIVE.** A productive majority does not convert into
-institutional majority: shares `![3 / 4, 1 / 4]` against equal
-institutional weights `![1 / 2, 1 / 2]` give a negative conversion
-gap and no institutional majority holder. -/
+/-- **NEGATIVE (same model).** A productive majority does not
+convert into institutional majority: simplex shares
+`![3 / 4, 1 / 4]` with a majority holder, against equal simplex
+institutional weights `![1 / 2, 1 / 2]` with no majority holder at
+any coordinate, give a negative conversion gap, while the
+headline bounds and gap-sum identity hold at the same
+distributions (constitutional level `![1, 0]`). -/
 theorem productive_majority_not_institutional_NEGATIVE :
-    CaptureConcentration.herf ![3 / 4, 1 / 4] = 5 / 8 ∧
-    CaptureConcentration.herf ![1 / 2, 1 / 2] = 1 / 2 ∧
-    CaptureConcentration.herf ![1 / 2, 1 / 2]
-      - CaptureConcentration.herf ![3 / 4, 1 / 4] = -1 / 8 ∧
-    CaptureConcentration.herf ![1 / 2, 1 / 2]
-      - CaptureConcentration.herf ![3 / 4, 1 / 4] < 0 ∧
-    ¬ (1 / 2 : ℝ) < ![1 / 2, 1 / 2] 0 := by
-  norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    (∀ i, (0 : ℝ) ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) i) ∧
+    (∑ i, (![3 / 4, 1 / 4] : Fin 2 → ℝ) i = 1) ∧
+    (∀ i, (0 : ℝ) ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) ∧
+    (∑ i, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i = 1) ∧
+    (1 / 2 : ℝ) < (![3 / 4, 1 / 4] : Fin 2 → ℝ) 0 ∧
+    (∀ k, ¬ (1 / 2 : ℝ) < (![1 / 2, 1 / 2] : Fin 2 → ℝ) k) ∧
+    CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) = 5 / 8 ∧
+    CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ) = 1 / 2 ∧
+    CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      - CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) = -1 / 8 ∧
+    CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      - CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) < 0 ∧
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) ∧
+      CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) ≤ 1) ∧
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ) ∧
+      CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ) ≤ 1) ∧
+    (CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        - CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ))
+      + (CaptureConcentration.herf (![1, 0] : Fin 2 → ℝ)
+        - CaptureConcentration.herf (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+      = CaptureConcentration.herf (![1, 0] : Fin 2 → ℝ)
+        - CaptureConcentration.herf (![3 / 4, 1 / 4] : Fin 2 → ℝ) := by
+  have hx0 : ∀ i : Fin 2, (0 : ℝ) ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> norm_num [Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  have hx1 : (∑ i : Fin 2, (![3 / 4, 1 / 4] : Fin 2 → ℝ) i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hw0 : ∀ i : Fin 2, (0 : ℝ) ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> norm_num [Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  have hw1 : (∑ i : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hv0 : ∀ i : Fin 2, (0 : ℝ) ≤ (![1, 0] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> norm_num [Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  have hv1 : (∑ i : Fin 2, (![1, 0] : Fin 2 → ℝ) i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hmaj : (1 / 2 : ℝ) < (![3 / 4, 1 / 4] : Fin 2 → ℝ) 0 := by norm_num
+  have hnomaj : ∀ k : Fin 2, ¬ (1 / 2 : ℝ) < (![1 / 2, 1 / 2] : Fin 2 → ℝ) k := by
+    intro k
+    fin_cases k <;> norm_num [Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  have h := claim_conversion_power_at_equilibrium
+    (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 0] : Fin 2 → ℝ) hx0 hx1 hw0 hw1 hv0 hv1
+  refine ⟨hx0, hx1, hw0, hw1, hmaj, hnomaj, ?_, ?_, ?_, ?_,
+    h.1, h.2.1, h.2.2.2.2.2.2⟩ <;>
+    norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
 
-/-- **Non-vacuity witness.** The three P9 levels at explicit
-distributions, with conversion gaps of both signs summing to the
-total gap. -/
+/-- **Non-vacuity witness.** The headline applied at the three P9
+levels on explicit distributions, with the indices and
+conversion gaps of both signs evaluated. -/
 theorem witness_concrete :
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf ![3 / 4, 1 / 4] ∧
+      CaptureConcentration.herf ![3 / 4, 1 / 4] ≤ 1) ∧
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf ![1 / 2, 1 / 2] ∧
+      CaptureConcentration.herf ![1 / 2, 1 / 2] ≤ 1) ∧
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf ![1, 0] ∧
+      CaptureConcentration.herf ![1, 0] ≤ 1) ∧
+    (∀ k, (1 / 2 : ℝ) < ![3 / 4, 1 / 4] k →
+      (1 / 4 : ℝ) < CaptureConcentration.herf ![3 / 4, 1 / 4]) ∧
+    (CaptureConcentration.herf ![1 / 2, 1 / 2]
+        - CaptureConcentration.herf ![3 / 4, 1 / 4])
+      + (CaptureConcentration.herf ![1, 0]
+        - CaptureConcentration.herf ![1 / 2, 1 / 2])
+      = CaptureConcentration.herf ![1, 0]
+        - CaptureConcentration.herf ![3 / 4, 1 / 4] ∧
     CaptureConcentration.herf ![3 / 4, 1 / 4] = 5 / 8 ∧
     CaptureConcentration.herf ![1 / 2, 1 / 2] = 1 / 2 ∧
     CaptureConcentration.herf ![1, 0] = 1 ∧
@@ -135,8 +209,18 @@ theorem witness_concrete :
         - CaptureConcentration.herf ![3 / 4, 1 / 4])
       + (CaptureConcentration.herf ![1, 0]
         - CaptureConcentration.herf ![1 / 2, 1 / 2]) = 3 / 8 := by
-  norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  have h := claim_conversion_power_at_equilibrium
+    ![3 / 4, 1 / 4] ![1 / 2, 1 / 2] ![1, 0]
+    (by intro i; fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num [Fin.sum_univ_two])
+    (by intro i; fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num [Fin.sum_univ_two])
+    (by intro i; fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num [Fin.sum_univ_two])
+  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2,
+    ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
 
 end ClaimConversionPowerJoint
 

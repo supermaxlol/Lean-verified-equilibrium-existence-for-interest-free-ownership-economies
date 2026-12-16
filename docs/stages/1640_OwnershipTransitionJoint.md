@@ -1,4 +1,4 @@
-# Stage 1640 — OwnershipTransitionJoint
+# Stage 1640 - OwnershipTransitionJoint
 
 # Ownership transition, joint reading (Stage 1640)
 
@@ -48,13 +48,19 @@ issuance and the levy step.
 | Composed next distribution on the simplex with the levy floor, and its zero-interest identification with the levy successor | Derived here by composition only |
 | Ownership reproducing at the joint fixed point; issuance supply from derived saving; dilution priced at clearing prices | Not claimed; Stages 1638, 1643, 1646 |
 
-**NEGATIVE.** `zero_issuance_no_equal_part_floor_NEGATIVE`: at
-zero issuance the equal-part floor of the Stage 1257 successor is
-not positive, by the exact characterisation inside
-`successor_simplex_floor`. Issuance alone creates no floor when
-nothing is issued; in the composed map any unconditional floor
-must come from a positive levy `τ`, and asserting one from the
-issuance leg at `γi = 0` is false.
+**NEGATIVE.** `levy_above_one_floor_fails_NEGATIVE`: in the same
+composed map, with every headline hypothesis kept except the
+levy bound `τ ≤ 1`, dropped for `1 < τ`, the headline levy
+floor fails at some holder. The regime successor is still on
+the simplex, so some holder has positive share, and the levy
+step then pushes that holder below `τ / card I`. The bound
+`τ ≤ 1` is therefore load-bearing for the floor, not a
+normalisation. The earlier zero-issuance floor remark is only
+an arithmetic consequence of the Stage 1257 floor
+characterisation and is not counted as the NEGATIVE. Hollow
+leg, named: `nextDistribution` is definitionally the
+composition of existing steps; the content is the simplex,
+floor and zero-interest legs read off the base theorems.
 
 **Non-vacuity.** `witness_concrete` reuses Stage 1257
 `share_map_witness` and Stage 1261 `levy_witness`: valid witness

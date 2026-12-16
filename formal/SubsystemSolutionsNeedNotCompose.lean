@@ -10,14 +10,20 @@ import LabourConverge
 # Subsystem solutions need not compose (Stage 1626)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1626: `SubsystemSolutionsNeedNotCompose`. This is a separate
-draft in `drafts-1617-1666/`; it is integrated into the formal
-library and integrated. It is the NEGATIVE capstone of Gate A:
-household, firm and issuance solutions can each exist, uniquely, for
-every supplied input, and pairwise, with no common fixed point.
-Stage 1625 is dropped as a duplicate and is not created here.
+Stage 1626: `SubsystemSolutionsNeedNotCompose`. Integrated stage.
+It is the NEGATIVE capstone of Gate A, at toy level only (see the
+status line below): in a finite two-regime toy model, household,
+firm and issuance conditions can each hold, uniquely, for every
+supplied input, and pairwise, with no common fixed point. This is
+not a concrete-economy counterexample: no household optimisation,
+firm problem, budget, market clearing or issuance mechanism from
+the Stage 1024 economy is instantiated here, and the economic
+names below are labels on Boolean coordinates, not derived
+behaviour. A same-model NEGATIVE inside a concrete economy of
+the programme remains OPEN. Stage 1625 is dropped as a duplicate
+and is not created here.
 
-**The concrete economy.** Three two-regime coordinates, each `Bool`
+**The toy model.** Three two-regime coordinates, each `Bool`
 (`false` is the low regime, `true` the high regime):
 
 * `a`, the household ownership action: uptake of newly issued
@@ -42,10 +48,15 @@ The three subsystem consistency conditions are
 A common fixed point is a triple `(a, p, q)` satisfying all three
 conditions at once: the same action, price and issuance regime
 clearing the household, firm and issuance subsystems simultaneously.
-This is the finite form of the joint consistency the later
-milestones must prove; it is not a scalar feasibility gap, since
-each condition is a subsystem solution condition and the failure is
-exactly that the three solution conditions have no common point.
+This is only the finite logical shape of the joint consistency the
+later milestones must prove. Hollow test, stated plainly: each
+subsystem solvability leg `ExistsUnique a, a = f p` holds for every
+function `f` by taking `a := f p`, so those legs carry no economic
+content; the entire content is the incompatibility cycle
+`a = !a` together with pairwise compatibility. The headline also
+conjoins a second, distinct instance (the landed joint-failure
+economy); the two instances are not one economy and neither leg
+is derived from the other.
 
 **Results.**
 
@@ -70,22 +81,20 @@ exactly that the three solution conditions have no common point.
   landed base -- a joint condition failing although the subsystem
   objects are all defined -- and the headline derives that leg from
   it rather than restating it.
-* `stationary_share_obstruction_concrete`: the numeric instance of
-  the same boundary in the Stage 1024 economy's parameters. At
-  `α = β = δ = 1 / 2` the stationary saving share pinned by
-  household choice is `LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)
-  = 1 / 6`, while stationary capital replacement at capital-output
-  ratio `1` requires saving share `δ * 1 = 1 / 2`. No stationary
-  joint equilibrium at that ratio satisfies both, although each
-  subsystem trajectory exists on its own. This is stated as a
-  numeric obstruction only; the stationary pinning theorem itself
-  is Stage 1106 and is not re-derived here.
+* `stationary_share_obstruction_concrete`: arithmetic only. At
+  `α = β = δ = 1 / 2`, `LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)
+  = 1 / 6` while `(1 / 2) * 1 = 1 / 2`, and the two numbers differ.
+  No subsystem trajectory, stationary state or equilibrium of any
+  economy is exhibited or excluded by this leg; reading it as a
+  stationary-equilibrium obstruction would need the Stage 1106
+  pinning theorem and a replacement identity in one model, which
+  are not composed here. That composition remains OPEN.
 
 **Supplied-vs-derived table.**
 
 | Quantity | Status in this stage |
 |---|---|
-| Household, firm, issuance subsystem maps | Supplied as the concrete economy's rules |
+| Household, firm, issuance subsystem maps | Supplied as the toy model's rules; no concrete economy instantiated |
 | Subsystem solution at each supplied input | Derived: existence and uniqueness proved |
 | Pairwise joint solutions | Derived: explicit triples |
 | Common fixed point `(a, p, q)` | Derived NEGATIVE: none exists |
@@ -95,21 +104,24 @@ exactly that the three solution conditions have no common point.
 | Stationary share `1 / 6` versus replacement share `1 / 2` | Derived arithmetic from `LabourConverge.sstar` |
 | Saving share, fractions, incomes in a joint equilibrium | Not derived; the point is that no joint object exists here to derive them at |
 
-**Status: NEGATIVE, proved as stated.** The claim proved is the
-negative one: subsystem solvability, even with uniqueness and
-pairwise compatibility, does not imply a common fixed point, so
-composition is a fixed-point theorem and not a conjunction of
-subsystem theorems. Nothing here shows the joint equilibrium of
-the later milestones fails under their stated hypotheses; the
-example has no continuity, convexity or contraction structure for
-a fixed-point theorem to use, and naming that missing structure
-is the content of Gate A.
+**Status: NEGATIVE (TOY), proved as stated for the toy model;
+concrete-economy form OPEN.** The claim proved is the negative
+one at logical level only: subsystem solvability, even with
+uniqueness and pairwise compatibility, does not imply a common
+fixed point, so composition is a fixed-point theorem and not a
+conjunction of subsystem theorems. Nothing here shows the joint
+equilibrium of the later milestones fails under their stated
+hypotheses; the toy has no continuity, convexity or contraction
+structure for a fixed-point theorem to use, and naming that
+missing structure is the content of Gate A. The witness below is
+a real witness for the toy (explicit regimes, and it applies the
+headline), not for any economy.
 
-**Not claimed.** No failure of equilibrium in the Stage 1024
-economy under the hypotheses of Stages 1627--1656, no re-derivation
-of Stage 1106 stationary pinning, no claim about measured economies,
-and no uniqueness or existence statement for any subsystem beyond
-the concrete rules above.
+**Not claimed.** No concrete-economy counterexample, no failure
+of equilibrium in the Stage 1024 economy under the hypotheses of
+Stages 1627--1656, no re-derivation of Stage 1106 stationary
+pinning, no claim about measured economies, and no uniqueness or
+existence statement for any subsystem beyond the toy rules above.
 -/
 
 namespace SubsystemSolutionsNeedNotCompose
@@ -249,20 +261,29 @@ theorem stationary_share_obstruction_concrete :
   unfold LabourConverge.sstar
   norm_num
 
-/-- Non-vacuity witness at stated regimes: the household takes up
-units at the low price regime and not at the high one, the firm
-offers at the issuance regime, issuance follows uptake, and each
-subsystem solution at these inputs is the stated regime. The
-subsystem conditions in the headline are therefore concrete and
-satisfiable individually, not vacuous. -/
+/-- Non-vacuity witness for the toy model at stated regimes: the
+household takes up units at the low price regime and not at the
+high one, the firm offers at the issuance regime, issuance
+follows uptake, each subsystem solution at these inputs is the
+stated regime, and the headline itself applies at these rules,
+giving pairwise compatibility with no common fixed point. The
+toy conditions are therefore satisfiable individually and
+pairwise, not vacuous; no economy is witnessed. -/
 theorem witness_concrete :
     householdAction false = true ∧ householdAction true = false ∧
     firmPrice true = true ∧ issuanceUnits true = true ∧
     (∃! a : Bool, a = householdAction false) ∧
     (∃! p : Bool, p = firmPrice true) ∧
-    (∃! q : Bool, q = issuanceUnits true) := by
+    (∃! q : Bool, q = issuanceUnits true) ∧
+    ((true = householdAction false ∧ false = firmPrice false) ∧
+      (true = householdAction false
+        ∧ true = issuanceUnits true) ∧
+      (true = firmPrice true ∧ true = issuanceUnits true)) ∧
+    ¬ ∃ a p q : Bool, CommonFixedPoint a p q := by
+  have h := subsystem_solutions_need_not_compose_NEGATIVE
   refine ⟨rfl, rfl, rfl, rfl, household_solvable false,
-    firm_solvable true, issuance_solvable true⟩
+    firm_solvable true, issuance_solvable true, h.2.2.2.1,
+    h.2.2.2.2.1⟩
 
 end SubsystemSolutionsNeedNotCompose
 

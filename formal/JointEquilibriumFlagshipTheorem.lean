@@ -54,21 +54,28 @@ does not accept as joint-equilibrium closure by itself.
 | Release (dropped Stage 1666, Gate E) | DROP-DUPLICATE as a theorem stage per the overlap audit; scalar release gates already exist at Stages 1366 and 1416. Gate E is a process checklist and is not discharged by this file: green full build, zero warnings, axiom audit, manifest and documentation sync, identity verification and DOI all remain to be earned at release time, after Gate D closes with its label earned |
 | Unconditional joint endogenous equilibrium with saving share, household fractions, non-labour incomes, returns and supergradients all derived | Not claimed; quoting this flagship without the regime facts and the Stage 1656 residuals overclaims by exactly those items |
 
-**NEGATIVE.** `flagship_boundary_NEGATIVE` is the negative atlas
-in miniature, from the same package: the grant/floor regime
-excludes the concentration boundary `A.lam = 1`, and the
-amendment cycle does not settle, so no date exists after which
-the constitution is constant. A flagship quoted as convergence
-to a settled constitution, or at full pro-rata sale, is false in
-this regime.
+**NEGATIVE (same model).** `flagship_boundary_NEGATIVE` is the
+negative atlas in miniature at the same package `A` as the
+headline, whose ownership-simplex and floor legs are composed
+into the NEGATIVE statement itself: at that same package the
+grant/floor regime excludes the concentration boundary
+`A.lam = 1`, and the amendment cycle does not settle, so no date
+exists after which the constitution is constant. A flagship
+quoted as convergence to a settled constitution, or at full
+pro-rata sale, is false in this regime. Hollow test: the
+headline is a repackaging of Stage 1290 `final_capstone` plus
+regime fields of `A`; no leg is strengthened here, which is why
+the status stays PARTIAL (BRIDGE) and Stage 1656 closure remains
+OPEN as tabled.
 
 **Non-vacuity.** `witness_concrete` reuses Stage 1290
-`final_capstone_witness`: the assumption package is inhabited at
-two holders and two states, the ownership successor split is
-`![3 / 8, 5 / 8]` above its floor, the infinite equilibrium price
-is `1`, and the governance constitution actually moves at date
-zero. The headline hypothesis is therefore inhabited, not only
-its legs separately.
+`final_capstone_witness` and applies the headline at that
+package, exhibiting the grant/floor regime facts there: the
+assumption package is inhabited at two holders and two states,
+the ownership successor split is `![3 / 8, 5 / 8]` above its
+floor, the infinite equilibrium price is `1`, and the governance
+constitution actually moves at date zero. The headline
+hypothesis is therefore inhabited, not only its legs separately.
 
 **Status: PARTIAL (BRIDGE).** The paper-ready assembly and its
 negative boundary are proved as stated from Stage 1290. This is
@@ -187,9 +194,11 @@ theorem joint_equilibrium_flagship_PARTIAL
   exact ⟨A.hγ, A.hlam0, A.hlam1, hown, hgov, hinf, hstoch, hfloor,
     hmixed, hcycle, hentrench⟩
 
-/-- **NEGATIVE.** The flagship regime excludes the concentration
-boundary, and the amendment cycle never settles: no constant
-constitution date exists in this regime. -/
+/-- **NEGATIVE (same model).** At the same package `A` where the
+flagship headline gives the ownership successor on the simplex
+above its floor, the regime excludes the concentration boundary
+and the amendment cycle never settles: no constant constitution
+date exists in this regime. -/
 theorem flagship_boundary_NEGATIVE
     {S I κ J P SG G : Type*} [Fintype S] [Nonempty S]
     [Fintype I] [DecidableEq I] [Nonempty I] [Fintype κ]
@@ -198,21 +207,32 @@ theorem flagship_boundary_NEGATIVE
     (A : FinalCapstone.FinalAssumptions (S := S) (I := I)
       (κ := κ) (J := J) (P := P) (SG := SG) (G := G)) :
     A.lam ≠ 1 ∧
-    ¬ ∃ T : ℕ, ∀ t ≥ T,
+    (¬ ∃ T : ℕ, ∀ t ≥ T,
       InfiniteAmendmentCycles.cyclePath t
-        = InfiniteAmendmentCycles.cyclePath T := by
+        = InfiniteAmendmentCycles.cyclePath T) ∧
+    VotedOwnership.Simplex
+        (OwnershipShareMap.shareSuccessor A.own.par A.own.con
+          A.γ A.own.x0)
+      ∧ ∀ i, (1 - GovernanceFeedbackAndAmendment.lamUsed
+            A.own.con A.own.x0) * A.γ
+          / (Fintype.card I : ℝ) / (1 + A.γ)
+          ≤ OwnershipShareMap.shareSuccessor A.own.par
+            A.own.con A.γ A.own.x0 i := by
+  have h := joint_equilibrium_flagship_PARTIAL A
   obtain ⟨-, -, -, -, -, -, hcycle, -⟩ :=
     FinalCapstone.final_capstone A
-  exact ⟨ne_of_lt A.hlam1, hcycle.2.2.2⟩
+  exact ⟨ne_of_lt h.2.2.1, hcycle.2.2.2, h.2.2.2.1⟩
 
-/-- **Non-vacuity witness.** Stage 1290 `final_capstone_witness`:
-the flagship package is inhabited at two holders and two states,
-with successor split `![3 / 8, 5 / 8]`, unit infinite price and a
-constitution that moves at date zero. -/
+/-- **Non-vacuity witness.** Stage 1290 `final_capstone_witness`
+with the flagship headline applied at that package: the package
+is inhabited at two holders and two states in the grant/floor
+regime, with successor split `![3 / 8, 5 / 8]`, unit infinite
+price and a constitution that moves at date zero. -/
 theorem witness_concrete :
     ∃ A : FinalCapstone.FinalAssumptions (S := Fin 2) (I := Fin 2)
         (κ := Fin 1) (J := Fin 1) (P := Unit) (SG := Fin 2)
         (G := Fin 3),
+      (0 < A.γ ∧ 0 ≤ A.lam ∧ A.lam < 1) ∧
       OwnershipShareMap.shareSuccessor A.own.par A.own.con A.γ
           A.own.x0 = ![3 / 8, 5 / 8] ∧
       (∀ i, (1 - GovernanceFeedbackAndAmendment.lamUsed
@@ -230,8 +250,12 @@ theorem witness_concrete :
           (GovernedEconomyFinite.realisedGame A.game
             (fun _ => FinalCapstone.witnessState2)) 0 1 A.s0.constitution
           A.s0.access).1 = FinalCapstone.gov2C1 ∧
-      FinalCapstone.gov2C1 ≠ A.s0.constitution :=
-  FinalCapstone.final_capstone_witness
+      FinalCapstone.gov2C1 ≠ A.s0.constitution := by
+  obtain ⟨A, hsucc, hfloor, hprice, hB, hs0, hgov, hne⟩ :=
+    FinalCapstone.final_capstone_witness
+  have h := joint_equilibrium_flagship_PARTIAL A
+  exact ⟨A, ⟨h.1, h.2.1, h.2.2.1⟩, hsucc, hfloor, hprice, hB.1,
+    hs0, hgov, hne⟩
 
 end JointEquilibriumFlagshipTheorem
 

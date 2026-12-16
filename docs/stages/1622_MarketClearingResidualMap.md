@@ -1,4 +1,4 @@
-# Stage 1622 — MarketClearingResidualMap
+# Stage 1622 - MarketClearingResidualMap
 
 # Market-clearing residual map (Stage 1622)
 
@@ -30,11 +30,18 @@ composes the three base theorems at one tuple -- derived context,
 derived truncation, unit-cost price, state stocks `s.K` and aggregate
 labour `sel.L` -- and shows the residual vector vanishes there
 exactly when the supplied claim/issuance residual vanishes. The
-NEGATIVE shows Stage 1242 clearing alone does not discharge the
-claim/issuance component: four-component zero with a nonzero claim
-residual is not five-component clearing. Closing that fifth
-component from derived saving and issuance is Stages 1638/1643/1646,
-not this bridge.
+NEGATIVE `claim_residual_not_discharged_at_tuple_NEGATIVE`
+keeps every headline hypothesis at that same tuple
+except claim vanishing, which is dropped for a nonzero claim
+residual: Stage 1242 clearing and the Stage 1174 identities
+still hold there, and five-component clearing still fails.
+Closing that fifth component from derived saving and issuance
+is Stages 1638/1643/1646, not this bridge. Hollow leg, named:
+`residualVector` is a definitional extension of the Stage 1242
+tuple and the bridge first leg is definitional once claim
+vanishing is supplied; the content is the composed clearing,
+regularity and identity legs and the non-discharge at the
+actual tuple.
 
 **Supplied-vs-derived table.**
 
@@ -51,7 +58,9 @@ not this bridge.
 
 **Status: PARTIAL.** The bridge is complete as stated: residual
 interface over existing clearing, with the claim/issuance component
-named and its non-discharge by Stage 1242 proved. The full roadmap
+named and its non-discharge at the headline tuple proved. The
+coordinate check `witness_concrete` is a toy reading of the
+definition only; the real witness is `witness_derived_tuple`. The full roadmap
 content -- goods, labour, capital-service and claim residuals
 vanishing at a common fixed point of the Stage 1024 economy with
 derived saving, issuance and prices -- is not proved here and is not

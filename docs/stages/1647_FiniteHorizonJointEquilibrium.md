@@ -1,4 +1,4 @@
-# Stage 1647 — FiniteHorizonJointEquilibrium
+# Stage 1647 - FiniteHorizonJointEquilibrium
 
 # Finite-horizon joint equilibrium (Stage 1647)
 
@@ -51,8 +51,11 @@ choice-to-signal identification landing in the truncated domain,
 and containment of best-response values. Price formation beyond
 the unit-cost pin, derivation of `e.s`, `e.κ`, `e.m` in the
 Stage 1024 economy, and governance inside the fixed point are not
-claimed; the NEGATIVE shows the governed product can be empty
-however regular the economic factor is.
+claimed; the NEGATIVE shows the headline economic
+correspondence itself is empty when the regularity taste
+clause is dropped. Governance inside the fixed point remains
+OPEN: the Stage 1325 empty-menu governed product is a
+governance remark, not the NEGATIVE of this stage.
 
 **Supplied vs derived.**
 
@@ -69,14 +72,18 @@ however regular the economic factor is.
 | Infinite path from `s0` with per-date domain, regime, consistency, clearing at unit cost and derived steps | Derived (Stage 1256 `endogenous_equilibrium_exists`); limit preservation is Stage 1648 |
 | Kakutani choice `x ∈ K` with `x.1 ∈ economicBR cpar (signalOf x.1)` | Derived (Stage 1325 `kakutani_ready_of_supplied_identification`, folded Stage 1625) |
 | Settled bids equal Stage 1024 investment, issue price times issuance rate, and `e.s` times output, positive; priced issue gives next shares; settled bids equal tuple investment cash at every date | Derived (Stage 1121, conditional on `hid` for the last); `e.s` inside it remains supplied |
-| Derivation of `hid`, of `e.s`, `e.κ`, `e.m`, of the good-set closure, of the Kakutani container, identification and containment; price formation beyond the pin; governance in the fixed point | Not claimed; Stages 1630, 1634, 1656, 1657 and the NEGATIVE |
+| Derivation of `hid`, of `e.s`, `e.κ`, `e.m`, of the good-set closure, of the Kakutani container, identification and containment; price formation beyond the pin; governance in the fixed point | Not claimed; Stages 1630, 1634, 1656, 1657; governance in the fixed point OPEN |
 
-**NEGATIVE.** `governed_product_empty_menu_NEGATIVE`: with empty
-amendment and access menus the Stage 1325 governed product is
-empty at every signal, however regular the economic factor. A
-finite-horizon joint equilibrium with institutions inside the
-same fixed point cannot be obtained by adjoining governance to
-this headline for free; agenda power is supplied, not derived.
+**NEGATIVE.** `full_taste_no_kakutani_choice_NEGATIVE`: in the
+same Stage 1325 economic correspondence as the headline
+Kakutani leg, with the same container, signal identification
+landing in the truncated domain and positive price floor,
+dropping the supplied regularity clause
+`householdTheta < 1` for full taste `householdTheta = 1`
+empties `economicBR` at every identified signal (Stage 1325
+`economicBR_empty_of_household_full_taste`), so no Kakutani
+choice exists. The taste clause inside `hreg` is therefore
+load-bearing for the headline fixed-point leg.
 
 **Non-vacuity.** `witness_concrete` reuses Stage 1321
 `deterministic_witness`: an equilibrium tuple exists at concrete

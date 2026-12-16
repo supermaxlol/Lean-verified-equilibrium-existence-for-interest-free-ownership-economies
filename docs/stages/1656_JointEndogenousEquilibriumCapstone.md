@@ -47,7 +47,7 @@ supplied objects are not all derived here.
 | Object | Status in this stage |
 | --- | --- |
 | Parameters `par` (including fields `par.s`, `par.κ`, `par.m`, `par.βi`, `par.μ`), validity `V`, menu, domain bounds `b` with `0 < b.Kmin`, `0 ≤ b.Kcmin` | Supplied |
-| Initial state `s0` with kernel membership | Supplied hypothesis; characterised at Stage 1653, inhabited by the witness, proper by the NEGATIVE |
+| Initial state `s0` with kernel membership | Supplied hypothesis; characterised at Stage 1653, inhabited with `V`, `0 < b.Kmin` and `0 ≤ b.Kcmin` by `witness_concrete`, proper by the NEGATIVE |
 | Good set for existence | Derived: the Stage 1324 kernel, good by `kernel_good`, maximal by `kernel_maximal`; no good set supplied |
 | Aggregate saving level `savingsAt` inside funding; settlement cash; investment cash | Derived at the tuple (Stages 1318/1321 legs inside `same_tuple_legs`); saving share equal to supplied `par.s` or to the Stage 1106 stationary pin is not claimed |
 | Household fractions `par.κ` | Supplied field in the ownership successor; derived as patience only under the named identification `par.σ = 1`, `par.κ = weightsOf par`, used-rule agreement (Stage 1318 `kappa_pinned`, Stage 1630/1636), and successor shares identify `κ` only up to scale (Stage 1318 `kappa_not_identified_on_path`). Not discharged here |
@@ -67,12 +67,19 @@ cannot be stated from an arbitrary feasible initial state. Kernel
 selection of `s0` is load-bearing, exactly as the `κ` scale freedom
 and the unit-cost price pin are load-bearing in the table.
 
-**Non-vacuity.** `witness_concrete` reuses Stage 1324
-`kernel_nonempty_witness`: the kernel-membership hypothesis is
-inhabited at explicit parameters at a state with unit stocks. The
-tuple legs are inhabited at Stage 1321 `deterministic_witness`
-(labour `1 / 4`, compute quantity `1`, output `4`, capitals `1`),
-cited, not re-proved.
+**Non-vacuity.** `witness_concrete` discharges every headline
+hypothesis at one instance: parameters with validity `V`, menu,
+bounds with `0 < b.Kmin` and `0 ≤ b.Kcmin`, and a kernel-selected
+initial state with unit stocks, all from the Stage 1256 stationary
+witness economy exported by `equilibrium_witness`, with kernel
+membership by Stage 1324 `kernel_maximal` applied to its good set.
+The headline is then applied at that instance: the kernel is good,
+and at horizon `1` the common tuple starts at the witness state with
+settlement, simplex and unit-cost price legs at date `0`, together
+with the zero-hours NEGATIVE at the explicit stationary coordinates.
+Earlier form dropped `V` and the bound floors; they are now in the
+statement. The PARTIAL label below is unchanged: inhabiting the
+hypotheses does not discharge the residuals in the table.
 
 **Status: PARTIAL (COMPOSE, Gate D conditional).** A common tuple
 with household, firm, issuance, price, finance and infinite-viability

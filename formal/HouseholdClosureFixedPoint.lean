@@ -47,7 +47,7 @@ only in this conditional form.
 | Parameters `par` (including fields `par.s`, `par.κ`, `par.m`, `par.βi`, `par.μ`), validity `V`, menu, domain bounds `b`, horizon `T`, date `t < T` | Supplied |
 | Equilibrium tuple `eq` itself | Supplied hypothesis; existence under a closed good set is Stage 1321 `deterministic_exists`, not reproved here |
 | Strictly positive masses `hμ` (Stage 1024 validity gives only `0 ≤ par.μ i`) | Supplied hypothesis, needed for the rent-bill aggregate |
-| Identification `hσ : par.σ = 1`, `hκ : par.κ = weightsOf par`, used-rule agreement `hlam` | Supplied hypotheses; the `κ` conclusion is conditional on them |
+| Identification `hσ : par.σ = 1`, `hκ : par.κ = weightsOf par`, used-rule agreement `hlam` | Supplied hypotheses in the headline; the `κ` conclusion is conditional on them, and `witness_concrete` discharges all three, with `hμ`, `hbK`, `hbKc` and `t < T`, at one equilibrium tuple |
 | Distribution `sel.D` inside type income, retained earnings `sel.retained` in funding | Supplied selection coordinates; transfers beyond dividends are not derived here |
 | `m_i = dividendIncome … i` at the tuple, in labour optimality and income; aggregate `∑ i, par.μ i * m_i = rent bill` | Derived (Stages 1318, 1248) |
 | Wage at the tuple inside labour optimality; aggregate labour `sel.L` as stored hours and as the labour-map fixed point | Derived (Stages 1318, 1321) |
@@ -64,12 +64,24 @@ patience weight changes the weight profile but not the saving step at
 the tuple's shares, so successor ownership cannot by itself pin the
 level of `κ`. This is the exact residual keeping Gate B conditional.
 
-**Non-vacuity.** `witness_concrete` reuses Stage 1321
-`deterministic_witness`: an equilibrium tuple exists at concrete
-coordinates (labour `1/4`, compute quantity `1`, output `4`, capitals
-`1`) with settlement, simplex and unit-cost price legs. The
-identification hypotheses `hμ`, `hσ`, `hκ`, `hlam` are not witnessed
-there and remain supplied.
+**Non-vacuity.** `witness_concrete` discharges every headline
+hypothesis at one tuple. It starts from the Stage 1256 stationary
+witness economy exported by `equilibrium_witness` (labour `1/4`,
+compute quantity `1`, output `4`, capitals `1`) and moves only the
+coordinates the identification hypotheses name: curvature `σ` is set
+to `1`, saving weights `κ` are set to patience `βi`, the supplied rule
+`lam` and the selection used rule are set to the governance rule at
+the witness constitution and shares, and the issuance rate is set to
+`0`. Validity, domain membership, the derived regime, clearing and
+the stationary step are rebuilt clause by clause at the moved
+coordinates; no clause reads `σ`, and the clauses reading `κ`, `lam`
+or the used rule are the positivity, rule-agreement and share-step
+clauses discharged explicitly in the proof. The headline is then
+applied at that tuple, and the doubling NEGATIVE is applied at the
+same tuple. The identification is therefore inhabited, not derived:
+it is imposed by the choice of witness coordinates, exactly as the
+headline hypotheses require, and the PARTIAL label below is
+unchanged.
 
 **Status: PARTIAL (COMPOSE, Gate B conditional).** At one tuple,
 `m_i` and aggregate saving are derived and `κ_i` is derived as
@@ -293,34 +305,139 @@ theorem kappa_doubling_not_identified_NEGATIVE {I κ J P : Type*}
   have hβ := V.hβi i₀
   linarith
 
-/-- **Non-vacuity witness.** Stage 1321 `deterministic_witness`
-inhabits the equilibrium tuple at concrete coordinates with its
-settlement, simplex and unit-cost price legs. -/
+/-- **Non-vacuity witness, every headline hypothesis discharged.**
+From the Stage 1256 stationary witness economy, move only the
+coordinates named by the identification hypotheses: `σ := 1`,
+`κ := βi`, supplied and used rule set to the governance rule at the
+witness constitution and shares, issuance rate `0`. Validity, domain,
+regime, clearing and the stationary step are rebuilt at the moved
+coordinates, the headline is applied at the resulting tuple at
+`t = 0 < T = 1`, and the doubling NEGATIVE is applied at the same
+tuple. Concrete coordinates: labour `1 / 4`, compute quantity `1`,
+output `4`, capitals `1`. -/
 theorem witness_concrete :
     ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
         (Fin 1) (Fin 1) (Fin 1))
+      (_V : DynamicComputeEquilibriumState.ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit (Fin 1))
       (sel : EndogenousDateConsistency.DerivedSelection (Fin 1))
+      (T : ℕ)
       (eq : DeterministicEndogenousEquilibrium.DeterministicEquilibrium
-        (P := Unit) par menu b 1),
-      eq.eq.state 0 = s0 ∧
-      DeterministicEndogenousEquilibrium.settlementCash par
-            (eq.eq.state 0) (eq.eq.sel 0)
-        = DeterministicEndogenousEquilibrium.investmentCash par
-            (eq.eq.state 0) (eq.eq.sel 0) ∧
-      VotedOwnership.Simplex (eq.eq.state 0).x ∧
-      eq.eq.price 0 = JointComputeFactorChoice.unitCost par.q par.a ∧
+        (P := Unit) par menu b T)
+      (t : ℕ),
+      t < T ∧
+      0 < b.Kmin ∧
+      0 ≤ b.Kcmin ∧
+      (∀ i, 0 < par.μ i) ∧
+      par.σ = 1 ∧
+      par.κ = OwnershipShareMap.weightsOf par ∧
+      (eq.eq.sel t).lamUsed
+        = GovernanceFeedbackAndAmendment.lamUsed
+            (eq.eq.state t).constitution (eq.eq.state t).x ∧
+      eq.eq.state t = s0 ∧
+      eq.eq.sel t = sel ∧
       sel.L = 1 / 4 ∧
       EndogenousDateConsistency.computeQty par s0 sel.L = 1 ∧
       EndogenousDateConsistency.outputAt par s0 sel = 4 ∧
-      s0.K = 1 ∧ s0.Kc = 1 := by
-  obtain ⟨par, -, menu, b, s0, sel, eq, hstate0, hsettle, hsimplex,
-    hprice, hL, hCqty, hY, hK, hKc⟩ :=
-    DeterministicEndogenousEquilibrium.deterministic_witness
-  exact ⟨par, menu, b, s0, sel, eq, hstate0, hsettle, hsimplex, hprice,
-    hL, hCqty, hY, hK, hKc⟩
+      s0.K = 1 ∧ s0.Kc = 1 ∧
+      DeterministicEndogenousEquilibrium.settlementCash par
+            (eq.eq.state t) (eq.eq.sel t)
+        = DeterministicEndogenousEquilibrium.investmentCash par
+            (eq.eq.state t) (eq.eq.sel t) ∧
+      VotedOwnership.Simplex (eq.eq.state t).x ∧
+      eq.eq.price t = JointComputeFactorChoice.unitCost par.q par.a ∧
+      par.κ = par.βi ∧
+      ((fun i => 2 * par.βi i) ≠ par.βi ∧
+        ConstrainedShares.saveStep (fun i => 2 * par.βi i)
+            (eq.eq.state t).x
+          = ConstrainedShares.saveStep par.βi (eq.eq.state t).x) := by
+  obtain ⟨par, V, menu, b, _Good, s0, sel, _hGood, _hs0, hbK, hbKc,
+    hdom, hr, hstep, _hfin, hL, hCqty, hY, hK, hKc⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  obtain ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash,
+    hreserve0, hreserve, hescrow, hconst, haccess, hgov, hreceipts,
+    _hκpos⟩ := hdom
+  have hgovcopy := hgov
+  obtain ⟨hc0, hc1, -, -, -, -, -, -, -, -⟩ := hgovcopy
+  set gov := GovernanceFeedbackAndAmendment.lamUsed s0.constitution
+    s0.x with hgovdef
+  have hgov0 : 0 ≤ gov := by
+    rw [hgovdef]
+    unfold GovernanceFeedbackAndAmendment.lamUsed
+      VotedOwnership.votedRule
+    split_ifs <;> linarith
+  have hgov1 : gov ≤ 1 := by
+    rw [hgovdef]
+    unfold GovernanceFeedbackAndAmendment.lamUsed
+      VotedOwnership.votedRule
+    split_ifs <;> linarith
+  set par' : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 1) (Fin 1) (Fin 1) :=
+    { par with
+      toProductiveOwnershipEconomy :=
+        { par.toProductiveOwnershipEconomy with
+          κ := par.βi, lam := gov },
+      σ := 1 } with hpar'def
+  set sel' : EndogenousDateConsistency.DerivedSelection (Fin 1) :=
+    { sel with γi := 0, lamUsed := gov } with hsel'def
+  have hV' : DynamicComputeEquilibriumState.ParamsValid par' :=
+    ⟨⟨V.toValid.hμ, V.toValid.hm, V.toValid.hφ, V.hβi, V.toValid.hα,
+        V.toValid.hα1, V.toValid.hA, V.toValid.hm0, V.toValid.hμ0,
+        V.toValid.hδ, V.toValid.hδ1, V.toValid.hs, V.toValid.hs1,
+        hgov0, hgov1, V.toValid.hg, V.toValid.hdg, V.toValid.hK0,
+        V.toValid.hx0⟩,
+      V.hγ, V.hγ1, V.hαγ, V.hδw, V.hδr, V.hδo, V.hδc_pos, V.hδc_lt,
+      V.hθ0, V.hθ1, one_pos, V.huc, V.hph, V.hβi, V.hβi1, V.hq, V.ha,
+      V.hlo0, V.hlo1⟩
+  have hdom' : s0 ∈ InvariantDomainAndTruncation.InvariantStates
+      par' menu b :=
+    ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash, hreserve0,
+      hreserve, hescrow, hconst, haccess, hgov, hreceipts, V.hβi⟩
+  have hr' : EndogenousDateConsistency.DerivedRegime par' b s0 sel' :=
+    ⟨hr.hμ, hr.hμsum, hr.hθ0, hr.hθ1, hr.hucost, hr.hLpos, hr.hLeq,
+      hr.hfix, hr.hD, hr.hspend, hr.hallocReq, hr.hallocBR,
+      hr.hallocLe, hr.hret, hr.hinvCLe, le_refl 0, Or.inl rfl,
+      hr.hxsum, hr.hxBR⟩
+  obtain ⟨hstepWith, ψ, q, hstocks⟩ := hstep
+  obtain ⟨hlab, hKsucc, hKcsucc, _hxsucc, _hlamstep, hbudget, hbook,
+    hconststep, haccessstep⟩ := hstepWith
+  have hx0 : s0.x 0 = 1 := by
+    have hsum := hsimplex.2
+    simpa using hsum
+  have hβ0 : par.βi 0 ≠ 0 := ne_of_gt (V.hβi 0)
+  have hx' : s0.x = ConstrainedShares.stepK sel'.γi sel'.lamUsed
+      par'.κ s0.x := by
+    funext i
+    fin_cases i
+    simp [hsel'def, hpar'def, ConstrainedShares.stepK,
+      ConstrainedShares.saveStep, VotedOwnership.issue, hx0, hβ0]
+  have hstep' : EndogenousFiniteHorizonExistence.Step' par' sel' s0
+      s0 :=
+    ⟨⟨hlab, hKsucc, hKcsucc, hx', Or.inl rfl, hbudget, hbook,
+        hconststep, haccessstep⟩,
+      ψ, q, hstocks⟩
+  set eq' : DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+      (P := Unit) par' menu b 1 :=
+    ⟨⟨fun _ => s0, fun _ => sel',
+      fun _ => JointComputeFactorChoice.unitCost par'.q par'.a,
+      fun _ _ => hdom', fun _ _ => hr',
+      fun _ _ => EndogenousDateConsistency.derived_clearing par' hV'
+        menu b s0 sel' hdom' hbK hbKc hr',
+      fun _ _ => hstep', fun _ _ => rfl, hdom'⟩⟩ with heq'def
+  have hκ' : par'.κ = OwnershipShareMap.weightsOf par' := by
+    funext i
+    rfl
+  have hhead := household_closure_fixed_point par' hV' menu b 1 eq'
+    hbK hbKc 0 (by norm_num) hr.hμ rfl hκ' rfl
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hκβ, -, hprice,
+    hsettle, -, -, hsimplex', -⟩ := hhead
+  have hneg := kappa_doubling_not_identified_NEGATIVE par' hV' menu b
+    1 eq'.eq 0 (by norm_num)
+  exact ⟨par', hV', menu, b, s0, sel', 1, eq', 0, by norm_num, hbK,
+    hbKc, hr.hμ, rfl, hκ', rfl, rfl, rfl, hL, hCqty, hY, hK, hKc,
+    hsettle, hsimplex', hprice, hκβ, hneg⟩
 
 end HouseholdClosureFixedPoint
 

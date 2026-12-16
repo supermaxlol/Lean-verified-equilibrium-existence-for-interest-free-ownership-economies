@@ -38,11 +38,18 @@ composes the three base theorems at one tuple -- derived context,
 derived truncation, unit-cost price, state stocks `s.K` and aggregate
 labour `sel.L` -- and shows the residual vector vanishes there
 exactly when the supplied claim/issuance residual vanishes. The
-NEGATIVE shows Stage 1242 clearing alone does not discharge the
-claim/issuance component: four-component zero with a nonzero claim
-residual is not five-component clearing. Closing that fifth
-component from derived saving and issuance is Stages 1638/1643/1646,
-not this bridge.
+NEGATIVE `claim_residual_not_discharged_at_tuple_NEGATIVE`
+keeps every headline hypothesis at that same tuple
+except claim vanishing, which is dropped for a nonzero claim
+residual: Stage 1242 clearing and the Stage 1174 identities
+still hold there, and five-component clearing still fails.
+Closing that fifth component from derived saving and issuance
+is Stages 1638/1643/1646, not this bridge. Hollow leg, named:
+`residualVector` is a definitional extension of the Stage 1242
+tuple and the bridge first leg is definitional once claim
+vanishing is supplied; the content is the composed clearing,
+regularity and identity legs and the non-discharge at the
+actual tuple.
 
 **Supplied-vs-derived table.**
 
@@ -59,7 +66,9 @@ not this bridge.
 
 **Status: PARTIAL.** The bridge is complete as stated: residual
 interface over existing clearing, with the claim/issuance component
-named and its non-discharge by Stage 1242 proved. The full roadmap
+named and its non-discharge at the headline tuple proved. The
+coordinate check `witness_concrete` is a toy reading of the
+definition only; the real witness is `witness_derived_tuple`. The full roadmap
 content -- goods, labour, capital-service and claim residuals
 vanishing at a common fixed point of the Stage 1024 economy with
 derived saving, issuance and prices -- is not proved here and is not
@@ -103,18 +112,6 @@ theorem residualVector_eq_zero_iff (z : ℝ × ℝ × ℝ × ℝ)
   obtain ⟨z1, z2, z3, z4⟩ := z
   simp only [residualVector, Prod.mk.injEq]
   tauto
-
-/-- NEGATIVE: Stage 1242 clearing does not discharge the
-claim/issuance residual. With the four excess-demand components
-exactly zero and a nonzero claim residual, the five-component
-residual vector is not zero, so market clearing in the Stage 1024
-economy cannot be read off the Stage 1242 map alone. -/
-theorem claim_residual_not_discharged_NEGATIVE
-    {claimResidual : ℝ} (hclaim : claimResidual ≠ 0) :
-    residualVector (0, 0, 0, 0) claimResidual ≠ (0, 0, 0, 0, 0) := by
-  intro hzero
-  exact hclaim ((residualVector_eq_zero_iff (0, 0, 0, 0)
-    claimResidual).1 hzero).2
 
 /-- **Headline bridge.** At one tuple -- Stage 1255 derived context
 and truncation, unit-cost price, state capital `s.K`, aggregate
@@ -207,6 +204,61 @@ theorem market_clearing_residual_map_bridge
   rw [hclaim]
   rfl
 
+/-- **NEGATIVE (same model, claim vanishing dropped).** At the
+headline tuple, with every headline hypothesis kept except
+`hclaim`, replaced by a nonzero claim/issuance residual, zero
+still lies in the Stage 1242 excess-demand correspondence at
+the derived context and unit-cost price and the Stage 1174
+joint-clearing identities still hold, by the headline bridge
+applied at zero claim residual, while the five-component
+residual vector does not vanish. Stage 1242 clearing at the
+actual tuple therefore does not discharge the fifth
+component. -/
+theorem claim_residual_not_discharged_at_tuple_NEGATIVE
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      I κ J)
+    (V : DynamicComputeEquilibriumState.ParamsValid par)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds)
+    (s : ESCBookBudgetDynamics.EndogenousState I P J)
+    (sel : EndogenousDateConsistency.DerivedSelection J)
+    (hs : s ∈ InvariantDomainAndTruncation.InvariantStates par menu b)
+    (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
+    (hr : EndogenousDateConsistency.DerivedRegime par b s sel)
+    (he : 0 < (EndogenousDateConsistency.ctxOf par s sel).expenditure)
+    (hcap : ∀ j, 0 ≤
+      (EndogenousDateConsistency.ctxOf par s sel).cap j)
+    (hF : 0 ≤ (EndogenousDateConsistency.ctxOf par s sel).funds)
+    (hK : 0 < s.K)
+    (C w r cons invG Mh claimResidual : ℝ)
+    (hJoint : JointGoodsLabourComputeClearing.JointClearing
+      par.A par.α par.γ s.K sel.L C w r
+      (JointComputeFactorChoice.unitCost par.q par.a) cons invG Mh
+      par.q par.a)
+    (hclaim : claimResidual ≠ 0) :
+    residualVector (0, 0, 0, 0) claimResidual ≠ (0, 0, 0, 0, 0) ∧
+    (0, 0, 0, 0) ∈ ComputeMarketClearingMap.excessDemand par
+      (EndogenousDateConsistency.ctxOf par s sel) s.toDynamicState
+      (JointComputeFactorChoice.unitCost par.q par.a) ∧
+    (w * sel.L + r * s.K
+        + JointComputeFactorChoice.unitCost par.q par.a * C
+      = ComputeAugmentedProduction.Y par.A par.α par.γ s.K sel.L C ∧
+      w * sel.L + r * s.K
+        = GoodsComputeResourceConstraint.netOutput
+          par.A par.α par.γ s.K sel.L C par.q par.a ∧
+      Mh = par.γ
+        * ComputeAugmentedProduction.Y par.A par.α par.γ s.K sel.L C ∧
+      cons + invG = w * sel.L + r * s.K ∧
+      NetOutputAfterComputeCosts.inputDiversion par.q par.a C
+        = Mh) := by
+  have hbridge := market_clearing_residual_map_bridge par V menu b
+    s sel hs hbK hbKc hr he hcap hF hK C w r cons invG Mh 0
+    hJoint rfl
+  refine ⟨?_, hbridge.2.1, hbridge.2.2.2⟩
+  intro hzero
+  exact hclaim ((residualVector_eq_zero_iff (0, 0, 0, 0)
+    claimResidual).1 hzero).2
+
 /-- Non-vacuity of the derived tuple the bridge is stated at: the
 Stage 1255 consistency witness (one household type, one input, one
 operator type) satisfies the domain, regime and clearing hypotheses,
@@ -232,21 +284,25 @@ theorem witness_derived_tuple :
     -, -, -⟩ := EndogenousDateConsistency.consistency_witness
   exact ⟨par, V, menu, b, s, sel, hs, hbK, hbKc, hr, rfl, hclear⟩
 
-/-- Concrete non-vacuity of the residual vector itself: components
-are read off in order, and the zero tuple with zero claim residual
-is the zero vector. -/
+/-- Toy coordinate check of the residual vector definition only:
+components are read off in order, and the zero tuple with zero
+claim residual is the zero vector. This is not the NEGATIVE and
+not a witness for the bridge; `witness_derived_tuple` is the
+real witness. -/
 theorem witness_concrete :
     residualVector (1, 2, 3, 4) 5 = (1, 2, 3, 4, 5) ∧
       residualVector (0, 0, 0, 0) 0 = (0, 0, 0, 0, 0) ∧
       residualVector (0, 0, 0, 0) 1 ≠ (0, 0, 0, 0, 0) := by
   refine ⟨rfl, rfl, ?_⟩
-  exact claim_residual_not_discharged_NEGATIVE (by norm_num)
+  intro hzero
+  exact one_ne_zero ((residualVector_eq_zero_iff (0, 0, 0, 0)
+    1).1 hzero).2
 
 end MarketClearingResidualMap
 
 #print axioms MarketClearingResidualMap.residualVector
 #print axioms MarketClearingResidualMap.residualVector_eq_zero_iff
-#print axioms MarketClearingResidualMap.claim_residual_not_discharged_NEGATIVE
+#print axioms MarketClearingResidualMap.claim_residual_not_discharged_at_tuple_NEGATIVE
 #print axioms MarketClearingResidualMap.market_clearing_residual_map_bridge
 #print axioms MarketClearingResidualMap.witness_derived_tuple
 #print axioms MarketClearingResidualMap.witness_concrete

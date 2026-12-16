@@ -672,3 +672,120 @@ Stage 1580 headline now uses the successor characterisation leg.
 Stage 1582 headline floor no longer has the `+ 1` weakening.
 Stage 1596 headline now composes the full imported conclusion.
 No other headline changed.
+## NEGATIVE fixes, stages 1621, 1622, 1640 and 1647
+
+All four stages remain PARTIAL. No headline hypothesis or
+conclusion was changed. Only the NEGATIVE statements below
+changed, plus the Stage 1622 toy coordinate check proof.
+
+Stage 1621. `full_pro_rata_no_positive_floor_NEGATIVE` was
+removed. It was an arithmetic consequence of the headline
+floor-positivity equivalence and is not counted as a NEGATIVE.
+New form: `grant_regime_clearing_bids_shortfall_NEGATIVE`.
+In the same Stage 1024 equilibrium, full sale is dropped for
+the grant regime. The clearing bids settle strictly less than
+investment and next shares come from the grant priced issue.
+The settled amount is defined from investment-share bids, so
+that leg is named hollow in the stage note.
+
+Stage 1622. `claim_residual_not_discharged_NEGATIVE` was
+removed. It was tuple arithmetic at a supplied nonzero scalar.
+New form: `claim_residual_not_discharged_at_tuple_NEGATIVE`.
+Every headline hypothesis at the clearing tuple is kept
+except claim vanishing, dropped for a nonzero claim residual.
+Stage 1242 clearing and the Stage 1174 identities still hold
+there and five-component clearing still fails.
+`witness_concrete` is relabelled a toy coordinate check. The
+real witness remains `witness_derived_tuple`.
+
+Stage 1640. `zero_issuance_no_equal_part_floor_NEGATIVE` was
+removed. It was an arithmetic consequence of the Stage 1257
+floor characterisation and is not counted as a NEGATIVE.
+New form: `levy_above_one_floor_fails_NEGATIVE`. Every
+headline hypothesis is kept except the levy bound, dropped
+for a levy rate above one. The headline levy floor then
+fails at some holder of the composed next distribution.
+
+Stage 1647. `governed_product_empty_menu_NEGATIVE` was
+removed. It was an empty-menu remark about the governed
+product, which is not a factor of the headline correspondence.
+New form: `full_taste_no_kakutani_choice_NEGATIVE`. In the
+headline economic correspondence, with the same container,
+signal identification and price floor, the regularity taste
+clause is dropped for full household taste. The correspondence
+is then empty at every identified signal and no Kakutani
+choice exists. Governance inside the fixed point remains OPEN.
+
+## NEGATIVE and witness fixes, stages 1626, 1658, 1662 and 1665
+
+Stage 1626 is relabelled NEGATIVE (TOY). The Boolean regime
+model is not a concrete-economy counterexample, and a same-model
+NEGATIVE inside a concrete economy remains OPEN. The subsystem
+solvability legs are named hollow: they hold for every function.
+The stationary share leg is arithmetic only. No subsystem
+trajectory or stationary equilibrium is claimed from it.
+
+Stage 1658 remains PARTIAL (BRIDGE). Its NEGATIVE now works at
+explicit simplex distributions in the headline model, with the
+headline applied there. Deriving the distributions from an
+equilibrium tuple and any conversion mechanism remain OPEN.
+
+Stage 1662 remains PARTIAL (BRIDGE). Its NEGATIVE now keeps the
+share-sum hypotheses and shows total income intact while the
+assetless household receives zero, in the same income model.
+
+Stage 1665 remains PARTIAL (BRIDGE). Its NEGATIVE now includes
+the headline ownership simplex and floor legs at the same
+package. Stage 1656 closure remains OPEN.
+
+## Changed statements, stages 1626, 1658, 1662 and 1665
+
+Stage 1626. `witness_concrete` gained two legs: pairwise
+compatibility and no common fixed point, both from the headline.
+No other hypothesis or conclusion changed. Labels and prose
+changed as above.
+
+Stage 1658. `productive_majority_not_institutional_NEGATIVE`
+changed. Old form: index values, a negative gap, and one
+coordinate not a majority. New form: simplex hypotheses for the
+productive and institutional distributions, a productive
+majority holder, no institutional majority holder at any
+coordinate, the same values and gap, and the headline bounds
+and gap-sum identity at the same distributions.
+`witness_concrete` gained the headline bounds, majority floor
+and gap-sum legs at the explicit distributions.
+
+Stage 1662. `assetless_post_wage_zero_income_NEGATIVE` gained
+hypotheses that wage and ownership shares each sum to one, and
+a conclusion leg that total income equals revenue. The zero
+income legs are unchanged. `witness_concrete` gained the full
+headline conclusion at the explicit coordinates.
+
+Stage 1665. `flagship_boundary_NEGATIVE` gained the headline
+ownership simplex and floor legs at the same package.
+`witness_concrete` gained the grant and floor regime facts at
+the witness package, from the headline applied there.
+
+No headline hypothesis or conclusion was changed in these four
+stages.
+
+## Changed statements, stages 1636 and 1656
+
+Stage 1636. `witness_concrete` changed. Old form reused the Stage
+1321 deterministic witness, whose stationary parameters have
+`sigma = 2`, so it did not inhabit the headline identification
+hypotheses. New form discharges every headline hypothesis at one
+tuple: validity, bounds floors, positive masses, `sigma = 1`,
+`kappa = weightsOf par`, used-rule agreement and `t < T`, at labour
+`1 / 4`, compute quantity `1`, output `4`, unit capitals, with the
+headline applied there and the doubling NEGATIVE at the same tuple.
+The identification is imposed by the witness coordinates, not
+derived. Headline statement and PARTIAL label unchanged.
+
+Stage 1656. `witness_concrete` changed. Old form dropped validity
+`V` and the bound floors `0 < b.Kmin`, `0 <= b.Kcmin`. New form
+exports all three with kernel membership at a unit-stock state, and
+applies the headline there: kernel good, horizon `1` tuple from the
+witness state with settlement, simplex and unit-cost price legs,
+plus the zero-hours NEGATIVE at the explicit stationary coordinates.
+Headline statement and PARTIAL label unchanged.

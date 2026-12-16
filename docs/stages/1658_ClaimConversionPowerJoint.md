@@ -66,3 +66,5 @@ Stage 1083 theorems. This is not a derivation of the three
 distributions from the joint equilibrium, not a conversion dynamics,
 and not a capture theorem: the supplied distributions and the
 arithmetic status of the gaps are exactly as tabled above.
+
+Status: PARTIAL. Same-model NEGATIVE and headline witness fixed. Deriving distributions from an equilibrium tuple is OPEN.

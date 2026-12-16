@@ -40,7 +40,7 @@ only in this conditional form.
 | Parameters `par` (including fields `par.s`, `par.κ`, `par.m`, `par.βi`, `par.μ`), validity `V`, menu, domain bounds `b`, horizon `T`, date `t < T` | Supplied |
 | Equilibrium tuple `eq` itself | Supplied hypothesis; existence under a closed good set is Stage 1321 `deterministic_exists`, not reproved here |
 | Strictly positive masses `hμ` (Stage 1024 validity gives only `0 ≤ par.μ i`) | Supplied hypothesis, needed for the rent-bill aggregate |
-| Identification `hσ : par.σ = 1`, `hκ : par.κ = weightsOf par`, used-rule agreement `hlam` | Supplied hypotheses; the `κ` conclusion is conditional on them |
+| Identification `hσ : par.σ = 1`, `hκ : par.κ = weightsOf par`, used-rule agreement `hlam` | Supplied hypotheses in the headline; the `κ` conclusion is conditional on them, and `witness_concrete` discharges all three, with `hμ`, `hbK`, `hbKc` and `t < T`, at one equilibrium tuple |
 | Distribution `sel.D` inside type income, retained earnings `sel.retained` in funding | Supplied selection coordinates; transfers beyond dividends are not derived here |
 | `m_i = dividendIncome … i` at the tuple, in labour optimality and income; aggregate `∑ i, par.μ i * m_i = rent bill` | Derived (Stages 1318, 1248) |
 | Wage at the tuple inside labour optimality; aggregate labour `sel.L` as stored hours and as the labour-map fixed point | Derived (Stages 1318, 1321) |
@@ -57,12 +57,22 @@ patience weight changes the weight profile but not the saving step at
 the tuple's shares, so successor ownership cannot by itself pin the
 level of `κ`. This is the exact residual keeping Gate B conditional.
 
-**Non-vacuity.** `witness_concrete` reuses Stage 1321
-`deterministic_witness`: an equilibrium tuple exists at concrete
-coordinates (labour `1/4`, compute quantity `1`, output `4`, capitals
-`1`) with settlement, simplex and unit-cost price legs. The
-identification hypotheses `hμ`, `hσ`, `hκ`, `hlam` are not witnessed
-there and remain supplied.
+**Non-vacuity.** `witness_concrete` discharges every headline
+hypothesis at one tuple. It starts from the Stage 1256 stationary
+witness economy exported by `equilibrium_witness` (labour `1/4`,
+compute quantity `1`, output `4`, capitals `1`) and moves only the
+coordinates the identification hypotheses name: curvature `σ` is set
+to `1` (the stationary witness has `σ = 2`, so the earlier witness
+did not inhabit `hσ`), saving weights `κ` are set to patience `βi`,
+the supplied rule `lam` and the selection used rule are set to the
+governance rule at the witness constitution and shares, and the
+issuance rate is set to `0`. Validity, domain membership, the
+derived regime, clearing and the stationary step are rebuilt clause
+by clause at the moved coordinates. The headline is then applied at
+that tuple, and the doubling NEGATIVE is applied at the same tuple.
+The identification is inhabited, not derived: it is imposed by the
+choice of witness coordinates, exactly as the headline hypotheses
+require, and the PARTIAL label below is unchanged.
 
 **Status: PARTIAL (COMPOSE, Gate B conditional).** At one tuple,
 `m_i` and aggregate saving are derived and `κ_i` is derived as

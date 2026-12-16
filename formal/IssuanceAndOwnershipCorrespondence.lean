@@ -53,11 +53,20 @@ separate mechanisms to rediscover.
 | Post-trade share `srate * W i / K' = W i / ∑ k, W k` | Derived (Stage 253 `post_trade_share`; the nonzero total wealth is discharged from positivity of `W`) |
 | Identification of `e`, `par` and the trading rule; issuance from derived saving; next shares from household portfolio choice; common fixed point | Not claimed; Stages 1638, 1640, 1646, 1647 |
 
-**NEGATIVE.** `full_pro_rata_no_positive_floor_NEGATIVE`: at the full
-pro-rata used rule the equal-part floor is not positive, by the
-Stage 1257 floor-positivity equivalence. Ownership positivity is
-therefore not created by the successor in that regime; a floor claim
-needs `γi > 0` and a used rule below `1`, exactly as tabled.
+**NEGATIVE.** `grant_regime_clearing_bids_shortfall_NEGATIVE`: in
+the same Stage 1024 equilibrium, dropping the headline full-sale
+hypothesis `e.lam = 1` for the grant regime `0 < e.lam < 1`, the
+bids that clear the market settle strictly less than investment
+and reproduce next shares only through the grant priced issue
+(Stage 1121 `grant_shortfall`). Settlement financing investment
+is therefore a full-sale fact, not a property of the coordinate
+reading alone. The earlier full pro-rata floor remark is only an
+arithmetic consequence of the floor-positivity equivalence in
+the headline and is not counted as the NEGATIVE. Hollow leg,
+named: Stage 1121 defines `settled` from investment-share bids,
+so the settled amount itself is not the failing object here;
+the failing object is the actual clearing bids in the grant
+regime.
 
 **Non-vacuity.** `witness_concrete` reuses Stage 1257
 `share_map_witness`: valid log parameters, equal shares on the
@@ -152,28 +161,34 @@ theorem issuance_and_ownership_coordinates {I κ J : Type*}
     fun i => EquilibriumIssuance.post_trade_share srate W K' hsrate
       hWsum hclear i⟩
 
-/-- **NEGATIVE.** At the full pro-rata used rule there is no positive
-equal-part floor: floor positivity is equivalent to positive issuance
-with used rule below `1` (Stage 1257), and the second clause fails. -/
-theorem full_pro_rata_no_positive_floor_NEGATIVE {I κ J : Type*}
-    [Fintype I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J]
-    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
-      I κ J)
-    (Vpar : DynamicComputeEquilibriumState.ParamsValid par)
-    (c : ComputeConstitutionalAmendments.Constitution)
-    (hlo0 : 0 ≤ c.lo) (hlo1 : c.lo ≤ 1)
-    (γi : ℝ) (hγi : 0 ≤ γi) (x : I → ℝ)
-    (hx : VotedOwnership.Simplex x)
-    (hlam : GovernanceFeedbackAndAmendment.lamUsed c x = 1) :
-    ¬ 0 < (1 - GovernanceFeedbackAndAmendment.lamUsed c x) * γi
-        / (Fintype.card I : ℝ) / (1 + γi) := by
-  intro hpos
-  have hfloor :=
-    OwnershipShareMap.successor_simplex_floor par Vpar c hlo0 hlo1 γi
-      hγi x hx
-  have hlt := (hfloor.2.2.1.mp hpos).2
-  rw [hlam] at hlt
-  exact lt_irrefl 1 hlt
+/-- **NEGATIVE (same model, full sale dropped).** In the same
+Stage 1024 equilibrium as the headline settlement leg, with
+`0 < e.lam < 1` in place of `e.lam = 1`, the bids that clear the
+market sum to strictly less than investment, so they do not
+finance investment, and next shares come from the grant priced
+issue at rule `e.lam` (Stage 1121 `grant_shortfall`). -/
+theorem grant_regime_clearing_bids_shortfall_NEGATIVE {I : Type*}
+    [Fintype I]
+    (e : ProductiveOwnershipEconomy I) (V : e.Valid)
+    (hl0 : 0 < e.lam) (hl : e.lam < 1)
+    {K L w r γpath : ℕ → ℝ} {ell xsh : ℕ → I → ℝ}
+    (E : e.Equilibrium K L w r γpath ell xsh) (t : ℕ) :
+    (∑ j, e.lam * γpath t
+        * IntegratedIssuance.price e.δ (K t)
+        * ConstrainedShares.saveStep e.κ (xsh t) j)
+      < EnterpriseInvest.invest e.δ (K t) (K (t + 1)) ∧
+    (∑ j, e.lam * γpath t
+        * IntegratedIssuance.price e.δ (K t)
+        * ConstrainedShares.saveStep e.κ (xsh t) j)
+      ≠ EnterpriseInvest.invest e.δ (K t) (K (t + 1)) ∧
+    xsh (t + 1) = PricedVote.pricedIssue (γpath t) e.lam
+      (ConstrainedShares.saveStep e.κ (xsh t))
+      (fun j => e.lam * γpath t
+        * IntegratedIssuance.price e.δ (K t)
+        * ConstrainedShares.saveStep e.κ (xsh t) j) := by
+  obtain ⟨hnext, -, hshort⟩ :=
+    IssuanceSettlement.grant_shortfall V hl0 hl E t
+  exact ⟨hshort, ne_of_lt hshort, hnext⟩
 
 /-- **Non-vacuity witness.** Stage 1257 `share_map_witness` inhabits
 the share-map leg at stated numbers: valid log parameters, equal
@@ -198,5 +213,5 @@ theorem witness_concrete :
 end IssuanceAndOwnershipCorrespondence
 
 #print axioms IssuanceAndOwnershipCorrespondence.issuance_and_ownership_coordinates
-#print axioms IssuanceAndOwnershipCorrespondence.full_pro_rata_no_positive_floor_NEGATIVE
+#print axioms IssuanceAndOwnershipCorrespondence.grant_regime_clearing_bids_shortfall_NEGATIVE
 #print axioms IssuanceAndOwnershipCorrespondence.witness_concrete

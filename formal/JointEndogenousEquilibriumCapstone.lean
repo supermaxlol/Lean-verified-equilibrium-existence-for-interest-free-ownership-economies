@@ -54,7 +54,7 @@ supplied objects are not all derived here.
 | Object | Status in this stage |
 | --- | --- |
 | Parameters `par` (including fields `par.s`, `par.κ`, `par.m`, `par.βi`, `par.μ`), validity `V`, menu, domain bounds `b` with `0 < b.Kmin`, `0 ≤ b.Kcmin` | Supplied |
-| Initial state `s0` with kernel membership | Supplied hypothesis; characterised at Stage 1653, inhabited by the witness, proper by the NEGATIVE |
+| Initial state `s0` with kernel membership | Supplied hypothesis; characterised at Stage 1653, inhabited with `V`, `0 < b.Kmin` and `0 ≤ b.Kcmin` by `witness_concrete`, proper by the NEGATIVE |
 | Good set for existence | Derived: the Stage 1324 kernel, good by `kernel_good`, maximal by `kernel_maximal`; no good set supplied |
 | Aggregate saving level `savingsAt` inside funding; settlement cash; investment cash | Derived at the tuple (Stages 1318/1321 legs inside `same_tuple_legs`); saving share equal to supplied `par.s` or to the Stage 1106 stationary pin is not claimed |
 | Household fractions `par.κ` | Supplied field in the ownership successor; derived as patience only under the named identification `par.σ = 1`, `par.κ = weightsOf par`, used-rule agreement (Stage 1318 `kappa_pinned`, Stage 1630/1636), and successor shares identify `κ` only up to scale (Stage 1318 `kappa_not_identified_on_path`). Not discharged here |
@@ -74,12 +74,20 @@ cannot be stated from an arbitrary feasible initial state. Kernel
 selection of `s0` is load-bearing, exactly as the `κ` scale freedom
 and the unit-cost price pin are load-bearing in the table.
 
-**Non-vacuity.** `witness_concrete` reuses Stage 1324
-`kernel_nonempty_witness`: the kernel-membership hypothesis is
-inhabited at explicit parameters at a state with unit stocks. The
-tuple legs are inhabited at Stage 1321 `deterministic_witness`
-(labour `1 / 4`, compute quantity `1`, output `4`, capitals `1`),
-cited, not re-proved.
+**Non-vacuity.** `witness_concrete` discharges every headline
+hypothesis at one instance: parameters with validity `V`, menu,
+bounds with `0 < b.Kmin` and `0 ≤ b.Kcmin`, and a kernel-selected
+initial state with unit stocks, all from the Stage 1256 stationary
+witness economy exported by `equilibrium_witness`, with kernel
+membership by Stage 1324 `kernel_maximal` applied to its good set.
+The headline is then applied at that instance: the kernel is good,
+and at horizon `1` the common tuple starts at the witness state with
+settlement, simplex and unit-cost price legs at date `0`, together
+with the zero-hours NEGATIVE at the explicit stationary coordinates.
+Earlier
+form dropped `V` and the bound floors; they are now in the statement.
+The PARTIAL label below is unchanged: inhabiting the hypotheses does
+not discharge the residuals in the table.
 
 **Status: PARTIAL (COMPOSE, Gate D conditional).** A common tuple
 with household, firm, issuance, price, finance and infinite-viability
@@ -247,22 +255,71 @@ theorem feasible_not_selected_NEGATIVE :
     WholeDomainSuccessorClosure.feasible_not_viable_kernel
   exact ⟨hdom, hnot, hproper, hclauses⟩
 
-/-- **Non-vacuity witness.** Stage 1324 `kernel_nonempty_witness`:
-the kernel-selection hypothesis of the capstone is inhabited at
-explicit parameters, at a state with unit stocks. -/
+/-- **Non-vacuity witness, every headline hypothesis discharged.**
+The Stage 1256 stationary witness economy supplies parameters with
+validity, menu, bounds with positive floors and a good set containing
+a unit-stock state; Stage 1324 `kernel_maximal` puts that state in
+the kernel. The headline is applied at that instance, giving
+goodness of the kernel and, at horizon `1`, the common tuple from
+the witness state with settlement, simplex and unit-cost price legs
+at date `0`. -/
 theorem witness_concrete :
     ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
         (Fin 1) (Fin 1) (Fin 1))
+      (_V : DynamicComputeEquilibriumState.ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
         (Fin 1)),
-      s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit)
-          par menu b ∧
+      s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit) par menu b ∧
+      0 < b.Kmin ∧
+      0 ≤ b.Kcmin ∧
       s0 ∈ InvariantDomainAndTruncation.InvariantStates (P := Unit)
           par menu b ∧
-      s0.K = 1 ∧ s0.Kc = 1 :=
-  WholeDomainSuccessorClosure.kernel_nonempty_witness
+      s0.K = 1 ∧ s0.Kc = 1 ∧
+      EndogenousFiniteHorizonExistence.GoodStates (P := Unit) par menu
+          b
+          (WholeDomainSuccessorClosure.SuccessorViabilityKernel
+            (P := Unit) par menu b) ∧
+      ∃ eq : DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+          (P := Unit) par menu b 1,
+        eq.eq.state 0 = s0 ∧
+        DeterministicEndogenousEquilibrium.settlementCash par
+              (eq.eq.state 0) (eq.eq.sel 0)
+          = DeterministicEndogenousEquilibrium.investmentCash par
+              (eq.eq.state 0) (eq.eq.sel 0) ∧
+        VotedOwnership.Simplex (eq.eq.state 0).x ∧
+        eq.eq.price 0
+          = JointComputeFactorChoice.unitCost par.q par.a ∧
+        WholeDomainSuccessorClosure.zeroHoursState ∉
+          WholeDomainSuccessorClosure.SuccessorViabilityKernel
+            (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds ∧
+        ¬ WholeDomainSuccessorClosure.WholeDomainClosureClauses
+            (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds := by
+  obtain ⟨par, V, menu, b, Good, s0, _sel, hGood, hs0, hbK, hbKc,
+    hdom, _hr, _hstep, _hfin, _hL, _hCqty, _hY, hK, hKc⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  have hs0kernel : s0 ∈
+      WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit)
+        par menu b :=
+    WholeDomainSuccessorClosure.kernel_maximal par menu b Good hGood
+      hs0
+  have hhead := joint_endogenous_equilibrium_capstone_PARTIAL par V
+    menu b s0 hs0kernel hbK hbKc
+  obtain ⟨eq, hstate0, hlegs⟩ := hhead.2.2.1 1
+  obtain ⟨hsettle, -, hprice, -, hsimplex, -, -, -, -, -, -, -, -⟩ :=
+    hlegs 0 (by norm_num)
+  exact ⟨par, V, menu, b, s0, hs0kernel, hbK, hbKc, hdom, hK, hKc,
+    hhead.1, eq, hstate0, hsettle, hsimplex, hprice,
+    feasible_not_selected_NEGATIVE.2.1,
+    feasible_not_selected_NEGATIVE.2.2.2⟩
 
 end JointEndogenousEquilibriumCapstone
 

@@ -65,3 +65,5 @@ proved as stated from the named formal theorems. This is not a
 post-wage equilibrium existence theorem and not the joint fixed
 point: the labour share, ownership distribution, revenue and prices
 remain supplied exactly as tabled above.
+
+Status: PARTIAL. Same-model NEGATIVE and headline witness fixed. No equilibrium is solved.

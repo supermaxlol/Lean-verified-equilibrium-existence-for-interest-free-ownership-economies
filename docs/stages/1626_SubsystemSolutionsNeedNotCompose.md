@@ -102,3 +102,5 @@ economy under the hypotheses of Stages 1627--1656, no re-derivation
 of Stage 1106 stationary pinning, no claim about measured economies,
 and no uniqueness or existence statement for any subsystem beyond
 the concrete rules above.
+
+Status: NEGATIVE (TOY). Concrete-economy form OPEN. The Boolean model is a toy, not a concrete economy.

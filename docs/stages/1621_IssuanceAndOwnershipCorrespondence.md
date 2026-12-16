@@ -1,4 +1,4 @@
-# Stage 1621 — IssuanceAndOwnershipCorrespondence
+# Stage 1621 - IssuanceAndOwnershipCorrespondence
 
 # Issuance and ownership correspondence (Stage 1621)
 
@@ -45,11 +45,20 @@ separate mechanisms to rediscover.
 | Post-trade share `srate * W i / K' = W i / ∑ k, W k` | Derived (Stage 253 `post_trade_share`; the nonzero total wealth is discharged from positivity of `W`) |
 | Identification of `e`, `par` and the trading rule; issuance from derived saving; next shares from household portfolio choice; common fixed point | Not claimed; Stages 1638, 1640, 1646, 1647 |
 
-**NEGATIVE.** `full_pro_rata_no_positive_floor_NEGATIVE`: at the full
-pro-rata used rule the equal-part floor is not positive, by the
-Stage 1257 floor-positivity equivalence. Ownership positivity is
-therefore not created by the successor in that regime; a floor claim
-needs `γi > 0` and a used rule below `1`, exactly as tabled.
+**NEGATIVE.** `grant_regime_clearing_bids_shortfall_NEGATIVE`: in
+the same Stage 1024 equilibrium, dropping the headline full-sale
+hypothesis `e.lam = 1` for the grant regime `0 < e.lam < 1`, the
+bids that clear the market settle strictly less than investment
+and reproduce next shares only through the grant priced issue
+(Stage 1121 `grant_shortfall`). Settlement financing investment
+is therefore a full-sale fact, not a property of the coordinate
+reading alone. The earlier full pro-rata floor remark is only an
+arithmetic consequence of the floor-positivity equivalence in
+the headline and is not counted as the NEGATIVE. Hollow leg,
+named: Stage 1121 defines `settled` from investment-share bids,
+so the settled amount itself is not the failing object here;
+the failing object is the actual clearing bids in the grant
+regime.
 
 **Non-vacuity.** `witness_concrete` reuses Stage 1257
 `share_map_witness`: valid log parameters, equal shares on the

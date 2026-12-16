@@ -10,8 +10,8 @@ import OwnershipDistribution
 # Post-wage joint-equilibrium regime (Stage 1662)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1662: `PostWageJointEquilibriumRegime`. Integrated stage; not
-integrated into the formal library. Classified
+Stage 1662: `PostWageJointEquilibriumRegime`. Integrated stage.
+Classified
 BRIDGE by the overlap audit: special-case identification only. The
 post-wage economics already exists in drafts 1441
 `PostWageGeneralEquilibrium`, 1446
@@ -53,19 +53,28 @@ ownership claim.
 | Wealth at `L h = 0` equals `θ h * π`; demand is `θ h` times aggregate demand | Derived (Stage 250 wealth definition; `pure_capital_consumption`) |
 | Derivation of `lam = 0` itself, of `θ`, `R`, `π` or prices at a joint fixed point; transfers/rent replacing wages | Not claimed; drafts 1417--1466 and Stage 1656 |
 
-**NEGATIVE.** `assetless_post_wage_zero_income_NEGATIVE`: at
-`lam = 0` a household with no ownership share receives exactly zero
-income however large revenue `R > 0` is, by Stage 251
-`assetless_income`. Production alone creates no household claim in
-the post-wage regime; without the ownership coordinate the joint
-tuple assigns the assetless household nothing. This is the formal
-counterpart of Stage 1427's `no_claims_no_income_NEGATIVE`,
-stated here from the formal base only.
+**NEGATIVE (same model).** `assetless_post_wage_zero_income_NEGATIVE`:
+in the same Stage 251 income model as the headline, at `lam = 0`
+with wage and ownership shares each summing to one, total income
+is still `R` (Stage 251 `income_total`, composed in the proof)
+while a household with no ownership share receives exactly zero
+however large revenue `R > 0` is (Stage 251 `assetless_income`).
+The failure is distributional inside the model, not an arithmetic
+side example: the aggregate is intact and the assetless household
+gets none of it. Production alone creates no household claim in
+the post-wage regime. This is the formal counterpart of Stage
+1427's `no_claims_no_income_NEGATIVE`, stated here from the
+formal base only. Hollow test: the headline legs are the Stage
+250/251 definitions read at the restriction plus the two named
+Stage 251/250 theorems; no equilibrium is solved, which is why
+the status stays PARTIAL (BRIDGE).
 
-**Non-vacuity.** `witness_concrete`: two households with equal wage
-and ownership shares at revenue `100` each receive income `50` at
-`lam = 0`, totalling `100`, so the restricted regime is inhabited at
-concrete coordinates with positive ownership income.
+**Non-vacuity.** `witness_concrete` applies the headline itself
+at two households with equal wage and ownership shares, zero
+labour income, revenue `100`, floor `1 / 2` and profit `40`, and
+evaluates income `50` per household totalling `100`, so the
+restricted regime is inhabited at concrete coordinates with
+positive ownership income.
 
 **Status: PARTIAL (BRIDGE).** The restriction identification is
 proved as stated from the named formal theorems. This is not a
@@ -114,28 +123,53 @@ theorem post_wage_regime_restriction
       rw [hwealth]
       exact OwnershipDistribution.pure_capital_consumption α p (θ h) π s⟩
 
-/-- **NEGATIVE.** In the post-wage restriction an assetless household
-receives zero income at any positive revenue: autonomous production
-creates no claim by itself (Stage 251 `assetless_income` at
-`lam = 0`). -/
+/-- **NEGATIVE (same model).** In the post-wage restriction with
+shares summing to one, total income is still `R` while an
+assetless household receives zero at any positive revenue:
+autonomous production creates no claim by itself (Stage 251
+`income_total` and `assetless_income` at `lam = 0`). -/
 theorem assetless_post_wage_zero_income_NEGATIVE
     {H : Type*} [Fintype H]
-    (wsh θ : H → ℝ) (R : ℝ) (h : H) (hR : 0 < R) (h0 : θ h = 0) :
+    (wsh θ : H → ℝ) (R : ℝ) (h : H) (hR : 0 < R) (h0 : θ h = 0)
+    (hwsum : ∑ h, wsh h = 1) (hθsum : ∑ h, θ h = 1) :
     AutomationOwnership.income wsh θ R 0 h = 0 ∧
-    AutomationOwnership.income wsh θ R 0 h < R := by
+    AutomationOwnership.income wsh θ R 0 h < R ∧
+    ∑ h, AutomationOwnership.income wsh θ R 0 h = R := by
   have heq : AutomationOwnership.income wsh θ R 0 h = 0 := by
     rw [AutomationOwnership.assetless_income wsh θ R 0 h h0]
     ring
-  exact ⟨heq, by rw [heq]; exact hR⟩
+  exact ⟨heq, by rw [heq]; exact hR,
+    AutomationOwnership.income_total wsh θ R 0 hwsum hθsum⟩
 
-/-- **Non-vacuity witness.** Equal shares at revenue `100`: each
-household's post-wage income is `50` and total income is `100`. -/
+/-- **Non-vacuity witness.** The headline applied at equal shares,
+zero labour income, revenue `100`, floor `1 / 2` and profit `40`,
+with each household's post-wage income evaluated to `50` and
+total income to `100`. -/
 theorem witness_concrete :
+    ((∀ h, AutomationOwnership.income ![1 / 2, 1 / 2] ![1 / 2, 1 / 2]
+          100 0 h = ![1 / 2, 1 / 2] h * 100) ∧
+      (∑ h, AutomationOwnership.income ![1 / 2, 1 / 2] ![1 / 2, 1 / 2]
+          100 0 h = 100) ∧
+      (∀ h, (1 / 2 : ℝ) * 100 ≤ AutomationOwnership.income
+          ![1 / 2, 1 / 2] ![1 / 2, 1 / 2] 100 0 h) ∧
+      (∀ h, OwnershipDistribution.wealth ![0, 0] ![1 / 2, 1 / 2] 40 h
+          = ![1 / 2, 1 / 2] h * 40) ∧
+      (∀ h (s : Fin 1), OwnershipDistribution.cdDemand (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ))
+          (OwnershipDistribution.wealth ![0, 0] ![1 / 2, 1 / 2] 40 h) s
+        = ![1 / 2, 1 / 2] h * OwnershipDistribution.cdDemand
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 40 s)) ∧
     AutomationOwnership.income ![1 / 2, 1 / 2] ![1 / 2, 1 / 2] 100 0 0 =
         50 ∧
     ∑ h, AutomationOwnership.income ![1 / 2, 1 / 2] ![1 / 2, 1 / 2]
         100 0 h = 100 := by
-  constructor
+  refine ⟨post_wage_regime_restriction ![1 / 2, 1 / 2] ![1 / 2, 1 / 2]
+      ![0, 0] 100 (1 / 2) 40 (fun _ => 1) (fun _ => 1)
+      (by norm_num [Fin.sum_univ_two])
+      (by norm_num [Fin.sum_univ_two]) (by norm_num)
+      (by intro h; fin_cases h <;> norm_num)
+      (by intro h; fin_cases h <;> norm_num)
+      (by intro h; fin_cases h <;> norm_num), ?_, ?_⟩
   · norm_num [AutomationOwnership.income]
   · norm_num [AutomationOwnership.income, Fin.sum_univ_two]
 

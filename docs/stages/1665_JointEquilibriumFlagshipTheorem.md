@@ -72,3 +72,5 @@ release: Gate D remains conditional on the residuals tabled
 above, Stages 1657--1664 are not composed here, dropped Stages
 1663 and 1666 add no formal content, and Gate E remains an
 unearned process gate exactly as tabled.
+
+Status: PARTIAL. Same-model NEGATIVE and headline witness fixed. Stage 1656 closure is OPEN.
