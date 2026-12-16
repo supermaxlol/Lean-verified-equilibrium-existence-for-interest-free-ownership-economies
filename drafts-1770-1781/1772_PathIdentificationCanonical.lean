@@ -226,6 +226,7 @@ theorem sOf_mul_output (par : Primitives I κ J)
   unfold sOf
   field_simp
 
+omit [Nonempty I] in
 /-- **Headline (dated coordinates).** On a canonical equilibrium
 path every dated coordinate is an explicit function of the current
 distribution and capital; successor capital expands at aggregate
@@ -365,7 +366,8 @@ theorem witness_concrete :
           ((fun _ : ℕ => (2 : ℝ)) 0) (1 : Fin 1 → ℝ)
           (1 : Fin 1 → ℝ)
           ((fun (_ : ℕ) (_ : Fin 1) => (0 : ℝ)) 0) L = L := by
-  refine ⟨⟨by norm_num, fun _ => by norm_num, by simp, rfl, rfl,
+  refine ⟨⟨by norm_num [stateOf], fun _ => by norm_num [stateOf],
+    by simp [stateOf], rfl, rfl,
     rfl, fun _ => rfl, rfl, fun _ => rfl, rfl, rfl, rfl,
     fun _ => rfl, rfl, rfl⟩, ?_, ?_⟩
   · norm_num [stateOf, sOf, aggPatience]

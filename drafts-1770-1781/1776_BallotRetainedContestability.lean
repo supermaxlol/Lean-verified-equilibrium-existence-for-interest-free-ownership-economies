@@ -176,7 +176,7 @@ theorem ballot_at_derived_shares
 
 /-- The dated floor coordinate: an output of the institutional
 rule applied to the current state, not a supplied field. -/
-noncomputable def floorOf {I κ J : Type*} [Fintype I]
+noncomputable def floorOf {I : Type*} [Fintype I]
     (con : ComputeConstitutionalAmendments.Constitution)
     (γi : ℝ) (x : I → ℝ) : ℝ :=
   (1 - GovernanceFeedbackAndAmendment.lamUsed con x) * γi
@@ -227,7 +227,7 @@ theorem contestability_of_maintained_floor {G I : Type*}
     (hsum : ∀ t : ℕ, ∑ i, x t i = 1)
     (f q : ℝ) (hf : ∀ t : ℕ, ∀ i : I, f ≤ x t i)
     (hqlo : 1 - f ≤ q) (hqhi : q < 1)
-    (c : ℕ → G)
+    (c : ℕ → G) (hfin : (Set.range c).Finite)
     (hstep : ∀ t : ℕ, c (t + 1) = c t ∨
       ∃ S : Finset I, VotingPower.Decisive (x t) q S ∧
         ∀ i ∈ S, pay (c t) i < pay (c (t + 1)) i) :
@@ -236,7 +236,7 @@ theorem contestability_of_maintained_floor {G I : Type*}
       ∀ t : ℕ, ∀ i : I,
         ¬ VotingPower.Decisive (x t) q (Finset.univ \ {i}) :=
   Entrenchment.entrenchment_headline pay x hsum f q hf hqlo hqhi
-    c hstep
+    c hfin hstep
 
 /-- **Retained earnings maintained and accumulating.** The
 retained coordinate defined by the surplus split at every date
