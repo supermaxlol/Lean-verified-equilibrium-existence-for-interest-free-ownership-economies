@@ -137,6 +137,7 @@ structure SameEconomy (par : ComputeEquilibriumParams I κ J)
   collateral_eq :
     terms0.collateralShare = terms1.collateralShare
 
+omit [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- The banned arm's shadow price is the allowed arm's quoted
 rate: cash interest on any stock is the same number in both
 arms, so banning debt does not redefine its price. -/
@@ -151,6 +152,7 @@ theorem same_economy_shadow_rate
   unfold DebtRegimeEquilibrium.interestOn
   rw [h.rate_eq]
 
+omit [DecidableEq J] in
 /-- **Restriction theorem: zero debt recovers R0.** In a
 banned-arm debt equilibrium the debt stock vanishes at every
 date up to the horizon and net borrowing at every earlier date;
@@ -214,6 +216,7 @@ theorem restriction_recovers_r0
     exact hid
   · rw [hfunds t ht]
 
+omit [DecidableEq J] in
 /-- **Restriction, governed form.** In a banned-arm governed
 debt equilibrium the debt stock and net borrowing vanish and
 funds are the landed funds at every date before the horizon;
@@ -256,7 +259,7 @@ theorem r0_lifts_to_banned
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) (T : ℕ)
     (terms : DebtRegimeEquilibrium.DebtTerms)
-    (hbanned : terms.allowed = false) (hcap : 0 ≤ terms.cap)
+    (_hbanned : terms.allowed = false) (hcap : 0 ≤ terms.cap)
     (base : EndogenousFiniteHorizonExistence.EndogenousEquilibrium (P := P)
       par menu b T) :
     ∃ eq : DebtRegimeEquilibrium.DebtEquilibrium (P := P) par menu b T terms,
@@ -404,6 +407,7 @@ noncomputable def equityReplacement
       FundingPortfolioAndGoodsClosure.fundsOf
     ring⟩
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Replacement funding gap, exact.** Date by date, the R1
 compute investment cash exceeds the replacement's by exactly
 net borrowing minus cash interest on the opening stock. The
