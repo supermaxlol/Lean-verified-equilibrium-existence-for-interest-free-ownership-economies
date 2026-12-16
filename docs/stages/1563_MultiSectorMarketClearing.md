@@ -1,4 +1,4 @@
-# Stage 1563 — MultiSectorMarketClearing
+# Stage 1563 - MultiSectorMarketClearing
 
 # MultiSectorMarketClearing (Stage 1563)
 
@@ -13,8 +13,12 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `JointGoodsLabourComputeClearing.joint_clearing_consistent`)
-* `not_over_clearing_NEGATIVE` (NEGATIVE)
+* `oversplit_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes clearing parameters and a clearing hypothesis. It constructs joint clearing from the imported conditional existence result at unit parameters with one input, price one and positive compute, and applies `headline` there. NEGATIVE replaced by `oversplit_NEGATIVE`: consumption raised by one in the same clearing no longer equals net output. The old not-over-clearing form is gone. Composition: `headline` uses `JointGoodsLabourComputeClearing.joint_clearing_consistent`. Hollow test: clearing consistency at supplied parameters. OPEN: derivation of technology, prices and spending from the canonical TEER state. Status remains PARTIAL.

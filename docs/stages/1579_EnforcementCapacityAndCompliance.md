@@ -1,32 +1,25 @@
-# Stage 1579 — EnforcementCapacityAndCompliance
+# Stage 1579 - EnforcementCapacityAndCompliance
 
 # EnforcementCapacityAndCompliance (Stage 1579)
 
-TEER roadmap 1517--1616, Stage 1579: `EnforcementCapacityAndCompliance`. stage integrated in v2.33, not
-integrated into the formal library. Overlap-audit class:
-BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1579: `EnforcementCapacityAndCompliance`. Integrated stage. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs` (imported from `SeparationOfComputePowers`): it applies that theorem to
-the same objects and derives the quantified statement, instantiated whole. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `SeparationOfComputePowers.separation_blocks_single_actor` (imported from `SeparationOfComputePowers`): it is the separation bundle: no single actor holds evidence, payment, audit and appeal, with the attestation, escrow, deterrence and arbiter legs. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: evidence `{0}`, payment `1`, audit `2`, appeal `3`, equal weights `1 / 4`.
 
-**Results.** `CompliancePosition`, `deterrenceMargin`, `deterrenceMargin_pos`, `sanction_gt_of_margin_pos`, `deterrenceMargin_le_sanction_gap`, `violation_pays_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `separation_dropped_NEGATIVE` is a same-model hypothesis-drop counterexample: all powers in holder `0` breaks separation and the single-actor conclusion.
 
-**Supplied:** the hypotheses of `SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `separation_dropped_NEGATIVE` above. Composition: the `headline` proof applies `SeparationOfComputePowers.separation_blocks_single_actor`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
 
-**Built on.** `SeparationOfComputePowers`: `SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs`, applied in `headline`.
+**Results.** `witnessPowers`, `badPowers`, `headline`, `separation_dropped_NEGATIVE`, `witness_concrete`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+**Changed statements.** removed scalar template declarations `CompliancePosition`, `deterrenceMargin`, `deterrenceMargin_pos`, `sanction_gt_of_margin_pos`, `deterrenceMargin_le_sanction_gap`; replaced `violation_pays_NEGATIVE` with `separation_dropped_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
 
-**Not claimed.** No new proof of `SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Supplied:** the hypotheses of `SeparationOfComputePowers.separation_blocks_single_actor` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
+
+**Built on.** `SeparationOfComputePowers`: `SeparationOfComputePowers.separation_blocks_single_actor`, applied in `headline`.
+
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving enforcement capacity and compliance from primitives.
+
+**Not claimed.** No new proof of `SeparationOfComputePowers.separation_blocks_single_actor`, no measured-economy claim, and no claim that the witness numbers are measurements.

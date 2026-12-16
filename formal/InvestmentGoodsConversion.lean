@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `ConversionLedger` and `conversionTotal` / `conversionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hm_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `InstalledCapital.capacity_law`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** conversion pipeline totals.
 **Derived:** conversion total, slack over retired capacity, NEGATIVE.
@@ -72,10 +73,31 @@ theorem slack_nonneg_of_due_le_total (a : ConversionLedger)
     (h : a.capacityRetired ≤ conversionTotal a) : 0 ≤ conversionSlack a := by
   unfold conversionSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < conversionTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ conversionSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [conversionTotal, conversionSlack]; norm_num
+/-- NEGATIVE: same ledger and same link, with `hm` dropped. The
+installed stock jumps to `50` from opening stock `0` plus additions
+`10` at zero depreciation, and the capacity law identity fails. -/
+theorem hm_drop_NEGATIVE :
+    ¬ (∀ h j,
+        ((fun _ => (0 : ℝ), fun _ _ => (50 : ℝ)) :
+          (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j =
+          (1 - (fun _ => (0 : ℝ)) j) *
+            (((fun _ => (0 : ℝ), fun _ _ => (0 : ℝ)) :
+              (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j +
+              (fun _ _ => (10 : ℝ)) h j)) ∧
+      conversionTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        InstalledCapital.Xc (fun _ _ => (50 : ℝ) : Fin 1 → Fin 1 → ℝ) 0 ∧
+      ¬ conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        (1 - (fun _ => (0 : ℝ)) 0) *
+          (InstalledCapital.Xc (fun _ _ => (0 : ℝ) : Fin 1 → Fin 1 → ℝ) 0 +
+            ∑ h : Fin 1, (fun _ _ => (10 : ℝ)) h 0) -
+          (⟨10, 10, 10, 10, 10, 40⟩ : ConversionLedger).capacityRetired := by
+  refine ⟨?_, by norm_num [conversionTotal, InstalledCapital.Xc,
+    Fin.sum_univ_one], ?_⟩
+  · intro hm
+    have h := hm 0 0
+    norm_num at h
+  · norm_num [conversionSlack, conversionTotal, InstalledCapital.Xc,
+      Fin.sum_univ_one]
 
 theorem headline {J Hh : Type*} [Fintype Hh] {d : J → ℝ}
     {p p' : (Hh → ℝ) × (Hh → J → ℝ)} {u : Hh → J → ℝ}
@@ -89,8 +111,37 @@ theorem headline {J Hh : Type*} [Fintype Hh] {d : J → ℝ}
   linarith
 
 theorem witness_concrete :
-    0 < conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [conversionTotal, conversionSlack]; norm_num
+    (∀ h j,
+        ((fun _ => (0 : ℝ), fun _ _ => (50 : ℝ)) :
+          (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j =
+          (1 - (fun _ => (0 : ℝ)) j) *
+            (((fun _ => (0 : ℝ), fun _ _ => (40 : ℝ)) :
+              (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j +
+              (fun _ _ => (10 : ℝ)) h j)) ∧
+      conversionTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        InstalledCapital.Xc (fun _ _ => (50 : ℝ) : Fin 1 → Fin 1 → ℝ) 0 ∧
+      conversionSlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        (1 - (fun _ => (0 : ℝ)) 0) *
+          (InstalledCapital.Xc (fun _ _ => (40 : ℝ) : Fin 1 → Fin 1 → ℝ) 0 +
+            ∑ h : Fin 1, (fun _ _ => (10 : ℝ)) h 0) -
+          (⟨10, 10, 10, 10, 10, 40⟩ : ConversionLedger).capacityRetired := by
+  have hm : ∀ h j,
+      ((fun _ => (0 : ℝ), fun _ _ => (50 : ℝ)) :
+        (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j =
+        (1 - (fun _ => (0 : ℝ)) j) *
+          (((fun _ => (0 : ℝ), fun _ _ => (40 : ℝ)) :
+            (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).2 h j +
+            (fun _ _ => (10 : ℝ)) h j) := fun h j => by norm_num
+  have hlink : conversionTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+      InstalledCapital.Xc (fun _ _ => (50 : ℝ) : Fin 1 → Fin 1 → ℝ) 0 := by
+    norm_num [conversionTotal, InstalledCapital.Xc, Fin.sum_univ_one]
+  exact ⟨hm, hlink,
+    headline (d := fun _ : Fin 1 => (0 : ℝ))
+      (p := ((fun _ => (0 : ℝ), fun _ _ => (40 : ℝ)) :
+        (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)))
+      (p' := ((fun _ => (0 : ℝ), fun _ _ => (50 : ℝ)) :
+        (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)))
+      (u := fun _ _ => (10 : ℝ)) _ hm 0 hlink⟩
 
 end
 
@@ -102,6 +153,6 @@ end InvestmentGoodsConversion
 #print axioms InvestmentGoodsConversion.total_eq
 #print axioms InvestmentGoodsConversion.slack_pos_iff
 #print axioms InvestmentGoodsConversion.slack_nonneg_of_due_le_total
-#print axioms InvestmentGoodsConversion.positive_total_negative_slack_NEGATIVE
+#print axioms InvestmentGoodsConversion.hm_drop_NEGATIVE
 #print axioms InvestmentGoodsConversion.headline
 #print axioms InvestmentGoodsConversion.witness_concrete

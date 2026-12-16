@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `CapacityLedger` and `capacityTotal` / `capacitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hK0_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `CapacityReplacement.no_replacement_decays`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** capacity totals by constraint.
 **Derived:** capacity total, slack over demand, NEGATIVE.
@@ -72,10 +73,19 @@ theorem slack_nonneg_of_due_le_total (a : CapacityLedger)
     (h : a.demandDue ≤ capacityTotal a) : 0 ≤ capacitySlack a := by
   unfold capacitySlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < capacityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ capacitySlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [capacityTotal, capacitySlack]; norm_num
+/-- NEGATIVE: same depreciation rate and same link, with `hK0`
+dropped. Initial capital is `-100`, the linked total is `-50`, and
+the decay bound fails. -/
+theorem hK0_drop_NEGATIVE :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ ¬ 0 < (-100 : ℝ) ∧
+      capacityTotal ⟨-50, 0, 0, 0, 0, 0⟩ =
+        CapacityReplacement.K (1 / 2) 0 (-100) (0 + 1) ∧
+      ¬ capacitySlack ⟨-50, 0, 0, 0, 0, 0⟩ <
+        CapacityReplacement.K (1 / 2) 0 (-100) 0 -
+          (⟨-50, 0, 0, 0, 0, 0⟩ : CapacityLedger).demandDue := by
+  refine ⟨by norm_num, by norm_num, by norm_num,
+    by norm_num [capacityTotal, CapacityReplacement.K], ?_⟩
+  norm_num [capacitySlack, capacityTotal, CapacityReplacement.K]
 
 theorem headline {δ K0 : ℝ} (a : CapacityLedger)
     (hδ0 : 0 < δ) (hδ1 : δ < 1) (hK0 : 0 < K0) (t : ℕ)
@@ -86,8 +96,18 @@ theorem headline {δ K0 : ℝ} (a : CapacityLedger)
   linarith
 
 theorem witness_concrete :
-    0 < capacitySlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ capacitySlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [capacityTotal, capacitySlack]; norm_num
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (100 : ℝ) ∧
+      capacityTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        CapacityReplacement.K (1 / 2) 0 100 (0 + 1) ∧
+      capacitySlack ⟨10, 10, 10, 10, 10, 40⟩ <
+        CapacityReplacement.K (1 / 2) 0 100 0 -
+          (⟨10, 10, 10, 10, 10, 40⟩ : CapacityLedger).demandDue := by
+  have hlink : capacityTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+      CapacityReplacement.K (1 / 2) 0 100 (0 + 1) := by
+    norm_num [capacityTotal, CapacityReplacement.K]
+  exact ⟨by norm_num, by norm_num, by norm_num, hlink,
+    headline (δ := 1 / 2) (K0 := 100) _ (by norm_num) (by norm_num)
+      (by norm_num) 0 hlink⟩
 
 end
 
@@ -99,6 +119,6 @@ end ProductiveCapacityConstraints
 #print axioms ProductiveCapacityConstraints.total_eq
 #print axioms ProductiveCapacityConstraints.slack_pos_iff
 #print axioms ProductiveCapacityConstraints.slack_nonneg_of_due_le_total
-#print axioms ProductiveCapacityConstraints.positive_total_negative_slack_NEGATIVE
+#print axioms ProductiveCapacityConstraints.hK0_drop_NEGATIVE
 #print axioms ProductiveCapacityConstraints.headline
 #print axioms ProductiveCapacityConstraints.witness_concrete

@@ -1,4 +1,4 @@
-# Stage 1546 — OwnershipReproductionProposition
+# Stage 1546 - OwnershipReproductionProposition
 
 # Ownership reproduction proposition (Stage 1546)
 
@@ -31,3 +31,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that the redistribution rate is chosen, stable politically, or matched to productive-asset growth. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to two households with shares one quarter and three quarters at rate one half, plus the fixed-point legs. NEGATIVE unchanged: zero rate preserves an unequal share. Composition: `headline` uses `OwnershipComposition.vec_sum`. Hollow test: share arithmetic plus bridge, not asset reproduction. OPEN: joining share reproduction to productive-asset growth in the canonical state. Status remains PARTIAL.

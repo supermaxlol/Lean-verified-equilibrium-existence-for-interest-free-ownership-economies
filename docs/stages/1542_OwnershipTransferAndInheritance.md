@@ -1,4 +1,4 @@
-# Stage 1542 — OwnershipTransferAndInheritance
+# Stage 1542 - OwnershipTransferAndInheritance
 
 # Ownership transfer and inheritance (Stage 1542)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim about probate law, tax, forced heirship, or that any real transfer is voluntary or enforceable. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at buyer two, divisor two, estate eight, generation two, with the transfer legs kept. NEGATIVE unchanged: over-transfer drives the seller share negative in the same model. Composition: `headline` uses `Inheritance.division_closed`. Hollow test: the headline is a division identity, not a succession model. OPEN: derivation of transfer and inheritance quantities from the canonical TEER state. Status remains PARTIAL.

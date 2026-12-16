@@ -1,32 +1,25 @@
-# Stage 1577 — InstitutionalStateTransition
+# Stage 1577 - InstitutionalStateTransition
 
 # InstitutionalStateTransition (Stage 1577)
 
-TEER roadmap 1517--1616, Stage 1577: `InstitutionalStateTransition`. stage integrated in v2.33, not
-integrated into the formal library. Overlap-audit class:
-BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1577: `InstitutionalStateTransition`. Integrated stage. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `MarkovGovernance.stationary_value_exists_unique` (imported from `MarkovGovernance`): it applies that theorem to
-the same objects and derives the existence and uniqueness conjuncts. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `MarkovGovernance.stationary_value_exists_unique` (imported from `MarkovGovernance`): it is existence and uniqueness of the stationary governance value at discount below one. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: constant payoff `2`, discount `1 / 2`, value `4`.
 
-**Results.** `InstitutionalMargins`, `weakestInstitutionalMargin`, `weakest_le_rule`, `weakest_le_legitimacy`, `weakest_pos_of_all_pos`, `zero_legitimacy_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `unit_discount_NEGATIVE` is a same-model hypothesis-drop counterexample: discount `1` gives `V = 2 + V`, with no fixed point.
 
-**Supplied:** the hypotheses of `MarkovGovernance.stationary_value_exists_unique` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `unit_discount_NEGATIVE` above. Composition: the `headline` proof applies `MarkovGovernance.stationary_value_exists_unique`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
+
+**Results.** `headline`, `unit_discount_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `InstitutionalMargins`, `weakestInstitutionalMargin`, `weakest_le_rule`, `weakest_le_legitimacy`, `weakest_pos_of_all_pos`; replaced `zero_legitimacy_NEGATIVE` with `unit_discount_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
+
+**Supplied:** the hypotheses of `MarkovGovernance.stationary_value_exists_unique` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `MarkovGovernance`: `MarkovGovernance.stationary_value_exists_unique`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving the institutional transition and adoption probabilities from primitives.
 
-**Not claimed.** No new proof of `MarkovGovernance.stationary_value_exists_unique`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `MarkovGovernance.stationary_value_exists_unique`, no measured-economy claim, and no claim that the witness numbers are measurements.

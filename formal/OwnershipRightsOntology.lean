@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `RightsLedger` and `totalRights` / `rightsSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hs_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ControlRights.aligned_iff`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** rights totals by type.
 **Derived:** aggregate rights, slack over liability, NEGATIVE.
@@ -72,10 +73,17 @@ theorem slack_nonneg_of_due_le_total (a : RightsLedger)
     (h : a.liabilityBorne ≤ totalRights a) : 0 ≤ rightsSlack a := by
   unfold rightsSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < totalRights ⟨10, 10, 10, 10, 10, 60⟩ ∧ rightsSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [totalRights, rightsSlack]; norm_num
+/-- NEGATIVE: same ledger, link and positivity of the total, with
+`hs` dropped. A negative stake `s = -1/2` on `dV = -100` gives the
+same gain `50`, and `0 < dV` fails. -/
+theorem hs_drop_NEGATIVE :
+    ¬ 0 < (-1 / 2 : ℝ) ∧
+      totalRights ⟨10, 10, 10, 10, 10, 40⟩ =
+        ControlRights.gain (-1 / 2) (-100) 0 ∧
+      0 < totalRights ⟨10, 10, 10, 10, 10, 40⟩ ∧
+      ¬ 0 < (-100 : ℝ) := by
+  refine ⟨by norm_num, by norm_num [totalRights, ControlRights.gain],
+    by norm_num [totalRights], by norm_num⟩
 
 theorem headline {s dV : ℝ} (a : RightsLedger) (hs : 0 < s)
     (hlink : totalRights a = ControlRights.gain s dV 0)
@@ -84,8 +92,19 @@ theorem headline {s dV : ℝ} (a : RightsLedger) (hs : 0 < s)
   exact (ControlRights.aligned_iff hs).mp hpos
 
 theorem witness_concrete :
-    0 < rightsSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ rightsSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [totalRights, rightsSlack]; norm_num
+    0 < (1 / 2 : ℝ) ∧
+      totalRights ⟨10, 10, 10, 10, 10, 40⟩ =
+        ControlRights.gain (1 / 2) 100 0 ∧
+      0 < totalRights ⟨10, 10, 10, 10, 10, 40⟩ ∧
+      0 < (100 : ℝ) := by
+  have hs : 0 < (1 / 2 : ℝ) := by norm_num
+  have hlink : totalRights ⟨10, 10, 10, 10, 10, 40⟩ =
+      ControlRights.gain (1 / 2) 100 0 := by
+    norm_num [totalRights, ControlRights.gain]
+  have hpos : 0 < totalRights ⟨10, 10, 10, 10, 10, 40⟩ := by
+    norm_num [totalRights]
+  exact ⟨hs, hlink, hpos,
+    headline (s := 1 / 2) (dV := 100) _ hs hlink hpos⟩
 
 end
 
@@ -97,6 +116,6 @@ end OwnershipRightsOntology
 #print axioms OwnershipRightsOntology.total_eq
 #print axioms OwnershipRightsOntology.slack_pos_iff
 #print axioms OwnershipRightsOntology.slack_nonneg_of_due_le_total
-#print axioms OwnershipRightsOntology.positive_total_negative_slack_NEGATIVE
+#print axioms OwnershipRightsOntology.hs_drop_NEGATIVE
 #print axioms OwnershipRightsOntology.headline
 #print axioms OwnershipRightsOntology.witness_concrete

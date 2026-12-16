@@ -37,19 +37,27 @@ theorem headline {X V W : Type*} [TopologicalSpace X]
     closedGraph (fun x => Ψ x ×ˢ Φ x) :=
   EquilibriumCorrespondenceRegularity.closedGraph_prod_assembly Ψ Φ hΨ hΦ
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem empty_factor_NEGATIVE {X V W : Type*} (Φ : X → Set V)
-    (Ψ : X → Set W) (x : X) (hΦ : Φ x = ∅) :
-    Φ x ×ˢ Ψ x = ∅ := by
-  rw [hΦ]
+
+/-- NEGATIVE: an empty factor makes the product correspondence
+empty at every state, even when the other factor is a singleton.
+Nonemptiness is not supplied by closed graph alone. -/
+theorem empty_factor_NEGATIVE :
+    ((∅ : Set ℝ) ×ˢ ({0} : Set ℝ)) = ∅ ∧
+    ¬ ((0, 0) ∈ (∅ : Set ℝ) ×ˢ ({0} : Set ℝ)) := by
   simp
 
-theorem witness_concrete {X V W : Type*} [TopologicalSpace X]
-    [TopologicalSpace V] [TopologicalSpace W]
-    (Φ : X → Set V) (Ψ : X → Set W)
-    (hΦ : closedGraph Φ) (hΨ : closedGraph Ψ) :
-    closedGraph (fun x => Φ x ×ˢ Ψ x) :=
-  EquilibriumCorrespondenceRegularity.closedGraph_prod_assembly Φ Ψ hΦ hΨ
+
+theorem witness_concrete :
+    closedGraph (fun x : ℝ => ({x + 1} : Set ℝ) ×ˢ ({x} : Set ℝ)) ∧
+    ((1, 0) : ℝ × ℝ) ∈ ({0 + 1} : Set ℝ) ×ˢ ({0} : Set ℝ) := by
+  have hΦ : closedGraph (fun x : ℝ => ({x} : Set ℝ)) :=
+    EquilibriumCorrespondenceRegularity.singleton_closedGraph_of_continuous
+      (fun x : ℝ => x) continuous_id
+  have hΨ : closedGraph (fun x : ℝ => ({x + 1} : Set ℝ)) :=
+    EquilibriumCorrespondenceRegularity.singleton_closedGraph_of_continuous
+      (fun x : ℝ => x + 1) (continuous_id.add continuous_const)
+  exact ⟨headline (fun x : ℝ => ({x} : Set ℝ))
+    (fun x : ℝ => ({x + 1} : Set ℝ)) hΦ hΨ, by simp⟩
 
 #print axioms EconomicEquilibriumCorrespondence.headline
 #print axioms EconomicEquilibriumCorrespondence.empty_factor_NEGATIVE

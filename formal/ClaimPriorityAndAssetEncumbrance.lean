@@ -39,11 +39,21 @@ theorem headline {r Ps Pj : ℝ}
     exact hmin
   exact ⟨hle, by rw [hEq]; ring⟩
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem short_resources_NEGATIVE :
-    min (10 : ℝ) 5 ≠ 10 := by norm_num
 
-theorem witness_concrete : min (5 : ℝ) 10 = 5 := by norm_num
+/-- NEGATIVE: same priority model as the witness, with the positive
+junior-payment hypothesis dropped. Resources five against senior
+due ten leave the senior claim short. -/
+theorem short_resources_NEGATIVE :
+    ¬ (0 < min (10 : ℝ) (max (5 - 10) 0)) ∧
+    ¬ ((10 : ℝ) ≤ 5) ∧ min (10 : ℝ) 5 ≠ 10 := by
+  norm_num
+
+
+theorem witness_concrete :
+    (5 : ℝ) ≤ 10 ∧ min (5 : ℝ) 10 - 5 = 0 ∧
+    min (5 : ℝ) 10 = 5 := by
+  have h := headline (r := 10) (Ps := 5) (Pj := 10) (by norm_num)
+  exact ⟨h.1, h.2, by norm_num⟩
 
 #print axioms ClaimPriorityAndAssetEncumbrance.headline
 #print axioms ClaimPriorityAndAssetEncumbrance.short_resources_NEGATIVE

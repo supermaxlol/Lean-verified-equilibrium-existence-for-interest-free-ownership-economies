@@ -8,64 +8,61 @@ import StochasticEndogenousEquilibrium
 /-!
 # StochasticReproductiveViability (Stage 1601)
 
-TEER roadmap 1517--1616, Stage 1601: `StochasticReproductiveViability`. Integrated stage, not
-integrated into the formal library. Overlap-audit class:
+TEER roadmap 1517--1616, Stage 1601: `StochasticReproductiveViability`. Integrated stage. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
 **Headline.** `stochastic_reproductive_viability` is wired directly to the audit-named existing
 theorem `StochasticEndogenousEquilibrium.ownership_next_simplex` (imported from `StochasticEndogenousEquilibrium`): it applies that theorem to
 the same objects and derives the statement instantiated whole. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+and no unrelated scalar conjunction.
 
-**Scalar layer.** Duplicate scalar content reduced to the bridge/interface headline above plus the NEGATIVE and the concrete witness below; the remaining definition is kept only to state those two.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: the imported joined witness economy, whose next-period shares lie on the simplex; the NEGATIVE drops positive returns in the underlying share step, so the next shares collapse to zero and leave the simplex.
 
-**Results.** `stochasticBuffer`, `stochasticBuffer_below_required_NEGATIVE`, `stochastic_reproductive_viability`, `witness_concrete`.
+**Results.** `stochastic_reproductive_viability`, `witness_concrete`, `zero_returns_NEGATIVE`.
 
-**Supplied:** the hypotheses of `StochasticEndogenousEquilibrium.ownership_next_simplex` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Supplied:** the hypotheses of `StochasticEndogenousEquilibrium.ownership_next_simplex` and the concrete objects in
+the witness and NEGATIVE. **Derived:** the headline corollary above.
 
 **Built on.** `StochasticEndogenousEquilibrium`: `StochasticEndogenousEquilibrium.ownership_next_simplex`, applied in `stochastic_reproductive_viability`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
+stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
 measurement. This stage is a duplicate of the landed result and should be folded into it as a corollary/interface note rather than integrated as an independent stage.
 
 **Not claimed.** No new proof of `StochasticEndogenousEquilibrium.ownership_next_simplex`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+and no claim that the witness objects are measurements.
 -/
 
 namespace StochasticReproductiveViability
-
-/-- Stage margin: reserve available over reserve required. -/
-def stochasticBuffer (available required : ℝ) : ℝ := available - required
-
-/-- NEGATIVE: below the required quantity the stage margin is
-negative, so the headline threshold does not hold without its
-hypothesis. -/
-theorem stochasticBuffer_below_required_NEGATIVE :
-    stochasticBuffer 3 10 = -7 ∧ stochasticBuffer 3 10 < 0 ∧
-      ¬ (0 : ℝ) ≤ stochasticBuffer 3 10 := by
-  unfold stochasticBuffer
-  norm_num
 
 /-- Headline bridge/interface corollary: applies `StochasticEndogenousEquilibrium.ownership_next_simplex` to the
 same objects and derives the statement instantiated whole. -/
 theorem stochastic_reproductive_viability {S : Type*} {I : Type*} {κ : Type*} {J : Type*} {P : Type*} {SG : Type*} {G : Type*} [inst : Fintype S] [inst_1 : Nonempty S] [inst_2 : Fintype I] [inst_3 : DecidableEq I] [inst_4 : Fintype κ] [inst_5 : Fintype J] [inst_6 : DecidableEq J] [inst_7 : Nonempty I] [inst_8 : Nonempty J] [inst_9 : Fintype SG] [inst_10 : Nonempty SG] [inst_11 : Fintype G] [inst_12 : Nonempty G] [inst_13 : DecidableEq G] (E : StochasticEndogenousEquilibrium.JoinedEconomy S I κ J P SG G) (s : S) :
     VotedOwnership.Simplex (StochasticEndogenousEquilibrium.nextShares E s) :=
   (@StochasticEndogenousEquilibrium.ownership_next_simplex S I κ J P SG G inst inst_1 inst_2 inst_3 inst_4 inst_5 inst_6 inst_7 inst_8 inst_9 inst_10 inst_11 inst_12 inst_13 E s)
-
 theorem witness_concrete :
-    stochasticBuffer 12 5 = 7 ∧ 0 ≤ stochasticBuffer 12 5 ∧ (5 : ℝ) ≤ 12 := by
-  unfold stochasticBuffer
-  norm_num
+    ∃ E : StochasticEndogenousEquilibrium.JoinedEconomy
+        (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit (Fin 2) (Fin 2),
+      VotedOwnership.Simplex
+          (StochasticEndogenousEquilibrium.nextShares E 0) ∧
+        E.lam = 1 / 2 := by
+  obtain ⟨E, -, hlam, -⟩ :=
+    StochasticEndogenousEquilibrium.joined_witness
+  exact ⟨E, stochastic_reproductive_viability E 0, hlam⟩
+/-- NEGATIVE: dropping positive returns in the share step
+underlying `nextShares`, zero returns send the unit share to
+zero, off the simplex. -/
+theorem zero_returns_NEGATIVE :
+    ¬ VotedOwnership.Simplex
+      (StochasticOwnershipLimit.returnStep (fun _ : Fin 1 => 0)
+        (fun _ => 1)) := by
+  intro h
+  have hsum := h.2
+  simp [StochasticOwnershipLimit.returnStep] at hsum
 
 end StochasticReproductiveViability
 
-#print axioms StochasticReproductiveViability.stochasticBuffer
-#print axioms StochasticReproductiveViability.stochasticBuffer_below_required_NEGATIVE
 #print axioms StochasticReproductiveViability.stochastic_reproductive_viability
 #print axioms StochasticReproductiveViability.witness_concrete
+#print axioms StochasticReproductiveViability.zero_returns_NEGATIVE

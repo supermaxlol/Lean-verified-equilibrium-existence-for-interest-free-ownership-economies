@@ -75,9 +75,39 @@ theorem headline
   unfold jointSlack
   linarith [h.2.1]
 
+
 theorem witness_concrete :
-    jointSlack 100 60 30 = 10 ∧ 0 ≤ jointSlack 100 60 30 := by
-  unfold jointSlack; norm_num
+    ∃ m : DecentralisedEquilibriumImplementation.ImplementationEconomy,
+      m.curvature = 2 ∧
+      DecentralisedEquilibriumImplementation.Implements m ∧
+      jointSlack m.resource
+          (m.agentCount *
+            DecentralisedEquilibriumImplementation.socialAlloc m) 0 =
+        0 ∧
+      DecentralisedEquilibriumImplementation.socialAlloc m = 4 ∧
+      jointSlack 100 60 30 = 10 := by
+  set m :
+      DecentralisedEquilibriumImplementation.ImplementationEconomy :=
+    { benefit := 10, curvature := 2, marginalCost := 3,
+      externality := 1, price := 2, agentCount := 2, resource := 8,
+      endowment := 100, outsideOption := 0, transactionWedge := 0,
+      perceptionError := 0 } with hm
+  have himpl :
+      DecentralisedEquilibriumImplementation.Implements m := by
+    rw [hm]
+    unfold DecentralisedEquilibriumImplementation.Implements
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+      norm_num [DecentralisedEquilibriumImplementation.privateAlloc,
+        DecentralisedEquilibriumImplementation.socialAlloc,
+        DecentralisedEquilibriumImplementation.allocAtPrice,
+        DecentralisedEquilibriumImplementation.payoff]
+  refine ⟨m, ?_, himpl, ?_, ?_, ?_⟩
+  · rw [hm]
+  · exact headline (m := m) (by rw [hm]; norm_num) himpl
+  · rw [hm]
+    unfold DecentralisedEquilibriumImplementation.socialAlloc
+    norm_num
+  · unfold jointSlack; norm_num
 
 #print axioms CoordinationCompatibilityTheorem.jointSlack
 #print axioms CoordinationCompatibilityTheorem.jointly_feasible_iff

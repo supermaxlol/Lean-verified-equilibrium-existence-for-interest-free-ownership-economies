@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `JointReplacement` and `jointTotal` / `jointSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `CapacityReplacement.gap_closed`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** sector stocks and replacements.
 **Derived:** joint total, slack over joint due, NEGATIVE.
@@ -72,10 +73,19 @@ theorem slack_nonneg_of_due_le_total (a : JointReplacement)
     (h : a.jointDue ≤ jointTotal a) : 0 ≤ jointSlack a := by
   unfold jointSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < jointTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ jointSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [jointTotal, jointSlack]; norm_num
+/-- NEGATIVE: same depreciation rate and ledger, with `hlink`
+dropped. The capital path at initial stock `50` is `50` while the
+ledger total is `100`, and the slack identity fails. -/
+theorem hlink_drop_NEGATIVE :
+    (1 / 2 : ℝ) ≠ 0 ∧
+      ¬ jointTotal ⟨20, 20, 20, 20, 20, 40⟩ =
+        CapacityReplacement.K (1 / 2) 25 50 0 ∧
+      ¬ jointSlack ⟨20, 20, 20, 20, 20, 40⟩ =
+        25 / (1 / 2) + (1 - 1 / 2) ^ 0 * (50 - 25 / (1 / 2)) -
+          (⟨20, 20, 20, 20, 20, 40⟩ : JointReplacement).jointDue := by
+  refine ⟨by norm_num, by norm_num [jointTotal,
+    CapacityReplacement.K], ?_⟩
+  norm_num [jointSlack, jointTotal]
 
 theorem headline {δ : ℝ} (a : JointReplacement) (hδ : δ ≠ 0)
     (I K0 : ℝ) (t : ℕ)
@@ -86,8 +96,17 @@ theorem headline {δ : ℝ} (a : JointReplacement) (hδ : δ ≠ 0)
   linarith
 
 theorem witness_concrete :
-    0 < jointSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ jointSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [jointTotal, jointSlack]; norm_num
+    (1 / 2 : ℝ) ≠ 0 ∧
+      jointTotal ⟨20, 20, 20, 20, 20, 40⟩ =
+        CapacityReplacement.K (1 / 2) 25 100 0 ∧
+      jointSlack ⟨20, 20, 20, 20, 20, 40⟩ =
+        25 / (1 / 2) + (1 - 1 / 2) ^ 0 * (100 - 25 / (1 / 2)) -
+          (⟨20, 20, 20, 20, 20, 40⟩ : JointReplacement).jointDue := by
+  have hlink : jointTotal ⟨20, 20, 20, 20, 20, 40⟩ =
+      CapacityReplacement.K (1 / 2) 25 100 0 := by
+    norm_num [jointTotal, CapacityReplacement.K]
+  exact ⟨by norm_num, hlink,
+    headline (δ := 1 / 2) _ (by norm_num) 25 100 0 hlink⟩
 
 end
 
@@ -99,6 +118,6 @@ end JointCapitalReplacementEquilibrium
 #print axioms JointCapitalReplacementEquilibrium.total_eq
 #print axioms JointCapitalReplacementEquilibrium.slack_pos_iff
 #print axioms JointCapitalReplacementEquilibrium.slack_nonneg_of_due_le_total
-#print axioms JointCapitalReplacementEquilibrium.positive_total_negative_slack_NEGATIVE
+#print axioms JointCapitalReplacementEquilibrium.hlink_drop_NEGATIVE
 #print axioms JointCapitalReplacementEquilibrium.headline
 #print axioms JointCapitalReplacementEquilibrium.witness_concrete

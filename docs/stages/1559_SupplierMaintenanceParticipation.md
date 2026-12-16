@@ -1,4 +1,4 @@
-# Stage 1559 — SupplierMaintenanceParticipation
+# Stage 1559 - SupplierMaintenanceParticipation
 
 # Supplier maintenance participation (Stage 1559)
 
@@ -31,3 +31,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that suppliers are risk-neutral, that fees are paid on time, or that maintenance quality is observable. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to one state with probability one, payoff ten, wealth ten and cost five, giving a break-even fee in range. NEGATIVE unchanged: fee below cost gives negative supplier net. Composition: `headline` uses `SupplierFee.fee_exists`. Hollow test: fee existence at supplied payoff and wealth. OPEN: derivation of supplier payoff, wealth and cost from maintenance technology. Status remains PARTIAL.

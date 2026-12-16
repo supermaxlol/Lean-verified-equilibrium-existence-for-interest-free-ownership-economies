@@ -1,4 +1,4 @@
-# Stage 1554 — ClaimPriorityAndAssetEncumbrance
+# Stage 1554 - ClaimPriorityAndAssetEncumbrance
 
 # ClaimPriorityAndAssetEncumbrance (Stage 1554)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at resources ten, senior due five and junior due ten. NEGATIVE strengthened in the same model: resources five against senior due ten breaks the positive junior-payment hypothesis and senior payment. Composition: `headline` uses `CreditorPriority.absolute_priority`. Hollow test: priority arithmetic only. OPEN: encumbrance, collateral and enforcement beyond the waterfall numbers. Status remains PARTIAL.

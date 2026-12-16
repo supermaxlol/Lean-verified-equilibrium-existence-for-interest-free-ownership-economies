@@ -1,4 +1,4 @@
-# Stage 1528 — InputOutputRequirementMatrix
+# Stage 1528: InputOutputRequirementMatrix
 
 # InputOutputRequirementMatrix (Stage 1528)
 
@@ -13,8 +13,10 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `HawkinsSimon.productive_iff_solution`)
-* `positive_ne_zero_NEGATIVE` (NEGATIVE)
+* `hprod_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hprod_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds the productive zero requirement matrix and applies headline; the NEGATIVE keeps non-negativity, drops hprod at the identity matrix, and no positive net output exists. Status remains PARTIAL as stated above.

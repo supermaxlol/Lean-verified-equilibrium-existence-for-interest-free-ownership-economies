@@ -1,4 +1,4 @@
-# Stage 1524 — FinancialStockOntology
+# Stage 1524: FinancialStockOntology
 
 # Financial stock ontology (Stage 1524)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `StockLedger` and `totalStocks` / `stockSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hpos_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `EscPrimitives.price_not_probability`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** financial stock totals by type.
 **Derived:** aggregate stocks, slack over settlement due, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim stocks are backed by physical output. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hpos_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at total 50; the NEGATIVE drops hpos at total -10, and no positive price vector exists. Status remains PARTIAL as stated above.

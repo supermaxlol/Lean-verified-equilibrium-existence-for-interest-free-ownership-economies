@@ -1,4 +1,4 @@
-# Stage 1521 — OwnershipRightsOntology
+# Stage 1521: OwnershipRightsOntology
 
 # Ownership rights ontology (Stage 1521)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `RightsLedger` and `totalRights` / `rightsSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hs_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ControlRights.aligned_iff`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** rights totals by type.
 **Derived:** aggregate rights, slack over liability, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim any bundle is legally enforceable as stated. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hs_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at stake 1/2 and gain 50; the NEGATIVE keeps the link and total positivity, drops hs, and 0 < dV fails. Status remains PARTIAL as stated above.

@@ -1,4 +1,4 @@
-# Stage 1564 — InformationAndIncentiveCompatibility
+# Stage 1564 - InformationAndIncentiveCompatibility
 
 # InformationAndIncentiveCompatibility (Stage 1564)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at values two and seven, with welfare seven. NEGATIVE keeps truthful welfare at the maximum and adds a misreport allocating to the lower value with welfare three. Composition: `headline` uses `IncentiveCompatibleAllocation.truthful_efficiency`. Hollow test: two-applicant allocation only. OPEN: information structure and incentive compatibility beyond the allocation rule. Status remains PARTIAL.

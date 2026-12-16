@@ -8,60 +8,33 @@ import DemographyAndMigration
 /-!
 # HumanCapitalAndDemographicReproduction (Stage 1599)
 
-TEER roadmap 1517--1616, Stage 1599: `HumanCapitalAndDemographicReproduction`. Integrated stage, not
-integrated into the formal library. Overlap-audit class:
+TEER roadmap 1517--1616, Stage 1599: `HumanCapitalAndDemographicReproduction`. Integrated stage. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
 **Headline.** `human_capital_and_demographic_reproduction` is wired directly to the audit-named existing
 theorem `DemographyAndMigration.replacement_threshold` (imported from `DemographyAndMigration`): it applies that theorem to
 the same objects and derives the first conjunct. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+and no unrelated scalar conjunction.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: fertility two and child survival one, so the net reproduction rate is two; the NEGATIVE drops positive fertility, so the net reproduction rate is zero.
 
-**Results.** `humanCapitalMargin`, `humanCapitalMargin_nonneg_iff`, `humanCapitalMargin_mono_available`, `humanCapitalMargin_below_required_NEGATIVE`, `human_capital_and_demographic_reproduction`, `witness_concrete`.
+**Results.** `human_capital_and_demographic_reproduction`, `witness_concrete`, `zero_fertility_NEGATIVE`.
 
-**Supplied:** the hypotheses of `DemographyAndMigration.replacement_threshold` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Supplied:** the hypotheses of `DemographyAndMigration.replacement_threshold` and the concrete objects in
+the witness and NEGATIVE. **Derived:** the headline corollary above.
 
 **Built on.** `DemographyAndMigration`: `DemographyAndMigration.replacement_threshold`, applied in `human_capital_and_demographic_reproduction`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
+stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
 measurement.
 
 **Not claimed.** No new proof of `DemographyAndMigration.replacement_threshold`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+and no claim that the witness objects are measurements.
 -/
 
 namespace HumanCapitalAndDemographicReproduction
-
-/-- Stage margin: formation capacity available over capacity required. -/
-def humanCapitalMargin (available required : ℝ) : ℝ := available - required
-
-theorem humanCapitalMargin_nonneg_iff (available required : ℝ) :
-    0 ≤ humanCapitalMargin available required ↔ required ≤ available := by
-  unfold humanCapitalMargin
-  constructor <;> intro h <;> linarith
-
-theorem humanCapitalMargin_mono_available {a₁ a₂ required : ℝ}
-    (h : a₁ ≤ a₂) :
-    humanCapitalMargin a₁ required ≤ humanCapitalMargin a₂ required := by
-  unfold humanCapitalMargin
-  linarith
-
-/-- NEGATIVE: below the required quantity the stage margin is
-negative, so the headline threshold does not hold without its
-hypothesis. -/
-theorem humanCapitalMargin_below_required_NEGATIVE :
-    humanCapitalMargin 3 10 = -7 ∧ humanCapitalMargin 3 10 < 0 ∧
-      ¬ (0 : ℝ) ≤ humanCapitalMargin 3 10 := by
-  unfold humanCapitalMargin
-  norm_num
 
 /-- Headline bridge/interface corollary: applies `DemographyAndMigration.replacement_threshold` to the
 same objects and derives the strict bound weakened to non-strict. -/
@@ -69,15 +42,20 @@ theorem human_capital_and_demographic_reproduction {e : DemographyAndMigration.D
     0 < DemographyAndMigration.netReproductionRate e :=
   (@DemographyAndMigration.replacement_threshold e h1 h2).1
 theorem witness_concrete :
-    humanCapitalMargin 12 5 = 7 ∧ 0 ≤ humanCapitalMargin 12 5 ∧ (5 : ℝ) ≤ 12 := by
-  unfold humanCapitalMargin
-  norm_num
+    0 < DemographyAndMigration.netReproductionRate ⟨2, 1, 0, 0, 0, 0, 0, 0, 0, 0⟩ ∧
+      DemographyAndMigration.netReproductionRate ⟨2, 1, 0, 0, 0, 0, 0, 0, 0, 0⟩ = 2 := by
+  constructor
+  · exact human_capital_and_demographic_reproduction
+      (by norm_num) (by norm_num)
+  · norm_num [DemographyAndMigration.netReproductionRate]
+/-- NEGATIVE: with fertility dropped to zero, the net
+reproduction rate is not positive. -/
+theorem zero_fertility_NEGATIVE :
+    ¬ 0 < DemographyAndMigration.netReproductionRate ⟨0, 1, 0, 0, 0, 0, 0, 0, 0, 0⟩ := by
+  norm_num [DemographyAndMigration.netReproductionRate]
 
 end HumanCapitalAndDemographicReproduction
 
-#print axioms HumanCapitalAndDemographicReproduction.humanCapitalMargin
-#print axioms HumanCapitalAndDemographicReproduction.humanCapitalMargin_nonneg_iff
-#print axioms HumanCapitalAndDemographicReproduction.humanCapitalMargin_mono_available
-#print axioms HumanCapitalAndDemographicReproduction.humanCapitalMargin_below_required_NEGATIVE
 #print axioms HumanCapitalAndDemographicReproduction.human_capital_and_demographic_reproduction
 #print axioms HumanCapitalAndDemographicReproduction.witness_concrete
+#print axioms HumanCapitalAndDemographicReproduction.zero_fertility_NEGATIVE

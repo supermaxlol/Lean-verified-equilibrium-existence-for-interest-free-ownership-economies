@@ -35,19 +35,29 @@ theorem headline (v w : ℝ) :
   have h := IncentiveCompatibleAllocation.truthful_efficiency v w
   rw [h.1]
 
-/-- NEGATIVE boundary for the bridge statement. -/
+
+/-- NEGATIVE: truthful welfare at values five and three is the
+maximum five, not above it. A misreport that allocates to the
+lower value gives welfare three. -/
 theorem welfare_not_above_max_NEGATIVE :
     IncentiveCompatibleAllocation.welfareAt 5 3 5 3 = 5 ∧
-      ¬ (5 < IncentiveCompatibleAllocation.welfareAt 5 3 5 3) := by
+    ¬ (5 < IncentiveCompatibleAllocation.welfareAt 5 3 5 3) ∧
+    IncentiveCompatibleAllocation.welfareAt 5 3 0 10 = 3 ∧
+    IncentiveCompatibleAllocation.welfareAt 5 3 0 10 < max 5 3 := by
   have h := IncentiveCompatibleAllocation.truthful_efficiency 5 3
-  rw [h.1]
+  refine ⟨by rw [h.1]; norm_num, by rw [h.1]; norm_num, ?_, ?_⟩ <;>
+    simp [IncentiveCompatibleAllocation.welfareAt,
+      IncentiveCompatibleAllocation.allocOneAt,
+      IncentiveCompatibleAllocation.allocTwoAt]
   norm_num
 
+
 theorem witness_concrete :
+    max (2 : ℝ) 7 ≤
+      IncentiveCompatibleAllocation.welfareAt 2 7 2 7 ∧
     IncentiveCompatibleAllocation.welfareAt 2 7 2 7 = 7 := by
   have h := IncentiveCompatibleAllocation.truthful_efficiency 2 7
-  rw [h.1]
-  norm_num
+  exact ⟨headline 2 7, by rw [h.1]; norm_num⟩
 
 #print axioms InformationAndIncentiveCompatibility.headline
 #print axioms InformationAndIncentiveCompatibility.welfare_not_above_max_NEGATIVE

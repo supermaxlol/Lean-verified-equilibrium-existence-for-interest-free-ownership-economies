@@ -1,4 +1,4 @@
-# Stage 1558 — FirmProductionAndInvestmentChoice
+# Stage 1558 - FirmProductionAndInvestmentChoice
 
 # Firm production and investment choice (Stage 1558)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that the stated investment is profit-maximising, that factor prices clear, or that retained profit is liquid. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to two operators with capacity one each, spending four and unit cost one, where the best-response condition is discharged through the imported characterisation. NEGATIVE unchanged: investment below depreciation leaves a negative replacement gap. Composition: `headline` uses `OperatorCapacityInvestment.best_response_iff`. Hollow test: capacity best response only, not firm production. OPEN: derivation of spending and costs from prices and production. Status remains PARTIAL.

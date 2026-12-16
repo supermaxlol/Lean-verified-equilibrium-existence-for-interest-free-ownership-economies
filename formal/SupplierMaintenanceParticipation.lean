@@ -72,9 +72,29 @@ theorem headline {Sx : Type*} [Fintype Sx] {π n : Sx → ℝ} {W0 c : ℝ}
   have hle : f ≤ ∑ s, n s := (Set.mem_Icc.mp hf).2
   linarith
 
+
 theorem witness_concrete :
+    (∃ f ∈ Set.Icc (0 : ℝ) (∑ s, (![10] : Fin 1 → ℝ) s),
+      SupplierFee.g (![1] : Fin 1 → ℝ) (![10] : Fin 1 → ℝ) 10 5 f =
+        Real.log 10 ∧
+      supplierNet f 5 ≤ (∑ s, (![10] : Fin 1 → ℝ) s) - 5) ∧
     supplierNet 70 55 = 15 ∧ 0 ≤ supplierNet 70 55 := by
-  unfold supplierNet; norm_num
+  have hG : Real.log 10 ≤
+      ∑ s, (![1] : Fin 1 → ℝ) s *
+        Real.log (10 - 5 + (![10] : Fin 1 → ℝ) s) := by
+    rw [Fin.sum_univ_one]
+    have harg : (10 : ℝ) - 5 + (![10] : Fin 1 → ℝ) 0 = 15 := by
+      norm_num
+    rw [harg]
+    simp only [Matrix.cons_val_zero, one_mul]
+    exact Real.log_le_log (by norm_num) (by norm_num)
+  have h := headline (Sx := Fin 1) (π := (![1] : Fin 1 → ℝ))
+    (n := (![10] : Fin 1 → ℝ)) (W0 := 10) (c := 5)
+    (by intro s; fin_cases s; norm_num) (by norm_num)
+    (by norm_num) (by simp) hG
+  refine ⟨h, ?_, ?_⟩
+  · unfold supplierNet; norm_num
+  · unfold supplierNet; norm_num
 
 #print axioms SupplierMaintenanceParticipation.supplierNet
 #print axioms SupplierMaintenanceParticipation.participates_iff

@@ -1,4 +1,4 @@
-# Stage 1561 — ContractualCoordinationEquilibrium
+# Stage 1561 - ContractualCoordinationEquilibrium
 
 # Contractual coordination equilibrium (Stage 1561)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that the split is bargained fairly, that contracts are complete, or that consent is uncoerced. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to a concrete audit market, attestation regime and rule with audit budget ten, giving non-negative gains at share one quarter on surplus nine. NEGATIVE unchanged: share above one makes the second gain negative. Composition: `headline` uses `ContractGovernanceCorrespondence.fixed_rule_esc_determinate`. Hollow test: surplus split at a supplied budget. OPEN: derivation of the audit market and rule from contract formation. Status remains PARTIAL.

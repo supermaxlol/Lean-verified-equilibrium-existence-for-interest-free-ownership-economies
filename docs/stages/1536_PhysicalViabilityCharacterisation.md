@@ -1,4 +1,4 @@
-# Stage 1536 — PhysicalViabilityCharacterisation
+# Stage 1536: PhysicalViabilityCharacterisation
 
 # Physical viability characterisation (Stage 1536)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `ViabilityLedger` and `viabilityTotal` / `viabilitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hall_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ViabilityForever.reserve_criterion`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** physical buffers by type.
 **Derived:** buffer total, slack over shock, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** physical viability alone is not reproductive viability. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hall_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: headline is strengthened to the full reserve criterion conjunction, bounded prefix deficits and the deficit bound, since the bare deficit bound is the junk iSup value when deficits are unbounded; the witness applies headline at the zero flow, and the NEGATIVE drops hall at the constant flow -100, where deficits are unbounded. Status remains PARTIAL as stated above.

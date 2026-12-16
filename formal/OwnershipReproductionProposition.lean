@@ -76,10 +76,18 @@ theorem headline {H : Type*} [Fintype H] [Nonempty H]
   rw [h]
   ring
 
+
 theorem witness_concrete :
+    shareNext
+        (∑ i, ShareConvergence.path (fun _ : ℕ => (1 : ℝ) / 2) 0
+          (Fintype.card (Fin 2) : ℝ) ((![1 / 4, 3 / 4] : Fin 2 → ℝ) i) 3)
+        (1 / 2) 2 = (1 - 1 / 2) + (1 / 2) / 2 ∧
     shareNext (1 / 4) (1 / 2) 4 = 1 / 4 ∧
     shareNext (4 / 5) (1 / 2) 4 = 21 / 40 := by
-  unfold shareNext; norm_num
+  have h := headline (H := Fin 2) (fun _ : ℕ => (1 : ℝ) / 2)
+    (fun _ => by norm_num) 0 (1 / 2) 2 (![1 / 4, 3 / 4] : Fin 2 → ℝ)
+    (by norm_num [Fin.sum_univ_two]) 3
+  refine ⟨h, ?_, ?_⟩ <;> unfold shareNext <;> norm_num
 
 #print axioms OwnershipReproductionProposition.shareNext
 #print axioms OwnershipReproductionProposition.equal_share_fixed

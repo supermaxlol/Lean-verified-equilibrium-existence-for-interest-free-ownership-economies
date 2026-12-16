@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `TransitionLedger` and `transitionTotal` / `transitionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hdue_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `TransitionPath.path_pos`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** successor totals and upkeep due.
 **Derived:** successor total, slack over upkeep, NEGATIVE.
@@ -72,10 +73,20 @@ theorem slack_nonneg_of_due_le_total (a : TransitionLedger)
     (h : a.upkeepDue ≤ transitionTotal a) : 0 ≤ transitionSlack a := by
   unfold transitionSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < transitionTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ transitionSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [transitionTotal, transitionSlack]; norm_num
+/-- NEGATIVE: same parameters and same link, with `hdue` dropped.
+Upkeep due `2` exceeds the linked total `1`, and slack is not
+positive. -/
+theorem hdue_drop_NEGATIVE :
+    0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧
+      transitionTotal ⟨1, 0, 0, 0, 0, 2⟩ =
+        TransitionPath.kpath 1 1 1 1 0 ∧
+      ¬ (⟨1, 0, 0, 0, 0, 2⟩ : TransitionLedger).upkeepDue ≤ 0 ∧
+      ¬ 0 < transitionSlack ⟨1, 0, 0, 0, 0, 2⟩ := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num [transitionTotal, TransitionPath.kpath],
+    by norm_num, ?_⟩
+  simp only [transitionSlack, transitionTotal]
+  norm_num
 
 theorem headline (a : TransitionLedger) (α A β K0 : ℝ) (t : ℕ)
     (hα : 0 < α) (hA : 0 < A) (hβ : 0 < β) (hK0 : 0 < K0)
@@ -86,8 +97,19 @@ theorem headline (a : TransitionLedger) (α A β K0 : ℝ) (t : ℕ)
   linarith
 
 theorem witness_concrete :
-    0 < transitionSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ transitionSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [transitionTotal, transitionSlack]; norm_num
+    0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧ 0 < (1 : ℝ) ∧
+      transitionTotal ⟨1, 0, 0, 0, 0, 0⟩ =
+        TransitionPath.kpath 1 1 1 1 0 ∧
+      (⟨1, 0, 0, 0, 0, 0⟩ : TransitionLedger).upkeepDue ≤ 0 ∧
+      0 < transitionSlack ⟨1, 0, 0, 0, 0, 0⟩ := by
+  have hlink : transitionTotal ⟨1, 0, 0, 0, 0, 0⟩ =
+      TransitionPath.kpath 1 1 1 1 0 := by
+    norm_num [transitionTotal, TransitionPath.kpath]
+  have hdue : (⟨1, 0, 0, 0, 0, 0⟩ : TransitionLedger).upkeepDue ≤ 0 := by
+    norm_num
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, hlink, hdue,
+    headline _ 1 1 1 1 0 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) hlink hdue⟩
 
 end
 
@@ -99,6 +121,6 @@ end EconomicTransitionSemantics
 #print axioms EconomicTransitionSemantics.total_eq
 #print axioms EconomicTransitionSemantics.slack_pos_iff
 #print axioms EconomicTransitionSemantics.slack_nonneg_of_due_le_total
-#print axioms EconomicTransitionSemantics.positive_total_negative_slack_NEGATIVE
+#print axioms EconomicTransitionSemantics.hdue_drop_NEGATIVE
 #print axioms EconomicTransitionSemantics.headline
 #print axioms EconomicTransitionSemantics.witness_concrete

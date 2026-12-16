@@ -1,4 +1,4 @@
-# Stage 1517 — EconomicActorOntology
+# Stage 1517: EconomicActorOntology
 
 # Economic actor ontology (Stage 1517)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `ActorLedger` and `totalActorClaims` / `actorSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hdue_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `HouseholdState.wealth_sum`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** typed claim totals by actor kind.
 **Derived:** aggregate claims, slack over obligations, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim that actor kinds are legally recognised anywhere. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hdue_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: witnessEconomy is a concrete valid one-type economy; the NEGATIVE keeps it and the link, drops hdue, and slack is not positive. Status remains PARTIAL as stated above.

@@ -69,10 +69,16 @@ theorem headline (buyer k x : ℝ) (n : ℕ) :
   unfold buyerAfter
   rw [Inheritance.division_closed]
 
+
 theorem witness_concrete :
+    buyerAfter 2 (Inheritance.divide 2 8 2) = 4 ∧
     sellerAfter 10 4 = 6 ∧ buyerAfter 2 4 = 6 ∧
     sellerAfter 10 4 + buyerAfter 2 4 = 12 := by
-  unfold sellerAfter buyerAfter; norm_num
+  have h := headline 2 2 8 2
+  refine ⟨?_, by norm_num [sellerAfter], by norm_num [buyerAfter],
+    by norm_num [sellerAfter, buyerAfter]⟩
+  rw [h]
+  norm_num
 
 #print axioms OwnershipTransferAndInheritance.sellerAfter
 #print axioms OwnershipTransferAndInheritance.buyerAfter

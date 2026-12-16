@@ -1,4 +1,4 @@
-# Stage 1534 — JointCapitalReplacementEquilibrium
+# Stage 1534: JointCapitalReplacementEquilibrium
 
 # Joint capital replacement (Stage 1534)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `JointReplacement` and `jointTotal` / `jointSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `CapacityReplacement.gap_closed`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** sector stocks and replacements.
 **Derived:** joint total, slack over joint due, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim sectors replace simultaneously in practice. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at depreciation 1/2, investment 25, initial stock 100; the NEGATIVE keeps the rate and ledger, drops hlink at initial stock 50, and the slack identity fails. Status remains PARTIAL as stated above.

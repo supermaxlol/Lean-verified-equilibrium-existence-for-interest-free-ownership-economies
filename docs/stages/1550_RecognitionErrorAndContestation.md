@@ -1,4 +1,4 @@
-# Stage 1550 — RecognitionErrorAndContestation
+# Stage 1550 - RecognitionErrorAndContestation
 
 # Recognition error and contestation (Stage 1550)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that contestation is costless, available to all parties, or always reduces error. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at error eight and factor one half, with the contested error and gain legs. NEGATIVE unchanged: factor one repairs nothing and factor two worsens error. Composition: `headline` uses `AppealsCorrection.appeal_helps`. Hollow test: scalar error accounting only. OPEN: derivation of the contestation factor from an appeal process. Status remains PARTIAL.

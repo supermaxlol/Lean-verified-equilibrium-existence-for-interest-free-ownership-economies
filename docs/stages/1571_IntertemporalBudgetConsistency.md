@@ -1,32 +1,25 @@
-# Stage 1571 — IntertemporalBudgetConsistency
+# Stage 1571 - IntertemporalBudgetConsistency
 
 # IntertemporalBudgetConsistency (Stage 1571)
 
-TEER roadmap 1517--1616, Stage 1571: `IntertemporalBudgetConsistency`. stage integrated in v2.33, not
-integrated into the formal library. Overlap-audit class:
-DUPLICATE-bridge. It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1571: `IntertemporalBudgetConsistency`. Integrated stage. Overlap-audit class: DUPLICATE-bridge. It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `IntertemporalBudgetAndTVC.intertemporal_budget` (imported from `IntertemporalBudgetAndTVC`): it applies that theorem to
-the same objects and derives the first conjunct. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `IntertemporalBudgetAndTVC.intertemporal_budget` (imported from `IntertemporalBudgetAndTVC`): it is the intertemporal budget identity along a linked budget path. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Duplicate scalar content reduced to the bridge/interface headline above plus the NEGATIVE and the concrete witness below; the remaining definition is kept only to state those two.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: the imported linked-path witness at horizon `1`.
 
-**Results.** `IntertemporalAccount`, `terminalWealth`, `spending_exceeds_resources_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `perturbed_identity_NEGATIVE` is a same-model hypothesis-drop counterexample: the headline has no separate hypothesis; perturbing the identity by `1` fails for every linked path, and dropping the stock-step field leaves the linked-path type.
 
-**Supplied:** the hypotheses of `IntertemporalBudgetAndTVC.intertemporal_budget` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `perturbed_identity_NEGATIVE` above. Composition: the `headline` proof applies `IntertemporalBudgetAndTVC.intertemporal_budget`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
+
+**Results.** `headline`, `perturbed_identity_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `IntertemporalAccount`, `terminalWealth`; replaced `spending_exceeds_resources_NEGATIVE` with `perturbed_identity_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
+
+**Supplied:** the hypotheses of `IntertemporalBudgetAndTVC.intertemporal_budget` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `IntertemporalBudgetAndTVC`: `IntertemporalBudgetAndTVC.intertemporal_budget`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. This stage is a duplicate of the landed result and should be folded into it as a corollary/interface note rather than integrated as an independent stage.
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** a hypothesis-drop counterexample inside the linked-path type, and derivation of the path from primitives; this remains a duplicate bridge.
 
-**Not claimed.** No new proof of `IntertemporalBudgetAndTVC.intertemporal_budget`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `IntertemporalBudgetAndTVC.intertemporal_budget`, no measured-economy claim, and no claim that the witness numbers are measurements.

@@ -1,4 +1,4 @@
-# Stage 1566 — CoordinationCompatibilityTheorem
+# Stage 1566 - CoordinationCompatibilityTheorem
 
 # Coordination compatibility theorem (Stage 1566)
 
@@ -31,3 +31,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that individually optimal decisions are jointly feasible without the stated aggregate condition, or that a clearing price is reached dynamically. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to a concrete economy with curvature two, social allocation four, agent count two and resource eight, with the implementation conditions checked at those numbers. NEGATIVE unchanged: individually affordable consumption and investment jointly exceed output. Composition: `headline` uses `DecentralisedEquilibriumImplementation.implementation_conditions`. Hollow test: joint slack accounting at a supplied economy. OPEN: derivation of the economy and implementation from decentralised decisions. Status remains PARTIAL.

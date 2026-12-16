@@ -1,4 +1,4 @@
-# Stage 1556 — ESCClaimReconciliation
+# Stage 1556 - ESCClaimReconciliation
 
 # ESCClaimReconciliation (Stage 1556)
 
@@ -13,8 +13,12 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `RecognisedReceipts.receipts_telescope`)
-* `empty_horizon_NEGATIVE` (NEGATIVE)
+* `initial_settled_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes an arbitrary book. It exhibits a concrete book with receipts five at date zero and settled done five at date one, and applies `headline` at horizon one. NEGATIVE replaced by `initial_settled_NEGATIVE`: settlement complete at date zero gives zero first-date receipts against settled five, so the initial term cannot be dropped. The old empty-horizon form is gone. Composition: `headline` uses `RecognisedReceipts.receipts_telescope`. Hollow test: telescoping identity only. OPEN: derivation of the book from ESC settlement in the canonical state. Status remains PARTIAL.

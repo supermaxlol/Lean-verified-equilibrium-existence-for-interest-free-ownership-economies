@@ -603,3 +603,72 @@ warning_blocks_release_NEGATIVE keeps its first leg unchanged for
 downstream stages. New scalar definitions and headlines were added
 where the bridge-only files had none; no existing headline hypothesis
 or conclusion was weakened.
+## Witness and NEGATIVE fixes, stages 1542 to 1566
+
+Every `witness_concrete` in this range now applies its stage
+`headline` at concrete numbers or at an exhibited concrete package,
+book, economy or correspondence. No witness in the range takes the
+headline hypotheses as arguments. Stages 1547, 1549, 1551, 1552,
+1555, 1560, 1563 and 1565 previously did; those witnesses are
+replaced by exhibited instances.
+Stage 1548 keeps its witness statement because a later stage cites
+it; only the proof changed, to apply the headline.
+All touched stages remain PARTIAL. The canonical TEER join and the
+derivation of supplied quantities remain OPEN in each stage note.
+
+## Changed statements, stages 1542 to 1566
+
+No `headline` hypothesis or conclusion was changed.
+`witness_concrete` changed at every stage except Stage 1548, where
+the statement is unchanged and the proof changed.
+Stage 1545. `empty_book_NEGATIVE` is replaced by
+`per_person_gap_NEGATIVE`.
+Stage 1547. `nothing_triggered_NEGATIVE` is replaced by
+`recognised_trigger_NEGATIVE`.
+Stage 1549. `unrecognised_not_paid_NEGATIVE` is replaced by
+`unreachable_paid_NEGATIVE`.
+Stage 1551. `inclusion_not_symmetric_NEGATIVE` is replaced by
+`unreachable_paid_NEGATIVE`.
+Stage 1552. `not_over_owed_NEGATIVE` is replaced by
+`unrecognised_claims_NEGATIVE`.
+Stage 1556. `empty_horizon_NEGATIVE` is replaced by
+`initial_settled_NEGATIVE`.
+Stage 1563. `not_over_clearing_NEGATIVE` is replaced by
+`oversplit_NEGATIVE`.
+NEGATIVE statements were also strengthened in the same model at
+Stages 1543, 1544, 1554, 1555, 1557, 1560, 1564 and 1565, keeping
+their names. Other NEGATIVE statements are unchanged.
+
+## Witness and NEGATIVE fixes, stages 1517 to 1541
+
+Every witness now constructs the concrete economy, register, state
+or numbers the headline needs, including the link hypothesis, and
+applies the headline. Every NEGATIVE drops one named hypothesis in
+the same model. Division by zero NEGATIVEs at Stages 1530 and 1535
+are removed. All stages remain PARTIAL.
+
+## Changed statements, stages 1517 to 1541
+
+Witness and NEGATIVE statements changed at every stage.
+Stage 1530 headline gained hypothesis `0 < c` and conclusion
+conjunct `0 < c / (1 - a)`.
+Stage 1536 headline conclusion is now the full reserve criterion
+conjunction. No other headline changed.
+
+## Witness and NEGATIVE fixes, stages 1567 to 1616
+
+Template scalar margin layers are removed. Every witness applies
+the headline at concrete imported objects or numbers. Every
+NEGATIVE is a same-model hypothesis drop or failure-side
+counterexample. All stages remain PARTIAL bridge or interface
+stages with OPEN items named in their notes.
+
+## Changed statements, stages 1567 to 1616
+
+Margin definitions, margin lemmas, template witnesses and template
+NEGATIVEs are removed at every stage.
+Stage 1578 headline now uses the below-threshold audit-budget leg.
+Stage 1580 headline now uses the successor characterisation leg.
+Stage 1582 headline floor no longer has the `+ 1` weakening.
+Stage 1596 headline now composes the full imported conclusion.
+No other headline changed.

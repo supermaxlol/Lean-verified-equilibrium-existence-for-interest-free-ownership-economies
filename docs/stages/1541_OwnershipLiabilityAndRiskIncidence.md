@@ -1,4 +1,4 @@
-# Stage 1541 — OwnershipLiabilityAndRiskIncidence
+# Stage 1541: OwnershipLiabilityAndRiskIncidence
 
 # Ownership liability and risk incidence (Stage 1541)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `LiabilityLedger` and `liabilityTotal` / `liabilitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `LimitedLiability.split`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** loss shares and covers.
 **Derived:** liability total, slack over loss due, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim liability caps are enforceable as stated. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at n = 50, f = 10; the NEGATIVE keeps hn and the ledger, drops hlink at n = 10, and the slack identity fails. Status remains PARTIAL as stated above.

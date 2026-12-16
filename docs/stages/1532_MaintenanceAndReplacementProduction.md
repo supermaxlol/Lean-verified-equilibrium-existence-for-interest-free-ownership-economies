@@ -1,4 +1,4 @@
-# Stage 1532 — MaintenanceAndReplacementProduction
+# Stage 1532: MaintenanceAndReplacementProduction
 
 # Maintenance and replacement production (Stage 1532)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `MaintenanceLedger` and `maintenanceTotal` / `maintenanceSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `EscReplacementAndDistribution.topUp_bounds`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** maintenance inputs and free cash.
 **Derived:** maintenance total, slack over due, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim maintenance is funded in practice; funding is the cited bound. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at top-up 50; the NEGATIVE keeps the ledger, drops hlink at free cash 10, and the bound fails. Status remains PARTIAL as stated above.

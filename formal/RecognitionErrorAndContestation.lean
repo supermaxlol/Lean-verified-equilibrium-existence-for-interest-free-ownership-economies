@@ -76,9 +76,13 @@ theorem headline (errorValue factor : ℝ)
   unfold contestGain contestedError
   linarith
 
+
 theorem witness_concrete :
+    0 ≤ contestGain 8 (1 / 2) ∧
     contestedError 8 (1 / 2) = 4 ∧ contestGain 8 (1 / 2) = 4 := by
-  unfold contestGain contestedError; norm_num
+  refine ⟨headline 8 (1 / 2) (by norm_num) (by norm_num), ?_, ?_⟩
+  · unfold contestedError; norm_num
+  · unfold contestGain contestedError; norm_num
 
 #print axioms RecognitionErrorAndContestation.contestedError
 #print axioms RecognitionErrorAndContestation.contestGain

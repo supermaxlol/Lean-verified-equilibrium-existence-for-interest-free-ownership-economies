@@ -1,4 +1,4 @@
-# Stage 1533 — InvestmentGoodsConversion
+# Stage 1533: InvestmentGoodsConversion
 
 # Investment-goods conversion (Stage 1533)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `ConversionLedger` and `conversionTotal` / `conversionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hm_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `InstalledCapital.capacity_law`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** conversion pipeline totals.
 **Derived:** conversion total, slack over retired capacity, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim conversion lag is one period in reality. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hm_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds one household, one good, opening stock 40, additions 10, zero depreciation, satisfies hm and the link, and applies headline; the NEGATIVE keeps the link, drops hm, and the capacity identity fails. Status remains PARTIAL as stated above.

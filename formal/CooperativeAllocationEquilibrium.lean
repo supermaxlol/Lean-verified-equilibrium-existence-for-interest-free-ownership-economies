@@ -67,9 +67,18 @@ theorem headline (x y : ℝ) :
   unfold fundingShortfall
   linarith [h.2.2.1]
 
+
 theorem witness_concrete :
-    fundingShortfall 100 110 = -10 ∧ fundingShortfall 100 110 ≤ 0 := by
-  unfold fundingShortfall; norm_num
+    fundingShortfall 1
+        (IncentiveCompatibleAllocation.allocOneAt 2 5) =
+      IncentiveCompatibleAllocation.allocTwoAt 2 5 ∧
+    IncentiveCompatibleAllocation.allocOneAt 2 5 = 0 ∧
+    IncentiveCompatibleAllocation.allocTwoAt 2 5 = 1 ∧
+    fundingShortfall 100 110 = -10 := by
+  refine ⟨headline 2 5, ?_, ?_, ?_⟩
+  · unfold IncentiveCompatibleAllocation.allocOneAt; norm_num
+  · unfold IncentiveCompatibleAllocation.allocTwoAt; norm_num
+  · unfold fundingShortfall; norm_num
 
 #print axioms CooperativeAllocationEquilibrium.fundingShortfall
 #print axioms CooperativeAllocationEquilibrium.funded_iff
