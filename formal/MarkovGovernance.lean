@@ -328,6 +328,7 @@ def bestResponse (w : G → I → ℝ) (q : G → ℝ) (prop : G → G)
 
 #print axioms MarkovGovernance.bestResponse
 
+omit [DecidableEq G] [Nonempty G] [Nonempty I] in
 /-- **Headline: mixed stationary voting equilibrium exists.** At
 quotas at least one half, non-negative weights and `0 ≤ β < 1`, some
 adoption rule and continuation value are mutually consistent.
@@ -541,6 +542,7 @@ theorem invariant_law_of_equilibrium {w : G → I → ℝ} {q : G → ℝ}
 
 #print axioms MarkovGovernance.invariant_law_of_equilibrium
 
+omit [DecidableEq G] [Nonempty G] [DecidableEq I] [Nonempty I] in
 /-- **Pure equilibrium at a status-quo agenda.** If the agenda only
 ever proposes the status quo, `p = 0` is a pure stationary
 equilibrium: no decisive coalition strictly prefers a state to

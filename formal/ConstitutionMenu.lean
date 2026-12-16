@@ -398,6 +398,7 @@ theorem equilibrium_value_formula
 
 #print axioms ConstitutionMenu.equilibrium_value_formula
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **NEGATIVE: selection is not unique, and fixed-rule value is
 not governed value.** Four legs. (1) At any fixed-rule
 equilibrium, raising the derived selection's issuance rate by

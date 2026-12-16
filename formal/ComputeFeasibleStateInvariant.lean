@@ -190,7 +190,7 @@ def FeasibleStates (par : ComputeEquilibriumParams I κ J)
     GovRanges s.constitution s.access ∧
     ∀ i, 0 < par.κ i}
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Topology of the truncated projection.** Under `ParamsValid`
 and truncation bounds, the stock/share/price projection is
 nonempty, compact and convex; every feasible state's projection at

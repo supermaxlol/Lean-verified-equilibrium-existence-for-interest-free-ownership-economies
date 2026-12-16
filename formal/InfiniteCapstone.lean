@@ -194,6 +194,7 @@ def basinEquilibrium
 
 #print axioms InfiniteCapstone.basinEquilibrium
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Regime matching.** Under constant issuance rate and rule
 along the basin path and the identification
 `par.κ = weightsOf par`, the path's shares are exactly the
@@ -390,7 +391,7 @@ theorem acceptance_tests_m5 :
             FiniteToInfinite.projState ((eq T').state t)) ∧
       s0.K = 1 ∧ s0.Kc = 1) ∧
     (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
         (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)

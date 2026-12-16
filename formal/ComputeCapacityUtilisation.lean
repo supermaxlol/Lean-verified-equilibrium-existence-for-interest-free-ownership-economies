@@ -319,6 +319,7 @@ theorem hardware_addition_no_return {j : J} {t : ℕ} {ε : ℝ} (hε : 0 ≤ ε
   refine ⟨?_, by unfold bottleneckIdle; ring⟩
   rw [hav, min_eq_right (le_trans hcap (by linarith))]
 
+omit [Fintype J] in
 /-- **Full utilisation exactly when both idle components vanish.** -/
 theorem full_utilisation_iff {j : J} {t : ℕ}
     (hQ : Q j t ≤ available a r X j t) :

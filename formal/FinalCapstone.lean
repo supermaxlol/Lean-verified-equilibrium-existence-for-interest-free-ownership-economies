@@ -580,6 +580,7 @@ theorem acceptance_tests_final :
 
 #print axioms FinalCapstone.acceptance_tests_final
 
+omit [DecidableEq G] in
 /-- **Boundaries (NEGATIVE bundle).** Component legs cited
 from the milestone boundary bundles and Milestone 7
 NEGATIVEs, never whole bundles: the pure governance fixed
@@ -1853,6 +1854,7 @@ def gov2ChallengerState
 
 #print axioms FinalCapstone.gov2ChallengerState
 
+omit [DecidableEq J] in
 /-- **Governed compatibility at two holders.** From the sibling
 block's supplied two-holder economy — parameters `par2` with
 validity, menu `menu2` equal to the two-constitution menu above,

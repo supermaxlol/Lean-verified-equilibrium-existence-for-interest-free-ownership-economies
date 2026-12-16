@@ -557,6 +557,7 @@ theorem solvency_preserved (ψ : ℝ) (q : ClearingQuantities J)
 
 #print axioms ESCBookBudgetDynamics.solvency_preserved
 
+omit [Fintype J] in
 /-- **Cumulative solvency is a theorem, not a pre-assumption.**
 Along iterated dated stocks, if every date's quantities satisfy
 the reserve-first earmarking bound, the draw bound, the free-cash

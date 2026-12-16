@@ -528,7 +528,7 @@ theorem weighted_median_exists (x w : I → ℝ) (hw : ∀ i, 0 ≤ w i) :
 
 #print axioms InfiniteAmendmentCycles.weighted_median_exists
 
-omit [Fintype G] [DecidableEq G] [Nonempty G] in
+omit [Fintype G] [DecidableEq G] [Nonempty G] [DecidableEq I] in
 /-- **Channel payoffs do not cycle (positive boundary).** Through
 Stage 1253's channels, `pay c i = x i * d c + e c` with constant
 non-negative weights and quota at least one half, some weighted-median
@@ -601,6 +601,7 @@ theorem channel_payoffs_do_not_cycle {d e : G → ℝ} {x w : I → ℝ}
 
 #print axioms InfiniteAmendmentCycles.channel_payoffs_do_not_cycle
 
+omit [DecidableEq G] [Nonempty G] in
 /-- **No infinite strictly-beating channel path.** The median
 potential strictly increases at every step and takes finitely many
 values, so an infinite beating path through channel payoffs is

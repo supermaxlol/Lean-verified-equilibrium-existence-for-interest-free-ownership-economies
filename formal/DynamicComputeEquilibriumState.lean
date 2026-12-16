@@ -670,7 +670,7 @@ theorem register_budget_book_coherence
       (P := P) (K := K') L lines t s.book hne
     exact ⟨h.1, h.2.1⟩
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [Fintype κ] [Fintype J] [DecidableEq J] [DecidableEq I] in
 /-- **Governance fields are live.** The constitution field is Stage
 1230's object: an amendment step is exactly decisiveness at the
 applicable quota (`Amends`) plus `applyAmendment`, version

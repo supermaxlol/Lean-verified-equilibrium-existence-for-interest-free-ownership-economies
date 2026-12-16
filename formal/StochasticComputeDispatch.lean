@@ -354,7 +354,7 @@ theorem shortfall_states {c cap : J → S → ℝ} {M : S → ℝ}
         (fun s' _ => mul_nonneg (hμ s') (le_max_right _ _))
         (Finset.mem_univ s)
 
-omit [Fintype S] in
+omit [Fintype S] [DecidableEq J] in
 /-- **Price is state-contingent (statewise).** At spending `Mspend s`
 and price `lam s > 0` serving `Mspend s / lam s`, revenue exhausts
 spending and aggregate rent is spending minus dispatch cost,
@@ -393,7 +393,7 @@ theorem price_state_contingent {c cap : J → S → ℝ} {M Mspend : S → ℝ}
       (fun _ _ => (0 : ℝ)) (fun _ => (0 : ℝ)) (Mspend s) (M s)
       hshort).1 p z
 
-omit [Nonempty ι] in
+omit [Nonempty ι] [DecidableEq J] in
 /-- **Value of flexibility (stationary-law).** Mean cost under
 state-contingent dispatch is at most mean cost under any fixed dispatch
 serving the same quantity in every state, and strictly less when the

@@ -544,7 +544,7 @@ def joinedPath (par : ComputeEquilibriumParams I κ J)
 
 #print axioms UnequalPatienceLimit.joinedPath
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [Fintype κ] [Fintype J] [DecidableEq J] [DecidableEq I] in
 /-- The joined path stays on the simplex and positive shares
 stay positive, at any constitution with low rule in `[0, 1]`. -/
 theorem joinedPath_simplex_pos

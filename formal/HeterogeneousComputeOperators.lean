@@ -118,6 +118,7 @@ theorem frontier_unique (hq : ∀ k, 0 < q k) {j : J} {t : ℕ} {Q : ℝ} {X : �
     unfold JointComputeFactorChoice.profit unitCostOp at *
     linarith
 
+omit [Fintype J] in
 /-- **Supply regimes at a common price.** Capacity binds above cost, shutdown below
 cost, indifference at cost. -/
 theorem supply_regimes (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {Q : ℝ}
@@ -138,6 +139,7 @@ theorem supply_regimes (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {Q : 
     rw [← hc] at h
     linarith
 
+omit [Fintype J] in
 /-- **The regimes are strict off the optimum.** Below capacity is strictly worse when
 price exceeds cost; positive output is strictly loss-making below cost. -/
 theorem supply_strict (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {Q : ℝ}
@@ -158,6 +160,7 @@ theorem supply_strict (hq : ∀ k, 0 ≤ q k) {p : ℝ} {j : J} {t : ℕ} {Q : �
     unfold JointComputeFactorChoice.profit
     nlinarith [mul_pos (sub_pos.2 hc) hQ]
 
+omit [Fintype J] in
 /-- **Capacity rent.** In the binding regime the operator earns `(p - c j) * cap j t`,
 and relaxing capacity by `ε ≥ 0` adds exactly `(p - c j) * ε` to frontier profit; at
 `p ≤ c j` no feasible plan beats zero, so extra capacity is worth nothing. -/

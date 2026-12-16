@@ -203,6 +203,7 @@ theorem positivity_preserved (γi : ℝ) (hγi : 0 ≤ γi)
 
 #print axioms ZeroCapitalExit.positivity_preserved
 
+omit [DecidableEq I] in
 /-- **One grant date exits zero.** Issuance with rule below full
 pro rata makes every share positive with the explicit floor, and
 positivity persists under full pro rata thereafter. Positive is

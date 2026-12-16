@@ -151,6 +151,7 @@ theorem weightsOf_eq_const
 
 #print axioms EqualPatienceFrozen.weightsOf_eq_const
 
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Saving contributes nothing at equal patience.** The
 joined successor is bare issuance at the used rule: equal
 weights make `saveStep` the identity (Stage 1127
@@ -226,6 +227,7 @@ theorem frozen_lo_one
 
 #print axioms EqualPatienceFrozen.frozen_lo_one
 
+omit [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Frozen exactly in two regimes.** At equal patience and a
 constant rule `lam`, one-step constancy at every simplex split
 holds exactly when `lam = 1 ∨ γi = 0`, given at least two
@@ -529,7 +531,7 @@ theorem ge_regression
 
 #print axioms EqualPatienceFrozen.ge_regression
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Curvature does not thaw equal patience.** CRRA weights
 at equal patience are the constant `c ^ (1 / par.σ)`, the CRRA
 successor is bare issuance, and at low rule `1` every split

@@ -361,7 +361,7 @@ theorem acceptance_tests_wave6 :
         tech π h Kc0 Ilo Ihi δlo δhi hδlo hδle hδhi hδ hIlo hIhi hI
         hK0 hbelow).2⟩
 
-omit [Nonempty S] [DecidableEq S] in
+omit [Nonempty S] [DecidableEq S] [DecidableEq J] in
 /-- **Boundaries, Wave 6.** The bundled NEGATIVEs, each the cited
 stage's statement quantified: wage risk unspanned by share claims
 (1197); voluntary pooling excludes the worst risks at a pooled

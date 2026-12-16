@@ -188,6 +188,7 @@ theorem price_regimes (E : DynamicEq c a X M q I serv) (t : ℕ) :
     rw [← hDcap]
     exact hM
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Budgets fed by the market, aggregated.** Over any horizon, aggregate
 operator receipts are cumulative spending and aggregate operator capex is
 the hardware bill for cumulative derived investment. The consolidated
@@ -260,6 +261,7 @@ theorem exists_path_of_per_date_dispatch
   ⟨⟨cap, x, p, D, additions, budget, hclears, hcap, hadd, hrec, hin,
     hcapex, hsolv⟩⟩
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Existence, stationary case.** Constant costs, capacities, spending,
 investment and serviceable stock, a one-date clearing witness, and solvent
 budgets fed by the constant market: the constant path is a dynamic
