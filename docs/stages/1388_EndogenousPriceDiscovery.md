@@ -131,3 +131,5 @@ statics; `priceIter` recursion unfolding in witness
 Audit: 1023 lines, 37 declarations, 37 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `endogenous_price_discovery` at the witness market. `headline_NEGATIVE` drops adjustment stability. Status stays PARTIAL. OPEN: strategic quote formation.

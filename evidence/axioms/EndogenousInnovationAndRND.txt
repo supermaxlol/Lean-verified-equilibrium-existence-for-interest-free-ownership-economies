@@ -26,3 +26,5 @@
 'EndogenousInnovationAndRND.cited_technology_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousInnovationAndRND.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousInnovationAndRND.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInnovationAndRND.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInnovationAndRND.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

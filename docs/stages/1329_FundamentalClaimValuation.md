@@ -117,3 +117,13 @@ optimality; any number about a real economy.
   copied from Stage 1272's `transversality_witness` pattern.
 - `subst hdEq` in `bubble_boundary` zero-dividend leg, with
   `hprice`/`hT` transported along `d = fun _ => 0`.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `pricing_iff_required_witness` applies the pricing characterisation at the concrete infinite equilibrium.
+
+NEGATIVE. `bubble_boundary_negative` and `distinct_patience_not_both_priced` are the negatives.
+
+OPEN remainder. OPEN. No concrete `PricedClaim` is exhibited. The supplied dividend condition is not discharged at the witness equilibrium.

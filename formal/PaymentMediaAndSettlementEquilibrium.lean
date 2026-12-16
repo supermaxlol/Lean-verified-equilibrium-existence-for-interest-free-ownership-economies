@@ -998,4 +998,42 @@ theorem witness_concrete : 0 < witnessEconomy.paymentVolume ∧
 
 #print axioms PaymentMediaAndSettlementEquilibrium.witness_concrete
 
+/-- **Headline witness.** The witness economy satisfies every
+hypothesis of `settlement_equilibrium_bundle`.
+Full acceptance is an equilibrium. Settlement clears volume.
+Issuer profit is nonnegative.
+PARTIAL. OPEN derivation: acceptance benefit from network
+formation among users. -/
+theorem headline_witness :
+    IsAcceptanceEquilibrium witnessEconomy 1 ∧
+    settledVolume witnessEconomy 1
+        (requiredStock witnessEconomy 1)
+      = witnessEconomy.paymentVolume ∧
+    0 ≤ issuerProfit witnessEconomy 1
+      (requiredStock witnessEconomy 1) := by
+  have h := settlement_equilibrium_bundle
+    (e := witnessEconomy) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [expectedLossRate, witnessEconomy])
+    (by norm_num [expectedLossRate, witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [requiredStock, witnessEconomy])
+    (by norm_num [breakEvenFee, settledVolume, requiredStock,
+      expectedLossRate, witnessEconomy])
+  exact ⟨h.1, h.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+#print axioms PaymentMediaAndSettlementEquilibrium.headline_witness
+
+/-- **NEGATIVE.** Drop the benefit hypothesis. With low
+acceptance benefit the acceptance payoff is not positive. -/
+theorem headline_NEGATIVE :
+    ¬ 0 < acceptancePayoff
+        { witnessEconomy with acceptanceBenefit := 1 / 20 } 1 := by
+  norm_num [acceptancePayoff, expectedLossRate,
+    witnessEconomy]
+
+#print axioms PaymentMediaAndSettlementEquilibrium.headline_NEGATIVE
+
 end PaymentMediaAndSettlementEquilibrium

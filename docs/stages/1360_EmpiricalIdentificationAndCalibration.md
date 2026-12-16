@@ -104,3 +104,7 @@ goals after `rw [hobs]`; defeq type ascription converting
 `div_le_iff₀`/`le_div_iff₀` argument order in
 `chi_calibration_bounds`; unused-variable lint on `I` in
 declarations quantified over `Fin 2` only.
+
+## Priority 1 and 3 audit
+
+`calibration_bounds_witness` now applies `calibration_bounds` to the first witness economy. `outside_band_NEGATIVE` moves the same target outside the band. The same valid economy then leaves the approximate fibre. No data claim is added. The stage stays PARTIAL.

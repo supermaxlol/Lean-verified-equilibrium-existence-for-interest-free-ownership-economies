@@ -463,3 +463,46 @@ additions only. Stage 931 gained an import of `FactorShares`. Stage 933
 gained an import of `ConstrainedShares`. Stage 1024 label changed from
 PROVED to PARTIAL. Stage 1039 label changed from PROVED by import to
 PARTIAL atlas. All other touched stages keep their label.
+Stages 1317 to 1416. Priority 1 and 3 witness and NEGATIVE
+fixes. Every stage stays PARTIAL. No label was upgraded.
+Headline witnesses now apply the headline theorem at
+concrete objects. NEGATIVEs are same model where added or
+replaced. Changed statements follow. All other edits in
+this range are additions.
+
+Stage 1321. Non-constant witness path remains OPEN.
+The witness step is stationary. This is stated in the
+docstring and the stage note.
+Stage 1324. Non-constant witness path remains OPEN.
+Stage 1326. Non-constant witness path remains OPEN.
+Stage 1329. Headline witness remains OPEN. No concrete
+priced claim is exhibited. The pricing characterisation
+is witnessed at the concrete equilibrium.
+Stage 1331. Multi-agent witness remains OPEN. The witness
+economy has one household type.
+
+Stages 1372 to 1378 and 1380. New joining headline
+theorems were added. No old statement was changed.
+Stage 1391. The trivial leg stating value at most itself
+was removed from `second_welfare_decentralisation`.
+Old form: trivial leg, support optimality, two transfer
+legs. New form: support optimality and two transfer legs.
+The witness touches the welfare hypotheses at two
+households with unit price and zero welfare loss.
+Stage 1407. `scale_and_units_implication` changed.
+Old form: zero output ratio leg. New form: nonzero
+output ratio times output leg.
+Stage 1411. `in_sample_perfection_NEGATIVE` changed.
+Old form: arithmetic using a zero denominator ratio.
+New form: same record, in-sample error zero, degradation
+400, zero degradation fails.
+Stage 1414. Four NEGATIVEs changed from arithmetic to
+same record criterion failure forms.
+Stage 1415. Four NEGATIVEs changed from arithmetic to
+same pilot design criterion failure forms.
+Stage 1416. The headline witness is now a ready record.
+Audited modules 100 equal total modules 100. Criteria
+12 of 12. The old not-ready record, audited 92 of 100,
+is kept as the NEGATIVE record. Four NEGATIVEs changed
+from arithmetic to release record criterion failure
+forms. Release readiness is still not claimed.

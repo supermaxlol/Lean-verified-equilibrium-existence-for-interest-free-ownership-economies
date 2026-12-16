@@ -1315,6 +1315,23 @@ theorem witness_viableBounds_and_values :
 
 #print axioms ViabilityAndDomainBounds.witness_viableBounds_and_values
 
+/-- **Headline witness.** Applying
+`viableBoundsForever_iff_cumulative` at the concrete path gives
+clearing at every date and the cumulative cash condition.
+Capacity is `4`. Cash is `5`. -/
+theorem viableBoundsForever_iff_cumulative_witness :
+    (∀ t : ℕ, witnessPath.clearing t) ∧
+      (∀ t : ℕ, -witnessPath.cash 0
+        ≤ ∑ s ∈ Finset.range t, witnessPath.netFlow s) ∧
+      witnessPath.capacity 0 = 4 ∧ witnessPath.cash 0 = 5 := by
+  have h := (viableBoundsForever_iff_cumulative witnessPar
+    witnessPath 3).mp
+    witness_viableBounds_and_values.2.2.2.2.2.1
+  exact ⟨h.1, h.2.2.1, rfl, rfl⟩
+
+#print axioms
+  ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative_witness
+
 end ViabilityAndDomainBounds
 
 end

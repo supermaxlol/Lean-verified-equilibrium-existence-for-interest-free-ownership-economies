@@ -724,6 +724,19 @@ theorem canonicalStep_claims_not_pinned
 
 #print axioms CanonicalEconomicState.canonicalStep_claims_not_pinned
 
+/-- **Headline witness.** The concrete coherent state has
+capital `2` and distinct claims. Applying `claims_total` at
+total `4` gives ownership weighted conservation at that state. -/
+theorem claims_total_witness :
+    (∑ i, witnessState.x i * 4) = 4 ∧ Coherent witnessState ∧
+      capital witnessState = 2 ∧
+      witnessState.claims true ≠ witnessState.claims false :=
+  ⟨claims_total witnessState witness_coherent 4, witness_coherent,
+    witness_coherent_and_values.2.1,
+    by norm_num [witnessState]⟩
+
+#print axioms CanonicalEconomicState.claims_total_witness
+
 end CanonicalEconomicState
 
 end

@@ -111,3 +111,13 @@ economy.
   `reducedMap par D.alloc`).
 - Conjunction indexing for the allocation limit in the witness
   (component 12 of the headline).
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `derived_basin_witness` already applies `endogenous_stationary_converges` at the concrete basin.
+
+NEGATIVE. `clearing_not_convergence_retained` and `basin_slope_sharp` are the negatives.
+
+OPEN remainder. Basin regularity beyond the derived clauses remains supplied.

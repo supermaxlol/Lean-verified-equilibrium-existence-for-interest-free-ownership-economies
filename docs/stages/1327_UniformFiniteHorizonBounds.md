@@ -117,3 +117,13 @@ per 1276.
   `exists_nat_gt` cast form in NEGATIVE.
 - Unused-variable lint: `sel` in witness obtain, `V`/`hGood`
   threading; price-leg disjunction at terminal date.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `uniform_bounds_witness` already applies `canonical_uniform_bounds` at the concrete economy.
+
+NEGATIVE. `negative_unbounded_cash_path_no_uniform_bound` adds a same model cash path negative. Finite horizon bounds do not give a uniform bound.
+
+OPEN remainder. Supplied caps remain supplied. The reserve ceiling is the only derived ceiling.

@@ -163,3 +163,7 @@ No sign outside the stated ranges; the levy and compute-share statics
 are proved to have no regime-free sign. No empirical magnitude, no
 welfare ranking of parameter changes, and no claim that a parameter
 raising a quantity here raises it once prices and shares adjust.
+
+## Priority 1 and 3 audit
+
+`witness_1358` already applies `headline_statics` at `witnessParams`. The existing NEGATIVE results vary one parameter in the same closed forms. No Lean change was needed.

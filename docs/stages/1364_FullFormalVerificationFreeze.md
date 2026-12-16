@@ -159,3 +159,7 @@ covered NEGATIVEs. Hygiene: no `sorry`/`admit`, no variable
 named with the lambda glyph, structure fields each on their
 own line, qualified `#print axioms` for every declaration
 (54 declarations, 54 prints).
+
+## Priority 1 and 3 audit
+
+`freeze_ready_iff_witness` now applies `freeze_ready_iff` to the witness record. `one_error_not_freeze_NEGATIVE` changes only the error count in that record. No freeze is performed. The stage stays PARTIAL.

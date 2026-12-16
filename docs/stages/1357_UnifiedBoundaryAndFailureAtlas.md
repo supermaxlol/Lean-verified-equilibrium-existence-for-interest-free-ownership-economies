@@ -165,3 +165,7 @@ structure projections in the exhibits; definitional `show`
 steps for anonymous-constructor margins; `decide` on
 `FailureMode` inequality; `#print axioms` on the two inductive
 types.
+
+## Priority 1 and 3 audit
+
+`atlas_package_witness` now applies `atlas_package` at the good and physical failure states. The existing NEGATIVE results use the same four leg margin model.

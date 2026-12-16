@@ -1030,4 +1030,38 @@ theorem witness_concrete :
 
 #print axioms DecentralisedEquilibriumImplementation.witness_concrete
 
+/-- **Headline witness.** The witness economy satisfies every
+hypothesis of `decentralised_equilibrium_implementation`.
+The stated price implements the social allocation.
+Private payoff is maximised at the private allocation.
+PARTIAL. OPEN derivation: price formation and participation
+from decentralised trading. -/
+theorem headline_witness :
+    Implements witnessEconomy ∧
+    (∀ x : ℝ, payoff witnessEconomy x
+      ≤ payoff witnessEconomy (privateAlloc witnessEconomy)) := by
+  have h := decentralised_equilibrium_implementation
+    (m := witnessEconomy) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  refine ⟨h.2.2.2.2.2.1.mpr ⟨by
+      norm_num [pigouvianPrice, witnessEconomy], by
+      norm_num [socialAlloc, witnessEconomy], by
+      norm_num [socialAlloc, witnessEconomy], by
+      norm_num [socialAlloc, witnessEconomy], by
+      norm_num [payoff, socialAlloc, witnessEconomy]⟩,
+    fun x => (h.1 x).1⟩
+
+#print axioms DecentralisedEquilibriumImplementation.headline_witness
+
+/-- **NEGATIVE.** Drop price equal to the Pigouvian price.
+At a higher price implementation fails. -/
+theorem headline_NEGATIVE :
+    ¬ Implements { witnessEconomy with price := 4 } := by
+  intro h
+  have halloc := h.1
+  norm_num [privateAlloc, allocAtPrice, socialAlloc,
+    witnessEconomy] at halloc
+
+#print axioms DecentralisedEquilibriumImplementation.headline_NEGATIVE
+
 end DecentralisedEquilibriumImplementation

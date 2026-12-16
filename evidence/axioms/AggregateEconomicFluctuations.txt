@@ -26,3 +26,5 @@
 'AggregateEconomicFluctuations.aggregate_economic_fluctuations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AggregateEconomicFluctuations.cited_fluctuation_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AggregateEconomicFluctuations.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AggregateEconomicFluctuations.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AggregateEconomicFluctuations.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

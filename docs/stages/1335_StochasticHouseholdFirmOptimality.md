@@ -130,3 +130,13 @@ Separate household and firm optima are jointly optimal
 statewise; clearing state prices are constant, equal unit cost,
 or unique; household plans are unique; welfare optimality; any
 number about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `joint_witness` already applies `joint_stochastic_optimality` at the two state witness.
+
+NEGATIVE. Five named negatives cover unit cost identification, statewise optima, splits, expectation, and zero price.
+
+OPEN remainder. The joint package and its identification constants remain supplied.

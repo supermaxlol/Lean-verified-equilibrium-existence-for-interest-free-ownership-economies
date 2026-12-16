@@ -727,6 +727,29 @@ theorem joint_not_pinned_at_tie :
 
 #print axioms FirmOperatorJointOptimality.joint_not_pinned_at_tie
 
+/-- **Headline witness.** The two operator witness tuple is
+jointly optimal. Applying `joint_pinned` gives derived compute,
+output `2`, and the expenditure share equation at that tuple. -/
+theorem joint_pinned_witness :
+    ∃ ch : Choice (Fin 2) (Fin 1), JointOptimal witnessEnv ch ∧
+      ch.compute = FirmOptimalComputeDemand.Cstar witnessEnv.A
+        witnessEnv.α witnessEnv.γ witnessEnv.K witnessEnv.L
+        witnessEnv.p ∧
+      ch.output = 2 ∧
+      witnessEnv.p * ch.compute
+        = witnessEnv.γ * ch.output := by
+  obtain ⟨ch, hjoint, -, houtput, -⟩ := witness_joint
+  have h := joint_pinned witnessEnv ch hjoint
+    (by norm_num [witnessEnv]) (by norm_num [witnessEnv])
+    (by norm_num [witnessEnv]) (by norm_num [witnessEnv])
+    (by norm_num [witnessEnv]) (by norm_num [witnessEnv])
+    (fun _ => by norm_num [witnessEnv])
+    (by norm_num [witnessEnv]) (by norm_num [witnessEnv])
+    (fun _ => by norm_num [witnessEnv])
+  exact ⟨ch, hjoint, h.1, houtput, h.2.2.1⟩
+
+#print axioms FirmOperatorJointOptimality.joint_pinned_witness
+
 end FirmOperatorJointOptimality
 
 end

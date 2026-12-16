@@ -854,4 +854,28 @@ theorem infinite_reproducing_witness :
 
 #print axioms InfiniteReproducingEconomy.infinite_reproducing_witness
 
+/-- **Headline witness. OPEN multi-agent witness.** Applying
+`infinite_reproducing_economy` at the concrete economy gives
+finite restrictions equal to the infinite path at every horizon
+and date. Labour is `1 / 4`. Goods capital tends to `1`. The
+witness has one household type. A multi-agent witness is OPEN.
+The label stays PARTIAL. -/
+theorem infinite_reproducing_economy_witness :
+    ∃ E : InfiniteReproducingEconomy (I := Fin 1)
+        (κ := Fin 1) (J := Fin 1) (P := Unit),
+      E.A.st.sel.L = 1 / 4 ∧
+      (∀ (T t : ℕ), (E.finite T).state t = E.inf.state t ∧
+        (E.finite T).sel t = E.inf.sel t ∧
+        (E.finite T).price t = E.inf.price t) ∧
+      Tendsto (fun t => (E.inf.state t).K) atTop (𝓝 1) ∧
+      E.canonical1317 ∧ E.deterministic1321 ∧
+      E.convergence1330 := by
+  obtain ⟨E, hL, -, -, -, -, -, hlimK, -, hc, hd, hconv⟩ :=
+    infinite_reproducing_witness
+  exact ⟨E, hL, (infinite_reproducing_economy E).1, hlimK, hc,
+    hd, hconv⟩
+
+#print axioms
+  InfiniteReproducingEconomy.infinite_reproducing_economy_witness
+
 end InfiniteReproducingEconomy

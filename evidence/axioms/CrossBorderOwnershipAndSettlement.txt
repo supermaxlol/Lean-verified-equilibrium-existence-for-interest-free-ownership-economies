@@ -28,3 +28,4 @@
 'CrossBorderOwnershipAndSettlement.transfer_limit_breach_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossBorderOwnershipAndSettlement.cited_ownership_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossBorderOwnershipAndSettlement.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossBorderOwnershipAndSettlement.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

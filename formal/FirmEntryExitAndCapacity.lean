@@ -878,6 +878,28 @@ theorem witness_1349_accounts :
   rw [hacc.2.2, htot]
   norm_num
 
+
+/-- **Headline witness.** The headline theorem applied to the
+two firm witness equilibrium. Firm zero is active. Firm one
+is inactive. Salvage is below entry cost. -/
+theorem firm_entry_exit_capacity_headline_witness :
+    ∃ E : FirmCapacityEq (fun _ : Fin 2 => (1 : ℝ))
+        (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (3 : ℝ))
+        (fun _ : Fin 2 => (1 : ℝ))
+        (fun (_ : Fin 2) (_ : Fin 1) => (0 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ)) 2 1 (1 / 2),
+      E.p * ∑ j : Fin 2, E.cap j = 2 ∧ E.p = 2 ∧
+        ∃ r : ℝ, (1 : ℝ) < r ∧ r < 3 := by
+  obtain ⟨E, -, -, h0, h1, -, hcap1⟩ := witness_1349
+  have hcap : 0 < E.cap 0 := by linarith
+  have h := firm_entry_exit_capacity_headline E one_pos h0 hcap
+    h1 (show (1 : ℝ) < 3 by norm_num)
+  obtain ⟨r, hr1, hr2, -, -⟩ := h.2.2.2.1
+  exact ⟨E, h.1.1, by linarith [h.2.1.1], r, by simpa using hr1,
+    by simpa using hr2⟩
+
+#print axioms FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline_witness
+
 end FirmEntryExitAndCapacity
 
 #print axioms FirmEntryExitAndCapacity.FirmCapacityEq

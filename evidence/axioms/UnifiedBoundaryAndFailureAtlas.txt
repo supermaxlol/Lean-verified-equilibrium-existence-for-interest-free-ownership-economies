@@ -54,3 +54,4 @@
 'UnifiedBoundaryAndFailureAtlas.cited_governance_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnifiedBoundaryAndFailureAtlas.atlas_package' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnifiedBoundaryAndFailureAtlas.witness_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedBoundaryAndFailureAtlas.atlas_package_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

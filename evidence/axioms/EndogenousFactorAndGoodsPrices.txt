@@ -22,3 +22,4 @@
 'EndogenousFactorAndGoodsPrices.derived_package_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorAndGoodsPrices.witness_derived_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorAndGoodsPrices.witness_derived_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFactorAndGoodsPrices.derived_package_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

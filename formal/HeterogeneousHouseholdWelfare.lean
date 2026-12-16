@@ -785,4 +785,44 @@ theorem witness_two_types : witnessTypes.curvature 0 = 1 / 2 ∧ witnessTypes.cu
 
 #print axioms HeterogeneousHouseholdWelfare.witness_two_types
 
+
+/-- **Headline witness.** Pareto agreement and compensation
+applied at the two type witness. The compensated allocation
+dominates the baseline. Equal weights rank it strictly above.
+The reform passes the compensation test. -/
+theorem pareto_headline_witness :
+    aggregateWelfare ![1, 1] witnessUtility witnessBaseline
+        < aggregateWelfare ![1, 1] witnessUtility
+            witnessCompensated ∧
+      PotentialPareto witnessUtility witnessReform
+        witnessBaseline ∧
+      ∃ c' : Fin 2 → ℝ,
+        ParetoDominates witnessUtility c' witnessBaseline ∧
+          aggregateConsumption c'
+            = aggregateConsumption witnessReform := by
+  have hdom : ParetoDominates witnessUtility witnessCompensated
+      witnessBaseline := by
+    refine ⟨fun i => ?_, 1, ?_⟩
+    · fin_cases i <;>
+        norm_num [witnessUtility, witnessCompensated,
+          witnessBaseline]
+    · norm_num [witnessUtility, witnessCompensated,
+        witnessBaseline]
+  have hagg := pareto_implies_weighted_aggregate
+    (w := ![1, 1]) (u := witnessUtility)
+    (c := witnessCompensated) (d := witnessBaseline)
+    (fun i => by fin_cases i <;> norm_num) hdom
+  have hstrict := hagg.2 (fun i _ => by
+    fin_cases i <;> norm_num)
+  have hcomp := compensation_exists_of_surplus
+    (u := witnessUtility) (c := witnessReform)
+    (d := witnessBaseline) (i0 := 0)
+    (fun i a b hab => hab)
+    (by norm_num [aggregateConsumption, Fin.sum_univ_two,
+      witnessBaseline, witnessReform])
+  obtain ⟨c', hc'dom, hc'agg, -⟩ := hcomp.2
+  exact ⟨hstrict, hcomp.1, c', hc'dom, hc'agg⟩
+
+#print axioms HeterogeneousHouseholdWelfare.pareto_headline_witness
+
 end HeterogeneousHouseholdWelfare

@@ -27,3 +27,6 @@
 'LifecycleHouseholdEconomy.witnessHousehold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.witnessConsumption' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifecycleHouseholdEconomy.lifecycle_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifecycleHouseholdEconomy.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifecycleHouseholdEconomy.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

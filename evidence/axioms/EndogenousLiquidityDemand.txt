@@ -34,3 +34,6 @@
 'EndogenousLiquidityDemand.cited_liquidity_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLiquidityDemand.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLiquidityDemand.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityDemand.liquidity_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityDemand.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLiquidityDemand.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

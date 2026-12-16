@@ -26,3 +26,4 @@
 'BusinessCycleRiskSharing.sharing_not_level_protection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BusinessCycleRiskSharing.cited_risk_sharing_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BusinessCycleRiskSharing.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BusinessCycleRiskSharing.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

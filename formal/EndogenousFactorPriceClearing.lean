@@ -781,6 +781,37 @@ theorem witness_clearing :
 
 #print axioms EndogenousFactorPriceClearing.witness_clearing
 
+/-- **Headline witness, two operators.** Applying
+`endogenous_clearing_exists` at capacities `1 / 4` and `1 / 2`
+gives a clearing tuple with positive quantity. The price is at
+unit cost `1` in the slack case. It is above `1` in the binding
+case. -/
+theorem endogenous_clearing_exists_witness :
+    ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 2 → ℝ,
+      FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1
+          (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ))
+          (fun j : Fin 2 => if j = 0 then (1 / 4 : ℝ)
+            else 1 / 2)
+          w r p C cons invG Mh x ∧
+        0 < C ∧ (p = 1 ∨ 1 < p) := by
+  obtain ⟨w, r, p, C, cons, invG, Mh, x, hclear, hC, hor⟩ :=
+    endogenous_clearing_exists 2 (1 / 4) (1 / 2) 1 1
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun j : Fin 2 => if j = 0 then (1 / 4 : ℝ) else 1 / 2)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)
+      (by rw [witness_unit_cost]; norm_num)
+      (fun j => by fin_cases j <;> norm_num)
+      (by rw [Fin.sum_univ_two]; norm_num)
+  refine ⟨w, r, p, C, cons, invG, Mh, x, hclear, hC, ?_⟩
+  rcases hor with ⟨hp, -, -⟩ | ⟨hp, -, -, -⟩
+  · exact Or.inl (by rw [hp, witness_unit_cost])
+  · exact Or.inr (by rwa [witness_unit_cost] at hp)
+
+#print axioms
+  EndogenousFactorPriceClearing.endogenous_clearing_exists_witness
+
 end EndogenousFactorPriceClearing
 
 end

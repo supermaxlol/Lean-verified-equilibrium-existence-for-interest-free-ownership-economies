@@ -13,3 +13,5 @@
 'EmpiricalIdentificationAndCalibration.regime_not_identified_from_observables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EmpiricalIdentificationAndCalibration.nothing_in_hand_status' depends on axioms: [propext]
 'EmpiricalIdentificationAndCalibration.calibration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.calibration_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmpiricalIdentificationAndCalibration.outside_band_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

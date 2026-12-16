@@ -102,3 +102,13 @@ participation implies beating at full weights; the pure
 endogenous-rule fixed point always exists; the rule is
 endogenised; turnout is strategically optimal rather than
 threshold-rational at supplied costs.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `participation_witness` applies the carrying characterisation through `witness_carries` on three holders.
+
+NEGATIVE. `abstention_amplifies_decisiveness`, `share_alone_not_participation`, and `pure_fixed_point_may_fail` are the negatives.
+
+OPEN remainder. The voting rule and quota remain supplied.

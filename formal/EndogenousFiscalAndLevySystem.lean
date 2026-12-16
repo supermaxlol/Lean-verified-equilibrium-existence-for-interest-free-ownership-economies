@@ -925,6 +925,21 @@ theorem witness_concrete :
 
 #print axioms EndogenousFiscalAndLevySystem.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (witnessSystem.taxBase ≠ 0) ∧
+    (levyRevenueOf (requiredRateOf (totalSpending witnessSystem) witnessSystem.taxBase)
+          witnessSystem.taxBase =
+        totalSpending witnessSystem) := by
+  refine ⟨?_, ?_⟩
+  · norm_num [witnessSystem]
+  · exact (endogenous_fiscal_and_levy_system witnessSystem).1 (by norm_num [witnessSystem])
+#print axioms EndogenousFiscalAndLevySystem.headline_witness
+
 end
 
 end EndogenousFiscalAndLevySystem

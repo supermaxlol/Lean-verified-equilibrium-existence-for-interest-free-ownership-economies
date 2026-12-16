@@ -195,3 +195,5 @@ maintenance-path constancy after unfolding
 `BalancedGrowthPath.tech`; `norm_num` evaluating
 `min (1/25) (1/50)` in the witness; `nlinarith` hints in
 `credit_constraint` and `ownership_unchanged_NEGATIVE`.
+
+Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour.

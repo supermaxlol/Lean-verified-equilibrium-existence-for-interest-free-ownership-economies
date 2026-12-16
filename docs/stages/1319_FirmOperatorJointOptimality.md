@@ -153,3 +153,13 @@ tuple to that state is the Stage 1321 assembly.
   lakefile and axiom-log entries follow CI confirmation.
 
 **Status: PARTIAL.**
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `joint_pinned_witness` applies `joint_pinned` at the two operator witness tuple. Output is `2`.
+
+NEGATIVE. `joint_not_pinned_at_tie` gives two joint tuples at tied costs.
+
+OPEN remainder. Attainability of capacity remains a hypothesis of the existence forms.

@@ -1025,6 +1025,44 @@ theorem witness_concrete :
 
 #print axioms LegalContractEnforceabilityFramework.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (witnessSystem.securedClaim ≤ witnessSystem.collateralValue) ∧
+    (witnessSystem.seniorClaims + witnessSystem.securedClaim ≤ witnessSystem.debtorAssets) ∧
+    (witnessSystem.elapsedTime < witnessSystem.limitationPeriod) ∧
+    (witnessSystem.appealElapsed < witnessSystem.appealWindow) ∧
+    (witnessSystem.reserveRequired ≤ witnessSystem.reserveHeld) ∧
+    ((0 ≤ witnessSystem.collateralValue - witnessSystem.securedClaim) ∧
+      (0 ≤ witnessSystem.reserveHeld - witnessSystem.reserveRequired) ∧
+      (0 < limitationRemaining witnessSystem) ∧
+      (0 < remainingOf witnessSystem.appealWindow witnessSystem.appealElapsed) ∧
+      (recognitionGap witnessSystem = witnessSystem.formalClaim - witnessSystem.recognisedClaim) ∧
+      (collectionShortfall witnessSystem =
+        witnessSystem.judgmentAmount - witnessSystem.collectedAmount) ∧
+      (netRecoveryOf witnessSystem.collectedAmount
+          (totalCostOf witnessSystem.enforcementCost witnessSystem.legalFee witnessSystem.filingFee
+            witnessSystem.disputeCost) =
+        witnessSystem.collectedAmount - (witnessSystem.enforcementCost + witnessSystem.legalFee +
+          witnessSystem.filingFee + witnessSystem.disputeCost)) ∧
+      (witnessSystem.settlementOffer - netRecoveryOf witnessSystem.collectedAmount
+          (totalCostOf witnessSystem.enforcementCost witnessSystem.legalFee witnessSystem.filingFee
+            witnessSystem.disputeCost) =
+        witnessSystem.settlementOffer - witnessSystem.collectedAmount +
+          (witnessSystem.enforcementCost + witnessSystem.legalFee + witnessSystem.filingFee +
+            witnessSystem.disputeCost))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · exact (legal_contract_enforceability_framework witnessSystem).1 (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem])
+#print axioms LegalContractEnforceabilityFramework.headline_witness
+
 end
 
 end LegalContractEnforceabilityFramework

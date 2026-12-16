@@ -1014,4 +1014,41 @@ theorem witness_concrete :
 
 #print axioms StateContingentOwnershipContracts.witness_concrete
 
+/-- **Headline witness.** The witness contract satisfies every
+hypothesis of `state_contingent_ownership_contracts`.
+Payoffs exhaust low revenue. Break even share covers capital.
+Investor spread is positive.
+PARTIAL. OPEN derivation: contract choice under asymmetric
+information about revenue. -/
+theorem headline_witness :
+    ownershipPayoff witnessContract witnessContract.lowRevenue
+        + residualPayoff witnessContract
+            witnessContract.lowRevenue
+      = witnessContract.lowRevenue ∧
+    breakEvenShare witnessContract
+        * expectedRevenue witnessContract
+      = witnessContract.capital ∧
+    0 < investorSpread witnessContract := by
+  have h := state_contingent_ownership_contracts
+    (c := witnessContract) (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract])
+  exact ⟨h.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
+
+#print axioms StateContingentOwnershipContracts.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < ownershipShare`. With negative
+share the low revenue payoff is not nonnegative. -/
+theorem headline_NEGATIVE :
+    ¬ 0 ≤ ownershipPayoff
+        { witnessContract with ownershipShare := -1 / 4 }
+        witnessContract.lowRevenue := by
+  norm_num [ownershipPayoff, witnessContract]
+
+#print axioms StateContingentOwnershipContracts.headline_NEGATIVE
+
 end StateContingentOwnershipContracts

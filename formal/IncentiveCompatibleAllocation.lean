@@ -694,4 +694,38 @@ theorem witness_concrete :
 
 #print axioms IncentiveCompatibleAllocation.witness_concrete
 
+/-- **Headline witness.** The witness problem is a concrete
+allocation problem. The headline
+`incentive_compatible_allocation` applies to it. Truthful
+reports reach maximal welfare. Truth is optimal for agent
+one. Budget surplus equals the lower report.
+PARTIAL. OPEN derivation: collusion and multi unit demand
+inside the mechanism. -/
+theorem headline_witness :
+    welfareAt witnessProblem.valueOne witnessProblem.valueTwo
+        witnessProblem.valueOne witnessProblem.valueTwo
+      = max witnessProblem.valueOne witnessProblem.valueTwo ∧
+    (∀ x : ℝ, utilityOneAt witnessProblem.valueOne x
+        witnessProblem.reportTwo
+      ≤ utilityOneAt witnessProblem.valueOne
+          witnessProblem.valueOne witnessProblem.reportTwo) ∧
+    budgetSurplusAt witnessProblem.reportOne
+        witnessProblem.reportTwo
+      = min witnessProblem.reportOne
+          witnessProblem.reportTwo := by
+  have h := incentive_compatible_allocation witnessProblem
+  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.1⟩
+
+#print axioms IncentiveCompatibleAllocation.headline_witness
+
+/-- **NEGATIVE.** Drop truthful reports. With swapped reports
+welfare does not reach the maximum value. -/
+theorem headline_NEGATIVE :
+    welfareAt witnessProblem.valueOne witnessProblem.valueTwo
+        60 90
+      ≠ max witnessProblem.valueOne witnessProblem.valueTwo := by
+  norm_num [welfareAt, allocOneAt, allocTwoAt, witnessProblem]
+
+#print axioms IncentiveCompatibleAllocation.headline_NEGATIVE
+
 end IncentiveCompatibleAllocation

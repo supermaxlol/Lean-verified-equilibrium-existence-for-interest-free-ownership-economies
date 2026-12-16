@@ -975,4 +975,21 @@ theorem witness : FormationHypotheses witnessPackage 0 (fun _i : ℕ => True) (f
 
 #print axioms StateContingentContractFormation.witness
 
+/-- **Headline witness.** Applying
+`formation_from_recognised_states` at the concrete package
+gives payoff equal to receipts at each state date. Both state
+payoffs are `5`. -/
+theorem formation_from_recognised_states_witness :
+    (∀ s : Fin 2, payoffOf witnessPackage s
+        = receipts witnessPackage.book
+          (witnessPackage.dateOf s)) ∧
+      payoffOf witnessPackage 0 = 5 ∧
+      payoffOf witnessPackage 1 = 5 :=
+  ⟨(formation_from_recognised_states witnessPackage 0
+      witness.1).1,
+    witness.2.1, witness.2.2.1⟩
+
+#print axioms
+  StateContingentContractFormation.formation_from_recognised_states_witness
+
 end StateContingentContractFormation

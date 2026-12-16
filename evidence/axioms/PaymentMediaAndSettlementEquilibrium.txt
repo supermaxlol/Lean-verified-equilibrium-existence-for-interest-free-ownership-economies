@@ -33,3 +33,5 @@
 'PaymentMediaAndSettlementEquilibrium.cited_settlement_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaymentMediaAndSettlementEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaymentMediaAndSettlementEquilibrium.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

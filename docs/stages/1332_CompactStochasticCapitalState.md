@@ -105,3 +105,13 @@ to one; uniqueness/convergence of any law without supplied ergodicity
 (Stage 1281 boundary stands); invariance under policies violating the
 investment cap; pathwise solvency from mean confinement; any number
 about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `compact_stochastic_capital_state_witness` applies the headline at the two state witness.
+
+NEGATIVE. `negative_unbounded_not_compact`, `negative_compact_not_invariant`, and `negative_cap_choice_matters` are the negatives.
+
+OPEN remainder. The cap is supplied. No cap is derived from the economy.

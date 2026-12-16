@@ -162,3 +162,7 @@ conjunction projection paths into `worked_example_wave4` and
 named with the lambda glyph, structure fields each on their
 own line, qualified `#print axioms` for every declaration
 (55 declarations, 55 prints).
+
+## Priority 1 and 3 audit
+
+`case_witness` already applies `end_to_end` at the witness economy. The existing NEGATIVE results break one named leg of the same economy. No Lean change was needed.

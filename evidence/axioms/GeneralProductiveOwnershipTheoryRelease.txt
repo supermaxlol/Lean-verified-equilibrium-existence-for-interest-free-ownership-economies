@@ -32,3 +32,5 @@
 'GeneralProductiveOwnershipTheoryRelease.partial_and_defects_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralProductiveOwnershipTheoryRelease.cited_release_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralProductiveOwnershipTheoryRelease.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProductiveOwnershipTheoryRelease.headlineWitnessRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProductiveOwnershipTheoryRelease.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

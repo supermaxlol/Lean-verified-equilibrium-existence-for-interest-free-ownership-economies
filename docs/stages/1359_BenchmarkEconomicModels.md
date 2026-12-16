@@ -213,3 +213,7 @@ Ramsey stock's position, no attainment of any benchmark allocation by
 the ownership economy, and no empirical magnitude. Rates agree across
 benchmarks only under the exact coincidence conditions stated; at
 matched primitives they are proved to differ in general.
+
+## Priority 1 and 3 audit
+
+`witness_1359` already applies `headline_benchmarks` at `witnessParams` with logarithmic utility. The existing NEGATIVE results use the same matched primitives. No Lean change was needed.

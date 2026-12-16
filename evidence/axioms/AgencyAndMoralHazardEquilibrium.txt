@@ -45,3 +45,5 @@
 'AgencyAndMoralHazardEquilibrium.cited_agency_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AgencyAndMoralHazardEquilibrium.witnessProblem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AgencyAndMoralHazardEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgencyAndMoralHazardEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgencyAndMoralHazardEquilibrium.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

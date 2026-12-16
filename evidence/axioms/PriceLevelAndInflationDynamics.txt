@@ -33,3 +33,6 @@
 'PriceLevelAndInflationDynamics.cited_price_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceLevelAndInflationDynamics.price_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceLevelAndInflationDynamics.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceLevelAndInflationDynamics.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -750,6 +750,31 @@ theorem admissible_claims_uncapped
 
 #print axioms EconomicallyAdmissibleDomain.admissible_claims_uncapped
 
+/-- **Headline witness.** The concrete admissible state has unit
+stocks and distinct claims. Applying
+`admissible_implies_feasible` at caps `2` gives feasibility of
+its dynamic projection. -/
+theorem admissible_implies_feasible_witness :
+    CanonicalEconomicState.projectDynamic witnessState ∈
+        ComputeFeasibleStateInvariant.FeasibleStates
+          (I := Bool) (κ := Fin 1) (J := Fin 1) (P := Unit)
+          witnessPar ⟨2, 2, 0, 2⟩ ∧
+      Admissible witnessPar witnessMenu witnessFloors
+        witnessState ∧
+      witnessState.K = 1 ∧
+      witnessState.claims true ≠ witnessState.claims false :=
+  ⟨admissible_implies_feasible witnessPar witnessMenu
+      witnessFloors witnessState
+      witness_admissible_and_values.1 ⟨2, 2, 0, 2⟩
+      (by norm_num [witnessState])
+      (by norm_num [witnessState]),
+    witness_admissible_and_values.1,
+    witness_admissible_and_values.2.1,
+    by norm_num [witnessState]⟩
+
+#print axioms
+  EconomicallyAdmissibleDomain.admissible_implies_feasible_witness
+
 end EconomicallyAdmissibleDomain
 
 end

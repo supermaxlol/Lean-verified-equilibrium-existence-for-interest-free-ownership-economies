@@ -38,3 +38,6 @@
 'RealAndNominalEconomy.cited_nominal_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAndNominalEconomy.nominal_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAndNominalEconomy.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAndNominalEconomy.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

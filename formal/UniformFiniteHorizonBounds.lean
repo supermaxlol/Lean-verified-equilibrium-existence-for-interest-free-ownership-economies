@@ -678,6 +678,25 @@ theorem regression1276Boundaries :
 
 #print axioms UniformFiniteHorizonBounds.regression1276Boundaries
 
+/-- **NEGATIVE: an unbounded cash path has no uniform bound.**
+The cash path `t` is bounded on every finite horizon. No single
+bound works at every date. Dropping the closed good set and its
+caps therefore breaks the uniform conclusion in the same model. -/
+theorem negative_unbounded_cash_path_no_uniform_bound :
+    (∀ T : ℕ, ∃ B : ℝ, ∀ t : ℕ, t ≤ T → |(t : ℝ)| ≤ B) ∧
+      ¬ ∃ B : ℝ, ∀ t : ℕ, |(t : ℝ)| ≤ B := by
+  refine ⟨fun T => ⟨T, fun t ht => ?_⟩, ?_⟩
+  · rw [abs_of_nonneg (by positivity)]
+    exact_mod_cast ht
+  · rintro ⟨B, hB⟩
+    obtain ⟨n, hn⟩ := exists_nat_gt B
+    have hle := hB n
+    rw [abs_of_nonneg (by positivity)] at hle
+    linarith
+
+#print axioms
+  UniformFiniteHorizonBounds.negative_unbounded_cash_path_no_uniform_bound
+
 end UniformFiniteHorizonBounds
 
 end

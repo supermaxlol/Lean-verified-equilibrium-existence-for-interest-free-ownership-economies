@@ -25,3 +25,5 @@
 'GeneralProductionEquilibrium.cited_existence_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralProductionEquilibrium.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralProductionEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProductionEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProductionEquilibrium.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

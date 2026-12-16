@@ -142,3 +142,5 @@ cited-bundle restatements matching sources exactly
 `IsStat` qualification); abs-value gap arguments in
 anchor dynamics/overshoot NEGATIVE. 1,032 lines, 35
 declarations, 35 qualified `#print axioms`, count-matched.
+
+Fix note. New `price_headline` joins price formation, inflation and anchor legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive money stock. Status stays PARTIAL. OPEN: endogenous velocity and expectations.

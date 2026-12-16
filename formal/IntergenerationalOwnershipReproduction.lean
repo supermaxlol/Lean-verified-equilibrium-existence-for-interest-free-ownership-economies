@@ -990,4 +990,53 @@ theorem witness_concrete :
 
 #print axioms IntergenerationalOwnershipReproduction.witness_concrete
 
+/-- **Headline.** This joins the main dynasty legs.
+Affine reproduction, persistence, steady wealth and share
+reproduction hold together.
+PARTIAL. OPEN derivation: saving and transfers chosen from
+dynastic preferences. -/
+theorem dynasty_headline {e : DynastyEconomy}
+    (hδ : e.entrantDilution ≤ 1) (hτ : e.estateTax ≤ 1)
+    (hσ : 0 ≤ e.savingRate) (hR : 0 ≤ e.grossReturn)
+    (hk : 0 < e.heirCount) (ha : persistence e < 1)
+    (hN : e.householdCount ≠ 0) :
+    (∀ W : ℝ, nextWealth e W
+      = persistence e * W + intercept e) ∧
+    0 ≤ persistence e ∧
+    nextWealth e (steadyWealth e) = steadyWealth e ∧
+    shareNext e (1 / e.householdCount)
+      = 1 / e.householdCount :=
+  ⟨(affine_reproduction (e := e) hδ hτ hσ hR hk).1,
+    (affine_reproduction (e := e) hδ hτ hσ hR hk).2.1,
+    (accumulation_steady_state (e := e) hk ha).1,
+    (@ownership_share_reproduction.{0} e hN).1⟩
+
+#print axioms IntergenerationalOwnershipReproduction.dynasty_headline
+
+/-- **Headline witness.** The witness economy satisfies every
+headline hypothesis. -/
+theorem headline_witness :
+    0 ≤ persistence witnessEconomy ∧
+    nextWealth witnessEconomy (steadyWealth witnessEconomy)
+      = steadyWealth witnessEconomy :=
+  let h := dynasty_headline (e := witnessEconomy)
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [persistence, witnessEconomy])
+    (by norm_num [witnessEconomy])
+  ⟨h.2.1, h.2.2.1⟩
+
+#print axioms IntergenerationalOwnershipReproduction.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < heirCount`. With negative heir
+count persistence is not nonnegative. -/
+theorem headline_NEGATIVE :
+    ¬ 0 ≤ persistence { witnessEconomy with heirCount := -2 } := by
+  norm_num [persistence, witnessEconomy]
+
+#print axioms IntergenerationalOwnershipReproduction.headline_NEGATIVE
+
 end IntergenerationalOwnershipReproduction

@@ -975,4 +975,41 @@ theorem witness_concrete :
 
 #print axioms GeneralProductionEquilibrium.witness_concrete
 
+/-- **Headline witness.** The witness economy satisfies every
+hypothesis of `equilibrium_package` at price bound ten.
+An equilibrium price exists. The CRS price equals unit cost.
+The innovation cutoff ordering holds.
+PARTIAL. OPEN derivation: equilibrium selection across
+technology classes from primitives. -/
+theorem headline_witness :
+    (∃ p : ℝ, p ∈ Set.Icc 0 10 ∧
+      demand witnessEconomy p = drsSupply witnessEconomy p) ∧
+    crsPrice witnessEconomy - witnessEconomy.unitCost = 0 ∧
+    cutoffHigh witnessEconomy < cutoffLow witnessEconomy := by
+  have h := equilibrium_package (e := witnessEconomy)
+    (pbar := 10) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [demand, witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy]) (by norm_num)
+    (by norm_num [excess, demand, drsSupply, witnessEconomy])
+    (by norm_num [excess, demand, drsSupply, witnessEconomy])
+  exact ⟨h.1, h.2.2.1, h.2.2.2.2.2.2.2.1⟩
+
+#print axioms GeneralProductionEquilibrium.headline_witness
+
+/-- **NEGATIVE.** Drop `prodLow < prodHigh`. With equal
+productivities the cutoff ordering conclusion fails. -/
+theorem headline_NEGATIVE :
+    ¬ cutoffHigh { witnessEconomy with prodHigh := 2 }
+      < cutoffLow { witnessEconomy with prodHigh := 2 } := by
+  norm_num [cutoffHigh, cutoffLow, witnessEconomy]
+
+#print axioms GeneralProductionEquilibrium.headline_NEGATIVE
+
 end GeneralProductionEquilibrium

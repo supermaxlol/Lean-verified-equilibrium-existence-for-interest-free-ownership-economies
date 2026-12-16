@@ -145,3 +145,5 @@ recursions), the cited-bundle restatements in
 supplied by named argument), `nonneg_of_mul_nonneg_left`
 and `div_lt_iff₀` / `le_div_iff₀` spellings, and
 `Finset.sum_range_succ` in the share telescoping.
+
+Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice.

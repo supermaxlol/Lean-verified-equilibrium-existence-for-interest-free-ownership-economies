@@ -140,3 +140,7 @@ named for 1120). 1247/1255 and the 1320 draft are prose only.
   `linarith`; `norm_num [...]` closing witness productivity
   and price-equation goals; dot-notation projections through
   `joint_clearing.goods`.
+
+## Priority 1 and 3 audit
+
+`derived_package_exists_witness` now applies `derived_package_exists` at the two goods numbers. Productivity and basket value are proved there. The existing NEGATIVE results drop labour or change the numeraire in the same model.

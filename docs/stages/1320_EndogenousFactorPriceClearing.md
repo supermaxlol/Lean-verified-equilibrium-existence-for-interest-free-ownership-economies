@@ -164,3 +164,13 @@ constructor flattening in `clearing_of_price` and the witness;
 (`(1/4)^(1/2) = 1/2` via `Real.sqrt_eq_rpow`, `Cstar` values via
 `Real.rpow_natCast`); `simp` closing the witness unit cost and
 aggregate supply sum over `Fin 1`.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `endogenous_clearing_exists_witness` applies the headline at two operators with capacities `1 / 4` and `1 / 2`.
+
+NEGATIVE. `no_clearing_below_cost_or_capacity` and `network_price_not_pinned_by_technology` are the negatives.
+
+OPEN remainder. Network wage and markup remain supplied in the network instance.

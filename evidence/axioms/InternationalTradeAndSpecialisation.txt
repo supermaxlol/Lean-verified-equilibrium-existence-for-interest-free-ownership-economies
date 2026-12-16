@@ -30,3 +30,4 @@
 'InternationalTradeAndSpecialisation.terms_collapse_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.cited_trade_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternationalTradeAndSpecialisation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

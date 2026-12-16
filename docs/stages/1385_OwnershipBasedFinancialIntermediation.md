@@ -173,3 +173,5 @@ headline and loss-order proofs. Audit: 1072 lines, 57
 declarations, 57 qualified `#print axioms`, fields one
 per line, clean token audit (no sorry/admit, no lambda
 variable or standalone fun, no tool mentions).
+
+Fix note. `headline_witness` applies `ownership_based_financial_intermediation` at the witness fund. `headline_NEGATIVE` drops assets below the fixed claim. Status stays PARTIAL. OPEN: fund size and fees under competition.

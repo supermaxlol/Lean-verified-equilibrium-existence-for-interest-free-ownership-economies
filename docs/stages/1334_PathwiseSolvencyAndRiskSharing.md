@@ -135,3 +135,13 @@ coherence remain supplied.
   without an `ι` argument, as its statement mentions only `S`.
 - Imports `ComputeLossIncidence` and `StochasticCapstone`
   only; all other names arrive transitively through them.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `pathwise_risk_sharing_witness` already applies the headline at the two state witness package.
+
+NEGATIVE. `boundaries_negative` and `balanced_transfer_not_solvency` are the negatives.
+
+OPEN remainder. The package fields remain supplied. Composition at one equilibrium tuple is not claimed.

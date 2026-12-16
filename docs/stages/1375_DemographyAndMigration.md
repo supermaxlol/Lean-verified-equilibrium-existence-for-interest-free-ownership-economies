@@ -165,3 +165,5 @@ restatements matching sources exactly (especially
 inferred from hypotheses, `HouseholdState.Economy.Valid`
 projections, `LabourAggregate.Lsup` implicit w);
 witness `norm_num` over structure updates.
+
+Fix note. New `demography_headline` joins accounting, replacement and dependency legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive fertility. Status stays PARTIAL. OPEN: fertility and migration choice.

@@ -962,4 +962,27 @@ theorem witness_atlas :
   exact boundary_sharp (1 / 10) (by norm_num)
 #print axioms UnifiedBoundaryAndFailureAtlas.witness_atlas
 
+
+/-- **Headline witness.** The atlas package applied at the good
+state and the physical failure state. Every leg has a mode.
+Each leg can fail alone. The weakest margin certifies all
+legs. The good state holds. The failure state does not. -/
+theorem atlas_package_witness :
+    (∀ leg : ViabilityLeg, ∃ mode : FailureMode,
+        modeLeg mode = leg) ∧
+      (∀ leg : ViabilityLeg, ∃ m : LegMargins,
+        LegFails m leg ∧ ∀ other : ViabilityLeg,
+          other ≠ leg → LegHolds m other) ∧
+      AllHold goodState ∧ ¬ AllHold failPhysicalState := by
+  have hgood : AllHold goodState := by
+    intro leg
+    cases leg <;> norm_num [LegHolds, margin, goodState]
+  have hfail : ¬ AllHold failPhysicalState := by
+    intro h
+    have hphys := h ViabilityLeg.physical
+    norm_num [LegHolds, margin, failPhysicalState] at hphys
+  exact ⟨atlas_package.1, atlas_package.2.1, hgood, hfail⟩
+
+#print axioms UnifiedBoundaryAndFailureAtlas.atlas_package_witness
+
 end UnifiedBoundaryAndFailureAtlas

@@ -35,3 +35,4 @@
 'PublicGoodsAndCollectiveInvestment.nonpivotal_contribution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PublicGoodsAndCollectiveInvestment.cited_collective_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PublicGoodsAndCollectiveInvestment.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGoodsAndCollectiveInvestment.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

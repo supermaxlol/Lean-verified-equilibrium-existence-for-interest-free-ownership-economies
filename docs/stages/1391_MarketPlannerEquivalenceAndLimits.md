@@ -146,3 +146,5 @@ import weight of `EfficientIsOwnership`.
 Audit: 920 lines, 34 declarations, 34 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `market_planner_equivalence_and_limits` to two households, one good, unit price and `pigouMarket`. `headline_NEGATIVE` drops supporting prices. Changed statement: `second_welfare_decentralisation` loses its trivial value at most itself leg. Status stays PARTIAL. OPEN: supporting prices from convexity and nonsatiation in this module.

@@ -720,4 +720,37 @@ theorem witness_two_node :
 
 #print axioms NetworkClearingAndBottlenecks.witness_two_node
 
+
+/-- **Headline witness.** Uniqueness, total rent and shortfall
+applied to the two tied node clearings. The rent split differs.
+Output, price and total rent do not. -/
+theorem clearing_headline_witness :
+    ∃ (E₁ : Clearing (Fin 2) twoNodeChain)
+        (E₂ : Clearing (Fin 2) twoNodeChain),
+      E₁.output = E₂.output ∧ E₁.price = E₂.price ∧
+        (∀ i : ℕ, i < 2 → E₁.allocation i = E₂.allocation i) ∧
+        ∑ j : Fin 2, E₁.rent j * twoNodeChain.capacity j = 6 ∧
+        ∑ i ∈ Finset.range 2,
+            ComputeCapacityRationing.shortfall
+              twoNodeChain.demand E₁.allocation i
+          = max (ComputeCapacityRationing.cumDemand
+              twoNodeChain.demand 2 - E₁.output) 0 := by
+  obtain ⟨E₁, E₂, -⟩ := witness_two_node
+  have hd : ∀ i : ℕ, 0 ≤ twoNodeChain.demand i := by
+    intro i
+    show 0 ≤ (if i = 0 then 3 / 2
+      else if i = 1 then 3 / 2 else 0)
+    split_ifs <;> norm_num
+  have hcap : ∀ j : Fin 2, 0 ≤ twoNodeChain.capacity j := by
+    intro j
+    fin_cases j <;> norm_num [twoNodeChain]
+  have huniq := clearing_output_unique (E := E₁) (F := E₂) hd
+  have hrent := clearing_total_rent (E := E₁) hcap
+  have hshort := clearing_shortfall (E := E₁) hd
+  refine ⟨E₁, E₂, huniq.1, huniq.2.1, huniq.2.2, ?_, hshort.1⟩
+  rw [hrent.1]
+  norm_num [twoNodeChain]
+
+#print axioms NetworkClearingAndBottlenecks.clearing_headline_witness
+
 end NetworkClearingAndBottlenecks

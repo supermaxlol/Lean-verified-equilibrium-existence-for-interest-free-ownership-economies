@@ -124,3 +124,13 @@ dispute, arbiter or enterprise.
   against `PrimaryEscrow.Phase`, as in the landed 1223 statements.
 - Mathlib lemma names: `pow_le_one₀`, `lt_max_of_lt_left`, `le_max_left`,
   `le_min`, `tendsto_natCast_atTop_atTop`.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `witness_values_and_hypotheses` already applies `dispute_to_resolution_path` at the concrete package.
+
+NEGATIVE. Six named negatives cover delay, windows, priority, restoration, escrow, and bailouts.
+
+OPEN remainder. Dispute hypotheses remain supplied as a package.

@@ -143,3 +143,5 @@ Audit: 29 declarations, 29 qualified `#print axioms`
 (names match in order), structure fields one per line,
 clean token audit (no sorry/admit, no lambda variable,
 no tool mentions). Line count recorded in handoff.
+
+Fix note. `headline_witness` applies `decentralised_equilibrium_implementation` and proves implementation at the witness economy. `headline_NEGATIVE` drops the Pigouvian price. Status stays PARTIAL. OPEN: decentralised price formation.

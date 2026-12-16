@@ -176,3 +176,13 @@ finance-in or earmarking choice; stochastic or almost-sure
 viability; welfare ranking; any number about a real economy.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `viableBoundsForever_iff_cumulative_witness` applies the forever characterisation at the concrete path. Capacity is `4`. Cash is `5`.
+
+NEGATIVE. `negative_positivity_not_bounds` and `negative_no_uniform_cap` are the negatives.
+
+OPEN remainder. The witness path is constant. Non-constant path bounds rest on the general theorems.

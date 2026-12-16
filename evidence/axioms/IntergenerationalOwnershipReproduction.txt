@@ -26,3 +26,6 @@
 'IntergenerationalOwnershipReproduction.cited_inheritance_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalOwnershipReproduction.dynasty_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalOwnershipReproduction.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalOwnershipReproduction.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

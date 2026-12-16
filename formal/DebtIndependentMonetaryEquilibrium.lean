@@ -898,4 +898,46 @@ theorem witness_concrete : 0 < witnessEconomy.moneySupply ∧
 
 #print axioms DebtIndependentMonetaryEquilibrium.witness_concrete
 
+/-- **Headline witness.** The witness economy satisfies the
+equilibrium conditions in `equilibrium_characterisation`.
+An equilibrium exists. The clearing price is positive and
+real balances meet liquidity need.
+PARTIAL. OPEN derivation: savings pool and investment need
+formed from household and firm choices. -/
+theorem headline_witness :
+    (∃ P : ℝ, ∃ θ : ℝ, IsEquilibrium witnessEconomy P θ) ∧
+    0 < clearingPrice witnessEconomy ∧
+    realBalances witnessEconomy (clearingPrice witnessEconomy)
+      = witnessEconomy.liquidityNeed := by
+  have hchar := equilibrium_characterisation
+    (e := witnessEconomy) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  have hclear := money_market_clearing
+    (e := witnessEconomy) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  exact ⟨hchar.1.mpr ⟨by norm_num [witnessEconomy],
+      by norm_num [witnessEconomy],
+      by norm_num [witnessEconomy]⟩,
+    hclear.1, hclear.2.1⟩
+
+#print axioms DebtIndependentMonetaryEquilibrium.headline_witness
+
+/-- **NEGATIVE.** Drop the savings condition. With savings
+below investment need no equilibrium exists. -/
+theorem headline_NEGATIVE :
+    ¬ ∃ P : ℝ, ∃ θ : ℝ,
+      IsEquilibrium { witnessEconomy with savingsPool := 30 }
+        P θ := by
+  intro h
+  have hchar := equilibrium_characterisation
+    (e := { witnessEconomy with savingsPool := 30 })
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  have hcond := hchar.1.mp h
+  norm_num [witnessEconomy] at hcond
+
+#print axioms DebtIndependentMonetaryEquilibrium.headline_NEGATIVE
+
 end DebtIndependentMonetaryEquilibrium

@@ -908,6 +908,20 @@ theorem witness_concrete :
 
 #print axioms NaturalCapitalAndClimateTransition.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (witnessSystem.extraction + witnessSystem.degradation ≤
+        witnessSystem.regeneration + witnessSystem.restoration) ∧
+    (witnessSystem.naturalStock ≤ naturalNext witnessSystem) := by
+  refine ⟨?_, ?_⟩
+  · norm_num [witnessSystem]
+  · exact (natural_capital_and_climate_transition witnessSystem).1 (by norm_num [witnessSystem])
+#print axioms NaturalCapitalAndClimateTransition.headline_witness
+
 end
 
 end NaturalCapitalAndClimateTransition

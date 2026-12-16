@@ -133,3 +133,5 @@ qualification); import weight of `RiskSharingContracts`.
 Audit: 1014 lines, 32 declarations, 32 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `state_contingent_ownership_contracts` at the witness contract. `headline_NEGATIVE` drops positive ownership share. Status stays PARTIAL. OPEN: contract choice under asymmetric information.

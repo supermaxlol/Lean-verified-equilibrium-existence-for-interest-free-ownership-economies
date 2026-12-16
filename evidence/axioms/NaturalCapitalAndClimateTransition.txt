@@ -35,3 +35,4 @@
 'NaturalCapitalAndClimateTransition.transition_underinvestment_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NaturalCapitalAndClimateTransition.cited_natural_capital_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NaturalCapitalAndClimateTransition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NaturalCapitalAndClimateTransition.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

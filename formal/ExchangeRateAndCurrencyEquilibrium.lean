@@ -1010,6 +1010,25 @@ theorem witness_concrete :
 
 #print axioms ExchangeRateAndCurrencyEquilibrium.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (0 < witnessSystem.homePriceLevel) ∧
+    (0 < witnessSystem.foreignPriceLevel) ∧
+    (witnessSystem.nominalRate = parityRateOf witnessSystem.homePriceLevel
+          witnessSystem.foreignPriceLevel) ∧
+    (realRateOf witnessSystem.nominalRate witnessSystem.foreignPriceLevel
+        witnessSystem.homePriceLevel = 1) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [parityRateOf, witnessSystem]
+  · exact (exchange_rate_and_currency_equilibrium witnessSystem).1 (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [parityRateOf, witnessSystem])
+#print axioms ExchangeRateAndCurrencyEquilibrium.headline_witness
+
 end
 
 end ExchangeRateAndCurrencyEquilibrium

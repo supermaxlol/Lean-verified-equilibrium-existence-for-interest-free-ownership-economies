@@ -774,6 +774,33 @@ theorem acceptance_tests :
 
 #print axioms FiniteHorizonEndogenousExistence.acceptance_tests
 
+/-- **Headline witness.** Applying
+`finite_existence_from_kernel` at the concrete kernel state
+gives equilibria at horizons `2` and `3` from the same state.
+The witness step is stationary. A non-constant witness path is
+OPEN. The label stays PARTIAL. -/
+theorem finite_existence_from_kernel_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      s0 ∈ ViableForever par menu b ∧
+      (∃ eq : EndogenousEquilibrium par menu b 2,
+        eq.state 0 = s0) ∧
+      (∃ eq : EndogenousEquilibrium par menu b 3,
+        eq.state 0 = s0) ∧
+      s0.K = 1 ∧ s0.Kc = 1 := by
+  obtain ⟨par, V, menu, b, s0, -, hbK, hbKc, hkernel, hviable,
+    -, -, -, -, -, -, hK, hKc⟩ := kernel_witness
+  have h := finite_existence_from_kernel par V menu b hbK hbKc s0
+  exact ⟨par, menu, b, s0, hviable, h.1 2 (hkernel 2),
+    h.2 hviable 3, hK, hKc⟩
+
+#print axioms
+  FiniteHorizonEndogenousExistence.finite_existence_from_kernel_witness
+
 end FiniteHorizonEndogenousExistence
 
 end

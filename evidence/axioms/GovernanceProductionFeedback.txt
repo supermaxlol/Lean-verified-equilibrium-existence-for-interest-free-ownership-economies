@@ -19,3 +19,4 @@
 'GovernanceProductionFeedback.negative_constant_governance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceProductionFeedback.feedback_closure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceProductionFeedback.governed_feedback_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

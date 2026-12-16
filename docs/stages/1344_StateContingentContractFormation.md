@@ -164,3 +164,13 @@ any number about a real economy.
   `EscFinancedProject`, `EscReplacementAndDistribution` —
   large transitive cone; build time, not correctness, is
   the risk there.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `formation_from_recognised_states_witness` applies the headline at the concrete package. Both payoffs are `5`.
+
+NEGATIVE. Eight named negatives cover cash rights, fixed amounts, recognition, spanning, duplication, and reserve order.
+
+OPEN remainder. Formation hypotheses remain supplied as a package.

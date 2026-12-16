@@ -150,3 +150,5 @@ sources exactly (especially `precautionary` with qualified
 `norm_num` over structure updates. File is ~1,060 lines,
 slightly over the ~700–1,000 target, mostly statement
 width; no content padding.
+
+Fix note. New `liquidity_headline` joins need, optimal balance and demand gap legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive opportunity cost. Status stays PARTIAL. OPEN: endogenous shock exposure and lag.

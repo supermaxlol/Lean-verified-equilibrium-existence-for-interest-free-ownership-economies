@@ -1051,4 +1051,80 @@ theorem five_input_caps :
 
 #print axioms InputSubstitutionAndComplementarity.five_input_caps
 
+/-- **Headline witness.** The two input system at elasticity
+two satisfies every hypothesis of `cross_demand_response` and
+`cross_share_response`. A compute price rise raises labour
+demand and the labour share. The bottleneck cap also applies.
+PARTIAL. OPEN derivation: cost minimisation deriving the CES
+demand formula from a production function. -/
+theorem headline_witness :
+    factorDemand (boolSystem 2) (fun _ : Bool => 1) false
+      < factorDemand (boolSystem 2)
+          (fun b : Bool => if b then 2 else 1) false ∧
+    expenditureShare (boolSystem 2) (fun _ : Bool => 1) false
+      < expenditureShare (boolSystem 2)
+          (fun b : Bool => if b then 2 else 1) false ∧
+    (∀ Q : ℝ, feasibleOutput (boolSystem 2) Q → Q ≤ 3) := by
+  have hw : ∀ s : Bool, 0 < (boolSystem 2).weight s := by
+    intro s; cases s <;> norm_num [boolSystem]
+  have hp : ∀ s : Bool, 0 < (fun _ : Bool => (1 : ℝ)) s := by
+    intro s; norm_num
+  have hq : ∀ s : Bool,
+      0 < (fun b : Bool => if b then (2 : ℝ) else 1) s := by
+    intro s; cases s <;> norm_num
+  have hother : ∀ s : Bool, s ≠ true →
+      (fun _ : Bool => (1 : ℝ)) s
+        = (fun b : Bool => if b then (2 : ℝ) else 1) s := by
+    intro s hs; cases s <;> simp_all
+  have hdem := cross_demand_response (sys := boolSystem 2)
+    (p := fun _ : Bool => 1)
+    (q := fun b : Bool => if b then 2 else 1)
+    (j := true) (k := false) hw (by norm_num [boolSystem])
+    hp hq (by decide) hother (by norm_num)
+  have hshare := cross_share_response (sys := boolSystem 2)
+    (p := fun _ : Bool => 1)
+    (q := fun b : Bool => if b then 2 else 1)
+    (j := true) (k := false) hw hp hq (by decide) hother
+    (by norm_num)
+  refine ⟨hdem.2.2 (by norm_num [boolSystem]),
+    hshare.2.2 (by norm_num [boolSystem]), ?_⟩
+  intro Q hQ
+  have h := essential_input_caps_output
+    (sys := boolSystem 2) (Q := Q) (k := true)
+    (by norm_num [boolSystem]) hQ
+  norm_num [boolSystem] at h
+  exact h
+
+#print axioms InputSubstitutionAndComplementarity.headline_witness
+
+/-- **NEGATIVE.** Drop the substitute regime hypothesis
+`1 < sigmaSub`. At elasticity one half the same price rise
+lowers labour demand. The headline conclusion fails. -/
+theorem headline_NEGATIVE :
+    ¬ factorDemand (boolSystem (1 / 2)) (fun _ : Bool => 1)
+        false
+      < factorDemand (boolSystem (1 / 2))
+          (fun b : Bool => if b then 2 else 1) false := by
+  have hw : ∀ s : Bool,
+      0 < (boolSystem (1 / 2)).weight s := by
+    intro s; cases s <;> norm_num [boolSystem]
+  have hp : ∀ s : Bool, 0 < (fun _ : Bool => (1 : ℝ)) s := by
+    intro s; norm_num
+  have hq : ∀ s : Bool,
+      0 < (fun b : Bool => if b then (2 : ℝ) else 1) s := by
+    intro s; cases s <;> norm_num
+  have hother : ∀ s : Bool, s ≠ true →
+      (fun _ : Bool => (1 : ℝ)) s
+        = (fun b : Bool => if b then (2 : ℝ) else 1) s := by
+    intro s hs; cases s <;> simp_all
+  have h := (cross_demand_response (sys := boolSystem (1 / 2))
+    (p := fun _ : Bool => 1)
+    (q := fun b : Bool => if b then 2 else 1)
+    (j := true) (k := false) hw (by norm_num [boolSystem])
+    hp hq (by decide) hother (by norm_num)).1
+    (by norm_num [boolSystem])
+  linarith
+
+#print axioms InputSubstitutionAndComplementarity.headline_NEGATIVE
+
 end InputSubstitutionAndComplementarity

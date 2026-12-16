@@ -856,55 +856,71 @@ theorem general_productive_ownership_theory_release
     (by unfold defectGap differenceOf; linarith), rfl, rfl, rfl⟩
 #print axioms GeneralProductiveOwnershipTheoryRelease.general_productive_ownership_theory_release
 
-/-- **Release criteria unmet (NEGATIVE).** Criteria total `12` with met `7`
-leaves criteria gap `5`; reviewers `5` with approvals `3` leaves net
-readiness `-2`; modules `100` with audited `92` leaves module gap `8`. -/
+/-- **Release criteria unmet (NEGATIVE).** The witness release record
+fails the headline criteria condition. Criteria met `7` is not
+criteria total `12`. The criteria gap is positive. The zero gap leg
+fails. -/
 theorem criteria_unmet_NEGATIVE :
-    (differenceOf 12 7 = 5) ∧
-    (netReadinessOf 3 5 = -2) ∧
-    (differenceOf 100 92 = 8) ∧
-    (ratioOf 7 12 = 7 / 12) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, moduleGap, resultGap, criteriaGap, replicationGap, empiricalGap, pilotGap, defectGap, netReadinessOf]
+    (¬ witnessSystem.releaseCriteriaMet =
+      witnessSystem.releaseCriteriaTotal) ∧
+    (criteriaGap witnessSystem = 5) ∧
+    (¬ criteriaGap witnessSystem = 0) ∧
+    (¬ witnessSystem.modulesAudited = witnessSystem.modulesTotal) ∧
+    (moduleGap witnessSystem = 8) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [criteriaGap, moduleGap, differenceOf, witnessSystem]
 #print axioms GeneralProductiveOwnershipTheoryRelease.criteria_unmet_NEGATIVE
 
-/-- **Audit without empirical validation (NEGATIVE).** Modules audited `100`
-of `100` leaves module gap `0`, while empirical tests `20` with passes
-`13` leave empirical gap `7` and results `500` with audited `460` leave
-result gap `40`. -/
+/-- **Audit without empirical validation (NEGATIVE).** The same
+release record with modules audited `100` of `100` closes the module
+gap. It still fails the headline empirical condition. Empirical
+passes `13` is not empirical tests `20`. The zero empirical gap leg
+fails. -/
 theorem audit_without_empirical_NEGATIVE :
-    (differenceOf 100 100 = 0) ∧
-    (differenceOf 20 13 = 7) ∧
-    (differenceOf 500 460 = 40) ∧
-    (ratioOf 13 20 = 13 / 20) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, moduleGap, resultGap, criteriaGap, replicationGap, empiricalGap, pilotGap, defectGap, netReadinessOf]
+    (({ witnessSystem with modulesAudited := 100 } :
+        ReleaseRecord).modulesAudited =
+      ({ witnessSystem with modulesAudited := 100 } :
+        ReleaseRecord).modulesTotal) ∧
+    (moduleGap { witnessSystem with modulesAudited := 100 } = 0) ∧
+    (¬ ({ witnessSystem with modulesAudited := 100 } :
+        ReleaseRecord).empiricalPasses =
+      ({ witnessSystem with modulesAudited := 100 } :
+        ReleaseRecord).empiricalTests) ∧
+    (empiricalGap { witnessSystem with modulesAudited := 100 } =
+      7) ∧
+    (¬ empiricalGap { witnessSystem with modulesAudited := 100 } =
+      0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [moduleGap, empiricalGap, differenceOf, witnessSystem]
 #print axioms GeneralProductiveOwnershipTheoryRelease.audit_without_empirical_NEGATIVE
 
-/-- **Replication and review incomplete (NEGATIVE).** Replication attempts
-`10` with successes `7` leave gap `3`; legal reviews `3` with passes `1`
-leave `2` unpassed; operational reviews `3` with passes `2` leave `1`
-unpassed. -/
+/-- **Replication and review incomplete (NEGATIVE).** The witness
+release record fails the headline replication condition. Replication
+successes `7` is not replication attempts `10`. The replication gap
+is positive. The zero gap leg fails. Legal review passes also fall
+short of legal reviews. -/
 theorem replication_and_review_NEGATIVE :
-    (differenceOf 10 7 = 3) ∧
-    (differenceOf 3 1 = 2) ∧
-    (differenceOf 3 2 = 1) ∧
-    (ratioOf 7 10 = 7 / 10) := by
+    (¬ witnessSystem.replicationSuccesses =
+      witnessSystem.replicationAttempts) ∧
+    (replicationGap witnessSystem = 3) ∧
+    (¬ replicationGap witnessSystem = 0) ∧
+    (witnessSystem.legalReviewsPassed < witnessSystem.legalReviews) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, moduleGap, resultGap, criteriaGap, replicationGap, empiricalGap, pilotGap, defectGap, netReadinessOf]
+    norm_num [replicationGap, differenceOf, witnessSystem]
 #print axioms GeneralProductiveOwnershipTheoryRelease.replication_and_review_NEGATIVE
 
-/-- **PARTIAL stages, defects and incomplete pilots (NEGATIVE).** PARTIAL
-stages `40` against proved `60` leave difference `-20` in the stated
-form; known defects `18` with fixed `11` leave defect gap `7`; pilots
-`4` with completed `1` leave pilot gap `3`. -/
+/-- **Defects and incomplete pilots (NEGATIVE).** The witness release
+record fails the headline defect condition. Defects fixed `11` is not
+known defects `18`. The defect gap is positive. The zero gap leg
+fails. Pilots completed also fall short of pilot count. -/
 theorem partial_and_defects_NEGATIVE :
-    (differenceOf 40 60 = -20) ∧
-    (differenceOf 18 11 = 7) ∧
-    (differenceOf 4 1 = 3) ∧
-    (ratioOf 40 60 = 2 / 3) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, moduleGap, resultGap, criteriaGap, replicationGap, empiricalGap, pilotGap, defectGap, netReadinessOf]
+    (¬ witnessSystem.defectsFixed = witnessSystem.knownDefects) ∧
+    (defectGap witnessSystem = 7) ∧
+    (¬ defectGap witnessSystem = 0) ∧
+    (pilotGap witnessSystem = 3) ∧
+    (¬ pilotGap witnessSystem = 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [defectGap, pilotGap, differenceOf, witnessSystem]
 #print axioms GeneralProductiveOwnershipTheoryRelease.partial_and_defects_NEGATIVE
 
 /-- **Cited landed legs.** Productive technology reproducing non-negative
@@ -1010,6 +1026,35 @@ theorem witness_concrete :
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [moduleGap, resultGap, criteriaGap, replicationGap, empiricalGap, pilotGap, defectGap, netReadinessOf, differenceOf, ratioOf, witnessSystem, gapShareOf]
 #print axioms GeneralProductiveOwnershipTheoryRelease.witness_concrete
+
+def headlineWitnessRecord : ReleaseRecord :=
+  { { { { { { { witnessSystem with modulesAudited := 100 } with
+      resultsAudited := 500 } with replicationSuccesses := 10 } with
+      empiricalPasses := 20 } with pilotsCompleted := 4 } with
+      releaseCriteriaMet := 12 } with defectsFixed := 18 }
+#print axioms GeneralProductiveOwnershipTheoryRelease.headlineWitnessRecord
+
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (headlineWitnessRecord.modulesAudited = headlineWitnessRecord.modulesTotal) ∧
+    (headlineWitnessRecord.releaseCriteriaMet = headlineWitnessRecord.releaseCriteriaTotal) ∧
+    (headlineWitnessRecord.replicationSuccesses =
+      headlineWitnessRecord.replicationAttempts) ∧
+    (headlineWitnessRecord.empiricalPasses = headlineWitnessRecord.empiricalTests) ∧
+    (headlineWitnessRecord.defectsFixed = headlineWitnessRecord.knownDefects) ∧
+    (moduleGap headlineWitnessRecord = 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · exact (general_productive_ownership_theory_release headlineWitnessRecord (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem])).1
+#print axioms GeneralProductiveOwnershipTheoryRelease.headline_witness
 
 end
 

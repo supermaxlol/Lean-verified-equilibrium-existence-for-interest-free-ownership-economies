@@ -124,3 +124,13 @@ canonical state.
 - Imports `ComputeEventRevenueLedger` and `ESCBookBudgetDynamics`
   pull a large transitive cone; build time, not correctness, is
   the risk there.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `economic_event_recognition_witness` applies the headline at the concrete package. Owed is `7`. Settled is `5`.
+
+NEGATIVE. Eight named negatives cover certification, false jobs, recognition, settlement, duplication, gaps, and gates.
+
+OPEN remainder. Recognition hypotheses remain supplied as a package.

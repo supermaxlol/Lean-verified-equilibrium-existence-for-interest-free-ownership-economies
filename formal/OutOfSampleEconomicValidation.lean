@@ -867,21 +867,25 @@ theorem interval_miss_and_coverage_shortfall_NEGATIVE :
 
 #print axioms OutOfSampleEconomicValidation.interval_miss_and_coverage_shortfall_NEGATIVE
 
-/-- **NEGATIVE: in-sample perfection.** In-sample mean squared error `0` with
-out-of-sample mean squared error `400`: degradation `400`, and the ratio form has no
-positive in-sample denominator to stand on. -/
+/-- **NEGATIVE: in-sample perfection.** The same validation record
+with in-sample mean squared error `0` still has positive
+out-of-sample mean squared error. Degradation is positive. The zero
+degradation leg fails. In-sample perfection is not out-of-sample
+validation. -/
 theorem in_sample_perfection_NEGATIVE :
-    (differenceOf 400 0 = 400) ∧ ((0 : ℝ) < 400) ∧
-    (¬ ((0 : ℝ) < 0)) ∧ (ratioOf 400 0 = 0) ∧
-    (∀ (outSample : ℝ), 0 < outSample →
-      differenceOf outSample 0 = outSample) := by
-  refine ⟨?_, by norm_num, by norm_num, ?_, ?_⟩
-  · norm_num [differenceOf]
-  · norm_num [ratioOf]
-  · intro outSample hout
-    unfold differenceOf
-    ring
-
+    (({ witnessSystem with inSampleMeanSquaredError := 0 } :
+        ValidationSystem).inSampleMeanSquaredError = 0) ∧
+    (meanSquaredError { witnessSystem with
+      inSampleMeanSquaredError := 0 } = 400) ∧
+    (degradation { witnessSystem with
+      inSampleMeanSquaredError := 0 } = 400) ∧
+    (0 < degradation { witnessSystem with
+      inSampleMeanSquaredError := 0 }) ∧
+    (¬ degradation { witnessSystem with
+      inSampleMeanSquaredError := 0 } = 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [meanSquaredError, degradation, ratioOf, differenceOf,
+      witnessSystem]
 #print axioms OutOfSampleEconomicValidation.in_sample_perfection_NEGATIVE
 
 /-- **Cited landed legs.** Settlement reading reports alone and enough yes reports
@@ -970,6 +974,38 @@ theorem witness_concrete :
       witnessSystem]
 
 #print axioms OutOfSampleEconomicValidation.witness_concrete
+
+def headlineWitnessRecord :=
+  { witnessSystem with withinToleranceCount := 80 }
+#print axioms OutOfSampleEconomicValidation.headlineWitnessRecord
+
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (headlineWitnessRecord.overlapCount = 0) ∧
+    (coverageRate headlineWitnessRecord = headlineWitnessRecord.nominalCoverage) ∧
+    (headlineWitnessRecord.withinToleranceCount = headlineWitnessRecord.testCount) ∧
+    (0 < headlineWitnessRecord.testCount) ∧
+    ((uniqueRecords headlineWitnessRecord = headlineWitnessRecord.calibrationCount + headlineWitnessRecord.testCount) ∧
+      (coverageRate headlineWitnessRecord - headlineWitnessRecord.nominalCoverage = 0) ∧
+      (withinToleranceRate headlineWitnessRecord = 1) ∧
+      (outputError headlineWitnessRecord = headlineWitnessRecord.actualOutput - headlineWitnessRecord.predictedOutput) ∧
+      (benchmarkOutputError headlineWitnessRecord - outputError headlineWitnessRecord =
+        headlineWitnessRecord.predictedOutput - headlineWitnessRecord.benchmarkPredictedOutput) ∧
+      (degradation headlineWitnessRecord =
+        meanSquaredError headlineWitnessRecord - headlineWitnessRecord.inSampleMeanSquaredError) ∧
+      (errorOf headlineWitnessRecord.actualGap headlineWitnessRecord.predictedGap =
+        headlineWitnessRecord.actualGap - headlineWitnessRecord.predictedGap)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [coverageRate, ratioOf, headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · norm_num [headlineWitnessRecord, witnessSystem]
+  · exact (out_of_sample_economic_validation headlineWitnessRecord).1 (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [coverageRate, ratioOf, headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem])
+#print axioms OutOfSampleEconomicValidation.headline_witness
 
 end
 

@@ -194,3 +194,7 @@ NEGATIVE exhibits (matrix entries, `Fintype.card_fin`
 reductions); `tendsto_nhds_unique atTop_neBot` in the
 equal-start NEGATIVE. All cited names and signatures were
 verified by grep against the landed modules.
+
+## Priority 1 and 3 audit
+
+`long_run_distribution_characterisation_witness` now applies the characterisation at patience one half and five sixths. The patient share tends to one. The other share tends to zero. The existing NEGATIVE results use the same share dynamics.

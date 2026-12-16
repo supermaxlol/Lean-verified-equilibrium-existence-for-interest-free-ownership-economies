@@ -32,3 +32,4 @@
 'ComparativeFinancialArchitecture.output_gain_with_loss_tradeoff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.cited_architecture_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeFinancialArchitecture.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

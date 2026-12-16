@@ -118,3 +118,13 @@ economy number.
 `GoodStates`, `equilibrium_witness`; 1255 `DerivedRegime`,
 `DerivedSelection`, `outputAt`, `expenditureAt`; 1254
 `InvariantStates`, `DomainBounds`.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `governed_equilibrium_of_feedback_closure_witness` applies the headline at the concrete feedback closure.
+
+NEGATIVE. `negative_version_mismatch_blocks`, `access_preference_blind_negative`, and `negative_constant_governance` are the negatives.
+
+OPEN remainder. Feedback closure remains a hypothesis in the general theorem.

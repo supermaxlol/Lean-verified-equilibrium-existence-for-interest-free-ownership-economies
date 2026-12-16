@@ -125,3 +125,13 @@ No `sorry`/`admit`; no variable named with the lambda glyph.
   constructor in the witness.
 - Heavy import chain via `InfiniteAmendmentCycles`
   (Markov governance); compile time, not correctness.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `constitutional_integrity_witness` already applies `constitutional_integrity_headline` at the concrete package.
+
+NEGATIVE. `integrity_not_self_enforcing` and `cap_alone_not_sybil_resistance` are the negatives.
+
+OPEN remainder. Floor maintenance and identity cost conditions remain supplied.

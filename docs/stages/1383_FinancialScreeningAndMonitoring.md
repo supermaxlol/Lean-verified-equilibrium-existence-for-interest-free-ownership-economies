@@ -154,3 +154,5 @@ Audit: 1096 lines, 43 declarations, 43 qualified
 `#print axioms` (name-matched), structure/witness fields
 one per line, clean token audit (no sorry/admit, no
 lambda variable, no tool mentions).
+
+Fix note. `headline_witness` applies `financial_screening_and_monitoring` at the witness problem. `headline_NEGATIVE` drops precision at least one half. Status stays PARTIAL. OPEN: precision from screening technology choice.

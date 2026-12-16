@@ -892,6 +892,50 @@ theorem witness_derived_package :
 
 #print axioms EndogenousFactorAndGoodsPrices.witness_derived_package
 
+
+/-- **Headline witness.** The package existence theorem applied
+at the two goods witness numbers. Every hypothesis is proved
+at those numbers. The package fields are positive. -/
+theorem derived_package_exists_witness :
+    ∃ pkg : DerivedPricePackage (fun _ _ : Fin 2 => 1 / 8)
+        (fun _ : Fin 2 => 1) (fun _ : Fin 2 => 1)
+        (fun _ : Fin 2 => 1) (1 / 2) 2 (1 / 4) (1 / 2) 1 1,
+      0 < pkg.wnet ∧ 0 < pkg.C ∧ 0 < pkg.w ∧ 0 < pkg.r ∧
+        pkg.p = JointComputeFactorChoice.unitCost pkg.q
+          (fun _ : Fin 2 => 1) := by
+  have hP : SelfReproduction.Productive
+      (NetworkPrices.M (1 / (1 / 2 : ℝ) - 1)
+        (fun _ _ : Fin 2 => 1 / 8)) := by
+    refine ⟨fun _ : Fin 2 => 1, fun g => one_pos, fun g => ?_⟩
+    show SelfReproduction.mulVec
+        (NetworkPrices.M (1 / (1 / 2 : ℝ) - 1)
+          (fun _ _ : Fin 2 => 1 / 8)) (fun _ : Fin 2 => 1) g < 1
+    norm_num [SelfReproduction.mulVec, NetworkPrices.M,
+      Fin.sum_univ_two]
+  have hv : ∀ p₁ : Fin 2 → ℝ,
+      NetworkPrices.Prices (fun _ _ : Fin 2 => 1 / 8)
+          (1 / (1 / 2 : ℝ) - 1) 1 (fun _ : Fin 2 => 1) p₁ →
+        0 < ∑ g : Fin 2, p₁ g * (fun _ : Fin 2 => (1 : ℝ)) g := by
+    intro p₁ hp₁
+    have h0 := hp₁ 0
+    have h1 := hp₁ 1
+    unfold NetworkPrices.Prices SelfReproduction.vecMul at h0 h1
+    simp [Fin.sum_univ_two] at h0 h1
+    rw [Fin.sum_univ_two]
+    simp only [mul_one]
+    linarith
+  obtain ⟨pkg⟩ := derived_package_exists
+    (fun _ _ : Fin 2 => 1 / 8) (fun _ : Fin 2 => 1)
+    (fun _ : Fin 2 => 1) (fun _ : Fin 2 => 1) (1 / 2) 2 (1 / 4)
+    (1 / 2) 1 1 (fun g j => by norm_num) (by norm_num)
+    (by norm_num) hP (fun j => by norm_num) hv
+    (fun j => by norm_num) ⟨0, one_pos, one_pos⟩ (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) one_pos one_pos
+  exact ⟨pkg, pkg.wnet_pos, pkg.quantity_pos, pkg.wage_pos,
+    pkg.rent_pos, pkg.price_eq_unit_cost⟩
+
+#print axioms EndogenousFactorAndGoodsPrices.derived_package_exists_witness
+
 end EndogenousFactorAndGoodsPrices
 
 end

@@ -147,3 +147,13 @@ arguments (`householdDemandBR_singleton_continuous`,
   Stages 1319–1320; the joint tuple theorem is Stage 1321.
 
 **Status: PARTIAL.**
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `equilibrium_household_binding_witness` applies the headline at date `0` of the concrete equilibrium. Labour is `1 / 4`.
+
+NEGATIVE. `kappa_not_identified_on_path` shows the successor does not pin the saving weights.
+
+OPEN remainder. The regime at each date and the kappa identification remain supplied.

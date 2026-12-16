@@ -28,3 +28,4 @@
 'SovereignAndCurrencyRisk.reserve_and_rollover_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SovereignAndCurrencyRisk.cited_risk_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SovereignAndCurrencyRisk.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SovereignAndCurrencyRisk.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

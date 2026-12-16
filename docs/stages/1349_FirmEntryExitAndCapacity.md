@@ -132,3 +132,7 @@ Existence for arbitrary heterogeneous costs, entry costs and salvage values; coa
 insolvent exit or resolution; discounted continuation value; stability or convergence of
 entry/exit dynamics; welfare ranking; embedding in the canonical state of Stage 1317; network
 clearing or endogenous prices from draft Stages 1347 and 1348; any number about a real economy.
+
+## Priority 1 and 3 audit
+
+`firm_entry_exit_capacity_headline_witness` now applies the headline to the two firm witness. Firm zero is active. Firm one is inactive. The existing NEGATIVE results use the same firm equilibrium model.

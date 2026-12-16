@@ -156,3 +156,7 @@ compiler check. Main risks are the cited-bundle restatement in
 and witness, and sum-manipulation lemma names
 (`Finset.sum_lt_sum`, `Finset.sum_le_sum_of_subset_of_nonneg`,
 `div_le_iff₀`) at their Mathlib forms.
+
+## Priority 1 and 3 audit
+
+`witness_two_projects` already applies the pro rata, priority and exhaustion results at the two project portfolio. Both NEGATIVE results use the same portfolio model. No Lean change was needed.

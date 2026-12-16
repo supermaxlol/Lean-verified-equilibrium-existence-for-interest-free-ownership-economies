@@ -158,3 +158,7 @@ check. 1,126 lines, 28 declarations, 28 qualified
    combination with the zero bundle.
 4. `fin_cases` + `simp`/`norm_num` witness arithmetic on
    `Fin 2` if-then-else bundles.
+
+## Priority 1 and 3 audit
+
+`witness_sqrt` already applies the Euler, cost and profit results at the square root technology. The existing NEGATIVE results use the same technology axioms. No Lean change was needed.

@@ -140,3 +140,5 @@ argument order and implicit value inference,
 in the Leontief price-case helpers, structure-update
 projection reductions stated as `rfl` haves, and the witness
 `norm_num` over `max`/`min` in the Leontief definitions.
+
+Fix note. `headline_witness` applies `equilibrium_package` at the witness economy. `headline_NEGATIVE` drops the productivity gap. Status stays PARTIAL. OPEN: equilibrium selection across technology classes.

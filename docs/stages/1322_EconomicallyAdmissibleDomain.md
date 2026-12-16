@@ -120,3 +120,13 @@ regularity (1325); existence from the characterised domain
 rather than a supplied good set (1326); compactness, convexity,
 nonemptiness at general parameters; floors derived from
 primitives; any number about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `admissible_implies_feasible_witness` applies the feasibility theorem at the concrete admissible state.
+
+NEGATIVE. `witness_not_kernel_viable` and `admissible_claims_uncapped` are concrete negatives.
+
+OPEN remainder. Admissibility does not give viability or compactness.

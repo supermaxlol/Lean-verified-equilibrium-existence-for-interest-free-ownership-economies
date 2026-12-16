@@ -990,6 +990,43 @@ theorem witness_concrete :
 
 #print axioms ComparativeConstitutionalEconomics.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (0 < witnessSystem.payout) ∧
+    (0 < witnessSystem.population) ∧
+    (witnessSystem.concentratedFloorWeight < witnessSystem.broadFloorWeight) ∧
+    (witnessSystem.concentratedAmendmentQuota < witnessSystem.broadAmendmentQuota) ∧
+    (witnessSystem.broadClaims ≤ witnessSystem.assets + witnessSystem.reserves) ∧
+    (witnessSystem.concentratedClaims ≤ witnessSystem.assets + witnessSystem.reserves) ∧
+    ((floorPerHolderOf witnessSystem.concentratedFloorWeight witnessSystem.payout witnessSystem.population <
+        floorPerHolderOf witnessSystem.broadFloorWeight witnessSystem.payout witnessSystem.population) ∧
+      (prorataPoolOf witnessSystem.broadFloorWeight witnessSystem.payout <
+        prorataPoolOf witnessSystem.concentratedFloorWeight witnessSystem.payout) ∧
+      (blockingThresholdOf witnessSystem.broadAmendmentQuota <
+        blockingThresholdOf witnessSystem.concentratedAmendmentQuota) ∧
+      (0 ≤ coverSurplusOf witnessSystem.assets witnessSystem.reserves witnessSystem.broadClaims) ∧
+      (0 ≤ coverSurplusOf witnessSystem.assets witnessSystem.reserves witnessSystem.concentratedClaims) ∧
+      (outputGap witnessSystem = witnessSystem.broadOutput - witnessSystem.concentratedOutput) ∧
+      (witnessSystem.broadBroadShare * witnessSystem.profit -
+          witnessSystem.concentratedBroadShare * witnessSystem.profit =
+        broadShareGap witnessSystem * witnessSystem.profit) ∧
+      (coverSurplusOf witnessSystem.assets witnessSystem.reserves witnessSystem.broadClaims -
+          coverSurplusOf witnessSystem.assets witnessSystem.reserves witnessSystem.concentratedClaims =
+        claimsReduction witnessSystem)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · exact (comparative_constitutional_economics witnessSystem).1 (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem])
+#print axioms ComparativeConstitutionalEconomics.headline_witness
+
 end
 
 end ComparativeConstitutionalEconomics

@@ -164,3 +164,14 @@ of `FinancingClaims`. Audit: 1021 lines, 34 declarations, 34
 qualified `#print axioms` in declaration order, fields one
 per line, clean token audit (no placeholder or lambda symbol, no
 tool mentions).
+
+## Headline witness fix
+
+- `headline_witness`: headlineWitnessRecord satisfies every headline
+  hypothesis. Each hypothesis is a stated conjunct.
+  The last leg applies the headline theorem at that
+  record. Evaluating a definition at numbers does not
+  count as this witness.
+- Label stays PARTIAL. OPEN gaps stay as stated above.
+- Changed: all four NEGATIVEs. Old arithmetic legs. New same release record forms. One named criterion fails in each. The matching zero gap leg fails.
+- Ready record: `headlineWitnessRecord` sets audited equal to total. It also meets criteria, replication, empirical and defect conditions. The witness record stays not ready. It is the NEGATIVE record.

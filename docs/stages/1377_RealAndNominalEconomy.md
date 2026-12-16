@@ -134,3 +134,5 @@ cited-bundle restatements matching sources exactly
 `redenominated` projections. Audit: 930 lines, 40
 declarations, 40 qualified `#print axioms`, fields one per
 line, clean token audit.
+
+Fix note. New `nominal_headline` joins dictionary, homogeneity and quantity legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive price level. Status stays PARTIAL. OPEN: price level formation.

@@ -1022,4 +1022,42 @@ theorem witness_concrete :
 
 end
 
+/-- **Headline witness.** The witness market satisfies every
+hypothesis of `endogenous_price_discovery` at price ten.
+Excess demand clears at the clearing price. Rationing and
+wedge conclusions hold.
+PARTIAL. OPEN derivation: quotes formed by strategic traders
+with private information. -/
+theorem headline_witness :
+    excess witnessMarket (clearingPrice witnessMarket) = 0 ∧
+    clearingPrice witnessMarket
+      < rationingPrice witnessMarket ∧
+    wedgeQty witnessMarket < clearingQty witnessMarket := by
+  have h := endogenous_price_discovery witnessMarket
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [clearingQty, witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket]) 10
+    (by norm_num [clearingPrice, witnessMarket])
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1⟩
+
+#print axioms EndogenousPriceDiscovery.headline_witness
+
+/-- **NEGATIVE.** Drop the adjustment stability hypothesis.
+With fast adjustment the price does not move closer to
+clearing. -/
+theorem headline_NEGATIVE :
+    ¬ |nextPrice { witnessMarket with adjustmentSpeed := 1 } 10
+        - clearingPrice
+            { witnessMarket with adjustmentSpeed := 1 }|
+      < |10 - clearingPrice witnessMarket| := by
+  norm_num [nextPrice, excess, demand, supply, clearingPrice,
+    witnessMarket]
+
+#print axioms EndogenousPriceDiscovery.headline_NEGATIVE
+
 end EndogenousPriceDiscovery

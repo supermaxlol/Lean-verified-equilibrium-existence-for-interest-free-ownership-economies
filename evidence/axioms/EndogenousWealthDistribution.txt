@@ -24,3 +24,4 @@
 'EndogenousWealthDistribution.floor_on_one_holder_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousWealthDistribution.levy_rate_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousWealthDistribution.witness_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousWealthDistribution.long_run_distribution_characterisation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

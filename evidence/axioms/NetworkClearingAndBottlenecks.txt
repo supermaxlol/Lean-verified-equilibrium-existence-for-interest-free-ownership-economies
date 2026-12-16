@@ -9,3 +9,4 @@
 'NetworkClearingAndBottlenecks.cited_propagation_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetworkClearingAndBottlenecks.twoNodeChain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetworkClearingAndBottlenecks.witness_two_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkClearingAndBottlenecks.clearing_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

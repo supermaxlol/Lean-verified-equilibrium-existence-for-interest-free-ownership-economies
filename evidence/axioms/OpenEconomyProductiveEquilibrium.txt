@@ -30,3 +30,4 @@
 'OpenEconomyProductiveEquilibrium.entitlement_beyond_profit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.cited_open_economy_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyProductiveEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

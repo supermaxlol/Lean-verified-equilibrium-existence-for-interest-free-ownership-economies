@@ -27,3 +27,5 @@
 'DecentralisedEquilibriumImplementation.decentralised_equilibrium_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DecentralisedEquilibriumImplementation.cited_implementation_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DecentralisedEquilibriumImplementation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecentralisedEquilibriumImplementation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecentralisedEquilibriumImplementation.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

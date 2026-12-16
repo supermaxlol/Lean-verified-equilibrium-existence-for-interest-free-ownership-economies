@@ -30,3 +30,6 @@
 'LabourSearchAndMatching.cited_labour_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourSearchAndMatching.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourSearchAndMatching.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourSearchAndMatching.matching_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourSearchAndMatching.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourSearchAndMatching.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

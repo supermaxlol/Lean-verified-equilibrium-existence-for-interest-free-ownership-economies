@@ -102,3 +102,13 @@ the 1317 draft type is not imported — originals only
 - NEGATIVE/witness: `show` reductions of literal budget fields,
   `one_le_inv₀`, witness obtain pattern copied from 1272
   (`P := Unit` verified against `finite_to_infinite_witness`).
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `intertemporal_witness` already applies `intertemporal_budget_and_tvc` at the concrete linked path.
+
+NEGATIVE. `budget_identity_not_tvc` and `cash_path_not_lines` are same model negatives.
+
+OPEN remainder. The linked path object remains supplied as a package.

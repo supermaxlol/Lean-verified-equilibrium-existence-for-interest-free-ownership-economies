@@ -52,3 +52,4 @@
 'GlobalAssumptionAndDependencyAudit.hiddenLedger' does not depend on any axioms
 'GlobalAssumptionAndDependencyAudit.hidden_assumption_NEGATIVE' does not depend on any axioms
 'GlobalAssumptionAndDependencyAudit.audit_failure_modes_NEGATIVE' does not depend on any axioms
+'GlobalAssumptionAndDependencyAudit.audit_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -135,3 +135,13 @@ governance inside the loop; welfare beyond Stage 1272 scope;
 any real-economy number. Release readiness still needs CI
 green + axiom audit + manifest sync; this draft alone is not
 the 1331 release.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `infinite_reproducing_economy_witness` applies the headline at the concrete economy. Finite restrictions equal the infinite path.
+
+NEGATIVE. `boundaries_negative` is retained at the same economy.
+
+OPEN remainder. OPEN. The witness has one household type. A multi-agent witness is not exhibited.

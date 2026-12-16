@@ -1059,4 +1059,59 @@ theorem witness_concrete : 0 < witnessEconomy.householdTransactions ∧
 
 #print axioms EndogenousLiquidityDemand.witness_concrete
 
+/-- **Headline.** This joins the main liquidity legs.
+Need decomposition, optimal balance and the demand gap hold
+together.
+PARTIAL. OPEN derivation: shock exposure and settlement lag
+chosen by firms and households. -/
+theorem liquidity_headline {e : LiquidityEconomy}
+    (hTh : 0 < e.householdTransactions)
+    (hTf : 0 < e.firmPayments) (hlag : 0 < e.settlementLag)
+    (hA : 0 < e.serviceEfficiency)
+    (hp : 0 < e.shockProbability) (hX : 0 < e.shockExposure)
+    (hr : 0 < e.opportunityCost)
+    (hk : 0 < e.shortagePenalty) (N : ℝ) :
+    0 < householdNeed e ∧
+    householdDemand e < householdNeed e ∧
+    householdNeed e - householdDemand e
+      = e.opportunityCost / e.shortagePenalty ∧
+    (∀ m : ℝ, optimalCost e N ≤ totalCost e N m) :=
+  ⟨(need_decomposition (e := e) hTh hTf hlag hA hp hX).2.2.2.2.2.1,
+    (demand_positivity_and_gap (e := e) hr hk).1,
+    (demand_positivity_and_gap (e := e) hr hk).2.2.1,
+    (optimal_balance (e := e) hk N).2.2.1⟩
+
+#print axioms EndogenousLiquidityDemand.liquidity_headline
+
+/-- **Headline witness.** The witness economy satisfies every
+headline hypothesis. -/
+theorem headline_witness :
+    0 < householdNeed witnessEconomy ∧
+    householdDemand witnessEconomy
+      < householdNeed witnessEconomy :=
+  let h := liquidity_headline (e := witnessEconomy)
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy]) 10
+  ⟨h.1, h.2.1⟩
+
+#print axioms EndogenousLiquidityDemand.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < opportunityCost`. With negative
+opportunity cost demand exceeds need. -/
+theorem headline_NEGATIVE :
+    ¬ householdDemand
+        { witnessEconomy with opportunityCost := -2 }
+      < householdNeed
+          { witnessEconomy with opportunityCost := -2 } := by
+  norm_num [householdDemand, optimalBalance, householdNeed,
+    transactionsNeed, precautionaryNeed, witnessEconomy]
+
+#print axioms EndogenousLiquidityDemand.headline_NEGATIVE
+
 end EndogenousLiquidityDemand

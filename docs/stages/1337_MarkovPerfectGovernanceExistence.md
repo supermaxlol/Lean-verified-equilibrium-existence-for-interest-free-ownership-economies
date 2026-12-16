@@ -90,3 +90,13 @@ Ballot equilibrium exists; pure ballot equilibrium always exists
 (refuted); pure adoption equilibrium always exists; uniqueness;
 invariant law as equilibrium; paths settle; generated shares;
 discount one; quota below one half beyond the NEGATIVE exhibit.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `markov_perfect_governance_witness` already applies `admissible_equilibrium_exists` at the cycle data.
+
+NEGATIVE. Eight named negatives cover constant cycles, pure ballots, quota, discount one, uniqueness, invariant laws, and agenda dependence.
+
+OPEN remainder. Ballot game Markov perfect equilibrium remains OPEN.

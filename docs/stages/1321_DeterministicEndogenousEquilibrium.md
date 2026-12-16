@@ -119,3 +119,13 @@ stocks in the state; any number about a real economy.
   conjunction obtain-pattern counts in `acceptance_tests` /
   `deterministic_exists` / `deterministic_witness`; domain
   membership 15-component pattern. All are first-compiler checks.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `deterministic_exists_witness` applies `deterministic_exists` at the concrete economy. It gives every horizon and an infinite path.
+
+NEGATIVE. `boundaries_negative` covers zero hardware price, non stationary replacement, and the unit cost pin.
+
+OPEN remainder. The witness path is stationary. A non-constant witness path is OPEN.

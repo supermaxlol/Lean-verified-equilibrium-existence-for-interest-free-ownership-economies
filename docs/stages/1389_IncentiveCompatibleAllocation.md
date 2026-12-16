@@ -134,3 +134,5 @@ DSIC/IR/budget; `field_simp` in `audit_deterrence`;
 `norm_num` witness (25 conjuncts).
 Audit: 689 lines, 32 declarations, 32 qualified
 `#print axioms`, fields one per line, clean token audit.
+
+Fix note. `headline_witness` applies `incentive_compatible_allocation` at the witness problem. `headline_NEGATIVE` drops truthful reports. Status stays PARTIAL. OPEN: collusion and multi unit demand.

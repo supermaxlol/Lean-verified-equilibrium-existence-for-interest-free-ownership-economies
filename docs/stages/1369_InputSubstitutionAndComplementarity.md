@@ -118,3 +118,5 @@ defeq steps where `feasibleOutput` is passed as Stage 1136
 `Feasible` and where `factorDemand` is rewritten to denominator
 form by `rfl`. Import weight: `CESGrossSubstitutesBoundary`
 pulls the integrated-economy chain.
+
+Fix note. `headline_witness` applies `cross_demand_response`, `cross_share_response` and the bottleneck cap at the two input system. `headline_NEGATIVE` drops the substitute regime. Status stays PARTIAL. OPEN: cost minimisation deriving CES demand.

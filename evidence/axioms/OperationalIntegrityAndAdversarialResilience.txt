@@ -30,3 +30,4 @@
 'OperationalIntegrityAndAdversarialResilience.all_backups_compromised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.cited_operational_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalIntegrityAndAdversarialResilience.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -147,3 +147,13 @@ boundary retained). Any number about a real economy. Stage 1332
 (compact stochastic capital state) is a neighbouring draft and is not
 imported; the band here is the tightness input such a state space
 would need, stated directly.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `refinement_witness` already applies `invariant_law_refinement_limit` at the concrete grid sequence.
+
+NEGATIVE. `negative_escaping_no_tightness`, `negative_tight_without_mesh`, and `negative_selection_matters` are the negatives.
+
+OPEN remainder. The grid sequence, band, and mesh bound remain supplied.

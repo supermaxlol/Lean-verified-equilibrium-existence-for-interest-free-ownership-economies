@@ -174,3 +174,7 @@ empty-finset card casts in the zero-participation legs;
 component projections of the cited conjunctions matching
 their source order; `div_le_iff₀`/`div_lt_iff₀`/
 `div_mul_cancel₀` forms in the threshold algebra.
+
+## Priority 1 and 3 audit
+
+`witness_access_participation_protection` already applies the package theorem at concrete scheme numbers. The existing NEGATIVE results drop funding, participation or levy capacity in the same scheme model. No Lean change was needed.

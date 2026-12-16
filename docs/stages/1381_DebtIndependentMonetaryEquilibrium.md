@@ -163,3 +163,5 @@ indeterminacy; `field_simp` on clearing/velocity
 identities; witness `norm_num` over `IsEquilibrium`
 unfolding to a conjunction. 903 lines, 32 declarations,
 32 qualified `#print axioms`, count-matched.
+
+Fix note. `headline_witness` applies `equilibrium_characterisation` and `money_market_clearing`. `headline_NEGATIVE` drops the savings condition. Status stays PARTIAL. OPEN: endogenous savings and investment need.

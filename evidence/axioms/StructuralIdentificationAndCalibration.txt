@@ -32,3 +32,4 @@
 'StructuralIdentificationAndCalibration.calibration_miss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.cited_identification_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuralIdentificationAndCalibration.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

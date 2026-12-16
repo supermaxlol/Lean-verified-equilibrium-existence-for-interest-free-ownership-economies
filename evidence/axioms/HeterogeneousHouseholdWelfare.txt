@@ -29,3 +29,4 @@
 'HeterogeneousHouseholdWelfare.witnessReform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousHouseholdWelfare.witnessCompensated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousHouseholdWelfare.witness_two_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousHouseholdWelfare.pareto_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

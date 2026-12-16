@@ -49,3 +49,5 @@
 'EndogenousReproducingEconomyRelease.witnessEvidence' depends on axioms: [propext, Quot.sound]
 'EndogenousReproducingEconomyRelease.witness_release_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousReproducingEconomyRelease.release_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousReproducingEconomyRelease.release_synthesis_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousReproducingEconomyRelease.version_held_not_release_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

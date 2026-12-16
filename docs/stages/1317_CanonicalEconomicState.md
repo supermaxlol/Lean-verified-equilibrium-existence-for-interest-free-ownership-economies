@@ -129,3 +129,13 @@ Not claimed: coherence preserved by `CanonicalStep`; every
 endogenous state lifts coherently (the NEGATIVE shows otherwise);
 domain nonempty at general parameters; equilibrium existence; any
 number about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `claims_total_witness` applies `claims_total` at the concrete coherent state with capital `2` and distinct claims.
+
+NEGATIVE. `coherence_not_from_projection` and `claims_not_determined_by_ownership` are concrete same model negatives.
+
+OPEN remainder. Claims dynamics remain supplied. No coherence preservation across a step is claimed.

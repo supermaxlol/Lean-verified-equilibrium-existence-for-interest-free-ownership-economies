@@ -164,3 +164,7 @@ empirical content.
 - Import weight: `SuppliedConsistencyAudit` pulls its landed chain;
   no other import is used, and the ledger core needs only core Lean
   plus that chain's tactics (`omega`).
+
+## Priority 1 and 3 audit
+
+`audit_headline_witness` now applies manifest synchronisation and the proved label closure to the witness ledger. The existing NEGATIVE results use the same ledger model.

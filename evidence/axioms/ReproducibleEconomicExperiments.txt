@@ -25,3 +25,5 @@
 'ReproducibleEconomicExperiments.offPathStep' does not depend on any axioms
 'ReproducibleEconomicExperiments.replay_not_truth' does not depend on any axioms
 'ReproducibleEconomicExperiments.experiment_witness' does not depend on any axioms
+'ReproducibleEconomicExperiments.recorded_run_replays_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproducibleEconomicExperiments.wrong_trace_not_replay_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

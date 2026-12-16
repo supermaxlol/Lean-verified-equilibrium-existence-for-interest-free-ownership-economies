@@ -143,3 +143,12 @@ import weight of `GovernanceWelfare` (pulls
 Audit: 1005 lines, 37 declarations, 37 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+## Headline witness fix
+
+- `headline_witness`: the concrete witness record satisfies every headline
+  hypothesis. Each hypothesis is a stated conjunct.
+  The last leg applies the headline theorem at that
+  record. Evaluating a definition at numbers does not
+  count as this witness.
+- Label stays PARTIAL. OPEN gaps stay as stated above.

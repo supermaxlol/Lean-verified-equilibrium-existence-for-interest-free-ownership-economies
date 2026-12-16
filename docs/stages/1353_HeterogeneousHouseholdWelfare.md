@@ -161,3 +161,7 @@ introductions in the bundle proof), `Finset.sum_lt_sum` /
 `aggregateWelfare`/`aggregateConsumption` against sum lemmas,
 and the witness `norm_num`/`fin_cases` computations on matrix
 allocations.
+
+## Priority 1 and 3 audit
+
+`pareto_headline_witness` now applies weighted aggregate agreement and compensation at the two type witness. The existing NEGATIVE results use the same type and allocation model.

@@ -144,3 +144,5 @@ optimal-research and balanced-rate identities,
 `div_le_div_right` in `adoption_threshold_iff`, and the
 witness `norm_num` computations over the unfolded
 definitions.
+
+Fix note. `headline_witness` applies `research_optimum` and `private_underinvestment` at the witness economy. `headline_NEGATIVE` drops positive research cost. Status stays PARTIAL. OPEN: research labour under a resource constraint.

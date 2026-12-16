@@ -52,3 +52,5 @@
 'FullFormalVerificationFreeze.witnessEvidence' depends on axioms: [propext, Quot.sound]
 'FullFormalVerificationFreeze.witness_freeze_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullFormalVerificationFreeze.freeze_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFormalVerificationFreeze.freeze_ready_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFormalVerificationFreeze.one_error_not_freeze_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

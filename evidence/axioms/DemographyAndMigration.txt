@@ -42,3 +42,6 @@
 'DemographyAndMigration.cited_demography_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DemographyAndMigration.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DemographyAndMigration.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographyAndMigration.demography_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographyAndMigration.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographyAndMigration.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

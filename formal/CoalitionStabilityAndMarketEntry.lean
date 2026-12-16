@@ -751,4 +751,39 @@ theorem witness_concrete :
 
 #print axioms CoalitionStabilityAndMarketEntry.witness_concrete
 
+/-- **Headline witness.** The witness market satisfies every
+hypothesis of `coalition_stability_and_market_entry`.
+Entry lowers price. Bargain shares exhaust grand worth.
+PARTIAL. OPEN derivation: coalition formation dynamics and
+entry timing. -/
+theorem headline_witness :
+    priceAfter witnessMarket < priceBefore witnessMarket ∧
+    bargainShare witnessMarket.grandWorth
+          witnessMarket.disagreement1
+          witnessMarket.disagreement2
+        + bargainShare witnessMarket.grandWorth
+            witnessMarket.disagreement2
+            witnessMarket.disagreement1
+      = witnessMarket.grandWorth ∧
+    (0 < entryGain witnessMarket ↔
+      witnessMarket.pairWorth + witnessMarket.entryCost
+          + witnessMarket.standalone
+        < witnessMarket.grandWorth) := by
+  have h := coalition_stability_and_market_entry
+    (m := witnessMarket) (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+  exact ⟨h.2.2.2.2.2.2.1, h.2.1, h.2.2.2.2.1⟩
+
+#print axioms CoalitionStabilityAndMarketEntry.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < entrantCapacity`. With negative
+entrant capacity entry does not lower price. -/
+theorem headline_NEGATIVE :
+    ¬ priceAfter { witnessMarket with entrantCapacity := -5 }
+      < priceBefore { witnessMarket with entrantCapacity := -5 } := by
+  norm_num [priceAfter, priceBefore, witnessMarket]
+
+#print axioms CoalitionStabilityAndMarketEntry.headline_NEGATIVE
+
 end CoalitionStabilityAndMarketEntry

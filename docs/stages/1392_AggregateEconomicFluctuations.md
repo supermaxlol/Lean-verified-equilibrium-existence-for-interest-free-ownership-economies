@@ -150,3 +150,5 @@ of `LabourAggregate` via `LabourAllTypes`.
 Audit: 972 lines, 28 declarations, 28 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `aggregate_economic_fluctuations` at the witness macro economy. `headline_NEGATIVE` drops persistence below one. Status stays PARTIAL. OPEN: shocks from optimisation.

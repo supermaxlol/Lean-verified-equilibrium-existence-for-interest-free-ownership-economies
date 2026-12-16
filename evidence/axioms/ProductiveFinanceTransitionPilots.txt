@@ -32,3 +32,4 @@
 'ProductiveFinanceTransitionPilots.subsidy_masked_gain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveFinanceTransitionPilots.cited_pilot_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveFinanceTransitionPilots.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveFinanceTransitionPilots.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

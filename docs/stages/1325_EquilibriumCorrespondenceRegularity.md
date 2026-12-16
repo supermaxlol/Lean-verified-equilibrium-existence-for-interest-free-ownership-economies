@@ -170,3 +170,13 @@ funds, taste or saving parameters; continuity of any dispatch/
 supply/portfolio selection; compactness of the signal domain;
 uniqueness; anything at price zero, taste one or unattainable
 demand; any number about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `economicBR_values_regular_witness` applies the regularity headline at the concrete signal.
+
+NEGATIVE. `negative_full_taste_no_choice` changes only the taste share to `1`. The values become empty.
+
+OPEN remainder. Supplied regularity and signal identification remain supplied. No equilibrium is claimed.

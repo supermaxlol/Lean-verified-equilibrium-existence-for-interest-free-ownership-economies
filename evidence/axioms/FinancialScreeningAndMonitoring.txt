@@ -41,3 +41,5 @@
 'FinancialScreeningAndMonitoring.witnessScreening' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.exclusion_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialScreeningAndMonitoring.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialScreeningAndMonitoring.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

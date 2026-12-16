@@ -131,3 +131,13 @@ domain (drafts not yet landed, so stated on the Stage
 1254/1256 endogenous state); Stage 1326 headline existence;
 uniqueness; price discovery away from unit cost; any number
 about a real economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `equilibrium_from_kernel_witness` applies `equilibrium_from_kernel` at the concrete kernel state.
+
+NEGATIVE. `feasible_not_viable_kernel` shows the domain is strictly larger than the kernel.
+
+OPEN remainder. The witness step is stationary. A non-constant witness path is OPEN. Whole domain closure is false at the witness parameters.

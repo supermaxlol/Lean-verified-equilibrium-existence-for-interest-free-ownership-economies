@@ -149,3 +149,5 @@ restatements matching sources exactly (especially
 `exists_unique_equilibrium` with qualified `Lsup`/`wage`,
 and `LabourChoice` section implicits); witness `norm_num`
 over structure updates.
+
+Fix note. New `matching_headline` joins matching, steady unemployment and Nash wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive separation. Status stays PARTIAL. OPEN: tightness from free entry.

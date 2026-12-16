@@ -943,6 +943,19 @@ theorem witness_concrete :
 
 #print axioms ExternalitiesAndCommonResources.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (witnessSystem.levyRate = witnessSystem.damagePerUnit) ∧
+    (levyDue witnessSystem = netDamage witnessSystem) := by
+  refine ⟨?_, ?_⟩
+  · norm_num [witnessSystem]
+  · exact (externalities_and_common_resources witnessSystem).1 (by norm_num [witnessSystem])
+#print axioms ExternalitiesAndCommonResources.headline_witness
+
 end
 
 end ExternalitiesAndCommonResources

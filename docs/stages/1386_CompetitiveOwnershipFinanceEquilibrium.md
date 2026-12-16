@@ -157,3 +157,5 @@ implicit arguments); import weight of
 Audit: 1098 lines, 38 declarations, 38 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `competitive_ownership_finance_equilibrium` at the witness market. `headline_NEGATIVE` drops positive reserve rate. Status stays PARTIAL. OPEN: entry with endogenous project supply.

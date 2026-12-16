@@ -147,3 +147,5 @@ import weight of `OwnershipFundCore` and
 Audit: 753 lines, 28 declarations, 28 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
+
+Fix note. `headline_witness` applies `coalition_stability_and_market_entry` at the witness market. `headline_NEGATIVE` drops positive entrant capacity. Status stays PARTIAL. OPEN: coalition formation dynamics.

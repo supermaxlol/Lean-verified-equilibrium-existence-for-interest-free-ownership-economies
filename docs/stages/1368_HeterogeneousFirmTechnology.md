@@ -122,3 +122,7 @@ projection reduction for the anonymous-constructor population in
 sum-splitting rewrites in `aggregate_eq_mean_add_reallocation` and
 `reallocation_gain` (`Finset.sum_add_distrib`/`sum_sub_distrib`
 occurrence order).
+
+## Priority 1 and 3 audit
+
+`witness_two_firm` already applies the cutoff and aggregate decomposition results at the two firm population. The existing NEGATIVE results use the same firm population model. No Lean change was needed.

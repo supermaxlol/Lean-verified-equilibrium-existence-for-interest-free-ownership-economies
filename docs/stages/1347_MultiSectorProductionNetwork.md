@@ -167,3 +167,7 @@ NEGATIVEs and a non-vacuity witness with hypotheses proved,
 including a headline instantiation; honest PARTIAL label.
 Integration (manifest, root list, stage index) is separate work
 and not done here.
+
+## Priority 1 and 3 audit
+
+`witness_headline` already applies `headline_package` at the two sector network. `negative_price_not_unique_without_productivity` drops transposed productivity in the same network model. No Lean change was needed.

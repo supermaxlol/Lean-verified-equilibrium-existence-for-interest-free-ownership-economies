@@ -846,4 +846,27 @@ theorem release_witness :
 
 #print axioms EndogenousReproducingEconomyRelease.release_witness
 
+
+/-- **Headline witness.** The release synthesis applied to the
+witness record. It covers 1331. The version advances. The DOI
+decision is recorded. No complete economy is claimed. -/
+theorem release_synthesis_witness :
+    1331 ∈ witnessEvidence.covered ∧
+      witnessEvidence.prevMinor < witnessEvidence.minor ∧
+      witnessEvidence.doiDecisionRecorded = true ∧
+      witnessEvidence.completeEconomyClaimed = false ∧
+      witnessEvidence.mislabelledPartial = 0 :=
+  release_synthesis witness_release_ready (by decide)
+
+#print axioms EndogenousReproducingEconomyRelease.release_synthesis_witness
+
+/-- **NEGATIVE.** The witness record with the minor version
+held at 30 is not release ready. Every other field is
+unchanged. The version leg alone fails. -/
+theorem version_held_not_release_NEGATIVE :
+    ¬ ReleaseReady { witnessEvidence with minor := 30 } :=
+  version_not_advancing_not_release (by decide)
+
+#print axioms EndogenousReproducingEconomyRelease.version_held_not_release_NEGATIVE
+
 end EndogenousReproducingEconomyRelease

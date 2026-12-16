@@ -126,3 +126,13 @@ equalities in `witness_joint_weights`; (6) named-argument shapes
 on cited Stage 1235/1287/1040 declarations (section-implicit
 parameters supplied explicitly, but unverified by a compiler);
 (7) `nhds` unqualified in `stationary_value_unique_joint`.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `witness_headline_applies` already applies `stochastic_governed_economy_exists` at the two state witness data.
+
+NEGATIVE. `negative_incompatible_successor_positive_prob` and `negative_no_universal_compatibility` are the negatives.
+
+OPEN remainder. Deriving compatibility from primitives remains OPEN.

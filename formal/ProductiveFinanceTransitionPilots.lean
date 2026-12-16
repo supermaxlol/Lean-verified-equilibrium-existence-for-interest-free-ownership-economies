@@ -876,54 +876,86 @@ theorem productive_finance_transition_pilots
     (by unfold distributionGap differenceOf; linarith), rfl, rfl, rfl⟩
 #print axioms ProductiveFinanceTransitionPilots.productive_finance_transition_pilots
 
-/-- **Below minimum viable enrolment (NEGATIVE).** Enrolled `40` against a
-minimum viable count of `50` leaves viability margin `-10`; target `100`
-leaves a shortfall of `60`; eligible `120` leaves enrolment gap `80`. -/
+/-- **Below minimum viable (NEGATIVE).** The same pilot design with
+`40` enrolled participants against a minimum viable `50` fails the
+headline viability criterion. The viability margin is negative. The
+positive margin leg fails. -/
 theorem below_minimum_viable_NEGATIVE :
-    (differenceOf 40 50 = -10) ∧
-    (differenceOf 100 40 = 60) ∧
-    (differenceOf 120 40 = 80) ∧
-    (ratioOf 40 100 = 2 / 5) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, enrolmentGap, completionGap, fundingSurplus, distributionGap, budgetSurplus, viabilityMargin, netOutputOf, outputGainOf]
+    (¬ ({ witnessSystem with enrolledParticipants := 40 } :
+        PilotDesign).minimumViableParticipants <
+      ({ witnessSystem with enrolledParticipants := 40 } :
+        PilotDesign).enrolledParticipants) ∧
+    (viabilityMargin { witnessSystem with
+      enrolledParticipants := 40 } = -10) ∧
+    (¬ 0 < viabilityMargin { witnessSystem with
+      enrolledParticipants := 40 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [viabilityMargin, differenceOf, witnessSystem]
 #print axioms ProductiveFinanceTransitionPilots.below_minimum_viable_NEGATIVE
 
-/-- **Funding shortfall (NEGATIVE).** Contributions `300` plus `300` plus
-`100` total `700` against asset cost `1000`, funding surplus `-300`;
-units `80` at unit value `5` issue value `400`, below asset cost by
-`600`. -/
+/-- **Funding shortfall (NEGATIVE).** The same pilot design with
+asset cost `1300` against total contributions `1000` fails the
+headline funding criterion. The funding surplus is negative. The
+non-negative surplus leg fails. -/
 theorem funding_shortfall_NEGATIVE :
-    (300 + 300 + 100 = 700) ∧
-    (differenceOf 700 1000 = -300) ∧
-    (80 * 5 = 400) ∧
-    (differenceOf 400 1000 = -600) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, enrolmentGap, completionGap, fundingSurplus, distributionGap, budgetSurplus, viabilityMargin, netOutputOf, outputGainOf]
+    (¬ ({ witnessSystem with assetCost := 1300 } :
+        PilotDesign).assetCost ≤
+      ({ witnessSystem with assetCost := 1300 } :
+        PilotDesign).participantContribution +
+        ({ witnessSystem with assetCost := 1300 } :
+          PilotDesign).sponsorContribution +
+        ({ witnessSystem with assetCost := 1300 } :
+          PilotDesign).reserveContribution) ∧
+    (fundingSurplus { witnessSystem with assetCost := 1300 } =
+      -300) ∧
+    (¬ 0 ≤ fundingSurplus { witnessSystem with
+      assetCost := 1300 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [fundingSurplus, differenceOf, witnessSystem]
 #print axioms ProductiveFinanceTransitionPilots.funding_shortfall_NEGATIVE
 
-/-- **Distribution and settlement shortfall (NEGATIVE).** Distributions due
-`500` with paid `350` leave a distribution gap of `150`; settlement
-claims `40` with settled `10` leave `30` unsettled; pool `600` less paid
-`350` leaves remainder `250`. -/
+/-- **Distribution shortfall (NEGATIVE).** The same pilot design with
+distributions paid `350` against distributions due `500` leaves a
+positive distribution gap. The zero gap leg fails. Paid does not
+reach due. -/
 theorem distribution_shortfall_NEGATIVE :
-    (differenceOf 500 350 = 150) ∧
-    (differenceOf 40 10 = 30) ∧
-    (differenceOf 600 350 = 250) ∧
-    (ratioOf 10 40 = 1 / 4) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, enrolmentGap, completionGap, fundingSurplus, distributionGap, budgetSurplus, viabilityMargin, netOutputOf, outputGainOf]
+    (({ witnessSystem with distributionsPaid := 350 } :
+        PilotDesign).distributionsPaid <
+      ({ witnessSystem with distributionsPaid := 350 } :
+        PilotDesign).distributionsDue) ∧
+    (distributionGap { witnessSystem with
+      distributionsPaid := 350 } = 150) ∧
+    (¬ distributionGap { witnessSystem with
+      distributionsPaid := 350 } = 0) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [distributionGap, differenceOf, witnessSystem]
 #print axioms ProductiveFinanceTransitionPilots.distribution_shortfall_NEGATIVE
 
-/-- **Subsidy-masked gain (NEGATIVE).** Pilot output `900` against baseline
-`700` gains `200`, but subsidy `250` leaves gain net of subsidy `-50`,
-and comparison output `950` leaves comparison gap `-50`. -/
+/-- **Subsidy-masked gain (NEGATIVE).** The same pilot design with
+subsidy `250` against output gain `200` fails the unsubsidised gain
+criterion. Gain less subsidy is negative. The non-negative net gain
+leg fails. -/
 theorem subsidy_masked_gain_NEGATIVE :
-    (outputGainOf 900 700 = 200) ∧
-    (outputGainOf 900 700 - 250 = -50) ∧
-    (differenceOf 900 950 = -50) ∧
-    (netOutputOf 900 300 = 600) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [differenceOf, ratioOf, enrolmentGap, completionGap, fundingSurplus, distributionGap, budgetSurplus, viabilityMargin, netOutputOf, outputGainOf]
+    (¬ ({ witnessSystem with subsidyAmount := 250 } :
+        PilotDesign).subsidyAmount ≤
+      outputGainOf ({ witnessSystem with subsidyAmount := 250 } :
+        PilotDesign).pilotOutput
+        ({ witnessSystem with subsidyAmount := 250 } :
+          PilotDesign).baselineOutput) ∧
+    (outputGainOf ({ witnessSystem with subsidyAmount := 250 } :
+        PilotDesign).pilotOutput
+        ({ witnessSystem with subsidyAmount := 250 } :
+          PilotDesign).baselineOutput -
+      ({ witnessSystem with subsidyAmount := 250 } :
+        PilotDesign).subsidyAmount = -50) ∧
+    (¬ 0 ≤ outputGainOf ({ witnessSystem with
+        subsidyAmount := 250 } : PilotDesign).pilotOutput
+        ({ witnessSystem with subsidyAmount := 250 } :
+          PilotDesign).baselineOutput -
+      ({ witnessSystem with subsidyAmount := 250 } :
+        PilotDesign).subsidyAmount) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [outputGainOf, witnessSystem]
 #print axioms ProductiveFinanceTransitionPilots.subsidy_masked_gain_NEGATIVE
 
 /-- **Cited landed legs.** Units at stated value recovering the amount raised,
@@ -1036,6 +1068,29 @@ theorem witness_concrete :
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [enrolmentGap, completionGap, fundingSurplus, distributionGap, budgetSurplus, viabilityMargin, netOutputOf, outputGainOf, differenceOf, ratioOf, witnessSystem, issuedValueOf]
 #print axioms ProductiveFinanceTransitionPilots.witness_concrete
+
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (witnessSystem.minimumViableParticipants < witnessSystem.enrolledParticipants) ∧
+    (witnessSystem.assetCost ≤ witnessSystem.participantContribution +
+      witnessSystem.sponsorContribution + witnessSystem.reserveContribution) ∧
+    (witnessSystem.distributionsPaid ≤ witnessSystem.distributionsDue) ∧
+    (witnessSystem.enrolledParticipants * witnessSystem.adminCostPerParticipant ≤
+      witnessSystem.pilotBudget) ∧
+    (witnessSystem.baselineOutput < witnessSystem.pilotOutput) ∧
+    (0 < viabilityMargin witnessSystem) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · exact (productive_finance_transition_pilots witnessSystem (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem])).1
+#print axioms ProductiveFinanceTransitionPilots.headline_witness
 
 end
 

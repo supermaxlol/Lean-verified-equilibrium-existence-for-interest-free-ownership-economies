@@ -195,3 +195,7 @@ terms, no variable named with the lambda glyph, structure
 fields each on their own line with their own type, qualified
 `#print axioms` for every declaration (51 declarations, 51
 prints).
+
+## Priority 1 and 3 audit
+
+`release_synthesis_witness` now applies `release_synthesis` to the witness record. `version_held_not_release_NEGATIVE` changes only the minor version in that record. No release is performed. The stage stays PARTIAL.

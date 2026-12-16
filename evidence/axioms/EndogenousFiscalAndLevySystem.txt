@@ -33,3 +33,4 @@
 'EndogenousFiscalAndLevySystem.zero_base_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiscalAndLevySystem.cited_fiscal_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiscalAndLevySystem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFiscalAndLevySystem.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

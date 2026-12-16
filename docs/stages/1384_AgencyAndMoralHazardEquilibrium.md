@@ -172,3 +172,5 @@ over the witness definitions; import weight of
 47 qualified `#print axioms`, fields one per line,
 clean token audit (no sorry/admit, no lambda variable,
 no tool mentions).
+
+Fix note. `headline_witness` applies `agency_moral_hazard_equilibrium` at the witness problem. `headline_NEGATIVE` drops the threshold hypothesis. Status stays PARTIAL. OPEN: competing principals.

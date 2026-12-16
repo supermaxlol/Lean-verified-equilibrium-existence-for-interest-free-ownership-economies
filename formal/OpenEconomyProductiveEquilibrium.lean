@@ -953,6 +953,43 @@ theorem witness_concrete :
 
 #print axioms OpenEconomyProductiveEquilibrium.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (homeGoodsGapHome witnessSystem = 0) ∧
+    (foreignGoodsGapForeign witnessSystem = 0) ∧
+    (witnessSystem.foreignExportsForeign = witnessSystem.homeImportsForeign) ∧
+    (witnessSystem.foreignImportsForeign = witnessSystem.homeExportsForeign) ∧
+    (0 < witnessSystem.homePriceLevel) ∧
+    (0 < witnessSystem.foreignPriceLevel) ∧
+    (witnessSystem.nominalRate = parityRateOf witnessSystem.homePriceLevel witnessSystem.foreignPriceLevel) ∧
+    ((witnessSystem.homeOutputHome = witnessSystem.homeConsumptionHome + witnessSystem.homeInvestmentHome +
+          witnessSystem.nominalRate * homeTradeBalanceForeign witnessSystem) ∧ (witnessSystem.foreignOutputForeign =
+          witnessSystem.foreignConsumptionForeign + witnessSystem.foreignInvestmentForeign +
+          foreignTradeBalanceForeign witnessSystem) ∧ (foreignTradeBalanceForeign witnessSystem =
+          -homeTradeBalanceForeign witnessSystem) ∧ (homeOverallBalanceForeign witnessSystem +
+          foreignOverallBalanceForeign witnessSystem = 0) ∧
+      (realRateOf witnessSystem.nominalRate witnessSystem.foreignPriceLevel witnessSystem.homePriceLevel = 1) ∧
+      (witnessSystem.homeProfitHome - shareValueOf witnessSystem.foreignShareHomeAsset witnessSystem.homeProfitHome =
+        shareValueOf (1 - witnessSystem.foreignShareHomeAsset) witnessSystem.homeProfitHome) ∧
+      ((witnessSystem.homeReserveForeign + homeOverallBalanceForeign witnessSystem) + (witnessSystem.foreignReserveForeign +
+            foreignOverallBalanceForeign witnessSystem) =
+        witnessSystem.homeReserveForeign + witnessSystem.foreignReserveForeign) ∧
+      (0 < homeOverallBalanceForeign witnessSystem ↔ foreignOverallBalanceForeign witnessSystem < 0)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [homeGoodsGapHome, homeValueOf, homeTradeBalanceForeign, witnessSystem]
+  · norm_num [foreignGoodsGapForeign, foreignTradeBalanceForeign, witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [witnessSystem]
+  · norm_num [parityRateOf, witnessSystem]
+  · exact (open_economy_productive_equilibrium witnessSystem).1 (by norm_num [homeGoodsGapHome, homeValueOf, homeTradeBalanceForeign, witnessSystem]) (by norm_num [foreignGoodsGapForeign, foreignTradeBalanceForeign, witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [parityRateOf, witnessSystem])
+#print axioms OpenEconomyProductiveEquilibrium.headline_witness
+
 end
 
 end OpenEconomyProductiveEquilibrium

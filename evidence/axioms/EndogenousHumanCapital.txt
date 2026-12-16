@@ -37,3 +37,6 @@
 'EndogenousHumanCapital.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.witnessCaptureEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousHumanCapital.human_capital_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousHumanCapital.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousHumanCapital.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -829,4 +829,49 @@ theorem witness_concrete :
 
 #print axioms EndogenousInnovationAndRND.witness_concrete
 
+/-- **Headline witness.** The witness economy satisfies every
+hypothesis of `research_optimum` and
+`private_underinvestment`. Optimal research is below the
+social optimum. Research profit is maximised there.
+PARTIAL. OPEN derivation: research labour drawn from
+production labour under a resource constraint. -/
+theorem headline_witness :
+    optimalResearch witnessEconomy
+        < socialOptimalResearch witnessEconomy ∧
+    (∀ x : ℝ, researchProfit witnessEconomy x
+      ≤ researchProfit witnessEconomy
+          (optimalResearch witnessEconomy)) ∧
+    0 < optimalResearch witnessEconomy := by
+  have hopt := research_optimum (e := witnessEconomy)
+    (by norm_num [witnessEconomy])
+  have hunder := private_underinvestment
+    (e := witnessEconomy) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy, socialMarginalGain])
+    (by norm_num [witnessEconomy])
+  exact ⟨hunder.2, hopt.1,
+    hopt.2.2.2.mpr (by
+      norm_num [witnessEconomy, privateMarginalGain,
+        socialMarginalGain])⟩
+
+#print axioms EndogenousInnovationAndRND.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < researchCost`. With negative
+research cost the stated optimum does not maximise profit.
+Profit at zero research is higher. -/
+theorem headline_NEGATIVE :
+    ¬ ∀ x : ℝ,
+      researchProfit { witnessEconomy with researchCost := -1 } x
+        ≤ researchProfit
+            { witnessEconomy with researchCost := -1 }
+            (optimalResearch
+              { witnessEconomy with researchCost := -1 }) := by
+  intro h
+  have h0 := h 0
+  norm_num [researchProfit, optimalResearch,
+    privateMarginalGain, socialMarginalGain,
+    witnessEconomy] at h0
+
+#print axioms EndogenousInnovationAndRND.headline_NEGATIVE
+
 end EndogenousInnovationAndRND

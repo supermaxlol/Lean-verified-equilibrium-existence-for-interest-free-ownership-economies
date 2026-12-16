@@ -948,4 +948,21 @@ theorem witness :
 
 #print axioms EconomicEventRecognition.witness
 
+/-- **Headline witness.** Applying
+`economic_event_recognition` at the concrete package gives the
+owed decomposition. Owed is `7`. Settled is `5`. The recognition
+fraction is `1 / 2`. -/
+theorem economic_event_recognition_witness :
+    owedAt (ledgerOf witnessPackage) 0
+        = owedDone witnessPackage.book 0
+          + owedOutage witnessPackage.book 0 ∧
+      owedAt (ledgerOf witnessPackage) 0 = 7 ∧
+      settledAt (ledgerOf witnessPackage) 0 = 5 ∧
+      psiOf witnessPackage = 1 / 2 :=
+  ⟨(economic_event_recognition witnessPackage 0 witness.1).1,
+    witness.2.1, witness.2.2.1, witness.2.2.2.2.1⟩
+
+#print axioms
+  EconomicEventRecognition.economic_event_recognition_witness
+
 end EconomicEventRecognition

@@ -33,3 +33,4 @@
 'DebtIndependentMacroeconomicStabilisation.reserve_depletion_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMacroeconomicStabilisation.cited_stabilisation_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMacroeconomicStabilisation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebtIndependentMacroeconomicStabilisation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

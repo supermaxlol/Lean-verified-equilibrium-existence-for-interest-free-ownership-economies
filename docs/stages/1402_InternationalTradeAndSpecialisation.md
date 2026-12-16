@@ -144,3 +144,12 @@ headline; named-argument citations
 Audit: 992 lines, 32 declarations, 32 qualified
 `#print axioms`, fields one per line, clean token audit
 (clean of banned tokens and tool mentions).
+
+## Headline witness fix
+
+- `headline_witness`: the concrete witness record satisfies every headline
+  hypothesis. Each hypothesis is a stated conjunct.
+  The last leg applies the headline theorem at that
+  record. Evaluating a definition at numbers does not
+  count as this witness.
+- Label stays PARTIAL. OPEN gaps stay as stated above.

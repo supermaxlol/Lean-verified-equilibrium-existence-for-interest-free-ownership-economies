@@ -101,3 +101,7 @@ so the integration build and axiom harvest are the first full
 compiler check. Main risks are the cited-bundle restatements in
 `cited_propagation_and_local` matching their sources exactly and
 the witness `norm_num`/`fin_cases` computations.
+
+## Priority 1 and 3 audit
+
+`clearing_headline_witness` now applies uniqueness, total rent and shortfall to the two tied node clearings. `rent_split_not_pinned_NEGATIVE` keeps the same chain and varies only the rent split.

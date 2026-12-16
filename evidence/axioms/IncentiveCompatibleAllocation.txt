@@ -30,3 +30,5 @@
 'IncentiveCompatibleAllocation.cited_mechanism_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncentiveCompatibleAllocation.witnessProblem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncentiveCompatibleAllocation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncentiveCompatibleAllocation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncentiveCompatibleAllocation.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

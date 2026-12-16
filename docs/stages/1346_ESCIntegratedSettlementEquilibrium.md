@@ -132,3 +132,13 @@ state.
   `J`, `adm`/`upholds`/`closed`); landed signature drift would
   surface here first. Imports pull a large transitive cone;
   build time, not correctness, is the risk there.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `esc_integrated_settlement_equilibrium_witness` applies the headline at the concrete package. Ledger receipts are `5`. Owed is `7`.
+
+NEGATIVE. Six named negatives cover gates, ledger cash, duplication, gaps, escrow, and shares.
+
+OPEN remainder. Settlement hypotheses remain supplied. No complete economy claim is made.

@@ -12,3 +12,4 @@
 'FirmOperatorJointOptimality.witness_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmOperatorJointOptimality.tieEnv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmOperatorJointOptimality.joint_not_pinned_at_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmOperatorJointOptimality.joint_pinned_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

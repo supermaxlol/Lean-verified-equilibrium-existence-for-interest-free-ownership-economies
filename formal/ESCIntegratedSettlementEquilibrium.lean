@@ -982,4 +982,23 @@ theorem witness :
 
 #print axioms ESCIntegratedSettlementEquilibrium.witness
 
+/-- **Headline witness.** Applying
+`esc_integrated_settlement_equilibrium` at the concrete package
+gives equilibrium receipts equal to ledger receipts. Ledger
+receipts are `5`. Owed is `7`. The recognition fraction is
+`1 / 2`. -/
+theorem esc_integrated_settlement_equilibrium_witness :
+    witnessPackage.equilibrium.receipts
+        = ledgerReceipts witnessPackage.ledger 0 ∧
+      ledgerReceipts witnessPackage.ledger 0 = 5 ∧
+      owedAt witnessPackage.ledger 0 = 7 ∧
+      psiOf witnessPackage = 1 / 2 :=
+  ⟨(esc_integrated_settlement_equilibrium witnessPackage 0
+      witness.1).2.2.1,
+    witness.2.2.2.2.1, witness.2.1,
+    witness.2.2.2.2.2.2.1⟩
+
+#print axioms
+  ESCIntegratedSettlementEquilibrium.esc_integrated_settlement_equilibrium_witness
+
 end ESCIntegratedSettlementEquilibrium

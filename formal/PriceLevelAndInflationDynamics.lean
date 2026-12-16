@@ -1029,4 +1029,54 @@ theorem witness_concrete : 0 < witnessEconomy.moneyStock ∧
 
 #print axioms PriceLevelAndInflationDynamics.witness_concrete
 
+/-- **Headline.** This joins the main price level legs.
+Price formation, inflation dynamics and nominal anchors hold
+together.
+PARTIAL. OPEN derivation: velocity and expectations formed
+inside the economy. -/
+theorem price_headline {e : PriceEconomy}
+    (hM : 0 < e.moneyStock) (hY : 0 < e.realOutput)
+    (hV : 0 < e.velocity) (hmu : -1 < e.moneyGrowth)
+    (hg : -1 < e.outputGrowth)
+    (hnu : -1 < e.velocityGrowth) :
+    0 < priceLevel e ∧
+    priceLevel e * e.realOutput
+      = e.moneyStock * e.velocity ∧
+    0 < inflationFactor e ∧
+    inflationRate { e with moneyGrowth := requiredMoneyGrowth e }
+      = e.targetInflation ∧
+    priceLevel { e with moneyStock := anchorMoneyStock e }
+      = e.anchorPriceLevel :=
+  ⟨(price_level_formation (e := e) hM hY hV).1,
+    (price_level_formation (e := e) hM hY hV).2.1,
+    (inflation_dynamics (e := e) hM hY hV hmu hg hnu).1,
+    (nominal_anchors (e := e) hY hV hg hnu).1,
+    (nominal_anchors (e := e) hY hV hg hnu).2.2.1⟩
+
+#print axioms PriceLevelAndInflationDynamics.price_headline
+
+/-- **Headline witness.** The witness economy satisfies every
+headline hypothesis. -/
+theorem headline_witness :
+    0 < priceLevel witnessEconomy ∧
+    0 < inflationFactor witnessEconomy :=
+  let h := price_headline (e := witnessEconomy)
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  ⟨h.1, h.2.2.1⟩
+
+#print axioms PriceLevelAndInflationDynamics.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < moneyStock`. With negative money
+stock the price level is not positive. -/
+theorem headline_NEGATIVE :
+    ¬ 0 < priceLevel { witnessEconomy with moneyStock := -400 } := by
+  norm_num [priceLevel, witnessEconomy]
+
+#print axioms PriceLevelAndInflationDynamics.headline_NEGATIVE
+
 end PriceLevelAndInflationDynamics

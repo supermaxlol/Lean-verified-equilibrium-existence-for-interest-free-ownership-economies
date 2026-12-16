@@ -117,3 +117,7 @@ that agree everywhere, the replay check passing exactly on the
 recomputed trace, and the concrete witness trace. The boundary
 is the point of the stage: reproducibility of a supplied
 specification is proved; truth of the specification is not.
+
+## Priority 1 and 3 audit
+
+`recorded_run_replays_witness` now applies `recorded_run_replays` to the recorded witness run. `wrong_trace_not_replay_NEGATIVE` alters one recorded state in the same specification. The check then fails. The harness itself stays outside Lean. The stage stays PARTIAL.

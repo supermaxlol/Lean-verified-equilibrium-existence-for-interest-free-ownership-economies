@@ -922,6 +922,20 @@ theorem witness_concrete :
 
 #print axioms DebtIndependentMacroeconomicStabilisation.witness_concrete
 
+/-- **Headline witness.** The concrete record below satisfies
+every headline hypothesis. The last leg is the headline
+conclusion at that record. It is obtained by applying the
+headline theorem. It is not obtained by evaluating a
+definition at numbers. -/
+theorem headline_witness :
+    (outputGap witnessSystem ≤ stabilisationCapacity witnessSystem) ∧
+    (residualGap witnessSystem = 0 ∧
+      supportUsed witnessSystem = outputGap witnessSystem) := by
+  refine ⟨?_, ?_⟩
+  · norm_num [outputGap, stabilisationCapacity, gapOf, levyProceeds, witnessSystem]
+  · exact (debt_independent_macroeconomic_stabilisation witnessSystem).1 (by norm_num [outputGap, stabilisationCapacity, gapOf, levyProceeds, witnessSystem])
+#print axioms DebtIndependentMacroeconomicStabilisation.headline_witness
+
 end
 
 end DebtIndependentMacroeconomicStabilisation

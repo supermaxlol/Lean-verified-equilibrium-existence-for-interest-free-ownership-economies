@@ -143,3 +143,5 @@ sources exactly (especially `distribution_total` instance/
 sum form and named-argument filling); witness `norm_num`
 over the equilibrium disjunctions. 35 declarations, 35
 qualified `#print axioms`, count-matched.
+
+Fix note. `headline_witness` applies `settlement_equilibrium_bundle` at the witness economy. `headline_NEGATIVE` drops the acceptance benefit hypothesis. Status stays PARTIAL. OPEN: acceptance benefit from network formation.

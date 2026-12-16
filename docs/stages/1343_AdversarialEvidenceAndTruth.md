@@ -117,3 +117,13 @@ any number about a real meter, audit market or attester set.
   compiling).
 - Possible unused-variable linter warnings on headline hypotheses consumed
   only through legs.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `witness_values_and_hypotheses` already applies `truth_boundary_one_package` at the concrete package.
+
+NEGATIVE. Five package negatives cover quality, cost, attesters, audit finance, and recognition.
+
+OPEN remainder. Evidence hypotheses remain supplied as a package.

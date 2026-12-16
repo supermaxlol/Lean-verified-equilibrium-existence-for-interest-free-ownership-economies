@@ -30,3 +30,4 @@
 'CanonicalEconomicState.coherence_not_from_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalEconomicState.claims_not_determined_by_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalEconomicState.canonicalStep_claims_not_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalEconomicState.claims_total_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

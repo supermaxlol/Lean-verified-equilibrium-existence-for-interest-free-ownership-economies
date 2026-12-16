@@ -182,3 +182,7 @@ Not every duplicated definition equals its canonical form — the
 unboxed budget is proved not to. No claim that wiring preserves build
 time, axiom cleanliness or truth of the wired module's statements, and
 no economic claim beyond the toolkit identifications stated.
+
+## Priority 1 and 3 audit
+
+`witness_1362` already applies `architecture_acceptance` to the clean registry. The existing NEGATIVE results use the same registry and budget model. No Lean change was needed.

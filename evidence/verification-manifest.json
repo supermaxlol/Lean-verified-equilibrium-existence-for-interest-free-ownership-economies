@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1500,
-  "audited_endpoints": 13977,
+  "audited_endpoints": 14079,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "HeterogeneousOverlapBridge": {
@@ -22023,9 +22023,9 @@
       "stage": 1317,
       "title": "CANONICAL_ECONOMIC_STATE",
       "source": "formal/CanonicalEconomicState.lean",
-      "source_sha256": "0bfd0e5912dfd45a7bc98ff8cb2da8bcd74411574872e1d6a68c60edde31d7f9",
+      "source_sha256": "0c1b63c011089cf85e6d137d31ce246112dc6164e04e42fc2e64c51882a2e7f1",
       "audit_log": "evidence/axioms/CanonicalEconomicState.txt",
-      "audit_log_sha256": "ccf4dfda7241778212372807d1fdd100733739f86c66a10678fb630d75092c3c",
+      "audit_log_sha256": "95c92aa0bd3196c478c2c4c913b6ad29dcacf962936d6255306ab4de0dcd5db5",
       "audited_declarations": [
         "CanonicalEconomicState.State",
         "CanonicalEconomicState.capital",
@@ -22058,7 +22058,8 @@
         "CanonicalEconomicState.projection_not_injective",
         "CanonicalEconomicState.coherence_not_from_projection",
         "CanonicalEconomicState.claims_not_determined_by_ownership",
-        "CanonicalEconomicState.canonicalStep_claims_not_pinned"
+        "CanonicalEconomicState.canonicalStep_claims_not_pinned",
+        "CanonicalEconomicState.claims_total_witness"
       ],
       "lint_warnings": 0
     },
@@ -22066,7 +22067,7 @@
       "stage": 1318,
       "title": "HOUSEHOLD_OPTIMALITY_BINDING",
       "source": "formal/HouseholdOptimalityBinding.lean",
-      "source_sha256": "c1943c2e8a825899c7efbe688da2ae560114a7258740ddc039811ff7b13188a8",
+      "source_sha256": "11cdcf4029c60fbf36ad453ba58730c3295866853f5a5ac36a6efca5aa2f36b4",
       "audit_log": "evidence/axioms/HouseholdOptimalityBinding.txt",
       "audit_log_sha256": "67437d1021168113faa6300bd3d32dfa97a810c4b0d6bea5ca6b625267bb0cf4",
       "audited_declarations": [
@@ -22088,9 +22089,9 @@
       "stage": 1319,
       "title": "FIRM_OPERATOR_JOINT_OPTIMALITY",
       "source": "formal/FirmOperatorJointOptimality.lean",
-      "source_sha256": "192a8145da6e0082b7c3d3247dbc140be1061cfb01b8b8fb9e38c05fb06dae0d",
+      "source_sha256": "4a883d8eaf516fdb400b6c4d5f59f97a865d814ff061b0ff675b474c6523bb7c",
       "audit_log": "evidence/axioms/FirmOperatorJointOptimality.txt",
-      "audit_log_sha256": "df0bb23f175478cfe2c0166182709df6fb7008376b33e992787c67a41f69988f",
+      "audit_log_sha256": "271754b2133a2ba30574b4bcd9bc96dc32df1a4681a4fe1bc42a33ce4e4a7363",
       "audited_declarations": [
         "FirmOperatorJointOptimality.Environment",
         "FirmOperatorJointOptimality.Choice",
@@ -22105,7 +22106,8 @@
         "FirmOperatorJointOptimality.witness_nash",
         "FirmOperatorJointOptimality.witness_joint",
         "FirmOperatorJointOptimality.tieEnv",
-        "FirmOperatorJointOptimality.joint_not_pinned_at_tie"
+        "FirmOperatorJointOptimality.joint_not_pinned_at_tie",
+        "FirmOperatorJointOptimality.joint_pinned_witness"
       ],
       "lint_warnings": 0
     },
@@ -22113,7 +22115,7 @@
       "stage": 1320,
       "title": "ENDOGENOUS_FACTOR_PRICE_CLEARING",
       "source": "formal/EndogenousFactorPriceClearing.lean",
-      "source_sha256": "515eed03c8234c82f0bd1a10133a9fec8ae965d05525f772067d0368811a4fb3",
+      "source_sha256": "6716b19d93818a968ae7ab42dea5fc2382df343686e5acd7e0e57c805a0bb568",
       "audit_log": "evidence/axioms/EndogenousFactorPriceClearing.txt",
       "audit_log_sha256": "4cf7abb65bc02947fc2ba28663e54fc9956be0dff11f1f4ccb1ea070072f4030",
       "audited_declarations": [
@@ -22138,7 +22140,7 @@
       "stage": 1321,
       "title": "DETERMINISTIC_ENDOGENOUS_EQUILIBRIUM",
       "source": "formal/DeterministicEndogenousEquilibrium.lean",
-      "source_sha256": "0caeed35ba1401f02f3471536c3c96b42464b06975259663d7ef2d9433de38a9",
+      "source_sha256": "72b68979c6638d9622df91bb36453c7ad116167f17cb7fda44a349438c456d05",
       "audit_log": "evidence/axioms/DeterministicEndogenousEquilibrium.txt",
       "audit_log_sha256": "e5e5c410f7623d95b03ef4d3b38adaea6be7db891d14605e3fccf0dea4ca5dbf",
       "audited_declarations": [
@@ -22164,7 +22166,7 @@
       "stage": 1322,
       "title": "ECONOMICALLY_ADMISSIBLE_DOMAIN",
       "source": "formal/EconomicallyAdmissibleDomain.lean",
-      "source_sha256": "802586683dade22c8a3e2f216a8f5e78b916e694ecfcf5155c8cb12bb2ef4db9",
+      "source_sha256": "b2e59021f61df28b3d9fc6cd557c0e46c8e59146c8d5ef6f081c37c657ddc418",
       "audit_log": "evidence/axioms/EconomicallyAdmissibleDomain.txt",
       "audit_log_sha256": "08d3366db3f526f5c9942e84c8270cac539e7d152ac46086958ca9c04fa30e9b",
       "audited_declarations": [
@@ -22200,7 +22202,7 @@
       "stage": 1323,
       "title": "VIABILITY_AND_DOMAIN_BOUNDS",
       "source": "formal/ViabilityAndDomainBounds.lean",
-      "source_sha256": "996f7e4ed2eec141f1c066ecaf7b661a0cfd77ff3003f0d397d949f965b8cd86",
+      "source_sha256": "e6c4f211c10fe37522b650ddcf557df41afc69c6cabba30ff4d6e1baee500632",
       "audit_log": "evidence/axioms/ViabilityAndDomainBounds.txt",
       "audit_log_sha256": "020fb846b6135465dee8c4d75190a9e5e743d3533fc5f68f582f00b72cf95648",
       "audited_declarations": [
@@ -22241,7 +22243,7 @@
       "stage": 1324,
       "title": "WHOLE_DOMAIN_SUCCESSOR_CLOSURE",
       "source": "formal/WholeDomainSuccessorClosure.lean",
-      "source_sha256": "6ec98c569b6a82a3775d88406ee4140e3161df6ccf65b95c3469df20adadd075",
+      "source_sha256": "24221682d04cfac9007b14bb9ac294d925d879bf1361ae97a2895f46b3cfe918",
       "audit_log": "evidence/axioms/WholeDomainSuccessorClosure.txt",
       "audit_log_sha256": "5454524373357350460cd10a5b4ebfa9e3e552eea3683e2389aba84ded277222",
       "audited_declarations": [
@@ -22288,7 +22290,7 @@
       "stage": 1325,
       "title": "EQUILIBRIUM_CORRESPONDENCE_REGULARITY",
       "source": "formal/EquilibriumCorrespondenceRegularity.lean",
-      "source_sha256": "3a6aadc2d8e22944935453022bd6c97f8181caba45c4a47f9c220955639172fb",
+      "source_sha256": "b33633bc6668d2f77380c34efde28f3c14cd1b552997b40b11960c18c09f29ff",
       "audit_log": "evidence/axioms/EquilibriumCorrespondenceRegularity.txt",
       "audit_log_sha256": "0c4d2b4f1f713f683824c3a9ce8bf740ade34430337ecc1c3424eb533edcbc05",
       "audited_declarations": [
@@ -22327,7 +22329,7 @@
       "stage": 1326,
       "title": "FINITE_HORIZON_ENDOGENOUS_EXISTENCE",
       "source": "formal/FiniteHorizonEndogenousExistence.lean",
-      "source_sha256": "415884aac4e23f0d83c11f891ad0730985a1b48a73a39531fada932e2c806660",
+      "source_sha256": "1a3d0e9b66f581159305a0c7b02e597d1f40b434ccba6729c0d862ddef2aae14",
       "audit_log": "evidence/axioms/FiniteHorizonEndogenousExistence.txt",
       "audit_log_sha256": "7289e8db89f2e9fbc5bbe1151747c3a74fc4954c1ef80bb77effe64aa2e29fb4",
       "audited_declarations": [
@@ -22357,7 +22359,7 @@
       "stage": 1327,
       "title": "UNIFORM_FINITE_HORIZON_BOUNDS",
       "source": "formal/UniformFiniteHorizonBounds.lean",
-      "source_sha256": "e8ee1a52a54e979f198b9457ef327002b825f93e92cdcba93729d50c46a60748",
+      "source_sha256": "2df87bf4e0a6a39f955e4ccde907eebb724015b2d4aab83b44340d9cfdc924a1",
       "audit_log": "evidence/axioms/UniformFiniteHorizonBounds.txt",
       "audit_log_sha256": "b936d6a31088a9e9c0b4bc50d1f5286860b838184197d2332c59255259705ce5",
       "audited_declarations": [
@@ -22408,9 +22410,9 @@
       "stage": 1329,
       "title": "FUNDAMENTAL_CLAIM_VALUATION",
       "source": "formal/FundamentalClaimValuation.lean",
-      "source_sha256": "8d5db37cfd6bbd17ee74315a075747b59cd790951e46536c6b0a63b1440ebcdc",
+      "source_sha256": "fa0eb6caf4470fdecf5c3fe271497e7fd4ebe093df8c7bcf43df954f2f5915db",
       "audit_log": "evidence/axioms/FundamentalClaimValuation.txt",
-      "audit_log_sha256": "766abee0fda9ccd2791e307be7e391bd4b4a559b2804bb137ede3107cf1881e9",
+      "audit_log_sha256": "60d11207ceb91b2ea364172cbc0a46f3de742b953875bc3c0e7305f684375702",
       "audited_declarations": [
         "FundamentalClaimValuation.requiredDividend",
         "FundamentalClaimValuation.dividend_nonneg_of_regime",
@@ -22422,7 +22424,8 @@
         "FundamentalClaimValuation.bubble_boundary",
         "FundamentalClaimValuation.bubble_boundary_negative",
         "FundamentalClaimValuation.distinct_patience_not_both_priced",
-        "FundamentalClaimValuation.fundamental_witness"
+        "FundamentalClaimValuation.fundamental_witness",
+        "FundamentalClaimValuation.pricing_iff_required_witness"
       ],
       "lint_warnings": 0
     },
@@ -22452,7 +22455,7 @@
       "stage": 1331,
       "title": "INFINITE_REPRODUCING_ECONOMY",
       "source": "formal/InfiniteReproducingEconomy.lean",
-      "source_sha256": "4a27c5e2df94ff5d41bac18e32715443e76c0e636280221ac605515fbeba163a",
+      "source_sha256": "fecf4cce7c6a149b9aabb53011c356475ba9c4454ca7abd6ad7542ba2d0d7655",
       "audit_log": "evidence/axioms/InfiniteReproducingEconomy.txt",
       "audit_log_sha256": "b3489d571e7d65c14733193186d8670005c4f4665384a8aa4c4ebc26ac6c769c",
       "audited_declarations": [
@@ -22473,7 +22476,7 @@
       "stage": 1332,
       "title": "COMPACT_STOCHASTIC_CAPITAL_STATE",
       "source": "formal/CompactStochasticCapitalState.lean",
-      "source_sha256": "bb489c91dcc42277f1e27979728e39532de4221597867d44961794258c1c64e5",
+      "source_sha256": "8189afaed9cec6c8a958792a5a4c080c677f061123a708969deeb189b78369e1",
       "audit_log": "evidence/axioms/CompactStochasticCapitalState.txt",
       "audit_log_sha256": "8db81d206abd924c0dc26e1cc30010e0e4569c23d001479d5e3bb7a14043ddee",
       "audited_declarations": [
@@ -22760,9 +22763,9 @@
       "stage": 1339,
       "title": "GOVERNANCE_PRODUCTION_FEEDBACK",
       "source": "formal/GovernanceProductionFeedback.lean",
-      "source_sha256": "b2d0e6ae83c6437d963cf50a7789b9b867f08381eb10da081bf6d937bb668777",
+      "source_sha256": "a945db8a57ce3e1f852b1dfc18663bafe45e7f2b6be3a91bee6c2bbafe5541e4",
       "audit_log": "evidence/axioms/GovernanceProductionFeedback.txt",
-      "audit_log_sha256": "9ccf19611bce81f700babb60b9abe29f364f92edf4d1c2dace8e24bc99681a94",
+      "audit_log_sha256": "064f05724a1e2a49da996551b8ba3d54c7990240930440fe2dbfcfbcbe75fc92",
       "audited_declarations": [
         "GovernanceProductionFeedback.FeedbackClosure",
         "GovernanceProductionFeedback.singletonMenu",
@@ -22784,7 +22787,8 @@
         "GovernanceProductionFeedback.access_preference_blind_negative",
         "GovernanceProductionFeedback.negative_constant_governance",
         "GovernanceProductionFeedback.feedback_closure_witness",
-        "GovernanceProductionFeedback.governed_feedback_witness"
+        "GovernanceProductionFeedback.governed_feedback_witness",
+        "GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure_witness"
       ],
       "lint_warnings": 0
     },
@@ -22875,7 +22879,7 @@
       "stage": 1342,
       "title": "ECONOMIC_EVENT_RECOGNITION",
       "source": "formal/EconomicEventRecognition.lean",
-      "source_sha256": "4984e6fd3170ea569a44ecb129fbeffb72d3bdf3cd4acca488ed4ff7f8916d8e",
+      "source_sha256": "fd8b966e78027803d8b057e7557060fa8d144ac7a66b3b8ef348497886f39835",
       "audit_log": "evidence/axioms/EconomicEventRecognition.txt",
       "audit_log_sha256": "53e21240be471406ad1754a1db5b29aa20292df9f3ec5110763b26ce9a877619",
       "audited_declarations": [
@@ -22969,7 +22973,7 @@
       "stage": 1344,
       "title": "STATE_CONTINGENT_CONTRACT_FORMATION",
       "source": "formal/StateContingentContractFormation.lean",
-      "source_sha256": "1e9d7a50e379112cfa83f78b7944bfa13b732135f741bfb0bf3e1036e89d154d",
+      "source_sha256": "7dc662e3a8e2dbd77c7c82713f173902884eec3705cf641755cb8d95b7eedd99",
       "audit_log": "evidence/axioms/StateContingentContractFormation.txt",
       "audit_log_sha256": "5c4b7f75d202b39b76c6d6a82d9e2f70af0f00cddfca2a74496470736c7533a8",
       "audited_declarations": [
@@ -23070,7 +23074,7 @@
       "stage": 1346,
       "title": "ESC_INTEGRATED_SETTLEMENT_EQUILIBRIUM",
       "source": "formal/ESCIntegratedSettlementEquilibrium.lean",
-      "source_sha256": "76870f278aacbfe145ec1684447436ea1387612fee726acddd3bd2342675a65e",
+      "source_sha256": "de7e676361b4c7f9008c0c459f2d7c1db6e96d95890957529545dd31a54dcf2b",
       "audit_log": "evidence/axioms/ESCIntegratedSettlementEquilibrium.txt",
       "audit_log_sha256": "d479d5156308c86d5ba18708d27a2bf0c8072e1dd8fbb7cab66d4285eda2c2c0",
       "audited_declarations": [
@@ -23186,9 +23190,9 @@
       "stage": 1348,
       "title": "ENDOGENOUS_FACTOR_AND_GOODS_PRICES",
       "source": "formal/EndogenousFactorAndGoodsPrices.lean",
-      "source_sha256": "32b8f9dd71f81026504fac5675a765814259908381d434d0587040bed4131227",
+      "source_sha256": "0794e8ebb207df909f06b530bbb8bf796dd41020c587984f770d38070ca2bbb4",
       "audit_log": "evidence/axioms/EndogenousFactorAndGoodsPrices.txt",
-      "audit_log_sha256": "7c8d422596f745112681582b2a6bd7a88f9dea5973f37de72d0af81583b329e2",
+      "audit_log_sha256": "5a12ad8e4aa4e349954704f35684dfa50ba392cf044f1dc66beef1043acbe5f8",
       "audited_declarations": [
         "EndogenousFactorAndGoodsPrices.VectorPriceClearing",
         "EndogenousFactorAndGoodsPrices.vecMul_nonneg",
@@ -23213,7 +23217,8 @@
         "EndogenousFactorAndGoodsPrices.DerivedPricePackage",
         "EndogenousFactorAndGoodsPrices.derived_package_exists",
         "EndogenousFactorAndGoodsPrices.witness_derived_prices",
-        "EndogenousFactorAndGoodsPrices.witness_derived_package"
+        "EndogenousFactorAndGoodsPrices.witness_derived_package",
+        "EndogenousFactorAndGoodsPrices.derived_package_exists_witness"
       ],
       "lint_warnings": 0
     },
@@ -23221,9 +23226,9 @@
       "stage": 1349,
       "title": "FIRM_ENTRY_EXIT_AND_CAPACITY",
       "source": "formal/FirmEntryExitAndCapacity.lean",
-      "source_sha256": "ab49335f79f03a7437b73c62a56643f928311e96760ee9f1b3f94049fa53b9f1",
+      "source_sha256": "91456a8c8bbb19d9e4d811a8aae6da4cf8ac02ee45142659c40b9f3d13ccefe5",
       "audit_log": "evidence/axioms/FirmEntryExitAndCapacity.txt",
-      "audit_log_sha256": "a3a09e13c8047eee37436264ec0f1a764efe43882f209b4991f93a7d23f9bd08",
+      "audit_log_sha256": "66de3a200c5223f46123b15668026745eb7854bf3b23a3b6058d5ee3b240d715",
       "audited_declarations": [
         "FirmEntryExitAndCapacity.FirmCapacityEq",
         "FirmEntryExitAndCapacity.firm_capacity_eq_clears",
@@ -23250,7 +23255,8 @@
         "FirmEntryExitAndCapacity.entry_active_set_not_pinned_NEGATIVE",
         "FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline",
         "FirmEntryExitAndCapacity.witness_1349",
-        "FirmEntryExitAndCapacity.witness_1349_accounts"
+        "FirmEntryExitAndCapacity.witness_1349_accounts",
+        "FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -23258,9 +23264,9 @@
       "stage": 1350,
       "title": "NETWORK_CLEARING_AND_BOTTLENECKS",
       "source": "formal/NetworkClearingAndBottlenecks.lean",
-      "source_sha256": "32e7f70ebe324fe179c7c1b85414fda6285894d0432b89517d1aeca0f40a10ca",
+      "source_sha256": "fe1d387521895dfd5bacef0c39fdc77dbd15292201bd666589d3a76cc357513c",
       "audit_log": "evidence/axioms/NetworkClearingAndBottlenecks.txt",
-      "audit_log_sha256": "a98c2d50a4a1839c12d59525e53e14d04b9cfc5620f01d115a31036fe294ccfa",
+      "audit_log_sha256": "aed182f9d36c22d6857ee538b400370037d19a5f108da2ac500ecb84c45c4d90",
       "audited_declarations": [
         "NetworkClearingAndBottlenecks.SupplyChain",
         "NetworkClearingAndBottlenecks.Clearing",
@@ -23272,7 +23278,8 @@
         "NetworkClearingAndBottlenecks.rent_split_not_pinned_NEGATIVE",
         "NetworkClearingAndBottlenecks.cited_propagation_and_local",
         "NetworkClearingAndBottlenecks.twoNodeChain",
-        "NetworkClearingAndBottlenecks.witness_two_node"
+        "NetworkClearingAndBottlenecks.witness_two_node",
+        "NetworkClearingAndBottlenecks.clearing_headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -23315,9 +23322,9 @@
       "stage": 1352,
       "title": "ENDOGENOUS_WEALTH_DISTRIBUTION",
       "source": "formal/EndogenousWealthDistribution.lean",
-      "source_sha256": "c3f607f177e887db1cd026355a1025a881042acec848e7bf2f6cade9d51d6ff4",
+      "source_sha256": "eb8cfc43e069fe8f74aa5ec061ebe5189714420aebb370c9273302477304e3f5",
       "audit_log": "evidence/axioms/EndogenousWealthDistribution.txt",
-      "audit_log_sha256": "6221d00ec4bf2913448ecd65e65928d03cc90292beec7ddccfe6e82e31b47f7c",
+      "audit_log_sha256": "bf774433ab86010bf427db706f2b155da934feb7921cf0b62d08452c2f8e9bf3",
       "audited_declarations": [
         "EndogenousWealthDistribution.wealthOf",
         "EndogenousWealthDistribution.Regime",
@@ -23344,7 +23351,8 @@
         "EndogenousWealthDistribution.small_levy_does_not_prevent_concentration_NEGATIVE",
         "EndogenousWealthDistribution.floor_on_one_holder_NEGATIVE",
         "EndogenousWealthDistribution.levy_rate_not_selected_NEGATIVE",
-        "EndogenousWealthDistribution.witness_distribution"
+        "EndogenousWealthDistribution.witness_distribution",
+        "EndogenousWealthDistribution.long_run_distribution_characterisation_witness"
       ],
       "lint_warnings": 0
     },
@@ -23352,9 +23360,9 @@
       "stage": 1353,
       "title": "HETEROGENEOUS_HOUSEHOLD_WELFARE",
       "source": "formal/HeterogeneousHouseholdWelfare.lean",
-      "source_sha256": "9676a0f7e6cd1a4c52340770eb5396b21b4e2ee52e63392f3ee891b3b1b998df",
+      "source_sha256": "7a774957b312903f46a89542ae2ba07f24b16019bc0b72e7e8a20200dac4e0aa",
       "audit_log": "evidence/axioms/HeterogeneousHouseholdWelfare.txt",
-      "audit_log_sha256": "938baa2188c2d8b7c346b3cda80ada936f17ebff98e86aad440316c548856261",
+      "audit_log_sha256": "99ba352fb0e9ca70f79159aa6ac6b6b27f15fcf25cea475176a6b71386c4017d",
       "audited_declarations": [
         "HeterogeneousHouseholdWelfare.HouseholdTypes",
         "HeterogeneousHouseholdWelfare.ParetoDominates",
@@ -23386,7 +23394,8 @@
         "HeterogeneousHouseholdWelfare.witnessBaseline",
         "HeterogeneousHouseholdWelfare.witnessReform",
         "HeterogeneousHouseholdWelfare.witnessCompensated",
-        "HeterogeneousHouseholdWelfare.witness_two_types"
+        "HeterogeneousHouseholdWelfare.witness_two_types",
+        "HeterogeneousHouseholdWelfare.pareto_headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -23394,9 +23403,9 @@
       "stage": 1354,
       "title": "SOCIAL_CHOICE_AND_WELFARE_CRITERIA",
       "source": "formal/SocialChoiceAndWelfareCriteria.lean",
-      "source_sha256": "fbcc766622d345327781c3940741ecdd938b38cf8359db0bf39c78f13a6db905",
+      "source_sha256": "c2a2deddf92f03b0d3dea2a4dabb30b8630b21412ac461fa10587079c84785c0",
       "audit_log": "evidence/axioms/SocialChoiceAndWelfareCriteria.txt",
-      "audit_log_sha256": "9679b34c8c789d58a11b7b75fa6bb777ed15a001bff90de8f8b23fab91569c04",
+      "audit_log_sha256": "fe565c8303129bf7ce70e157e8da1af0086a8a24a2fe1ffe8c15a693a645c250",
       "audited_declarations": [
         "SocialChoiceAndWelfareCriteria.Criterion",
         "SocialChoiceAndWelfareCriteria.ParetoWeak",
@@ -23422,7 +23431,8 @@
         "SocialChoiceAndWelfareCriteria.cited_welfare_sign_flip",
         "SocialChoiceAndWelfareCriteria.cited_frontier_no_scalar_ranking",
         "SocialChoiceAndWelfareCriteria.majority_cycle_no_score_NEGATIVE",
-        "SocialChoiceAndWelfareCriteria.witness_criteria"
+        "SocialChoiceAndWelfareCriteria.witness_criteria",
+        "SocialChoiceAndWelfareCriteria.pareto_agreement_witness"
       ],
       "lint_warnings": 0
     },
@@ -23524,9 +23534,9 @@
       "stage": 1357,
       "title": "UNIFIED_BOUNDARY_AND_FAILURE_ATLAS",
       "source": "formal/UnifiedBoundaryAndFailureAtlas.lean",
-      "source_sha256": "11a80b39552a0a682a5cb4e858e4cc27852f0f8cbeb6e7e59ad4034bc68af3b6",
+      "source_sha256": "0ae04505bc0f9d51d83b447be02c9ee75fbbc099b210013e4f2de4ea3b77dc05",
       "audit_log": "evidence/axioms/UnifiedBoundaryAndFailureAtlas.txt",
-      "audit_log_sha256": "e2855b808b8077919ffc899da69e2bd1a3addcc8a94ad3a7b21fa8304395005f",
+      "audit_log_sha256": "a43a8dd557597fd6f220a6fea935eb6ed0394793686f7d1a84807eec92d94708",
       "audited_declarations": [
         "UnifiedBoundaryAndFailureAtlas.ViabilityLeg",
         "UnifiedBoundaryAndFailureAtlas.FailureMode",
@@ -23583,7 +23593,8 @@
         "UnifiedBoundaryAndFailureAtlas.cited_recognition_shortfall",
         "UnifiedBoundaryAndFailureAtlas.cited_governance_cycle",
         "UnifiedBoundaryAndFailureAtlas.atlas_package",
-        "UnifiedBoundaryAndFailureAtlas.witness_atlas"
+        "UnifiedBoundaryAndFailureAtlas.witness_atlas",
+        "UnifiedBoundaryAndFailureAtlas.atlas_package_witness"
       ],
       "lint_warnings": 0
     },
@@ -23729,9 +23740,9 @@
       "stage": 1360,
       "title": "EMPIRICAL_IDENTIFICATION_AND_CALIBRATION",
       "source": "formal/EmpiricalIdentificationAndCalibration.lean",
-      "source_sha256": "8e3f53232f0d332d4e0d94e9bed8946780151cb2fd87fa2dc4b3b0b88d3fd0b1",
+      "source_sha256": "ea0f81418d81176c3e1f0023c61bf4515a8432bf0adb9746ed8b34e0097130c0",
       "audit_log": "evidence/axioms/EmpiricalIdentificationAndCalibration.txt",
-      "audit_log_sha256": "00dc98a7be3a11eab3b31c77e0a6cc2ca1613cd3c4fb0d4c0fafdc1409ce3cf0",
+      "audit_log_sha256": "c296a2116488498f558e83c953dda778abdf2220419bda377ff461c34fcfb23b",
       "audited_declarations": [
         "EmpiricalIdentificationAndCalibration.IdentificationFibre",
         "EmpiricalIdentificationAndCalibration.mem_fibre_iff",
@@ -23747,7 +23758,9 @@
         "EmpiricalIdentificationAndCalibration.consistent_not_confirmed",
         "EmpiricalIdentificationAndCalibration.regime_not_identified_from_observables",
         "EmpiricalIdentificationAndCalibration.nothing_in_hand_status",
-        "EmpiricalIdentificationAndCalibration.calibration_witness"
+        "EmpiricalIdentificationAndCalibration.calibration_witness",
+        "EmpiricalIdentificationAndCalibration.calibration_bounds_witness",
+        "EmpiricalIdentificationAndCalibration.outside_band_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -23755,9 +23768,9 @@
       "stage": 1361,
       "title": "REPRODUCIBLE_ECONOMIC_EXPERIMENTS",
       "source": "formal/ReproducibleEconomicExperiments.lean",
-      "source_sha256": "f343bff8a9d510768dbb26476e2a534162f2b420fbfe7827aec29beb61b340af",
+      "source_sha256": "73fcaa4b877d44ce546ffb48385aead381dabd213dd0c67b7ce098ecf47ee229",
       "audit_log": "evidence/axioms/ReproducibleEconomicExperiments.txt",
-      "audit_log_sha256": "cb0e6a3f5432d84ca04cd0e0302402fbd7cd824cabc0c7082057c53f98c3f798",
+      "audit_log_sha256": "00091b14c8c326f7cd26fd83f6ff8005e7b788162293af7e01adda186ff1d99a",
       "audited_declarations": [
         "ReproducibleEconomicExperiments.ModelVersion",
         "ReproducibleEconomicExperiments.Parameters",
@@ -23785,7 +23798,9 @@
         "ReproducibleEconomicExperiments.crashSpec",
         "ReproducibleEconomicExperiments.offPathStep",
         "ReproducibleEconomicExperiments.replay_not_truth",
-        "ReproducibleEconomicExperiments.experiment_witness"
+        "ReproducibleEconomicExperiments.experiment_witness",
+        "ReproducibleEconomicExperiments.recorded_run_replays_witness",
+        "ReproducibleEconomicExperiments.wrong_trace_not_replay_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -23866,9 +23881,9 @@
       "stage": 1363,
       "title": "GLOBAL_ASSUMPTION_AND_DEPENDENCY_AUDIT",
       "source": "formal/GlobalAssumptionAndDependencyAudit.lean",
-      "source_sha256": "249090705743a04c66eb246733f90ac1e1bc43304a2042f277d17ad99e9259a1",
+      "source_sha256": "207846beb8ae24c3c8042e53fb6ea18ce12481cb363b914d0bad9c16efe74719",
       "audit_log": "evidence/axioms/GlobalAssumptionAndDependencyAudit.txt",
-      "audit_log_sha256": "834f95ee0ac3c5cf22a3eac0b7ceabeb4463752a9cb83e031ee795bd737f14cc",
+      "audit_log_sha256": "aaf545dfd5a10a60f5f86c2960bd0c606f2dbd1aec89603e01a369472e54ba7f",
       "audited_declarations": [
         "GlobalAssumptionAndDependencyAudit.Reach",
         "GlobalAssumptionAndDependencyAudit.reach_of_dep",
@@ -23923,7 +23938,8 @@
         "GlobalAssumptionAndDependencyAudit.audit_witness",
         "GlobalAssumptionAndDependencyAudit.hiddenLedger",
         "GlobalAssumptionAndDependencyAudit.hidden_assumption_NEGATIVE",
-        "GlobalAssumptionAndDependencyAudit.audit_failure_modes_NEGATIVE"
+        "GlobalAssumptionAndDependencyAudit.audit_failure_modes_NEGATIVE",
+        "GlobalAssumptionAndDependencyAudit.audit_headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -23931,9 +23947,9 @@
       "stage": 1364,
       "title": "FULL_FORMAL_VERIFICATION_FREEZE",
       "source": "formal/FullFormalVerificationFreeze.lean",
-      "source_sha256": "0d656b070395d7a78984ac3317990fbfcb6feae45435724b1ab12e93328ad439",
+      "source_sha256": "2caaef27c5ae9f8548ce22063eda65e9a0846d34916819afa5141655f8e634cd",
       "audit_log": "evidence/axioms/FullFormalVerificationFreeze.txt",
-      "audit_log_sha256": "22daccf3585201dcbe97ed6790383cf6714fdea70b19b329eadf53c36b13a894",
+      "audit_log_sha256": "b95b22dfa48377bc5a7e9fff9b1ca46861f2890db4fe84dc330e9c04d650c10a",
       "audited_declarations": [
         "FullFormalVerificationFreeze.standardAxioms",
         "FullFormalVerificationFreeze.mem_standardAxioms_iff",
@@ -23988,7 +24004,9 @@
         "FullFormalVerificationFreeze.exemplar_width",
         "FullFormalVerificationFreeze.witnessEvidence",
         "FullFormalVerificationFreeze.witness_freeze_ready",
-        "FullFormalVerificationFreeze.freeze_witness"
+        "FullFormalVerificationFreeze.freeze_witness",
+        "FullFormalVerificationFreeze.freeze_ready_iff_witness",
+        "FullFormalVerificationFreeze.one_error_not_freeze_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24062,9 +24080,9 @@
       "stage": 1366,
       "title": "ENDOGENOUS_REPRODUCING_ECONOMY_RELEASE",
       "source": "formal/EndogenousReproducingEconomyRelease.lean",
-      "source_sha256": "95f195fe87029577594387c4d30b5a0ec0161c33b367e826cd9822d6396fb6a5",
+      "source_sha256": "9eed8b755035cef18128c8840704142d26b5880ac62db40338ba49cabd85ba0a",
       "audit_log": "evidence/axioms/EndogenousReproducingEconomyRelease.txt",
-      "audit_log_sha256": "4936e4ca3570324921923a6a6cb997b0883e1194caec83ce8a93d577cfd654c6",
+      "audit_log_sha256": "be9dda3300d89eca44bb3c02b452b8c9623602656769b65429c7ceb37e00b872",
       "audited_declarations": [
         "EndogenousReproducingEconomyRelease.requiredMilestones",
         "EndogenousReproducingEconomyRelease.mem_requiredMilestones_iff",
@@ -24116,7 +24134,9 @@
         "EndogenousReproducingEconomyRelease.exemplar_infinite",
         "EndogenousReproducingEconomyRelease.witnessEvidence",
         "EndogenousReproducingEconomyRelease.witness_release_ready",
-        "EndogenousReproducingEconomyRelease.release_witness"
+        "EndogenousReproducingEconomyRelease.release_witness",
+        "EndogenousReproducingEconomyRelease.release_synthesis_witness",
+        "EndogenousReproducingEconomyRelease.version_held_not_release_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24194,9 +24214,9 @@
       "stage": 1369,
       "title": "INPUT_SUBSTITUTION_AND_COMPLEMENTARITY",
       "source": "formal/InputSubstitutionAndComplementarity.lean",
-      "source_sha256": "06a189c56a2685d4c50855722d06d865e2601d9a7ccdd284886950d601573bea",
+      "source_sha256": "70b29378b14a163a885feb8a3b52bcac64d5f6beb389534aadd3c0292f02ce14",
       "audit_log": "evidence/axioms/InputSubstitutionAndComplementarity.txt",
-      "audit_log_sha256": "b7a73bc97b1a715412c626d6de46787ceb8242ec326d700a93767026c12ee853",
+      "audit_log_sha256": "4dcd0c1fda3aff2004c5803162b086d99554c9c48fb4abd95d1b73513c8058e6",
       "audited_declarations": [
         "InputSubstitutionAndComplementarity.FactorSystem",
         "InputSubstitutionAndComplementarity.cesDenom",
@@ -24225,7 +24245,9 @@
         "InputSubstitutionAndComplementarity.cited_landed_legs",
         "InputSubstitutionAndComplementarity.witness_bool",
         "InputSubstitutionAndComplementarity.fiveInputSystem",
-        "InputSubstitutionAndComplementarity.five_input_caps"
+        "InputSubstitutionAndComplementarity.five_input_caps",
+        "InputSubstitutionAndComplementarity.headline_witness",
+        "InputSubstitutionAndComplementarity.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24233,9 +24255,9 @@
       "stage": 1370,
       "title": "ENDOGENOUS_INNOVATION_AND_RND",
       "source": "formal/EndogenousInnovationAndRND.lean",
-      "source_sha256": "bbb47f9cd13557d9696160fa8fc2f91b36a22007dc5f18b8aab6a0b89619df2c",
+      "source_sha256": "72d61547fe0a5dda173632961316790b06fe1b655dce2d18b1dd94b699e00192",
       "audit_log": "evidence/axioms/EndogenousInnovationAndRND.txt",
-      "audit_log_sha256": "f9cacc5c31bbf82ffb5c5c7c55271ec39f9fe1536988e1c7c51a260e4c67d9f2",
+      "audit_log_sha256": "fd1542d2dd12b6d2af096406779dfe43a22d77bcd90d3437e651de5247432616",
       "audited_declarations": [
         "EndogenousInnovationAndRND.InnovationEconomy",
         "EndogenousInnovationAndRND.socialMarginalGain",
@@ -24264,7 +24286,9 @@
         "EndogenousInnovationAndRND.owners_capture_all_gain_NEGATIVE",
         "EndogenousInnovationAndRND.cited_technology_legs",
         "EndogenousInnovationAndRND.witnessEconomy",
-        "EndogenousInnovationAndRND.witness_concrete"
+        "EndogenousInnovationAndRND.witness_concrete",
+        "EndogenousInnovationAndRND.headline_witness",
+        "EndogenousInnovationAndRND.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24272,9 +24296,9 @@
       "stage": 1371,
       "title": "GENERAL_PRODUCTION_EQUILIBRIUM",
       "source": "formal/GeneralProductionEquilibrium.lean",
-      "source_sha256": "a70ef36b1c707616e1ab15faac68e6a43611fdfe526262611315a78774c6f599",
+      "source_sha256": "f1007e9ed2270a1512ed837ca171162b80f7a903a5f1f8396831836865e05d38",
       "audit_log": "evidence/axioms/GeneralProductionEquilibrium.txt",
-      "audit_log_sha256": "7df2d81574a71b7a361df0e4156e0faa1190eeb627918a58d8e9b94811e4986a",
+      "audit_log_sha256": "18ec8e29b609b19ec724435bf7937f673cd442ca361f0e4c5ba2bd984344baff",
       "audited_declarations": [
         "GeneralProductionEquilibrium.EquilibriumEconomy",
         "GeneralProductionEquilibrium.demand",
@@ -24302,7 +24326,9 @@
         "GeneralProductionEquilibrium.class_decides_equilibrium_NEGATIVE",
         "GeneralProductionEquilibrium.cited_existence_legs",
         "GeneralProductionEquilibrium.witnessEconomy",
-        "GeneralProductionEquilibrium.witness_concrete"
+        "GeneralProductionEquilibrium.witness_concrete",
+        "GeneralProductionEquilibrium.headline_witness",
+        "GeneralProductionEquilibrium.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24310,9 +24336,9 @@
       "stage": 1372,
       "title": "LIFECYCLE_HOUSEHOLD_ECONOMY",
       "source": "formal/LifecycleHouseholdEconomy.lean",
-      "source_sha256": "402800dd84ab393eb7a79534a4c690166fc017deed8cfdce2a41b8643df56304",
+      "source_sha256": "bbd8eb68c95e49f5ad51caee42524e5f9e7729a81240ca2e5823be4ff86ddd0a",
       "audit_log": "evidence/axioms/LifecycleHouseholdEconomy.txt",
-      "audit_log_sha256": "f8d4520c6a146e1c32b401a17d2fcd8067ff2dc8ab7b49391141259dac4c8864",
+      "audit_log_sha256": "2a104beccfe0a5639b9e1b895d78464e60f00145c2bd2bcb1067972cba51531b",
       "audited_declarations": [
         "LifecycleHouseholdEconomy.LifecycleHousehold",
         "LifecycleHouseholdEconomy.dividend",
@@ -24342,7 +24368,10 @@
         "LifecycleHouseholdEconomy.retirement_shortfall_NEGATIVE",
         "LifecycleHouseholdEconomy.witnessHousehold",
         "LifecycleHouseholdEconomy.witnessConsumption",
-        "LifecycleHouseholdEconomy.witness_concrete"
+        "LifecycleHouseholdEconomy.witness_concrete",
+        "LifecycleHouseholdEconomy.lifecycle_headline",
+        "LifecycleHouseholdEconomy.headline_witness",
+        "LifecycleHouseholdEconomy.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24350,9 +24379,9 @@
       "stage": 1373,
       "title": "ENDOGENOUS_HUMAN_CAPITAL",
       "source": "formal/EndogenousHumanCapital.lean",
-      "source_sha256": "0a194601faad94c69d5f33f8e9c1119219e3afa90e7996075f08795b3784a981",
+      "source_sha256": "9ae7c2d6b22d5d54ae99d25191181881adc320990a3649288c777578b877a86d",
       "audit_log": "evidence/axioms/EndogenousHumanCapital.txt",
-      "audit_log_sha256": "d6007cc0cc6df89a010803cea8e1d09cec273d94331be5b86a9611dce4b5793c",
+      "audit_log_sha256": "362a60f4f7da661b65b19d49a59955692803d71c67fee7df6368ba5317591bc7",
       "audited_declarations": [
         "EndogenousHumanCapital.HumanCapitalEconomy",
         "EndogenousHumanCapital.growthFactor",
@@ -24392,7 +24421,10 @@
         "EndogenousHumanCapital.cited_human_capital_legs",
         "EndogenousHumanCapital.witnessEconomy",
         "EndogenousHumanCapital.witnessCaptureEconomy",
-        "EndogenousHumanCapital.witness_concrete"
+        "EndogenousHumanCapital.witness_concrete",
+        "EndogenousHumanCapital.human_capital_headline",
+        "EndogenousHumanCapital.headline_witness",
+        "EndogenousHumanCapital.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24400,9 +24432,9 @@
       "stage": 1374,
       "title": "LABOUR_SEARCH_AND_MATCHING",
       "source": "formal/LabourSearchAndMatching.lean",
-      "source_sha256": "dfb045b87088db4c2ad7b72d27edb1f0cffac99816caead51464dca8ee850bdf",
+      "source_sha256": "9fed7f9459c53a20b10b6ce3b18121d8e302d940de3070795ce4fb14bf271bd1",
       "audit_log": "evidence/axioms/LabourSearchAndMatching.txt",
-      "audit_log_sha256": "de22fdbba4c8c08bbd470dc60c711dc84be8123b6e904aa459772a9fff7abda6",
+      "audit_log_sha256": "1661e68260a823b0ff7e9c9f9faff3b98638f9040989a01d1e6b46903fd6e5dd",
       "audited_declarations": [
         "LabourSearchAndMatching.MatchingEconomy",
         "LabourSearchAndMatching.matchQty",
@@ -24435,7 +24467,10 @@
         "LabourSearchAndMatching.wage_floor_NEGATIVE",
         "LabourSearchAndMatching.cited_labour_legs",
         "LabourSearchAndMatching.witnessEconomy",
-        "LabourSearchAndMatching.witness_concrete"
+        "LabourSearchAndMatching.witness_concrete",
+        "LabourSearchAndMatching.matching_headline",
+        "LabourSearchAndMatching.headline_witness",
+        "LabourSearchAndMatching.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24443,9 +24478,9 @@
       "stage": 1375,
       "title": "DEMOGRAPHY_AND_MIGRATION",
       "source": "formal/DemographyAndMigration.lean",
-      "source_sha256": "5a6e9de49d7f47e27616edecbbf26fdcf403b4c92721ccb7df0e1fa85792b6f4",
+      "source_sha256": "3b4154348a44a957fc61c365484b171c4c7213cd949bef468fcf638a5993a679",
       "audit_log": "evidence/axioms/DemographyAndMigration.txt",
-      "audit_log_sha256": "b10c3651f1ac87ab02a8a34868eecd71e7894ae3785321854cca1c2973e5f447",
+      "audit_log_sha256": "83ee234f3fc9c564512b216c7856629a6a071b4002727515612c23df2f52dac5",
       "audited_declarations": [
         "DemographyAndMigration.DemographicEconomy",
         "DemographyAndMigration.births",
@@ -24490,7 +24525,10 @@
         "DemographyAndMigration.longevity_dependency_NEGATIVE",
         "DemographyAndMigration.cited_demography_legs",
         "DemographyAndMigration.witnessEconomy",
-        "DemographyAndMigration.witness_concrete"
+        "DemographyAndMigration.witness_concrete",
+        "DemographyAndMigration.demography_headline",
+        "DemographyAndMigration.headline_witness",
+        "DemographyAndMigration.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24498,9 +24536,9 @@
       "stage": 1376,
       "title": "INTERGENERATIONAL_OWNERSHIP_REPRODUCTION",
       "source": "formal/IntergenerationalOwnershipReproduction.lean",
-      "source_sha256": "c6dd3fe4ac0ac9ed6689f4258c8781fcf8e9ff65bb8a514891b345163426aca0",
+      "source_sha256": "5e6c19f8834a6b50b13626efe7d77cc72f9c4a1cbf9cfb98f90ffb70b22665d1",
       "audit_log": "evidence/axioms/IntergenerationalOwnershipReproduction.txt",
-      "audit_log_sha256": "3e7b4a17a4c568b3fe8495215e0219ee1ec90ce8a02497625b78834886307efd",
+      "audit_log_sha256": "379b9aa9e85128effd70202879bb55488a10c331d0752434f3912312ef8bb340",
       "audited_declarations": [
         "IntergenerationalOwnershipReproduction.DynastyEconomy",
         "IntergenerationalOwnershipReproduction.persistence",
@@ -24529,7 +24567,10 @@
         "IntergenerationalOwnershipReproduction.persistence_NEGATIVE",
         "IntergenerationalOwnershipReproduction.cited_inheritance_legs",
         "IntergenerationalOwnershipReproduction.witnessEconomy",
-        "IntergenerationalOwnershipReproduction.witness_concrete"
+        "IntergenerationalOwnershipReproduction.witness_concrete",
+        "IntergenerationalOwnershipReproduction.dynasty_headline",
+        "IntergenerationalOwnershipReproduction.headline_witness",
+        "IntergenerationalOwnershipReproduction.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24537,9 +24578,9 @@
       "stage": 1377,
       "title": "REAL_AND_NOMINAL_ECONOMY",
       "source": "formal/RealAndNominalEconomy.lean",
-      "source_sha256": "e79824f94a7396d3fbb22ad7fb59b274194335c6e66ed79c7da06b360edf802f",
+      "source_sha256": "bc5899312a1a058dee1201de305d339a56b10b4e37c8edd90a68b8ed0e6d138e",
       "audit_log": "evidence/axioms/RealAndNominalEconomy.txt",
-      "audit_log_sha256": "e1e8a5152e856e029538201d4ecb7d905be6bb330c72c4ca39355f770c190585",
+      "audit_log_sha256": "6d0a1e42a58f0c8ad4a0d4dc1a7a5493e5b3528d94df98dea0501d55c1a87fe9",
       "audited_declarations": [
         "RealAndNominalEconomy.NominalEconomy",
         "RealAndNominalEconomy.nominalOutput",
@@ -24580,7 +24621,10 @@
         "RealAndNominalEconomy.quantity_identity_NEGATIVE",
         "RealAndNominalEconomy.cited_nominal_legs",
         "RealAndNominalEconomy.witnessEconomy",
-        "RealAndNominalEconomy.witness_concrete"
+        "RealAndNominalEconomy.witness_concrete",
+        "RealAndNominalEconomy.nominal_headline",
+        "RealAndNominalEconomy.headline_witness",
+        "RealAndNominalEconomy.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24588,9 +24632,9 @@
       "stage": 1378,
       "title": "ENDOGENOUS_LIQUIDITY_DEMAND",
       "source": "formal/EndogenousLiquidityDemand.lean",
-      "source_sha256": "7cc8a7ceec923a58adf5384ab8bbd7efc12d46b0844b196b95fa461080ceb05e",
+      "source_sha256": "47be250493dec67b7dd714de381d84a7067641e627410fba9d5e9c1907ca0664",
       "audit_log": "evidence/axioms/EndogenousLiquidityDemand.txt",
-      "audit_log_sha256": "f29081912f24642de62d1e045ca14b63e5c7a7533ee4ce44adfc4fa4e1dc458e",
+      "audit_log_sha256": "1a6de16b7cd7da57830989891e8ddbca56e3e15459815e802355a921f267b8f6",
       "audited_declarations": [
         "EndogenousLiquidityDemand.LiquidityEconomy",
         "EndogenousLiquidityDemand.transactionsNeed",
@@ -24627,7 +24671,10 @@
         "EndogenousLiquidityDemand.fee_does_not_move_demand_NEGATIVE",
         "EndogenousLiquidityDemand.cited_liquidity_legs",
         "EndogenousLiquidityDemand.witnessEconomy",
-        "EndogenousLiquidityDemand.witness_concrete"
+        "EndogenousLiquidityDemand.witness_concrete",
+        "EndogenousLiquidityDemand.liquidity_headline",
+        "EndogenousLiquidityDemand.headline_witness",
+        "EndogenousLiquidityDemand.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24635,9 +24682,9 @@
       "stage": 1379,
       "title": "PAYMENT_MEDIA_AND_SETTLEMENT_EQUILIBRIUM",
       "source": "formal/PaymentMediaAndSettlementEquilibrium.lean",
-      "source_sha256": "9d85bcf9c43c5430c1a4b2b8a0814579cd490e07841acb352021c40928020d25",
+      "source_sha256": "072fe3b847f2b47811bc5e46f7e57798d4720052bd44c14cedfb6133ead851db",
       "audit_log": "evidence/axioms/PaymentMediaAndSettlementEquilibrium.txt",
-      "audit_log_sha256": "c9e5cbbb797e696324ac5cc657f1c7210e13f83f488940cb83736da524158002",
+      "audit_log_sha256": "c9c01ff502c314db3862446626e25e27f59c1ef94e9e4e292aef9312b4c1e725",
       "audited_declarations": [
         "PaymentMediaAndSettlementEquilibrium.PaymentEconomy",
         "PaymentMediaAndSettlementEquilibrium.expectedLossRate",
@@ -24673,7 +24720,9 @@
         "PaymentMediaAndSettlementEquilibrium.issuance_dilutes_backing_NEGATIVE",
         "PaymentMediaAndSettlementEquilibrium.cited_settlement_legs",
         "PaymentMediaAndSettlementEquilibrium.witnessEconomy",
-        "PaymentMediaAndSettlementEquilibrium.witness_concrete"
+        "PaymentMediaAndSettlementEquilibrium.witness_concrete",
+        "PaymentMediaAndSettlementEquilibrium.headline_witness",
+        "PaymentMediaAndSettlementEquilibrium.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24681,9 +24730,9 @@
       "stage": 1380,
       "title": "PRICE_LEVEL_AND_INFLATION_DYNAMICS",
       "source": "formal/PriceLevelAndInflationDynamics.lean",
-      "source_sha256": "062009860b6275f89cb6e0d00bbb19b78f2f64fcb78f6eef552da5d0b545a9c5",
+      "source_sha256": "1d06a37fda3d089f52086e8a9b6984e08daeaa1842639bb8589a3fde12f846d4",
       "audit_log": "evidence/axioms/PriceLevelAndInflationDynamics.txt",
-      "audit_log_sha256": "6fcb76bd2117a210bed0fbe8b38a72f1f5fdcf1794e02058dfe6253bcf0dbd7f",
+      "audit_log_sha256": "ae0cbdefdd1a3cd8fd22c7ba3ee4a4c908a185c01fe72bee61a57e11b1eaff97",
       "audited_declarations": [
         "PriceLevelAndInflationDynamics.PriceEconomy",
         "PriceLevelAndInflationDynamics.priceLevel",
@@ -24719,7 +24768,10 @@
         "PriceLevelAndInflationDynamics.adjustment_overshoot_NEGATIVE",
         "PriceLevelAndInflationDynamics.cited_price_legs",
         "PriceLevelAndInflationDynamics.witnessEconomy",
-        "PriceLevelAndInflationDynamics.witness_concrete"
+        "PriceLevelAndInflationDynamics.witness_concrete",
+        "PriceLevelAndInflationDynamics.price_headline",
+        "PriceLevelAndInflationDynamics.headline_witness",
+        "PriceLevelAndInflationDynamics.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24727,9 +24779,9 @@
       "stage": 1381,
       "title": "DEBT_INDEPENDENT_MONETARY_EQUILIBRIUM",
       "source": "formal/DebtIndependentMonetaryEquilibrium.lean",
-      "source_sha256": "1690557092391e1360ca072e6e405618e52c0c9d43bd087a1a789e924b845632",
+      "source_sha256": "c88e1f21088304891b6bdfb257931185964198431bd4b92ffbff3d746ba5edc0",
       "audit_log": "evidence/axioms/DebtIndependentMonetaryEquilibrium.txt",
-      "audit_log_sha256": "16ca30d892a33878fc8b1f28ee0240da3730cb5d363487c552df37bec6a7cfd0",
+      "audit_log_sha256": "4723f75c1f3a3547125c350e38d21a5a81a31884afcd822c837fc5072df99df3",
       "audited_declarations": [
         "DebtIndependentMonetaryEquilibrium.MonetaryEconomy",
         "DebtIndependentMonetaryEquilibrium.clearingPrice",
@@ -24762,7 +24814,9 @@
         "DebtIndependentMonetaryEquilibrium.ownership_finance_not_always_feasible_NEGATIVE",
         "DebtIndependentMonetaryEquilibrium.cited_debt_independence_legs",
         "DebtIndependentMonetaryEquilibrium.witnessEconomy",
-        "DebtIndependentMonetaryEquilibrium.witness_concrete"
+        "DebtIndependentMonetaryEquilibrium.witness_concrete",
+        "DebtIndependentMonetaryEquilibrium.headline_witness",
+        "DebtIndependentMonetaryEquilibrium.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24770,9 +24824,9 @@
       "stage": 1382,
       "title": "STATE_CONTINGENT_OWNERSHIP_CONTRACTS",
       "source": "formal/StateContingentOwnershipContracts.lean",
-      "source_sha256": "7a1db55172b2e2638cd4645f1e94092114e0a1c981556fc1e2a824b3faf2e694",
+      "source_sha256": "f14383d71f6c959a3bf186fb8a2367e3b62479a3e8d0f454d54703c30d746353",
       "audit_log": "evidence/axioms/StateContingentOwnershipContracts.txt",
-      "audit_log_sha256": "42af92ef3f487168ac9a9614215d75cdf50743ab00e070b183a9a3b97862483e",
+      "audit_log_sha256": "8e33212eb112b131ef25fb6f1a2eeea9838b31f4171d6bfe2d0e1aba20c77b79",
       "audited_declarations": [
         "StateContingentOwnershipContracts.OwnershipContract",
         "StateContingentOwnershipContracts.expectedRevenue",
@@ -24805,7 +24859,9 @@
         "StateContingentOwnershipContracts.state_contingent_ownership_contracts",
         "StateContingentOwnershipContracts.cited_contract_legs",
         "StateContingentOwnershipContracts.witnessContract",
-        "StateContingentOwnershipContracts.witness_concrete"
+        "StateContingentOwnershipContracts.witness_concrete",
+        "StateContingentOwnershipContracts.headline_witness",
+        "StateContingentOwnershipContracts.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24813,9 +24869,9 @@
       "stage": 1383,
       "title": "FINANCIAL_SCREENING_AND_MONITORING",
       "source": "formal/FinancialScreeningAndMonitoring.lean",
-      "source_sha256": "e3144f9e237878af6399c0752b8f6f2427da23733aedb5c15e2d1a684e108405",
+      "source_sha256": "340e0f75ce634d70b9b34aa8a2998984ceafe7aba951046119adc83dfbe862cc",
       "audit_log": "evidence/axioms/FinancialScreeningAndMonitoring.txt",
-      "audit_log_sha256": "fe9a36db75e326947723494aa1ac79407d2b9b46f3ee065f23a202abc1ae1710",
+      "audit_log_sha256": "604da89647fea6a652bee39ddf976a0b76fbd1542b64d96a1a1fd5289dbae41c",
       "audited_declarations": [
         "FinancialScreeningAndMonitoring.ScreeningProblem",
         "FinancialScreeningAndMonitoring.passProbAt",
@@ -24859,7 +24915,9 @@
         "FinancialScreeningAndMonitoring.cited_screening_legs",
         "FinancialScreeningAndMonitoring.witnessScreening",
         "FinancialScreeningAndMonitoring.witness_concrete",
-        "FinancialScreeningAndMonitoring.exclusion_NEGATIVE"
+        "FinancialScreeningAndMonitoring.exclusion_NEGATIVE",
+        "FinancialScreeningAndMonitoring.headline_witness",
+        "FinancialScreeningAndMonitoring.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24867,9 +24925,9 @@
       "stage": 1384,
       "title": "AGENCY_AND_MORAL_HAZARD_EQUILIBRIUM",
       "source": "formal/AgencyAndMoralHazardEquilibrium.lean",
-      "source_sha256": "5cf2ecb871e9a18d21804841bccb3c0a29aeabcded8a28430ebcf45d07841b7e",
+      "source_sha256": "5357e271d96b37067949d3cf2ed560d17e3bbe4df28a92fd5f31a50632f00c6d",
       "audit_log": "evidence/axioms/AgencyAndMoralHazardEquilibrium.txt",
-      "audit_log_sha256": "d3be2ef978e3397e3f9951215298edfab72d4c28f4488f21b8f2a6bd87fb0e78",
+      "audit_log_sha256": "c24382ee1ab7bd5e7f56aa75fe15cd88eb1befd3bc2a129003447896b9e4fb45",
       "audited_declarations": [
         "AgencyAndMoralHazardEquilibrium.AgencyProblem",
         "AgencyAndMoralHazardEquilibrium.outputSpread",
@@ -24917,7 +24975,9 @@
         "AgencyAndMoralHazardEquilibrium.agency_moral_hazard_equilibrium",
         "AgencyAndMoralHazardEquilibrium.cited_agency_legs",
         "AgencyAndMoralHazardEquilibrium.witnessProblem",
-        "AgencyAndMoralHazardEquilibrium.witness_concrete"
+        "AgencyAndMoralHazardEquilibrium.witness_concrete",
+        "AgencyAndMoralHazardEquilibrium.headline_witness",
+        "AgencyAndMoralHazardEquilibrium.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24925,9 +24985,9 @@
       "stage": 1385,
       "title": "OWNERSHIP_BASED_FINANCIAL_INTERMEDIATION",
       "source": "formal/OwnershipBasedFinancialIntermediation.lean",
-      "source_sha256": "7bf94b4c915f501ceeac8da5c626284554ef08df1c5021f25514aabaa30ebb07",
+      "source_sha256": "0fad646290ad680509a66832aa883c4b55d49f5a632f2460f30e7d40deab8055",
       "audit_log": "evidence/axioms/OwnershipBasedFinancialIntermediation.txt",
-      "audit_log_sha256": "6ac6f0031429ac2f3db794f1fe8a19fb4b9354fe9fc3ba39fa57152a3a4717a9",
+      "audit_log_sha256": "20263d014999c0faa4016c353ffd58dddb7b77969c65b24ae9f1bbb38bd82c54",
       "audited_declarations": [
         "OwnershipBasedFinancialIntermediation.OwnershipFund",
         "OwnershipBasedFinancialIntermediation.totalAssets",
@@ -24985,7 +25045,9 @@
         "OwnershipBasedFinancialIntermediation.ownership_based_financial_intermediation",
         "OwnershipBasedFinancialIntermediation.cited_intermediation_legs",
         "OwnershipBasedFinancialIntermediation.witnessFund",
-        "OwnershipBasedFinancialIntermediation.witness_concrete"
+        "OwnershipBasedFinancialIntermediation.witness_concrete",
+        "OwnershipBasedFinancialIntermediation.headline_witness",
+        "OwnershipBasedFinancialIntermediation.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -24993,9 +25055,9 @@
       "stage": 1386,
       "title": "COMPETITIVE_OWNERSHIP_FINANCE_EQUILIBRIUM",
       "source": "formal/CompetitiveOwnershipFinanceEquilibrium.lean",
-      "source_sha256": "616007ed1b3e5a5ab24d69b9d26544e02e225ddafb1e8e09be9aabfea3773945",
+      "source_sha256": "937803be304b4292231c27a4c9f11f250a6e7985ea5fccf3e7062e1603dcbf98",
       "audit_log": "evidence/axioms/CompetitiveOwnershipFinanceEquilibrium.txt",
-      "audit_log_sha256": "64845bfc0269495d17243bc7b44bce9c35a55c846e885f151f0d289de79b384c",
+      "audit_log_sha256": "f806518013fe220fffed899182a3329a6f630e5d041793bf987312afc1414cab",
       "audited_declarations": [
         "CompetitiveOwnershipFinanceEquilibrium.CompetitiveMarket",
         "CompetitiveOwnershipFinanceEquilibrium.allocOwn",
@@ -25034,7 +25096,9 @@
         "CompetitiveOwnershipFinanceEquilibrium.entry_destroys_incumbent_NEGATIVE",
         "CompetitiveOwnershipFinanceEquilibrium.competitive_ownership_finance_equilibrium",
         "CompetitiveOwnershipFinanceEquilibrium.cited_competition_legs",
-        "CompetitiveOwnershipFinanceEquilibrium.witness_concrete"
+        "CompetitiveOwnershipFinanceEquilibrium.witness_concrete",
+        "CompetitiveOwnershipFinanceEquilibrium.headline_witness",
+        "CompetitiveOwnershipFinanceEquilibrium.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25042,9 +25106,9 @@
       "stage": 1387,
       "title": "DECENTRALISED_EQUILIBRIUM_IMPLEMENTATION",
       "source": "formal/DecentralisedEquilibriumImplementation.lean",
-      "source_sha256": "8b977982f7ec95e1831ec00ea42ba2399b4150cdaae05c772dca19690ef7c00c",
+      "source_sha256": "e60c8b863f5bdccb072faf5bb31f40a7ad9db9f29623b584ed26ecac79426939",
       "audit_log": "evidence/axioms/DecentralisedEquilibriumImplementation.txt",
-      "audit_log_sha256": "73e70979c3c7b1c5d875158e710260f938ce4fc3d14efb4852961972770648ef",
+      "audit_log_sha256": "5b5514a2aaa4f779be6602fd3936411be8c9d6a43d6e5ee75ab8abea742423de",
       "audited_declarations": [
         "DecentralisedEquilibriumImplementation.ImplementationEconomy",
         "DecentralisedEquilibriumImplementation.allocAtPrice",
@@ -25074,7 +25138,9 @@
         "DecentralisedEquilibriumImplementation.frictions_break_implementation_NEGATIVE",
         "DecentralisedEquilibriumImplementation.decentralised_equilibrium_implementation",
         "DecentralisedEquilibriumImplementation.cited_implementation_legs",
-        "DecentralisedEquilibriumImplementation.witness_concrete"
+        "DecentralisedEquilibriumImplementation.witness_concrete",
+        "DecentralisedEquilibriumImplementation.headline_witness",
+        "DecentralisedEquilibriumImplementation.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25082,9 +25148,9 @@
       "stage": 1388,
       "title": "ENDOGENOUS_PRICE_DISCOVERY",
       "source": "formal/EndogenousPriceDiscovery.lean",
-      "source_sha256": "d9c490885bb04345099cfef96b60294a54c1309335f6729e24de4bcb6fd28d97",
+      "source_sha256": "522f16dafe3702874cd31541962491a5dcca65d439ead3ff17c3085e6d5bd00e",
       "audit_log": "evidence/axioms/EndogenousPriceDiscovery.txt",
-      "audit_log_sha256": "aa8f831608de0d76f5e8e88e48bdbf72b6a0a7a0fcb297d35194b157cc0651ff",
+      "audit_log_sha256": "7a4a39185a487173c4dfed8b0ecfb939794f4b19e7fe6ea63b1edf67b0f77c31",
       "audited_declarations": [
         "EndogenousPriceDiscovery.PriceMarket",
         "EndogenousPriceDiscovery.demand",
@@ -25122,7 +25188,9 @@
         "EndogenousPriceDiscovery.samePriceMarket",
         "EndogenousPriceDiscovery.price_alone_not_quantity_NEGATIVE",
         "EndogenousPriceDiscovery.cited_price_discovery_legs",
-        "EndogenousPriceDiscovery.witness_concrete"
+        "EndogenousPriceDiscovery.witness_concrete",
+        "EndogenousPriceDiscovery.headline_witness",
+        "EndogenousPriceDiscovery.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25130,9 +25198,9 @@
       "stage": 1389,
       "title": "INCENTIVE_COMPATIBLE_ALLOCATION",
       "source": "formal/IncentiveCompatibleAllocation.lean",
-      "source_sha256": "08ed50b75078c5c4afca85aa4d5f9e6a9d52a4e481afdda3c9a4c0e0c28b4c20",
+      "source_sha256": "fdd2529e92581e209053c79709046fad9c29c3fc76e261d891aa560c806311c8",
       "audit_log": "evidence/axioms/IncentiveCompatibleAllocation.txt",
-      "audit_log_sha256": "517ce9dab5d2f1cddb7c45606eb21475dcfe7b3e40c1f66ae369f0ce8fee287f",
+      "audit_log_sha256": "aca90ec212d10aaadaca2b915ff0a9d93438763bd0fc13d9721cb41324e4fcbf",
       "audited_declarations": [
         "IncentiveCompatibleAllocation.directOutcome",
         "IncentiveCompatibleAllocation.revelation_principle_restricted",
@@ -25165,7 +25233,9 @@
         "IncentiveCompatibleAllocation.exact_balance_NEGATIVE",
         "IncentiveCompatibleAllocation.cited_mechanism_legs",
         "IncentiveCompatibleAllocation.witnessProblem",
-        "IncentiveCompatibleAllocation.witness_concrete"
+        "IncentiveCompatibleAllocation.witness_concrete",
+        "IncentiveCompatibleAllocation.headline_witness",
+        "IncentiveCompatibleAllocation.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25173,9 +25243,9 @@
       "stage": 1390,
       "title": "COALITION_STABILITY_AND_MARKET_ENTRY",
       "source": "formal/CoalitionStabilityAndMarketEntry.lean",
-      "source_sha256": "c1fdc99c1553aee2650ad598abf684c7cf3a2595aaa6cedf1b7876dca0f54e9a",
+      "source_sha256": "03c5b86a92cf372d8f962a661709971550f64b79943671ea139f8a9b649fa6d5",
       "audit_log": "evidence/axioms/CoalitionStabilityAndMarketEntry.txt",
-      "audit_log_sha256": "94f43f3d10b9001387aecea819ea1d765a6817fdb5988ed68075b1dc50f6f991",
+      "audit_log_sha256": "38c46e1d6b005f83f7bbf248b597dae05d908bdd89e96c32652bbfd48c4b1631",
       "audited_declarations": [
         "CoalitionStabilityAndMarketEntry.Blocks",
         "CoalitionStabilityAndMarketEntry.StableAlloc",
@@ -25204,7 +25274,9 @@
         "CoalitionStabilityAndMarketEntry.profitable_entry_dilutes_NEGATIVE",
         "CoalitionStabilityAndMarketEntry.coalition_stability_and_market_entry",
         "CoalitionStabilityAndMarketEntry.cited_coalition_legs",
-        "CoalitionStabilityAndMarketEntry.witness_concrete"
+        "CoalitionStabilityAndMarketEntry.witness_concrete",
+        "CoalitionStabilityAndMarketEntry.headline_witness",
+        "CoalitionStabilityAndMarketEntry.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25212,9 +25284,9 @@
       "stage": 1391,
       "title": "MARKET_PLANNER_EQUIVALENCE_AND_LIMITS",
       "source": "formal/MarketPlannerEquivalenceAndLimits.lean",
-      "source_sha256": "7a53070b6b621c27423bdee9594ec217e522713176144151926fed5a2edf5c50",
+      "source_sha256": "7444eca879c803b8b6f4d52b39fabec2ec1cd4c9b765fb7f48790bdd8f43ada3",
       "audit_log": "evidence/axioms/MarketPlannerEquivalenceAndLimits.txt",
-      "audit_log_sha256": "0c659efa89411c0db42e05d833b918e4cb8f6d25106d1e33527e31d21d855008",
+      "audit_log_sha256": "9dd286662261a10fc83c2ff8eaa263111f94b51ae21429506ef165c8c2a88f29",
       "audited_declarations": [
         "MarketPlannerEquivalenceAndLimits.ParetoDominates",
         "MarketPlannerEquivalenceAndLimits.ParetoEfficient",
@@ -25249,7 +25321,9 @@
         "MarketPlannerEquivalenceAndLimits.fixed_cost_no_support_NEGATIVE",
         "MarketPlannerEquivalenceAndLimits.market_planner_equivalence_and_limits",
         "MarketPlannerEquivalenceAndLimits.cited_welfare_legs",
-        "MarketPlannerEquivalenceAndLimits.witness_concrete"
+        "MarketPlannerEquivalenceAndLimits.witness_concrete",
+        "MarketPlannerEquivalenceAndLimits.headline_witness",
+        "MarketPlannerEquivalenceAndLimits.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25257,9 +25331,9 @@
       "stage": 1392,
       "title": "AGGREGATE_ECONOMIC_FLUCTUATIONS",
       "source": "formal/AggregateEconomicFluctuations.lean",
-      "source_sha256": "6204a11b7f222ecab363573c2e4e95c1903efdad139ed9564d9873ec7c78836a",
+      "source_sha256": "19ca984558cea3da204fa392fc064892bfbc6f6b44c63a8a6e02430ab94ded91",
       "audit_log": "evidence/axioms/AggregateEconomicFluctuations.txt",
-      "audit_log_sha256": "42b142e0666fc0bf4c3043bd197163b154cf021664c63657c6654a80f282b785",
+      "audit_log_sha256": "952620aaae5a82601ce5c9a5c60c4ed48be089e2a0aa63b008f7d799687f69e4",
       "audited_declarations": [
         "AggregateEconomicFluctuations.MacroFluctuation",
         "AggregateEconomicFluctuations.impulse",
@@ -25288,7 +25362,9 @@
         "AggregateEconomicFluctuations.no_smoothing_NEGATIVE",
         "AggregateEconomicFluctuations.aggregate_economic_fluctuations",
         "AggregateEconomicFluctuations.cited_fluctuation_legs",
-        "AggregateEconomicFluctuations.witness_concrete"
+        "AggregateEconomicFluctuations.witness_concrete",
+        "AggregateEconomicFluctuations.headline_witness",
+        "AggregateEconomicFluctuations.headline_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -25296,9 +25372,9 @@
       "stage": 1393,
       "title": "BUSINESS_CYCLE_RISK_SHARING",
       "source": "formal/BusinessCycleRiskSharing.lean",
-      "source_sha256": "9f81f0de6e63aaa40e9fb93cf8b41da3ccfffe359806a72390c4d3bb38abb1d2",
+      "source_sha256": "f8c8b762381e621137228b84a0d872dbf4c7f378a5af44c1516a74a94f37a6d9",
       "audit_log": "evidence/axioms/BusinessCycleRiskSharing.txt",
-      "audit_log_sha256": "68f3308a1af9714e16723f2f2b0d881534bf2a68e97de989087b0b450574e736",
+      "audit_log_sha256": "e359ff8fa75494516283ad4ee63a5d899dfeab5196222d006e2efac34829c374",
       "audited_declarations": [
         "BusinessCycleRiskSharing.CycleEconomy",
         "BusinessCycleRiskSharing.outsiderShare",
@@ -25327,7 +25403,8 @@
         "BusinessCycleRiskSharing.debt_concentrates_small_downturn_NEGATIVE",
         "BusinessCycleRiskSharing.sharing_not_level_protection_NEGATIVE",
         "BusinessCycleRiskSharing.cited_risk_sharing_legs",
-        "BusinessCycleRiskSharing.witness_concrete"
+        "BusinessCycleRiskSharing.witness_concrete",
+        "BusinessCycleRiskSharing.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25335,9 +25412,9 @@
       "stage": 1394,
       "title": "SYSTEMIC_CRISIS_AND_CONTAGION",
       "source": "formal/SystemicCrisisAndContagion.lean",
-      "source_sha256": "db047d01e603d2746501c090ca4b8f93076d7e58a4067a5d764b33d11addb3a9",
+      "source_sha256": "a4b0233361b30bb29435466079b86b17041f4f9e1175f365311494dbb0398f47",
       "audit_log": "evidence/axioms/SystemicCrisisAndContagion.txt",
-      "audit_log_sha256": "411f54f986492712d92ed565ac5ea0e7d4845ebd614262b2c19149ee72d59b14",
+      "audit_log_sha256": "3359c5f12818e814c162c2d5c123016faea37a603876f9c36c3b4ce173c4acfb",
       "audited_declarations": [
         "SystemicCrisisAndContagion.CrisisSystem",
         "SystemicCrisisAndContagion.shortfall",
@@ -25370,7 +25447,8 @@
         "SystemicCrisisAndContagion.solvent_but_illiquid_NEGATIVE",
         "SystemicCrisisAndContagion.reserve_pool_aggregate_NEGATIVE",
         "SystemicCrisisAndContagion.cited_contagion_legs",
-        "SystemicCrisisAndContagion.witness_concrete"
+        "SystemicCrisisAndContagion.witness_concrete",
+        "SystemicCrisisAndContagion.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25378,9 +25456,9 @@
       "stage": 1395,
       "title": "DEBT_INDEPENDENT_MACROECONOMIC_STABILISATION",
       "source": "formal/DebtIndependentMacroeconomicStabilisation.lean",
-      "source_sha256": "3fd68e935f440dee66b3b0605e0036d6288413c761eb7e88fcef2414fa17c7d1",
+      "source_sha256": "5d72f6b5bd7706d1aa0dc3bf32d66ade45c53be52bf00adc43fb94414ee4af0b",
       "audit_log": "evidence/axioms/DebtIndependentMacroeconomicStabilisation.txt",
-      "audit_log_sha256": "4e337a6b98a11277fb3c6c6604f536efdf1b0e69b3bbe5e6e77bb9befe3f6662",
+      "audit_log_sha256": "e0a1001ed3c2c270078f728320cb5a31931e76fda449a886b9d2d8d9aefc5abc",
       "audited_declarations": [
         "DebtIndependentMacroeconomicStabilisation.StabilisationSystem",
         "DebtIndependentMacroeconomicStabilisation.gapOf",
@@ -25416,7 +25494,8 @@
         "DebtIndependentMacroeconomicStabilisation.procyclical_levy_base_NEGATIVE",
         "DebtIndependentMacroeconomicStabilisation.reserve_depletion_NEGATIVE",
         "DebtIndependentMacroeconomicStabilisation.cited_stabilisation_legs",
-        "DebtIndependentMacroeconomicStabilisation.witness_concrete"
+        "DebtIndependentMacroeconomicStabilisation.witness_concrete",
+        "DebtIndependentMacroeconomicStabilisation.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25424,9 +25503,9 @@
       "stage": 1396,
       "title": "MACROECONOMIC_VIABILITY_AND_RESILIENCE",
       "source": "formal/MacroeconomicViabilityAndResilience.lean",
-      "source_sha256": "28b4d1d33c077123015138091147626fc2d6f57bf24e142aec002a7c170ba439",
+      "source_sha256": "393efd3688939729433c461da311ccc62223e74cd608b92fb87ae6328ad95afd",
       "audit_log": "evidence/axioms/MacroeconomicViabilityAndResilience.txt",
-      "audit_log_sha256": "630cc25cafcb6cb76244ee9cae746c4eeab0ea9b9985b40c84a4c4e4c93708df",
+      "audit_log_sha256": "04bb9b957f00ef70b1b0272d6c9765a7de2a6fd2fa5e227d3c63d3ea36f0e151",
       "audited_declarations": [
         "MacroeconomicViabilityAndResilience.ResilienceSystem",
         "MacroeconomicViabilityAndResilience.nextCapitalOf",
@@ -25461,7 +25540,8 @@
         "MacroeconomicViabilityAndResilience.repeated_shocks_NEGATIVE",
         "MacroeconomicViabilityAndResilience.zero_margin_viability_NEGATIVE",
         "MacroeconomicViabilityAndResilience.cited_resilience_legs",
-        "MacroeconomicViabilityAndResilience.witness_concrete"
+        "MacroeconomicViabilityAndResilience.witness_concrete",
+        "MacroeconomicViabilityAndResilience.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25469,9 +25549,9 @@
       "stage": 1397,
       "title": "PUBLIC_GOODS_AND_COLLECTIVE_INVESTMENT",
       "source": "formal/PublicGoodsAndCollectiveInvestment.lean",
-      "source_sha256": "45e7600e0f9b5b0ba280ad9304f9d30fe494e923895640942eb63e779f518995",
+      "source_sha256": "7abb06bb94ebb18a0a1e97bde8044711702daeb6708093067e6c49b92414ef54",
       "audit_log": "evidence/axioms/PublicGoodsAndCollectiveInvestment.txt",
-      "audit_log_sha256": "85c1a23963f4e753c99c3ed0330ceb61e28f12b4c47869e51b67000d1d65037c",
+      "audit_log_sha256": "485e2965443b24d9b1432d3e2083cd09270f4ac0df6b8addd9ede9bec5213e02",
       "audited_declarations": [
         "PublicGoodsAndCollectiveInvestment.CollectiveSystem",
         "PublicGoodsAndCollectiveInvestment.fundingGapOf",
@@ -25509,7 +25589,8 @@
         "PublicGoodsAndCollectiveInvestment.unfunded_maintenance_NEGATIVE",
         "PublicGoodsAndCollectiveInvestment.nonpivotal_contribution_NEGATIVE",
         "PublicGoodsAndCollectiveInvestment.cited_collective_legs",
-        "PublicGoodsAndCollectiveInvestment.witness_concrete"
+        "PublicGoodsAndCollectiveInvestment.witness_concrete",
+        "PublicGoodsAndCollectiveInvestment.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25517,9 +25598,9 @@
       "stage": 1398,
       "title": "ENDOGENOUS_FISCAL_AND_LEVY_SYSTEM",
       "source": "formal/EndogenousFiscalAndLevySystem.lean",
-      "source_sha256": "fd461bab2ce2dc248f78e5a77a8681c18d54b839b2ba0db138b3ba8fddd88a44",
+      "source_sha256": "142fb3ae4414eb0c5626a0c1d83c192415faf1d14564322e637e7d012be208fd",
       "audit_log": "evidence/axioms/EndogenousFiscalAndLevySystem.txt",
-      "audit_log_sha256": "9607a8ab26bd476a1b0d86c3730ff1550f651dedc81106bd4cbd29ff7948596e",
+      "audit_log_sha256": "0d9957c0f3dc6e766dce84545c976420046d02db912ff9c938fbfec24cd50c93",
       "audited_declarations": [
         "EndogenousFiscalAndLevySystem.FiscalSystem",
         "EndogenousFiscalAndLevySystem.levyRevenueOf",
@@ -25555,7 +25636,8 @@
         "EndogenousFiscalAndLevySystem.unfunded_transfer_NEGATIVE",
         "EndogenousFiscalAndLevySystem.zero_base_NEGATIVE",
         "EndogenousFiscalAndLevySystem.cited_fiscal_legs",
-        "EndogenousFiscalAndLevySystem.witness_concrete"
+        "EndogenousFiscalAndLevySystem.witness_concrete",
+        "EndogenousFiscalAndLevySystem.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25563,9 +25645,9 @@
       "stage": 1399,
       "title": "EXTERNALITIES_AND_COMMON_RESOURCES",
       "source": "formal/ExternalitiesAndCommonResources.lean",
-      "source_sha256": "b1bc9bf5df9c00574e2111a56596e8101b77ab77b6a6695d042551fc2a3370b5",
+      "source_sha256": "19565a26ea82e0113eae0954d0fbe1afe574da93fe1e3629d0d917a15684137b",
       "audit_log": "evidence/axioms/ExternalitiesAndCommonResources.txt",
-      "audit_log_sha256": "44c9d4983f7c3dc1a604c25dbcde2db64338cae80de4110a235abf87130db4ba",
+      "audit_log_sha256": "f649942f735b5d708ceade575189c930eb9bad4e21c4ded132e129d8f87800f2",
       "audited_declarations": [
         "ExternalitiesAndCommonResources.ExternalitySystem",
         "ExternalitiesAndCommonResources.damageOf",
@@ -25605,7 +25687,8 @@
         "ExternalitiesAndCommonResources.congestion_NEGATIVE",
         "ExternalitiesAndCommonResources.weak_enforcement_NEGATIVE",
         "ExternalitiesAndCommonResources.cited_externality_legs",
-        "ExternalitiesAndCommonResources.witness_concrete"
+        "ExternalitiesAndCommonResources.witness_concrete",
+        "ExternalitiesAndCommonResources.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25613,9 +25696,9 @@
       "stage": 1400,
       "title": "NATURAL_CAPITAL_AND_CLIMATE_TRANSITION",
       "source": "formal/NaturalCapitalAndClimateTransition.lean",
-      "source_sha256": "0b6bc535e0a50f732167182f84a0d3bdde3951b1fe3f9ab72772a6f14a92f6b7",
+      "source_sha256": "a277bae2cec6c7c6f983875e41e1a6b5c6972b2911f5298fe37ffbf638cd406d",
       "audit_log": "evidence/axioms/NaturalCapitalAndClimateTransition.txt",
-      "audit_log_sha256": "fcf367857a9dd1f6fca98de0fd8c87f3736fe162d3d28e75e9cdc3d8b7948d42",
+      "audit_log_sha256": "8aecebb89f3826b2900dedf92a0380bc72b5401f523ea4016854cda014d6ffa4",
       "audited_declarations": [
         "NaturalCapitalAndClimateTransition.NaturalCapitalSystem",
         "NaturalCapitalAndClimateTransition.naturalNextOf",
@@ -25653,7 +25736,8 @@
         "NaturalCapitalAndClimateTransition.critical_stock_breached_NEGATIVE",
         "NaturalCapitalAndClimateTransition.transition_underinvestment_NEGATIVE",
         "NaturalCapitalAndClimateTransition.cited_natural_capital_legs",
-        "NaturalCapitalAndClimateTransition.witness_concrete"
+        "NaturalCapitalAndClimateTransition.witness_concrete",
+        "NaturalCapitalAndClimateTransition.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25661,9 +25745,9 @@
       "stage": 1401,
       "title": "INTERGENERATIONAL_SOCIAL_WELFARE",
       "source": "formal/IntergenerationalSocialWelfare.lean",
-      "source_sha256": "fe08649bdf0fe34d640a30e363dbdd5157f0b665c1d1e97dd10886a72a7e503a",
+      "source_sha256": "5623e63ef8ce313f0f491e78006b473a4aad0a6f1250865cf83b1457ad248d93",
       "audit_log": "evidence/axioms/IntergenerationalSocialWelfare.txt",
-      "audit_log_sha256": "1898e395cc34e102415394a30c20aaa3161a858d8d267334213ca66a66cbee52",
+      "audit_log_sha256": "123d5aec27b460e33cdc3d2c7e332d74bc24d48bfc7d314454030fe5467d32c5",
       "audited_declarations": [
         "IntergenerationalSocialWelfare.GenerationalSystem",
         "IntergenerationalSocialWelfare.weightedWelfareOf",
@@ -25699,7 +25783,8 @@
         "IntergenerationalSocialWelfare.environmental_debt_NEGATIVE",
         "IntergenerationalSocialWelfare.floor_failure_NEGATIVE",
         "IntergenerationalSocialWelfare.cited_intergenerational_legs",
-        "IntergenerationalSocialWelfare.witness_concrete"
+        "IntergenerationalSocialWelfare.witness_concrete",
+        "IntergenerationalSocialWelfare.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25707,9 +25792,9 @@
       "stage": 1402,
       "title": "INTERNATIONAL_TRADE_AND_SPECIALISATION",
       "source": "formal/InternationalTradeAndSpecialisation.lean",
-      "source_sha256": "c96db11102650f6ab9375c5cdbe5d1e2ca2e15341335d8f85754633d9a1469ad",
+      "source_sha256": "90c7f8ee2df9f68072f9ea64fe1ea02de901d19e42bed44691c1f2fc70a5be65",
       "audit_log": "evidence/axioms/InternationalTradeAndSpecialisation.txt",
-      "audit_log_sha256": "b7beecdde896af35575dfd12196b0726acc3d235c4f78de6b33f9ad8b770c4b2",
+      "audit_log_sha256": "c12e85a1b7fd2ed56601b1f4f64c4842ecccd2651ec49b1f52e5131b5eddf6b7",
       "audited_declarations": [
         "InternationalTradeAndSpecialisation.TradeSystem",
         "InternationalTradeAndSpecialisation.opportunityCostOf",
@@ -25742,7 +25827,8 @@
         "InternationalTradeAndSpecialisation.trade_deficit_reserve_NEGATIVE",
         "InternationalTradeAndSpecialisation.terms_collapse_NEGATIVE",
         "InternationalTradeAndSpecialisation.cited_trade_legs",
-        "InternationalTradeAndSpecialisation.witness_concrete"
+        "InternationalTradeAndSpecialisation.witness_concrete",
+        "InternationalTradeAndSpecialisation.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25750,9 +25836,9 @@
       "stage": 1403,
       "title": "EXCHANGE_RATE_AND_CURRENCY_EQUILIBRIUM",
       "source": "formal/ExchangeRateAndCurrencyEquilibrium.lean",
-      "source_sha256": "cdaa0e0468239aaabfd792c7145c527feff277afbcb7201955894716315a3346",
+      "source_sha256": "7265bc062871ca0d8a8bb3ea0444003cb7c3ef6b94ea775fccdd5cc0eccecbde",
       "audit_log": "evidence/axioms/ExchangeRateAndCurrencyEquilibrium.txt",
-      "audit_log_sha256": "e50205bb37e6618eccdd9bdfe88471a483e6daa8bba9037c4cc5a559c5c6697f",
+      "audit_log_sha256": "3db96b69831c09b1ac1d6108001a4d0df38306dee524854b709c239a98a4b902",
       "audited_declarations": [
         "ExchangeRateAndCurrencyEquilibrium.CurrencySystem",
         "ExchangeRateAndCurrencyEquilibrium.parityRateOf",
@@ -25782,7 +25868,8 @@
         "ExchangeRateAndCurrencyEquilibrium.depreciation_deficit_NEGATIVE",
         "ExchangeRateAndCurrencyEquilibrium.band_breach_NEGATIVE",
         "ExchangeRateAndCurrencyEquilibrium.cited_currency_legs",
-        "ExchangeRateAndCurrencyEquilibrium.witness_concrete"
+        "ExchangeRateAndCurrencyEquilibrium.witness_concrete",
+        "ExchangeRateAndCurrencyEquilibrium.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25790,9 +25877,9 @@
       "stage": 1404,
       "title": "CROSS_BORDER_OWNERSHIP_AND_SETTLEMENT",
       "source": "formal/CrossBorderOwnershipAndSettlement.lean",
-      "source_sha256": "84651909eb73a9b1fe9c603293b4fed75b7a264bc53e273877dde0905b74f10d",
+      "source_sha256": "613c261eb88d84bb7688b8738a1fc18863f7acc5af9fc638375e48b62ac047b2",
       "audit_log": "evidence/axioms/CrossBorderOwnershipAndSettlement.txt",
-      "audit_log_sha256": "9bd54639836b502fac4d521925da8195efb6b16ad69014ad8f38a00d4474586f",
+      "audit_log_sha256": "ad95148b870d04e0000c52044508472094bec3a90673e7eb441cf3b3e47b112a",
       "audited_declarations": [
         "CrossBorderOwnershipAndSettlement.CrossBorderSystem",
         "CrossBorderOwnershipAndSettlement.shareValueOf",
@@ -25823,7 +25910,8 @@
         "CrossBorderOwnershipAndSettlement.reserve_drain_NEGATIVE",
         "CrossBorderOwnershipAndSettlement.transfer_limit_breach_NEGATIVE",
         "CrossBorderOwnershipAndSettlement.cited_ownership_legs",
-        "CrossBorderOwnershipAndSettlement.witness_concrete"
+        "CrossBorderOwnershipAndSettlement.witness_concrete",
+        "CrossBorderOwnershipAndSettlement.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25831,9 +25919,9 @@
       "stage": 1405,
       "title": "SOVEREIGN_AND_CURRENCY_RISK",
       "source": "formal/SovereignAndCurrencyRisk.lean",
-      "source_sha256": "e0ca2b9eaeb7dde66c858e9df02ae500c63c5eee512d09bf26424ffac31b0ede",
+      "source_sha256": "66cabfa1c12ceff996126cb56067adf72403e6bb4fb27bf5a41445a7107e98bc",
       "audit_log": "evidence/axioms/SovereignAndCurrencyRisk.txt",
-      "audit_log_sha256": "111209bf5e06fef8e7ec2ddb053ae74ed23fc1ba88be1362d78b73220d2e8988",
+      "audit_log_sha256": "7a58fd1bda4f3c17b467067a779c087ff1d78e326caeb4b1d7caab38eee50d6e",
       "audited_declarations": [
         "SovereignAndCurrencyRisk.SovereignRiskSystem",
         "SovereignAndCurrencyRisk.paidAtShareOf",
@@ -25864,7 +25952,8 @@
         "SovereignAndCurrencyRisk.depreciation_mismatch_NEGATIVE",
         "SovereignAndCurrencyRisk.reserve_and_rollover_NEGATIVE",
         "SovereignAndCurrencyRisk.cited_risk_legs",
-        "SovereignAndCurrencyRisk.witness_concrete"
+        "SovereignAndCurrencyRisk.witness_concrete",
+        "SovereignAndCurrencyRisk.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25872,9 +25961,9 @@
       "stage": 1406,
       "title": "OPEN_ECONOMY_PRODUCTIVE_EQUILIBRIUM",
       "source": "formal/OpenEconomyProductiveEquilibrium.lean",
-      "source_sha256": "b2cc5179ca65dfadd8653611a7f987e7dec580532573786d79238f5e6229d442",
+      "source_sha256": "149fe70d903d1efbc2f01eadda7f45186b7cbc89f95c93107bcb44ec98c170b4",
       "audit_log": "evidence/axioms/OpenEconomyProductiveEquilibrium.txt",
-      "audit_log_sha256": "2b28891aa5e574f4b0cd8823e40121b4bced35aa1db40cdf8277b9b638c95555",
+      "audit_log_sha256": "eca78057324315f27f64c7664597a5972ce9de2fc9bc6a47b59ee9c4313f25a7",
       "audited_declarations": [
         "OpenEconomyProductiveEquilibrium.TwoEconomySystem",
         "OpenEconomyProductiveEquilibrium.shareValueOf",
@@ -25907,7 +25996,8 @@
         "OpenEconomyProductiveEquilibrium.reserve_sum_NEGATIVE",
         "OpenEconomyProductiveEquilibrium.entitlement_beyond_profit_NEGATIVE",
         "OpenEconomyProductiveEquilibrium.cited_open_economy_legs",
-        "OpenEconomyProductiveEquilibrium.witness_concrete"
+        "OpenEconomyProductiveEquilibrium.witness_concrete",
+        "OpenEconomyProductiveEquilibrium.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25915,9 +26005,9 @@
       "stage": 1407,
       "title": "OBSERVABLE_IMPLICATIONS_OF_OWNERSHIP_ECONOMIES",
       "source": "formal/ObservableImplicationsOfOwnershipEconomies.lean",
-      "source_sha256": "532cb1503eccfcbc71395b6b078333ecde238e826ece9c675f9211e05ae1cc34",
+      "source_sha256": "19ffcb68a8924ca68e2af15981c6fe26c65337dadd051670bce30848d406fb59",
       "audit_log": "evidence/axioms/ObservableImplicationsOfOwnershipEconomies.txt",
-      "audit_log_sha256": "53014377dc64b69c1e0cfe511cdf163a7a7c0d80543a301e026ec55a895d8902",
+      "audit_log_sha256": "47983fdf283e53968a0302856551eaeec888c786a9684c447f9a923686ea7f48",
       "audited_declarations": [
         "ObservableImplicationsOfOwnershipEconomies.ObservableSystem",
         "ObservableImplicationsOfOwnershipEconomies.shareOf",
@@ -25953,7 +26043,8 @@
         "ObservableImplicationsOfOwnershipEconomies.prediction_outside_tolerance_NEGATIVE",
         "ObservableImplicationsOfOwnershipEconomies.claims_beyond_cover_NEGATIVE",
         "ObservableImplicationsOfOwnershipEconomies.cited_observable_legs",
-        "ObservableImplicationsOfOwnershipEconomies.witness_concrete"
+        "ObservableImplicationsOfOwnershipEconomies.witness_concrete",
+        "ObservableImplicationsOfOwnershipEconomies.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -25961,9 +26052,9 @@
       "stage": 1408,
       "title": "STRUCTURAL_IDENTIFICATION_AND_CALIBRATION",
       "source": "formal/StructuralIdentificationAndCalibration.lean",
-      "source_sha256": "4b4825cc71bed8a46df661622ca7dbd146b5c09417225afa03ebf99877d6485c",
+      "source_sha256": "80ee8ac8ed6e7c292b2d7ec48fbee9e86c62a27b3655afedee7999c2a0f77f9f",
       "audit_log": "evidence/axioms/StructuralIdentificationAndCalibration.txt",
-      "audit_log_sha256": "75602b5a4a45b08d34d67811c11e132663b89cdbfc2c8661edf6693b70f25de1",
+      "audit_log_sha256": "d039a912a1c9e842b41758b31e3d2499668662b7da02a5e00f9fc3b1655df9e6",
       "audited_declarations": [
         "StructuralIdentificationAndCalibration.CalibrationSystem",
         "StructuralIdentificationAndCalibration.momentOf",
@@ -25998,7 +26089,8 @@
         "StructuralIdentificationAndCalibration.zero_scale_NEGATIVE",
         "StructuralIdentificationAndCalibration.calibration_miss_NEGATIVE",
         "StructuralIdentificationAndCalibration.cited_identification_legs",
-        "StructuralIdentificationAndCalibration.witness_concrete"
+        "StructuralIdentificationAndCalibration.witness_concrete",
+        "StructuralIdentificationAndCalibration.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26006,9 +26098,9 @@
       "stage": 1409,
       "title": "INSTITUTIONAL_ECONOMIC_EVIDENCE_DATASET",
       "source": "formal/InstitutionalEconomicEvidenceDataset.lean",
-      "source_sha256": "b6edc1c96aae920d918ed07bf301cf38ddccc91acec615a26851faefbb1a4d57",
+      "source_sha256": "8206ebdf86d4da09ded0c52eaf65b8eca94e124dbae8cd8cfd003798d9e80c1d",
       "audit_log": "evidence/axioms/InstitutionalEconomicEvidenceDataset.txt",
-      "audit_log_sha256": "c91d30214ccb6a69e9f2aaf11ffe04ed39327ab56c6162717aef24dfc61852eb",
+      "audit_log_sha256": "a7c1757301344524262cd43625c72c7038238620eac6db8a3407dc72d17b79aa",
       "audited_declarations": [
         "InstitutionalEconomicEvidenceDataset.DatasetSystem",
         "InstitutionalEconomicEvidenceDataset.ratioOf",
@@ -26044,7 +26136,8 @@
         "InstitutionalEconomicEvidenceDataset.duplicate_double_count_NEGATIVE",
         "InstitutionalEconomicEvidenceDataset.reproduction_shortfall_NEGATIVE",
         "InstitutionalEconomicEvidenceDataset.cited_dataset_legs",
-        "InstitutionalEconomicEvidenceDataset.witness_concrete"
+        "InstitutionalEconomicEvidenceDataset.witness_concrete",
+        "InstitutionalEconomicEvidenceDataset.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26052,9 +26145,9 @@
       "stage": 1410,
       "title": "COMPARATIVE_FINANCIAL_ARCHITECTURE",
       "source": "formal/ComparativeFinancialArchitecture.lean",
-      "source_sha256": "7342bc965e0ad93908a86d32907aff49cc62f581b36cf06b1605f43b650dc427",
+      "source_sha256": "3e0caa7c33d3ac740e8125cf14ec5577743ef89b72a8016016fdbce03ddc6497",
       "audit_log": "evidence/axioms/ComparativeFinancialArchitecture.txt",
-      "audit_log_sha256": "cb12b9713d75bda1dd792c37ffebdf09568fadf7c8a55cf66dd8393915773890",
+      "audit_log_sha256": "66b27ee833475c15db109d37c497a4915bb157044d7e4378d4c9b98409fc9ad0",
       "audited_declarations": [
         "ComparativeFinancialArchitecture.ArchitectureSystem",
         "ComparativeFinancialArchitecture.differenceOf",
@@ -26089,7 +26182,8 @@
         "ComparativeFinancialArchitecture.claims_beyond_cover_NEGATIVE",
         "ComparativeFinancialArchitecture.output_gain_with_loss_tradeoff_NEGATIVE",
         "ComparativeFinancialArchitecture.cited_architecture_legs",
-        "ComparativeFinancialArchitecture.witness_concrete"
+        "ComparativeFinancialArchitecture.witness_concrete",
+        "ComparativeFinancialArchitecture.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26097,9 +26191,9 @@
       "stage": 1411,
       "title": "OUT_OF_SAMPLE_ECONOMIC_VALIDATION",
       "source": "formal/OutOfSampleEconomicValidation.lean",
-      "source_sha256": "010d56eff01ffc5d4424bdb6aad279c772175a624910b7ca0e9a27db8cfd4fd3",
+      "source_sha256": "c33016a580018f41516b3a2890f663407cee481db30e8b044040bfee58a57517",
       "audit_log": "evidence/axioms/OutOfSampleEconomicValidation.txt",
-      "audit_log_sha256": "58c6cf9ece900fa810f15fce77997f61e2191db465f011f5ae43903728ff1aeb",
+      "audit_log_sha256": "bc7f21715f28c6481066358ddbe16b8b3c6d07c741ad764f79c9d9515df171a7",
       "audited_declarations": [
         "OutOfSampleEconomicValidation.ValidationSystem",
         "OutOfSampleEconomicValidation.differenceOf",
@@ -26134,7 +26228,9 @@
         "OutOfSampleEconomicValidation.interval_miss_and_coverage_shortfall_NEGATIVE",
         "OutOfSampleEconomicValidation.in_sample_perfection_NEGATIVE",
         "OutOfSampleEconomicValidation.cited_validation_legs",
-        "OutOfSampleEconomicValidation.witness_concrete"
+        "OutOfSampleEconomicValidation.witness_concrete",
+        "OutOfSampleEconomicValidation.headlineWitnessRecord",
+        "OutOfSampleEconomicValidation.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26142,9 +26238,9 @@
       "stage": 1412,
       "title": "COMPARATIVE_CONSTITUTIONAL_ECONOMICS",
       "source": "formal/ComparativeConstitutionalEconomics.lean",
-      "source_sha256": "9a3fd9dead11f22b6724fbffdb7cb7867f117ffbfe8a852faefb06aa14ad6649",
+      "source_sha256": "2bc32c914736bcf7c0cccdfc8b5e3e07504630ddcd458a57f97f5bc6eb5140b5",
       "audit_log": "evidence/axioms/ComparativeConstitutionalEconomics.txt",
-      "audit_log_sha256": "25476405d73c73a9079f998f065f971754d9bd830b92186c1e540490626080d3",
+      "audit_log_sha256": "820466c12088e160b67bae705aded28d1a2cae484669cb1b2f0bbae6e64d4589",
       "audited_declarations": [
         "ComparativeConstitutionalEconomics.ConstitutionSystem",
         "ComparativeConstitutionalEconomics.differenceOf",
@@ -26177,7 +26273,8 @@
         "ComparativeConstitutionalEconomics.floor_weight_one_NEGATIVE",
         "ComparativeConstitutionalEconomics.output_gain_broad_loss_NEGATIVE",
         "ComparativeConstitutionalEconomics.cited_constitutional_legs",
-        "ComparativeConstitutionalEconomics.witness_concrete"
+        "ComparativeConstitutionalEconomics.witness_concrete",
+        "ComparativeConstitutionalEconomics.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26185,9 +26282,9 @@
       "stage": 1413,
       "title": "LEGAL_CONTRACT_ENFORCEABILITY_FRAMEWORK",
       "source": "formal/LegalContractEnforceabilityFramework.lean",
-      "source_sha256": "1d8498e333843991c212240439c78d38191b6ee7f77e081a6f96048bf841fbe8",
+      "source_sha256": "fd52575bb1c4ed1a14165c7a755741c60b86c3b9f435f9f8b4d85ff736cf4546",
       "audit_log": "evidence/axioms/LegalContractEnforceabilityFramework.txt",
-      "audit_log_sha256": "bb7928fec989419696d8c980b9203c069f52e79b240836710b0784d377049583",
+      "audit_log_sha256": "bf823729167f01ad209efa5a4499c02d346c280001062a0c27eee86503489997",
       "audited_declarations": [
         "LegalContractEnforceabilityFramework.EnforceabilitySystem",
         "LegalContractEnforceabilityFramework.differenceOf",
@@ -26220,7 +26317,8 @@
         "LegalContractEnforceabilityFramework.enforcement_costs_exceed_recovery_NEGATIVE",
         "LegalContractEnforceabilityFramework.limitation_and_appeal_expired_NEGATIVE",
         "LegalContractEnforceabilityFramework.cited_legal_legs",
-        "LegalContractEnforceabilityFramework.witness_concrete"
+        "LegalContractEnforceabilityFramework.witness_concrete",
+        "LegalContractEnforceabilityFramework.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26228,9 +26326,9 @@
       "stage": 1414,
       "title": "OPERATIONAL_INTEGRITY_AND_ADVERSARIAL_RESILIENCE",
       "source": "formal/OperationalIntegrityAndAdversarialResilience.lean",
-      "source_sha256": "3b808392a113512773c4bd3758f30ce5af1693b5991bc3297e65a94508b222d8",
+      "source_sha256": "7ad6f671193497b29b40cafb0fef00ebd07a4a2c730b8ef12122dcfad1059d8a",
       "audit_log": "evidence/axioms/OperationalIntegrityAndAdversarialResilience.txt",
-      "audit_log_sha256": "1afe94cbc5ceacd7dd0ab23bf222128a0c63a5ed376a77b60ba4c914b49e35c1",
+      "audit_log_sha256": "1c5fb9de9270bc81c1d60c1bb3492bbea1417fd963affa6b25244aeb17523933",
       "audited_declarations": [
         "OperationalIntegrityAndAdversarialResilience.IntegritySystem",
         "OperationalIntegrityAndAdversarialResilience.differenceOf",
@@ -26263,7 +26361,8 @@
         "OperationalIntegrityAndAdversarialResilience.deterrence_fails_NEGATIVE",
         "OperationalIntegrityAndAdversarialResilience.all_backups_compromised_NEGATIVE",
         "OperationalIntegrityAndAdversarialResilience.cited_operational_legs",
-        "OperationalIntegrityAndAdversarialResilience.witness_concrete"
+        "OperationalIntegrityAndAdversarialResilience.witness_concrete",
+        "OperationalIntegrityAndAdversarialResilience.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26271,9 +26370,9 @@
       "stage": 1415,
       "title": "PRODUCTIVE_FINANCE_TRANSITION_PILOTS",
       "source": "formal/ProductiveFinanceTransitionPilots.lean",
-      "source_sha256": "e9038261bc97fd846eb2c8047e06e2b7a076fcd884a750929f5cc9cbb9a5f26f",
+      "source_sha256": "8942d92e658f613e701c0de63a5a95b1974411c482d45816f408777d909a2197",
       "audit_log": "evidence/axioms/ProductiveFinanceTransitionPilots.txt",
-      "audit_log_sha256": "f97dedbc18552f29c8e8e28e28c94894da497b567f793bebc77f62f53e1c272e",
+      "audit_log_sha256": "ca6d5dc9f1c900cd3f97a97ce1642c4ef41b13114f2bf2bb27a22914b8ac667f",
       "audited_declarations": [
         "ProductiveFinanceTransitionPilots.PilotDesign",
         "ProductiveFinanceTransitionPilots.differenceOf",
@@ -26308,7 +26407,8 @@
         "ProductiveFinanceTransitionPilots.distribution_shortfall_NEGATIVE",
         "ProductiveFinanceTransitionPilots.subsidy_masked_gain_NEGATIVE",
         "ProductiveFinanceTransitionPilots.cited_pilot_legs",
-        "ProductiveFinanceTransitionPilots.witness_concrete"
+        "ProductiveFinanceTransitionPilots.witness_concrete",
+        "ProductiveFinanceTransitionPilots.headline_witness"
       ],
       "lint_warnings": 0
     },
@@ -26316,9 +26416,9 @@
       "stage": 1416,
       "title": "GENERAL_PRODUCTIVE_OWNERSHIP_THEORY_RELEASE",
       "source": "formal/GeneralProductiveOwnershipTheoryRelease.lean",
-      "source_sha256": "650931272ce6fb596e57b88cc1a980fa4713be1a4054be55b8af016c63a0a378",
+      "source_sha256": "f047a730c3c0bcbeda245d6f8db42353ea491bbb95464472b65f03ef5a01a1bd",
       "audit_log": "evidence/axioms/GeneralProductiveOwnershipTheoryRelease.txt",
-      "audit_log_sha256": "d31a628881a7f40e53ca2f6b1a5e4a6fadb3bd038a546ac999abc4c1315f483a",
+      "audit_log_sha256": "b05b0f3393be5965386c6a5215894b7a4762abb2117656a1374ef939f3e53112",
       "audited_declarations": [
         "GeneralProductiveOwnershipTheoryRelease.ReleaseRecord",
         "GeneralProductiveOwnershipTheoryRelease.differenceOf",
@@ -26353,7 +26453,9 @@
         "GeneralProductiveOwnershipTheoryRelease.replication_and_review_NEGATIVE",
         "GeneralProductiveOwnershipTheoryRelease.partial_and_defects_NEGATIVE",
         "GeneralProductiveOwnershipTheoryRelease.cited_release_legs",
-        "GeneralProductiveOwnershipTheoryRelease.witness_concrete"
+        "GeneralProductiveOwnershipTheoryRelease.witness_concrete",
+        "GeneralProductiveOwnershipTheoryRelease.headlineWitnessRecord",
+        "GeneralProductiveOwnershipTheoryRelease.headline_witness"
       ],
       "lint_warnings": 0
     },

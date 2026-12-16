@@ -124,3 +124,13 @@ deriving governance compatibility from kernel membership; price
 discovery away from unit cost; uniqueness of path, selection or
 ownership split; welfare optimality; any number about a real
 economy.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `finite_existence_from_kernel_witness` applies the headline at horizons `2` and `3` from the same kernel state.
+
+NEGATIVE. `domain_not_viable` shows domain membership does not give viability.
+
+OPEN remainder. The witness step is stationary. A non-constant witness path is OPEN. The global closure hypothesis is not discharged.

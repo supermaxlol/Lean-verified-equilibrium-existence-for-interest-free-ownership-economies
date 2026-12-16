@@ -139,3 +139,7 @@ share functions; (4) transitive imports for the wage, rationing
 and reserve statements, imported directly here but heavier
 than the two headline modules. Axiom prints are qualified for
 every declaration, so the integration harvest checks each one.
+
+## Priority 1 and 3 audit
+
+`witness_1356` already applies `headline_joined` at the concrete package. The existing NEGATIVE results use the same incidence package. No Lean change was needed.

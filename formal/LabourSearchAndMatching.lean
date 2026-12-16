@@ -1266,4 +1266,56 @@ theorem witness_concrete :
 
 #print axioms LabourSearchAndMatching.witness_concrete
 
+/-- **Headline.** This joins the main matching legs.
+Matching properties, steady unemployment and Nash wage
+formation hold together.
+PARTIAL. OPEN derivation: tightness chosen by free entry
+with endogenous vacancy creation. -/
+theorem matching_headline {e : MatchingEconomy}
+    (hA : 0 < e.matchingEfficiency)
+    (hs : 0 < e.separationRate) :
+    (∀ θ : ℝ, 0 < θ → 0 < steadyUnemployment e θ ∧
+      steadyUnemployment e θ < 1 ∧
+      e.separationRate * steadyEmployment e θ
+        = jobFindingRate e θ * steadyUnemployment e θ) ∧
+    (∀ θ : ℝ, 0 < θ →
+      jobFindingRate e θ < e.matchingEfficiency) ∧
+    (∀ θ : ℝ, workerSurplus e θ + firmSurplus e θ
+      = e.productivity - e.outsideValue) :=
+  ⟨fun θ hθ =>
+      ⟨((steady_state_unemployment (e := e) hA hs).1 θ hθ).1,
+        ((steady_state_unemployment (e := e) hA hs).1 θ hθ).2.1,
+        ((steady_state_unemployment (e := e) hA hs).1 θ hθ).2.2.2⟩,
+    fun θ hθ =>
+      ((matching_properties (e := e) hA).2.1 θ hθ).2.2.1,
+    fun θ => ((nash_wage_formation (e := e)).1 θ).2.2⟩
+
+#print axioms LabourSearchAndMatching.matching_headline
+
+/-- **Headline witness.** The witness economy satisfies every
+headline hypothesis. -/
+theorem headline_witness :
+    0 < steadyUnemployment witnessEconomy 1 ∧
+    steadyUnemployment witnessEconomy 1 < 1 ∧
+    workerSurplus witnessEconomy 1
+        + firmSurplus witnessEconomy 1
+      = witnessEconomy.productivity
+        - witnessEconomy.outsideValue :=
+  let h := matching_headline (e := witnessEconomy)
+    (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+  ⟨(h.1 1 (by norm_num)).1, (h.1 1 (by norm_num)).2.1, h.2.2 1⟩
+
+#print axioms LabourSearchAndMatching.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < separationRate`. With negative
+separation steady unemployment is not positive. -/
+theorem headline_NEGATIVE :
+    ¬ 0 < steadyUnemployment
+        { witnessEconomy with separationRate := -1 / 20 } 1 := by
+  norm_num [steadyUnemployment, jobFindingRate,
+    witnessEconomy]
+
+#print axioms LabourSearchAndMatching.headline_NEGATIVE
+
 end LabourSearchAndMatching

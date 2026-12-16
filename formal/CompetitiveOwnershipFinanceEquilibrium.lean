@@ -1096,4 +1096,40 @@ theorem witness_concrete :
 
 #print axioms CompetitiveOwnershipFinanceEquilibrium.witness_concrete
 
+/-- **Headline witness.** The witness market satisfies every
+hypothesis of `competitive_ownership_finance_equilibrium`.
+A competitive equilibrium exists. Reserve requirement is
+positive. Allocations exhaust savings.
+PARTIAL. OPEN derivation: intermediary entry with endogenous
+project supply. -/
+theorem headline_witness :
+    (∃ α : ℝ, ∃ n : ℝ,
+      IsCompetitiveEq witnessMarket α (1 / 100) n ∧
+      n = zeroProfitCount witnessMarket (1 / 100) ∧
+      excess witnessMarket (1 / 100) n = 0) ∧
+    0 < reserveRequirement witnessMarket ∧
+    (∀ α : ℝ, 0 ≤ α → α ≤ 1 →
+      allocOwn witnessMarket α + allocFixed witnessMarket α
+        = witnessMarket.savingsPool) := by
+  have h := competitive_ownership_finance_equilibrium
+    (m := witnessMarket) (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket]) (1 / 100)
+    (by norm_num [witnessMarket])
+  refine ⟨?_, h.2.2.2.2.2.2.2, h.1⟩
+  obtain ⟨α, n, hα, hn, hex, _⟩ := h.2.2.2.1
+  exact ⟨α, n, hα, hn, hex⟩
+
+#print axioms CompetitiveOwnershipFinanceEquilibrium.headline_witness
+
+/-- **NEGATIVE.** Drop `0 < reserveRate`. With negative
+reserve rate the reserve requirement is not positive. -/
+theorem headline_NEGATIVE :
+    ¬ 0 < reserveRequirement
+        { witnessMarket with reserveRate := -1 / 200 } := by
+  norm_num [reserveRequirement, witnessMarket]
+
+#print axioms CompetitiveOwnershipFinanceEquilibrium.headline_NEGATIVE
+
 end CompetitiveOwnershipFinanceEquilibrium

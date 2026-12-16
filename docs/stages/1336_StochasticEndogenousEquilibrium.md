@@ -157,3 +157,13 @@ lambda-named variable; blend weight is `lam`). Qualified
 `#print axioms` for every declaration (22). Not compiled
 locally: the landed modules have no local build artefacts, so
 CI compiles the integrated library, as with sibling drafts.
+
+## Priority 1 and 3 audit
+
+Label before and after: PARTIAL.
+
+Witness. `joined_witness` already applies `stochastic_endogenous_equilibrium` at the two state witness.
+
+NEGATIVE. Five named negatives cover zeros, curvature, reserve expectation, price indeterminacy, and luck concentration.
+
+OPEN remainder. Price multiplicity at curvature above one remains OPEN.

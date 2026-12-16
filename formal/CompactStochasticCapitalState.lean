@@ -813,4 +813,24 @@ theorem compact_state_witness :
 
 #print axioms CompactStochasticCapitalState.compact_state_witness
 
+/-- **Headline witness.** Applying
+`compact_stochastic_capital_state` at the two state witness
+gives compactness of the state domain and invariance. The mean
+capital value `1 / 2` lies in the capital domain. -/
+theorem compact_stochastic_capital_state_witness :
+    IsCompact (stateDomain (Fin 2) ⟨1, 1⟩) ∧
+      Invariant ComputeCapitalInvariantLaw.witnessTech
+        ComputeCapitalInvariantLaw.witnessPolicy ⟨1, 1⟩ ∧
+      (1 / 2 : ℝ) ∈ capitalDomain ⟨1, 1⟩ := by
+  obtain ⟨hc, hb, hgrid, hqmin, -, -, hcapdom, -, -⟩ :=
+    compact_state_witness
+  have h := compact_stochastic_capital_state (S := Fin 2)
+    (G := Fin 2) ComputeCapitalInvariantLaw.witnessTech
+    ComputeCapitalInvariantLaw.witnessPolicy ⟨1, 1⟩ hc hb
+    ComputeCapitalInvariantLaw.witnessGrid hgrid hqmin
+  exact ⟨h.1.1, h.2.2.1, hcapdom⟩
+
+#print axioms
+  CompactStochasticCapitalState.compact_stochastic_capital_state_witness
+
 end CompactStochasticCapitalState

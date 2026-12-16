@@ -890,4 +890,31 @@ theorem witness_criteria :
 
 #print axioms SocialChoiceAndWelfareCriteria.witness_criteria
 
+
+/-- **Headline witness.** Forced agreement applied at three
+against two for both agents. The utilitarian and weighted
+criteria rank three strictly above. The floor ranks it weakly
+above. -/
+theorem pareto_agreement_witness :
+    RanksAbove (utilitarianCriterion (ι := Fin 2))
+        ![3, 3] ![2, 2] ∧
+      RanksAbove
+        (weightedCriterion ![1, 3]
+          (fun i => by fin_cases i <;> norm_num))
+        ![3, 3] ![2, 2] ∧
+      (floorCriterion (ι := Fin 2)).score ![2, 2]
+        ≤ (floorCriterion (ι := Fin 2)).score ![3, 3] := by
+  have hdom : ParetoDominates (![3, 3] : Fin 2 → ℝ)
+      (![2, 2] : Fin 2 → ℝ) := by
+    refine ⟨fun i => ?_, 0, by norm_num⟩
+    fin_cases i <;> norm_num
+  have hstrict := pareto_strict_agreement ![3, 3] ![2, 2] hdom
+  have hweak := pareto_weak_agreement ![3, 3] ![2, 2] hdom.1
+  exact ⟨hstrict _ utilitarian_strict,
+    hstrict _ (weighted_strict ![1, 3]
+      (fun i => by fin_cases i <;> norm_num)),
+    hweak _⟩
+
+#print axioms SocialChoiceAndWelfareCriteria.pareto_agreement_witness
+
 end SocialChoiceAndWelfareCriteria

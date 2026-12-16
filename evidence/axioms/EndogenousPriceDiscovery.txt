@@ -35,3 +35,5 @@
 'EndogenousPriceDiscovery.price_alone_not_quantity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousPriceDiscovery.cited_price_discovery_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousPriceDiscovery.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousPriceDiscovery.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousPriceDiscovery.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

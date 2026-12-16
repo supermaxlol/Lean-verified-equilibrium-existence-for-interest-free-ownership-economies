@@ -128,3 +128,5 @@ persistence comparative statics and Herfindahl fall;
 cited-bundle restatements matching sources exactly
 (implicit `k`/`τ`/`x` named arguments, `∀ᶠ` majority
 statement); witness `norm_num` over structure updates.
+
+Fix note. New `dynasty_headline` joins affine, persistence, steady wealth and share legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive heir count. Status stays PARTIAL. OPEN: dynastic saving choice.

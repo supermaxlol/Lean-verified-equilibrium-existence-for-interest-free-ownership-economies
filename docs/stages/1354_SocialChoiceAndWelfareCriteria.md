@@ -179,3 +179,7 @@ restatements in `cited_frontier_no_scalar_ranking` and
 definitional unfolding of `Criterion.score` projections in
 `utilitarian_strict`, `weighted_strict` and the `change` step
 of `floor_weak_not_strict_NEGATIVE`.
+
+## Priority 1 and 3 audit
+
+`pareto_agreement_witness` now applies forced agreement at three against two for both agents. `witness_criteria` already applies the weight threshold flip. The existing NEGATIVE results use the same allocation space.

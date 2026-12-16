@@ -9,3 +9,4 @@
 'FundamentalClaimValuation.bubble_boundary_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundamentalClaimValuation.distinct_patience_not_both_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundamentalClaimValuation.fundamental_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalClaimValuation.pricing_iff_required_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
