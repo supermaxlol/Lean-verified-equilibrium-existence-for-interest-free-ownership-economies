@@ -217,7 +217,7 @@ structure EndogenousEquilibrium (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousFiniteHorizonExistence.EndogenousEquilibrium
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Principal theorem: existence with the context derived.**
 Under parameter validity, domain bounds with positive floors, a
 closed good set and an initial good state, an endogenous

@@ -220,6 +220,7 @@ theorem basin_shares_eq_sharePath
 
 #print axioms InfiniteCapstone.basin_shares_eq_sharePath
 
+omit [DecidableEq J] in
 /-- **Headline.** Milestones 2 and 5 joined in the restricted
 model, in the grant regime named in the header: infinite
 derived-clearing path with per-date consistency, derived
@@ -508,6 +509,7 @@ theorem boundaries_m5 :
 
 #print axioms InfiniteCapstone.boundaries_m5
 
+omit [DecidableEq J] in
 /-- **Regressions.** Finite restriction recovers the Stage
 1256 equilibrium object at every horizon; the Stage 1021
 constant-saving-share economy retains existence and uniqueness

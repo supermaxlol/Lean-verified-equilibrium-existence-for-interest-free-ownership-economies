@@ -343,7 +343,7 @@ theorem recognition_gap_statewise :
 
 #print axioms StochasticContextFromChoices.recognition_gap_statewise
 
-omit [Fintype S] [Nonempty S] [Nonempty I] in
+omit [Fintype S] [Nonempty S] [Nonempty I] [DecidableEq J] in
 /-- **Deterministic regression.** At a constant state family the
 stochastic context is the Stage 1255 context in every state, so
 pathwise consistency is Stage 1255 `ctxOf_consistency` repeated

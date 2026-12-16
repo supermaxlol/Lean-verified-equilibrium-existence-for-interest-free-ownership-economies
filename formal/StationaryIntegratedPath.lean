@@ -138,7 +138,7 @@ structure StationaryIntegrated
 
 #print axioms StationaryIntegratedPath.StationaryIntegrated
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Headline: the stationary path exists in the named
 regime.** A stationary regime point — domain state, derived
 selection, Stage 1255 regime, self-step — yields a

@@ -530,6 +530,7 @@ theorem worked_example_ownership :
 
 #print axioms OwnershipCapstone.worked_example_ownership
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- Regressions: Stage 1131 distribution-freedom form, Stage
 1181 concentration form, interior stationary limit, Stage
 1231 cap exhibit and Stage 1262 static bounds, recovered from

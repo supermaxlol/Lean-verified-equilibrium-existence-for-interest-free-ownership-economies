@@ -884,7 +884,7 @@ theorem derived_selection_exists (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.derived_selection_exists
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq I] in
 /-- **The domain and regime conditions are necessary (NEGATIVE).**
 Drop each condition and a clause fails, in exhibited form:
 capacity below firm demand admits no supply best response
@@ -988,7 +988,7 @@ theorem domain_conditions_necessary :
 
 #print axioms EndogenousDateConsistency.domain_conditions_necessary
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Regressions.** Stage 1244's per-date lemma applies with its
 consistency hypothesis discharged by `ctxOf_consistency`: a boxed
 clearing price and an admissible successor exist, at the fixed

@@ -220,7 +220,7 @@ structure GovernedEquilibrium (par : ComputeEquilibriumParams I κ J)
 
 #print axioms GovernedEconomyFinite.GovernedEquilibrium
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Principal theorem: governed existence at realised shares.**
 Under parameter validity, positive domain floors and the named
 compatibility condition, a governed equilibrium exists from the

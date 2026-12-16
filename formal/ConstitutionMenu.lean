@@ -247,7 +247,7 @@ theorem singleton_successor_fixed
 
 #print axioms ConstitutionMenu.singleton_successor_fixed
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Per-constitution equilibrium exists (fixed rule).** A state
 in the Stage 1254 invariant domain at the ambient menu, sitting
 at constitution `c` and access regime `r`, with a derived
