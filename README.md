@@ -3,9 +3,9 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.33, Stages up to 1666)
+## Where we stand (v2.34, Stages up to 1781)
 
-Release v2.33 (Stages up to 1666) has 1,500 Lean modules and 13,909 audited declarations,
+Release v2.34 (Stages up to 1781) has 1,615 Lean modules and 14,358 audited declarations,
 verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
 modules.
 
@@ -81,16 +81,17 @@ What has been proved, from the ground up:
    saving `αβ` beats every plan (1118), and for any concave utility the optimum is a market
    equilibrium when Euler conditions hold (1119). Around the core, v2.30 adds uncertainty, evidence,
    Event-State-Contract finance, productive networks and governance, and joins the ESC chain to
-   production and issuance (1040–1105). Later stages run through Stage 1666 in v2.33,
+   production and issuance (1040–1105). Later stages run through Stage 1769 in v2.34,
    including post-wage economies (1417–1466), the Full Formula (1467–1516), TEER
-   (1517–1616) and joint endogenous equilibrium (1617–1666); the Stage 1656 joint
-   capstone and Stage 1665 flagship are PARTIAL, with the supplied-versus-derived
-   residuals stated in their module headers, so one unconditional dynamic equilibrium
-   joining all of these is not claimed.
+   (1517–1616), joint endogenous equilibrium (1617–1666) and the closure programme
+   (1667–1781); the Stage 1656 joint capstone, Stage 1665 flagship and the closure
+   capstones (1716, 1728, 1758, 1769) are PARTIAL, with 12 named residuals in the
+   Stage 1749 audit, so one unconditional dynamic equilibrium joining all of these
+   is not claimed.
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.33 has 1,500 Lean modules and 13,909 audited results, each resting only on
+- **Scale.** Release v2.34 has 1,615 Lean modules and 14,358 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -103,8 +104,11 @@ What has been proved, from the ground up:
 **Not yet claimed.** In the integrated economy the saving share `s`, the saving fractions `κ_i`
 and the incomes `m_i` used in the hours decision are given numbers. The fixed point that makes
 them the outcome of households' own problems at equilibrium prices is not built (Stage 1028,
-PARTIAL). Stages 1656 and 1665, integrated and published in v2.33, are likewise
-PARTIAL and do not discharge that fixed point unconditionally. Optimal saving is proved
+PARTIAL). Stages 1656 and 1665 are likewise PARTIAL and do not discharge that fixed point
+unconditionally; Stages 1667–1781 narrow it (derived saving, ownership and income
+coordinates under named identifications, generalised supergradients, clearing prices
+beyond the unit-cost pin) and prove the exact boundaries where derivation stops,
+with 12 residuals named in Stage 1749. Optimal saving is proved
 for one representative household with bounded utility
 (Stages 1020–1021); for log utility with `δ < 1` an optimal plan is not shown to exist. Growth is
 at the given rate `g`, and for this technology saving cannot change it (Stage 1022). The floor
@@ -144,7 +148,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.33 has 1,500 Lean modules and 13,909 audited
+- **Every step is machine-checked.** Release v2.34 has 1,615 Lean modules and 14,358 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
@@ -1433,7 +1437,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1666).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1781).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.
