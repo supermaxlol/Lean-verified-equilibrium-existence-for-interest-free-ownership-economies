@@ -153,6 +153,7 @@ theorem same_economy_shadow_rate
   rw [h.rate_eq]
 
 omit [DecidableEq J] in
+omit [Nonempty I] in
 /-- **Restriction theorem: zero debt recovers R0.** In a
 banned-arm debt equilibrium the debt stock vanishes at every
 date up to the horizon and net borrowing at every earlier date;
@@ -217,6 +218,7 @@ theorem restriction_recovers_r0
   · rw [hfunds t ht]
 
 omit [DecidableEq J] in
+omit [Nonempty I] in
 /-- **Restriction, governed form.** In a banned-arm governed
 debt equilibrium the debt stock and net borrowing vanish and
 funds are the landed funds at every date before the horizon;
@@ -249,6 +251,7 @@ theorem restriction_governed_recovers_r0
     (savingsAt par (eq.governed.eq.state t) (eq.governed.eq.sel t))
     (eq.governed.eq.sel t).retained t ht).2.2.2
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Converse lift.** Any Stage 1256 endogenous equilibrium is
 a banned-arm debt equilibrium with the zero debt path, zero
 holdings and zero net borrowing, at any quoted rate and any
