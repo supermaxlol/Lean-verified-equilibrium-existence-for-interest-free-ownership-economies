@@ -1,4 +1,4 @@
-# Stage 1540 — ProductiveIncomeEntitlement
+# Stage 1540: ProductiveIncomeEntitlement
 
 # ProductiveIncomeEntitlement (Stage 1540)
 
@@ -13,8 +13,10 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `OwnershipDistribution.capital_income_share`)
-* `over_unit_share_NEGATIVE` (NEGATIVE)
+* `hle_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hle_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds one holder with share 1 and applies headline at pi = 3; the NEGATIVE keeps hpi and htheta at shares (2, -1), drops hle, and the income share bound fails. Status remains PARTIAL as stated above.

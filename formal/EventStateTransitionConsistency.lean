@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
+import ComputeEventStateContracts
 import EventsToStates
 
 /-!
@@ -19,7 +20,7 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `EventsToStates.state_valid`)
-* `inclusion_not_symmetric_NEGATIVE` (NEGATIVE)
+* `unreachable_paid_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
@@ -39,22 +40,58 @@ theorem headline {A K : Type*} {h : List (EscPrimitives.Event K)}
   have hv := EventsToStates.state_valid hs
   exact hv.1.trans hv.2.1
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem inclusion_not_symmetric_NEGATIVE :
-    ({0} : Finset ℕ) ⊆ {0, 1} ∧ ¬ (({0, 1} : Finset ℕ) ⊆ {0}) := by
-  decide
 
-theorem witness_concrete {A K : Type*} {h : List (EscPrimitives.Event K)}
-    {auth : Finset A} {k w : ℕ} {r : ℕ → A → Bool} {tf : ℕ → ℕ}
-    {upholds closed : ℕ → Prop} {s : DisputeFinality.St}
-    (hs : DisputeFinality.Reach (EscTransition.admRule h auth k w r tf)
-      upholds closed s) :
-    s.paid ⊆ s.fin ∧ s.fin ⊆ s.recog := by
-  have hv := EventsToStates.state_valid hs
-  exact ⟨hv.1, hv.2.1⟩
+/-- NEGATIVE: a paid set with empty recognised and final sets is not
+reachable, and paid is not contained in recognised there. The
+reachability hypothesis in the headline is doing the work. -/
+theorem unreachable_paid_NEGATIVE :
+    ¬ (⟨∅, ∅, ∅, {7}⟩ : DisputeFinality.St).paid ⊆
+        (⟨∅, ∅, ∅, {7}⟩ : DisputeFinality.St).recog ∧
+    ∀ adm upholds closed : ℕ → Prop,
+      ¬ DisputeFinality.Reach adm upholds closed
+        (⟨∅, ∅, ∅, {7}⟩ : DisputeFinality.St) := by
+  refine ⟨by simp, ?_⟩
+  intro adm upholds closed hreach
+  have hv := DisputeFinality.reach_inv hreach
+  have hfin := hv.2.1 (show (7 : ℕ) ∈
+    (⟨∅, ∅, ∅, {7}⟩ : DisputeFinality.St).paid by simp)
+  simp at hfin
+
+
+theorem witness_concrete :
+    ∃ s : DisputeFinality.St,
+      s.paid = {7} ∧ s.fin = {7} ∧ s.recog = {7} ∧
+      s.paid ⊆ s.recog := by
+  have hadm : EscTransition.admRule
+      ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+        List (EscPrimitives.Event
+          ComputeEventStateContracts.JobKind))
+      ({0} : Finset (Fin 1)) 1 1 (fun _ _ => true) (fun _ => 0) 7 := by
+    refine ⟨⟨7, 0, ComputeEventStateContracts.JobKind.done⟩,
+      by simp, rfl, ?_⟩
+    unfold EvidenceAdmission.Admits EvidenceAdmission.authYes
+    simp
+  have hs : DisputeFinality.Reach
+      (EscTransition.admRule
+        ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+          List (EscPrimitives.Event
+            ComputeEventStateContracts.JobKind))
+        ({0} : Finset (Fin 1)) 1 1 (fun _ _ => true) (fun _ => 0))
+      (fun _ => True) (fun _ => True)
+      (⟨{7}, {7}, ∅, {7}⟩ : DisputeFinality.St) :=
+    DisputeFinality.Reach.step
+      (DisputeFinality.Reach.step
+        (DisputeFinality.Reach.step DisputeFinality.Reach.init
+          (DisputeFinality.Step.recognise DisputeFinality.init 7 hadm
+            (by simp [DisputeFinality.init])
+            (by simp [DisputeFinality.init])))
+        (DisputeFinality.Step.finalise ⟨{7}, ∅, ∅, ∅⟩ 7 (by simp)
+          trivial))
+      (DisputeFinality.Step.pay ⟨{7}, {7}, ∅, ∅⟩ 7 (by simp) (by simp))
+  exact ⟨⟨{7}, {7}, ∅, {7}⟩, rfl, rfl, rfl, headline hs⟩
 
 #print axioms EventStateTransitionConsistency.headline
-#print axioms EventStateTransitionConsistency.inclusion_not_symmetric_NEGATIVE
+#print axioms EventStateTransitionConsistency.unreachable_paid_NEGATIVE
 #print axioms EventStateTransitionConsistency.witness_concrete
 
 end

@@ -19,7 +19,7 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `HawkinsSimon.productive_iff_solution`)
-* `positive_ne_zero_NEGATIVE` (NEGATIVE)
+* `hprod_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
@@ -38,20 +38,38 @@ theorem headline {n : Type*} [Fintype n] [DecidableEq n]
     (HawkinsSimon.productive_iff_solution hA0).mp hprod
   exact ⟨c, x, hc, hx, by nth_rewrite 1 [hEq]; abel⟩
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem positive_ne_zero_NEGATIVE :
-    ¬ ∃ c : Fin 1 → ℝ, (∀ i, 0 < c i) ∧ c = 0 := by
-  rintro ⟨c, hc, rfl⟩
-  exact lt_irrefl 0 (hc 0)
+/-- NEGATIVE: same one-sector model with non-negative requirements,
+with `hprod` dropped. The requirement matrix is the identity, it
+is not productive, and no positive net output exists. -/
+theorem hprod_drop_NEGATIVE :
+    (∀ i j, 0 ≤ (1 : Matrix (Fin 1) (Fin 1) ℝ) i j) ∧
+      ¬ HawkinsSimon.Productive (1 : Matrix (Fin 1) (Fin 1) ℝ) ∧
+      ¬ ∃ c x : Fin 1 → ℝ, (∀ i, 0 < c i) ∧ (∀ i, 0 ≤ x i) ∧
+        x - (1 : Matrix (Fin 1) (Fin 1) ℝ).mulVec x = c := by
+  refine ⟨fun i j => by
+    fin_cases i
+    fin_cases j
+    simp, ?_, ?_⟩
+  · rintro ⟨-, r, -, hAr⟩
+    have h := hAr 0
+    simp [Matrix.one_mulVec] at h
+  · rintro ⟨c, x, hc, -, hEq⟩
+    have h := congrFun hEq 0
+    have hc0 := hc 0
+    simp [Matrix.one_mulVec] at h
+    linarith
 
 theorem witness_concrete :
     ∃ c x : Fin 1 → ℝ, (∀ i, 0 < c i) ∧ (∀ i, 0 ≤ x i) ∧
-      x = (0 : Matrix (Fin 1) (Fin 1) ℝ).mulVec x + c :=
-  ⟨Function.const (Fin 1) 1, Function.const (Fin 1) 1,
-    by intro i; simp [Function.const], by intro i; simp [Function.const], by ext i; simp [Function.const]⟩
+      x - (0 : Matrix (Fin 1) (Fin 1) ℝ).mulVec x = c := by
+  have hA0 : ∀ i j, 0 ≤ (0 : Matrix (Fin 1) (Fin 1) ℝ) i j :=
+    fun i j => by simp
+  have hprod : HawkinsSimon.Productive (0 : Matrix (Fin 1) (Fin 1) ℝ) :=
+    ⟨hA0, fun _ => 1, fun _ => by norm_num, fun i => by simp⟩
+  exact headline (A := (0 : Matrix (Fin 1) (Fin 1) ℝ)) hA0 hprod
 
 #print axioms InputOutputRequirementMatrix.headline
-#print axioms InputOutputRequirementMatrix.positive_ne_zero_NEGATIVE
+#print axioms InputOutputRequirementMatrix.hprod_drop_NEGATIVE
 #print axioms InputOutputRequirementMatrix.witness_concrete
 
 end

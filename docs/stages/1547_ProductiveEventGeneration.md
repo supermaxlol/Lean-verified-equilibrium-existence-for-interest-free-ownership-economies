@@ -1,4 +1,4 @@
-# Stage 1547 — ProductiveEventGeneration
+# Stage 1547 - ProductiveEventGeneration
 
 # ProductiveEventGeneration (Stage 1547)
 
@@ -13,8 +13,12 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `EconomicEventRecognition.package_nothing_unrecognised`)
-* `nothing_triggered_NEGATIVE` (NEGATIVE)
+* `recognised_trigger_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes a package and history as hypotheses. It exhibits a concrete package with price five, distinct buyer and operator, and a two-event history, and applies `headline` there. NEGATIVE replaced by `recognised_trigger_NEGATIVE`: recognising the finished job triggers one obligation of five. Composition: `headline` uses `EconomicEventRecognition.package_nothing_unrecognised`. Hollow test: nothing-unrecognised is the whole content. OPEN: generation of productive events themselves, as opposed to non-triggering at the empty recognised set. Status remains PARTIAL.

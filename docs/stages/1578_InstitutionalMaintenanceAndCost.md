@@ -1,32 +1,25 @@
-# Stage 1578 — InstitutionalMaintenanceAndCost
+# Stage 1578 - InstitutionalMaintenanceAndCost
 
 # InstitutionalMaintenanceAndCost (Stage 1578)
 
-TEER roadmap 1517--1616, Stage 1578: `InstitutionalMaintenanceAndCost`. stage integrated in v2.33, not
-integrated into the formal library. Overlap-audit class:
-BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1578: `InstitutionalMaintenanceAndCost`. Integrated stage. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `GovernanceFeedbackAndAmendment.audit_attest_feedback` (imported from `GovernanceFeedbackAndAmendment`): it applies that theorem to
-the same objects and derives the first conjunct. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `GovernanceFeedbackAndAmendment.audit_attest_feedback` (imported from `GovernanceFeedbackAndAmendment`): it is the below-threshold audit-budget leg: an audit budget under the deterrence threshold leaves an under-audited job with positive scalable cheating profit. The earlier gate-parameter identity leg was definitional and has been replaced. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: gain `2`, penalty `2`, unit cost `1`, budget `0` below threshold `1`, zero allocation.
 
-**Results.** `InstitutionalBudget`, `budgetResidual`, `budgetResidual_nonneg`, `costs_le_of_residual_nonneg`, `budgetResidual_eq_zero`, `maintenance_unfunded_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `audit_budget_threshold_NEGATIVE` is a same-model hypothesis-drop counterexample: budget `2` is not below threshold and the required allocation leaves no under-audited job.
 
-**Supplied:** the hypotheses of `GovernanceFeedbackAndAmendment.audit_attest_feedback` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `audit_budget_threshold_NEGATIVE` above. Composition: the `headline` proof applies `GovernanceFeedbackAndAmendment.audit_attest_feedback`. Hollow test: the earlier definitional gate-parameter headline was replaced by the substantive below-threshold leg of the same imported theorem.
+
+**Results.** `headline`, `audit_budget_threshold_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `InstitutionalBudget`, `budgetResidual`, `budgetResidual_nonneg`, `costs_le_of_residual_nonneg`, `budgetResidual_eq_zero`; replaced `maintenance_unfunded_NEGATIVE` with `audit_budget_threshold_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; changed the `headline` statement as described above.
+
+**Supplied:** the hypotheses of `GovernanceFeedbackAndAmendment.audit_attest_feedback` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `GovernanceFeedbackAndAmendment`: `GovernanceFeedbackAndAmendment.audit_attest_feedback`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving institutional maintenance budgets from the canonical economy.
 
-**Not claimed.** No new proof of `GovernanceFeedbackAndAmendment.audit_attest_feedback`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `GovernanceFeedbackAndAmendment.audit_attest_feedback`, no measured-economy claim, and no claim that the witness numbers are measurements.

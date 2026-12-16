@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `SeparationLedger` and `separationTotal` / `recognitionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hle_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `EvidenceInterface.false_reports_settle`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** counts at each separation layer.
 **Derived:** layer total, recognised-minus-rejected slack, NEGATIVE.
@@ -72,10 +73,17 @@ theorem slack_nonneg_of_due_le_total (a : SeparationLedger)
     (h : a.recordsRejected ≤ separationTotal a) : 0 ≤ recognitionSlack a := by
   unfold recognitionSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < separationTotal ⟨10, 10, 10, 10, 2, 60⟩ ∧ recognitionSlack ⟨10, 10, 10, 10, 2, 60⟩ < 0 := by
-  simp only [separationTotal, recognitionSlack]; norm_num
+/-- NEGATIVE: same two attesters, both reporting yes, with `hle`
+dropped. The link holds at threshold `3`, the yes count is `2`, and
+the rule does not accept. -/
+theorem hle_drop_NEGATIVE :
+    separationTotal ⟨2, 0, 0, 0, 1, 0⟩ = ((3 : ℕ) : ℝ) ∧
+      ¬ separationTotal ⟨2, 0, 0, 0, 1, 0⟩ ≤
+        (EvidenceInterface.yes (fun _ : Fin 2 => true) : ℝ) ∧
+      ¬ EvidenceInterface.accept 3 (fun _ : Fin 2 => true) = true := by
+  refine ⟨by norm_num [separationTotal], ?_, ?_⟩
+  · norm_num [separationTotal, EvidenceInterface.yes]
+  · simp [EvidenceInterface.accept, EvidenceInterface.yes]
 
 /-- Unrecorded events: occurred minus recorded. -/
 def unrecordedEvents (a : SeparationLedger) : ℝ :=
@@ -92,8 +100,17 @@ theorem headline {A : Type*} [Fintype A] {k : ℕ} {r : A → Bool}
   exact EvidenceInterface.false_reports_settle hk
 
 theorem witness_concrete :
-    0 < recognitionSlack ⟨10, 10, 10, 10, 9, 1⟩ ∧ 0 ≤ recognitionSlack ⟨10, 10, 10, 10, 9, 1⟩ := by
-  simp only [separationTotal, recognitionSlack]; norm_num
+    separationTotal ⟨1, 0, 0, 0, 1, 0⟩ = ((2 : ℕ) : ℝ) ∧
+      separationTotal ⟨1, 0, 0, 0, 1, 0⟩ ≤
+        (EvidenceInterface.yes (fun _ : Fin 2 => true) : ℝ) ∧
+      EvidenceInterface.accept 2 (fun _ : Fin 2 => true) = true := by
+  have hlink : separationTotal ⟨1, 0, 0, 0, 1, 0⟩ = ((2 : ℕ) : ℝ) := by
+    norm_num [separationTotal]
+  have hle : separationTotal ⟨1, 0, 0, 0, 1, 0⟩ ≤
+      (EvidenceInterface.yes (fun _ : Fin 2 => true) : ℝ) := by
+    norm_num [separationTotal, EvidenceInterface.yes]
+  exact ⟨hlink, hle,
+    headline (k := 2) (r := fun _ : Fin 2 => true) _ hlink hle⟩
 
 end
 
@@ -105,6 +122,6 @@ end EconomicActionAndEventSeparation
 #print axioms EconomicActionAndEventSeparation.total_eq
 #print axioms EconomicActionAndEventSeparation.slack_pos_iff
 #print axioms EconomicActionAndEventSeparation.slack_nonneg_of_due_le_total
-#print axioms EconomicActionAndEventSeparation.positive_total_negative_slack_NEGATIVE
+#print axioms EconomicActionAndEventSeparation.hle_drop_NEGATIVE
 #print axioms EconomicActionAndEventSeparation.headline
 #print axioms EconomicActionAndEventSeparation.witness_concrete

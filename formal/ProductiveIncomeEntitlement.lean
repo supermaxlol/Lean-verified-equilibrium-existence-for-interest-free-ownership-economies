@@ -19,7 +19,7 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `OwnershipDistribution.capital_income_share`)
-* `over_unit_share_NEGATIVE` (NEGATIVE)
+* `hle_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
@@ -36,17 +36,34 @@ theorem headline {H : Type*} [Fintype H] (θ : H → ℝ) (π : ℝ)
   rw [OwnershipDistribution.capital_income_share θ π hπ hθ h]
   exact hle
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem over_unit_share_NEGATIVE :
-    (4 : ℝ) * 1 / ∑ _k : Fin 1, (2 : ℝ) * 1 = 2 ∧
-      ¬ ((4 : ℝ) * 1 / ∑ _k : Fin 1, (2 : ℝ) * 1 ≤ 1) := by
-  norm_num [Fin.sum_univ_one]
+/-- NEGATIVE: same form with `hpi` and `htheta` retained, with
+`hle` dropped. Shares `(2, -1)` sum to `1`, the first share is
+`2`, and its income share is `2`, not at most `1`. -/
+theorem hle_drop_NEGATIVE :
+    (1 : ℝ) ≠ 0 ∧ ∑ h : Fin 2, (![2, -1] : Fin 2 → ℝ) h = 1 ∧
+      ¬ (![2, -1] : Fin 2 → ℝ) 0 ≤ 1 ∧
+      ¬ (![2, -1] : Fin 2 → ℝ) 0 * 1 /
+        ∑ k : Fin 2, (![2, -1] : Fin 2 → ℝ) k * 1 ≤ 1 := by
+  refine ⟨by norm_num, by norm_num [Fin.sum_univ_two],
+    by norm_num [Matrix.cons_val_zero], ?_⟩
+  have hsum : ∑ k : Fin 2, (![2, -1] : Fin 2 → ℝ) k * 1 = 1 := by
+    norm_num [Fin.sum_univ_two]
+  rw [hsum]
+  norm_num [Matrix.cons_val_zero]
 
 theorem witness_concrete :
-    (1 : ℝ) * 3 / ∑ _k : Fin 1, (1 : ℝ) * 3 = 1 := by simp
+    (3 : ℝ) ≠ 0 ∧ ∑ h : Fin 1, (fun _ => (1 : ℝ)) h = 1 ∧
+      (fun _ => (1 : ℝ)) (0 : Fin 1) ≤ 1 ∧
+      (fun _ => (1 : ℝ)) (0 : Fin 1) * 3 /
+        ∑ k : Fin 1, (fun _ => (1 : ℝ)) k * 3 ≤ 1 := by
+  have hπ : (3 : ℝ) ≠ 0 := by norm_num
+  have hθ : ∑ h : Fin 1, (fun _ => (1 : ℝ)) h = 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hle : (fun _ => (1 : ℝ)) (0 : Fin 1) ≤ 1 := by norm_num
+  exact ⟨hπ, hθ, hle, headline (fun _ => 1) 3 hπ hθ 0 hle⟩
 
 #print axioms ProductiveIncomeEntitlement.headline
-#print axioms ProductiveIncomeEntitlement.over_unit_share_NEGATIVE
+#print axioms ProductiveIncomeEntitlement.hle_drop_NEGATIVE
 #print axioms ProductiveIncomeEntitlement.witness_concrete
 
 end

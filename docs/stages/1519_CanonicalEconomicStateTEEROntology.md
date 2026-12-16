@@ -1,4 +1,4 @@
-# Stage 1519 — CanonicalEconomicStateTEEROntology
+# Stage 1519: CanonicalEconomicStateTEEROntology
 
 # CanonicalEconomicStateTEEROntology (Stage 1519)
 
@@ -13,8 +13,10 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `CanonicalEconomicState.witness_coherent_and_values`)
-* `capital_ne_cash_NEGATIVE` (NEGATIVE)
+* `witness_identity_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `witness_identity_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at the witness state; the NEGATIVE keeps coherence, drops the witness-state identity by setting capital to 0, and capital plus cash is not 7. Status remains PARTIAL as stated above.

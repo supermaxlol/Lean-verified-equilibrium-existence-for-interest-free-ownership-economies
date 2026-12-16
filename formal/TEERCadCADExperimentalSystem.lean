@@ -11,77 +11,62 @@ import ReproducibleEconomicExperiments
 /-!
 # TEERCadCADExperimentalSystem (Stage 1611)
 
-TEER roadmap 1517--1616, Stage 1611: `TEERCadCADExperimentalSystem`. Integrated stage, not
-integrated into the formal library. Overlap-audit class:
+TEER roadmap 1517--1616, Stage 1611: `TEERCadCADExperimentalSystem`. Integrated stage. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
 **Headline.** `teer_cadcad_experimental_system` is wired directly to the audit-named existing
 theorem `ReproducibleEconomicExperiments.trace_length` (imported from `ReproducibleEconomicExperiments`): it applies that theorem to
 the same objects and derives the equality read right-to-left. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+and no unrelated scalar conjunction.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: an experiment specification with horizon three and the identity step, whose trace has length four; the NEGATIVE drops the horizon to zero, so the trace has length one.
 
-**Results.** `experimentMargin`, `experimentMargin_nonneg_iff`, `experimentMargin_mono_available`, `experimentMargin_below_required_NEGATIVE`, `teer_cadcad_experimental_system`, `witness_concrete`.
+**Results.** `teer_cadcad_experimental_system`, `witness_concrete`, `zero_horizon_NEGATIVE`.
 
-**Supplied:** the hypotheses of `ReproducibleEconomicExperiments.trace_length` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Supplied:** the hypotheses of `ReproducibleEconomicExperiments.trace_length` and the concrete objects in
+the witness and NEGATIVE. **Derived:** the headline corollary above.
 
 **Built on.** `ReproducibleEconomicExperiments`: `ReproducibleEconomicExperiments.trace_length`, applied in `teer_cadcad_experimental_system`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
+stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
 measurement.
 
 **Not claimed.** No new proof of `ReproducibleEconomicExperiments.trace_length`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+and no claim that the witness objects are measurements.
 -/
 
 namespace TEERCadCADExperimentalSystem
-
-/-- Stage margin: experiment capacity available over capacity required. -/
-def experimentMargin (available required : ℝ) : ℝ := available - required
-
-theorem experimentMargin_nonneg_iff (available required : ℝ) :
-    0 ≤ experimentMargin available required ↔ required ≤ available := by
-  unfold experimentMargin
-  constructor <;> intro h <;> linarith
-
-theorem experimentMargin_mono_available {a₁ a₂ required : ℝ}
-    (h : a₁ ≤ a₂) :
-    experimentMargin a₁ required ≤ experimentMargin a₂ required := by
-  unfold experimentMargin
-  linarith
-
-/-- NEGATIVE: below the required quantity the stage margin is
-negative, so the headline threshold does not hold without its
-hypothesis. -/
-theorem experimentMargin_below_required_NEGATIVE :
-    experimentMargin 3 10 = -7 ∧ experimentMargin 3 10 < 0 ∧
-      ¬ (0 : ℝ) ≤ experimentMargin 3 10 := by
-  unfold experimentMargin
-  norm_num
 
 /-- Headline bridge/interface corollary: applies `ReproducibleEconomicExperiments.trace_length` to the
 same objects and derives the equality read right-to-left. -/
 theorem teer_cadcad_experimental_system (step : ReproducibleEconomicExperiments.ExperimentSpec → Nat → ReproducibleEconomicExperiments.EconState → ReproducibleEconomicExperiments.EconState) (spec : ReproducibleEconomicExperiments.ExperimentSpec) :
     spec.horizon + 1 = (ReproducibleEconomicExperiments.runExperiment step spec).length :=
   ((@ReproducibleEconomicExperiments.trace_length step spec)).symm
-
 theorem witness_concrete :
-    experimentMargin 12 5 = 7 ∧ 0 ≤ experimentMargin 12 5 ∧ (5 : ℝ) ≤ 12 := by
-  unfold experimentMargin
-  norm_num
+    ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 3, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec).horizon + 1 =
+        (ReproducibleEconomicExperiments.runExperiment (fun _ _ s => s)
+          ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 3, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)).length ∧
+      (ReproducibleEconomicExperiments.runExperiment (fun _ _ s => s)
+        ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 3, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)).length = 4 := by
+  have h := teer_cadcad_experimental_system (fun _ _ s => s) ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 3, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)
+  exact ⟨h, by rw [← h]⟩
+/-- NEGATIVE: with horizon dropped to zero, the trace length
+is one, not four. -/
+theorem zero_horizon_NEGATIVE :
+    (ReproducibleEconomicExperiments.runExperiment (fun _ _ s => s)
+        ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 0, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)).length = 1 ∧
+      ¬ 3 + 1 = (ReproducibleEconomicExperiments.runExperiment (fun _ _ s => s)
+        ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 0, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)).length := by
+  have h := teer_cadcad_experimental_system (fun _ _ s => s) ({ modelVersion := ⟨1, 0, 0, "witness"⟩, parameters := ⟨0, 0, 0⟩, shock := ⟨0, 0, 0⟩, seedInterface := ⟨0, "seed", 1⟩, horizon := 0, initialState := ⟨0, 0⟩ } : ReproducibleEconomicExperiments.ExperimentSpec)
+  constructor
+  · rw [← h]
+  · rw [← h]
+    norm_num
 
 end TEERCadCADExperimentalSystem
 
-#print axioms TEERCadCADExperimentalSystem.experimentMargin
-#print axioms TEERCadCADExperimentalSystem.experimentMargin_nonneg_iff
-#print axioms TEERCadCADExperimentalSystem.experimentMargin_mono_available
-#print axioms TEERCadCADExperimentalSystem.experimentMargin_below_required_NEGATIVE
 #print axioms TEERCadCADExperimentalSystem.teer_cadcad_experimental_system
 #print axioms TEERCadCADExperimentalSystem.witness_concrete
+#print axioms TEERCadCADExperimentalSystem.zero_horizon_NEGATIVE

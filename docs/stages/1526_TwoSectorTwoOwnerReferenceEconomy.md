@@ -1,4 +1,4 @@
-# Stage 1526 — TwoSectorTwoOwnerReferenceEconomy
+# Stage 1526: TwoSectorTwoOwnerReferenceEconomy
 
 # Two-sector, two-owner reference economy (Stage 1526)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `ReferenceEconomy` and `referenceTotal` / `referenceSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `SectorInvestment.log_shares_feasible`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** sector outputs, owner shares, needs.
 **Derived:** reference total, slack over consumption need, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** Gate A is scalar only; no equilibrium of the reference economy claimed. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds unit weights on two sectors, satisfies the link at S = 76, and applies headline; the NEGATIVE keeps the weights, drops hlink at S = 10, and the slack identity fails. Status remains PARTIAL as stated above.

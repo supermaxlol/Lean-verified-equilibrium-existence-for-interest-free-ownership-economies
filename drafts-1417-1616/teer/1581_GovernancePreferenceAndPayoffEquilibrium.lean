@@ -8,80 +8,75 @@ import MarkovGovernance
 /-!
 # GovernancePreferenceAndPayoffEquilibrium (Stage 1581)
 
-TEER roadmap 1517--1616, Stage 1581: `GovernancePreferenceAndPayoffEquilibrium`. Separate draft, not
-integrated into the formal library. Overlap-audit class:
-BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1581: `GovernancePreferenceAndPayoffEquilibrium`. Separate draft mirror, not integrated into the formal library. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `MarkovGovernance.mixed_stationary_equilibrium_exists` (imported from `MarkovGovernance`): it applies that theorem to
-the same objects and derives the quantified statement, instantiated whole. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `MarkovGovernance.mixed_stationary_equilibrium_exists` (imported from `MarkovGovernance`): it is existence of a mixed stationary voting equilibrium at discount below one. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: the imported three-cycle instance at discount `1 / 2`, adoption probability `1` everywhere.
 
-**Results.** `GovernancePayoffs`, `stabilityMargin`, `stabilityMargin_pos`, `chosen_gt_of_margin_pos`, `stabilityMargin_le_payoff_gap`, `profitable_deviation_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `unit_discount_NEGATIVE` is a same-model hypothesis-drop counterexample: discount `1` with constant payoff `2` has no equilibrium value.
 
-**Supplied:** the hypotheses of `MarkovGovernance.mixed_stationary_equilibrium_exists` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `unit_discount_NEGATIVE` above. Composition: the `headline` proof applies `MarkovGovernance.mixed_stationary_equilibrium_exists`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
+
+**Results.** `headline`, `unit_discount_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `GovernancePayoffs`, `stabilityMargin`, `stabilityMargin_pos`, `chosen_gt_of_margin_pos`, `stabilityMargin_le_payoff_gap`; replaced `profitable_deviation_NEGATIVE` with `unit_discount_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
+
+**Supplied:** the hypotheses of `MarkovGovernance.mixed_stationary_equilibrium_exists` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `MarkovGovernance`: `MarkovGovernance.mixed_stationary_equilibrium_exists`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving governance preferences and proposal rules from primitives.
 
-**Not claimed.** No new proof of `MarkovGovernance.mixed_stationary_equilibrium_exists`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `MarkovGovernance.mixed_stationary_equilibrium_exists`, no measured-economy claim, and no claim that the witness numbers are measurements.
 -/
 
 namespace GovernancePreferenceAndPayoffEquilibrium
 
-structure GovernancePayoffs where
-  chosenPayoff : ℝ
-  deviationPayoff : ℝ
-  switchingCost : ℝ
-
-def stabilityMargin (s : GovernancePayoffs) : ℝ :=
-  s.chosenPayoff - s.deviationPayoff - s.switchingCost
-
-theorem stabilityMargin_pos (s : GovernancePayoffs) :
-    s.deviationPayoff + s.switchingCost < s.chosenPayoff → 0 < stabilityMargin s :=
-  by intro h; unfold stabilityMargin; linarith
-
-theorem chosen_gt_of_margin_pos (s : GovernancePayoffs) :
-    0 < stabilityMargin s → s.deviationPayoff + s.switchingCost < s.chosenPayoff :=
-  by intro h; unfold stabilityMargin at h; linarith
-
-theorem stabilityMargin_le_payoff_gap (s : GovernancePayoffs) :
-    0 ≤ s.switchingCost → stabilityMargin s ≤ s.chosenPayoff - s.deviationPayoff :=
-  by intro h; unfold stabilityMargin; linarith
-
-/-- NEGATIVE: the boundary/failure case stated in the header, at
-explicit numbers. -/
-theorem profitable_deviation_NEGATIVE :
-    stabilityMargin ⟨5, 8, 1⟩ = -4 ∧ ¬ 0 < stabilityMargin ⟨5, 8, 1⟩ :=
-  by unfold stabilityMargin; norm_num
-
-/-- Headline bridge/interface corollary: applies `MarkovGovernance.mixed_stationary_equilibrium_exists` to the
-same objects and derives the quantified statement, instantiated whole. -/
+/-- Headline bridge/interface corollary: applies
+`MarkovGovernance.mixed_stationary_equilibrium_exists` to the same objects. -/
 theorem headline {G : Type*} {I : Type*} [inst : Fintype G] [inst2 : Fintype I] [inst3 : DecidableEq I] {w : G → I → ℝ} {q : G → ℝ} {prop : G → G} {pay : G → I → ℝ} {β : ℝ} (h1 : (∀ (c : G) (i : I), 0 ≤ w c i)) (h2 : (∀ (c : G), 1 / 2 ≤ q c)) (h3 : 0 ≤ β) (h4 : β < 1) :
     ∀ (B : ℝ), 0 ≤ B → (∀ (c : G) (i : I), |pay c i| ≤ B) → Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium w q prop pay β) :=
   (@MarkovGovernance.mixed_stationary_equilibrium_exists G I inst inst2 inst3 w q prop pay β h1 h2 h3 h4)
+/-- NEGATIVE (hypothesis drop): at discount factor `1`, one
+constitution, one holder, weight `1`, quota `1 / 2`, identity
+proposal and constant payoff `2`, the value equation reads
+`V = 2 + V`, so no mixed stationary voting equilibrium exists.
+The weight, quota and payoff-bound hypotheses still hold. -/
+theorem unit_discount_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧
+      ¬ Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium
+          (fun _ _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ) / 2)
+          id (fun _ _ : Fin 1 => (2 : ℝ)) 1) := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨eq⟩
+  have h00 := congrFun (congrFun eq.value_eq 0) 0
+  simp only [MarkovGovernance.valueOp, id_eq] at h00
+  have h2 : eq.V 0 0 = 2 + eq.V 0 0 :=
+    calc eq.V 0 0
+        = 2 + 1 * ((1 - eq.p 0) * eq.V 0 0 + eq.p 0 * eq.V 0 0) := h00
+      _ = 2 + eq.V 0 0 := by ring
+  linarith
 
-theorem witness_concrete : stabilityMargin ⟨10, 6, 1⟩ = 3 ∧ 0 < stabilityMargin ⟨10, 6, 1⟩ :=
-  by unfold stabilityMargin; norm_num
+/-- Non-vacuity witness: the imported three-cycle governance
+instance, weights `1 / 3`, quotas `1 / 2`, discount `1 / 2`,
+payoffs bounded by `2`. `headline` gives a mixed stationary voting
+equilibrium, and the imported witness exhibits one with adoption
+probability `1` everywhere. -/
+theorem witness_concrete :
+    Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium
+        (fun _ _ : Fin 3 => (1 : ℝ) / 3) (fun _ : Fin 3 => (1 : ℝ) / 2)
+        MarkovGovernance.cyclePropG MarkovGovernance.cyclePayG (1 / 2)) ∧
+      ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+          (fun _ _ : Fin 3 => (1 : ℝ) / 3) (fun _ : Fin 3 => (1 : ℝ) / 2)
+          MarkovGovernance.cyclePropG MarkovGovernance.cyclePayG (1 / 2),
+        ∀ c, eq.p c = 1 := by
+  obtain ⟨hw, hq, hβ0, hβ1, hbound, eq, hp, -⟩ :=
+    MarkovGovernance.markov_governance_witness
+  exact ⟨headline hw hq hβ0 hβ1 2 (by norm_num) hbound, eq, hp⟩
 
 end GovernancePreferenceAndPayoffEquilibrium
 
-#print axioms GovernancePreferenceAndPayoffEquilibrium.GovernancePayoffs
-#print axioms GovernancePreferenceAndPayoffEquilibrium.stabilityMargin
-#print axioms GovernancePreferenceAndPayoffEquilibrium.stabilityMargin_pos
-#print axioms GovernancePreferenceAndPayoffEquilibrium.chosen_gt_of_margin_pos
-#print axioms GovernancePreferenceAndPayoffEquilibrium.stabilityMargin_le_payoff_gap
-#print axioms GovernancePreferenceAndPayoffEquilibrium.profitable_deviation_NEGATIVE
 #print axioms GovernancePreferenceAndPayoffEquilibrium.headline
+#print axioms GovernancePreferenceAndPayoffEquilibrium.unit_discount_NEGATIVE
 #print axioms GovernancePreferenceAndPayoffEquilibrium.witness_concrete

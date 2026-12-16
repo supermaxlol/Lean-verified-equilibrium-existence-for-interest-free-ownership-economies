@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `ViabilityLedger` and `viabilityTotal` / `viabilitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hall_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ViabilityForever.reserve_criterion`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** physical buffers by type.
 **Derived:** buffer total, slack over shock, NEGATIVE.
@@ -72,20 +73,47 @@ theorem slack_nonneg_of_due_le_total (a : ViabilityLedger)
     (h : a.shockDue ≤ viabilityTotal a) : 0 ≤ viabilitySlack a := by
   unfold viabilitySlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < viabilityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ viabilitySlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [viabilityTotal, viabilitySlack]; norm_num
+/-- NEGATIVE: same ledger, with `hall` dropped. The constant flow
+`-100` breaks the cumulative reserve condition at date `1`, and
+the prefix deficits are unbounded, so the headline conjunction
+fails. -/
+theorem hall_drop_NEGATIVE :
+    ¬ (∀ t, 0 ≤ viabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ +
+        ∑ s ∈ Finset.range t, (fun _ => (-100 : ℝ)) s) ∧
+      ¬ (BddAbove (Set.range fun t =>
+          -(∑ s ∈ Finset.range t, (fun _ => (-100 : ℝ)) s)) ∧
+        ViabilityForever.prefixDeficit (fun _ => (-100 : ℝ)) ≤
+          viabilityTotal ⟨10, 10, 10, 10, 10, 40⟩) := by
+  refine ⟨?_, ?_⟩
+  · intro hall
+    have h := hall 1
+    norm_num [viabilityTotal, Finset.sum_range_succ] at h
+  · rintro ⟨hbdd, -⟩
+    obtain ⟨B, hB⟩ := hbdd
+    obtain ⟨t, ht⟩ := exists_nat_gt (B / 100)
+    have hle := hB ⟨t, rfl⟩
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hle
+    linarith
 
 theorem headline (a : ViabilityLedger) (f : ℕ → ℝ)
     (hall : ∀ t, 0 ≤ viabilityTotal a + ∑ s ∈ Finset.range t, f s) :
-    ViabilityForever.prefixDeficit f ≤ viabilityTotal a := by
-  have h := (ViabilityForever.reserve_criterion f (viabilityTotal a)).mp hall
-  exact h.2
+    BddAbove (Set.range fun t => -(∑ s ∈ Finset.range t, f s)) ∧
+      ViabilityForever.prefixDeficit f ≤ viabilityTotal a :=
+  (ViabilityForever.reserve_criterion f (viabilityTotal a)).mp hall
 
 theorem witness_concrete :
-    0 < viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [viabilityTotal, viabilitySlack]; norm_num
+    (∀ t, 0 ≤ viabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ +
+        ∑ s ∈ Finset.range t, (fun _ => (0 : ℝ)) s) ∧
+      BddAbove (Set.range fun t =>
+          -(∑ s ∈ Finset.range t, (fun _ => (0 : ℝ)) s)) ∧
+      ViabilityForever.prefixDeficit (fun _ => (0 : ℝ)) ≤
+        viabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ := by
+  have hall : ∀ t, 0 ≤ viabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ +
+      ∑ s ∈ Finset.range t, (fun _ => (0 : ℝ)) s := by
+    intro t
+    simp [viabilityTotal]
+    norm_num
+  exact ⟨hall, headline _ (fun _ => 0) hall⟩
 
 end
 
@@ -97,6 +125,6 @@ end PhysicalViabilityCharacterisation
 #print axioms PhysicalViabilityCharacterisation.total_eq
 #print axioms PhysicalViabilityCharacterisation.slack_pos_iff
 #print axioms PhysicalViabilityCharacterisation.slack_nonneg_of_due_le_total
-#print axioms PhysicalViabilityCharacterisation.positive_total_negative_slack_NEGATIVE
+#print axioms PhysicalViabilityCharacterisation.hall_drop_NEGATIVE
 #print axioms PhysicalViabilityCharacterisation.headline
 #print axioms PhysicalViabilityCharacterisation.witness_concrete

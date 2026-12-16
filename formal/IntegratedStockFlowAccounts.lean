@@ -8,82 +8,78 @@ import ESCBookBudgetDynamics
 /-!
 # IntegratedStockFlowAccounts (Stage 1567)
 
-TEER roadmap 1517--1616, Stage 1567: `IntegratedStockFlowAccounts`. Integrated stage, not
-integrated into the formal library. Overlap-audit class:
-BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1567: `IntegratedStockFlowAccounts`. Integrated stage. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `ESCBookBudgetDynamics.budget_lines_derived` (imported from `ESCBookBudgetDynamics`): it applies that theorem to
-the same objects and derives the first-and-last conjuncts of the 8-fold conjunction. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `ESCBookBudgetDynamics.budget_lines_derived` (imported from `ESCBookBudgetDynamics`): it derives the receipts identity and the net-versus-retained identity from the imported budget-lines theorem. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: concrete stocks and clearing quantities give receipts `7` with finance-in `4` and capex `1`.
 
-**Results.** `StockFlowAccount`, `closingStock`, `closingStock_eq`, `closingStock_nonneg`, `closingStock_le_of_no_inflow`, `outflow_exceeds_stock_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `false_settled_term_NEGATIVE` is a same-model hypothesis-drop counterexample: the headline has no hypothesis, so the NEGATIVE drops the false-settled term instead and the receipts identity fails (`7` against `6`).
 
-**Supplied:** the hypotheses of `ESCBookBudgetDynamics.budget_lines_derived` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `false_settled_term_NEGATIVE` above. Composition: the `headline` proof applies `ESCBookBudgetDynamics.budget_lines_derived`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
+
+**Results.** `witnessStocks`, `witnessQuantities`, `headline`, `false_settled_term_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `StockFlowAccount`, `closingStock`, `closingStock_eq`, `closingStock_nonneg`, `closingStock_le_of_no_inflow`; replaced `outflow_exceeds_stock_NEGATIVE` with `false_settled_term_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
+
+**Supplied:** the hypotheses of `ESCBookBudgetDynamics.budget_lines_derived` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `ESCBookBudgetDynamics`: `ESCBookBudgetDynamics.budget_lines_derived`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement.
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving the clearing quantities from a canonical economy and joining the accounts to the full dynamics.
 
-**Not claimed.** No new proof of `ESCBookBudgetDynamics.budget_lines_derived`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `ESCBookBudgetDynamics.budget_lines_derived`, no measured-economy claim, and no claim that the witness numbers are measurements.
 -/
 
 namespace IntegratedStockFlowAccounts
 
-structure StockFlowAccount where
-  openingStock : ℝ
-  inflow : ℝ
-  outflow : ℝ
-
-def closingStock (s : StockFlowAccount) : ℝ :=
-  s.openingStock + s.inflow - s.outflow
-
-theorem closingStock_eq (s : StockFlowAccount) :
-    closingStock s = s.openingStock + s.inflow - s.outflow :=
-  rfl
-
-theorem closingStock_nonneg (s : StockFlowAccount) :
-    s.outflow ≤ s.openingStock + s.inflow → 0 ≤ closingStock s :=
-  by intro h; unfold closingStock; linarith
-
-theorem closingStock_le_of_no_inflow (s : StockFlowAccount) :
-    s.inflow = 0 → 0 ≤ s.outflow → closingStock s ≤ s.openingStock :=
-  by intro h1 h2; unfold closingStock; linarith
-
-/-- NEGATIVE: the boundary/failure case stated in the header, at
-explicit numbers. -/
-theorem outflow_exceeds_stock_NEGATIVE :
-    closingStock ⟨1, 1, 5⟩ = -3 ∧ ¬ 0 ≤ closingStock ⟨1, 1, 5⟩ :=
-  by unfold closingStock; norm_num
-
-/-- Headline bridge/interface corollary: applies `ESCBookBudgetDynamics.budget_lines_derived` to the
-same objects and derives the first-and-last conjuncts of the 8-fold conjunction. -/
+/-- Headline bridge/interface corollary: applies
+`ESCBookBudgetDynamics.budget_lines_derived` to the same objects. -/
 theorem headline {J : Type*} (s0 : ESCBookBudgetDynamics.DatedStocks J) (ψ : ℕ → ℝ) (q : ℕ → ESCBookBudgetDynamics.ClearingQuantities J) (t : ℕ) :
     (ESCBookBudgetDynamics.budgetOf s0 ψ q).receipts t = ψ t * (q t).p * (q t).C + (q t).falseSettled ∧ ESCBookBudgetDynamics.netOf (ESCBookBudgetDynamics.budgetLinesOf (ψ t) (q t)) = ESCBookBudgetDynamics.retainedOfLines (ESCBookBudgetDynamics.budgetLinesOf (ψ t) (q t)) + (q t).financeIn - (q t).capex :=
   by
   have h := (@ESCBookBudgetDynamics.budget_lines_derived J s0 ψ q t)
   exact ⟨h.1, h.2.2.2.2.2.2.2⟩
+def witnessStocks : ESCBookBudgetDynamics.DatedStocks (Fin 1) :=
+  ⟨10, 2, 0, 0, fun _ => 1, [], DisputeFinality.init⟩
 
-theorem witness_concrete : closingStock ⟨10, 3, 4⟩ = 9 ∧ 0 ≤ closingStock ⟨10, 3, 4⟩ :=
-  by unfold closingStock; norm_num
+def witnessQuantities : ESCBookBudgetDynamics.ClearingQuantities (Fin 1) :=
+  ⟨2, 3, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 1, fun _ => 1, [],
+    DisputeFinality.init⟩
+
+/-- NEGATIVE (term drop; the headline has no hypothesis to drop):
+omitting the false-settled term from the receipts identity fails at
+the witness quantities, where receipts are `7`, not `6`. -/
+theorem false_settled_term_NEGATIVE :
+    ¬ (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+        (fun _ => witnessQuantities)).receipts 0 = 1 * 2 * 3 := by
+  have h := (headline witnessStocks (fun _ => 1)
+    (fun _ => witnessQuantities) 0).1
+  rw [h]
+  norm_num [witnessQuantities]
+
+/-- Non-vacuity witness: concrete dated stocks and clearing
+quantities with price `2`, quantity `3`, false-settled `1`,
+finance-in `4` and capex `1`; the headline conclusion is obtained
+by applying `headline`, and receipts evaluate to `7`. -/
+theorem witness_concrete :
+    (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+        (fun _ => witnessQuantities)).receipts 0 = 7 ∧
+      ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf 1 witnessQuantities) =
+        ESCBookBudgetDynamics.retainedOfLines
+            (ESCBookBudgetDynamics.budgetLinesOf 1 witnessQuantities)
+          + 4 - 1 := by
+  have h := headline witnessStocks (fun _ => 1)
+    (fun _ => witnessQuantities) 0
+  refine ⟨?_, ?_⟩
+  · rw [h.1]; norm_num [witnessQuantities]
+  · exact h.2
 
 end IntegratedStockFlowAccounts
 
-#print axioms IntegratedStockFlowAccounts.StockFlowAccount
-#print axioms IntegratedStockFlowAccounts.closingStock
-#print axioms IntegratedStockFlowAccounts.closingStock_eq
-#print axioms IntegratedStockFlowAccounts.closingStock_nonneg
-#print axioms IntegratedStockFlowAccounts.closingStock_le_of_no_inflow
-#print axioms IntegratedStockFlowAccounts.outflow_exceeds_stock_NEGATIVE
+#print axioms IntegratedStockFlowAccounts.witnessStocks
+#print axioms IntegratedStockFlowAccounts.witnessQuantities
 #print axioms IntegratedStockFlowAccounts.headline
+#print axioms IntegratedStockFlowAccounts.false_settled_term_NEGATIVE
 #print axioms IntegratedStockFlowAccounts.witness_concrete

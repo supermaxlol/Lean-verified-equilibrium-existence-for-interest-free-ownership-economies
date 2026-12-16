@@ -1,32 +1,25 @@
-# Stage 1568 — FinancialAssetLiabilityCounterparts
+# Stage 1568 - FinancialAssetLiabilityCounterparts
 
 # FinancialAssetLiabilityCounterparts (Stage 1568)
 
-TEER roadmap 1517--1616, Stage 1568: `FinancialAssetLiabilityCounterparts`. stage integrated in v2.33, not
-integrated into the formal library. Overlap-audit class:
-DUPLICATE-bridge. It does not redefine the canonical state, the viability
-kernel, ESC settlement, ownership rights, organs, or Gamma.
+TEER roadmap 1517--1616, Stage 1568: `FinancialAssetLiabilityCounterparts`. Integrated stage. Overlap-audit class: DUPLICATE-bridge. It does not redefine the canonical state, the viability kernel, ESC settlement, ownership rights, organs, or Gamma. No parallel scalar template layer is defined in this file.
 
-**Headline.** `headline` is wired directly to the audit-named existing
-theorem `EnterpriseOwnership.no_double_count` (imported from `EnterpriseOwnership`): it applies that theorem to
-the same objects and derives the equality read right-to-left. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+**Headline.** `headline` is wired directly to the existing theorem `EnterpriseOwnership.no_double_count` (imported from `EnterpriseOwnership`): it reads the no-double-counting equality from operating income to outside holdings. There is no token cited leg and no conjunction with an unrelated scalar margin.
 
-**Scalar layer.** Duplicate scalar content reduced to the bridge/interface headline above plus the NEGATIVE and the concrete witness below; the remaining definition is kept only to state those two.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness.** `witness_concrete` is a concrete headline-model witness: one enterprise, share `1 / 2`, income `3`, gross value `6`.
 
-**Results.** `CounterpartSheet`, `netWorth`, `liabilities_exceed_assets_NEGATIVE`, `headline`, `witness_concrete`.
+**NEGATIVE.** `value_equation_dropped_NEGATIVE` is a same-model hypothesis-drop counterexample: dropping the value equation (gross value `0`) leaves income `3` against outside holdings `0`.
 
-**Supplied:** the hypotheses of `EnterpriseOwnership.no_double_count` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Four tests.** Real witness: `witness_concrete` above. Same-model NEGATIVE: `value_equation_dropped_NEGATIVE` above. Composition: the `headline` proof applies `EnterpriseOwnership.no_double_count`. Hollow test: the witness and NEGATIVE are stated in the headline model, not in a detached margin.
+
+**Results.** `headline`, `value_equation_dropped_NEGATIVE`, `witness_concrete`.
+
+**Changed statements.** removed scalar template declarations `CounterpartSheet`, `netWorth`; replaced `liabilities_exceed_assets_NEGATIVE` with `value_equation_dropped_NEGATIVE`; replaced the scalar `witness_concrete` with a concrete headline-model witness; `headline` statement unchanged.
+
+**Supplied:** the hypotheses of `EnterpriseOwnership.no_double_count` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
 **Built on.** `EnterpriseOwnership`: `EnterpriseOwnership.no_double_count`, applied in `headline`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
-measurement. This stage is a duplicate of the landed result and should be folded into it as a corollary/interface note rather than integrated as an independent stage.
+**Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving cross-holdings and values from the canonical economy; this remains a duplicate bridge.
 
-**Not claimed.** No new proof of `EnterpriseOwnership.no_double_count`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+**Not claimed.** No new proof of `EnterpriseOwnership.no_double_count`, no measured-economy claim, and no claim that the witness numbers are measurements.

@@ -1,4 +1,4 @@
-# Stage 1544 — OwnershipTransitionFromEconomicEvents
+# Stage 1544 - OwnershipTransitionFromEconomicEvents
 
 # Ownership transition from economic events (Stage 1544)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that recognition is truthful, that the unit price is fair, or that unrecognised production creates no moral claim. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` to one recognised finished job of amount five, with total duty five, plus the scalar increment legs. NEGATIVE keeps the unrecognised case and adds the recognised contrast at the same price. Composition: `headline` uses `StatesToRights.rights_balance`. Hollow test: scalar layer plus bridge, not a rights dynamics model. OPEN: derivation of recognition and price from the canonical TEER transition. Status remains PARTIAL.

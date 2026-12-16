@@ -1,4 +1,4 @@
-# Stage 1520 — EconomicActionAndEventSeparation
+# Stage 1520: EconomicActionAndEventSeparation
 
 # Action, event and record separation (Stage 1520)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `SeparationLedger` and `separationTotal` / `recognitionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hle_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `EvidenceInterface.false_reports_settle`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** counts at each separation layer.
 **Derived:** layer total, recognised-minus-rejected slack, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim records equal events; the NEGATIVE is exactly that gap. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hle_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds two yes reports and applies headline; the NEGATIVE keeps the reports and the link, drops hle at threshold 3, and acceptance fails. Status remains PARTIAL as stated above.

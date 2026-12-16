@@ -43,9 +43,20 @@ theorem all_false_NEGATIVE :
     EvidenceInterface.accept 1 (Function.const (Fin 1) false) = false := by
   decide
 
+
 theorem witness_concrete :
     EvidenceInterface.accept 1 (Function.const (Fin 1) true) = true := by
-  decide
+  have h := headline (A := Fin 1) (k := 1)
+    (r := Function.const (Fin 1) true)
+    (by
+      have hfilter : (Finset.univ.filter
+          (EvidenceInterface.Honest true
+            (Function.const (Fin 1) true))) = Finset.univ := by
+        ext a
+        simp [EvidenceInterface.Honest]
+      rw [hfilter]
+      simp)
+  exact h.1
 
 #print axioms EvidenceRecordAndProvenance.headline
 #print axioms EvidenceRecordAndProvenance.all_false_NEGATIVE

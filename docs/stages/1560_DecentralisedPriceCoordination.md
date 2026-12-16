@@ -1,4 +1,4 @@
-# Stage 1560 — DecentralisedPriceCoordination
+# Stage 1560 - DecentralisedPriceCoordination
 
 # DecentralisedPriceCoordination (Stage 1560)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes an economy and price-alignment hypotheses. It exhibits a concrete economy with curvature two and price equal to the Pigouvian price two, private and social allocation both four, and applies `headline` there. NEGATIVE is now the same economy shape at price one, with private allocation nine halves above social four. Composition: `headline` uses `DecentralisedEquilibriumImplementation.price_alignment_iff_and_gap`. Hollow test: quadratic allocation alignment only. OPEN: derivation of benefit, curvature, externality and price from a market process. Status remains PARTIAL.

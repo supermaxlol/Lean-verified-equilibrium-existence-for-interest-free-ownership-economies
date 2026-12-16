@@ -1,4 +1,4 @@
-# Stage 1535 — PhysicalReproductionExistence
+# Stage 1535: PhysicalReproductionExistence
 
 # Physical reproduction inequality (Stage 1535)
 
@@ -15,8 +15,10 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `SelfReproduction.one_good_stock`)
-* `unit_coefficient_NEGATIVE` (NEGATIVE)
+* `ha0_drop_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `ha0_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at a = 1/4, c = 6; the NEGATIVE keeps ha and hc, drops ha0 at a = -1, and the inequality fails. No division by zero is used. Status remains PARTIAL as stated above.

@@ -1,4 +1,4 @@
-# Stage 1553 — ContractualClaimFulfilment
+# Stage 1553 - ContractualClaimFulfilment
 
 # Contractual claim fulfilment (Stage 1553)
 
@@ -32,3 +32,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that partial payment discharges a claim legally, or that resources are liquid when needed. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` along a concrete recognise-finalise-pay run with payable five at the paid set, plus the fulfilled-claim legs. NEGATIVE unchanged: shortfall leaves forty outstanding. Composition: `headline` uses `StatesToRights.settled_mono`. Hollow test: paid amount is a minimum of claim and resources. OPEN: liquidity and legal discharge of claims. Status remains PARTIAL.

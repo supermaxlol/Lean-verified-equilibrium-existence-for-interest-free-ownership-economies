@@ -8,60 +8,33 @@ import ComparativeFinancialArchitecture
 /-!
 # ComparativeOwnershipAndFinancialRegimes (Stage 1605)
 
-TEER roadmap 1517--1616, Stage 1605: `ComparativeOwnershipAndFinancialRegimes`. Integrated stage, not
-integrated into the formal library. Overlap-audit class:
+TEER roadmap 1517--1616, Stage 1605: `ComparativeOwnershipAndFinancialRegimes`. Integrated stage. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
 **Headline.** `comparative_ownership_and_financial_regimes` is wired directly to the audit-named existing
 theorem `ComparativeFinancialArchitecture.broad_ownership_comparison` (imported from `ComparativeFinancialArchitecture`): it applies that theorem to
 the same objects and derives the first-and-last conjuncts of the 6-fold conjunction. There is no token cited leg
-and no conjunction with an unrelated scalar margin.
+and no unrelated scalar conjunction.
 
-**Scalar layer.** Kept as the stage interface quantity with its criterion theorems; it is a stated-number layer, not derived from the imported objects, and the headline does not depend on it.
-The NEGATIVE is the boundary/failure case at explicit numbers and
-`witness_concrete` is the non-vacuity witness at stated numbers.
+**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: an architecture system with ownership broad share `3 / 4` against debt broad share `1 / 4`, so the broad share gap is `1 / 2`; the NEGATIVE swaps the shares, so the gap is negative.
 
-**Results.** `regimeMargin`, `regimeMargin_nonneg_iff`, `regimeMargin_mono_available`, `regimeMargin_below_required_NEGATIVE`, `comparative_ownership_and_financial_regimes`, `witness_concrete`.
+**Results.** `comparative_ownership_and_financial_regimes`, `witness_concrete`, `debt_broader_NEGATIVE`.
 
-**Supplied:** the hypotheses of `ComparativeFinancialArchitecture.broad_ownership_comparison` and the stated numbers in
-the NEGATIVE/witness. **Derived:** the headline corollary above.
+**Supplied:** the hypotheses of `ComparativeFinancialArchitecture.broad_ownership_comparison` and the concrete objects in
+the witness and NEGATIVE. **Derived:** the headline corollary above.
 
 **Built on.** `ComparativeFinancialArchitecture`: `ComparativeFinancialArchitecture.broad_ownership_comparison`, applied in `comparative_ownership_and_financial_regimes`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the scalar interface quantities
-from the canonical economy, the full roadmap dynamics, and empirical
+stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
 measurement.
 
 **Not claimed.** No new proof of `ComparativeFinancialArchitecture.broad_ownership_comparison`, no measured-economy claim,
-and no claim that the stated witness numbers are measurements.
+and no claim that the witness objects are measurements.
 -/
 
 namespace ComparativeOwnershipAndFinancialRegimes
-
-/-- Stage margin: regime capacity available over capacity required. -/
-def regimeMargin (available required : ℝ) : ℝ := available - required
-
-theorem regimeMargin_nonneg_iff (available required : ℝ) :
-    0 ≤ regimeMargin available required ↔ required ≤ available := by
-  unfold regimeMargin
-  constructor <;> intro h <;> linarith
-
-theorem regimeMargin_mono_available {a₁ a₂ required : ℝ}
-    (h : a₁ ≤ a₂) :
-    regimeMargin a₁ required ≤ regimeMargin a₂ required := by
-  unfold regimeMargin
-  linarith
-
-/-- NEGATIVE: below the required quantity the stage margin is
-negative, so the headline threshold does not hold without its
-hypothesis. -/
-theorem regimeMargin_below_required_NEGATIVE :
-    regimeMargin 3 10 = -7 ∧ regimeMargin 3 10 < 0 ∧
-      ¬ (0 : ℝ) ≤ regimeMargin 3 10 := by
-  unfold regimeMargin
-  norm_num
 
 /-- Headline bridge/interface corollary: applies `ComparativeFinancialArchitecture.broad_ownership_comparison` to the
 same objects and derives the first-and-last conjuncts of the 6-fold conjunction. -/
@@ -70,17 +43,24 @@ theorem comparative_ownership_and_financial_regimes (s : ComparativeFinancialArc
   by
   have h := (@ComparativeFinancialArchitecture.broad_ownership_comparison s)
   exact ⟨h.1, h.2.2.2.2.2⟩
-
 theorem witness_concrete :
-    regimeMargin 12 5 = 7 ∧ 0 ≤ regimeMargin 12 5 ∧ (5 : ℝ) ≤ 12 := by
-  unfold regimeMargin
-  norm_num
+    ComparativeFinancialArchitecture.broadShareGap ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 1 / 4, equityBroadShare := 0, ownershipBroadShare := 3 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem) =
+        ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 1 / 4, equityBroadShare := 0, ownershipBroadShare := 3 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem).ownershipBroadShare - ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 1 / 4, equityBroadShare := 0, ownershipBroadShare := 3 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem).debtBroadShare ∧
+      ComparativeFinancialArchitecture.broadShareGap ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 1 / 4, equityBroadShare := 0, ownershipBroadShare := 3 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem) = 1 / 2 := by
+  refine ⟨(comparative_ownership_and_financial_regimes ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 1 / 4, equityBroadShare := 0, ownershipBroadShare := 3 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem)).1, ?_⟩
+  norm_num [ComparativeFinancialArchitecture.broadShareGap,
+    ComparativeFinancialArchitecture.differenceOf]
+/-- NEGATIVE: when the debt broad share exceeds the ownership
+broad share, the broad share gap is negative. -/
+theorem debt_broader_NEGATIVE :
+    ComparativeFinancialArchitecture.broadShareGap ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 3 / 4, equityBroadShare := 0, ownershipBroadShare := 1 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem) = -1 / 2 ∧
+      ¬ 0 ≤ ComparativeFinancialArchitecture.broadShareGap ({ baselineCapital := 0, baselinePopulation := 0, tolerance := 0, debtBaselineCapital := 0, equityBaselineCapital := 0, ownershipBaselineCapital := 0, mixedBaselineCapital := 0, debtOutput := 0, equityOutput := 0, ownershipOutput := 0, mixedOutput := 0, debtInvestment := 0, equityInvestment := 0, ownershipInvestment := 0, mixedInvestment := 0, debtDownsideLoss := 0, equityDownsideLoss := 0, ownershipDownsideLoss := 0, mixedDownsideLoss := 0, debtClaims := 0, equityClaims := 0, ownershipClaims := 0, mixedClaims := 0, assets := 0, reserves := 0, debtBroadShare := 3 / 4, equityBroadShare := 0, ownershipBroadShare := 1 / 4, mixedBroadShare := 0, mixedWeight := 0 } : ComparativeFinancialArchitecture.ArchitectureSystem) := by
+  constructor <;>
+    norm_num [ComparativeFinancialArchitecture.broadShareGap,
+      ComparativeFinancialArchitecture.differenceOf]
 
 end ComparativeOwnershipAndFinancialRegimes
 
-#print axioms ComparativeOwnershipAndFinancialRegimes.regimeMargin
-#print axioms ComparativeOwnershipAndFinancialRegimes.regimeMargin_nonneg_iff
-#print axioms ComparativeOwnershipAndFinancialRegimes.regimeMargin_mono_available
-#print axioms ComparativeOwnershipAndFinancialRegimes.regimeMargin_below_required_NEGATIVE
 #print axioms ComparativeOwnershipAndFinancialRegimes.comparative_ownership_and_financial_regimes
 #print axioms ComparativeOwnershipAndFinancialRegimes.witness_concrete
+#print axioms ComparativeOwnershipAndFinancialRegimes.debt_broader_NEGATIVE

@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `BundleLedger` and `bundleTotal` / `bundleSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ControlRights.outside_loss`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** rights shares in the bundle.
 **Derived:** bundle total, slack over liability share, NEGATIVE.
@@ -72,10 +73,17 @@ theorem slack_nonneg_of_due_le_total (a : BundleLedger)
     (h : a.liabilityShare ≤ bundleTotal a) : 0 ≤ bundleSlack a := by
   unfold bundleSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < bundleTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ bundleSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [bundleTotal, bundleSlack]; norm_num
+/-- NEGATIVE: same ledger and stake, with `hlink` dropped. At
+`dV = 0` and `V = 0` the linked expression is `0` while the bundle
+total is `50`, and the slack identity fails. -/
+theorem hlink_drop_NEGATIVE :
+    ¬ bundleTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        (1 - 1 / 2) * (0 + 0) - (1 - 1 / 2) * 0 ∧
+      ¬ bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        -((1 - 1 / 2) * (-0)) -
+          (⟨10, 10, 10, 10, 10, 40⟩ : BundleLedger).liabilityShare := by
+  refine ⟨by norm_num [bundleTotal], ?_⟩
+  norm_num [bundleSlack, bundleTotal]
 
 theorem headline {s dV V : ℝ} (a : BundleLedger)
     (hlink : bundleTotal a = (1 - s) * (V + dV) - (1 - s) * V) :
@@ -85,8 +93,16 @@ theorem headline {s dV V : ℝ} (a : BundleLedger)
   linarith
 
 theorem witness_concrete :
-    0 < bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [bundleTotal, bundleSlack]; norm_num
+    bundleTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        (1 - 1 / 2) * (0 + 100) - (1 - 1 / 2) * 0 ∧
+      bundleSlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        -((1 - 1 / 2) * (-100)) -
+          (⟨10, 10, 10, 10, 10, 40⟩ : BundleLedger).liabilityShare := by
+  have hlink : bundleTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+      (1 - 1 / 2) * (0 + 100) - (1 - 1 / 2) * 0 := by
+    norm_num [bundleTotal]
+  exact ⟨hlink,
+    headline (s := 1 / 2) (dV := 100) (V := 0) _ hlink⟩
 
 end
 
@@ -98,6 +114,6 @@ end OwnershipRightsBundle
 #print axioms OwnershipRightsBundle.total_eq
 #print axioms OwnershipRightsBundle.slack_pos_iff
 #print axioms OwnershipRightsBundle.slack_nonneg_of_due_le_total
-#print axioms OwnershipRightsBundle.positive_total_negative_slack_NEGATIVE
+#print axioms OwnershipRightsBundle.hlink_drop_NEGATIVE
 #print axioms OwnershipRightsBundle.headline
 #print axioms OwnershipRightsBundle.witness_concrete

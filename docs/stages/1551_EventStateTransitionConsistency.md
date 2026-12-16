@@ -1,4 +1,4 @@
-# Stage 1551 — EventStateTransitionConsistency
+# Stage 1551 - EventStateTransitionConsistency
 
 # EventStateTransitionConsistency (Stage 1551)
 
@@ -13,8 +13,12 @@ settlement, organs, and Gamma are not redefined.
 **Results.**
 
 * `headline` (bridge corollary; proof uses `EventsToStates.state_valid`)
-* `inclusion_not_symmetric_NEGATIVE` (NEGATIVE)
+* `unreachable_paid_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes a reachability hypothesis. It exhibits the reachable record with paid, final and recognised sets all the singleton seven, built by recognise, finalise and pay steps, and applies `headline` there. NEGATIVE replaced by `unreachable_paid_NEGATIVE`: paid singleton with empty final and recognised sets is unreachable. Composition: `headline` uses `EventsToStates.state_valid`. Hollow test: inclusion corollary only. OPEN: derivation of admission reports and dispute outcomes. Status remains PARTIAL.

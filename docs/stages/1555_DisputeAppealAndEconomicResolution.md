@@ -1,4 +1,4 @@
-# Stage 1555 — DisputeAppealAndEconomicResolution
+# Stage 1555 - DisputeAppealAndEconomicResolution
 
 # DisputeAppealAndEconomicResolution (Stage 1555)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes a dispute package and anti-monotone harm as hypotheses. It exhibits a concrete package with weights three fifths and two fifths at threshold one half, and applies `headline` there. NEGATIVE is now the concrete below-threshold holder with no standing, against holder zero with standing. Composition: `headline` uses `DisputeAppealAndResolution.standing_leg`. Hollow test: standing threshold only, not dispute resolution. OPEN: derivation of weights, threshold and harm from the canonical state. Status remains PARTIAL.

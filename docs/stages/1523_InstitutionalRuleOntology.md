@@ -1,4 +1,4 @@
-# Stage 1523 — InstitutionalRuleOntology
+# Stage 1523: InstitutionalRuleOntology
 
 # Institutional rule ontology (Stage 1523)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `RuleLedger` and `totalRules` / `ruleSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ConstitutionTransition.d_le_sum`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** rule totals by type.
 **Derived:** aggregate rules, slack over lapsed, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim rules are legitimate or stable; typing only. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds the unit shock path with deficit 2 and applies headline; the NEGATIVE keeps the path, drops hlink at total 50, and the bound fails. Status remains PARTIAL as stated above.

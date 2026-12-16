@@ -1,5 +1,5 @@
 'EventStateTransitionConsistency.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EventStateTransitionConsistency.inclusion_not_symmetric_NEGATIVE' depends on axioms: [propext,
+'EventStateTransitionConsistency.unreachable_paid_NEGATIVE' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'EventStateTransitionConsistency.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

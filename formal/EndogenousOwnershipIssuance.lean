@@ -37,11 +37,30 @@ theorem headline {H : Type*} [Fintype H] (κ : ℝ) (W : H → ℝ) (K' : ℝ)
   rw [EquilibriumIssuance.post_trade_share κ W K' hκ hWsum hclear h]
   field_simp
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem zero_price_NEGATIVE :
-    ¬ ((0 : ℝ) * 3 / 6 = 1) := by norm_num
 
-theorem witness_concrete : (2 : ℝ) * 3 / 6 = 1 := by norm_num
+/-- NEGATIVE: same two-household model as the witness, with the
+positive-price hypothesis dropped. Clearing and total wealth still
+hold, but the post-trade share formula fails at price zero. -/
+theorem zero_price_NEGATIVE :
+    (∑ h, (![3, 1] : Fin 2 → ℝ) h) ≠ 0 ∧
+    (∑ h, (0 : ℝ) * (![3, 1] : Fin 2 → ℝ) h) = 0 ∧
+    ¬ ((0 : ℝ) * (![3, 1] : Fin 2 → ℝ) 0 / 0) *
+        (∑ k, (![3, 1] : Fin 2 → ℝ) k) =
+      (![3, 1] : Fin 2 → ℝ) 0 := by
+  norm_num [Fin.sum_univ_two]
+
+
+theorem witness_concrete :
+    ((2 : ℝ) * (![3, 1] : Fin 2 → ℝ) 0 / 8) *
+        (∑ k, (![3, 1] : Fin 2 → ℝ) k) =
+      (![3, 1] : Fin 2 → ℝ) 0 ∧
+    (![3, 1] : Fin 2 → ℝ) 0 = 3 ∧
+    (∑ k, (![3, 1] : Fin 2 → ℝ) k) = 4 := by
+  have h := headline (H := Fin 2) 2 (![3, 1] : Fin 2 → ℝ) 8
+    (by norm_num)
+    (by norm_num [Fin.sum_univ_two])
+    (by norm_num [Fin.sum_univ_two]) 0
+  refine ⟨h, by norm_num, by norm_num [Fin.sum_univ_two]⟩
 
 #print axioms EndogenousOwnershipIssuance.headline
 #print axioms EndogenousOwnershipIssuance.zero_price_NEGATIVE

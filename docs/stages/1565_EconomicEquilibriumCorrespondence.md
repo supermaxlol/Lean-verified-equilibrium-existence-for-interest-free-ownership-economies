@@ -1,4 +1,4 @@
-# Stage 1565 — EconomicEquilibriumCorrespondence
+# Stage 1565 - EconomicEquilibriumCorrespondence
 
 # EconomicEquilibriumCorrespondence (Stage 1565)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness replaced: it no longer takes correspondences and closed-graph hypotheses. It uses the singleton correspondences sending x to x and to x plus one, applies `headline` there, and exhibits a point in the product. NEGATIVE is now the concrete empty factor making the product empty. Composition: `headline` uses `EquilibriumCorrespondenceRegularity.closedGraph_prod_assembly`. Hollow test: product assembly only, not equilibrium existence. OPEN: closed graph and nonemptiness for the economic equilibrium correspondence itself. Status remains PARTIAL.

@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `RuleLedger` and `totalRules` / `ruleSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ConstitutionTransition.d_le_sum`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** rule totals by type.
 **Derived:** aggregate rules, slack over lapsed, NEGATIVE.
@@ -72,10 +73,17 @@ theorem slack_nonneg_of_due_le_total (a : RuleLedger)
     (h : a.rulesLapsed ≤ totalRules a) : 0 ≤ ruleSlack a := by
   unfold ruleSlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < totalRules ⟨10, 10, 10, 10, 10, 60⟩ ∧ ruleSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [totalRules, ruleSlack]; norm_num
+/-- NEGATIVE: same shock path and horizon, with `hlink` dropped.
+The deficit is `2` while the ledger total is `50`, and the headline
+bound fails. -/
+theorem hlink_drop_NEGATIVE :
+    ¬ totalRules ⟨10, 10, 10, 10, 10, 0⟩ =
+        RepeatedShocks.d (fun _ => 1) 2 ∧
+      ¬ ruleSlack ⟨10, 10, 10, 10, 10, 0⟩ ≤
+        (∑ s ∈ Finset.range 2, max ((fun _ => (1 : ℝ)) s) 0) -
+          (⟨10, 10, 10, 10, 10, 0⟩ : RuleLedger).rulesLapsed := by
+  refine ⟨by norm_num [totalRules, RepeatedShocks.d], ?_⟩
+  norm_num [ruleSlack, totalRules, Finset.sum_range_succ]
 
 theorem headline (a : RuleLedger) (x : ℕ → ℝ) (t : ℕ)
     (hlink : totalRules a = RepeatedShocks.d x t) :
@@ -85,8 +93,14 @@ theorem headline (a : RuleLedger) (x : ℕ → ℝ) (t : ℕ)
   linarith
 
 theorem witness_concrete :
-    0 < ruleSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ ruleSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [totalRules, ruleSlack]; norm_num
+    totalRules ⟨2, 0, 0, 0, 0, 0⟩ = RepeatedShocks.d (fun _ => 1) 2 ∧
+      ruleSlack ⟨2, 0, 0, 0, 0, 0⟩ ≤
+        (∑ s ∈ Finset.range 2, max ((fun _ => (1 : ℝ)) s) 0) -
+          (⟨2, 0, 0, 0, 0, 0⟩ : RuleLedger).rulesLapsed := by
+  have hlink : totalRules ⟨2, 0, 0, 0, 0, 0⟩ =
+      RepeatedShocks.d (fun _ => 1) 2 := by
+    norm_num [totalRules, RepeatedShocks.d]
+  exact ⟨hlink, headline _ (fun _ => 1) 2 hlink⟩
 
 end
 
@@ -98,6 +112,6 @@ end InstitutionalRuleOntology
 #print axioms InstitutionalRuleOntology.total_eq
 #print axioms InstitutionalRuleOntology.slack_pos_iff
 #print axioms InstitutionalRuleOntology.slack_nonneg_of_due_le_total
-#print axioms InstitutionalRuleOntology.positive_total_negative_slack_NEGATIVE
+#print axioms InstitutionalRuleOntology.hlink_drop_NEGATIVE
 #print axioms InstitutionalRuleOntology.headline
 #print axioms InstitutionalRuleOntology.witness_concrete

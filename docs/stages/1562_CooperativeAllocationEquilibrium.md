@@ -1,4 +1,4 @@
-# Stage 1562 — CooperativeAllocationEquilibrium
+# Stage 1562 - CooperativeAllocationEquilibrium
 
 # Cooperative allocation equilibrium (Stage 1562)
 
@@ -31,3 +31,7 @@ the supplied quantities from earlier TEER stages, empirical measurement,
 and integration with neighbouring stages.
 
 **Not claimed.** No claim that contributions are voluntary at the stated level, that free-riding is absent, or that the project is worthwhile. Witness numbers are stated numbers, not measurements.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at reports two and five, where allocation one is zero and allocation two is one. NEGATIVE unchanged: contributions below cost leave a positive shortfall. Composition: `headline` uses `IncentiveCompatibleAllocation.allocation_exhaustion_and_exclusivity`. Hollow test: allocation exhaustion only, not cooperative funding. OPEN: joining allocation to contribution finance. Status remains PARTIAL.

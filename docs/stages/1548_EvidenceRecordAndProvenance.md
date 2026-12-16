@@ -1,4 +1,4 @@
-# Stage 1548 — EvidenceRecordAndProvenance
+# Stage 1548 - EvidenceRecordAndProvenance
 
 # EvidenceRecordAndProvenance (Stage 1548)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness statement unchanged because a later stage cites it; its proof now applies `headline` at one honest record instead of deciding acceptance directly. NEGATIVE unchanged: one false record is rejected. Composition: `headline` uses `EvidenceInterface.honest_accepts`. Hollow test: acceptance is a threshold on reports, not truth. OPEN: provenance quality and a multi-record witness that keeps the cited statement form. Status remains PARTIAL.

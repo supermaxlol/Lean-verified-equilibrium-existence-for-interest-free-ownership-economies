@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `LiabilityLedger` and `liabilityTotal` / `liabilitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `LimitedLiability.split`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** loss shares and covers.
 **Derived:** liability total, slack over loss due, NEGATIVE.
@@ -72,10 +73,17 @@ theorem slack_nonneg_of_due_le_total (a : LiabilityLedger)
     (h : a.lossDue ≤ liabilityTotal a) : 0 ≤ liabilitySlack a := by
   unfold liabilitySlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < liabilityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ liabilitySlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [liabilityTotal, liabilitySlack]; norm_num
+/-- NEGATIVE: same ledger with `hn` retained, with `hlink` dropped.
+At `n = 10` and `f = 10` the split expression is `10` while the
+liability total is `50`, and the slack identity fails. -/
+theorem hlink_drop_NEGATIVE :
+    0 ≤ (10 : ℝ) ∧
+      ¬ liabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        max (10 - 10) 0 + min 10 10 ∧
+      ¬ liabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        10 - (⟨10, 10, 10, 10, 10, 40⟩ : LiabilityLedger).lossDue := by
+  refine ⟨by norm_num, by norm_num [liabilityTotal], ?_⟩
+  norm_num [liabilitySlack, liabilityTotal]
 
 theorem headline {n f : ℝ} (a : LiabilityLedger) (hn : 0 ≤ n)
     (hlink : liabilityTotal a = max (n - f) 0 + min n f) :
@@ -85,8 +93,15 @@ theorem headline {n f : ℝ} (a : LiabilityLedger) (hn : 0 ≤ n)
   linarith
 
 theorem witness_concrete :
-    0 < liabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ liabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [liabilityTotal, liabilitySlack]; norm_num
+    0 ≤ (50 : ℝ) ∧
+      liabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+        max (50 - 10) 0 + min 50 10 ∧
+      liabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ =
+        50 - (⟨10, 10, 10, 10, 10, 40⟩ : LiabilityLedger).lossDue := by
+  have hn : 0 ≤ (50 : ℝ) := by norm_num
+  have hlink : liabilityTotal ⟨10, 10, 10, 10, 10, 40⟩ =
+      max (50 - 10) 0 + min 50 10 := by norm_num [liabilityTotal]
+  exact ⟨hn, hlink, headline (n := 50) (f := 10) _ hn hlink⟩
 
 end
 
@@ -98,6 +113,6 @@ end OwnershipLiabilityAndRiskIncidence
 #print axioms OwnershipLiabilityAndRiskIncidence.total_eq
 #print axioms OwnershipLiabilityAndRiskIncidence.slack_pos_iff
 #print axioms OwnershipLiabilityAndRiskIncidence.slack_nonneg_of_due_le_total
-#print axioms OwnershipLiabilityAndRiskIncidence.positive_total_negative_slack_NEGATIVE
+#print axioms OwnershipLiabilityAndRiskIncidence.hlink_drop_NEGATIVE
 #print axioms OwnershipLiabilityAndRiskIncidence.headline
 #print axioms OwnershipLiabilityAndRiskIncidence.witness_concrete

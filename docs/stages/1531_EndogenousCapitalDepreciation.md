@@ -1,4 +1,4 @@
-# Stage 1531 — EndogenousCapitalDepreciation
+# Stage 1531: EndogenousCapitalDepreciation
 
 # Endogenous capital depreciation (Stage 1531)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `DepreciationLedger` and `depreciationTotal` / `depreciationSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hdue_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `DepreciationGolden.D_pos`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** depreciation by cause and investment.
 **Derived:** depreciation total, slack over replacement due, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim depreciation rates are estimated from data. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hdue_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at beta = 1/2, delta = 0; the NEGATIVE keeps the parameters and link, drops hdue, and slack is not positive. Status remains PARTIAL as stated above.

@@ -18,8 +18,9 @@ ESC settlement, organs, or Gamma.
 
 * `SectorTechnology` and `technologyTotal` / `technologySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hlink_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `JointProduction.supply_optimal`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** sector outputs and inputs.
 **Derived:** output total, slack over input cost, NEGATIVE.
@@ -72,10 +73,18 @@ theorem slack_nonneg_of_due_le_total (a : SectorTechnology)
     (h : a.inputCostDue ≤ technologyTotal a) : 0 ≤ technologySlack a := by
   unfold technologySlack; linarith
 
-/-- NEGATIVE: positive aggregate does not give positive slack. -/
-theorem positive_total_negative_slack_NEGATIVE :
-    0 < technologyTotal ⟨30, 20, 10, 10, 10, 90⟩ ∧ technologySlack ⟨30, 20, 10, 10, 10, 90⟩ < 0 := by
-  simp only [technologyTotal, technologySlack]; norm_num
+/-- NEGATIVE: same positive parameters and ledger, with `hlink`
+dropped. Supply at capacity `50` is `50` while the ledger total is
+`80`, and the headline bound fails. -/
+theorem hlink_drop_NEGATIVE :
+    0 < (1 : ℝ) ∧ 0 < (50 : ℝ) ∧ 0 < (80 : ℝ) ∧
+      ¬ technologyTotal ⟨30, 20, 10, 10, 10, 70⟩ =
+        JointProduction.supplyAt 1 50 80 ∧
+      ¬ technologySlack ⟨30, 20, 10, 10, 10, 70⟩ ≤
+        50 - (⟨30, 20, 10, 10, 10, 70⟩ : SectorTechnology).inputCostDue := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · norm_num [technologyTotal, JointProduction.supplyAt]
+  · norm_num [technologySlack, technologyTotal]
 
 theorem headline {θ K q : ℝ} (a : SectorTechnology)
     (hθ : 0 < θ) (hK : 0 < K) (hq : 0 < q)
@@ -87,8 +96,17 @@ theorem headline {θ K q : ℝ} (a : SectorTechnology)
   linarith
 
 theorem witness_concrete :
-    0 < technologySlack ⟨30, 20, 10, 10, 10, 70⟩ ∧ 0 ≤ technologySlack ⟨30, 20, 10, 10, 10, 70⟩ := by
-  simp only [technologyTotal, technologySlack]; norm_num
+    0 < (1 : ℝ) ∧ 0 < (100 : ℝ) ∧ 0 < (80 : ℝ) ∧
+      technologyTotal ⟨30, 20, 10, 10, 10, 70⟩ =
+        JointProduction.supplyAt 1 100 80 ∧
+      technologySlack ⟨30, 20, 10, 10, 10, 70⟩ ≤
+        100 - (⟨30, 20, 10, 10, 10, 70⟩ : SectorTechnology).inputCostDue := by
+  have hlink : technologyTotal ⟨30, 20, 10, 10, 10, 70⟩ =
+      JointProduction.supplyAt 1 100 80 := by
+    norm_num [technologyTotal, JointProduction.supplyAt]
+  exact ⟨by norm_num, by norm_num, by norm_num, hlink,
+    headline (θ := 1) (K := 100) (q := 80) _ (by norm_num) (by norm_num)
+      (by norm_num) hlink⟩
 
 end
 
@@ -100,6 +118,6 @@ end TwoSectorProductionTechnology
 #print axioms TwoSectorProductionTechnology.total_eq
 #print axioms TwoSectorProductionTechnology.slack_pos_iff
 #print axioms TwoSectorProductionTechnology.slack_nonneg_of_due_le_total
-#print axioms TwoSectorProductionTechnology.positive_total_negative_slack_NEGATIVE
+#print axioms TwoSectorProductionTechnology.hlink_drop_NEGATIVE
 #print axioms TwoSectorProductionTechnology.headline
 #print axioms TwoSectorProductionTechnology.witness_concrete

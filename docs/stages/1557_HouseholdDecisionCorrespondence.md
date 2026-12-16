@@ -1,4 +1,4 @@
-# Stage 1557 — HouseholdDecisionCorrespondence
+# Stage 1557 - HouseholdDecisionCorrespondence
 
 # HouseholdDecisionCorrespondence (Stage 1557)
 
@@ -18,3 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Status: PARTIAL.** Bridge/interface only as stated; no independent
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
+
+## Witness and NEGATIVE fix
+
+Witness now applies `headline` at curvature two, weight one half, price one and expenditure ten. NEGATIVE is now concrete at the same parameters: goods demand is positive, so compute spending alone does not exhaust expenditure. Composition: `headline` uses `HouseholdBestResponseCorrespondence.crraDemandBR_membership`. Hollow test: budget identity at the demand bundle. OPEN: derivation of price and expenditure from equilibrium. Status remains PARTIAL.

@@ -1,4 +1,4 @@
-# Stage 1529 — ProductiveCapacityConstraints
+# Stage 1529: ProductiveCapacityConstraints
 
 # Productive capacity constraints (Stage 1529)
 
@@ -12,8 +12,9 @@ ESC settlement, organs, or Gamma.
 
 * `CapacityLedger` and `capacityTotal` / `capacitySlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
-* `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
+* `hK0_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `CapacityReplacement.no_replacement_decays`)
+* `witness_concrete` (concrete headline instance)
 
 **Supplied:** capacity totals by constraint.
 **Derived:** capacity total, slack over demand, NEGATIVE.
@@ -26,3 +27,5 @@ TEER state dynamics, measured quantities, and neighbouring stages
 (prose-cited only, not imported) is not done.
 
 **Not claimed.** no claim constraints bind in any real plant. Witness numbers are stated numbers, not measurements.
+
+**Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hK0_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at depreciation 1/2 and capital 100; the NEGATIVE keeps the rate and link, drops hK0, and the decay bound fails. Status remains PARTIAL as stated above.

@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
+import ComputeEventStateContracts
 import StatesToRights
 
 /-!
@@ -79,9 +80,60 @@ theorem headline {P K : Type*} [DecidableEq K]
   unfold paidAmount
   exact min_eq_right (by exact_mod_cast StatesToRights.settled_mono hrun cs hh)
 
+
 theorem witness_concrete :
+    paidAmount
+        (((EventEconomy.payable
+          ([⟨0, 1, ComputeEventStateContracts.JobKind.done, 5⟩] :
+            List (EscPrimitives.Contract (Fin 2)
+              ComputeEventStateContracts.JobKind))
+          ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+            List (EscPrimitives.Event
+              ComputeEventStateContracts.JobKind)) {7}) : ℕ) : ℝ)
+        (((EventEconomy.payable
+          ([⟨0, 1, ComputeEventStateContracts.JobKind.done, 5⟩] :
+            List (EscPrimitives.Contract (Fin 2)
+              ComputeEventStateContracts.JobKind))
+          ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+            List (EscPrimitives.Event
+              ComputeEventStateContracts.JobKind)) ∅) : ℕ) : ℝ) =
+      (((EventEconomy.payable
+          ([⟨0, 1, ComputeEventStateContracts.JobKind.done, 5⟩] :
+            List (EscPrimitives.Contract (Fin 2)
+              ComputeEventStateContracts.JobKind))
+          ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+            List (EscPrimitives.Event
+              ComputeEventStateContracts.JobKind)) ∅) : ℕ) : ℝ) ∧
+    EventEconomy.payable
+        ([⟨0, 1, ComputeEventStateContracts.JobKind.done, 5⟩] :
+          List (EscPrimitives.Contract (Fin 2)
+            ComputeEventStateContracts.JobKind))
+        ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+          List (EscPrimitives.Event
+            ComputeEventStateContracts.JobKind)) {7} = 5 ∧
     paidAmount 80 100 = 80 ∧ outstandingAmount 80 100 = 0 := by
-  unfold outstandingAmount paidAmount; norm_num
+  have hrun : DisputeFinality.Run (fun _ => True) (fun _ => True)
+      (fun _ => True) DisputeFinality.init ⟨{7}, {7}, ∅, {7}⟩ :=
+    DisputeFinality.Run.tail
+      (DisputeFinality.Run.tail
+        (DisputeFinality.Run.tail
+          (DisputeFinality.Run.refl DisputeFinality.init)
+          (DisputeFinality.Step.recognise DisputeFinality.init 7 trivial
+            (by simp [DisputeFinality.init])
+            (by simp [DisputeFinality.init])))
+        (DisputeFinality.Step.finalise ⟨{7}, ∅, ∅, ∅⟩ 7 (by simp)
+          trivial))
+      (DisputeFinality.Step.pay ⟨{7}, {7}, ∅, ∅⟩ 7 (by simp) (by simp))
+  have h := headline hrun
+    ([⟨0, 1, ComputeEventStateContracts.JobKind.done, 5⟩] :
+      List (EscPrimitives.Contract (Fin 2)
+        ComputeEventStateContracts.JobKind))
+    ([⟨7, 0, ComputeEventStateContracts.JobKind.done⟩] :
+      List (EscPrimitives.Event
+        ComputeEventStateContracts.JobKind))
+  refine ⟨h, by decide, ?_, ?_⟩
+  · unfold paidAmount; norm_num
+  · unfold outstandingAmount paidAmount; norm_num
 
 #print axioms ContractualClaimFulfilment.paidAmount
 #print axioms ContractualClaimFulfilment.outstandingAmount
