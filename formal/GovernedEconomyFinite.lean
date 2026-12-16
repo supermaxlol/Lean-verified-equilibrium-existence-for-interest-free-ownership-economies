@@ -659,6 +659,7 @@ theorem governed_clearing_can_fail :
 #print axioms GovernedEconomyFinite.governed_clearing_can_fail
 
 open Classical in
+omit [DecidableEq J] in
 /-- **Acceptance tests for Milestone 3.** Quantified headline legs
 of Stages 1264–1269 in landed form: menu equilibrium selection is
 not unique at equal value (1264); backward induction exists and
@@ -753,7 +754,7 @@ theorem acceptance_tests_milestone3 :
 #print axioms GovernedEconomyFinite.acceptance_tests_milestone3
 
 open Classical in
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq I] in
 /-- **NEGATIVE: boundaries of the governed economy.** The retained
 opens, bundled in landed form: the agenda determines the adopted
 constitution and its value (1266); majority cycles with no

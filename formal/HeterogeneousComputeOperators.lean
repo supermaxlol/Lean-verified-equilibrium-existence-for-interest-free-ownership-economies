@@ -217,6 +217,7 @@ theorem cost_order_bounds {Q : J → ℝ} {cmin cmax : ℝ}
     refine sum_lt_sum (fun j _ => mul_le_mul_of_nonneg_right (hb j).2 (hQ j)) ⟨j₀, mem_univ j₀, ?_⟩
     exact mul_lt_mul_of_pos_right hc hpos
 
+omit [Fintype J] in
 /-- **Merit-order inclusion.** Positive production at non-negative profit requires
 `c j ≤ p`; below a rival's cost the cheaper operator produces at capacity in every
 maximising plan while the rival loses money on any positive output. -/

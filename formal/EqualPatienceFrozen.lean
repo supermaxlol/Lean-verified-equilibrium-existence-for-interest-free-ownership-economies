@@ -185,6 +185,7 @@ theorem lamUsed_lo_one
 
 #print axioms EqualPatienceFrozen.lamUsed_lo_one
 
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Headline: frozen in the no-grant regime.** Equal
 patience and used rule `1` at every date give a constant share
 path at any issuance rate and any initial split. Derived.
@@ -285,6 +286,7 @@ theorem frozen_iff
 
 #print axioms EqualPatienceFrozen.frozen_iff
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Constant-rule identification.** When the used rule is a
 constant `lam` at every date, the joined path is Stage 893's
 joint path at constant patience. No new path dynamics. -/
@@ -459,6 +461,7 @@ theorem grant_rule_attainable :
 
 #print axioms EqualPatienceFrozen.grant_rule_attainable
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **NEGATIVE: indeterminacy made dynamic.** At low rule `1`
 the stationary share set is the whole simplex: every split is
 a fixed point and a constant path. Under grant the stationary

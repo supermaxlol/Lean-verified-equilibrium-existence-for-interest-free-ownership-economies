@@ -224,6 +224,7 @@ theorem common_mode_shortfall {cap : J → ℝ} {g g' M μ : S → ℝ}
   exact mul_le_mul_of_nonneg_left
     (max_le_max (by linarith) le_rfl) (hμ s)
 
+omit [DecidableEq J] in
 /-- **Redundancy is bounded by correlation (in expectation).** The variance
 share splits as common floor plus idiosyncratic term `(1 - ρ) * σ2 / n`;
 the total gain from operator count is at most `(1 - ρ) * σ2`. Dispatch

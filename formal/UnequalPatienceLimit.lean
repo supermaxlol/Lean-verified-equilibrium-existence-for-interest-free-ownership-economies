@@ -602,7 +602,7 @@ theorem joinedPath_simplex_pos
 
 #print axioms UnequalPatienceLimit.joinedPath_simplex_pos
 
-omit [Fintype κ] [Fintype J] [DecidableEq J] in
+omit [Fintype κ] [Fintype J] [DecidableEq J] [DecidableEq I] in
 /-- **Endogenous rule dichotomy at capped weights.** On the
 joined path: eventually full pro rata concentrates ownership on
 the unique most patient type; eventually bounded away from full

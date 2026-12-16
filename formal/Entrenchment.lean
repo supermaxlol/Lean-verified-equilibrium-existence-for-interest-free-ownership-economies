@@ -438,6 +438,7 @@ theorem floor_not_stability :
 
 #print axioms Entrenchment.floor_not_stability
 
+omit [DecidableEq I] in
 /-- **NEGATIVE (principal): no self-entrenchment.** A
 coalition decisive at the current amendment quota lowers
 `amendQuota` itself — to any value whatsoever — in one valid

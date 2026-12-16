@@ -601,7 +601,7 @@ theorem channel_payoffs_do_not_cycle {d e : G → ℝ} {x w : I → ℝ}
 
 #print axioms InfiniteAmendmentCycles.channel_payoffs_do_not_cycle
 
-omit [DecidableEq G] [Nonempty G] in
+omit [DecidableEq G] [Nonempty G] [DecidableEq I] in
 /-- **No infinite strictly-beating channel path.** The median
 potential strictly increases at every step and takes finitely many
 values, so an infinite beating path through channel payoffs is
