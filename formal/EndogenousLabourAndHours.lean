@@ -303,6 +303,7 @@ theorem labourMap_continuousOn_bounds (par : ComputeEquilibriumParams I κ J)
       _ = 1 := hμsum
   exact ⟨hcont, hbound, hlt⟩
 
+omit [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- **The labour fixed point exists and is unique.** Aggregate
 labour is the mass-weighted sum of hours chosen at the wage that
 aggregate labour itself determines, at dividend income from shares.

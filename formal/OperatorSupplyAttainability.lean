@@ -541,6 +541,7 @@ theorem heterogeneous_interval_exact
 
 #print axioms OperatorSupplyAttainability.heterogeneous_interval_exact
 
+omit [Fintype ι] in
 /-- **NEGATIVE: slack attainability is not entry stability.** At
 price equal to unit cost, an active operator in a Stage 1157 entry
 equilibrium earns zero rent, so positive salvage forces exit;

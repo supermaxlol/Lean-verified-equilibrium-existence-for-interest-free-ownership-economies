@@ -449,6 +449,7 @@ theorem levySuccessor_diff_bound {γi lam τ : ℝ} {w x y : I → ℝ}
 
 #print axioms LeviesAndInheritance.levySuccessor_diff_bound
 
+omit [DecidableEq I] in
 /-- **Interior limit.** Any constant levy `τ ∈ (0, 1]` floors
 every share at `τ / card I` from the first date, at any patience
 ranking and any rule including full pro rata; an interior
@@ -678,6 +679,7 @@ theorem levy_interior_limit {γi lam τ : ℝ} {w x0 : I → ℝ}
 
 #print axioms LeviesAndInheritance.levy_interior_limit
 
+omit [DecidableEq I] in
 /-- **Levy revenue funds the grant.** Gross take equals the
 aggregate equal-part pool; the zero-share worker's floor share
 is financed exactly; net incidence is signed. Budget closes
@@ -951,6 +953,7 @@ theorem levy_vs_grant_equivalence {τ γi lam : ℝ}
 
 #print axioms LeviesAndInheritance.levy_vs_grant_equivalence
 
+omit [DecidableEq I] in
 /-- **NEGATIVE: the levy rate is not selected by the model.**
 Distinct rates both satisfy the simplex and floor conclusions;
 no equation in this stage derives `τ` from voting or welfare,

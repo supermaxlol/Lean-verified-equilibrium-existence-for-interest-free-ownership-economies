@@ -581,6 +581,7 @@ theorem splitting_evades_cap (x : I → ℝ) (i : I) {κ : ℝ}
 
 #print axioms DynamicOwnershipVoteCaps.splitting_evades_cap
 
+omit [DecidableEq I] in
 /-- **Identity cost deters splitting at an exact threshold, and
 incidence moves it.** Splitting into `n > 1` identities recovering
 the full holding gains `v * (x i - κ)` of weight value (Stage 1080

@@ -453,7 +453,7 @@ theorem terminal_floor
 
 #print axioms InvariantDomainAndTruncation.terminal_floor
 
-omit [Nonempty I] in
+omit [DecidableEq I] [Fintype κ] [Fintype J] [Nonempty I] in
 /-- **The domain is not attracting (NEGATIVE).** Feasible stepping
 paths decay below any positive capacity floor — Stage 1238
 `feasible_not_viable` transported to the domain's capacity clause —

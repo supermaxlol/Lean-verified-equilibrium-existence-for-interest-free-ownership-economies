@@ -299,6 +299,7 @@ theorem endogenous_equilibrium_exists
 
 #print axioms EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
 
+omit [Nonempty I] in
 /-- **Identification at every date.** Along an endogenous
 equilibrium, each date before the horizon carries the Stage
 1174 `JointClearing`, Stage 1155 `ClearsAt` and Stage 1173
@@ -365,7 +366,7 @@ theorem endogenous_identification
 
 #print axioms EndogenousFiniteHorizonExistence.endogenous_identification
 
-omit [DecidableEq J] in
+omit [DecidableEq J] [Nonempty I] in
 /-- **Viability joined to existence.** Every date of an
 equilibrium path, terminal date included, is above the Stage
 1254 floor: compute capacity at or above its floor, cash and
@@ -549,6 +550,7 @@ theorem acceptance_tests_wave11 :
 
 #print axioms EndogenousFiniteHorizonExistence.acceptance_tests_wave11
 
+omit [Nonempty I] in
 /-- **Boundaries of the elimination (NEGATIVE).** What remains
 open or false outside the regime, bundled in landed form: each
 domain and regime condition is necessary in exhibited form, so

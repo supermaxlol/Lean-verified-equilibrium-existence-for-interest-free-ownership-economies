@@ -315,6 +315,7 @@ theorem walras_identity
 
 #print axioms ComputeBudgetWalrasConsistency.walras_identity
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **The Walras inequality.** For every boxed price at or above
 unit cost and every point of the Stage 1242 map whose realising
 selections are budget-consistent, the Walras value is
@@ -706,6 +707,7 @@ theorem walras_not_clearing :
 
 #print axioms ComputeBudgetWalrasConsistency.walras_not_clearing
 
+omit [DecidableEq I] [DecidableEq J] [Fintype ι] in
 /-- **NEGATIVE: par accounting breaks Walras by exactly the
 gap.** Violating either budget clause by `g` makes the Walras
 value exactly `g`; booking receivables at par overstates cash by

@@ -123,6 +123,7 @@ theorem rents_decompose {c x : J → ℝ} {p lam D : ℝ}
     Finset.sum_congr rfl fun j _ => by ring
   rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hxD]
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Spending decomposition under dynamic clearing.** Every date of a
 Stage 1155 equilibrium, spending is dispatch cost plus scarcity premium
 plus infra-marginal rent. Extends Stage 1155 `clearing_identities`
@@ -142,6 +143,7 @@ theorem spending_decomposition {c : J → ℕ → ℝ} {a : J → ι → ℝ}
   unfold totalRent ComputeOperatorEntryExit.rent at hsplit
   linarith [hrents, hsplit]
 
+omit [Fintype ι] in
 /-- **Rent bounds at the entry boundary.** At a Stage 1157 entry
 equilibrium, active operators earn at least amortised salvage value and
 no entrant can earn more than amortised entry cost at the post-entry
@@ -159,6 +161,7 @@ theorem entry_rent_bounds {c cap F S : J → ℝ} {a : J → ι → ℝ}
   ⟨(ComputeOperatorEntryExit.zero_profit_boundary hE hT).1,
    (ComputeOperatorEntryExit.zero_profit_boundary hE hT).2.1⟩
 
+omit [Fintype ι] in
 /-- **Entry dissipates operator rent.** Costless entry caps every
 entrant's rent at zero, and any active operator priced at own cost earns
 rent exactly zero (and then salvage must be non-positive, Stage 1157).

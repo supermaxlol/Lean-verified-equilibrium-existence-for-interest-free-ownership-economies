@@ -401,6 +401,7 @@ theorem no_exact_herf_recursion :
 
 #print axioms ConcentrationBounds.no_exact_herf_recursion
 
+omit [DecidableEq I] in
 /-- Regressions: Stage 1083 static bounds and Stage 1229 link
 restated at joined vocabulary; Stage 1231 splitting (measured
 concentration falls under splitting, identity supplied) and

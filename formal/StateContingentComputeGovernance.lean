@@ -564,6 +564,7 @@ theorem contingent_capture_avoidance [Nonempty ι]
       exact UnequalPatienceComputeVoting.grant_floor_protects_rule (I := ι) p hγ hlo0 hlo1 hβ
         hx0 hcard hspread hthresh hregion0⟩
 
+omit [DecidableEq ι] in
 /-- **Constant regression.** A constant contingent constitution
 recovers the Stage 1230 constitution at every state and date with
 its amendment form; a one-state space is constant; a spanned

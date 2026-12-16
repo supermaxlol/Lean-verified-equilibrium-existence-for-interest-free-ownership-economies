@@ -408,7 +408,7 @@ theorem governanceBR_finite_closed
 
 #print axioms ContractGovernanceCorrespondence.governanceBR_finite_closed
 
-omit [DecidableEq K] in
+omit [DecidableEq K] [DecidableEq ι] in
 /-- **The contract-lifecycle join.** Both-party consent carries a
 contract amendment in the `ContractLifecycle.Step` form; a terms
 change under any step forces payee consent and version

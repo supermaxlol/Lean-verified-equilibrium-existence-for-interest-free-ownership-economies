@@ -465,6 +465,7 @@ theorem infinite_restricts_finite
 
 #print axioms FiniteToInfinite.infinite_restricts_finite
 
+omit [Nonempty I] in
 /-- **Identification of the limit.** At every date of an
 infinite equilibrium the price is unit cost in the slack
 regime — stated, not dressed as price discovery — literal

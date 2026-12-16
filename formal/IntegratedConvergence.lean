@@ -216,6 +216,7 @@ theorem reducedMap_fix (par : ComputeEquilibriumParams I κ J)
 
 #print axioms IntegratedConvergence.reducedMap_fix
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Headline: convergence from the basin.** Every component of
 the Stage 1273 projection converges to the stationary projection:
 goods capital by Stage 999's monotone-map machinery, the remaining

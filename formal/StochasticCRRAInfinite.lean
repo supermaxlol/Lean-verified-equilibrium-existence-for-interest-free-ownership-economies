@@ -213,6 +213,7 @@ theorem diagonal_subsequence {a : ℕ → ℕ → ℝ} {B : ℝ}
 
 #print axioms StochasticCRRAInfinite.diagonal_subsequence
 
+omit [Nonempty S] in
 /-- **Clearing is preserved under limits at a fixed economy.**
 Limits of clearing price/excess pairs clear, by Stage 1278
 closed graph; the diagonal subsequence above therefore produces

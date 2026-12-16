@@ -460,6 +460,7 @@ def governanceBudget (b : ComputeFirmBudgetPath.Budget)
 
 #print axioms ComputeEquilibriumViability.governanceBudget
 
+omit [DecidableEq I] [Fintype κ] [DecidableEq J] [Fintype ι] in
 /-- **A governance decision preserves viability exactly when
 its cost fits the slack (headline join).** Booking a
 non-negative dated cost path on the maintenance line of an

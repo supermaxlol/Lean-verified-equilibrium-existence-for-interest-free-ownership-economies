@@ -145,6 +145,7 @@ theorem value_eq_of_concentrated {v₀ : ι}
       (fun v _ hv => by rw [hconc v hv, mul_zero])
       (fun h => absurd (Finset.mem_univ v₀) h)]
 
+omit [Nonempty ι] in
 /-- **One vintage at the pre-shock price recovers Stage 1138.** Concentrated
 on vintage `v₀` at its competitive price `u v₀ + q (δ + ρ)`, operator value
 is exactly book value `q` times stock (`value_before`). -/
@@ -195,6 +196,7 @@ theorem wave_loss_decomposition {p' : ℝ} :
   · rw [Val, Val, ← Finset.sum_sub_distrib, totalStock, Finset.sum_mul]
     exact Finset.sum_congr rfl fun v _ => by rw [← sub_mul, hdiff v, mul_comm]
 
+omit [Nonempty ι] in
 /-- **A price-cutting wave loses strictly, in proportion to stock.** With
 positive serviceable stock and `p' < p`, the wave loss is positive and
 exactly total stock times the capitalised gap. -/
@@ -221,6 +223,7 @@ theorem scrapped_vintage_exits (hr : 0 < δ + ρ) {v : ι} {p' q : ℝ}
     (HardwareObsolescenceShocks.scrapped (q := q) hr hc).2.2.1
   refine ⟨h, by rw [h, zero_mul], by rw [h, zero_mul, sub_zero]⟩
 
+omit [Nonempty ι] in
 /-- **NEGATIVE: book value overstates post-wave value by exactly the wave
 loss, and owners bear it.** Claims booked at pre-wave value exceed post-wave
 value by the loss; split by shares summing to one, the shares of the

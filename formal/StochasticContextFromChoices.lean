@@ -140,7 +140,7 @@ def PathwiseConsistent (par : ComputeEquilibriumParams I κ J)
 
 #print axioms StochasticContextFromChoices.PathwiseConsistent
 
-omit [Fintype S] [Nonempty S] in
+omit [Fintype S] [Nonempty S] [Nonempty I] in
 /-- **Consistency derived statewise (pathwise).** If every state's
 state is on the Stage 1254 invariant domain and every state's
 selection satisfies the Stage 1255 regime, then the derived
@@ -317,7 +317,7 @@ theorem expected_context_not_pathwise_context :
 
 #print axioms StochasticContextFromChoices.expected_context_not_pathwise_context
 
-omit [DecidableEq J] [Nonempty J] in
+omit [DecidableEq J] [Nonempty J] [Fintype J] in
 /-- **NEGATIVE: the recognition gap breaks funding statewise.**
 Stage 1252's exhibit (`ψ = 1 / 4`) placed in one state: closing
 cash there is negative at every non-negative distribution and
@@ -342,6 +342,7 @@ theorem recognition_gap_statewise :
 
 #print axioms StochasticContextFromChoices.recognition_gap_statewise
 
+omit [Fintype S] [Nonempty S] in
 /-- **Deterministic regression.** At a constant state family the
 stochastic context is the Stage 1255 context in every state, so
 pathwise consistency is Stage 1255 `ctxOf_consistency` repeated

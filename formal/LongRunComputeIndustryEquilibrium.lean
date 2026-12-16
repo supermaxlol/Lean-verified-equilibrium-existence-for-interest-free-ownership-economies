@@ -217,6 +217,7 @@ theorem nash_gap_exact {c₀ u₀ n : ℝ} (hM : 0 < M) (hw : 0 < c₀ + u₀)
     simp only [sub_add_cancel] at h
     linarith
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Aggregates pinned, split free.** With identical full costs and
 some active operator, any long-run equilibrium has price `c₀ + u₀` and
 total capacity `M / (c₀ + u₀)`. Combined with

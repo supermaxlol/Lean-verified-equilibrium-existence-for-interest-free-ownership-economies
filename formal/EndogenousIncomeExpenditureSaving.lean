@@ -223,7 +223,7 @@ theorem income_aggregate (par : ComputeEquilibriumParams I κ J)
     dividendIncome_aggregate par s L C hμ hx, ← Finset.sum_mul, hx.2,
     one_mul]
 
-omit [Fintype κ] in
+omit [Fintype κ] [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- Saving derived: income is non-negative at non-negative
 distributions and saving is the marginal rate times income;
 aggregate saving is non-negative; expenditure plus saving exhausts
@@ -348,6 +348,7 @@ theorem savings_nonneg_identity (par : ComputeEquilibriumParams I κ J)
     field_simp [mul_ne_zero hRg.ne' hβ1]
     ring
 
+omit [Fintype κ] in
 /-- Expenditure is affine in the distribution with slope
 `1 - ∑ i, s.x i * marginalSavingRate (par.βi i) Rg` in `(0, 1]`:
 marginal distributions are partly spent, never fully saved, and
@@ -531,7 +532,7 @@ theorem distribution_meets_spending (par : ComputeEquilibriumParams I κ J)
     rw [hdem.2.2.1, hDexp]
     exact hθe
 
-omit [Fintype ι] in
+omit [Fintype ι] [Fintype κ] in
 /-- At the derived expenditure, saving and labour, Stage 1243's
 `income_le` clause holds as an equality: the income side of budget
 consistency is derived, not assumed. -/

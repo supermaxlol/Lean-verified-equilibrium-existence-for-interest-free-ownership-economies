@@ -306,6 +306,7 @@ theorem euler_inequality_form (β : ℝ) (R w a c : ℕ → ℝ)
   NoBorrowingComputeEquilibrium.constrained_worker_hand_to_mouth β R w a c
     hβ hR hw ha0 ha hc hnb hcond n
 
+omit [Fintype S] in
 /-- **Aggregate risk is unshareable even at the benchmark.** Balanced
 transfers reallocate aggregate income statewise without removing its
 risk (Stage 1194 `aggregate_risk_unshareable`). -/

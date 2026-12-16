@@ -173,6 +173,7 @@ theorem holding_bounded
 
 #print axioms TransversalityNoBubble.holding_bounded
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Headline: transversality derived.** On any Stage 1271
 infinite equilibrium, every type satisfies `HouseholdTVC`,
 with terminal term at most `(par.βi i)^t * par.ph`; and the

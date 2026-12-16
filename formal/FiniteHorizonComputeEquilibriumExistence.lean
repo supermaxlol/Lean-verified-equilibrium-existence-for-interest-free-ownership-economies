@@ -374,6 +374,7 @@ theorem per_date_clearing_exists
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.per_date_clearing_exists
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- **Finite-horizon equilibrium existence, restricted form.**
 Under parameter validity, interior taste, a positive price
 floor, a feasible initial state, a supplied context path whose
@@ -485,6 +486,7 @@ theorem finite_horizon_equilibrium_exists [Nonempty I]
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.finite_horizon_equilibrium_exists
 
+omit [DecidableEq I] in
 /-- **Identification.** A finite-horizon equilibrium is the
 programme's economy: at every date before the horizon, under
 the Stage 1242 identification hypotheses — price at unit cost,
@@ -735,6 +737,7 @@ theorem existence_scope
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.existence_scope
 
+omit [DecidableEq I] [Fintype κ] in
 /-- **Existence is not uniqueness (NEGATIVE).** At a cost tie,
 two distinct feasible dispatches of identical cost are both
 optimal alongside one and the same state transition (Stage
