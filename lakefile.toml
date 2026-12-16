@@ -16,7 +16,7 @@ rev = "93a3eed3364281a9dbf9652bb52356a8db65057c"
 [[require]]
 name = "OpenWorldRecursiveViabilityLib"
 git = "https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib"
-rev = "adacdd46020588cdc3c6ae342604c82ca3940d18"
+rev = "3551b64b93f1af7ba505acd063fc555ca793055b"
 
 [[lean_lib]]
 name = "GEOverlap"
