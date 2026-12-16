@@ -580,7 +580,7 @@ theorem acceptance_tests_final :
 
 #print axioms FinalCapstone.acceptance_tests_final
 
-omit [DecidableEq G] in
+omit [DecidableEq G] [DecidableEq I] in
 /-- **Boundaries (NEGATIVE bundle).** Component legs cited
 from the milestone boundary bundles and Milestone 7
 NEGATIVEs, never whole bundles: the pure governance fixed

@@ -165,7 +165,7 @@ theorem stochastic_consistency (par : ComputeEquilibriumParams I κ J)
 
 #print axioms StochasticContextFromChoices.stochastic_consistency
 
-omit [Fintype S] [Nonempty S] in
+omit [Fintype S] [Nonempty S] [Nonempty I] in
 /-- **Clearing derived statewise (pathwise).** In every state the
 derived context has a Stage 1242 clearing selection at unit cost,
 and the Stage 1255 identification legs — Stage 1174
@@ -342,7 +342,7 @@ theorem recognition_gap_statewise :
 
 #print axioms StochasticContextFromChoices.recognition_gap_statewise
 
-omit [Fintype S] [Nonempty S] in
+omit [Fintype S] [Nonempty S] [Nonempty I] in
 /-- **Deterministic regression.** At a constant state family the
 stochastic context is the Stage 1255 context in every state, so
 pathwise consistency is Stage 1255 `ctxOf_consistency` repeated

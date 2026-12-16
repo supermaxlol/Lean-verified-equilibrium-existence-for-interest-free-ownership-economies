@@ -212,6 +212,7 @@ theorem frozen_no_grant
 
 #print axioms EqualPatienceFrozen.frozen_no_grant
 
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Frozen under a low rule of one.** The sufficient
 constitution condition: `lo = 1` freezes the path with no
 hypothesis on the vote. -/
@@ -326,6 +327,7 @@ theorem sharePathOf_eq_jointPath
 
 #print axioms EqualPatienceFrozen.sharePathOf_eq_jointPath
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **NEGATIVE: a grant moves shares.** Equal patience with
 positive issuance and constant used rule below one does not
 freeze shares: deviation from uniform decays exactly by

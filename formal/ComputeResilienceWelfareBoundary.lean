@@ -266,7 +266,7 @@ theorem welfare_ranking_where_valid (u : ℝ → ℝ)
   exact ⟨RiskWelfare.pooling_gain u hu μ c hμnn hμ1, hshare,
     hpool.2.2.1, hspan.1, hspan.2.2⟩
 
-omit [DecidableEq S] in
+omit [DecidableEq S] [DecidableEq J] in
 /-- **Acceptance tests, Wave 6.** The nine legs: span criterion
 (1197), voluntary participation at the actuarially fair premium
 (1198), reserve quantile rule (1199), span expansion (1200),

@@ -348,7 +348,7 @@ theorem savings_nonneg_identity (par : ComputeEquilibriumParams I κ J)
     field_simp [mul_ne_zero hRg.ne' hβ1]
     ring
 
-omit [Fintype κ] in
+omit [Fintype κ] [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- Expenditure is affine in the distribution with slope
 `1 - ∑ i, s.x i * marginalSavingRate (par.βi i) Rg` in `(0, 1]`:
 marginal distributions are partly spent, never fully saved, and
@@ -432,6 +432,7 @@ theorem expenditure_affine (par : ComputeEquilibriumParams I κ J)
   have h2' := haffine D₂ (le_trans hD₁ hlt.le)
   linarith
 
+omit [Fintype κ] in
 /-- The distribution meets the spending target exactly within its
 bound: existence in `[0, Dmax]` is equivalent to the endpoint
 inequalities, the required distribution is explicit and unique,
@@ -532,7 +533,7 @@ theorem distribution_meets_spending (par : ComputeEquilibriumParams I κ J)
     rw [hdem.2.2.1, hDexp]
     exact hθe
 
-omit [Fintype ι] [Fintype κ] in
+omit [Fintype ι] [Fintype κ] [DecidableEq I] [DecidableEq J] in
 /-- At the derived expenditure, saving and labour, Stage 1243's
 `income_le` clause holds as an equality: the income side of budget
 consistency is derived, not assumed. -/
@@ -604,6 +605,7 @@ theorem saving_weights_not_identified (par : ComputeEquilibriumParams I κ J)
   have hpos := V.hβi par.i0
   linarith
 
+omit [Fintype κ] in
 /-- **NEGATIVE: the distribution cannot always absorb.** If the
 spending target exceeds expenditure at the free-cash bound, no
 admissible distribution meets it; if it lies below

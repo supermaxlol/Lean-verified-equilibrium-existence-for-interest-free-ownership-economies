@@ -313,7 +313,7 @@ structure DerivedRegime (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.DerivedRegime
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Consistency derived, clause by clause.** On the Stage 1254
 invariant domain, at a derived selection satisfying the regime
 conditions, the literal Stage 1244 `DateConsistency` holds for the
@@ -678,6 +678,7 @@ theorem derived_clearing_identification
 
 #print axioms EndogenousDateConsistency.derived_clearing_identification
 
+omit [Nonempty I] in
 /-- **A derived selection exists per date, in the stated order.**
 Aggregate labour is the stored-hours aggregate (domain adequacy
 is stated there); the distribution is chosen by the Stage 1249

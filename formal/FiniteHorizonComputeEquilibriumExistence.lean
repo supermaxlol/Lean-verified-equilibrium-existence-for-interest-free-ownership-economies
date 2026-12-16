@@ -636,6 +636,7 @@ theorem stationary_regression
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.stationary_regression
 
+omit [DecidableEq I] in
 /-- **Existence scope.** The boundary of the principal theorem,
 stated as theorems: an equilibrium restricts to every shorter
 horizon at which the terminal condition holds; a boundary

@@ -1185,6 +1185,7 @@ theorem viability_not_stability :
 
 #print axioms ComputeEquilibriumViability.viability_not_stability
 
+omit [DecidableEq I] in
 /-- **Acceptance tests for Wave 10.** Quantified headline
 legs of Stages 1237–1245, cited not re-derived, in the
 Stage 1216/1226 bundle form and subordinate to the three
@@ -1664,6 +1665,7 @@ theorem acceptance_tests_wave10 :
 
 #print axioms ComputeEquilibriumViability.acceptance_tests_wave10
 
+omit [DecidableEq I] in
 /-- **NEGATIVE: the Wave 10 boundaries, bundled.** State is
 not equilibrium and a supplied issuance rate is not a voted
 one (1237); feasible is not viable and invariant is not

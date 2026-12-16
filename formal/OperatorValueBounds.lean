@@ -238,6 +238,7 @@ theorem book_value_overstates_after_wave (α : H → ℝ)
         Val KcV u δ ρ t p - Val KcV u δ ρ t p' :=
   ⟨(wave_loss_decomposition).2, ComputeClaims.claims_conserve α hαsum _⟩
 
+omit [Nonempty ι] in
 /-- **NEGATIVE: diversification cannot zero the loss.** For every vintage
 composition with positive total serviceable stock, a price-cutting wave
 loses strictly. Spreading stock across vintages bounds the loss share

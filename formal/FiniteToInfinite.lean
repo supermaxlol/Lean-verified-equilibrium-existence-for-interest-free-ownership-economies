@@ -234,6 +234,7 @@ def canonicalState
 
 #print axioms FiniteToInfinite.canonicalState
 
+omit [Nonempty I] in
 /-- **The canonical path is an equilibrium path at every
 date**: good and in domain, derived regime, literal Stage 1244
 `DateConsistency` for the defined context, clearing at unit
@@ -499,6 +500,7 @@ theorem limit_identification
 
 #print axioms FiniteToInfinite.limit_identification
 
+omit [Nonempty I] in
 /-- **NEGATIVE: coherence is conditional on the selection
 rule.** If one initial state has two good successors with
 different projections, there are two horizon-one equilibria

@@ -220,6 +220,7 @@ structure GovernedEquilibrium (par : ComputeEquilibriumParams I κ J)
 
 #print axioms GovernedEconomyFinite.GovernedEquilibrium
 
+omit [Nonempty I] in
 /-- **Principal theorem: governed existence at realised shares.**
 Under parameter validity, positive domain floors and the named
 compatibility condition, a governed equilibrium exists from the
@@ -317,6 +318,7 @@ theorem governed_equilibrium_exists
 
 #print axioms GovernedEconomyFinite.governed_equilibrium_exists
 
+omit [Nonempty I] in
 /-- **Identification along the governed path.** Each date before
 the horizon carries the Stage 1174 `JointClearing`, Stage 1155
 `ClearsAt` and Stage 1173 `Funding` forms of Stage 1256

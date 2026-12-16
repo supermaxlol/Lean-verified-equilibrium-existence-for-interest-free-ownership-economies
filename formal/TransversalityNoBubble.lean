@@ -259,6 +259,7 @@ theorem corner_and_interior_rates {β R : ℝ} (hβ : 0 < β)
 
 #print axioms TransversalityNoBubble.corner_and_interior_rates
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Claim price equals fundamental value.** Under the named
 pricing regime — the per-date Euler/portfolio equation
 `FiatNoBubble.Prices` for the type's discount factor, the

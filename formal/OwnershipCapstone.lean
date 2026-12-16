@@ -342,6 +342,7 @@ theorem acceptance_tests_m2 :
 
 #print axioms OwnershipCapstone.acceptance_tests_m2
 
+omit [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **NEGATIVE bundle.** The boundaries of Milestone 2, each
 leg cited to its stage NEGATIVE: unidentified distribution
 under equal patience, concentration under unequal patience,

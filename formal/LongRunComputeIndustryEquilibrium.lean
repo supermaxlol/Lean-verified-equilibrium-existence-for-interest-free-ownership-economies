@@ -352,6 +352,7 @@ theorem cycles_around_long_run {c₀ u₀ δ γ K0 : ℝ}
   · intro h
     exact hstab.mpr h.1
 
+omit [Fintype ι] [DecidableEq J] in
 /-- **Recovery of Stages 1133 and 1137.** At `u₀ = 0` — no holding or
 replacement charge — an active long-run equilibrium is exactly Stage
 1133's long run: `p = c₀`, `D = M / c₀` (`long_run_iff` cited). Stage

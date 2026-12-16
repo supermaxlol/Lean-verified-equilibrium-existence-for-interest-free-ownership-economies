@@ -217,6 +217,7 @@ structure EndogenousEquilibrium (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousFiniteHorizonExistence.EndogenousEquilibrium
 
+omit [Nonempty I] in
 /-- **Principal theorem: existence with the context derived.**
 Under parameter validity, domain bounds with positive floors, a
 closed good set and an initial good state, an endogenous
@@ -405,6 +406,7 @@ theorem viability_joined
 
 #print axioms EndogenousFiniteHorizonExistence.viability_joined
 
+omit [Nonempty I] in
 /-- **Acceptance tests for the elimination wave.** Quantified
 headline legs of Stages 1247–1255, each in landed form: the
 Stage 1244 package is contradictory over all feasible states
@@ -672,6 +674,7 @@ theorem boundaries_wave11 :
 
 #print axioms EndogenousFiniteHorizonExistence.boundaries_wave11
 
+omit [Nonempty I] in
 /-- **Regressions.** Restriction: an equilibrium at horizon `T`
 restricts to every shorter horizon, same path. Discharge
 corollary: along an equilibrium, literal Stage 1244
