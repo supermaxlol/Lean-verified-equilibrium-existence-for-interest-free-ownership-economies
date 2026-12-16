@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that a real buffer sequence stays non-negative; that is the supplied all-horizons hypothesis. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`allHorizons` and `all_horizons_of_nonneg` are the scalar definition and headline. `finite_checks_not_infinite_NEGATIVE` drops the all-horizons hypothesis `h` only; finite checks hold and horizon eight fails. `witness_concrete` applies the headline. `bridge_witness` instantiates the approximation inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

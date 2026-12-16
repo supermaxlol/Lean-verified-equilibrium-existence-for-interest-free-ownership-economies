@@ -18,9 +18,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `GeneralProductiveOwnershipTheoryRelease.proved_partial_and_open`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `dropping_a_leg_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `dropping_a_leg_NEGATIVE (NEGATIVE)`: the source witness record with proved stages set to `0`:
+  the positivity leg `0 < provedStages` fails, the partial ratio is `0 < 1`, yet partial stages
+  `40` are not below proved stages `0`, so the ratio equivalence leg fails without positivity.
+* `headline_bridge_witness`: `GeneralProductiveOwnershipTheoryRelease.witnessSystem`, proved
+  stages `60`, partial `40`, open gaps `12`, applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `GeneralProductiveOwnershipTheoryRelease.proved_partial_and_open`
 (including any supplied prices, shares, packages or parameters in its
@@ -59,17 +61,74 @@ theorem headline_bridge :
   @GeneralProductiveOwnershipTheoryRelease.proved_partial_and_open
 #print axioms PostWageFormalTheoryCapstone.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): the source witness
+record with proved stages set to `0`. The positivity leg
+`0 < provedStages` of the headline ratio equivalences fails; the
+partial ratio collapses to `40 / 0 = 0 < 1`, while partial stages
+`40` are not below proved stages `0`, so that equivalence leg fails
+without positivity. -/
 theorem dropping_a_leg_NEGATIVE :
-    (90 : ℝ) < 100 ∧ ¬ (100 : ℝ) ≤ 90 := by
-  norm_num
+    ¬ 0 < ({ GeneralProductiveOwnershipTheoryRelease.witnessSystem with
+          provedStages := 0 }).provedStages ∧
+      GeneralProductiveOwnershipTheoryRelease.ratioOf
+          ({ GeneralProductiveOwnershipTheoryRelease.witnessSystem with
+            provedStages := 0 }).partialStages
+          ({ GeneralProductiveOwnershipTheoryRelease.witnessSystem with
+            provedStages := 0 }).provedStages < 1 ∧
+        ¬ ({ GeneralProductiveOwnershipTheoryRelease.witnessSystem with
+              provedStages := 0 }).partialStages <
+            ({ GeneralProductiveOwnershipTheoryRelease.witnessSystem with
+              provedStages := 0 }).provedStages := by
+  norm_num [GeneralProductiveOwnershipTheoryRelease.witnessSystem,
+    GeneralProductiveOwnershipTheoryRelease.ratioOf]
 #print axioms PostWageFormalTheoryCapstone.dropping_a_leg_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (60 : ℝ) + 40 = 100 ∧ (0 : ℝ) < 100 := by
-  norm_num
-#print axioms PostWageFormalTheoryCapstone.witness_concrete
+/-- Non-vacuity witness: the source witness release record, proved
+stages `60`, partial stages `40`, open gaps `12`, satisfies the
+positivity leg `0 < provedStages`, and `headline_bridge` applied to
+it gives the full headline conclusion. -/
+theorem headline_bridge_witness :
+    0 < GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages ∧
+      GeneralProductiveOwnershipTheoryRelease.ratioOf
+            GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages
+            GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages =
+          GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages /
+            GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages ∧
+        (0 < GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages →
+            (GeneralProductiveOwnershipTheoryRelease.ratioOf
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages <
+                1 ↔
+              GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages <
+                GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages)) ∧
+          (0 < GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages →
+              (GeneralProductiveOwnershipTheoryRelease.ratioOf
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages <
+                  1 ↔
+                GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps <
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages)) ∧
+            GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages -
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages -
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps +
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages +
+                  GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps =
+                GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages ∧
+              (GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages +
+                      GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps ≤
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages ↔
+                  0 ≤ GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages -
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages -
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps) ∧
+                GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps /
+                      GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages -
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages /
+                      GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages =
+                  (GeneralProductiveOwnershipTheoryRelease.witnessSystem.openGaps -
+                      GeneralProductiveOwnershipTheoryRelease.witnessSystem.partialStages) /
+                    GeneralProductiveOwnershipTheoryRelease.witnessSystem.provedStages :=
+  ⟨by norm_num [GeneralProductiveOwnershipTheoryRelease.witnessSystem],
+    headline_bridge GeneralProductiveOwnershipTheoryRelease.witnessSystem⟩
+#print axioms PostWageFormalTheoryCapstone.headline_bridge_witness
 
 end PostWageFormalTheoryCapstone

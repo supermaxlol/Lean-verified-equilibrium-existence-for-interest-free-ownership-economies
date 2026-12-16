@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a redefinition of the canonical state; the state and its accessors are the landed ones, composed here. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`componentSum` is the scalar reading of `componentTotal`, tied by `componentTotal_eq_componentSum`. `reserve_le_componentSum` is the scalar headline. `reserve_le_total_K_necessary_NEGATIVE` replaces the off-model NEGATIVE and drops `hK : 0 ≤ K` only. `witness_concrete` applies the headline at the landed witness state. `bridge_witness` applies `economic_formula_bridge` there. Status remains PARTIAL.

@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the ultimate test is passed; measurable state, architecture, transition and kernel with preregistered falsifier and holdout remain the empirical obligation. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`fullFormulaLegs` and `full_assembly` are the scalar definition and headline; the kernel leg remains the bridge headline. `one_leg_fails_NEGATIVE` drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

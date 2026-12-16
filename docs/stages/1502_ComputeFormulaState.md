@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a new state definition; compute capacity is the landed accessor component, only its share is derived. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`half_le_computeShare` is the scalar headline. `compute_minority_NEGATIVE` drops `hle : K ≤ Kc` only. `witness_concrete` applies the headline. `bridge_witness` applies `bridge_headline` at the landed witness state. Status remains PARTIAL.

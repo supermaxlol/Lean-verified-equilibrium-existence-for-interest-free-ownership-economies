@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the sensitivity bound holds in any measured system; that bound is supplied, not derived here. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `detachment_le_of_delay` is the scalar headline. `stale_valuation_detached_NEGATIVE` drops `h : v ≤ r + sens * delay` only. `witness_concrete` applies the headline. `bridge_witness` applies `bridge_headline` at the landed witness state. Status remains PARTIAL.
 -/
 
 
@@ -45,26 +47,47 @@ noncomputable section
 /-- Detachment: valuation minus reconciled value. -/
 def detachment (v r : ℝ) : ℝ := v - r
 
-/-- NEGATIVE: positive delay with a stale valuation leaves positive detachment. -/
-theorem stale_valuation_detached_NEGATIVE :
-    detachment 105 100 = 5 ∧ 0 < detachment 105 100 ∧ (0:ℝ) < 3 := by
+/-- Scalar headline: valuation within the delay bound bounds detachment. -/
+theorem detachment_le_of_delay {v r sens delay : ℝ} (_hsens : 0 ≤ sens)
+    (_hdelay : 0 ≤ delay) (h : v ≤ r + sens * delay) :
+    detachment v r ≤ sens * delay := by
   unfold detachment
-  norm_num
+  linarith [h]
 
+/-- NEGATIVE: `h : v ≤ r + sens * delay` is dropped from
+`detachment_le_of_delay`. The sign hypotheses hold; the bound fails. -/
+theorem stale_valuation_detached_NEGATIVE :
+    (0:ℝ) ≤ 1 ∧ (0:ℝ) ≤ 3 ∧ ¬ (105:ℝ) ≤ 100 + 1 * 3 ∧
+    ¬ detachment 105 100 ≤ 1 * 3 := by
+  refine ⟨by norm_num, by norm_num, by norm_num,
+    by norm_num [detachment]⟩
+
+/-- Witness: `detachment_le_of_delay` at stated numbers. -/
 theorem witness_concrete :
-    detachment 102 100 = 2 ∧ detachment 102 100 ≤ 1 * 3 := by
-  unfold detachment
-  norm_num
+    detachment 102 100 ≤ 1 * 3 ∧ detachment 102 100 = 2 :=
+  ⟨detachment_le_of_delay (by norm_num) (by norm_num) (by norm_num),
+    by norm_num [detachment]⟩
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
     CanonicalEconomicState.capital sstate = sstate.K ∧ CanonicalEconomicState.computeCapacity sstate = sstate.Kc ∧ CanonicalEconomicState.cash sstate = sstate.stocks.cash ∧ CanonicalEconomicState.reserve sstate = sstate.stocks.reserve :=
   ⟨(CanonicalEconomicState.accessors_eq_fields sstate).1, (CanonicalEconomicState.accessors_eq_fields sstate).2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.2.1⟩
 
+/-- Bridge witness: `bridge_headline` at the landed witness state. -/
+theorem bridge_witness :
+    CanonicalEconomicState.capital CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.K ∧
+    CanonicalEconomicState.computeCapacity CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.Kc ∧
+    CanonicalEconomicState.cash CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.cash ∧
+    CanonicalEconomicState.reserve CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.reserve :=
+  bridge_headline CanonicalEconomicState.witnessState
+
 #print axioms DetachmentPrediction.detachment
 #print axioms DetachmentPrediction.stale_valuation_detached_NEGATIVE
 #print axioms DetachmentPrediction.witness_concrete
 #print axioms DetachmentPrediction.bridge_headline
+
+#print axioms DetachmentPrediction.detachment_le_of_delay
+#print axioms DetachmentPrediction.bridge_witness
 
 end
 

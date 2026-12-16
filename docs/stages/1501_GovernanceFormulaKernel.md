@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that enlarging a menu improves the chosen outcome; only feasibility transport is proved. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`feasible_transport` is the scalar headline. `menu_transport_subset_necessary_NEGATIVE` replaces the off-model NEGATIVE and drops `hsub : old ⊆ new` only. `witness_concrete` applies the headline. Bridge-leg witness is OPEN: `bridge_headline` needs a `SuccessorClosure1324` hypothesis that no landed source witness supplies. Status remains PARTIAL.

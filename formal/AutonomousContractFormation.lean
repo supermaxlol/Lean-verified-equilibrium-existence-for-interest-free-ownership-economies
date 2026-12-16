@@ -18,9 +18,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ContractFormation.forms_enforceable`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `formed_but_underfunded_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `formed_but_underfunded_NEGATIVE (NEGATIVE)`: the same offer and acceptance with amount `0`: the
+  positive-amount leg of `Enforceable` inside `Forms` fails, so the contract does not form and its
+  terms are not enforceable.
+* `headline_bridge_witness`: offer by party `0`, acceptance by party `1`, on terms payer `0`,
+  payee `1`, amount `100`, satisfying `Forms` and applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ContractFormation.forms_enforceable`
 (including any supplied prices, shares, packages or parameters in its
@@ -49,17 +51,48 @@ theorem headline_bridge :
   @ContractFormation.forms_enforceable
 #print axioms AutonomousContractFormation.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): the witness offer and
+acceptance with the amount set to `0` do not form a contract, because
+the positive-amount leg of `Enforceable` inside `Forms` fails, and
+the terms themselves are not enforceable. -/
 theorem formed_but_underfunded_NEGATIVE :
-    (60 : ℝ) < 100 ∧ ¬ (100 : ℝ) ≤ 60 := by
-  norm_num
+    ¬ ContractFormation.Forms
+        (⟨0, ⟨0, 1, 0, 0⟩⟩ :
+          ContractFormation.Offer (Fin 2) (Fin 1))
+        (⟨1, ⟨0, 1, 0, 0⟩⟩ :
+          ContractFormation.Acceptance (Fin 2) (Fin 1)) ∧
+      ¬ ContractFormation.Enforceable
+          (⟨0, 1, 0, 0⟩ :
+            EscPrimitives.Contract (Fin 2) (Fin 1)) :=
+  ⟨fun h => Nat.lt_irrefl 0 h.2.2.2.2,
+    fun h => Nat.lt_irrefl 0 h.2⟩
 #print axioms AutonomousContractFormation.formed_but_underfunded_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (100 : ℝ) ≤ 100 ∧ (0 : ℝ) < 100 := by
-  norm_num
-#print axioms AutonomousContractFormation.witness_concrete
+/-- Non-vacuity witness: party `0` offers and party `1` accepts terms
+with payer `0`, payee `1` and amount `100`. The offer and acceptance
+satisfy `Forms` (by `ContractFormation.forms_example`), and
+`headline_bridge` gives enforceability of both copies of the terms. -/
+theorem headline_bridge_witness :
+    ContractFormation.Forms
+        (⟨0, ⟨0, 1, 0, 100⟩⟩ :
+          ContractFormation.Offer (Fin 2) (Fin 1))
+        (⟨1, ⟨0, 1, 0, 100⟩⟩ :
+          ContractFormation.Acceptance (Fin 2) (Fin 1)) ∧
+      ContractFormation.Enforceable
+          (⟨0, 1, 0, 100⟩ :
+            EscPrimitives.Contract (Fin 2) (Fin 1)) ∧
+        ContractFormation.Enforceable
+            (⟨0, 1, 0, 100⟩ :
+              EscPrimitives.Contract (Fin 2) (Fin 1)) := by
+  have hforms : ContractFormation.Forms
+      (⟨0, ⟨0, 1, 0, 100⟩⟩ :
+        ContractFormation.Offer (Fin 2) (Fin 1))
+      (⟨1, ⟨0, 1, 0, 100⟩⟩ :
+        ContractFormation.Acceptance (Fin 2) (Fin 1)) :=
+    ContractFormation.forms_example
+      (⟨0, 1, 0, 100⟩ : EscPrimitives.Contract (Fin 2) (Fin 1))
+      (by decide) (by norm_num)
+  exact ⟨hforms, headline_bridge hforms⟩
+#print axioms AutonomousContractFormation.headline_bridge_witness
 
 end AutonomousContractFormation

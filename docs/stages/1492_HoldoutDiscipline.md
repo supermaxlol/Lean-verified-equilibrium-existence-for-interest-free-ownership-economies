@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that any particular empirical claim survives its holdout; this stage formalises the discipline, it does not run the test. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`pass_adjusted_pass_level` is the scalar headline. `unadjusted_pass_adjusted_fail_NEGATIVE` drops `hm : 1 ≤ m` only; adjusted pass holds and the level conclusion fails. `witness_concrete` applies the headline. `bridge_witness` instantiates `holdout_discipline` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

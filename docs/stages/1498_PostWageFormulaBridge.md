@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that dividends reach the floor in any real post-wage economy; that is the condition derived, not assumed. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`postWageIncome_ge_floor` is the scalar headline. `small_dividend_below_floor_NEGATIVE` drops `h : floor ≤ dividend` only. `witness_concrete` applies the headline. `bridge_witness` applies `bridge_headline` at the landed witness state. Status remains PARTIAL.

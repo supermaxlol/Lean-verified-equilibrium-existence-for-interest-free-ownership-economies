@@ -12,14 +12,14 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `InfiniteReproducingEconomy.infinite_reproducing_economy`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `clearing_without_ownership_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `replacement_shortfall_NEGATIVE (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the NEGATIVE is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
+* `headline_bridge_witness`: the source witness economy of `InfiniteReproducingEconomy.infinite_reproducing_witness` is a concrete economy object, and the proof applies `headline_bridge` to it, stating the full headline conclusion.
 
 **Supplied:** exactly the hypotheses of `InfiniteReproducingEconomy.infinite_reproducing_economy`
 (including any supplied prices, shares, packages or parameters in its
 statement). Nothing in this file derives those hypotheses.
-**Derived:** the bridge conclusion, the NEGATIVE and the witness.
+**Derived:** the bridge conclusion, its concrete witness
+instance, and the NEGATIVE boundary stated above.
 
 **Status: PARTIAL.** Complete only as a bridge to the existing theorem
 named above. integrated into the formal library in v2.33, and no joint

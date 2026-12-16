@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that dividends reach the floor in any real post-wage economy; that is the condition derived, not assumed. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `postWageIncome_ge_floor` is the scalar headline. `small_dividend_below_floor_NEGATIVE` drops `h : floor ≤ dividend` only. `witness_concrete` applies the headline. `bridge_witness` applies `bridge_headline` at the landed witness state. Status remains PARTIAL.
 -/
 
 
@@ -45,26 +47,47 @@ noncomputable section
 /-- Post-wage household income: dividend only, wage term stated as zero. -/
 def postWageIncome (dividend : ℝ) : ℝ := dividend + 0
 
-/-- NEGATIVE: zero wages with a small dividend leaves income below floor. -/
-theorem small_dividend_below_floor_NEGATIVE :
-    postWageIncome 5 = 5 ∧ postWageIncome 5 < 20 := by
+/-- Scalar headline: a dividend at the floor meets the floor post-wage. -/
+theorem postWageIncome_ge_floor {dividend floor : ℝ}
+    (_hdiv : 0 ≤ dividend) (_hfloor : 0 ≤ floor)
+    (h : floor ≤ dividend) : floor ≤ postWageIncome dividend := by
   unfold postWageIncome
-  norm_num
+  linarith [h]
 
+/-- NEGATIVE: `h : floor ≤ dividend` is dropped from
+`postWageIncome_ge_floor`. The sign hypotheses hold; the floor fails. -/
+theorem small_dividend_below_floor_NEGATIVE :
+    (0:ℝ) ≤ 5 ∧ (0:ℝ) ≤ 20 ∧ ¬ (20:ℝ) ≤ 5 ∧
+    ¬ (20:ℝ) ≤ postWageIncome 5 := by
+  refine ⟨by norm_num, by norm_num, by norm_num,
+    by norm_num [postWageIncome]⟩
+
+/-- Witness: `postWageIncome_ge_floor` at stated numbers. -/
 theorem witness_concrete :
-    postWageIncome 30 = 30 ∧ (20:ℝ) ≤ postWageIncome 30 := by
-  unfold postWageIncome
-  norm_num
+    (20:ℝ) ≤ postWageIncome 30 ∧ postWageIncome 30 = 30 :=
+  ⟨postWageIncome_ge_floor (by norm_num) (by norm_num) (by norm_num),
+    by norm_num [postWageIncome]⟩
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
     CanonicalEconomicState.capital sstate = sstate.K ∧ CanonicalEconomicState.computeCapacity sstate = sstate.Kc ∧ CanonicalEconomicState.cash sstate = sstate.stocks.cash ∧ CanonicalEconomicState.reserve sstate = sstate.stocks.reserve :=
   ⟨(CanonicalEconomicState.accessors_eq_fields sstate).1, (CanonicalEconomicState.accessors_eq_fields sstate).2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.2.1⟩
 
+/-- Bridge witness: `bridge_headline` at the landed witness state. -/
+theorem bridge_witness :
+    CanonicalEconomicState.capital CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.K ∧
+    CanonicalEconomicState.computeCapacity CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.Kc ∧
+    CanonicalEconomicState.cash CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.cash ∧
+    CanonicalEconomicState.reserve CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.reserve :=
+  bridge_headline CanonicalEconomicState.witnessState
+
 #print axioms PostWageFormulaBridge.postWageIncome
 #print axioms PostWageFormulaBridge.small_dividend_below_floor_NEGATIVE
 #print axioms PostWageFormulaBridge.witness_concrete
 #print axioms PostWageFormulaBridge.bridge_headline
+
+#print axioms PostWageFormulaBridge.postWageIncome_ge_floor
+#print axioms PostWageFormulaBridge.bridge_witness
 
 end
 

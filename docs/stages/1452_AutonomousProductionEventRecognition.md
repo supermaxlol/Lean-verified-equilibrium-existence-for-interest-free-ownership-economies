@@ -12,9 +12,12 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `EconomicEventRecognition.package_nothing_unrecognised`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `recognised_without_production_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `recognised_without_production_NEGATIVE (NEGATIVE)`: the same witness package and history with
+  recognised set `{0}` trigger a use-contract obligation, so the empty recognised set in the
+  headline cannot be dropped.
+* `headline_bridge_witness`: `EconomicEventRecognition.witnessPackage` and `witnessHist`, with
+  `EconomicEventRecognition.witness` discharging `RecognitionHypotheses`, applying
+  `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `EconomicEventRecognition.package_nothing_unrecognised`
 (including any supplied prices, shares, packages or parameters in its

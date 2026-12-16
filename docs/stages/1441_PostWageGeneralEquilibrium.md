@@ -12,14 +12,14 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `DeterministicEndogenousEquilibrium.deterministic_exists`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `clearing_without_replacement_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `initial_state_outside_good_set_NEGATIVE (NEGATIVE)`: dropping the initial-state hypothesis `s0 ∈ Good`, using the source witness economy with ownership shares replaced by zero and `Good = {s0}` for the original witness state, makes the headline conclusion fail because its ownership simplex leg fails at date zero.
+* `headline_bridge_witness`: the source witness economy of `EndogenousFiniteHorizonExistence.equilibrium_witness` satisfies every headline hypothesis, and the proof applies `headline_bridge` to it, stating the full headline conclusion.
 
 **Supplied:** exactly the hypotheses of `DeterministicEndogenousEquilibrium.deterministic_exists`
 (including any supplied prices, shares, packages or parameters in its
 statement). Nothing in this file derives those hypotheses.
-**Derived:** the bridge conclusion, the NEGATIVE and the witness.
+**Derived:** the bridge conclusion, its concrete witness
+instance, and the NEGATIVE boundary stated above.
 
 **Status: PARTIAL.** Complete only as a bridge to the existing theorem
 named above. integrated into the formal library in v2.33, and no joint

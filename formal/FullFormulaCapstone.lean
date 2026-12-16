@@ -37,6 +37,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the ultimate test is passed; measurable state, architecture, transition and kernel with preregistered falsifier and holdout remain the empirical obligation. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `fullFormulaLegs` and `full_assembly` are the scalar definition and headline; the kernel leg remains the bridge headline. `one_leg_fails_NEGATIVE` drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -44,24 +46,54 @@ namespace FullFormulaCapstone
 
 noncomputable section
 
-/-- NEGATIVE: every leg but the buffer leg can hold while viability fails. -/
-theorem one_leg_fails_NEGATIVE :
-    (0 : ℕ) ∈ ({0, 1} : Set ℕ) ∧ (2:ℝ) ≤ 3 ∧ (5:ℝ) - 10 < 0 ∧
-    ¬ (0:ℝ) ≤ 5 - 10 := by
-  refine ⟨by simp, by norm_num, by norm_num, by norm_num⟩
+/-- Stated full formula legs: non-negative buffer, positive
+enlargement and bounded detachment. The kernel leg is the bridge
+headline, not this definition. -/
+def fullFormulaLegs (buffer enlargement detachment bound : ℝ) : Prop :=
+  0 ≤ buffer ∧ 0 < enlargement ∧ detachment ≤ bound
 
-theorem witness_concrete :
-    (0 : ℕ) ∈ ({0, 1, 2} : Set ℕ) ∧ (0:ℝ) ≤ 10 - 3 ∧ (2:ℝ) ≤ 3 := by
-  refine ⟨by simp, by norm_num, by norm_num⟩
+/-- Scalar headline: the full formula legs assemble from their
+hypotheses. -/
+theorem full_assembly {buffer enlargement detachment bound : ℝ}
+    (hb : 0 ≤ buffer) (he : 0 < enlargement)
+    (hd : detachment ≤ bound) :
+    fullFormulaLegs buffer enlargement detachment bound :=
+  ⟨hb, he, hd⟩
+
+/-- NEGATIVE: `hb : 0 ≤ buffer` is dropped from `full_assembly`.
+Enlargement and detachment hypotheses hold; the assembly fails. -/
+theorem one_leg_fails_NEGATIVE :
+    (0:ℝ) < 1 ∧ (2:ℝ) ≤ 3 ∧ ¬ (0:ℝ) ≤ -5 ∧
+    ¬ fullFormulaLegs (-5) 1 2 3 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  intro h
+  norm_num [fullFormulaLegs] at h
+
+/-- Witness: `full_assembly` at stated numbers. -/
+theorem witness_concrete : fullFormulaLegs 7 1 2 3 :=
+  full_assembly (by norm_num) (by norm_num) (by norm_num)
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) :
     WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P) par menu b ⊆ InvariantDomainAndTruncation.InvariantStates (P := P) par menu b :=
   WholeDomainSuccessorClosure.kernel_subset_domain par menu b
 
+/-- Bridge witness: `bridge_headline` at the landed stationary witness economy.
+This instantiates the inclusion; kernel membership is OPEN. -/
+theorem bridge_witness :
+    WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds :=
+  bridge_headline (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
+
 #print axioms FullFormulaCapstone.one_leg_fails_NEGATIVE
 #print axioms FullFormulaCapstone.witness_concrete
 #print axioms FullFormulaCapstone.bridge_headline
+
+#print axioms FullFormulaCapstone.fullFormulaLegs
+#print axioms FullFormulaCapstone.full_assembly
+#print axioms FullFormulaCapstone.bridge_witness
 
 end
 

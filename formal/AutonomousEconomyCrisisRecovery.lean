@@ -18,9 +18,13 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ViabilityForever.recovery_then_forever`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `no_recovery_at_or_below_depreciation_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `no_recovery_at_or_below_depreciation_NEGATIVE (NEGATIVE)`: the shocked witness budget satisfies
+  the pre-recovery leg through date `2` at the same constant stock, rates and floor, but is not
+  viable forever: recovery alone, without the post-recovery viability hypothesis, does not give
+  the conclusion.
+* `headline_bridge_witness`: `ViabilityForever.witnessBudget` at constant stock `4`, investment
+  `1`, wear `1 / 4`, floor `4`, re-entry date `0`, satisfying both headline legs and applying
+  `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ViabilityForever.recovery_then_forever`
 (including any supplied prices, shares, packages or parameters in its
@@ -67,17 +71,111 @@ theorem headline_bridge :
   @ViabilityForever.recovery_then_forever
 #print axioms AutonomousEconomyCrisisRecovery.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): the shocked witness
+budget, rent zero from date `2`, at the same constant stock `4`,
+investment `1`, wear `1 / 4` and floor `4` as the witness. It
+satisfies the pre-recovery leg through date `2`, but it is not
+viable forever (the shocked leg of
+`ViabilityForever.viability_forever_witness`), so recovery through a
+date without the post-recovery viability hypothesis does not give
+the headline conclusion. -/
 theorem no_recovery_at_or_below_depreciation_NEGATIVE :
-    (100 : ℝ) - 10 = 90 ∧ (90 : ℝ) < 100 := by
-  norm_num
+    (∀ t ≤ 2, (fun _t : ℕ => True) t ∧ (4 : ℝ) ≤
+          (fun _t : ℕ => (4 : ℝ)) t ∧
+        0 ≤ ViabilityForever.witnessBudgetShocked.cash t ∧
+        ViabilityForever.witnessBudgetShocked.reserve t ≤
+          ViabilityForever.witnessBudgetShocked.cash t) ∧
+      ¬ ViabilityForever.ViableForever
+          ViabilityForever.witnessBudgetShocked (fun _t : ℕ => 4)
+          (fun _t : ℕ => 1) (fun _t : ℕ => 1 / 4)
+          (fun _t : ℕ => 0) (fun _t : ℕ => 0)
+          (fun _t : ℕ => True) 4 := by
+  constructor
+  · intro t ht
+    have hcases : t = 0 ∨ t = 1 ∨ t = 2 := by omega
+    rcases hcases with rfl | rfl | rfl <;>
+      simp [ViabilityForever.witnessBudgetShocked,
+        ComputeFirmBudgetPath.Budget.cash,
+        ComputeFirmBudgetPath.Budget.reserve,
+        ComputeFirmBudgetPath.Budget.net, Finset.sum_range_succ]
+    norm_num
+  · intro hv
+    obtain ⟨T, hT, -⟩ :=
+      ViabilityForever.viability_forever_witness.2.2.2
+    exact hT (hv (2 + T))
 #print axioms AutonomousEconomyCrisisRecovery.no_recovery_at_or_below_depreciation_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (90 : ℝ) + 20 = 110 ∧ (100 : ℝ) < 110 := by
-  norm_num
-#print axioms AutonomousEconomyCrisisRecovery.witness_concrete
+/-- Non-vacuity witness: `ViabilityForever.witnessBudget` at constant
+stock `4`, investment `1`, wear `1 / 4`, clearing everywhere and
+floor `4`, with re-entry date `0`. The pre-recovery leg holds at
+date `0`; the post-recovery leg is the shifted budget, viable
+forever by `ViabilityForever.viable_shift` from
+`ViabilityForever.viability_forever_witness`; `headline_bridge`
+gives the full headline conclusion. -/
+theorem headline_bridge_witness :
+    (∀ t ≤ 0, (fun _t : ℕ => True) t ∧ (4 : ℝ) ≤
+          (fun _t : ℕ => (4 : ℝ)) t ∧
+        0 ≤ ViabilityForever.witnessBudget.cash t ∧
+        ViabilityForever.witnessBudget.reserve t ≤
+          ViabilityForever.witnessBudget.cash t) ∧
+      ViabilityForever.ViableForever
+          (ViabilityForever.shiftBudget
+            ViabilityForever.witnessBudget 0)
+          (fun t => (fun _t : ℕ => (4 : ℝ)) (t + 0))
+          (fun t => (fun _t : ℕ => (1 : ℝ)) (t + 0))
+          (fun t => (fun _t : ℕ => (1 / 4 : ℝ)) (t + 0))
+          (fun t => (fun _t : ℕ => (0 : ℝ)) (t + 0))
+          (fun t => (fun _t : ℕ => (0 : ℝ)) (t + 0))
+          (fun t => (fun _t : ℕ => True) (t + 0)) 4 ∧
+        ViabilityForever.ViableForever
+            ViabilityForever.witnessBudget (fun _t : ℕ => 4)
+            (fun _t : ℕ => 1) (fun _t : ℕ => 1 / 4)
+            (fun _t : ℕ => 0) (fun _t : ℕ => 0)
+            (fun _t : ℕ => True) 4 ∧
+          ∀ {S : Type*} [Fintype S]
+            (tech : ComputeTechnologyMarkovShocks.TechShock S)
+            (π : StochasticComputeCapitalPolicy.Policy S)
+            (h : ℕ → S) (Kc0 I δbad Kstar : ℝ),
+            0 < δbad →
+              δbad ≤ 1 →
+                (∀ t : ℕ,
+                    δbad ≤ ComputeTechnologyMarkovShocks.δcS tech (h t) ∧
+                      ComputeTechnologyMarkovShocks.δcS tech (h t) ≤ 1) →
+                  (∀ (s : S) (Kc : ℝ), 0 ≤ π s Kc ∧ π s Kc ≤ I) →
+                    0 ≤ Kc0 →
+                      I / δbad < Kstar →
+                        (∀ t : ℕ,
+                            0 ≤ StochasticComputeCapitalPolicy.pathKc
+                                  tech π h Kc0 t ∧
+                              StochasticComputeCapitalPolicy.pathKc
+                                  tech π h Kc0 t ≤
+                                I / δbad +
+                                  (1 - δbad) ^ t * (Kc0 - I / δbad)) ∧
+                          ∃ t, StochasticComputeCapitalPolicy.pathKc
+                              tech π h Kc0 t < Kstar := by
+  have hpre : ∀ t ≤ 0, (fun _t : ℕ => True) t ∧ (4 : ℝ) ≤
+        (fun _t : ℕ => (4 : ℝ)) t ∧
+      0 ≤ ViabilityForever.witnessBudget.cash t ∧
+      ViabilityForever.witnessBudget.reserve t ≤
+        ViabilityForever.witnessBudget.cash t := by
+    intro t ht
+    have ht0 : t = 0 := by omega
+    subst ht0
+    simp [ViabilityForever.witnessBudget,
+      ComputeFirmBudgetPath.Budget.cash,
+      ComputeFirmBudgetPath.Budget.reserve]
+  have hpost : ViabilityForever.ViableForever
+      (ViabilityForever.shiftBudget ViabilityForever.witnessBudget 0)
+      (fun t => (fun _t : ℕ => (4 : ℝ)) (t + 0))
+      (fun t => (fun _t : ℕ => (1 : ℝ)) (t + 0))
+      (fun t => (fun _t : ℕ => (1 / 4 : ℝ)) (t + 0))
+      (fun t => (fun _t : ℕ => (0 : ℝ)) (t + 0))
+      (fun t => (fun _t : ℕ => (0 : ℝ)) (t + 0))
+      (fun t => (fun _t : ℕ => True) (t + 0)) 4 :=
+    fun T => ViabilityForever.viable_shift (t₀ := 0) (T := T)
+      (by simpa using
+        ViabilityForever.viability_forever_witness.1 T)
+  exact ⟨hpre, hpost, headline_bridge hpre hpost⟩
+#print axioms AutonomousEconomyCrisisRecovery.headline_bridge_witness
 
 end AutonomousEconomyCrisisRecovery

@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that any release passes this gate; the gate is formalised, passing it is a build and audit fact outside this file. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `gate_of_zero` and `gate_total_zero` are the scalar headlines. `warning_blocks_release_NEGATIVE` drops the warnings leg only, with the other legs stated; its first leg is unchanged for downstream stages. `witness_concrete` applies both headlines. `bridge_witness` applies `formula_release_gate` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -53,13 +55,15 @@ theorem gate_total_zero {e w a : ℕ} (h : releaseGate e w a) :
 
 theorem gate_of_zero : releaseGate 0 0 0 := ⟨rfl, rfl, rfl⟩
 
-/-- NEGATIVE: zero errors with one warning does not pass the release gate. -/
+/-- NEGATIVE: the warnings leg of `releaseGate` is dropped.
+Error and nonstandard legs hold at zero; the release gate fails.
+The first leg keeps its previous form for downstream stages. -/
 theorem warning_blocks_release_NEGATIVE :
-    ¬ releaseGate 0 1 0 ∧ (0 : ℕ) + 1 + 0 = 1 := by
-  constructor
-  · intro h
-    exact Nat.one_ne_zero h.2.1
-  · rfl
+    ¬ releaseGate 0 1 0 ∧ (0 : ℕ) = 0 ∧ ¬ (1 : ℕ) = 0 ∧
+    (0 : ℕ) = 0 := by
+  refine ⟨?_, rfl, by norm_num, rfl⟩
+  intro h
+  exact Nat.one_ne_zero h.2.1
 
 theorem formula_release_gate {e w a : ℕ} (h : releaseGate e w a) {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) :
     (e + w + a = 0 ∧ e = 0) ∧
@@ -70,8 +74,20 @@ theorem formula_release_gate {e w a : ℕ} (h : releaseGate e w a) {I κ J P : T
   ·
     exact WholeDomainSuccessorClosure.kernel_subset_domain par menu b
 
+/-- Witness: `gate_of_zero` and `gate_total_zero` at zero counts. -/
 theorem witness_concrete :
-    releaseGate 0 0 0 ∧ (0 : ℕ) + 0 + 0 = 0 := ⟨gate_of_zero, rfl⟩
+    releaseGate 0 0 0 ∧ (0 : ℕ) + 0 + 0 = 0 :=
+  ⟨gate_of_zero, gate_total_zero gate_of_zero⟩
+
+/-- Bridge witness: `formula_release_gate` at zero counts and the
+landed stationary witness economy. Kernel membership is OPEN. -/
+theorem bridge_witness :
+    ((0 : ℕ) + 0 + 0 = 0 ∧ (0 : ℕ) = 0) ∧
+    (WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds) :=
+  formula_release_gate gate_of_zero (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
 
 #print axioms FormulaReleaseGate.releaseGate
 #print axioms FormulaReleaseGate.gate_total_zero
@@ -79,6 +95,8 @@ theorem witness_concrete :
 #print axioms FormulaReleaseGate.warning_blocks_release_NEGATIVE
 #print axioms FormulaReleaseGate.formula_release_gate
 #print axioms FormulaReleaseGate.witness_concrete
+
+#print axioms FormulaReleaseGate.bridge_witness
 
 end
 

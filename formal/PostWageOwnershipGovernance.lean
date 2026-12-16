@@ -18,9 +18,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ComputeGovernance.cap_no_dictator`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `majority_owner_decides_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `majority_owner_decides_NEGATIVE (NEGATIVE)`: the same equal-quarter weights with cap `1` and
+  quota `1 / 8`: the hypothesis `κ ≤ q * capped total` fails (`1 ≤ 1 / 8` is false) and holder `0`
+  is decisive alone under the capped weights.
+* `headline_bridge_witness`: four equal-quarter weights, cap `1 / 4`, quota `3 / 4`, satisfying `1
+  / 4 ≤ 3 / 4 * capped total` and applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ComputeGovernance.cap_no_dictator`
 (including any supplied prices, shares, packages or parameters in its
@@ -49,17 +51,42 @@ theorem headline_bridge :
   @ComputeGovernance.cap_no_dictator
 #print axioms PostWageOwnershipGovernance.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): the witness equal
+quarters with cap `1` and quota `1 / 8`. The headline hypothesis
+`κ ≤ q * capped total` fails, since the capped total is `1` and
+`1 ≤ 1 / 8` is false, and holder `0` is decisive alone under the
+capped weights at that quota. -/
 theorem majority_owner_decides_NEGATIVE :
-    (1 / 2 : ℝ) < 3 / 5 ∧ ¬ (1 / 2 : ℝ) < 2 / 5 := by
-  norm_num
+    ¬ (1 : ℝ) ≤ 1 / 8 * VotingPower.weight
+          (UnilateralControl.capped (fun _i : Fin 4 => 1 / 4) 1)
+          Finset.univ ∧
+      VotingPower.Decisive
+        (UnilateralControl.capped (fun _i : Fin 4 => 1 / 4) 1)
+        (1 / 8) {0} := by
+  constructor
+  · norm_num [UnilateralControl.capped, VotingPower.weight,
+      Fin.sum_univ_four]
+  · norm_num [VotingPower.Decisive, VotingPower.weight,
+      UnilateralControl.capped, Fin.sum_univ_four]
 #print axioms PostWageOwnershipGovernance.majority_owner_decides_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (1 / 4 : ℝ) ≤ 1 / 4 ∧ ¬ (1 / 2 : ℝ) < 1 / 4 := by
-  norm_num
-#print axioms PostWageOwnershipGovernance.witness_concrete
+/-- Non-vacuity witness: four equal-quarter weights, cap `1 / 4` and
+quota `3 / 4` satisfy the headline hypothesis, since the capped
+total is `1` and `1 / 4 ≤ 3 / 4 * 1`; `headline_bridge` then leaves
+no single holder decisive under the capped weights. -/
+theorem headline_bridge_witness :
+    (1 / 4 : ℝ) ≤ 3 / 4 * VotingPower.weight
+          (UnilateralControl.capped (fun _i : Fin 4 => 1 / 4)
+            (1 / 4)) Finset.univ ∧
+      ∀ i : Fin 4, ¬ VotingPower.Decisive
+        (UnilateralControl.capped (fun _i : Fin 4 => 1 / 4)
+          (1 / 4)) (3 / 4) {i} := by
+  have hcap : (1 / 4 : ℝ) ≤ 3 / 4 * VotingPower.weight
+      (UnilateralControl.capped (fun _i : Fin 4 => 1 / 4) (1 / 4))
+      Finset.univ := by
+    norm_num [UnilateralControl.capped, VotingPower.weight,
+      Fin.sum_univ_four]
+  exact ⟨hcap, headline_bridge hcap⟩
+#print axioms PostWageOwnershipGovernance.headline_bridge_witness
 
 end PostWageOwnershipGovernance

@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that reflexivity improves outcomes; the NEGATIVE shows an identity redesign changes nothing. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `iterate_gain_of_strict` is the scalar headline. `identity_redesign_no_gain_NEGATIVE` drops the strict-gain hypothesis `hg` only, at the identity redesign. `witness_concrete` applies the headline at the successor redesign. `bridge_witness` applies `reflexive_gamma` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -56,12 +58,31 @@ theorem iterate_fixed_point {g : ℝ → ℝ} {x : ℝ} (h : g x = x) (n : ℕ) 
 /-- The identity redesign, stated without abbreviation. -/
 def identityRedesign (x : ℝ) : ℝ := x
 
-/-- NEGATIVE: reflexive redesign by identity enlarges nothing. -/
-theorem identity_redesign_no_gain_NEGATIVE (n : ℕ) :
-    iterateRedesign identityRedesign n 5 = 5 ∧
-    ¬ (5:ℝ) < iterateRedesign identityRedesign n 5 := by
-  have h := iterate_fixed_point (g := identityRedesign) (x := 5) rfl n
-  exact ⟨h, by rw [h]; norm_num⟩
+/-- Scalar headline: a redesign gaining at least one at every value
+gains at least the iteration count. -/
+theorem iterate_gain_of_strict {g : ℝ → ℝ}
+    (hg : ∀ y : ℝ, y + 1 ≤ g y) (n : ℕ) (x : ℝ) :
+    x + n ≤ iterateRedesign g n x := by
+  induction n generalizing x with
+  | zero => simp [iterateRedesign]
+  | succ n ih =>
+      have h1 := ih (x := x)
+      have h2 := hg (iterateRedesign g n x)
+      simp only [iterateRedesign]
+      push_cast
+      linarith
+
+/-- NEGATIVE: the strict-gain hypothesis `hg` is dropped from
+`iterate_gain_of_strict` at the identity redesign. Iteration is stated;
+the gain conclusion fails. -/
+theorem identity_redesign_no_gain_NEGATIVE :
+    ¬ (∀ y : ℝ, y + 1 ≤ identityRedesign y) ∧
+    ¬ (5:ℝ) + 3 ≤ iterateRedesign identityRedesign 3 5 := by
+  have h := iterate_fixed_point (g := identityRedesign) (x := 5) rfl 3
+  refine ⟨?_, by rw [h]; norm_num⟩
+  intro hg
+  have h5 := hg 5
+  norm_num [identityRedesign] at h5
 
 theorem reflexive_gamma {g : ℝ → ℝ} {x : ℝ} (h : g x = x) (n : ℕ) {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) {mH nH : ℕ} (hmono : mH ≤ nH) :
     (iterateRedesign g n x = x ∧ iterateRedesign identityRedesign n x = x) ∧
@@ -73,9 +94,22 @@ theorem reflexive_gamma {g : ℝ → ℝ} {x : ℝ} (h : g x = x) (n : ℕ) {I �
   ·
     exact FiniteHorizonEndogenousExistence.kernelAt_mono par menu b hmono
 
+/-- Witness: `iterate_gain_of_strict` at the successor redesign. -/
 theorem witness_concrete :
-    iterateRedesign identityRedesign 3 7 = 7 := by
-  exact iterate_fixed_point (g := identityRedesign) rfl 3
+    (7:ℝ) + 3 ≤ iterateRedesign (fun y : ℝ => y + 1) 3 7 :=
+  iterate_gain_of_strict (fun y => by linarith) 3 7
+
+/-- Bridge witness: `reflexive_gamma` at the identity redesign and the
+landed stationary witness economy. Kernel membership is OPEN. -/
+theorem bridge_witness :
+    (iterateRedesign identityRedesign 3 7 = 7 ∧
+      iterateRedesign identityRedesign 3 7 = 7) ∧
+    (FiniteHorizonEndogenousExistence.KernelAt (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds 1 ⊆
+      FiniteHorizonEndogenousExistence.KernelAt (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds 0) :=
+  reflexive_gamma (g := identityRedesign) (x := 7) rfl 3 (P := Unit)
+    EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds (by norm_num)
 
 #print axioms ReflexiveGamma.iterateRedesign
 #print axioms ReflexiveGamma.iterate_fixed_point
@@ -83,6 +117,9 @@ theorem witness_concrete :
 #print axioms ReflexiveGamma.identity_redesign_no_gain_NEGATIVE
 #print axioms ReflexiveGamma.reflexive_gamma
 #print axioms ReflexiveGamma.witness_concrete
+
+#print axioms ReflexiveGamma.iterate_gain_of_strict
+#print axioms ReflexiveGamma.bridge_witness
 
 end
 

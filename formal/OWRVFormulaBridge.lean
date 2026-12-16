@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim any new OWRV result; this is a bridge composing Stage 1139, not a copy of it. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `surplus_nonneg` and `owrv_formula_bridge` are the scalar headlines. `surplus_nonneg_rho_necessary_NEGATIVE` replaces the off-model upkeep NEGATIVE and drops `hρ : 0 ≤ ρ` only. `witness_concrete` applies `owrv_formula_bridge`. There is no kernel bridge leg in this file. Status remains PARTIAL.
 -/
 
 
@@ -50,22 +52,27 @@ theorem upkeep_split (q δh ρ B : ℝ) :
 theorem surplus_nonneg {q ρ B : ℝ} (hq : 0 ≤ q) (hρ : 0 ≤ ρ) (hB : 0 ≤ B) :
     0 ≤ q * ρ * B := by positivity
 
-/-- NEGATIVE: upkeep can exceed the whole stated inflow. -/
-theorem upkeep_exceeds_inflow_NEGATIVE :
-    (2:ℝ) * (3 * 10) = 60 ∧ (50:ℝ) < 2 * (3 * 10) := by norm_num
+/-- NEGATIVE: `hρ : 0 ≤ ρ` is dropped from `surplus_nonneg`.
+The other sign hypotheses hold; surplus non-negativity fails. -/
+theorem surplus_nonneg_rho_necessary_NEGATIVE :
+    (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 10 ∧ ¬ (0:ℝ) ≤ -3 ∧
+    ¬ (0:ℝ) ≤ 2 * (-3) * 10 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 theorem owrv_formula_bridge (q δh ρ B : ℝ) (hq : 0 ≤ q) (hρ : 0 ≤ ρ)
     (hB : 0 ≤ B) :
     q * (δh + ρ) * B = q * (δh * B) + q * ρ * B ∧ 0 ≤ q * ρ * B :=
   ⟨upkeep_split q δh ρ B, surplus_nonneg hq hρ hB⟩
 
+/-- Witness: `owrv_formula_bridge` at stated numbers. -/
 theorem witness_concrete :
     (1:ℝ) * (2 + 3) * 10 = 1 * (2 * 10) + 1 * 3 * 10 ∧
-    (0:ℝ) ≤ 1 * 3 * 10 := by norm_num
+    (0:ℝ) ≤ 1 * 3 * 10 :=
+  owrv_formula_bridge 1 2 3 10 (by norm_num) (by norm_num) (by norm_num)
 
 #print axioms OWRVFormulaBridge.upkeep_split
 #print axioms OWRVFormulaBridge.surplus_nonneg
-#print axioms OWRVFormulaBridge.upkeep_exceeds_inflow_NEGATIVE
+#print axioms OWRVFormulaBridge.surplus_nonneg_rho_necessary_NEGATIVE
 #print axioms OWRVFormulaBridge.owrv_formula_bridge
 #print axioms OWRVFormulaBridge.witness_concrete
 

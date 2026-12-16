@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim infinite survival of any real system; positivity of a decaying stated buffer is not a survival guarantee. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`halvingBuffer_pos_le` is the scalar headline. `halving_buffer_pos_necessary_NEGATIVE` replaces the off-model floor NEGATIVE and drops `hb : 0 < b` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel characterisation at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

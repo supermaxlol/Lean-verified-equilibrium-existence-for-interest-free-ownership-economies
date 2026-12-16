@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the empirical gate is passed; this formalises the gate, the measurements that would pass it are not supplied here. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`gate_of_legs` is the scalar headline. `two_legs_not_gate_NEGATIVE` drops `he : 0 < e` only, now stated explicitly. `witness_concrete` applies `gate_of_legs`. `bridge_witness` applies `formula_empirical_gate` at the landed witness state. Status remains PARTIAL.

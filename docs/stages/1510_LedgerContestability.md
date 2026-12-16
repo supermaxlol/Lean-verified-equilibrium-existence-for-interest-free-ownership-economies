@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the six scores measure a real ledger; the door arithmetic is proved, the measurement is supplied. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`contest_le_total` is the scalar headline. `contest_le_total_recognise_necessary_NEGATIVE` replaces the zero-contest NEGATIVE and drops `hr : 0 ≤ r` only. `witness_concrete` applies the headline. `bridge_witness` applies `ledger_contestability` at a stated obligation. Status remains PARTIAL.

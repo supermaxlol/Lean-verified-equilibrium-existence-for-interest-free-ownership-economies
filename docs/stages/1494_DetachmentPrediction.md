@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the sensitivity bound holds in any measured system; that bound is supplied, not derived here. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`detachment_le_of_delay` is the scalar headline. `stale_valuation_detached_NEGATIVE` drops `h : v ≤ r + sens * delay` only. `witness_concrete` applies the headline. `bridge_witness` applies `bridge_headline` at the landed witness state. Status remains PARTIAL.

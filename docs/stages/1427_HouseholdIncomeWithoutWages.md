@@ -12,14 +12,14 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `AutomationOwnership.income_floor`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `no_claims_no_income_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `floor_above_share_NEGATIVE (NEGATIVE)`: dropping the floor hypothesis `m ≤ θ h` at `m = 1`, `θ h = 1 / 4`, `R = 100` makes the headline income floor fail.
+* `headline_bridge_witness`: one household with wage share `1`, ownership share `1 / 2`, revenue `100` and floor `1 / 4` satisfies every headline hypothesis, and the proof applies `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `AutomationOwnership.income_floor`
 (including any supplied prices, shares, packages or parameters in its
 statement). Nothing in this file derives those hypotheses.
-**Derived:** the bridge conclusion, the NEGATIVE and the witness.
+**Derived:** the bridge conclusion, its concrete witness
+instance, and the NEGATIVE boundary stated above.
 
 **Status: PARTIAL.** Complete only as a bridge to the existing theorem
 named above. integrated into the formal library in v2.33, and no joint

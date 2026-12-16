@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that a particular redesign enlarges the landed kernel; enlargement is the supplied inclusion, strictness needs the new member. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`strict_enlargement` is the scalar headline. `no_new_state_no_enlargement_NEGATIVE` drops `hnot : x ∉ old` only. `witness_concrete` applies the headline. Bridge-leg witness is OPEN: `bridge_headline` needs a `GoodStates` hypothesis that no landed source witness supplies for a non-vacuous good set. Status remains PARTIAL.

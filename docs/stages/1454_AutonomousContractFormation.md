@@ -12,9 +12,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ContractFormation.forms_enforceable`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `formed_but_underfunded_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `formed_but_underfunded_NEGATIVE (NEGATIVE)`: the same offer and acceptance with amount `0`: the
+  positive-amount leg of `Enforceable` inside `Forms` fails, so the contract does not form and its
+  terms are not enforceable.
+* `headline_bridge_witness`: offer by party `0`, acceptance by party `1`, on terms payer `0`,
+  payee `1`, amount `100`, satisfying `Forms` and applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ContractFormation.forms_enforceable`
 (including any supplied prices, shares, packages or parameters in its

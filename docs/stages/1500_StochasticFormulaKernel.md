@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a stochastic kernel construction; this is the stated-probability layer over the landed kernel approximations. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`survivalProb` and `expectedBuffer` are the scalar definitions and `stochastic_scalar` is the headline. `stochastic_scalar_phalf_necessary_NEGATIVE` replaces the off-model NEGATIVE and drops `hphalf : p ≤ 1 / 2` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the approximation inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

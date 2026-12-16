@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that reflexivity improves outcomes; the NEGATIVE shows an identity redesign changes nothing. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`iterate_gain_of_strict` is the scalar headline. `identity_redesign_no_gain_NEGATIVE` drops the strict-gain hypothesis `hg` only, at the identity redesign. `witness_concrete` applies the headline at the successor redesign. `bridge_witness` applies `reflexive_gamma` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

@@ -18,9 +18,12 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `single_condition_failures_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `single_condition_failures_NEGATIVE (NEGATIVE)`: the witness package share path at amendment
+  quota `1 / 2`, below the safeguard amendment floor `3 / 4`: the quota-above-floor hypothesis
+  fails and the coalition missing holder `3` is decisive, so unanimity fails.
+* `headline_bridge_witness`: `ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage` with
+  `constitutional_integrity_witness` discharging `IntegrityHypotheses`, constant constitution
+  path, holder `2` splitting over `2` identities, applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`
 (including any supplied prices, shares, packages or parameters in its
@@ -87,17 +90,194 @@ theorem headline_bridge :
   @ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline
 #print axioms PostWageConstitutionalEquilibrium.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): the witness package
+share path, equal quarters, at amendment quota `1 / 2`. That quota is
+below the safeguard amendment floor `3 / 4`, so the
+quota-above-floor field of `IntegrityHypotheses` fails, and the
+coalition missing holder `3`, weight `3 / 4`, is decisive at quota
+`1 / 2`: the unanimity leg of the headline conclusion fails. -/
 theorem single_condition_failures_NEGATIVE :
-    (90 : ℝ) < 100 ∧ ¬ (100 : ℝ) ≤ 90 := by
-  norm_num
+    ¬ ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards.amendFloor
+          ≤ (1 / 2 : ℝ) ∧
+      VotingPower.Decisive
+        (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+          0) (1 / 2) (Finset.univ \ {3}) := by
+  constructor
+  · norm_num [ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage,
+      ConstitutionalSafeguards.witnessSafeguards]
+  · have hset : (Finset.univ \ {3} : Finset (Fin 4)) = {0, 1, 2} := by
+      decide
+    rw [hset]
+    norm_num [VotingPower.Decisive, VotingPower.weight,
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage,
+      ConstitutionalSafeguards.witnessShares, Fin.sum_univ_four]
 #print axioms PostWageConstitutionalEquilibrium.single_condition_failures_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (60 : ℝ) + 40 = 100 ∧ (20 : ℝ) ≤ 40 := by
-  norm_num
-#print axioms PostWageConstitutionalEquilibrium.witness_concrete
+/-- Non-vacuity witness: the source integrity witness package, whose
+`IntegrityHypotheses` are discharged by
+`ConstitutionalIntegrityAndSafeguards.constitutional_integrity_witness`,
+with the witness regime values, discount `1`, lookahead `2`, zero
+payoffs, the constant witness constitution path, holder `2` above
+the vote cap `1 / 8` splitting over `2` identities. Every headline
+hypothesis holds and `headline_bridge` gives the full conclusion. -/
+theorem headline_bridge_witness :
+    ConstitutionalIntegrityAndSafeguards.IntegrityHypotheses
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage ∧
+      (∀ t : ℕ,
+          (fun _t : ℕ =>
+            ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+              (t + 1) =
+            (fun _t : ℕ =>
+              ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+                t ∨
+            ∃ S, VotingPower.Decisive
+                (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                  t)
+                ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.amendQuota
+                S ∧
+              ∀ i ∈ S, (fun _c _i => (0 : ℝ))
+                    ((fun _t : ℕ =>
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+                        t) i <
+                  (fun _c _i => (0 : ℝ))
+                    ((fun _t : ℕ =>
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+                        (t + 1)) i) ∧
+      (∀ t : ℕ, (fun _t : ℕ =>
+            ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+              t ∈
+          ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu.constitutions) ∧
+      0 < ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap ∧
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap <
+          ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+            0 2 ∧
+        1 < 2 ∧
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+              0 2 ≤
+            (2 : ℕ) *
+              ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap ∧
+          (∀ t : ℕ,
+              EndogenousAccess.accessPath
+                  (ConstitutionalSafeguards.safeguardedMenu
+                    ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu
+                    ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards)
+                  ConstitutionalSafeguards.witnessRegimeValue
+                  (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                    0) 1 2
+                  ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.regime
+                  t ∈
+                (ConstitutionalSafeguards.safeguardedMenu
+                  ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu
+                  ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards).accessRegimes ∧
+                ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards.entryFloor ⊆
+                  (EndogenousAccess.accessPath
+                      (ConstitutionalSafeguards.safeguardedMenu
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards)
+                      ConstitutionalSafeguards.witnessRegimeValue
+                      (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                        0) 1 2
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.regime
+                      t).auth) ∧
+            (∀ (t : ℕ) (S : Finset (Fin 4)),
+                VotingPower.Decisive
+                    (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                      t)
+                    ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.amendQuota
+                    S → S = Finset.univ) ∧
+              (Entrenchment.Absorbing
+                  (fun _t : ℕ =>
+                    ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution) ∧
+                  (∀ t : ℕ, Entrenchment.NonParalysing
+                      (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                        t)
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.amendQuota) ∧
+                    ∀ (t : ℕ) (j : Fin 4),
+                      ¬ VotingPower.Decisive
+                          (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                            t)
+                          ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.amendQuota
+                          (Finset.univ \ {j})) ∧
+                (∃ c' ∈ (ConstitutionalSafeguards.safeguardedMenu
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards).constitutions,
+                    VotingRulesOnMenu.Unbeaten
+                      (VotingRulesOnMenu.supermajorityRule
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards.amendFloor)
+                      (fun _c _i => (0 : ℝ))
+                      (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                        0)
+                      (ConstitutionalSafeguards.safeguardedMenu
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.safeguards).constitutions
+                      c') ∧
+                  (ControlRights.gain
+                        (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                              0 2 -
+                            ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap)
+                        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.weightValue
+                        (-((((2 : ℕ) : ℝ) - 1) *
+                          ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.identityCost)) ≤
+                      0 ↔
+                    ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.weightValue *
+                          (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+                                0 2 -
+                              ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap) /
+                          (((2 : ℕ) : ℝ) - 1) ≤
+                      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.identityCost) := by
+  have hyps := ConstitutionalIntegrityAndSafeguards.constitutional_integrity_witness.1
+  have hstep : ∀ t : ℕ,
+      (fun _t : ℕ =>
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+          (t + 1) =
+        (fun _t : ℕ =>
+          ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+            t ∨
+        ∃ S, VotingPower.Decisive
+            (ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+              t)
+            ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.amendQuota
+            S ∧
+          ∀ i ∈ S, (fun _c _i => (0 : ℝ))
+                ((fun _t : ℕ =>
+                  ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+                    t) i <
+              (fun _c _i => (0 : ℝ))
+                ((fun _t : ℕ =>
+                  ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+                    (t + 1)) i :=
+    fun _t => Or.inl rfl
+  have hcfin : ∀ t : ℕ, (fun _t : ℕ =>
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+          t ∈
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.menu.constitutions :=
+    fun _t => Finset.mem_singleton_self _
+  have hcap : 0 <
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap := by
+    show (0 : ℝ) < 1 / 8
+    norm_num
+  have habove :
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap <
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+          0 2 := by
+    show (1 / 8 : ℝ) < 1 / 4
+    norm_num
+  have hn : 1 < 2 := by norm_num
+  have hrec :
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.sharePath
+            0 2 ≤
+          (2 : ℕ) *
+            ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage.constitution.voteCap := by
+    show (1 / 4 : ℝ) ≤ 2 * (1 / 8)
+    norm_num
+  exact ⟨hyps, hstep, hcfin, hcap, habove, hn, hrec,
+    headline_bridge
+      ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage hyps
+      ConstitutionalSafeguards.witnessRegimeValue 1 2
+      (fun _c _i => (0 : ℝ))
+      (fun _t : ℕ =>
+        ConstitutionalIntegrityAndSafeguards.integrityWitnessConstitution)
+      hstep hcfin 2 2 hcap habove hn hrec⟩
+#print axioms PostWageConstitutionalEquilibrium.headline_bridge_witness
 
 end PostWageConstitutionalEquilibrium

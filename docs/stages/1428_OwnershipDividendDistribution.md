@@ -12,14 +12,14 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `AutomationOwnership.income_total`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `assetless_no_dividend_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `ownership_shares_not_summing_NEGATIVE (NEGATIVE)`: dropping the ownership adding-up hypothesis `∑ h, θ h = 1` at `θ = 0`, `R = 100` makes total income `0`, not `R`.
+* `headline_bridge_witness`: one household with wage and ownership shares `1` and revenue `100` satisfies every headline hypothesis, and the proof applies `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `AutomationOwnership.income_total`
 (including any supplied prices, shares, packages or parameters in its
 statement). Nothing in this file derives those hypotheses.
-**Derived:** the bridge conclusion, the NEGATIVE and the witness.
+**Derived:** the bridge conclusion, its concrete witness
+instance, and the NEGATIVE boundary stated above.
 
 **Status: PARTIAL.** Complete only as a bridge to the existing theorem
 named above. integrated into the formal library in v2.33, and no joint

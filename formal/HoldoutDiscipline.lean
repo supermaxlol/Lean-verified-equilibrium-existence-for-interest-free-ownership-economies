@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that any particular empirical claim survives its holdout; this stage formalises the discipline, it does not run the test. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `pass_adjusted_pass_level` is the scalar headline. `unadjusted_pass_adjusted_fail_NEGATIVE` drops `hm : 1 ≤ m` only; adjusted pass holds and the level conclusion fails. `witness_concrete` applies the headline. `bridge_witness` instantiates `holdout_discipline` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -59,12 +61,18 @@ theorem adjusted_antitone {a m₁ m₂ : ℝ} (ha : 0 ≤ a) (h1 : 0 < m₁)
 theorem holdout_error_le {e bound : ℝ} (h : e ≤ bound) (hb : bound ≤ 1 / 20) :
     e ≤ 1 / 20 := le_trans h hb
 
-/-- NEGATIVE: a p-value passing the unadjusted level fails the adjusted one. -/
+/-- Scalar headline: passing the adjusted threshold passes the level. -/
+theorem pass_adjusted_pass_level {p a m : ℝ} (ha : 0 ≤ a) (hm : 1 ≤ m)
+    (hp : p ≤ adjustedThreshold a m) : p ≤ a :=
+  le_trans hp (adjusted_le_level ha hm)
+
+/-- NEGATIVE: `hm : 1 ≤ m` is dropped from `pass_adjusted_pass_level`.
+The level hypothesis and adjusted pass hold; the level conclusion fails. -/
 theorem unadjusted_pass_adjusted_fail_NEGATIVE :
-    (1:ℝ) / 100 ≤ 1 / 20 ∧ ¬ (1:ℝ) / 100 ≤ adjustedThreshold (1 / 20) 20 ∧
-    adjustedThreshold (1 / 20) 20 = 1 / 400 := by
-  unfold adjustedThreshold
-  norm_num
+    (0:ℝ) ≤ 1 / 20 ∧ (1:ℝ) / 10 ≤ adjustedThreshold (1 / 20) (1 / 2) ∧
+    ¬ (1:ℝ) ≤ 1 / 2 ∧ ¬ (1:ℝ) / 10 ≤ 1 / 20 := by
+  refine ⟨by norm_num, by norm_num [adjustedThreshold], by norm_num,
+    by norm_num⟩
 
 theorem holdout_discipline (a m e bound : ℝ) (ha : 0 ≤ a) (hm : 1 ≤ m)
     (he : e ≤ bound) (hb : bound ≤ 1 / 20) {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) {mH nH : ℕ} (hmono : mH ≤ nH) :
@@ -76,10 +84,25 @@ theorem holdout_discipline (a m e bound : ℝ) (ha : 0 ≤ a) (hm : 1 ≤ m)
   ·
     exact FiniteHorizonEndogenousExistence.kernelAt_mono par menu b hmono
 
+/-- Witness: `pass_adjusted_pass_level` at stated numbers. -/
 theorem witness_concrete :
-    adjustedThreshold (1 / 20) 5 = 1 / 100 ∧ (1:ℝ) / 200 ≤ adjustedThreshold (1 / 20) 5 := by
-  unfold adjustedThreshold
-  norm_num
+    (1:ℝ) / 200 ≤ 1 / 20 ∧ adjustedThreshold (1 / 20) 5 = 1 / 100 :=
+  ⟨pass_adjusted_pass_level (p := 1 / 200) (a := 1 / 20) (m := 5)
+      (by norm_num) (by norm_num)
+      (by norm_num [adjustedThreshold]),
+    by norm_num [adjustedThreshold]⟩
+
+/-- Bridge witness: `holdout_discipline` at stated numbers and the landed
+stationary witness economy. Kernel membership is OPEN. -/
+theorem bridge_witness :
+    (adjustedThreshold (1 / 20) 5 ≤ 1 / 20 ∧ (1:ℝ) / 100 ≤ 1 / 20) ∧
+    (FiniteHorizonEndogenousExistence.KernelAt (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds 1 ⊆
+      FiniteHorizonEndogenousExistence.KernelAt (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds 0) :=
+  holdout_discipline (1 / 20) 5 (1 / 100) (1 / 20) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+    EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds (by norm_num)
 
 #print axioms HoldoutDiscipline.adjustedThreshold
 #print axioms HoldoutDiscipline.adjusted_le_level
@@ -88,6 +111,9 @@ theorem witness_concrete :
 #print axioms HoldoutDiscipline.unadjusted_pass_adjusted_fail_NEGATIVE
 #print axioms HoldoutDiscipline.holdout_discipline
 #print axioms HoldoutDiscipline.witness_concrete
+
+#print axioms HoldoutDiscipline.pass_adjusted_pass_level
+#print axioms HoldoutDiscipline.bridge_witness
 
 end
 

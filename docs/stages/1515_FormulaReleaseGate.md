@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that any release passes this gate; the gate is formalised, passing it is a build and audit fact outside this file. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`gate_of_zero` and `gate_total_zero` are the scalar headlines. `warning_blocks_release_NEGATIVE` drops the warnings leg only, with the other legs stated; its first leg is unchanged for downstream stages. `witness_concrete` applies both headlines. `bridge_witness` applies `formula_release_gate` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

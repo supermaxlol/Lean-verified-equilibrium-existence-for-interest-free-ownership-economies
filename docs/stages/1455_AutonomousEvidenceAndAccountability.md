@@ -12,9 +12,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `AdversarialEvidenceAndTruth.audit_bound_iff`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `accuracy_without_correction_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `accuracy_without_correction_NEGATIVE (NEGATIVE)`: price `100`, audit rate `10`, fine `0`: the
+  hypothesis `0 < F` fails, `auditBound 100 0 = 0 ≤ 10`, yet `100 - 10 * 0 ≤ 0` is false, so the
+  headline equivalence fails.
+* `headline_bridge_witness`: price `100`, audit rate `10`, fine `10`, satisfying `0 < 10` with
+  `auditBound 100 10 = 10`, applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `AdversarialEvidenceAndTruth.audit_bound_iff`
 (including any supplied prices, shares, packages or parameters in its

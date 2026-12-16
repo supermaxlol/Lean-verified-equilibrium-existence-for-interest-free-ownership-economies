@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that a particular redesign enlarges the landed kernel; enlargement is the supplied inclusion, strictness needs the new member. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `strict_enlargement` is the scalar headline. `no_new_state_no_enlargement_NEGATIVE` drops `hnot : x ∉ old` only. `witness_concrete` applies the headline. Bridge-leg witness is OPEN: `bridge_headline` needs a `GoodStates` hypothesis that no landed source witness supplies for a non-vacuous good set. Status remains PARTIAL.
 -/
 
 
@@ -42,18 +44,27 @@ namespace KernelEnlargementPrediction
 
 noncomputable section
 
-/-- NEGATIVE: a redesign that adds no state enlarges nothing. -/
-theorem no_new_state_no_enlargement_NEGATIVE :
-    ¬ ({0} : Set ℕ) ⊂ {0} ∧ (0 : ℕ) ∈ ({0} : Set ℕ) := by
-  constructor
-  · intro h
-    exact h.2 (fun x hx => hx)
-  · rfl
+/-- Scalar headline: inclusion plus a genuinely new member is strict. -/
+theorem strict_enlargement {α : Type*} {old new : Set α} {x : α}
+    (hsub : old ⊆ new) (hx : x ∈ new) (hnot : x ∉ old) : old ⊂ new :=
+  ⟨hsub, fun h => hnot (h hx)⟩
 
+/-- NEGATIVE: `hnot : x ∉ old` is dropped from `strict_enlargement`.
+Inclusion and membership hold; strict enlargement fails. -/
+theorem no_new_state_no_enlargement_NEGATIVE :
+    ({0} : Set ℕ) ⊆ {0} ∧ (0 : ℕ) ∈ ({0} : Set ℕ) ∧
+    ¬ (0 : ℕ) ∉ ({0} : Set ℕ) ∧ ¬ ({0} : Set ℕ) ⊂ {0} := by
+  refine ⟨fun x hx => hx, rfl, by simp, ?_⟩
+  intro h
+  exact h.2 (fun x hx => hx)
+
+/-- Witness: `strict_enlargement` at stated sets. -/
 theorem witness_concrete :
     ({0} : Set ℕ) ⊂ {0, 1} ∧ (1 : ℕ) ∈ ({0, 1} : Set ℕ) ∧
-    (1 : ℕ) ∉ ({0} : Set ℕ) := by
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp [Set.subset_def]
+    (1 : ℕ) ∉ ({0} : Set ℕ) :=
+  ⟨strict_enlargement (x := 1) (Set.singleton_subset_iff.mpr (by simp))
+      (by simp) (by simp),
+    by simp, by simp⟩
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) (Sgood : Set (ESCBookBudgetDynamics.EndogenousState I P J)) (hSgood : EndogenousFiniteHorizonExistence.GoodStates par menu b Sgood) :
@@ -63,6 +74,8 @@ theorem bridge_headline {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype 
 #print axioms KernelEnlargementPrediction.no_new_state_no_enlargement_NEGATIVE
 #print axioms KernelEnlargementPrediction.witness_concrete
 #print axioms KernelEnlargementPrediction.bridge_headline
+
+#print axioms KernelEnlargementPrediction.strict_enlargement
 
 end
 

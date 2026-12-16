@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that any measured buffer or drift takes these values; the prediction is the conditional implication. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`remaining_nonneg` is the scalar headline. `positive_buffer_exhausted_NEGATIVE` drops `h : n * d ≤ b` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

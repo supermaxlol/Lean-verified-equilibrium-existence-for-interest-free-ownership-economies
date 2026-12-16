@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that the gap incubates crisis in a measured system; the set geometry is proved, the dynamics is not claimed. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `gap_empty_of_subset` is the scalar headline. `practical_not_kernel_NEGATIVE` drops `h : Vp ⊆ Vstar` only and shows the gap is nonempty. `witness_concrete` applies the headline. `bridge_witness` applies `boundary_crisis_gap` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -58,12 +60,20 @@ theorem gap_empty_of_subset {α : Type*} {Vp Vstar : Set α} (h : Vp ⊆ Vstar) 
   intro hs
   exact hs.2 (h hs.1)
 
-/-- NEGATIVE: practical viability does not imply kernel membership. -/
+/-- NEGATIVE: `h : Vp ⊆ Vstar` is dropped from `gap_empty_of_subset`.
+Practical membership holds; the empty-gap conclusion fails. -/
 theorem practical_not_kernel_NEGATIVE :
-    (0 : ℕ) ∈ crisisGap {0, 1} {1} ∧ (0 : ℕ) ∉ ({1} : Set ℕ) ∧
-    (0 : ℕ) ∈ ({0, 1} : Set ℕ) := by
-  unfold crisisGap
-  simp
+    ¬ ({0, 1} : Set ℕ) ⊆ {1} ∧ crisisGap {0, 1} {1} ≠ ∅ ∧
+    (0 : ℕ) ∈ crisisGap {0, 1} {1} ∧ (0 : ℕ) ∉ ({1} : Set ℕ) := by
+  refine ⟨?_, ?_, by simp [crisisGap], by simp⟩
+  · intro hsub
+    have h0 : (0 : ℕ) ∈ ({1} : Set ℕ) := hsub (by simp)
+    simp at h0
+  · intro hempty
+    have h0 : (0 : ℕ) ∈ crisisGap ({0, 1} : Set ℕ) {1} := by
+      simp [crisisGap]
+    rw [hempty] at h0
+    exact h0
 
 theorem boundary_crisis_gap {α : Type*} (Vp Vstar : Set α) {s : α}
     (hs : s ∈ crisisGap Vp Vstar) {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) :
@@ -75,11 +85,13 @@ theorem boundary_crisis_gap {α : Type*} (Vp Vstar : Set α) {s : α}
   ·
     exact WholeDomainSuccessorClosure.kernel_subset_domain par menu b
 
+/-- Witness: `gap_empty_of_subset` at stated sets, with the stated gap. -/
 theorem witness_concrete :
-    crisisGap ({0, 1} : Set ℕ) {1} = {0} := by
-  unfold crisisGap
-  ext s
-  simp
+    crisisGap ({1} : Set ℕ) {0, 1} = ∅ ∧
+    crisisGap ({0, 1} : Set ℕ) {1} = {0} :=
+  ⟨gap_empty_of_subset (Set.singleton_subset_iff.mpr (by simp)), by
+    ext s
+    simp [crisisGap]⟩
 
 def crisisGapOfKernel {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) : Set (ESCBookBudgetDynamics.EndogenousState I P J) :=
   InvariantDomainAndTruncation.InvariantStates (P := P) par menu b \ WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P) par menu b
@@ -92,6 +104,17 @@ theorem crisis_gap_disjoint_kernel {I κ J P : Type*} [Fintype I] [DecidableEq I
   intro s hs
   exact hs.2
 
+/-- Bridge witness: `boundary_crisis_gap` at stated sets and the landed
+stationary witness economy. Kernel membership is OPEN. -/
+theorem bridge_witness :
+    ((0 : ℕ) ∈ ({0, 1} : Set ℕ) ∧ (0 : ℕ) ∉ ({1} : Set ℕ)) ∧
+    (WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds) :=
+  boundary_crisis_gap {0, 1} {1} (by simp [crisisGap]) (P := Unit)
+    EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
+
 #print axioms BoundaryCrisisGap.crisisGap
 #print axioms BoundaryCrisisGap.gap_subset_practical
 #print axioms BoundaryCrisisGap.gap_disjoint_kernel
@@ -101,6 +124,8 @@ theorem crisis_gap_disjoint_kernel {I κ J P : Type*} [Fintype I] [DecidableEq I
 #print axioms BoundaryCrisisGap.witness_concrete
 #print axioms BoundaryCrisisGap.crisisGapOfKernel
 #print axioms BoundaryCrisisGap.crisis_gap_disjoint_kernel
+
+#print axioms BoundaryCrisisGap.bridge_witness
 
 end
 

@@ -18,14 +18,17 @@ NEGATIVE showing the headline does not hold without its hypotheses,
 the headline assembly, and a concrete non-vacuity witness at stated
 numbers. The landed leg is used in the bridge headline, not re-derived.
 
-**Supplied:** stated arithmetic facts. They are not counterexamples assembled from the formula stages.
-**Derived:** their joint statement as one atlas theorem and a positive witness.
+**Supplied:** the same-model NEGATIVE theorems and concrete witnesses of Stages 1493, 1494, 1502, 1509 and 1510, imported and applied.
+**Derived:** their joint atlas statement and joint witness.
 
-**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring stages
-1467--1516 are prose-mentioned only, not imported.
+**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline, and Stages 1493, 1494, 1502, 1509 and 1510, imported for the atlas NEGATIVE and witness. No import cycle: none of those stages imports this stage.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires
 it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that these are the only negatives; the atlas assembles stated ones, it does not claim completeness. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`negative_atlas_NEGATIVE` now imports and applies the same-model NEGATIVE theorems of Stages 1493, 1494, 1502, 1509 and 1510; no bare arithmetic leg remains. `witness_concrete` imports and applies their concrete witnesses. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. No import cycle: none of the imported stages imports this stage. Status remains PARTIAL.

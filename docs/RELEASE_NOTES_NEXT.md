@@ -506,3 +506,100 @@ Audited modules 100 equal total modules 100. Criteria
 is kept as the NEGATIVE record. Four NEGATIVEs changed
 from arithmetic to release record criterion failure
 forms. Release readiness is still not claimed.
+## Priority 1 and 3 fixes, stages 1424 to 1448 (selected)
+
+Stages 1424, 1427, 1428, 1432, 1434, 1441, 1442, 1444, 1446 and
+1448 remain PARTIAL. Headline bridge statements are unchanged.
+In each stage the arithmetic `witness_concrete` was replaced by
+`headline_bridge_witness`, which gives concrete objects satisfying
+every headline hypothesis and applies `headline_bridge` in the
+proof, with the headline conclusion stated. Stages 1441 and 1446
+use the source witness economies. Stage 1444 uses an explicit
+one-household object.
+
+Changed NEGATIVE statements in the same stages. Each is a
+same-model hypothesis-drop NEGATIVE unless noted: concrete values
+satisfy the other hypotheses, the named hypothesis fails, and the
+headline conclusion fails.
+Stage 1424: `extra_capacity_idle_NEGATIVE` replaced by
+`capacity_binding_NEGATIVE` (non-binding capacity hypothesis
+dropped).
+Stage 1427: `no_claims_no_income_NEGATIVE` replaced by
+`floor_above_share_NEGATIVE` (floor hypothesis dropped).
+Stage 1428: `assetless_no_dividend_NEGATIVE` replaced by
+`ownership_shares_not_summing_NEGATIVE` (ownership adding-up
+dropped).
+Stage 1432: `pro_rata_frozen_NEGATIVE` restated with the
+equal-issuance hypothesis dropped at `σ = 0`.
+Stage 1434: `no_issuance_no_entry_NEGATIVE` restated with the
+equal-issuance hypothesis dropped at `σ = 0`.
+Stage 1441: `clearing_without_replacement_NEGATIVE` replaced by
+`initial_state_outside_good_set_NEGATIVE` (initial-state membership
+dropped).
+Stage 1442: `no_automation_NEGATIVE` replaced by
+`zero_wage_NEGATIVE` (positive-wage hypothesis dropped).
+Stage 1444: `underinvestment_NEGATIVE` replaced by
+`unit_exponent_NEGATIVE` (exponent hypothesis `α < 1` dropped at
+`α = 1`).
+Stage 1446: `clearing_without_ownership_NEGATIVE` replaced by
+`replacement_shortfall_NEGATIVE`. The headline has no hypothesis
+beyond the economy object, so no hypothesis-drop counterexample
+to it exists; this is the same-model replacement boundary from
+the source boundary theorem, not a counterexample to the headline.
+Stage 1448: `equal_shares_below_floor_NEGATIVE` replaced by
+`floor_above_share_NEGATIVE` (floor hypothesis dropped).
+
+## Priority 1 and 3 fixes, stages 1452 to 1465 (selected)
+
+Stages 1452, 1453, 1454, 1455, 1456, 1457, 1459, 1460, 1461 and
+1465 remain PARTIAL. Headline bridge statements are unchanged. Each
+arithmetic witness was replaced by headline_bridge_witness, which
+constructs concrete objects satisfying every headline hypothesis and
+applies headline_bridge. Each arithmetic NEGATIVE was replaced by a
+same-model hypothesis-drop NEGATIVE using the same definitions and
+objects. Stage 1456 uses the source settlement witness package.
+Stage 1452 uses the source recognition witness package. Stage 1461
+uses the source integrity witness package.
+
+## Priority 3 fixes, stages 1492 to 1516
+
+Every arithmetic or off-model NEGATIVE in stages 1492 to 1516 was
+replaced by a same-model hypothesis-drop NEGATIVE: the other
+hypotheses of the stage scalar headline hold at concrete values, one
+named hypothesis is dropped, and the headline conclusion provably
+fails. Every concrete witness now applies its scalar headline
+theorem. Bridge witnesses instantiate the bridge leg at landed
+witnesses where available; kernel membership remains OPEN, and the
+bridge-leg witness remains OPEN at stages 1495, 1501 and 1509, where
+the needed GoodStates or SuccessorClosure1324 hypothesis is not
+supplied by a landed witness. Stage 1513 now imports and applies the
+NEGATIVE theorems and witnesses of stages 1493, 1494, 1502, 1509 and
+1510 instead of stating bare arithmetic. All touched stages remain
+PARTIAL.
+
+## Changed statements, stages 1492 to 1516
+
+All NEGATIVE and witness_concrete statements in this range changed
+to the hypothesis-drop and headline-applied forms. Renamed
+NEGATIVEs: stage 1496 upkeep_exceeds_inflow_NEGATIVE to
+surplus_nonneg_rho_necessary_NEGATIVE; stage 1497
+positive_total_negative_reserve_NEGATIVE to
+reserve_le_total_K_necessary_NEGATIVE; stage 1500
+survival_decays_NEGATIVE to
+stochastic_scalar_phalf_necessary_NEGATIVE; stage 1501
+enlarged_menu_still_missing_NEGATIVE to
+menu_transport_subset_necessary_NEGATIVE; stage 1503
+positive_below_floor_NEGATIVE to
+halving_buffer_pos_necessary_NEGATIVE; stage 1507
+info_without_receiver_NEGATIVE to
+meaning_nonneg_receiver_necessary_NEGATIVE; stage 1508
+compression_not_accuracy_NEGATIVE to
+compression_ratio_le_necessary_NEGATIVE; stage 1510
+five_doors_no_contest_NEGATIVE to
+contest_le_total_recognise_necessary_NEGATIVE; stage 1511
+member_negative_buffer_NEGATIVE to
+finite_assembly_buffer_necessary_NEGATIVE. Stage 1515
+warning_blocks_release_NEGATIVE keeps its first leg unchanged for
+downstream stages. New scalar definitions and headlines were added
+where the bridge-only files had none; no existing headline hypothesis
+or conclusion was weakened.

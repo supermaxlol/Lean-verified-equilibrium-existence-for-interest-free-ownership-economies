@@ -12,9 +12,13 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ViabilityForever.recovery_then_forever`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `no_recovery_at_or_below_depreciation_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `no_recovery_at_or_below_depreciation_NEGATIVE (NEGATIVE)`: the shocked witness budget satisfies
+  the pre-recovery leg through date `2` at the same constant stock, rates and floor, but is not
+  viable forever: recovery alone, without the post-recovery viability hypothesis, does not give
+  the conclusion.
+* `headline_bridge_witness`: `ViabilityForever.witnessBudget` at constant stock `4`, investment
+  `1`, wear `1 / 4`, floor `4`, re-entry date `0`, satisfying both headline legs and applying
+  `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ViabilityForever.recovery_then_forever`
 (including any supplied prices, shares, packages or parameters in its

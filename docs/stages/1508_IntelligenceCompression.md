@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a measure of intelligence; compression and error are stated quantities here, their identification with intelligence is not proved. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`one_le_compressionRatio` is the scalar headline. `compression_ratio_le_necessary_NEGATIVE` replaces the off-model error NEGATIVE and drops `hle : compressed ≤ raw` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

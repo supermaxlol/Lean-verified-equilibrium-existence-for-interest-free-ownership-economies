@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that upstream redesign pays in any particular life or institution; the threshold is derived, the inputs are supplied. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`upstreamSaving_pos` is the scalar headline. `short_horizon_upstream_fails_NEGATIVE` drops `h : cost < n * loss` only. `witness_concrete` applies the headline. Bridge-leg witness is OPEN: `bridge_headline` needs a `GoodStates` hypothesis that no landed source witness supplies for a non-vacuous good set. Status remains PARTIAL.

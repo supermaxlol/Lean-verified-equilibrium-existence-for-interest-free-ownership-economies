@@ -12,9 +12,12 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `single_condition_failures_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `single_condition_failures_NEGATIVE (NEGATIVE)`: the witness package share path at amendment
+  quota `1 / 2`, below the safeguard amendment floor `3 / 4`: the quota-above-floor hypothesis
+  fails and the coalition missing holder `3` is decisive, so unanimity fails.
+* `headline_bridge_witness`: `ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage` with
+  `constitutional_integrity_witness` discharging `IntegrityHypotheses`, constant constitution
+  path, holder `2` splitting over `2` identities, applying `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`
 (including any supplied prices, shares, packages or parameters in its

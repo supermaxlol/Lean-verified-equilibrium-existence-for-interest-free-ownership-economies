@@ -12,9 +12,12 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `EscReplacementAndDistribution.distributions_only_free`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `floor_paid_maintenance_starved_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `floor_paid_maintenance_starved_NEGATIVE (NEGATIVE)`: the same witness book and lines with later
+  net flow `[-100]`: the distribution bound hypothesis fails (`40 ≤ 100 - 100` is false) and the
+  `CashSafe` conclusion leg fails.
+* `headline_bridge_witness`: witness book and lines with distribution `40`, free cash `100`, two
+  half shares and empty later flows, satisfying every headline hypothesis and applying
+  `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `EscReplacementAndDistribution.distributions_only_free`
 (including any supplied prices, shares, packages or parameters in its

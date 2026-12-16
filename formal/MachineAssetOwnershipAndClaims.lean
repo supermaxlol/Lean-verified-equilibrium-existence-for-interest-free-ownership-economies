@@ -18,9 +18,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `FinancingClaims.senior_first`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `claims_exceed_output_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `claims_exceed_output_NEGATIVE (NEGATIVE)`: pool `130` against senior claim `100` and later
+  claims `[40, 30]`: the senior claim is paid in full, the hypothesis `min P c < c` fails, and the
+  later claims receive `[30, 0]`, not all zero.
+* `headline_bridge_witness`: pool `60`, senior claim `100`, later claims `[40, 30]`, satisfying
+  `min 60 100 < 100` and applying `headline_bridge`; the full waterfall is `[60, 0, 0]`.
 
 **Supplied:** exactly the hypotheses of `FinancingClaims.senior_first`
 (including any supplied prices, shares, packages or parameters in its
@@ -48,17 +50,28 @@ theorem headline_bridge :
   @FinancingClaims.senior_first
 #print axioms MachineAssetOwnershipAndClaims.headline_bridge
 
-/-- NEGATIVE: the stated-numbers boundary for this stage; the bridge
-hypotheses cannot be dropped (illustrative numbers, not measurements). -/
+/-- NEGATIVE (same model, hypothesis dropped): with pool `130` the
+senior claim `100` is paid in full, so `min 130 100 < 100` fails and
+the later claims `[40, 30]` are not all paid zero; they receive
+`[30, 0]` from the remaining pool. -/
 theorem claims_exceed_output_NEGATIVE :
-    (80 : ℝ) + 50 = 130 ∧ (100 : ℝ) < 130 := by
-  norm_num
+    ¬ min 130 100 < 100 ∧
+      FinancingClaims.waterfall (130 - min 130 100) [40, 30] ≠
+        List.replicate [40, 30].length 0 := by
+  decide
 #print axioms MachineAssetOwnershipAndClaims.claims_exceed_output_NEGATIVE
 
-/-- Non-vacuity witness at stated numbers (illustrative, not measured). -/
-theorem witness_concrete :
-    (60 : ℝ) + 40 = 100 ∧ (0 : ℝ) < 100 := by
-  norm_num
-#print axioms MachineAssetOwnershipAndClaims.witness_concrete
+/-- Non-vacuity witness: pool `60` against senior claim `100` and
+later claims `[40, 30]` satisfies the headline hypothesis
+`min 60 100 < 100`; `headline_bridge` gives the later claims all
+zero, and the full waterfall on `[100, 40, 30]` is `[60, 0, 0]`. -/
+theorem headline_bridge_witness :
+    min 60 100 < 100 ∧
+      FinancingClaims.waterfall (60 - min 60 100) [40, 30] =
+        List.replicate [40, 30].length 0 ∧
+      FinancingClaims.waterfall 60 [100, 40, 30] = [60, 0, 0] :=
+  ⟨by norm_num, headline_bridge 60 100 [40, 30] (by norm_num),
+    by decide⟩
+#print axioms MachineAssetOwnershipAndClaims.headline_bridge_witness
 
 end MachineAssetOwnershipAndClaims

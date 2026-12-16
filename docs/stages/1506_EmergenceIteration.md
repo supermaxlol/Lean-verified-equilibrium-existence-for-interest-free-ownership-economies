@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that emergence in a real system is quadratic, or that iteration alone produces emergence; the NEGATIVE blocks that reading. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`emergenceGain` and `emergenceGain_pos_of_strict` are the scalar definition and headline. `constant_iteration_no_emergence_NEGATIVE` drops `h : f n < f (n + 1)` only, at a constant index. `witness_concrete` applies the headline at `emergenceIndex`. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

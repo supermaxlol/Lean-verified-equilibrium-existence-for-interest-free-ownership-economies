@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a theory of meaning; only the stated product layer is formalised, the relational account remains open. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`meaning_nonneg` is the scalar headline. `meaning_nonneg_receiver_necessary_NEGATIVE` replaces the vanishing-receiver NEGATIVE and drops `h2 : 0 ≤ receiver` only. `witness_concrete` applies the headline. `bridge_witness` applies `meaning_valuation` at the landed witness state. Status remains PARTIAL.

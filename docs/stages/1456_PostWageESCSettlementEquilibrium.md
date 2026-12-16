@@ -12,9 +12,12 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `ESCIntegratedSettlementEquilibrium.package_funding_identity`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `single_leg_failures_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `single_leg_failures_NEGATIVE (NEGATIVE)`: the source witness package with distributions raised
+  from `1` to `100`: the distribution interface leg of `SettlementHypotheses` fails and the
+  funding identity itself fails.
+* `headline_bridge_witness`: `ESCIntegratedSettlementEquilibrium.witnessPackage` at date `0`, with
+  `ESCIntegratedSettlementEquilibrium.witness` discharging `SettlementHypotheses`, applying
+  `headline_bridge`.
 
 **Supplied:** exactly the hypotheses of `ESCIntegratedSettlementEquilibrium.package_funding_identity`
 (including any supplied prices, shares, packages or parameters in its

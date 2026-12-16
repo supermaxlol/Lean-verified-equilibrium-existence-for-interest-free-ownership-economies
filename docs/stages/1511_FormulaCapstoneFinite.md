@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim the infinite assembly or any empirical leg; finite assembly of stated legs only. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`finiteFormulaLegs` and `finite_assembly` are the scalar definition and headline; the kernel leg remains the bridge headline. `finite_assembly_buffer_necessary_NEGATIVE` replaces the off-model membership NEGATIVE and drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

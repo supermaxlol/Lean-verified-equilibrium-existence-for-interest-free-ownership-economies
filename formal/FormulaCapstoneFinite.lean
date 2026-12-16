@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim the infinite assembly or any empirical leg; finite assembly of stated legs only. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `finiteFormulaLegs` and `finite_assembly` are the scalar definition and headline; the kernel leg remains the bridge headline. `finite_assembly_buffer_necessary_NEGATIVE` replaces the off-model membership NEGATIVE and drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -42,23 +44,50 @@ namespace FormulaCapstoneFinite
 
 noncomputable section
 
-/-- NEGATIVE: kernel membership with a negative buffer is not viability. -/
-theorem member_negative_buffer_NEGATIVE :
-    (0 : ℕ) ∈ ({0, 1} : Set ℕ) ∧ (-1:ℝ) < 0 ∧ ¬ (0:ℝ) ≤ -1 := by
-  refine ⟨by simp, by norm_num, by norm_num⟩
+/-- Stated finite formula legs: non-negative buffer and bounded
+detachment. The kernel leg is the bridge headline, not this definition. -/
+def finiteFormulaLegs (buffer detachment bound : ℝ) : Prop :=
+  0 ≤ buffer ∧ detachment ≤ bound
 
-theorem witness_concrete :
-    (0 : ℕ) ∈ ({0, 1} : Set ℕ) ∧ (0:ℝ) ≤ 5 ∧ (2:ℝ) ≤ 3 := by
-  refine ⟨by simp, by norm_num, by norm_num⟩
+/-- Scalar headline: the finite legs assemble from their hypotheses. -/
+theorem finite_assembly {buffer detachment bound : ℝ}
+    (hb : 0 ≤ buffer) (hd : detachment ≤ bound) :
+    finiteFormulaLegs buffer detachment bound :=
+  ⟨hb, hd⟩
+
+/-- NEGATIVE: `hb : 0 ≤ buffer` is dropped from `finite_assembly`.
+The detachment hypothesis holds; the finite assembly fails. -/
+theorem finite_assembly_buffer_necessary_NEGATIVE :
+    (2:ℝ) ≤ 3 ∧ ¬ (0:ℝ) ≤ -1 ∧ ¬ finiteFormulaLegs (-1) 2 3 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro h
+  norm_num [finiteFormulaLegs] at h
+
+/-- Witness: `finite_assembly` at stated numbers. -/
+theorem witness_concrete : finiteFormulaLegs 5 2 3 :=
+  finite_assembly (by norm_num) (by norm_num)
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) :
     WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P) par menu b ⊆ InvariantDomainAndTruncation.InvariantStates (P := P) par menu b :=
   WholeDomainSuccessorClosure.kernel_subset_domain par menu b
 
-#print axioms FormulaCapstoneFinite.member_negative_buffer_NEGATIVE
+/-- Bridge witness: `bridge_headline` at the landed stationary witness economy.
+This instantiates the inclusion; kernel membership is OPEN. -/
+theorem bridge_witness :
+    WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds :=
+  bridge_headline (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
+
+#print axioms FormulaCapstoneFinite.finite_assembly_buffer_necessary_NEGATIVE
 #print axioms FormulaCapstoneFinite.witness_concrete
 #print axioms FormulaCapstoneFinite.bridge_headline
+
+#print axioms FormulaCapstoneFinite.finiteFormulaLegs
+#print axioms FormulaCapstoneFinite.finite_assembly
+#print axioms FormulaCapstoneFinite.bridge_witness
 
 end
 

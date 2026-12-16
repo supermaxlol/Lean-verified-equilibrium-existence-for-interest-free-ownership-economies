@@ -12,9 +12,11 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `FinancingClaims.senior_first`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `claims_exceed_output_NEGATIVE (NEGATIVE)`: the boundary at which the claim fails
-  without its hypotheses.
-* `witness_concrete`: a concrete non-vacuity witness at stated numbers.
+* `claims_exceed_output_NEGATIVE (NEGATIVE)`: pool `130` against senior claim `100` and later
+  claims `[40, 30]`: the senior claim is paid in full, the hypothesis `min P c < c` fails, and the
+  later claims receive `[30, 0]`, not all zero.
+* `headline_bridge_witness`: pool `60`, senior claim `100`, later claims `[40, 30]`, satisfying
+  `min 60 100 < 100` and applying `headline_bridge`; the full waterfall is `[60, 0, 0]`.
 
 **Supplied:** exactly the hypotheses of `FinancingClaims.senior_first`
 (including any supplied prices, shares, packages or parameters in its

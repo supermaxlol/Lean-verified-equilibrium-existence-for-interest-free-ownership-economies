@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim that TEER regimes nest in any measured economy; nesting is the supplied inclusion transported here. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`surplus_nonneg` is the scalar headline. `output_below_upkeep_NEGATIVE` drops `h : upkeep ≤ output` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.

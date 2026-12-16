@@ -29,3 +29,7 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim any new OWRV result; this is a bridge composing Stage 1139, not a copy of it. The witness numbers are
 illustrative stated numbers, not measurements.
+
+## Priority 3 fix
+
+`surplus_nonneg` and `owrv_formula_bridge` are the scalar headlines. `surplus_nonneg_rho_necessary_NEGATIVE` replaces the off-model upkeep NEGATIVE and drops `hρ : 0 ≤ ρ` only. `witness_concrete` applies `owrv_formula_bridge`. There is no kernel bridge leg in this file. Status remains PARTIAL.
