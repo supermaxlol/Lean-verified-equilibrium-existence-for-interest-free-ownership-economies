@@ -1508,7 +1508,7 @@ theorem assumptions_two_agent
       fun s => rfl⟩⟩, rfl, rfl, rfl, rfl, hctx.2.1, hinf, hgrid,
     hluck.1⟩
 
-#print axioms StochasticTwoAgentWitness.assumptions_two_agent
+#print axioms FinalCapstone.StochasticTwoAgentWitness.assumptions_two_agent
 
 end StochasticTwoAgentWitness
 
