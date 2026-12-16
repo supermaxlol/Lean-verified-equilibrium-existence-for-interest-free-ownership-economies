@@ -1,5 +1,7 @@
 # Stage 645 — BeliefVote
 
+Status: PARTIAL
+
 File: [`formal/BeliefVote.lean`](../../formal/BeliefVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 8 linter warnings, not errors).
 
 **Settles:** the voting fixed point in stage 514's open case ("with different beliefs owners disagree, and prices that anticipate a majority vote remain open"). It does not settle all of 514; see the hypothesis below.

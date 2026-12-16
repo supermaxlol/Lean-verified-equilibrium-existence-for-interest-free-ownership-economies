@@ -1,0 +1,11 @@
+'StateContingentComputeClaims.state_prices_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.wage_income_process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.wage_insurance_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.span_characterisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.complete_span_recovers_borch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.claim_covariance_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.default_free_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.unspanned_wage_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.state_prices_not_unique_incomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

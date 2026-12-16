@@ -1,5 +1,7 @@
 # Stage 483: the issue equilibrium with overlapping payoffs is unique
 
+Status: PROVED
+
 File: [`formal/OverlapUniqueness.lean`](../../formal/OverlapUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
 
 ## Setup

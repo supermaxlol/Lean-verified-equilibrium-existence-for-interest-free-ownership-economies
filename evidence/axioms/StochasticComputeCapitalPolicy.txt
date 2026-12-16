@@ -1,0 +1,13 @@
+'StochasticComputeCapitalPolicy.policy_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.stochastic_euler_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.precautionary_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.band_invariant_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.replacement_policy_trichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeCapitalPolicy.portfolio_under_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.no_statewise_return_equalisation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeCapitalPolicy.fixed_replacement_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeCapitalPolicy.degenerate_regression' depends on axioms: [propext, Classical.choice, Quot.sound]

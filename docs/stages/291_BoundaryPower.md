@@ -1,5 +1,7 @@
 # Stage 291 — Boundary allocations: every power utility, and a corner without Inada
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 new audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file inlines stage 288.)
 
 - `power_inada`, `crra_sg`, `power_lip`: `c ^ p` with `0 < p < 1` satisfies the Inada and Lipschitz hypotheses of stage 288.

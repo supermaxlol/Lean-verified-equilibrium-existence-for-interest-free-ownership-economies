@@ -1,0 +1,8 @@
+'ComputeTransitionStability.transition_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.transition_well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.dynamic_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.goods_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.stability_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.stationary_path_included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.clearing_not_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

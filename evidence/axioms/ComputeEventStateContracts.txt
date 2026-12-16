@@ -1,0 +1,8 @@
+'ComputeEventStateContracts.buyer_owes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.operator_owes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.nothing_unrecognised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.more_recognised_more_owed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.all_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.recognised_job_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.certified_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.reach_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,7 @@
 # Stage 265 — A competitive equilibrium allocation lies in the core
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: exchange economy with finitely many households and goods, prices `p ≥ 0`, each

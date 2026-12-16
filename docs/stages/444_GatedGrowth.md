@@ -1,5 +1,7 @@
 # Stage 444: evidence gating, record and audit replay inside the growing stochastic run
 
+Status: PROVED
+
 File: [`formal/GatedGrowth.lean`](../../formal/GatedGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits).
 
 ## Setup

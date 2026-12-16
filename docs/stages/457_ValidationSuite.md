@@ -1,5 +1,7 @@
 # Stage 457: the validation suite as one checked theorem
 
+Status: PROVED
+
 File: [`formal/ValidationSuite.lean`](../../formal/ValidationSuite.lean). Status: **proved** (full compile: 0 errors, 0 warnings; `validation` audits clean: `[propext, Classical.choice, Quot.sound]`, no sorryAx).
 
 Required outcome 8 is restated as a single theorem, `ValidationSuite.validation`. One axiom check covers all of the following:

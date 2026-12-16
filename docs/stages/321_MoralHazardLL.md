@@ -1,5 +1,7 @@
 # Stage 321: Moral hazard under limited liability, debt versus profit sharing
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/MoralHazardLL.lean`. Extends stage 309.
 

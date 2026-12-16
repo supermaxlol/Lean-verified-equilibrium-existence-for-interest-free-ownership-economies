@@ -1,5 +1,7 @@
 # Stage 395: strict potentials for Debreu's consumers (bounded Lipschitz excess demand)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/StrictPotentials.lean`](../../formal/StrictPotentials.lean). Imports `DebreuAssembly` (stage 353) and `StrictRationalisation` (stage 391).
 
 ## What is proved

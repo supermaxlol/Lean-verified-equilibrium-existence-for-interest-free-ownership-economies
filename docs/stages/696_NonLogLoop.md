@@ -1,5 +1,7 @@
 # Stage 696 — NonLogLoop
 
+Status: PARTIAL
+
 File: [`formal/NonLogLoop.lean`](../../formal/NonLogLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Non-log households inside the loop (686 open item), reduced form.

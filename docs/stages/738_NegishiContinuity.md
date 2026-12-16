@@ -1,5 +1,7 @@
 # 738 NegishiContinuity — continuity of the spending shares in the Negishi weights (D1, 737's hypothesis)
 
+Status: PROVED
+
 File: [`formal/NegishiContinuity.lean`](../../formal/NegishiContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 10 linter warnings, not errors).
 
 737 proved Negishi weights exist (Brouwer, harfe/fixed-point-theorems-lean4) given that each spending share

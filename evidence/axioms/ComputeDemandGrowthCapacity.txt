@@ -1,0 +1,20 @@
+'ComputeDemandGrowthCapacity.demand_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.demand_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.ratio_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.factor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.capacity_tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.utilisation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.eventual_slack_of_intensity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.eventual_shortage_of_intensity_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeDemandGrowthCapacity.slack_price_of_demand_lt_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeDemandGrowthCapacity.full_price_and_rent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.growth_raises_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.stationary_recovers_1133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.ratio_le_of_intensity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.growth_outruns_finance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandGrowthCapacity.outrun_margin_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]

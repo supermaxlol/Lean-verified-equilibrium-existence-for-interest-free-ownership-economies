@@ -1,5 +1,7 @@
 # Stage 852 — OwnershipLiquidityEfficiency (secondary equity liquidity and the exact Pareto-efficiency boundary)
 
+Status: PROVED
+
 File: [`formal/OwnershipLiquidityEfficiency.lean`](../../formal/OwnershipLiquidityEfficiency.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

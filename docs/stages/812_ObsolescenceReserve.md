@@ -1,5 +1,7 @@
 # Stage 812 — ObsolescenceReserve (the retention rule that keeps capacity against obsolescence; the debt spiral)
 
+Status: PROVED
+
 File: [`formal/ObsolescenceReserve.lean`](../../formal/ObsolescenceReserve.lean) (9 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

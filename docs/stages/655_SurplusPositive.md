@@ -1,5 +1,7 @@
 # Stage 655: SurplusPositive
 
+Status: PARTIAL
+
 File: [`formal/SurplusPositive.lean`](../../formal/SurplusPositive.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 **Question (654 open item):** Does the 654 step have positive aggregate saving? Stage 510's admissible states (`Good`) need this.

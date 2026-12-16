@@ -1,5 +1,7 @@
 # Stage 443: one composed stochastic multi-period run, compared under alternative rules
 
+Status: PROVED
+
 File: [`formal/StochasticGrowth.lean`](../../formal/StochasticGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits).
 
 ## Setup

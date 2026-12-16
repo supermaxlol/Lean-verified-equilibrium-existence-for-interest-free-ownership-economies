@@ -1,5 +1,7 @@
 # Stage 943: PathResources (resources balance at every date, from any holdings)
 
+Status: PROVED
+
 File: [`formal/PathResources.lean`](../../formal/PathResources.lean) (5 audited declarations; imports Mathlib, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 927 checked the goods market only at the stationary state. This stage checks it at every

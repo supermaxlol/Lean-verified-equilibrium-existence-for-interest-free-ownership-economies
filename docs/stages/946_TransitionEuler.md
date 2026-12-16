@@ -1,5 +1,7 @@
 # Stage 946: TransitionEuler (the transition path satisfies the household's conditions)
 
+Status: PROVED
+
 File: [`formal/TransitionEuler.lean`](../../formal/TransitionEuler.lean) (5 audited declarations; imports Mathlib, `TransitionPath`, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Along the path of Stage 945, consumption is `c_t = (1 - α β) A K_t^α`, with `α β < 1`.

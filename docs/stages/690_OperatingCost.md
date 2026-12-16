@@ -1,5 +1,7 @@
 # Stage 690 — OperatingCost
 
+Status: PROVED
+
 File: [`formal/OperatingCost.lean`](../../formal/OperatingCost.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Installed units now use up an operating cost `oc s j ≥ 0` in every state in which they run. Running is decided once the state is known: a unit runs iff its payoff covers its cost, and an idle unit costs nothing. So the installed cash flow per unit is `max(netT s j − oc s j, 0)`. It replaces installed output in income, in claimable private losses and in the pools. The loop is otherwise 689's (reserve carried).

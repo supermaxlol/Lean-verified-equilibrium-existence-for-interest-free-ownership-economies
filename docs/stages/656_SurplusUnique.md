@@ -1,5 +1,7 @@
 # Stage 656: SurplusUnique
 
+Status: PROVED
+
 File: [`formal/SurplusUnique.lean`](../../formal/SurplusUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 **Question (654/655 open item):** Is the stage 654 step, where households foresee next period's surplus, unique?

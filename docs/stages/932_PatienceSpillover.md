@@ -1,5 +1,7 @@
 # Stage 932: PatienceSpillover (a more patient holder raises everyone's wage)
 
+Status: PROVED
+
 File: [`formal/PatienceSpillover.lean`](../../formal/PatienceSpillover.lean) (4 audited declarations; imports Mathlib, `ProductionHolder`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the stationary state of Stages 917 and 921 the capital stock is set by the patience `b` of the

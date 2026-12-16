@@ -1,5 +1,7 @@
 # Stage 936: CapitalOutput (the capital-output ratio)
 
+Status: PROVED
+
 File: [`formal/CapitalOutput.lean`](../../formal/CapitalOutput.lean) (2 audited declarations; imports Mathlib, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 At the stationary capital stock `K*_δ` of Stage 922:

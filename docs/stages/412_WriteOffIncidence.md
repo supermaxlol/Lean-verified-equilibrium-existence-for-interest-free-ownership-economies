@@ -1,5 +1,7 @@
 # Stage 412 (draft): who bears the write-off
 
+Status: PROVED
+
 File: [`formal/WriteOffIncidence.lean`](../../formal/WriteOffIncidence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Model

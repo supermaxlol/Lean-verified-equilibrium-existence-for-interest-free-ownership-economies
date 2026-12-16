@@ -1,5 +1,7 @@
 # Stage 488: a Kelly portfolio exists at every positive price vector
 
+Status: PROVED
+
 File: [`formal/KellyExistence.lean`](../../formal/KellyExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
 
 ## Setup

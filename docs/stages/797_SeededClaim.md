@@ -1,5 +1,7 @@
 # Stage 797 — SeededClaim (the first-date continuation claim, derived from the seeding mechanism)
 
+Status: PROVED
+
 File: [`formal/SeededClaim.lean`](../../formal/SeededClaim.lean) (5). Status: **compiled** (fresh build of the release in CI: 0 errors, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

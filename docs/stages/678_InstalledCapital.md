@@ -1,5 +1,7 @@
 # Stage 678: installed capital carried across periods
 
+Status: PROVED
+
 File: [`formal/InstalledCapital.lean`](../../formal/InstalledCapital.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 **Setting.**

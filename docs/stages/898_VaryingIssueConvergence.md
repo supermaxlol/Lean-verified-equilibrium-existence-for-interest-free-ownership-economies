@@ -1,5 +1,7 @@
 # Stage 898 — VaryingIssueConvergence (issuance rules that change over time)
 
+Status: PROVED
+
 File: [`formal/VaryingIssueConvergence.lean`](../../formal/VaryingIssueConvergence.lean) (7 audited declarations; imports Mathlib, `ForwardVoting`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 893 fixed the pro-rata fraction `λ`. Here `λ_k` may change every date, as when each date's

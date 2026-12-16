@@ -1,5 +1,7 @@
 # Stage 312: Mantel with endowments
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 `mantel_endow`: let `Z` be continuous on a compact `P ⊆ S_ε` and satisfy Walras' law. Then there are `A` and an explicit `M = 2(B_Z + |A|) ≥ 0` such that for every endowment profile with all `e_k,i ≥ M` and every `p ∈ P`:

@@ -1,5 +1,7 @@
 # Stage 438: the integrated theorem on one concrete accepted economy
 
+Status: PROVED
+
 File: [`formal/ConcreteIntegrated.lean`](../../formal/ConcreteIntegrated.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Setup

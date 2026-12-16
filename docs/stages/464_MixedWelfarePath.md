@@ -1,5 +1,7 @@
 # Stage 464: the welfare path under mixed payout rules
 
+Status: PROVED
+
 File: [`formal/MixedWelfarePath.lean`](../../formal/MixedWelfarePath.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
 
 ## Setup

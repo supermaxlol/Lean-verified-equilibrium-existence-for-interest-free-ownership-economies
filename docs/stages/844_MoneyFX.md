@@ -1,5 +1,7 @@
 # Stage 844 — MoneyFX (money and nominal exchange rates)
 
+Status: PROVED
+
 File: [`formal/MoneyFX.lean`](../../formal/MoneyFX.lean) (6 audited declarations; imports DynamicEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Proved

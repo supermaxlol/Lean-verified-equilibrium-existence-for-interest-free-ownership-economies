@@ -1,5 +1,7 @@
 # Stage 901 — RankStrict (strict rank order on the joint path)
 
+Status: PROVED
+
 File: [`formal/RankStrict.lean`](../../formal/RankStrict.lean) (3 audited declarations; imports Mathlib, `RankPreservation`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 897 showed weak rank order is kept. Here the strict version: a household that starts

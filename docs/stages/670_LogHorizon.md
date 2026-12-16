@@ -1,5 +1,7 @@
 # Stage 670: saving with a long horizon (510's limit "utility looks one period ahead")
 
+Status: PROVED
+
 File: [`formal/LogHorizon.lean`](../../formal/LogHorizon.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Stages 509, 510 and 517 value consumption now plus the log certainty equivalent of next period's wealth. Here the household plans over n periods with discount factor β > 0. A plan chooses consumption and a portfolio z ≥ 0 at every history and wealth level, subject to c + q·z ≤ W. Final wealth is valued by log. Prices, payoffs and state probabilities are the same each period (i.i.d. states). ℓ is the best expected log return per unit spent, attained by z* (from 536/660/666).

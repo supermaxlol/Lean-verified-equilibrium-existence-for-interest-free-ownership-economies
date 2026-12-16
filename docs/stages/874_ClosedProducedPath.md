@@ -1,5 +1,7 @@
 # Stage 874 — ClosedProducedPath (equilibrium with zero outside endowments)
 
+Status: PROVED
+
 File: [`formal/ClosedProducedPath.lean`](../../formal/ClosedProducedPath.lean) (6 audited declarations; imports ProducedCapitalPath). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

@@ -1,5 +1,7 @@
 # Stage 417: optimal protection coverage for a risk-averse member
 
+Status: PROVED
+
 File: [`formal/RiskAverseProtection.lean`](../../formal/RiskAverseProtection.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
 
 ## Question

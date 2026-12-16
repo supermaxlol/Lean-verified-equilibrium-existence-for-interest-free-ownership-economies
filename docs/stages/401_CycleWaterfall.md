@@ -1,5 +1,7 @@
 # Stage 401: the loss waterfall inside the cycle
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleWaterfall.lean`](../../formal/CycleWaterfall.lean).
 
 ## What is proved

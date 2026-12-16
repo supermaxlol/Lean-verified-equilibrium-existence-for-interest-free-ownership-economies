@@ -1,5 +1,7 @@
 # Stage 366: existence of the equity-and-bond equilibrium with heterogeneous CRRA
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteExistence.lean`](../../formal/IncompleteExistence.lean).
 
 Stage 354 showed that in any equilibrium of the one-date economy with a share of output `Y` and

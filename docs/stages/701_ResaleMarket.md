@@ -1,5 +1,7 @@
 # Stage 701 — ResaleMarket
 
+Status: PARTIAL
+
 File: [`formal/ResaleMarket.lean`](../../formal/ResaleMarket.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 A resale market for installed units (678 open item).

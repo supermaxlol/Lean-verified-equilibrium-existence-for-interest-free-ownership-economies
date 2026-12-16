@@ -1,5 +1,7 @@
 # Stage 452: contribution responses with a convex cost
 
+Status: PROVED
+
 File: [`formal/ConvexContribution.lean`](../../formal/ConvexContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
 
 ## Setup

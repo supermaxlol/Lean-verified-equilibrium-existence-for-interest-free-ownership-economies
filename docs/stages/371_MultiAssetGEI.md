@@ -1,5 +1,7 @@
 # Stage 371: many assets, one date: optimal portfolios, state prices, and an equilibrium
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MultiAssetGEI.lean`](../../formal/MultiAssetGEI.lean).
 
 Stage 366 proved that the one-date economy with an equity and a bond has an equilibrium when

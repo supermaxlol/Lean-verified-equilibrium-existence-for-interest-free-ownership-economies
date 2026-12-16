@@ -1,5 +1,7 @@
 # Stage 285 — Incomplete markets with only equity and debt
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, output `Y s > 0`. Only two assets trade: a share of output and a bond paying one in every state. A household endowed with share `e` chooses share `θ` and bond position `b` and consumes `θ * Y s + b`. Asset prices are those implied by ownership state prices `π s * m (Y s)`. Felicity has supergradient `m` with `m (e * y) = h e * m y` (the homothetic class, including all CRRA).

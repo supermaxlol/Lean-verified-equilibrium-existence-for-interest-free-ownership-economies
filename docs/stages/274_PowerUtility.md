@@ -1,5 +1,7 @@
 # Stage 274 — Power utility with relative risk aversion 2 and 1/2
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268 source is inlined.
 
 Setting: stage 268 (homothetic ownership equilibrium), which asks for a felicity `u`, a

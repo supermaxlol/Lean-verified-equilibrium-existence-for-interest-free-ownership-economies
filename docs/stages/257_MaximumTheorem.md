@@ -1,5 +1,7 @@
 # Stage 257 — Maximum theorem; supply and demand correspondences
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`.
 Mathlib-only.
 

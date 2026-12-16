@@ -1,5 +1,7 @@
 # Stage 283 — Heterogeneous risk tolerance under exponential (CARA) utility
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, common beliefs `π`, output `Y s`. Household felicity `-τ * exp (-c / τ)` with its own risk tolerance `τ > 0`; total tolerance `T`. Prices `π s * exp (-(Y s) / T)`.

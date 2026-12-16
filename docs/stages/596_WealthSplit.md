@@ -1,5 +1,7 @@
 # Stage 596 — WealthSplit
 
+Status: PROVED
+
 File: [`formal/WealthSplit.lean`](../../formal/WealthSplit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 Extends stage 595 to many log households with different wealth w_i (common beliefs). Final wealth scales:

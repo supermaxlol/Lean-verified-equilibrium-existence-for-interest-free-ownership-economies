@@ -1,5 +1,7 @@
 # Stage 313: Random audits with a bounded penalty
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 A detected misreport pays the true repayment plus a fine `F`; a lie saves gap `D` unless audited (probability `a`).

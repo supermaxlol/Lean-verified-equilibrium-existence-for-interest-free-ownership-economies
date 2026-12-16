@@ -1,5 +1,7 @@
 # Stage 791 — FormedCycle (formation as date 0)
 
+Status: PROVED
+
 File: [`formal/FormedCycle.lean`](../../formal/FormedCycle.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **Mechanism.** Date 0 is the accepted voluntary formation of stage 399. Buyers choose CRRA optima, the issue clears

@@ -1,5 +1,7 @@
 # Stage 917: ProductionHolder (the no-borrowing stationary state with production)
 
+Status: PROVED
+
 File: [`formal/ProductionHolder.lean`](../../formal/ProductionHolder.lean) (4 audited declarations; imports Mathlib, `StationaryHolder`, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `rstar_patient`, `rstar_pos`, `rstar_others`: at `R* = R(K*)` the most patient household has

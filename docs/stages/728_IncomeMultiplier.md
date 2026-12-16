@@ -1,5 +1,7 @@
 # Stage 728 — IncomeMultiplier
 
+Status: NEGATIVE
+
 File: [`formal/IncomeMultiplier.lean`](../../formal/IncomeMultiplier.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 This is A3's exact obstruction. With reserve income y > 0, spending at the income-adjusted reservation prices is

@@ -1,5 +1,7 @@
 # Stage 723 — RetentionIdeal
 
+Status: PROVED
+
 File: [`formal/RetentionIdeal.lean`](../../formal/RetentionIdeal.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes 711/712's "ideal points taken as given" for concave household values.

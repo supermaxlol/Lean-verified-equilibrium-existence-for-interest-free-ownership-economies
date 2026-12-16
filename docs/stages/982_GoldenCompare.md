@@ -1,5 +1,7 @@
 # Stage 982: GoldenCompare (the patient stock lies below the golden-rule stock)
 
+Status: PROVED
+
 File: [`formal/GoldenCompare.lean`](../../formal/GoldenCompare.lean) (5 audited declarations; imports Mathlib, `DepreciationGolden`, `TransitionOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 With depreciation `0 < δ`, the golden-rule stock `k_g = (αA/δ)^(1/(1-α))` is where the marginal

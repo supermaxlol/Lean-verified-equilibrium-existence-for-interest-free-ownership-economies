@@ -1,5 +1,7 @@
 # Stage 801 — SustainablePayout (the payout share chosen by the members)
 
+Status: PROVED
+
 File: [`formal/SustainablePayout.lean`](../../formal/SustainablePayout.lean) (9; imports Mathlib). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

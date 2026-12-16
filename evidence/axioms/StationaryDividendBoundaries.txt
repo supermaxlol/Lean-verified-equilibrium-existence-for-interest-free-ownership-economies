@@ -1,0 +1,4 @@
+'StationaryDividendBoundaries.no_wage_only_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDividendBoundaries.idle_type_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDividendBoundaries.full_depreciation_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDividendBoundaries.unequal_patience_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

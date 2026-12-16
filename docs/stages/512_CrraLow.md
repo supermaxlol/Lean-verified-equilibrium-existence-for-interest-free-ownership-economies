@@ -1,5 +1,7 @@
 # Stage 512: CrraLow
 
+Status: PROVED
+
 File: [`formal/CrraLow.lean`](../../formal/CrraLow.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

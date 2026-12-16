@@ -1,5 +1,7 @@
 # Stage 918: ConstraintLowersShares (the borrowing limit lowers impatient shares to the floor)
 
+Status: PROVED
+
 File: [`formal/ConstraintLowersShares.lean`](../../formal/ConstraintLowersShares.lean) (2 audited declarations; imports Mathlib, `StationaryUniqueN`, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `unconstrained_above_floor`: every unconstrained resting share (Stage 911) is strictly above

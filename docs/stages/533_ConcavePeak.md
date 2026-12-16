@@ -1,5 +1,7 @@
 # Stage 533: ConcavePeak
 
+Status: PROVED
+
 File: [`formal/ConcavePeak.lean`](../../formal/ConcavePeak.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

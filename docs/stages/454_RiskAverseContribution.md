@@ -1,5 +1,7 @@
 # Stage 454: risk-averse contributors
 
+Status: PROVED
+
 File: [`formal/RiskAverseContribution.lean`](../../formal/RiskAverseContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

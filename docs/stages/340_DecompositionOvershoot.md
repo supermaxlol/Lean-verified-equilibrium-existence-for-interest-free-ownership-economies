@@ -1,5 +1,7 @@
 # Stage 340: Debreu's decomposition overshoots the necessary floor
 
+Status: NEGATIVE
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Result

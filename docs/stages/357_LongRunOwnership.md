@@ -1,5 +1,7 @@
 # Stage 357: the long-run distribution, wealth-dependent access, growth, and forward-looking saving
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 27 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/LongRunOwnership.lean`](../../formal/LongRunOwnership.lean).
 
 Builds on the stage-356 issuance equilibrium (definitions restated here so the file stands alone).

@@ -1,0 +1,18 @@
+'IssuanceFloorFixedPoint.floorOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.interior_stationary_iff_constant_rule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IssuanceFloorFixedPoint.unique_stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.floor_never_binds_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.floor_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.governance_fixed_point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.capped_governance_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.mixedBallot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.mixed_correspondence_not_closed_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IssuanceFloorFixedPoint.smoothed_vote_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.governance_witness_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.pure_fixed_point_may_not_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.equal_patience_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFloorFixedPoint.floor_fixed_point_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

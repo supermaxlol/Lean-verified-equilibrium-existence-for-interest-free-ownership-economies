@@ -1,0 +1,6 @@
+'GridCapacityInvestment.zero_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.slack_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.unique_bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.bottleneck_pays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

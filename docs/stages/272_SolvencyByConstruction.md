@@ -1,5 +1,7 @@
 # Stage 272 — Share claims are solvent in every state; fixed claims are not
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: output `Y s > 0`. A share claim pays `w * Y s`; a fixed claim pays `b` in every

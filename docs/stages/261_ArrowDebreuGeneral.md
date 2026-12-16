@@ -1,5 +1,7 @@
 # Stage 261 — Arrow–Debreu existence with several firms and unbounded consumption
 
+Status: PROVED
+
 Lean 4.35 / Mathlib + `GEOverlap`, 12 audited declarations, all
 `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-242 and
 stage-257 sources and the generic part of stage 260 are inlined.

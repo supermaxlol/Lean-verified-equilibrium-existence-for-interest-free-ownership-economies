@@ -1,5 +1,7 @@
 # Stage 491: EndogenousCycle
 
+Status: PROVED
+
 File: [`formal/EndogenousCycle.lean`](../../formal/EndogenousCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

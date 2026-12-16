@@ -1,5 +1,7 @@
 # Stage 661: risk-neutral and risk-averse households in one market
 
+Status: PARTIAL
+
 File: [`formal/MixedFisher.lean`](../../formal/MixedFisher.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 18 linter warnings, not errors).
 
 Stage 659 left open markets that mix risk-neutral and risk-averse households. In this stage, household k spends savings B_k > 0 on holdings z ≥ 0 of unit-supply issues. It values them by log M_k(z), where M_k is any certainty equivalent with these properties:

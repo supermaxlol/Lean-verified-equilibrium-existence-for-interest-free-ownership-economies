@@ -1,5 +1,7 @@
 # Stage 345: the boundary of a closed cap, resolved
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 32 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 335 in full and adds the results below.
 
 ## Results

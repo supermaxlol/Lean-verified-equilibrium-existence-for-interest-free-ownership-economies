@@ -1,5 +1,7 @@
 # Stage 320: Every Arrow–Debreu equilibrium can be traded with interest-free contracts
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/InterestFreeImplementation.lean`. Capstone linking the contract stages to the existence program.
 

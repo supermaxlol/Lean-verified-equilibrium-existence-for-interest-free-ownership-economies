@@ -1,5 +1,7 @@
 # Stage 867 — SeveralFundSharpness (unconditional uniqueness and monotone comparative statics for several-fund returns)
 
+Status: PROVED
+
 File: [`formal/SeveralFundSharpness.lean`](../../formal/SeveralFundSharpness.lean) (5 audited declarations; imports MultiFundUnique). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

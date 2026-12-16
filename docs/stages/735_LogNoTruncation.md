@@ -1,5 +1,7 @@
 # 735 LogNoTruncation (D4: 708 log rewards without truncation)
 
+Status: PROVED
+
 File: [`formal/LogNoTruncation.lean`](../../formal/LogNoTruncation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 2 linter warnings, not errors).
 
 Maximise the product of consumptions instead of the sum of logs. The product is continuous on the full compact

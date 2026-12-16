@@ -1,5 +1,7 @@
 # Stage 944: ClosedLoopLabour (the closed loop with unequal labour)
 
+Status: PROVED
+
 File: [`formal/ClosedLoopLabour.lean`](../../formal/ClosedLoopLabour.lean) (2 audited declarations; imports Mathlib, `ClosedLoop`, `LabourIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 927 closed the loop with equal labour. This stage allows any positive labour weights `ℓ`

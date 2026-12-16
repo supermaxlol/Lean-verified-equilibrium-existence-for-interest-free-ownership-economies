@@ -1,0 +1,12 @@
+'StrategicComputeCompetition.stratProfit_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.markup_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.spending_demand_markup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.interior_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.symmetric_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.withholding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.competitive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.binding_caps_competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.spending_demand_monopoly_degenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrategicComputeCompetition.strategic_not_cost_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]

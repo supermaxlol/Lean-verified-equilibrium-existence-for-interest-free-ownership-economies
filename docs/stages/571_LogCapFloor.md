@@ -1,5 +1,7 @@
 # Stage 571: LogCapFloor
 
+Status: PROVED
+
 File: [`formal/LogCapFloor.lean`](../../formal/LogCapFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.

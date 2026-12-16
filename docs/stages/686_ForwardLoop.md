@@ -1,5 +1,7 @@
 # Stage 686 — ForwardLoop
 
+Status: PARTIAL
+
 File: [`formal/ForwardLoop.lean`](../../formal/ForwardLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Households have log felicity and plan to horizon `N_h`. By 670/671 the optimal consumption rate is `1/(1+β a n)` for any price path. So the loop is forward-looking exactly when the setup's `γ` is `β a (N − t)`, and no within-period fixed point is needed.

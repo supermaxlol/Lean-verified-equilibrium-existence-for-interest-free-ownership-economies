@@ -1,5 +1,7 @@
 # Stage 629 — KnifeGeneral
 
+Status: PROVED
+
 File: [`formal/KnifeGeneral.lean`](../../formal/KnifeGeneral.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 15 linter warnings, not errors).
 
 **Claim.** For i.i.d. real moves with any bounded law (|X| ≤ c), mean zero and P(X ≠ 0) > 0:

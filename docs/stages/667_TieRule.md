@@ -1,5 +1,7 @@
 # Stage 667: the exact-half tie in 524's pool vote, with a fixed tie rule (closes 658's knife-edge item)
 
+Status: PROVED
+
 File: [`formal/TieRule.lean`](../../formal/TieRule.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Background: 658 settled the generic case, where no coalition holds exactly half the weight. At the knife edge the undefeated rates form an interval. Stage 653 used the tie rule "keep the anticipated rate", which depends on what households anticipate. This stage uses a fixed rule that does not: **take the lowest undefeated rate** (`cselLow`).

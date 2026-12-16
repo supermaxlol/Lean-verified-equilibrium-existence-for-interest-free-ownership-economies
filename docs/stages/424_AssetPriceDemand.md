@@ -1,5 +1,7 @@
 # Stage 424: CRRA demand in incomplete markets is continuous in asset prices
 
+Status: PROVED
+
 File: [`formal/AssetPriceDemand.lean`](../../formal/AssetPriceDemand.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits).
 
 ## Results

@@ -1,0 +1,8 @@
+'ComputeEventRevenueLedger.ledger_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.ledger_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.settled_le_owed_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.ledger_budget_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.history_discipline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.recognition_monotone_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.ledger_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.duplicate_event_double_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

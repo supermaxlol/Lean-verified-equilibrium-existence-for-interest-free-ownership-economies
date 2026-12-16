@@ -1,5 +1,7 @@
 # Stage 490: OverlapHeteroExistence
 
+Status: PROVED
+
 File: [`formal/OverlapHeteroExistence.lean`](../../formal/OverlapHeteroExistence.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

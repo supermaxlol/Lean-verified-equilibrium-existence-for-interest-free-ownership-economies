@@ -1,5 +1,7 @@
 # Stage 484: risk aversion of any strength equalises ownership in the long run
 
+Status: PROVED
+
 File: [`formal/HighRiskLimit.lean`](../../formal/HighRiskLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup

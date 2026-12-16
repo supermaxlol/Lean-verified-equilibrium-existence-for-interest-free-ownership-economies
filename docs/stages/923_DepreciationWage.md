@@ -1,5 +1,7 @@
 # Stage 923: DepreciationWage (wages, holdings and resources with depreciation)
 
+Status: PROVED
+
 File: [`formal/DepreciationWage.lean`](../../formal/DepreciationWage.lean) (2 audited declarations; imports Mathlib, `WageGrant`, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 921 closed the no-borrowing stationary state with wage grants and no depreciation. Stage

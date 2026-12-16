@@ -1,5 +1,7 @@
 # Stage 816 — AllocationVote (fund members agree on the energy allocation; a levered owner may not)
 
+Status: PROVED
+
 File: [`formal/AllocationVote.lean`](../../formal/AllocationVote.lean) (4 theorems; imports `EnergyAllocation`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

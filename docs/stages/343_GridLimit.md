@@ -1,5 +1,7 @@
 # Stage 343: optimal trades are stable under locally uniform limits (the grid route)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

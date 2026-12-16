@@ -1,5 +1,7 @@
 # Stage 482: uniqueness for every mixture of CES and CRRA households
 
+Status: PROVED
+
 File: [`formal/ComplementUniqueness.lean`](../../formal/ComplementUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

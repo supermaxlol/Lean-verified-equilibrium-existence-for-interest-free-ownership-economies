@@ -1,5 +1,7 @@
 # Stage 875 — HawkinsSimon (productive input-output matrices)
 
+Status: PROVED
+
 File: [`formal/HawkinsSimon.lean`](../../formal/HawkinsSimon.lean) (6 audited declarations; imports Mathlib only). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

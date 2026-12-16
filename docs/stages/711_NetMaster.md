@@ -1,5 +1,7 @@
 # Stage 711 — NetMaster
 
+Status: PROVED
+
 File: [`formal/NetMaster.lean`](../../formal/NetMaster.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 A1 + A2 core: 703's master loop with 705's net-income votes (`NStep`) in place of 702's `KStep`, and the retention rate given by a state rule `Λ(state, shock, s) ∈ [0,1]` instead of a constant.

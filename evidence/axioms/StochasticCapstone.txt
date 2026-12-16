@@ -1,0 +1,8 @@
+'StochasticCapstone.Assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.stochastic_crra_capstone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.floor_inessential_of_adequacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.acceptance_tests_m6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.boundaries_m6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.no_complete_stochastic_claim' depends on axioms: [propext, Classical.choice, Quot.sound]

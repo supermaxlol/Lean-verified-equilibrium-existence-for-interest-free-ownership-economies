@@ -1,5 +1,7 @@
 # Stage 615 — ShareLawConvergence
 
+Status: PROVED
+
 File: [`formal/ShareLawConvergence.lean`](../../formal/ShareLawConvergence.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 It imports 614.

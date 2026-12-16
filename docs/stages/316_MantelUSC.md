@@ -1,5 +1,7 @@
 # Stage 316: The Mantel utility is upper semicontinuous
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 20 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/MantelUSC.lean`. It contains all of stage 307 plus the new results.
 

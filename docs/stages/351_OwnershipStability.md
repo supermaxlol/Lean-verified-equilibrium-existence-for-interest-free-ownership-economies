@@ -1,5 +1,7 @@
 # Stage 351: the benchmark ownership economy has a unique, globally stable equilibrium
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Mathlib-only. The stage-259 convergence proof is inlined and localised to a closed region.
 
 Setting: households share Cobb–Douglas (log) weights `α s > 0` with `∑ α = 1` (the demand derived in stage 252, assumed in stage 250); the aggregate endowment is `ω s > 0`. Aggregate excess demand is `z q s = α s (∑ q ω) / q s − ω s`. Price adjustment is tâtonnement, `dp/dt = z p`.

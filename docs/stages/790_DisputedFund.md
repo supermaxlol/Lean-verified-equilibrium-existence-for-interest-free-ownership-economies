@@ -1,5 +1,7 @@
 # Stage 790 — DisputedFund (claims through the dispute process, inside the funded cycle)
 
+Status: PROVED
+
 File: [`formal/DisputedFund.lean`](../../formal/DisputedFund.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **Mechanism.** A claims register is part of the state. Per household it holds a status, the outstanding amount and

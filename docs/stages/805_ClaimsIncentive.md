@@ -1,5 +1,7 @@
 # Stage 805 — ClaimsIncentive (an incentive-compatible claims rule, and the cap that pays it)
 
+Status: PROVED
+
 File: [`formal/ClaimsIncentive.lean`](../../formal/ClaimsIncentive.lean) (7; imports `SustainablePayout`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 (The name differs from the existing Stage 513 `HonestClaims`, which is unchanged.)
 

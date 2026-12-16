@@ -1,5 +1,7 @@
 # Stage 271 — The shadow riskless return is below the expected return on ownership
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: stage 266 — probabilities `π s > 0` summing to one, output `Y s > 0`, state

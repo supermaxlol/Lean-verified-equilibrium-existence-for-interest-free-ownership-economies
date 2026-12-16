@@ -1,5 +1,7 @@
 # Stage 796 — RecurrentFloor (the reserve floor without output in every state; least formation contribution)
 
+Status: PROVED
+
 File: [`formal/RecurrentFloor.lean`](../../formal/RecurrentFloor.lean) (7). Status: **compiled** (fresh build of the release in CI: 0 errors, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

@@ -1,6 +1,8 @@
 # Stage 485: mixed payout does not always equalise under strongly convex costs
 
-File: [`formal/PowerTrap.lean`](../../formal/PowerTrap.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
+Status: NEGATIVE
+
+File: [`formal/PowerTrap.lean`](../../formal/PowerTrap.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
 
 ## Setup
 This is the stage 476/479 mixed-payout dynamic. Household `i` keeps the fraction `k_i = lam + (1 − lam) x_i` of its own contribution's output. It adds `g(k_i)` to its holdings, where `g(k) = (bk)^r`. Stage 479 proved equalisation when `lam (lam^{−r} − 1) < 1`. The region `lam (lam^{−r} − 1) ≥ 1` was open.

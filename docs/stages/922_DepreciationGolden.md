@@ -1,5 +1,7 @@
 # Stage 922: DepreciationGolden (the return on capital with depreciation)
 
+Status: PROVED
+
 File: [`formal/DepreciationGolden.lean`](../../formal/DepreciationGolden.lean) (7 audited declarations; imports Mathlib, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 916 had no depreciation. Here a fraction `δ ≥ 0` of capital wears out each date, so

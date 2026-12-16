@@ -1,5 +1,7 @@
 # Stage 407: production chosen at every date
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleProduction.lean`](../../formal/CycleProduction.lean).
 
 ## What is proved

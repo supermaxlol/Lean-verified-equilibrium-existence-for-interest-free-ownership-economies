@@ -1,5 +1,7 @@
 # Stage 938: SavingRate (the saving rate and the consumption share)
 
+Status: PROVED
+
 File: [`formal/SavingRate.lean`](../../formal/SavingRate.lean) (2 audited declarations; imports Mathlib, `CapitalOutput`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the stationary state of Stages 922 and 923 the economy invests `δ K` each date to replace wear

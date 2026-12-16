@@ -1,5 +1,7 @@
 # Stage 594: KnifeReturn (knife-edge recurrence at the step scale)
 
+Status: PROVED
+
 File: [`formal/KnifeReturn.lean`](../../formal/KnifeReturn.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 Setting: iid periods on a finite state space, one-period log ratio f with E f = 0 (the knife edge, stage 557),

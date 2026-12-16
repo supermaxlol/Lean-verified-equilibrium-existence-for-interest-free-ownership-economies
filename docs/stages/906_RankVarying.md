@@ -1,5 +1,7 @@
 # Stage 906 — RankVarying (rank order under a changing issuance rule)
 
+Status: PROVED
+
 File: [`formal/RankVarying.lean`](../../formal/RankVarying.lean) (3 audited declarations; imports Mathlib, `VaryingJoint`, `RankStrict`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 897 and 901 proved rank order is kept when `λ` is fixed. Here `λ_t` may change every date,

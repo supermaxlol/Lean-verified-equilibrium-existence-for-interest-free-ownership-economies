@@ -1,5 +1,7 @@
 # Stage 876 — SelfReproduction (the physical and price core of a reproducing economy)
 
+Status: PROVED
+
 File: [`formal/SelfReproduction.lean`](../../formal/SelfReproduction.lean) (7 audited declarations; imports Mathlib only). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

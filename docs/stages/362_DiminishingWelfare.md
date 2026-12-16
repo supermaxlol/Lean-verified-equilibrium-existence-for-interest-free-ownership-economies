@@ -1,5 +1,7 @@
 # Stage 362: diminishing marginal utility — why the distribution of ownership matters
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/DiminishingWelfare.lean`](../../formal/DiminishingWelfare.lean).
 
 Stage 250 shows that consumption shares equal ownership (wealth) shares, so with total

@@ -1,5 +1,7 @@
 # Stage 957: WorkersInelastic (wage-only households: labour weights derived)
 
+Status: PROVED
+
 File: [`formal/WorkersInelastic.lean`](../../formal/WorkersInelastic.lean) (4 audited declarations; imports Mathlib, `LabourIncomeEffect`, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 925 and 944 took labour weights `ℓ i` as given. Using the choice of Stage 953, a household

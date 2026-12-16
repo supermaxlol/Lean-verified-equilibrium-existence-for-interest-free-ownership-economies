@@ -1,5 +1,7 @@
 # Stage 820 — TrancheFromProduction (the dividend, the seller's valuation and the tranche price from production)
 
+Status: PROVED
+
 File: [`formal/TrancheFromProduction.lean`](../../formal/TrancheFromProduction.lean) (7 theorems; imports TrancheContract). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

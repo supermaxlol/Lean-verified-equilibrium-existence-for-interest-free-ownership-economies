@@ -1,5 +1,7 @@
 # Stage 869 — PerfectForesightOwnershipPath (cross-period perfect-foresight ownership–storage equilibrium and intertemporal asset pricing)
 
+Status: PROVED
+
 File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (6 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

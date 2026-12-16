@@ -1,5 +1,7 @@
 # Stage 955: UnequalSaveClosed (unequal saving fractions under pro-rata issuance: closed form)
 
+Status: PROVED
+
 File: [`formal/UnequalSaveClosed.lean`](../../formal/UnequalSaveClosed.lean) (3 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 939 to 942 assumed tied savers save the same fraction. Here each household saves its own

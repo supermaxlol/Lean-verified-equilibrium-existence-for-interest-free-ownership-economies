@@ -1,0 +1,15 @@
+'StochasticComputeDispatch.dispatchS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.capTot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.meanS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.shortfallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.dispatch_optimal_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.expected_cost_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.shortfall_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.price_state_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.flexibility_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.idle_decomposition_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.expected_dispatch_not_feasible_dispatch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeDispatch.ties_unpinned_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]

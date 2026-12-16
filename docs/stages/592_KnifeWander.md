@@ -1,5 +1,7 @@
 # Stage 592: KnifeWander
 
+Status: PROVED
+
 File: [`formal/KnifeWander.lean`](../../formal/KnifeWander.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

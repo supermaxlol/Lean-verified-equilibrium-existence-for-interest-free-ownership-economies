@@ -1,0 +1,8 @@
+'InfiniteCapstone.InfiniteAssumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.basinEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.basin_shares_eq_sharePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.infinite_capstone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.acceptance_tests_m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.boundaries_m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.capstone_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.infinite_capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,7 @@
 # Stage 892 — TwoHouseholdRate (how fast the two-household joint path converges)
 
+Status: PROVED
+
 File: [`formal/TwoHouseholdRate.lean`](../../formal/TwoHouseholdRate.lean) (9 audited declarations; imports Mathlib, `TwoHouseholdJoint`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 888 proved that the two-household joint path converges to one resting share. It gave no

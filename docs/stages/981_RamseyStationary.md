@@ -1,5 +1,7 @@
 # Stage 981: RamseyStationary (staying at the patient stationary stock is optimal, with partial depreciation)
 
+Status: PROVED
+
 File: [`formal/RamseyStationary.lean`](../../formal/RamseyStationary.lean) (5 audited declarations; imports Mathlib, `RamseySufficient`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 980. Let `k* = K*_δ` (Stage 937) and `c* = A k*^α - δ k*`.

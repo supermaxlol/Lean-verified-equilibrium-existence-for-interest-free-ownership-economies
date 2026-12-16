@@ -1,5 +1,7 @@
 # Stage 693 — EZBest
 
+Status: PROVED
+
 File: [`formal/EZBest.lean`](../../formal/EZBest.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 The best portfolio for 677's weighted certainty equivalent (677 open item).

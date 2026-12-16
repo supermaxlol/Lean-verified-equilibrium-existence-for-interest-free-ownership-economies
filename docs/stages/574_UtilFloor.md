@@ -1,5 +1,7 @@
 # Stage 574: UtilFloor
 
+Status: PROVED
+
 File: [`formal/UtilFloor.lean`](../../formal/UtilFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

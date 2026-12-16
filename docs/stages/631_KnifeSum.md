@@ -1,5 +1,7 @@
 # Stage 631 — KnifeSum
 
+Status: PROVED
+
 File: [`formal/KnifeSum.lean`](../../formal/KnifeSum.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 **Claim.** Any i.i.d. real moves: if ∑ₙ P(|S_n| < ε) = ∞ then a.s. |S_n| < 2ε infinitely often.

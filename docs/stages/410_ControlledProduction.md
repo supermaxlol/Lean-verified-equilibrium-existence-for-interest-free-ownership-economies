@@ -1,5 +1,7 @@
 # Stage 410 (draft): control with economic effect
 
+Status: PROVED
+
 File: [`formal/ControlledProduction.lean`](../../formal/ControlledProduction.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Model

@@ -1,5 +1,7 @@
 # Stage 581: UniformPatience
 
+Status: PROVED
+
 File: [`formal/UniformPatience.lean`](../../formal/UniformPatience.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 Label: **proved**, under the assumptions below.

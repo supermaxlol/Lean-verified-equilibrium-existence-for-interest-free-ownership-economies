@@ -1,0 +1,12 @@
+'VoluntaryComputeRiskPool.Pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.Participates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.pooling_gain_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.participation_iff_premium_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.pool_funds_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.idiosyncratic_vs_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.honesty_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.pool_size_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoluntaryComputeRiskPool.voluntary_pool_excludes_worst_risks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VoluntaryComputeRiskPool.pool_not_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]

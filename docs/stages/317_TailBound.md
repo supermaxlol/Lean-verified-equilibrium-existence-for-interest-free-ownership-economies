@@ -1,5 +1,7 @@
 # Stage 317: Exponential tail bounds for the intermediation buffer
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/TailBound.lean`. Sharpens stage 311 (Chebyshev).
 

@@ -1,5 +1,7 @@
 # Stage 347: unique demand for the weight p_k
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 45 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 336 (the Afriat construction for slowly varying weights) and stage 339 (the explicit `L`, `F`) in full, and adds the results below.
 
 ## Results

@@ -1,8 +1,10 @@
 # Stage 590: ManyTrap
 
+Status: NEGATIVE
+
 File: [`formal/ManyTrap.lean`](../../formal/ManyTrap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx; 1 linter warning, not errors).
 
-Label: **proved**, under the assumptions below.
+Label: **NEGATIVE**, under the assumptions below.
 
 **A persistent lead for n households above the local value, and the n-household bracket.** Power costs
 `g(k) = (b k)^r`, mixed payout rule `k_i = lam + (1 − lam) x_i`, `m = n − 1`,

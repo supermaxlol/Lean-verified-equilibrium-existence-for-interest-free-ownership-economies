@@ -1,5 +1,7 @@
 # Stage 608: with every household contributing, shares forget their start
 
+Status: PARTIAL
+
 File: [`formal/ContribContraction.lean`](../../formal/ContribContraction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 It imports stage 531

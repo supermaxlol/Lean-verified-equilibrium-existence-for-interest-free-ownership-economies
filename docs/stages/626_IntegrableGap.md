@@ -1,5 +1,7 @@
 # Stage 626 — IntegrableGap
 
+Status: PROVED
+
 File: [`formal/IntegrableGap.lean`](../../formal/IntegrableGap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 Unbounded log returns. Driving a non-contributor out needs only a one-sided drift of its cumulative log-return gap

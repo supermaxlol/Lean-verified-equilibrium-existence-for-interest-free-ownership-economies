@@ -1,5 +1,7 @@
 # Stage 334: Debreu's consumer with price-dependent weights (exploratory)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 24 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

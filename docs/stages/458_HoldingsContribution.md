@@ -1,5 +1,7 @@
 # Stage 458: contributions that depend on current holdings
 
+Status: PROVED
+
 File: [`formal/HoldingsContribution.lean`](../../formal/HoldingsContribution.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

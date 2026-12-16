@@ -1,0 +1,13 @@
+'ContractGovernanceCorrespondence.RuleSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.ruleAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.admissibleContracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.governanceBR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.midpointConstitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.fixed_rule_esc_determinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.governanceBR_finite_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.contract_lifecycle_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.restricted_rule_regressions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContractGovernanceCorrespondence.no_fake_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractGovernanceCorrespondence.governance_not_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]

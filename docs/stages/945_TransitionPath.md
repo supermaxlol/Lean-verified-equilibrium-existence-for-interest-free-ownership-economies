@@ -1,5 +1,7 @@
 # Stage 945: TransitionPath (convergence of capital from any starting stock)
 
+Status: PARTIAL
+
 File: [`formal/TransitionPath.lean`](../../formal/TransitionPath.lean) (6 audited declarations; imports Mathlib, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 This is the first transition result for the capital stock. Take full depreciation, `δ = 1`, and

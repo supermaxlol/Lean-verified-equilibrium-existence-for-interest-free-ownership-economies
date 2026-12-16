@@ -1,5 +1,7 @@
 # Stage 967: ManySaverReduce (many savers: the stationary split reduces to one number)
 
+Status: PROVED
+
 File: [`formal/ManySaverReduce.lean`](../../formal/ManySaverReduce.lean) (5 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 There are `n` households. Household `i` saves the fixed fraction `κ_i > 0`. New issuance grows the

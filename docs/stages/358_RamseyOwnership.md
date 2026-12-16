@@ -1,5 +1,7 @@
 # Stage 358: the Ramsey rule is paid by ownership, not by a loan
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RamseyOwnership.lean`](../../formal/RamseyOwnership.lean).
 
 The Euler (Ramsey) condition for consumption, `u'(C_t) = β R u'(C_{t+1})`, says that waiting

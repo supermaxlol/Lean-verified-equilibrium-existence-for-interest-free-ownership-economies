@@ -1,5 +1,7 @@
 # Stage 849 — ConcaveSMDImpossibility (exact concave decomposition fails for continuous non-Lipschitz excess demand)
 
+Status: NEGATIVE
+
 File: [`formal/ConcaveSMDImpossibility.lean`](../../formal/ConcaveSMDImpossibility.lean) (6 audited declarations; imports ConcaveRevealed). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

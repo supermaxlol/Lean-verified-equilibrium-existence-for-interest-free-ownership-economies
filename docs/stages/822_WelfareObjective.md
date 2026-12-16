@@ -1,5 +1,7 @@
 # Stage 822 — WelfareObjective (the welfare objective, and the test that maximises it)
 
+Status: PROVED
+
 File: [`formal/WelfareObjective.lean`](../../formal/WelfareObjective.lean) (5 theorems; imports ChosenContributions, EvidenceMechanism). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

@@ -1,5 +1,7 @@
 # Stage 677: long-horizon Epstein–Zin saving with time-varying prices and dependent states (676's open item)
 
+Status: PARTIAL
+
 File: [`formal/EZHorizonHist.lean`](../../formal/EZHorizonHist.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 - **(i) `dated_value`.** Prices, payoffs and the certainty equivalent may change by date. With m_n the best certainty equivalent per unit spent when n periods are left:

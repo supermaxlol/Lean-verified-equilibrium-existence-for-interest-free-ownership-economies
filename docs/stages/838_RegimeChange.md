@@ -1,5 +1,7 @@
 # Stage 838 — RegimeChange (the constitution across a change of primitives)
 
+Status: PROVED
+
 File: [`formal/RegimeChange.lean`](../../formal/RegimeChange.lean) (4 theorems; imports UnifiedConstitution, ConstitutionTransition). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

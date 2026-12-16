@@ -1,5 +1,7 @@
 # 733 MarkovCoeff (D2: 719 for ρ ≠ 0 under random reaction)
 
+Status: PARTIAL
+
 File: [`formal/MarkovCoeff.lean`](../../formal/MarkovCoeff.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 Root recursion `B_0 = 1`, `B_{n+1}(e) = 1 + M_e[B_n]`, where `M_e` is the certainty-equivalent operator of the

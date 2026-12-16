@@ -1,5 +1,7 @@
 # Stage 439: new issuance as a canonical-state transition (the 435 share law derived)
 
+Status: PROVED
+
 File: [`formal/GrowingState.lean`](../../formal/GrowingState.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
 
 ## Setup

@@ -1,0 +1,15 @@
+'RiskAdjustedComputeEquityValuation.equityValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.bookValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.ownerClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.value_state_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.value_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.covariance_discount_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiskAdjustedComputeEquityValuation.book_vs_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.issue_price_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.return_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedComputeEquityValuation.expected_discounting_overstates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiskAdjustedComputeEquityValuation.value_not_liquidity' depends on axioms: [propext, Classical.choice, Quot.sound]

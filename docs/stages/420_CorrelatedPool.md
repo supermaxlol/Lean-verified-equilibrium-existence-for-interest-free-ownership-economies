@@ -1,5 +1,7 @@
 # Stage 420: correlated losses and the limits of pooling
 
+Status: PROVED
+
 File: [`formal/CorrelatedPool.lean`](../../formal/CorrelatedPool.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Results

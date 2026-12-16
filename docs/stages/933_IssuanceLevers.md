@@ -1,5 +1,7 @@
 # Stage 933: IssuanceLevers (what the issuance rule controls)
 
+Status: PROVED
+
 File: [`formal/IssuanceLevers.lean`](../../formal/IssuanceLevers.lean) (4 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the single-saver state of Stages 909 and 910, each non-saver holds the floor

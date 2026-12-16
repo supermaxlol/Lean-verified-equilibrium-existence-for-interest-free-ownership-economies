@@ -1,5 +1,7 @@
 # Stage 435: long-run ownership convergence under mixed distribution rules
 
+Status: PROVED
+
 File: [`formal/ShareConvergence.lean`](../../formal/ShareConvergence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
 
 ## Setup

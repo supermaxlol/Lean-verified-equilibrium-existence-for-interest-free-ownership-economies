@@ -1,5 +1,7 @@
 # Stage 916: ModifiedGoldenRule (the return on capital from production)
 
+Status: PROVED
+
 File: [`formal/ModifiedGoldenRule.lean`](../../formal/ModifiedGoldenRule.lean) (4 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Output `A K^α`, `0 < α < 1`; gross return `R(K) = 1 + α A K^(α - 1)`.

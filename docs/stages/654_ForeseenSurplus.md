@@ -1,5 +1,7 @@
 # Stage 654: ForeseenSurplus
 
+Status: PARTIAL
+
 File: [`formal/ForeseenSurplus.lean`](../../formal/ForeseenSurplus.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Question (510 limit):** In stage 510 a household saves foreseeing next period's pooled portfolio income, but not its share of next period's founders' surplus. Does the cycle still work when the surplus is foreseen too?

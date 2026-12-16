@@ -1,0 +1,15 @@
+'RegimeComparisonFrame.same_economy_shadow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.restriction_recovers_r0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.restriction_governed_recovers_r0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.r0_lifts_to_banned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.replacement_preserves_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.replacement_changes_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.replacement_funding_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.replacement_not_equilibrium_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.regime_comparison_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.Regime' does not depend on any axioms
+'RegimeComparisonFrame.SameEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.replacementShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.bannedTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.equityReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.Regime.flag' does not depend on any axioms

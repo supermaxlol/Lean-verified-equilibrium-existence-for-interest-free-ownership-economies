@@ -1,5 +1,7 @@
 # Stage 942: TieNoMixing (without equal issuance, the starting split persists)
 
+Status: NEGATIVE
+
 File: [`formal/TieNoMixing.lean`](../../formal/TieNoMixing.lean) (2 audited declarations; imports Mathlib, `TieConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 940's convergence needs the equal part of issuance, `c = (1 - λ) γ / n > 0`. This stage

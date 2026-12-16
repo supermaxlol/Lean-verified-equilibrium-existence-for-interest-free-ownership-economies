@@ -1,5 +1,7 @@
 # Stage 870 — CESGrossSubstitutesBoundary (endogenous gross substitutes from CES preferences and the sharp σ = 1 boundary)
 
+Status: PROVED
+
 File: [`formal/CESGrossSubstitutesBoundary.lean`](../../formal/CESGrossSubstitutesBoundary.lean) (7 audited declarations; imports IntegratedMonetaryFX). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

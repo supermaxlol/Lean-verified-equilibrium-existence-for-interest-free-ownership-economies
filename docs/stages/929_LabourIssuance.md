@@ -1,5 +1,7 @@
 # Stage 929: LabourIssuance (issuance weighted by labour)
 
+Status: PROVED
+
 File: [`formal/LabourIssuance.lean`](../../formal/LabourIssuance.lean) (4 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 909's issuance gives the fraction `λ` of new shares pro rata and the rest in equal parts.

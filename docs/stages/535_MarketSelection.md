@@ -1,5 +1,7 @@
 # Stage 535: MarketSelection
 
+Status: PROVED
+
 File: [`formal/MarketSelection.lean`](../../formal/MarketSelection.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

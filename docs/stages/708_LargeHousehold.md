@@ -1,5 +1,7 @@
 # Stage 708 — LargeHousehold
 
+Status: NEGATIVE
+
 File: [`formal/LargeHousehold.lean`](../../formal/LargeHousehold.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 695's open item: environments reacting to the SIZE of the household's position. Answer: homotheticity FAILS.

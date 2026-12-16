@@ -1,5 +1,7 @@
 # Stage 336: the weight `w q = q_k` reduces to a one-variable inequality
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 19 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

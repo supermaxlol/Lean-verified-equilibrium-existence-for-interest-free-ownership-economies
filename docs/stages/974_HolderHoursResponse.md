@@ -1,5 +1,7 @@
 # Stage 974: HolderHoursResponse (how the holder's hours respond to workers' hours and to capital income)
 
+Status: PROVED
+
 File: [`formal/HolderHoursResponse.lean`](../../formal/HolderHoursResponse.lean) (4 audited declarations; imports Mathlib, `HolderFixedPoint`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting of Stage 965: wage `w > 0`, capital income per unit of labour `ρ`, leisure weight

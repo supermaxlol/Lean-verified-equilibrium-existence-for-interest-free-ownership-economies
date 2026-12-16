@@ -1,5 +1,7 @@
 # Stage 941: TieLimitShares (where tied savers end up)
 
+Status: PROVED
+
 File: [`formal/TieLimitShares.lean`](../../formal/TieLimitShares.lean) (3 audited declarations; imports Mathlib, `TieConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 On Stage 940's path, with `S` nonempty, `γ > 0` and `λ < 1`:

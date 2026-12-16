@@ -1,0 +1,13 @@
+'OptimalComputeRetentionPayout.retentionRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.RetentionPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.payoutShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.optimal_retention_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.reserve_first_constrains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.payout_crowds_investment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.sustainable_payout_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.median_vs_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.retention_reserve_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalComputeRetentionPayout.full_payout_unfunds_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalComputeRetentionPayout.retention_not_rescue' depends on axioms: [propext, Classical.choice, Quot.sound]

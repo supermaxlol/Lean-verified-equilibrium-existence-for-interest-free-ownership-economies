@@ -1,5 +1,7 @@
 # Stage 523: ScaleLaw
 
+Status: PROVED
+
 File: [`formal/ScaleLaw.lean`](../../formal/ScaleLaw.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

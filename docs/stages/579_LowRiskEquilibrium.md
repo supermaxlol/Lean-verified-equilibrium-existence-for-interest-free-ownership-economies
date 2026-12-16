@@ -1,5 +1,7 @@
 # Stage 579: LowRiskEquilibrium
 
+Status: PROVED
+
 File: [`formal/LowRiskEquilibrium.lean`](../../formal/LowRiskEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 11 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

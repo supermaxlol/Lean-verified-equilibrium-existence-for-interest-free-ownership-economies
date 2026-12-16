@@ -1,5 +1,7 @@
 # Stage 460: productivity that depends on the distribution rule
 
+Status: PROVED
+
 File: [`formal/RuleProductivity.lean`](../../formal/RuleProductivity.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Setup

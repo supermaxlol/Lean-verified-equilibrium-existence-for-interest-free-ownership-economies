@@ -1,5 +1,7 @@
 # Stage 824 — GeneralEvidence (the best test exists for any continuous evidence technology)
 
+Status: PROVED
+
 File: [`formal/GeneralEvidence.lean`](../../formal/GeneralEvidence.lean) (5 theorems; imports WelfareObjective). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

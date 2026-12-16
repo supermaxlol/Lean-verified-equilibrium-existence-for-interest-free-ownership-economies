@@ -1,5 +1,7 @@
 # Stage 323: Mantel for any endowments bounded away from zero
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/MantelAnyEndow.lean`. Stage 312's development plus a new section.
 

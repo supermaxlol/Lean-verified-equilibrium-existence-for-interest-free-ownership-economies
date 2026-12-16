@@ -1,5 +1,7 @@
 # Stage 303: The price of profit sharing under costly verification
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

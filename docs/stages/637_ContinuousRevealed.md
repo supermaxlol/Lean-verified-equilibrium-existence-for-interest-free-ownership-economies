@@ -1,5 +1,7 @@
 # Stage 637 — ContinuousRevealed
 
+Status: PROVED
+
 File: [`formal/ContinuousRevealed.lean`](../../formal/ContinuousRevealed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 **Claim.** On the ε-interior P of the price simplex, every Walras excess demand z bounded by M is the sum of n budget-exhausting Debreu trades x_k(p) = w_k(p)(e_k − p_k p), and each x_k(p) maximises a CONTINUOUS (Lipschitz, constant |S|/ε), monotone, quasi-concave utility

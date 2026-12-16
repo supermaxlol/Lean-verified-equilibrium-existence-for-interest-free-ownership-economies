@@ -15,3 +15,5 @@ Status: **PARTIAL. One theorem in which enterprises, cross-holdings, factor choi
 ## Not claimed
 
 That `π` and `w` are determined here; they are given, as in Stage 876.
+
+Update (Stage 1120): at the stationary state, `π = 1/β - 1` is set by owners' saving rule and `w` by a numeraire basket; both are unique. Hours inside the network are still not joined.

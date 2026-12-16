@@ -1,5 +1,7 @@
 # Stage 705 — NetVote
 
+Status: PARTIAL
+
 File: [`formal/NetVote.lean`](../../formal/NetVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes 702's item "votes compare installed payoff gross of cost and outside claims": voters now compare incomes that include installed cash flow net of operating cost and outside claims, `max(R−oc,0)·cut ω`.

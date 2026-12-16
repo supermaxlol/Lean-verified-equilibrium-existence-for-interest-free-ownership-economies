@@ -1,5 +1,7 @@
 # Stage 337: consumer-specific endowment floors
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 44 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

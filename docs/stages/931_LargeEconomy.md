@@ -1,5 +1,7 @@
 # Stage 931: LargeEconomy (many households)
 
+Status: PROVED
+
 File: [`formal/LargeEconomy.lean`](../../formal/LargeEconomy.lean) (4 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 909 and 928 give closed forms that depend on the number of households `n`. This stage

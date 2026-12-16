@@ -1,5 +1,7 @@
 # Stage 980: RamseySufficient (Euler plus transversality is enough for optimality, with partial depreciation)
 
+Status: PROVED
+
 File: [`formal/RamseySufficient.lean`](../../formal/RamseySufficient.lean) (3 audited declarations; imports Mathlib, `RamseyConcave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979), log utility, discount `0 < β < 1`. A path of

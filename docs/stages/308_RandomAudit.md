@@ -1,5 +1,7 @@
 # Stage 308: Random audits (Mookherjee–Png) and interest-free contracts
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

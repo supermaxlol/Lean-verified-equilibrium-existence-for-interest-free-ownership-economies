@@ -1,5 +1,7 @@
 # Stage 868 — LogPlusOverlapBoundary (sharp RRA = 1 uniqueness boundary and 3-equilibrium multiplicity for RRA > 1)
 
+Status: NEGATIVE
+
 File: [`formal/LogPlusOverlapBoundary.lean`](../../formal/LogPlusOverlapBoundary.lean) (5 audited declarations; imports UniquenessBoundaries). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

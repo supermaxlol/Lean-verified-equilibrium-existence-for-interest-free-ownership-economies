@@ -1,5 +1,7 @@
 # Stage 671: long-horizon log saving with time-varying prices and dependent states (670's open items)
 
+Status: PROVED
+
 File: [`formal/LogHorizonHist.lean`](../../formal/LogHorizonHist.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 This is stage 670 with every input allowed to depend on the history of past states: probabilities, payoffs, prices, and the best log return per unit spent with its portfolio z*. That covers time-varying prices (the history length is the date), Markov states, and any other dependence that does not react to the household's own plan.

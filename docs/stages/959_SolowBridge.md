@@ -1,5 +1,7 @@
 # Stage 959: SolowBridge (the optimal path is a fixed-share path)
 
+Status: PROVED
+
 File: [`formal/SolowBridge.lean`](../../formal/SolowBridge.lean) (3 audited declarations; imports Mathlib, `SolowConverge`, `TransitionPath`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 945 solved the optimal path when capital wears out fully (`δ = 1`). Stages 951 and 952 studied

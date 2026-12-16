@@ -1,5 +1,7 @@
 # Stage 977: JointUnique (the stationary state with chosen labour is unique)
 
+Status: PROVED
+
 File: [`formal/JointUnique.lean`](../../formal/JointUnique.lean) (1 audited declarations; imports Mathlib, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 966 built one joint stationary state: capital per unit of labour `k* = K*_δ`, and total

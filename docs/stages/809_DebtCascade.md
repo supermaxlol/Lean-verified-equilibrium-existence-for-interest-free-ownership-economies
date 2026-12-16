@@ -1,5 +1,7 @@
 # Stage 809 — DebtCascade (a shock passes down a debt chain; ownership carries no default downstream)
 
+Status: PROVED
+
 File: [`formal/DebtCascade.lean`](../../formal/DebtCascade.lean) (6 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

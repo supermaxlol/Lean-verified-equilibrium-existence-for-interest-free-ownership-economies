@@ -1,5 +1,7 @@
 # Stage 606: a monotone, quasi-concave utility for each Debreu consumer, any bounded excess demand
 
+Status: PROVED
+
 File: [`formal/RevealedUtility.lean`](../../formal/RevealedUtility.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 It imports stage 372

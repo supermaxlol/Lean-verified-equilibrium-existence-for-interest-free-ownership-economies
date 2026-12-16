@@ -1,5 +1,7 @@
 # Stage 411 (draft): protection pricing, moral hazard, verification
 
+Status: PROVED
+
 File: [`formal/ProtectionIncentives.lean`](../../formal/ProtectionIncentives.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Model

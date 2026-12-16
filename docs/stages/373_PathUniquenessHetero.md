@@ -1,5 +1,7 @@
 # Stage 373: a unique two-period path with heterogeneous patience and `γ ≠ 1`
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessHetero.lean`](../../formal/PathUniquenessHetero.lean).
 
 Stage 370 proved uniqueness of the finite-horizon equilibrium path of stage 364 for log utility,

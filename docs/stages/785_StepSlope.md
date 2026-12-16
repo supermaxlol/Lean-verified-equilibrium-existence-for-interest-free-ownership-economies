@@ -1,5 +1,7 @@
 # Stage 785 — StepSlope: step uniqueness without the monotone ratio
 
+Status: PARTIAL
+
 File: [`formal/StepSlope.lean`](../../formal/StepSlope.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 656/665 prove the foreseen-surplus step of 654 unique when the ratio `r(A) = c(A)/a(A)` does not fall. Under

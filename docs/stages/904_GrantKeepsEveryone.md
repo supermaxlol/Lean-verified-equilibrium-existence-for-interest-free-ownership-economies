@@ -1,5 +1,7 @@
 # Stage 904 — GrantKeepsEveryone (the equal grant keeps every household in)
 
+Status: PROVED
+
 File: [`formal/GrantKeepsEveryone.lean`](../../formal/GrantKeepsEveryone.lean) (3 audited declarations; imports Mathlib, `NoGrantConcentration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 903 showed that without the grant (`λ = 1`) a less patient household's share goes to zero.

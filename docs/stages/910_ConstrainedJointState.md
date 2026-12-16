@@ -1,5 +1,7 @@
 # Stage 910: ConstrainedJointState (the joined no-borrowing state)
 
+Status: PARTIAL
+
 File: [`formal/ConstrainedJointState.lean`](../../formal/ConstrainedJointState.lean) (1 audited declarations; imports Mathlib, `StationaryHolder`, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `constrained_joint_state`: in one statement, Stage 908's optimal plans (the most patient

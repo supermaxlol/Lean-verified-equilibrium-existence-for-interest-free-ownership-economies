@@ -1,5 +1,7 @@
 # Stage 255 — Stability of price adjustment under the weak axiom
 
+Status: OPEN
+
 Lean 4.35 / Mathlib, 6 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: excess demand `z` with Walras' law and the weak axiom (the form used by

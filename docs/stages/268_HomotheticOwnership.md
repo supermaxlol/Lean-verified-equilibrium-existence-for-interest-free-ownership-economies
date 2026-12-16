@@ -1,5 +1,7 @@
 # Stage 268 — Ownership implements the complete-markets equilibrium for homothetic utility
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
 no errors, no warnings.
 

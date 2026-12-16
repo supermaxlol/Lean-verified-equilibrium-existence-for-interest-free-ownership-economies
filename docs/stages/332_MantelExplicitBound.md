@@ -1,5 +1,7 @@
 # Stages 332–333: an explicit endowment bound, and when no rescaling is needed
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 41 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results

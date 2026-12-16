@@ -1,5 +1,7 @@
 # Stage 295: boundary allocations for log and CRRA with p < 0
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

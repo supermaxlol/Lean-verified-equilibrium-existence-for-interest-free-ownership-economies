@@ -1,0 +1,20 @@
+'EndogenousIncomeExpenditureSaving.distShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.incomeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.marginalSavingRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.savingOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.savingsAgg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.expenditureOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.income_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.savings_nonneg_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.expenditure_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.distribution_meets_spending' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousIncomeExpenditureSaving.income_clause_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousIncomeExpenditureSaving.saving_weights_not_identified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousIncomeExpenditureSaving.distribution_cannot_absorb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousIncomeExpenditureSaving.income_saving_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

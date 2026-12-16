@@ -1,5 +1,7 @@
 # Stage 865 — AlphaFairOwnershipDistribution (α-fair social welfare and indivisible share-lot fair division)
 
+Status: PROVED
+
 File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (7 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

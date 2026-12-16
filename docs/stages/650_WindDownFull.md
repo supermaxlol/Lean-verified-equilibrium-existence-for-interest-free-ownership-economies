@@ -1,5 +1,7 @@
 # Stage 650: WindDownFull
 
+Status: PROVED
+
 File: [`formal/WindDownFull.lean`](../../formal/WindDownFull.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Question:** After stage 649, do stage 524's tilt and pool layers still hold on the failure payoffs?

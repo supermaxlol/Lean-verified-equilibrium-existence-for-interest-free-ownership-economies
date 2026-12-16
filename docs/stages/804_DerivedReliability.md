@@ -1,5 +1,7 @@
 # Stage 804 — DerivedReliability (the productive probability derived from production and evidence)
 
+Status: PROVED
+
 File: [`formal/DerivedReliability.lean`](../../formal/DerivedReliability.lean) (4; imports `ExpectedFloor`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

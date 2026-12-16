@@ -1,5 +1,7 @@
 # Stage 379: a continuous, monotone, quasi-concave utility for each Debreu consumer, for continuous excess demand
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousUtility.lean`](../../formal/ContinuousUtility.lean).
 
 Stage 372 decomposed a continuous Walras excess demand into `n` trades `x_k` (the Debreu

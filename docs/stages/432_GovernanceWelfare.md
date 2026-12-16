@@ -1,5 +1,7 @@
 # Stage 432: welfare comparison of distribution rules
 
+Status: PROVED
+
 File: [`formal/GovernanceWelfare.lean`](../../formal/GovernanceWelfare.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Results

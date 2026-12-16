@@ -1,5 +1,7 @@
 # Stage 641 — WindowDependent
 
+Status: PARTIAL
+
 File: [`formal/WindowDependent.lean`](../../formal/WindowDependent.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 8 linter warnings, not errors).
 
 **Relation to 622:** stage 622 `EnvStationary` already closed dependent windows a.s. and in law (Loynes–Brandt). This stage is its PATHWISE complement: every statement holds on each individual path, under explicit recurrence conditions on that path.

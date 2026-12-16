@@ -1,5 +1,7 @@
 # Stage 1099: VerificationAtlas (verification, replication and empirical-boundary atlas)
 
+Status: PARTIAL
+
 File: [`formal/VerificationAtlas.lean`](../../formal/VerificationAtlas.lean) (26 audited declarations; imports Mathlib, `EscPrimitives`, `EvidenceAdmission`, `FinancingClaims`, `DisputeFinality`, `MarkovShocks`, `BeliefPrices`, `DynamicIncomplete`, `RiskWelfare`, `StochasticBoundaries`, `EvidenceEconomy`, `EvidenceCost`, `OptimalAudit`, `CorrelatedAttesters`, `ReputationAttestation`, `ProductionChains`, `CapacityReplacement`, `SectorInvestment`, `NetworkResilience`, `GovernanceWelfareTheorem`, `AccessFinance`, `ConstitutionComparison`, `ErrorBounds`, `IntervalParameters`, `SoftwareRefinement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 **Results.**

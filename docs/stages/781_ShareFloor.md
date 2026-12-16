@@ -1,5 +1,7 @@
 # Stage 781 — ShareFloor: household savings floor with no bound on the voted pooling rate (688, unconditional case)
 
+Status: PARTIAL
+
 File: [`formal/ShareFloor.lean`](../../formal/ShareFloor.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What 778 left open

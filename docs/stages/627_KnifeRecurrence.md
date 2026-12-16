@@ -1,5 +1,7 @@
 # Stage 627 — KnifeRecurrence (finite-state Chung–Fuchs)
 
+Status: PROVED
+
 File: [`formal/KnifeRecurrence.lean`](../../formal/KnifeRecurrence.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 8 linter warnings, not errors).
 
 **Statement.** Take i.i.d. periods with finitely many states and a one-period log ratio `f` with mean zero, where some move `f s ≠ 0` has positive probability. Then almost surely, for every δ > 0, |S_n| < δ happens infinitely often.

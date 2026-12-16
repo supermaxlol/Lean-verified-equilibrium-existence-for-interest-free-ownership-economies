@@ -1,5 +1,7 @@
 # Stage 461: risk-averse contributors and the stationary infinite horizon
 
+Status: PROVED
+
 File: [`formal/RiskAdjustedProductivity.lean`](../../formal/RiskAdjustedProductivity.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits).
 
 ## Setup

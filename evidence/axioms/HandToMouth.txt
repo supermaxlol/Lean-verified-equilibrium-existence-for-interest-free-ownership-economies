@@ -1,0 +1,4 @@
+'HandToMouth.tele_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HandToMouth.above_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HandToMouth.hand_to_mouth_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HandToMouth.constant_case' depends on axioms: [propext, Classical.choice, Quot.sound]

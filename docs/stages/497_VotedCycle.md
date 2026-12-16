@@ -1,5 +1,7 @@
 # Stage 497: VotedCycle
 
+Status: PROVED
+
 File: [`formal/VotedCycle.lean`](../../formal/VotedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

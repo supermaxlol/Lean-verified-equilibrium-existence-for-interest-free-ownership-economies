@@ -1,5 +1,7 @@
 # Stage 758: effort when the control vote reacts to contract values (`VoteMonotone`)
 
+Status: PROVED
+
 File: [`formal/VoteMonotone.lean`](../../formal/VoteMonotone.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 ## Setting

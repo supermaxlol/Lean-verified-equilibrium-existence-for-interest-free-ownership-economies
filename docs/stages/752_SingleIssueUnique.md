@@ -1,5 +1,7 @@
 # Stage 752 — SingleIssueUnique: uniqueness of the A3 equilibrium and of the reserve path, one issue
 
+Status: PROVED
+
 File: [`formal/SingleIssueUnique.lean`](../../formal/SingleIssueUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 ## Results

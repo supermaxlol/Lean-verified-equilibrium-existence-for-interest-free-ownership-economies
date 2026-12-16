@@ -1,5 +1,7 @@
 # Stage 418: incentives of whoever decides disputed claims
 
+Status: PROVED
+
 File: [`formal/ArbiterIncentives.lean`](../../formal/ArbiterIncentives.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
 
 ## Question

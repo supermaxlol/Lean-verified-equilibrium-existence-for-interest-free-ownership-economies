@@ -1,5 +1,7 @@
 # Stage 950: TransitionWorkersSave (off the stationary state, workers want to save)
 
+Status: NEGATIVE
+
 File: [`formal/TransitionWorkersSave.lean`](../../formal/TransitionWorkersSave.lean) (3 audited declarations; imports Mathlib, `TransitionPath`, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the stationary state a less patient household is right to consume its wage, because

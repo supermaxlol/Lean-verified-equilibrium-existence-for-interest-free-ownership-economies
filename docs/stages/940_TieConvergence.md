@@ -1,5 +1,7 @@
 # Stage 940: TieConvergence (tied savers converge to equal ownership)
 
+Status: PROVED
+
 File: [`formal/TieConvergence.lean`](../../formal/TieConvergence.lean) (4 audited declarations; imports Mathlib, `TieEqualStep`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Take Stage 939's path: savers in `S` save the same fraction `q > 0`, others save nothing, then

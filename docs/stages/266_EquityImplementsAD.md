@@ -1,5 +1,7 @@
 # Stage 266 — With log utility the complete-markets equilibrium is pure ownership
 
+Status: PROVED
+
 Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
 no errors, no warnings.
 

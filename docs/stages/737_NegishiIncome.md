@@ -1,5 +1,7 @@
 # 737 NegishiIncome (D1: A3 equilibrium with reserve income)
 
+Status: PARTIAL
+
 File: [`formal/NegishiIncome.lean`](../../formal/NegishiIncome.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 - `negishi_budget`: first-order conditions at weight `w` plus `w·phi = S` give the exact budget `Σ q_j u_j = S`.

@@ -1,5 +1,7 @@
 # Stage 894 — CashLimitedIssue (bidders with limited cash)
 
+Status: PROVED
+
 File: [`formal/CashLimitedIssue.lean`](../../formal/CashLimitedIssue.lean) (6 audited declarations; imports Mathlib, `NoArbitrageIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 887 assumed bidders can pay any amount. Here the bidders together hold cash `C ≥ 0`. Below

@@ -1,5 +1,7 @@
 # Stage 607: ownership shares under random returns with new contributions
 
+Status: PARTIAL
+
 File: [`formal/RandomContrib.lean`](../../formal/RandomContrib.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 7 linter warnings, not errors).
 
 It imports stage 605 `RandomShares`.

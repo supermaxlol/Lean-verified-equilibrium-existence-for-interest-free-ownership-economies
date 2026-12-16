@@ -1,5 +1,7 @@
 # Stage 793 — FormedDispute (formation, the funded cycle and the dispute register in one theorem)
 
+Status: PROVED
+
 File: [`formal/FormedDispute.lean`](../../formal/FormedDispute.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **Mechanism.** Date 0 is the accepted voluntary formation (399/404) and its seeded fund (791). The claims register

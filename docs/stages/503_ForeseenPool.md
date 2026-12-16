@@ -1,8 +1,10 @@
 # Stage 503: ForeseenPool
 
+Status: PARTIAL
+
 File: [`formal/ForeseenPool.lean`](../../formal/ForeseenPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below.
 
 Households that foresee the pool.
 

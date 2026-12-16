@@ -1,5 +1,7 @@
 # Stage 720 — SupplierFee
 
+Status: PROVED
+
 File: [`formal/SupplierFee.lean`](../../formal/SupplierFee.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 C6 remainder: the supplier's own household problem (699's open item).

@@ -1,5 +1,7 @@
 # Stage 949: TransitionWages (the transition with wages and one capital holder)
 
+Status: PROVED
+
 File: [`formal/TransitionWages.lean`](../../formal/TransitionWages.lean) (6 audited declarations; imports Mathlib, `TransitionEuler`, `PathResources`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 945 to 948 describe a planner. This stage splits income. With `δ = 1` the gross return is

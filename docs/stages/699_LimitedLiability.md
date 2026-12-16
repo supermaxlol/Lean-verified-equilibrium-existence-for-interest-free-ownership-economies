@@ -1,5 +1,7 @@
 # Stage 699 — LimitedLiability
 
+Status: PROVED
+
 File: [`formal/LimitedLiability.lean`](../../formal/LimitedLiability.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Running costs committed before the state, with limited liability (690 open item).

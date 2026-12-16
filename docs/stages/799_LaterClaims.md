@@ -1,5 +1,7 @@
 # Stage 799 — LaterClaims (later-date claims, part 1 (path, bounds, assembly))
 
+Status: PARTIAL
+
 File: [`formal/LaterClaims.lean`](../../formal/LaterClaims.lean) (5). Status: **compiled** (fresh build of the release in CI: 0 errors, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## Proved 

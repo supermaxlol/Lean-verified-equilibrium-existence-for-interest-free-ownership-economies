@@ -1,5 +1,7 @@
 # Stage 757: concavity is preserved by the Bellman operator (`BellmanConcave`)
 
+Status: PROVED
+
 File: [`formal/BellmanConcave.lean`](../../formal/BellmanConcave.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 ## What is proved

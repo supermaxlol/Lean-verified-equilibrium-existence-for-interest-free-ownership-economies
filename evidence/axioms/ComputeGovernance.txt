@@ -1,0 +1,7 @@
+'ComputeGovernance.cashflow_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.fee_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.one_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.cap_no_dictator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.uncapped_dictator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.grant_vote_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.governed_rule_stable' depends on axioms: [propext, Classical.choice, Quot.sound]

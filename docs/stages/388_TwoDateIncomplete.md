@@ -1,5 +1,7 @@
 # Stage 388: two dates, consumption today, incomplete markets tomorrow
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/TwoDateIncomplete.lean`](../../formal/TwoDateIncomplete.lean).
 
 ## What is proved

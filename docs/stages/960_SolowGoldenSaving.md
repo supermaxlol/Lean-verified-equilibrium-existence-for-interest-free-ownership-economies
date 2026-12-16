@@ -1,5 +1,7 @@
 # Stage 960: SolowGoldenSaving (the saving share that maximises rest consumption)
 
+Status: PROVED
+
 File: [`formal/SolowGoldenSaving.lean`](../../formal/SolowGoldenSaving.lean) (3 audited declarations; imports Mathlib, `SolowStep`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 At the rest stock `K_s` of Stage 951, consumption is `c(s) = (1 - s) A K_s^α`.

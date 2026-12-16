@@ -1,0 +1,6 @@
+'EnergySupplyInvestment.long_run_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.two_markets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.energy_owners_earn_patience' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.energy_scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.generation_pays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.extra_hardware_idle' depends on axioms: [propext, Classical.choice, Quot.sound]

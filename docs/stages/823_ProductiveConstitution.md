@@ -1,5 +1,7 @@
 # Stage 823 — ProductiveConstitution (one productive-finance constitution derived from stated primitives)
 
+Status: PROVED
+
 File: [`formal/ProductiveConstitution.lean`](../../formal/ProductiveConstitution.lean) (2 theorems; imports LossReserve, TrancheFromProduction, WelfareObjective). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 2 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

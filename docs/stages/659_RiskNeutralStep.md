@@ -1,5 +1,7 @@
 # Stage 659: risk-neutral households in the stage 517 step
 
+Status: PROVED
+
 File: [`formal/RiskNeutralStep.lean`](../../formal/RiskNeutralStep.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 19 linter warnings, not errors).
 
 Stage 517 covers CRRA with δ > −1 and lists risk neutrality as not covered. At δ = −1, household k's log certainty equivalent is the log of its expected wealth under its own beliefs. Household k has savings B k > 0 (517's consumption split is unchanged). It buys holdings z ≥ 0 of the issues j to maximise log Σ_j v k j z_j subject to Σ_j q_j z_j ≤ B k. Here v k j = Σ_s π_k(s) R(s, j) ≥ 0 is k's expected payoff per unit of issue j. Each issue is in unit supply. This is a linear Fisher market.

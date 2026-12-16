@@ -1,5 +1,7 @@
 # Stage 480: log portfolios with overlapping payoffs
 
+Status: PROVED
+
 File: [`formal/OverlappingPayoffs.lean`](../../formal/OverlappingPayoffs.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
 
 ## Setup

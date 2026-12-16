@@ -1,0 +1,8 @@
+'ComputeInvestment.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.hardware_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.no_investment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.reserve_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.reserve_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.demand_loss_shared' depends on axioms: [propext, Classical.choice, Quot.sound]

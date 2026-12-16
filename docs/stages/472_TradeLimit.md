@@ -1,5 +1,7 @@
 # Stage 472: exact long-run ownership under persistent secondary trade
 
+Status: PROVED
+
 File: [`formal/TradeLimit.lean`](../../formal/TradeLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
 
 ## Setup

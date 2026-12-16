@@ -1,5 +1,7 @@
 # Stage 636 — KnifeAtkinson
 
+Status: PROVED
+
 File: [`formal/KnifeAtkinson.lean`](../../formal/KnifeAtkinson.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Claim.** Atkinson's recurrence theorem: f ergodic on a probability space, φ integrable with ∫φ = 0 ⇒ a.s., for every δ > 0, |∑_{k<n} φ(f^k x)| < δ infinitely often. No independence.

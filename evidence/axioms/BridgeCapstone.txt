@@ -1,0 +1,8 @@
+'BridgeCapstone.Status' does not depend on any axioms
+'BridgeCapstone.PredictionRow' does not depend on any axioms
+'BridgeCapstone.bridgeTable' depends on axioms: [propext]
+'BridgeCapstone.bridge_table_shape' depends on axioms: [propext]
+'BridgeCapstone.bridge_predictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCapstone.acceptance_tests_m10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCapstone.boundaries_m10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCapstone.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

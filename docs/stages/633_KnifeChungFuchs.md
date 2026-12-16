@@ -1,5 +1,7 @@
 # Stage 633 — KnifeChungFuchs
 
+Status: PROVED
+
 File: [`formal/KnifeChungFuchs.lean`](../../formal/KnifeChungFuchs.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Claim.** Chung–Fuchs on the line: i.i.d. integrable moves with mean zero ⇒ a.s. for every δ > 0, |S_n| < δ infinitely often.

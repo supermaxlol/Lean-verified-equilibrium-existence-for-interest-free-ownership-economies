@@ -1,5 +1,7 @@
 # Stage 818 — LossReserve (the reserve target and the claims level from the loss law)
 
+Status: PROVED
+
 File: [`formal/LossReserve.lean`](../../formal/LossReserve.lean) (8 theorems; imports ConstitutionEquilibrium). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

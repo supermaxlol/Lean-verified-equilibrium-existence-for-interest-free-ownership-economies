@@ -1,5 +1,7 @@
 # Stage 903 — NoGrantConcentration (without the grant, the less patient vanish)
 
+Status: NEGATIVE
+
 File: [`formal/NoGrantConcentration.lean`](../../formal/NoGrantConcentration.lean) (5 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 This is the benchmark the equal grant is measured against. Set `λ = 1`, so all new units go pro

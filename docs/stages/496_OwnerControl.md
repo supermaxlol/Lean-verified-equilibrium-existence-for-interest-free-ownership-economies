@@ -1,5 +1,7 @@
 # Stage 496: OwnerControl
 
+Status: PROVED
+
 File: [`formal/OwnerControl.lean`](../../formal/OwnerControl.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

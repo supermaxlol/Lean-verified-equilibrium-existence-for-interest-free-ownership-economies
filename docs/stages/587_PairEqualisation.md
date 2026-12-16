@@ -1,5 +1,7 @@
 # Stage 587: PairEqualisation
 
+Status: PROVED
+
 File: [`formal/PairEqualisation.lean`](../../formal/PairEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 18 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

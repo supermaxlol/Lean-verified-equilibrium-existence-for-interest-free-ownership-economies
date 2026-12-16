@@ -1,5 +1,7 @@
 # Stage 721 — GreatestProfile
 
+Status: PROVED
+
 File: [`formal/GreatestProfile.lean`](../../formal/GreatestProfile.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 2 linter warnings, not errors).
 
 Closes 707's "greatest foreseen profile: symmetric, PROVED ON PAPER only".

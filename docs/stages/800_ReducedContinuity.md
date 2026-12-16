@@ -1,5 +1,7 @@
 # Stage 800 — ReducedContinuity and LaterClose (continuity of the reduced date equilibrium, and later-date claims priced forward)
 
+Status: PROVED
+
 Files: [`formal/ReducedContinuity.lean`](../../formal/ReducedContinuity.lean) (6), [`formal/ReducedGraph.lean`](../../formal/ReducedGraph.lean) (6), [`formal/ReducedBox.lean`](../../formal/ReducedBox.lean) (6), [`formal/LaterAssembly.lean`](../../formal/LaterAssembly.lean) (5), [`formal/ReducedJoint.lean`](../../formal/ReducedJoint.lean) (5), [`formal/LaterJoint.lean`](../../formal/LaterJoint.lean) (4), [`formal/LaterClose.lean`](../../formal/LaterClose.lean) (3). Status: **compiled** (fresh build of the release in CI: 0 errors, 35 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## Proved (parts 1–4)

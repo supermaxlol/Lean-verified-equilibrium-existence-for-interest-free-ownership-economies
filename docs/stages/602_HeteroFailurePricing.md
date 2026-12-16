@@ -1,5 +1,7 @@
 # Stage 602 — HeteroFailurePricing
 
+Status: PROVED
+
 File: [`formal/HeteroFailurePricing.lean`](../../formal/HeteroFailurePricing.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Pricing of correlated failure with different beliefs, different risk aversions (1 + δ_h, δ_h > −1) and incomplete

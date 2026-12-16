@@ -1,5 +1,7 @@
 # Stage 860 — SupermodularFundCompetition (Topkis/Milgrom–Roberts supermodular games and exact potential games)
 
+Status: PROVED
+
 File: [`formal/SupermodularFundCompetition.lean`](../../formal/SupermodularFundCompetition.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.GameTheory.Supermodular.{Basic,SupermodularGame,Topkis}` and `PaperLib.GameTheory.PotentialGame`, The PaperLib contributors, Apache 2.0 license, with competing-fund bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

@@ -1,5 +1,7 @@
 # Stage 617 — KnifeWindow
 
+Status: PARTIAL
+
 File: [`formal/KnifeWindow.lean`](../../formal/KnifeWindow.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 14 linter warnings, not errors).
 
 **Question (left OPEN in 603/604/609):** with incommensurate moves the knife-edge ratio never returns exactly to its start (603). Does it come back arbitrarily close?

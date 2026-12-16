@@ -1,5 +1,7 @@
 # Stage 808 — RiskTransfer (ownership moves revenue risk to the investor; it does not remove it)
 
+Status: PROVED
+
 File: [`formal/RiskTransfer.lean`](../../formal/RiskTransfer.lean) (7 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

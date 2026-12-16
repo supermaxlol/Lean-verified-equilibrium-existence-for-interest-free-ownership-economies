@@ -1,5 +1,7 @@
 # Stage 467: risk aversion in the holdings-feedback dynamic
 
+Status: PROVED
+
 File: [`formal/RiskAverseFeedback.lean`](../../formal/RiskAverseFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

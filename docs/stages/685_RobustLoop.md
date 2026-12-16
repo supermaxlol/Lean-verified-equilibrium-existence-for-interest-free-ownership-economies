@@ -1,5 +1,7 @@
 # Stage 685 — RobustLoop
 
+Status: PARTIAL
+
 File: [`formal/RobustLoop.lean`](../../formal/RobustLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Stages 680–683 run together. Each date has an aggregate shock `ξ`, known before trading, and the setup is `P X ξ`. Then the state is realised. The menu depends on capacity, claims are adjudicated, and failed projects are wound down.

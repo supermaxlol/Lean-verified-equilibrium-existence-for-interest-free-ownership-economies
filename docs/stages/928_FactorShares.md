@@ -1,5 +1,7 @@
 # Stage 928: FactorShares (how output is split between the holder and the others)
 
+Status: PROVED
+
 File: [`formal/FactorShares.lean`](../../formal/FactorShares.lean) (6 audited declarations; imports Mathlib, `ProductionHolder`, `WageGrant`, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the stationary state of Stages 917 and 921 (no depreciation), the capital holder consumes its

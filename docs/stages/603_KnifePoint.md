@@ -1,5 +1,7 @@
 # Stage 603 — KnifePoint
 
+Status: PARTIAL
+
 File: [`formal/KnifePoint.lean`](../../formal/KnifePoint.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 Exact return of the knife-edge log wealth ratio (left OPEN by 594), settled in two cases.

@@ -1,5 +1,7 @@
 # Stage 369: valued fiat money in a stationary overlapping-generations economy
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OLGMoney.lean`](../../formal/OLGMoney.lean).
 
 A first, narrowly scoped treatment of money inside the model. Each period a generation is born,

@@ -1,5 +1,7 @@
 # Stage 459: ownership issued at a market price
 
+Status: PROVED
+
 File: [`formal/PricedIssuance.lean`](../../formal/PricedIssuance.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
 
 ## Setup

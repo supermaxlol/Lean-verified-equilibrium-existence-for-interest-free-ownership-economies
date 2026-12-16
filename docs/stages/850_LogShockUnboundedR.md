@@ -1,5 +1,7 @@
 # Stage 850 — LogShockUnboundedR (unbounded log rewards on the infinite horizon for every shock bound R ≥ 1)
 
+Status: PROVED
+
 File: [`formal/LogShockUnboundedR.lean`](../../formal/LogShockUnboundedR.lean) (8 audited declarations; imports LogShock, UndominatedRates). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

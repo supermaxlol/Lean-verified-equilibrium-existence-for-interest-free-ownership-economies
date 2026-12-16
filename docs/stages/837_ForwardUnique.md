@@ -1,5 +1,7 @@
 # Stage 837 — ForwardUnique (uniqueness of the forward-looking equilibrium without a contraction)
 
+Status: PROVED
+
 File: [`formal/ForwardUnique.lean`](../../formal/ForwardUnique.lean) (4 theorems; imports ForwardFormation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

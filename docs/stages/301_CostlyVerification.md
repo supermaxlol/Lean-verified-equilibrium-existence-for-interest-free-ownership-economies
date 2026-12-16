@@ -1,5 +1,7 @@
 # Stage 301: Costly state verification and interest-free debt
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

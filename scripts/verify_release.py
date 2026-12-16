@@ -43,7 +43,7 @@ def main():
             assert not set(x.strip() for x in axioms.split(',') if x.strip())-STANDARD, name
         for line in re.findall(r'^import\s+([^\n]+)', code, re.M):
             for imported in line.split():
-                assert imported.startswith(('Mathlib', 'Lean.', 'FixedPointTheorems')) or imported in modules, (module, imported)
+                assert imported.startswith(('Mathlib', 'Lean.', 'FixedPointTheorems', 'OpenWorldRecursiveViability.')) or imported in modules, (module, imported)
         total += len(names)
     assert len(modules) == manifest['module_count']
     assert total == manifest['audited_endpoints']

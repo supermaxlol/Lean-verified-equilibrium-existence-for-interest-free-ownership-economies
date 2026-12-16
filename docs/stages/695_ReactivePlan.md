@@ -1,5 +1,7 @@
 # Stage 695 — ReactivePlan
 
+Status: PARTIAL
+
 File: [`formal/ReactivePlan.lean`](../../formal/ReactivePlan.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Environments that react to the household's own plan (677 open item; conceptual basis: the feedback-sufficiency result in the cybernetics repository, not imported).

@@ -1,5 +1,7 @@
 # Stage 623 — PathwiseShares
 
+Status: PROVED
+
 File: [`formal/PathwiseShares.lean`](../../formal/PathwiseShares.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Who is driven out, on every path, for ANY return and contribution process (dependent, non-stationary, adversarial).

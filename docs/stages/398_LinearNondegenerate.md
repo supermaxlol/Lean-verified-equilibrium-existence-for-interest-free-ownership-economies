@@ -1,5 +1,7 @@
 # Stage 398: the linearised no-issuance path equation has only the zero solution
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 1 audited declaration, `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/LinearNondegenerate.lean`](../../formal/LinearNondegenerate.lean).
 
 ## What is proved

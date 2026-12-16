@@ -1,5 +1,7 @@
 # Stage 421: uniqueness of the log-household equilibria
 
+Status: PROVED
+
 File: [`formal/LogUniqueness.lean`](../../formal/LogUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
 
 ## Results

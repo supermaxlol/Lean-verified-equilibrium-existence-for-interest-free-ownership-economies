@@ -1,5 +1,7 @@
 # Stage 397a: Laguerre's rule of signs for real exponential sums
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/Laguerre.lean`](../../formal/Laguerre.lean).
 
 ## What is proved

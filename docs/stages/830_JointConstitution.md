@@ -1,5 +1,7 @@
 # Stage 830 — JointConstitution (the companions of 823 inside one theorem)
 
+Status: PROVED
+
 File: [`formal/JointConstitution.lean`](../../formal/JointConstitution.lean) (1 theorem; imports UnanimousTranche, GeneralEvidence, IncomeFixedPoint, ReserveChoice, LossReserve). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

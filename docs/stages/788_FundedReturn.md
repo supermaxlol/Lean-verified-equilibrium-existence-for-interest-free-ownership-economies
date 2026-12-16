@@ -1,5 +1,7 @@
 # Stage 788 — FundedReturn (the fund owns a share of production)
 
+Status: PROVED
+
 File: [`formal/FundedReturn.lean`](../../formal/FundedReturn.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 14 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 **Mechanism.** For every unit of project `j` issued, the fund holds `g_j ≥ 0` further units, paid out of the

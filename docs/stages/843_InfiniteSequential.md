@@ -1,5 +1,7 @@
 # Stage 843 — InfiniteSequential (an infinite horizon with a budget at every date)
 
+Status: PROVED
+
 File: [`formal/InfiniteSequential.lean`](../../formal/InfiniteSequential.lean) (2 audited declarations; imports SequentialEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Setting

@@ -1,5 +1,7 @@
 # Stage 727 — ResaleDemand
 
+Status: PARTIAL
+
 File: [`formal/ResaleDemand.lean`](../../formal/ResaleDemand.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
 
 Covers 717's open item. Continuity of excess demand is now derived: each household's trade share maximises a

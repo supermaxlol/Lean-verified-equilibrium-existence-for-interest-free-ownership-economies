@@ -1,5 +1,7 @@
 # Stage 609 — KnifeLevy
 
+Status: PARTIAL
+
 File: [`formal/KnifeLevy.lean`](../../formal/KnifeLevy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 11 linter warnings, not errors).
 
 It imports stage 604 `KnifeLattice` and

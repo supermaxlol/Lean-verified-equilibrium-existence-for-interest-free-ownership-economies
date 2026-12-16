@@ -1,0 +1,14 @@
+'MultiProjectComputePortfolioGE.MultiProjectGE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.Clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.multi_project_clearing_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiProjectComputePortfolioGE.aggregate_funding_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.relative_prices_risk_adjusted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiProjectComputePortfolioGE.diversification_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.acceptance_tests_wave7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.worked_example_multi_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiProjectComputePortfolioGE.boundaries_wave7' depends on axioms: [propext, Classical.choice, Quot.sound]

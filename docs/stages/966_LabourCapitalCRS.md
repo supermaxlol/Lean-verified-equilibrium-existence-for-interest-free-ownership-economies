@@ -1,5 +1,7 @@
 # Stage 966: LabourCapitalCRS (labour, wages and capital at the stationary state, solved together)
 
+Status: PROVED
+
 File: [`formal/LabourCapitalCRS.lean`](../../formal/LabourCapitalCRS.lean) (4 audited declarations; imports Mathlib, `HolderFixedPoint`, `HolderLabour`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Output is `Y = A K^α L^(1-α)`. Write `k = K / L` for capital per unit of labour.

@@ -1,5 +1,7 @@
 # Stage 595 — CorrelatedFailure
 
+Status: PROVED
+
 File: [`formal/CorrelatedFailure.lean`](../../formal/CorrelatedFailure.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes the stage 562 open item "several projects with correlated failures" for the log, representative-household case.

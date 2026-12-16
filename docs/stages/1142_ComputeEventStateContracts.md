@@ -1,0 +1,22 @@
+# Stage 1142: ComputeEventStateContracts (compute jobs as ESC events, states and rights)
+
+File: [`formal/ComputeEventStateContracts.lean`](../../formal/ComputeEventStateContracts.lean) (8 audited declarations; imports `EventsToStates`, `ComputeLifecycleFinance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* Setting: a finished job and an outage are ESC events (`JobKind`). The buyer's `useContract` pays the operator `price` per recognised finished job; the `serviceContract` pays the buyer `penalty` per recognised outage.
+* `buyer_owes`, `operator_owes`: each contract owes its amount times the number of recognised trigger events (Stage 1064 `duty_contract`).
+* `nothing_unrecognised`: with nothing recognised, nothing is owed. Settlement reads recognition, not metering.
+* `more_recognised_more_owed`: recognising more events never lowers what is owed (Stage 1069).
+* `all_metered`: when every recorded finished job is recognised, the buyer owes `price` times the number of finished jobs.
+* `recognised_job_done`: if honest attesters report the truth and fewer than `k` authorised attesters are dishonest, a recognised job was done (Stage 1062).
+* `certified_not_done` (NEGATIVE): an on-time authorised quorum gets a job recognised whether or not it was done, and the buyer then owes `price` for it. Certified is not true.
+* `reach_consistent`: at any reachable dispute state, what is paid on the compute book is at most what is final, which is at most what is recognised (Stage 1100).
+
+**Built on.** Stage 1060 (`Event`, `Contract`, `triggered`), Stage 1064 (`duty_contract`), Stage 1069 (`total_mono`), Stage 1062 (`honest_quorum_true`, `false_recognised`), Stage 1100 (`institutional_consistent`), Stage 1101.
+
+Status: **PROVED**.
+
+## Not claimed
+
+That attesters are honest. How a real metering system produces reports.

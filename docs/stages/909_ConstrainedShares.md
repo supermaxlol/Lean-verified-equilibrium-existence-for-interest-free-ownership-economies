@@ -1,5 +1,7 @@
 # Stage 909: ConstrainedShares (the share path under no-borrowing saving)
 
+Status: PROVED
+
 File: [`formal/ConstrainedShares.lean`](../../formal/ConstrainedShares.lean) (14 audited declarations; imports Mathlib, `VotedOwnership`, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Shares move by saving fractions `κ_t` (which may be zero) and then by issuance.

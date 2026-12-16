@@ -1,5 +1,7 @@
 # Stage 508: CrraCycle
 
+Status: PROVED
+
 File: [`formal/CrraCycle.lean`](../../formal/CrraCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 9 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

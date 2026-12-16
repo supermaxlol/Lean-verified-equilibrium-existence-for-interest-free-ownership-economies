@@ -1,5 +1,7 @@
 # Stage 339: the one-variable inequality for the weight `p_k`, with explicit `K`
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Definitions

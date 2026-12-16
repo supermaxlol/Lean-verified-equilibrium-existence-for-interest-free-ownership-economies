@@ -1,5 +1,7 @@
 # Stage 911: StationaryUniqueN (one resting distribution for any patience)
 
+Status: PROVED
+
 File: [`formal/StationaryUniqueN.lean`](../../formal/StationaryUniqueN.lean) (8 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 For the unconstrained joint path of Stage 885 with `γ > 0` and `λ < 1`:

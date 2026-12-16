@@ -1,0 +1,5 @@
+'ProductiveComputeEquilibrium.productive_compute_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.reproduction_loop_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.worked_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

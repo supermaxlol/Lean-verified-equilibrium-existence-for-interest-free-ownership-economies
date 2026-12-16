@@ -1,5 +1,7 @@
 # Stage 914: ConstrainedWelfare (welfare in the no-borrowing stationary state)
 
+Status: PROVED
+
 File: [`formal/ConstrainedWelfare.lean`](../../formal/ConstrainedWelfare.lean) (6 audited declarations; imports Mathlib, `StationaryHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 * `htm_value`: a household consuming a constant grant `y` gets `log y / (1 - β)`.

@@ -1,5 +1,7 @@
 # Stage 646 — VoteContinuity
 
+Status: PARTIAL
+
 File: [`formal/VoteContinuity.lean`](../../formal/VoteContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 **Settles:** the hypothesis stage 645 left open — a family of price equilibria indexed by the anticipated design, continuous in it — for log holders under spanning. With 645 this closes 514's different-beliefs case in that setting.

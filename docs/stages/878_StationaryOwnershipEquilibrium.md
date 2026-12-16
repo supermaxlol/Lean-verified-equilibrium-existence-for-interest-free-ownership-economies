@@ -1,5 +1,7 @@
 # Stage 878 — StationaryOwnershipEquilibrium (the stationary equilibrium is the reproduction path)
 
+Status: PROVED
+
 File: [`formal/StationaryOwnershipEquilibrium.lean`](../../formal/StationaryOwnershipEquilibrium.lean) (4 audited declarations; imports Mathlib and Stage 876). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

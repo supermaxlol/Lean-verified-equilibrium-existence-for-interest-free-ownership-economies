@@ -1,8 +1,10 @@
 # Stage 518: ExactClaims
 
+Status: PARTIAL
+
 File: [`formal/ExactClaims.lean`](../../formal/ExactClaims.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below.
 
 When honest claims are optimal, exactly.
 

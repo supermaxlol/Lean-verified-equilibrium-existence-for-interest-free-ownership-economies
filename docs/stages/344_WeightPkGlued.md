@@ -1,5 +1,7 @@
 # Stage 344: Debreu's consumer with weight `p_k`, rationalised with explicit Afriat numbers
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 31 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file contains stages 336 and 339 verbatim, plus the combination below.
 
 ## Result

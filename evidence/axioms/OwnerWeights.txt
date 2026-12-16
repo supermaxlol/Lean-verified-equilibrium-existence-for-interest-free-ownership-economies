@@ -1,0 +1,8 @@
+'OwnerWeights.owner_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.owner_saving_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.saveStep_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.kappa_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.owner_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.issue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.interior_stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerWeights.patient_grows' depends on axioms: [propext, Classical.choice, Quot.sound]

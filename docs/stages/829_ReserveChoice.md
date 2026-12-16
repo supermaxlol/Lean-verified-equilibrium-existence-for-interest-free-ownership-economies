@@ -1,5 +1,7 @@
 # Stage 829 — ReserveChoice (which capacity and reserve pay every claim on every path)
 
+Status: PROVED
+
 File: [`formal/ReserveChoice.lean`](../../formal/ReserveChoice.lean) (6 theorems; imports RepeatedShocks). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

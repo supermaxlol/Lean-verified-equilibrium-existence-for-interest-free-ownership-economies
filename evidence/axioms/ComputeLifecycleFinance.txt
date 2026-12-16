@@ -1,0 +1,8 @@
+'ComputeLifecycleFinance.buffer_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.rent_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.cycle_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.life_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.sinking_fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.competitive_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.underfunded_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.payout_unfunds' depends on axioms: [propext, Classical.choice, Quot.sound]

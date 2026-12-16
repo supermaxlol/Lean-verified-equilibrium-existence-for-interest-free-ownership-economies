@@ -1,5 +1,7 @@
 # Stage 717 — ResalePrice
 
+Status: PARTIAL
+
 File: [`formal/ResalePrice.lean`](../../formal/ResalePrice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 C3: the resale price when valuations leave the band (710's open item).

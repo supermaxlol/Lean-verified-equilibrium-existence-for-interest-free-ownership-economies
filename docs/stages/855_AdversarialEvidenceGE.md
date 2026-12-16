@@ -1,5 +1,7 @@
 # Stage 855 — AdversarialEvidenceGE (adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846)
 
+Status: PROVED
+
 File: [`formal/AdversarialEvidenceGE.lean`](../../formal/AdversarialEvidenceGE.lean) (6 audited declarations; imports DynamicIntegratedEconomy, SidePayments). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

@@ -1,5 +1,7 @@
 # Stage 751 — ReserveLoop: a dynamic path of A3 equilibria with reserve income and no storage
 
+Status: PROVED
+
 File: [`formal/ReserveLoop.lean`](../../formal/ReserveLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 ## Statement (`reserve_loop`)

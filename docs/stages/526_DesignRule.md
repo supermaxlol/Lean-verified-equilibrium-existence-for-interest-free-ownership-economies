@@ -1,5 +1,7 @@
 # Stage 526: DesignRule
 
+Status: PROVED
+
 File: [`formal/DesignRule.lean`](../../formal/DesignRule.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

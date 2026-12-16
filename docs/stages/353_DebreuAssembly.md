@@ -1,5 +1,7 @@
 # Stage 353: Debreu's decomposition and the weight A p_k + Z_k, assembled
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 346 in full and the stage-330/336 infimum construction (`continuum_afriat`) and Debreu's direction `e_k − p_k p` (`dirk`), and adds the results below.
 
 ## Results

@@ -1,5 +1,7 @@
 # Stage 886 — HorizonConvergence (finite horizons converge to the stationary plan)
 
+Status: PARTIAL
+
 File: [`formal/HorizonConvergence.lean`](../../formal/HorizonConvergence.lean) (17 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 878 found a stationary ownership equilibrium at prices with `β R = 1`. Stage 874 found

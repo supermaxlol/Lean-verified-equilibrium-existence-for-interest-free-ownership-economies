@@ -1,5 +1,7 @@
 # Stage 477: CRRA utility in the state-contingent multi-issue equilibrium
 
+Status: PROVED
+
 File: [`formal/StateContingentCRRA.lean`](../../formal/StateContingentCRRA.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
 
 ## Setup

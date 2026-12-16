@@ -1,5 +1,7 @@
 # Stage 782 — DelayedClaims: delayed payment and strategic filing in the claims pool (685's remaining items)
 
+Status: PARTIAL
+
 File: [`formal/DelayedClaims.lean`](../../formal/DelayedClaims.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 10 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## Setting

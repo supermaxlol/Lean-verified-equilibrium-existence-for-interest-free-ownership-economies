@@ -1,5 +1,7 @@
 # Stage 688 — IncomeFloor
 
+Status: PARTIAL
+
 File: [`formal/IncomeFloor.lean`](../../formal/IncomeFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Stage 687 bounded aggregate savings from below by ASSUMING an income floor (`hInc`) and an investment floor (`hInv`). This stage derives both from the setup's primitives.

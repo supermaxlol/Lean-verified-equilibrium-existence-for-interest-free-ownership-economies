@@ -1,5 +1,7 @@
 # Stage 310: The pooling limit
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Stage 304 proved that the per-member pooled-loss variance is `ρv + (1−ρ)v/N`.

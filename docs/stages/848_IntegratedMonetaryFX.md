@@ -1,5 +1,7 @@
 # Stage 848 — IntegratedMonetaryFX (foreign investor receipt, nominal FX, and gross substitutes inside the integrated economy)
 
+Status: PROVED
+
 File: [`formal/IntegratedMonetaryFX.lean`](../../formal/IntegratedMonetaryFX.lean) (8 audited declarations; imports IntegratedOwnershipEconomy, NetFX, MoneyFX, GrossSubstitutes). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

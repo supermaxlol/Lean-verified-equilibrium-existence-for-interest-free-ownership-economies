@@ -1,5 +1,7 @@
 # Stage 899 — CashTransferFormula (the size of the cash-shortfall transfer)
 
+Status: PROVED
+
 File: [`formal/CashTransferFormula.lean`](../../formal/CashTransferFormula.lean) (4 audited declarations; imports Mathlib, `ZeroSumShortfall`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 895 showed a cash shortfall is a pure transfer from holders to buyers. Here we give its

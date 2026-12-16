@@ -1,0 +1,5 @@
+'OWRVUpkeepBridge.sustainable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.competitive_sustainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.owners_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.obsolete_unsustainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.shock_in_value' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,7 +3,11 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.30, December 2026)
+## Where we stand (v2.31, Stages up to 1316)
+
+Release v2.31 (Stages up to 1316) has 1,162 Lean modules and 9,323 audited declarations,
+verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
+modules. Stages 1317 onwards remain separate drafts, not in this release.
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its
@@ -82,9 +86,9 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** 961 Lean modules and 6,918 audited results, each resting only on the three standard
-  axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
-  economic theory. Anyone can rebuild it from source.
+- **Scale.** Release v2.31 has 1,162 Lean modules and 9,323 audited results, each resting only on
+  the three standard axioms of mathematics. To our knowledge this is one of the largest
+  machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
   kept the loan contract. This work takes it out and still gets equilibrium, efficiency, growth
   and capital reproduction.
@@ -134,8 +138,10 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** 961 Lean modules and 6,918 audited results. Each one uses
-  only the three standard axioms of mathematics (`propext`, `Classical.choice`, `Quot.sound`).
+- **Every step is machine-checked.** Release v2.31 has 1,162 Lean modules and 9,323 audited
+  results; this branch has 1,136 modules and 7,101 audited declarations through Stage 1146.
+  Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
+  `Quot.sound`).
 
 ## Why it matters
 
@@ -303,6 +309,50 @@ The economic and pure executable core is **proved**; the database adapter is
 authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
+
+## Unreleased on this branch: Stages 1120–1146
+
+27 modules (183 audited declarations) in 27 stages, on top of v2.30: 1,136 modules in
+total at Stage 1290 (7,101 audited declarations through Stage 1146). Labels are the stage
+notes' own: 12 PROVED (1128–1131, 1136, 1138–1144) and 15 PARTIAL (1120–1127,
+1132–1135, 1137, 1145, 1146). Per-stage statements, labels and limits are in
+[`docs/stages/`](docs/stages/) (`1120_*.md` to `1146_*.md`). Stages 1147–1290
+(1 PROVED, 143 PARTIAL by the same first-label count) are documented per-stage in
+[`docs/stages/`](docs/stages/) (`1147_*.md` to `1290_*.md`); their tranche summary has
+not yet been written into this README, and their audited-declaration total has not been
+re-audited into the headline figures above.
+Nothing in this section is part of a release.
+
+- **Closing v2.30 gaps (1120–1124, PARTIAL).** Network return and wage set by owners and a
+  numeraire (1120); settlement equal to the investment it funds in the cases stated (1121);
+  owners' choice pinning the saving weights (1122); owners' saving under shocks with partial
+  depreciation (1123); workers' saving along any path of wages and returns (1124).
+- **Compute ownership, first pass (1125–1127, PARTIAL).** Owners choose compute hardware
+  (1125); compute cash flow, ownership claims and the settlement unit kept as separate
+  objects (1126); governance setting the issuance rule inside the economy (1127).
+- **Households choose saving (1128–1131, PROVED).** When consuming the wage is optimal under
+  no borrowing (1128); workers' saving becomes capital (1129); owners and workers saving in
+  one production economy (1130); the stationary ownership equilibrium with chosen saving
+  (1131). Stage 1131 also carries a NEGATIVE part: the stationary equilibrium does not
+  determine the ownership split.
+- **Shocks and the compute industry (1132–1137).** The owner and worker economy under
+  productivity shocks (1132, PARTIAL); compute price set by demand, energy supply chosen by
+  producers, and grid, cooling and network bottleneck rents (1133–1135, PARTIAL); hardware,
+  energy, cooling and network chosen together (1136, PROVED); one competitive compute
+  industry (1137, PARTIAL).
+- **Finance, evidence and distribution (1138–1144, PROVED).** Hardware obsolescence, resale
+  and reserves (1138); an upkeep bridge to the OWRV library, linked as a pinned dependency
+  and used only through its proved theorems (1139); when a compute project can be financed
+  (1140) and reserves over its whole life (1141); compute jobs as ESC events, states and
+  rights (1142); adversarial compute evidence (1143); who owns the compute firm and what
+  reaches them (1144).
+- **Capstone so far (1145–1146, PARTIAL).** Governing the compute firm (1145) and a
+  one-period computational ownership equilibrium (1146: log utility, full depreciation).
+  Not claimed: dates linked by compute capital, partial depreciation or CRRA in the
+  capstone, or any number about a real economy. The next block is planned in
+  [`docs/ROADMAP.md`](docs/ROADMAP.md): Stage 1147 links dates through compute capital, and
+  Stage 1148 follows ownership shares from a given split to where they end up, or shows
+  they stay stuck.
 
 ## New in this release: Stages 1040–1119 (v2.30)
 
@@ -1378,7 +1428,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1119).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1146; Stages 1120–1146 are unreleased on this branch).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

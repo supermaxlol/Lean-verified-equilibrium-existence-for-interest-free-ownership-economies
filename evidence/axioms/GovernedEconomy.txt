@@ -1,0 +1,4 @@
+'GovernedEconomy.equal_weights_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernedEconomy.governed_vote_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernedEconomy.governed_settlement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernedEconomy.saving_flips_vote' depends on axioms: [propext, Classical.choice, Quot.sound]

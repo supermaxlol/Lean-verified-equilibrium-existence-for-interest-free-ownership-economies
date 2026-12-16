@@ -1,5 +1,7 @@
 # Stage 786 — LogContinuous: log saver with a continuous shock distribution
 
+Status: PROVED
+
 File: [`formal/LogContinuous.lean`](../../formal/LogContinuous.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 This is the γ = 1 companion of 770 (CRRA, continuous shocks).

@@ -1,0 +1,7 @@
+'OwnershipDebtCapstone.OwnershipDebtAssumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.ownership_debt_capstone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.channels_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.acceptance_tests_m8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.boundaries_m8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.no_complete_debt_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtCapstone.capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

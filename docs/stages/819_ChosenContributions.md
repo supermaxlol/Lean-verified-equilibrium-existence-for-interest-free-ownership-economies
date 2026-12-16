@@ -1,5 +1,7 @@
 # Stage 819 — ChosenContributions (members choose their own contributions)
 
+Status: PROVED
+
 File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean) (8 theorems; imports FairShares). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting

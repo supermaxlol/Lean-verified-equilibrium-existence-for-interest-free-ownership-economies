@@ -1,5 +1,7 @@
 # Stage 385: existence of two-cycles in the money economy, from the slope at `m*`
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyCycles.lean`](../../formal/MoneyCycles.lean).
 
 Stage 384 found one explicit two-cycle (`γ = 3`, the path `1, 8, 1, 8, …`) but had no general

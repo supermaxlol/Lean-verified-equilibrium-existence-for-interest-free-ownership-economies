@@ -15,3 +15,5 @@ Status: **PARTIAL**.
 ## Not claimed
 
 Two gaps. The settled amount is a given investment stream, and its match with Stage 1024 investment is assumed, not derived from household choice (targets 1106 and 1107). Disputes need not end.
+
+Update (Stage 1121): the matching assumption is now derived. With every unit sold, the households' paid bids sum to investment and clear the unit market (`IssuanceSettlement.settlement_derived`). With grants (`λ < 1`), settlement is `λ` times investment (NEGATIVE).

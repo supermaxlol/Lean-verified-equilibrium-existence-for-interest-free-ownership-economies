@@ -1,0 +1,24 @@
+# Stage 1124: WorkerSaving (workers' saving along any path of wages and returns)
+
+File: [`formal/WorkerSaving.lean`](../../formal/WorkerSaving.lean) (7 audited declarations; imports `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+**Results.**
+
+* `total_plan`: with financial wealth `a` (including the current wage) and the value of future wages `H`, where `R (t + 1) H t = w (t + 1) + H (t + 1)`, total wealth `a + H` moves exactly as an owner's wealth in Stage 1116. Every plan with `0 < c ≤ a + H` is a Stage 1116 plan.
+* `worker_gain_bound`: no such plan beats the rule `c = (1 - β)(a + H)` by more than `β^n / (1 - β)` by date `n`, for any path of wages and returns.
+* `carry_eq`, `saves_iff`: under the rule the worker carries `β a - (1 - β) H`. A worker holding only the current wage saves exactly when `β w > (1 - β) H`.
+* `constant_saves_iff`: with a constant wage and a constant return `R > 1`, the value of future wages is `w / (R - 1)`. A worker holding only the wage saves exactly when `β R > 1`, consumes the wage exactly when `β R = 1`, and wants to borrow exactly when `β R < 1`.
+* `no_borrowing_optimal`: if the rule never carries a negative amount, it is also optimal among plans that may not borrow.
+* `borrowing_needed` (NEGATIVE): when `β w < (1 - β) H`, the rule asks a worker holding only the wage to borrow, so the no-borrowing limit binds.
+
+**Built on.** Stage 1116 (`Plan`, `polC`, `gain_bound`), Stage 885 (total wealth with grants at a constant return), Stage 908 and Stage 950 (when a worker holds capital).
+
+Status: **PARTIAL**.
+
+## Not claimed
+
+Wages and returns are given paths here. Feeding workers' saving back into capital, and the equilibrium path when the no-borrowing limit binds, are OPEN.
+
+Update (Stage 1128): Stage 1128 (HandToMouth) proves that consuming the wage is optimal among no-borrowing plans whenever `β R_{t+1} w_t ≤ w_{t+1}` at every date.
+
+Update (Stage 1129): Stage 1129 (WorkerCapital) feeds workers' saving back into capital. With full depreciation the rule consumes the wage and saves `β` of capital income, so it never borrows and is optimal among no-borrowing plans.

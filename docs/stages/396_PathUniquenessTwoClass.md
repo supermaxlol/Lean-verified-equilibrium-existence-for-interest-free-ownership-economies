@@ -1,5 +1,7 @@
 # Stage 396: path uniqueness with two patience levels, every γ > 1, every horizon
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessTwoClass.lean`](../../formal/PathUniquenessTwoClass.lean).
 
 ## What is proved

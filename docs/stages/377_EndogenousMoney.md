@@ -1,5 +1,7 @@
 # Stage 377: a growing money supply, its welfare cost, and a money supply that responds to real balances
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/EndogenousMoney.lean`](../../formal/EndogenousMoney.lean).
 
 Stage 369 treated a fixed stock of fiat money in the stationary overlapping-generations

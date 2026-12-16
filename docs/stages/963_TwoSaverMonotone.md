@@ -1,5 +1,7 @@
 # Stage 963: TwoSaverMonotone (the two-saver share map is increasing and keeps shares in [0, 1])
 
+Status: PROVED
+
 File: [`formal/TwoSaverMonotone.lean`](../../formal/TwoSaverMonotone.lean) (8 audited declarations; imports Mathlib, `TwoSaverSplit`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 The share map `g` of Stage 961, with `κ₁, κ₂ > 0`, `γ ≥ 0` and `0 ≤ λ ≤ 1`.

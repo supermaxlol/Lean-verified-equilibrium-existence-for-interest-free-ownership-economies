@@ -1,5 +1,7 @@
 # Stage 921: WageGrant (grants paid as wages from production)
 
+Status: PROVED
+
 File: [`formal/WageGrant.lean`](../../formal/WageGrant.lean) (5 audited declarations; imports Mathlib, `ProductionHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 908 and 917 took each household's grant as given. Here the grant is the household's wage.

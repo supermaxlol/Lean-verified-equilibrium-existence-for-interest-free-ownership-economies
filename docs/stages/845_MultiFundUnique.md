@@ -1,5 +1,7 @@
 # Stage 845 — MultiFundUnique (when the several-fund returns are unique)
 
+Status: PROVED
+
 File: [`formal/MultiFundUnique.lean`](../../formal/MultiFundUnique.lean) (5 audited declarations; imports MultiFund). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Proved

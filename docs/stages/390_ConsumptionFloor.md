@@ -1,5 +1,7 @@
 # Stage 390: sequential incomplete-markets equilibrium on an event tree (CRRA, γ > 1)
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 40 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ConsumptionFloor.lean`](../../formal/ConsumptionFloor.lean).
 
 ## What is proved

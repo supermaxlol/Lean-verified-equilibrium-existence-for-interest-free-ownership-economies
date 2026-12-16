@@ -1,8 +1,10 @@
 # Stage 522: UnequalGrowth
 
+Status: PARTIAL
+
 File: [`formal/UnequalGrowth.lean`](../../formal/UnequalGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below.
 
 Growth with different saving rates.
 

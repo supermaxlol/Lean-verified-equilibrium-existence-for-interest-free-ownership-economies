@@ -1,5 +1,7 @@
 # Stage 905 — VaryingJoint (saving plus a changing issuance rule)
 
+Status: PROVED
+
 File: [`formal/VaryingJoint.lean`](../../formal/VaryingJoint.lean) (4 audited declarations; imports Mathlib, `EqualPatienceN`, `VaryingIssueConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 898 let `λ_k` change every date, but without saving. Stage 893 had saving with a fixed

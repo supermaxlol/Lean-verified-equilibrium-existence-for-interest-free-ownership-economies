@@ -1,5 +1,7 @@
 # Stage 250 — Initial ownership and distribution (Study A)
 
+Status: PARTIAL
+
 Lean 4.35 / Mathlib, 10 declarations, all `[propext, Classical.choice, Quot.sound]`. Mathlib-only.
 
 Setting: households with labour income `L h` and ownership share `θ h` of profit `π`;

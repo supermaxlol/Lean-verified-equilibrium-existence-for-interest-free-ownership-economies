@@ -1,5 +1,7 @@
 # Stage 714 — EffortSelect
 
+Status: PARTIAL
+
 File: [`formal/EffortSelect.lean`](../../formal/EffortSelect.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 B1: effort consistency without contraction (704's open item).

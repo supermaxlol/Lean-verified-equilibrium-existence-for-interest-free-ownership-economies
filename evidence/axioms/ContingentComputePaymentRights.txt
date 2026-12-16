@@ -1,0 +1,13 @@
+'ContingentComputePaymentRights.PaymentRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.rightClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.rightPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.rights_from_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.contingent_right_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.contingent_never_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.span_and_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.waterfall_rights_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.delayed_rights_backlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.contingent_right_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.fixed_right_reintroduces_default' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

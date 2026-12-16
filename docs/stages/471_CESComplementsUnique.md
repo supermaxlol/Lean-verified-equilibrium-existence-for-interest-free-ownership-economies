@@ -1,5 +1,7 @@
 # Stage 471: uniqueness of the multi-issue CES equilibrium for gross complements
 
+Status: PROVED
+
 File: [`formal/CESComplementsUnique.lean`](../../formal/CESComplementsUnique.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
 
 ## Setup

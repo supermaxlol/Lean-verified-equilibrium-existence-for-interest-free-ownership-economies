@@ -1,6 +1,8 @@
 # Stage 414 (draft): joint equilibrium of several issues
 
-File: [`formal/MultiIssueEquilibrium.lean`](../../formal/MultiIssueEquilibrium.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
+Status: PARTIAL
+
+File: [`formal/MultiIssueEquilibrium.lean`](../../formal/MultiIssueEquilibrium.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 4 clean audits).
 
 ## Results
 - `zero_exists`: a box version of the Poincaré–Miranda theorem, proved from the repo's existing Brouwer fixed-point theorem by a clamped price-adjustment map. Suppose each excess demand is continuous on a box of prices, is non-negative when its own price is at the bottom of the box, and non-positive when it is at the top. Then some price vector clears every market exactly.

@@ -1,8 +1,10 @@
 # Stage 525: ForeseenRate
 
+Status: PARTIAL
+
 File: [`formal/ForeseenRate.lean`](../../formal/ForeseenRate.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below.
 
 A pooling rate that households foresee, for any period model.
 

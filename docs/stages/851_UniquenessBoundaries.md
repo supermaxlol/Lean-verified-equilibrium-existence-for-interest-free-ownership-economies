@@ -1,5 +1,7 @@
 # Stage 851 — UniquenessBoundaries (sharp multi-state step bound, multi-state antitone forward fixed points, and non-CRRA overlap uniqueness)
 
+Status: PROVED
+
 File: [`formal/UniquenessBoundaries.lean`](../../formal/UniquenessBoundaries.lean) (7 audited declarations; imports StepMultiState, ForwardUnique, LogPlusOverlap). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
 ## Why this stage

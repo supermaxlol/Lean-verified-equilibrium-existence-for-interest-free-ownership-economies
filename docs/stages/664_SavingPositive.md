@@ -1,5 +1,7 @@
 # Stage 664: positive saving with the surplus foreseen (sharpens stage 655)
 
+Status: PROVED
+
 File: [`formal/SavingPositive.lean`](../../formal/SavingPositive.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Setting (stage 654): a household with income y > 0 chooses x ∈ [0, y) to maximise log(y − x) + γ Σ π_t log(a_t x + c_t), with a_t, c_t > 0. Write D = γ Σ_t π_t a_t / c_t, the future value of the first unit saved.

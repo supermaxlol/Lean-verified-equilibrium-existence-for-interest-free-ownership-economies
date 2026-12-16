@@ -1,5 +1,7 @@
 # Stage 284 — Heterogeneous beliefs under log utility
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, output `Y s > 0`. Each household has log felicity and its own probabilities `π`; the market belief `P` is the wealth-weighted average of beliefs. Prices `P s / Y s`.

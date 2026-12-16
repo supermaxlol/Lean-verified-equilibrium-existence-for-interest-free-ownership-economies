@@ -1,5 +1,7 @@
 # Stage 877 — ReproducibleFundedEconomy (joining the funded closed equilibrium and reproduction)
 
+Status: PARTIAL
+
 File: [`formal/ReproducibleFundedEconomy.lean`](../../formal/ReproducibleFundedEconomy.lean) (4 audited declarations; imports ClosedProducedPath, FundedProducedPath, HawkinsSimon, SelfReproduction). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage

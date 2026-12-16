@@ -1,5 +1,7 @@
 # Stage 392: path uniqueness with issuance, common patience, every γ > 1
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessIssuanceCommon.lean`](../../formal/PathUniquenessIssuanceCommon.lean).
 
 ## What is proved

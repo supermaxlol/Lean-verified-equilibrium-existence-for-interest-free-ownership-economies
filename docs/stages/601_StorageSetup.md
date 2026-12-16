@@ -1,5 +1,7 @@
 # Stage 601 — StorageSetup
 
+Status: PROVED
+
 File: [`formal/StorageSetup.lean`](../../formal/StorageSetup.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 Carries stage 600's storage project through stage 507's effort and claims layer (`FullCycle.Setup`) so that stage 524's

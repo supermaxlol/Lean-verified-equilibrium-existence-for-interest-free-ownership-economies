@@ -1,5 +1,7 @@
 # Stage 600 — StorageCycle
 
+Status: PROVED
+
 File: [`formal/StorageCycle.lean`](../../formal/StorageCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Removes `hcov` (in every state some project pays) from the stage-491 recurring cycle, the base of stages 507–524.

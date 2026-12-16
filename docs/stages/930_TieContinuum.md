@@ -1,5 +1,7 @@
 # Stage 930: TieContinuum (under a tie, resting ownership is not pinned down)
 
+Status: NEGATIVE
+
 File: [`formal/TieContinuum.lean`](../../formal/TieContinuum.lean) (3 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 919 showed that when several households tie at the top patience, any split of the capital

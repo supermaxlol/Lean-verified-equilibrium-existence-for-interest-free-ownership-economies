@@ -1,5 +1,7 @@
 # Stage 975: JointResources (where output goes in the economy with chosen labour)
 
+Status: PROVED
+
 File: [`formal/JointResources.lean`](../../formal/JointResources.lean) (2 audited declarations; imports Mathlib, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Capital per unit of labour `k > 0`, total labour `L > 0`, worker labour `L_w`. The holder earns

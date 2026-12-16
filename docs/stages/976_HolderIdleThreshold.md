@@ -1,5 +1,7 @@
 # Stage 976: HolderIdleThreshold (when the holder works, in terms of deep parameters only)
 
+Status: PROVED
+
 File: [`formal/HolderIdleThreshold.lean`](../../formal/HolderIdleThreshold.lean) (4 audited declarations; imports Mathlib, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 At the patient stationary stock `k* = K*_δ` (Stage 966), write `w = (1-α)A k*^α` for the wage

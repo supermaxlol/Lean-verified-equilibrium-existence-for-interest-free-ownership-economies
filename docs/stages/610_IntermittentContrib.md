@@ -1,5 +1,7 @@
 # Stage 610 — IntermittentContrib
 
+Status: PROVED
+
 File: [`formal/IntermittentContrib.lean`](../../formal/IntermittentContrib.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 It imports stage 607.

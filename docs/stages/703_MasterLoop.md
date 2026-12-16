@@ -1,5 +1,7 @@
 # Stage 703 — MasterLoop
 
+Status: PARTIAL
+
 File: [`formal/MasterLoop.lean`](../../formal/MasterLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 One step relation that merges 681 (learned contract values), 682 (endogenous menu), 683 (failure), 685 (robust loop) and 702 (reserve + operating cost + installed votes + outside claims).

@@ -1,5 +1,7 @@
 # Stage 327: Innes's theorem: debt is optimal under MLRP
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

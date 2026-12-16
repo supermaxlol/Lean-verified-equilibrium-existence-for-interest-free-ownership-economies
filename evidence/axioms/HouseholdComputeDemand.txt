@@ -1,0 +1,8 @@
+'HouseholdComputeDemand.demand_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.aggregate_spending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.demand_elasticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.theta_endogenous_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.corner_zero_taste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.corner_full_taste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.spending_not_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.clearing_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]

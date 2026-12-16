@@ -1,5 +1,7 @@
 # Stage 803 — TrancheContract (the production tranche bought by contract)
 
+Status: PROVED
+
 File: [`formal/TrancheContract.lean`](../../formal/TrancheContract.lean) (6; imports `FairShares`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 ## What it closes

@@ -1,5 +1,7 @@
 # Stage 582: TwoPeriodIssuance
 
+Status: PROVED
+
 File: [`formal/TwoPeriodIssuance.lean`](../../formal/TwoPeriodIssuance.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
 Label: **proved**, under the assumptions below.

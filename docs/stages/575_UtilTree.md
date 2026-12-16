@@ -1,5 +1,7 @@
 # Stage 575: UtilTree
 
+Status: PROVED
+
 File: [`formal/UtilTree.lean`](../../formal/UtilTree.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 2 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

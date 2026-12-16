@@ -1,5 +1,7 @@
 # Stage 509: UnequalSaving
 
+Status: PROVED
+
 File: [`formal/UnequalSaving.lean`](../../formal/UnequalSaving.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.

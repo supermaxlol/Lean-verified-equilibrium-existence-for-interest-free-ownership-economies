@@ -1,8 +1,10 @@
 # Stage 567: LowRiskAversion
 
+Status: NEGATIVE
+
 File: [`formal/LowRiskAversion.lean`](../../formal/LowRiskAversion.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **NEGATIVE**, under the assumptions below.
 
 Utility for risk aversion γ ≤ 1, and why the level floor fails (Gap C).
 

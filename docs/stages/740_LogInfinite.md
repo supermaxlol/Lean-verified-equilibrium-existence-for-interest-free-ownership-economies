@@ -1,5 +1,7 @@
 # 740 LogInfinite — 708 with UNBOUNDED log rewards on the infinite horizon (D4/D5 combined, 736's open item)
 
+Status: PROVED
+
 File: [`formal/LogInfinite.lean`](../../formal/LogInfinite.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Model (708): wealth W ∈ (0, 1], consume κW, save z = (1−κ)W, next wealth z(2−z) (linear price impact). Reward

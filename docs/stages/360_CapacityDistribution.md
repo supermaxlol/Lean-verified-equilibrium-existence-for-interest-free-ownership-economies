@@ -1,5 +1,7 @@
 # Stage 360: productive capacity and the distribution of ownership
 
+Status: PROVED
+
 Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/CapacityDistribution.lean`](../../formal/CapacityDistribution.lean).
 
 Household `h` saves the fraction `β h` of wealth (stage 356) and owns the share `x h`. Saved

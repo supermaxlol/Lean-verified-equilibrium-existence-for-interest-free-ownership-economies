@@ -1,5 +1,7 @@
 # Stage 293: Lucas tree with many assets, short sales and zero consumption
 
+Status: PARTIAL
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

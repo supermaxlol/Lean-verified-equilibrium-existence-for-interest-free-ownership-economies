@@ -1,5 +1,7 @@
 # Stage 935: TFPSpillover (better technology raises wages, not the return)
 
+Status: PROVED
+
 File: [`formal/TFPSpillover.lean`](../../formal/TFPSpillover.lean) (3 audited declarations; imports Mathlib, `ProductionHolder`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Compare two stationary economies (Stages 917 and 921) that differ only in productivity `A`.

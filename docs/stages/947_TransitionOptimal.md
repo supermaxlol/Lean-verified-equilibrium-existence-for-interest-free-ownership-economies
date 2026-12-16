@@ -1,5 +1,7 @@
 # Stage 947: TransitionOptimal (no feasible path does better, horizon by horizon)
 
+Status: PROVED
+
 File: [`formal/TransitionOptimal.lean`](../../formal/TransitionOptimal.lean) (4 audited declarations; imports Mathlib, `TransitionEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 946 showed that the transition path meets the Euler equation and transversality. This

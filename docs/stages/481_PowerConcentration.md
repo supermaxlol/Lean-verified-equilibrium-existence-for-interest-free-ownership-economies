@@ -1,5 +1,7 @@
 # Stage 481: power costs flatter than quadratic concentrate ownership
 
+Status: PROVED
+
 File: [`formal/PowerConcentration.lean`](../../formal/PowerConcentration.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup

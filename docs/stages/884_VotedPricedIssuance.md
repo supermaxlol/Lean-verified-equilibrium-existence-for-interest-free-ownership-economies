@@ -1,5 +1,7 @@
 # Stage 884 — VotedPricedIssuance (a price inside the issuance step)
 
+Status: PROVED
+
 File: [`formal/VotedPricedIssuance.lean`](../../formal/VotedPricedIssuance.lean) (13 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In Stage 882 the pro-rata part of new issuance went to holders in proportion to their shares, at
