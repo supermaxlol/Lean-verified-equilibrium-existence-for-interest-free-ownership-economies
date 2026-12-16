@@ -3,7 +3,7 @@
 Label: **PARTIAL** (definitions + band characterisation proved as
 stated; exit cost and arrangement values supplied primitives).
 18 declarations, each with qualified `#print axioms`.
-Module: `ExitPrimitive.lean` (draft; CI is first compiler).
+Module: `ExitPrimitive.lean` (draft; CI compiles the integrated library).
 
 ## Question
 
@@ -64,7 +64,7 @@ Entry/exit of types remains open (1260).
 
 ## Risks
 
-Not compiled locally (no toolchain/oleans); CI first compiler.
+Not compiled locally (no toolchain/oleans); CI integrated library build.
 Fix-forward spots: `simp` closing `stays_participates_form`
 (Unit sum), beta redexes in witness/`value_not_choice` norm_num
 goals, section-implicit named args on `hysteresis_band`

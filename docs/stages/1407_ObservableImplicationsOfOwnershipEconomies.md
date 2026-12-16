@@ -11,8 +11,8 @@ labour income + profit at shares summing to one
 `total_wealth`, 250); par claims above assets leave a holder
 short, NAV payment pays exactly the assets, units recover
 amount raised (`FinancingClaims.par_trilemma`, `nav_total`,
-`units_value`) — grep-verified in `formal/`. Separate draft
-only; not integrated, no repo edits or commits. Neighbours
+`units_value`) — grep-verified in `formal/`. stage integrated in v2.32
+only; integrated in v2.32, no repo edits or commits. Neighbours
 1408–1411 prose-cited only, not imported. **No data in hand
 and none claimed**; implications are conditional arithmetic
 stated before data are consulted.
@@ -126,7 +126,7 @@ architecture comparison (1410); out-of-sample testing
 (1411); dynamics; within-group heterogeneity; join to landed
 GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `OwnershipDistribution` citations
 with implicit `{H}`/`[Fintype H]` variable inclusion (S

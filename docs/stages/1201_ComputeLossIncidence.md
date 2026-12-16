@@ -144,7 +144,7 @@ named argument `lam := thr`.
 
 ## Risks
 
-Not compiled (no local build per instructions); CI is first compiler.
+Not compiled (no local build per instructions); CI compiles the integrated library.
 Likely fix-forward spots: (1) `simp only [cappedIncidence]` followed
 by `rw [if_pos rfl]` / `if_neg (by decide)` on `Fin 2` literals — if
 the equation lemma leaves a match instead of an `ite`, these need

@@ -12,7 +12,7 @@ stock and failure boundary (`one_good_stock`,
 non-negative and never rising, unproductive technology
 serves no demand (`NetworkResilience`, Stage 1078) —
 grep-verified in `formal/`. `ViabilityForever` (1275)
-prose-cited only. Separate draft only; not integrated,
+prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
 no repo edits or commits. Neighbours 1392–1395
 prose-cited only, not imported.
 
@@ -134,7 +134,7 @@ price/wage adjustment in recovery; ecological stocks
 join of margin criterion to 1275 all-horizons kernel;
 join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain on this host, so no compile claim — first
 full check is integration build + axiom harvest. Main
 risks: `norm_num` unfolding witness projections,

@@ -28,7 +28,7 @@ OPEN: environments that react to the SIZE of the household's wealth or positions
 Then rescaling changes the environment path and homotheticity can fail. A closed form for `C(n, e)` under
 reaction is also OPEN; (ii) proves only that the consumption rate does not depend on wealth.
 Scope: these policies spend all wealth (`c + q·z = W`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset
 

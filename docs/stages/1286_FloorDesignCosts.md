@@ -85,7 +85,7 @@ regime; any number about a real economy.
 
 ## Risks for CI
 
-Not compiled locally; CI is first compiler. Main fix-forward spots:
+Not compiled locally; CI compiles the integrated library. Main fix-forward spots:
 matrix-entry `norm_num` normalisation inside `Real.log` in the
 welfare witness equations; `Real.log_pow`/`push_cast` coefficient
 forms; `field_simp` in the `ks` ratio; conjunction component

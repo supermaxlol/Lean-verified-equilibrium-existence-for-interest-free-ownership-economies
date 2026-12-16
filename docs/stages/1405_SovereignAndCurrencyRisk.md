@@ -11,7 +11,7 @@ capacity reaching largest claim (`ReserveChoice.covers_iff`,
 829); least foreign share, home-retained surplus, net
 foreign-exchange condition (`ImportedCapital.share_star`,
 `home_retained`, `nfx_pos_iff`, 814) — grep-verified in
-`formal/`. Separate draft only; not integrated, no repo
+`formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1402–1404, 1406 prose-cited
 only, not imported.
 
@@ -135,7 +135,7 @@ contagion; claim-stock dynamics; ownership behind the claim
 (1404); open-economy equilibrium (1406); join to landed GE;
 no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `min_le_left`/`min_le_right`/
 `min_eq_left`/`min_eq_right`/`min_le_min` forms in transfer

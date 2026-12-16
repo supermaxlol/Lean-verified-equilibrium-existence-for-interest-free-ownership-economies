@@ -51,7 +51,7 @@ identification, expected expenditure positivity.
 - Imports trimmed to used modules (1278, 1255, 1192); 1248–1252,
   1256 enter through 1255's derivation and cited legs.
 
-## Risks (CI is first compiler)
+## Risks (CI compiles the integrated library)
 
 - Identification-leg destructuring in `stochastic_derived_clearing`
   (component count of 1255 conclusion).

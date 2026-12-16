@@ -12,7 +12,7 @@ import EvidenceRecordAndProvenance
 
 Integrated in v2.34. Scope-extension block 1759--1769 of
 `GAP_SWEEP2_1759_PLUS.md` (§10, proposed stage 1760; feeds Stage
-1759 as a stated boundary only -- no separate draft is imported).
+1759 as a stated boundary only -- no neighbouring stage is imported).
 This file composes exact named published base theorems in-proof and
 adds only the bounded-error interval algebra below; it redefines no
 observable, dataset or provenance predicate. Legs are stated as

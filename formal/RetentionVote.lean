@@ -18,7 +18,7 @@ single-peaked at `t_k`.
 
 Not claimed: derivation of the ideal rates `t_k` from households' intertemporal problems (they are taken as
 state-dependent primitives); strategic voting.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: partly closed by later stages: ideal points taken as given (723, 745). The rest stays OPEN.
 -/
 noncomputable section

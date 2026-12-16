@@ -22,7 +22,7 @@ there: does it come back arbitrarily close? Yes, almost surely, given stage 594'
 With 603 and 609: for knife edges with finitely many moves, the ratio returns exactly (lattice moves) or
 arbitrarily close (incommensurate moves) to its start, infinitely often, almost surely. Stage 594's window recurrence
 enters as the hypothesis `hio`. The general Chung–Fuchs theorem (any move law with a mean) is not claimed.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology Finset

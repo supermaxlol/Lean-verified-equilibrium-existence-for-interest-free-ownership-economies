@@ -1,8 +1,8 @@
 # Stage 1228: UnequalPatienceComputeVoting — patience gives the retaken vote its direction
 
 **Status: PARTIAL.** Binary ballot `{lo, 1}`, sincere share-weighted
-voting, supplied prices and menu. Draft, not yet compiled; CI is the
-first compiler. This is milestone D's named core: the retaken vote
+voting, supplied prices and menu. Integrated in v2.31, compiled in the library; CI is the
+integrated library build. This is milestone D's named core: the retaken vote
 of Stage 1227 with saving weights equal to the patience profile
 `β` (Stage 1122 `kappa_pinned`), so differential saving feeds back
 into the rule.

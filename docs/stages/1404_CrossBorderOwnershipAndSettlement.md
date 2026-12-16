@@ -12,7 +12,7 @@ above assets leave a holder short
 foreign share, home-retained surplus, net foreign-exchange
 condition (`ImportedCapital.share_star`, `home_retained`,
 `nfx_pos_iff`, 814) — grep-verified in `formal/`. Separate
-draft only; not integrated, no repo edits or commits.
+draft only; integrated in v2.32, no repo edits or commits.
 Neighbours 1402, 1403, 1405–1406 prose-cited only, not
 imported.
 
@@ -129,7 +129,7 @@ risk and transfer restrictions as policy (1405),
 open-economy equilibrium (1406), stock dynamics as flows
 accumulate, join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `nlinarith` on entitlement/
 retained and withholding bounds; `div_le_iff₀`/

@@ -4,8 +4,8 @@
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 27 (1447--1451), alternative institutional distribution systems, Stage 1447: `ConcentratedPrivateOwnershipRegime`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in v2.33
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 The baseline regime of Milestone 27: autonomous productive capital
@@ -34,7 +34,7 @@ matched baseline rather than a rhetorical one.
 **Supplied:** the distributable surplus, the owner share, group sizes and the stated floor. No production function, price system, tax, transfer or political process is supplied; the surplus is the amount available for distribution after whatever production and maintenance the earlier milestones establish.
 **Derived:** owner and non-owner income, per-capita incomes and their gap, the floor threshold, the two-group concentration index and its lower bound, and the NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251), whose income-total and assetless-household results are the landed ancestors of this baseline; neighbouring draft stages 1448--1451 are prose-cited only, not imported.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251), whose income-total and assetless-household results are the landed ancestors of this baseline; neighbouring stages 1448--1451 are prose-cited only, not imported.
 
 **Status: PARTIAL.** The two-group stated-numbers layer is complete as stated. Not yet joined: within-group inequality, market power and pricing by concentrated owners, political capture, endogenous accumulation of the owner share (Milestone 24), demand feedback from low non-owner income (Milestone 25), and any general-equilibrium closure.
 

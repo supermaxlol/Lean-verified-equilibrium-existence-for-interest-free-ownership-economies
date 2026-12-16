@@ -15,7 +15,7 @@ exists in `[0, q]` (717 `clearing_exists`).
 Not claimed: the boundary signs (assumed: at price 0 buyers want at least what is offered; at the new-unit price `q`
 they prefer new units, so net demand for installed units is at most 0); uniqueness (needs excess demand strictly
 falling in the price, a monotone-comparative-statics property not derived here).
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: uniqueness given strictly rising outside supply (731); boundary signs (734) (731, 734).
 -/
 noncomputable section

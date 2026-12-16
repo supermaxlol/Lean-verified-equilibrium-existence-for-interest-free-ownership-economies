@@ -15,7 +15,7 @@ productivity supplied. This stage derives skill
 accumulation, the investment that builds it, and who
 receives its returns, in a scalar economy. Stage 1372
 (lifecycle household economy) is drafted in parallel and
-prose-cited only, not imported. Separate draft only; not
+prose-cited only, not imported. stage integrated in v2.32 only; not
 integrated, not compiled locally (no Lean toolchain or
 oleans available in this workspace).
 
@@ -180,7 +180,7 @@ or the credit cap (measured, not corrected); that capture
 is full or education below maintenance in any real economy;
 any empirical number.
 
-CI risk: draft stays separate, not integrated; no local
+CI risk: stage is integrated, integrated in v2.32; no local
 toolchain/oleans, so the integration build and axiom
 harvest are the first full compiler check. Main risks: the
 cited-bundle restatements in `cited_human_capital_legs`

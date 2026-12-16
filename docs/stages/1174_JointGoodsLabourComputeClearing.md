@@ -79,6 +79,6 @@ on the spending-consistency equation, binding-capacity prices are
 characterised rather than derived from dispatch, and log utility with
 full depreciation of goods capital is inherited. No general existence
 claim. Stationarity is Stage 1175; the integrated equilibrium is Stage
-1176. Draft not yet compiled locally (no oleans for the import chain in
-this checkout); CI is the first compiler. Manifest, lakefile and
+1176. Draft compiled in the library (no oleans for the import chain in
+this checkout); CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.

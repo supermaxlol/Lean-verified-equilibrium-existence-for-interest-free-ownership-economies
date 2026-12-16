@@ -12,7 +12,7 @@ reaching every downstream enterprise
 Stage 1076); fixed claims above output not all payable
 (`SolvencyByConstruction`, Stage 272, prose-cited in
 header; cited legs use 809/1076/272) — grep-verified in
-`formal/`. Separate draft only; not integrated, no repo
+`formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbouring stages 1392, 1393,
 1395–1396 prose-cited only, not imported.
 
@@ -133,7 +133,7 @@ substitution/inventories in supply chains; default costs;
 backstops/stabilisation (1395); recovery (1396); join
 to landed GE; no real-institution numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain on this host, so no compile claim — first
 full check is integration build + axiom harvest. Main
 risks: definitional unfolding of distress/transmitted

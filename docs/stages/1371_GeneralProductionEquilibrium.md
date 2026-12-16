@@ -5,14 +5,14 @@ production theory), closing stage: existence and
 characterisation of production equilibrium across the
 specified technology classes. Stages 1367–1370 (general
 technology, heterogeneous firms, substitution/complementarity,
-endogenous innovation) are separate drafts, prose-cited here;
+endogenous innovation) are stages integrated in v2.32, prose-cited here;
 importing them would break standalone compilation. The landed
 base already proves multi-good production equilibrium
 existence (`ProductionEconomy`, `CorrProductionEconomy`,
 `ArrowDebreu.Economy`); this stage characterises the
 equilibrium class by class in one scalar market — what pins
 the price, who earns rent, how equilibrium moves with the
-class and with productivity. Separate draft only; not
+class and with productivity. stage integrated in v2.32 only; not
 integrated, not compiled locally (no local oleans for the
 landed modules).
 
@@ -126,7 +126,7 @@ relative prices move; innovation chosen inside equilibrium;
 welfare ranking of classes; stability/tatonnement; any
 empirical number.
 
-CI risk: draft stays separate, not integrated; no local
+CI risk: stage is integrated, integrated in v2.32; no local
 oleans, so the integration build and axiom harvest are the
 first full compiler check. Main risks: the cited-bundle
 restatements in `cited_existence_legs` matching sources

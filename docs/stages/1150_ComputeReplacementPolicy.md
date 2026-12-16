@@ -1,6 +1,6 @@
 # Stage 1150: ComputeReplacementPolicy (Compute replacement policy)
 
-File: [`formal/ComputeReplacementPolicy.lean`](../../formal/ComputeReplacementPolicy.lean) (15 audited declarations; imports `ComputeCapitalTransition`, `CapacityReplacement`). Status: **draft, not yet compiled**.
+File: [`formal/ComputeReplacementPolicy.lean`](../../formal/ComputeReplacementPolicy.lean) (15 audited declarations; imports `ComputeCapitalTransition`, `CapacityReplacement`). Status: **draft, compiled in the library**.
 
 Stage 1147 derived investment I_t = lambda M_t / q and proved the stock is maintained exactly when investment replaces total outflow. This stage turns that into a dated policy under partial, time-varying depreciation. Required replacement at date t is total outflow, (delta_w t + delta_r t + delta_o t) Kc t, split by cause; the shortfall is required less bought, and the stock moves by exactly minus the shortfall. Supplied: outflow-rate paths, initial stock and target, hardware price, net cash inflow path and initial reserve (Stage 1149 owns receipts), lambda and theta at instantiation. Derived: required replacement path, trichotomy, cumulative accounting, target condition, both exhaustion results, reserve identity.
 

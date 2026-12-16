@@ -2,7 +2,7 @@
 
 **Status: PARTIAL.** Milestone 11 (general production theory),
 Roadmap 1367–1416: different firms, productivity, cost structures,
-technologies and capacities. Separate draft only — not integrated, no
+technologies and capacities. stage integrated in v2.32 only — integrated in v2.32, no
 repo edits. Draft stages 1347–1350 are not imported; landed modules
 only (1153, 1154, 1157, grep-verified in `lean-work/formal/`).
 
@@ -108,7 +108,7 @@ firm terms; surplus is evaluated at capacity; shares are supplied.
 
 ## CI risks
 
-Draft stays separate, not integrated; **not compiled** — no local
+stage is integrated, integrated in v2.32; **not compiled** — no local
 oleans, so the integration build and axiom harvest are the first full
 compiler check. Main risks: (1) cited-bundle restatements in
 `cited_heterogeneous_base` matching 1153/1154/1157 signatures exactly

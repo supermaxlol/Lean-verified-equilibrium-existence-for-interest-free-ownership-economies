@@ -19,7 +19,7 @@ in every state some project pays. Here that assumption is removed.
 Into the loop: 683's `FStep` uses `sel_exists` through 680; running it on the augmented asset set gives the
 loop with joint failure. That wiring (storage as an extra, non-voted, non-claimed asset in 507's layers) is
 NOT re-done here.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

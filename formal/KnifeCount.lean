@@ -12,7 +12,7 @@ Proof (fixed times only).
      and the first-entry events are disjoint, so their probabilities sum to at most `1`.
 (ii) `count`: `(−kε, kε)` is covered by `2k` such cells.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Finset

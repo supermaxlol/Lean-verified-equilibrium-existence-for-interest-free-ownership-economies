@@ -22,7 +22,7 @@ holding `H h j + u h j`, and the incomes it compares include its installed payof
 Not claimed: a resale market for installed units (holdings move only by purchase and depreciation); outside
 claimants on installed output; composition with 689's reserve and 690's operating cost in one Lean statement (the
 proofs are the same chain of rewrites; done on paper).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

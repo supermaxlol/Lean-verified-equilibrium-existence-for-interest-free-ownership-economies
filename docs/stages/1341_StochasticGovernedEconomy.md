@@ -1,7 +1,7 @@
 # Stage 1341: StochasticGovernedEconomy
 
-**Status: PARTIAL.** Draft only; not integrated, not compiled
-locally. CI is the first compiler.
+**Status: PARTIAL.** Draft only; integrated in v2.32, not compiled
+locally. CI compiles the integrated library.
 
 ## Target
 

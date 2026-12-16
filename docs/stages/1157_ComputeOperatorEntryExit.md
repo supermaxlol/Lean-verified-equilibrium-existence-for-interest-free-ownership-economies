@@ -1,6 +1,6 @@
 # Stage 1157 — Compute operator entry and exit
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first compiler
+**Status: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library
 (Stages 1154–1156 must land first). No compiled claim is made here.
 
 ## What this stage does

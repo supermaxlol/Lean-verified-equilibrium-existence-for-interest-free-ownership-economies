@@ -134,8 +134,7 @@ existence is not claimed); shared-input feasibility of the
 attaining dispatch (the Stage 1250 obstruction above); the stock,
 investment and depreciation paths and the funding sources; and
 binding to the Stage 1317 canonical state and to household choices
-(Stages 1318/1321). Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+(Stages 1318/1321). Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** Any equilibrium existence for the whole economy;

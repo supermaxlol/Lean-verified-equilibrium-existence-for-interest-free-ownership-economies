@@ -10,8 +10,8 @@ import EndogenousPriceDiscovery
 # Endogenous price clearing, joint (Stage 1643)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1643:
-`EndogenousPriceClearingJoint`. Separate draft; not integrated into
-the formal library and not published. Classified COMPOSE by the
+`EndogenousPriceClearingJoint`. Integrated stage; integrated into
+the formal library and integrated. Classified COMPOSE by the
 overlap audit: goods, labour, capital-service and claim prices
 clearing simultaneously at one tuple is the new joint statement,
 beyond the unit-cost price pin. This file defines no price, market

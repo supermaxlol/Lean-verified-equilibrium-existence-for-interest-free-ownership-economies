@@ -2,7 +2,7 @@
 
 # InstitutionalReproductionIdentification (Stage 1610)
 
-TEER roadmap 1517--1616, Stage 1610: `InstitutionalReproductionIdentification`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1610: `InstitutionalReproductionIdentification`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

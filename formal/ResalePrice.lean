@@ -16,7 +16,7 @@ import Mathlib
 
 Not claimed: derivation of `E` from households' problems (its continuity and boundary signs are assumed, as for
 701's market); frictions on the buyer side.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: continuity of excess demand; boundary signs (727, 734).
 -/
 noncomputable section

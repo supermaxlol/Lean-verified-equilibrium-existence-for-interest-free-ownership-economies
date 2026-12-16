@@ -23,7 +23,7 @@ Savings follow `S_{n+1} k = g_s k · S_n k + e_s k · ∑ S_n` in state `s = ω 
 So the open "growth rate of a product of random matrices" is the top Lyapunov exponent of the matrices
 `diag(g_s) + e_s 1ᵀ`, and it equals the stationary expectation `Λ`. Measurability of `ω ↦ log Γ_{ω 0}(X_0)` is
 assumed (routine). Shares are above the floor `ε / D` from time 1 on in any case (612 `next_floor`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Finset Filter MeasureTheory

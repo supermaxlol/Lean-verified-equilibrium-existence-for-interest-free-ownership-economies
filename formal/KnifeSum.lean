@@ -15,7 +15,7 @@ Proof (fixed times only, no strong Markov property).
 (iv)  So `β_k · ∑ₘ P(|S_m| < ε) ≤ k`, and the sum is infinite: `β_k = 0` for every `k`. The union over `k` is null,
       which is the claim.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Finset

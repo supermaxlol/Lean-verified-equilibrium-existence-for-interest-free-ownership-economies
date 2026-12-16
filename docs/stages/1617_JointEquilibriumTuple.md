@@ -3,8 +3,8 @@
 # Joint equilibrium tuple (Stage 1617)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1617: `JointEquilibriumTuple`. Separate draft; not integrated
-into the formal library and not published. Classification: BRIDGE.
+Stage 1617: `JointEquilibriumTuple`. stage integrated in v2.33; integrated in v2.33
+into the formal library and integrated in v2.33. Classification: BRIDGE.
 
 This stage names one canonical `(S, a, p)` tuple and nothing more.
 The state coordinate `S` is Stage 1317's

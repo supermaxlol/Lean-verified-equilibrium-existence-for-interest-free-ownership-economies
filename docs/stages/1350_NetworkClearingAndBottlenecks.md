@@ -96,7 +96,7 @@ fairness floors, welfare ranking of rationing rules, derived
 priority order/demands/requirements/capacities, or any number
 about a real supply chain.
 
-CI risk: draft stays separate, not integrated; no local oleans,
+CI risk: stage is integrated, integrated in v2.32; no local oleans,
 so the integration build and axiom harvest are the first full
 compiler check. Main risks are the cited-bundle restatements in
 `cited_propagation_and_local` matching their sources exactly and

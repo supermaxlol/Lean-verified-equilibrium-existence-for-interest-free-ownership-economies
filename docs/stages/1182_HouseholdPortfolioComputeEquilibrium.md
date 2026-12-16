@@ -62,7 +62,7 @@ content of the stage, not a defect to hide.
 
 ## Verification
 
-Draft, not yet compiled; CI is the first compiler. Named arguments
+Integrated in v2.31, compiled in the library; CI compiles the integrated library. Named arguments
 supplied explicitly on citations with section-implicit parameters
 (`owner_return`, `distribution_crowds_out`, `claims_reconcile`,
 `dividends_by_share`, `replacement_funded_iff`,

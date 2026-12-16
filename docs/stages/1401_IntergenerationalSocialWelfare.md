@@ -15,7 +15,7 @@ levy share funds infrastructure exactly
 totals, concave welfare bound and equalising attainment
 (`GovernanceWelfare.proRata_sum`, `equalRule_sum`,
 `utilitarian_bound`, `equalizing_attains`, 432) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours
 1397–1400 and 1402 prose-cited only, not imported.
 
@@ -132,7 +132,7 @@ externality pricing (1399), climate dynamics (1400),
 international incidence (1402), join to landed GE;
 no real numbers.
 
-CI risk: draft separate, not integrated; local toolchain
+CI risk: stage integrated, integrated in v2.32; local toolchain
 exists but Mathlib import / dependency build timed out on
 this host (280s), so no compile claim — first full check
 is integration build + axiom harvest. Main risks:

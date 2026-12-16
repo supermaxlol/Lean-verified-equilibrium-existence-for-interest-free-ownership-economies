@@ -20,7 +20,7 @@ Stages 605 and 607 need returns drawn i.i.d. Here returns `g t` and contribution
       surely with `ℓ k < ℓ h` (e.g. i.i.d. by the strong law, stage 605; a stationary ergodic process by Birkhoff's
       theorem, which is not in Mathlib and is NOT proved here).
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Filter Finset MeasureTheory

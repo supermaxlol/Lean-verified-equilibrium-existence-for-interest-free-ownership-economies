@@ -17,7 +17,7 @@ Proof.
 (iv)  `path_recurrent`, `path_dichotomy`: on path space with the shift, a stationary ergodic integrable return
       sequence comes back within every `δ` infinitely often a.s. IFF its mean is zero (with 635 `path_escape`).
 
-Status: PROVED ON PAPER (given 634/635), Lean draft not yet compiled. -/
+Status: PROVED ON PAPER (given 634/635), Lean draft compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory Filter Topology Finset

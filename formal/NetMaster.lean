@@ -19,7 +19,7 @@ policy rule, or an optimising choice that depends only on the state.
 
 Not claimed: retention rules that depend on the CURRENT period's prices or allocation (those are determined inside
 the step; a rule `Λ(p, ξ, s)` is fixed before them).
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: partly closed by later stages: ideal retention points (one-period affine payouts; continuation-value concavity still OPEN) (723, 745). The rest stays OPEN.
 -/
 noncomputable section

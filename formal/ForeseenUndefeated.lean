@@ -16,7 +16,7 @@ rate `τ` that is a weighted median of the favourites of households anticipating
 
 Limit: 524's `csel` is an arbitrary fixed choice among undefeated rates; when several rates are undefeated (an even
 split), it may pick another. The rule above (prefer the anticipated rate among undefeated ones) closes this.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

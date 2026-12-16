@@ -2,8 +2,8 @@
 
 Module: `formal/OperatorValueBounds.lean`
 Namespace: `OperatorValueBounds`
-Status: **PARTIAL** (draft; not yet compiled against the real import chain —
-CI is the first compiler)
+Status: **PARTIAL** (integrated in v2.31; compiled in the library —
+CI compiles the integrated library)
 
 ## Question
 

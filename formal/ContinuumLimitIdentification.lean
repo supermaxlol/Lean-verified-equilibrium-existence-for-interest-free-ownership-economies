@@ -14,7 +14,7 @@ import StationaryDistributionComputeGE
 
 Integrated in v2.34. Scope-extension block 1759--1769 of
 `GAP_SWEEP2_1759_PLUS.md` (§2, proposed stage 1761; the Stage 1729
-bridge output is not imported -- no separate draft is imported).
+bridge output is not imported -- no neighbouring stage is imported).
 This file composes exact named published base theorems in-proof; it
 redefines no equilibrium, law or distribution predicate. Legs are
 stated as separate theorems and are never conjoined into one

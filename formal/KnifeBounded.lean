@@ -18,7 +18,7 @@ Stages 592/594 need finitely many states. Here the one-period log ratios `X i` a
 
 This removes 594's finite-state assumption (stage 592's block argument is replaced by Borel–Cantelli).
 Return to arbitrarily small windows for a general bounded law is NOT claimed (finite states: stage 627).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal
 open MeasureTheory ProbabilityTheory Finset Filter Topology

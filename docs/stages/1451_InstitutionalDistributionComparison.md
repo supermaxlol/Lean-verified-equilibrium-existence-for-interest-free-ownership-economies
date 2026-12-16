@@ -4,8 +4,8 @@
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 27 (1447--1451), alternative institutional distribution systems, Stage 1451: `InstitutionalDistributionComparison`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in v2.33
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 The four regimes of Milestone 27 compared at matched surplus `Y`,
@@ -33,7 +33,7 @@ That non-dominance, not a crowned winner, is the comparative result.
 **Supplied:** the matched surplus, household count, floor, owner share and public deductions. Matching production, technology and resources across regimes is a stated assumption of the comparison, not a derived fact; regimes that change production itself are outside this layer.
 **Derived:** the matched totals, the exact public-versus-universal and concentrated-versus-average comparisons, the ranking reversal at stated numbers, and the non-dominance NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251); neighbouring draft stages 1447--1450 supply the regime definitions in prose and are not imported, so their formulas are restated here in matched form rather than assumed.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251); neighbouring stages 1447--1450 supply the regime definitions in prose and are not imported, so their formulas are restated here in matched form rather than assumed.
 
 **Status: PARTIAL.** The matched-arithmetic comparison is complete as stated. Not yet joined: regimes changing production, investment or innovation; welfare criteria beyond floor and maximum; political feasibility; transition costs between regimes; general-equilibrium closure.
 

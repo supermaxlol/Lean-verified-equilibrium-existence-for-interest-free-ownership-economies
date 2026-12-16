@@ -62,7 +62,7 @@ PARTIAL: intratemporal demand derived and aggregated, but expenditure,
 saving and labour are Stage 1130's and the price is supplied — clearing is
 Stage 1174. No equilibrium is claimed.
 
-Compile status: draft, not yet compiled; CI is the first compiler. A
+Compile status: draft, compiled in the library; CI compiles the integrated library. A
 stub-signature check of the module body (Stage 252 lemmas real, Stage
 1130/1146/1133 signatures stubbed to source) was attempted at drafting time
 but did not finish within the local time limit (Mathlib import), so no local

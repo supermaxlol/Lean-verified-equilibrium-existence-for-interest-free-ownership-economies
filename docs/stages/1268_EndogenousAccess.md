@@ -3,8 +3,7 @@
 **Label: PARTIAL** (menu, agenda, regime values, shares and discount
 supplied; successor, absorption and incidence derived). 24 declarations
 (7 definitions, 4 equation lemmas, 8 theorems, 5 witness definitions),
-`#print axioms` on each. Not compiled at drafting; CI is the first
-compiler. Imports `VotingRulesOnMenu` (1265),
+`#print axioms` on each. Not compiled at drafting; CI compiles the integrated library. Imports `VotingRulesOnMenu` (1265),
 `ComputeParticipationAccessGovernance` (1233) and
 `GovernanceFeedbackAndAmendment` (1253), all landed in `formal/`.
 

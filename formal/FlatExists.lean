@@ -25,7 +25,7 @@ Building block: `H(u) = u − log(1 + u)` on `u ≥ 0` (strictly convex, strictl
 This is the strict Sonnenschein–Mantel–Debreu decomposition asked for in Gap D (finding 76's uniform Afriat bound is
 not needed; the multiplier is the fixed kink `ψ`). Concave (as opposed to strictly quasi-concave) utilities are not
 claimed; finding 89 notes the concave Afriat route can fail for infinite data.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Finset Set

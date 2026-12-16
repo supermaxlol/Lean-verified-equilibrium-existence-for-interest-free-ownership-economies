@@ -7,8 +7,7 @@ named interface (LP strong duality is not in the programme);
 closed graph in demand is not claimed (lower hemicontinuity of
 the feasible set in `D` fails at the capacity boundary);
 strategic asymmetric existence is deferred to Stage 1244 under
-its stated restrictions. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+its stated restrictions. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 ## What is proved
@@ -147,7 +146,7 @@ marginal statements.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 defeq unfolding of `dispatchBR`/`supplyBR` membership into
 `argmax`/set-builder form for anonymous constructors and `.1`/`.2`
 projections; `QuasiconcaveOn` level-set intro pattern;

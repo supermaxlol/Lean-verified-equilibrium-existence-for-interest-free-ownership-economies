@@ -7,8 +7,8 @@ landed failure results to one common four-leg frame and proves
 the frame logic, including new NEGATIVEs about scalar
 certificates. The margins are supplied coordinates, not derived
 from or joined to a canonical economy; that keying remains
-pending the Stage 1317 integration. Draft, not integrated;
-draft Stage 1324 is context only and is not imported.
+pending the Stage 1317 integration. Integrated in v2.32;
+Stage 1324 is context only and is not imported.
 
 Stage 1039 (`BoundaryAtlas`) already catalogued Stages
 984–1038 and claimed no completeness beyond its list. This
@@ -146,9 +146,9 @@ failure modes uncatalogued beyond the one NEGATIVE; no
 dynamics on margins (how a failing leg moves the others is in
 the cited stages, not in the frame).
 
-CI risk: draft stays separate, not integrated, not compiled
+CI risk: stage is integrated, integrated in v2.32, not compiled
 locally; no local oleans, so the integration build and axiom
-harvest are the first compiler check — stated honestly, no
+harvest are the integrated library build check — stated honestly, no
 compiler verification is claimed. Main risks: the quantified
 restatements matching their sources exactly (instance and
 section-implicit binders in `cited_recognition_shortfall`,

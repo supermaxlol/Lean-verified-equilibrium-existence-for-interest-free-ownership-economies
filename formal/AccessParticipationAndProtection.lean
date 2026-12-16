@@ -104,7 +104,7 @@ and the exact minimum levy rate `(b - a) / V` on claims value
   `a = 1`, `b = 3`, `V = 8`, `τ = 1 / 4`, `γi = 1 / 4`,
   `lam = 0`, every headline hypothesis discharged numerically.
 
-Draft Stage 1306 (buffer starvation) is context in prose only:
+Stage 1306 (buffer starvation) is context in prose only:
 a holder whose liquid buffer is below a participation or exit
 cost cannot take up an arrangement whose value exceeds its
 premium, so the willingness values below should be read as
@@ -150,7 +150,7 @@ heterogeneous premiums or screening menus beyond the
 risk-rated comparison, concave-utility participation beyond
 the cited Stage 1198 legs, dynamics of entry and exit as
 values and costs move, liquidity constraints on paying the
-premium (draft Stage 1306), endogenous formation of the cost,
+premium (Stage 1306), endogenous formation of the cost,
 the premium rule, or the levy rate, and any join to a
 canonical economy state. The access boundary remains governed
 from outside the threshold theorems.

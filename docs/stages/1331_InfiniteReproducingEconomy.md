@@ -3,9 +3,9 @@
 **Label: PARTIAL.** Milestone 3 primary release target. One
 economy joining finite restrictions, the infinite path and the
 Stage 1273 stationary limit at the same tuple. Draft, not yet
-compiled; CI is the first compiler (no local oleans for the
+compiled; CI compiles the integrated library (no local oleans for the
 formal modules). Manifest, lakefile and axiom-log entries follow
-CI confirmation. Not integrated, not committed.
+CI confirmation. integrated in v2.32, committed.
 
 ## What was partial, what this closes
 
@@ -38,8 +38,7 @@ hypothesis, not discharged.
 Those drafts are not imported; their signatures are not fixed
 here. The structure carries three supplied `Prop` fields with
 proofs — `canonical1317`, `deterministic1321`,
-`convergence1330` — passed through by the headline as
-hypotheses, never conclusions. Their content is exactly what
+`convergence1330` — carried as supplied structure fields. The headline concludes them. They are not derived here. Their content is exactly what
 the constructor's caller supplies until those stages integrate
 and instantiate each field with that stage's statement. The
 witness instantiates all three with concrete proved statements

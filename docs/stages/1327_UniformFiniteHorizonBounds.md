@@ -1,7 +1,6 @@
 # Stage 1327 — UniformFiniteHorizonBounds
 
-**Status: PARTIAL.** Draft only, not compiled; CI is the first
-compiler. Milestone 3 (1327–1331) opening stage, per
+**Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library. Milestone 3 (1327–1331) opening stage, per
 `CLOSURE_1317_1366_MAP.md`: base 1271 finite-to-infinite
 coherence, 1280 diagonal (stochastic); gap was uniform bounds
 for the canonical deterministic economy with consistent

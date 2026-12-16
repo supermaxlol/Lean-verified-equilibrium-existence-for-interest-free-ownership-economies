@@ -13,7 +13,7 @@ everything is placed in namespace `KnifeBirkhoff`; helper lemmas that pinned Mat
 `partialSups_add_one'`) are taken from Mathlib; the rest are kept below with the same proofs, adapted to
 current lemma names. The mathematics is theirs (Katok–Hasselblatt / Garsia style maximal argument).
 
-Status: upstream compiled against Lean v4.20; this port is not yet compiled on the pinned toolchain. -/
+Status: upstream compiled against Lean v4.20; this port is compiled in the library on the pinned toolchain. -/
 set_option autoImplicit true
 
 namespace KnifeBirkhoff

@@ -97,7 +97,7 @@ consistency.
 
 ## Verification
 
-Not compiled locally; CI is the first compiler. Citations were
+Not compiled locally; CI compiles the integrated library. Citations were
 grep-verified against `formal/`: `VotedOwnership.issue/below/
 above/votedRule/equal_part_positive/Simplex`,
 `ConstrainedShares.stepK/saveStep/saveStep_nonneg`,

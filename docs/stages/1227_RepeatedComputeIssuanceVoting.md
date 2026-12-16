@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Binary ballot `{lo, 1}` with supplied vote
 weights, saving weights and menu; prices and enterprise values on
 the settlement and priced legs are supplied paths. Draft, not yet
-compiled; CI is the first compiler. This stage opens Wave 9
+compiled; CI compiles the integrated library. This stage opens Wave 9
 (governance); the next release gate is v2.35 after Stage 1236.
 
 ## What is proved
@@ -120,7 +120,7 @@ imports are used by name.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 defeq `show` unfoldings of `votePath`/`lamAt` against the
 `set`-bound example votes in `flip_dynamics` and
 `retaken_vote_not_stable` (projections `v.γ`, `v.lo`, `v.wt`,

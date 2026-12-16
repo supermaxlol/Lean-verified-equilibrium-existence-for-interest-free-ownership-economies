@@ -6,7 +6,7 @@
 NEGATIVE `closedGraph_not_hemicontinuity`, `toolkit_witness`.
 `#print axioms` on each. Shehzad header, Results / Built on / Status /
 Not claimed doc, no sorry/admit, no variable named λ, no AI/tool
-mentions. Not compiled — CI is the first compiler; per design this
+mentions. Not compiled — CI compiles the integrated library; per design this
 stage should be pushed alone first to verify dependency imports in a
 fresh file before Stage 1278 is drafted against it.
 

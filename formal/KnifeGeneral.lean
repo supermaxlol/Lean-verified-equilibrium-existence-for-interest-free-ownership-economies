@@ -24,7 +24,7 @@ Probabilistic part (`V` = support of the law of `X 0`, every ball around a point
 (vii) `ae_all_windows`: almost surely, for every `δ > 0`, `|S_n| < δ` infinitely often.
 
 Not claimed: unbounded moves (general integrable Chung–Fuchs).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Topology Finset

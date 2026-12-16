@@ -10,8 +10,8 @@ import JointGoodsLabourComputeClearing
 # Multi-sector joint equilibrium (Stage 1660)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1660: `MultiSectorJointEquilibrium`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1660: `MultiSectorJointEquilibrium`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: multi-sector gross-output
 existence/uniqueness is already proved (Stage 1347), and joint
 goods/labour/compute clearing is already proved (Stage 1174). This

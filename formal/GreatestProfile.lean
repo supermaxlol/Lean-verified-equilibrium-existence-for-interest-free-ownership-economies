@@ -7,7 +7,7 @@ reflected favourites `1 − t` at `1 − m` is "at least half the weight has fav
 (`refl_low`, `refl_high`). The reflected favourites `1 − fav(1 − τ)` are again monotone and in [0,1], so 707's
 least foreseen profile of the reflected problem, reflected back, is a foreseen profile of the original problem
 lying ABOVE every foreseen profile (`greatest_foreseen`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

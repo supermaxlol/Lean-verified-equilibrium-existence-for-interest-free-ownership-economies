@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Milestone 6 institutional release point,
 deepened from the 61-line stub to a full composition stage. Not
 integrated; draft only, separate from the branch. Not compiled
-locally (no local oleans) — CI is the first compiler.
+locally (no local oleans) — CI compiles the integrated library.
 
 ## What this stage does
 
@@ -27,7 +27,7 @@ ownership exhaustion of distribution and successor stock,
 successor history/serviceable coherence, and the par boundary
 (par ledger receipts exactly at perfect gates).
 
-Stages 1342–1345 are separate drafts being deepened in parallel
+Stages 1342–1345 are stages integrated in v2.32 being deepened in parallel
 and are **not** composed or imported here; only landed modules
 are cited. Stage 1290 is not imported either — its packages stay
 separate assemblies, which is part of the honest boundary.
@@ -114,7 +114,7 @@ interfaces hold in any actual economy, separate packages (1290,
 1342–1345) are one integrated economy, or this is the canonical
 state.
 
-## CI risks (first compiler)
+## CI risks (integrated library build)
 
 - `witness_owed`/`witness_settled0`/`witness_settled1`: `simp`
   evaluation of the two-contract map-sum via `buyer_owes` /

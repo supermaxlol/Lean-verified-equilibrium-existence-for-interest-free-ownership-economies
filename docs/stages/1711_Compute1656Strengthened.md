@@ -9,7 +9,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `compute1656_strengthened_PARTIAL` joins kernel existence (Stage 1708 leg) with the governed tuple (Stage 1657 base) at the game menu. The governed and deterministic tuples are not identified, and 1656 residuals (κ scale, unit-cost pin, supplied fields) remain.

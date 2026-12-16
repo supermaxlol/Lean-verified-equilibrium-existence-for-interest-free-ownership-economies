@@ -11,7 +11,7 @@ levy moves shares toward equal share at exact geometric
 rate, total one, zero levy persists (`Inheritance`, 1086);
 mixed pro-rata/equal payout pays total with floor
 (`GovernanceComparison.mix_total`, `mix_floor`, 1088) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours 1397,
 1399–1401 prose-cited only, not imported.
 
@@ -119,7 +119,7 @@ voting/constitutional rules; debt dynamics; externalities
 incidence (1401), collective investment funded (1397);
 join to landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain on this host, so no compile claim — first full
 check is integration build + axiom harvest. Main risks:
 `norm_num` unfolding witness projections and max in levy

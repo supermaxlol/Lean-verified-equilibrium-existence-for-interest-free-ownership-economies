@@ -10,8 +10,8 @@ import SuppliedConsistencyAudit
 # Supplied-primitive audit of Stage 1028 (Stage 1618)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1618: `SuppliedPrimitiveAudit1028`. Separate draft; not
-integrated into the formal library and not published.
+Stage 1618: `SuppliedPrimitiveAudit1028`. Integrated stage; not
+integrated into the formal library.
 Classification: BRIDGE. This stage proves no new economics. It puts
 on record, as theorems, exactly where the supplied primitives of
 the Stage 1024 economy enter Stage 1028's ten components, so every

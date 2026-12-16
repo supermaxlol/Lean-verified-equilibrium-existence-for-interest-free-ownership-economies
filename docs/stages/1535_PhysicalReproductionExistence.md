@@ -1,8 +1,10 @@
 # Stage 1535 — PhysicalReproductionExistence
 
-# PhysicalReproductionExistence (Stage 1535)
+# Physical reproduction inequality (Stage 1535)
 
-TEER roadmap 1517--1616, Stage 1535: `PhysicalReproductionExistence`. Separate draft, not
+Status: PARTIAL. The headline proves `c ≤ c / (1 - a)` under its hypotheses. The module name says Existence. The proved content is that inequality and the bridge corollary below.
+
+TEER roadmap 1517--1616, Stage 1535: `PhysicalReproductionExistence`. stage integrated in v2.33, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
 `OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
 the existing programme, so this file is reduced to a bridge/interface

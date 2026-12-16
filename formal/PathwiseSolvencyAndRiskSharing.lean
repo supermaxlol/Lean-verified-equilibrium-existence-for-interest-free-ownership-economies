@@ -20,7 +20,7 @@ type `κ` and one law, states exactly which leg each covering
 stage discharges, and proves the small amount of glue the
 separate statements do not contain. The only remainder named
 by the map is a canonical-state restatement; Stage 1317 is a
-separate draft and is not imported here, so that obligation is
+Integrated stage and is not imported here, so that obligation is
 carried as a named supplied interface field, following Stage
 1331, and is never a conclusion.
 
@@ -139,7 +139,7 @@ derived from an equilibrium. Stage 1317 canonical coherence is
 a supplied interface field, not imported or proved; when
 Stage 1317 integrates, that field is instantiated by its
 coherence statement and discharged by its theorem. Draft, not
-yet compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** Expected or law solvency implying pathwise

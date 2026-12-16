@@ -1,7 +1,6 @@
 # Stage 1336: StochasticEndogenousEquilibrium
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 Milestone 4 (stochastic closure), target 1336. Base per the
@@ -157,4 +156,4 @@ Grep-clean for forbidden tokens (no placeholder proofs, no
 lambda-named variable; blend weight is `lam`). Qualified
 `#print axioms` for every declaration (22). Not compiled
 locally: the landed modules have no local build artefacts, so
-CI is the first compiler, as with sibling drafts.
+CI compiles the integrated library, as with sibling drafts.

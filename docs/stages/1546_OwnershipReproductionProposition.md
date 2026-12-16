@@ -3,8 +3,8 @@
 # Ownership reproduction proposition (Stage 1546)
 
 TEER roadmap 1517--1616, Milestone 33 (1537--1546), productive ownership, Stage 1546: `OwnershipReproductionProposition`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Characterise conditions under which ownership structures reproduce and evolve alongside productive assets.
 
 Overlap: landed `IntergenerationalOwnershipReproduction`, `OwnershipDynamics` and `ControlInheritance` already characterise ownership reproduction; this file is a bridge/interface layer stating the levy-share fixed point and joining it to landed pro-rata persistence. Gate B content beyond this layer is not claimed.

@@ -24,7 +24,7 @@ depend on wealth.
 
 Hypotheses used: `G h` is monotone, homogeneous of degree one, and positive on positive vectors; every `m n h` is
 the best value with a best portfolio paying in every state (693 supplies existence).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset
 

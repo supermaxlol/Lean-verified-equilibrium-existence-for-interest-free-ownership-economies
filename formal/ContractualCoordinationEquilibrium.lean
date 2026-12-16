@@ -9,8 +9,8 @@ import ContractGovernanceCorrespondence
 # Contractual coordination equilibrium (Stage 1561)
 
 TEER roadmap 1517--1616, Milestone 35 (1557--1566), endogenous economic coordination, Stage 1561: `ContractualCoordinationEquilibrium`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+Integrated stage in `workspace/drafts-1517-1616/`; integrated into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Characterise coordination through contracts, contingent claims and negotiated arrangements.
 
 Overlap: landed `ContractFormation`, `ContractGovernanceCorrespondence` and `RiskSharingContracts` already treat contract formation and sharing; this file is a bridge/interface layer joining surplus-split participation to the landed formation example.

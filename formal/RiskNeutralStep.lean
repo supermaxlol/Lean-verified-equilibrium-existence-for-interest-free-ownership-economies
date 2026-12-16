@@ -18,7 +18,7 @@ expected payoff per unit of issue `j`. Issues are in unit supply. This is a line
 So the step of stage 517 has an equilibrium also for risk-neutral households with different beliefs, provided every
 household values some issue and every issue is valued by someone. Not claimed: uniqueness of prices (true for
 Eisenberg–Gale, not formalised here); mixing risk-neutral with risk-averse households in one market.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

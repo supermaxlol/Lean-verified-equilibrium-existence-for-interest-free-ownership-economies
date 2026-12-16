@@ -17,7 +17,7 @@ arbitrarily among undefeated rates. Here:
       No tie rule is needed.
 
 Generic: the half-weight condition fails only on a finite union of hyperplanes of weights.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

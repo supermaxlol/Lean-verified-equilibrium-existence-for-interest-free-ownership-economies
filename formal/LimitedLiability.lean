@@ -21,7 +21,7 @@ limited liability the owner's obligation is capped by what the unit pays (`n ≥
 
 Not claimed: the supplier's own household problem (the fee is set by expected break-even, not by the supplier's
 log utility over the shortfall states); fees that depend on the installed stock other than through `f X`.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset Set

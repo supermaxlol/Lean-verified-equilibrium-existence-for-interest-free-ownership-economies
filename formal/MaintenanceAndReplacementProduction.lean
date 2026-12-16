@@ -8,7 +8,7 @@ import EscReplacementAndDistribution
 /-!
 # Maintenance and replacement production (Stage 1532)
 
-TEER roadmap 1517--1616, Stage 1532: `MaintenanceAndReplacementProduction`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1532: `MaintenanceAndReplacementProduction`. Integrated stage, not
 integrated into the formal library. Overlap class and exact reuse are in
 `OVERLAP_AUDIT_1517_1616.md`. This file proves only the stated scalar
 layer; it does not redefine the canonical state, the viability kernel,

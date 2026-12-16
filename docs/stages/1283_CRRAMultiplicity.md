@@ -74,5 +74,5 @@ lineage), not imported.
 Citations grep-verified in `formal/`: `share`, `denom`,
 `compute_share_price_response` (1178); `StatePriceDomain`,
 `witnessEconomy`, `crra_witness`, `Valid` (1278); `IdentifiedSet`
-(1245). CI is first compiler. Manifest/axiom entries follow CI
+(1245). CI compiles the integrated library. Manifest/axiom entries follow CI
 confirmation.

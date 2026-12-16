@@ -110,7 +110,7 @@ technology, finite menu, supplied agenda/rule/channels, and the
 named compatibility hypothesis whose menu-only derivation is
 open. Infinite-horizon and stochastic governance, identity
 behind weights, metering truth and rule endogeneity remain open.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Existence for arbitrary menus or agendas;

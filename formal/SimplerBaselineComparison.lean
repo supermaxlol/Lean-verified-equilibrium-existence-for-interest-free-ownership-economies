@@ -9,7 +9,7 @@ import BenchmarkEconomicModels
 # Simpler baseline comparison (Stage 1490)
 
 Full Formula roadmap 1467--1516, Stage 1490: `SimplerBaselineComparison`. Separate
-draft, not integrated into the formal library. It composes the
+draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
 overlaps a landed result, that result is headline as a bridge leg

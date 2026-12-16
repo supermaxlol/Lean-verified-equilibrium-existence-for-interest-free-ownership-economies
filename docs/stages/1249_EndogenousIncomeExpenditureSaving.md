@@ -3,8 +3,8 @@
 **Status: PARTIAL.** Wave 11, eliminating Stage 1244's supplied
 `DateConsistency` clause by clause. This stage closes
 `expenditure_pos` and `savings_nonneg` and the income side of
-Stage 1243's `BudgetConsistent`. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+Stage 1243's `BudgetConsistent`. Integrated in v2.31, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation. No complete-economy claim is made.
 
 ## Concepts recorded

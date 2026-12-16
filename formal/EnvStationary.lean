@@ -23,7 +23,7 @@ Share part:
 (vii) `ergodic_full`: that hypothesis holds when the backward shift is ergodic and good windows have positive
       probability (Poincaré recurrence plus ergodicity).
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. No ergodic theorem for averages is used. -/
+Status: PARTIAL. Integrated and compiled in the library. No ergodic theorem for averages is used. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter

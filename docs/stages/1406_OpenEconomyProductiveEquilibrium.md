@@ -11,7 +11,7 @@ identity (`EndogenousMoney.price_return`, `cons_id`); units
 at stated value recover amount raised, par claims above
 assets leave a holder short (`FinancingClaims.units_value`,
 `par_trilemma`) — grep-verified in `formal/`. Separate
-draft only; not integrated, no repo edits or commits.
+draft only; integrated in v2.32, no repo edits or commits.
 Neighbours 1402–1405 prose-cited only, not imported.
 
 ## Model
@@ -132,7 +132,7 @@ currency risk when a balance cannot be paid (1405); stock
 dynamics; empirical magnitudes; join to landed GE; no real
 numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `div_eq_iff`/`eq_div_iff`/
 `lt_div_iff₀`/`div_lt_iff₀` parity forms with `nlinarith`

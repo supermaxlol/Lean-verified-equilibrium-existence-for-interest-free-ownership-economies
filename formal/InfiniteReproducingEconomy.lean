@@ -154,8 +154,7 @@ in the slack regime at the unit-cost price pin, identical
 operator technology, fixed menu, supplied stationary point and
 basin, grant-regime ownership leg, budget-quantified viability
 leg, and the three named interface hypotheses for Stages 1317,
-1321 and 1330. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+1321 and 1330. Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** Existence of a stationary point or basin at

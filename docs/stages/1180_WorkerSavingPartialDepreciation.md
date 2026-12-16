@@ -78,11 +78,11 @@ claimed there; the stationary state proved is the hand-to-mouth one.
 
 ## Verification
 
-Draft, not yet compiled: no oleans for `WorkerSaving`, `HandToMouth`,
+Integrated in v2.31, compiled in the library: no oleans for `WorkerSaving`, `HandToMouth`,
 `ConstrainedEuler`, `PartialDepreciationHouseholdSaving`,
 `FirmComputeInvestmentFunding` or `ComputeAugmentedProduction` in the
 local build tree, and a stub-compile against the exact cited signatures
-was abandoned under local CPU contention, so CI is the first compiler.
+was abandoned under local CPU contention, so CI compiles the integrated library.
 Cited names and signatures were verified by reading the source modules;
 named arguments are supplied explicitly on citations with
 section-implicit parameters (`constant_saves_iff`, `constant_case`,

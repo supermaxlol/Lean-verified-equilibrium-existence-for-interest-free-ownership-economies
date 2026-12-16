@@ -12,7 +12,7 @@ Forward chain: `X 0 ω x = x`, `X (n+1) ω x = X n (shift ω) (Φ (ω 0, x))`. B
       the state sequence is needed.
 (iii) `converge`: for every bounded continuous `f ≥ 0`, `∫⁻ f (X n ω x) dμ → ∫⁻ f dπ`. That is convergence in law
       from every start above the floor (and every positive start reaches the floor in one step, 612 `next_floor`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. With 612–614, the all-contribute share chain with i.i.d.
+Status: PARTIAL. Integrated and compiled in the library. With 612–614, the all-contribute share chain with i.i.d.
 states has a unique stationary law and converges to it in law from every start. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction

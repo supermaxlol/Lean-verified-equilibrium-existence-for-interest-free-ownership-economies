@@ -49,5 +49,5 @@ rule/rate (open, inherited from 1259).
 Cap decentralises control; exact concentration recursion; verified
 identities; welfare ranking.
 
-Draft, not compiled; CI is first compiler. Manifest/lakefile/axiom-log
+Draft, not compiled; CI compiles the integrated library. Manifest/lakefile/axiom-log
 entries follow CI confirmation.

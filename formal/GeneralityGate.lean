@@ -15,7 +15,7 @@ import GeneralProductionEquilibrium
 Integrated in v2.34. Base is v2.33 through Stage 1666
 plus the 1667--1738 closure/scope drafts (not imported). This file
 composes named published base theorems in-proof; it redefines no
-base object and imports no separate draft.
+base object and imports no neighbouring stage.
 
 **Headline.** The gate verdict for Stages 1739--1747: generality
 holds *inside* each dimension at supplied structure, and fails

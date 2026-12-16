@@ -2,7 +2,7 @@
 
 **Label: PARTIAL.** Convergence to the Stage 1273 stationary
 projection from a named basin, with geometric rate and limit
-identification. Draft, not yet compiled; CI is the first compiler.
+identification. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 ## Route

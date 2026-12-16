@@ -17,7 +17,7 @@ separates holders by share gap
 decisive at quota ≥ 1/2, single-holder decisive condition,
 complement weight bound (`VotingPower.quota_proper`,
 `single_decisive_iff`, `complement_blocks`, 1081) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours 1410,
 1411, 1413–1416 prose-cited only, not imported. **No
 institution in hand and none claimed**; parameters and
@@ -152,7 +152,7 @@ ownership formation; strategic voting/coalitions/
 amendment dynamics; causal attribution; join to landed
 GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `GovernanceComparison.mix`
 citations with implicit `{ι}`/`[Fintype ι]`/`[Nonempty ι]`

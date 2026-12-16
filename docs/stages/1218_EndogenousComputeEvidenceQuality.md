@@ -3,7 +3,7 @@
 **Status: PARTIAL.** One test, supplied cost schedule and linear error
 technology; multi-test design and strategic metering named open (Stage
 1221 covers attester correlation, not meter design). Draft, not yet
-compiled; CI is the first compiler.
+compiled; CI compiles the integrated library.
 
 ## What is proved
 

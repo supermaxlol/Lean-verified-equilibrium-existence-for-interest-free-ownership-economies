@@ -10,7 +10,7 @@ import ComputeOperatorEntryExit
 
 Integrated in v2.34. Base is v2.33 through Stage 1666.
 This file composes named published base theorems in-proof; it
-redefines no equilibrium predicate and imports no separate draft.
+redefines no equilibrium predicate and imports no neighbouring stage.
 
 **Kill criterion applied.** General heterogeneous entry/exit
 existence, a firm-mass law, and exit/salvage feeding

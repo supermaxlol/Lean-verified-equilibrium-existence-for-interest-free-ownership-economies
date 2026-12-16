@@ -3,8 +3,8 @@
 # Joint equilibrium identification (Stage 1664)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1664: `JointEquilibriumIdentification`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1664: `JointEquilibriumIdentification`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 COMPOSE by the overlap audit: the new content is a falsifiable
 observable prediction distinguishing a joint equilibrium from mere
 viable-path or accounting existence, together with the exact
@@ -81,3 +81,6 @@ observed incomes are supplied data, regime separation needs the
 separator data of Stage 1313 rather than the observable vector
 alone, and the Stage 1024 supplied objects remain exactly as
 tabled above.
+
+
+Correction: the stated prediction is a tautology once observed incomes are identified with joint-equilibrium incomes. It is not an independent falsifiable prediction as stated.

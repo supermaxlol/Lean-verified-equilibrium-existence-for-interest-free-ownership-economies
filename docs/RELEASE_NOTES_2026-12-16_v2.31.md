@@ -45,3 +45,5 @@ records. Three unsourced items from preparation are excluded.
 28. Stage 1205 reserve refill gross/net restated.
 29. ESC worked example restated to one done event preserving
     5 + 3 = 8.
+
+Erratum. Changed statement: `gammaI_ctxOf` in `OwnershipShareMap.lean` now requires `[Nonempty J]`. The old form had no such instance hypothesis. The new form adds it.

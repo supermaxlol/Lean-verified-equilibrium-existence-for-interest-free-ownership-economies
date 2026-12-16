@@ -22,7 +22,7 @@ The pool rule is 524's: income after pooling at rate `t` is `(1 − t) a + t m` 
 Not claimed: uniqueness of the foreseen rate. Households whose income equals the mean in every state they think
 possible are indifferent and are excluded by hypothesis (`hdiff`). The 516 closed-graph and compact-range
 conditions are verified on paper in 651.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set
 

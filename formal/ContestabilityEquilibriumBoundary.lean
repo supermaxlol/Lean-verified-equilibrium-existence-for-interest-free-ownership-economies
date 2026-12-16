@@ -9,8 +9,8 @@ import Entrenchment
 # Contestability equilibrium boundary (Stage 1659)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1659: `ContestabilityEquilibriumBoundary`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1659: `ContestabilityEquilibriumBoundary`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: the contestability/capture boundary is
 transported to the joint equilibrium, not re-derived. Drafts 1477,
 1510 and 1584 are names only and are not composed. The proved leg is

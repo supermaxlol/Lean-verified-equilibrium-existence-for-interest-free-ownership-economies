@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Wave 11, eliminating Stage 1244's supplied
 `DateConsistency` clause by clause. This stage closes `labour_eq`
 and `labour_pos` and the frozen-`ℓ` defect. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation. No complete-economy
 claim is made.
 

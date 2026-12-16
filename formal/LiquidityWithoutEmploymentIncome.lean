@@ -51,7 +51,7 @@ buffer monotonicity and both NEGATIVEs.
 
 **Built on.** `FinancingClaims` (Stage 1067), `AutomationOwnership`
 (Stage 251), cited as proved there, not re-derived. Stages 1437--1439
-are prose-cited only; the drafts are separate.
+are prose-cited only; the stages are integrated.
 
 **Status: PARTIAL.** The one-date settlement arithmetic is complete as
 stated. Not yet joined: many dates and dividend calendars, credit and

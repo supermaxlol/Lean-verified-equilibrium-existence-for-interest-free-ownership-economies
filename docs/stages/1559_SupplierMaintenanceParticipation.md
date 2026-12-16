@@ -3,11 +3,11 @@
 # Supplier maintenance participation (Stage 1559)
 
 TEER roadmap 1517--1616, Milestone 35 (1557--1566), endogenous economic coordination, Stage 1559: `SupplierMaintenanceParticipation`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Derive suppliers' willingness to maintain and replace assets from payment rights, incentives and risk.
 
-Overlap: landed `SupplierFee` and `CapacityReplacement`, and the separate draft `MachineMaintenanceAndDepreciation`, already treat supplier fees and maintenance; this file is a bridge/interface layer joining a participation threshold to the landed supplier value bound.
+Overlap: landed `SupplierFee` and `CapacityReplacement`, and the stage integrated in v2.33 `MachineMaintenanceAndDepreciation`, already treat supplier fees and maintenance; this file is a bridge/interface layer joining a participation threshold to the landed supplier value bound.
 
 **Results.**
 

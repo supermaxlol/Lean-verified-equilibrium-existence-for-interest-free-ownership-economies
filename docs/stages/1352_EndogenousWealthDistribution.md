@@ -6,7 +6,7 @@ first stage. Map row: partial — 1257–1263 ownership milestone,
 distribution dynamics on the canonical path including
 inheritance/levies joined. This stage joins the pieces on the
 ownership milestone's share paths at constant regime
-parameters. Draft, not integrated; draft 1297 read for context
+parameters. Integrated in v2.32; draft 1297 read for context
 only, not imported.
 
 ## Model
@@ -182,9 +182,9 @@ path remain open, as in the base stages. Hence PARTIAL.
 
 ## CI risk
 
-Draft stays separate, not integrated, not compiled; no local
+stage is integrated, integrated in v2.32, not compiled; no local
 oleans, so the integration build and axiom harvest are the
-first compiler check. Main risks: `plainPath_conservation`
+integrated library build check. Main risks: `plainPath_conservation`
 relying on definitional unfolding of `plainPath` against 1181
 `share_dynamics` components; anonymous-constructor flattening
 in the long conjunctions; `share_map_witness` component

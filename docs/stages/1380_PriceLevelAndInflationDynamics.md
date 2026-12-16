@@ -13,7 +13,7 @@ grep-verified in `formal/`. No landed stage states the
 scalar dictionary: formation from money/velocity/output,
 exact inflation decomposition, what each nominal anchor
 requires and where anchors conflict. This stage builds it.
-Separate draft only; not integrated, not compiled locally
+stage integrated in v2.32 only; integrated in v2.32, not compiled locally
 (no local Lean toolchain/oleans), no compile claim.
 Neighbouring stages prose-cited only, not imported.
 
@@ -127,7 +127,7 @@ menu costs; welfare ranking of anchors; join to landed GE
 or balance-path dynamics beyond citation; any real-economy
 number or optimal/credible anchor claim.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check. Main risks:
 `field_simp`+`ring` on formation/inflation/seigniorage
 identities (nonzero facts supplied in context);

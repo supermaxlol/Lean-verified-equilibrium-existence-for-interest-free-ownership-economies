@@ -17,7 +17,7 @@ four facts about the map, so here it is stated once for a general map `T : A →
 (iv)  `converge`: the forward chain `X (n+1) ω x = T (ω n) (X n ω x)` from any start in `K` converges in law to `π`.
 
 Stage 619 applies this to the D-period window map of the intermittent-contribution share chain (stage 616).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter

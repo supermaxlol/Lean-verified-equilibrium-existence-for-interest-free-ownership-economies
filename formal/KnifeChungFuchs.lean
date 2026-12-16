@@ -17,7 +17,7 @@ Proof.
 (ii)  `chung_fuchs`: 631's visit-sum criterion at `ε = 1/(2(j+1))` for every `j`.
 (iii) `dichotomy`: (ii) and 630's `escape`.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Topology Finset

@@ -11,7 +11,7 @@ surplus, net foreign-exchange condition
 and real wealth identity (`EndogenousMoney.price_return`,
 `cons_id`); reserve cover exactly at capacity reaching the
 largest claim (`ReserveChoice.covers_iff`) — grep-verified
-in `formal/`. Separate draft only; not integrated, no repo
+in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1402 and 1404–1406
 prose-cited only, not imported.
 
@@ -119,7 +119,7 @@ ownership/settlement (1404), sovereign/currency risk
 responding to real rate (1402), join to landed GE; no real
 numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `div_eq_iff`/`eq_div_iff`/
 `lt_div_iff₀`/`div_lt_iff₀` forms in parity and cross rate;

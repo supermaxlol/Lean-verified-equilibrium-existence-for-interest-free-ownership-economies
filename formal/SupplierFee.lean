@@ -16,7 +16,7 @@ Since `log` is concave, `G ≤ log(W0 − c + E n)`, so the log supplier needs `
 risky: risk aversion raises the break-even fee above 699's expected-value fee.
 Not claimed: the supplier's saving and portfolio decision (here its wealth is fixed); equilibrium among
 competing suppliers.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset Set

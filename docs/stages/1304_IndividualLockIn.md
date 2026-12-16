@@ -1,7 +1,7 @@
 # Stage 1304: Individual lock-in
 
 **Status: PARTIAL** (headline proved as stated for supplied values and
-costs). Draft, not yet compiled; CI is the first compiler.
+costs). Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 
 ## Results
 

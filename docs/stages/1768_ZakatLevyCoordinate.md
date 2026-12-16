@@ -12,7 +12,7 @@ scholarly/legal review); nothing here mints that validation, and no
 compliance claim is made. Composes exact named base theorems
 in-proof (`EndogenousFiscalAndLevySystem.progressive_levy_incidence`
 at rate `1/40`; `LeviesAndInheritance.levyStep_simplex_floor` and
-`levy_funds_grant` at `τ = 1/40`); imports no separate draft.
+`levy_funds_grant` at `τ = 1/40`); imports no neighbouring stage.
 
 **Headline.** `zakat_coordinate`: zakat due is the base
 exemption-floored levy at rate `1/40` -- zero at or below the nisab

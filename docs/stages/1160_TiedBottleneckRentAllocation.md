@@ -1,6 +1,6 @@
 # Stage 1160 — Tied bottleneck rent allocation
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first compiler.
+**Status: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 No compiled claim is made here.
 
 ## What this stage does

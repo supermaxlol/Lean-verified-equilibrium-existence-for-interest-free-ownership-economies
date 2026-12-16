@@ -1,8 +1,7 @@
 # Stage 1217: ComputeEventRevenueLedger — many contracts, one dated ledger
 
 **Status: PARTIAL.** Accounting given supplied contract list, dated
-histories and dispute states. Draft, not yet compiled; CI is the first
-compiler. This stage opens Wave 8 (ESC events to financeable cash flows)
+histories and dispute states. Integrated in v2.31, compiled in the library; CI compiles the integrated library. This stage opens Wave 8 (ESC events to financeable cash flows)
 and is the accounting spine Stages 1218–1226 price and gate. No release
 gate follows it; the next gate is v2.35 after Stage 1236.
 

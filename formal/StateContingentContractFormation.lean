@@ -85,7 +85,7 @@ distributing the whole surplus unfunds replacement.
 `recognitionFraction_bounds`, `receipts_from_clearing`). The Stage 1317 draft
 `CanonicalEconomicState` (`State`, `Coherent`, `CanonicalStep`) and the Stage 1342 draft
 `EconomicEventRecognition` (`RecognitionPackage`, `ledgerOf`, `economic_event_recognition`)
-are separate drafts, not imported here; this package is stated over the landed book, stocks
+are integrated stages, not imported here; this package is stated over the landed book, stocks
 and quantities those drafts carry, and `ledgerOf` here is the same two-contract construction
 as the 1342 draft's, to be replaced by it at integration. Binding the package as a
 projection of the 1317 canonical state, with the right formed inside `CanonicalStep`,

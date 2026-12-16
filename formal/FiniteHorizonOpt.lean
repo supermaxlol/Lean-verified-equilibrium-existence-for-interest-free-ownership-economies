@@ -16,7 +16,7 @@ Instance (708): log rewards are continuous once the consumption rate is kept in 
 positive; the truncation is an assumption here, removing it (showing the optimum is interior) is not done.
 Not claimed: stochastic transitions (expected continuation; the same argument with an integral, not formalised);
 infinite horizon.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: log without truncation; infinite horizon; stochastic (735, 736, 739, 740, 744).
 -/
 noncomputable section

@@ -7,8 +7,8 @@ prices, declaration process and objective are supplied; truth of
 the declared state is not claimed; there is no general
 contingent-rule equilibrium — who proposes the contingent menu,
 and whether the ex ante vote selects the statewise-optimal rule,
-are supplied, not modelled. Draft, not yet compiled; CI is the
-first compiler.
+are supplied, not modelled. Integrated in v2.31, compiled in the library; CI is the
+integrated library build.
 
 ## What is proved
 

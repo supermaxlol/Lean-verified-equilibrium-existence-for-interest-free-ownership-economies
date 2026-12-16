@@ -5,8 +5,8 @@ equilibrium at the audit boundary, dated fee incidence, selection
 dynamics, perk regression and replacement bound are proved given
 supplied selection rule, benefit technology, audit technology and
 action menu. Selection bargaining (cf. Stage 1082) and the benefit
-technology are supplied, not derived. Draft, not yet compiled; CI
-is the first compiler.
+technology are supplied, not derived. Integrated in v2.31, compiled in the library; CI
+compiles the integrated library.
 
 ## What is proved
 
@@ -142,7 +142,7 @@ Named arguments supplied on section-implicit citations
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 defeq `show` unfoldings of `extractionGain`/`feeAt`/
 `payReplacement` on anonymous constructors; `norm_num` computing
 the capped objective on Bool weights and the `Fin 1` audit

@@ -19,7 +19,7 @@ interest: claims are bought with the value of the household's endowment, normali
       set, so stages 595–596 apply with `π̄` as the belief: correlated projects are priced as there, under the
       average belief.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. Covers complete markets and log utility. Different beliefs with
+Status: PARTIAL. Integrated and compiled in the library. Covers complete markets and log utility. Different beliefs with
 incomplete markets (fewer projects than states) and CRRA remain OPEN. -/
 noncomputable section
 open Finset

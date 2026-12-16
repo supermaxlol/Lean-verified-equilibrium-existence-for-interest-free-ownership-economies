@@ -16,7 +16,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `markov1118_joint_PARTIAL` joins Stage 1118 `bellman_eq` and `policy_attains`: saving `αβ` attains the Bellman value at every state/capital and its expected utility converges to `V`. Full depreciation and log utility are load-bearing; partial depreciation is Stage 1699, not this file.

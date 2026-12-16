@@ -4,8 +4,8 @@
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 29 (1457--1461), stability, resilience and economic governance, Stage 1458: `AutonomousProductionSystemicRisk`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in v2.33
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 Failure propagates across autonomous production and ownership
@@ -31,7 +31,7 @@ single failure.
 **Supplied:** the direct loss, the transmission coefficient and node losses under a common shock. No network topology, balance-sheet structure, correlation estimate or failure probability is supplied; the coefficient is a stated number, not a measured exposure.
 **Derived:** round-by-round transmitted loss, finite-round totals in the stated forms, the decay condition, the common-shock total, and the NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for landed distribution identities; landed systemic-crisis and network-resilience modules are the ancestors of this layer and neighbouring draft stages 1457 and 1459--1461 are prose-cited only.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for landed distribution identities; landed systemic-crisis and network-resilience modules are the ancestors of this layer and neighbouring stages 1457 and 1459--1461 are prose-cited only.
 
 **Status: PARTIAL.** The stated-coefficient transmission layer is complete as stated. Not yet joined: endogenous network formation, balance-sheet contagion with thresholds, liquidity spirals, correlated shock distributions, policy intervention, and recovery dynamics (Stage 1460).
 

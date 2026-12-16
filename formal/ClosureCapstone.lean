@@ -18,7 +18,7 @@ stochastic partial depreciation, retained/institutional coordinates
 were supplied in the 1656 tuple, and governance/P9/contestability
 Stages 1657--1659 are integrated. This file composes named published
 base theorems in-proof; it redefines no equilibrium predicate and
-imports no separate draft. Exact base module/theorem per stage is in
+imports no neighbouring stage. Exact base module/theorem per stage is in
 `OVERLAP_AUDIT_1697_1716.md`.
 
 **Headline.** `closure_capstone_PARTIAL` conjoins kernel existence (1708 leg), stochastic factor exhaustion (1193) and Stage 1028 ten components. Honest label PARTIAL: paths not identified (1700), κ/s not derived on path (1712), retained/institutional coordinates supplied relative to admissibility/split (1701/1702), price at unit-cost pin, supergradients interior-only (1634), no unconditional joint fixed point.

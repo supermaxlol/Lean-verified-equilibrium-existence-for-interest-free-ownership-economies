@@ -9,7 +9,7 @@ import KnifeBirkhoff
       coordinate satisfies `(1/n) ∑_{i<n} x i → ∫ x 0` a.s. No independence: returns may be dependent.
 (iii) `path_escape`: for such a law with nonzero mean, `|∑_{i<n} x i| → ∞` a.s. (the dependent analogue of 630).
 
-Status: PROVED ON PAPER (given 634), Lean draft not yet compiled. -/
+Status: PROVED ON PAPER (given 634), Lean draft compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory Filter Topology Finset

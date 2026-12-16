@@ -6,7 +6,7 @@ Stage 1277 packaged the fixed-point toolkit; this stage assembles
 the legs into the one correspondence of the canonical economy,
 states exactly on which signal domain the assembled object is
 regular, and marks where regularity stops. Draft, not yet
-compiled; CI is the first compiler.
+compiled; CI compiles the integrated library.
 
 ## The correspondence
 

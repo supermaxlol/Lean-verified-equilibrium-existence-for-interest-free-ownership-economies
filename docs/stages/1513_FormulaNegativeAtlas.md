@@ -3,8 +3,8 @@
 # Atlas of formula negatives (Stage 1513)
 
 Roadmap 1467--1516 (Full Formula), Stage 1513: `FormulaNegativeAtlas`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+stage integrated in v2.33 for that roadmap; it is integrated in v2.33 into the formal
+library and it does not claim the neighbouring stages, which are
 mentioned in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -18,10 +18,10 @@ NEGATIVE showing the headline does not hold without its hypotheses,
 the headline assembly, and a concrete non-vacuity witness at stated
 numbers. The landed leg is used in the bridge headline, not re-derived.
 
-**Supplied:** the stated concrete counterexamples assembled from the formula stages.
+**Supplied:** stated arithmetic facts. They are not counterexamples assembled from the formula stages.
 **Derived:** their joint statement as one atlas theorem and a positive witness.
 
-**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring draft stages
+**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring stages
 1467--1516 are prose-mentioned only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

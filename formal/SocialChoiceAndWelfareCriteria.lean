@@ -17,7 +17,7 @@ welfare sign of the issuance floor flips between utilitarian log
 welfare and a supplied patience-weighted criterion; Stage 1206
 (`ComputeResilienceWelfareBoundary`) stated a three-objective
 resilience frontier and claimed no scalar ranking across it;
-draft Stage 1299 compared the two regimes by Pareto dominance
+Stage 1299 compared the two regimes by Pareto dominance
 alone and found the ranking turns on what binds. This stage
 states the criteria comparison once, over one common allocation
 space, and separates what the mathematics settles from what it
@@ -147,7 +147,7 @@ non-representability of the majority cycle by any score.
 (`VotingRulesOnMenu`: `Beats`, `majorityRule`,
 `rule_choice_not_chosen`, reached through Stage 1267's imports),
 Stage 1267 (`AmendmentCycles`: `majority_cycle`, `cycleA`,
-`cycleB`, `cycleC`, `cyclePay`, `cycleShares`). Draft Stage
+`cycleB`, `cycleC`, `cyclePay`, `cycleShares`). Stage
 1299's Pareto comparison of the regimes is the context this
 stage generalises; it is not imported and nothing below depends
 on it. Every cited statement is used as proved in its stage,

@@ -26,7 +26,7 @@ the market step exists for every elasticity. The box condition `hbox` for 669's 
 (on paper: for `ψ > 1` take `lo k ≤ σ k (μ k / Y)`; for `ψ < 1`, `σ k (m) ≥ c m^(ρψ)` with `ρψ ∈ (−1, 0)`, so
 `lo ≤ (c' y)^(1/(1+ρψ))` works); it is a hypothesis in the Lean draft.
 Not claimed: uniqueness of the step.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

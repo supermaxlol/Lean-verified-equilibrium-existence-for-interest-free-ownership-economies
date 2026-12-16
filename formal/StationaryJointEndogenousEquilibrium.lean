@@ -10,8 +10,8 @@ import EndToEnd
 # Stationary joint endogenous equilibrium (Stage 1649)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1649: `StationaryJointEndogenousEquilibrium`. Separate draft;
-not integrated into the formal library and not published. Classified
+Stage 1649: `StationaryJointEndogenousEquilibrium`. Integrated stage;
+integrated into the formal library in the integrated library and integrated. Classified
 BRIDGE by the overlap audit: a stationary joint equilibrium with
 derived saving share and dividend income already exists (the
 stationary dividend equilibrium, single patience, supplied `κ`
@@ -20,7 +20,7 @@ no state, tuple or equilibrium predicate. It identifies that tuple
 with the Stage 1024 economy of Stage 1028 and reads off exactly
 which Stage 1028 / 1106 / 1107 objects are recovered, at which
 supplied identifications, and which one is not recovered at all.
-Draft Stage 1630 is a separate draft and is not imported; its
+Stage 1630 is a Integrated stage and is not imported; its
 derived-`κ` identification enters here only as the named supplied
 hypothesis `hκ`, in the single-patience form `e.κ i = β`.
 
@@ -54,7 +54,7 @@ with it hours and the split as Stage 1028 states them, are not.
 | Positive masses `hμ : ∀ i, 0 < e.μ i` | Supplied; strictly stronger than `V.hμ` (`0 ≤ e.μ i`), and required by `equilibrium_exists_unique` |
 | Patience `β` with `0 < β < 1` | Supplied, single patience for all types |
 | Identification `hs : e.s = LabourConverge.sstar e.α β e.δ` | Supplied hypothesis, the same equality Stage 1028's `PatientRamsey` component quantifies over; `sstar` itself is derived from `α, β, δ` |
-| Identification `hκ : ∀ i, e.κ i = β` | Supplied hypothesis, the single-patience form of draft Stage 1630's named identification; no derivation of `e.κ` from optimisation in this economy is claimed, and the scale non-identification of Stages 1249/1318 is untouched |
+| Identification `hκ : ∀ i, e.κ i = β` | Supplied hypothesis, the single-patience form of Stage 1630's named identification; no derivation of `e.κ` from optimisation in this economy is claimed, and the scale non-identification of Stages 1249/1318 is untouched |
 | Supplied incomes `e.m`, growth `e.g`, initial data `e.K0, e.x0` | Supplied; `e.m` is not the dividend vector (NEGATIVE) |
 | Stationary tuple `K, L, w, r, γ, ℓ, x` and dividends `m i = (r - e.δ) * (x i * K) / e.μ i`, hours `ℓ i = lopt w (m i) (e.φ i)`, Euler `β * (1 - e.δ + r) = 1`, uniqueness of the tuple | Derived (`equilibrium_exists_unique`, Stage 1107 dated to the stationary state) |
 | Resource identity, ratio `K / L = ks … (sstar …)`, issuance rate `γ = e.δ / (1 - e.δ)` | Derived (`resources`, `ratio_eq_ks`, `IntegratedStationary.gamma_eq`) |

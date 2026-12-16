@@ -2,7 +2,7 @@
 
 Label: **PARTIAL**, principal theorem **NEGATIVE**. 17 declarations
 (2 definitions, 15 theorems), each with `#print axioms`. Not compiled
-locally (no oleans for the import chain); CI is the first compiler.
+locally (no oleans for the import chain); CI compiles the integrated library.
 
 ## Results
 

@@ -2,8 +2,8 @@
 
 **Status: PARTIAL.** Covered target, deepened as a
 composition/citation stage: recognition content is cited from the
-landed ESC work, not rebuilt. Not integrated; draft only. Not
-compiled locally (no local oleans) — CI is the first compiler.
+landed ESC work, not rebuilt. integrated in v2.32; draft only. Not
+compiled locally (no local oleans) — CI compiles the integrated library.
 
 ## Coverage verdict
 
@@ -106,7 +106,7 @@ Recognised events occurred; recognised receipts equal true
 receipts or sales; metering is honest; the package is the
 canonical state.
 
-## CI risks (first compiler)
+## CI risks (integrated library build)
 
 - `package_net_receipts`: relies on definitional unfolding of
   `ledgerOf` to match `ledger_budget_join`'s constructed ledger.

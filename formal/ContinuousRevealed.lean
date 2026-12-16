@@ -25,7 +25,7 @@ here from the explicit Debreu weights instead of Afriat multipliers.
 
 Still OPEN (Gap D): strict convexity. `V_k` has flat pieces: along the ray `s · x_k(p)`, `s ≥ ε / w(p)`,
 every point is also optimal. Concavity (as opposed to quasi-concavity) is also not claimed.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

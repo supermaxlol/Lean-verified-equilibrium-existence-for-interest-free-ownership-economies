@@ -18,7 +18,7 @@ One-period-ahead log value: `V x = log (y − x) + γ Σ_t π t · log (a t x + 
 
 Not claimed: uniqueness of the step (510's `wstep_unique` uses the closed form available without surplus); the
 continuity of next period's surplus in `A` is used as a hypothesis (it follows from 651 where the next period's
-equilibrium is unique). Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+equilibrium is unique). Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

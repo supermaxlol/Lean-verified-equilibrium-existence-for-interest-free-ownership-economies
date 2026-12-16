@@ -28,7 +28,7 @@ contributor has `Θ_h ≤ θ̄ = G/(G + ε)`: it moves towards `C`.
 As in 611, the returns may be random with any dependence or adversarial: forgetting holds path by path. With i.i.d.
 states, the stationary-law argument of 612–615 then applies to windows of `D` periods. Unbounded gaps between
 contributions remain OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

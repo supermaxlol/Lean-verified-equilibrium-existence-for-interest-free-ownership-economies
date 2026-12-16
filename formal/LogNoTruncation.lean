@@ -12,7 +12,7 @@ compact action set `A` (rates in `[0, 1]` allowed). Log utility is `Σ log c + l
       throughout, the optimal plan does too, and it maximises the log sum among all plans with finite log
       utility. Plans with a zero consumption have log utility `−∞` and are beaten.
 So the optimum is automatically interior; no `[δ, 1 − δ]` truncation is needed.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set
 

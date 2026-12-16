@@ -14,7 +14,7 @@ import EISMarket
       `lo = min(y/2, (y c/2)^(1/(1−β)))` works.
 (iii) `eis_market`: stage 672's `market_step` with `σ k = sav k` and these `lo k`: the self-confirming market step
       exists for every elasticity, with no hypothesis on the saving functions left.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

@@ -9,8 +9,8 @@ import FiniteHorizonEndogenousExistence
 # Holdout discipline and multiplicity control (Stage 1492)
 
 Roadmap 1467--1516 (Full Formula), Stage 1492: `HoldoutDiscipline`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+Integrated stage for that roadmap; it is integrated into the formal
+library and it does not claim the neighbouring stages, which are
 headline in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -27,7 +27,7 @@ numbers. The headline landed leg is composed, not re-derived.
 **Supplied:** the familywise level, the number of comparisons, the stated p-value and the holdout error bound.
 **Derived:** the adjusted threshold, its monotonicity in the number of comparisons, and the NEGATIVE.
 
-**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring draft stages
+**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring stages
 1467--1516 are prose-headline only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

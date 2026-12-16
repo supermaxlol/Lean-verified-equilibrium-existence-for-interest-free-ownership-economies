@@ -9,7 +9,7 @@ incidence, obsolescence capital loss, and network technology
 shocks; no landed stage derives the innovation rate from
 research incentives (grep of `formal/` for innovation/R&D
 finds no landed file). This stage derives it in a scalar
-quality-ladder economy. Separate draft only; not integrated,
+quality-ladder economy. stage integrated in v2.32 only; integrated in v2.32,
 not compiled locally.
 
 ## Model
@@ -133,7 +133,7 @@ welfare ranking beyond the stated net-return comparison; that
 wage shares do fall as in the NEGATIVE (only that innovation
 alone does not prevent it); any empirical number.
 
-CI risk: draft stays separate, not integrated; no local
+CI risk: stage is integrated, integrated in v2.32; no local
 oleans, so the integration build and axiom harvest are the
 first full compiler check. Main risks: the cited-bundle
 restatements in `cited_technology_legs` matching their

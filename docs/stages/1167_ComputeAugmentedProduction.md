@@ -3,7 +3,7 @@
 Module: `formal/ComputeAugmentedProduction.lean`
 Namespace: `ComputeAugmentedProduction`
 Status: **PROVED** for the production-function objective (draft; not yet
-compiled — CI is the first compiler). Equilibrium not claimed.
+compiled — CI compiles the integrated library). Equilibrium not claimed.
 
 ## Question
 

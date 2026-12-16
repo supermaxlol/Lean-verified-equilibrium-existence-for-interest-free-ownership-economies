@@ -26,7 +26,7 @@ Not claimed: non-log felicity in the loop (676 makes the rate depend on prices t
 a function-space fixed point, OPEN); households foreseeing pool transfers and claim receipts (their resources
 include them, as before); that 671's optimality survives wealth that includes those unforeseen transfers is
 argued on paper (log wealth enters only through `log W`, so the rate is unchanged).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

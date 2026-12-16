@@ -1,7 +1,7 @@
 # Stage 1260 — ZeroCapitalExit
 
 **Label: PARTIAL.** Milestone 2 (who owns what). Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective

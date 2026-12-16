@@ -18,7 +18,7 @@ For the loops: when installed units differ in quality known only to their holder
 gain enough from trade to cover the friction; otherwise installed units are held to the end of their life, and
 the no-resale loops of 678–703 are the relevant ones.
 Not claimed: separating mechanisms (warranties, certification, retained stakes); dynamic lemons markets.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

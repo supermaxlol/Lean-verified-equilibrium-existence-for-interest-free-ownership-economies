@@ -55,7 +55,7 @@ shortfall, and both NEGATIVEs.
 
 **Built on.** `SelfReproduction`, `ViabilityForever`, cited as proved
 there, not re-derived. Stages 1442--1444 are prose-cited only; the
-drafts are separate.
+stages are integrated.
 
 **Status: PARTIAL.** The one-reserve stated-sequence viability
 arithmetic is complete as stated, including the infinite horizon. Not

@@ -20,7 +20,7 @@ glued, so nothing is assumed beyond the setting.
       in the lattice case and fails on every path in the incommensurate case.
 
 The general Chung–Fuchs theorem (moves with an arbitrary law and a mean) is not claimed.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory Filter Finset

@@ -36,7 +36,7 @@ menu `Av X`, where `X = Xc H` is installed capacity.
 
 Not claimed: the within-period effort fixed point (681; see 704); votes on net-of-cost incomes (705); non-log
 households in the master loop (696/706); a selection-free anticipated vote profile (697/707).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

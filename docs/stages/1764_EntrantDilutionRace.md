@@ -7,7 +7,7 @@ Integrated in v2.34. Gap-sweep-2 stage
 composing the exact published base `DemographyAndMigration`
 (Stage 1375; lifecycle 1372, intergenerational 1376, human
 capital 1599 and the 1732 bridge are cited, not reproved). No
-equilibrium predicate is redefined and no separate draft is
+equilibrium predicate is redefined and no neighbouring stage is
 imported.
 
 **Headline.** The race has an exact threshold. If total ownership

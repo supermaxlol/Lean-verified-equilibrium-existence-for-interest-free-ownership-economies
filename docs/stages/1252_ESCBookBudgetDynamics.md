@@ -5,7 +5,7 @@ updated from clearing quantities; receipts are generated through
 recognition gates with the haircut booked to receivables;
 solvency is preserved by policy and proved cumulative by
 induction, replacing the pre-assumed feasibility clause. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 ## Refactor decision (recorded, per design)

@@ -24,7 +24,7 @@ Holdings `z` pay `pay R z s = Σ_j R s j z_j` in state `s`. The value `M k z` is
 Not claimed: holdings with zero payoff in some state when relative risk aversion is below one (excluded by
 `hpos`); concavity, homogeneity and differentiability of the CRRA certainty equivalent are taken as hypotheses
 here, as in 662/674.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset
 

@@ -92,7 +92,7 @@ Checking against data stays outside "proved".
 
 ## Risks
 
-Not compiled; CI is first compiler (imports 1295/1309 are
+Not compiled; CI compiles the integrated library (imports 1295/1309 are
 themselves drafts). Fix-forward spots: `show` defeq through
 `observableMap`/`quantitiesAt` structure projections in
 `observable_rate_antitone` and the witness `norm_num`;

@@ -174,8 +174,8 @@ Regularity is proved for the economic product on the truncated
 domain at fixed parameters; the identification of signals with
 choices, containment, successor closure of the domain (Stage
 1324) and existence from the characterised domain (Stage 1326)
-remain supplied or open, as named. Draft, not yet compiled; CI
-is the first compiler.
+remain supplied or open, as named. Integrated in the integrated library, compiled in the library; CI
+compiles the integrated library.
 
 **Not claimed.** Any equilibrium or existence theorem for the
 canonical economy; regularity including governance, CRRA demand

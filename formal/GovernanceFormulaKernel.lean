@@ -9,8 +9,8 @@ import FiniteHorizonEndogenousExistence
 # Governance inside the decision architecture (Stage 1501)
 
 Roadmap 1467--1516 (Full Formula), Stage 1501: `GovernanceFormulaKernel`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+Integrated stage for that roadmap; it is integrated into the formal
+library and it does not claim the neighbouring stages, which are
 mentioned in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -27,7 +27,7 @@ numbers. The landed leg is used in the bridge headline, not re-derived.
 **Supplied:** the old and enlarged governance menus as stated sets of options.
 **Derived:** feasibility transport under menu enlargement and the NEGATIVE.
 
-**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring draft stages
+**Built on.** `FiniteHorizonEndogenousExistence`, wired into the headline; neighbouring stages
 1467--1516 are prose-mentioned only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

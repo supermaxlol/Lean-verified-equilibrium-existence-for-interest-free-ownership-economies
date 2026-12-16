@@ -16,7 +16,7 @@ Stage 1207), corner portfolio allocation
 — all grep-verified in `formal/`, cited whole with named
 arguments in `cited_competition_legs`. Stages 1158–1163,
 1208–1216, 1166 and the 1351 draft prose-cited only.
-Separate draft only; not integrated, no repo edits or
+stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1382–1385 prose-cited only,
 not imported; joined in the headline tuple by theme
 (contract family, screening/monitoring cost, effort/
@@ -138,7 +138,7 @@ reserve dynamics (1385); default/resolution beyond a loss
 rate; correlated multi-project returns; join to landed
 GE; no real-economy numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check with
 landed imports. A local Mathlib-only stripped-copy check
 (landed imports have no local oleans for these modules,

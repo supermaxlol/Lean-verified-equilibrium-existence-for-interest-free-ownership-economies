@@ -2,7 +2,9 @@
 
 # IndependentFormalAndEmpiricalAudit (Stage 1614)
 
-TEER roadmap 1517--1616, Stage 1614: `IndependentFormalAndEmpiricalAudit`. Separate draft, not
+Status: PARTIAL. The headline is a one-line projection of the imported freeze criterion. It is release bookkeeping, not an independent audit theorem.
+
+TEER roadmap 1517--1616, Stage 1614: `IndependentFormalAndEmpiricalAudit`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

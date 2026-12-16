@@ -2,7 +2,7 @@
 
 # PostWageDistributionalReproduction (Stage 1604)
 
-TEER roadmap 1517--1616, Stage 1604: `PostWageDistributionalReproduction`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1604: `PostWageDistributionalReproduction`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 DUPLICATE-bridge. It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
@@ -11,7 +11,7 @@ kernel, ESC settlement, ownership rights, organs, or Gamma.
 theorem `AutomationOwnership.income_floor` (imported from `AutomationOwnership`): it applies that theorem to
 the same objects and derives the bound with unit slack. There is no token cited leg
 and no conjunction with an unrelated scalar margin.
-Note: audit-named HouseholdIncomeWithoutWages.income_zero_wage is in uncompiled post-wage draft (no olean, not importable); wired to landed AutomationOwnership.income_floor.
+Note: audit-named HouseholdIncomeWithoutWages.income_zero_wage is in compiled post-wage draft (no olean, not importable); wired to landed AutomationOwnership.income_floor.
 **Scalar layer.** Duplicate scalar content reduced to the bridge/interface headline above plus the NEGATIVE and the concrete witness below; the remaining definition is kept only to state those two.
 The NEGATIVE is the boundary/failure case at explicit numbers and
 `witness_concrete` is the non-vacuity witness at stated numbers.

@@ -1,7 +1,7 @@
 # Stage 1289 — Entrenchment
 
 Label: **PARTIAL**. 13 declarations, each with `#print axioms`.
-Module: `Entrenchment.lean` (draft; CI is first compiler).
+Module: `Entrenchment.lean` (draft; CI compiles the integrated library).
 
 ## Question and decomposition
 

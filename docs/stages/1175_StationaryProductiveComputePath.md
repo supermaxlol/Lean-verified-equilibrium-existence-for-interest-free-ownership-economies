@@ -88,7 +88,6 @@ convention rather than derived from a joint household problem with
 productive compute; coupled transition convergence is not proved.
 Partial depreciation and transition stability are Stages 1184–1185;
 integrated equilibrium is Stage 1176. Balanced growth not claimed.
-Draft not yet compiled locally (Stage 1174 is itself a draft and no
-oleans for the import chain are in this checkout); CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+Draft compiled in the library (Stage 1174 is itself a draft and no
+oleans for the import chain are in this checkout); CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.

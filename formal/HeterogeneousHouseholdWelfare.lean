@@ -8,7 +8,7 @@ import UnequalPatienceComputeGE
 import HeteroCRRADebt
 import DiminishingWelfare
 
-/-! 
+/-!
 # Heterogeneous household welfare (Stage 1353)
 
 Stage 1178 (`CRRAComputeHouseholds`) made curvature type-relevant: the saving share and the
@@ -18,7 +18,7 @@ shares concentrate on the most patient type under full sale, and the aggregate s
 depends on the distribution. Stage 354 (`HeteroCRRADebt`) showed curvature heterogeneity alone
 makes a fixed claim traded. None of those stages ranks allocations across types. This stage
 builds the comparison apparatus and states what each criterion does and does not deliver. The
-draft Stage 1299 no-ranking exhibits are the regime-level companion; they are not imported here.
+Stage 1299 no-ranking exhibits are the regime-level companion; they are not imported here.
 
 **Normative status, stated once and governing every result.** Pareto dominance, weighted
 aggregate welfare, the compensation (potential Pareto) test and a utility floor are *chosen*

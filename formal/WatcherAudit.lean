@@ -9,7 +9,7 @@ import RandomAudit
 # Watcher audit (Stage 1483)
 
 Full Formula roadmap 1467--1516, Stage 1483: `WatcherAudit`. Separate
-draft, not integrated into the formal library. It composes the
+draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
 overlaps a landed result, that result is bridge_headline as a bridge leg

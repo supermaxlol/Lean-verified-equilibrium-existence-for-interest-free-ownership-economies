@@ -14,7 +14,7 @@ holder short, NAV payment pays exactly assets, units at a
 stated value recover the amount raised
 (`FinancingClaims.par_trilemma`, `nav_total`,
 `units_value`) — grep-verified in `formal/`. Separate
-draft only; not integrated, no repo edits or commits.
+draft only; integrated in v2.32, no repo edits or commits.
 Neighbours 1407–1410 prose-cited only, not imported.
 **No data in hand and none claimed**; counts, predictions
 and actual values are supplied numbers at one stated
@@ -145,7 +145,7 @@ errors/probability model; multiple splits, rolling
 origins, regime change; causal attribution; join to
 landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain claim — first full check is integration build +
 axiom harvest. Main risks: `EvidenceInterface` citations
 with implicit `{A}`/`[Fintype A]`/`{W}`/`{w₁ w₂}` and

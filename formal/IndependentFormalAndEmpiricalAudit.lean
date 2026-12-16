@@ -8,7 +8,7 @@ import FullFormalVerificationFreeze
 /-!
 # IndependentFormalAndEmpiricalAudit (Stage 1614)
 
-TEER roadmap 1517--1616, Stage 1614: `IndependentFormalAndEmpiricalAudit`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1614: `IndependentFormalAndEmpiricalAudit`. Integrated stage, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
@@ -32,7 +32,7 @@ the NEGATIVE/witness. **Derived:** the headline corollary above.
 **Status: PARTIAL.** The bridge/interface layer above is complete as
 stated. Not yet joined: derivation of the scalar interface quantities
 from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+measurement.
 
 **Not claimed.** No new proof of `FullFormalVerificationFreeze.freeze_ready_iff`, no measured-economy claim,
 and no claim that the stated witness numbers are measurements.

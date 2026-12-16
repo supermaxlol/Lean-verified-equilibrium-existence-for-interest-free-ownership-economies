@@ -6,8 +6,8 @@ constant issuance rule. The retaken vote of Stage 1227 and the
 unequal-patience rule capture of Stage 1228 are not yet landed, so
 `decisiveAt` is stated over the Stage 1181 path and slots onto the 1227
 vote path without restatement once that lands. Coalition formation and
-bargaining are supplied, not modelled. Draft, not yet compiled; CI is
-the first compiler.
+bargaining are supplied, not modelled. Integrated in v2.31, compiled in the library; CI is
+the integrated library build.
 
 ## What is proved
 

@@ -101,7 +101,7 @@ Uniqueness; existence without cap `M` or floor `qmin`; infinite horizon
 (Stage 1280); stationary-law pricing; welfare optimality; adequacy in
 any economy beyond the exhibited witness prices; budget exhaustion.
 
-## Risks (not compiled locally; CI is first compiler)
+## Risks (not compiled locally; CI compiles the integrated library)
 
 Import oleans for the chain are not built in the local tree, so no local
 compile was run. Main fix-forward spots: defeq between

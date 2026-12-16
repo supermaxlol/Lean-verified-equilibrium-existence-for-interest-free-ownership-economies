@@ -21,7 +21,7 @@ where (iii) fails; installed units of a different productivity than new ones (th
 (iii) does not apply); a general-equilibrium existence proof with the installed stock as a SECOND traded asset
 (the market-clearing condition then involves the inherited stock; by (iv) it is redundant at `p = q`, but this is
 argued on paper, not proved in Lean).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 

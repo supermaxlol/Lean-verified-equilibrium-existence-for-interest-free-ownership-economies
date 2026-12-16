@@ -15,7 +15,7 @@ Proof (coupling, by Lebesgue integrals, so no integrability side conditions):
 (iv)  For bounded continuous `F`, `g n F y → ∫⁻ F dπ` for every `y` above the floor (612 `Z_tendsto`,
       `Zlim_indep`, dominated convergence); integrating over `π'` and using (iii) gives `∫⁻ F dπ' = ∫⁻ F dπ`.
 (v)   `unique`: bounded continuous functions determine a finite measure, so `π' = π`.
-Status: PROVED ON PAPER, Lean draft not yet compiled. Convergence in law from every start: PROVED ON PAPER only. -/
+Status: PARTIAL. Integrated and compiled in the library. Convergence in law from every start: PROVED ON PAPER only. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology
 open MeasureTheory ProbabilityTheory Filter

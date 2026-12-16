@@ -1,8 +1,7 @@
 # Stage 1318: HouseholdOptimalityBinding — household optimality bound to the equilibrium path
 
 **Status: PARTIAL.** Milestone 1 of the closure programme,
-second stage. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+second stage. Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation. No complete-economy claim is made.
 
 ## Objective

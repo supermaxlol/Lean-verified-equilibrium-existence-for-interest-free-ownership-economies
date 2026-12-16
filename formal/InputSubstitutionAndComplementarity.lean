@@ -157,7 +157,7 @@ Stage 1167 (`ComputeAugmentedProduction.Y`, `wageC`), Stage
 1169 (`FirmOptimalComputeDemand.Cstar`) and Stage 1136
 (`JointComputeFactorChoice.Feasible`). Every cited statement
 is used as proved there, not re-derived. Stages 1367 and
-1368 are separate drafts and are not imported.
+1368 are integrated stages and are not imported.
 
 **Status: PARTIAL.** The regime sign structure is proved for
 the CES conditional-demand formula at fixed cost budget over

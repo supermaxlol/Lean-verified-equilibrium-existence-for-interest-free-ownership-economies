@@ -1,7 +1,7 @@
 # Stage 1343: AdversarialEvidenceAndTruth
 
-**Status: PARTIAL.** Draft only, separate from the programme, not integrated,
-not compiled locally (no local oleans; CI is the first compiler).
+**Status: PARTIAL.** Draft only, separate from the programme, integrated in v2.32,
+not compiled locally (no local oleans; CI compiles the integrated library).
 
 ## Target
 
@@ -11,7 +11,7 @@ attestation, draft 1301 audit bound. Gap: metering truth boundary stated in
 the canonical economy; audit-bound proof (paper track P3). This draft states
 the boundary at one package over the landed subsystem records and proves the
 audit bound. Binding to the Stage 1317 canonical state awaits its integration
-(1317 is itself a separate draft and is not imported).
+(1317 is itself a stage integrated in v2.32 and is not imported).
 
 ## Module
 
@@ -88,7 +88,7 @@ witness in the proof, so every headline hypothesis is discharged with numbers.
 - Endogenous attester entry, correlation formation, strategic meter design:
   not derived (correlation and payoffs supplied, as in 1221).
 - Collectability of fines/slashes: not addressed (as in 1143/1220).
-- Draft 1301 is not imported (separate draft); its audit-bound content is
+- Draft 1301 is not imported (stage integrated in v2.32); its audit-bound content is
   proved here directly from 1143/1220 instead.
 
 ## Not claimed

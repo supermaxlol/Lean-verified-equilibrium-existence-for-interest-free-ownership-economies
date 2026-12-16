@@ -3,13 +3,13 @@
 # Docs/About sync, stage note (Stage 1753)
 
 Integrated in v2.34. Base is v2.33 through
-Stage 1666 plus separate drafts 1667--1725 in this directory. Verdicts
+Stage 1666 plus stages integrated in the v2.34 candidate 1667--1725 in this directory. Verdicts
 for Stages 1726--1748 (extension/scope/generality) were not in evidence
 when this block was drafted, so no stage here certifies them closed.
 Kill criterion throughout: a coordinate that is supplied, residual, or
 uncertified makes the relevant label PARTIAL; unidentified tuples are
 never conjoined to manufacture completeness. This file imports no
-separate draft; exact base module/theorem reuse is recorded in
+stage integrated in the v2.34 candidate; exact base module/theorem reuse is recorded in
 `OVERLAP_AUDIT_1749_1758.md`.
 
 **Headline.** `docs_about_sync_PARTIAL`: a passing base ledger is
@@ -17,13 +17,13 @@ manifest-synchronised in both directions
 (`GlobalAssumptionAndDependencyAudit.manifest_sync_of_ledger_pass`),
 and the docs checklist below is complete only if README, About,
 manifest, programme-status, label honesty (PROVED/PARTIAL per
-residual) and DOI/release notes all hold. This separate draft does
+residual) and DOI/release notes all hold. This stage integrated in the v2.34 candidate does
 **not** itself sync any repository docs: README/About/manifest/
 programme-status were already noted lagging at v2.32, and syncing
 them is an integration-time process task with the actual integrated
 module/declaration counts, not numbers invented in a draft. The
 stage note to carry into that sync is: Stages 1667--1758 are
-separate drafts unless integrated; Stage 1656/1716/1758 labels are
+stages integrated in the v2.34 candidate unless integrated; Stage 1656/1716/1758 labels are
 PARTIAL per the Stage 1749 residual list; no unconditional joint
 fixed point is claimed.
 

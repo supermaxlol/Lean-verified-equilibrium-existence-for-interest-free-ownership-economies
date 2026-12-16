@@ -3,15 +3,15 @@
 # Joint equilibrium flagship theorem (Stage 1665)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1665: `JointEquilibriumFlagshipTheorem`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1665: `JointEquilibriumFlagshipTheorem`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: this is the paper-ready assembly of
 the Stage 1656 capstone and Stages 1657--1664 with their boundary
 and negative atlas, and any theorem content beyond Stage 1656
-belongs in Stage 1656, not here. Draft Stage 1615 is a name only
+belongs in Stage 1656, not here. Stage 1615 is a name only
 and is not composed; the near-name collision with it and with
 Stage 1290 `FinalCapstone.final_capstone` is differentiated by
-this header. Draft stages 1656--1664 are separate drafts and are
+this header. Draft stages 1656--1664 are stages integrated in v2.33 and are
 not imported, so their conclusions are not discharged here: the
 formal assembly composed inside the headline proof is Stage 1290
 `FinalCapstone.final_capstone`, read off at one supplied
@@ -42,8 +42,8 @@ does not accept as joint-equilibrium closure by itself.
 | Assumption package `A`: ownership, infinite-horizon and stochastic packages, governance game and compatibility, grant/floor constants, Markov governance and entrenchment data | Supplied (Stage 1290 `FinalAssumptions` fields) |
 | Grant/floor regime `0 < A.γ`, `0 ≤ A.lam < 1` | Supplied fields of `A`, restated in the headline so the regime cannot be dropped when quoting it; the concentration regime at sale fraction one is excluded, not conjoined |
 | Every headline leg listed above | Derived (Stage 1290 `final_capstone` in the headline proof) |
-| Stage 1656 common fixed point in the Stage 1024 economy | Not imported and not discharged here; draft Stage 1656 is PARTIAL, conditional on kernel selection, with household fractions identified only up to scale, supergradients discharged only on the interior subclass, price at the unit-cost pin, supplied saving-share and non-labour-income fields, and the stochastic leg unidentified with the deterministic tuple |
-| Governance, claim-conversion power, contestability, multi-sector, heterogeneous and post-wage generality (Stages 1657--1662) | Not composed here; separate drafts, each with its own supplied-vs-derived table and label |
+| Stage 1656 common fixed point in the Stage 1024 economy | Not imported and not discharged here; Stage 1656 is PARTIAL, conditional on kernel selection, with household fractions identified only up to scale, supergradients discharged only on the interior subclass, price at the unit-cost pin, supplied saving-share and non-labour-income fields, and the stochastic leg unidentified with the deterministic tuple |
+| Governance, claim-conversion power, contestability, multi-sector, heterogeneous and post-wage generality (Stages 1657--1662) | Not composed here; stages integrated in v2.33, each with its own supplied-vs-derived table and label |
 | Identification and falsifiers (Stage 1664) | Not composed here; the flagship prediction is falsifiable only through that stage's observed-income contrapositives and separator data |
 | Comparative debt-versus-ownership claim (dropped Stage 1663) | DROP-DUPLICATE per the overlap audit: matched comparison already proved at Stages 1293, 1302 and 1410. Folded into this boundary table only; no comparative superiority is claimed by the flagship |
 | Release (dropped Stage 1666, Gate E) | DROP-DUPLICATE as a theorem stage per the overlap audit; scalar release gates already exist at Stages 1366 and 1416. Gate E is a process checklist and is not discharged by this file: green full build, zero warnings, axiom audit, manifest and documentation sync, identity verification and DOI all remain to be earned at release time, after Gate D closes with its label earned |

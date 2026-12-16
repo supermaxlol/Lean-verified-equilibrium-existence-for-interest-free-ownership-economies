@@ -4,7 +4,7 @@
 supplied; cycle, stability condition and bias price derived; stability
 leg proved for the stated rule family). 13 declarations (5 exhibit
 definitions, 8 theorems), `#print axioms` on each. Not compiled at
-drafting; CI is the first compiler. Stage 1265 `VotingRulesOnMenu` is
+drafting; CI compiles the integrated library. Stage 1265 `VotingRulesOnMenu` is
 imported from drafts and must land first.
 
 ## Channel check (the design's flagged risk)

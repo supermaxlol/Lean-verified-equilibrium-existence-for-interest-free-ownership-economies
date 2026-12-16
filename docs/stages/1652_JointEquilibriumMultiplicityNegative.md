@@ -3,8 +3,8 @@
 # Joint equilibrium multiplicity, NEGATIVE (Stage 1652)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1652:
-`JointEquilibriumMultiplicityNegative`. Separate draft; not
-integrated into the formal library and not published. Classified
+`JointEquilibriumMultiplicityNegative`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 BRIDGE by the overlap audit: multiplicity exhibits already exist, and
 this file constructs no fresh example. It maps the named regimes
 onto one statement, with each leg kept at exactly the strength the

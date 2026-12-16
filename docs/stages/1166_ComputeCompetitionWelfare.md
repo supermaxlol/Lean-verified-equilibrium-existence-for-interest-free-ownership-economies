@@ -2,8 +2,8 @@
 
 Module: `formal/ComputeCompetitionWelfare.lean`
 Namespace: `ComputeCompetitionWelfare`
-Status: **PARTIAL** (draft; not yet compiled against the real import chain —
-CI is the first compiler)
+Status: **PARTIAL** (integrated in v2.31; compiled in the library —
+CI compiles the integrated library)
 
 ## Question
 
@@ -64,7 +64,7 @@ v2.32 after 1176).
 
 ## Compile risks
 
-Not compiled locally; CI is the first compiler. Likely fix-forward
+Not compiled locally; CI compiles the integrated library. Likely fix-forward
 points: `markup_equation` projection shape in `markup_rent`,
 `PriorityAlloc` field projections in `rationing_welfare_order`,
 `Viable` conjunction projection in `competition_not_viability`, unused

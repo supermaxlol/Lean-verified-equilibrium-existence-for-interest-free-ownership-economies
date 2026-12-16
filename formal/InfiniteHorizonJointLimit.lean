@@ -13,8 +13,8 @@ import HouseholdOptimalityBinding
 # Infinite-horizon joint limit (Stage 1648)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1648:
-`InfiniteHorizonJointLimit`. Separate draft; not integrated into
-the formal library and not published. Classified COMPOSE by the
+`InfiniteHorizonJointLimit`. Integrated stage; integrated into
+the formal library and integrated. Classified COMPOSE by the
 overlap audit: diagonal-limit machinery (Stage 1327), the
 finite-to-infinite limit (Stage 1271), the infinite reproducing
 economy with its same-tuple legs and viability criterion

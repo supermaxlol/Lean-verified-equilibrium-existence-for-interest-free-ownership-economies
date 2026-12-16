@@ -19,7 +19,7 @@ The recursion is nonlinear in `A`, but in `B = A^(1/(1−ρ)) = A^ψ` it is LINE
       and the consumption fraction stays ≥ `1 − k̄` at every horizon: the infinite-horizon problem is well posed
       under time-varying prices too.
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset Filter Topology
 

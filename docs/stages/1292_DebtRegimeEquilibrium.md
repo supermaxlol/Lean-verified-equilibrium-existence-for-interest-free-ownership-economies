@@ -87,7 +87,7 @@ claimed; it needs the good-set closure remnant at `Fin 2`.
 
 ## Risks
 
-Not compiled; first compiler is CI after Stage 1291 integrates
+Not compiled; integrated library build is CI after Stage 1291 integrates
 (`import DebtContractPrimitive` resolves then). Fix-forward spots:
 `interval_cases`/`norm_num` on the if-defined witness paths,
 anonymous-constructor flattening in the witness base equilibrium,

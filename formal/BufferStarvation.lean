@@ -82,7 +82,7 @@ Stage 1260 (`ZeroCapitalExit.zero_absorbing_no_grant`,
 proved as stated; buffer, values and exit cost are supplied
 primitives, and no buffer accumulation dynamics is derived —
 where the buffer comes from is not modelled here. Draft, not
-yet compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 **Not claimed.** That staying is optimal (1304), that a

@@ -9,7 +9,7 @@ objectives, as distinct from autonomous capital (1426, 1455,
 exact published base composed in-proof is `CaptureConcentration`
 (Stage 1083), the P9 claim-conversion concentration leg used at
 Stage 1658. No equilibrium predicate is redefined and no
-separate draft is imported.
+stage integrated in the v2.34 candidate is imported.
 
 **Headline.** Two boundaries, stated separately. (i) Control
 concentration: at a supplied simplex distribution `x` of AI

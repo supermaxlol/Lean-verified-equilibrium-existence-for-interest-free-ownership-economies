@@ -71,7 +71,7 @@ need, stated directly.
 and shock process, Lipschitz policy regularity for the Feller leg. Derived: invariant laws per
 grid, means in band with convergent subsequence, exact projected invariance, defect and
 mean-reproduction bounds vanishing under refinement, joint subsequential limits, three NEGATIVE
-boundaries. Draft, not yet compiled; CI is the first compiler.
+boundaries. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
 
 **Not claimed.** A limit law as a probability measure on `ℝ`, weak convergence, or invariance
 of a limit measure: the limit is at expectation level for Lipschitz test functions along

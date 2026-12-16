@@ -14,7 +14,7 @@ import DynamicSettlement
 
 Integrated in v2.34. Scope-extension block 1759--1769 of
 `GAP_SWEEP2_1759_PLUS.md` (§3, proposed stage 1762; the Stage 1730
-bridge output is not imported -- no separate draft is imported).
+bridge output is not imported -- no neighbouring stage is imported).
 This file composes exact named published base theorems in-proof; it
 redefines no money, settlement or equilibrium predicate. Legs are
 stated as separate theorems and are never conjoined into one

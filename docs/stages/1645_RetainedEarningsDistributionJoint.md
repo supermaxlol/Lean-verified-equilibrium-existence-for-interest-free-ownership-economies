@@ -3,8 +3,8 @@
 # Retained earnings and distribution, jointly (Stage 1645)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1645:
-`RetainedEarningsDistributionJoint`. Separate draft; not integrated
-into the formal library and not published. Classified BRIDGE by the
+`RetainedEarningsDistributionJoint`. stage integrated in v2.33; integrated in v2.33
+into the formal library and integrated in v2.33. Classified BRIDGE by the
 overlap audit: the retention/distribution choice already exists
 (Stage 1212), and the exact surplus split already exists
 (Stage 1251). This file redefines no retention policy, payout rule,

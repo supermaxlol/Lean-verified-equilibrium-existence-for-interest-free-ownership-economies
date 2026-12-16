@@ -5,7 +5,7 @@
 Integrated in v2.34. Base is v2.33 through Stage 1666
 plus the 1667--1716 closure drafts (not imported). This file
 composes named published base theorems in-proof; it redefines no
-equilibrium predicate and imports no separate draft.
+equilibrium predicate and imports no neighbouring stage.
 
 **Headline.** `governance_ballot_equilibrium_PARTIAL` sets the
 ballot weights of the Stage 1337 governance data to the derived

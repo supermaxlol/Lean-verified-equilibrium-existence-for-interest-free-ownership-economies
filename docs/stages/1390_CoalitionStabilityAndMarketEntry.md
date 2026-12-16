@@ -13,7 +13,7 @@ band (`ComputeOperatorEntryExit`, Stage 1157) — all
 grep-verified in `formal/`, cited whole in
 `cited_coalition_legs`, including stability here =
 core membership via `isInCore_iff_forall_finset`.
-Separate draft only; not integrated, no repo edits or
+stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1387–1389 and 1391
 prose-cited only, not imported.
 
@@ -125,7 +125,7 @@ price-discovery dynamics (1388); decentralised
 implementation of the stable allocation (1387);
 join to landed GE; no real-economy numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check
 with landed imports. A local Mathlib-only stripped-copy
 check (landed imports have no local oleans for these

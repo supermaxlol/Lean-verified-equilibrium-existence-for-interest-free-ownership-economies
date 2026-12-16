@@ -6,7 +6,7 @@ projection, stationary embedding, determinacy boundary, coherence
 and governance characterisations. Equilibrium itself is Stage 1244
 (expected PARTIAL); feasibility, invariance and truncation are
 Stage 1238; correspondences are Stages 1239–1241. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation at the v2.36 candidate
 gate.
 

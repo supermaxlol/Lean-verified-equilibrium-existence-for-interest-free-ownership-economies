@@ -4,7 +4,7 @@ File: `formal/StationaryDividendEquilibrium.lean` (6 audited declarations;
 imports `DividendHours`, `HouseholdSaving`, `ManySaverInvariant`).
 
 Status: **PROVED (stationary state)** as the target label — the objective is
-closed for the stationary economy. Draft not yet compiled; first compile is
+closed for the stationary economy. Draft compiled in the library; first compile is
 the integration/CI build, and the label stands only once that passes with
 0 errors, 0 warnings, standard axioms only, no sorryAx.
 

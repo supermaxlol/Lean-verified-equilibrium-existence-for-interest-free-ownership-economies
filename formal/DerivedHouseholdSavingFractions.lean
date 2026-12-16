@@ -11,8 +11,8 @@ import EndogenousIncomeExpenditureSaving
 # Derived household saving fractions (Stage 1630)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1630: `DerivedHouseholdSavingFractions`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1630: `DerivedHouseholdSavingFractions`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: derive `κ_i,t` from optimisation,
 wealth, patience and constraints, or prove the exact
 non-identification boundary. This file does the second half as well

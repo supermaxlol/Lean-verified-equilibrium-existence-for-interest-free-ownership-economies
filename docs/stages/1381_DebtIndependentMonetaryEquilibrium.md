@@ -16,7 +16,7 @@ in equilibrium (`EndogenousMoney.price_return`,
 `young_balances`, `cons_id`); grep of `formal/` finds no
 stage assembling all three objects clearing at once with
 exact feasibility conditions. This stage does. Separate
-draft only; not integrated, not compiled locally (no local
+draft only; integrated in v2.32, not compiled locally (no local
 Lean toolchain/oleans), no compile claim. Neighbouring
 stages prose-cited only, not imported.
 
@@ -150,7 +150,7 @@ claim over credit-based systems, optimal supply/anchor/
 return policy, or real-economy number. Neutrality and
 indeterminacy are inside-model statements.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check.
 Main risks: cited-bundle restatements matching sources
 exactly (especially `debt_adds_nothing` set-builder with

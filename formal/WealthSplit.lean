@@ -12,7 +12,7 @@ At the stage 595 prices:
 (iii) `split_clears`: these fractions sum to one, so every project market clears with heterogeneous wealth.
 
 So the prices, the covariance formula and the aggregate discount of stage 595 hold unchanged when ownership is spread
-over households of any wealth. Status: PROVED ON PAPER, Lean draft not yet compiled. Different beliefs across
+over households of any wealth. Status: PARTIAL. Integrated and compiled in the library. Different beliefs across
 households with correlated projects (incomplete markets) and CRRA remain OPEN. -/
 noncomputable section
 open Finset

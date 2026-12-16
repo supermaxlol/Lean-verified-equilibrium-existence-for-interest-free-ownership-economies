@@ -10,7 +10,7 @@ closed-loop (`σ n x`: action with `n + 1` periods left at state `x`).
 (iv)  `policy_attains`: the greedy policy (a maximiser at every `(n, x)`) attains `V`: an optimal policy exists.
 Not claimed: measurability or continuity of the greedy policy (not needed with finitely many shocks); infinite
 horizon; log rewards without truncation.
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: infinite horizon; log without truncation (735, 736, 739, 740, 744, 746).
 -/
 noncomputable section

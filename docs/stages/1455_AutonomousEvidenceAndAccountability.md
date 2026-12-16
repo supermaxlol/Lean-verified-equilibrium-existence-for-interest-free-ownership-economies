@@ -22,7 +22,7 @@ statement). Nothing in this file derives those hypotheses.
 **Derived:** the bridge conclusion, the NEGATIVE and the witness.
 
 **Status: PARTIAL.** Complete only as a bridge to the existing theorem
-named above. Not integrated into the formal library, and no joint
+named above. integrated into the formal library in v2.33, and no joint
 equilibrium, empirical or real-economy claim is made beyond that
 theorem's own statement.
 

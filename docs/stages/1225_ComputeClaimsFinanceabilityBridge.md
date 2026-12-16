@@ -3,7 +3,7 @@
 **Status: PARTIAL.** The bridge equivalence, overstatement amount,
 haircut monotonicities and frontier shift are proved for supplied
 subscriptions, costs, settled flow process and friction parameters.
-Draft, not yet compiled; CI is the first compiler. Wave 8 (ESC events
+Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8 (ESC events
 to financeable cash flows); no release gate follows this stage — the
 next gate is v2.35 after Stage 1236, with manifest/axiom-log sync at
 the wave boundary.
@@ -185,7 +185,7 @@ follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 defeq unfolding of `financeable`/`haircut` against Stage 1140
 `financeable_iff` at the bridge and at anonymous-constructor exhibits;
 `norm_num [haircut, FormationLedgerCore.bufferNeeded]` reducing

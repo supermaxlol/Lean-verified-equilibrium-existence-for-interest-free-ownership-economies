@@ -68,7 +68,7 @@ cash `14`; every headline hypothesis holds.
 **Built on.** Stage 1217 `ComputeEventRevenueLedger`, Stage 1226
 `ESCDerivedComputeFinanceEquilibrium`, Stage 1252
 `ESCBookBudgetDynamics`, through them Stages 1060, 1142 and B1.
-Stages 1342 to 1345 are separate drafts, not composed here; Stage
+Stages 1342 to 1345 are integrated stages, not composed here; Stage
 1290's packages remain separate and are not imported.
 
 **Status: PARTIAL.** Composition and joined accounting are proved.

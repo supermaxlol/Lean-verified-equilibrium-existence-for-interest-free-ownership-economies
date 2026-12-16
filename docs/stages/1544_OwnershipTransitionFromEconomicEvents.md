@@ -3,8 +3,8 @@
 # Ownership transition from economic events (Stage 1544)
 
 TEER roadmap 1517--1616, Milestone 33 (1537--1546), productive ownership, Stage 1544: `OwnershipTransitionFromEconomicEvents`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+stage integrated in v2.33 in `workspace/drafts-1517-1616/`; integrated in v2.33 into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Connect recognised production and investment events to changes in rights.
 
 Overlap: landed `RecognitionTransitions`, `EventsToStates` and `EconomicEventRecognition` already connect events to recognised states; this file is a bridge/interface layer joining a scalar rights increment to the landed recognised-set step.

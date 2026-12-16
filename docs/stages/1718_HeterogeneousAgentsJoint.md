@@ -4,7 +4,7 @@
 
 Integrated in v2.34. Base is v2.33 through Stage 1666.
 This file composes named published base theorems in-proof; it
-redefines no equilibrium predicate and imports no separate draft.
+redefines no equilibrium predicate and imports no neighbouring stage.
 
 **Kill criterion applied.** Deriving the saving profile `s` from
 patience/utility, or prices and dividends from clearing against
@@ -12,7 +12,7 @@ household demand, inside this tuple would require new supplied
 fields joining models the base does not identify. Per the kill
 criterion those fields are not introduced and no unidentified tuples
 are conjoined (in particular the firm-technology and welfare legs of
-draft Stage 1661 are not re-conjoined here): every headline leg
+Stage 1661 are not re-conjoined here): every headline leg
 lives on the one heterogeneous tuple `(s, x, A, D, g, σ, c)`, and
 the label is PARTIAL.
 

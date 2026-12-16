@@ -11,8 +11,8 @@ import IntegratedStability
 # Joint equilibrium uniqueness conditions (Stage 1651)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1651:
-`JointEquilibriumUniquenessConditions`. Separate draft; not integrated
-into the formal library and not published. Classified BRIDGE by the
+`JointEquilibriumUniquenessConditions`. Integrated stage; integrated
+into the formal library and integrated. Classified BRIDGE by the
 overlap audit: contraction/monotonicity uniqueness machinery already
 exists, and this file re-proves none of it. It states, in one headline,
 the exact conditions under which three existing uniqueness legs hold,

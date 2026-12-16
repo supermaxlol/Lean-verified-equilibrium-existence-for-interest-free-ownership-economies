@@ -5,8 +5,8 @@ distortion bounds, splitting arithmetic and deterrence thresholds
 are proved given supplied cap level, quota, identity assignment and
 identity cost. Identity uniqueness in the world is not claimed and
 cannot be proved inside the model; the cap level's choice is Stage
-1230's constitutional question. Draft, not yet compiled; CI is the
-first compiler.
+1230's constitutional question. Integrated in v2.31, compiled in the library; CI is the
+integrated library build.
 
 ## What is proved
 

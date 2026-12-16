@@ -91,10 +91,10 @@ not endorsed.
 
 ## Verification
 
-Draft, not yet compiled: no oleans for the import chain
+Integrated in v2.31, compiled in the library: no oleans for the import chain
 (`OwnerWeights`, `GovernedEconomy`, `StationaryDividendBoundaries`,
 `PartialDepreciationHouseholdSaving`) in the local build tree, so CI is
-the first compiler. Citations were verified by reading the source
+the integrated library build. Citations were verified by reading the source
 files; named arguments are supplied explicitly where parameters are
 section-implicit (`interior_stationary_iff`, `unequal_patience_excluded`,
 `equal_weights_keep`, `saving_flips_vote`, `share_dynamics`,

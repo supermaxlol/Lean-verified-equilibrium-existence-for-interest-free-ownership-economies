@@ -15,7 +15,7 @@ future value of the first unit saved, per unit of present value `1/y`).
 
 So the exact criterion is `γ Σ_t π_t a_t / c_t > 1 / y` for some household: saving is positive iff the first unit
 saved is worth more tomorrow than today. It always holds when foreseen outside income `c` is small.
-No derivatives are used. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+No derivatives are used. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set Finset Filter Topology
 

@@ -17,7 +17,7 @@ and votes derived from ownership and payoffs on the canonical path, and the endo
 fixed point. This stage derives participation from payoff gains against a supplied cost, derives
 effective (abstention-adjusted) vote weights from ownership through the Stage 1265 rule
 interface, and binds the result to Stage 1229 coalitions and the Stage 1285 fixed point. The
-canonical state of Stage 1317 is a separate draft and is not imported, so binding the payoff and
+canonical state of Stage 1317 is a Integrated stage and is not imported, so binding the payoff and
 cost paths to the canonical equilibrium path is a named supplied interface, never a conclusion.
 
 **Results.** `participates_iff_net_gain`, `participant_prefers`: participation is derived --

@@ -80,7 +80,7 @@ contractual default events exist only in R1 and are a separator.
 ## Risks
 
 Not compiled locally (no oleans for the import chain); CI is the
-first compiler. Fix-forward spots: `simp only [r0Quantities, …]`
+integrated library build. Fix-forward spots: `simp only [r0Quantities, …]`
 followed by `rw [topShare_r0]` matching in `observables_pair`
 (same pattern as the 1309 draft); anonymous-constructor
 flattening in the nested validity proofs; `simp [r0Economy] at h`

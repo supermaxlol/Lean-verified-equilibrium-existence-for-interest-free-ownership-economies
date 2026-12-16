@@ -117,8 +117,8 @@ entry-stable slack capacity, return-equalisation persistence,
 median-versus-clearing conflict, recognition and metering truth,
 identity uniqueness, stochastic and general CRRA existence, the
 capital invariant law, LP shadow prices, uniqueness, and the
-basin of the domain remain open. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+basin of the domain remain open. Integrated in the integrated library, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** Existence from arbitrary feasible or domain

@@ -1,6 +1,6 @@
 # Stage 1321 — DeterministicEndogenousEquilibrium
 
-**Status: PARTIAL.** Draft only, not compiled; CI is the first compiler.
+**Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library.
 Milestone 1 (1317–1321) closing stage, per
 `CLOSURE_1317_1366_MAP.md`: base 1186 assembly, 1255 derived
 consistency, 1256 existence, 1290 joint witness; gap was the same

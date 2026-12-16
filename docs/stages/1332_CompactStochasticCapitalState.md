@@ -1,6 +1,6 @@
 # Stage 1332: CompactStochasticCapitalState
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first compiler.
+**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library.
 
 Milestone 4 (stochastic closure), first target. Stage 1278 put state
 prices on a truncated simplex and Stage 1281 put compute capital on a

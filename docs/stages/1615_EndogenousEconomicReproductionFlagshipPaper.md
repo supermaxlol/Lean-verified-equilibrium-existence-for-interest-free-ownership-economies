@@ -2,7 +2,9 @@
 
 # EndogenousEconomicReproductionFlagshipPaper (Stage 1615)
 
-TEER roadmap 1517--1616, Stage 1615: `EndogenousEconomicReproductionFlagshipPaper`. Separate draft, not
+Status: PARTIAL. The headline is a one-line projection of the imported release criterion. It is release bookkeeping, not a flagship paper theorem.
+
+TEER roadmap 1517--1616, Stage 1615: `EndogenousEconomicReproductionFlagshipPaper`. stage integrated in v2.33, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.

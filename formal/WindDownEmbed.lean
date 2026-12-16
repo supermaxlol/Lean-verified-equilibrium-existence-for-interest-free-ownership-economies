@@ -29,7 +29,7 @@ and per-unit outside claims `c s j : I → ℝ≥0` (suppliers, workers). Set
 So failure and wind-down are priced inside the equilibrium economy: households buy, knowing each project's failure
 states and its salvage net of claims. Remaining exclusion: JOINT failure of every project in some state (`hcov`),
 which is priced with cash in stages 595–600 (600 `StorageCycle` drops `hcov` for the base cycle).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

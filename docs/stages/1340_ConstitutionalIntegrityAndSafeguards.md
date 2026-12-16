@@ -1,8 +1,8 @@
 # Stage 1340: ConstitutionalIntegrityAndSafeguards
 
 **Status: PARTIAL.** Draft only, separate from the programme;
-not integrated, not compiled locally (no local oleans — CI is
-the first compiler).
+integrated in v2.32, not compiled locally (no local oleans — CI is
+the integrated library build).
 
 ## Target
 
@@ -105,7 +105,7 @@ exists at the supplied cost; anything about a real economy.
 19 namespace-qualified `#print axioms`, one per declaration.
 No `sorry`/`admit`; no variable named with the lambda glyph.
 
-## CI risks (first compiler)
+## CI risks (integrated library build)
 
 - `integrity_boundaries` anonymous-constructor flattening over
   five conjuncts with a final pair; component projections of

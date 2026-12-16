@@ -5,16 +5,16 @@
 Author: Shehzad Ahmed
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1623: `FinanceInstitutionConsistencyMap`. Separate draft in
-`drafts-1617-1666/`; not integrated into the formal library, not
-published, and no neighbouring draft stage is claimed. Drafts
+Stage 1623: `FinanceInstitutionConsistencyMap`. stage integrated in v2.33 in
+`drafts-1617-1666/`; integrated into the formal library in v2.33, not
+published, and no neighbouring Stage is claimed. Drafts
 1567/1574/1586 are cited by name and question only; no scalar margin
 from them is composed here.
 
 **Classification: COMPOSE.** The genuinely new join is stock-flow,
 solvency, recognition, enforcement and governance consistency
 evaluated at one tuple: the same dated stocks, recognition fraction
-path, clearing-quantity path and date that Stage 1622's market
+path, clearing-quantity path and date that a market
 residuals are evaluated at, together with the fixed governance rule
 under agreement. The headline proof actually uses the published ESC
 book theorems -- Stage 1252
@@ -74,3 +74,6 @@ space); solvency for arbitrary distributions outside the named
 policy hypotheses; receipts at par under imperfect recognition;
 truth of settled events. The witness numbers are stated numbers, not
 measurements.
+
+
+Correction: this stage does not import Stage 1622. It does not claim Stage 1622 tuple agreement as an imported result.

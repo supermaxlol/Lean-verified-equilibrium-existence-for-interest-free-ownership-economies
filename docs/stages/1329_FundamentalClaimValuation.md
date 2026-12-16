@@ -1,7 +1,7 @@
 # Stage 1329 — FundamentalClaimValuation
 
 **Label: PARTIAL.** Milestone 3 (infinite horizon), target 1329.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation. Local
 compile was attempted and stopped at import resolution: no
 oleans for `TransversalityNoBubble` /

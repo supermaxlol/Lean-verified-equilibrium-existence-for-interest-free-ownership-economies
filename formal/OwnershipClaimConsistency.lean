@@ -8,7 +8,7 @@ import RightsObligations
 /-!
 # OwnershipClaimConsistency (Stage 1545)
 
-TEER roadmap 1517--1616, Stage 1545: `OwnershipClaimConsistency`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1545: `OwnershipClaimConsistency`. Integrated stage, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
 `OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
 the existing programme, so this file is reduced to a bridge/interface

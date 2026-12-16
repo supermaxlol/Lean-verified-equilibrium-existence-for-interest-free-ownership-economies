@@ -5,7 +5,7 @@
 Integrated in v2.34. Base is v2.33 through Stage 1666
 plus the 1667--1716 closure drafts (not imported). This file
 composes named published base theorems in-proof; it redefines no
-account, budget or solvency object and imports no separate draft.
+account, budget or solvency object and imports no neighbouring stage.
 
 **Headline.** `esc_canonical_join_PARTIAL` states the ESC book
 (Stage 1252) as the canonical account system at one dated tuple:

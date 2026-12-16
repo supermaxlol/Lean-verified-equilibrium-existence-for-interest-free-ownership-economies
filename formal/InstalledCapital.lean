@@ -32,7 +32,7 @@ savings, and savings plus technology determine the next financing.
 Not claimed: a resale market for installed units (they are held until they depreciate); households foreseeing how
 installed capital changes later technology (saving rates are 491's rules; 676/677 give the forward-looking rates,
 joined in the later stage 684); effort, control votes, failure and disputes inside this loop (stages 679–683).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

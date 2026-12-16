@@ -94,7 +94,7 @@ separator series, not more theorems on this observable list.
 ## Risks
 
 Not compiled locally (no oleans for the import chain, which now
-runs through BridgeCapstone); CI is the first compiler.
+runs through BridgeCapstone); CI compiles the integrated library.
 Fix-forward spots: `simp [hε]` closing the five exact-subset
 goals after `rw [hobs]`; defeq type ascription converting
 `observable_ranges` to `regimeObservables` form in

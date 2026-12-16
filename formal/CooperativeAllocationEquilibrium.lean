@@ -9,8 +9,8 @@ import IncentiveCompatibleAllocation
 # Cooperative allocation equilibrium (Stage 1562)
 
 TEER roadmap 1517--1616, Milestone 35 (1557--1566), endogenous economic coordination, Stage 1562: `CooperativeAllocationEquilibrium`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+Integrated stage in `workspace/drafts-1517-1616/`; integrated into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Model collective and cooperative resource allocation.
 
 Overlap: landed `PublicGoodsAndCollectiveInvestment` and `NashBargaining` already model collective provision; this file is a bridge/interface layer joining contribution-gap accounting to the landed provision threshold.

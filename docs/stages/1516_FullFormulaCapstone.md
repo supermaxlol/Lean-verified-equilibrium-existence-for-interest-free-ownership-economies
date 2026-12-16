@@ -3,8 +3,8 @@
 # Full formula capstone (Stage 1516)
 
 Roadmap 1467--1516 (Full Formula), Stage 1516: `FullFormulaCapstone`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+stage integrated in v2.33 for that roadmap; it is integrated in v2.33 into the formal
+library and it does not claim the neighbouring stages, which are
 mentioned in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -19,9 +19,9 @@ the headline assembly, and a concrete non-vacuity witness at stated
 numbers. The landed leg is used in the bridge headline, not re-derived.
 
 **Supplied:** the stated state buffer, decision-architecture enlargement, transition drift and kernel inclusion legs.
-**Derived:** their joint assembly, the ultimate test stated in the documentation, and the NEGATIVE.
+**Derived:** a kernel subset statement, the ultimate test stated in the documentation, and the NEGATIVE.
 
-**Built on.** `CanonicalEconomicState`, `FiniteHorizonEndogenousExistence`, `WholeDomainSuccessorClosure`, wired into `bridge_headline`; neighbouring draft stages
+**Built on.** `CanonicalEconomicState`, `FiniteHorizonEndogenousExistence`, `WholeDomainSuccessorClosure`, wired into `bridge_headline`; neighbouring stages
 1467--1516 are prose-mentioned only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires

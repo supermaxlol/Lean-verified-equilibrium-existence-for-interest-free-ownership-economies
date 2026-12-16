@@ -18,7 +18,7 @@ Two results settle the uniqueness question.
 
 Not claimed: uniqueness under weights that react to `τ` (then generic weights alone do not give the median
 bound); a characterisation of when (c) holds for 524/507 favourites.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

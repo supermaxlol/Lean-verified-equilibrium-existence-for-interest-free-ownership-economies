@@ -162,8 +162,8 @@ state is forced viable by anything here, and the NEGATIVEs show
 the transitions alone cannot force it); register and claims
 successors (unpinned in Stage 1317, unread here); regularity of
 the equilibrium correspondence (Stage 1325); existence from the
-characterised domain (Stage 1326). Draft, not yet compiled; CI
-is the first compiler. Manifest, lakefile and axiom-log entries
+characterised domain (Stage 1326). Integrated in the integrated library, compiled in the library; CI
+compiles the integrated library. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** Successor closure of the admissible or viable

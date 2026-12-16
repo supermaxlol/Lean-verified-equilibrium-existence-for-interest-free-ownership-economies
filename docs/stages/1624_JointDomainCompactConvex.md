@@ -3,13 +3,13 @@
 # Joint domain compact convex (Stage 1624)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1624: `JointDomainCompactConvex`. This is a separate draft in
-`drafts-1617-1666/`; it is not integrated into the formal library and
-not published. Stage 1625 is dropped as a duplicate of the landed
+Stage 1624: `JointDomainCompactConvex`. This is a stage integrated in v2.33 in
+`drafts-1617-1666/`; it is integrated into the formal library in v2.33 and
+integrated in v2.33. Stage 1625 is dropped as a duplicate of the landed
 correspondence regularity stage and is not created here.
 
 **Question.** Earned compactness and convexity of the joint
-state-action-price domain, with no truncation cap disguised as
+state-action-price domain, with supplied truncation cap `b.Kmax`, not disguised as
 economics.
 
 **Results.** The headline theorem `joint_domain_compact_convex_PARTIAL`
@@ -38,7 +38,7 @@ state and one endogenous state:
 * `InvariantDomainAndTruncation.truncation_derived` (Stage 1254):
   a domain state is feasible at the derived truncation and the price
   box is the singleton at unit cost, so the price coordinate of the
-  joint domain is pinned, not boxed by a supplied interval.
+  joint domain is pinned, boxed using supplied caps including `b.Kmax`.
 
 The NEGATIVE `unbounded_investment_no_cap_NEGATIVE` shows the
 cumulative investment budget hypothesis cannot be removed: with zero

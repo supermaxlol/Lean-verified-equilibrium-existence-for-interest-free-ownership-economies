@@ -4,7 +4,7 @@
 legs and worked example are proved for supplied rules, prices,
 parameters and incidence assignments; existence is restricted-form
 assembly under the stage clearing conditions, with no new fixed-point
-argument. Draft, not yet compiled; CI is the first compiler. Wave 8
+argument. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8
 (ESC events to financeable cash flows) closes here; no release gate
 follows this stage — the next gate is v2.35 after Stage 1236, with
 manifest/axiom-log sync at the wave boundary so that gate does not
@@ -203,7 +203,7 @@ and axiom-log entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 anonymous-constructor projection reduction in the existence assembly
 and worked-example bundle (the funding-identity `show` step and the
 `rfl` field legs); `Set.Icc` membership used as the quality-range

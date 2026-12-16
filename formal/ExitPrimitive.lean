@@ -67,8 +67,8 @@ NEGATIVE `value_not_choice`, NEGATIVE `exit_cost_not_transfer`;
 
 **Status: PARTIAL.** Definitions and band characterisation are
 proved as stated; the exit cost and the arrangement values are
-supplied primitives, not derived. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+supplied primitives, not derived. Integrated in the integrated library, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** That staying is optimal in any dynamic sense

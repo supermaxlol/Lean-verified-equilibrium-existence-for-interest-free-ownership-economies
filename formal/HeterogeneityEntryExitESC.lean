@@ -11,7 +11,7 @@ import ESCBookBudgetDynamics
 
 Integrated in v2.34. Residual 9 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1777. This file
-imports no separate draft; in particular the canonical joint tuple
+imports no neighbouring stage; in particular the canonical joint tuple
 of Stage 1770 is not available to import, so the discipline below
 is stated locally and must be re-stated on that tuple at
 integration.

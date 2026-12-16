@@ -3,8 +3,8 @@
 **Status: PARTIAL.** Milestone 11 (general production theory),
 roadmap `ROADMAP_1367_1416.md`: general relationships between
 labour, capital, energy, compute and intermediate goods.
-Separate draft only; not integrated, not compiled. Stages 1367
-and 1368 are separate drafts and are not imported; citations
+stage integrated in v2.32 only; integrated in v2.32, not compiled. Stages 1367
+and 1368 are stages integrated in v2.32 and are not imported; citations
 are landed stages only.
 
 ## Model
@@ -105,7 +105,7 @@ elasticity regime, wage, employment or welfare conclusion.
 
 ## CI risks
 
-Draft stays separate, not integrated; no local oleans, so the
+stage is integrated, integrated in v2.32; no local oleans, so the
 integration build and axiom harvest are the first full compiler
 check. Main risks: `cited_landed_legs` restatements matching
 landed signatures exactly (named arguments used throughout);

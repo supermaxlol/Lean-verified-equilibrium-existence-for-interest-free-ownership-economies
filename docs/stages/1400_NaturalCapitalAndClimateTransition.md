@@ -11,7 +11,7 @@ of non-binding input leaves it unchanged
 (`EnergyAllocation.q_le`, `more_energy_useless`, 815);
 levy share funds infrastructure exactly
 (`TaxRedistribution.infrastructure_budget`, 1087) —
-grep-verified in `formal/`. Separate draft only; not
+grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours
 1397–1399, 1401 prose-cited only, not imported.
 
@@ -115,7 +115,7 @@ investment (1397), fiscal funding (1398), internalisation
 (1399), intergenerational (1401); join to landed GE; no
 real numbers.
 
-CI risk: draft separate, not integrated. No local compile claim: a /tmp Mathlib-import
+CI risk: stage integrated, integrated in v2.32. No local compile claim: a /tmp Mathlib-import
 variant timed out importing Mathlib on this host, so
 first full check is integration build + axiom harvest.
 Main risks: `SelfReproduction.Productive`

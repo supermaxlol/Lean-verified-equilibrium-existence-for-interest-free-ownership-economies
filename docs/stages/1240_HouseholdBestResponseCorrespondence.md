@@ -4,7 +4,7 @@
 truncated domains only. CRRA demand uniqueness is open (not claimed
 in Stage 1178, not claimed here); expenditure and return
 endogeneity are deferred to Stages 1242/1244; the price box is
-supplied. Draft, not yet compiled; CI is the first compiler.
+supplied. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 ## What is proved
@@ -116,7 +116,7 @@ number.
 
 ## Risks
 
-Not compiled; CI is the first compiler. Main fix-forward spots:
+Not compiled; CI compiles the integrated library. Main fix-forward spots:
 anonymous-constructor membership in the setOf-defined
 correspondences (projection reduction on pair literals);
 `ContinuousOn.prodMk` name/form and the `show` unfoldings of

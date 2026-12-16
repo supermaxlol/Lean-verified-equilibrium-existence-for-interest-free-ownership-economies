@@ -20,7 +20,7 @@ when short (`ReserveExit.honoured_iff`,
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_intermediation_legs`. No landed stage
 states the intermediary as one object; this stage builds
-it. Separate draft only; not integrated, no repo edits or
+it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring Milestone 14 stages prose-cited only,
 not imported.
 
@@ -158,7 +158,7 @@ holders' strategic timing as equilibrium, protection-fund
 contribution equilibrium, correlated states beyond
 equicorrelation, join to landed GE; no real-fund numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check
 against landed imports (no local oleans for them).
 A Mathlib-only stripped-copy check (landed imports and

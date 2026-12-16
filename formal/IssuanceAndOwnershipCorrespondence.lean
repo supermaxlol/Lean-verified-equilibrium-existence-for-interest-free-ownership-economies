@@ -11,8 +11,8 @@ import EquilibriumIssuance
 # Issuance and ownership correspondence (Stage 1621)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1621:
-`IssuanceAndOwnershipCorrespondence`. Separate draft; not integrated
-into the formal library and not published. Classified BRIDGE by the
+`IssuanceAndOwnershipCorrespondence`. Integrated stage; integrated
+into the formal library and integrated. Classified BRIDGE by the
 overlap audit: settlement of issuance bids is proved (Stage 1121),
 the ownership share successor with derived log weights and its
 simplex/floor properties is proved (Stage 1257), and the post-trade

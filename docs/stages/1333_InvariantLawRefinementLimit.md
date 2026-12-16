@@ -1,6 +1,6 @@
 # Stage 1333 — InvariantLawRefinementLimit
 
-**Status: PARTIAL.** Draft, not yet compiled; CI is the first compiler.
+**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library.
 Module: `InvariantLawRefinementLimit.lean` (935 lines, 34 declarations,
 each with a qualified `#print axioms`). Imports
 `ComputeCapitalInvariantLaw` (Stage 1281) and

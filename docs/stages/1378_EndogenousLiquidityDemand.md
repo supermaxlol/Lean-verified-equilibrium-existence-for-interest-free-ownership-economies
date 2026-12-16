@@ -13,7 +13,7 @@ motives. This stage derives it: settlement float plus
 expected-shock provisioning gives need; quadratic shortage
 cost against the opportunity cost of holding (productive
 return forgone, not interest) gives demand strictly below
-need. Separate draft only; not integrated, not compiled
+need. stage integrated in v2.32 only; integrated in v2.32, not compiled
 locally (no local Lean toolchain/oleans), no compile claim.
 Neighbouring stages prose-cited only, not imported.
 
@@ -138,7 +138,7 @@ optimal money-supply/payment/reserve policy or real-economy
 number. Fee irrelevance and partial insurance are
 inside-model statements.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check. Main risks:
 `div_lt_div_iff₀`/`div_le_iff₀`/`le_div_iff₀`/`lt_div_iff₀`
 forms and argument order; `sq_le_sq'` argument form in the

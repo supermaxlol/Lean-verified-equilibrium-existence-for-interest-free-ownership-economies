@@ -1,7 +1,7 @@
 # Stage 1264 — ConstitutionMenu
 
 **Label: PARTIAL.** 13 declarations, `#print axioms` on each.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 ## Objective

@@ -4,8 +4,7 @@
 `DateConsistency` clause by clause. This stage closes the
 operator-supply clause in the slack regime: identical operator
 technology, price equal to common unit cost, capacities defined
-from the state stock. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+from the state stock. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation. No complete-economy claim is made.
 
 ## What is proved

@@ -14,7 +14,7 @@ labour/wage/matching/unemployment finds no landed matching
 or unemployment module. This stage adds the friction:
 matching function, separations, Nash wage, free entry,
 destruction threshold, mobility band, ownership inside the
-match. Separate draft only; not integrated, not compiled
+match. stage integrated in v2.32 only; integrated in v2.32, not compiled
 locally (no local Lean toolchain/oleans), no compile claim.
 Neighbouring Milestone 12 stages prose-cited only, not
 imported.
@@ -136,7 +136,7 @@ policy; empirical calibration. Nash wage is the scalar
 surplus-share form, not derived from the landed abstract
 maximiser.
 
-CI risk: draft separate, not integrated; integration build
+CI risk: stage integrated, integrated in v2.32; integration build
 + axiom harvest are first full compiler check. Main risks:
 `div_lt_div_iff`/`div_pos_iff`/`div_neg_of_neg_of_pos`
 names and argument order; structure-update projections in

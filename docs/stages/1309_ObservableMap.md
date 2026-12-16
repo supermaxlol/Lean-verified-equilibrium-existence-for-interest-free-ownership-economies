@@ -22,7 +22,7 @@ interface is still an open remainder: integration in order does
 not by itself close it, and nothing here asserts that those
 stages' quantities satisfy `QuantitiesValid` or that their landed
 form matches the interface fields. This draft has not been
-compiled; CI is the first compiler. Landed citations only: Stage
+compiled; CI compiles the integrated library. Landed citations only: Stage
 1245 (`IdentifiedSet`, `ParameterIdentified`), Stage 1262
 (`floor_bounds_top`), `CaptureConcentration.herf` /
 `herfindahl_le_one`, Stage 1172 (`theta_endogenous_share`,

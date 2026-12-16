@@ -2,7 +2,7 @@
 
 # Physical viability characterisation (Stage 1536)
 
-TEER roadmap 1517--1616, Stage 1536: `PhysicalViabilityCharacterisation`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1536: `PhysicalViabilityCharacterisation`. stage integrated in v2.33, not
 integrated into the formal library. Overlap class and exact reuse are in
 `OVERLAP_AUDIT_1517_1616.md`. This file proves only the stated scalar
 layer; it does not redefine the canonical state, the viability kernel,

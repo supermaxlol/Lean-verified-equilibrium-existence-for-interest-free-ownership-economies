@@ -45,7 +45,7 @@ dividend pool, the clearing equivalence and both NEGATIVEs.
 
 **Built on.** `OwnershipDistribution` (Stage 250),
 `AutomationOwnership` (Stage 251), cited as proved there, not
-re-derived. Stage 1437 is prose-cited only; the drafts are separate.
+re-derived. Stage 1437 is prose-cited only; the stages are integrated.
 
 **Status: PARTIAL.** The one-good clearing arithmetic at a stated price
 is complete as stated. Not yet joined: endogenous price formation,

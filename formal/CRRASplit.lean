@@ -11,7 +11,7 @@ homothetic, `(λ x)^e / e = λ^e · x^e / e`, and final wealth scales (stage 596
 (ii) with `WealthSplit.split_clears`, these fractions sum to one: every market clears.
 
 So the CRRA prices, the covariance formula and the aggregate discount of stage 598 hold when ownership is spread over
-households of any wealth. Status: PROVED ON PAPER, Lean draft not yet compiled. Different `γ` across households and
+households of any wealth. Status: PARTIAL. Integrated and compiled in the library. Different `γ` across households and
 different beliefs with incomplete markets remain OPEN. -/
 noncomputable section
 open Finset

@@ -1,5 +1,7 @@
 # Stage 1780 — ScopeProcessReaudit
 
+Status: PARTIAL.
+
 # Scope and process re-audit (Stage 1780)
 
 Integrated in v2.34. Residuals 11--12
@@ -85,7 +87,7 @@ headline -- provided the exclusion is stated in that headline.
 exact base signature). Stage titles/dispositions audited from
 the Stage 1726--1769 draft headers in `drafts-1667-closure/`
 and `RESIDUAL_FEASIBILITY_AUDIT.md` residuals 11--12. No
-separate draft (1770--1779 included) is imported.
+stage integrated in the v2.34 candidate (1770--1779 included) is imported.
 
 ## Supplied vs derived
 

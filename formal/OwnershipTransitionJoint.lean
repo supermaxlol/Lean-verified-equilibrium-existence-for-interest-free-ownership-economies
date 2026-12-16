@@ -10,8 +10,8 @@ import LeviesAndInheritance
 # Ownership transition, joint reading (Stage 1640)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
-Stage 1640: `OwnershipTransitionJoint`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1640: `OwnershipTransitionJoint`. Integrated stage; not
+integrated into the formal library. Classified
 BRIDGE by the overlap audit: the issuance share successor already
 exists (Stage 1257), the interest-transfer saving step already
 exists (Stage 1297), and the levy/inheritance successor already

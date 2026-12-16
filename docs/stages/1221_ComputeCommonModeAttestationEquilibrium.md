@@ -2,8 +2,7 @@
 
 **Status: PARTIAL.** Floor, quorum boundary, equilibrium multiplicity,
 bribery bound, reputation threshold and buffer consequence proved for a
-supplied attestation regime. Draft, not yet compiled; CI is the first
-compiler. Wave 8 (ESC events to financeable cash flows); no release gate
+supplied attestation regime. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8 (ESC events to financeable cash flows); no release gate
 follows this stage — the next gate is v2.35 after Stage 1236.
 
 ## What is proved

@@ -8,7 +8,7 @@ import ESCBookBudgetDynamics
 /-!
 # FinancialViabilityCharacterisation (Stage 1576)
 
-TEER roadmap 1517--1616, Stage 1576: `FinancialViabilityCharacterisation`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1576: `FinancialViabilityCharacterisation`. Integrated stage, not
 integrated into the formal library. Overlap-audit class:
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
@@ -32,7 +32,7 @@ the NEGATIVE/witness. **Derived:** the headline corollary above.
 **Status: PARTIAL.** The bridge/interface layer above is complete as
 stated. Not yet joined: derivation of the scalar interface quantities
 from the canonical economy, the full roadmap dynamics, and empirical
-measurement. 
+measurement.
 
 **Not claimed.** No new proof of `ESCBookBudgetDynamics.solvency_preserved`, no measured-economy claim,
 and no claim that the stated witness numbers are measurements.

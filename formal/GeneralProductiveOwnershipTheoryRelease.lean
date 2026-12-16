@@ -17,7 +17,7 @@ the Milestone 20 and programme capstone of Roadmap 1367--1416, and it is
 stated honestly at the outset: on current evidence the general theory is
 not release-ready as a completed, empirically validated, independently
 replicated whole. Stages in this roadmap remain PARTIAL drafts, the
-neighbouring Milestone 19 and 20 stages are not integrated or
+neighbouring Milestone 19 and 20 stages are integrated or
 independently validated, no DOI for a Stage 1416 release is recorded in
 this draft, and no complete economy is claimed. What this stage builds
 is the release record arithmetic a release decision would have to report

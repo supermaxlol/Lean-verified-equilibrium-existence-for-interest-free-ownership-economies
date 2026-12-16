@@ -15,7 +15,7 @@ grep-verified in `formal/` with signatures checked, cited
 whole with named arguments for section-implicit parameters
 in `cited_screening_legs`. No landed stage states the
 assessment technology as one object; this stage builds
-it. Separate draft only; not integrated, no repo edits or
+it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring Milestone 14 stages prose-cited
 only, not imported. The 1301 audit-bound draft is not
 imported or cited as landed.
@@ -137,9 +137,9 @@ and pricing of information, effort/moral hazard beyond
 diversion (1384), intermediation (1385), join to landed
 GE; no real-economy numbers.
 
-CI risk: draft separate, not integrated; no local oleans
+CI risk: stage integrated, integrated in v2.32; no local oleans
 for landed imports, so nothing here was compiled —
-integration build + axiom harvest are the first compiler
+integration build + axiom harvest are the integrated library build
 check, and no compile claim is made. Main risks:
 `field_simp` steps in `pooling_and_separating`,
 `acceptance_threshold_rule` (1−τ identity) and

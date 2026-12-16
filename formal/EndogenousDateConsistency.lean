@@ -129,8 +129,8 @@ governance menu. Labour consistency, distribution endpoints,
 retained/regime bounds and successor adequacy remain named
 per-date conditions; heterogeneous input-price formation,
 entry-stable slack capacity, return-equalisation persistence and
-metering truth remain open. Draft, not yet compiled; CI is the
-first compiler. Manifest, lakefile and axiom-log entries follow
+metering truth remain open. Integrated in the integrated library, compiled in the library; CI is the
+integrated library build. Manifest, lakefile and axiom-log entries follow
 CI confirmation.
 
 **Not claimed.** Consistency for arbitrary contexts or feasible

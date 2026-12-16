@@ -2,8 +2,8 @@
 
 **Status: PARTIAL.** Pricing, default-freedom, span and waterfall
 results given supplied state prices (or traded span), shares and
-settled-receipts payoff process. Draft, not yet compiled; CI is the
-first compiler. No release gate follows this stage; the next gate is
+settled-receipts payoff process. Integrated in v2.31, compiled in the library; CI is the
+integrated library build. No release gate follows this stage; the next gate is
 v2.35 after Stage 1236.
 
 ## What is proved

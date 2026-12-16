@@ -16,7 +16,7 @@ strict inequalities (`0 < q j`, `0 < W s`) and a first-order condition guarded b
 So on any parameter set where equilibrium prices and state wealth have uniform positive floors, the graph is closed
 and 651 applies (given uniqueness and a compact range). Remaining (part 2, OPEN in Lean): deriving those uniform
 floors for the 507 setups from primitives (516's interior bound, PROVED ON PAPER).
-Status: PROVED ON PAPER, Lean draft not yet compiled. 
+Status: PARTIAL. Integrated and compiled in the library.
 Update 2026-12-02: closed by later stages: floors from primitives; continuity wiring (724, 729).
 -/
 noncomputable section

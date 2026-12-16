@@ -131,7 +131,7 @@ joins; no single economy at panel numbers is claimed.
 | Discount `β < 1`, quotas `≥ 1/2` | 1287 strengthenings | supplied; release-notes list with 1176 `0 < lam` |
 | Identity/Sybil, metering/gate truth, fixed population | 1231/1252/1284 | supplied/open; assumed nowhere silently |
 
-## Risks (not compiled; CI is first compiler)
+## Risks (not compiled; CI compiles the integrated library)
 
 - Conjunction projection indices into cited bundles
   (`hstoch.2.1.2.1`, `.2.2.1`, `.2.2.2.1`; witness

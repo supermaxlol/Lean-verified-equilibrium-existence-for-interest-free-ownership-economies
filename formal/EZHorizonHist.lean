@@ -21,7 +21,7 @@ rate now depends on the environment, through `m` and the continuation coefficien
 Not claimed: existence of the best portfolio `z*` for `Mt` (from 660/668 when `G` is continuous); a separate
 history-by-history plan theorem (the step is applied history by history, as in 671); environments that react to the
 household's own plan.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Finset
 

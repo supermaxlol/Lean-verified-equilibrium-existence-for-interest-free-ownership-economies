@@ -4,7 +4,7 @@
 wage, rent, quantity, household spending and regime are derived
 from primitives; input prices, capacities, factor quantities and
 identical operator technology remain supplied. Draft, not yet
-compiled; CI is the first compiler. Manifest, lakefile and
+compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective
@@ -150,7 +150,7 @@ does not arise.
 
 ## Risks
 
-Not compiled; no local Lean toolchain, CI is the first compiler.
+Not compiled; no local Lean toolchain, CI compiles the integrated library.
 Signatures of every cited declaration were read in source.
 Main fix-forward spots: definitional unfolding of
 `HeterogeneousComputeOperators.unitCostOp` at identical

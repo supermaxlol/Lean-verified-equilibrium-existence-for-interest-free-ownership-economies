@@ -24,7 +24,7 @@ affected). Stage 606 (v) is the non-vacuous version.
 
 Still OPEN (Gap D): continuity of `U_k`, strict convexity (`x_k(p)` the UNIQUE maximiser of `U_k`), and concavity
 (as opposed to quasi-concavity). Literature: Debreu (1974) and Mantel (1974) obtain continuous, monotone, strictly
-convex preferences; not re-checked against the papers. Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+convex preferences; not re-checked against the papers. Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

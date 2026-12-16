@@ -14,7 +14,7 @@ size of that dependence is bounded: the rate moves at most linearly in the impac
 So homotheticity (695) fails under price impact (708), but only to first order in the impact: as `W → 0` the
 optimal rate returns to the price-taking rate.
 Not claimed: general utility, general impact functions, multiple periods.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set
 

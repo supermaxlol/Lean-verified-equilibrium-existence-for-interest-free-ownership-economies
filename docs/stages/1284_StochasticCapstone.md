@@ -35,14 +35,12 @@ not prove.
   Stage 1280 infinite-horizon equilibrium with price/excess
   bounds; Stage 1281 invariant grid law with mean bound
   (stationary-law); Stage 1282 luck concentration (pathwise,
-  herf `1/2 → 5/9`); Stage 1283 two distinct clearing prices and
-  non-canonical selection; adequacy-at-every-date ⇒
+  herf `1/2 → 5/9`); Stage 1283 multiplicity is OPEN. No two distinct clearing prices are claimed; adequacy-at-every-date ⇒
   floor-inessential clearing at every date.
 - `floor_inessential_of_adequacy`: adequacy leg extracted.
 - `acceptance_tests_m6`: quantified headline legs of 1277
   (Kakutani interface), 1278 (finite existence), 1279 (witness),
-  1280 (infinite existence), 1281 (grid law), 1282 (luck), 1283
-  (multiplicity witness), cited in landed form.
+  1280 (infinite existence), 1281 (grid law), 1282 (luck), 1283 (multiplicity OPEN), cited in landed form.
 - `boundaries_m6` (NEGATIVE bundle): grid refinement escaping
   every finite mean bound (continuum invariant law OPEN, Stage
   1195); grid law not a capital law on `ℝ`; expected consistency
@@ -117,7 +115,7 @@ ownership_does_not_insure_wage_risk`;
 section-implicit citations (`recognition_gap_statewise (J :=
 Fin 1)`, `degenerate_kernel_regression (S := Fin 2)`,
 `zero_price_no_extension (θ := 1/4) (e := 2) (p := 1/2)`).
-Not compiled locally; CI is first compiler. Risks: conjunction
+Not compiled locally; CI compiles the integrated library. Risks: conjunction
 projection indices into cited bundles (`grid_law_not_capital_law
 .2.2.2.2`, `infinite_witness.2.1`, `no_complete... .1` — checked
 against statements); implicit-binder lambda elaboration in

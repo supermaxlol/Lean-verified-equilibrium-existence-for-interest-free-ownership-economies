@@ -11,7 +11,7 @@ never defaults (`ShockIncidence`, Stage 807); aggregate
 labour supply monotone in wage, bounded
 (`LabourAggregate`, Stage 1004) — all grep-verified in
 `formal/`, cited whole in `cited_fluctuation_legs`.
-Separate draft only; not integrated, no repo edits or
+stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1390–1391 and 1393–1396
 prose-cited only, not imported.
 
@@ -128,7 +128,7 @@ cycle risk sharing (1393); stabilisation policy (1395);
 endogenous productivity/participation; estimation from
 data (1407–1411); no real business-cycle numbers.
 
-CI risk: draft separate, not integrated; integration
+CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check with
 landed imports. Local Mathlib-only stripped-copy check
 (landed imports and `cited_fluctuation_legs` removed for

@@ -3,8 +3,8 @@
 # Euler supergradient existence (Stage 1634)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
-Stage 1634: `EulerSupergradientExistence`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1634: `EulerSupergradientExistence`. stage integrated in v2.33; not
+integrated into the formal library and integrated in v2.33. Classified
 COMPOSE by the overlap audit. Stage 1633 is dropped as a duplicate
 of the landed transversality results and is not created; accordingly
 transversality is not re-derived here and remains an explicit

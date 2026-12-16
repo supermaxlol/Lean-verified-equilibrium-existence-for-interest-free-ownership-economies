@@ -11,7 +11,7 @@ and equal payouts each pay the total, pro-rata rewards
 stake, equal split does not (`GovernanceWelfare`, 432);
 productive technology serves non-negative demand, one-good
 steady stock (`SelfReproduction`, 872–877) — grep-verified
-in `formal/`. Separate draft only; not integrated, no repo
+in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1396, 1398–1401 prose-cited
 only, not imported.
 
@@ -129,7 +129,7 @@ choice; congestion as function of stock; externalities
 incidence (1401), funding fiscal system (1398); join to
 landed GE; no real numbers.
 
-CI risk: draft separate, not integrated; no local Lean
+CI risk: stage integrated, integrated in v2.32; no local Lean
 toolchain on this host, so no compile claim — first full
 check is integration build + axiom harvest. Main risks:
 `norm_num` unfolding witness projections and max in

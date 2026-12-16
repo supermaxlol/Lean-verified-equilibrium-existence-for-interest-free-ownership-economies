@@ -4,8 +4,8 @@
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 30 (1462--1466), general theory and independent validation, Stage 1462: `PostWageEconomicIdentification`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in v2.33
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 Observable predictions and parameter identification for the
@@ -34,7 +34,7 @@ is the empirical question of Stage 1464, not settled here.
 **Supplied:** the stated dividend equation and which of its quantities are observed. No dataset, measurement process, sampling design or estimator is supplied; observation means the exact stated value is available, which real measurement only approximates.
 **Derived:** exact identification of share and of surplus under stated observation, uniqueness, partial-identification bounds, the non-identification counterexamples, and the NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251); landed identification and observable-implications modules are the ancestors of this layer and neighbouring draft stages 1463--1465 are prose-cited only.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251); landed identification and observable-implications modules are the ancestors of this layer and neighbouring stages 1463--1465 are prose-cited only.
 
 **Status: PARTIAL.** The exact-equation identification layer is complete as stated. Not yet joined: measurement error and statistical identification, identification from panel variation or instruments, heterogeneous shares, price and quantity observables jointly, and any empirical estimation (Stage 1464).
 

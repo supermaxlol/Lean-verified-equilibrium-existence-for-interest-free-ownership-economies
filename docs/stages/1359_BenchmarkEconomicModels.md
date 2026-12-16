@@ -1,8 +1,8 @@
 # Stage 1359: Benchmark economic models
 
-Status: PARTIAL. Draft, not integrated. Compiler verification is by CI;
+Status: PARTIAL. Integrated in v2.32. Compiler verification is by CI;
 no local compile was available when this draft was written, so CI is the
-first compiler and the risks listed below are live until it runs.
+integrated library build and the risks listed below are live until it runs.
 
 ## What this stage does
 
@@ -183,7 +183,7 @@ non-strictly because strictness is not a landed result.
 ## CI risks
 
 No local compile was possible (no Lean toolchain or oleans in this
-environment); CI at integration is the first compiler. Specific
+environment); CI at integration compiles the integrated library. Specific
 risks, in rough order: `field_simp` normal forms followed by `ring`
 or `linarith` in the rate-formula and Samuelson proofs (a
 `field_simp` that closes the goal would strand the next tactic);

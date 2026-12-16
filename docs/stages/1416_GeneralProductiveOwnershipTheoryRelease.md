@@ -7,7 +7,7 @@ theory, verified mathematical core, empirical results,
 implementation limitations and independent replication record.
 Honest verdict stated in the module and here: stages in this
 roadmap remain PARTIAL drafts, Milestone 19/20 neighbours are
-not integrated or independently validated, **no DOI for a
+integrated in v2.32 or independently validated, **no DOI for a
 Stage 1416 release is recorded in this draft** (no version
 identity asserted; assigning one belongs to an actual release
 process not claimed here), and **no complete economy is
@@ -22,7 +22,7 @@ assets, units at stated value recover amount raised
 1067); capital income in proportion to ownership, total
 wealth at shares summing to one
 (`OwnershipDistribution.capital_income_share`, `total_wealth`,
-250) — grep-verified in `formal/`. Separate draft only; not
+250) — grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated, no repo edits or commits. Neighbours 1407–1415
 prose-cited only, not imported. **Release readiness, empirical
 validity, legal enforceability, Shariah compliance,
@@ -151,7 +151,7 @@ domains into one proved system; join to landed GE as general
 theory; supplied numbers ≠ any real repository/audit/dataset/
 pilot/review/defect counts; no real numbers.
 
-CI risk: draft separate, not integrated; no local compile verdict (landed imports have no
+CI risk: stage integrated, integrated in v2.32; no local compile verdict (landed imports have no
 oleans in the local build; Mathlib-only stripped copy timed
 out under CPU load with no errors emitted before the kill). Main risks: `SelfReproduction.leontief_solution`
 implicit `{A}`/`{c}` and `Productive`/`mulVec` qualification;

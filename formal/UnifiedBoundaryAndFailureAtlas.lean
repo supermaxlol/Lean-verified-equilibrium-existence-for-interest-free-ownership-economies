@@ -128,7 +128,7 @@ simultaneous failure by a single mode.
 (`StochasticComputeSolvency`), Stage 1262 (`ConcentrationBounds`), Stage
 1285 (`IssuanceFloorFixedPoint`), Stage B2 (`EscFinancedProject`), Stage
 1267 (`AmendmentCycles`). Every cited name and signature was checked against
-the landed modules; cited statements are used as proved there. Draft Stage
+the landed modules; cited statements are used as proved there. Stage
 1324 is context only and is not imported; no draft module is imported.
 
 **Status: PARTIAL.** The catalogue keys nine landed failure results to a

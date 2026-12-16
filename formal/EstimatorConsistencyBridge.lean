@@ -15,7 +15,7 @@ Integrated in v2.34. Scope-extension block 1759--1769 of
 `GAP_SWEEP2_1759_PLUS.md` (§1, proposed stage 1759). This file
 composes exact named published base theorems in-proof; it redefines
 no equilibrium, observable or calibration predicate and imports no
-separate draft. Duplicate handling: BRIDGE only -- where the base
+Integrated stage. Duplicate handling: BRIDGE only -- where the base
 already proves the leg, this stage names and extracts it, it does
 not reprove it. Legs are stated as separate theorems and are never
 conjoined into one estimation or equilibrium claim.

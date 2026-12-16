@@ -11,8 +11,8 @@ import PublicGoodsAndCollectiveInvestment
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 27 (1447--1451), alternative institutional distribution systems, Stage 1449: `PublicProductiveCapitalRegime`. This is a separate
-draft for that roadmap; it is not integrated into the formal library
-and it does not claim the neighbouring draft stages 1417--1446, which
+draft for that roadmap; it is integrated into the formal library in the integrated library
+and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 
 Autonomous productive infrastructure is held by a public trust.
@@ -39,7 +39,7 @@ the budget identity and is not claimed.
 **Supplied:** the gross surplus, administration cost, reserve, leakage, citizen count and stated floor. No tax base, political process, audit technology or legal form for the trust is supplied; leakage is a stated number, not a derived behaviour.
 **Derived:** the net transfer, the budget identity, the exact floor condition, the leakage tolerance bound, monotonicity in deductions, and the NEGATIVE.
 
-**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for the landed distribution identities; neighbouring draft stages 1447, 1448, 1450 and 1451 are prose-cited only, not imported.
+**Built on.** `OwnershipDistribution` (Stage 250) and `AutomationOwnership` (Stage 251) for the landed distribution identities; neighbouring stages 1447, 1448, 1450 and 1451 are prose-cited only, not imported.
 
 **Status: PARTIAL.** The public-trust budget layer is complete as stated. Not yet joined: governance and capture of the trust (Stage 1457), evidence and accountability for its accounts (Stage 1455), endogenous size of administration and leakage, public investment choice, and general-equilibrium closure.
 
