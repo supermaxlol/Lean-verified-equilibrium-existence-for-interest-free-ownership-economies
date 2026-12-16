@@ -299,6 +299,7 @@ theorem menu_constitution_equilibrium_exists
 
 #print axioms ConstitutionMenu.menu_constitution_equilibrium_exists
 
+omit [Nonempty I] in
 /-- **The value correspondence is inhabited.** At every menu
 item where the existence hypotheses hold, the set of discounted
 fixed-rule values is nonempty: governance choice over the menu

@@ -501,6 +501,7 @@ theorem indeterminacy_dynamic
 
 #print axioms EqualPatienceFrozen.indeterminacy_dynamic
 
+omit [DecidableEq I] [Nonempty I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **GE regression.** Stage 1131 holdings at the stationary
 aggregate equal initial holdings at every date for any two
 divisions with the same aggregate (Stage 1131

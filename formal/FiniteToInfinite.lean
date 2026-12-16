@@ -331,6 +331,7 @@ structure InfiniteEndogenousEquilibrium
 
 #print axioms FiniteToInfinite.InfiniteEndogenousEquilibrium
 
+omit [Nonempty I] in
 /-- **Headline: the canonical finite family is coherent.**
 Under a named selection rule, the finite equilibria at horizons
 `T, T'` from the same initial state agree on state, selection
@@ -374,6 +375,7 @@ theorem finite_family_coherent
 
 #print axioms FiniteToInfinite.finite_family_coherent
 
+omit [Nonempty I] in
 /-- **The coherent family converges to an infinite
 equilibrium.** Componentwise at each fixed date — goods and
 compute capital, cash, reserve, shares, hours and serviceable
@@ -466,7 +468,7 @@ theorem infinite_restricts_finite
 
 #print axioms FiniteToInfinite.infinite_restricts_finite
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Identification of the limit.** At every date of an
 infinite equilibrium the price is unit cost in the slack
 regime — stated, not dressed as price discovery — literal

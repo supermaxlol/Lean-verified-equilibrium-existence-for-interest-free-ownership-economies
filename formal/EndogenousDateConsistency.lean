@@ -424,7 +424,7 @@ theorem ctxOf_consistency (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousDateConsistency.ctxOf_consistency
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **The derived context clears.** Zero is in the Stage 1242
 excess-demand correspondence at unit cost: household demand at
 derived expenditure, firm demand at the slack price, the supply

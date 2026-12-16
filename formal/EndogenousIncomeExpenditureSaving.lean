@@ -432,7 +432,7 @@ theorem expenditure_affine (par : ComputeEquilibriumParams I κ J)
   have h2' := haffine D₂ (le_trans hD₁ hlt.le)
   linarith
 
-omit [Fintype κ] in
+omit [Fintype κ] [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- The distribution meets the spending target exactly within its
 bound: existence in `[0, Dmax]` is equivalent to the endpoint
 inequalities, the required distribution is explicit and unique,
@@ -605,7 +605,7 @@ theorem saving_weights_not_identified (par : ComputeEquilibriumParams I κ J)
   have hpos := V.hβi par.i0
   linarith
 
-omit [Fintype κ] in
+omit [Fintype κ] [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- **NEGATIVE: the distribution cannot always absorb.** If the
 spending target exceeds expenditure at the free-cash bound, no
 admissible distribution meets it; if it lies below

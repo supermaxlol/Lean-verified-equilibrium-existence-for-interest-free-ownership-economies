@@ -141,6 +141,7 @@ structure OwnershipAssumptions where
 
 #print axioms OwnershipCapstone.OwnershipAssumptions
 
+omit [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Headline.** Who owns what in the joined restricted model:
 successor and floor (1257), equal-patience freezing and grant
 convergence (1258), unequal-patience concentration, grant
