@@ -1,0 +1,14 @@
+'ComputeTechnologyMarkovShocks.transition_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.replacement_state_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.obsolescence_loss_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.scrap_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.stationary_mean_depreciation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.frontier_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.output_shares_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.mean_depreciation_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeTechnologyMarkovShocks.reserve_not_insurance_statewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeTechnologyMarkovShocks.degenerate_regression' depends on axioms: [propext, Classical.choice, Quot.sound]

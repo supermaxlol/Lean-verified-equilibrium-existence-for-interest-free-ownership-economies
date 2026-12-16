@@ -1,0 +1,15 @@
+'StateContingentComputeGovernance.ContingentConstitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.contingentLam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.datedRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.contingent_rule_validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.value_of_contingency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.emergency_powers_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.state_declaration_is_evidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentComputeGovernance.contingent_capture_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentComputeGovernance.constant_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.contingency_not_commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeGovernance.unspanned_governance_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

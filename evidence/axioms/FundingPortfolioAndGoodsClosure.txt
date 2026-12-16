@@ -1,0 +1,13 @@
+'FundingPortfolioAndGoodsClosure.fundsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.invCOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.allocRequired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.funding_by_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.goods_identity_iff_alloc_required' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FundingPortfolioAndGoodsClosure.theta_lt_gamma_no_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.alloc_attainable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.fundable_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.retained_distribution_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.equalisation_not_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingPortfolioAndGoodsClosure.closure_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

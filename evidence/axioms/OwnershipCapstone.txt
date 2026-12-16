@@ -1,0 +1,7 @@
+'OwnershipCapstone.OwnershipAssumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.ownership_capstone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.acceptance_tests_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.boundaries_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.witnessAssumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.worked_example_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.capstone_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

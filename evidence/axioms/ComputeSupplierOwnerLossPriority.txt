@@ -1,0 +1,23 @@
+'ComputeSupplierOwnerLossPriority.Waterfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.operatingDue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.paySupplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.payReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.payOwner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.paySupplierOwnerFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.payReplacementFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.payReplacementOwnerFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.shortfallLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.waterfall_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.absolute_priority_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.supplier_seniority_continuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeSupplierOwnerLossPriority.replacement_priority_tradeoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeSupplierOwnerLossPriority.fee_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.optimal_priority_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSupplierOwnerLossPriority.senior_fixed_claim_reintroduces_default' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeSupplierOwnerLossPriority.priority_not_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]

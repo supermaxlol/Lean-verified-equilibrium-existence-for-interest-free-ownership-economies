@@ -1,0 +1,15 @@
+'ComputeSecondaryOwnershipMarket.SecondaryMarket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.postShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.grossVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.secondary_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.register_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.fair_price_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.primary_secondary_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.amm_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.liquidity_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.patient_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.round_trip_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.secondary_creates_no_funding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeSecondaryOwnershipMarket.price_signal_not_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]

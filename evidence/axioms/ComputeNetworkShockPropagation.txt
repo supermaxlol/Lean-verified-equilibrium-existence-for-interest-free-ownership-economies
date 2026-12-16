@@ -1,0 +1,14 @@
+'ComputeNetworkShockPropagation.Serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.nodeShortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.propagation_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.demand_drop_bounded_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.propagation_bound_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.technology_shock_transmission' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeNetworkShockPropagation.ownership_vs_debt_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.network_shortfall_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.network_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeNetworkShockPropagation.local_viability_not_system_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

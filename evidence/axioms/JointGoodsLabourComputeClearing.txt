@@ -1,0 +1,11 @@
+'JointGoodsLabourComputeClearing.joint_clearing_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.walras_redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.price_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.labour_price_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.existence_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.price_unique_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.compute_raises_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.clearing_without_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.price_cannot_clear_physical_shortage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,22 @@
+'HouseholdBestResponseCorrespondence.householdDemandBR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.crraDemandBR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.portfolioBR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.savingBR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.householdDemandBR_singleton_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouseholdBestResponseCorrespondence.crraDemandBR_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.portfolioBR_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.savingBR_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdBestResponseCorrespondence.demandBR_empty_full_taste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouseholdBestResponseCorrespondence.household_demand_no_zero_price_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouseholdBestResponseCorrespondence.portfolio_split_unpinned_at_equal_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouseholdBestResponseCorrespondence.demandBR_corner_artefact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -3,15 +3,11 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.30 released; Stages 1120–1290 unreleased on this branch)
+## Where we stand (v2.31, Stages up to 1316)
 
-Release v2.30 (Stages up to 1119) has 961 Lean modules and 6,918 audited declarations.
-This branch (`closure-1060`) adds Stages 1120–1290, for 1,136 modules in total (7,101
-audited declarations through Stage 1146; the Stage 1147–1290 declaration total has not
-been re-audited). That work is **unreleased**: of Stages 1120–1290, 13 are PROVED and
-158 are PARTIAL by their stage notes' own labels. The account below describes v2.30 unless
-it says otherwise; the unreleased stages are summarised under
-[Unreleased on this branch](#unreleased-on-this-branch-stages-11201146).
+Release v2.31 (Stages up to 1316) has 1,162 Lean modules and 9,323 audited declarations,
+verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
+modules. Stages 1317 onwards remain separate drafts, not in this release.
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its
@@ -90,8 +86,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.30 has 961 Lean modules and 6,918 audited results; this branch has
-  1,136 modules and, through Stage 1146, 7,101 audited declarations, each resting only on
+- **Scale.** Release v2.31 has 1,162 Lean modules and 9,323 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -143,7 +138,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.30 has 961 Lean modules and 6,918 audited
+- **Every step is machine-checked.** Release v2.31 has 1,162 Lean modules and 9,323 audited
   results; this branch has 1,136 modules and 7,101 audited declarations through Stage 1146.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

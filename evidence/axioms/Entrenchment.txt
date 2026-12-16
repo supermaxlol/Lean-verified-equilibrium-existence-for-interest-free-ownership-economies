@@ -1,0 +1,13 @@
+'Entrenchment.Absorbing' does not depend on any axioms
+'Entrenchment.NonParalysing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.potential_eventually_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.stabilising_iff_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.floor_quota_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.supermajority_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.entrenchment_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.no_floor_fixed_quota_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.floor_not_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.self_entrenchment_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.stable_not_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.entrenchment_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entrenchment.entrenchment_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

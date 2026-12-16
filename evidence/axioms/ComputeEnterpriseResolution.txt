@@ -1,0 +1,12 @@
+'ComputeEnterpriseResolution.ResolutionOutcome' does not depend on any axioms
+'ComputeEnterpriseResolution.Resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.Insolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.Illiquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.resolution_trigger_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.continuation_vs_liquidation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.limited_liability_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.contagion_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.zombie_continuation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.transfer_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.resolution_not_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.bailout_is_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

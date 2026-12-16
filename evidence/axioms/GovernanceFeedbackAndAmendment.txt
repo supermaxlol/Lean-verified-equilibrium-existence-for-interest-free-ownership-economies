@@ -1,0 +1,16 @@
+'GovernanceFeedbackAndAmendment.GovernanceMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.amendmentPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.ruleSuccessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.lamUsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.gateParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.menu_successor_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.capped_decisive_amendment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.lo_identified_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.access_gates_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.audit_attest_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.median_policy_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.median_blocks_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFeedbackAndAmendment.amendment_without_preferences_permissive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GovernanceFeedbackAndAmendment.governance_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]

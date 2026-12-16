@@ -1,0 +1,22 @@
+'ComputeLiquidityCapitalCallEquilibrium.CapitalCall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.CallClears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.cappedCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.postCallShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.call_clears_iff_liquid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.liquidity_equilibrium_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.reserve_pool_call_stack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.nonpayment_dilutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.participation_in_commitment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.solvent_but_illiquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.call_cannot_extract_beyond_liquid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeLiquidityCapitalCallEquilibrium.calls_fail_together' depends on axioms: [propext, Classical.choice, Quot.sound]

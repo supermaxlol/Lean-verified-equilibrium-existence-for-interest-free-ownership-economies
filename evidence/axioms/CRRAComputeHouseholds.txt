@@ -1,0 +1,7 @@
+'CRRAComputeHouseholds.crra_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.log_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.euler_crra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.saving_elasticity_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.compute_share_price_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.precautionary_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.log_not_generic' depends on axioms: [propext, Classical.choice, Quot.sound]

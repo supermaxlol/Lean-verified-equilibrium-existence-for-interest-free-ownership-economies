@@ -1,0 +1,12 @@
+'ComputeEscrowReserveWaterfall.EscrowReserveState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.seedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.escrow_lifecycle_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.release_join_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.reserve_waterfall_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.gates_block_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.many_buyer_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.conservation_across_containers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEscrowReserveWaterfall.escrow_not_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.gates_are_vetoes' depends on axioms: [propext, Classical.choice, Quot.sound]

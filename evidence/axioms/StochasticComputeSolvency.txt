@@ -1,0 +1,20 @@
+'StochasticComputeSolvency.implication_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.expected_solvent_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.reserve_sizing_worst_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.refill_reserve_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.failure_date_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.negative_expectation_positive_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeSolvency.distributions_state_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.distributions_reserve_first_statewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeSolvency.ownership_no_default_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.viability_quantifiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.expected_solvent_not_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.law_solvent_not_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeSolvency.persistent_shortfall_any_quantifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticComputeSolvency.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]

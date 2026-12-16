@@ -1,0 +1,34 @@
+'OwnershipDynamicsRegimes.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.transferStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimeSuccessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimePath_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.carried_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.carried_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.transferStep_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.transferStep_zero_interest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.zero_interest_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.interest_pos_of_debt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.lender_transferStep_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.lender_share_strictMono_interest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.r1_lender_share_gt_r0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.issuance_channel_inert_at_pro_rata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.gammaIOf_mono_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.funds_gap_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.lender_share_step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimePath_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.lender_share_path_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimePath_zero_interest_eq_sharePath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipDynamicsRegimes.r0_concentration_unequal_patience' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.debt_not_necessary_for_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipDynamicsRegimes.debt_not_sufficient_for_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipDynamicsRegimes.equal_patience_transfer_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.r0_floor_bounds_herf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.witnessTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.ownership_dynamics_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
