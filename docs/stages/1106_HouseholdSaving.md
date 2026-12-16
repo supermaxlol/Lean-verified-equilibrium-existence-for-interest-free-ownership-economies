@@ -1,6 +1,6 @@
 # Stage 1106: HouseholdSaving (saving from household choice at the stationary state)
 
-File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (5 audited declarations; imports `IntegratedStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (6 audited declarations; imports `IntegratedStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PROVED**. Stationary state only. Transition saving and household shares remain restricted.
 
@@ -10,6 +10,7 @@ Status: **PROVED**. Stationary state only. Transition saving and household share
 * `saving_pinned`: households' Euler equation holds with constant holdings, `β (1 - δ + r) = 1`, exactly when `s = s* = α β δ / (1 - β (1 - δ))`. Household choice pins down the saving share.
 * `constant_plan_optimal`: when `β R = 1`, each household's constant plan (keep holdings, consume the net return plus wages, work `lopt` hours) is optimal among all no-borrowing plans with the same start (Stage 1011's sufficiency theorem at the stationary prices).
 * `aggregate_consumption`: net returns plus wages add up to `(1 - s)` times output.
+* `saving_pinned_witness`: non-vacuity. One type, mass `1`, income `0`, leisure weight `1`, saving fraction `1`. Numbers `A = 1`, `α = δ = β = 1 / 2`, `s = 1 / 6`, `λ = 0`. Stage 1015 gives a stationary state. Its rent is `r = 3 / 2` by `stationary_rent`. The Euler equation `(1 / 2) * (1 - 1 / 2 + r) = 1` holds, and `saving_pinned` gives the stated equivalence with `s = sstar (1 / 2) (1 / 2) (1 / 2)`.
 
 **Built on.** Stage 1011 (`HouseholdPlan.optimal`, `lopt_intra`), Stage 1015 (`IsStationary`), Stage 1003 (`lopt_mem`), Stage 1005 (`euler`).
 

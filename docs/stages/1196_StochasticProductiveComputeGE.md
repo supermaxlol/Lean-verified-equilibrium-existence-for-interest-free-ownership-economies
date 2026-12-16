@@ -172,3 +172,5 @@ section variables `Z α β K0 h`) and `log_neutral` (1111 alias).
 All citations were verified by grep against `formal/` (1187–1192,
 1194, 1186, 1132) and the 1193 integrated. Manifest/lakefile/axiom-log
 entries follow CI confirmation; v2.33 gate after this stage.
+
+Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The worked example is not a headline witness.

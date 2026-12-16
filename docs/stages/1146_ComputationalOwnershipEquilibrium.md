@@ -18,3 +18,5 @@ Status: **PARTIAL**. One period at a time, log utility and full depreciation. Bu
 ## Not claimed
 
 Dates linked by compute capital (Stage 1147). Partial depreciation or CRRA in this capstone. Compute as an input to goods, and compute input costs taken out of goods output. Any number about a real economy.
+
+Witness status: OPEN. Headline form is decided in Batch F before a witness is added. No bundle witness is claimed here.

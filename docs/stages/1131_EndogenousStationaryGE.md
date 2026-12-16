@@ -1,6 +1,6 @@
 # Stage 1131: EndogenousStationaryGE (the stationary ownership equilibrium with chosen saving)
 
-File: [`formal/EndogenousStationaryGE.lean`](../../formal/EndogenousStationaryGE.lean) (7 audited declarations; imports `JointHouseholdSaving`, `LabourConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EndogenousStationaryGE.lean`](../../formal/EndogenousStationaryGE.lean) (8 audited declarations; imports `JointHouseholdSaving`, `LabourConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PARTIAL**. Log utility, one discount factor and full depreciation. Household optimality is a gain bound. Distribution freedom is a construction fact. Unequal patience nonexistence is not proved here.
 
@@ -13,6 +13,7 @@ Status: **PARTIAL**. Log utility, one discount factor and full depreciation. Hou
 * `stationary_equilibrium`: starting at `Ks`, capital, prices, each household's capital and consumption (`ℓ_i w* + (1 - β)/β · k_i`) stay constant, every household is optimal and goods clear.
 * `matches_capstone`: the households' saving share `α β` is `sstar α β 1` of Stages 974-978, and `Ks` is the Solow state `ks A α (sstar α β 1) 1` and `kstar_d α A β 1`. The share the capstone family took as given is the one households choose.
 * `distribution_free` (NEGATIVE): any division of `Ks` among households is a stationary equilibrium with the same aggregates. The economy pins capital, prices and output, not who owns what. Unequal patience nonexistence is not proved in this stage.
+* `stationary_equilibrium_witness`: a concrete instance. It takes `A = 2`, `α = β = 1/2` and two households with labour `1/2` each. Then `Ks = 1/4`. One division gives each household `Ks/2`. The other gives all of `Ks` to household `0`. The divisions differ. Both satisfy every hypothesis. Both are stationary equilibria, with the same total capital at every date.
 
 **Built on.** Stage 1130 (`JointHouseholdSaving`), Stage 1129 (`WorkerCapital`), Stage 976 (`LabourTransition.ks`), Stages 974-978 (`LabourConverge.sstar`, `ks_sstar`), Stage 1022 (`DepreciationGolden.kstar_d`), Stage 966 (`FactorPrices`), Stage 1122 (`patient_grows`).
 

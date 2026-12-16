@@ -182,3 +182,5 @@ compute capital, ergodicity derivation, LP duality under
 binding shared inputs, identity uniqueness in the world,
 metering truth, almost-sure ruin, and every hypothesis Stage
 1244 names.
+
+Witness status: OPEN. A witness waits for Stage 1244 repair or the renamed characterisation form in Batch F. No True-clearing witness is claimed.

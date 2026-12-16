@@ -133,3 +133,5 @@ Non-unique ownership split is acceptable and proved (1146 boundary).
 explicitly on section-implicit citations throughout. Manifest, lakefile
 and axiom-log entries follow CI confirmation; freeze as release after
 joint compile, axiom audit and fresh full build.
+
+Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The worked example is not a headline witness.

@@ -227,3 +227,5 @@ and `nhds` forms in the appeal and attestation legs;
 share; possible unused-import lint if any import's names resolve only
 transitively. Proofs are otherwise direct citations, `linarith`, and
 elementary arithmetic; no statement gaps known.
+
+Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The accounting example is not a headline witness.

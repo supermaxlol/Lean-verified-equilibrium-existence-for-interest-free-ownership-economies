@@ -1,6 +1,6 @@
 # Stage 1105: InstitutionalFinance (end-to-end institutional-finance theorem)
 
-File: [`formal/InstitutionalFinance.lean`](../../formal/InstitutionalFinance.lean) (3 audited declarations; imports `EventsToStates`, `ContractsToProduction`, `DynamicSettlement`, `EndToEnd`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InstitutionalFinance.lean`](../../formal/InstitutionalFinance.lean) (6 audited declarations; imports `EventsToStates`, `ContractsToProduction`, `DynamicSettlement`, `EndToEnd`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PARTIAL**. Settlement financing assumes validity, equilibrium and the investment identity. Stage 1121 defines bids from investment. It does not derive independent settlement.
 
@@ -8,6 +8,7 @@ Status: **PARTIAL**. Settlement financing assumes validity, equilibrium and the 
 
 * `institutional_finance`: under honesty of the evidence system, productivity of the network, and investment of the settled amount `F`, every recognised and paid event happened; paid is at most final, at most recognised; settlement never falls and no reversed event is paid; traded claims keep total `F`; units issued at value are worth `F`; capacity converges to `F / δ`; the network has one gross output for `c0 + F b`, and the value of demand is owners' residual plus wages, with no interest.
 * `settlement_finances_issuance`: in any equilibrium of a valid Stage 1024 economy, if the settled amount at a date equals that date's investment, it equals the saving share of output, it is positive, and it buys exactly the issued units `γ_t` at the unit price `p_t`.
+* `settlement_finances_issuance_witness`: joint-hypothesis witness. A concrete two-type economy (`InstitutionalFinance.witnessEconomy`, equal masses, leisure weights, saving weights and initial shares, no non-labour income, `lam = 1`) is valid (`witnessEconomy_valid`), its constructed path is an equilibrium (Stage 1024 `Valid.equilibrium`), and at date `0` the settled amount taken to be that date's investment satisfies the headline conclusion: it buys exactly the issued units at the unit price, equals the saving share of output, and is positive. The witness shows the hypotheses are inhabited; it does not derive the investment identity for an independently given settled amount, so the status stays PARTIAL.
 * `recognition_not_truth_1069` (NEGATIVE): drop the honesty bound and the economy can pay on an event that did not happen.
 
 **Built on.** Stages 1100-1104, and through them 1062, 1064, 1067, 1068, 1069, 1073, 1079, 1088; Stage 1028 (`issuanceFinances`). `ArrowDebreuGeneral` now imports `MaximumTheorem` instead of carrying a copy of it, so Stage 1028 and the ESC chain can be imported together.
