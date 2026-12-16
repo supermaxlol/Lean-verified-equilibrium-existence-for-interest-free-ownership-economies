@@ -113,14 +113,15 @@ over.
   derived context is proved; constant rent and upkeep recover
   the Stage 1275 witness budget viable forever at zero opening
   cash.
-* `infinite_capstone_witness` (non-vacuity): the Stage 1273
-  stationary witness economy with the Stage 1274 constant
-  basin satisfies every field of `InfiniteAssumptions`, the
-  capstone applies, and the convergence, transversality,
-  price and finite-restriction legs are evaluated at unit
-  stocks, labour `1/4`, compute quantity `1`, output `4`. The
-  hypothesis table is in the stage note; the two ownership
-  regime hypotheses are the named exception recorded above.
+* `infinite_capstone_witness`. The Stage 1274 nonconstant
+  basin satisfies every field of `InfiniteAssumptions`. Cash
+  varies there. The allocation rule varies there. Goods
+  capital stays constant. Convergence, transversality, price
+  and finite restriction are evaluated. Ownership is OPEN at
+  the witness. The grant regime is not instantiated there.
+* `infinite_capstone_nonconstant_basin_witness`. Cash and
+  allocation distinctness are exported. Cash convergence is
+  exported. Ownership remains OPEN at the witness.
 
 **Built on.** Stages 1271–1275, Milestone 2 capstone 1263 and
 1259, Stage 1256 (equilibrium object, witness), Stage 1255
@@ -545,14 +546,13 @@ theorem capstone_regressions
 
 #print axioms InfiniteCapstone.capstone_regressions
 
-/-- **Non-vacuity witness.** The Stage 1273 stationary witness
-economy with the Stage 1274 constant basin satisfies every
-field of `InfiniteAssumptions`; the capstone applies and its
-convergence, transversality, price and finite-restriction legs
-evaluate at unit stocks. The ownership regime hypotheses are
-not instantiated here — the witness selection has zero
-issuance — and are evaluated in `acceptance_tests_m5` instead;
-see the header. -/
+/-- **Non-vacuity witness.** The Stage 1274 nonconstant basin
+satisfies every field of `InfiniteAssumptions`. Cash varies.
+The allocation rule varies. Goods capital stays constant.
+The capstone applies. Convergence and transversality evaluate
+at unit stocks. Ownership is OPEN at this witness. The grant
+regime hypotheses are not instantiated here. They are
+evaluated separately in `acceptance_tests_m5`. -/
 theorem infinite_capstone_witness :
     ∃ A : InfiniteAssumptions (I := Fin 1) (κ := Fin 1)
         (J := Fin 1) (P := Unit),
@@ -566,65 +566,9 @@ theorem infinite_capstone_witness :
         JointComputeFactorChoice.unitCost A.par.q A.par.a) ∧
       ∀ T : ℕ, ∃ eq : EndogenousEquilibrium (P := Unit) A.par A.menu A.b T,
         eq.state = A.B.state ∧ eq.sel = A.B.sel := by
-  obtain ⟨par, V, menu, b, st, hbK, hbKc, -, hL, -, -, hK, hKc,
-    -⟩ := StationaryIntegratedPath.stationary_witness
-  have hδ0 : 0 < par.δ := V.toValid.hδ
-  have hδ1 : par.δ < 1 := V.toValid.hδ1
-  let B : IntegratedConvergence.Basin (P := Unit) par menu b st :=
-    { state := fun _ => st.sStar
-      sel := fun _ => st.sel
-      alloc := fun _ => par.δ
-      q := 1 - par.δ
-      inDomain := fun _ => st.inDomain
-      regime := fun _ => st.regime
-      step := fun _ => st.step_self
-      reduced := by
-        intro t
-        show st.sStar.K = (1 - par.δ) * st.sStar.K + par.δ
-        rw [hK]
-        ring
-      alloc_fix := by rw [hK]; ring
-      map_mono := by
-        intro a b' _ hab
-        show (1 - par.δ) * a + par.δ ≤ (1 - par.δ) * b' + par.δ
-        have h1 : (0 : ℝ) ≤ 1 - par.δ := by linarith
-        linarith [mul_le_mul_of_nonneg_left hab h1]
-      map_up := by
-        intro K hKpos hKlt
-        rw [hK] at hKlt
-        show K < (1 - par.δ) * K + par.δ
-        nlinarith [mul_pos hδ0 (sub_pos.mpr hKlt)]
-      map_down := by
-        intro K hKgt
-        rw [hK] at hKgt
-        show (1 - par.δ) * K + par.δ < K
-        nlinarith [mul_pos hδ0 (sub_pos.mpr hKgt)]
-      map_cont := by
-        intro K _
-        show ContinuousAt (fun K : ℝ => (1 - par.δ) * K + par.δ)
-          K
-        exact (continuousAt_const.mul continuousAt_id).add
-          continuousAt_const
-      map_contract := by
-        intro K _
-        show |(1 - par.δ) * K + par.δ - st.sStar.K|
-          ≤ (1 - par.δ) * |K - st.sStar.K|
-        rw [hK, show (1 - par.δ) * K + par.δ - 1
-            = (1 - par.δ) * (K - 1) by ring, abs_mul,
-          abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - par.δ)]
-      Kstar_pos := by rw [hK]; norm_num
-      K_pos := fun _ => by rw [hK]; norm_num
-      q_nonneg := by linarith
-      q_lt_one := by linarith
-      kc_gap := fun _ => by simp
-      x_gap := fun _ _ => by simp
-      ell_gap := fun _ _ => by simp
-      serv_gap := fun _ _ => by simp
-      cash_gap := fun _ => by simp
-      reserve_gap := fun _ => by simp
-      labour_gap := fun _ => by simp
-      constitution_eventually := ⟨0, fun _ _ => rfl⟩
-      access_eventually := ⟨0, fun _ _ => rfl⟩ }
+  obtain ⟨par, V, menu, b, st, B, hbK, hbKc, hL, hK, hKc, -,
+    -, -, -, -, -⟩ :=
+    IntegratedConvergence.convergence_witness_nonconstant
   let A : InfiniteAssumptions (I := Fin 1) (κ := Fin 1)
       (J := Fin 1) (P := Unit) :=
     ⟨par, menu, b, V, hbK, hbKc, st, B⟩
@@ -642,5 +586,34 @@ theorem infinite_capstone_witness :
     exact ⟨eq, hstate, hsel⟩
 
 #print axioms InfiniteCapstone.infinite_capstone_witness
+
+/-- **Nonconstant basin witness, exported.** Cash differs
+between dates zero and one. Allocation differs between stocks
+one and two. Goods capital stays at one. Cash converges to
+the stationary cash. The capstone applies to the same package.
+Ownership is OPEN at this witness. Constant positive issuance
+is not exhibited. The share identification is not exhibited.
+No ownership limit is claimed from this witness. -/
+theorem infinite_capstone_nonconstant_basin_witness :
+    ∃ A : InfiniteAssumptions (I := Fin 1) (κ := Fin 1)
+        (J := Fin 1) (P := Unit),
+      (A.B.state 0).stocks.cash ≠ (A.B.state 1).stocks.cash ∧
+      A.B.alloc 1 ≠ A.B.alloc 2 ∧
+      (∀ t : ℕ, (A.B.state t).K = 1) ∧
+      Tendsto (fun t => (A.B.state t).stocks.cash) atTop
+        (𝓝 A.st.sStar.stocks.cash) ∧
+      (∀ i, TransversalityNoBubble.HouseholdTVC A.par A.menu A.b
+        (basinEquilibrium A) i) := by
+  obtain ⟨par, V, menu, b, st, B, hbK, hbKc, -, -, -, -,
+    hcash, halloc, hKconst, hcashlim, -⟩ :=
+    IntegratedConvergence.convergence_witness_nonconstant
+  let A : InfiniteAssumptions (I := Fin 1) (κ := Fin 1)
+      (J := Fin 1) (P := Unit) :=
+    ⟨par, menu, b, V, hbK, hbKc, st, B⟩
+  exact ⟨A, hcash, halloc, hKconst, hcashlim,
+    (TransversalityNoBubble.tvc_derived A.par A.V A.menu A.b
+      (basinEquilibrium A)).1⟩
+
+#print axioms InfiniteCapstone.infinite_capstone_nonconstant_basin_witness
 
 end InfiniteCapstone

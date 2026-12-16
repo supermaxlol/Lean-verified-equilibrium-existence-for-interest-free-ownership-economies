@@ -106,3 +106,17 @@ restriction every horizon.
 - Unused-import lint: all eight imports cited by qualified
   name (`OwnershipCapstone.boundaries_m2`,
   `InfiniteEquilibrium.exists_unique`/`InfEq` included).
+
+## Priority 1 and 3 fix
+
+Nonconstant component witness added. `infinite_capstone_nonconstant_component_witness` cites the Stage 1274 gap witness. A nonconstant full basin path remains OPEN. The capstone witness still uses a constant basin. Status remains PARTIAL.
+
+## Stricter audit fix
+
+The capstone witness uses the nonconstant basin.
+Cash varies there. The allocation rule varies there.
+Goods capital stays constant.
+`infinite_capstone_nonconstant_basin_witness` exports this.
+Ownership is OPEN at the witness.
+The grant regime is not instantiated there.
+Status remains PARTIAL.

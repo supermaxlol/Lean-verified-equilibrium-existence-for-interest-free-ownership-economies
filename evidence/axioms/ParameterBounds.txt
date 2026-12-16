@@ -1,3 +1,5 @@
+'ParameterBounds.concentration_sign_needs_interior_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParameterBounds.strict_sign_needs_binding_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParameterBounds.cappedInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParameterBounds.collateralInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParameterBounds.revaluationInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]

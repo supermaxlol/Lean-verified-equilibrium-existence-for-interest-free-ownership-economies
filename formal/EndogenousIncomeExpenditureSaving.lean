@@ -710,6 +710,91 @@ theorem income_saving_regressions (par : ComputeEquilibriumParams I κ J)
     (P := P') (H := I) (b := b) (lines := lines) s.x hx0 hxsum t xs hd0 hd
   exact ⟨h.1, h.2.2.1⟩
 
+/-- **Distribution witness.** The shared one-type economy has
+labour one quarter, compute one, return one and bound two.
+Expenditure is three plus the distribution. The target is four.
+The headline gives an admissible distribution. -/
+theorem distribution_meets_spending_witness :
+    ∃ D : ℝ, D ∈ Set.Icc 0 2 ∧
+      expenditureOf DynamicComputeEquilibriumState.witnessParamsFin1
+          DynamicComputeEquilibriumState.witnessStateFin1
+          (1 / 4) 1 D 1
+        = DynamicComputeEquilibriumState.witnessParamsFin1.γ
+          * ComputeAugmentedProduction.Y
+            DynamicComputeEquilibriumState.witnessParamsFin1.A
+            DynamicComputeEquilibriumState.witnessParamsFin1.α
+            DynamicComputeEquilibriumState.witnessParamsFin1.γ
+            DynamicComputeEquilibriumState.witnessStateFin1.K
+            (1 / 4) 1
+          / DynamicComputeEquilibriumState.witnessParamsFin1.θ := by
+  set par := DynamicComputeEquilibriumState.witnessParamsFin1 with hpar
+  set s := DynamicComputeEquilibriumState.witnessStateFin1 with hs
+  have hV : ParamsValid par :=
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid
+  have hμ : ∀ i, 0 < par.μ i := fun i => by
+    norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+  have hx : VotedOwnership.Simplex s.x := by
+    constructor
+    · intro i
+      norm_num [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+    · simp [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+  have hK : 0 < s.K := by
+    norm_num [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+  have hfix : (1 / 4 : ℝ) = labourMap par s 1 (1 / 4) := by
+    have hhours := hoursOf_eq par s 1 (1 / 4) hV hμ hK
+      (by norm_num) (by norm_num) (default : Fin 1)
+    have hhours' : hoursOf par s (1 / 4) 1 default = 1 / 4 := by
+      rw [hhours]
+      norm_num [hpar, hs,
+        DynamicComputeEquilibriumState.witnessParamsFin1,
+        DynamicComputeEquilibriumState.witnessStateFin1]
+    unfold labourMap
+    simp only [Finset.univ_unique, Finset.sum_singleton, hhours']
+    norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+  have hY : ComputeAugmentedProduction.Y par.A par.α par.γ s.K
+      (1 / 4) 1 = 4 := by
+    have hsqrt : (1 / 4 : ℝ) ^ (1 / 2 : ℝ) = 1 / 2 := by
+      rw [show (1 / 4 : ℝ) = (1 / 2 : ℝ) ^ (2 : ℕ) by norm_num,
+        ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+      norm_num
+    norm_num [ComputeAugmentedProduction.Y, hpar, hs,
+      DynamicComputeEquilibriumState.witnessParamsFin1,
+      DynamicComputeEquilibriumState.witnessStateFin1, hsqrt]
+  have hexp : ∀ D : ℝ, 0 ≤ D →
+      expenditureOf par s (1 / 4) 1 D 1 = 3 + D := by
+    intro D hD
+    have hid := savings_nonneg_identity par s (1 / 4) 1 1 hV hμ hx
+      hK (by norm_num) (by norm_num) hfix (by norm_num) D
+    have hsav : savingsAgg par s (1 / 4) 1 D 1 = 0 := by
+      unfold savingsAgg
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [(hid.1 default hD).2]
+      norm_num [marginalSavingRate, hpar,
+        DynamicComputeEquilibriumState.witnessParamsFin1]
+    have hshares := ComputeAugmentedProduction.factor_shares par.A
+      par.α par.γ s.K (1 / 4) 1 hK (by norm_num) (by norm_num)
+    have hsum := hid.2.2.1
+    rw [hsav, hshares.2.1, hshares.1, hY] at hsum
+    have hγ : par.γ = 1 / 4 := by
+      norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+    rw [hγ] at hsum
+    linarith
+  have htarget : par.γ * ComputeAugmentedProduction.Y par.A par.α
+        par.γ s.K (1 / 4) 1 / par.θ = 4 := by
+    rw [hY]
+    norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+  have h := distribution_meets_spending par s (1 / 4) 1 1 hV hμ hx
+    hK (by norm_num) (by norm_num) hfix (by norm_num)
+    (by norm_num [hpar,
+      DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [hpar,
+      DynamicComputeEquilibriumState.witnessParamsFin1])
+    2 (by norm_num)
+  exact h.1.2 ⟨by rw [hexp 0 le_rfl, htarget]; norm_num,
+    by rw [hexp 2 (by norm_num), htarget]; norm_num⟩
+
+#print axioms EndogenousIncomeExpenditureSaving.distribution_meets_spending_witness
+
 end EndogenousIncomeExpenditureSaving
 
 #print axioms EndogenousIncomeExpenditureSaving.distShare

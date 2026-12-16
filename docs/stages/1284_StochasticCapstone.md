@@ -115,7 +115,7 @@ ownership_does_not_insure_wage_risk`;
 section-implicit citations (`recognition_gap_statewise (J :=
 Fin 1)`, `degenerate_kernel_regression (S := Fin 2)`,
 `zero_price_no_extension (θ := 1/4) (e := 2) (p := 1/2)`).
-Not compiled locally; CI compiles the integrated library. Risks: conjunction
+Integrated in the library. Risks: conjunction
 projection indices into cited bundles (`grid_law_not_capital_law
 .2.2.2.2`, `infinite_witness.2.1`, `no_complete... .1` — checked
 against statements); implicit-binder lambda elaboration in
@@ -125,3 +125,18 @@ checks through the `set` witness instance; transitive qualified
 names (`MaximumTheorem.simplex`, `MarkovStationary.Law`, etc.)
 resolving without direct imports; unused-import lint (all eleven
 imports used by qualified name).
+
+## Priority 1 and 3 fix
+
+Boundary leg updated. `boundaries_m6` now cites the alternating allocation path from Stage 1280. Status remains PARTIAL.
+
+## Stricter audit fix
+
+Old `capstone_witness` last leg: initial Herfindahl `1 / 2` only.
+New last leg: full concentration. Herfindahl after luck is `5 / 9` in each state. Top share is `2 / 3`.
+Acceptance legs now spell distinct-state Stage 1279 witness and related Stage 1283 witness.
+Boundaries first leg now cites escaping singleton means in `gridKernel` form. It is not refinement.
+Boundaries mean leg now cites on-model grid reproduction failure. Scalar solvency duplicate is removed there.
+`no_complete_stochastic_claim` now cites zero labour failure, on-model grid failure, and escaping grid means.
+One expected solvency leg remains in `boundaries_m6`. A downstream file cites that exact leg.
+Status remains PARTIAL. No complete stochastic claim.

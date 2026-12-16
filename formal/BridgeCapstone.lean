@@ -55,9 +55,8 @@ there. Consistent, when a row reaches it, is not confirmed
   observables and more of the same data does not help (Stage
   1313), no estimator reading only the observable list returns
   the right regime for both economies, the observable is not the
-  parameter (Stage 1309), and outside its sign region a
-  prediction asserts nothing — at `gamma = 2` the elasticity
-  sign reverses by Stage 1169's own formula (Stage 1314). No
+  parameter (Stage 1309), and inside the elasticity region a
+  strict sign still needs binding or interior share (Stage 1314). No
   estimator, no sampling theory, and no country claim is proved
   anywhere in the milestone.
 * `bridge_witness`: non-vacuity — table shape plus every stage's
@@ -358,10 +357,9 @@ zero amount sought, R1 with unpledgeable land (Stage 1312
 identified from the observable list, more of the same data does
 not help, and no estimator reading only that list returns the
 right regime for both economies (Stage 1313). The observable is
-not the parameter (Stage 1309). Outside its sign region a
-prediction asserts nothing: at `gamma = 2` derived demand doubles
-when price doubles, the reverse of the in-region sign (Stage
-1314 `sign_region_not_point`, quantified). No estimator, no
+not the parameter (Stage 1309). Inside the elasticity region,
+strict sign fails without binding or interior share (Stage
+1314 `strict_sign_needs_binding_NEGATIVE`). No estimator, no
 sampling theory, no country claim is proved in this milestone,
 and no row of the table is confirmed by consistency alone. -/
 theorem boundaries_m10 :
@@ -401,11 +399,12 @@ theorem boundaries_m10 :
     ObservableMap.fibrePoint₁ ≠ ObservableMap.fibrePoint₂ ∧
     ObservableMap.observableMap ObservableMap.fibrePoint₁
       = ObservableMap.observableMap ObservableMap.fibrePoint₂ ∧
-    (∀ A α K L p : ℝ, 0 < A → 0 < K → 0 < L → 0 < p →
-      FirmOptimalComputeDemand.Cstar A α 2 K L (2 * p)
-        = 2 * FirmOptimalComputeDemand.Cstar A α 2 K L p ∧
-      FirmOptimalComputeDemand.Cstar A α 2 K L p
-        < FirmOptimalComputeDemand.Cstar A α 2 K L (2 * p)) := by
+    (¬ ParameterBounds.collateralInvestment 2 4 2
+        < ParameterBounds.collateralInvestment 2 4 1 ∧
+      ¬ ParameterBounds.revaluationInvestment 2 (1 / 2) 4
+        < ParameterBounds.revaluationInvestment 2 (1 / 2) 8 ∧
+      ¬ ParameterBounds.lenderShare 1 1 1
+        < ParameterBounds.lenderShare 1 2 1) := by
   obtain ⟨hfibre, hobs, -, -⟩ :=
     ObservableMap.observable_not_parameter
   exact ⟨ComparativeStaticsRevaluation.null_not_confirmation,
@@ -413,10 +412,9 @@ theorem boundaries_m10 :
     (IdentificationLimits.more_of_same_data_no_help.{u}).2,
     IdentificationLimits.identification_not_estimation,
     hfibre, hobs,
-    fun A α K L p hA hK hL hp =>
-      ParameterBounds.sign_region_not_point
-        (A := A) (α := α) (K := K) (L := L) (p := p)
-        hA hK hL hp⟩
+    ⟨ParameterBounds.strict_sign_needs_binding_NEGATIVE.2.2.2.2.2.2.2.2.1,
+      ParameterBounds.strict_sign_needs_binding_NEGATIVE.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+      ParameterBounds.strict_sign_needs_binding_NEGATIVE.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩⟩
 
 #print axioms BridgeCapstone.boundaries_m10
 

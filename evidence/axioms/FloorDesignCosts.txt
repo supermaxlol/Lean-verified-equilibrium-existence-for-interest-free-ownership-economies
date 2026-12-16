@@ -4,7 +4,7 @@
 'FloorDesignCosts.aggPatience_lt_of_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.floor_lowers_aggPatience' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.output_cost_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FloorDesignCosts.no_output_cost_at_fixed_aggregates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDesignCosts.scalar_pool_payout_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.welfare_sign_not_unambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.incidence_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.levy_alternative_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]

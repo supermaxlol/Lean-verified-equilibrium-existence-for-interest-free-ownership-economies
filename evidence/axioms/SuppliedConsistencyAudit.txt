@@ -1,8 +1,6 @@
 'SuppliedConsistencyAudit.supplyInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.hcons_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SuppliedConsistencyAudit.finite_horizon_hypotheses_contradictory' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'SuppliedConsistencyAudit.finite_horizon_hypotheses_contradictory' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.spending_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.boundary_signs_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.supply_aggregate_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10,3 +8,6 @@
 'SuppliedConsistencyAudit.crossing_price_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.crossing_price_supply_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedConsistencyAudit.consistency_domain_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedConsistencyAudit.crossing_price_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedConsistencyAudit.attainability_characterised_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedConsistencyAudit.consistency_domain_hs0_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -86,7 +86,10 @@ before this stage in stage order, but no name from them is
 cited here: regions are stated on the primitives those stages
 use, and the equivalence of the reduced forms to their forms
 (under the `own = 0` restriction) remains an unproved named
-remainder, as tabled above. No compiled or verified claim is
-made for this draft. Not claimed: that
+remainder, as tabled above. The stage is integrated. Not claimed: that
 any real parameters lie in any region, regime identification
 (1313), any estimate or sampling statement.
+
+## Priority 1 and 3 fix
+
+NEGATIVE replaced. `strict_sign_needs_binding_NEGATIVE` stays inside the elasticity region. It drops binding or interior share only. `sign_region_not_point` is now an off-region formula remark. It is not counted as the in-model NEGATIVE. Reduced-form equivalence remains OPEN. Status remains PARTIAL.

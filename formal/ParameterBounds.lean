@@ -73,7 +73,7 @@ The predictions covered, listed explicitly:
   propagation in the Stage 1092 form — a parameter box lying
   wholly in the binding region keeps the sign throughout, a box
   wholly in the flat region keeps the zero response throughout.
-* `sign_region_not_point` (NEGATIVE, headline): outside the
+* `sign_region_not_point` (off-region formula remark): outside the
   elasticity region the sign reverses — at `gamma = 2` derived
   demand doubles when the price doubles, by Stage 1169
   `demand_scaling` itself. A prediction quoted without its region
@@ -349,7 +349,7 @@ theorem capacity_box_flat {desired chi land chil chih landl landh : ℝ}
     (hbox.trans
       (IntervalParameters.mul_mem_nonneg hchil hlandl hchi hland).1)
 
-/-- NEGATIVE, headline: sign region is not a point prediction.
+/-- Off-region formula remark: sign region is not a point prediction.
 Outside the elasticity region the sign reverses by Stage 1169's
 own scaling formula: at `gamma = 2`, doubling the price doubles
 derived demand instead of reducing it. The prediction "demand
@@ -414,6 +414,50 @@ theorem parameter_bounds_witness :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     norm_num [collateralInvestment, revaluationInvestment,
       cappedInvestment, lenderShare, elasticity, min_def]
+
+/-- **NEGATIVE: interior share is necessary.** Inside the
+elasticity region, at `gamma = 1 / 2`, concentration still does
+not move when the initial lender share is zero. The strict
+concentration sign drops only `0 < s` from
+`lenderShare_strictMono_return`. Returns `1 < 2` move nothing. -/
+theorem concentration_sign_needs_interior_share_NEGATIVE :
+    elasticity (1 / 2) < 0 ∧
+    ¬ lenderShare 0 1 1 < lenderShare 0 2 1 := by
+  constructor
+  · exact (elasticity_sign_region (gamma := 1 / 2)).1 (by norm_num)
+  · rw [(lenderShare_boundaries (Rd := 1) (Rg := 1) one_pos).1,
+      (lenderShare_boundaries (Rd := 2) (Rg := 1) (by norm_num)).1]
+    exact lt_irrefl 0
+
+#print axioms ParameterBounds.concentration_sign_needs_interior_share_NEGATIVE
+
+/-- **NEGATIVE, headline: strict sign needs its region hypothesis.**
+Inside `0 < gamma < 1`, at `gamma = 1 / 2`, dropping binding or
+interior share makes the strict response flat. Every other named
+hypothesis holds at the numbers. -/
+theorem strict_sign_needs_binding_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧ ((1 : ℝ) / 2) < 1 ∧ elasticity (1 / 2) = -2 ∧
+    (0 : ℝ) < 4 ∧ (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 ∧ ¬ (4 / 1 ≤ (2 : ℝ)) ∧
+    collateralInvestment 2 4 2 = collateralInvestment 2 4 1 ∧
+    ¬ collateralInvestment 2 4 2 < collateralInvestment 2 4 1 ∧
+    (0 : ℝ) < 1 / 2 ∧ (4 : ℝ) < 8 ∧ ¬ (((1 : ℝ) / 2) * 8 ≤ 2) ∧
+    revaluationInvestment 2 (1 / 2) 8
+      = revaluationInvestment 2 (1 / 2) 4 ∧
+    ¬ revaluationInvestment 2 (1 / 2) 4
+      < revaluationInvestment 2 (1 / 2) 8 ∧
+    lenderShare 1 1 1 = 1 ∧ lenderShare 1 2 1 = 1 ∧
+    ¬ lenderShare 1 1 1 < lenderShare 1 2 1 := by
+  refine ⟨by norm_num, by norm_num, by norm_num [elasticity],
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num [collateralInvestment, cappedInvestment, min_def],
+    by norm_num [collateralInvestment, cappedInvestment, min_def],
+    by norm_num, by norm_num, by norm_num,
+    by norm_num [revaluationInvestment, cappedInvestment, min_def],
+    by norm_num [revaluationInvestment, cappedInvestment, min_def],
+    by norm_num [lenderShare], by norm_num [lenderShare],
+    by norm_num [lenderShare]⟩
+
+#print axioms ParameterBounds.strict_sign_needs_binding_NEGATIVE
 
 end ParameterBounds
 

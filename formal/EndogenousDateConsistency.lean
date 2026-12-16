@@ -1405,6 +1405,312 @@ theorem consistency_witness :
 
 #print axioms EndogenousDateConsistency.consistency_witness
 
+/-- **NEGATIVE: `hspend` cannot be dropped at the same
+witness.** Parameters, menu, bounds and state are the
+consistency witness instance. The selection has distribution
+zero and allocation `3/4`. Every other regime field holds.
+Expenditure is `3`. The spending equation requires `4`.
+Date consistency fails at the boundary clause. -/
+theorem hspend_necessary_same_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1))
+      (sel : DerivedSelection (Fin 1)),
+      s ∈ InvariantDomainAndTruncation.InvariantStates par menu b ∧
+      0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
+      (∀ i, 0 < par.μ i) ∧ ∑ i, par.μ i = 1 ∧
+      0 < par.θ ∧ par.θ < 1 ∧
+      0 < JointComputeFactorChoice.unitCost par.q par.a ∧
+      0 < sel.L ∧ sel.L = ∑ i, par.μ i * s.ℓ i ∧
+      sel.L = EndogenousLabourAndHours.labourMap par
+        s.toDynamicState (computeQty par s sel.L) sel.L ∧
+      0 ≤ sel.D ∧
+      sel.alloc
+        = FundingPortfolioAndGoodsClosure.allocRequired par.θ
+          (outputAt par s sel) (expenditureAt par s sel)
+          (GoodsComputeResourceConstraint.resourceCostOf par.q par.a
+            (computeQty par s sel.L)) ∧
+      sel.alloc
+        ∈ HouseholdBestResponseCorrespondence.portfolioBR
+          (goodsReturn par s sel.L) (computeReturnOf par)
+          (FundingPortfolioAndGoodsClosure.fundsOf
+            (savingsAt par s sel) sel.retained) ∧
+      sel.alloc ≤ par.δ * b.Kmax ∧ 0 ≤ sel.retained ∧
+      FundingPortfolioAndGoodsClosure.invCOf par.ph
+          (FundingPortfolioAndGoodsClosure.fundsOf
+            (savingsAt par s sel) sel.retained) sel.alloc
+        ≤ outflowRate par * b.Kcmax ∧
+      0 ≤ sel.γi ∧
+      (sel.lamUsed = par.lam
+        ∨ sel.lamUsed
+          = VotedOwnership.votedRule par.lo s.x s.x) ∧
+      (∑ j, sel.x j) = computeQty par s sel.L ∧
+      sel.x
+        ∈ OperatorBestResponseCorrespondence.supplyBR par.q
+          (fun _ => par.a)
+          (OperatorSupplyAttainability.capOf s.toDynamicState)
+          (JointComputeFactorChoice.unitCost par.q par.a) ∧
+      expenditureAt par s sel = 3 ∧
+      ¬ expenditureAt par s sel
+          = par.γ * outputAt par s sel / par.θ ∧
+      ¬ FiniteHorizonComputeEquilibriumExistence.DateConsistency
+          par (InvariantDomainAndTruncation.truncationOf par b)
+          (ctxOf par s sel) s.toDynamicState := by
+  have hpow : ((1 / 4 : ℝ)) ^ (1 / 2 : ℝ) = 1 / 2 := by
+    rw [show (1 / 4 : ℝ) = ((1 / 2 : ℝ)) ^ 2 by norm_num,
+      ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+      show ((2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one]
+  have hsimplex : VotedOwnership.Simplex witnessState.x :=
+    ⟨fun _ => by norm_num [witnessState], by simp [witnessState]⟩
+  have hV : ParamsValid witnessParams :=
+    ⟨⟨fun _ => by norm_num [witnessParams],
+      fun _ => by norm_num [witnessParams],
+      fun _ => by norm_num [witnessParams],
+      fun _ => by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      by norm_num [witnessParams], by norm_num [witnessParams],
+      ⟨fun _ => by norm_num [witnessParams],
+        by simp [witnessParams]⟩⟩,
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by unfold outflowRate; norm_num [witnessParams],
+    by unfold outflowRate; norm_num [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by norm_num [witnessParams],
+    fun _ => by norm_num [witnessParams],
+    fun _ => by norm_num [witnessParams],
+    fun _ => by norm_num [witnessParams],
+    fun _ => by norm_num [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams]⟩
+  have hucostVal : JointComputeFactorChoice.unitCost witnessParams.q
+      witnessParams.a = 1 := by
+    unfold JointComputeFactorChoice.unitCost
+    simp [witnessParams]
+  have hlabour : InvariantDomainAndTruncation.labourOf witnessParams
+      witnessState = 1 / 4 := by
+    unfold InvariantDomainAndTruncation.labourOf
+    simp [witnessParams, witnessState]
+  have hCqty : computeQty witnessParams witnessState (1 / 4) = 1 := by
+    unfold computeQty FirmOptimalComputeDemand.Cstar
+      FirmOptimalComputeDemand.base
+    rw [hucostVal]
+    show ((1 / 4 : ℝ) * (8 * (1 : ℝ) ^ (1 / 4 : ℝ)
+        * (1 / 4 : ℝ) ^ (1 - 1 / 4 - 1 / 4)) / 1)
+      ^ (1 / (1 - 1 / 4 : ℝ)) = 1
+    rw [show (1 : ℝ) - 1 / 4 - 1 / 4 = 1 / 2 by norm_num, hpow]
+    norm_num
+  have hY : outputAt witnessParams witnessState
+      ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩ = 4 := by
+    unfold outputAt ComputeAugmentedProduction.Y
+    rw [hCqty]
+    show 8 * (1 : ℝ) ^ (1 / 4 : ℝ)
+        * (1 / 4 : ℝ) ^ (1 - 1 / 4 - 1 / 4) * (1 : ℝ) ^ (1 / 4 : ℝ)
+      = 4
+    rw [show (1 : ℝ) - 1 / 4 - 1 / 4 = 1 / 2 by norm_num, hpow]
+    norm_num
+  have hRgVal : goodsReturn witnessParams witnessState (1 / 4)
+      = 3 / 2 := by
+    unfold goodsReturn
+      PartialDepreciationHouseholdSaving.grossReturn
+      ComputeAugmentedProduction.rentC
+    rw [hCqty]
+    show 1 - 1 / 2 + (1 / 4 * 8 * (1 : ℝ) ^ (1 / 4 - 1 : ℝ)
+        * (1 / 4 : ℝ) ^ (1 - 1 / 4 - 1 / 4)
+        * (1 : ℝ) ^ (1 / 4 : ℝ)) = 3 / 2
+    rw [show (1 : ℝ) - 1 / 4 - 1 / 4 = 1 / 2 by norm_num, hpow]
+    norm_num
+  have hRcVal : computeReturnOf witnessParams = 3 / 2 := by
+    unfold computeReturnOf
+      HouseholdPortfolioComputeEquilibrium.computeReturn outflowRate
+    rw [hucostVal]
+    norm_num [witnessParams]
+  have hfix : (1 / 4 : ℝ)
+      = EndogenousLabourAndHours.labourMap witnessParams
+        witnessState.toDynamicState
+        (computeQty witnessParams witnessState (1 / 4)) (1 / 4) := by
+    have hhours := EndogenousLabourAndHours.hoursOf_eq witnessParams
+      witnessState.toDynamicState
+      (computeQty witnessParams witnessState (1 / 4)) (1 / 4) hV
+      (fun _ => by norm_num [witnessParams])
+      (by norm_num [witnessState]) (by rw [hCqty]; norm_num)
+      (by norm_num) 0
+    unfold EndogenousLabourAndHours.labourMap
+    simp only [Fin.sum_univ_one]
+    rw [hhours]
+    norm_num [witnessParams, witnessState]
+  have hid := EndogenousIncomeExpenditureSaving.savings_nonneg_identity
+    witnessParams witnessState.toDynamicState (1 / 4)
+    (computeQty witnessParams witnessState (1 / 4))
+    (goodsReturn witnessParams witnessState (1 / 4)) hV
+    (fun _ => by norm_num [witnessParams]) hsimplex
+    (by norm_num [witnessState]) (by rw [hCqty]; norm_num)
+    (by norm_num) hfix (by rw [hRgVal]; norm_num) 0
+  have hsavings : EndogenousIncomeExpenditureSaving.savingsAgg
+      witnessParams witnessState.toDynamicState (1 / 4)
+      (computeQty witnessParams witnessState (1 / 4)) 0
+      (goodsReturn witnessParams witnessState (1 / 4)) = 0 := by
+    unfold EndogenousIncomeExpenditureSaving.savingsAgg
+    simp only [Fin.sum_univ_one]
+    rw [(hid.1 0 (by norm_num)).2]
+    unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
+    rw [hRgVal]
+    norm_num [witnessParams]
+  have hexp : expenditureAt witnessParams witnessState
+      ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩ = 3 := by
+    have hfs := ComputeAugmentedProduction.factor_shares
+      witnessParams.A witnessParams.α witnessParams.γ witnessState.K
+      (1 / 4) (computeQty witnessParams witnessState (1 / 4))
+      (by norm_num [witnessState]) (by norm_num)
+      (by rw [hCqty]; norm_num)
+    have hY' : ComputeAugmentedProduction.Y witnessParams.A
+        witnessParams.α witnessParams.γ witnessState.K (1 / 4)
+        (computeQty witnessParams witnessState (1 / 4)) = 4 := hY
+    rw [hY'] at hfs
+    have hα : witnessParams.α = 1 / 4 := rfl
+    have hγ : witnessParams.γ = 1 / 4 := rfl
+    show EndogenousIncomeExpenditureSaving.expenditureOf
+      witnessParams witnessState.toDynamicState (1 / 4)
+      (computeQty witnessParams witnessState (1 / 4)) 0
+      (goodsReturn witnessParams witnessState (1 / 4)) = 3
+    have h := hid.2.2.1
+    rw [hsavings] at h
+    rw [hα, hγ] at hfs h
+    linarith [h, hfs.1, hfs.2.1]
+  have hs : witnessState
+      ∈ InvariantDomainAndTruncation.InvariantStates witnessParams
+        witnessMenu witnessBounds := by
+    refine ⟨by norm_num [witnessBounds, witnessState],
+      by norm_num [witnessBounds, witnessState],
+      by norm_num [witnessBounds, witnessState],
+      by norm_num [witnessBounds, witnessState], ?_, hsimplex,
+      by norm_num [witnessBounds, witnessState],
+      by norm_num [witnessBounds, witnessState],
+      by norm_num [witnessState], by norm_num [witnessState],
+      Finset.mem_singleton_self _, Finset.mem_singleton_self _,
+      ⟨by norm_num [witnessState], by norm_num [witnessState],
+        by norm_num [witnessState], by norm_num [witnessState],
+        by norm_num [witnessState], by norm_num [witnessState],
+        by norm_num [witnessState], by norm_num [witnessState],
+        by norm_num [witnessState], by norm_num [witnessState]⟩,
+      ?_, fun _ => by norm_num [witnessParams]⟩
+    · unfold InvariantDomainAndTruncation.Adequate
+      rw [hlabour]
+      show computeQty witnessParams witnessState (1 / 4)
+        ≤ witnessState.Kc
+      rw [hCqty]
+      norm_num [witnessState]
+    · funext t
+      simp [witnessState, RecognisedReceipts.receipts,
+        RecognisedReceipts.settledDone,
+        RecognisedReceipts.settledOutage, EscPrimitives.triggered,
+        RightsObligations.total]
+  have hfunds : FundingPortfolioAndGoodsClosure.fundsOf
+      (savingsAt witnessParams witnessState
+        ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩) 1 = 1 := by
+    unfold FundingPortfolioAndGoodsClosure.fundsOf savingsAt
+    rw [hsavings]
+    norm_num
+  refine ⟨witnessParams, hV, witnessMenu, witnessBounds,
+    witnessState, ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩, hs,
+    by norm_num [witnessBounds], by norm_num [witnessBounds],
+    fun _ => by norm_num [witnessParams], by simp [witnessParams],
+    by norm_num [witnessParams], by norm_num [witnessParams],
+    by rw [hucostVal]; norm_num, by norm_num,
+    by simp [witnessParams, witnessState], hfix, by norm_num, ?_,
+    ?_, by norm_num [witnessParams, witnessBounds], by norm_num,
+    ?_, by norm_num, Or.inl rfl, ?_, ?_, hexp, ?_, ?_⟩
+  · show (3 / 4 : ℝ)
+      = FundingPortfolioAndGoodsClosure.allocRequired witnessParams.θ
+        (outputAt witnessParams witnessState
+          ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩)
+        (expenditureAt witnessParams witnessState
+          ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩)
+        (GoodsComputeResourceConstraint.resourceCostOf witnessParams.q
+          witnessParams.a
+          (computeQty witnessParams witnessState (1 / 4)))
+    rw [hY, hexp, hCqty]
+    unfold FundingPortfolioAndGoodsClosure.allocRequired
+      GoodsComputeResourceConstraint.resourceCostOf
+    rw [hucostVal]
+    norm_num [witnessParams]
+  · show (3 / 4 : ℝ)
+      ∈ HouseholdBestResponseCorrespondence.portfolioBR
+        (goodsReturn witnessParams witnessState (1 / 4))
+        (computeReturnOf witnessParams)
+        (FundingPortfolioAndGoodsClosure.fundsOf
+          (savingsAt witnessParams witnessState
+            ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩) 1)
+    rw [hRgVal, hRcVal, hfunds,
+      (HouseholdBestResponseCorrespondence.portfolioBR_interval
+        (Rg := (3 / 2 : ℝ)) (Rc := (3 / 2 : ℝ)) (F := (1 : ℝ))
+        (by norm_num)).2.2.1 rfl]
+    exact ⟨by norm_num, by norm_num⟩
+  · rw [hfunds]
+    unfold FundingPortfolioAndGoodsClosure.invCOf outflowRate
+    norm_num [witnessParams, witnessBounds]
+  · show (∑ j, (fun _ => (1 : ℝ)) j)
+      = computeQty witnessParams witnessState (1 / 4)
+    rw [hCqty]
+    simp
+  · show (fun _ => (1 : ℝ))
+      ∈ OperatorBestResponseCorrespondence.supplyBR witnessParams.q
+        (fun _ => witnessParams.a)
+        (OperatorSupplyAttainability.capOf
+          witnessState.toDynamicState)
+        (JointComputeFactorChoice.unitCost witnessParams.q
+          witnessParams.a)
+    rw [hucostVal,
+      OperatorBestResponseCorrespondence.supplyBR_characterisation]
+    refine ⟨fun j => ⟨by norm_num, ?_⟩,
+      fun j => ⟨fun hlt => ?_, fun hgt => ?_⟩⟩
+    · unfold OperatorSupplyAttainability.capOf
+      norm_num [witnessState]
+    · exfalso
+      unfold HeterogeneousComputeOperators.unitCostOp at hlt
+      rw [show JointComputeFactorChoice.unitCost witnessParams.q
+        ((fun _ => witnessParams.a) j) = 1 from hucostVal] at hlt
+      exact lt_irrefl 1 hlt
+    · exfalso
+      unfold HeterogeneousComputeOperators.unitCostOp at hgt
+      rw [show JointComputeFactorChoice.unitCost witnessParams.q
+        ((fun _ => witnessParams.a) j) = 1 from hucostVal] at hgt
+      exact lt_irrefl 1 hgt
+  · rw [hexp, hY]
+    norm_num [witnessParams]
+  · intro hcons
+    have hlow := hcons.boundary_low
+    have hCstar : FirmOptimalComputeDemand.Cstar witnessParams.A
+        witnessParams.α witnessParams.γ witnessState.K (1 / 4) 1
+        = 1 := by
+      have h := hCqty
+      unfold computeQty at h
+      rw [hucostVal] at h
+      exact h
+    change FirmOptimalComputeDemand.Cstar witnessParams.A
+        witnessParams.α witnessParams.γ witnessState.K (1 / 4)
+        (JointComputeFactorChoice.unitCost witnessParams.q
+          witnessParams.a)
+      ≤ witnessParams.θ
+        * expenditureAt witnessParams witnessState
+          ⟨1 / 4, 0, 3 / 4, fun _ => 1, 0, 0, 1⟩
+        / JointComputeFactorChoice.unitCost witnessParams.q
+          witnessParams.a at hlow
+    rw [hucostVal, hexp, hCstar] at hlow
+    norm_num [witnessParams] at hlow
+
+#print axioms EndogenousDateConsistency.hspend_necessary_same_witness
+
+
 end EndogenousDateConsistency
 
 end

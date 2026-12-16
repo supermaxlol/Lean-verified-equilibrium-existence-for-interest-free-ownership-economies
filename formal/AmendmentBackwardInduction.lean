@@ -78,12 +78,13 @@ of Stage 1253 is for the constitution component.
   `no_fake_convexity` is bundled: the midpoint rule is not a
   reachable successor, so no convex-valued existence argument
   repairs this.
-* NEGATIVE `spe_not_unique_off_path`: with the identity agenda,
-  changing the payoff channel at a constitution the agenda never
-  proposes leaves the path and the value from the status quo
-  unchanged and changes the value at that constitution. On-path
-  play does not pin off-path values; no uniqueness is claimed
-  anywhere in this stage.
+* NEGATIVE `spe_not_unique_off_path`. The identity agenda never
+  proposes the challenger. Changing its payoff channel leaves the
+  status quo path unchanged. It leaves the status quo value
+  unchanged. It changes the challenger value. Both paths are
+  subgame-perfect. Both challenger-start paths are also
+  subgame-perfect. On-path play does not pin off-path values.
+  No uniqueness is claimed anywhere in this stage.
 * `backward_induction_witness`: the non-vacuity instance,
   computed in full. Two holders, equal shares, majority rule,
   discount one, horizon two. Game A: distribution channel `2 * lo`
@@ -1387,12 +1388,13 @@ theorem agenda_dependence :
 
 #print axioms AmendmentBackwardInduction.agenda_dependence
 
-/-- **Off-path values are not pinned (NEGATIVE).** With the
-identity agenda the challenger is never proposed: doubling its
-distribution channel leaves the path from the status quo and the
-value there unchanged, and doubles the value at the challenger
-itself. On-path subgame-perfect play does not determine off-path
-values; uniqueness is not claimed anywhere in this stage. -/
+/-- **Off-path values are not pinned (NEGATIVE).** The identity
+agenda never proposes the challenger. Doubling its channel
+leaves the status quo path unchanged. It leaves the status quo
+value unchanged. It doubles the challenger value. The last legs
+are subgame perfection. Both games have it from the status quo.
+Both games have it from the challenger. Subgame perfection does
+not pin the off-path value. Uniqueness is not claimed. -/
 theorem spe_not_unique_off_path :
     (govPath witnessGameAId witnessC0 witnessR 1).1 =
       witnessC0 ∧
@@ -1405,7 +1407,15 @@ theorem spe_not_unique_off_path :
     (∀ i, govValue witnessGameAId 2 0 witnessC1 witnessR i =
       2) ∧
     (∀ i, govValue witnessGameAId' 2 0 witnessC1 witnessR i =
-      4) := by
+      4) ∧
+    SubgamePerfect witnessGameAId
+      (govPath witnessGameAId witnessC0 witnessR) ∧
+    SubgamePerfect witnessGameAId'
+      (govPath witnessGameAId' witnessC0 witnessR) ∧
+    SubgamePerfect witnessGameAId
+      (govPath witnessGameAId witnessC1 witnessR) ∧
+    SubgamePerfect witnessGameAId'
+      (govPath witnessGameAId' witnessC1 witnessR) := by
   have hsuccId : ∀ t k,
       govSuccessor witnessGameAId t k witnessC0 witnessR =
         (witnessC0, witnessR) := by
@@ -1442,7 +1452,27 @@ theorem spe_not_unique_off_path :
       rfl
     · apply successor_snd_of_agendaAccess_eq
       rfl
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  have hc0 : witnessC0 ∈ witnessGameAId.menu.constitutions := by
+    simp [witnessGameAId, witnessMenu]
+  have hc0' : witnessC0 ∈ witnessGameAId'.menu.constitutions := by
+    simp [witnessGameAId', witnessMenu]
+  have hc1 : witnessC1 ∈ witnessGameAId.menu.constitutions := by
+    simp [witnessGameAId, witnessMenu]
+  have hc1' : witnessC1 ∈ witnessGameAId'.menu.constitutions := by
+    simp [witnessGameAId', witnessMenu]
+  have hrId : witnessR ∈ witnessGameAId.menu.accessRegimes := by
+    simp [witnessGameAId, witnessMenu]
+  have hrId' : witnessR ∈ witnessGameAId'.menu.accessRegimes := by
+    simp [witnessGameAId', witnessMenu]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    (backward_induction_exists witnessGameAId witnessC0 witnessR
+      hc0 hrId).2.1,
+    (backward_induction_exists witnessGameAId' witnessC0 witnessR
+      hc0' hrId').2.1,
+    (backward_induction_exists witnessGameAId witnessC1 witnessR
+      hc1 hrId).2.1,
+    (backward_induction_exists witnessGameAId' witnessC1 witnessR
+      hc1' hrId').2.1⟩
   · show (govSuccessor witnessGameAId 0 1 witnessC0 witnessR).1 =
       witnessC0
     rw [hsuccId 0 1]

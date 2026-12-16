@@ -1,3 +1,5 @@
+'EndogenousLabourAndHours.mass_sum_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLabourAndHours.labour_fixed_point_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLabourAndHours.dividendIncome' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLabourAndHours.hoursOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLabourAndHours.labourMap' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,13 +1,12 @@
 'StochasticContextFromChoices.StochasticDerivedSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.ctxOfStochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.PathwiseConsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticContextFromChoices.pathwiseConsistent_fails_of_L_zero_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.stochastic_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.stochastic_derived_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.expected_expenditure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.context_from_choices_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticContextFromChoices.expected_context_not_pathwise_context' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'StochasticContextFromChoices.expected_context_not_pathwise_context' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.recognition_gap_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticContextFromChoices.stochastic_context_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

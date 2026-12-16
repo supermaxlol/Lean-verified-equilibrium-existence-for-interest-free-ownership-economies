@@ -8,5 +8,6 @@
 'StochasticOwnershipLimit.expected_share_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.concentration_probability_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.floor_blocks_luck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnershipLimit.floor_mechanism_dampens_luck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.luck_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

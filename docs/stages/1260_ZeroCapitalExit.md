@@ -86,3 +86,7 @@ value, not an entrant type. Population entry/exit named open.
 - Unused-import lint (HandToMouth, EndogenousStationaryGE,
   OwnershipShareMap are provenance/interface imports).
 - `patient_concentration` component indices `.2.1`.
+
+## Priority 1 and 3 fix
+
+Witness added. `floor_exit_limit_witness` applies the floor headline to two household types. Initial shares are zero and one. The floor and dividend conclusions hold. Status remains PARTIAL.

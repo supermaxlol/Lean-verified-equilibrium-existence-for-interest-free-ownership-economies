@@ -7,3 +7,4 @@
 'StationaryIntegratedPath.stationary_not_free_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryIntegratedPath.stationary_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryIntegratedPath.stationary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryIntegratedPath.stationary_not_free_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

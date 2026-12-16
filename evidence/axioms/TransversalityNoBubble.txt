@@ -10,3 +10,4 @@
 'TransversalityNoBubble.tvc_sufficiency_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransversalityNoBubble.stationary_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransversalityNoBubble.transversality_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalityNoBubble.sdf_claim_evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]

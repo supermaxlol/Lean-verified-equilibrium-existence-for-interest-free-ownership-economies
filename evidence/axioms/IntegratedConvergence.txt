@@ -8,3 +8,5 @@
 'IntegratedConvergence.clearing_not_convergence_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedConvergence.convergence_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedConvergence.convergence_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedConvergence.gap_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedConvergence.convergence_witness_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]

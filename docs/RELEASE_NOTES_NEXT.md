@@ -1,0 +1,113 @@
+# Next release notes
+
+## Priority 1 and 3 fixes, stages 1247 to 1316
+
+Witnesses were added for Stages 1247 to 1253 and Stage 1260.
+Stage 1274 gained a nonconstant gap witness.
+Stage 1276 gained a nonconstant component witness.
+A nonconstant full basin path remains OPEN.
+Stage 1248 gained an in-model NEGATIVE for the mass-sum bound.
+Stage 1287 gained an in-model NEGATIVE below quota one half.
+Stage 1280 now uses alternating demand selections.
+Stage 1314 now uses in-region strict-sign failures.
+All touched stages remain PARTIAL.
+Stage 1315 remains DOC only.
+
+## Changed statements
+
+Stage 1277. `toolkit_witness` first leg changed.
+Old form: there is a simplex point equal to itself.
+New form: there is a simplex point fixed by the identity map, with coordinate sum one.
+
+Stage 1280. `limit_not_stationary` changed.
+Old form: an infinite equilibrium was paired with an unrelated capital path.
+New form: one infinite equilibrium has an alternating allocation path. Each allocation is in demand. The path is not constant.
+
+Stage 1284. `boundaries_m6` final leg changed.
+Old form: the unrelated capital path leg from Stage 1280.
+New form: the alternating allocation path leg from Stage 1280.
+
+Stage 1314. `sign_region_not_point` label changed.
+Old label: headline NEGATIVE.
+New label: off-region formula remark.
+The statement is unchanged. It is not counted as the in-model NEGATIVE.
+
+Stage 1316. `boundaries_m10` final leg changed.
+Old form: demand behaviour at gamma equal to two.
+New form: strict-sign failures inside the region when binding or interior share is dropped.
+
+No other hypotheses or conclusions were changed in this range.
+
+## Stricter audit fixes in the same range
+
+Witness and NEGATIVE coverage was strengthened at Stages 1247,
+1252 to 1257, 1261 to 1264, 1266, 1269 to 1274, 1276 to 1279,
+1281 to 1284, 1286, 1287, 1289 and 1290.
+Stage 1274 now has a nonconstant full basin witness.
+Cash varies. Allocation varies. Goods capital stays constant.
+A goods-capital-varying basin path remains OPEN.
+Stage 1276 uses that basin. Ownership at the witness remains OPEN.
+All touched stages remain PARTIAL.
+
+## More changed statements
+
+Stage 1264. `value_selection_exists` changed.
+Old form: existence of an equilibrium was stated with a true leg.
+The conclusion was existence with a true leg.
+New form: fixed-rule equilibrium exists at each menu item.
+The conclusion exports constitution, access, value formula and
+value-set membership.
+`menu_value_not_unique` was renamed
+`selection_multiplicity_value_conditional`.
+Value multiplicity is conditional. It is not proved outright.
+
+Stage 1266. `spe_not_unique_off_path` gained subgame-perfect legs.
+Stage 1270. `governed_clearing_can_fail` keeps its statement and
+legacy name. It does not prove clearing fails.
+The primary NEGATIVE is `constant_governance_not_governed`.
+
+Stage 1271. `selection_rule_exists` changed.
+Old conclusion: existence with a true leg.
+New conclusion: regime, step and successor goodness are exported.
+`selection_dependence` now exports both date-one states.
+
+Stage 1272. Identity legs were removed from
+`transversality_witness`. Evaluated discount and claim legs were
+added in `sdf_claim_evaluated`.
+
+Stage 1273. Four identity legs in `stationary_balances` were
+replaced by spending, allocation, investment and labour legs.
+
+Stage 1276. The component-only nonconstant witness was removed.
+`infinite_capstone_nonconstant_basin_witness` replaces it.
+
+Stage 1277. `toolkit_witness` changed again.
+Old form: identity fixed point and constant correspondences.
+New form: swap fixed point, Kakutani membership, GND clearing
+and selecting argmax. The fixed point is one half, one half.
+
+Stage 1278. `crra_witness` gained an asymmetric price leg.
+Stage 1279. The witness states now differ in cash.
+Stage 1281. `grid_mean_reproduction_not_solvency` changed to an
+on-model grid reproduction failure. Cash solvency is not claimed.
+`refinement_boundary` is relabelled as escaping singleton means.
+
+Stage 1283. `multiplicity_witness` first leg changed.
+Old form: witness economy validity.
+New form: exhibit relation to witness curvature and taste.
+Zeros are not equilibria. General multiplicity remains OPEN.
+
+Stage 1284. `capstone_witness` now exports full concentration.
+Boundary legs cite on-model failures.
+
+Stage 1286. `no_output_cost_at_fixed_aggregates` was renamed
+`scalar_pool_payout_invariance`. It is scalar arithmetic only.
+The witness now applies the floor and output-cost headlines.
+Capital ratio is now `81 / 100`. Product is now `243 / 200`.
+
+Stage 1287. The witness now applies the existence headline.
+It excludes the zero adoption equilibrium on cycle data.
+Stage 1289. The witness gained a nonconstant absorbing path.
+Stage 1290. Acceptance and boundary legs were strengthened.
+Downstream acceptance in `StochasticEndogenousEquilibrium`
+was updated to the new Stage 1283 and Stage 1284 forms.

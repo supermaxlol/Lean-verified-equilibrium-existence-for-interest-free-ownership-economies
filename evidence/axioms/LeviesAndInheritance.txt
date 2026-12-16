@@ -16,3 +16,5 @@
 'LeviesAndInheritance.levy_vs_grant_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeviesAndInheritance.levy_not_voted_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeviesAndInheritance.levy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeviesAndInheritance.levy_interior_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeviesAndInheritance.levy_zero_no_interiority' depends on axioms: [propext, Classical.choice, Quot.sound]

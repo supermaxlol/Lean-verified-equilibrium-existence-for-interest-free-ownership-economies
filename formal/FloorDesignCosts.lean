@@ -50,10 +50,10 @@ signs, gaps and incidence below.
   strictly below one, while the consumption-share factor
   `(1 - aggPatience β ss) / (1 - β i)` is strictly above one. No
   unconditional output-cost claim is made.
-* `no_output_cost_at_fixed_aggregates` (NEGATIVE): at a fixed
-  dividend pool the floor is a zero-sum transfer — every simplex
-  split pays out exactly the pool. Output cost exists only through
-  the saving channel above, not from the grant leg itself.
+* `scalar_pool_payout_invariance`: scalar pool arithmetic only.
+  At a fixed pool `T`, every simplex split pays out exactly `T`.
+  This is not an output theorem. It does not rule out output cost
+  through the saving channel above.
 * `welfare_sign_not_unambiguous` (NEGATIVE): at a fixed pool,
   utilitarian log welfare is strictly higher at the interior witness
   split than at the concentration vertex for every background
@@ -68,12 +68,13 @@ signs, gaps and incidence below.
   from a positive levy at `lam = 1` (Stage 1261), with its own signed
   incidence and budget closure; floor-versus-levy comparison is only
   meaningful under a stated criterion.
-* `floor_cost_witness`: the Stage 1285 Fin 2 split
-  `β = ![1/2, 5/6]`, `ss = ![1/4, 3/4]` at `γ = 1/3`, `lam = 0`
-  satisfies every hypothesis above: aggregate patience `3/4`, gap
-  `1/12`, conditional output ratio `9/10` at `α = 1/2`,
-  consumption-share factor `3/2`, consumption ratio `27/20` — output
-  down, consumption up, same witness; neither leg is quoted alone.
+* `floor_cost_witness`: headline theorems applied at numbers.
+  `floor_lowers_aggPatience` at `γ = 1 / 3`, `lam = 0`,
+  `β = ![1 / 2, 5 / 6]`. `output_cost_conditional` at `A = 1`,
+  `α = 1 / 2`, `δ = 1 / 2`, `s = 3 / 4`, `b = 5 / 6`. Capital
+  ratio is `81 / 100`. Consumption-share factor is `3 / 2`.
+  Their product is `243 / 200`. The identification of `s` with
+  aggregate patience remains supplied. It is not derived.
 * `floor_cost_regressions`: grant keeps lifetime value finite
   (Stage 914), full-payout Pareto (Stage 432), aggregate holdings
   clear after the grant (Stage 1260).
@@ -214,12 +215,11 @@ theorem output_cost_conditional {A α δ s b : ℝ}
     linarith
 
 omit [Nonempty I] in
-/-- **NEGATIVE: no output cost at fixed aggregates.** At a fixed pool
-`T`, every simplex split pays out exactly `T`; the floor split and
-the concentration vertex distribute the same aggregate. Any output
-cost runs through the saving channel of
-`output_cost_conditional`, not through the grant leg itself. -/
-theorem no_output_cost_at_fixed_aggregates {T : ℝ}
+/-- **Scalar pool payout invariance.** At a fixed pool `T`, every
+simplex split pays out exactly `T`. This is scalar arithmetic.
+It is not an output theorem. Output cost through the saving
+channel of `output_cost_conditional` is not ruled out here. -/
+theorem scalar_pool_payout_invariance {T : ℝ}
     {x z : I → ℝ}
     (hx : VotedOwnership.Simplex x)
     (hz : VotedOwnership.Simplex z) :
@@ -402,31 +402,71 @@ theorem levy_alternative_incidence [DecidableEq I]
 `β = ![1/2, 5/6]`, `ss = ![1/4, 3/4]` is stationary at
 `γ = 1/3`, `lam = 0`, interior, with aggregate patience `3/4` and
 gap `1/12` below the most patient type. Under the supplied
-identification at `α = 1/2`, the conditional output ratio is
-`9/10`, the consumption-share factor is `3/2`, and the consumption
-ratio is `27/20 > 1`: output down, consumption up, same witness.
-The welfare sign flip of `welfare_sign_not_unambiguous` holds at
-this split. -/
+identification at `α = 1/2`, the conditional capital ratio is
+`81 / 100`, the consumption-share factor is `3/2`, and the consumption
+ratio product is `243 / 200 > 1`. Output down. Consumption up.
+The witness applies `floor_lowers_aggPatience` itself. It also
+applies `output_cost_conditional` itself. The welfare sign flip
+holds at this split. -/
 theorem floor_cost_witness :
     VotedOwnership.Simplex (![1 / 4, 3 / 4] : Fin 2 → ℝ) ∧
     (∀ i, 0 < (![1 / 4, 3 / 4] : Fin 2 → ℝ) i) ∧
-    ConstrainedShares.stepK (1 / 3) 0 ![1 / 2, 5 / 6]
-        ![1 / 4, 3 / 4] = ![1 / 4, 3 / 4] ∧
+    (ConstrainedShares.stepK (1 / 3) 0 ![1 / 2, 5 / 6]
+        ![1 / 4, 3 / 4] = ![1 / 4, 3 / 4]
+      ∧ ∃ ss : Fin 2 → ℝ, VotedOwnership.Simplex ss ∧
+        ConstrainedShares.stepK (1 / 3) 0 ![1 / 2, 5 / 6] ss = ss ∧
+        (∀ j, 0 < ss j) ∧
+        UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6] ss
+          < (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1 ∧
+        UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6]
+            ![0, 1]
+          = (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1) ∧
     UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6]
         ![1 / 4, 3 / 4] = 3 / 4 ∧
     (5 / 6 : ℝ) - UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6]
         ![1 / 4, 3 / 4] = 1 / 12 ∧
-    ((3 / 4 : ℝ) / (5 / 6)) ^ ((1 / 2 : ℝ) / (1 - 1 / 2)) = 9 / 10 ∧
-    (1 - (3 / 4 : ℝ)) / (1 - 5 / 6) = 3 / 2 ∧
-    (3 / 2 : ℝ) * (9 / 10) = 27 / 20 ∧
+    (LabourTransition.ks 1 (1 / 2) (3 / 4) (1 / 2)
+        / LabourTransition.ks 1 (1 / 2) (5 / 6) (1 / 2)
+      = ((3 / 4 : ℝ) / (5 / 6)) ^ (1 / (1 - 1 / 2 : ℝ))
+      ∧ LabourTransition.ks 1 (1 / 2) (3 / 4) (1 / 2)
+          / LabourTransition.ks 1 (1 / 2) (5 / 6) (1 / 2) < 1
+      ∧ LabourTransition.ks 1 (1 / 2) (3 / 4) (1 / 2)
+          / LabourTransition.ks 1 (1 / 2) (5 / 6) (1 / 2)
+        = 81 / 100) ∧
+    (1 < (1 - (3 / 4 : ℝ)) / (1 - 5 / 6)
+      ∧ (1 - (3 / 4 : ℝ)) / (1 - 5 / 6) = 3 / 2) ∧
+    ((3 / 2 : ℝ) * (81 / 100) = 243 / 200 ∧ (1 : ℝ) < 243 / 200) ∧
     patienceWelfare ![1 / 2, 5 / 6] (1 / 10) 1 ![0, 1]
       < patienceWelfare ![1 / 2, 5 / 6] (1 / 10) 1 ![1 / 4, 3 / 4] ∧
     patienceWelfare ![1 / 2, 5 / 6] 1 1 ![1 / 4, 3 / 4]
       < patienceWelfare ![1 / 2, 5 / 6] 1 1 ![0, 1] := by
+  have hfloor := floor_lowers_aggPatience (γ := 1 / 3) (lam := 0)
+    (β := ![1 / 2, 5 / 6]) (i := 1) (by norm_num) (by norm_num)
+    (by norm_num)
+    (fun j => by fin_cases j <;> norm_num)
+    (fun j hj => by
+      fin_cases j
+      · norm_num
+      · exact absurd rfl hj)
+    ⟨0, by norm_num⟩
+  have hout := output_cost_conditional (A := 1) (α := 1 / 2)
+    (δ := 1 / 2) (s := 3 / 4) (b := 5 / 6) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
   refine ⟨⟨fun i => by fin_cases i <;> norm_num, by
       norm_num [Fin.sum_univ_two]⟩,
     fun i => by fin_cases i <;> norm_num,
-    ?_, ?_, ?_, ?_, by norm_num, by norm_num,
+    ⟨?_, by
+      obtain ⟨ss, h1, h2, h3, h4, h5⟩ := hfloor
+      refine ⟨ss, h1, h2, h3, h4, ?_⟩
+      have hvertex : (fun j : Fin 2 =>
+            @ite ℝ (j = 1) (Classical.propDecidable (j = 1)) 1 0)
+          = ![0, 1] := by
+        funext j
+        fin_cases j <;> norm_num
+      rw [hvertex] at h5
+      exact h5⟩, ?_, ?_, ⟨hout.1, hout.2.1, ?_⟩,
+    ⟨hout.2.2, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
     welfare_sign_not_unambiguous.2.1,
     welfare_sign_not_unambiguous.2.2⟩
   · funext i
@@ -438,9 +478,8 @@ theorem floor_cost_witness :
     norm_num [Fin.sum_univ_two]
   · unfold UnequalPatienceComputeGE.aggPatience
     norm_num [Fin.sum_univ_two]
-  · have hexp : (1 / 2 : ℝ) / (1 - 1 / 2) = 1 := by norm_num
-    rw [hexp, Real.rpow_one]
-    norm_num
+  · rw [hout.1]
+    norm_num [Real.rpow_two]
 
 /-- **Regressions.** A positive grant keeps lifetime value finite
 (Stage 914 `grant_floor_value`); every full-payout rule is Pareto
@@ -477,7 +516,7 @@ end FloorDesignCosts
 #print axioms FloorDesignCosts.aggPatience_lt_of_interior
 #print axioms FloorDesignCosts.floor_lowers_aggPatience
 #print axioms FloorDesignCosts.output_cost_conditional
-#print axioms FloorDesignCosts.no_output_cost_at_fixed_aggregates
+#print axioms FloorDesignCosts.scalar_pool_payout_invariance
 #print axioms FloorDesignCosts.welfare_sign_not_unambiguous
 #print axioms FloorDesignCosts.incidence_signed
 #print axioms FloorDesignCosts.levy_alternative_incidence

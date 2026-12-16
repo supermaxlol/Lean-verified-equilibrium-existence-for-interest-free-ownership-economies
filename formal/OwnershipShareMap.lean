@@ -1014,6 +1014,115 @@ theorem share_map_witness :
 
 #print axioms OwnershipShareMap.share_map_witness
 
+/-- **Full log weights witness.** Curvature is one. The return
+is `2`. Wealth is `(1, 1)`. Every leg of `weights_derived_log`
+holds at this instance. No leg is dropped. -/
+theorem weights_derived_log_witness :
+    (∀ i, HouseholdBestResponseCorrespondence.savingBR
+        (witnessParamsOf 1).σ ((witnessParamsOf 1).βi i) 2
+      = {(witnessParamsOf 1).βi i}) ∧
+    (∀ (i : Fin 2) (w : ℝ),
+      w - (1 - (witnessParamsOf 1).βi i) * w
+        = (witnessParamsOf 1).βi i * w) ∧
+    (∀ i, VotedOwnership.shareOf
+        (fun k => 2 * ((witnessParamsOf 1).βi k * ![1, 1] k)) i
+      = ConstrainedShares.saveStep (weightsOf (witnessParamsOf 1))
+          (VotedOwnership.shareOf ![1, 1]) i) ∧
+    (∀ (i : Fin 2) (w : ℝ), w ≠ 0 →
+      (witnessParamsOf 1).βi i
+          * (VotedOwnership.shareOf ![1, 1] i * w)
+          / ∑ j, (witnessParamsOf 1).βi j
+            * (VotedOwnership.shareOf ![1, 1] j * w)
+        = ConstrainedShares.saveStep (weightsOf (witnessParamsOf 1))
+            (VotedOwnership.shareOf ![1, 1]) i) ∧
+    VotedOwnership.issue (1 / 4)
+        (GovernanceFeedbackAndAmendment.lamUsed witnessConstitution
+          (VotedOwnership.shareOf ![1, 1]))
+        (fun k => VotedOwnership.shareOf
+          (fun j => 2 * ((witnessParamsOf 1).βi j * ![1, 1] j)) k)
+      = shareSuccessor (witnessParamsOf 1) witnessConstitution
+          (1 / 4) (VotedOwnership.shareOf ![1, 1]) ∧
+    (∀ (V0 s : ℝ),
+      NoArbitrageIssue.pstar V0 (1 / 4) 1 = V0 ∧
+        s / (1 + 1 / 4) * (V0 + V0 * 1 * (1 / 4)) = s * V0 ∧
+        (s + s * (1 / 4)) / (1 + 1 / 4) = s) :=
+  weights_derived_log (witnessParamsOf 1)
+    (witness_valid 1 one_pos) rfl 2 (by norm_num) ![1, 1]
+    (fun i => by fin_cases i <;> norm_num)
+    witnessConstitution (1 / 4) (by norm_num)
+
+#print axioms OwnershipShareMap.weights_derived_log_witness
+
+/-- **Simplex floor witness.** Three holders have shares
+`(3/5, 1/5, 1/5)`. Patience is `(1/2, 5/6, 1/2)`. The vote cap
+is `1/4`. The used rule is `1/2`. Issuance is `1/4`. The floor
+is `1/30`. Every successor share is positive. -/
+theorem successor_simplex_floor_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (c : ComputeConstitutionalAmendments.Constitution),
+      GovernanceFeedbackAndAmendment.lamUsed c
+          ![3 / 5, 1 / 5, 1 / 5] = 1 / 2 ∧
+      VotedOwnership.Simplex
+        (shareSuccessor par c (1 / 4) ![3 / 5, 1 / 5, 1 / 5]) ∧
+      (∀ i, (1 - GovernanceFeedbackAndAmendment.lamUsed c
+            ![3 / 5, 1 / 5, 1 / 5]) * (1 / 4)
+          / (Fintype.card (Fin 3) : ℝ) / (1 + 1 / 4)
+        ≤ shareSuccessor par c (1 / 4) ![3 / 5, 1 / 5, 1 / 5] i) ∧
+      (∀ i, (1 / 30 : ℝ)
+        ≤ shareSuccessor par c (1 / 4) ![3 / 5, 1 / 5, 1 / 5] i) ∧
+      (∀ i, 0 < shareSuccessor par c (1 / 4)
+        ![3 / 5, 1 / 5, 1 / 5] i) := by
+  have hV : ParamsValid
+      (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+          ![1 / 2, 5 / 6, 1 / 2], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+          1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+        1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+        ![1 / 2, 5 / 6, 1 / 2], fun _ => 1, fun _ => 1, 1 / 2⟩ :
+        ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1)) :=
+    ⟨⟨fun i => by fin_cases i <;> norm_num,
+      fun i => by fin_cases i <;> norm_num,
+      fun _ => by norm_num,
+      fun i => by fin_cases i <;> norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num,
+      ⟨fun i => by fin_cases i <;> norm_num,
+        by norm_num [Fin.sum_univ_three]⟩⟩,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num,
+    by unfold outflowRate; norm_num,
+    by unfold outflowRate; norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    fun _ => by norm_num, fun _ => by norm_num,
+    by norm_num, by norm_num⟩
+  obtain ⟨c, hclo, hlam, -, -⟩ := vote_cap_changes_rule
+  have hlam' : GovernanceFeedbackAndAmendment.lamUsed c
+      ![3 / 5, 1 / 5, 1 / 5] = 1 / 2 := hlam
+  have h := successor_simplex_floor
+    (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+        ![1 / 2, 5 / 6, 1 / 2], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+        1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+      1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+      ![1 / 2, 5 / 6, 1 / 2], fun _ => 1, fun _ => 1, 1 / 2⟩ :
+      ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1))
+    hV c (by rw [hclo]; norm_num) (by rw [hclo]; norm_num)
+    (1 / 4) (by norm_num) ![3 / 5, 1 / 5, 1 / 5]
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_three]⟩
+  refine ⟨_, hV, c, hlam', h.1, h.2.1, fun i => ?_,
+    h.2.2.2 (by norm_num) (by rw [hlam']; norm_num)⟩
+  have hi := h.2.1 i
+  rw [hlam'] at hi
+  norm_num [Fintype.card_fin] at hi ⊢
+  exact hi
+
+#print axioms OwnershipShareMap.successor_simplex_floor_witness
+
 end OwnershipShareMap
 
 end

@@ -74,9 +74,9 @@ checked in the statement.
   zeros of a function, not equilibria.
 * NEGATIVE `selection_not_canonical`: the zero predicate alone does
   not select a price. No welfare ranking is asserted.
-* `multiplicity_witness`: non-vacuity — Stage 1278's witness economy
-  is valid, and both zeros lie strictly inside the truncated domain,
-  floor not binding.
+* `multiplicity_witness`: related exhibit. Curvature matches the
+  Stage 1278 witness. Taste differs. No unrelated validity leg is
+  used. Zeros break Walras law. Equilibrium multiplicity is OPEN.
 
 **Built on:** Stage 1278 `StochasticFiniteCRRA` (existence, witness,
 domain), Stage 1245 `ComputeEquilibriumMultiplicityBoundaries`
@@ -388,19 +388,32 @@ theorem selection_not_canonical :
 
 #print axioms CRRAMultiplicity.selection_not_canonical
 
-/-- **Non-vacuity witness.** Stage 1278's witness economy is valid
-and its existence theorem applies (cited), and both scalar zeros lie
-strictly inside the truncated state-price domain with floor `1/50`
-not binding. The domain check is a normalisation check only. -/
+/-- **Non-vacuity witness, related exhibit.** The exhibit curvature
+is the Stage 1278 witness curvature. Both are `2`. The taste
+differs. The exhibit taste is `1 / 2`. The witness taste is
+`1 / 4`. No validity leg for the witness economy is used. It
+would be unrelated. Every zero breaks Walras law for the stated
+endowments. Goods excess is `p / 2`. It is positive. So the zeros
+are not equilibria. General equilibrium multiplicity stays OPEN.
+Both zeros lie inside the truncated domain at floor `1 / 50`. -/
 theorem multiplicity_witness :
-    StochasticFiniteCRRA.Valid StochasticFiniteCRRA.witnessEconomy
+    ((∀ p : ℝ, exhibitExcess p
+          = CRRAComputeHouseholds.share
+              (StochasticFiniteCRRA.witnessEconomy.σ 0) (1 / 2) p
+            * (1 / (2 * p) + 2) - 3 / 2)
+        ∧ StochasticFiniteCRRA.witnessEconomy.σ 0 = 2
+        ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 = 1 / 4
+        ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 ≠ 1 / 2
+        ∧ ∀ p : ℝ, 0 < p → exhibitExcess p = 0 →
+          goodsExcess p = p / 2 ∧ 0 < goodsExcess p)
       ∧ (∃ p₁ p₂ : ℝ, 0 < p₁ ∧ 0 < p₂ ∧ p₁ ≠ p₂
           ∧ exhibitExcess p₁ = 0 ∧ exhibitExcess p₂ = 0
           ∧ (∀ s, (1 : ℝ) / 50 < statePrices p₁ s)
           ∧ (∀ s, (1 : ℝ) / 50 < statePrices p₂ s)) := by
   obtain ⟨p₁, p₂, hp₁, hp₂, hne, h₁, h₂, -, -, -, hf₁, hf₂⟩ :=
     multiplicity_exhibit
-  exact ⟨StochasticFiniteCRRA.crra_witness.1,
+  exact ⟨⟨fun p => rfl, rfl, rfl, by norm_num [StochasticFiniteCRRA.witnessEconomy],
+      fun p hp h => walras_gap hp h⟩,
     p₁, p₂, hp₁, hp₂, hne, h₁, h₂, hf₁, hf₂⟩
 
 #print axioms CRRAMultiplicity.multiplicity_witness

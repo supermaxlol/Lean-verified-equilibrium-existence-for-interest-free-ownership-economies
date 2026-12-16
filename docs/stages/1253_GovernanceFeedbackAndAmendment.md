@@ -73,3 +73,11 @@ budget/book dynamics (1252) and distribution/retention policy
 in parallel; multi-dimensional menu selection uniqueness (1229/1245
 non-uniqueness retained); that governance equilibrium implies
 clearing (`median_blocks_clearing`).
+
+## Priority 1 and 3 fix
+
+Witness added. `median_policy_equilibrium_witness` applies the median headline to three voters. Peaks are zero, zero and one. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`menu_successor_hc_necessary` drops `hc`. Access membership and menu ranges hold. The successor stays outside the menu. Governance ranges fail there. Status remains PARTIAL.

@@ -65,11 +65,15 @@ appears only as the weighting in the expectation corollary.
   and pathwise consistency is exactly Stage 1255
   `ctxOf_consistency` repeated; the degenerate-kernel leg is
   Stage 1278's.
-* `stochastic_context_witness`: non-vacuity. The Stage 1255
-  witness economy in both states of `Fin 2`, joined with the
-  Stage 1278 two-state witness economy: every hypothesis of the
-  main theorem discharged, consistency and clearing pathwise,
-  positive expenditure in each state.
+* NEGATIVE `pathwiseConsistent_fails_of_L_zero_NEGATIVE`: on this
+  model, zero labour in one state breaks `PathwiseConsistent`.
+  Derived labour is the selection labour. Consistency needs it
+  positive in every state.
+* `stochastic_context_witness`: non-vacuity with distinct states.
+  The two states differ in cash by one. Both lie on the invariant
+  domain. Both satisfy the regime. Consistency holds pathwise.
+  Expenditure is positive in each state. Setting labour to zero
+  breaks pathwise consistency at the same instance.
 
 **Built on.** Stage 1278 `stochastic_crra_equilibrium_exists`,
 `crra_witness`, `degenerate_kernel_regression`; Stage 1255
@@ -139,6 +143,27 @@ def PathwiseConsistent (par : ComputeEquilibriumParams I κ J)
     (ctxOfStochastic par sd s) (sd.state s).toDynamicState
 
 #print axioms StochasticContextFromChoices.PathwiseConsistent
+
+omit [Fintype S] [Nonempty S] [DecidableEq I] [DecidableEq J]
+  [Nonempty I] in
+/-- **NEGATIVE, on model: zero labour breaks pathwise consistency.**
+If the selection labour is zero in one state, `PathwiseConsistent`
+fails. The derived context labour in that state is zero. Date
+consistency needs positive labour in every state. No averaging
+repairs the bad state. -/
+theorem pathwiseConsistent_fails_of_L_zero_NEGATIVE
+    (par : ComputeEquilibriumParams I κ J)
+    (b : InvariantDomainAndTruncation.DomainBounds)
+    (sd : StochasticDerivedSelection S I P J) (s : S)
+    (hL : (sd.sel s).L = 0) :
+    ¬ PathwiseConsistent par b sd := by
+  intro h
+  have hpos := (h s).labour_pos
+  rw [show (ctxOfStochastic par sd s).labour = (sd.sel s).L from rfl,
+    hL] at hpos
+  exact lt_irrefl 0 hpos
+
+#print axioms StochasticContextFromChoices.pathwiseConsistent_fails_of_L_zero_NEGATIVE
 
 omit [Fintype S] [Nonempty S] [Nonempty I] [DecidableEq J] in
 /-- **Consistency derived statewise (pathwise).** If every state's
@@ -370,13 +395,13 @@ theorem deterministic_regression
 
 #print axioms StochasticContextFromChoices.deterministic_regression
 
-/-- **Non-vacuity witness.** The Stage 1255 witness economy in
-both states of `Fin 2`, joined with the Stage 1278 two-state
-witness economy (`σ = 2`, `θ = 1 / 4`, endowment `2`, floor
-`1 / 4`): every hypothesis of `context_from_choices_exists`
-holds, the main theorem applies, consistency and clearing hold
-pathwise, and derived expenditure is `4` in each state. Nothing
-in the main theorem is vacuous. -/
+/-- **Non-vacuity witness, distinct states.** The Stage 1255 witness
+economy joined with the Stage 1278 two-state witness economy. The
+two states are distinct. Cash differs by one. Both states lie on
+the invariant domain. Both satisfy the regime. Consistency holds
+pathwise. Expenditure is positive in each state. The same instance
+with labour set to zero is not pathwise consistent. Nothing in the
+main theorem is vacuous. -/
 theorem stochastic_context_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
       (_V : ParamsValid par)
@@ -392,15 +417,61 @@ theorem stochastic_context_witness :
         ∧ (∀ s, EndogenousDateConsistency.DerivedRegime par b
             (sd.state s) (sd.sel s))
         ∧ PathwiseConsistent par b sd
-        ∧ ∀ s, 0 < (ctxOfStochastic par sd s).expenditure := by
+        ∧ ((∀ s, 0 < (ctxOfStochastic par sd s).expenditure)
+            ∧ sd.state 0 ≠ sd.state 1
+            ∧ ¬ PathwiseConsistent par b
+              ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩) := by
   obtain ⟨par, V, menu, b, s0, sel0, hs, hbK, hbKc, hr, hcons,
     -, -, -, -⟩ :=
     EndogenousDateConsistency.consistency_witness
   have hE := StochasticFiniteCRRA.crra_witness.1
-  refine ⟨par, V, menu, b, ⟨fun _ => s0, fun _ => sel0⟩, hE,
-    fun _ => hs, hbK, hbKc, fun _ => hr,
-    fun _ => hcons, fun s => ?_⟩
-  exact hcons.expenditure_pos
+  -- Second state. Cash is one higher. All other fields are unchanged.
+  set s1 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit (Fin 1) :=
+    { s0 with stocks := { s0.stocks with cash := s0.stocks.cash + 1 } }
+    with hs1def
+  obtain ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash,
+    hres, hresle, hesc, hconst, haccess, hgov, hreceipts, hκpos⟩ := hs
+  have hs0 : s0 ∈ InvariantDomainAndTruncation.InvariantStates
+      par menu b :=
+    ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash, hres,
+      hresle, hesc, hconst, haccess, hgov, hreceipts, hκpos⟩
+  have hs1 : s1 ∈ InvariantDomainAndTruncation.InvariantStates
+      par menu b :=
+    ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex,
+      by show b.cashMin ≤ s0.stocks.cash + 1; linarith,
+      hres,
+      by show s0.stocks.reserve ≤ s0.stocks.cash + 1; linarith,
+      hesc, hconst, haccess, hgov, hreceipts, hκpos⟩
+  have hr1 : EndogenousDateConsistency.DerivedRegime par b s1 sel0 :=
+    ⟨hr.hμ, hr.hμsum, hr.hθ0, hr.hθ1, hr.hucost, hr.hLpos, hr.hLeq,
+      hr.hfix, hr.hD, hr.hspend, hr.hallocReq, hr.hallocBR,
+      hr.hallocLe, hr.hret, hr.hinvCLe, hr.hγi, hr.hlam, hr.hxsum,
+      hr.hxBR⟩
+  set sd : StochasticDerivedSelection (Fin 2) (Fin 1) Unit (Fin 1) :=
+    ⟨fun s => if s = 0 then s0 else s1, fun _ => sel0⟩ with hsddef
+  have hs' : ∀ s, sd.state s
+      ∈ InvariantDomainAndTruncation.InvariantStates par menu b := by
+    intro s
+    fin_cases s
+    · exact hs0
+    · exact hs1
+  have hr' : ∀ s, EndogenousDateConsistency.DerivedRegime par b
+      (sd.state s) (sd.sel s) := by
+    intro s
+    fin_cases s
+    · exact hr
+    · exact hr1
+  have hpath : PathwiseConsistent par b sd :=
+    stochastic_consistency par V menu b sd hs' hbK hbKc hr'
+  refine ⟨par, V, menu, b, sd, hE, hs', hbK, hbKc, hr', hpath,
+    fun s => (hpath s).expenditure_pos, ?_, ?_⟩
+  · intro h
+    have hcash_eq := congrArg
+      (fun st : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1) => st.stocks.cash) h
+    simp [sd, s1] at hcash_eq
+  · exact pathwiseConsistent_fails_of_L_zero_NEGATIVE par b
+      ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩ 0 rfl
 
 #print axioms StochasticContextFromChoices.stochastic_context_witness
 

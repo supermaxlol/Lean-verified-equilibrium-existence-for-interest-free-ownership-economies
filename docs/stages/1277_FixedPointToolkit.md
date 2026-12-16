@@ -90,3 +90,17 @@ economy itself (Stage 1278).
 - Unused-import lint: all five imports used by qualified name or
   theorem citation (`MaximumTheorem.argmax`, `SetValuedGND.setValued_gnd`,
   `GEOverlap.*`, dependency theorems).
+
+## Priority 1 and 3 fix
+
+Witness strengthened. `toolkit_witness` no longer uses an existence reflexivity leg. It gives a Brouwer fixed point. It also gives the simplex sum. Status remains PARTIAL.
+
+## Stricter audit fix
+
+Old witness: identity Brouwer leg. Constant Kakutani leg. Zero objective argmax leg.
+New witness: swap map Brouwer leg. Fixed point is `![1 / 2, 1 / 2]`. Swap is not identity.
+Singleton swap Kakutani leg. Membership selects the same point.
+Bounded excess GND leg. Clearing selects the same point.
+Argmax objective is `-(x - 1 / 2) ^ 2`. Only maximiser is `1 / 2`.
+New declarations: `swapVec`, `swapVec_continuous`, `swapVec_mem`, `swapSimplex`, `swapCorr`, `gndDiff`, `gndExcess`.
+Status remains PARTIAL. Interface only. No Schauder claim.

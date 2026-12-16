@@ -1025,4 +1025,84 @@ theorem levy_witness :
 
 #print axioms LeviesAndInheritance.levy_witness
 
+/-- **Interior limit witness.** Weights are `(1/2, 5/6)`.
+Initial shares are `(0, 1)`. The levy rate is `9/10`.
+The contraction threshold holds. The headline gives the path
+floor, a floored stationary vector, uniqueness and convergence.
+The floor is `9/20` at every successor date. -/
+theorem levy_interior_limit_witness :
+    (∀ t, VotedOwnership.Simplex
+      (levyPath (1 / 4) 1 ![1 / 2, 5 / 6] (9 / 10) ![0, 1] t))
+    ∧ (∀ t i, (9 / 10) / (Fintype.card (Fin 2) : ℝ)
+        ≤ levyPath (1 / 4) 1 ![1 / 2, 5 / 6] (9 / 10) ![0, 1]
+          (t + 1) i)
+    ∧ (∃ xstar, VotedOwnership.Simplex xstar
+        ∧ levySuccessor (1 / 4) 1 ![1 / 2, 5 / 6] (9 / 10) xstar
+            = xstar
+        ∧ ∀ i, (9 / 10) / (Fintype.card (Fin 2) : ℝ) ≤ xstar i)
+    ∧ (1 - 9 / 10 : ℝ)
+        * ((5 / 6) / (1 / 2)
+          + (Fintype.card (Fin 2) : ℝ) * (5 / 6) ^ 2
+            / (1 / 2) ^ 2) < 1
+    ∧ (∃! xstar, VotedOwnership.Simplex xstar
+        ∧ levySuccessor (1 / 4) 1 ![1 / 2, 5 / 6] (9 / 10) xstar
+            = xstar
+        ∧ Tendsto (levyPath (1 / 4) 1 ![1 / 2, 5 / 6] (9 / 10)
+            ![0, 1]) atTop (𝓝 xstar)) := by
+  have h := levy_interior_limit (γi := 1 / 4) (lam := 1)
+    (τ := 9 / 10) (w := ![1 / 2, 5 / 6]) (x0 := ![0, 1])
+    (wmin := 1 / 2) (wmax := 5 / 6) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    (by norm_num)
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩
+  have hthr : (1 - 9 / 10 : ℝ)
+      * ((5 / 6) / (1 / 2)
+        + (Fintype.card (Fin 2) : ℝ) * (5 / 6) ^ 2
+          / (1 / 2) ^ 2) < 1 := by
+    norm_num [Fintype.card_fin]
+  exact ⟨h.1, h.2.1, h.2.2.1, hthr, h.2.2.2 hthr⟩
+
+#print axioms LeviesAndInheritance.levy_interior_limit_witness
+
+/-- **NEGATIVE: zero levy gives no interiority.** Every other
+hypothesis of `levy_interior_limit` holds at the exhibited
+weights and initial shares. The rate is `0`. Holder `0` still
+has share `0` after one date. No positive floor holds there.
+The condition `0 < τ` is essential for interiority. -/
+theorem levy_zero_no_interiority :
+    (0 : ℝ) ≤ 1 / 4 ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 ∧
+    (0 : ℝ) ≤ 1 ∧
+    (∀ i, (1 / 2 : ℝ) ≤ ![1 / 2, 5 / 6] i) ∧
+    (∀ i, ![1 / 2, 5 / 6] i ≤ 5 / 6) ∧
+    VotedOwnership.Simplex ![0, 1] ∧
+    levyPath (1 / 4) 1 ![1 / 2, 5 / 6] 0 ![0, 1] 1 0 = 0 ∧
+    ¬ (∀ i, 0 < levyPath (1 / 4) 1 ![1 / 2, 5 / 6] 0 ![0, 1]
+        1 i) ∧
+    ∀ f : ℝ, 0 < f →
+      ¬ ∀ i, f ≤ levyPath (1 / 4) 1 ![1 / 2, 5 / 6] 0 ![0, 1]
+        1 i := by
+  have hzero : levyPath (1 / 4) 1 ![1 / 2, 5 / 6] 0 ![0, 1] 1 0
+      = 0 := by
+    simp [levyPath, levySuccessor, levyStep,
+      ConstrainedShares.stepK, ConstrainedShares.saveStep,
+      VotedOwnership.issue, Fin.sum_univ_two]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩, hzero, ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    rw [hzero] at h0
+    exact lt_irrefl 0 h0
+  · intro f hf h
+    have h0 := h 0
+    rw [hzero] at h0
+    linarith
+
+#print axioms LeviesAndInheritance.levy_zero_no_interiority
+
 end LeviesAndInheritance

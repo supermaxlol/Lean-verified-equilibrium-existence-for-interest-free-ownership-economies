@@ -395,6 +395,15 @@ theorem no_floor_fixed_quota_fails :
 
 #print axioms Entrenchment.no_floor_fixed_quota_fails
 
+/-- The safeguarded cycle path. It visits A, B, C in turn. -/
+noncomputable def safeguardedCyclePath :
+    ℕ → ComputeConstitutionalAmendments.Constitution :=
+  fun t => if t % 3 = 0 then AmendmentCycles.cycleA
+    else if t % 3 = 1 then AmendmentCycles.cycleB
+    else AmendmentCycles.cycleC
+
+#print axioms Entrenchment.safeguardedCyclePath
+
 /-- **NEGATIVE: a safeguarded floor is invariance, not
 absorption.** The Stage 1267 cycle constitutions are all
 safeguarded at amendment floor `1 / 2` with empty entry floor,
@@ -437,6 +446,58 @@ theorem floor_not_stability :
       AmendmentCycles.cycleC]
 
 #print axioms Entrenchment.floor_not_stability
+
+/-- **NEGATIVE: safeguarded cycle path is not absorbing.**
+The path stays inside the safeguarded cycle set. It is not
+eventually constant. Successive constitutions differ in `lo`.
+This is the non-absorbing leg for `floor_not_stability`. That
+theorem keeps its landed statement for downstream citations.
+This theorem bundles it with non-absorption. -/
+theorem floor_not_stability_nonabsorbing_NEGATIVE :
+    (∃ sg : ConstitutionalSafeguards.Safeguards (Fin 3),
+      (∀ c ∈ ({AmendmentCycles.cycleA, AmendmentCycles.cycleB,
+          AmendmentCycles.cycleC} :
+          Set ComputeConstitutionalAmendments.Constitution),
+        ConstitutionalSafeguards.Safeguarded sg
+          AmendmentCycles.cycleShares c
+          ⟨Finset.univ, Finset.univ, 1 / 2, 0⟩) ∧
+      VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+        AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+        AmendmentCycles.cycleA AmendmentCycles.cycleB ∧
+      VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+        AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+        AmendmentCycles.cycleB AmendmentCycles.cycleC ∧
+      VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+        AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+        AmendmentCycles.cycleC AmendmentCycles.cycleA)
+    ∧ ¬ Absorbing safeguardedCyclePath
+    ∧ ∀ t : ℕ, safeguardedCyclePath t
+        ∈ ({AmendmentCycles.cycleA, AmendmentCycles.cycleB,
+          AmendmentCycles.cycleC} :
+          Set ComputeConstitutionalAmendments.Constitution) := by
+  have hlo : ∀ t : ℕ, (safeguardedCyclePath t).lo = ((t % 3 : ℕ) : ℝ) := by
+    intro t
+    unfold safeguardedCyclePath
+    split_ifs with h1 h2
+    · simp [AmendmentCycles.cycleA, h1]
+    · simp [AmendmentCycles.cycleB, h2]
+    · have h3 : t % 3 = 2 := by
+        have hlt : t % 3 < 3 := Nat.mod_lt t (by norm_num)
+        omega
+      simp [AmendmentCycles.cycleC, h3]
+  refine ⟨floor_not_stability, ?_, fun t => ?_⟩
+  · rintro ⟨T, hT⟩
+    have h1 := hT (T + 1) (Nat.le_succ T)
+    have h2 := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo h1
+    rw [hlo, hlo] at h2
+    have h3 : (T + 1) % 3 = T % 3 := by exact_mod_cast h2
+    omega
+  · unfold safeguardedCyclePath
+    split_ifs <;> simp
+
+#print axioms Entrenchment.floor_not_stability_nonabsorbing_NEGATIVE
+
 
 omit [DecidableEq I] in
 /-- **NEGATIVE (principal): no self-entrenchment.** A
@@ -548,7 +609,14 @@ theorem entrenchment_witness :
     NonParalysing AmendmentCycles.cycleShares (3 / 4) ∧
     (∀ i : Fin 3, ¬ VotingPower.Decisive
       AmendmentCycles.cycleShares (2 / 3) (Finset.univ \ {i})) ∧
-    Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) ∧
+    (Absorbing (fun _ : ℕ => AmendmentCycles.cycleA)
+      ∧ ∃ c : ℕ → ComputeConstitutionalAmendments.Constitution,
+        c 0 ≠ c 1 ∧ Absorbing c
+          ∧ (∀ _t : ℕ, NonParalysing AmendmentCycles.cycleShares
+              (3 / 4))
+          ∧ ∀ _t : ℕ, ∀ i : Fin 3,
+            ¬ VotingPower.Decisive AmendmentCycles.cycleShares
+              (3 / 4) (Finset.univ \ {i})) ∧
     (∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
       VotingPower.Decisive x (2 / 3) {0}) := by
   have hfloor : ∀ i : Fin 3,
@@ -571,7 +639,33 @@ theorem entrenchment_witness :
   obtain ⟨x, hxsimplex, hxdec, -⟩ :=
     no_floor_fixed_quota_fails (2 / 3) (by norm_num)
       (by norm_num)
-  exact ⟨hfloor, hsum, hlock.1, hlock.2, hlock23.1, hhead.1,
+  have hAB : AmendmentCycles.cycleA ≠ AmendmentCycles.cycleB := by
+    intro h
+    have h2 := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo h
+    norm_num [AmendmentCycles.cycleA, AmendmentCycles.cycleB] at h2
+  have hhead2 := entrenchment_headline
+    (fun g _ => if g.lo = 1 then 1 else 0)
+    (fun _ : ℕ => AmendmentCycles.cycleShares)
+    (fun _ => hsum) (1 / 3) (3 / 4) (fun _ => hfloor)
+    (by norm_num) (by norm_num)
+    (fun t : ℕ => if t = 0 then AmendmentCycles.cycleA
+      else AmendmentCycles.cycleB)
+    (Set.Finite.subset ((Set.finite_singleton AmendmentCycles.cycleB).insert AmendmentCycles.cycleA) (by
+      rintro _ ⟨t, rfl⟩
+      by_cases ht : t = 0 <;> simp [ht]))
+    (fun t => by
+      by_cases ht : t = 0
+      · subst ht
+        right
+        refine ⟨Finset.univ, hlock.2, fun i _ => ?_⟩
+        simp [AmendmentCycles.cycleA, AmendmentCycles.cycleB]
+      · left
+        simp [ht])
+  exact ⟨hfloor, hsum, hlock.1, hlock.2, hlock23.1,
+    ⟨hhead.1, fun t : ℕ => if t = 0 then AmendmentCycles.cycleA
+      else AmendmentCycles.cycleB, by simp [hAB], hhead2.1,
+      hhead2.2.1, hhead2.2.2⟩,
     x, hxsimplex, hxdec⟩
 
 #print axioms Entrenchment.entrenchment_witness

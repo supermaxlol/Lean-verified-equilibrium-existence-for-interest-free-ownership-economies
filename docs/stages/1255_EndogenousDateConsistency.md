@@ -125,3 +125,7 @@ division; component indices into Stage 1249/1251 conjunctions
 (checked against statements); unused-import lint if any of the
 four imports resolves only transitively (all used by qualified
 name).
+
+## Stricter audit fix
+
+`hspend_necessary_same_witness` uses the same witness economy. Every other regime field holds. Expenditure is three against required four. Date consistency fails. Status remains PARTIAL.

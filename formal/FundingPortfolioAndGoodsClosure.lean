@@ -468,4 +468,39 @@ theorem closure_regressions
 
 #print axioms FundingPortfolioAndGoodsClosure.closure_regressions
 
+
+/-- **Funding witness.** Saving and retained cash are one.
+Allocation one is portfolio optimal at equal returns.
+The headline funding identities hold at those numbers. -/
+theorem funding_by_construction_witness :
+    FirmComputeInvestmentFunding.Funding 1 1 1
+        (fundsOf 1 1 - 1) ∧
+      (1 : ℝ) * invCOf 1 (fundsOf 1 1) 1 = fundsOf 1 1 - 1 ∧
+      0 ≤ fundsOf 1 1 ∧ 0 ≤ (1 : ℝ) ∧
+      (1 : ℝ) ≤ fundsOf 1 1 ∧ 0 ≤ fundsOf 1 1 - 1 ∧
+      0 ≤ invCOf 1 (fundsOf 1 1) 1 ∧
+      (1 : ℝ) + (fundsOf 1 1 - 1) ≤ 1 + 1 := by
+  apply funding_by_construction 1 1 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨by norm_num, by norm_num [fundsOf], ?_⟩
+  intro y hy0 hyF
+  unfold HouseholdPortfolioComputeEquilibrium.portfolioValue
+  norm_num [fundsOf] at hyF ⊢
+
+#print axioms FundingPortfolioAndGoodsClosure.funding_by_construction_witness
+
+/-- **Fundable interval witness.** Explicit numbers satisfy the
+interval condition. The headline gives an allocation. -/
+theorem fundable_interval_witness :
+    ∃ alloc : ℝ, 0 ≤ alloc ∧ alloc ≤ 2 ∧
+      alloc ≤ (1 / 2) * 4 ∧
+      2 - alloc ≤ 1 * (1 / 2) * 4 ∧
+      (1 / 2) * 1 ≤ invCOf 1 2 alloc := by
+  have h := (fundable_interval 1 (1 / 2) (1 / 2) 2 4 4 1
+    (by norm_num)).2
+  apply h
+  norm_num
+
+#print axioms FundingPortfolioAndGoodsClosure.fundable_interval_witness
+
 end FundingPortfolioAndGoodsClosure

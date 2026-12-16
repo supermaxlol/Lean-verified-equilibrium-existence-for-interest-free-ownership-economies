@@ -520,8 +520,22 @@ theorem acceptance_tests_final :
                     (∀ g : Fin 2, |A.grid.point g| ≤ B') →
                     |∑ a : Fin 2 × Fin 2,
                         μ a * A.grid.point a.2| ≤ B')
-            ∧ CaptureConcentration.herf
-                StochasticOwnershipLimit.luckStart = 1 / 2)
+            ∧ (CaptureConcentration.herf
+                  StochasticOwnershipLimit.luckStart = 1 / 2
+                ∧ ∀ s : Fin 2,
+                  CaptureConcentration.herf
+                      (StochasticOwnershipLimit.returnStep
+                        (StochasticOwnershipLimit.luckReturns s)
+                        StochasticOwnershipLimit.luckStart) = 5 / 9
+                    ∧ 1 / 2 < CaptureConcentration.herf
+                        (StochasticOwnershipLimit.returnStep
+                          (StochasticOwnershipLimit.luckReturns s)
+                          StochasticOwnershipLimit.luckStart)
+                    ∧ ∃ i : Fin 2,
+                      StochasticOwnershipLimit.returnStep
+                          (StochasticOwnershipLimit.luckReturns s)
+                          StochasticOwnershipLimit.luckStart i
+                        = 2 / 3))
     ∧ (VotedOwnership.Simplex ![2 / 5, 3 / 10, 3 / 10] ∧
         (∀ i, 0 < (![2 / 5, 3 / 10, 3 / 10] : Fin 3 → ℝ)
           i) ∧
@@ -554,7 +568,22 @@ theorem acceptance_tests_final :
             MarkovGovernance.BeatsG (fun _ _ => (1 : ℝ) / 3)
               (fun _ => 1 / 2)
               (fun c i => 2 * MarkovGovernance.cyclePayG c i)
-              (MarkovGovernance.cyclePropG 0) 0)
+              (MarkovGovernance.cyclePropG 0) 0 ∧
+            Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium
+              (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
+              MarkovGovernance.cyclePropG
+              MarkovGovernance.cyclePayG (1 / 2)) ∧
+            (∀ eq' : MarkovGovernance.MixedStationaryVotingEquilibrium
+                (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
+                MarkovGovernance.cyclePropG
+                MarkovGovernance.cyclePayG (1 / 2),
+              ¬ ∀ c, eq'.p c = 0) ∧
+            ∃ μ : Fin 3 → ℝ, MarkovStationary.Law μ ∧
+              InvariantLaws.Stationary
+                (MarkovGovernance.kernelOf
+                  MarkovGovernance.cyclePropG eq.p) μ ∧
+              MarkovGovernance.kernelOf MarkovGovernance.cyclePropG
+                eq.p 0 2 = 1)
     ∧ ((∀ i : Fin 3, (1 : ℝ) / 3
             ≤ AmendmentCycles.cycleShares i) ∧
         (∑ i, AmendmentCycles.cycleShares i = 1) ∧
@@ -566,8 +595,16 @@ theorem acceptance_tests_final :
         (∀ i : Fin 3, ¬ VotingPower.Decisive
           AmendmentCycles.cycleShares (2 / 3)
           (Finset.univ \ {i})) ∧
-        Entrenchment.Absorbing
-          (fun _ : ℕ => AmendmentCycles.cycleA) ∧
+        (Entrenchment.Absorbing
+            (fun _ : ℕ => AmendmentCycles.cycleA)
+          ∧ ∃ c : ℕ →
+              ComputeConstitutionalAmendments.Constitution,
+            c 0 ≠ c 1 ∧ Entrenchment.Absorbing c
+              ∧ (∀ _t : ℕ, Entrenchment.NonParalysing
+                  AmendmentCycles.cycleShares (3 / 4))
+              ∧ ∀ _t : ℕ, ∀ i : Fin 3,
+                ¬ VotingPower.Decisive AmendmentCycles.cycleShares
+                  (3 / 4) (Finset.univ \ {i})) ∧
         ∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
           VotingPower.Decisive x (2 / 3) {0}) :=
   ⟨OwnershipCapstone.worked_example_ownership,
@@ -588,11 +625,14 @@ point may not exist at two holders (Stage 1285); adoption
 moves the constitution regardless of clearing and the
 median coalition refuses the clearing distribution (Stage
 1270, Stage 1253 inside it); stationary voting equilibrium
-is not unique and an invariant law is not an equilibrium
-(Stage 1287); without a maintained floor every fixed quota
+is not unique, an invariant law is not an equilibrium, no state
+beats itself at non-negative quota, and the empty coalition is
+decisive at negative quota (Stage 1287); without a maintained
+floor every fixed quota
 below one admits a decisive singleton with the other holder
-below any floor the quota interval would need, and no
-constitution field is self-entrenching against a decisive
+below any floor the quota interval would need, the safeguarded
+cycle path is not absorbing, and no constitution field is
+self-entrenching against a decisive
 coalition with an unlocking agenda (Stage 1289); no
 continuation value exists at discount one, so the discount
 strengthening is essential (Stage 1287). The retained opens
@@ -642,11 +682,42 @@ theorem boundaries_final :
             ((fun _ _ => (1 : ℝ)) : Fin 2 → Fin 1 → ℝ)
             ((fun _ => 1 / 2) : Fin 2 → ℝ)
             ((fun c _ => if c = 0 then 0 else 1) :
-              Fin 2 → Fin 1 → ℝ) (1 : Fin 2) (0 : Fin 2))
-    ∧ (∀ q : ℝ, 0 ≤ q → q < 1 →
+              Fin 2 → Fin 1 → ℝ) (1 : Fin 2) (0 : Fin 2)
+        ∧ (∀ (w : Fin 3 → Fin 3 → ℝ) (q : Fin 3 → ℝ)
+              (pay : Fin 3 → Fin 3 → ℝ),
+            (∀ c i, 0 ≤ w c i) → (∀ c, 0 ≤ q c) → ∀ c : Fin 3,
+              ¬ MarkovGovernance.BeatsG w q pay c c)
+        ∧ ∃ (w : Fin 2 → Fin 1 → ℝ) (q : Fin 2 → ℝ)
+            (prop : Fin 2 → Fin 2) (pay : Fin 2 → Fin 1 → ℝ),
+            q 0 < 0 ∧ VotingPower.Decisive (w 0) (q 0) ∅ ∧
+            MarkovGovernance.BeatsG w q pay (prop 0) 0 ∧
+            MarkovGovernance.StatusQuoBeats w q prop pay 0)
+    ∧ ((∀ q : ℝ, 0 ≤ q → q < 1 →
           ∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
             VotingPower.Decisive x q {0} ∧
             x 1 < (1 - q) / 2)
+        ∧ (∃ sg : ConstitutionalSafeguards.Safeguards (Fin 3),
+            (∀ c ∈ ({AmendmentCycles.cycleA, AmendmentCycles.cycleB,
+                AmendmentCycles.cycleC} :
+                Set ComputeConstitutionalAmendments.Constitution),
+              ConstitutionalSafeguards.Safeguarded sg
+                AmendmentCycles.cycleShares c
+                ⟨Finset.univ, Finset.univ, 1 / 2, 0⟩) ∧
+            VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+              AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+              AmendmentCycles.cycleA AmendmentCycles.cycleB ∧
+            VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+              AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+              AmendmentCycles.cycleB AmendmentCycles.cycleC ∧
+            VotingRulesOnMenu.Beats VotingRulesOnMenu.majorityRule
+              AmendmentCycles.cyclePay AmendmentCycles.cycleShares
+              AmendmentCycles.cycleC AmendmentCycles.cycleA)
+          ∧ ¬ Entrenchment.Absorbing
+            Entrenchment.safeguardedCyclePath
+          ∧ ∀ t : ℕ, Entrenchment.safeguardedCyclePath t
+              ∈ ({AmendmentCycles.cycleA, AmendmentCycles.cycleB,
+                AmendmentCycles.cycleC} :
+                Set ComputeConstitutionalAmendments.Constitution))
     ∧ (∀ (x : I → ℝ)
           (c : ComputeConstitutionalAmendments.Constitution)
           (S : Finset I) (q' : ℝ),
@@ -668,8 +739,14 @@ theorem boundaries_final :
   ⟨IssuanceFloorFixedPoint.pure_fixed_point_may_not_exist,
     GovernedEconomyFinite.governed_clearing_can_fail,
     MarkovGovernance.equilibrium_not_unique,
-    MarkovGovernance.invariant_law_not_equilibrium,
-    Entrenchment.no_floor_fixed_quota_fails,
+    ⟨MarkovGovernance.invariant_law_not_equilibrium.1,
+      MarkovGovernance.invariant_law_not_equilibrium.2.1,
+      MarkovGovernance.invariant_law_not_equilibrium.2.2,
+      fun _w _q _pay hw hq c =>
+        MarkovGovernance.not_beatsG_self hw hq c,
+      MarkovGovernance.empty_decisive_negative_quota_NEGATIVE⟩,
+    ⟨Entrenchment.no_floor_fixed_quota_fails,
+      Entrenchment.floor_not_stability_nonabsorbing_NEGATIVE⟩,
     Entrenchment.self_entrenchment_impossible (I := I),
     fun prop p hp => MarkovGovernance.beta_one_no_value
       prop p hp⟩
@@ -2187,7 +2264,35 @@ theorem final_capstone_witness :
           FiniteToInfinite.InfiniteEndogenousEquilibrium (P := Unit)
             A.inf.par A.inf.menu A.inf.b,
         ∀ t, infEq.price t = 1) ∧
-      A.stoch.B = 5 ∧
+      (A.stoch.B = 5
+        ∧ StochasticContextFromChoices.PathwiseConsistent
+            A.stoch.par A.stoch.b A.stoch.sd
+        ∧ (∃ μ : Fin 2 × Fin 3 → ℝ, MarkovStationary.Law μ
+            ∧ InvariantLaws.Stationary
+                (ComputeCapitalInvariantLaw.gridKernel A.stoch.tech
+                  A.stoch.policy A.stoch.grid) μ
+            ∧ ∀ B' : ℝ, (∀ g : Fin 3, |A.stoch.grid.point g| ≤ B') →
+                |∑ a : Fin 2 × Fin 3, μ a * A.stoch.grid.point a.2|
+                  ≤ B')
+        ∧ Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium
+            A.govW A.govQ A.govProp A.govPay A.govBeta)
+        ∧ Entrenchment.Absorbing A.entC
+        ∧ (CaptureConcentration.herf
+              StochasticOwnershipLimit.luckStart = 1 / 2
+            ∧ ∀ s : Fin 2,
+              CaptureConcentration.herf
+                  (StochasticOwnershipLimit.returnStep
+                    (StochasticOwnershipLimit.luckReturns s)
+                    StochasticOwnershipLimit.luckStart) = 5 / 9
+                ∧ 1 / 2 < CaptureConcentration.herf
+                    (StochasticOwnershipLimit.returnStep
+                      (StochasticOwnershipLimit.luckReturns s)
+                      StochasticOwnershipLimit.luckStart)
+                ∧ ∃ i : Fin 2,
+                  StochasticOwnershipLimit.returnStep
+                      (StochasticOwnershipLimit.luckReturns s)
+                      StochasticOwnershipLimit.luckStart i
+                    = 2 / 3)) ∧
       A.s0.x = ![1 / 2, 1 / 2] ∧
       (AmendmentBackwardInduction.govSuccessor
           (GovernedEconomyFinite.realisedGame A.game
@@ -2198,7 +2303,10 @@ theorem final_capstone_witness :
     final_assumptions_witness
   have hcap := final_capstone A
   obtain ⟨infEq, -, -, hprice, -⟩ := hcap.2.2.1
-  refine ⟨A, ?_, hcap.1.2, ⟨infEq, fun t => ?_⟩, hB5, hx,
+  refine ⟨A, ?_, hcap.1.2, ⟨infEq, fun t => ?_⟩,
+    ⟨hB5, hcap.2.2.2.1.1, hcap.2.2.2.1.2.2,
+      hcap.2.2.2.2.2.1, hcap.2.2.2.2.2.2.2.1,
+      StochasticOwnershipLimit.luck_concentrates⟩, hx,
     hmove, hne⟩
   · rw [hown, hγ]
     exact OwnershipCapstone.worked_example_ownership.2.2.2.1

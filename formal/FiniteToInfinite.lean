@@ -55,8 +55,8 @@ date; uniform-in-date convergence without canonical filling is
 false (`zero_filling_not_uniform`, the Stage 1020
 `HorizonLimit.not_uniform` phenomenon in elementary form).
 
-* `selection_rule_exists`: a selection rule exists on any closed
-  good set.
+* `selection_rule_exists`. A selection rule exists on any
+  closed good set. The theorem exports its good-state fields.
 * `canonical_path`: the iterated path stays good and in domain,
   with per-date regime, literal Stage 1244 `DateConsistency`
   for the defined context, clearing at unit cost and derived
@@ -74,12 +74,14 @@ false (`zero_filling_not_uniform`, the Stage 1020
   horizon, so Stage 1256 `endogenous_identification` applies
   date by date; price is constant at unit cost in the slack
   regime, stated not dressed as price discovery.
-* `selection_dependence` (NEGATIVE): two good successors with
-  different projections give two horizon-one equilibria from
-  the same initial state differing at date one. Coherence is
-  conditional on the rule, not automatic; terminal conditions
-  and horizon-dependent governance choices enter through
-  exactly this channel.
+* `selection_dependence` (NEGATIVE). Two successors with
+  different projections give two horizon-one equilibria. They
+  start at the same state. They differ at date one. Coherence
+  is conditional on the rule. It is not automatic.
+* `selection_dependence_cash_witness`. The NEGATIVE is
+  inhabited. One successor rests. One successor gains one unit
+  of cash. Both steps use the same selection. Cash differs at
+  date one. The projection differs at date one.
 * `zero_filling_not_uniform` (NEGATIVE): pointwise convergence
   of a horizon family does not imply uniform convergence.
 * `infinite_existence_uniqueness_scope`: existence from every
@@ -191,18 +193,23 @@ structure SelectionRule (par : ComputeEquilibriumParams I κ J)
 #print axioms FiniteToInfinite.SelectionRule
 
 omit [DecidableEq J] [Nonempty I] in
-/-- **A selection rule exists on any closed good set**, by
-dependent choice on the Stage 1256 good-set closure. Existence
-is not uniqueness: different rules give different paths
-(`selection_dependence`), and no canonical rule is singled out
-by the economy itself. -/
+/-- **A selection rule exists on any closed good set.** Choice
+on the good-set closure gives it. The conclusion exports the
+fields. At each good state the regime holds. The successor is
+reached by one derived step. The successor is good. Existence
+is not uniqueness. Different rules give different paths. No
+canonical rule is singled out by the economy. -/
 theorem selection_rule_exists
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J))
     (hGood : GoodStates par menu b Good) :
-    ∃ _rule : SelectionRule par b Good, True := by
+    ∃ rule : SelectionRule par b Good,
+      ∀ s ∈ Good,
+        DerivedRegime par b s (rule.selOf s) ∧
+        Step' par (rule.selOf s) s (rule.nextOf s) ∧
+        rule.nextOf s ∈ Good := by
   have hex : ∀ s : ESCBookBudgetDynamics.EndogenousState I P J,
       ∃ (sel : DerivedSelection J)
         (s' : ESCBookBudgetDynamics.EndogenousState I P J),
@@ -216,7 +223,8 @@ theorem selection_rule_exists
     · exact ⟨⟨0, 0, 0, fun _ => 0, 0, 0, 0⟩, s,
         fun h => absurd h hs⟩
   choose selOf nextOf hrule using hex
-  exact ⟨⟨selOf, nextOf, fun s hs => hrule s hs⟩, trivial⟩
+  exact ⟨⟨selOf, nextOf, fun s hs => hrule s hs⟩,
+    fun s hs => hrule s hs⟩
 
 #print axioms FiniteToInfinite.selection_rule_exists
 
@@ -513,7 +521,7 @@ horizon — selects between such successors differently at
 different horizons, and coherence fails through exactly this
 channel. The canonical family of `finite_family_coherent`
 avoids it only because one rule is fixed before the horizon
-is mentioned. -/
+is mentioned. The conclusion exports both date-one states. -/
 theorem selection_dependence
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
@@ -534,6 +542,7 @@ theorem selection_dependence
     (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin) :
     ∃ eq eq' : EndogenousEquilibrium (P := P) par menu b 1,
       eq.state 0 = s0 ∧ eq'.state 0 = s0 ∧
+      eq.state 1 = s1 ∧ eq'.state 1 = s1' ∧
       projState (eq.state 1) ≠ projState (eq'.state 1) := by
   have hmk : ∀ (s' : ESCBookBudgetDynamics.EndogenousState I P J)
       (sel'' : DerivedSelection J),
@@ -568,9 +577,78 @@ theorem selection_dependence
     · simp [hs']
   obtain ⟨eq, heq0, heq1⟩ := hmk s1 sel h1 hr hstep
   obtain ⟨eq', heq'0, heq'1⟩ := hmk s1' sel' h1' hr' hstep'
-  exact ⟨eq, eq', heq0, heq'0, by rw [heq1, heq'1]; exact hne⟩
+  exact ⟨eq, eq', heq0, heq'0, heq1, heq'1,
+    by rw [heq1, heq'1]; exact hne⟩
 
 #print axioms FiniteToInfinite.selection_dependence
+
+/-- **The NEGATIVE inhabited by a cash successor.** The witness
+economy has a resting successor. It also has a cash successor.
+The cash successor has the same dynamic state. Its cash is one
+unit higher. Both successors stay in the domain. Both use the
+same selection. Both are reached by a derived step. The
+horizon-one equilibria differ in cash at date one. They differ
+in projection at date one. Selection dependence is not only a
+conditional statement here. -/
+theorem selection_dependence_cash_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      ∃ eq eq' : EndogenousEquilibrium (P := Unit) par menu b 1,
+        eq.state 0 = s0 ∧ eq'.state 0 = s0 ∧
+        (eq'.state 1).stocks.cash
+          = (eq.state 1).stocks.cash + 1 ∧
+        projState (eq.state 1) ≠ projState (eq'.state 1) := by
+  obtain ⟨par, V, menu, b, -, s0, sel, -, -, hbK, hbKc, hs0, hr,
+    hstep, -, -, -, -, -, -⟩ := equilibrium_witness
+  set sCash : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+      (Fin 1) :=
+    { s0 with stocks :=
+        { s0.stocks with cash := s0.stocks.cash + 1 } } with hsCash
+  have hsCashDom : sCash
+      ∈ InvariantDomainAndTruncation.InvariantStates par menu b := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
+      h13, h14, h15⟩ := hs0
+    refine ⟨h1, h2, h3, h4, h5, h6, ?_, h8, ?_, h10, h11, h12,
+      h13, h14, h15⟩
+    · show b.cashMin ≤ s0.stocks.cash + 1
+      linarith [h7]
+    · show s0.stocks.reserve ≤ s0.stocks.cash + 1
+      linarith [h9]
+  have hrCash : DerivedRegime par b s0 sel := hr
+  have hstepCash : Step' par sel s0 sCash := by
+    refine ⟨hstep.1, 0,
+      ⟨0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+        s0.stocks.serviceable, [], s0.stocks.dispute⟩, ?_⟩
+    show ({ s0.stocks with cash := s0.stocks.cash + 1 } :
+        ESCBookBudgetDynamics.DatedStocks (Fin 1))
+      = ESCBookBudgetDynamics.stepStocks 0
+          ⟨0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+            s0.stocks.serviceable, [], s0.stocks.dispute⟩
+          s0.stocks
+    simp only [ESCBookBudgetDynamics.stepStocks,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf,
+      ESCBookBudgetDynamics.DatedStocks.mk.injEq]
+    refine ⟨by ring, by ring, by ring, by ring, trivial,
+      by simp, trivial⟩
+  have hproj : projState s0 ≠ projState sCash := by
+    intro hcontra
+    have hcash : s0.stocks.cash = sCash.stocks.cash :=
+      congrArg StateProjection.cash hcontra
+    have hcash' : s0.stocks.cash = s0.stocks.cash + 1 := hcash
+    linarith [hcash']
+  obtain ⟨eq, eq', heq0, heq'0, heq1, heq'1, hproj'⟩ :=
+    selection_dependence par V menu b s0 s0 sCash sel sel hs0 hs0
+      hsCashDom hr hrCash hstep hstepCash hproj hbK hbKc
+  refine ⟨par, V, menu, b, s0, eq, eq', heq0, heq'0, ?_, hproj'⟩
+  rw [heq1, heq'1]
+
+#print axioms FiniteToInfinite.selection_dependence_cash_witness
 
 /-- **NEGATIVE: pointwise convergence is not uniform
 convergence.** The zero-filled horizon family converges at

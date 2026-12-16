@@ -346,9 +346,12 @@ theorem acceptance_tests_m6 :
                 (sd.sel s))
             ∧ StochasticContextFromChoices.PathwiseConsistent
                 par b sd
-            ∧ ∀ s : Fin 2, 0
-                < (StochasticContextFromChoices.ctxOfStochastic
-                    par sd s).expenditure)
+            ∧ ((∀ s : Fin 2, 0
+                  < (StochasticContextFromChoices.ctxOfStochastic
+                      par sd s).expenditure)
+                ∧ sd.state 0 ≠ sd.state 1
+                ∧ ¬ StochasticContextFromChoices.PathwiseConsistent
+                  par b ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩))
       ∧ (∀ {S' I' : Type*} [Fintype S'] [Nonempty S'] [Fintype I']
           (E : ℕ → StochasticFiniteCRRA.Economy S' I')
           (_hV : ∀ t : ℕ, StochasticFiniteCRRA.Valid (E t))
@@ -383,8 +386,16 @@ theorem acceptance_tests_m6 :
                 StochasticOwnershipLimit.returnStep
                     (StochasticOwnershipLimit.luckReturns s)
                     StochasticOwnershipLimit.luckStart i = 2 / 3)
-      ∧ (StochasticFiniteCRRA.Valid
-            StochasticFiniteCRRA.witnessEconomy
+      ∧ (((∀ p : ℝ, CRRAMultiplicity.exhibitExcess p
+              = CRRAComputeHouseholds.share
+                  (StochasticFiniteCRRA.witnessEconomy.σ 0) (1 / 2) p
+                * (1 / (2 * p) + 2) - 3 / 2)
+            ∧ StochasticFiniteCRRA.witnessEconomy.σ 0 = 2
+            ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 = 1 / 4
+            ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 ≠ 1 / 2
+            ∧ ∀ p : ℝ, 0 < p → CRRAMultiplicity.exhibitExcess p = 0 →
+              CRRAMultiplicity.goodsExcess p = p / 2
+                ∧ 0 < CRRAMultiplicity.goodsExcess p)
           ∧ ∃ p₁ p₂ : ℝ, 0 < p₁ ∧ 0 < p₂ ∧ p₁ ≠ p₂
             ∧ CRRAMultiplicity.exhibitExcess p₁ = 0
             ∧ CRRAMultiplicity.exhibitExcess p₂ = 0
@@ -408,25 +419,29 @@ theorem acceptance_tests_m6 :
 
 /-- **Boundaries, Milestone 6 (NEGATIVE bundle).** Each
 strengthening a complete stochastic claim would need fails or
-stays open in landed form: grid refinement escapes (continuum
-law OPEN); grid law is not a capital law; expected consistency
+stays open in landed form: escaping singleton grid means in
+`gridKernel` form (not refinement; continuum law OPEN); grid law
+is not a capital law; expected consistency
 is not pathwise; recognition gap breaks funding statewise
 (metering truth open); selection not canonical; horizon-dependent
 selection breaks coherence; infinite clearing not stationary;
 ownership does not insure wage risk (Stage 1193 quantified,
-retained); expected solvency with insolvent mass `1 / 2` and no
-pathwise solvency (Stage 1196); zero-price blow-up and empty
+retained); mean grid reproduction is not statewise reproduction
+(on model, Stage 1281); zero-price blow-up and empty
 full-taste response (Stage 1278). -/
 theorem boundaries_m6 :
     (∃ (grid : ℕ → ComputeCapitalInvariantLaw.CapitalGrid (Fin 1))
-        (μ : ℕ → Fin 1 → ℝ),
+        (μ : ℕ → Fin 2 × Fin 1 → ℝ),
         (∀ n : ℕ, MarkovStationary.Law (μ n) ∧
-          InvariantLaws.Stationary (fun _ _ => 1) (μ n)) ∧
-        (∀ n : ℕ,
-          ComputeCapitalInvariantLaw.gridMean (μ n) (grid n) = n) ∧
+          InvariantLaws.Stationary
+            (ComputeCapitalInvariantLaw.gridKernel
+              ComputeCapitalInvariantLaw.witnessTech
+              ComputeCapitalInvariantLaw.witnessPolicy (grid n))
+            (μ n)) ∧
+        (∀ n : ℕ, (∑ a, μ n a * (grid n).point a.2) = n) ∧
         ¬ ∃ L : ℝ, Filter.Tendsto
-            (fun n => ComputeCapitalInvariantLaw.gridMean (μ n)
-              (grid n)) Filter.atTop (nhds L))
+            (fun n => ∑ a, μ n a * (grid n).point a.2)
+            Filter.atTop (nhds L))
       ∧ ((∑ a : Fin 2 × Fin 2,
             ComputeCapitalInvariantLaw.witnessLaw a
               * (if StochasticComputeCapitalPolicy.stepKc
@@ -468,10 +483,11 @@ theorem boundaries_m6 :
               (∀ (T : ℕ) (i : Fin 2),
                 sel T i ∈ StochasticFiniteCRRA.demandOf E i q)
                 ∧ sel 0 ≠ sel 1)
-      ∧ (∃ _eq : StochasticCRRAInfinite.InfiniteEquilibrium
-            (fun _ => StochasticFiniteCRRA.witnessEconomy),
-          ∃ K : ℕ → ℝ, (∀ t : ℕ, K t = t)
-            ∧ ¬ ∃ k : ℝ, ∀ t : ℕ, K t = k)
+      ∧ (∃ (E : StochasticFiniteCRRA.Economy (Fin 2) (Fin 2))
+            (_eq : StochasticCRRAInfinite.InfiniteEquilibrium
+              (fun _ => E))
+            (alloc : ℕ → Fin 2 → Fin 2 → ℝ),
+          alloc 0 ≠ alloc 1)
       ∧ (∀ {S' ι' : Type*} [Fintype S'] [Fintype ι']
           (E : StochasticWorkerOwnerGEPartialDepreciation.StochGE
             S' ι'),
@@ -492,32 +508,73 @@ theorem boundaries_m6 :
                       = (1 - E.β) * Hh - E.β * w
                     ∧ 0 < (1 - E.β) * Hh - E.β * w
                     ∧ cc s ≠ cc u))
-      ∧ (StochasticComputeSolvency.ExpectedSolvent
-            (fun _ : Fin 2 => 1 / 2)
-            (fun s => if s = 0 then 3 else -1)
-          ∧ StochasticComputeSolvency.insolventMass
-              (fun _ : Fin 2 => 1 / 2)
-              (fun s => if s = 0 then 3 else -1) = 1 / 2
-          ∧ ¬ StochasticComputeSolvency.PathwiseSolvent
-              (fun (h : ℕ → Fin 2) _ =>
-                if h 0 = 0 then (3 : ℝ) else -1))
+      ∧ (MarkovStationary.Law ComputeCapitalInvariantLaw.witnessLaw ∧
+      InvariantLaws.Stationary
+        (ComputeCapitalInvariantLaw.gridKernel
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid)
+        ComputeCapitalInvariantLaw.witnessLaw ∧
+      (∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+          * ComputeCapitalInvariantLaw.witnessPolicy a.1
+            (ComputeCapitalInvariantLaw.witnessGrid.point a.2))
+        = (∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+            * (ComputeTechnologyMarkovShocks.δcS
+                ComputeCapitalInvariantLaw.witnessTech a.1
+              * ComputeCapitalInvariantLaw.witnessGrid.point a.2))
+          - ∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+              * ComputeCapitalInvariantLaw.roundingError
+                ComputeCapitalInvariantLaw.witnessTech
+                ComputeCapitalInvariantLaw.witnessPolicy
+                ComputeCapitalInvariantLaw.witnessGrid a ∧
+      ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1)
+        < ComputeTechnologyMarkovShocks.δcS
+            ComputeCapitalInvariantLaw.witnessTech 0
+          * ComputeCapitalInvariantLaw.witnessGrid.point 1 ∧
+      StochasticComputeCapitalPolicy.stepKc
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1) = 3 / 4 ∧
+      StochasticComputeCapitalPolicy.stepKc
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1)
+        < ComputeCapitalInvariantLaw.witnessGrid.point 1 ∧
+      ComputeCapitalInvariantLaw.roundingError
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid (0, 0) = -1 / 4 ∧
+      ComputeCapitalInvariantLaw.roundingError
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid (0, 1) = 1 / 4 ∧
+      ¬ ∀ a : Fin 2 × Fin 2,
+        StochasticComputeCapitalPolicy.stepKc
+            ComputeCapitalInvariantLaw.witnessTech
+            ComputeCapitalInvariantLaw.witnessPolicy a.1
+            (ComputeCapitalInvariantLaw.witnessGrid.point a.2)
+          = ComputeCapitalInvariantLaw.witnessGrid.point a.2)
       ∧ ((∀ B : ℝ, ∃ p' : ℝ, 0 < p' ∧
             B < HouseholdComputeDemand.computeDemand (1 / 4) p' 2)
           ∧ HouseholdBestResponseCorrespondence.householdDemandBR
               1 (1 / 2) 2 = ∅) :=
-  ⟨ComputeCapitalInvariantLaw.refinement_boundary,
+  ⟨ComputeCapitalInvariantLaw.escaping_singleton_gridKernel_boundary,
     ComputeCapitalInvariantLaw.grid_law_not_capital_law.2.2.2.2,
     StochasticContextFromChoices.expected_context_not_pathwise_context,
     StochasticContextFromChoices.recognition_gap_statewise
       (J := Fin 1),
     CRRAMultiplicity.selection_not_canonical,
     StochasticCRRAInfinite.horizon_dependence_breaks_coherence,
-    StochasticCRRAInfinite.limit_not_stationary,
+    (let h := StochasticCRRAInfinite.limit_not_stationary
+     ⟨h.choose, h.choose_spec.choose,
+       h.choose_spec.choose_spec.choose,
+       h.choose_spec.choose_spec.choose_spec.2.2.2.1⟩),
     fun E hα hα1 hβ hK0 h h' _i hi hℓ t hagree hdiff _w _Hh _cw
         _cc _s _u hbelow hhtm hmove =>
       StochasticWorkerOwnerGEPartialDepreciation.ownership_does_not_insure_wage_risk E hα hα1 hβ hK0 h h'
         hi hℓ t hagree hdiff hbelow hhtm hmove,
-    (StochasticProductiveComputeGE.no_complete_stochastic_economy_claim 0 (by norm_num)).1,
+    ComputeCapitalInvariantLaw.grid_mean_reproduction_not_solvency,
     StochasticFiniteCRRA.zero_price_no_extension (θ := 1 / 4)
       (e := 2) (p := 1 / 2) (by norm_num) (by norm_num)
       (by norm_num)⟩
@@ -624,8 +681,22 @@ theorem capstone_witness :
                   A.policy A.grid) μ
             ∧ ∀ B' : ℝ, (∀ g : Fin 2, |A.grid.point g| ≤ B') →
                 |∑ a : Fin 2 × Fin 2, μ a * A.grid.point a.2| ≤ B')
-        ∧ CaptureConcentration.herf
-            StochasticOwnershipLimit.luckStart = 1 / 2 := by
+        ∧ (CaptureConcentration.herf
+              StochasticOwnershipLimit.luckStart = 1 / 2
+            ∧ ∀ s : Fin 2,
+              CaptureConcentration.herf
+                  (StochasticOwnershipLimit.returnStep
+                    (StochasticOwnershipLimit.luckReturns s)
+                    StochasticOwnershipLimit.luckStart) = 5 / 9
+                ∧ 1 / 2 < CaptureConcentration.herf
+                    (StochasticOwnershipLimit.returnStep
+                      (StochasticOwnershipLimit.luckReturns s)
+                      StochasticOwnershipLimit.luckStart)
+                ∧ ∃ i : Fin 2,
+                  StochasticOwnershipLimit.returnStep
+                      (StochasticOwnershipLimit.luckReturns s)
+                      StochasticOwnershipLimit.luckStart i
+                    = 2 / 3) := by
   obtain ⟨par, V, menu, b, sd, -, hs, hbK, hbKc, hr, -, -⟩ :=
     StochasticContextFromChoices.stochastic_context_witness
   set A : Assumptions (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit
@@ -649,7 +720,7 @@ theorem capstone_witness :
   obtain ⟨-, hctx, hinf, hgrid, hluck, -, -, -⟩ :=
     stochastic_crra_capstone A
   refine ⟨A, rfl, fun t => ⟨rfl, rfl, fun i => ⟨rfl, rfl⟩⟩,
-    hctx.2.1, hinf, hgrid, hluck.1⟩
+    hctx.2.1, hinf, hgrid, hluck⟩
 
 #print axioms StochasticCapstone.capstone_witness
 
@@ -666,36 +737,71 @@ complete stochastic economy — continuum invariant law, stochastic
 governance, canonical selection, insured wage risk — is not
 claimed. -/
 theorem no_complete_stochastic_claim :
-    (StochasticComputeSolvency.ExpectedSolvent
-        (fun _ : Fin 2 => 1 / 2) (fun s => if s = 0 then 3 else -1)
-      ∧ StochasticComputeSolvency.insolventMass
-          (fun _ : Fin 2 => 1 / 2)
-          (fun s => if s = 0 then 3 else -1) = 1 / 2
-      ∧ ¬ StochasticComputeSolvency.PathwiseSolvent
-          (fun (h : ℕ → Fin 2) _ =>
-            if h 0 = 0 then (3 : ℝ) else -1))
-      ∧ (StochasticComputeSolvency.ExpectedSolvent
-            (fun _ : Fin 2 => 1 / 2)
-            (fun s => if s = 0 then 3 else -1)
-          ∧ StochasticComputeSolvency.insolventMass
-              (fun _ : Fin 2 => 1 / 2)
-              (fun s => if s = 0 then 3 else -1) = 1 / 2
-          ∧ ¬ StochasticComputeSolvency.LawSolvent
-              (fun _ : Fin 2 => 1 / 2)
-              (fun s => if s = 0 then 3 else -1)
-          ∧ ¬ StochasticComputeSolvency.PathwiseSolvent
-              (fun (h : ℕ → Fin 2) _ =>
-                if h 0 = 0 then (3 : ℝ) else -1))
-      ∧ (∃ (grid : ℕ → ComputeCapitalInvariantLaw.CapitalGrid
-            (Fin 1))
-          (μ : ℕ → Fin 1 → ℝ),
-          (∀ n : ℕ, MarkovStationary.Law (μ n) ∧
-            InvariantLaws.Stationary (fun _ _ => 1) (μ n)) ∧
-          (∀ n : ℕ,
-            ComputeCapitalInvariantLaw.gridMean (μ n) (grid n) = n) ∧
-          ¬ ∃ L : ℝ, Filter.Tendsto
-              (fun n => ComputeCapitalInvariantLaw.gridMean (μ n)
-                (grid n)) Filter.atTop (nhds L))
+    (∀ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (sd : StochasticContextFromChoices.StochasticDerivedSelection
+          (Fin 2) (Fin 1) Unit (Fin 1)) (s : Fin 2),
+        (sd.sel s).L = 0 →
+        ¬ StochasticContextFromChoices.PathwiseConsistent par b sd)
+      ∧ (MarkovStationary.Law ComputeCapitalInvariantLaw.witnessLaw ∧
+      InvariantLaws.Stationary
+        (ComputeCapitalInvariantLaw.gridKernel
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid)
+        ComputeCapitalInvariantLaw.witnessLaw ∧
+      (∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+          * ComputeCapitalInvariantLaw.witnessPolicy a.1
+            (ComputeCapitalInvariantLaw.witnessGrid.point a.2))
+        = (∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+            * (ComputeTechnologyMarkovShocks.δcS
+                ComputeCapitalInvariantLaw.witnessTech a.1
+              * ComputeCapitalInvariantLaw.witnessGrid.point a.2))
+          - ∑ a, ComputeCapitalInvariantLaw.witnessLaw a
+              * ComputeCapitalInvariantLaw.roundingError
+                ComputeCapitalInvariantLaw.witnessTech
+                ComputeCapitalInvariantLaw.witnessPolicy
+                ComputeCapitalInvariantLaw.witnessGrid a ∧
+      ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1)
+        < ComputeTechnologyMarkovShocks.δcS
+            ComputeCapitalInvariantLaw.witnessTech 0
+          * ComputeCapitalInvariantLaw.witnessGrid.point 1 ∧
+      StochasticComputeCapitalPolicy.stepKc
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1) = 3 / 4 ∧
+      StochasticComputeCapitalPolicy.stepKc
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy 0
+          (ComputeCapitalInvariantLaw.witnessGrid.point 1)
+        < ComputeCapitalInvariantLaw.witnessGrid.point 1 ∧
+      ComputeCapitalInvariantLaw.roundingError
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid (0, 0) = -1 / 4 ∧
+      ComputeCapitalInvariantLaw.roundingError
+          ComputeCapitalInvariantLaw.witnessTech
+          ComputeCapitalInvariantLaw.witnessPolicy
+          ComputeCapitalInvariantLaw.witnessGrid (0, 1) = 1 / 4 ∧
+      ¬ ∀ a : Fin 2 × Fin 2,
+        StochasticComputeCapitalPolicy.stepKc
+            ComputeCapitalInvariantLaw.witnessTech
+            ComputeCapitalInvariantLaw.witnessPolicy a.1
+            (ComputeCapitalInvariantLaw.witnessGrid.point a.2)
+          = ComputeCapitalInvariantLaw.witnessGrid.point a.2)
+      ∧ (∃ (grid : ℕ → ComputeCapitalInvariantLaw.CapitalGrid (Fin 1))
+        (μ : ℕ → Fin 2 × Fin 1 → ℝ),
+        (∀ n : ℕ, MarkovStationary.Law (μ n) ∧
+          InvariantLaws.Stationary
+            (ComputeCapitalInvariantLaw.gridKernel
+              ComputeCapitalInvariantLaw.witnessTech
+              ComputeCapitalInvariantLaw.witnessPolicy (grid n))
+            (μ n)) ∧
+        (∀ n : ℕ, (∑ a, μ n a * (grid n).point a.2) = n) ∧
+        ¬ ∃ L : ℝ, Filter.Tendsto
+            (fun n => ∑ a, μ n a * (grid n).point a.2)
+            Filter.atTop (nhds L))
       ∧ (¬ ∃! p : ℝ, 0 < p ∧ CRRAMultiplicity.exhibitExcess p = 0)
       ∧ (CaptureConcentration.herf
             StochasticOwnershipLimit.luckStart = 1 / 2
@@ -722,9 +828,11 @@ theorem no_complete_stochastic_claim :
                 (ESCBookBudgetDynamics.stepStocks
                   (ESCBookBudgetDynamics.recognitionFraction g)
                   { q with distributions := D } st).cash < 0) :=
-  ⟨(StochasticProductiveComputeGE.no_complete_stochastic_economy_claim 0 (by norm_num)).1,
-    StochasticContextFromChoices.expected_context_not_pathwise_context,
-    ComputeCapitalInvariantLaw.refinement_boundary,
+  ⟨fun par b sd s hL =>
+      StochasticContextFromChoices.pathwiseConsistent_fails_of_L_zero_NEGATIVE
+        par b sd s hL,
+    ComputeCapitalInvariantLaw.grid_mean_reproduction_not_solvency,
+    ComputeCapitalInvariantLaw.escaping_singleton_gridKernel_boundary,
     CRRAMultiplicity.selection_not_canonical,
     StochasticOwnershipLimit.luck_concentrates,
     StochasticContextFromChoices.recognition_gap_statewise

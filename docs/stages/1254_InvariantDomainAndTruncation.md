@@ -107,3 +107,7 @@ truncation, feasibility, terminal floor, non-attraction transport.
 - Unused-import lint: `EndogenousLabourAndHours` and
   `OperatorSupplyAttainability` are cited in prose (labour/adequacy
   provenance) but maybe not by qualified name in proof terms.
+
+## Stricter audit fix
+
+`successor_preserves_domain_witness` keeps every hypothesis. `successor_cashfloor_necessary` drops only the cash floor. Successor cash is five against floor six. Status remains PARTIAL.

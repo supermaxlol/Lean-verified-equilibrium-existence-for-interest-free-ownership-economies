@@ -510,6 +510,22 @@ theorem all_idle_labour_zero (par : ComputeEquilibriumParams I κ J)
     exact Finset.sum_eq_zero fun i _ => by rw [hidle i, mul_zero]
   refine ⟨hzero, by rw [hzero]; exact ne_of_gt hL, by rw [hzero]; norm_num⟩
 
+
+/-- **NEGATIVE: mass sum one is necessary for the unit bound.**
+Positive taste parameters alone do not bound the wage-only
+aggregate below one. One type with mass `2` and taste `1 / 2`
+gives aggregate `4 / 3`. This drops only `hμsum` from
+`labourMap_continuousOn_bounds`. -/
+theorem mass_sum_necessary_NEGATIVE :
+    ¬ ∀ (μ φ : Fin 1 → ℝ), (∀ i, 0 < φ i) →
+      ∑ i, μ i / (1 + φ i) < 1 := by
+  intro h
+  have h1 := h (fun _ => 2) (fun _ => 1 / 2) (fun _ => by norm_num)
+  simp at h1
+  norm_num at h1
+
+#print axioms EndogenousLabourAndHours.mass_sum_necessary_NEGATIVE
+
 omit [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- Regressions in their own income concepts, none conflated with
 the dividend-income fixed point: the goods-only equilibrium at
@@ -544,6 +560,31 @@ theorem labour_regressions (par : ComputeEquilibriumParams I κ J)
       (μ := par.μ) (φ := par.φ) (w := w) (m := m) (A := A) (α := α)
       (γ := γ) (K := K) (C := C) hw V.toValid.hφ hA hK' hC hαγ t hidle
     exact ⟨h.2.1, h.2.2.1⟩
+
+
+/-- **Labour fixed point witness.** The concrete witness economy
+satisfies every hypothesis at compute quantity one. The headline
+gives a unique positive labour fixed point below one. -/
+theorem labour_fixed_point_exists_unique_witness :
+    ∃! L : ℝ, 0 < L ∧ L < 1 ∧
+      L = labourMap DynamicComputeEquilibriumState.witnessParamsFin1
+        DynamicComputeEquilibriumState.witnessStateFin1 1 L ∧
+      ∃ i, 0 < hoursOf
+        DynamicComputeEquilibriumState.witnessParamsFin1
+        DynamicComputeEquilibriumState.witnessStateFin1 L 1 i := by
+  apply labour_fixed_point_exists_unique _ _ 1
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid
+  · intro i
+    norm_num [DynamicComputeEquilibriumState.witnessParamsFin1]
+  · simp [DynamicComputeEquilibriumState.witnessParamsFin1]
+  · constructor
+    · intro i
+      norm_num [DynamicComputeEquilibriumState.witnessStateFin1]
+    · simp [DynamicComputeEquilibriumState.witnessStateFin1]
+  · norm_num [DynamicComputeEquilibriumState.witnessStateFin1]
+  · norm_num
+
+#print axioms EndogenousLabourAndHours.labour_fixed_point_exists_unique_witness
 
 end EndogenousLabourAndHours
 

@@ -54,3 +54,18 @@ Derived: continuation value, self-consistent adoption rule, invariant law.
 Ballot-game equilibrium; pure existence in general; uniqueness; invariant
 law as equilibrium or path settling; generated shares; `β = 1` or
 quota < 1/2. Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Priority 1 and 3 fix
+
+NEGATIVE added. `beats_both_ways_below_quota_NEGATIVE` drops only the quota bound. Below one half, both directions can beat at once. Status remains PARTIAL.
+
+## Stricter audit fix
+
+New theorem: `not_beatsG_self`. No state beats itself at non-negative weights and quota.
+New NEGATIVE: `empty_decisive_negative_quota_NEGATIVE`. Empty coalition is decisive at quota `-1`.
+Both directions then beat vacuously. Non-negative quota is essential.
+New theorem: `invariant_law_moves_of_adopt`. Nonzero adoption gives nonzero kernel move.
+Witness now applies headline existence theorem at cycle numbers.
+Witness excludes `p = 0` for every equilibrium on cycle data.
+Witness exports invariant law with kernel move probability one from state `0` to state `2`.
+Pure existence in general stays OPEN. Uniqueness is not claimed.

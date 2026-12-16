@@ -120,7 +120,7 @@ Stage 1153 (`unitCostOp`), Stage 1137 (`unitCost`), Stage
 section-implicit citations (`fixed_labour_overstates` type and
 parameter implicits supplied by name).
 
-Not compiled; CI compiles the integrated library. Main fix-forward
+Integrated in the library. Main fix-forward
 spots: anonymous-constructor flattening through the
 `FeasibleStates` definition and `supplyInterval` membership;
 structure-update projection reduction in the two witnesses;
@@ -131,3 +131,11 @@ instance-binder handling for the classical filter predicates.
 Proofs are otherwise direct citations, elementary sum
 arithmetic and `linarith`. No statement gaps known beyond
 the named hypotheses.
+
+## Priority 1 and 3 fix
+
+Witnesses added. `crossing_price_unique_witness` applies the crossing lemma at concrete numbers. `attainability_characterised_witness` applies the attainability headline in the shared one-type economy. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`consistency_domain_hs0_necessary` drops `hs0`. Validity holds. Goods capital is minus one. Zeroing compute capital stays infeasible. Status remains PARTIAL.

@@ -14,3 +14,4 @@
 'GovernedEconomyFinite.acceptance_tests_milestone3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernedEconomyFinite.boundaries_milestone3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernedEconomyFinite.governed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernedEconomyFinite.constant_governance_not_governed' depends on axioms: [propext, Classical.choice, Quot.sound]

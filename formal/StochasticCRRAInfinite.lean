@@ -65,9 +65,9 @@ leg: planner optimality is not equilibrium existence.
   between them, so finite equilibria selected horizon by horizon
   need not cohere. Coherence is a property of the selection rule,
   with content.
-* NEGATIVE `limit_not_stationary`: the witness economy clears at
-  every date along a capital path `K t = t` that no constant
-  (stationary) path equals; infinite clearing does not manufacture
+* NEGATIVE `limit_not_stationary`: one valid economy clears at
+  every date with alternating demand selections. The allocation
+  path is not constant. Infinite clearing does not manufacture
   a stationary law (Stage 1281's separate question).
 * `finite_regression`: restriction of an infinite equilibrium to
   dates up to `T` is a Stage 1278-form clearing tuple at each such
@@ -280,31 +280,51 @@ theorem horizon_dependence_breaks_coherence :
 
 #print axioms StochasticCRRAInfinite.horizon_dependence_breaks_coherence
 
-/-- **NEGATIVE: infinite clearing need not be stationary.** The
-Stage 1278 witness economy at every date clears along the
-explicit constant price/excess path, while a capital path
-`K t = t` drifts without bound and equals no constant path.
-Existence of the infinite equilibrium manufactures no stationary
-law; that is Stage 1281's separate, grid-restricted question. -/
+/-- **NEGATIVE: infinite clearing need not be stationary.**
+One valid economy clears at every date. The allocation selection
+alternates between the two Stage 1278 demand selections. Both
+selections clear at the same price. The allocation path is not
+constant. Stationarity is not manufactured by infinite clearing. -/
 theorem limit_not_stationary :
-    ∃ _eq : InfiniteEquilibrium
-        (fun _ => StochasticFiniteCRRA.witnessEconomy),
-      ∃ K : ℕ → ℝ, (∀ t : ℕ, K t = t)
-        ∧ ¬ ∃ k : ℝ, ∀ t : ℕ, K t = k := by
-  have hw := StochasticFiniteCRRA.crra_witness
-  have hsimplex : (fun _ => (1 / 2 : ℝ))
-      ∈ MaximumTheorem.simplex (Fin 2) :=
-    ⟨fun _ => by norm_num, by rw [Fin.sum_univ_two]; norm_num⟩
-  refine ⟨⟨fun _ _ => 1 / 2, fun _ _ => 0, fun _ => hsimplex,
-      fun _ => hw.2.2.2, fun _ _ => le_rfl,
-      fun _ => Or.inl (fun _ => by
-        show StochasticFiniteCRRA.witnessEconomy.qmin < 1 / 2
-        norm_num [StochasticFiniteCRRA.witnessEconomy])⟩,
-    fun t => t, fun _ => rfl, fun ⟨k, hk⟩ => ?_⟩
-  have h0 := hk 0
-  have h1 := hk 1
-  norm_num at h0 h1
-  linarith
+    ∃ (E : StochasticFiniteCRRA.Economy (Fin 2) (Fin 2))
+      (eq : InfiniteEquilibrium (fun _ => E))
+      (alloc : ℕ → Fin 2 → Fin 2 → ℝ),
+      StochasticFiniteCRRA.Valid E ∧
+      (∀ t i, alloc t i ∈ StochasticFiniteCRRA.demandOf E i
+        ⟨eq.q t, eq.simplex t⟩) ∧
+      (∀ t, (∑ i, alloc t i) - ∑ i, E.ω i = eq.x t) ∧
+      alloc 0 ≠ alloc 1 ∧
+      ¬ ∃ a : Fin 2 → Fin 2 → ℝ, ∀ t, alloc t = a := by
+  obtain ⟨E, hV, q, c, d, hcd, hc, hd, hc0, hd0⟩ :=
+    StochasticFiniteCRRA.existence_not_uniqueness
+  have hfloor : (∀ s : Fin 2, E.qmin < q.1 s)
+      ∨ (∃ s : Fin 2, q.1 s ≤ E.qmin) := by
+    by_cases h : ∀ s : Fin 2, E.qmin < q.1 s
+    · exact Or.inl h
+    · push Not at h
+      exact Or.inr h
+  refine ⟨E, ⟨fun _ => q.1, fun _ => 0, fun _ => q.2,
+      fun _ => ⟨c, hc, hc0.symm⟩, fun _ _ => le_rfl,
+      fun _ => hfloor⟩,
+    fun t => if Even t then c else d, hV, ?_, ?_, ?_, ?_⟩
+  · intro t i
+    by_cases ht : Even t <;> simp only [ht, ite_true, ite_false]
+    · exact hc i
+    · exact hd i
+  · intro t
+    by_cases ht : Even t <;> simp only [ht, ite_true, ite_false]
+    · exact hc0
+    · exact hd0
+  · simp only [show Even 0 from ⟨0, rfl⟩, ite_true,
+      show ¬ Even 1 from by decide, ite_false]
+    exact hcd
+  · rintro ⟨a, ha⟩
+    apply hcd
+    have h0 := ha 0
+    have h1 := ha 1
+    simp only [show Even 0 from ⟨0, rfl⟩, ite_true,
+      show ¬ Even 1 from by decide, ite_false] at h0 h1
+    rw [h0, h1]
 
 #print axioms StochasticCRRAInfinite.limit_not_stationary
 

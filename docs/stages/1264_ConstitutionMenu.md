@@ -152,3 +152,16 @@ no forbidden mentions.
   `InvariantDomainAndTruncation`,
   `ComputeEquilibriumMultiplicityBoundaries`,
   `ContractGovernanceCorrespondence`).
+
+## Stricter audit fix
+
+`value_selection_exists` no longer uses an exists True form.
+The hypothesis is nonempty equilibrium at each menu item.
+The conclusion exports constitution and access fields.
+It exports the value formula and value membership.
+`menu_value_not_unique` is renamed.
+The new name is `selection_multiplicity_value_conditional`.
+Selection multiplicity is proved. Value multiplicity is not.
+Distinct payoffs give distinct values conditionally.
+The median leg is removed from this theorem.
+It remains Stage 1253 content. Status remains PARTIAL.

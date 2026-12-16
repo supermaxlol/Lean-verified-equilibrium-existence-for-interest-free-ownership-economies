@@ -133,3 +133,7 @@ equality `rfl` in `hclosed`; `Finset.exists_max_image`
 argument shape; matrix simp set in `small_levy_concentration`
 coordinate extraction and `levy_witness` computations;
 `Finset.sum_pi_single` form in the equivalence forward leg.
+
+## Stricter audit fix
+
+`levy_interior_limit_witness` applies the headline at rate nine tenths. Uniqueness and convergence are included. `levy_zero_no_interiority` shows zero levy gives no positive floor. The headline is unchanged. Status remains PARTIAL.

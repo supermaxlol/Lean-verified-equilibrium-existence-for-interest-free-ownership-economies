@@ -94,3 +94,7 @@ anonymous-constructor flattening of `portfolioBR` membership and
 `funding_clearing_exists` in regressions; unused-import lint if
 any import resolves only transitively (all cited by qualified
 name). Citations verified by grep against `formal/`.
+
+## Priority 1 and 3 fix
+
+Witnesses added. `funding_by_construction_witness` applies the funding headline at concrete numbers. `fundable_interval_witness` applies the interval headline at concrete numbers. Status remains PARTIAL.

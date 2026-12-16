@@ -867,10 +867,11 @@ def witnessEconomy : Economy (Fin 2) (Fin 1) where
 
 /-- **Non-vacuity witness.** Every hypothesis of the main theorem
 holds for `witnessEconomy`, discharged field by field; the main
-theorem applies; and explicitly, at uniform prices `q = (1/2, 1/2)`
-— inside the truncated domain, floor `1/4` not binding — the
-endowment bundle itself is demanded and aggregate excess demand is
-exactly zero. Nothing in the main theorem is vacuous. -/
+theorem applies. At uniform prices `q = (1/2, 1/2)` the endowment
+bundle itself is demanded. Aggregate excess demand is exactly zero.
+That leg is symmetric. A second leg breaks the symmetry. At distinct
+prices `q = ![4 / 5, 1 / 5]` the distinct bundle `![3 / 2, 4]` is
+demanded. Nothing in the main theorem is vacuous. -/
 theorem crra_witness :
     Valid witnessEconomy
       ∧ (∃ q : ↥(MaximumTheorem.simplex (Fin 2)),
@@ -878,7 +879,13 @@ theorem crra_witness :
             (∀ s, x s ≤ 0)
               ∧ ((∀ s, witnessEconomy.qmin < q.1 s)
                 ∨ (∃ s, q.1 s ≤ witnessEconomy.qmin)))
-      ∧ (fun _ => (1 / 2 : ℝ)) ∈ StatePriceDomain (S := Fin 2) (1 / 4)
+      ∧ ((fun _ => (1 / 2 : ℝ)) ∈ StatePriceDomain (S := Fin 2) (1 / 4)
+          ∧ ∃ q : ↥(MaximumTheorem.simplex (Fin 2)),
+            q.1 = ![4 / 5, 1 / 5] ∧ q.1 0 ≠ q.1 1
+              ∧ (![3 / 2, 4] : Fin 2 → ℝ)
+                ∈ demandOf witnessEconomy 0 q
+              ∧ (![3 / 2, 4] : Fin 2 → ℝ) 0
+                ≠ (![3 / 2, 4] : Fin 2 → ℝ) 1)
       ∧ (0 : Fin 2 → ℝ) ∈ aggregateExcessDemand witnessEconomy
           ⟨fun _ => 1 / 2, ⟨fun _ => by norm_num, by
             rw [Fin.sum_univ_two]; norm_num⟩⟩ := by
@@ -893,26 +900,76 @@ theorem crra_witness :
       hUq := fun _ q => crraUtility_quasiconcaveOn_budget (σ := 2)
         (w := fun _ => 1 / 2) (by norm_num)
         (fun _ => by norm_num) 5 (fun _ => 2) q }
-  refine ⟨hV, stochastic_crra_equilibrium_exists hV, ?_, ?_⟩
-  · refine ⟨⟨fun _ => by norm_num, by
-      rw [Fin.sum_univ_two]; norm_num⟩, fun s => by norm_num⟩
-  · -- the endowment bundle is demanded at uniform prices
-    have hutil : ∀ c : Fin 2 → ℝ, (∀ s, 0 ≤ c s) →
-        crraUtility 2 (fun _ => (1 / 2 : ℝ)) c
-          = -(1 / 2) * (1 / (c 0 + 1) + 1 / (c 1 + 1)) := by
-      intro c hc
-      have hterm : ∀ s : Fin 2,
-          (1 / 2 : ℝ) * OwnershipCRRA.utility 2 (max (c s + 1) (1 / 2))
-            = -(1 / 2) * (1 / (c s + 1)) := by
-        intro s
-        rw [max_eq_left (by linarith [hc s] : (1 : ℝ) / 2 ≤ c s + 1)]
-        unfold OwnershipCRRA.utility
-        rw [ite_eq_right (by norm_num : (2 : ℝ) ≠ 1),
-          show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
-        field_simp [show c s + 1 ≠ 0 by linarith [hc s]]
-      unfold crraUtility
-      rw [Fin.sum_univ_two, hterm 0, hterm 1]
+  have hutil : ∀ c : Fin 2 → ℝ, (∀ s, 0 ≤ c s) →
+      crraUtility 2 (fun _ => (1 / 2 : ℝ)) c
+        = -(1 / 2) * (1 / (c 0 + 1) + 1 / (c 1 + 1)) := by
+    intro c hc
+    have hterm : ∀ s : Fin 2,
+        (1 / 2 : ℝ) * OwnershipCRRA.utility 2 (max (c s + 1) (1 / 2))
+          = -(1 / 2) * (1 / (c s + 1)) := by
+      intro s
+      rw [max_eq_left (by linarith [hc s] : (1 : ℝ) / 2 ≤ c s + 1)]
+      unfold OwnershipCRRA.utility
+      rw [ite_eq_right (by norm_num : (2 : ℝ) ≠ 1),
+        show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+      field_simp [show c s + 1 ≠ 0 by linarith [hc s]]
+    unfold crraUtility
+    rw [Fin.sum_univ_two, hterm 0, hterm 1]
+    ring
+  have htang : ∀ y a : ℝ, 0 ≤ y → 0 ≤ a →
+      1 / (a + 1) - (y - a) / (a + 1) ^ 2 ≤ 1 / (y + 1) := by
+    intro y a hy ha
+    have heq : 1 / (y + 1) - (1 / (a + 1) - (y - a) / (a + 1) ^ 2)
+        = (y - a) ^ 2 / ((a + 1) ^ 2 * (y + 1)) := by
+      field_simp
       ring
+    have hnn : (0 : ℝ) ≤ (y - a) ^ 2 / ((a + 1) ^ 2 * (y + 1)) :=
+      div_nonneg (sq_nonneg _)
+        (mul_nonneg (sq_nonneg _) (by linarith))
+    linarith
+  refine ⟨hV, stochastic_crra_equilibrium_exists hV, ?_, ?_⟩
+  · refine ⟨⟨⟨fun _ => by norm_num, by
+        rw [Fin.sum_univ_two]; norm_num⟩, fun s => by norm_num⟩, ?_⟩
+    -- Asymmetric leg. Distinct prices. Distinct demanded bundle.
+    refine ⟨⟨![4 / 5, 1 / 5], ⟨fun s => by
+        fin_cases s <;> norm_num, by
+        rw [Fin.sum_univ_two]; norm_num⟩⟩, rfl, by norm_num, ?_,
+      by norm_num⟩
+    refine ⟨⟨fun s => ⟨by fin_cases s <;> norm_num,
+        by fin_cases s <;> norm_num [witnessEconomy]⟩, ?_⟩, ?_⟩
+    · show MaximumTheorem.val ![4 / 5, 1 / 5] ![3 / 2, 4]
+        ≤ MaximumTheorem.val ![4 / 5, 1 / 5] (witnessEconomy.ω 0)
+      unfold MaximumTheorem.val
+      rw [Fin.sum_univ_two]
+      norm_num [witnessEconomy]
+    · intro y hy
+      have hy0 : 0 ≤ y 0 := (hy.1 0).1
+      have hy1 : 0 ≤ y 1 := (hy.1 1).1
+      have hbudget : 4 * y 0 + y 1 ≤ 10 := by
+        have h := hy.2
+        unfold MaximumTheorem.val at h
+        rw [Fin.sum_univ_two] at h
+        norm_num [witnessEconomy] at h
+        linarith
+      have ht0 := htang (y 0) (3 / 2) hy0 (by norm_num)
+      have ht1 := htang (y 1) 4 hy1 (by norm_num)
+      ring_nf at ht0 ht1
+      have hfrac : (3 : ℝ) / 5
+          ≤ 1 / (y 0 + 1) + 1 / (y 1 + 1) := by
+        rw [one_div, one_div, add_comm (y 0) 1, add_comm (y 1) 1]
+        linarith
+      have hUy := hutil y (fun s => (hy.1 s).1)
+      have hUc := hutil ![3 / 2, 4] (fun s => by
+        fin_cases s <;> norm_num)
+      have hUeq : witnessEconomy.U 0
+          = crraUtility 2 (fun _ => (1 / 2 : ℝ)) := rfl
+      show witnessEconomy.U 0 y ≤ witnessEconomy.U 0 ![3 / 2, 4]
+      rw [hUeq, hUy, hUc]
+      norm_num
+      have hfrac' : (3 : ℝ) / 5 ≤ (y 0 + 1)⁻¹ + (y 1 + 1)⁻¹ := by
+        simpa [one_div] using hfrac
+      linarith [hfrac']
+  · -- the endowment bundle is demanded at uniform prices
     refine ⟨fun _ _ => 2, fun i => ?_, ?_⟩
     · refine ⟨⟨fun s => ⟨by norm_num, by show (2 : ℝ) ≤ 5; norm_num⟩, ?_⟩, ?_⟩
       · show MaximumTheorem.val (fun _ => 1 / 2) (fun _ => (2 : ℝ))

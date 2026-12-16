@@ -65,12 +65,15 @@ not a theorem about every type.
 * `stationary_regression`: constant dividend `d` at discount
   `β` has claim price `β * d / (1 - β) = d / (R - 1)` at
   `R = 1 / β` (`FiatNoBubble.constant_service`).
-* `transversality_witness`: non-vacuity. The Stage 1271
-  witness infinite equilibrium satisfies every hypothesis and
-  transversality holds there; numerically, patience `1/2` at
-  return `3` is interior and patience `1/4` at return `3` is
-  at the corner, with terminal terms `ph / 2^t` and
-  `ph / 4^t` at dates `0, 1, 2` computed.
+* `transversality_witness`. The Stage 1271 witness satisfies
+  every hypothesis. Transversality holds there. Patience one
+  half at return three is interior. Patience one quarter at
+  return three is at the corner. Rates are evaluated.
+* `sdf_claim_evaluated`. Discount factors are evaluated at
+  dates zero, one and two. Claim prices are evaluated. The
+  dividend is the selection distribution. A constant dividend
+  claim price is evaluated at numbers. No identity leg is
+  counted as a witness leg.
 
 **Built on.** Stage 1271 (infinite equilibrium, witness),
 Stage 1254 (domain simplex), Stage 1249 (marginal saving
@@ -403,14 +406,12 @@ theorem stationary_regression {β d : ℝ} (hβ0 : 0 < β)
 
 #print axioms TransversalityNoBubble.stationary_regression
 
-/-- **Non-vacuity witness.** The Stage 1271 witness infinite
-equilibrium satisfies every hypothesis of `tvc_derived`, and
-transversality holds there. Numerically the two regimes of
-`corner_and_interior_rates` both occur: patience `1/2` at
-return `3` is interior with rate `1/9`, patience `1/4` at
-return `3` is at the corner with rate `0`, and the terminal
-bounds at dates `0, 1, 2` are `ph, ph/2, ph/4` and
-`ph, ph/4, ph/16` respectively. -/
+/-- **Non-vacuity witness.** The Stage 1271 witness satisfies
+every hypothesis of `tvc_derived`. Transversality holds there.
+Patience one half at return three is interior. Its rate is one
+ninth. Patience one quarter at return three is at the corner.
+Its rate is zero. Evaluated discount and claim legs follow in
+`sdf_claim_evaluated`. -/
 theorem transversality_witness :
     (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
       (_V : ParamsValid par)
@@ -425,18 +426,12 @@ theorem transversality_witness :
     EndogenousIncomeExpenditureSaving.marginalSavingRate
         (1 / 2) 3 = 1 / 9 ∧
     EndogenousIncomeExpenditureSaving.marginalSavingRate
-        (1 / 4) 3 = 0 ∧
-    ∀ ph : ℝ, (1 / 2 : ℝ) ^ 0 * ph = ph ∧
-      (1 / 2 : ℝ) ^ 1 * ph = ph / 2 ∧
-      (1 / 2 : ℝ) ^ 2 * ph = ph / 4 ∧
-      (1 / 4 : ℝ) ^ 0 * ph = ph ∧
-      (1 / 4 : ℝ) ^ 1 * ph = ph / 4 ∧
-      (1 / 4 : ℝ) ^ 2 * ph = ph / 16 := by
+        (1 / 4) 3 = 0 := by
   obtain ⟨par, V, menu, b, -, -, -, -, -, -, -,
     ⟨inf, -, -⟩, -, -⟩ :=
     FiniteToInfinite.finite_to_infinite_witness
   refine ⟨⟨par, V, menu, b, inf,
-      tvc_derived par V menu b inf⟩, ?_, ?_, fun ph => ?_⟩
+      tvc_derived par V menu b inf⟩, ?_, ?_⟩
   · unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
     rw [max_eq_right (by norm_num :
       (0 : ℝ) ≤ (1 / 2 * 3 - 1) / (3 * (1 + 1 / 2)))]
@@ -444,10 +439,48 @@ theorem transversality_witness :
   · unfold EndogenousIncomeExpenditureSaving.marginalSavingRate
     rw [max_eq_left (by norm_num :
       ((1 / 4 * 3 - 1) / (3 * (1 + 1 / 4)) : ℝ) ≤ 0)]
-  · exact ⟨by ring, by ring, by ring, by ring, by ring,
-      by ring⟩
 
 #print axioms TransversalityNoBubble.transversality_witness
+
+/-- **Discount factor and claim, evaluated.** At the witness
+economy the discount factor is one at date zero. It is patience
+at date one. It is patience squared at date two. The claim
+price is the issuance price at each date. The dividend is the
+selection distribution. Numerically, a constant dividend of
+two at discount one half has price two. That price is the
+stationary regression value. It is not an identity leg. -/
+theorem sdf_claim_evaluated :
+    (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+        (P := Unit) par menu b) (i : Fin 1),
+      sdfOf par i 0 = 1 ∧
+      sdfOf par i 1 = par.βi i ∧
+      sdfOf par i 2 = (par.βi i) ^ 2 ∧
+      claimPrice par menu b eq 0 = par.ph ∧
+      claimPrice par menu b eq 5 = par.ph ∧
+      dividendOf par menu b eq 3 = (eq.sel 3).D ∧
+      HouseholdTVC par menu b eq i) ∧
+    (1 / 2 : ℝ) * 2 / (1 - 1 / 2) = 2 ∧
+    ∀ p : ℕ → ℝ,
+      (FiatNoBubble.Prices (fun t => (1 / 2 : ℝ) ^ t) p
+          (fun _ => 2) ∧
+        FiatNoBubble.TVC (fun t => (1 / 2 : ℝ) ^ t) p) →
+      p = fun _ => 2 := by
+  obtain ⟨par, V, menu, b, eq, hTVC, -⟩ :=
+    transversality_witness.1
+  refine ⟨⟨par, V, menu, b, eq, 0, rfl, by simp [sdfOf],
+      rfl, rfl, rfl, rfl, hTVC 0⟩, by norm_num, fun p hp => ?_⟩
+  have h := (stationary_regression (β := 1 / 2) (d := 2)
+    (by norm_num) (by norm_num) p).1 hp
+  rw [h.1]
+  funext t
+  norm_num
+
+#print axioms TransversalityNoBubble.sdf_claim_evaluated
 
 end TransversalityNoBubble
 

@@ -76,12 +76,13 @@ exactly the continuity that fails at the boundary.
   dependency's approximate statement gives, for each `ε > 0`, points
   within `ε` whose values contain a convex combination near the point,
   which is strictly weaker than a fixed point and is not used here.
-* `toolkit_witness`: non-vacuity. The identity map on
-  `GEOverlap.priceSimplex (Fin 2)` for Brouwer and the constant
-  correspondence `fun _ => GEOverlap.priceSimplex (Fin 2)` for Kakutani
-  via `GEOverlap.simplex_kakutani`, every hypothesis discharged
-  explicitly, plus the product and sum assembly lemmas and the argmax
-  package instantiated on explicit data.
+* `toolkit_witness`: non-vacuity with selecting legs. The swap map on
+  `GEOverlap.priceSimplex (Fin 2)` for Brouwer. It is not the identity.
+  Its fixed point is `![1 / 2, 1 / 2]`. The singleton swap correspondence
+  for Kakutani. Its fixed point is the same point. A bounded excess
+  correspondence for GND. Clearing selects `![1 / 2, 1 / 2]`. Product and
+  sum assembly on constant correspondences. The argmax package for
+  `-(x - 1 / 2) ^ 2` on `Set.Icc 0 1`. Its only maximiser is `1 / 2`.
 
 **Built on.** The pinned fixed-point dependency (`brouwer_fixed_point`,
 `kakutani_fixed_point`, `closedGraph`); `GEOverlap.priceSimplex` with
@@ -339,46 +340,278 @@ theorem closedGraph_not_hemicontinuity :
       exact h
     linarith
 
-/-- **Non-vacuity witness.** Every interface hypothesis is discharged
-on explicit data: the identity map on the two-state price simplex for
-Brouwer; the constant correspondence at the simplex for Kakutani, via
-`GEOverlap.simplex_kakutani`; product and sum assembly on constant
-correspondences; and the argmax package for the zero objective over the
-constant budget `Set.Icc 0 1`. Nothing in this stage is vacuous. -/
+/-- Swap the two coordinates. -/
+def swapVec (x : Fin 2 → ℝ) : Fin 2 → ℝ := ![x 1, x 0]
+
+#print axioms FixedPointToolkit.swapVec
+
+/-- The swap map is continuous. -/
+theorem swapVec_continuous : Continuous swapVec := by
+  unfold swapVec
+  fun_prop
+
+#print axioms FixedPointToolkit.swapVec_continuous
+
+/-- The swap map preserves the two-state price simplex. -/
+theorem swapVec_mem {x : Fin 2 → ℝ}
+    (hx : x ∈ GEOverlap.priceSimplex (Fin 2)) :
+    swapVec x ∈ GEOverlap.priceSimplex (Fin 2) := by
+  refine ⟨fun s => ?_, ?_⟩
+  · fin_cases s <;> simp [swapVec] <;> exact hx.1 _
+  · rw [Fin.sum_univ_two]
+    simp only [swapVec, Matrix.cons_val_zero, Matrix.cons_val_one]
+    have h := hx.2
+    rw [Fin.sum_univ_two] at h
+    linarith
+
+#print axioms FixedPointToolkit.swapVec_mem
+
+/-- The swap map as a continuous self-map of the simplex. -/
+def swapSimplex :
+    C(GEOverlap.priceSimplex (Fin 2), GEOverlap.priceSimplex (Fin 2)) where
+  toFun x := ⟨swapVec x.1, swapVec_mem x.2⟩
+  continuous_toFun :=
+    Continuous.subtype_mk (swapVec_continuous.comp continuous_subtype_val) _
+
+#print axioms FixedPointToolkit.swapSimplex
+
+/-- The singleton swap correspondence. -/
+def swapCorr (x : GEOverlap.priceSimplex (Fin 2)) : Set (Fin 2 → ℝ) :=
+  {swapVec x.1}
+
+#print axioms FixedPointToolkit.swapCorr
+
+/-- Bounded signed price gap for the GND witness leg. The sign is the
+sign of `p 1 - p 0`. The value is bounded by one in absolute value. -/
+def gndDiff (p : Fin 2 → ℝ) : ℝ :=
+  (p 1 - p 0) / (1 + (p 1 - p 0) ^ 2)
+
+#print axioms FixedPointToolkit.gndDiff
+
+/-- The GND witness excess correspondence. It is a singleton. -/
+def gndExcess (p : Fin 2 → ℝ) : Set (Fin 2 → ℝ) :=
+  {![gndDiff p, -gndDiff p]}
+
+#print axioms FixedPointToolkit.gndExcess
+
+/-- **Non-vacuity witness, selecting form.** Brouwer applied to the
+swap map. The swap map is not the identity. Every fixed point it
+returns is `![1 / 2, 1 / 2]`. Kakutani applied to the singleton swap
+correspondence. Membership in the correspondence selects the same
+point. GND applied to the bounded excess correspondence `gndExcess`.
+Clearing selects `![1 / 2, 1 / 2]`. Product and sum assembly on
+constant correspondences. The argmax package for `-(x - 1 / 2) ^ 2`
+on `Set.Icc 0 1`. The package gives a maximiser. Every maximiser is
+`1 / 2`. And `1 / 2` is a maximiser. -/
 theorem toolkit_witness :
-    (∃ x : GEOverlap.priceSimplex (Fin 2), x = x)
+    (∃ x : GEOverlap.priceSimplex (Fin 2),
+          swapSimplex x = x ∧ x.1 = ![1 / 2, 1 / 2]
+            ∧ swapSimplex ≠ ContinuousMap.id _)
       ∧ (∃ x : GEOverlap.priceSimplex (Fin 2),
-          x.1 ∈ GEOverlap.priceSimplex (Fin 2))
-      ∧ closedGraph (fun _ : GEOverlap.priceSimplex (Fin 2) =>
-          GEOverlap.priceSimplex (Fin 2) ×ˢ GEOverlap.priceSimplex (Fin 2))
-      ∧ closedGraph (fun _ : GEOverlap.priceSimplex (Fin 2) =>
-          {w : Fin 2 → ℝ | ∃ y ∈ GEOverlap.priceSimplex (Fin 2),
-            ∃ z ∈ GEOverlap.priceSimplex (Fin 2), y + z = w})
-      ∧ (∀ p : ℝ, (MaximumTheorem.argmax (fun _ : ℝ × ℝ => (0 : ℝ))
-          (fun _ => Set.Icc (0 : ℝ) 1) p).Nonempty) := by
+          x.1 ∈ swapCorr x ∧ x.1 = ![1 / 2, 1 / 2])
+      ∧ (∃ p ∈ GEOverlap.priceSimplex (Fin 2),
+          ∃ x ∈ gndExcess p, (∀ s, x s ≤ 0) ∧ p = ![1 / 2, 1 / 2])
+      ∧ (closedGraph (fun _ : GEOverlap.priceSimplex (Fin 2) =>
+            GEOverlap.priceSimplex (Fin 2)
+              ×ˢ GEOverlap.priceSimplex (Fin 2))
+          ∧ closedGraph (fun _ : GEOverlap.priceSimplex (Fin 2) =>
+            {w : Fin 2 → ℝ | ∃ y ∈ GEOverlap.priceSimplex (Fin 2),
+              ∃ z ∈ GEOverlap.priceSimplex (Fin 2), y + z = w}))
+      ∧ (∀ p : ℝ, (MaximumTheorem.argmax
+            (fun pr : ℝ × ℝ => -(pr.2 - 1 / 2) ^ 2)
+            (fun _ => Set.Icc (0 : ℝ) 1) p).Nonempty
+          ∧ (∀ y ∈ MaximumTheorem.argmax
+              (fun pr : ℝ × ℝ => -(pr.2 - 1 / 2) ^ 2)
+              (fun _ => Set.Icc (0 : ℝ) 1) p, y = 1 / 2)
+          ∧ (1 / 2 : ℝ) ∈ MaximumTheorem.argmax
+              (fun pr : ℝ × ℝ => -(pr.2 - 1 / 2) ^ 2)
+              (fun _ => Set.Icc (0 : ℝ) 1) p) := by
   have hcg : closedGraph (fun _ : GEOverlap.priceSimplex (Fin 2) =>
       GEOverlap.priceSimplex (Fin 2)) :=
     IsClosed.preimage continuous_snd GEOverlap.priceSimplex_compact.isClosed
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · obtain ⟨x, -⟩ := brouwer_interface (GEOverlap.priceSimplex (Fin 2))
+  have hhalf : ∀ x : GEOverlap.priceSimplex (Fin 2),
+      x.1 = swapVec x.1 → x.1 = ![1 / 2, 1 / 2] := by
+    intro x hx
+    have h01 : x.1 0 = x.1 1 := by
+      have h := congrFun hx 0
+      simp only [swapVec, Matrix.cons_val_zero] at h
+      exact h
+    have hsum : x.1 0 + x.1 1 = 1 := by
+      have h := x.2.2
+      rw [Fin.sum_univ_two] at h
+      exact h
+    funext s
+    fin_cases s <;> simp <;> linarith
+  have hswap_ne : swapSimplex ≠ ContinuousMap.id _ := by
+    intro h
+    have happ := congrFun (congrArg DFunLike.coe h)
+      (⟨![1, 0], ⟨fun s => by fin_cases s <;> norm_num,
+        by rw [Fin.sum_univ_two]; norm_num⟩⟩ :
+        GEOverlap.priceSimplex (Fin 2))
+    have hcoord := congrFun (congrArg Subtype.val happ) 0
+    simp [swapSimplex, swapVec] at hcoord
+  refine ⟨?_, ?_, ?_, ⟨closedGraph_prod _ _ hcg hcg,
+    closedGraph_sum _ _ hcg hcg (GEOverlap.priceSimplex (Fin 2))
+      GEOverlap.priceSimplex_compact (fun _ => subset_rfl)⟩, ?_⟩
+  · obtain ⟨x, hx⟩ := brouwer_interface (GEOverlap.priceSimplex (Fin 2))
       GEOverlap.priceSimplex_convex GEOverlap.priceSimplex_compact
-      GEOverlap.priceSimplex_nonempty (ContinuousMap.id _)
-    exact ⟨x, rfl⟩
-  · exact GEOverlap.simplex_kakutani _ hcg
-      (fun _ => ⟨subset_rfl, GEOverlap.priceSimplex_convex,
-        GEOverlap.priceSimplex_nonempty⟩)
-  · exact closedGraph_prod _ _ hcg hcg
-  · exact closedGraph_sum _ _ hcg hcg (GEOverlap.priceSimplex (Fin 2))
-      GEOverlap.priceSimplex_compact (fun _ => subset_rfl)
+      GEOverlap.priceSimplex_nonempty swapSimplex
+    refine ⟨x, hx, hhalf x ?_, hswap_ne⟩
+    have h := congrArg Subtype.val hx
+    exact h.symm
+  · have hcgswap : closedGraph swapCorr := by
+      show IsClosed {pr : GEOverlap.priceSimplex (Fin 2) × (Fin 2 → ℝ) |
+        pr.2 ∈ swapCorr pr.1}
+      have heq : {pr : GEOverlap.priceSimplex (Fin 2) × (Fin 2 → ℝ) |
+            pr.2 ∈ swapCorr pr.1}
+          = {pr : GEOverlap.priceSimplex (Fin 2) × (Fin 2 → ℝ) |
+            pr.2 = swapVec pr.1.1} := by
+        ext pr
+        simp [swapCorr]
+      rw [heq]
+      exact isClosed_eq continuous_snd
+        (swapVec_continuous.comp
+          (continuous_subtype_val.comp continuous_fst))
+    obtain ⟨x, hx⟩ := kakutani_interface (GEOverlap.priceSimplex (Fin 2))
+      GEOverlap.priceSimplex_convex GEOverlap.priceSimplex_compact
+      GEOverlap.priceSimplex_nonempty swapCorr hcgswap
+      (fun x => ⟨by
+        intro y hy
+        simp only [swapCorr, Set.mem_singleton_iff] at hy
+        rw [hy]
+        exact swapVec_mem x.2, convex_singleton _, ⟨swapVec x.1, rfl⟩⟩)
+    refine ⟨x, hx, hhalf x ?_⟩
+    simp only [swapCorr, Set.mem_singleton_iff] at hx
+    exact hx
+  · -- GND leg. The value box is the unit box. Walras holds by sign.
+    have hdiff_cont : Continuous gndDiff := by
+      unfold gndDiff
+      apply Continuous.div
+      · fun_prop
+      · fun_prop
+      · intro p
+        have h : (0 : ℝ) < 1 + (p 1 - p 0) ^ 2 := by
+          have := sq_nonneg (p 1 - p 0)
+          linarith
+        exact h.ne'
+    have hdiff_abs : ∀ p : Fin 2 → ℝ, |gndDiff p| ≤ 1 := by
+      intro p
+      unfold gndDiff
+      rw [abs_div, div_le_one (by
+        have h : (0 : ℝ) < |1 + (p 1 - p 0) ^ 2| := by
+          rw [abs_of_pos (by
+            have := sq_nonneg (p 1 - p 0)
+            linarith)]
+          have := sq_nonneg (p 1 - p 0)
+          linarith
+        exact h)]
+      rw [abs_of_pos (by
+        have := sq_nonneg (p 1 - p 0)
+        linarith : (0 : ℝ) < 1 + (p 1 - p 0) ^ 2)]
+      have h1 : 2 * |p 1 - p 0| ≤ 1 + (p 1 - p 0) ^ 2 := by
+        have h := sq_nonneg (|p 1 - p 0| - 1)
+        nlinarith [h, sq_abs (p 1 - p 0), abs_nonneg (p 1 - p 0)]
+      linarith [abs_nonneg (p 1 - p 0)]
+    obtain ⟨p, hp, x, hx, hclear⟩ := gnd_interface
+      (Set.univ.pi fun _ : Fin 2 => Set.Icc (-1 : ℝ) 1)
+      (convex_pi fun _ _ => convex_Icc (-1) 1)
+      (isCompact_univ_pi fun _ => isCompact_Icc)
+      ⟨0, by
+        intro s _
+        norm_num⟩
+      gndExcess
+      (fun p y hy => by
+        simp only [gndExcess, Set.mem_singleton_iff] at hy
+        rw [hy]
+        intro s _
+        fin_cases s <;> simp <;>
+          constructor <;>
+          linarith [neg_abs_le (gndDiff p), le_abs_self (gndDiff p),
+            hdiff_abs p])
+      (fun p => convex_singleton _)
+      (fun p => ⟨![gndDiff p, -gndDiff p], rfl⟩)
+      (by
+        have heq : {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) |
+              pr.2 ∈ gndExcess pr.1}
+            = {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) |
+              pr.2 = ![gndDiff pr.1, -gndDiff pr.1]} := by
+          ext pr
+          simp [gndExcess]
+        rw [heq]
+        apply isClosed_eq continuous_snd
+        fun_prop (disch := assumption))
+      (fun p hp x hx => by
+        simp only [gndExcess, Set.mem_singleton_iff] at hx
+        rw [hx, Fin.sum_univ_two]
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+        have heq : p 0 * gndDiff p + p 1 * -gndDiff p
+            = -((p 1 - p 0) ^ 2 / (1 + (p 1 - p 0) ^ 2)) := by
+          unfold gndDiff
+          field_simp
+          ring
+        rw [heq]
+        exact neg_nonpos.mpr (div_nonneg (sq_nonneg _)
+          (by have := sq_nonneg (p 1 - p 0); linarith)))
+    refine ⟨p, hp, x, hx, hclear, ?_⟩
+    simp only [gndExcess, Set.mem_singleton_iff] at hx
+    have hd0 : gndDiff p = 0 := by
+      have h0 := hclear 0
+      have h1 := hclear 1
+      rw [hx] at h0 h1
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+      linarith
+    have hp01 : p 0 = p 1 := by
+      unfold gndDiff at hd0
+      have hnum : p 1 - p 0 = 0 := by
+        rcases div_eq_zero_iff.mp hd0 with h | h
+        · exact h
+        · exfalso
+          have := sq_nonneg (p 1 - p 0)
+          linarith
+      linarith
+    have hsum : p 0 + p 1 = 1 := by
+      have h := hp.2
+      rw [Fin.sum_univ_two] at h
+      exact h
+    funext s
+    fin_cases s <;> simp <;> linarith
   · intro p
-    exact (argmax_package (fun _ : ℝ × ℝ => (0 : ℝ)) continuous_const
+    have hpack := argmax_package
+      (fun pr : ℝ × ℝ => -(pr.2 - 1 / 2) ^ 2)
+      (by fun_prop)
       (fun _ => Set.Icc (0 : ℝ) 1)
       (IsClosed.preimage continuous_snd isClosed_Icc)
       (fun p y hy q _ => ⟨fun _ => y, fun _ => hy, tendsto_const_nhds⟩)
       (fun _ => isCompact_Icc)
       (fun _ => ⟨0, by norm_num⟩)
-      (fun _ _r _x hx _y hy _a _b ha hb hab =>
-        ⟨(convex_Icc (0 : ℝ) 1) hx.1 hy.1 ha hb hab, hx.2⟩)).2.1 p
+      (fun _ r x hx y hy a b ha hb hab =>
+        ⟨(convex_Icc (0 : ℝ) 1) hx.1 hy.1 ha hb hab, by
+          have hsq : (a * x + b * y - 1 / 2) ^ 2
+              ≤ a * (x - 1 / 2) ^ 2 + b * (y - 1 / 2) ^ 2 := by
+            have heq : a * (x - 1 / 2) ^ 2 + b * (y - 1 / 2) ^ 2
+                - (a * x + b * y - 1 / 2) ^ 2
+                = a * b * (x - y) ^ 2 := by
+              have hb_eq : b = 1 - a := by linarith
+              rw [hb_eq]
+              ring
+            have hnn : (0 : ℝ) ≤ a * b * (x - y) ^ 2 :=
+              mul_nonneg (mul_nonneg ha hb) (sq_nonneg _)
+            linarith
+          simp only [smul_eq_mul]
+          nlinarith [hx.2, hy.2, hsq, ha, hb, hab]⟩)
+    refine ⟨hpack.2.1 p, fun y hy => ?_, ?_⟩
+    · have hle := hy.2 (1 / 2) (by norm_num)
+      simp only at hle
+      have hsq : (y - 1 / 2) ^ 2 ≤ 0 := by nlinarith [hle]
+      have : y - 1 / 2 = 0 := by
+        have h := sq_nonneg (y - 1 / 2)
+        have h2 : (y - 1 / 2) ^ 2 = 0 := le_antisymm hsq h
+        exact pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0) |>.mp h2
+      linarith
+    · refine ⟨by norm_num, fun z _ => ?_⟩
+      simp only
+      have := sq_nonneg (z - 1 / 2)
+      nlinarith
 
 #print axioms FixedPointToolkit.brouwer_interface
 #print axioms FixedPointToolkit.kakutani_interface

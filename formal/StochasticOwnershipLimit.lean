@@ -7,6 +7,7 @@ import StochasticOwnership
 import EqualPatienceFrozen
 import CaptureConcentration
 import StochasticContextFromChoices
+import ConstrainedShares
 
 /-!
 # Stochastic ownership limit: luck concentrates (Stage 1282)
@@ -296,6 +297,77 @@ theorem floor_blocks_luck {f : ℝ} (hf : 1 / 3 < f) :
 
 #print axioms StochasticOwnershipLimit.floor_blocks_luck
 
+/-- **Floor mechanism composed with luck.** The luck return profile
+is used as the saving profile in `ConstrainedShares.stepK`. The
+saving step is the luck step. Issuance then applies the equal
+grant floor. In general every share is at least
+`(1 - lam) * γ / 2 / (1 + γ)`. At `γ = 1` and `lam = 0` the
+split is `![7 / 12, 5 / 12]` in state `0`. It is the swap in
+state `1`. Every share is at least `1 / 4`. Herfindahl is
+`37 / 72`. This is below the no-floor `5 / 9`. It is above the
+initial `1 / 2`. One step dampens concentration. It does not
+erase it. -/
+theorem floor_mechanism_dampens_luck :
+    (∀ (γ lam : ℝ) (s : Fin 2), 0 ≤ γ → 0 ≤ lam → lam ≤ 1 →
+        ∀ i : Fin 2,
+          (1 - lam) * γ / 2 / (1 + γ)
+            ≤ ConstrainedShares.stepK γ lam (luckReturns s)
+              luckStart i)
+      ∧ ∀ s : Fin 2,
+        ConstrainedShares.stepK 1 0 (luckReturns s) luckStart
+            = (if s = 0 then ![7 / 12, 5 / 12]
+              else ![5 / 12, 7 / 12])
+          ∧ (∀ i : Fin 2, (1 : ℝ) / 4
+              ≤ ConstrainedShares.stepK 1 0 (luckReturns s)
+                luckStart i)
+          ∧ CaptureConcentration.herf
+              (ConstrainedShares.stepK 1 0 (luckReturns s)
+                luckStart) = 37 / 72
+          ∧ CaptureConcentration.herf
+              (ConstrainedShares.stepK 1 0 (luckReturns s)
+                luckStart) < 5 / 9 := by
+  refine ⟨fun γ lam s hγ hl0 hl1 i => ?_, fun s => ?_⟩
+  · have hfloor := VotedOwnership.equal_part_floor γ lam
+      (ConstrainedShares.saveStep (luckReturns s) luckStart)
+      hγ hl0
+      (ConstrainedShares.saveStep_nonneg _ _
+        (fun j => by fin_cases s <;> fin_cases j <;>
+          norm_num [luckReturns])
+        (fun j => by fin_cases j <;> norm_num [luckStart])) i
+    have hcard : (Fintype.card (Fin 2) : ℝ) = 2 := by norm_num
+    rw [hcard] at hfloor
+    exact hfloor
+  · have hs : s = 0 ∨ s = 1 := Fin.exists_fin_two.mp ⟨s, rfl⟩
+    obtain rfl | rfl := hs
+    · have heq : ConstrainedShares.stepK 1 0 (luckReturns 0)
+          luckStart = ![7 / 12, 5 / 12] := by
+        funext i
+        fin_cases i <;> norm_num [ConstrainedShares.stepK,
+          ConstrainedShares.saveStep, VotedOwnership.issue,
+          luckReturns, luckStart, Fin.sum_univ_two]
+      refine ⟨by simp [heq], fun i => ?_, ?_, ?_⟩
+      · rw [heq]
+        fin_cases i <;> norm_num
+      · rw [heq]
+        norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+      · rw [heq]
+        norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+    · have heq : ConstrainedShares.stepK 1 0 (luckReturns 1)
+          luckStart = ![5 / 12, 7 / 12] := by
+        funext i
+        fin_cases i <;> norm_num [ConstrainedShares.stepK,
+          ConstrainedShares.saveStep, VotedOwnership.issue,
+          luckReturns, luckStart, Fin.sum_univ_two]
+      refine ⟨by simp [heq], fun i => ?_, ?_, ?_⟩
+      · rw [heq]
+        fin_cases i <;> norm_num
+      · rw [heq]
+        norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+      · rw [heq]
+        norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+
+#print axioms StochasticOwnershipLimit.floor_mechanism_dampens_luck
+
 /-- **Deterministic regression.** Equal realised returns
 freeze the stochastic map; Stage 436 pro-rata issuance
 freezes its exhibit on every path; the Stage 1258 equal-
@@ -350,9 +422,12 @@ theorem luck_witness :
                 par b (sd.state s) (sd.sel s))
             ∧ StochasticContextFromChoices.PathwiseConsistent
                 par b sd
-            ∧ ∀ s, 0
-                < (StochasticContextFromChoices.ctxOfStochastic
-                    par sd s).expenditure)
+            ∧ ((∀ s, 0
+                  < (StochasticContextFromChoices.ctxOfStochastic
+                      par sd s).expenditure)
+                ∧ sd.state 0 ≠ sd.state 1
+                ∧ ¬ StochasticContextFromChoices.PathwiseConsistent
+                  par b ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩))
       ∧ VotedOwnership.Simplex luckStart
       ∧ (∀ s i, 0 < luckReturns s i)
       ∧ (∀ s, 0 < ∑ j, luckStart j * luckReturns s j)

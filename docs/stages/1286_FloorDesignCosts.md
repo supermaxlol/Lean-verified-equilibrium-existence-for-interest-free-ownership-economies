@@ -96,3 +96,14 @@ legs `.2.1` / `.2.2.1`, `grant_exit_capital` aggregate leg `.2.1`);
 `Classical.arbitrary I` for the levy zero-share index;
 unused-import lint if any import resolves only transitively (all
 imports used by qualified name).
+
+## Stricter audit fix
+
+Old name: `no_output_cost_at_fixed_aggregates`. New name: `scalar_pool_payout_invariance`.
+It is scalar pool arithmetic only. It is not an output theorem.
+Witness now applies `floor_lowers_aggPatience` at witness numbers.
+Witness now applies `output_cost_conditional` at witness numbers.
+Old ratio arithmetic `9 / 10` and `27 / 20` is removed. Capital ratio is `81 / 100`.
+Consumption-share factor is `3 / 2`. Product is `243 / 200`.
+Identification of saving share with aggregate patience remains supplied.
+Status remains PARTIAL. Welfare sign remains criterion dependent.

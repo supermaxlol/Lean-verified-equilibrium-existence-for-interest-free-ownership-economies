@@ -1096,6 +1096,65 @@ theorem equilibrium_witness :
 
 #print axioms EndogenousFiniteHorizonExistence.equilibrium_witness
 
+/-- **NEGATIVE: the initial state must lie in the domain.**
+The good set is closed. The floors are positive. The initial
+state has goods capital below the domain floor. It is outside
+the domain and outside the good set. No finite-horizon
+equilibrium starts there. No infinite domain path starts
+there. -/
+theorem initial_outside_domain_no_equilibrium :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (Good : Set (ESCBookBudgetDynamics.EndogenousState (Fin 1)
+        Unit (Fin 1)))
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      GoodStates par menu b Good ∧ 0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
+      s0.K = b.Kmin - 1 ∧
+      s0 ∉ InvariantDomainAndTruncation.InvariantStates par menu b ∧
+      s0 ∉ Good ∧
+      ¬ (∀ T : ℕ, ∃ eq : EndogenousEquilibrium (P := Unit) par
+          menu b T, eq.state 0 = s0) ∧
+      ¬ ∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → DerivedSelection (Fin 1)),
+          state 0 = s0 ∧ ∀ t : ℕ,
+            state t ∈ InvariantDomainAndTruncation.InvariantStates
+              par menu b ∧ DerivedRegime par b (state t) (sel t) := by
+  obtain ⟨par, V, menu, b, Good, s, sel, hGood, -, hbK, hbKc,
+    -, -, -, -, -, -, -⟩ := equilibrium_witness
+  refine ⟨par, V, menu, b, Good,
+    {s with toDynamicState :=
+      {s.toDynamicState with K := b.Kmin - 1}},
+    hGood, hbK, hbKc, rfl, ?_, ?_, ?_, ?_⟩
+  · intro h
+    have hK := h.1
+    simp only [] at hK
+    linarith
+  · intro h
+    have hdom := (hGood _ h).1
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+  · intro h
+    obtain ⟨eq, heq⟩ := h 0
+    have hdom := eq.inDomain 0 (le_refl 0)
+    rw [heq] at hdom
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+  · rintro ⟨state, sel, h0, hpath⟩
+    have hdom := (hpath 0).1
+    rw [h0] at hdom
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+
+#print axioms EndogenousFiniteHorizonExistence.initial_outside_domain_no_equilibrium
+
 end EndogenousFiniteHorizonExistence
 
 end

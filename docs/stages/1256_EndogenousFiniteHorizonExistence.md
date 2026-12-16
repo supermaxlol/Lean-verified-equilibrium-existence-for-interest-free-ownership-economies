@@ -125,3 +125,7 @@ acceptance/boundary bundles (`hcons_unsatisfiable`,
 transitively (both used by qualified name). Witness arithmetic
 adapted from the Stage 1255 witness proof with `θ = 2/7`,
 `D = 1/2`, `alloc = 1/2`.
+
+## Stricter audit fix
+
+`initial_outside_domain_no_equilibrium` starts below the goods capital floor. The good set is closed. No equilibrium or domain path starts there. Status remains PARTIAL.

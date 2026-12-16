@@ -108,3 +108,13 @@ component indices into `majority_cycle`, `appeal_theatre`,
 `cap_not_decentralisation` conjunctions (checked against
 statements). All cited names grep-verified in `formal/`.
 Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Stricter audit fix
+
+New path: `safeguardedCyclePath`. It visits A, B, C in turn.
+New NEGATIVE: `floor_not_stability_nonabsorbing_NEGATIVE`.
+It bundles safeguarded cycle legs with non-absorption. Path stays in safeguarded set.
+`floor_not_stability` statement is unchanged. A downstream file spells that exact type.
+Witness now has a nonconstant absorbing path. It moves A to B, then stays at B.
+Headline theorem is applied to that path. Non-paralysis and stabilising legs are exported.
+Status remains PARTIAL. Floor maintenance remains supplied.

@@ -78,3 +78,14 @@ the `Simplex` witness; transitive name resolution for the Stage 1279
 witness type ascription; unused-import lint if any import resolves only
 transitively. Proofs are otherwise elementary arithmetic and direct
 citations. Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Stricter audit fix
+
+New theorem: `floor_mechanism_dampens_luck`.
+Luck returns are the saving profile in `ConstrainedShares.stepK`. Issuance floor then applies.
+General floor bound is `(1 - lam) * gamma / 2 / (1 + gamma)`.
+At `gamma = 1`, `lam = 0`, split is `![7 / 12, 5 / 12]` or swap.
+Herfindahl is `37 / 72`. No-floor value is `5 / 9`. Initial value is `1 / 2`.
+One step dampens luck. It does not erase luck. Long-run floor design stays later work.
+`luck_witness` spelled type now matches distinct-state Stage 1279 witness.
+Status remains PARTIAL.

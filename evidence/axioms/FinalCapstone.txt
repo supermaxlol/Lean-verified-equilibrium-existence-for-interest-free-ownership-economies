@@ -9,9 +9,7 @@
 'FinalCapstone.witnessMenu2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinalCapstone.witnessState2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinalCapstone.infinite_assumptions_witness2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinalCapstone.StochasticTwoAgentWitness.assumptions_two_agent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'FinalCapstone.StochasticTwoAgentWitness.assumptions_two_agent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinalCapstone.gov2C0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinalCapstone.gov2C1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinalCapstone.gov2C1_ne_gov2C0' depends on axioms: [propext, Classical.choice, Quot.sound]

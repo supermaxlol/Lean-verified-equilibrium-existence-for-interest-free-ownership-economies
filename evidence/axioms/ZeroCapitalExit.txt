@@ -11,3 +11,4 @@
 'ZeroCapitalExit.exit_not_insurance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroCapitalExit.grant_dilutes_incumbents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroCapitalExit.zero_exit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCapitalExit.floor_exit_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

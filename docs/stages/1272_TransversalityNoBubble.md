@@ -72,3 +72,12 @@ consumption-path discounting; claim-price formation away from
 - `field_simp` in the sufficiency bound and stationary form;
   `squeeze_zero_norm` shape follows repo usage.
 - Unused-import lint: all five imports used by qualified name.
+
+## Stricter audit fix
+
+Identity terminal-bound legs are removed from the witness.
+`sdf_claim_evaluated` adds evaluated legs.
+Discount factors are evaluated at dates zero, one and two.
+Claim price and dividend are evaluated.
+A constant dividend price is evaluated at numbers.
+Status remains PARTIAL.

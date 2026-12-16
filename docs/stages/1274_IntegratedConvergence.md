@@ -88,3 +88,16 @@ economy.
 - Section-implicit citations supplied by name where needed
   (`goods_log_gap`, `converges`, `stability_region`,
   `clearing_not_stability` with `M`).
+
+## Priority 1 and 3 fix
+
+Nonconstant component witness added. `gap_tendsto_witness` uses the path one plus one half to the date. It proves convergence to one. A nonconstant full basin path remains OPEN. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`convergence_witness_nonconstant` is a full basin witness.
+Cash varies and decays to stationary cash.
+The allocation rule is nonconstant.
+Goods capital stays constant in the witness.
+A goods-capital-varying basin path is OPEN.
+Status remains PARTIAL.

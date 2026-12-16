@@ -60,3 +60,13 @@ counted from statement. Imports: EndogenousFiniteHorizonExistence,
 StationaryPartialDepreciationComputeGE (1175/1131 names arrive
 transitively; unused-import lint possible if checker wants
 direct imports for qualified names used only via those).
+
+## Stricter audit fix
+
+Identity legs are removed from `stationary_balances`.
+Spending share, caps and labour aggregation replace them.
+`stationary_not_free_witness` inhabits the NEGATIVE.
+Zero saving does not fund replacement at explicit numbers.
+Unequal patience shares are not fixed under full sale.
+The wage boundary is evaluated at a separate instance.
+Status remains PARTIAL.

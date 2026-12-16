@@ -152,3 +152,14 @@ joins; no single economy at panel numbers is claimed.
   variable index, defeq transfers (regime at challenger
   state, package defeq across blocks), and `rfl` legs
   through let-bound basin/stationary objects.
+
+## Stricter audit fix
+
+Acceptance panel now spells full concentration leg from Stage 1284.
+Acceptance panel now spells headline, `p = 0` exclusion, and moving invariant law from Stage 1287.
+Acceptance panel now spells nonconstant absorbing path from Stage 1289.
+Boundaries now add no-self-beats and empty decisive negative quota legs.
+Boundaries now add safeguarded cycle non-absorption leg.
+Final witness now exports pathwise consistency, grid law, Markov equilibrium existence, absorption, and full concentration.
+Concentration is a separate panel leg. It is not identified with the joint economy.
+Status remains PARTIAL. No complete economy claim. Retained opens stand.

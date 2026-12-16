@@ -545,6 +545,505 @@ theorem domain_regressions :
 
 #print axioms InvariantDomainAndTruncation.domain_regressions
 
+/-- Successor witness parameters. One household type. One input.
+One operator type. Unit cost is one. -/
+def successorWitnessParams :
+    ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1) :=
+  ⟨⟨fun _ => 1, fun _ => 2, fun _ => 0, fun _ => 1 / 2, 0, 8,
+      1 / 4, 1 / 2, 1 / 2, 0, 0, 1, fun _ => 1⟩,
+    1 / 4, 1 / 2, 0, 0, 1 / 4, 2, 1, 1, fun _ => 1 / 2,
+    fun _ => 1, fun _ => 1, 0⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessParams
+
+/-- Successor witness menu. Singleton constitution and access
+regime. Identity agendas. Zero payoff channels. -/
+def successorWitnessMenu :
+    GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1) :=
+  ⟨{⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩}, {⟨∅, ∅, 1 / 2, 0⟩},
+    id, id, fun _ => 0, fun _ => 0, fun _ => 0⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessMenu
+
+/-- Successor witness bounds. -/
+def successorWitnessBounds : DomainBounds :=
+  ⟨1, 4, 1, 2, 0, 0⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessBounds
+
+/-- Successor witness state. Unit stocks. Full ownership.
+Hours are one quarter. Budget, book and dated stocks are zero
+apart from the serviceable slice. -/
+def successorWitnessState :
+    ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit (Fin 1) :=
+  ⟨⟨1, 1, fun _ => 1, fun _ => 1 / 4,
+      ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+        fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+        0, 0⟩,
+      ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+      ⟨∅, ∅, 1 / 2, 0⟩,
+      ⟨(), (), 0, 0, fun _ => [], fun _ => DisputeFinality.init⟩⟩,
+    ⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessState
+
+/-- Successor witness selection. Labour is one quarter.
+Investment replaces depreciation and outflow. -/
+def successorWitnessSelection : Selection :=
+  ⟨1 / 4, 1 / 2, 1 / 2, 0, 0⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessSelection
+
+/-- Successor witness clearing quantities. All bills are zero.
+The serviceable slice is one. -/
+def successorWitnessQuantities :
+    ESCBookBudgetDynamics.ClearingQuantities (Fin 1) :=
+  ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    fun _ => 1, [], DisputeFinality.init⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitnessQuantities
+
+/-- Cash floor bounds. The cash floor is six. -/
+def cashFloorBounds : DomainBounds :=
+  ⟨1, 4, 1, 2, 6, 0⟩
+
+#print axioms InvariantDomainAndTruncation.cashFloorBounds
+
+/-- Cash floor state. Cash is ten. Reserve is five. -/
+def cashFloorState :
+    ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit (Fin 1) :=
+  ⟨successorWitnessState.toDynamicState,
+    ⟨10, 5, 0, 0, fun _ => 1, [], DisputeFinality.init⟩⟩
+
+#print axioms InvariantDomainAndTruncation.cashFloorState
+
+/-- Cash floor quantities. Distributions are five.
+The reserve draw is five. Other bills are zero. -/
+def cashFloorQuantities :
+    ESCBookBudgetDynamics.ClearingQuantities (Fin 1) :=
+  ⟨0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 5, 0, 0, 0,
+    fun _ => 1, [], DisputeFinality.init⟩
+
+#print axioms InvariantDomainAndTruncation.cashFloorQuantities
+
+/-- Successor witness parameters are valid. -/
+theorem successorWitness_valid :
+    ParamsValid successorWitnessParams :=
+  ⟨⟨fun _ => by norm_num [successorWitnessParams],
+      fun _ => by norm_num [successorWitnessParams],
+      fun _ => by norm_num [successorWitnessParams],
+      fun _ => by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      by norm_num [successorWitnessParams],
+      ⟨fun _ => by norm_num [successorWitnessParams],
+        by simp [successorWitnessParams]⟩⟩,
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by unfold outflowRate; norm_num [successorWitnessParams],
+    by unfold outflowRate; norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    fun _ => by norm_num [successorWitnessParams],
+    fun _ => by norm_num [successorWitnessParams],
+    fun _ => by norm_num [successorWitnessParams],
+    fun _ => by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams],
+    by norm_num [successorWitnessParams]⟩
+
+#print axioms InvariantDomainAndTruncation.successorWitness_valid
+
+/-- Successor witness state is adequate. Firm demand is one.
+Compute stock is one. -/
+theorem successorWitness_adequate :
+    Adequate successorWitnessParams successorWitnessState := by
+  have hpow : ((1 / 4 : ℝ)) ^ (1 / 2 : ℝ) = 1 / 2 := by
+    rw [show (1 / 4 : ℝ) = ((1 / 2 : ℝ)) ^ 2 by norm_num,
+      ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+      show ((2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one]
+  have hucost : JointComputeFactorChoice.unitCost
+      successorWitnessParams.q successorWitnessParams.a = 1 := by
+    unfold JointComputeFactorChoice.unitCost
+    simp [successorWitnessParams]
+  have hlabour : labourOf successorWitnessParams
+      successorWitnessState = 1 / 4 := by
+    unfold labourOf
+    simp [successorWitnessParams, successorWitnessState]
+  unfold Adequate
+  rw [hlabour, hucost]
+  show FirmOptimalComputeDemand.Cstar 8 (1 / 4) (1 / 4) 1 (1 / 4) 1
+    ≤ 1
+  unfold FirmOptimalComputeDemand.Cstar
+    FirmOptimalComputeDemand.base
+  show ((1 / 4 : ℝ) * (8 * (1 : ℝ) ^ (1 / 4 : ℝ)
+      * (1 / 4 : ℝ) ^ (1 - 1 / 4 - 1 / 4)) / 1)
+    ^ (1 / (1 - 1 / 4 : ℝ)) ≤ 1
+  rw [show (1 : ℝ) - 1 / 4 - 1 / 4 = 1 / 2 by norm_num, hpow]
+  norm_num
+
+#print axioms InvariantDomainAndTruncation.successorWitness_adequate
+
+/-- Successor witness state lies in the domain. -/
+theorem successorWitness_mem :
+    successorWitnessState ∈ InvariantStates successorWitnessParams
+      successorWitnessMenu successorWitnessBounds := by
+  refine ⟨by norm_num [successorWitnessBounds, successorWitnessState],
+    by norm_num [successorWitnessBounds, successorWitnessState],
+    by norm_num [successorWitnessBounds, successorWitnessState],
+    by norm_num [successorWitnessBounds, successorWitnessState],
+    successorWitness_adequate,
+    ⟨fun _ => by norm_num [successorWitnessState],
+      by simp [successorWitnessState]⟩,
+    by norm_num [successorWitnessBounds, successorWitnessState],
+    by norm_num [successorWitnessBounds, successorWitnessState],
+    by norm_num [successorWitnessState],
+    by norm_num [successorWitnessState],
+    Finset.mem_singleton_self _, Finset.mem_singleton_self _,
+    ⟨by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState],
+      by norm_num [successorWitnessState]⟩,
+    ?_, fun _ => by norm_num [successorWitnessParams]⟩
+  funext t
+  simp [successorWitnessState, RecognisedReceipts.receipts,
+    RecognisedReceipts.settledDone, RecognisedReceipts.settledOutage,
+    EscPrimitives.triggered, RightsObligations.total]
+
+#print axioms InvariantDomainAndTruncation.successorWitness_mem
+
+/-- Cash floor state lies in its domain. Cash is ten.
+The cash floor is six. Reserve is five. -/
+theorem cashFloor_mem :
+    cashFloorState ∈ InvariantStates successorWitnessParams
+      successorWitnessMenu cashFloorBounds := by
+  refine ⟨by norm_num [cashFloorBounds, cashFloorState,
+      successorWitnessState],
+    by norm_num [cashFloorBounds, cashFloorState,
+      successorWitnessState],
+    by norm_num [cashFloorBounds, cashFloorState,
+      successorWitnessState],
+    by norm_num [cashFloorBounds, cashFloorState,
+      successorWitnessState],
+    successorWitness_adequate,
+    ⟨fun _ => by norm_num [cashFloorState, successorWitnessState],
+      by simp [cashFloorState, successorWitnessState]⟩,
+    by norm_num [cashFloorBounds, cashFloorState],
+    by norm_num [cashFloorBounds, cashFloorState],
+    by norm_num [cashFloorState],
+    by norm_num [cashFloorState],
+    Finset.mem_singleton_self _, Finset.mem_singleton_self _,
+    ⟨by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState],
+      by norm_num [cashFloorState, successorWitnessState]⟩,
+    ?_, fun _ => by norm_num [successorWitnessParams]⟩
+  funext t
+  simp [cashFloorState, successorWitnessState,
+    RecognisedReceipts.receipts, RecognisedReceipts.settledDone,
+    RecognisedReceipts.settledOutage, EscPrimitives.triggered,
+    RightsObligations.total]
+
+#print axioms InvariantDomainAndTruncation.cashFloor_mem
+
+/-- **Successor preservation witness.** Every hypothesis of
+`successor_preserves_domain` holds at the explicit instance.
+The successor stocks are the dated-stock update. The headline
+gives domain membership at the successor. -/
+theorem successor_preserves_domain_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : DomainBounds)
+      (s s' : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1))
+      (sel : Selection) (ψ : ℝ)
+      (q : ESCBookBudgetDynamics.ClearingQuantities (Fin 1)),
+      s ∈ InvariantStates par menu b ∧
+      StepWith par sel s.toDynamicState s'.toDynamicState ∧
+      0 ≤ sel.γi ∧
+      (par.δ * b.Kmin ≤ sel.invG ∧ sel.invG ≤ par.δ * b.Kmax) ∧
+      (outflowRate par * b.Kcmin ≤ sel.invC ∧
+        sel.invC ≤ outflowRate par * b.Kcmax) ∧
+      Adequate par s' ∧
+      s'.stocks = ESCBookBudgetDynamics.stepStocks ψ q s.stocks ∧
+      q.reserveIn - q.reserveDraw
+        ≤ ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      q.reserveDraw ≤ s.stocks.reserve + q.reserveIn ∧
+      -(s.stocks.cash - s.stocks.reserve)
+        ≤ ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      q.escrowOut ≤ s.stocks.escrow + q.escrowIn ∧
+      b.cashMin ≤ s.stocks.cash
+        + ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      b.reserveMin ≤ s.stocks.reserve + q.reserveIn
+        - q.reserveDraw ∧
+      (s'.constitution
+          = (GovernanceFeedbackAndAmendment.ruleSuccessor menu s.x
+              s.constitution s.access).1 ∧
+        s'.access
+          = (GovernanceFeedbackAndAmendment.ruleSuccessor menu s.x
+              s.constitution s.access).2) ∧
+      0 ≤ b.reserveMin ∧
+      (∀ c' ∈ menu.constitutions, ∀ r' ∈ menu.accessRegimes,
+        ComputeFeasibleStateInvariant.GovRanges c' r') ∧
+      s' ∈ InvariantStates par menu b := by
+  have hstep : StepWith successorWitnessParams
+      successorWitnessSelection successorWitnessState.toDynamicState
+      successorWitnessState.toDynamicState := by
+    refine ⟨by simp [successorWitnessParams, successorWitnessState,
+        successorWitnessSelection],
+      by norm_num [successorWitnessParams, successorWitnessState,
+        successorWitnessSelection],
+      by norm_num [outflowRate, successorWitnessParams,
+        successorWitnessState, successorWitnessSelection],
+      ?_, Or.inl rfl, rfl, rfl, Or.inl rfl, Or.inl rfl⟩
+    funext i
+    fin_cases i
+    simp [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+      VotedOwnership.issue, successorWitnessParams,
+      successorWitnessState, successorWitnessSelection]
+  have hranges : ∀ c' ∈ successorWitnessMenu.constitutions,
+      ∀ r' ∈ successorWitnessMenu.accessRegimes,
+        ComputeFeasibleStateInvariant.GovRanges c' r' := by
+    intro c' hc' r' hr'
+    unfold successorWitnessMenu at hc' hr'
+    rw [Finset.mem_singleton] at hc' hr'
+    subst hc'
+    subst hr'
+    exact ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  have hgov : successorWitnessState.constitution
+        = (GovernanceFeedbackAndAmendment.ruleSuccessor
+            successorWitnessMenu successorWitnessState.x
+            successorWitnessState.constitution
+            successorWitnessState.access).1 ∧
+      successorWitnessState.access
+        = (GovernanceFeedbackAndAmendment.ruleSuccessor
+            successorWitnessMenu successorWitnessState.x
+            successorWitnessState.constitution
+            successorWitnessState.access).2 := by
+    unfold GovernanceFeedbackAndAmendment.ruleSuccessor
+      successorWitnessMenu
+    split_ifs <;> exact ⟨rfl, rfl⟩
+  refine ⟨successorWitnessParams, successorWitness_valid,
+    successorWitnessMenu, successorWitnessBounds,
+    successorWitnessState,
+    ⟨successorWitnessState.toDynamicState,
+      ESCBookBudgetDynamics.stepStocks 0 successorWitnessQuantities
+        successorWitnessState.stocks⟩,
+    successorWitnessSelection, 0, successorWitnessQuantities,
+    successorWitness_mem, hstep, by norm_num [successorWitnessSelection],
+    ⟨by norm_num [successorWitnessParams, successorWitnessBounds,
+        successorWitnessSelection],
+      by norm_num [successorWitnessParams, successorWitnessBounds,
+        successorWitnessSelection]⟩,
+    ⟨by norm_num [outflowRate, successorWitnessParams,
+        successorWitnessBounds, successorWitnessSelection],
+      by norm_num [outflowRate, successorWitnessParams,
+        successorWitnessBounds, successorWitnessSelection]⟩,
+    successorWitness_adequate, rfl,
+    by norm_num [successorWitnessQuantities,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [successorWitnessQuantities, successorWitnessState],
+    by norm_num [successorWitnessQuantities, successorWitnessState,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [successorWitnessQuantities, successorWitnessState],
+    by norm_num [successorWitnessBounds, successorWitnessState,
+      successorWitnessQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [successorWitnessBounds, successorWitnessState,
+      successorWitnessQuantities],
+    hgov, by norm_num [successorWitnessBounds], hranges, ?_⟩
+  exact successor_preserves_domain successorWitnessParams
+    successorWitness_valid successorWitnessMenu
+    successorWitnessBounds successorWitnessState
+    ⟨successorWitnessState.toDynamicState,
+      ESCBookBudgetDynamics.stepStocks 0 successorWitnessQuantities
+        successorWitnessState.stocks⟩
+    successorWitness_mem successorWitnessSelection hstep
+    (by norm_num [successorWitnessSelection])
+    ⟨by norm_num [successorWitnessParams, successorWitnessBounds,
+        successorWitnessSelection],
+      by norm_num [successorWitnessParams, successorWitnessBounds,
+        successorWitnessSelection]⟩
+    ⟨by norm_num [outflowRate, successorWitnessParams,
+        successorWitnessBounds, successorWitnessSelection],
+      by norm_num [outflowRate, successorWitnessParams,
+        successorWitnessBounds, successorWitnessSelection]⟩
+    successorWitness_adequate 0 successorWitnessQuantities rfl
+    (by norm_num [successorWitnessQuantities,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf])
+    (by norm_num [successorWitnessQuantities, successorWitnessState])
+    (by norm_num [successorWitnessQuantities, successorWitnessState,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf])
+    (by norm_num [successorWitnessQuantities, successorWitnessState])
+    (by norm_num [successorWitnessBounds, successorWitnessState,
+      successorWitnessQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf])
+    (by norm_num [successorWitnessBounds, successorWitnessState,
+      successorWitnessQuantities])
+    hgov (by norm_num [successorWitnessBounds]) hranges
+
+#print axioms InvariantDomainAndTruncation.successor_preserves_domain_witness
+
+/-- **NEGATIVE: the cash floor cannot be dropped.** Every
+other hypothesis of `successor_preserves_domain` holds.
+Opening cash is ten. Net flow is minus five. Successor cash
+is five. The cash floor is six. The successor is outside the
+domain. -/
+theorem successor_cashfloor_necessary :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : DomainBounds)
+      (s s' : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1))
+      (sel : Selection) (ψ : ℝ)
+      (q : ESCBookBudgetDynamics.ClearingQuantities (Fin 1)),
+      s ∈ InvariantStates par menu b ∧
+      StepWith par sel s.toDynamicState s'.toDynamicState ∧
+      0 ≤ sel.γi ∧
+      (par.δ * b.Kmin ≤ sel.invG ∧ sel.invG ≤ par.δ * b.Kmax) ∧
+      (outflowRate par * b.Kcmin ≤ sel.invC ∧
+        sel.invC ≤ outflowRate par * b.Kcmax) ∧
+      Adequate par s' ∧
+      s'.stocks = ESCBookBudgetDynamics.stepStocks ψ q s.stocks ∧
+      q.reserveIn - q.reserveDraw
+        ≤ ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      q.reserveDraw ≤ s.stocks.reserve + q.reserveIn ∧
+      -(s.stocks.cash - s.stocks.reserve)
+        ≤ ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      q.escrowOut ≤ s.stocks.escrow + q.escrowIn ∧
+      ¬ b.cashMin ≤ s.stocks.cash
+        + ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf ψ q) ∧
+      b.reserveMin ≤ s.stocks.reserve + q.reserveIn
+        - q.reserveDraw ∧
+      (s'.constitution
+          = (GovernanceFeedbackAndAmendment.ruleSuccessor menu s.x
+              s.constitution s.access).1 ∧
+        s'.access
+          = (GovernanceFeedbackAndAmendment.ruleSuccessor menu s.x
+              s.constitution s.access).2) ∧
+      0 ≤ b.reserveMin ∧
+      (∀ c' ∈ menu.constitutions, ∀ r' ∈ menu.accessRegimes,
+        ComputeFeasibleStateInvariant.GovRanges c' r') ∧
+      s' ∉ InvariantStates par menu b := by
+  have hstep : StepWith successorWitnessParams
+      successorWitnessSelection cashFloorState.toDynamicState
+      cashFloorState.toDynamicState := by
+    refine ⟨by simp [successorWitnessParams, cashFloorState,
+        successorWitnessState, successorWitnessSelection],
+      by norm_num [successorWitnessParams, cashFloorState,
+        successorWitnessState, successorWitnessSelection],
+      by norm_num [outflowRate, successorWitnessParams,
+        cashFloorState, successorWitnessState,
+        successorWitnessSelection],
+      ?_, Or.inl rfl, rfl, rfl, Or.inl rfl, Or.inl rfl⟩
+    funext i
+    fin_cases i
+    simp [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+      VotedOwnership.issue, successorWitnessParams, cashFloorState,
+      successorWitnessState, successorWitnessSelection]
+  have hranges : ∀ c' ∈ successorWitnessMenu.constitutions,
+      ∀ r' ∈ successorWitnessMenu.accessRegimes,
+        ComputeFeasibleStateInvariant.GovRanges c' r' := by
+    intro c' hc' r' hr'
+    unfold successorWitnessMenu at hc' hr'
+    rw [Finset.mem_singleton] at hc' hr'
+    subst hc'
+    subst hr'
+    exact ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  have hgov : cashFloorState.constitution
+        = (GovernanceFeedbackAndAmendment.ruleSuccessor
+            successorWitnessMenu cashFloorState.x
+            cashFloorState.constitution cashFloorState.access).1 ∧
+      cashFloorState.access
+        = (GovernanceFeedbackAndAmendment.ruleSuccessor
+            successorWitnessMenu cashFloorState.x
+            cashFloorState.constitution cashFloorState.access).2 := by
+    unfold GovernanceFeedbackAndAmendment.ruleSuccessor
+      successorWitnessMenu
+    split_ifs <;> exact ⟨rfl, rfl⟩
+  refine ⟨successorWitnessParams, successorWitness_valid,
+    successorWitnessMenu, cashFloorBounds, cashFloorState,
+    ⟨cashFloorState.toDynamicState,
+      ESCBookBudgetDynamics.stepStocks 0 cashFloorQuantities
+        cashFloorState.stocks⟩,
+    successorWitnessSelection, 0, cashFloorQuantities,
+    cashFloor_mem, hstep, by norm_num [successorWitnessSelection],
+    ⟨by norm_num [successorWitnessParams, cashFloorBounds,
+        successorWitnessSelection],
+      by norm_num [successorWitnessParams, cashFloorBounds,
+        successorWitnessSelection]⟩,
+    ⟨by norm_num [outflowRate, successorWitnessParams,
+        cashFloorBounds, successorWitnessSelection],
+      by norm_num [outflowRate, successorWitnessParams,
+        cashFloorBounds, successorWitnessSelection]⟩,
+    successorWitness_adequate, rfl,
+    by norm_num [cashFloorQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [cashFloorQuantities, cashFloorState],
+    by norm_num [cashFloorQuantities, cashFloorState,
+      ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [cashFloorQuantities, cashFloorState],
+    by norm_num [cashFloorBounds, cashFloorState,
+      cashFloorQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf],
+    by norm_num [cashFloorBounds, cashFloorState,
+      cashFloorQuantities],
+    hgov, by norm_num [cashFloorBounds], hranges, ?_⟩
+  intro h
+  have hcash := h.2.2.2.2.2.2.1
+  norm_num [cashFloorBounds, cashFloorState, cashFloorQuantities,
+    ESCBookBudgetDynamics.stepStocks, ESCBookBudgetDynamics.netOf,
+    ESCBookBudgetDynamics.budgetLinesOf] at hcash
+
+#print axioms InvariantDomainAndTruncation.successor_cashfloor_necessary
+
+
 end InvariantDomainAndTruncation
 
 end

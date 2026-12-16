@@ -667,4 +667,129 @@ theorem governance_regressions :
 #print axioms GovernanceFeedbackAndAmendment.amendment_without_preferences_permissive
 #print axioms GovernanceFeedbackAndAmendment.governance_regressions
 
+
+/-- **Median witness.** Three voters have peaks zero, zero, one
+in a three-policy menu. Weights are one. Utility is minus
+distance to peak. The headline gives an undefeated median. -/
+theorem median_policy_equilibrium_witness :
+    ∃ m : Fin 3, DesignRule.Median (fun _ : Fin 3 => (1 : ℝ))
+        ![0, 0, 1] m ∧
+      ∀ x : Fin 3, ∑ _k : Fin 3, (1 : ℝ) ≤
+        2 * ∑ _k ∈ Finset.univ.filter
+          (fun k => -|(x : ℝ) - (![0, 0, 1] k : Fin 3)| ≤
+            -|(m : ℝ) - (![0, 0, 1] k : Fin 3)|),
+          (1 : ℝ) := by
+  have h := median_policy_equilibrium.1 (Fin 3) (Fin 3)
+    (fun _ => 1) (fun _ => by norm_num) ![0, 0, 1]
+    (fun k x => -|(x : ℝ) - (![0, 0, 1] k : Fin 3)|) ?_
+  · exact h
+  · intro k
+    unfold DesignRule.SinglePeaked
+    constructor
+    · intro a b hab hb
+      have habR : (a : ℝ) ≤ b := by exact_mod_cast hab
+      have hbR : (b : ℝ) ≤ (![0, 0, 1] k : Fin 3) := by
+        exact_mod_cast hb
+      have haR : (a : ℝ) ≤ (![0, 0, 1] k : Fin 3) :=
+        le_trans habR hbR
+      simp only []
+      rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
+      linarith
+    · intro a b hb hab
+      have hbR : (![0, 0, 1] k : Fin 3) ≤ (b : ℝ) := by
+        exact_mod_cast hb
+      have habR : (b : ℝ) ≤ a := by exact_mod_cast hab
+      simp only []
+      rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
+      linarith
+
+#print axioms GovernanceFeedbackAndAmendment.median_policy_equilibrium_witness
+
+/-- **NEGATIVE: `hc` cannot be dropped.** The access regime is
+in its menu. Ranges hold on both menus. The current constitution
+is outside its menu and has low rule `2`. The agenda is identity.
+The successor is that constitution. It is outside the menu.
+Governance ranges fail at the successor. -/
+theorem menu_successor_hc_necessary :
+    ∃ (menu : GovernanceMenu (Fin 1)) (x : Fin 1 → ℝ)
+      (c : ComputeConstitutionalAmendments.Constitution)
+      (r : ComputeParticipationAccessGovernance.AccessRegime
+        (Fin 1)),
+      r ∈ menu.accessRegimes ∧
+      (∀ c' ∈ menu.constitutions,
+        ∀ r' ∈ menu.accessRegimes,
+          ComputeFeasibleStateInvariant.GovRanges (I := Fin 1)
+            c' r') ∧
+      c ∉ menu.constitutions ∧
+      (ruleSuccessor menu x c r).1 = c ∧
+      (ruleSuccessor menu x c r).1 ∉ menu.constitutions ∧
+      ¬ ComputeFeasibleStateInvariant.GovRanges (I := Fin 1)
+        (ruleSuccessor menu x c r).1
+        (ruleSuccessor menu x c r).2 := by
+  refine ⟨⟨{⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩},
+      {⟨∅, ∅, 1 / 2, 0⟩}, id, id, fun _ => 0, fun _ => 0,
+      fun _ => 0⟩,
+    fun _ => 1, ⟨2, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+    ⟨∅, ∅, 1 / 2, 0⟩, Finset.mem_singleton_self _, ?_, ?_, ?_,
+    ?_, ?_⟩
+  · intro c' hc' r' hr'
+    rw [Finset.mem_singleton] at hc' hr'
+    subst hc'
+    subst hr'
+    exact ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  · intro hc
+    rw [Finset.mem_singleton] at hc
+    have h := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo hc
+    norm_num at h
+  · unfold ruleSuccessor
+    rw [ite_eq_right]
+    intro h
+    rw [Finset.mem_singleton] at h
+    have h2 := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo h.1
+    norm_num at h2
+  · intro h
+    rw [Finset.mem_singleton] at h
+    have hsucc : (ruleSuccessor
+        (⟨{⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩},
+          {⟨∅, ∅, 1 / 2, 0⟩}, id, id, fun _ => 0, fun _ => 0,
+          fun _ => 0⟩ : GovernanceMenu (Fin 1)) (fun _ => 1)
+        ⟨2, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩
+        ⟨∅, ∅, 1 / 2, 0⟩).1
+        = ⟨2, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ := by
+      unfold ruleSuccessor
+      rw [ite_eq_right]
+      intro hh
+      rw [Finset.mem_singleton] at hh
+      have h2 := congrArg
+        ComputeConstitutionalAmendments.Constitution.lo hh.1
+      norm_num at h2
+    rw [hsucc] at h
+    have h2 := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo h
+    norm_num at h2
+  · intro h
+    have hsucc : (ruleSuccessor
+        (⟨{⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩},
+          {⟨∅, ∅, 1 / 2, 0⟩}, id, id, fun _ => 0, fun _ => 0,
+          fun _ => 0⟩ : GovernanceMenu (Fin 1)) (fun _ => 1)
+        ⟨2, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩
+        ⟨∅, ∅, 1 / 2, 0⟩).1
+        = ⟨2, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ := by
+      unfold ruleSuccessor
+      rw [ite_eq_right]
+      intro hh
+      rw [Finset.mem_singleton] at hh
+      have h2 := congrArg
+        ComputeConstitutionalAmendments.Constitution.lo hh.1
+      norm_num at h2
+    rw [hsucc] at h
+    have h2 := h.2.1
+    norm_num at h2
+
+#print axioms GovernanceFeedbackAndAmendment.menu_successor_hc_necessary
+
 end GovernanceFeedbackAndAmendment

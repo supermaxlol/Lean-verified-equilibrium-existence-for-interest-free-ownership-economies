@@ -123,3 +123,11 @@ the feasibility pre-assumption do not. No landed theorem is
 re-derived; B2/1225 results enter by citation with named
 arguments (`b`, `lines`) where section implicits would
 otherwise be unsynthesizable.
+
+## Priority 1 and 3 fix
+
+Witness added. `cumulative_solvency_witness` applies the solvency headline at zero stocks and zero clearing quantities. Serviceable stock is one. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`solvency_hdraw_necessary` drops `hdraw`. Every other solvency hypothesis holds. Successor reserve is minus five. Status remains PARTIAL.

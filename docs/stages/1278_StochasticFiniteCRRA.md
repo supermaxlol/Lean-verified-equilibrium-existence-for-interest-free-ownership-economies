@@ -115,3 +115,11 @@ algebra (`Real.rpow_neg_one`, fraction bound `nlinarith`);
 unused-import lint if any import resolves only transitively (all seven
 imports are used by qualified name). Manifest/lakefile/axiom-log entries
 follow CI confirmation.
+
+## Stricter audit fix
+
+Old witness leg: uniform prices only. Symmetric bundle only.
+New witness leg: distinct prices `![4 / 5, 1 / 5]`. Distinct demanded bundle `![3 / 2, 4]`.
+The symmetric zero excess leg remains. It is labelled symmetric in the theorem doc.
+Demand proof uses tangent bounds for `1 / (y + 1)`. Budget is `4 * y 0 + y 1 <= 10`.
+Status remains PARTIAL. Truncated domain only. Adequacy remains supplied.

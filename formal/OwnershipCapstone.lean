@@ -585,6 +585,44 @@ theorem capstone_regressions :
 
 #print axioms OwnershipCapstone.capstone_regressions
 
+/-- **NEGATIVE: the grant legs fail at `lam = 1`.** The worked
+economy has unequal patience. Issuance is positive. The rule
+is full pro rata. No interior stationary share vector exists.
+A zero share stays zero after one step. The grant floor formula
+is zero. The condition `lam < 1` cannot be relaxed to
+`lam ≤ 1` in those legs. -/
+theorem capstone_lam_one_no_grant :
+    (0 : ℝ) < 1 / 4 ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 ∧
+    (¬ ∃ ss : Fin 2 → ℝ, VotedOwnership.Simplex ss
+        ∧ (∀ i, 0 < ss i)
+        ∧ ConstrainedShares.stepK (1 / 4) 1
+            (OwnershipShareMap.weightsOf witnessAssumptions.par)
+            ss = ss) ∧
+    ConstrainedShares.stepK (1 / 4) 1
+        (OwnershipShareMap.weightsOf witnessAssumptions.par)
+        ![0, 1] 0 = 0 ∧
+    ¬ 0 < ConstrainedShares.stepK (1 / 4) 1
+        (OwnershipShareMap.weightsOf witnessAssumptions.par)
+        ![0, 1] 0 ∧
+    (1 - 1 : ℝ) * (1 / 4) / (Fintype.card (Fin 2) : ℝ)
+        / (1 + 1 / 4) = 0 := by
+  have hcap := ownership_capstone witnessAssumptions
+  have hno := hcap.2.2.2.2.2.1 (1 / 4) (by norm_num)
+    ⟨0, 1, by
+      norm_num [witnessAssumptions,
+        OwnershipShareMap.witnessParamsOf]⟩
+  have hzero : ConstrainedShares.stepK (1 / 4) 1
+        (OwnershipShareMap.weightsOf witnessAssumptions.par)
+        ![0, 1] 0 = 0 := by
+    simp [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+      VotedOwnership.issue, OwnershipShareMap.weightsOf,
+      witnessAssumptions, OwnershipShareMap.witnessParamsOf,
+      Fin.sum_univ_two]
+  exact ⟨by norm_num, by norm_num, by norm_num, hno, hzero,
+    by rw [hzero]; exact lt_irrefl 0, by norm_num⟩
+
+#print axioms OwnershipCapstone.capstone_lam_one_no_grant
+
 end OwnershipCapstone
 
 end

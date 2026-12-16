@@ -76,3 +76,11 @@ Citations grep-verified in `formal/`: `share`, `denom`,
 `witnessEconomy`, `crra_witness`, `Valid` (1278); `IdentifiedSet`
 (1245). CI compiles the integrated library. Manifest/axiom entries follow CI
 confirmation.
+
+## Stricter audit fix
+
+Old `multiplicity_witness` first leg: unrelated witness economy validity.
+New first leg: exhibit curvature equals witness curvature `2`. Taste differs, `1 / 2` against `1 / 4`.
+New first leg also exports Walras gap at every zero. Goods excess is `p / 2` and positive.
+Zeros leg is unchanged in second position. Downstream projection `.2` still gives zeros.
+General equilibrium multiplicity stays OPEN. Zeros are not equilibria.

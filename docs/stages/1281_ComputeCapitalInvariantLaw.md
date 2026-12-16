@@ -138,3 +138,14 @@ matching between statement and proof; `not_tendsto_nhds_of_tendsto_atTop`
 argument shape; unused-import lint if any import resolves only
 transitively (all seven imports are used by qualified name).
 Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Stricter audit fix
+
+`refinement_boundary` is relabelled. It is escaping singleton means. It is not refinement.
+Its kernel is trivial. It is not a `gridKernel`. Name is retained for downstream citations.
+New theorem: `escaping_singleton_gridKernel_boundary`. Same escape in `gridKernel` form.
+Old `grid_mean_reproduction_not_solvency`: scalar aggregates and scalar solvency citation.
+New form: witness grid law and mean moment identity on model. Statewise shortfall is explicit.
+Investment at grid point `1` is `1 / 4`. Requirement is `1 / 2`. Successor is `3 / 4`.
+Rounding errors are `-1 / 4` and `1 / 4`. Cash solvency is not claimed.
+Status remains PARTIAL. Continuum law and refinement limit stay OPEN.

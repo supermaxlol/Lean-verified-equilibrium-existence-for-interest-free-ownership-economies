@@ -2,16 +2,10 @@
 'ConstitutionalSafeguards.Safeguarded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.safeguardedMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.safeguardedMenu_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ConstitutionalSafeguards.safeguarded_successor_preserves_floor' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ConstitutionalSafeguards.closure_not_sustainable_under_floor' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ConstitutionalSafeguards.safeguarded_successor_preserves_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionalSafeguards.closure_not_sustainable_under_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.floor_weight_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ConstitutionalSafeguards.safeguard_amendment_needs_unanimity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ConstitutionalSafeguards.safeguard_amendment_needs_unanimity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.safeguards_stable_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.appeal_overturns_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.safeguards_amendable' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,3 +18,4 @@
 'ConstitutionalSafeguards.witnessShares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.witnessRegimeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionalSafeguards.constitutional_safeguards_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionalSafeguards.safeguards_amendable_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

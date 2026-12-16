@@ -100,3 +100,7 @@ and distribution bound are given. The slack price itself, the
 budget derivation of free cash, non-stationary income
 expectations, and any identification of `par.κ` are later
 stages. No claim about a real economy.
+
+## Priority 1 and 3 fix
+
+Witness added. `distribution_meets_spending_witness` applies the headline in the shared one-type economy. Labour is one quarter. Expenditure is three plus distribution. The target is four. Status remains PARTIAL.

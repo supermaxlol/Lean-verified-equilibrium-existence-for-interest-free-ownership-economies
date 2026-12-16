@@ -688,7 +688,7 @@ form: finite-state CRRA clearing existence at general curvature
 (Stage 1278); the reserve quantifier chain for every cash, link
 and law (Stage 1192); ownership simplex preservation for every
 positive return profile (Stage 1282); the scalar-zero witness
-inside the truncated domain beside a valid witness economy
+inside the truncated domain, related to the witness economy
 (Stage 1283); and the untraded-claim span boundary (Stage 1200). -/
 theorem acceptance_tests :
     (∀ {S' I' : Type*} [Fintype S'] [Nonempty S'] [Fintype I']
@@ -715,8 +715,16 @@ theorem acceptance_tests :
           0 < ∑ i : I, x i * R i →
           VotedOwnership.Simplex
             (StochasticOwnershipLimit.returnStep R x))
-      ∧ (StochasticFiniteCRRA.Valid
-            StochasticFiniteCRRA.witnessEconomy
+      ∧ (((∀ p : ℝ, CRRAMultiplicity.exhibitExcess p
+              = CRRAComputeHouseholds.share
+                  (StochasticFiniteCRRA.witnessEconomy.σ 0) (1 / 2) p
+                * (1 / (2 * p) + 2) - 3 / 2)
+            ∧ StochasticFiniteCRRA.witnessEconomy.σ 0 = 2
+            ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 = 1 / 4
+            ∧ StochasticFiniteCRRA.witnessEconomy.θ 0 ≠ 1 / 2
+            ∧ ∀ p : ℝ, 0 < p → CRRAMultiplicity.exhibitExcess p = 0 →
+                CRRAMultiplicity.goodsExcess p = p / 2
+                  ∧ 0 < CRRAMultiplicity.goodsExcess p)
           ∧ ∃ p₁ p₂ : ℝ, 0 < p₁ ∧ 0 < p₂ ∧ p₁ ≠ p₂
             ∧ CRRAMultiplicity.exhibitExcess p₁ = 0
             ∧ CRRAMultiplicity.exhibitExcess p₂ = 0
@@ -793,7 +801,7 @@ theorem joined_witness :
             reserveFloor := 1
             reserveFloor_nonneg := by norm_num },
     hB, rfl, rfl, hparams, hpath,
-    stochastic_endogenous_equilibrium _, hluck⟩
+    stochastic_endogenous_equilibrium _, hluck.1⟩
 
 #print axioms StochasticEndogenousEquilibrium.joined_witness
 

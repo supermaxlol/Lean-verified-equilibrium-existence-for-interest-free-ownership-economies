@@ -127,3 +127,7 @@ existence; entry, exit or capacity choice as equilibrium outcomes
 at a predetermined stock; preservation of capacity adequacy;
 metering truth; identity uniqueness in the world; any number
 about a real economy.
+
+## Priority 1 and 3 fix
+
+Witness added. `heterogeneous_interval_exact_witness` applies the interval headline at one operator type. Unit cost and capacity two are concrete. Demand one is attainable. Status remains PARTIAL.

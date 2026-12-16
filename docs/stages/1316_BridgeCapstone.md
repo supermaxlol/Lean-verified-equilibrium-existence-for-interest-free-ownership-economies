@@ -78,3 +78,7 @@ share (1314) enter as region legs, not table rows: 1315 supplies
 series only for P1–P3. Not claimed: any series exists, real
 parameters lie in any region, any row's status beyond untested,
 regime identification at any sample size, any estimate.
+
+## Priority 1 and 3 fix
+
+Boundary leg updated. `boundaries_m10` now cites the in-region strict-sign failures from Stage 1314. The gamma two leg is removed. The witness remains panel-form. Status remains PARTIAL.

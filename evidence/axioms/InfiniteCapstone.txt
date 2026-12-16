@@ -6,3 +6,4 @@
 'InfiniteCapstone.boundaries_m5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteCapstone.capstone_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteCapstone.infinite_capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteCapstone.infinite_capstone_nonconstant_basin_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

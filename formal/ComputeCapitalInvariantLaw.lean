@@ -51,22 +51,25 @@ in-expectation claim about a realised history.
   investment equals mean depreciation requirement minus mean rounding
   error. Mean reproduction holds only up to the rounding term; the
   identity is an average identity, not statewise reproduction.
-* `refinement_boundary` (NEGATIVE): stationary grid laws alone do not
-  give a refinement limit. Singleton grids with points escaping to
-  infinity carry stationary laws whose mean capital has no finite
-  limit; tightness / Feller-type control is what a refinement theorem
-  would need, and it is not supplied or claimed here.
+* `refinement_boundary` (NEGATIVE, name retained for citations):
+  escaping singleton means. This is not a refinement sequence. The
+  mesh does not shrink. One grid point escapes to infinity. The
+  kernel there is trivial. It is not a `gridKernel`.
+  `escaping_singleton_gridKernel_boundary` gives the same escape in
+  `gridKernel` form. Tightness control is still missing. The
+  continuum refinement limit stays OPEN.
 * `grid_stationary_not_unique_not_convergent` (NEGATIVE): the Stage
   1195 boundary on the grid. Two absorbing grid points carry two
   invariant laws with mean capital `0` and `1`; the kernel is not an
   ergodic regime. "The" long-run capital distribution does not exist
   without an ergodicity hypothesis, which is supplied, never derived.
-* `grid_mean_reproduction_not_solvency` (NEGATIVE): mean investment
-  equals mean requirement under the uniform law while the bad state
-  falls short, and the Stage 1192/1195 solvency legs transport:
-  expected solvency with insolvent mass `1 / 2`, law solvency and
-  pathwise solvency both failing. Stationary-law mean reproduction
-  is not solvency.
+* `grid_mean_reproduction_not_solvency` (NEGATIVE, on model): the
+  witness grid law satisfies the mean moment identity. Statewise
+  reproduction still fails. At grid point `1` investment `1 / 4`
+  falls short of depreciation requirement `1 / 2`. The unprojected
+  successor is `3 / 4`, below `1`. Rounding errors are `-1 / 4` and
+  `1 / 4`. No scalar solvency exhibit is cited. Cash solvency is
+  not claimed here.
 * `two_state_grid_witness` (non-vacuity witness): explicit two-state
   shocks (kernel `p = 1 / 4`, `q = 1 / 2`), outflow rate `1 / 2`,
   constant investment `1 / 4`, grid points `{0, 1}` with projection
@@ -87,9 +90,7 @@ in-expectation claim about a realised history.
 `two_state_law`; Stage 1110 `MarkovStationary.Law` /
 `exists_stationary`; Stage 1188 `TechShock`, `δcS`, `meanUnder`;
 Stage 1190 `Policy`, `stepKc`; Stage 1195
-`StationaryDistributionComputeGE.StationaryAggregates`,
-`ErgodicRegime`, `mean_reproduction_not_solvency` (transported, not
-re-proved). New content over Stage 1195: the capital-state grid, the
+`StationaryDistributionComputeGE.ErgodicRegime`. New content over Stage 1195: the capital-state grid, the
 kernel induced from policy and shocks, the rounding-error accounting,
 and the grid boundaries. Stage 1195 already had stationary
 aggregates over shock states; that is not repeated here.
@@ -323,14 +324,15 @@ theorem grid_law_moments [DecidableEq G]
   rw [hsplit] at hnext
   linarith
 
-/-- **NEGATIVE: stationary grid laws alone give no refinement
-limit.** Singleton grids whose single point escapes to infinity
-carry stationary laws (for the trivial kernel) with mean capital
-`n`, which has no finite limit. A grid-refinement convergence
-theorem would need tightness / Feller-type control on the sequence
-of grids, projections and laws; that control is named here as the
-missing ingredient and is neither supplied nor claimed. The
-continuum invariant law stays OPEN, as in Stage 1195. -/
+/-- **NEGATIVE: escaping singleton means. Name retained.**
+This is not a refinement sequence. The mesh does not shrink.
+Singleton grids have one point at `n`. The point escapes to
+infinity. The kernel is the trivial kernel. It is not a
+`gridKernel`. Mean capital is `n`. It has no finite limit. A
+refinement theorem needs tightness control. That control is not
+supplied. The continuum invariant law stays OPEN. See
+`escaping_singleton_gridKernel_boundary` for the `gridKernel`
+form of the same escape. -/
 theorem refinement_boundary :
     ∃ (grid : ℕ → CapitalGrid (Fin 1)) (μ : ℕ → Fin 1 → ℝ),
       (∀ n, MarkovStationary.Law (μ n) ∧
@@ -424,45 +426,6 @@ theorem grid_stationary_not_unique_not_convergent :
     have h0 := congrFun heq 0
     simp at h0
 
-/-- **NEGATIVE: stationary-law mean reproduction is not solvency.**
-Under the uniform law — stationary for the flip kernel — mean
-investment `![2, 0]` equals mean requirement `![1, 1]` while
-investment in the bad state falls short of requirement, and the
-Stage 1192/1195 legs transport verbatim: expected solvency holds,
-insolvent mass is `1 / 2`, law solvency fails and pathwise solvency
-fails. The moment identity of `grid_law_moments` is an average
-identity; it does not imply survival on the realised history. -/
-theorem grid_mean_reproduction_not_solvency :
-    InvariantLaws.Stationary (MarkovShocks.kernel 1 1)
-        (fun _ : Fin 2 => 1 / 2) ∧
-      StationaryDistributionComputeGE.StationaryAggregates
-          (fun _ : Fin 2 => 1 / 2) ![2, 0]
-        = StationaryDistributionComputeGE.StationaryAggregates
-            (fun _ : Fin 2 => 1 / 2) ![1, 1] ∧
-      (![2, 0] : Fin 2 → ℝ) 1 < (![1, 1] : Fin 2 → ℝ) 1 ∧
-      StochasticComputeSolvency.ExpectedSolvent
-          (fun _ : Fin 2 => 1 / 2)
-          (fun s => if s = 0 then 3 else -1) ∧
-        StochasticComputeSolvency.insolventMass
-            (fun _ : Fin 2 => 1 / 2)
-            (fun s => if s = 0 then 3 else -1) = 1 / 2 ∧
-        ¬ StochasticComputeSolvency.LawSolvent
-            (fun _ : Fin 2 => 1 / 2)
-            (fun s => if s = 0 then 3 else -1) ∧
-        ¬ StochasticComputeSolvency.PathwiseSolvent
-            (fun (h : ℕ → Fin 2) _ => if h 0 = 0 then (3 : ℝ) else -1) := by
-  obtain ⟨-, -, -, hexp, hmass, hlaw, hpath⟩ :=
-    StationaryDistributionComputeGE.mean_reproduction_not_solvency
-  refine ⟨?_, ?_, by norm_num, hexp, hmass, hlaw, hpath⟩
-  · intro s'
-    fin_cases s' <;>
-      norm_num [MarkovShocks.kernel, Fin.sum_univ_two,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  · unfold StationaryDistributionComputeGE.StationaryAggregates
-      ComputeTechnologyMarkovShocks.meanUnder
-    norm_num [Fin.sum_univ_two, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons]
-
 /-- Witness technology shocks: two shock states with kernel
 `p = 1 / 4`, `q = 1 / 2` (Stage 1041), unit productivity, wear rate
 `1 / 2` in both states, no retirement or obsolescence. -/
@@ -523,6 +486,114 @@ theorem witnessLaw_stationary :
       Fintype.sum_prod_type, Fin.sum_univ_two] <;>
     norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.head_cons]
+
+/-- **NEGATIVE: escaping singleton means in `gridKernel` form.**
+This is still not a refinement sequence. The mesh does not shrink.
+Each grid is a singleton at `n`. The law is invariant for the
+induced `gridKernel` at the witness technology and policy. Mean
+capital is `n`. It has no finite limit. Tightness control is the
+missing ingredient. It is not supplied. The continuum refinement
+limit stays OPEN. -/
+theorem escaping_singleton_gridKernel_boundary :
+    ∃ (grid : ℕ → CapitalGrid (Fin 1)) (μ : ℕ → Fin 2 × Fin 1 → ℝ),
+      (∀ n, MarkovStationary.Law (μ n) ∧
+        InvariantLaws.Stationary
+          (gridKernel witnessTech witnessPolicy (grid n)) (μ n)) ∧
+      (∀ n, (∑ a, μ n a * (grid n).point a.2) = n) ∧
+      ¬ ∃ L : ℝ,
+        Tendsto (fun n => ∑ a, μ n a * (grid n).point a.2)
+          atTop (𝓝 L) := by
+  refine ⟨fun n => (⟨fun _ => (n : ℝ), fun _ => 0,
+      fun _ => Nat.cast_nonneg n⟩ : CapitalGrid (Fin 1)),
+    fun _ a => ![2 / 3, 1 / 3] a.1, fun n => ⟨⟨?_, ?_⟩, ?_⟩, ?_, ?_⟩
+  · intro a
+    obtain ⟨s, g⟩ := a
+    fin_cases s <;> norm_num
+  · simp [Fintype.sum_prod_type, Fin.sum_univ_two]
+    norm_num
+  · intro b
+    obtain ⟨s, g⟩ := b
+    fin_cases s <;> fin_cases g <;>
+      simp [gridKernel, witnessTech, MarkovShocks.kernel,
+        Fintype.sum_prod_type, Fin.sum_univ_two] <;>
+      norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons]
+  · intro n
+    simp [Fintype.sum_prod_type, Fin.sum_univ_two]
+    ring
+  · rintro ⟨L, hL⟩
+    have hmean : ∀ n : ℕ,
+        (∑ a, (![2 / 3, 1 / 3] a.1 : Fin 2 × Fin 1 → ℝ) a
+          * (⟨fun _ => (n : ℝ), fun _ => 0,
+            fun _ => Nat.cast_nonneg n⟩ : CapitalGrid (Fin 1)).point a.2)
+          = n := by
+      intro n
+      simp [Fintype.sum_prod_type, Fin.sum_univ_two]
+      ring
+    have hL' : Tendsto (fun n : ℕ => (n : ℝ)) atTop (𝓝 L) :=
+      hL.congr (fun n => hmean n)
+    obtain ⟨n, hn1, hn2⟩ :=
+      ((hL'.eventually (Iio_mem_nhds (show L < L + 1 by linarith))).and
+        ((tendsto_natCast_atTop_atTop (R := ℝ)).eventually_gt_atTop
+          (L + 1))).exists
+    linarith
+
+/-- **NEGATIVE, on model: mean reproduction is not statewise
+reproduction.** The witness law is invariant for the induced grid
+kernel. The mean moment identity of `grid_law_moments` holds at
+that law. Statewise reproduction fails. At grid point `1`
+investment is `1 / 4`. Depreciation requirement is `1 / 2`. The
+unprojected successor is `3 / 4`. It is below `1`. Rounding error
+is `-1 / 4` at grid point `0`. It is `1 / 4` at grid point `1`.
+The average identity does not give statewise solvency of capital.
+Cash solvency is a different claim. It is not made here. -/
+theorem grid_mean_reproduction_not_solvency :
+    MarkovStationary.Law witnessLaw ∧
+      InvariantLaws.Stationary
+        (gridKernel witnessTech witnessPolicy witnessGrid) witnessLaw ∧
+      (∑ a, witnessLaw a * witnessPolicy a.1 (witnessGrid.point a.2))
+        = (∑ a, witnessLaw a
+            * (ComputeTechnologyMarkovShocks.δcS witnessTech a.1
+              * witnessGrid.point a.2))
+          - ∑ a, witnessLaw a
+              * roundingError witnessTech witnessPolicy witnessGrid a ∧
+      witnessPolicy 0 (witnessGrid.point 1)
+        < ComputeTechnologyMarkovShocks.δcS witnessTech 0
+          * witnessGrid.point 1 ∧
+      StochasticComputeCapitalPolicy.stepKc witnessTech witnessPolicy 0
+          (witnessGrid.point 1) = 3 / 4 ∧
+      StochasticComputeCapitalPolicy.stepKc witnessTech witnessPolicy 0
+          (witnessGrid.point 1) < witnessGrid.point 1 ∧
+      roundingError witnessTech witnessPolicy witnessGrid (0, 0)
+        = -1 / 4 ∧
+      roundingError witnessTech witnessPolicy witnessGrid (0, 1)
+        = 1 / 4 ∧
+      ¬ ∀ a : Fin 2 × Fin 2,
+        StochasticComputeCapitalPolicy.stepKc witnessTech witnessPolicy
+            a.1 (witnessGrid.point a.2) = witnessGrid.point a.2 := by
+  refine ⟨witnessLaw_law, witnessLaw_stationary,
+    (grid_law_moments witnessTech witnessPolicy witnessGrid witnessLaw
+      witnessLaw_law witnessLaw_stationary).2,
+    by norm_num [witnessTech, witnessPolicy, witnessGrid,
+      ComputeTechnologyMarkovShocks.δcS],
+    by norm_num [witnessTech, witnessPolicy, witnessGrid,
+      StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS],
+    by norm_num [witnessTech, witnessPolicy, witnessGrid,
+      StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS],
+    by norm_num [roundingError, witnessTech, witnessPolicy,
+      witnessGrid, StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS],
+    by norm_num [roundingError, witnessTech, witnessPolicy,
+      witnessGrid, StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS],
+    ?_⟩
+  intro hall
+  have h := hall (0, 1)
+  norm_num [witnessTech, witnessPolicy, witnessGrid,
+    StochasticComputeCapitalPolicy.stepKc,
+    ComputeTechnologyMarkovShocks.δcS] at h
 
 /-- **Non-vacuity witness for `grid_stationary_exists`.** On the
 explicit instance — two shock states, kernel `p = 1 / 4`,
@@ -616,6 +687,7 @@ end ComputeCapitalInvariantLaw
 #print axioms ComputeCapitalInvariantLaw.refinement_boundary
 #print axioms ComputeCapitalInvariantLaw.grid_stationary_not_unique_not_convergent
 #print axioms ComputeCapitalInvariantLaw.grid_mean_reproduction_not_solvency
+#print axioms ComputeCapitalInvariantLaw.escaping_singleton_gridKernel_boundary
 #print axioms ComputeCapitalInvariantLaw.witnessTech
 #print axioms ComputeCapitalInvariantLaw.witnessPolicy
 #print axioms ComputeCapitalInvariantLaw.witnessGrid

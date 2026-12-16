@@ -103,3 +103,13 @@ convergence; price discovery away from unit cost; welfare optimality.
 - `equilibrium_witness` destructuring component count (13 legs).
 - Unused-import lint: `HorizonLimit` cited in prose/NEGATIVE form only,
   no qualified-name use — may need removal if lint fires.
+
+## Stricter audit fix
+
+`selection_rule_exists` no longer uses an exists True form.
+It exports regime, step and good successor fields.
+`selection_dependence` exports both date-one states.
+`selection_dependence_cash_witness` inhabits the NEGATIVE.
+One successor rests. One successor gains one unit of cash.
+Cash and projection differ at date one.
+Status remains PARTIAL.

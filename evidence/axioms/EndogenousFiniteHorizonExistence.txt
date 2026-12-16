@@ -1,9 +1,7 @@
 'EndogenousFiniteHorizonExistence.Step'' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.GoodStates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.EndogenousEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.endogenous_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.viability_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.acceptance_tests_wave11' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,3 +10,4 @@
 'EndogenousFiniteHorizonExistence.stationaryParams' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.stationarySelection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFiniteHorizonExistence.equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFiniteHorizonExistence.initial_outside_domain_no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -51,3 +51,7 @@ identities; welfare ranking.
 
 Draft, not compiled; CI compiles the integrated library. Manifest/lakefile/axiom-log
 entries follow CI confirmation.
+
+## Stricter audit fix
+
+`herf_tendsto_one_witness` and `cap_holds_pathwise_joined_witness` apply their headlines at explicit numbers. `floor_bounds_top_hf_necessary` drops `hf`. The top and index bounds fail. Status remains PARTIAL.

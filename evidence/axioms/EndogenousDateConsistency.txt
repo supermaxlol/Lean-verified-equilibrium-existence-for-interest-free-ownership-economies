@@ -19,3 +19,4 @@
 'EndogenousDateConsistency.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousDateConsistency.witnessSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousDateConsistency.consistency_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousDateConsistency.hspend_necessary_same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

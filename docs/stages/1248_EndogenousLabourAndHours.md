@@ -80,3 +80,7 @@ Stocks, shares and compute quantity are given; expenditure,
 saving, supply and the successor-hours transition join are
 later Wave 11 stages. The fixed point is at one date. No claim
 about a real economy.
+
+## Priority 1 and 3 fix
+
+Witness and NEGATIVE added. `labour_fixed_point_exists_unique_witness` applies the headline in the shared one-type economy. `mass_sum_necessary_NEGATIVE` drops only the mass-sum bound. Positive tastes alone do not bound aggregate hours. Status remains PARTIAL.

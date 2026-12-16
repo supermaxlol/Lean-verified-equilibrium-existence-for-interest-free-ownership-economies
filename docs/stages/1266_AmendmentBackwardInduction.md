@@ -105,3 +105,10 @@ exact-signature stubs of the five imports; all 35 declarations
 stubbed `no_fake_convexity`/`retaken_vote_not_stable` (proved in
 the real modules). CI against the real import chain is still the
 first full compiler.
+
+## Stricter audit fix
+
+`spe_not_unique_off_path` now carries subgame-perfect legs.
+Both identity games are subgame-perfect from the status quo.
+Both are subgame-perfect from the challenger.
+Off-path values still differ. Status remains PARTIAL.

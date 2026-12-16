@@ -58,3 +58,12 @@ identification, expected expenditure positivity.
 - `recognition_gap_unfundable (J := J)` section-implicit shape.
 - Witness existential destructuring arity from `consistency_witness`.
 - `Finset.sum_pos` witness form in `expected_expenditure_pos`.
+
+## Stricter audit fix
+
+New NEGATIVE: `pathwiseConsistent_fails_of_L_zero_NEGATIVE`.
+Zero labour in one state breaks `PathwiseConsistent` on this model.
+Old witness: same state in both states.
+New witness: states differ in cash by one. Both states are on domain. Both satisfy regime.
+Witness also exports failure after setting labour to zero.
+Status remains PARTIAL. Per-state domain and regime remain supplied.

@@ -9,3 +9,6 @@
 'ConcentrationBounds.no_exact_herf_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcentrationBounds.bounds_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcentrationBounds.concentration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentrationBounds.herf_tendsto_one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentrationBounds.cap_holds_pathwise_joined_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentrationBounds.floor_bounds_top_hf_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

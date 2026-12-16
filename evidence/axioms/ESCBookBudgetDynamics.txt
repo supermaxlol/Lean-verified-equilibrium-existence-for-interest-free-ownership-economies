@@ -21,3 +21,5 @@
 'ESCBookBudgetDynamics.book_update_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCBookBudgetDynamics.recognition_gap_unfundable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCBookBudgetDynamics.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCBookBudgetDynamics.cumulative_solvency_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCBookBudgetDynamics.solvency_hdraw_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

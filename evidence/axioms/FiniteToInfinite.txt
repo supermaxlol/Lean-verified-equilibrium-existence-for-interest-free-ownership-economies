@@ -10,6 +10,7 @@
 'FiniteToInfinite.infinite_restricts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteToInfinite.limit_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteToInfinite.selection_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteToInfinite.selection_dependence_cash_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteToInfinite.zero_filling_not_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteToInfinite.infinite_existence_uniqueness_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteToInfinite.finite_to_infinite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

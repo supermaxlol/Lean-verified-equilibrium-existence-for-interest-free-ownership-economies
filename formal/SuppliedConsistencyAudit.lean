@@ -823,4 +823,79 @@ theorem consistency_domain_necessary
 
 #print axioms SuppliedConsistencyAudit.consistency_domain_necessary
 
+
+/-- **Crossing witness.** Concrete numbers satisfy every
+hypothesis. The headline gives a unique positive crossing price. -/
+theorem crossing_price_unique_witness :
+    ∃! p : ℝ, 0 < p ∧
+      (1 : ℝ) = p * FirmOptimalComputeDemand.Cstar 8 (1 / 4)
+        (1 / 4) 1 (1 / 4) p :=
+  crossing_price_unique 8 (1 / 4) (1 / 4) 1 (1 / 4) 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+#print axioms SuppliedConsistencyAudit.crossing_price_unique_witness
+
+/-- **Attainability witness.** The concrete witness economy and
+context satisfy every hypothesis. The headline characterisation
+holds there. -/
+theorem attainability_characterised_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1))
+      (_V : DynamicComputeEquilibriumState.ParamsValid par)
+      (ctx : ComputeMarketClearingMap.ClearingContext (Fin 1) (Fin 1))
+      (s : DynamicComputeEquilibriumState.DynamicState (Fin 1) Unit),
+      0 < s.K ∧ (∀ j, 0 ≤ ctx.cap j) ∧
+      (∀ p : ℝ,
+        (∃ x ∈ OperatorBestResponseCorrespondence.supplyBR
+            ctx.inputPrice ctx.req ctx.cap p,
+          ∑ j, x j = FirmOptimalComputeDemand.Cstar par.A par.α
+            par.γ s.K ctx.labour p)
+          ↔ FirmOptimalComputeDemand.Cstar par.A par.α par.γ s.K
+              ctx.labour p
+            ∈ supplyInterval
+                (HeterogeneousComputeOperators.unitCostOp
+                  ctx.inputPrice ctx.req) ctx.cap p) := by
+  refine ⟨DynamicComputeEquilibriumState.witnessParamsFin1,
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid,
+    ⟨fun _ => 1, fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1,
+      1 / 4, 0, 0, 0, 0, 0, 0, 0⟩,
+    DynamicComputeEquilibriumState.witnessStateFin1,
+    by norm_num [DynamicComputeEquilibriumState.witnessStateFin1],
+    fun _ => by norm_num, ?_⟩
+  exact (attainability_characterised
+    DynamicComputeEquilibriumState.witnessParamsFin1
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid
+    ⟨fun _ => 1, fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1,
+      1 / 4, 0, 0, 0, 0, 0, 0, 0⟩
+    DynamicComputeEquilibriumState.witnessStateFin1
+    (by norm_num [DynamicComputeEquilibriumState.witnessStateFin1])
+    (fun _ => by norm_num)).1
+
+#print axioms SuppliedConsistencyAudit.attainability_characterised_witness
+
+/-- **NEGATIVE: `hs0` cannot be dropped.** Parameter validity
+holds at the witness economy. The state has goods capital `-1`.
+It is not feasible. Zeroing compute capital does not repair it.
+The first leg of `consistency_domain_necessary` therefore needs
+feasibility of the initial state. -/
+theorem consistency_domain_hs0_necessary :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1))
+      (_V : DynamicComputeEquilibriumState.ParamsValid par)
+      (tr : ComputeFeasibleStateInvariant.Truncation)
+      (s0 : DynamicComputeEquilibriumState.DynamicState (Fin 1) Unit),
+      s0.K = -1 ∧
+      s0 ∉ ComputeFeasibleStateInvariant.FeasibleStates par tr ∧
+      ({s0 with Kc := 0} ∉
+        ComputeFeasibleStateInvariant.FeasibleStates par tr) := by
+  refine ⟨DynamicComputeEquilibriumState.witnessParamsFin1,
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid,
+    ⟨8, 4, 1 / 2, 2⟩,
+    {DynamicComputeEquilibriumState.witnessStateFin1 with K := -1},
+    rfl, fun h => absurd h.2.1 (by norm_num),
+    fun h => absurd h.2.1 (by norm_num)⟩
+
+#print axioms SuppliedConsistencyAudit.consistency_domain_hs0_necessary
+
 end SuppliedConsistencyAudit

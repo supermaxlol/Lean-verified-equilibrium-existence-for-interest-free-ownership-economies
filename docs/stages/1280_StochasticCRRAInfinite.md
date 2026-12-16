@@ -65,7 +65,7 @@ route/prose, avoiding unused-import lint).
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated in the library. Main fix-forward spots:
 `IsCompact.tendsto_subseq` argument/result shape and
 `tendsto_pi_nhds` direction in `diagonal_subsequence`;
 `IsClosed.mem_of_tendsto` argument order in
@@ -75,3 +75,7 @@ destructuring; `norm_num [witnessEconomy]` unfolding for the floor
 leg; `nlinarith` closing the uniform excess bound. Manifest,
 lakefile root (after rename decision) and axiom-log entries
 follow CI confirmation.
+
+## Priority 1 and 3 fix
+
+NEGATIVE replaced. `limit_not_stationary` now uses alternating demand selections inside one infinite equilibrium. The allocation path is not constant. No unrelated capital path is used. Status remains PARTIAL.

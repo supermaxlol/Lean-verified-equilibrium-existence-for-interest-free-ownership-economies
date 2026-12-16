@@ -108,3 +108,12 @@ legitimacy of any floor or agenda; anything about a real economy.
   and `appeal_error_governance` conjunctions — checked against source.
 - Unused-import lint if any import resolves only transitively (all six
   used by qualified name).
+
+## Stricter audit fix
+
+`safeguards_amendable_witness` instantiates the NEGATIVE.
+It uses the witness safeguarded menu.
+The whole electorate lowers the quota to zero.
+Zero is below the safeguard floor.
+The amended constitution leaves the safeguarded menu.
+Status remains PARTIAL.

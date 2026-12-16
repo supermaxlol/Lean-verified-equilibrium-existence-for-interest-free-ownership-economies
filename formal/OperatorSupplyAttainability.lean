@@ -631,4 +631,25 @@ theorem unit_cost_pos_condition
 
 #print axioms OperatorSupplyAttainability.unit_cost_pos_condition
 
+
+/-- **Heterogeneous interval witness.** One operator type at
+unit cost and capacity two satisfies the hypothesis. Demand one
+is attainable exactly by interval membership. -/
+theorem heterogeneous_interval_exact_witness :
+    (∃ x : Fin 1 → ℝ,
+        x ∈ OperatorBestResponseCorrespondence.supplyBR
+          (J := Fin 1) (ι := Fin 1)
+          (fun _ : Fin 1 => 1) (fun (_ : Fin 1) (_ : Fin 1) => 1)
+          (fun _ : Fin 1 => 2) 1 ∧
+        (∑ j : Fin 1, x j) = 1) ↔
+      (1 : ℝ) ∈ supplyInterval (J := Fin 1)
+        (fun j : Fin 1 => HeterogeneousComputeOperators.unitCostOp
+          (fun _ : Fin 1 => 1) (fun (_ : Fin 1) (_ : Fin 1) => 1) j)
+          (fun _ : Fin 1 => 2) 1 :=
+  (heterogeneous_interval_exact (J := Fin 1) (ι := Fin 1)
+    (fun _ => 1) (fun _ _ => 1)
+    (fun _ => 2) 1 1 (fun _ => by norm_num)).1
+
+#print axioms OperatorSupplyAttainability.heterogeneous_interval_exact_witness
+
 end OperatorSupplyAttainability

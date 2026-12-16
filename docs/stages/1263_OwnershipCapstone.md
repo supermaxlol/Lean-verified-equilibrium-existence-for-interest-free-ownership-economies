@@ -121,3 +121,7 @@ for Stage 1260/1261 citations; unused-import lint if any of
 the six imports resolves only transitively (all used by
 qualified name). Manifest/lakefile/axiom-log entries follow
 CI confirmation.
+
+## Stricter audit fix
+
+`capstone_lam_one_no_grant` sets the rule to one. No interior stationary vector exists at the worked economy. A zero share stays zero. Status remains PARTIAL.

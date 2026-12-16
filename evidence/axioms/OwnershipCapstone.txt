@@ -5,3 +5,4 @@
 'OwnershipCapstone.witnessAssumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipCapstone.worked_example_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipCapstone.capstone_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipCapstone.capstone_lam_one_no_grant' depends on axioms: [propext, Classical.choice, Quot.sound]

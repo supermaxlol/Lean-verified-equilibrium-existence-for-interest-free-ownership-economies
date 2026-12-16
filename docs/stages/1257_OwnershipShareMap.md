@@ -134,3 +134,7 @@ PARTIAL, identification/assembly. No fourth dynamics; limits
 are Stages 1258/1259; governance inside the loop is Milestone
 3; no positive lower bound on `γi`; pro-rata financeability
 and amount multiplicativity refuted, not assumed.
+
+## Stricter audit fix
+
+`weights_derived_log_witness` keeps every leg. `successor_simplex_floor_witness` has used rule one half and floor one thirtieth. Status remains PARTIAL.

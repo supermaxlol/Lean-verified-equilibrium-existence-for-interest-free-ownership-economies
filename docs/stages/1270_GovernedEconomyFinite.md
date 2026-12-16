@@ -88,3 +88,14 @@ identity behind weights; metering truth.
   at `govMenu2` membership; `show` defeq for successor goals.
 - Unused-import lint: all six imports used by qualified name or
   opened namespace.
+
+## Stricter audit fix
+
+`constant_governance_not_governed` is added.
+The governed witness moves constitution at date one.
+No governed equilibrium from the witness start stays constant.
+`governed_clearing_can_fail` is relabelled as a legacy name.
+Its statement proves adoption and median refusal.
+It does not prove clearing fails.
+Acceptance uses the renamed Stage 1264 theorem.
+The median leg is cited separately. Status remains PARTIAL.

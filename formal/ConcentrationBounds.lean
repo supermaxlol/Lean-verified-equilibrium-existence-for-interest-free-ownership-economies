@@ -454,4 +454,80 @@ theorem concentration_witness :
 
 #print axioms ConcentrationBounds.concentration_witness
 
+/-- **Index limit witness.** Patience is `(1/2, 5/6)`.
+Initial shares are equal. Holder `1` is the unique maximum.
+The headline gives index limit one. -/
+theorem herf_tendsto_one_witness :
+    Tendsto (fun t => CaptureConcentration.herf
+      (UnequalPatienceComputeGE.sharePath (1 / 4) 1
+        (OwnershipShareMap.weightsOf
+          (OwnershipShareMap.witnessParamsOf 1))
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) t)) atTop (𝓝 1) :=
+  herf_tendsto_one (OwnershipShareMap.witnessParamsOf 1) (1 / 4)
+    (by norm_num)
+    (fun j => by
+      fin_cases j <;>
+        norm_num [OwnershipShareMap.witnessParamsOf])
+    ![1 / 2, 1 / 2]
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩
+    1 (by norm_num)
+    (fun j hj => by
+      fin_cases j
+      · norm_num [OwnershipShareMap.witnessParamsOf]
+      · exact absurd rfl hj)
+
+#print axioms ConcentrationBounds.herf_tendsto_one_witness
+
+/-- **Pathwise cap witness.** Shares are constantly equal on
+three holders. The floor and cap are both `1/3`. The quota is
+`1/2`. No singleton is decisive at capped weights. The index
+is `1/3`, so the raw-share leg is evaluated, not vacuous. -/
+theorem cap_holds_pathwise_joined_witness :
+    (∀ t i, ¬ VotingPower.Decisive
+      (DynamicOwnershipVoteCaps.cappedWeights (1 / 3)
+        ((fun _ : ℕ => (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ)) t)) (1 / 2) {i}) ∧
+    (∀ t, (∀ i, ¬ VotingPower.Decisive
+        ((fun _ : ℕ => (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ)) t) (1 / 2) {i}) →
+      CaptureConcentration.herf
+        ((fun _ : ℕ => (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ)) t) ≤ 1 / 2) ∧
+    CaptureConcentration.herf ![1 / 3, 1 / 3, 1 / 3] = 1 / 3 := by
+  have h := cap_holds_pathwise_joined
+    (x := fun _ => ![1 / 3, 1 / 3, 1 / 3]) (f := 1 / 3)
+    (κcap := 1 / 3) (q := 1 / 2)
+    (fun t i => by fin_cases i <;> norm_num)
+    (fun t => by norm_num [Fin.sum_univ_three])
+    (fun t i => by fin_cases i <;> norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Fintype.card_fin])
+  refine ⟨h.1, h.2, ?_⟩
+  norm_num [CaptureConcentration.herf, Fin.sum_univ_three]
+
+#print axioms ConcentrationBounds.cap_holds_pathwise_joined_witness
+
+/-- **NEGATIVE: `hf` cannot be dropped.** Shares are `(1, 0)`.
+They are non-negative and sum to one. The floor `1/10` fails.
+The top-share bound fails. The index bound fails. -/
+theorem floor_bounds_top_hf_necessary :
+    (∀ i, 0 ≤ ![1, 0] i) ∧ ∑ i, ![1, 0] i = 1 ∧
+    ¬ (∀ i, (1 / 10 : ℝ) ≤ ![1, 0] i) ∧
+    ¬ (∀ i, ![1, 0] i
+        ≤ 1 - ((Fintype.card (Fin 2) : ℝ) - 1) * (1 / 10)) ∧
+    ¬ CaptureConcentration.herf ![1, 0]
+        ≤ 1 - ((Fintype.card (Fin 2) : ℝ) - 1) * (1 / 10) ∧
+    CaptureConcentration.herf ![1, 0] = 1 := by
+  refine ⟨fun i => by fin_cases i <;> norm_num,
+    by norm_num [Fin.sum_univ_two], ?_, ?_, ?_, ?_⟩
+  · intro h
+    have h1 := h 1
+    norm_num at h1
+  · intro h
+    have h0 := h 0
+    norm_num [Fintype.card_fin] at h0
+  · norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
+      Fintype.card_fin]
+  · norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+
+#print axioms ConcentrationBounds.floor_bounds_top_hf_necessary
+
 end ConcentrationBounds

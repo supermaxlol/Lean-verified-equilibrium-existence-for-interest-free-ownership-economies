@@ -59,11 +59,13 @@ rate, and identification of any convergent limit.
   `stability_region`. Stage 1016 `integrated_converge` is the
   constant-saving-share pattern this stage parallels; it is not
   identified with this economy and not restated.
-* `convergence_witness` (non-vacuity): the Stage 1273 stationary
-  instance with the constant path, constant allocation
-  `alloc = par.δ`, and rate `q = 1 - par.δ` satisfies every basin
-  clause, with first reduced iterate computed. Nothing is proved
-  vacuously.
+* `convergence_witness`. The stationary instance with the
+  constant path satisfies every basin clause. Allocation is
+  constant there. Rate is one minus depreciation.
+* `convergence_witness_nonconstant`. A full basin path is
+  nonconstant in cash. Its allocation rule is nonconstant.
+  Cash excess decays at the basin rate. Goods capital stays
+  constant. A goods-capital-varying basin path is OPEN.
 
 **Built on.** Stage 1273 (`StationaryIntegrated`, `projState`,
 `stationary_witness`), Stage 1256 (`Step'`, `equilibrium_witness`
@@ -73,8 +75,10 @@ Stage 1254 (`InvariantStates`, `domain_not_attracting`), Stage 999
 `goods_log_gap`, `stability_region`, `clearing_not_stability`),
 Stage 1162 (`gap_multiplier`), Stage 1131 (`converges`).
 
-**Status: PARTIAL.** Convergence to the Stage 1273 stationary
-projection from the named basin, with rate and limit identification.
+**Status: PARTIAL.** Convergence holds from the named basin.
+The basin witness is nonconstant in cash and allocation rule.
+Goods capital is constant in that witness. A basin path with
+varying goods capital is OPEN.
 **Not claimed:** that the basin is the whole domain, that reduced-map
 monotonicity or crossing holds at general parameters, convergence of
 compute quantity or output (their continuity in `(K, L)` through the
@@ -467,5 +471,210 @@ theorem convergence_witness :
   ring
 
 #print axioms IntegratedConvergence.convergence_witness
+
+/-- **Nonconstant gap witness.** The path `1 + (1 / 2) ^ t`
+satisfies every hypothesis of `gap_tendsto` at rate `1 / 2`.
+It is not constant. It converges to `1`. The full basin
+witness below is stronger. Its goods capital is constant.
+A goods-capital-varying basin path is OPEN. -/
+theorem gap_tendsto_witness :
+    (∀ t : ℕ, |(1 + (1 / 2 : ℝ) ^ (t + 1)) - 1|
+        ≤ (1 / 2) * |(1 + (1 / 2 : ℝ) ^ t) - 1|) ∧
+    (1 + (1 / 2 : ℝ) ^ 0) ≠ (1 + (1 / 2 : ℝ) ^ 1) ∧
+    Tendsto (fun t : ℕ => 1 + (1 / 2 : ℝ) ^ t) atTop (𝓝 1) := by
+  have hgap : ∀ t : ℕ, |(1 + (1 / 2 : ℝ) ^ (t + 1)) - 1|
+      ≤ (1 / 2) * |(1 + (1 / 2 : ℝ) ^ t) - 1| := by
+    intro t
+    have hpos : (0 : ℝ) ≤ (1 / 2) ^ t := by positivity
+    rw [show (1 + (1 / 2 : ℝ) ^ (t + 1)) - 1
+        = (1 / 2) * (1 / 2) ^ t by rw [pow_succ]; ring,
+      show (1 + (1 / 2 : ℝ) ^ t) - 1 = (1 / 2) ^ t by ring,
+      abs_of_nonneg (by positivity), abs_of_nonneg hpos]
+  exact ⟨hgap, by norm_num,
+    (gap_tendsto (by norm_num) (by norm_num) hgap).1⟩
+
+#print axioms IntegratedConvergence.gap_tendsto_witness
+
+/-- **Nonconstant full basin witness.** Cash starts one unit
+above the stationary cash. The excess decays geometrically.
+The allocation rule varies with goods capital. It fixes the
+stationary stock. Every basin clause holds. Cash at date zero
+differs from cash at date one. Allocation at one differs from
+allocation at two. Goods capital stays at one. That limit is
+stated plainly. A basin path with varying goods capital is
+OPEN. No such path is claimed here. -/
+theorem convergence_witness_nonconstant :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (st : StationaryIntegrated (P := Unit) par menu b)
+      (B : Basin (P := Unit) par menu b st),
+      0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
+      st.sel.L = 1 / 4 ∧ st.sStar.K = 1 ∧ st.sStar.Kc = 1 ∧
+      B.q = 1 - par.δ / 2 ∧
+      (B.state 0).stocks.cash ≠ (B.state 1).stocks.cash ∧
+      B.alloc 1 ≠ B.alloc 2 ∧
+      (∀ t : ℕ, (B.state t).K = 1) ∧
+      Tendsto (fun t => (B.state t).stocks.cash) atTop
+        (𝓝 st.sStar.stocks.cash) ∧
+      Tendsto (fun t => (B.state t).K) atTop (𝓝 st.sStar.K) := by
+  obtain ⟨par, V, menu, b, st, hbK, hbKc, -, hL, -, -, hK, hKc,
+    -⟩ := stationary_witness
+  have hδ0 : 0 < par.δ := V.toValid.hδ
+  have hδ1 : par.δ < 1 := V.toValid.hδ1
+  have hq0 : (0 : ℝ) ≤ 1 - par.δ / 2 := by linarith
+  have hqpos : (0 : ℝ) < 1 - par.δ / 2 := by linarith
+  let B : Basin (P := Unit) par menu b st :=
+    { state := fun t =>
+        { st.sStar with stocks :=
+            { st.sStar.stocks with
+              cash := st.sStar.stocks.cash
+                + (1 - par.δ / 2) ^ t } }
+      sel := fun _ => st.sel
+      alloc := fun K => par.δ + (par.δ / 2) * (K - 1)
+      q := 1 - par.δ / 2
+      inDomain := by
+        intro t
+        obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11,
+          h12, h13, h14, h15⟩ := st.inDomain
+        refine ⟨h1, h2, h3, h4, h5, h6, ?_, h8, ?_, h10, h11,
+          h12, h13, h14, h15⟩
+        · show b.cashMin
+            ≤ st.sStar.stocks.cash + (1 - par.δ / 2) ^ t
+          have hexcess : (0 : ℝ) ≤ (1 - par.δ / 2) ^ t :=
+            pow_nonneg hq0 t
+          linarith [h7, hexcess]
+        · show st.sStar.stocks.reserve
+            ≤ st.sStar.stocks.cash + (1 - par.δ / 2) ^ t
+          have hexcess : (0 : ℝ) ≤ (1 - par.δ / 2) ^ t :=
+            pow_nonneg hq0 t
+          linarith [h9, hexcess]
+      regime := by
+        intro t
+        exact ⟨st.regime.hμ, st.regime.hμsum, st.regime.hθ0,
+          st.regime.hθ1, st.regime.hucost, st.regime.hLpos,
+          st.regime.hLeq, st.regime.hfix, st.regime.hD,
+          st.regime.hspend, st.regime.hallocReq,
+          st.regime.hallocBR, st.regime.hallocLe, st.regime.hret,
+          st.regime.hinvCLe, st.regime.hγi, st.regime.hlam,
+          st.regime.hxsum, st.regime.hxBR⟩
+      step := by
+        intro t
+        refine ⟨st.step_self.1, 0,
+          ⟨0, 0, 0, 0, 0, 0, 0, 0,
+            (par.δ / 2) * (1 - par.δ / 2) ^ t, 0, 0, 0, 0, 0, 0,
+            st.sStar.stocks.serviceable, [],
+            st.sStar.stocks.dispute⟩, ?_⟩
+        show ({ st.sStar.stocks with
+              cash := st.sStar.stocks.cash
+                + (1 - par.δ / 2) ^ (t + 1) } :
+            ESCBookBudgetDynamics.DatedStocks (Fin 1))
+          = ESCBookBudgetDynamics.stepStocks 0
+              ⟨0, 0, 0, 0, 0, 0, 0, 0,
+                (par.δ / 2) * (1 - par.δ / 2) ^ t, 0, 0, 0, 0,
+                0, 0, st.sStar.stocks.serviceable, [],
+                st.sStar.stocks.dispute⟩
+              { st.sStar.stocks with
+                cash := st.sStar.stocks.cash
+                  + (1 - par.δ / 2) ^ t }
+        simp only [ESCBookBudgetDynamics.stepStocks,
+          ESCBookBudgetDynamics.netOf,
+          ESCBookBudgetDynamics.budgetLinesOf,
+          ESCBookBudgetDynamics.DatedStocks.mk.injEq]
+        refine ⟨by rw [pow_succ]; ring, by ring, by ring,
+          by ring, trivial, by simp, trivial⟩
+      reduced := by
+        intro t
+        show st.sStar.K
+          = (1 - par.δ) * st.sStar.K
+            + (par.δ + (par.δ / 2) * (st.sStar.K - 1))
+        rw [hK]
+        ring
+      alloc_fix := by
+        show par.δ + (par.δ / 2) * (st.sStar.K - 1)
+          = par.δ * st.sStar.K
+        rw [hK]
+        ring
+      map_mono := by
+        intro a b' _ hab
+        show (1 - par.δ) * a + (par.δ + (par.δ / 2) * (a - 1))
+          ≤ (1 - par.δ) * b' + (par.δ + (par.δ / 2) * (b' - 1))
+        have hcoeff : (1 - par.δ / 2) * a
+            ≤ (1 - par.δ / 2) * b' :=
+          mul_le_mul_of_nonneg_left hab hq0
+        linarith [hcoeff]
+      map_up := by
+        intro K hKpos hKlt
+        rw [hK] at hKlt
+        show K < (1 - par.δ) * K
+          + (par.δ + (par.δ / 2) * (K - 1))
+        nlinarith [mul_pos hδ0 (sub_pos.mpr hKlt)]
+      map_down := by
+        intro K hKgt
+        rw [hK] at hKgt
+        show (1 - par.δ) * K + (par.δ + (par.δ / 2) * (K - 1))
+          < K
+        nlinarith [mul_pos hδ0 (sub_pos.mpr hKgt)]
+      map_cont := by
+        intro K _
+        have hfun : reducedMap par
+              (fun K => par.δ + (par.δ / 2) * (K - 1))
+            = fun K => (1 - par.δ / 2) * K + par.δ / 2 := by
+          funext K
+          unfold reducedMap
+          ring
+        show ContinuousAt (reducedMap par
+          (fun K => par.δ + (par.δ / 2) * (K - 1))) K
+        rw [hfun]
+        exact (continuousAt_const.mul continuousAt_id).add
+          continuousAt_const
+      map_contract := by
+        intro K _
+        show |(1 - par.δ) * K + (par.δ + (par.δ / 2) * (K - 1))
+            - st.sStar.K|
+          ≤ (1 - par.δ / 2) * |K - st.sStar.K|
+        rw [hK, show (1 - par.δ) * K
+              + (par.δ + (par.δ / 2) * (K - 1)) - 1
+            = (1 - par.δ / 2) * (K - 1) by ring, abs_mul,
+          abs_of_nonneg hq0]
+      Kstar_pos := by rw [hK]; norm_num
+      K_pos := fun _ => by
+        show 0 < st.sStar.K
+        rw [hK]; norm_num
+      q_nonneg := hq0
+      q_lt_one := by linarith
+      kc_gap := fun _ => by simp
+      x_gap := fun _ _ => by simp
+      ell_gap := fun _ _ => by simp
+      serv_gap := fun _ _ => by simp
+      cash_gap := by
+        intro t
+        show |(st.sStar.stocks.cash + (1 - par.δ / 2) ^ (t + 1))
+            - st.sStar.stocks.cash|
+          ≤ (1 - par.δ / 2)
+            * |(st.sStar.stocks.cash + (1 - par.δ / 2) ^ t)
+              - st.sStar.stocks.cash|
+        rw [add_sub_cancel_left, add_sub_cancel_left, pow_succ,
+          abs_mul, abs_of_nonneg hq0, mul_comm]
+      reserve_gap := fun _ => by simp
+      labour_gap := fun _ => by simp
+      constitution_eventually := ⟨0, fun _ _ => rfl⟩
+      access_eventually := ⟨0, fun _ _ => rfl⟩ }
+  have hconv := integrated_converges par menu b st B
+  refine ⟨par, V, menu, b, st, B, hbK, hbKc, hL, hK, hKc, rfl,
+    ?_, ?_, fun _ => hK, hconv.2.2.2.2.2.1, hconv.1⟩
+  · show st.sStar.stocks.cash + (1 - par.δ / 2) ^ 0
+      ≠ st.sStar.stocks.cash + (1 - par.δ / 2) ^ 1
+    intro hcontra
+    have hcancel := add_left_cancel hcontra
+    simp only [pow_zero, pow_one] at hcancel
+    linarith [hcancel, hδ0]
+  · show par.δ + (par.δ / 2) * (1 - 1)
+      ≠ par.δ + (par.δ / 2) * (2 - 1)
+    intro hcontra
+    linarith [hcontra, hδ0]
+
+#print axioms IntegratedConvergence.convergence_witness_nonconstant
 
 end IntegratedConvergence

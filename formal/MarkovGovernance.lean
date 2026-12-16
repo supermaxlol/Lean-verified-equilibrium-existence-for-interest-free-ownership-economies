@@ -204,6 +204,21 @@ theorem no_decisive_self_preference {w : G → I → ℝ} {q : G → ℝ}
 
 #print axioms MarkovGovernance.no_decisive_self_preference
 
+omit [Fintype G] [DecidableEq G] [Nonempty G] [DecidableEq I]
+  [Nonempty I] in
+/-- **No state beats itself.** At non-negative weights and
+non-negative quota, `BeatsG w q pay c c` is false. A decisive
+coalition cannot strictly prefer a payoff to itself. The empty
+coalition is not decisive at non-negative quota. See the
+negative quota NEGATIVE below. -/
+theorem not_beatsG_self {w : G → I → ℝ} {q : G → ℝ}
+    {pay : G → I → ℝ} (hw : ∀ c i, 0 ≤ w c i)
+    (hq : ∀ c, 0 ≤ q c) (c : G) :
+    ¬ BeatsG w q pay c c :=
+  fun h => no_decisive_self_preference hw hq (pay c) c h
+
+#print axioms MarkovGovernance.not_beatsG_self
+
 omit [Fintype G] [DecidableEq G] [Nonempty G] [Nonempty I] in
 /-- **Both directions cannot beat at once at quota at least one
 half.** Decisive coalitions intersect (Stage 1265 `quota_proper`),
@@ -223,6 +238,41 @@ theorem beats_not_both_ways {w : G → I → ℝ} {q : G → ℝ} {prop : G → 
     exact absurd (lt_trans (hSpref i hiS) (hTpref i hiT)) (lt_irrefl _)
 
 #print axioms MarkovGovernance.beats_not_both_ways
+
+/-- **NEGATIVE: quota at least one half is necessary.** At quota
+`1 / 4`, two disjoint singleton coalitions are both decisive.
+One prefers the proposal. The other prefers the status quo.
+Both directions beat at once. This is the same voting model.
+Only the quota hypothesis in `beats_not_both_ways` is dropped. -/
+theorem beats_both_ways_below_quota_NEGATIVE :
+    ∃ (w : Fin 2 → Fin 2 → ℝ) (q : Fin 2 → ℝ)
+      (prop : Fin 2 → Fin 2) (pay : Fin 2 → Fin 2 → ℝ),
+      (∀ c i, 0 ≤ w c i) ∧ q 0 < 1 / 2 ∧
+      BeatsG w q pay (prop 0) 0 ∧ StatusQuoBeats w q prop pay 0 := by
+  refine ⟨fun _ _ => 1, fun _ => 1 / 4, fun _ => 1,
+    fun c i => if c = i then 1 else 0, fun _ _ => by norm_num,
+    by norm_num, ⟨{1}, ?_, ?_⟩, ⟨{0}, ?_, ?_⟩⟩ <;>
+    simp [VotingPower.Decisive, VotingPower.weight] <;> norm_num
+
+#print axioms MarkovGovernance.beats_both_ways_below_quota_NEGATIVE
+
+/-- **NEGATIVE: empty coalition decisive at negative quota.**
+At quota `-1` and unit weight, the empty coalition is decisive.
+Decisiveness is strict. The threshold is negative. Empty weight
+is zero. Then every proposal beats the status quo vacuously.
+The status quo also beats the proposal vacuously. Non-negative
+quota in `not_beatsG_self` is essential. -/
+theorem empty_decisive_negative_quota_NEGATIVE :
+    ∃ (w : Fin 2 → Fin 1 → ℝ) (q : Fin 2 → ℝ)
+      (prop : Fin 2 → Fin 2) (pay : Fin 2 → Fin 1 → ℝ),
+      q 0 < 0 ∧ VotingPower.Decisive (w 0) (q 0) ∅ ∧
+      BeatsG w q pay (prop 0) 0 ∧ StatusQuoBeats w q prop pay 0 := by
+  refine ⟨fun _ _ => 1, fun _ => -1, fun _ => 1, fun _ _ => 0,
+    by norm_num, ?_, ⟨∅, ?_, fun i hi => by simp at hi⟩,
+    ⟨∅, ?_, fun i hi => by simp at hi⟩⟩ <;>
+    simp [VotingPower.Decisive, VotingPower.weight]
+
+#print axioms MarkovGovernance.empty_decisive_negative_quota_NEGATIVE
 
 omit [DecidableEq G] [Nonempty G] [DecidableEq I] [Nonempty I] in
 /-- **Unique stationary continuation value.** For `0 ≤ β < 1` and any
@@ -542,6 +592,30 @@ theorem invariant_law_of_equilibrium {w : G → I → ℝ} {q : G → ℝ}
 
 #print axioms MarkovGovernance.invariant_law_of_equilibrium
 
+omit [DecidableEq I] [Nonempty I] in
+/-- **Invariant law of a moving equilibrium.** If adoption at `c`
+is nonzero and the proposal differs from `c`, the equilibrium
+kernel moves from `c` to `prop c` with probability `eq.p c`.
+That probability is nonzero. The invariant law from
+`invariant_law_of_equilibrium` is therefore not the identity
+kernel law at that state. The `p = 0` case is excluded by
+hypothesis. -/
+theorem invariant_law_moves_of_adopt {w : G → I → ℝ} {q : G → ℝ}
+    {prop : G → G} {pay : G → I → ℝ} {β : ℝ}
+    (eq : MixedStationaryVotingEquilibrium w q prop pay β)
+    (c : G) (hprop : prop c ≠ c) (hp : eq.p c ≠ 0) :
+    ∃ μ : G → ℝ, MarkovStationary.Law μ ∧
+      InvariantLaws.Stationary (kernelOf prop eq.p) μ ∧
+      kernelOf prop eq.p c (prop c) = eq.p c ∧
+      kernelOf prop eq.p c (prop c) ≠ 0 := by
+  obtain ⟨μ, hμ, hstat⟩ := invariant_law_of_equilibrium eq
+  have hkernel : kernelOf prop eq.p c (prop c) = eq.p c := by
+    unfold kernelOf
+    simp [hprop]
+  exact ⟨μ, hμ, hstat, hkernel, by rw [hkernel]; exact hp⟩
+
+#print axioms MarkovGovernance.invariant_law_moves_of_adopt
+
 omit [DecidableEq G] [Nonempty G] [DecidableEq I] [Nonempty I] in
 /-- **Pure equilibrium at a status-quo agenda.** If the agenda only
 ever proposes the status quo, `p = 0` is a pure stationary
@@ -678,12 +752,15 @@ noncomputable def cycleValueG : Fin 3 → Fin 3 → ℝ :=
 
 #print axioms MarkovGovernance.cycleValueG
 
-/-- **Non-vacuity witness.** Stage 1267's cycle at `β = 1/2`, quotas
-one half, equal weights one third: every headline hypothesis holds
-numerically, the cyclic rule `p ≡ 1` is a pure stationary voting
-equilibrium with the computed values, and the status-quo rule
-`p ≡ 0` is not an equilibrium on the same data — patience does not
-break the cycle, and neither does refusing to move. -/
+/-- **Non-vacuity witness.** Stage 1267 cycle at `β = 1 / 2`.
+Quotas are one half. Weights are one third. The headline theorem
+is applied at these numbers. It gives an equilibrium. The cyclic
+rule `p = 1` is also exhibited with computed values. No
+equilibrium on this data has `p = 0` everywhere. At `p = 0` the
+value would be twice payoff. The proposal beats the status quo
+at that value. Adoption would have to be one. The invariant law
+of the cyclic kernel moves from state `0` to state `2` with
+probability one. -/
 theorem markov_governance_witness :
     (∀ c i : Fin 3, 0 ≤ (fun _ _ => (1 : ℝ) / 3) c i) ∧
     (∀ c : Fin 3, 1 / 2 ≤ (fun _ => (1 : ℝ) / 2) c) ∧
@@ -693,7 +770,16 @@ theorem markov_governance_witness :
         (fun _ => 1 / 2) cyclePropG cyclePayG (1 / 2),
       (∀ c, eq.p c = 1) ∧ eq.V = cycleValueG ∧ eq.V 0 0 = 18 / 7 ∧
       BeatsG (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
-        (fun c i => 2 * cyclePayG c i) (cyclePropG 0) 0 := by
+        (fun c i => 2 * cyclePayG c i) (cyclePropG 0) 0 ∧
+      Nonempty (MixedStationaryVotingEquilibrium
+        (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2) cyclePropG
+        cyclePayG (1 / 2)) ∧
+      (∀ eq' : MixedStationaryVotingEquilibrium
+          (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2) cyclePropG
+          cyclePayG (1 / 2), ¬ ∀ c, eq'.p c = 0) ∧
+      ∃ μ : Fin 3 → ℝ, MarkovStationary.Law μ ∧
+        InvariantLaws.Stationary (kernelOf cyclePropG eq.p) μ ∧
+        kernelOf cyclePropG eq.p 0 2 = 1 := by
   classical
   have hdec : ∀ S : Finset (Fin 3), S.card = 2 →
       VotingPower.Decisive (fun _ => (1 : ℝ) / 3) (1 / 2) S := by
@@ -729,22 +815,62 @@ theorem markov_governance_witness :
     intro c h
     exact beats_not_both_ways (fun _ _ => by norm_num)
       (fun _ => le_refl _) c ⟨hbeat c, h⟩
-  refine ⟨fun _ _ => by norm_num, fun _ => le_refl _, by norm_num,
-    by norm_num, ?_, ⟨⟨fun _ => 1, cycleValueG,
-      fun c => ⟨zero_le_one, le_refl 1⟩, ?_,
-      fun c _ => rfl, fun c h => absurd h (hnobeat c)⟩,
-      fun c => rfl, rfl, by norm_num [cycleValueG], ?_⟩⟩
-  · intro c i
-    fin_cases c <;> fin_cases i <;> norm_num [cyclePayG]
-  · funext c i
-    fin_cases c <;> fin_cases i <;>
-      norm_num [valueOp, cyclePayG, cyclePropG, cycleValueG]
-  · refine ⟨{1, 2}, hdec {1, 2} (by decide), ?_⟩
+  have hbeat2 : BeatsG (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
+      (fun c i => 2 * cyclePayG c i) (cyclePropG 0) 0 := by
+    refine ⟨{1, 2}, hdec {1, 2} (by decide), ?_⟩
     intro i hi
     fin_cases i
     · simp at hi
     · norm_num [cyclePayG, cyclePropG]
     · norm_num [cyclePayG, cyclePropG]
+  have hpaybound : ∀ c i, |cyclePayG c i| ≤ 2 := by
+    intro c i
+    fin_cases c <;> fin_cases i <;> norm_num [cyclePayG]
+  have hheadline : Nonempty (MixedStationaryVotingEquilibrium
+      (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2) cyclePropG
+      cyclePayG (1 / 2)) :=
+    mixed_stationary_equilibrium_exists (fun _ _ => by norm_num)
+      (fun _ => le_refl _) (by norm_num) (by norm_num) 2
+      (by norm_num) hpaybound
+  have hexclude : ∀ eq' : MixedStationaryVotingEquilibrium
+        (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2) cyclePropG
+        cyclePayG (1 / 2), ¬ ∀ c, eq'.p c = 0 := by
+    intro eq' hp0
+    have hV : eq'.V = fun c i => 2 * cyclePayG c i := by
+      funext c i
+      have h := congrFun (congrFun eq'.value_eq c) i
+      unfold valueOp at h
+      rw [hp0 c] at h
+      norm_num at h
+      linarith
+    have hbeat' : BeatsG (fun _ _ => (1 : ℝ) / 3) (fun _ => 1 / 2)
+        eq'.V (cyclePropG 0) 0 := by
+      rw [hV]
+      exact hbeat2
+    have h1 := eq'.adopt_of_beats 0 hbeat'
+    rw [hp0 0] at h1
+    norm_num at h1
+  refine ⟨fun _ _ => by norm_num, fun _ => le_refl _, by norm_num,
+    by norm_num, hpaybound, ⟨⟨fun _ => 1, cycleValueG,
+      fun c => ⟨zero_le_one, le_refl 1⟩, ?_,
+      fun c _ => rfl, fun c h => absurd h (hnobeat c)⟩,
+      fun c => rfl, rfl, by norm_num [cycleValueG], hbeat2,
+      hheadline, hexclude, ?_⟩⟩
+  · funext c i
+    fin_cases c <;> fin_cases i <;>
+      norm_num [valueOp, cyclePayG, cyclePropG, cycleValueG]
+  · obtain ⟨μ, hμ, hstat, -, -⟩ :=
+      invariant_law_moves_of_adopt
+        (⟨fun _ => 1, cycleValueG,
+          fun c => ⟨zero_le_one, le_refl 1⟩, by
+            funext c i
+            fin_cases c <;> fin_cases i <;>
+              norm_num [valueOp, cyclePayG, cyclePropG, cycleValueG],
+          fun c _ => rfl, fun c h => absurd h (hnobeat c)⟩ :
+          MixedStationaryVotingEquilibrium (fun _ _ => (1 : ℝ) / 3)
+            (fun _ => 1 / 2) cyclePropG cyclePayG (1 / 2))
+        0 (by norm_num [cyclePropG]) (by norm_num)
+    exact ⟨μ, hμ, hstat, by norm_num [kernelOf, cyclePropG]⟩
 
 #print axioms MarkovGovernance.markov_governance_witness
 
