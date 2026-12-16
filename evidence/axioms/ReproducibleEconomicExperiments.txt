@@ -1,0 +1,27 @@
+'ReproducibleEconomicExperiments.ModelVersion' does not depend on any axioms
+'ReproducibleEconomicExperiments.Parameters' does not depend on any axioms
+'ReproducibleEconomicExperiments.ShockSpec' does not depend on any axioms
+'ReproducibleEconomicExperiments.SeedInterface' does not depend on any axioms
+'ReproducibleEconomicExperiments.EconState' does not depend on any axioms
+'ReproducibleEconomicExperiments.ExperimentSpec' does not depend on any axioms
+'ReproducibleEconomicExperiments.spec_ext' depends on axioms: [propext]
+'ReproducibleEconomicExperiments.runFrom' does not depend on any axioms
+'ReproducibleEconomicExperiments.runExperiment' does not depend on any axioms
+'ReproducibleEconomicExperiments.runFrom_length' does not depend on any axioms
+'ReproducibleEconomicExperiments.trace_length' does not depend on any axioms
+'ReproducibleEconomicExperiments.runFrom_head' does not depend on any axioms
+'ReproducibleEconomicExperiments.trace_head' does not depend on any axioms
+'ReproducibleEconomicExperiments.spec_eq_trace_eq' does not depend on any axioms
+'ReproducibleEconomicExperiments.runFrom_step_agree' does not depend on any axioms
+'ReproducibleEconomicExperiments.step_agree_trace_eq' does not depend on any axioms
+'ReproducibleEconomicExperiments.RecordedRun' does not depend on any axioms
+'ReproducibleEconomicExperiments.replayCheck' does not depend on any axioms
+'ReproducibleEconomicExperiments.replayCheck_eq_true_iff' depends on axioms: [propext]
+'ReproducibleEconomicExperiments.recorded_run_replays' depends on axioms: [propext]
+'ReproducibleEconomicExperiments.shockAt' does not depend on any axioms
+'ReproducibleEconomicExperiments.economyStep' does not depend on any axioms
+'ReproducibleEconomicExperiments.witnessSpec' does not depend on any axioms
+'ReproducibleEconomicExperiments.crashSpec' does not depend on any axioms
+'ReproducibleEconomicExperiments.offPathStep' does not depend on any axioms
+'ReproducibleEconomicExperiments.replay_not_truth' does not depend on any axioms
+'ReproducibleEconomicExperiments.experiment_witness' does not depend on any axioms
