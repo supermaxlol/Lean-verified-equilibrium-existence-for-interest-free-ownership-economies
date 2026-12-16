@@ -157,8 +157,31 @@ theorem witness_concrete :
       residualCount = 12 :=
   ⟨SuppliedPrimitiveAudit1028.witnessEconomy_valid, residualCount_eq⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (SuppliedPrimitiveAudit1028.witnessEconomy.Valid ∧
+      SuppliedPrimitiveAudit1028.TenComponents
+        SuppliedPrimitiveAudit1028.witnessEconomy) ∧
+    (∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1) ∧
+    FormulaReleaseGate.releaseGate 0 0 0 ∧
+    (∃ e' : ProductiveOwnershipEconomy (Fin 1),
+      e'.Valid ∧ e'.lam < 1 ∧
+        SuppliedPrimitiveAudit1028.witnessEconomy.s < e'.s ∧
+        e'.κ ≠ SuppliedPrimitiveAudit1028.witnessEconomy.κ ∧
+        SuppliedPrimitiveAudit1028.TenComponents e') ∧
+    residualCount = 12 ∧ ¬ completeProved := complete_capstone_PARTIAL
+
 end CompleteCapstone
 
 #print axioms CompleteCapstone.complete_capstone_PARTIAL
 #print axioms CompleteCapstone.not_completeProved_NEGATIVE
 #print axioms CompleteCapstone.witness_concrete
+#print axioms CompleteCapstone.headline_witness

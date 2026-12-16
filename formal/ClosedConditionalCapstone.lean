@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import ConstrainedShares
 
 /-!
@@ -15,12 +16,15 @@ primitive assumptions or bounded by a proved NEGATIVE at the
 same tuple, residual count `0` by that definition, scope
 exclusions in the headline.
 
-**This file is a gate theorem, not the capstone proof.** Stages
-1770--1779 are being drafted in parallel; none is imported here
-and none is claimed proved. What is proved here is exactly when
-the label "fully closed conditional capstone" is earned, what
-survives when it is not, and that the unconditional strengthening
-is false. The label is earned **only if** disposition evidence
+**This file is a checklist gate, not the capstone proof.**
+`closed_conditional_gate_iff` is `Iff.rfl`: it characterises
+the supplied-evidence definition, it does not prove evidence.
+Stage 1770 is imported for the bridge theorem at the end.
+What is proved here is the checklist shape, what survives
+when evidence is missing, and one narrow NEGATIVE: kappa
+level is not identified by the saving step alone. That
+NEGATIVE does not prove unconditional closure impossible
+in general. The label is earned **only if** disposition evidence
 is supplied for every one of the twelve residuals, together with
 the Stage 1780 scope gate and process gates; otherwise the
 honest label is PARTIAL with the survivors named.
@@ -58,7 +62,7 @@ honest label is PARTIAL with the survivors named.
    1770--1779 -- the label is therefore **not earned**; quoting
    this stage as a closed capstone today would overclaim.
 5. **Unconditional closure is false**
-   (`unconditional_closure_NEGATIVE`): successor shares do not
+   (`kappa_level_saveStep_NEGATIVE`): successor shares do not
    determine the patience level -- weight profiles `(1, 2)` and
    `(2, 4)` give the identical `ConstrainedShares.saveStep` at
    equal shares. Residual 2 can only ever close as
@@ -109,7 +113,7 @@ NEGATIVE boundaries, not gaps this stage closes. Empirical,
 legal/Shariah and external-review validation are process
 gates, outside the Lean stage count.
 
-**NEGATIVE.** `unconditional_closure_NEGATIVE`,
+**NEGATIVE.** `kappa_level_saveStep_NEGATIVE`,
 `partial_of_missing_residual`,
 `partial_of_missing_scope_or_process`.
 
@@ -304,13 +308,13 @@ def UnconditionalKappaLevel : Prop :=
     ConstrainedShares.saveStep κ s = ConstrainedShares.saveStep κ' s
       → κ = κ'
 
-/-- **NEGATIVE (unconditional closure impossible).** Distinct
+/-- **NEGATIVE (kappa level, saving step only).** Distinct
 positive patience levels `(1, 2)` and `(2, 4)` give the
 identical successor at equal shares, computed from the base
 definition of `ConstrainedShares.saveStep`. Residual 2 closes
 only as ratios modulo scale plus a named normalisation; no
 Stage 1770--1779 result can change this. -/
-theorem unconditional_closure_NEGATIVE :
+theorem kappa_level_saveStep_NEGATIVE :
     ¬ UnconditionalKappaLevel := by
   intro h
   have hstep :
@@ -340,7 +344,7 @@ theorem closed_conditional_capstone_PARTIAL
         ∧ scopeGate ∧ processGate)
       ∧ ¬ UnconditionalKappaLevel :=
   ⟨closed_conditional_gate_iff residualEvidence scopeGate processGate,
-   unconditional_closure_NEGATIVE⟩
+   kappa_level_saveStep_NEGATIVE⟩
 
 /-- **Non-vacuity witness.** Concrete counts; gate inhabited
 under full hypothetical evidence; blocked with residual 1
@@ -355,16 +359,135 @@ theorem witness_concrete :
           ∈ Survivors (fun r => r ≠ Residual.datedPathIdentification)
       ∧ ¬ UnconditionalKappaLevel := by
   refine ⟨allResiduals_length, ⟨fun _ => trivial, trivial, trivial⟩,
-    ?_, ?_, unconditional_closure_NEGATIVE⟩
+    ?_, ?_, kappa_level_saveStep_NEGATIVE⟩
   · exact (partial_of_missing_residual (scopeGate := True) (processGate := True)
       (r := Residual.datedPathIdentification) (by simp)).1
   · exact (partial_of_missing_residual (scopeGate := True) (processGate := True)
       (r := Residual.datedPathIdentification) (by simp)).2
+
+/-- Round-2 evidence status of a residual, on current evidence.
+`closedConditional` would require a proved theorem deriving
+the coordinate inside the Stage 1770 canonical tuple under
+named primitives; no residual currently has that (Stage 1770 is
+imported here only for its witness). `negativeBounded` means the proved
+NEGATIVE boundary is the closure shape. `partialSurvivor`
+means named evidence is still missing. -/
+inductive Round2Status where
+  | closedConditional
+  | negativeBounded
+  | partialSurvivor
+deriving DecidableEq, Repr
+
+/-- Round-2 status assignment (audit classification on current
+evidence, not proof). Residuals 2 (κ level: scale fibre,
+`kappa_level_saveStep_NEGATIVE` above) and 6
+(uniqueness/multiplicity: conditional uniqueness plus true
+two-equilibrium multiplicity, Stage 1775) are NEGATIVE-bounded.
+Every other residual is a partial survivor: residual 1 (dated
+path, Stages 1771--1772) and residual 3 (binding/ownership
+price, Stage 1773) are reconciled to the tuple only
+as translations, with StrongSavingLeg obstructing; residuals
+4, 5, 7, 8, 9, 10 rest on PARTIAL Stages 1779, 1774, 1776,
+1776, 1777, 1778 stated off-tuple; residual 11 is
+dispositioned by the Stage 1780 enumeration but scope
+evidence is not earned, and residual 12 process evidence is
+not earned. No residual is `closedConditional`, because none
+is proved derived inside the canonical tuple. -/
+def round2Status : Residual → Round2Status
+  | .datedPathIdentification => .partialSurvivor
+  | .kappaLevelIdentification => .negativeBounded
+  | .bindingAndOwnershipPrice => .partialSurvivor
+  | .stochasticGeneralTuple => .partialSurvivor
+  | .envelopeEulerTvcInteriority => .partialSurvivor
+  | .uniquenessMultiplicity => .negativeBounded
+  | .governanceBallotDerivedShares => .partialSurvivor
+  | .retainedContestabilityMaintained => .partialSurvivor
+  | .heterogeneityEntryExitEsc => .partialSurvivor
+  | .multiSectorPostWageStability => .partialSurvivor
+  | .scopeGenerality => .partialSurvivor
+  | .processGates => .partialSurvivor
+
+/-- The round-2 partial survivors, in audit order: residuals
+1, 3, 4, 5, 7, 8, 9, 10, 11, 12. -/
+def round2Survivors : List Residual :=
+  allResiduals.filter (fun r => round2Status r = .partialSurvivor)
+
+/-- **Round-2 counts.** `0` closed-conditional, `2`
+NEGATIVE-bounded (residuals 2 and 6), `10` partial survivors;
+`0 + 2 + 10 = 12`. The closed-conditional label is not earned
+on current evidence. -/
+theorem round2_counts :
+    (allResiduals.filter
+        (fun r => round2Status r = .closedConditional)).length = 0
+      ∧ (allResiduals.filter
+          (fun r => round2Status r = .negativeBounded)).length = 2
+      ∧ (allResiduals.filter
+          (fun r => round2Status r = .partialSurvivor)).length = 10
+      ∧ ¬ ∃ r ∈ allResiduals,
+          round2Status r = .closedConditional := by decide
+
+/-- **Round-2 survivors list.** Exactly residuals 1, 3, 4, 5,
+7, 8, 9, 10, 11, 12 survive as partial; residuals 2 and 6 are
+exactly the NEGATIVE-bounded pair. -/
+theorem round2_survivors :
+    round2Survivors
+        = [.datedPathIdentification, .bindingAndOwnershipPrice,
+           .stochasticGeneralTuple,
+           .envelopeEulerTvcInteriority,
+           .governanceBallotDerivedShares,
+           .retainedContestabilityMaintained,
+           .heterogeneityEntryExitEsc,
+           .multiSectorPostWageStability, .scopeGenerality,
+           .processGates]
+      ∧ (allResiduals.filter
+          (fun r => round2Status r = .negativeBounded))
+        = [.kappaLevelIdentification, .uniquenessMultiplicity]
+      ∧ round2Survivors.length = 10 := by decide
+
+/-- **Round-2 label not earned (NEGATIVE for the label).**
+Residual 1 is a partial survivor, so under any evidence
+assignment that withholds its in-tuple evidence, the
+closed-conditional
+label is blocked with residual 1 named. -/
+theorem round2_label_not_earned
+    {residualEvidence : Residual → Prop} {scopeGate processGate : Prop}
+    (h : ¬ residualEvidence .datedPathIdentification) :
+    round2Status .datedPathIdentification = .partialSurvivor
+      ∧ ¬ ClosedConditionalLabel residualEvidence scopeGate
+          processGate
+      ∧ Residual.datedPathIdentification
+          ∈ Survivors residualEvidence :=
+  ⟨rfl,
+   (partial_of_missing_residual (scopeGate := scopeGate)
+     (processGate := processGate) h).1,
+   (partial_of_missing_residual (scopeGate := scopeGate)
+     (processGate := processGate) h).2⟩
+
+
+/-- Legacy name. Scope is only the saving-step kappa scale
+fibre proved above, not unconditional closure in general. -/
+theorem unconditional_closure_NEGATIVE :
+    ¬ UnconditionalKappaLevel :=
+  kappa_level_saveStep_NEGATIVE
+
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. The checklist label
+above is not thereby earned. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
 
 end ClosedConditionalCapstone
 
 #print axioms ClosedConditionalCapstone.enumeration_complete
 #print axioms ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL
 #print axioms ClosedConditionalCapstone.partial_of_missing_residual
-#print axioms ClosedConditionalCapstone.unconditional_closure_NEGATIVE
+#print axioms ClosedConditionalCapstone.kappa_level_saveStep_NEGATIVE
 #print axioms ClosedConditionalCapstone.witness_concrete
+#print axioms ClosedConditionalCapstone.kappa_level_saveStep_NEGATIVE
+#print axioms ClosedConditionalCapstone.canonical_tuple_bridge
+#print axioms ClosedConditionalCapstone.round2_counts
+#print axioms ClosedConditionalCapstone.round2_survivors
+#print axioms ClosedConditionalCapstone.round2_label_not_earned

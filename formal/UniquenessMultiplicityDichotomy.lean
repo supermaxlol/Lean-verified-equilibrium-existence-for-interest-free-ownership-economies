@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import EndToEnd
 import JointUnique
 import IntegratedStability
@@ -20,8 +21,8 @@ supplied; equilibrium paths, stationary coordinates and ballot /
 adoption coordinates are constrained state coordinates of the
 named equilibrium predicates, never free outcome fields. Stated
 on the base equilibrium predicates because the Stage 1770
-canonical tuple is a Integrated stage and is not imported;
-identification with that tuple is not claimed.
+canonical tuple is imported for the bridge theorem at the end;
+identification of this headline with that tuple is OPEN.
 
 **Results.** The dichotomy, both sides at full equilibrium level
 (not scalar zeros):
@@ -204,6 +205,15 @@ theorem witness_concrete {I : Type*} [Fintype I]
     CoordinationLockIn.coordination_witness
   exact ⟨⟨huniq, hstat⟩, hstay, hleave⟩
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end UniquenessMultiplicityDichotomy
 
 #print axioms
@@ -215,3 +225,4 @@ end UniquenessMultiplicityDichotomy
 #print axioms
   UniquenessMultiplicityDichotomy.no_criterion_free_ranking_NEGATIVE
 #print axioms UniquenessMultiplicityDichotomy.witness_concrete
+#print axioms UniquenessMultiplicityDichotomy.canonical_tuple_bridge

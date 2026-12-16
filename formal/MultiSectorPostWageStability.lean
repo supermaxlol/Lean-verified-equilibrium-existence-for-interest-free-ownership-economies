@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import MultiSectorProductionNetwork
 import AutomationOwnership
 import OwnerSavingPath
@@ -11,14 +12,12 @@ import ShareConvergence
 /-!
 # Multi-sector, post-wage and stability (Stage 1778)
 
-Integrated in v2.34. Residual 10 of
-`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1778. This file
-imports no neighbouring stage; in particular the canonical joint tuple
-of Stage 1770 is not available to import, so the projection
-discipline below is stated locally and must be re-stated as a
-projection of that tuple at integration. Legs proved in draft
-Stages 1723--1725 are recomposed here from the published base,
-not imported.
+Integrated in v2.34. Residual 10, stage 1778. This file
+imports Stage 1770 for the bridge theorem at the end.
+The projection discipline below is stated locally;
+re-stating it as a projection of that tuple is OPEN.
+Legs from Stages 1723--1725 are recomposed here from the
+published base, not imported.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
 sector network `N` with admissibility, household ownership shares
@@ -288,6 +287,15 @@ theorem witness_concrete :
     by norm_num [LabourConverge.sstar], hadm, ?_, ?_⟩ <;>
     norm_num [postWageIncome, AutomationOwnership.income]
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end MultiSectorPostWageStability
 
 #print axioms
@@ -295,3 +303,4 @@ end MultiSectorPostWageStability
 #print axioms
   MultiSectorPostWageStability.pro_rata_no_convergence_NEGATIVE
 #print axioms MultiSectorPostWageStability.witness_concrete
+#print axioms MultiSectorPostWageStability.canonical_tuple_bridge

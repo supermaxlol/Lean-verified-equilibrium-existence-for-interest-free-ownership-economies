@@ -1,4 +1,4 @@
-# Stage 1778 — MultiSectorPostWageStability
+# Stage 1778 - MultiSectorPostWageStability
 
 # Multi-sector, post-wage and stability (Stage 1778)
 
@@ -83,3 +83,6 @@ revenue `8` give incomes `3` and `5`.
 derived projections and joint convergence under named stability
 hypotheses proved; discharging ratio convergence and tuple
 identification not claimed.**
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.

@@ -1,4 +1,4 @@
-# Stage 1781 — ClosedConditionalCapstone
+# Stage 1781 - ClosedConditionalCapstone
 
 Status: PARTIAL.
 
@@ -115,3 +115,6 @@ residual 1 named as survivor under a concrete assignment
 missing exactly its evidence; and the κ exhibit computed.
 Hypothetical evidence assignments witness the gate's content,
 not the programme's current evidence.
+
+
+Fix batch 1667 to 1781: Checklist gate. Round 2 counts 0 closed conditional, 2 NEGATIVE bounded, 10 partial survivors. Label not earned. Label PARTIAL.

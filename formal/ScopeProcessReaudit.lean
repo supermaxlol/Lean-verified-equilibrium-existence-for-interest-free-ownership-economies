@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import ShareConvergence
 
 /-!
@@ -11,10 +12,12 @@ import ShareConvergence
 Integrated in v2.34. Residuals 11--12
 of the residual feasibility audit: re-audit, do not re-draft, the
 scope legs of Stages 1726--1769, and state the process gates.
-Stages 1770--1779 are being drafted in parallel and are **not**
-imported or claimed proved here; this stage is a gate theorem
-about what evidence would earn a scope-closed label, plus a
-complete enumeration so no scope leg can be silently dropped.
+Stages 1770--1779 are integrated. Stage 1770 is imported
+for the bridge theorem at the end. This stage is a checklist
+gate: `scope_gate_iff` and `process_gate_iff` are `Iff.rfl`
+characterisations of supplied-evidence definitions, not
+proofs of that evidence. The enumeration is the substantive
+content, so no scope leg can be silently dropped.
 
 ## Results
 
@@ -512,6 +515,15 @@ theorem witness_concrete :
       (s := ScopeStage.tatonnementComputePrice)
       (by simp)).2
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. Scope dispositions
+above are not thereby proved at that tuple. That is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end ScopeProcessReaudit
 
 #print axioms ScopeProcessReaudit.enumeration_complete
@@ -520,3 +532,4 @@ end ScopeProcessReaudit
 #print axioms ScopeProcessReaudit.silent_drop_NEGATIVE
 #print axioms ScopeProcessReaudit.pro_rata_scope_NEGATIVE
 #print axioms ScopeProcessReaudit.witness_concrete
+#print axioms ScopeProcessReaudit.canonical_tuple_bridge

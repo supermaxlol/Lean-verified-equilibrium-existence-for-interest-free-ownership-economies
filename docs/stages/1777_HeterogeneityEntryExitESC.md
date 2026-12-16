@@ -1,4 +1,4 @@
-# Stage 1777 — HeterogeneityEntryExitESC
+# Stage 1777 - HeterogeneityEntryExitESC
 
 # Heterogeneity, entry/exit and ESC match (Stage 1777)
 
@@ -70,3 +70,6 @@ firm `1` does not, active capacity and the ESC quantity are `1`.
 **Status: PARTIAL. Endogenous active/entry set core and ESC
 account match at given prices proved; clearing-price existence,
 salvage feedback and tuple identification not claimed.**
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.

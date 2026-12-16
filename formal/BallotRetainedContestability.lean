@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import MarkovPerfectGovernanceExistence
 import OwnershipShareMap
 import Entrenchment
@@ -22,8 +23,9 @@ supplied; ballot weights, successor shares, the dated floor
 coordinate and the retained coordinate are constrained state
 coordinates derived by the named successor/split rules, never
 free outcome fields. Stated on the base predicates because the
-Stage 1770 canonical tuple is a Integrated stage and is not
-imported; identification with that tuple is not claimed.
+Stage 1770 canonical tuple is imported for the bridge
+theorem at the end; identification of this headline with
+that tuple is OPEN.
 
 **Results.** `ballot_at_derived_shares`: a mixed stationary
 voting equilibrium with invariant law, value bound and adoption
@@ -316,6 +318,15 @@ theorem witness_concrete :
   · exact (FundingPortfolioAndGoodsClosure.retained_distribution_split
       3 1 1 1).mpr ⟨by norm_num, by norm_num, by norm_num⟩
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end BallotRetainedContestability
 
 #print axioms
@@ -329,3 +340,4 @@ end BallotRetainedContestability
 #print axioms BallotRetainedContestability.grant_shortfall_NEGATIVE
 #print axioms BallotRetainedContestability.no_floor_NEGATIVE
 #print axioms BallotRetainedContestability.witness_concrete
+#print axioms BallotRetainedContestability.canonical_tuple_bridge

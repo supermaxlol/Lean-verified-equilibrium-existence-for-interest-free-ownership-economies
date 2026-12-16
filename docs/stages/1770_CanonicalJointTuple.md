@@ -1,4 +1,4 @@
-# Stage 1770 — CanonicalJointTuple
+# Stage 1770 - CanonicalJointTuple
 
 # Canonical joint tuple (Stage 1770)
 
@@ -104,3 +104,6 @@ non-vacuous and non-universal, and the two NEGATIVE boundaries
 are proved at this tuple. Existence for general primitives,
 optimality derivation, and identification with the 1028/1038/
 1117/1179 paths are not proved and not claimed.
+
+
+Fix batch 1667 to 1781: StrongJointEquilibrium integrated. Label PARTIAL. Strong existence for general primitives is OPEN.

@@ -1,4 +1,4 @@
-# Stage 1776 — BallotRetainedContestability
+# Stage 1776 - BallotRetainedContestability
 
 # Ballot, retained earnings and contestability (Stage 1776)
 
@@ -94,3 +94,6 @@ wording must say so.
 
 **Not claimed.** Unique ballot equilibrium, contestability
 without a floor, or full financing in the grant regime.
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.

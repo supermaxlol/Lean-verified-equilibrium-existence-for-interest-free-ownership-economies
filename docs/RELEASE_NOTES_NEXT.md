@@ -789,3 +789,35 @@ applies the headline there: kernel good, horizon `1` tuple from the
 witness state with settlement, simplex and unit-cost price legs,
 plus the zero-hours NEGATIVE at the explicit stationary coordinates.
 Headline statement and PARTIAL label unchanged.
+## Priority 1, 3, hollow and composition, stages 1667 to 1781
+
+Stage 1748 gained a named NEGATIVE theorem. Label remains PARTIAL.
+Stage 1770 gained StrongJointEquilibrium, optimality and binding price legs, a strong witness, a scale uniqueness result at the witness, and a base witness NEGATIVE. Label remains PARTIAL. Strong existence for general primitives is OPEN. The legs are imposed, not derived from maximisation.
+Stages 1771 and 1773 now import Stage 1770. Their translations land in the canonical JointState. No copy of that state remains. Labels remain PARTIAL.
+Stage 1771 proved StrongSavingLeg fails at its witness. A sketch equilibrium is not a canonical strong equilibrium without that equation. Existence of a dated path satisfying StrongSavingLeg at every date is OPEN.
+Stage 1772 now imports Stages 1770 and 1771 and states the identification obstruction. Canonical identification remains OPEN.
+Stage 1773 translation differs from Stage 1771 in active and div. The two translations are not identified. One common translation is OPEN.
+Stages 1774 to 1780 now import Stage 1770 for a witness bridge theorem. Their headlines remain on base predicates. Identification with the canonical tuple is OPEN for each.
+Stage 1779 headline gained the degenerate restriction conjunct. Label remains PARTIAL.
+Stage 1780 gates are checklist definitions. The enumeration of 44 stages is the substantive content. Label remains PARTIAL.
+Stage 1781 gate is a checklist definition. Round 2 counts are 0 closed conditional, 2 NEGATIVE bounded and 10 partial survivors. The label is not earned. Label remains PARTIAL.
+
+## Changed statements, stages 1667 to 1781
+
+Stage 1770. witnessPrimitives beta changed.
+Old form: beta equal to 1.
+New form: beta equal to 1 / 2. This makes the strong witness legs hold at scale 1 / 2.
+Stage 1779. stochastic_joint_general_PARTIAL conclusion gained a conjunct.
+Old form: factor exhaustion, share bound, share formula, aggregate bounds and supergradient leg.
+New form: the same legs plus the degenerate restriction under constant productivity and history independent paths.
+Stage 1781. unconditional_closure_NEGATIVE renamed in scope.
+Old form: name suggested unconditional closure is impossible in general.
+New form: kappa_level_saveStep_NEGATIVE proves only that kappa level is not identified by the saving step alone. The old name remains as an alias with that scope stated.
+No other headline hypothesis or conclusion in stages 1667 to 1781 was changed in this batch. Added theorems are listed above.
+
+Four test audit counts, stages 1667 to 1716: witness 5 of 50, NEGATIVE 11 of 50, composition 44 of 50, non-hollow 44 of 50, all four 0 of 50.
+Four test audit counts, stages 1717 to 1769: witness 2 of 53, NEGATIVE 20 of 53, composition 48 of 53, non-hollow 24 of 53, all four 0 of 53.
+Witness failure is the largest class. Most witnesses prove concrete instances without applying the headline. That upgrade is OPEN.
+NEGATIVE failure is mostly boundary or non-identification results rather than same model hypothesis drop. That upgrade is OPEN.
+Hollow legs named by audit: stages 1668, 1673, 1675, 1694, 1704, 1715 supplied or field conjuncts. Accounting and process stages 1731 to 1733, 1736, 1747 to 1759 and 1769 contain definitional legs. Excision or relabelling is OPEN.
+Headline witness theorems added at stages 1713, 1714, 1728, 1738, 1749, 1751, 1758 and 1769.

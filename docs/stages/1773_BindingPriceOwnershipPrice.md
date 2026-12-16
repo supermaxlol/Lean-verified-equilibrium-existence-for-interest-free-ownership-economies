@@ -1,4 +1,4 @@
-# Stage 1773 — BindingPriceOwnershipPrice
+# Stage 1773 - BindingPriceOwnershipPrice
 
 # Binding price and ownership price in the tuple (Stage 1773)
 
@@ -18,8 +18,8 @@ is not a parameter field anywhere in this file.
 **Results.** `binding_price_in_tuple_PARTIAL`: at any canonical
 state with positive capital, the price/wage/compute/sector
 coordinates can be taken to be the Stage 1320 endogenous clearing
-tuple at that capital — price floored at unit cost, slack-or-
-binding regime disjunction with rent sign — composing
+tuple at that capital. price floored at unit cost, slack-or-
+binding regime disjunction with rent sign. composing
 `endogenous_clearing_exists`, `clearing_price_floor` and
 `clearing_regimes`, with all other coordinates unchanged.
 `price_unique_in_tuple`: two states at the same capital satisfying
@@ -63,7 +63,7 @@ transversality (Stage 1272), so dividends alone do not pin `ph`;
 claim clearing plus the fundamental leg in this tuple does.
 
 **Non-vacuity.** `witness_concrete`: Stage 1320 binding clearing
-at price `2` strictly above unit cost `1`, rent `1/4` — the pin
+at price `2` strictly above unit cost `1`, rent `1/4`. the pin
 is not the general price, inside this stage's price leg.
 
 **Status: PARTIAL.** The binding price is in the tuple at a state,
@@ -84,3 +84,6 @@ level beyond the stated normalisation/fundamental legs.
 a parameter field of the tuple rather than a clearing output, or
 the normalisation level is presented as derived from shares, this
 stage is not closed and stays PARTIAL.
+
+
+Fix batch 1667 to 1781: Imports Stage 1770. Translation differs from Stage 1771 in active and div. Label PARTIAL.

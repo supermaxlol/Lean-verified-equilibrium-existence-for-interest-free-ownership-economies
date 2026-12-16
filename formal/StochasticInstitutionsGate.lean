@@ -87,6 +87,7 @@ theorem witness_concrete :
           (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+
 end StochasticInstitutionsGate
 
 #print axioms StochasticInstitutionsGate.stochastic_institutions_gate_PARTIAL

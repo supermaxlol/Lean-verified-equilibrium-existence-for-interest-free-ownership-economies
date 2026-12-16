@@ -1,4 +1,4 @@
-# Stage 1779 — StochasticJointGeneral
+# Stage 1779 - StochasticJointGeneral
 
 # Stochastic joint, general parameters (Stage 1779)
 
@@ -86,3 +86,6 @@ degenerate restriction, heterogeneous-patience aggregation and
 general-`σ` supergradient proved on their named objects; the
 stochastic joint fixed point and tuple identification not
 claimed.**
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline gained degenerate restriction conjunct. Label PARTIAL.

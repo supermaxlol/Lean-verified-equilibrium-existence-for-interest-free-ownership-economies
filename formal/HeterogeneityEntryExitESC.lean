@@ -3,18 +3,17 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import HeterogeneousFirmTechnology
 import ESCBookBudgetDynamics
 
 /-!
 # Heterogeneity, entry/exit and ESC match (Stage 1777)
 
-Integrated in v2.34. Residual 9 of
-`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1777. This file
-imports no neighbouring stage; in particular the canonical joint tuple
-of Stage 1770 is not available to import, so the discipline below
-is stated locally and must be re-stated on that tuple at
-integration.
+Integrated in v2.34. Residual 9, stage 1777. This file
+imports Stage 1770 for the bridge theorem at the end.
+The discipline below is stated locally; re-stating it on
+that tuple is OPEN.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
 firm population `P` of Stage 1368 (productivity, fixed cost,
@@ -360,6 +359,15 @@ theorem witness_concrete :
     rw [hset]
     simp [witnessPopulation]
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end HeterogeneityEntryExitESC
 
 #print axioms
@@ -367,3 +375,4 @@ end HeterogeneityEntryExitESC
 #print axioms
   HeterogeneityEntryExitESC.productivity_not_selection_NEGATIVE
 #print axioms HeterogeneityEntryExitESC.witness_concrete
+#print axioms HeterogeneityEntryExitESC.canonical_tuple_bridge

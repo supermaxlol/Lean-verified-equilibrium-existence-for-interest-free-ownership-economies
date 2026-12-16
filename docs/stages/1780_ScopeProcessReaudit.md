@@ -1,4 +1,4 @@
-# Stage 1780 — ScopeProcessReaudit
+# Stage 1780 - ScopeProcessReaudit
 
 Status: PARTIAL.
 
@@ -124,3 +124,6 @@ scope-complete without the evidence hypotheses overclaims.
 under full (hypothetical) evidence, blocked under a concrete
 one-stage-missing assignment with the survivor named, and the
 enumeration counts are the concrete `10/7/27`.
+
+
+Fix batch 1667 to 1781: Checklist gate. Enumeration of 44 stages substantive. Label PARTIAL.

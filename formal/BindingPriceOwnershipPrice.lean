@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import ConstrainedShares
 import EndogenousFactorPriceClearing
 import TransversalityNoBubble
@@ -11,23 +12,30 @@ import TransversalityNoBubble
 # Binding price and ownership price in the tuple (Stage 1773)
 
 Integrated in v2.34. This stage attacks
-residual 3 of `RESIDUAL_FEASIBILITY_AUDIT.md` (binding price in
+residual 3 (binding price in
 tuple plus ownership-price level, class A with a class C
 sub-boundary), with residual 2's `κ` wording folded in as the
-roadmap directs. Stage 1770 is being drafted in parallel, so this
-file carries the audit's canonical specification itself, in its
-own namespace: `Primitives` supplied only (including the `κ`
-normalisation level, a named primitive), every outcome (`s`,
-`kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained, floor,
-ESC, sector) a `JointState` coordinate constrained by
-`JointEquilibrium`, never a primitive field. In particular `ph`
-is not a parameter field anywhere in this file.
+roadmap directs. Stage 1770 has landed its canonical 22-field
+`JointState`; this file still carries its own 14-field sketch
+tuple in its own namespace (`Primitives` supplied only, including
+the `κ` normalisation level, a named primitive; every outcome
+`s`, `kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained,
+floor, per-agent `esc`, sector a sketch coordinate constrained
+by `JointEquilibrium`, never a primitive field; in particular
+`ph` is not a parameter field anywhere in this file), and now
+imports Stage 1770 and adds `toCanonical` into its exact
+22-field `JointState`, plus the dated-path binding
+price theorem. The translation is field-shape exact, not an
+identification of predicates: this file's `Primitives` and
+`JointEquilibrium` are not Stage 1770's, and no claim is made
+that a translated state satisfies Stage 1770's
+`DateEquilibrium`.
 
-**Results.** `binding_price_in_tuple_PARTIAL`: at any canonical
+**Results.** `binding_price_in_tuple_PARTIAL`: at any sketch
 state with positive capital, the price/wage/compute/sector
 coordinates can be taken to be the Stage 1320 endogenous clearing
-tuple at that capital — price floored at unit cost, slack-or-
-binding regime disjunction with rent sign — composing
+tuple at that capital. price floored at unit cost, slack-or-
+binding regime disjunction with rent sign. composing
 `endogenous_clearing_exists`, `clearing_price_floor` and
 `clearing_regimes`, with all other coordinates unchanged.
 `price_unique_in_tuple`: two states at the same capital satisfying
@@ -40,8 +48,32 @@ non-labour income equals the dividend pool, and dividend yield is
 the pool over `ph`. `kappa_mod_scale_normalised`: the `kappa`
 coordinate is patience ratios times the normalisation level, and
 rescaling `kappa` leaves the ownership successor unchanged.
+`binding_price_along_path_PARTIAL`: **if** a dated
+`JointEquilibrium` path is assumed, then at every date `t` the
+price leg holds at `z t` and the price/wage/`Kc`/sector
+coordinates are the Stage 1320 clearing tuple at `(z t).K`,
+floored at unit cost, in the slack or binding regime. the
+binding price at all dates is derived from the assumed path's
+legs, with no new supplied field. `ownership_price_along_path`
+is the same dated reading for `ph`. What this does **not** do is
+prove that such a path exists from primitives: existence of a
+path carrying the binding price at every date remains a survivor
+(see Status), because the state-level headline replaces price
+coordinates at one state and is not shown to preserve the
+successor legs or assemble into a path.
+`toCanonical_fields` / `toCanonical_coordinate_legs`: the exact
+22-field translation and its coordinate legs, including
+`escAssets = K + Kc = escLiabilities` and `ballot = x`.
+`toCanonical_s_eq_iff`: the translated state satisfies Stage
+1770's `s_eq` (`s = ∑ kappaS * x`) if and only if the named
+`SEqOptimalityEquality` condition `sOf par K x = ∑ kappa * x`
+holds; the sketch legs alone do not imply it (NEGATIVE below).
 
-**Built on.** Stage 1320 `EndogenousFactorPriceClearing`:
+**Built on.** Stage 1770's landed canonical field list (22
+fields, `s_eq`, `escAssets = K + Kc = escLiabilities`,
+`ballot = x`) as the translation target. field names and legs
+only, not imported and not identified with this file's sketch
+predicate. Stage 1320 `EndogenousFactorPriceClearing`:
 `endogenous_clearing_exists`, `clearing_price_floor`,
 `clearing_regimes`, `clearing_price_unique`, `witness_clearing`,
 `witness_unit_cost` (signatures as composed in Stages
@@ -57,10 +89,14 @@ normalisation discipline for the `kappa` leg.
 | --- | --- |
 | `Primitives`: patience, technology `A α γ`, depreciation, rule parameters, endowments, compute technology `q a`, capacity `cap`, `kappaNorm` level | Supplied primitives only |
 | Binding/slack clearing price `p`, wage `w`, compute `Kc`, sector allocation at a state | Derived, composing Stage 1320; uniqueness derived |
-| `ph`, claim-market clearing, dividend yield, aggregate `m` | Derived from the legs |
+| Binding price at every date of an assumed `JointEquilibrium` path | Derived from the path's dated legs; no new supplied field |
+| Existence of a `JointEquilibrium` path (hence of a path with binding price at all dates) from primitives | **Not proved; survivor.** The path theorem assumes the path |
+| `ph`, claim-market clearing, dividend yield, aggregate `m` | Derived from the legs, at a state and along an assumed path |
 | `kappa` ratios; `kappa` level given `kappaNorm` | Derived; level itself is the named normalisation primitive |
 | `kappa` level from successor shares alone; `ph` from dividends alone | Not derived; NEGATIVE boundaries below |
-| Price path along a full equilibrium path; identification with Stage 1770/1771 modules | Not claimed; integration |
+| `CanonicalJointTuple.JointState` 22 fields: 13 sketch coordinates carried across (`kappa` renamed `kappaS`; per-agent `esc` not carried); the 9 canonical-only fields defined. `escAssets`/`escLiabilities` as `K + Kc`, `active`, `c`, `hours`, `Y`, `invK`, `invC`, `div` by named translation definitions | Field-shape translation only; the defined fields are definitions, not derived optimality, and Stage 1770's `DateEquilibrium` is not claimed for the translation |
+| Stage 1770 `s_eq` for the translation | Holds iff the named `SEqOptimalityEquality` condition holds; not implied by the sketch legs (NEGATIVE) |
+| Identification with Stage 1770/1771 primitives and predicates | Not claimed; integration |
 
 **NEGATIVE.** `kappa_level_not_identified_NEGATIVE`: patience
 profiles `(1, 2)` and `(2, 4)` give the identical saving step, so
@@ -69,29 +105,68 @@ C). `dividends_not_pin_ph_NEGATIVE`: a positive zero-dividend
 bubble price satisfies the pricing recursion and violates
 transversality (Stage 1272), so dividends alone do not pin `ph`;
 claim clearing plus the fundamental leg in this tuple does.
+`canonical_s_eq_not_implied_NEGATIVE`: a concrete state
+satisfying every sketch leg has `s = sOf = 1/8` but
+`∑ kappa * x = 1/3`, so `sOf ≠ ∑ kappa * x` in general and the
+translation does not automatically satisfy Stage 1770's `s_eq`;
+the named `SEqOptimalityEquality` condition is load-bearing.
+`canonical_projection_lossy_NEGATIVE`: the 22-to-14 projection
+forgets coordinates (e.g. `div`), so the translation is not an
+equivalence of state spaces.
 
 **Non-vacuity.** `witness_concrete`: Stage 1320 binding clearing
-at price `2` strictly above unit cost `1`, rent `1/4` — the pin
+at price `2` strictly above unit cost `1`, rent `1/4`. the pin
 is not the general price, inside this stage's price leg.
 
-**Status: PARTIAL.** The binding price is in the tuple at a state,
-unique there, and `ph`/`kappa` have exactly the derived-or-
-normalised status the audit requires. What remains is carrying
-the price leg along a whole dated equilibrium path (existence is
-Stage 1771 with the slack leg; replacing that leg pathwise is
-integration work), the fundamental `ph` leg is stated at total
-claims normalised to one rather than derived from a pricing
-recursion with transversality on this tuple, and the
-specification must still be identified with Stage 1770's module.
+**Status: PARTIAL.** Proved here: the binding price is in the
+tuple at a state and unique there; **given** a dated
+`JointEquilibrium` path, the binding price (and the `ph` legs)
+hold at every date of that path, derived from its legs with no
+new supplied field; the exact 22-field `CanonicalJointTuple.JointState`
+translation with its coordinate legs, including the ESC balance
+and ballot legs; and Stage 1770's `s_eq` for the translation
+exactly under the named `SEqOptimalityEquality` condition, with
+a NEGATIVE showing the condition cannot be dropped.
+`ph`/`kappa` have exactly the derived-or-normalised status the
+audit requires.
 
-**Not claimed.** Binding price at every date of the Stage 1771
-path; bubble-free valuation on this tuple; `kappa` level or `ph`
-level beyond the stated normalisation/fundamental legs.
+Survivors, stated plainly. (1) **Existence of a path with the
+binding price at all dates is not proved.** The dated theorem
+assumes a `JointEquilibrium` path; constructing one from
+primitives (Stage 1771's existence work, with the slack leg
+replaced pathwise by this clearing leg) is integration work,
+and the state-level headline's coordinate replacement is not
+shown to preserve successor legs or assemble into a path.
+(2) Identification with Stage 1770 is field-shape only: this
+file's primitives and equilibrium predicate differ from Stage
+1770's, the nine canonical-only fields (`escAssets`,
+`escLiabilities`, `active`, `c`, `hours`, `Y`, `invK`, `invC`,
+`div`) are translation definitions, and Stage 1770
+`DateEquilibrium` legs such as
+production, price normalisation, issuance clearing, sector sum
+and the active-set iff are not claimed for the translation.
+The sketch per-agent `esc` coordinate (a retained-earnings
+share, summing to `retained`) is not the canonical aggregate
+`escAssets`; the translation defines the latter as `K + Kc`
+following Stage 1770. (3) Deriving `SEqOptimalityEquality`
+from household optimality, rather than naming it as a
+condition, remains open. (4) The fundamental `ph` leg is stated
+at total claims normalised to one rather than derived from a
+pricing recursion with transversality on this tuple.
+
+**Not claimed.** Existence of an equilibrium path from
+primitives, with or without the binding price; binding price at
+every date of any Stage 1771 path not already satisfying this
+file's dated legs; Stage 1770 `DateEquilibrium` for translated
+states; bubble-free valuation on this tuple; `kappa` level or
+`ph` level beyond the stated normalisation/fundamental legs.
 
 **Kill criterion.** If `ph` or the clearing price has to enter as
-a parameter field of the tuple rather than a clearing output, or
-the normalisation level is presented as derived from shares, this
-stage is not closed and stays PARTIAL.
+a parameter field of the tuple rather than a clearing output, if
+the normalisation level is presented as derived from shares, or
+if the dated price theorem is presented as path existence
+rather than derivation along an assumed path, this stage is not
+closed and stays PARTIAL.
 -/
 
 namespace BindingPriceOwnershipPrice
@@ -205,6 +280,221 @@ def JointEquilibrium (par : Primitives I κ J)
   (z 0).x = par.x0
 
 
+
+/-- Exact 22-field translation of a sketch state. Thirteen
+sketch coordinates are carried across unchanged (`kappa` renamed
+`kappaS`); `escAssets` and `escLiabilities` are defined as the
+aggregate book balance `K + Kc` following Stage 1770 (the sketch
+per-agent `esc`, a retained-earnings share, is a different
+object, is not carried across and is not summed here); the
+remaining seven canonical-only fields are filled by named
+translation definitions, not derived
+optimality: `active` by positive sector allocation, `hours`
+normalised to one with `c` in Stage 1770's budget form at those
+hours, `Y` as this file's output `A * K`, `invK` as the
+accumulation increment `s * (A * K)`, `invC` as zero (the sketch
+has no compute successor leg), and `div` as the dividend pool.
+No Stage 1770 `DateEquilibrium` claim is made for the result.
+Note: this translation differs from Stage 1771's in `active`
+(positive sector here, entry rule there) and `div` (pool here,
+pool minus retained there). The two translations are not
+identified. OPEN: one common translation. -/
+noncomputable def toCanonical (par : Primitives I κ J)
+    (z : JointState I κ J) :
+    CanonicalJointTuple.JointState I κ J where
+  K := z.K
+  Kc := z.Kc
+  x := z.x
+  s := z.s
+  kappaS := z.kappa
+  m := z.m
+  p := z.p
+  w := z.w
+  ph := z.ph
+  retained := z.retained
+  floor := z.floor
+  ballot := z.ballot
+  escAssets := z.K + z.Kc
+  escLiabilities := z.K + z.Kc
+  sector := z.sector
+  active := fun j => decide (0 < z.sector j)
+  c := fun i => (1 - z.kappa i) * (z.m i + z.w * 1)
+  hours := fun _ => 1
+  Y := par.A * z.K
+  invK := z.s * (par.A * z.K)
+  invC := 0
+  div := dividendPool par z.K
+
+/-- Projection of a canonical state back to the sketch tuple.
+The per-agent `esc` coordinate is recovered in its sketch-leg
+form `x i * retained`; the canonical-only coordinates
+(`escAssets`, `escLiabilities`, `active`, `c`, `hours`, `Y`,
+`invK`, `invC`, `div`) are forgotten. -/
+def ofCanonical (c : CanonicalJointTuple.JointState I κ J) : JointState I κ J where
+  K := c.K
+  Kc := c.Kc
+  x := c.x
+  s := c.s
+  kappa := c.kappaS
+  m := c.m
+  p := c.p
+  w := c.w
+  ph := c.ph
+  retained := c.retained
+  floor := c.floor
+  ballot := c.ballot
+  esc := fun i => c.x i * c.retained
+  sector := c.sector
+
+/-- **The `s_eq` optimality equality condition.** Stage 1770's
+`s_eq` asks `s = ∑ kappaS * x`; this file's sketch leg asks
+`s = sOf par K x`, the dated derived share form. The two agree
+exactly under this named condition. It is a condition, not a
+theorem of the sketch legs (NEGATIVE below), and deriving it
+from household optimality is a survivor. -/
+def SEqOptimalityEquality (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
+  sOf par z.K z.x = ∑ i, z.kappa i * z.x i
+
+omit [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
+  [Nonempty I] [Nonempty κ] in
+/-- **Exact 22-field translation.** Every canonical field of the
+translation, in Stage 1770's order, as a function of the sketch
+state and primitives. -/
+theorem toCanonical_fields (par : Primitives I κ J)
+    (z : JointState I κ J) :
+    (toCanonical par z).K = z.K ∧
+    (toCanonical par z).Kc = z.Kc ∧
+    (toCanonical par z).x = z.x ∧
+    (toCanonical par z).s = z.s ∧
+    (toCanonical par z).kappaS = z.kappa ∧
+    (toCanonical par z).m = z.m ∧
+    (toCanonical par z).p = z.p ∧
+    (toCanonical par z).w = z.w ∧
+    (toCanonical par z).ph = z.ph ∧
+    (toCanonical par z).retained = z.retained ∧
+    (toCanonical par z).floor = z.floor ∧
+    (toCanonical par z).ballot = z.ballot ∧
+    (toCanonical par z).escAssets = z.K + z.Kc ∧
+    (toCanonical par z).escLiabilities = z.K + z.Kc ∧
+    (toCanonical par z).sector = z.sector ∧
+    (toCanonical par z).active
+      = (fun j => decide (0 < z.sector j)) ∧
+    (toCanonical par z).c
+      = (fun i => (1 - z.kappa i) * (z.m i + z.w * 1)) ∧
+    (toCanonical par z).hours = (fun _ => (1 : ℝ)) ∧
+    (toCanonical par z).Y = par.A * z.K ∧
+    (toCanonical par z).invK = z.s * (par.A * z.K) ∧
+    (toCanonical par z).invC = 0 ∧
+    (toCanonical par z).div = dividendPool par z.K :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
+/-- **Coordinate legs of the translation.** At a sketch state
+satisfying the legs, the canonical coordinates satisfy the
+ballot leg `ballot = x`, the ESC balance legs
+`escAssets = K + Kc = escLiabilities`, the `s`/`m`/`ph`/
+retained/floor legs in canonical names, `div = ph`, the budget
+form for `c` at the translated hours, and the active-set reading
+by positive sector allocation; the price leg is the sketch
+state's own, at the same price/wage/`Kc`/sector coordinates.
+Stage 1770's remaining `DateEquilibrium` legs are not claimed. -/
+theorem toCanonical_coordinate_legs (par : Primitives I κ J)
+    {z : JointState I κ J} (hz : StateLegs par z) :
+    (toCanonical par z).ballot = (toCanonical par z).x ∧
+    (toCanonical par z).escAssets
+      = (toCanonical par z).K + (toCanonical par z).Kc ∧
+    (toCanonical par z).escLiabilities
+      = (toCanonical par z).escAssets ∧
+    (toCanonical par z).escLiabilities
+      = (toCanonical par z).K + (toCanonical par z).Kc ∧
+    (toCanonical par z).kappaS = z.kappa ∧
+    (toCanonical par z).s = sOf par z.K z.x ∧
+    (∀ i, (toCanonical par z).m i
+      = (toCanonical par z).x i * dividendPool par z.K) ∧
+    PriceLeg par z ∧
+    (toCanonical par z).ph = dividendPool par z.K ∧
+    (toCanonical par z).div = (toCanonical par z).ph ∧
+    (toCanonical par z).retained
+      = par.retainedRate * dividendPool par z.K ∧
+    (toCanonical par z).floor = par.floorRate * (par.A * z.K) ∧
+    (toCanonical par z).Y = par.A * z.K ∧
+    (toCanonical par z).invK
+      = (toCanonical par z).s * (par.A * z.K) ∧
+    (∀ i, (toCanonical par z).c i
+      = (1 - (toCanonical par z).kappaS i)
+        * ((toCanonical par z).m i
+          + (toCanonical par z).w * (toCanonical par z).hours i)) ∧
+    (∀ j, (toCanonical par z).active j = true
+      ↔ 0 < (toCanonical par z).sector j) := by
+  obtain ⟨-, -, -, hballot, -, -, hs, hm, hprice, hph, hret,
+    hfloor, -⟩ := hz
+  exact ⟨hballot, rfl, rfl, rfl, rfl, hs, hm, hprice, hph,
+    by show dividendPool par z.K = z.ph; rw [hph], hret, hfloor,
+    rfl, rfl, fun _ => rfl,
+    fun j => by
+      show decide (0 < z.sector j) = true ↔ 0 < z.sector j
+      simp⟩
+
+omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
+/-- **Canonical `s_eq` exactly under the named condition.** At a
+sketch state satisfying the legs, the translation satisfies
+Stage 1770's `s_eq` (`s = ∑ kappaS * x`) if and only if
+`SEqOptimalityEquality` holds: `sOf par K x = ∑ kappa * x`. -/
+theorem toCanonical_s_eq_iff (par : Primitives I κ J)
+    {z : JointState I κ J} (hz : StateLegs par z) :
+    (toCanonical par z).s
+        = ∑ i, (toCanonical par z).kappaS i
+            * (toCanonical par z).x i
+      ↔ SEqOptimalityEquality par z := by
+  obtain ⟨-, -, -, -, -, -, hs, -, -, -, -, -, -⟩ := hz
+  show z.s = (∑ i, z.kappa i * z.x i) ↔ SEqOptimalityEquality par z
+  unfold SEqOptimalityEquality
+  rw [hs]
+
+omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
+/-- **Round trip on the sketch tuple.** Projecting the
+translation of a leg-satisfying sketch state back recovers the
+state exactly, using the sketch `esc` leg
+`esc i = x i * retained`. The converse round trip fails in
+general (NEGATIVE below): canonical-only coordinates are
+forgotten by the projection. -/
+theorem ofCanonical_toCanonical (par : Primitives I κ J)
+    {z : JointState I κ J} (hz : StateLegs par z) :
+    ofCanonical (toCanonical par z) = z := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hesc⟩ := hz
+  obtain ⟨K, Kc, x, s, kappa, m, p, w, ph, retained, floor,
+    ballot, esc, sector⟩ := z
+  show (⟨K, Kc, x, s, kappa, m, p, w, ph, retained, floor,
+      ballot, fun i => x i * retained, sector⟩ :
+      JointState I κ J)
+    = ⟨K, Kc, x, s, kappa, m, p, w, ph, retained, floor, ballot,
+        esc, sector⟩
+  have hesc' : (fun i => x i * retained) = esc :=
+    funext fun i => (hesc i).symm
+  rw [hesc']
+
+omit [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
+  [Nonempty I] [Nonempty κ] in
+/-- **NEGATIVE: the translation is not an equivalence.** Two
+canonical states differing only in `div` project to the same
+sketch state, so canonical-only coordinates cannot be recovered
+from the sketch tuple; the 22-field translation is exact as a
+field map, not an isomorphism of state spaces. -/
+theorem canonical_projection_lossy_NEGATIVE
+    (par : Primitives I κ J) (z : JointState I κ J) :
+    ofCanonical
+        { toCanonical par z with
+          div := (toCanonical par z).div + 1 }
+      = ofCanonical (toCanonical par z) ∧
+    { toCanonical par z with
+        div := (toCanonical par z).div + 1 }
+      ≠ toCanonical par z :=
+  ⟨rfl, fun h => by
+    have hdiv := congrArg CanonicalJointTuple.JointState.div h
+    simp at hdiv⟩
+
 /-- New ownership claims issued at the state: issuance-financed
 saving over the claim price. A derived quantity, not a coordinate
 anyone supplies. -/
@@ -291,6 +581,57 @@ theorem price_unique_in_tuple (par : Primitives I κ J)
   exact ⟨funext fun k => by rw [hp k, hp' k, hP],
     by rw [hKc, hKc', hC]⟩
 
+omit [Nonempty I] [Nonempty κ] in
+open EndogenousFactorPriceClearing in
+/-- **Binding price along a dated path (PARTIAL).** If a dated
+`JointEquilibrium` path is assumed, then at every date `t` the
+price leg holds at `z t` and the price, wage, compute and sector
+coordinates are the Stage 1320 clearing tuple at `(z t).K`:
+price floored at unit cost, in the slack or binding regime with
+rent sign. This composes the path's dated legs with
+`clearing_price_floor` and `clearing_regimes`; no new supplied
+field is introduced, and the price coordinate is a clearing
+output at every date, never a parameter. It does **not** prove
+that such a path exists from primitives: existence of a path
+carrying the binding price at all dates is the survivor, since
+the state-level headline's coordinate replacement is not shown
+to preserve the successor legs or assemble into a path. -/
+theorem binding_price_along_path_PARTIAL (par : Primitives I κ J)
+    (hA : 0 < par.A) (hγ : 0 < par.γ) (hLbar : 0 < par.Lbar)
+    {z : ℕ → JointState I κ J} (hz : JointEquilibrium par z) :
+    ∀ t, PriceLeg par (z t) ∧
+      ∃ P w r C cons invG Mh : ℝ, ∃ alloc : J → ℝ,
+        (∀ k, (z t).p k = P) ∧
+        EndogenousFactorPriceClearing.FactorPriceClearing par.A
+          par.α par.γ (z t).K par.Lbar par.q par.a par.cap w r P
+          C cons invG Mh alloc ∧
+        (z t).w = w ∧ (z t).Kc = C ∧ (z t).sector = alloc ∧
+        JointComputeFactorChoice.unitCost par.q par.a ≤ P ∧
+        ((P = JointComputeFactorChoice.unitCost par.q par.a
+          ∧ (P - JointComputeFactorChoice.unitCost par.q par.a)
+              * C = 0
+          ∧ C ≤ ∑ j, par.cap j)
+        ∨ (JointComputeFactorChoice.unitCost par.q par.a < P
+          ∧ (∀ j, alloc j = par.cap j)
+          ∧ C = ∑ j, par.cap j
+          ∧ 0 < (P - JointComputeFactorChoice.unitCost par.q par.a)
+              * C)) := by
+  intro t
+  obtain ⟨hK, -, -, -, -, -, -, -, hprice, -, -, -, -⟩ := hz.1 t
+  obtain ⟨P, w, r, C, cons, invG, Mh, alloc, hp, hclear, hw, hKc,
+    hsec⟩ := hprice
+  refine ⟨⟨P, w, r, C, cons, invG, Mh, alloc, hp, hclear, hw,
+      hKc, hsec⟩,
+    P, w, r, C, cons, invG, Mh, alloc, hp, hclear, hw, hKc, hsec,
+    clearing_price_floor par.A par.α par.γ (z t).K par.Lbar par.q
+      par.a par.cap w r P C cons invG Mh alloc hA hK hLbar hγ
+      hclear, ?_⟩
+  rcases clearing_regimes par.A par.α par.γ (z t).K par.Lbar
+      par.q par.a par.cap w r P C cons invG Mh alloc hA hK hLbar
+      hγ hclear with ⟨hP, hrent, hCle⟩ | ⟨hP, halloc, hCeq, hrent⟩
+  · exact Or.inl ⟨hP, hrent, hCle⟩
+  · exact Or.inr ⟨hP, halloc, hCeq, hrent⟩
+
 omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
 /-- **Ownership price clearing and yield.** At a state satisfying
 the legs, `ph` is positive, clears the claim market against
@@ -318,6 +659,23 @@ theorem ph_clearing_yield (par : Primitives I κ J)
   · unfold dividendYield
     rw [← hph]
     exact div_self hphpos.ne'
+
+omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
+/-- **Ownership price along a dated path.** If a dated
+`JointEquilibrium` path is assumed, then at every date `ph` is
+positive, clears the claim market against issuance-financed
+derived saving, aggregate non-labour income is the dividend
+pool, and yield is one at the fundamental leg. As with the
+binding price, this derives the dated legs along an assumed
+path; it does not prove the path exists from primitives. -/
+theorem ownership_price_along_path (par : Primitives I κ J)
+    (hA : 0 < par.A) (hα : 0 < par.α)
+    {z : ℕ → JointState I κ J} (hz : JointEquilibrium par z) :
+    ∀ t, 0 < (z t).ph ∧ (z t).ph * newClaims par (z t)
+        = par.lam * ((z t).s * (par.A * (z t).K))
+      ∧ (∑ i, (z t).m i) = dividendPool par (z t).K
+      ∧ dividendYield par (z t) = 1 :=
+  fun t => ph_clearing_yield par hA hα (hz.1 t)
 
 omit [Nonempty I] [Nonempty κ] [DecidableEq J] in
 /-- **`κ` modulo scale, level by normalisation.** The fractions
@@ -381,6 +739,100 @@ theorem dividends_not_pin_ph_NEGATIVE :
     (β := 1 / 2) (p0 := 1) (by norm_num) (by norm_num) one_pos
   exact ⟨h1, h2⟩
 
+/-- Primitives for the `s_eq` NEGATIVE: the Stage 1320 binding
+clearing parameters, patience `1/2`, full depreciation, and
+`kappaNorm = 1/3`. -/
+noncomputable def sEqNegativePrimitives :
+    Primitives (Fin 1) (Fin 1) (Fin 1) where
+  β := fun _ => 1 / 2
+  A := 2
+  α := 1 / 4
+  γ := 1 / 2
+  δ := 1
+  lam := 1 / 2
+  Lbar := 1
+  K0 := 1
+  x0 := fun _ => 1
+  q := fun _ => 1
+  a := fun _ => 1
+  cap := fun _ => 1 / 4
+  retainedRate := 1 / 3
+  floorRate := 0
+  kappaNorm := 1 / 3
+
+/-- State for the `s_eq` NEGATIVE: every sketch leg holds,
+including the binding price leg at price `2`, but the dated
+derived share `s = sOf = 1/8` differs from
+`∑ kappa * x = 1/3`. -/
+noncomputable def sEqNegativeState :
+    JointState (Fin 1) (Fin 1) (Fin 1) where
+  K := 1
+  Kc := 1 / 4
+  x := fun _ => 1
+  s := 1 / 8
+  kappa := fun _ => 1 / 3
+  m := fun _ => 1 / 2
+  p := fun _ => 2
+  w := 1 / 4
+  ph := 1 / 2
+  retained := 1 / 6
+  floor := 0
+  ballot := fun _ => 1
+  esc := fun _ => 1 / 6
+  sector := fun _ => 1 / 4
+
+/-- **NEGATIVE: canonical `s_eq` is not implied by the sketch
+legs.** A concrete state satisfying every sketch leg, binding
+price leg included, has `sOf = 1/8 ≠ 1/3 = ∑ kappa * x`; hence
+`sOf ≠ ∑ kappa * x` in general, `SEqOptimalityEquality` fails,
+and the 22-field translation does not satisfy Stage 1770's
+`s_eq` for this state. The named condition in
+`toCanonical_s_eq_iff` is therefore load-bearing, and deriving
+it from optimality remains a survivor. -/
+theorem canonical_s_eq_not_implied_NEGATIVE :
+    ∃ (par : Primitives (Fin 1) (Fin 1) (Fin 1))
+      (z : JointState (Fin 1) (Fin 1) (Fin 1)),
+      StateLegs par z ∧ ¬ SEqOptimalityEquality par z ∧
+      z.s ≠ ∑ i, z.kappa i * z.x i ∧
+      (toCanonical par z).s
+        ≠ ∑ i, (toCanonical par z).kappaS i
+            * (toCanonical par z).x i := by
+  refine ⟨sEqNegativePrimitives, sEqNegativeState, ?_, ?_, ?_,
+    ?_⟩
+  · refine ⟨by simp [sEqNegativeState],
+      fun i => by simp [sEqNegativeState],
+      by simp [sEqNegativeState], rfl,
+      ⟨2 / 3, by norm_num, fun i => by
+        simp [sEqNegativeState, sEqNegativePrimitives]
+        norm_num⟩,
+      by simp [sEqNegativeState, sEqNegativePrimitives],
+      by
+        simp [sEqNegativeState, sEqNegativePrimitives, sOf,
+          aggPatience]
+        norm_num,
+      fun i => by
+        simp [sEqNegativeState, sEqNegativePrimitives,
+          dividendPool]
+        norm_num,
+      ⟨2, 1 / 4, 1 / 4, 1 / 4, 1 / 2, 1 / 4, 1 / 2,
+        fun _ => 1 / 4, fun _ => rfl,
+        EndogenousFactorPriceClearing.witness_clearing.1, rfl,
+        rfl, rfl⟩,
+      by
+        simp [sEqNegativeState, sEqNegativePrimitives,
+          dividendPool]
+        norm_num,
+      by
+        simp [sEqNegativeState, sEqNegativePrimitives,
+          dividendPool]
+        norm_num,
+      by simp [sEqNegativeState, sEqNegativePrimitives],
+      fun i => by simp [sEqNegativeState]⟩
+  · simp [SEqOptimalityEquality, sOf, aggPatience,
+      sEqNegativePrimitives, sEqNegativeState]; norm_num
+  · simp [sEqNegativeState]
+  · simp [sEqNegativeState, toCanonical]
+
 /-- **Non-vacuity witness.** Binding clearing at price `2` above
 unit cost `1`, rent `1/4` (Stage 1320): the pin is not general. -/
 theorem witness_concrete :
@@ -403,9 +855,19 @@ end BindingPriceOwnershipPrice
 
 #print axioms BindingPriceOwnershipPrice.binding_price_in_tuple_PARTIAL
 #print axioms BindingPriceOwnershipPrice.price_unique_in_tuple
+#print axioms BindingPriceOwnershipPrice.binding_price_along_path_PARTIAL
 #print axioms BindingPriceOwnershipPrice.ph_clearing_yield
+#print axioms BindingPriceOwnershipPrice.ownership_price_along_path
 #print axioms BindingPriceOwnershipPrice.kappa_mod_scale_normalised
+#print axioms BindingPriceOwnershipPrice.toCanonical_fields
+#print axioms BindingPriceOwnershipPrice.toCanonical_coordinate_legs
+#print axioms BindingPriceOwnershipPrice.toCanonical_s_eq_iff
+#print axioms BindingPriceOwnershipPrice.ofCanonical_toCanonical
+#print axioms
+  BindingPriceOwnershipPrice.canonical_projection_lossy_NEGATIVE
 #print axioms
   BindingPriceOwnershipPrice.kappa_level_not_identified_NEGATIVE
 #print axioms BindingPriceOwnershipPrice.dividends_not_pin_ph_NEGATIVE
+#print axioms
+  BindingPriceOwnershipPrice.canonical_s_eq_not_implied_NEGATIVE
 #print axioms BindingPriceOwnershipPrice.witness_concrete

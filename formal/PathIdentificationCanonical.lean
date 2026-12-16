@@ -3,7 +3,9 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import ConstrainedShares
+import DatedJointExistence
 import EndogenousFactorPriceClearing
 import OwnerSavingPath
 import TransitionDividendLabour
@@ -15,27 +17,27 @@ Integrated in v2.34. This stage attacks the
 second half of residual 1 of `RESIDUAL_FEASIBILITY_AUDIT.md`:
 identifying the Stage 1038 non-stationary path, the Stage 1117
 owner-saving path and the Stage 1179 transition-labour path with
-one dated canonical path. Stage 1770 is being drafted in parallel
-and Stage 1771 proves dated existence on this specification, so
-this file carries the audit's canonical specification itself, in
+one dated canonical path. Stages 1770 and 1771 are imported.
+This file still carries a sketch specification itself, in
 its own namespace: `Primitives` supplied only, every outcome
 (`s`, `kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained,
 floor, ESC, sector) a `JointState` coordinate constrained by
-`JointEquilibrium`, never a primitive field. Identification with
-the Stage 1770/1771 modules is an integration step, not claimed.
+`JointEquilibrium`, never a primitive field. Identification with the Stage 1770 tuple is not claimed.
+Stage 1771 proves the obstruction: its sketch equilibrium
+violates the canonical s_eq leg without StrongSavingLeg.
 
 **Results.** `canonical_coordinates_dated`: on any canonical
 equilibrium path the dated coordinates are explicit functions of
-the current distribution — `s_t` is the Stage 1117/1177 share form
+the current distribution. `s_t` is the Stage 1117/1177 share form
 at aggregate patience `aggPatience par (z t).x`, `kappa_t = β`,
 `m_t` is ownership share times the dividend pool, `ballot_t = x_t`,
 and capital accumulation expands to
 `K_{t+1} = α * βbar_t * (A * K_t) + βbar_t * (1 - δ) * K_t`.
 `owner_path_identification_PARTIAL`: under three named
-identification hypotheses — aggregate patience is the constant
+identification hypotheses. aggregate patience is the constant
 `β0` along the path, canonical capital is the Stage 1117 owner
 path `Ko` at `β0`, and canonical output `A * K_t` is the owner
-path output `Yk` — the canonical dated share is exactly the owner
+path output `Yk`. the canonical dated share is exactly the owner
 rule share and canonical successor capital is exactly the owner
 path successor, composing Stage 1117 `saving_share` in proof.
 `labour_at_canonical_wage`: at the derived canonical wage path,
@@ -379,6 +381,23 @@ theorem witness_concrete :
       (by intro i; rw [Pi.one_apply]; norm_num)
       (by intro t i; exact le_refl 0) 0
 
+/-- **Canonical identification obstruction (composition).**
+Stage 1771's sketch equilibrium exists, yet its translation
+into the Stage 1770 tuple violates the canonical s_eq leg.
+Identification in this stage therefore does not extend to
+the canonical tuple without the StrongSavingLeg equation.
+OPEN: a dated path satisfying StrongSavingLeg at every date. -/
+theorem canonical_identification_obstruction_NEGATIVE :
+    ∃ z : ℕ → DatedJointExistence.JointState (Fin 1) (Fin 1) (Fin 1),
+      DatedJointExistence.JointEquilibrium
+        DatedJointExistence.witnessPar z ∧
+      ¬ DatedJointExistence.StrongSavingLeg
+        DatedJointExistence.witnessPar (z 0) :=
+  by
+  obtain ⟨z, hz, hneg, -⟩ :=
+    DatedJointExistence.sketch_equilibrium_not_canonical_strong_NEGATIVE
+  exact ⟨z, hz, hneg⟩
+
 end PathIdentificationCanonical
 
 #print axioms PathIdentificationCanonical.canonical_coordinates_dated
@@ -389,3 +408,4 @@ end PathIdentificationCanonical
 #print axioms
   PathIdentificationCanonical.s_distribution_dependent_NEGATIVE
 #print axioms PathIdentificationCanonical.witness_concrete
+#print axioms PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE

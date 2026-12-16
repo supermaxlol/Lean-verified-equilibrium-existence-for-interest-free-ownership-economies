@@ -94,8 +94,31 @@ theorem witness_concrete :
           (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (WholeDomainSuccessorClosure.zeroHoursState ∉
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+      ¬ WholeDomainSuccessorClosure.WholeDomainClosureClauses
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) ∧
+    (∀ q : ℝ, 0 ≤ q → q < 1 →
+      ∃ x : Fin 2 → ℝ, VotedOwnership.Simplex x ∧
+        VotingPower.Decisive x q {0} ∧ x 1 < (1 - q) / 2) ∧
+    ∀ α s β δ K1 Y1 r1 K2 Y2 r2 : ℝ, β < 1 → δ < 1 →
+      0 < Y1 → 0 < Y2 → r1 * K1 = α * Y1 → r2 * K2 = α * Y2 →
+      K1 / Y1 ≠ K2 / Y2 →
+      ¬ (s * Y1 + (1 - δ) * K1 = β * (1 - δ + r1) * K1 ∧
+        s * Y2 + (1 - δ) * K2 = β * (1 - δ + r2) * K2) := negative_atlas
+
 end NegativeAtlas
 
 #print axioms NegativeAtlas.negative_atlas
 #print axioms NegativeAtlas.feasible_not_selected_NEGATIVE
 #print axioms NegativeAtlas.witness_concrete
+#print axioms NegativeAtlas.headline_witness

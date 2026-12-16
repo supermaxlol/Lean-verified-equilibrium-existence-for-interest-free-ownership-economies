@@ -87,6 +87,7 @@ theorem witness_concrete :
     WholeDomainSuccessorClosure.kernel_nonempty_witness
   exact ⟨par, menu, b, s0, hker, hK, hKc⟩
 
+
 end NegativeAtlasFinal
 
 #print axioms NegativeAtlasFinal.negative_atlas_final

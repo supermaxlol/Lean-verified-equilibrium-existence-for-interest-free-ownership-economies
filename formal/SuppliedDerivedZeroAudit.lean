@@ -135,8 +135,22 @@ theorem witness_concrete :
     SuppliedPrimitiveAudit1028.witness_concrete
   exact ⟨hV, hlam, hten⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    SuppliedPrimitiveAudit1028.TenComponents
+        SuppliedPrimitiveAudit1028.witnessEconomy ∧
+      (∃ e' : ProductiveOwnershipEconomy (Fin 1),
+        e'.Valid ∧ e'.lam < 1 ∧
+          SuppliedPrimitiveAudit1028.witnessEconomy.s < e'.s ∧
+          e'.κ ≠ SuppliedPrimitiveAudit1028.witnessEconomy.κ ∧
+          SuppliedPrimitiveAudit1028.TenComponents e') ∧
+      residualCount = 12 ∧ residualCount ≠ 0 ∧
+      ¬ ∀ r : Residual, isDerived r = true := supplied_derived_zero_audit_PARTIAL
+
 end SuppliedDerivedZeroAudit
 
 #print axioms SuppliedDerivedZeroAudit.supplied_derived_zero_audit_PARTIAL
 #print axioms SuppliedDerivedZeroAudit.not_all_derived_NEGATIVE
 #print axioms SuppliedDerivedZeroAudit.witness_concrete
+#print axioms SuppliedDerivedZeroAudit.headline_witness

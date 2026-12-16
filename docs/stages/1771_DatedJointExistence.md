@@ -1,4 +1,4 @@
-# Stage 1771 — DatedJointExistence
+# Stage 1771 - DatedJointExistence
 
 # Dated joint existence on the canonical tuple (Stage 1771)
 
@@ -85,3 +85,6 @@ stochastic, entry/exit, or scope legs.
 supplied outcome field in `Primitives`, or existence only from a
 kernel-selected initial state, or a supplied dated `s_t` sequence,
 this stage stays PARTIAL and the residual is restated, not closed.
+
+
+Fix batch 1667 to 1781: Imports Stage 1770. Translation lands in canonical JointState. StrongSavingLeg obstruction proved. Label PARTIAL.

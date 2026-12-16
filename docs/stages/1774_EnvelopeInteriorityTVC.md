@@ -1,4 +1,4 @@
-# Stage 1774 — EnvelopeInteriorityTVC
+# Stage 1774 - EnvelopeInteriorityTVC
 
 # Envelope, interiority and TVC (Stage 1774)
 
@@ -81,3 +81,6 @@ must say so.
 **Not claimed.** An envelope theorem for a value function
 (differentiability of `V`), supergradients at corners, or that
 corners do not arise in any particular optimum.
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.

@@ -1,4 +1,4 @@
-# Stage 1775 — UniquenessMultiplicityDichotomy
+# Stage 1775 - UniquenessMultiplicityDichotomy
 
 # Uniqueness / multiplicity dichotomy (Stage 1775)
 
@@ -82,3 +82,6 @@ than equilibria, fails this stage's gate.
 **Not claimed.** Unconditional joint uniqueness (proved false in
 this class), selection of one equilibrium by the theory, or a
 criterion-free welfare ranking.
+
+
+Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.

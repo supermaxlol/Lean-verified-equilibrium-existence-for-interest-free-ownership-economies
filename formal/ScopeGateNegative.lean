@@ -79,7 +79,26 @@ theorem witness_concrete :
   ⟨EmpiricalIdentificationAndCalibration.calibration_witness.1,
     EmpiricalIdentificationAndCalibration.calibration_witness.2.1⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (∃ (grid : ℕ → ComputeCapitalInvariantLaw.CapitalGrid (Fin 1))
+        (μ : ℕ → Fin 1 → ℝ),
+      (∀ n : ℕ, MarkovStationary.Law (μ n) ∧
+        InvariantLaws.Stationary (fun _ _ => 1) (μ n)) ∧
+      (∀ n : ℕ, ComputeCapitalInvariantLaw.gridMean (μ n) (grid n)
+        = n) ∧
+      (¬ ∃ B : ℝ, ∀ n : ℕ,
+        ComputeCapitalInvariantLaw.gridMean (μ n) (grid n) ≤ B)) ∧
+    ¬ EmpiricalIdentificationAndCalibration.ConfirmsRegime
+        (I := Fin 2) ⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩
+        IdentificationLimits.Regime.R0 ∧
+    EmpiricalIdentificationAndCalibration.ConsistentWith
+        IdentificationLimits.r0Economy
+        ⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ := scope_gate_NEGATIVE
+
 end ScopeGateNegative
 
 #print axioms ScopeGateNegative.scope_gate_NEGATIVE
 #print axioms ScopeGateNegative.witness_concrete
+#print axioms ScopeGateNegative.headline_witness

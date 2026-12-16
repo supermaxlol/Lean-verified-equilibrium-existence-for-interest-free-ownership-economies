@@ -1,4 +1,4 @@
-# Stage 1772 — PathIdentificationCanonical
+# Stage 1772 - PathIdentificationCanonical
 
 # Path identification on the canonical tuple (Stage 1772)
 
@@ -17,16 +17,16 @@ the Stage 1770/1771 modules is an integration step, not claimed.
 
 **Results.** `canonical_coordinates_dated`: on any canonical
 equilibrium path the dated coordinates are explicit functions of
-the current distribution — `s_t` is the Stage 1117/1177 share form
+the current distribution. `s_t` is the Stage 1117/1177 share form
 at aggregate patience `aggPatience par (z t).x`, `kappa_t = β`,
 `m_t` is ownership share times the dividend pool, `ballot_t = x_t`,
 and capital accumulation expands to
 `K_{t+1} = α * βbar_t * (A * K_t) + βbar_t * (1 - δ) * K_t`.
 `owner_path_identification_PARTIAL`: under three named
-identification hypotheses — aggregate patience is the constant
+identification hypotheses. aggregate patience is the constant
 `β0` along the path, canonical capital is the Stage 1117 owner
 path `Ko` at `β0`, and canonical output `A * K_t` is the owner
-path output `Yk` — the canonical dated share is exactly the owner
+path output `Yk`. the canonical dated share is exactly the owner
 rule share and canonical successor capital is exactly the owner
 path successor, composing Stage 1117 `saving_share` in proof.
 `labour_at_canonical_wage`: at the derived canonical wage path,
@@ -87,3 +87,6 @@ needs a supplied dated `s_t` sequence, a supplied aggregate
 patience path, or a new supplied outcome field, the residual
 stays PARTIAL; conjoining legs about unidentified tuples is not
 closure.
+
+
+Fix batch 1667 to 1781: Imports Stages 1770 and 1771. Canonical identification OPEN. Label PARTIAL.

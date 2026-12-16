@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import Mathlib.Analysis.Convex.Deriv
 import RamseyEuler
 import LucasTransversality
@@ -15,9 +16,9 @@ Class B interiority). Integrated in v2.34. Canonical discipline: primitives (tec
 patience `β`, curvature `σ`, utility `u`, Inada behaviour) are
 supplied; consumption, marginal utility and gross return are
 constrained state coordinates (`Constrained` below), never free
-outcome fields. This stage is stated on its own constrained state
-because the Stage 1770 canonical tuple is a Integrated stage and is
-not imported; identification with that tuple is not claimed.
+outcome fields. This stage is stated on its own constrained state.
+Stage 1770 is imported for the bridge theorem at the end;
+identification of this headline with that tuple is OPEN.
 
 **Results.** `envelope_euler_finite_optimum`: at an interior date
 of a finite-horizon optimum the Euler equation
@@ -59,7 +60,7 @@ Mathlib `ConcaveOn.le_slope_of_hasDerivAt` /
 | Absence of a corner supergradient under Inada | Derived |
 | Ramsey TVC | Derived only under bounded `d T * k (T + 1)`; unbounded case is the NEGATIVE |
 | Interiority of the infinite-horizon Class B optimum itself | Not claimed; Inada excludes a supergradient-carrying corner, it does not construct the optimum |
-| Identification with the Stage 1770 canonical tuple / Stage 1656 tuple | Not claimed; Integrated stage |
+| Identification with the Stage 1770 canonical tuple / Stage 1656 tuple | OPEN |
 
 **NEGATIVE.** `corner_supergradient_NEGATIVE`: square-root
 utility at zero consumption has no finite non-negative
@@ -332,6 +333,15 @@ theorem witness_concrete :
   · norm_num [Real.rpow_natCast]
   · norm_num [Real.rpow_natCast]
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end EnvelopeInteriorityTVC
 
 #print axioms
@@ -349,3 +359,4 @@ end EnvelopeInteriorityTVC
   EnvelopeInteriorityTVC.corner_supergradient_NEGATIVE
 #print axioms EnvelopeInteriorityTVC.tvc_unbounded_NEGATIVE
 #print axioms EnvelopeInteriorityTVC.witness_concrete
+#print axioms EnvelopeInteriorityTVC.canonical_tuple_bridge

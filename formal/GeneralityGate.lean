@@ -20,8 +20,8 @@ base object and imports no neighbouring stage.
 **Headline.** The gate verdict for Stages 1739--1747: generality
 holds *inside* each dimension at supplied structure, and fails
 unconditionally at every dimension. `generality_gate_PARTIAL`
-conjoins only the boundary NEGATIVEs — each separately quantified,
-no tuples identified — as the formal content of that verdict:
+conjoins only the boundary NEGATIVEs. each separately quantified,
+no tuples identified. as the formal content of that verdict:
 factor shares unpinned by production axioms (1740), no pure ballot
 equilibrium and non-unique governance equilibrium (1743), no
 clearing below unit cost (1745), feasible-but-not-viable states
@@ -31,10 +31,10 @@ production-class-determined prices with no regime-free price
 ownership rights (1744) boundaries are stated in those stages and
 not restated here.
 
-**Kill criterion applied.** Closing any residual — deriving the
+**Kill criterion applied.** Closing any residual. deriving the
 supergradient path, marginal products, depreciation, shock law,
 vote weights, constitution, in-tuple price, or kernel bounds from
-primitives — requires a new supplied field or identification. Per
+primitives. requires a new supplied field or identification. Per
 the kill criterion the gate therefore records PARTIAL and stops:
 no unconditional general-equilibrium claim is made, and the legs
 above are not conjoined into a joint tuple.
@@ -116,7 +116,18 @@ theorem witness_concrete :
   exact ⟨⟨par, menu, b, s0, h1, h3⟩,
     EndogenousFactorPriceClearing.witness_unit_cost, by norm_num⟩
 
+/-- **NEGATIVE.** Unconditional generality fails: no pure ballot
+equilibrium in the matching-pennies game, and no clearing
+below unit cost. Both legs compose the base NEGATIVEs used in the headline. -/
+theorem unconditional_generality_NEGATIVE :
+    (¬ Nonempty (MarkovPerfectGovernanceExistence.PureBallotMarkovPerfect
+        MarkovPerfectGovernanceExistence.matchingPenniesGame)) ∧
+    (¬ ∃ p : ℝ, 6 - p = (if p < 2 then (0 : ℝ) else 10)) :=
+  ⟨MarkovPerfectGovernanceExistence.negative_no_pure_ballot_equilibrium,
+    GeneralProductionEquilibrium.discontinuous_supply_no_equilibrium_NEGATIVE.1⟩
+
 end GeneralityGate
 
 #print axioms GeneralityGate.generality_gate_PARTIAL
 #print axioms GeneralityGate.witness_concrete
+#print axioms GeneralityGate.unconditional_generality_NEGATIVE

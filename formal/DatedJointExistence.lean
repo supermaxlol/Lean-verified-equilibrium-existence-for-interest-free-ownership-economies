@@ -3,26 +3,50 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import ConstrainedShares
 import EndogenousFactorPriceClearing
 import OwnerSavingPath
 
 /-!
-# Dated joint existence on the canonical tuple (Stage 1771)
+# Dated joint existence, reconciled to the landed 1770 tuple (Stage 1771)
 
 Integrated in v2.34. This stage attacks
-residual 1 of `RESIDUAL_FEASIBILITY_AUDIT.md` (dated-share path
+residual 1 (dated-share path
 identification, class B) at its first half: existence of a dated
-path on a canonical joint tuple. Stage 1770
-(`CanonicalJointTuple`) is being drafted in parallel, so this file
-carries the audit's canonical specification itself, in its own
-namespace: `Primitives` contains supplied objects only, and every
-outcome coordinate is a field of `JointState` constrained by the
-`JointEquilibrium` predicate, never a primitive field. Identification
-of this specification with the Stage 1770 module is an integration
-step and is not claimed here.
+path on a joint tuple. Round 2 reconciliation: Stage 1770 has
+landed with a 22-field `JointState` (`K Kc x s kappaS m p w ph
+retained floor ballot escAssets escLiabilities sector active c
+hours Y invK invC div`), `s = ∑ kappaS * x`,
+`m = div * x + endowment`, `escAssets = K + Kc`,
+`escLiabilities = escAssets`, `ballot = x`, and the active set
+by `entryCost ≤ ph * sectorTech`. The sketch tuple in this file
+is NOT that tuple: its `Primitives` (β A α γ δ lam Lbar K0 x0
+q a cap retainedRate floorRate) and 14-field `JointState` with
+per-agent `esc : I → ℝ`, `s = sOf` (the optimal share form
+`α * aggPatience - (1 - aggPatience) * (1 - δ) * K / (A * K)`)
+and `kappa = β` are a different, weaker specification. The final section imports Stage 1770
+and adds `toCanonical`, the explicit translation to
+`CanonicalJointTuple.JointState` filling
+`c`/`hours`/`Y`/`invK`/`invC`/`div`/`active`/
+`escAssets`/`escLiabilities`. Proved there, coordinate by
+coordinate: ballot, ESC, active-rule and consumption-formula
+legs survive; the `m` leg holds exactly under the
+div/endowment identification `endowment i = x i * retained`;
+the sector-sum leg holds exactly when `∑ cap = K` and fails
+in general (NEGATIVE, capacity `1/4` at unit capital); and
+crucially the optimality equality `sOf = ∑ kappa * x` is the
+named `StrongSavingLeg`, which fails in general
+(`1/8 ≠ 1/2` at the witness), so a sketch equilibrium is NOT
+unconditionally a canonical strong equilibrium.
 
-**Results.** `dated_joint_existence_PARTIAL`: from primitives alone
+**Results.** Reconciliation: `toCanonical_fields` (all 22
+coordinates), `canonical_surviving_legs`,
+`canonical_m_leg_iff`, `canonical_sector_sum_iff`,
+`canonical_s_leg_iff_strong`, and the NEGATIVEs
+`canonical_sector_sum_NEGATIVE`, `strong_saving_leg_NEGATIVE`,
+`sketch_equilibrium_not_canonical_strong_NEGATIVE`.
+Sketch existence: `dated_joint_existence_PARTIAL`: from primitives alone
 (patience profile, technology, depreciation, issuance and
 retained/floor rule parameters, compute technology and capacity,
 initial capital and ownership endowment) there exists a dated path
@@ -59,7 +83,11 @@ criterion excludes from closure.
 | Path `z`, dated `s_t = sOf`, `kappa_t = β`, `m_t`, `w_t`, `ph_t`, `retained_t`, `floor_t`, `ballot_t = x_t`, `esc_t`, `sector_t`, `Kc_t`, successor shares and capital | Derived in-proof by construction from primitives |
 | Slack price leg `p_t = unitCost q a` | Derived as stated; binding scarcity price is Stage 1773, not claimed here |
 | Household Euler/envelope optimality, firm compute demand, governance ballot equilibrium, viability-kernel membership, transversality | Not in this predicate; not claimed |
-| Identification with Stage 1770 module, with Stage 1038/1117/1179 paths, with compute-augmented output | Not claimed; Stage 1772 and integration |
+| Translation `toCanonical` to the exact 1770 22 fields; ballot/ESC/active/consumption legs | Proved; ESC/consumption by construction, ballot inherited, active at supplied comparison `entryCost`/`sectorTech` |
+| Canonical `m` leg; sector-sum leg | Conditional exactly on `endowment i = x i * retained`; on `∑ cap = K` (NEGATIVE otherwise) |
+| Canonical strong leg `sOf = ∑ kappa * x` (`StrongSavingLeg`) | False in general (NEGATIVE `1/8 ≠ 1/2`); sketch equilibrium ≠ canonical strong equilibrium unconditionally |
+| Remaining 1770 legs (production with compute/shock, profit split, goods/issuance clearing, price normalisation, floor rule, contestability, `kappa` normalisation, successor mixing at `lam`) | Not established for the translation; not claimed |
+| Identification with Stage 1770 module itself, with Stage 1038/1117/1179 paths, with compute-augmented output | Not claimed; paths Stage 1772 |
 
 **NEGATIVE.** `constant_share_NEGATIVE`: one constant saving share
 cannot satisfy the owner saving rule at two dates with different
@@ -72,22 +100,26 @@ exactly here.
 (`β = 1/2`, `A = 2`, `α = δ = 1/2`, `K0 = 1`, one agent) admit an
 equilibrium path with `(z 0).K = 1` and derived `(z 0).s = 1/8`.
 
-**Status: PARTIAL.** Dated existence and uniqueness are proved for
-the canonical predicate as stated, from primitives only, with no
-supplied `s_t` sequence and no kernel selection, so the audit's
-kill criterion for this stage is not triggered. The hard core that
-remains is that this predicate is weaker than the full joint
-equilibrium: optimality legs (household Euler/envelope, firm
-demand at a binding price), governance equilibrium, viability and
-transversality are not yet legs of it, output is the reduced form
-`A * K` rather than compute-augmented production, and the
-specification still has to be identified with Stage 1770's module
-at integration. Quoting this as existence of the full joint fixed
-point would overclaim by exactly those legs.
+**Status: PARTIAL.** Exact survivors: dated existence and
+uniqueness for the sketch predicate from primitives only, no
+supplied `s_t` sequence, no kernel selection; and, for the
+translation to the exact landed 1770 fields, the ballot, ESC,
+active-rule and consumption-formula legs, with `m` and
+sector-sum exactly under their named conditions. Exact
+non-survivors: the strong saving leg `sOf = ∑ kappa * x`
+fails in general, so sketch existence does not yield a
+canonical (1770) equilibrium, strong or otherwise, without
+imposing that equation and the remaining 1770 legs listed
+above; optimality (Euler/envelope, firm demand at a binding
+price), governance equilibrium, viability and transversality
+are not legs of the sketch predicate; output is the reduced
+form `A * K`. Quoting this as existence of the full joint
+fixed point would overclaim by exactly those legs.
 
-**Not claimed.** Full joint fixed point existence; binding price
-in tuple (1773); path identification with 1038/1117/1179 (1772);
-stochastic, entry/exit, or scope legs.
+**Not claimed.** Full joint fixed point existence; canonical
+1770 equilibrium existence (blocked by `StrongSavingLeg`
+NEGATIVE); binding price in tuple (1773); path identification
+with 1038/1117/1179 (1772); stochastic, entry/exit, scope legs.
 
 **Kill criterion.** If closing the remaining legs requires a new
 supplied outcome field in `Primitives`, or existence only from a
@@ -395,9 +427,286 @@ theorem witness_concrete :
   rw [hs 0, hz.2.2.2.1, hz.2.2.2.2]
   norm_num [sOf, aggPatience]
 
+/-! ## Reconciliation with the landed Stage 1770 tuple
+
+The sketch `JointState` above has 14 fields and `esc : I → ℝ`;
+the landed Stage 1770 `JointState` has 22 fields, scalar
+`escAssets`/`escLiabilities`, and additionally `active`, `c`,
+`hours`, `Y`, `invK`, `invC`, `div`. Stage 1770 is imported
+and `toCanonical` is the explicit translation into its
+`JointState` (goods index `κ`).
+
+Translation choices for coordinates the sketch does not carry:
+`escAssets = escLiabilities = K + Kc` (the 1770 ESC legs, by
+construction, discarding the sketch per-agent `esc`);
+`active j` by the 1770 entry rule at supplied comparison data
+`entryCost`/`sectorTech` (not sketch primitives); `hours = 1`
+and `c` by the 1770 consumption formula at those hours (so
+that leg holds by construction, not by optimality);
+`Y = A * K` (sketch output; the 1770 production leg with its
+compute term and shock is not thereby established);
+`invK = s * (A * K)` (matching sketch capital accumulation
+against the 1770 successor form); `invC = 0` (no compute
+accumulation leg is claimed); `div = dividendPool - retained`
+(net dividends). Exact survivors and failures are proved
+coordinate by coordinate below. -/
+
+
+/-- Explicit translation from the 14-field sketch state to the
+22-field canonical state, filling the eight coordinates the
+sketch does not carry as documented above. -/
+noncomputable def toCanonical (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) (z : JointState I κ J) :
+    CanonicalJointTuple.JointState I κ J where
+  K := z.K
+  Kc := z.Kc
+  x := z.x
+  s := z.s
+  kappaS := z.kappa
+  m := z.m
+  p := z.p
+  w := z.w
+  ph := z.ph
+  retained := z.retained
+  floor := z.floor
+  ballot := z.ballot
+  escAssets := z.K + z.Kc
+  escLiabilities := z.K + z.Kc
+  sector := z.sector
+  active := fun j => decide (entryCost j ≤ z.ph * sectorTech j)
+  c := fun i => (1 - z.kappa i) * (z.m i + z.w * 1)
+  hours := fun _ => 1
+  Y := par.A * z.K
+  invK := z.s * (par.A * z.K)
+  invC := 0
+  div := dividendPool par z.K - z.retained
+
+omit [Fintype I] [Fintype κ] [Fintype J] [Nonempty I] in
+/-- **Coordinate-by-coordinate translation.** Every one of the
+22 canonical coordinates of the translated state, in order. -/
+theorem toCanonical_fields (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) (z : JointState I κ J) :
+    (toCanonical par entryCost sectorTech z).K = z.K ∧
+    (toCanonical par entryCost sectorTech z).Kc = z.Kc ∧
+    (toCanonical par entryCost sectorTech z).x = z.x ∧
+    (toCanonical par entryCost sectorTech z).s = z.s ∧
+    (toCanonical par entryCost sectorTech z).kappaS = z.kappa ∧
+    (toCanonical par entryCost sectorTech z).m = z.m ∧
+    (toCanonical par entryCost sectorTech z).p = z.p ∧
+    (toCanonical par entryCost sectorTech z).w = z.w ∧
+    (toCanonical par entryCost sectorTech z).ph = z.ph ∧
+    (toCanonical par entryCost sectorTech z).retained
+      = z.retained ∧
+    (toCanonical par entryCost sectorTech z).floor = z.floor ∧
+    (toCanonical par entryCost sectorTech z).ballot = z.ballot ∧
+    (toCanonical par entryCost sectorTech z).escAssets
+      = z.K + z.Kc ∧
+    (toCanonical par entryCost sectorTech z).escLiabilities
+      = z.K + z.Kc ∧
+    (toCanonical par entryCost sectorTech z).sector = z.sector ∧
+    (toCanonical par entryCost sectorTech z).active
+      = (fun j => decide (entryCost j ≤ z.ph * sectorTech j)) ∧
+    (toCanonical par entryCost sectorTech z).c
+      = (fun i => (1 - z.kappa i) * (z.m i + z.w * 1)) ∧
+    (toCanonical par entryCost sectorTech z).hours
+      = (fun _ => 1) ∧
+    (toCanonical par entryCost sectorTech z).Y = par.A * z.K ∧
+    (toCanonical par entryCost sectorTech z).invK
+      = z.s * (par.A * z.K) ∧
+    (toCanonical par entryCost sectorTech z).invC = 0 ∧
+    (toCanonical par entryCost sectorTech z).div
+      = dividendPool par z.K - z.retained :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **The strong (optimality) saving leg.** The Stage 1770
+`s_eq` leg for the translated state, stated at the sketch
+share form: the dated share `sOf` must equal the
+ownership-weighted saving fractions `∑ i, κ i * x i`. This is
+an extra equation, not a consequence of the sketch legs;
+see the NEGATIVE below. -/
+def StrongSavingLeg (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
+  sOf par z.K z.x = ∑ i, z.kappa i * z.x i
+
+omit [Nonempty I] in
+/-- Under the sketch state legs, the canonical `s_eq` leg for
+the translation is exactly `StrongSavingLeg`. -/
+theorem canonical_s_leg_iff_strong (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) {z : JointState I κ J}
+    (hz : StateLegs par z) :
+    ((toCanonical par entryCost sectorTech z).s
+      = ∑ i, (toCanonical par entryCost sectorTech z).kappaS i
+          * (toCanonical par entryCost sectorTech z).x i)
+      ↔ StrongSavingLeg par z := by
+  unfold StrongSavingLeg
+  show (z.s = ∑ i, z.kappa i * z.x i) ↔ _
+  rw [hz.2.2.2.2.2.1]
+
+omit [Nonempty I] in
+/-- **Surviving canonical legs.** For any sketch state
+satisfying the state legs, the translation satisfies the
+1770 ballot leg, both ESC legs, the active-set entry rule at
+the supplied comparison data, and the consumption formula at
+the filled hours. The ESC and consumption legs hold by the
+translation's construction; the ballot leg is inherited. -/
+theorem canonical_surviving_legs (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) {z : JointState I κ J}
+    (hz : StateLegs par z) :
+    (toCanonical par entryCost sectorTech z).ballot
+        = (toCanonical par entryCost sectorTech z).x ∧
+      (toCanonical par entryCost sectorTech z).escAssets
+        = (toCanonical par entryCost sectorTech z).K
+          + (toCanonical par entryCost sectorTech z).Kc ∧
+      (toCanonical par entryCost sectorTech z).escLiabilities
+        = (toCanonical par entryCost sectorTech z).escAssets ∧
+      (∀ j, (toCanonical par entryCost sectorTech z).active j
+          = true
+        ↔ entryCost j
+          ≤ (toCanonical par entryCost sectorTech z).ph
+            * sectorTech j) ∧
+      (∀ i, (toCanonical par entryCost sectorTech z).c i
+        = (1 - (toCanonical par entryCost sectorTech z).kappaS i)
+          * ((toCanonical par entryCost sectorTech z).m i
+            + (toCanonical par entryCost sectorTech z).w
+              * (toCanonical par entryCost sectorTech z).hours
+                i)) := by
+  refine ⟨hz.2.2.2.1, rfl, rfl, fun j => ?_, fun i => rfl⟩
+  simp [toCanonical]
+
+omit [Nonempty I] in
+/-- **The canonical `m` leg is conditional.** With net
+dividends `div = dividendPool - retained`, the 1770 leg
+`m i = div * x i + endowment i` holds for the translation
+exactly under the div/endowment identification
+`endowment i = x i * retained`: the retained part of the
+dividend pool must be exactly the endowment income. It is
+not automatic (e.g. zero endowment with positive retained
+fails it). -/
+theorem canonical_m_leg_iff (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) (endowment : I → ℝ)
+    {z : JointState I κ J} (hz : StateLegs par z) :
+    (∀ i, (toCanonical par entryCost sectorTech z).m i
+        = (toCanonical par entryCost sectorTech z).div
+            * (toCanonical par entryCost sectorTech z).x i
+          + endowment i)
+      ↔ ∀ i, endowment i = z.x i * z.retained := by
+  constructor
+  · intro h i
+    have hi : z.m i
+        = (dividendPool par z.K - z.retained) * z.x i
+          + endowment i := h i
+    rw [hz.2.2.2.2.2.2.1 i] at hi
+    linarith [hi]
+  · intro h i
+    show z.m i = (dividendPool par z.K - z.retained) * z.x i
+      + endowment i
+    rw [hz.2.2.2.2.2.2.1 i, h i]
+    ring
+
+omit [Nonempty I] in
+/-- **The canonical sector-sum leg is conditional.** The
+sketch sets `sector = cap`, so the 1770 leg
+`∑ j, sector j = K` holds for the translation exactly when
+capacity sums to capital, `∑ j, cap j = K`. -/
+theorem canonical_sector_sum_iff (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) {z : JointState I κ J}
+    (hz : StateLegs par z) :
+    (∑ j, (toCanonical par entryCost sectorTech z).sector j
+        = (toCanonical par entryCost sectorTech z).K)
+      ↔ (∑ j, par.cap j) = z.K := by
+  show (∑ j, z.sector j = z.K) ↔ (∑ j, par.cap j) = z.K
+  rw [hz.2.2.2.2.2.2.2.2.2.2.2.2.2.2]
+
+/-- Concrete witness primitives (as in `witness_concrete`). -/
+noncomputable def witnessPar : Primitives (Fin 1) (Fin 1) (Fin 1) where
+  β := fun _ => 1 / 2
+  A := 2
+  α := 1 / 2
+  γ := 1 / 2
+  δ := 1 / 2
+  lam := 1
+  Lbar := 1
+  K0 := 1
+  x0 := fun _ => 1
+  q := fun _ => 1
+  a := fun _ => 1
+  cap := fun _ => 1 / 4
+  retainedRate := 1 / 4
+  floorRate := 1 / 8
+
+/-- **NEGATIVE: sector sum fails in general.** At the witness
+primitives and unit capital, translated sector allocations
+sum to capacity `1 / 4`, not to capital `1`. -/
+theorem canonical_sector_sum_NEGATIVE :
+    ¬ (∑ j, (toCanonical witnessPar (fun _ => 0) (fun _ => 1)
+          (stateOf witnessPar (1, fun _ => 1))).sector j
+        = (toCanonical witnessPar (fun _ => 0) (fun _ => 1)
+          (stateOf witnessPar (1, fun _ => 1))).K) := by
+  norm_num [toCanonical, stateOf, witnessPar]
+
+/-- **NEGATIVE: the strong saving leg fails in general.** At
+the witness primitives, unit capital and sole ownership,
+`sOf = 1 / 8` while `∑ i, κ i * x i = 1 / 2`. -/
+theorem strong_saving_leg_NEGATIVE :
+    ¬ StrongSavingLeg witnessPar
+      (stateOf witnessPar (1, fun _ => 1)) := by
+  norm_num [StrongSavingLeg, stateOf, sOf, aggPatience,
+    witnessPar]
+
+/-- **NEGATIVE: sketch equilibrium is not canonical strong
+equilibrium.** The witness primitives admit a sketch
+equilibrium path (existence above), yet at date `0` its
+translation violates the canonical `s_eq` leg
+(`s = 1 / 8`, `∑ kappaS * x = 1 / 2`). Closing the residual
+therefore requires imposing `StrongSavingLeg` (and the other
+1770 legs), not merely translating coordinates. -/
+theorem sketch_equilibrium_not_canonical_strong_NEGATIVE :
+    ∃ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
+      JointEquilibrium witnessPar z ∧
+      ¬ StrongSavingLeg witnessPar (z 0) ∧
+      ¬ ((toCanonical witnessPar (fun _ => 0) (fun _ => 1)
+            (z 0)).s
+        = ∑ i, (toCanonical witnessPar (fun _ => 0)
+              (fun _ => 1) (z 0)).kappaS i
+            * (toCanonical witnessPar (fun _ => 0)
+              (fun _ => 1) (z 0)).x i) := by
+  obtain ⟨z, hz, -, -, -, -, -⟩ := dated_joint_existence_PARTIAL
+    witnessPar (fun _ => by norm_num [witnessPar])
+    (by norm_num [witnessPar]) (by norm_num [witnessPar])
+    (by norm_num [witnessPar]) (by norm_num [witnessPar])
+    (fun _ => by norm_num [witnessPar]) (by simp [witnessPar])
+  have hlegs := hz.1 0
+  have hs : (z 0).s = 1 / 8 := by
+    rw [hlegs.2.2.2.2.2.1, hz.2.2.2.1, hz.2.2.2.2]
+    norm_num [sOf, aggPatience, witnessPar]
+  have hsum : (∑ i, (z 0).kappa i * (z 0).x i) = 1 / 2 := by
+    rw [hlegs.2.2.2.2.1, hz.2.2.2.2]
+    norm_num [witnessPar]
+  refine ⟨z, hz, ?_, ?_⟩
+  · intro hstrong
+    unfold StrongSavingLeg at hstrong
+    rw [← hlegs.2.2.2.2.2.1, hs, hsum] at hstrong
+    norm_num at hstrong
+  · intro hcanon
+    have hcanon' : (z 0).s
+        = ∑ i, (z 0).kappa i * (z 0).x i := hcanon
+    rw [hs, hsum] at hcanon'
+    norm_num at hcanon'
+
+
 end DatedJointExistence
 
 #print axioms DatedJointExistence.dated_joint_existence_PARTIAL
 #print axioms DatedJointExistence.equilibrium_path_unique
 #print axioms DatedJointExistence.constant_share_NEGATIVE
 #print axioms DatedJointExistence.witness_concrete
+#print axioms DatedJointExistence.toCanonical_fields
+#print axioms DatedJointExistence.canonical_s_leg_iff_strong
+#print axioms DatedJointExistence.canonical_surviving_legs
+#print axioms DatedJointExistence.canonical_m_leg_iff
+#print axioms DatedJointExistence.canonical_sector_sum_iff
+#print axioms DatedJointExistence.canonical_sector_sum_NEGATIVE
+#print axioms DatedJointExistence.strong_saving_leg_NEGATIVE
+#print axioms
+  DatedJointExistence.sketch_equilibrium_not_canonical_strong_NEGATIVE

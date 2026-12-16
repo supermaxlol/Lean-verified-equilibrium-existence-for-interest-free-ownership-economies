@@ -174,9 +174,24 @@ theorem witness_concrete :
   ⟨residualCount_eq,
     NaturalCapitalAndClimateTransition.witness_concrete.2.2.2.2.2.1⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (NaturalCapitalAndClimateTransition.carbonNext NaturalCapitalAndClimateTransition.witnessSystem = 530
+      ∧ NaturalCapitalAndClimateTransition.witnessSystem.carbonBudget
+          - NaturalCapitalAndClimateTransition.carbonNext NaturalCapitalAndClimateTransition.witnessSystem = 70
+      ∧ NaturalCapitalAndClimateTransition.carbonNext NaturalCapitalAndClimateTransition.witnessSystem
+          ≤ NaturalCapitalAndClimateTransition.witnessSystem.carbonBudget)
+    ∧ (EndogenousFiscalAndLevySystem.levyDueOf EndogenousFiscalAndLevySystem.witnessSystem.levyRate EndogenousFiscalAndLevySystem.witnessSystem.exemption EndogenousFiscalAndLevySystem.witnessSystem.income1 = 40
+      ∧ EndogenousFiscalAndLevySystem.postLevyOf EndogenousFiscalAndLevySystem.witnessSystem.levyRate EndogenousFiscalAndLevySystem.witnessSystem.exemption EndogenousFiscalAndLevySystem.witnessSystem.income1 = 460)
+    ∧ (ExternalitiesAndCommonResources.levyDue ExternalitiesAndCommonResources.witnessSystem
+        = ExternalitiesAndCommonResources.netDamage ExternalitiesAndCommonResources.witnessSystem)
+    ∧ residualCount = 10 ∧ ¬ scopeComplete := scope_capstone_PARTIAL
+
 end ScopeCapstone1759
 
 #print axioms ScopeCapstone1759.scope_capstone_PARTIAL
 #print axioms ScopeCapstone1759.not_scopeComplete_NEGATIVE
 #print axioms ScopeCapstone1759.not_all_derived_NEGATIVE
 #print axioms ScopeCapstone1759.witness_concrete
+#print axioms ScopeCapstone1759.headline_witness

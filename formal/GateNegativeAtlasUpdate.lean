@@ -168,9 +168,41 @@ theorem witness_concrete :
     CoordinationLockIn.coordination_witness.2.2.1,
     CoordinationLockIn.coordination_witness.2.2.2.1⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (∀ (γ : ℕ → ℝ), (∀ t, 0 ≤ γ t) → ∀ n x0 : ℝ, x0 ≠ 1 / n →
+      ¬ Tendsto (ShareConvergence.path γ 1 n x0) atTop (𝓝 (1 / n))) ∧
+    (∀ α s β δ K1 Y1 r1 K2 Y2 r2 : ℝ, β < 1 → δ < 1 →
+      0 < Y1 → 0 < Y2 → r1 * K1 = α * Y1 → r2 * K2 = α * Y2 →
+      K1 / Y1 ≠ K2 / Y2 →
+      ¬ (s * Y1 + (1 - δ) * K1 = β * (1 - δ + r1) * K1 ∧
+        s * Y2 + (1 - δ) * K2 = β * (1 - δ + r2) * K2)) ∧
+    (∀ (m : EndogenousPriceDiscovery.PriceMarket),
+      0 < m.demandSlope → 0 < m.supplySlope →
+      ∀ p : ℝ, p ≠ EndogenousPriceDiscovery.clearingPrice m →
+      (m.adjustmentSpeed * (m.demandSlope + m.supplySlope) = 2 →
+        EndogenousPriceDiscovery.nextPrice m p
+          ≠ EndogenousPriceDiscovery.clearingPrice m) ∧
+      (m.adjustmentSpeed = 0 →
+        EndogenousPriceDiscovery.nextPrice m p = p ∧
+          EndogenousPriceDiscovery.excess m p ≠ 0) ∧
+      EndogenousPriceDiscovery.clearingPrice { m with
+          demandIntercept := m.demandIntercept
+            + (m.demandSlope + m.supplySlope) }
+        = EndogenousPriceDiscovery.clearingPrice m + 1) ∧
+    (WelfareComparison.ParetoDominates
+        WelfareComparison.exhibitR0Consumption
+        WelfareComparison.exhibitR1Consumption ∧
+      WelfareComparison.ParetoDominates
+        WelfareComparison.exhibitDebtConsumption
+        WelfareComparison.exhibitNoSubscriptionConsumption) ∧
+    (¬ ∃! p : ℝ, 0 < p ∧ CRRAMultiplicity.exhibitExcess p = 0) := negative_atlas_update
+
 end GateNegativeAtlasUpdate
 
 #print axioms GateNegativeAtlasUpdate.negative_atlas_update
 #print axioms
   GateNegativeAtlasUpdate.dominated_equilibrium_persists_NEGATIVE
 #print axioms GateNegativeAtlasUpdate.witness_concrete
+#print axioms GateNegativeAtlasUpdate.headline_witness

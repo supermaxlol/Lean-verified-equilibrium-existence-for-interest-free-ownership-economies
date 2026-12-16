@@ -8,9 +8,7 @@ import ConstrainedShares
 /-!
 # Canonical joint tuple (Stage 1770)
 
-Integrated in v2.34. This is the first
-stage of the residual-closure plan in `ROADMAP_1770_PLUS.md`,
-following `RESIDUAL_FEASIBILITY_AUDIT.md`: define once a canonical
+Integrated in v2.34. First stage of the residual-closure plan: define once a canonical
 dated joint state, a primitives record, and a joint equilibrium
 predicate, so that every later stage (1771--1781) is a theorem
 about this one object instead of a bridge joining unidentified
@@ -28,7 +26,7 @@ price, successor share, ballot weight, retained amount, floor
 outcome, ESC balance, sector allocation or active set. All of
 those are coordinates of `JointState`, constrained -- not
 supplied -- by `JointEquilibrium`. The `PrimitiveField` /
-`OutcomeField` enumerations and `FIELD_AUDIT_1770.md` record the
+`OutcomeField` enumerations and `the field audit` record the
 audit: 13 primitive fields, 22 outcome fields, each list
 exhaustive and duplicate-free, every primitive field classified
 supplied and every outcome field classified derived-constrained.
@@ -62,6 +60,42 @@ particular the Stage 1028 ten components are **not** restated
 dated on this tuple here; that identification is the obstruction
 recorded for 1771--1772, not a claim of this stage.
 
+**Strong predicate.** `StrongJointEquilibrium` extends
+`JointEquilibrium` along the same dated path with two further
+legs, using only existing primitives and coordinates -- no new
+supplied outcome field. `OptimalityLegs` imposes, at every date:
+the log-utility Euler equation
+`c' = beta * R * c` for the claim gross return
+`R = (div' + ph') / ph`, the log-utility saving-fraction
+first-order condition `kappaS = beta / (1 + beta)`, positive
+consumption, interior saving fractions, the labour
+Kuhn--Tucker condition `w * (1 - hours) = 0` (a positive wage
+drives hours to the cap), non-negative gross investment,
+non-negative cash profit (`wage bill <= output`), and firm
+marginal cover: positive productive investment only when the
+claim gross return does not exceed the gross marginal product
+of productive capital `1 - delta + shock * techA`.
+`BindingPriceLegs` imposes complementary-slackness / binding
+scarcity at every date, beyond the base `price_pos`/`price_sum`:
+active sectors receive positive allocation and inactive sectors
+receive zero, the contestability cap binds for some holder,
+issuance clears a positive quantity, dividends and output are
+positive, and the claim price does not exceed its next-date
+payoff `div' + ph'`. These are imposed first-order /
+complementary-slackness legs, **not** derived from a utility
+maximisation or firm programme: `Primitives` has no utility
+field, production does not depend on hours (so a wage-equals-
+marginal-product-of-labour equation is not definable on this
+tuple; the labour leg is the Kuhn--Tucker corner condition
+instead), gross marginal cover is an inequality, not the
+equality an unconstrained interior firm optimum would give
+(compute capital, with its own marginal product, is not
+equalised here), and there are no per-good quantities, so
+per-good excess-demand complementary slackness is not
+definable either. Existence of a strong path for general
+primitives is not proved; the strong witness below is one
+constant path at one scale of the witness primitives.
+
 **Results.** `field_audit`: the field classification counts,
 exhaustiveness and duplicate-freedom. `equilibrium_derived_coordinates`:
 at any joint equilibrium the dated saving share, non-labour
@@ -72,9 +106,22 @@ ratios of patience weights -- ratios are derived, the level is
 the supplied normalisation. `witness_equilibrium`: a one-agent,
 one-good, one-sector constant path is a joint equilibrium for
 every positive scale, so the predicate is non-vacuous.
+`strong_to_base`: every strong joint equilibrium is a joint
+equilibrium. `strong_derived_coordinates`: at a strong
+equilibrium, consumption growth is `beta * R`, saving fractions
+are the patience first-order values, active/inactive sector
+allocations obey complementary slackness with entry costs
+covered wherever allocation is positive, and the contestability
+cap binds, at every date. `witness_strong_equilibrium`: the
+constant witness path at scale `1/2` (patience `1/2`, claim
+gross return `2`) is a strong joint equilibrium, so the strong
+predicate is non-vacuous. `witness_strong_scale_unique`:
+optimality pins the witness scale -- a strong constant witness
+path has scale exactly `1/2`, breaking the base predicate's
+scale multiplicity at these primitives.
 
 **Built on.** Stage 909 `ConstrainedShares.saveStep` (ownership
-successor and the scale NEGATIVE). no neighbouring stage is imported;
+successor and the scale NEGATIVE). No separate draft is imported;
 Stages 1677--1679 (κ scale fibre and normalisation), 1749
 (residual list) and 1656 (PARTIAL compute-regime tuple) are the
 audit context this definition answers, not dependencies.
@@ -86,7 +133,8 @@ audit context this definition answers, not dependencies.
 | Patience, endowments, technology, depreciation, rule parameters (`lam`, retained share, floor rule), `κ` normalisation level, shocks, entry costs, sector technology | Supplied (`Primitives`, 13 fields) |
 | Capital, shares, dated `s`/`κ`/`m`, prices, wage, `ph`, retained, floor outcome, ballot, ESC balances, sector allocations, active set, consumption, hours, output, investment, dividends | State coordinates (22 fields), constrained by `JointEquilibrium`; not supplied |
 | Ratios of `κ`; ballot = shares; ESC balance; dated `s`/`m` formulas | Derived from the predicate, every date |
-| Existence of an equilibrium path for general primitives; optimality/Euler derivation of `κ` and prices; Stage 1028 ten components dated on this tuple | Not claimed; Stages 1771--1774 |
+| Euler equation, saving-fraction FOC, labour Kuhn--Tucker, firm marginal cover; active/inactive sector complementary slackness, binding contestability cap, positive issuance/dividends/output, claim payoff cover | Imposed legs of `StrongJointEquilibrium`, every date; no new supplied field |
+| Existence of a (strong) equilibrium path for general primitives; derivation of the optimality legs from utility/firm maximisation; wage = marginal product of labour (production has no hours argument); per-good excess-demand complementary slackness (no per-good quantities); Stage 1028 ten components dated on this tuple | Not claimed; Stages 1771--1774 |
 | Uniqueness of the equilibrium path; `κ` level from successor shares | False in general; NEGATIVE below |
 
 **NEGATIVE.** `kappa_level_not_identified_NEGATIVE`: distinct
@@ -99,17 +147,24 @@ different capital scales, so no uniqueness claim is available
 without further named conditions (Stage 1775).
 `predicate_not_vacuous_or_universal`: the predicate has a
 witness and also rejects a state whose ballot weights differ
-from its shares.
+from its shares. `base_witness_not_strong_NEGATIVE`: the
+scale-one base witness is not strong -- the exact obstruction
+is the Euler equation, `1 ≠ (1/2) * 3 * 1` at claim gross
+return `3`; accounting equilibrium does not imply optimality.
 
 **Non-vacuity.** `witness_concrete`: the scale-one witness path,
 with every coordinate computed.
 
-**Status: PARTIAL (definition stage).** The canonical tuple and
-its field discipline are defined and audited, the predicate is
-non-vacuous and non-universal, and the two NEGATIVE boundaries
-are proved at this tuple. Existence for general primitives,
-optimality derivation, and identification with the 1028/1038/
-1117/1179 paths are not proved and not claimed.
+**Status: PARTIAL (definition stage, strengthened).** The
+canonical tuple and its field discipline are defined and
+audited, the base predicate is non-vacuous and non-universal,
+the strong predicate adds imposed optimality and binding-price
+legs at every date with a non-vacuous witness at scale `1/2`,
+and the NEGATIVE boundaries (including base-but-not-strong at
+scale one) are proved at this tuple. Existence for general
+primitives, derivation of the legs from maximisation, and
+identification with the 1028/1038/1117/1179 paths are not
+proved and not claimed.
 -/
 
 namespace CanonicalJointTuple
@@ -297,6 +352,148 @@ structure JointEquilibrium {I G J : Type*} [Fintype I] [Fintype G]
   transversal :
     ∃ B : ℝ, ∀ t, (z t).K ≤ B ∧ (z t).Kc ≤ B
 
+/-! ## Strong equilibrium: optimality and binding-price legs -/
+
+/-- Gross return on an ownership claim bought at price `z.ph`
+and paying next-date dividend `z'.div` plus resale price
+`z'.ph`. A derived quantity of existing coordinates only. -/
+noncomputable def claimGrossReturn {I G J : Type*}
+    (z z' : JointState I G J) : ℝ :=
+  (z'.div + z'.ph) / z.ph
+
+/-- **Optimality legs** along a dated path, at every date.
+Imposed log-utility first-order conditions and firm/labour
+marginal conditions on existing primitives and coordinates; no
+new supplied outcome field. These legs are not derived from a
+maximisation programme (there is no utility field, and
+production has no hours argument, so the labour condition is
+the Kuhn--Tucker corner condition and firm marginal cover is
+an inequality). -/
+structure OptimalityLegs {I G J : Type*} [Fintype I]
+    (par : Primitives I J) (z : ℕ → JointState I G J) : Prop where
+  /-- Euler equation: consumption growth equals patience times
+  the claim gross return, for every holder. -/
+  euler : ∀ t i, (z (t + 1)).c i
+    = par.beta i * claimGrossReturn (z t) (z (t + 1)) * (z t).c i
+  /-- Saving-fraction first-order condition: the dated saving
+  fraction is the log-utility optimum `beta / (1 + beta)`. -/
+  saving_fraction_optimal : ∀ t i,
+    (z t).kappaS i = par.beta i / (1 + par.beta i)
+  consumption_pos : ∀ t i, 0 < (z t).c i
+  kappa_interior : ∀ t i, 0 < (z t).kappaS i ∧ (z t).kappaS i < 1
+  /-- Labour Kuhn--Tucker: a positive wage drives hours to the
+  cap; hours below the cap only at a zero wage. -/
+  labour_kt : ∀ t i, (z t).w * (1 - (z t).hours i) = 0
+  investment_nonneg : ∀ t, 0 ≤ (z t).invK ∧ 0 ≤ (z t).invC
+  /-- Non-negative cash profit: the wage bill does not exceed
+  output. -/
+  profit_nonneg : ∀ t, (z t).w * ∑ i, (z t).hours i ≤ (z t).Y
+  /-- Firm marginal cover: positive productive investment only
+  when the claim gross return (cost of funds) does not exceed
+  the gross marginal product of productive capital. -/
+  firm_marginal_cover : ∀ t, 0 < (z t).invK →
+    claimGrossReturn (z t) (z (t + 1))
+      ≤ 1 - par.delta + par.shock t * par.techA
+
+/-- **Binding-price legs** along a dated path, at every date:
+complementary slackness and binding scarcity beyond the base
+`price_pos`/`price_sum`. There are no per-good quantities in
+the tuple, so per-good excess-demand complementary slackness
+is not definable; the binding conditions are on sector
+allocation against the active set, the contestability cap,
+positive issuance/dividend/output quantities, and the claim
+price against its payoff. -/
+structure BindingPriceLegs {I G J : Type*}
+    (par : Primitives I J) (z : ℕ → JointState I G J) : Prop where
+  /-- Active sectors actually receive capital. -/
+  active_sector_positive : ∀ t j, (z t).active j = true →
+    0 < (z t).sector j
+  /-- Inactive sectors receive no capital: allocation and
+  inactivity are complementary. -/
+  inactive_sector_zero : ∀ t j, (z t).active j = false →
+    (z t).sector j = 0
+  /-- Some sector actually operates at every date. -/
+  some_sector_operates : ∀ t, ∃ j, (z t).active j = true ∧
+    0 < (z t).sector j
+  /-- The contestability cap binds for some holder. -/
+  contestability_binds : ∀ t, ∃ i, (z t).x i = 1 - (z t).floor
+  /-- Issuance clears a positive quantity, so `ph` is a binding
+  clearing price, not a price on zero trade. -/
+  issuance_quantity_pos : ∀ t, 0 < (z t).invK + (z t).invC
+  dividend_pos : ∀ t, 0 < (z t).div
+  output_pos : ∀ t, 0 < (z t).Y
+  /-- The claim price does not exceed its next-date payoff:
+  the gross claim return is at least one. -/
+  claim_payoff_cover : ∀ t,
+    (z t).ph ≤ (z (t + 1)).div + (z (t + 1)).ph
+
+/-- **Strong joint equilibrium**: the base accounting /
+successor / price / ballot / ESC / active-set predicate plus
+the optimality and binding-price legs, on the same dated path
+and the same canonical tuple. Existence for general primitives
+is not asserted. -/
+structure StrongJointEquilibrium {I G J : Type*} [Fintype I]
+    [Fintype G] [Fintype J] (par : Primitives I J)
+    (z : ℕ → JointState I G J) : Prop
+    extends JointEquilibrium par z where
+  optimality : OptimalityLegs par z
+  binding : BindingPriceLegs par z
+
+/-- **Strong implies base.** Forgetting the optimality and
+binding-price legs of a strong joint equilibrium gives a joint
+equilibrium on the same path. -/
+theorem strong_to_base {I G J : Type*} [Fintype I] [Fintype G]
+    [Fintype J] {par : Primitives I J}
+    {z : ℕ → JointState I G J}
+    (h : StrongJointEquilibrium par z) :
+    JointEquilibrium par z :=
+  h.toJointEquilibrium
+
+/-- **Derived coordinates at a strong equilibrium.** At every
+date: consumption growth is patience times the claim gross
+return, saving fractions are the first-order values, sector
+allocation is positive exactly on active sectors with entry
+costs covered wherever allocation is positive, the
+contestability cap binds, and issuance/dividends/output are
+positive quantities. -/
+theorem strong_derived_coordinates {I G J : Type*} [Fintype I]
+    [Fintype G] [Fintype J] {par : Primitives I J}
+    {z : ℕ → JointState I G J}
+    (h : StrongJointEquilibrium par z) :
+    ∀ t, (∀ i, (z (t + 1)).c i
+        = par.beta i * claimGrossReturn (z t) (z (t + 1))
+          * (z t).c i) ∧
+      (∀ i, (z t).kappaS i = par.beta i / (1 + par.beta i)) ∧
+      (∀ j, 0 < (z t).sector j ↔ (z t).active j = true) ∧
+      (∀ j, 0 < (z t).sector j →
+        par.entryCost j ≤ (z t).ph * par.sectorTech j) ∧
+      (∃ i, (z t).x i = 1 - (z t).floor) ∧
+      0 < (z t).invK + (z t).invC ∧ 0 < (z t).div ∧
+      0 < (z t).Y := by
+  intro t
+  refine ⟨h.optimality.euler t,
+    h.optimality.saving_fraction_optimal t, fun j => ⟨fun hj => ?_,
+      fun hj => h.binding.active_sector_positive t j hj⟩,
+    fun j hj => ?_, h.binding.contestability_binds t,
+    h.binding.issuance_quantity_pos t, h.binding.dividend_pos t,
+    h.binding.output_pos t⟩
+  · by_contra hact
+    have hfalse : (z t).active j = false := by
+      cases hcase : (z t).active j with
+      | false => rfl
+      | true => exact absurd hcase hact
+    rw [h.binding.inactive_sector_zero t j hfalse] at hj
+    exact lt_irrefl 0 hj
+  · have hact : (z t).active j = true := by
+      by_contra hact
+      have hfalse : (z t).active j = false := by
+        cases hcase : (z t).active j with
+        | false => rfl
+        | true => exact absurd hcase hact
+      rw [h.binding.inactive_sector_zero t j hfalse] at hj
+      exact lt_irrefl 0 hj
+    exact ((h.date t).active_iff j).mp hact
+
 /-! ## Field audit -/
 
 /-- Classification of a field of the canonical tuple. -/
@@ -373,7 +570,7 @@ outcome fields; both enumerations exhaustive and duplicate-free;
 no outcome field is classified supplied and no primitive field
 is classified derived. The absence of outcome fields from the
 `Primitives` structure itself is by its definition above,
-audited field-by-field in `FIELD_AUDIT_1770.md`. -/
+audited field-by-field in `the field audit`. -/
 theorem field_audit :
     allPrimitiveFields.length = 13 ∧
       allOutcomeFields.length = 22 ∧
@@ -427,9 +624,12 @@ theorem kappa_ratio_derived {I G J : Type*} [Fintype I]
 
 /-! ## Witness: non-vacuity and multiplicity -/
 
-/-- One-agent, one-sector witness primitives. -/
+/-- One-agent, one-sector witness primitives. Patience `1/2`,
+so the saving fraction `1/3` is the log-utility first-order
+value `beta / (1 + beta)` and the Euler equation holds exactly
+at capital scale `1/2`, where the claim gross return is `2`. -/
 noncomputable def witnessPrimitives : Primitives (Fin 1) (Fin 1) where
-  beta := fun _ => 1
+  beta := fun _ => 1 / 2
   endowment := fun _ => 0
   techA := 2
   techAc := 0
@@ -479,7 +679,9 @@ theorem witnessPrimitives_valid : witnessPrimitives.Valid := by
 theorem witness_date {a : ℝ} (ha : 0 < a) (t : ℕ) :
     DateEquilibrium witnessPrimitives t (witnessState a) := by
   refine ⟨by simp [witnessState, le_of_lt ha],
-    by simp [witnessState, le_of_lt ha], ?_, ?_, ?_, ?_, ?_, ?_,
+    by simp [witnessState, le_of_lt ha], ?_, ?_, ?_,
+    ⟨2 / 3, by norm_num, fun i => by
+      simp [witnessState, witnessPrimitives]; norm_num⟩, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [witnessState, witnessPrimitives] <;> norm_num <;>
@@ -520,6 +722,116 @@ theorem witness_concrete :
       (witnessState 1).ballot = (witnessState 1).x := by
   exact ⟨witness_equilibrium one_pos, rfl, by simp [witnessState], rfl, rfl,
     rfl⟩
+
+/-- **Strong witness, non-vacuity.** At scale `1/2` the constant
+witness path is a strong joint equilibrium: consumption `1/2`
+constant, claim gross return `(1/2 + 1/2) / (1/2) = 2`, Euler
+`1/2 = (1/2) * 2 * (1/2)`, saving fraction `1/3 =
+(1/2) / (1 + 1/2)`, hours at the cap, gross marginal product
+`1 - 1/2 + 2 = 5/2 ≥ 2`, the sole sector active with allocation
+`1/2`, the contestability cap `1 - 0` binding at the sole
+share, and positive issuance, dividends and output. Existence
+for general primitives is not claimed. -/
+theorem witness_strong_equilibrium :
+    StrongJointEquilibrium witnessPrimitives
+      (fun _ => witnessState (1 / 2)) where
+  toJointEquilibrium := witness_equilibrium (by norm_num)
+  optimality := {
+    euler := by
+      intro t i
+      simp [witnessState, witnessPrimitives, claimGrossReturn]
+      norm_num
+    saving_fraction_optimal := by
+      intro t i
+      simp [witnessState, witnessPrimitives]
+      norm_num
+    consumption_pos := by
+      intro t i
+      simp [witnessState]
+    kappa_interior := by
+      intro t i
+      simp [witnessState]
+      norm_num
+    labour_kt := by
+      intro t i
+      simp [witnessState]
+    investment_nonneg := by
+      intro t
+      simp [witnessState]
+      norm_num
+    profit_nonneg := by
+      intro t
+      simp [witnessState]
+      norm_num
+    firm_marginal_cover := by
+      intro t _
+      simp [witnessState, witnessPrimitives, claimGrossReturn]
+      norm_num }
+  binding := {
+    active_sector_positive := by
+      intro t j _
+      simp [witnessState]
+    inactive_sector_zero := by
+      intro t j hj
+      simp [witnessState] at hj
+    some_sector_operates := by
+      intro t
+      exact ⟨0, by simp [witnessState], by
+        simp [witnessState]⟩
+    contestability_binds := by
+      intro t
+      exact ⟨0, by simp [witnessState]⟩
+    issuance_quantity_pos := by
+      intro t
+      simp [witnessState]
+    dividend_pos := by
+      intro t
+      simp [witnessState]
+    output_pos := by
+      intro t
+      simp [witnessState]
+    claim_payoff_cover := by
+      intro t
+      simp [witnessState] }
+
+/-- **Optimality pins the witness scale.** A strong constant
+witness path has scale exactly `1/2`: the Euler equation at
+scale `a` reads `a = (1/2) * (2a + 1) * a` with `a > 0`, since
+the claim gross return at scale `a` is `(a + 1/2) / (1/2) =
+2a + 1`. The base predicate's scale multiplicity
+(`equilibrium_not_unique_NEGATIVE`) is therefore broken by the
+optimality leg at these primitives. -/
+theorem witness_strong_scale_unique {a : ℝ}
+    (h : StrongJointEquilibrium witnessPrimitives
+      (fun _ => witnessState a)) :
+    a = 1 / 2 := by
+  have ha : 0 < a := by
+    have hc := h.optimality.consumption_pos 0 0
+    simpa [witnessState] using hc
+  have he := h.optimality.euler 0 0
+  simp [witnessState, witnessPrimitives, claimGrossReturn] at he
+  have hfactor : a * (2 * a - 1) = 0 := by
+    linarith [he]
+  rcases mul_eq_zero.mp hfactor with h0 | h1
+  · linarith
+  · linarith
+
+/-- **NEGATIVE: base witness is not strong.** The scale-one
+constant witness path is a joint equilibrium but not a strong
+joint equilibrium. The exact obstruction is the Euler
+equation: at scale one consumption is `1`, patience is `1/2`
+and the claim gross return is `(1 + 1/2) / (1/2) = 3`, so
+Euler would require `1 = (1/2) * 3 * 1`. Accounting
+equilibrium does not imply optimality. -/
+theorem base_witness_not_strong_NEGATIVE :
+    JointEquilibrium witnessPrimitives
+        (fun _ => witnessState 1) ∧
+      ¬ StrongJointEquilibrium witnessPrimitives
+        (fun _ => witnessState 1) := by
+  refine ⟨witness_equilibrium one_pos, fun h => ?_⟩
+  have he := h.optimality.euler 0 0
+  simp [witnessState, witnessPrimitives, claimGrossReturn] at he
+  norm_num at he
 
 /-! ## NEGATIVE boundaries -/
 
@@ -601,6 +913,23 @@ theorem canonical_joint_tuple_PARTIAL :
   have hd := equilibrium_derived_coordinates hz t
   exact ⟨hd.2.2.1, hd.2.2.2.2.2⟩
 
+/-- **Strong headline (PARTIAL).** Strong implies base, the
+strong predicate is non-vacuous at witness scale `1/2` with
+that scale pinned by optimality, and the scale-one base
+witness is not strong. Existence for general primitives and
+derivation of the legs from maximisation are not part of this
+headline. -/
+theorem canonical_strong_joint_tuple_PARTIAL :
+    (∀ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
+      StrongJointEquilibrium witnessPrimitives z →
+        JointEquilibrium witnessPrimitives z) ∧
+      StrongJointEquilibrium witnessPrimitives
+        (fun _ => witnessState (1 / 2)) ∧
+      ¬ StrongJointEquilibrium witnessPrimitives
+        (fun _ => witnessState 1) := by
+  exact ⟨fun _ h => strong_to_base h, witness_strong_equilibrium,
+    base_witness_not_strong_NEGATIVE.2⟩
+
 end CanonicalJointTuple
 
 #print axioms CanonicalJointTuple.field_audit
@@ -612,3 +941,9 @@ end CanonicalJointTuple
 #print axioms CanonicalJointTuple.equilibrium_not_unique_NEGATIVE
 #print axioms CanonicalJointTuple.predicate_not_vacuous_or_universal
 #print axioms CanonicalJointTuple.canonical_joint_tuple_PARTIAL
+#print axioms CanonicalJointTuple.strong_to_base
+#print axioms CanonicalJointTuple.strong_derived_coordinates
+#print axioms CanonicalJointTuple.witness_strong_equilibrium
+#print axioms CanonicalJointTuple.witness_strong_scale_unique
+#print axioms CanonicalJointTuple.base_witness_not_strong_NEGATIVE
+#print axioms CanonicalJointTuple.canonical_strong_joint_tuple_PARTIAL

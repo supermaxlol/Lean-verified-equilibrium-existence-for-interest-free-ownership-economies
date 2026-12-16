@@ -3,6 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
+import CanonicalJointTuple
 import StochasticWorkerOwnerGEPartialDepreciation
 import UnequalPatienceComputeGE
 import LucasTransversality
@@ -10,15 +11,12 @@ import LucasTransversality
 /-!
 # Stochastic joint, general parameters (Stage 1779)
 
-Integrated in v2.34. Residual 4 of
-`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1779. This file
-imports no neighbouring stage; in particular the canonical joint tuple
-of Stage 1770 and the deterministic existence theorem of
-Stage 1771 are not available to import, so the degenerate
-restriction below is proved for the derived objects themselves
-and must be re-stated as restriction to that tuple at
-integration. Legs proved in draft Stages 1697--1699, 1705, 1720
-are recomposed here from the published base, not imported.
+Integrated in v2.34. Residual 4, stage 1779. This file
+imports Stage 1770 for the bridge theorem at the end.
+The degenerate restriction below is proved for the derived
+objects themselves; restriction to that tuple is OPEN.
+Legs from Stages 1697--1699, 1705, 1720 are recomposed
+here from the published base, not imported.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
 shock process and technology inside the Stage 1193 economy `E`,
@@ -225,7 +223,18 @@ theorem stochastic_joint_general_PARTIAL
     0 < c ^ (-σ) ∧
     (∀ x : ℝ, 0 < x →
       1 / (1 - σ) * x ^ (1 - σ)
-        ≤ 1 / (1 - σ) * c ^ (1 - σ) + c ^ (-σ) * (x - c)) := by
+        ≤ 1 / (1 - σ) * c ^ (1 - σ) + c ^ (-σ) * (x - c)) ∧
+    (∀ (A₀ : ℝ) (K₀ L₀ C₀ : ℕ → ℝ),
+      (∀ s, E.tech.A s = A₀) →
+      (∀ h t, E.K h t = K₀ t) → (∀ h t, E.L h t = L₀ t) →
+      (∀ h t, E.C h t = C₀ t) → ∀ h' : ℕ → S,
+      shareAt E h t
+          = PartialDepreciationHouseholdSaving.saveShare E.α E.β E.δ
+              (K₀ t) (FactorPrices.output A₀ E.α (K₀ t) 1) ∧
+      shareAt E h t = shareAt E h' t ∧
+      outPath E h t
+        = ComputeAugmentedProduction.Y A₀ E.α E.γ (K₀ t) (L₀ t)
+            (C₀ t)) := by
   have hagg :=
     UnequalPatienceComputeGE.aggregate_saving_heterogeneous
       (β := βi)
@@ -235,7 +244,8 @@ theorem stochastic_joint_general_PARTIAL
         |>.2.2.2,
     shareAt_lt E h t (hK h t) hβ1 hδ1, ?_,
     hagg.2.1 dist hdist b hb, hagg.1 dist hdist B hB,
-    hcpos, hsupp⟩
+    hcpos, hsupp, fun A₀ K₀ L₀ C₀ hA hK' hL' hC' h' =>
+      degenerate_restriction E hA hK' hL' hC' h h' t⟩
   unfold shareAt
   rw [hβagg]
 
@@ -267,9 +277,19 @@ theorem witness_concrete :
   rw [Fin.sum_univ_two]
   norm_num
 
+/-- **Canonical tuple bridge (non-vacuity only).** Stage 1770
+has a strong joint equilibrium witness. This does not identify
+the headline above with that tuple. Identification is OPEN. -/
+theorem canonical_tuple_bridge :
+    CanonicalJointTuple.StrongJointEquilibrium
+      CanonicalJointTuple.witnessPrimitives
+      (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
+  CanonicalJointTuple.witness_strong_equilibrium
+
 end StochasticJointGeneral
 
 #print axioms StochasticJointGeneral.stochastic_joint_general_PARTIAL
 #print axioms
   StochasticJointGeneral.constant_share_false_general_NEGATIVE
 #print axioms StochasticJointGeneral.witness_concrete
+#print axioms StochasticJointGeneral.canonical_tuple_bridge

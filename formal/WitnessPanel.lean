@@ -85,8 +85,27 @@ theorem witness_concrete :
     Entrenchment.entrenchment_witness
   exact ⟨hfloor, hsum, hnonpar, habs⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit) par menu b ∧
+        s0 ∈ InvariantDomainAndTruncation.InvariantStates
+          (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1) ∧
+    (∀ i : Fin 3, (1 : ℝ) / 3 ≤ AmendmentCycles.cycleShares i) ∧
+    (∑ i, AmendmentCycles.cycleShares i = 1) ∧
+    Entrenchment.NonParalysing AmendmentCycles.cycleShares (3 / 4) ∧
+    Entrenchment.Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) := witness_panel
+
 end WitnessPanel
 
 #print axioms WitnessPanel.witness_panel
 #print axioms WitnessPanel.feasible_not_selected_NEGATIVE
 #print axioms WitnessPanel.witness_concrete
+#print axioms WitnessPanel.headline_witness

@@ -91,8 +91,25 @@ theorem witness_concrete :
     SuppliedPrimitiveAudit1028.witness_concrete
   exact ⟨hs, hκ, hm⟩
 
+/-- Headline witness. The headline statement itself, applied
+with no supplied evidence beyond its own proof. -/
+theorem headline_witness :
+    (SuppliedPrimitiveAudit1028.witnessEconomy.Valid ∧
+      SuppliedPrimitiveAudit1028.TenComponents
+        SuppliedPrimitiveAudit1028.witnessEconomy) ∧
+    (∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1) ∧
+    FormulaReleaseGate.releaseGate 0 0 0 := witness_panel_final
+
 end WitnessPanelFinal
 
 #print axioms WitnessPanelFinal.witness_panel_final
 #print axioms WitnessPanelFinal.panel_does_not_pin_NEGATIVE
 #print axioms WitnessPanelFinal.witness_concrete
+#print axioms WitnessPanelFinal.headline_witness
