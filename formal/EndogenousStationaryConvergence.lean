@@ -124,6 +124,7 @@ open IntegratedConvergence
 variable {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ]
   [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J]
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- **Exact affine form of the reduced map.** If the allocation rule
 is affine around the stationary stock with slope `m` and allocates
 exactly replacement there, `alloc K* = par.δ * K*` (Stage 1273
@@ -143,6 +144,7 @@ theorem reducedMap_affine (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousStationaryConvergence.reducedMap_affine
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- **Basin regularity derived from the slope region.** On
 `0 ≤ 1 - par.δ + m < 1` the reduced map is monotone, crosses the
 diagonal up below the stationary stock and down above it, is
@@ -358,6 +360,7 @@ def toBasin (par : ComputeEquilibriumParams I κ J)
 
 #print axioms EndogenousStationaryConvergence.toBasin
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Headline: convergence to the stationary tuple.** From a
 `DerivedBasin`, every component of the Stage 1273 projection and
 derived labour converges to the stationary tuple
@@ -441,6 +444,7 @@ theorem endogenous_stationary_converges
 #print axioms
   EndogenousStationaryConvergence.endogenous_stationary_converges
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Limit identified with the closed-form stationary tuple.**
 Under the Stage 1273 identification restriction — unit derived
 labour, the compute-bill equation and the capital-output equation
@@ -502,6 +506,7 @@ theorem limit_is_stationary_tuple
 #print axioms
   EndogenousStationaryConvergence.limit_is_stationary_tuple
 
+omit [DecidableEq J] [Nonempty I] in
 /-- **Limit as a Stage 1186 reproducing-economy stock.** A Stage
 1186 `ReproducingEconomy` at the same aggregate parameters whose
 stock is the closed form — exactly the tuple Stage 1186
@@ -576,6 +581,7 @@ theorem clearing_not_convergence_retained
 #print axioms
   EndogenousStationaryConvergence.clearing_not_convergence_retained
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] in
 /-- **The slope region is sharp (NEGATIVE).** For an affine
 allocation rule fixing replacement at the stationary stock: at
 slope `1 - par.δ + m = 1` the reduced map is the identity, and the
@@ -638,7 +644,7 @@ stock `K = 1` and at the off-stationary stock `K = 2` are computed:
 `1` and `2 - par.δ`. Nothing is proved vacuously. -/
 theorem derived_basin_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (V : ParamsValid par)
+      (_V : ParamsValid par)
       (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (st : StationaryIntegrated (P := Unit) par menu b)
