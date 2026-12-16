@@ -2,6 +2,8 @@
 
 File: [`formal/RetentionLoopCRRA.lean`](../../formal/RetentionLoopCRRA.lean) (2 audited declarations; imports `BellmanConcave`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Affine loop payouts are assumed.
+
 **Results.**
 
 * `hom_continuousOn`: `A W^{1-γ}/(1-γ)` is continuous on `W > 0`.
@@ -10,7 +12,6 @@ File: [`formal/RetentionLoopCRRA.lean`](../../formal/RetentionLoopCRRA.lean) (2 
 
 **Built on.** Stage 757 (`loop_vote`), Stage 768 (`hom`, `hom_concave`, `bellman`, `value_iteration`, `Astar_pos`), Stage 745 (the CRRA retention setting).
 
-Status: **PROVED**.
 
 ## Not claimed
 

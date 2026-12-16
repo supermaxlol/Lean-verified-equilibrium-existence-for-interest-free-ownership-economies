@@ -2,6 +2,8 @@
 
 File: [`formal/ComputationalOwnershipEquilibrium.lean`](../../formal/ComputationalOwnershipEquilibrium.lean) (5 audited declarations; imports `ComputeIndustryGE`, `ComputeGovernance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. One period at a time, log utility and full depreciation. Bundle restrictions remain for later batches.
+
 **Results.**
 
 * spending_derived: compute spending is derived from households, M_t = theta (1 - alpha beta) Y_t (Stage 1130 goods_clear and law).
@@ -12,7 +14,6 @@ File: [`formal/ComputationalOwnershipEquilibrium.lean`](../../formal/Computation
 
 **Built on.** Stages 1130, 1131, 1136, 1137, 1140, 1142.
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeGovernance.lean`](../../formal/ComputeGovernance.lean) (7 audited declarations; imports `ComputeOwnershipDistribution`, `ControlRights`, `UnilateralControl`, `GovernedEconomy`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. One change at a time. Unequal patience revote remains OPEN.
+
 **Results.**
 
 * Setting: Stage 1144 left open who chooses the issue rule, the grant and the fee. Owners vote with their shares (Stage 1081), a controller may hold a private benefit (Stage 1080), and votes may be capped (Stage 1084).
@@ -14,7 +16,6 @@ File: [`formal/ComputeGovernance.lean`](../../formal/ComputeGovernance.lean) (7 
 
 **Built on.** Stage 1080 (`gain`, `aligned_iff`, `wedge_destroys`, `outside_loss`), Stage 1081 (`Decisive`, `quota_proper`), Stage 1084 (`cap_blocks`, `cap_dictator_contrast`), Stage 1144 (`grant_dilutes`), Stage 1127 (`governed_vote_constant`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

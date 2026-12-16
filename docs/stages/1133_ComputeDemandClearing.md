@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeDemandClearing.lean`](../../formal/ComputeDemandClearing.lean) (6 audited declarations; imports `ComputeClaims`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Compute demand clearing restrictions remain.
+
 **Results.**
 
 * Setting: buyers spend `M > 0` on compute and buy `M/p` units. A unit of compute needs a unit of hardware held at Stage 1125's cost `u = q(δh + ρ)` and other inputs costing `v ≥ 0` per unit at given prices. Constant returns.
@@ -12,7 +14,6 @@ File: [`formal/ComputeDemandClearing.lean`](../../formal/ComputeDemandClearing.l
 
 **Built on.** Stage 1125 (`ComputeInvestment.value`), Stage 1126 (`ComputeClaims.cashFlow`, `owner_return`, `claim_bears_demand`), Stage 205 (the compute enterprise).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

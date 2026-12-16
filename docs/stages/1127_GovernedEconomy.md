@@ -2,6 +2,8 @@
 
 File: [`formal/GovernedEconomy.lean`](../../formal/GovernedEconomy.lean) (4 audited declarations; imports `OwnerWeights`, `ShareWeightedVoting`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Equilibrium is assumed where stated. Governance restrictions remain.
+
 **Results.**
 
 * `equal_weights_keep`: with equal saving weights, saving leaves shares unchanged, so the share step is issuance alone.
@@ -11,7 +13,6 @@ File: [`formal/GovernedEconomy.lean`](../../formal/GovernedEconomy.lean) (4 audi
 
 **Built on.** Stage 891 (`step_frozen`), Stage 882 (`votedRule`, `issue`, `below`, `above`), Stage 909 (`saveStep`, `stepK`), Stage 1122 (weights are patience), Stage 1121 (`settled_is_invest`, `grant_shortfall`), Stage 1024 (`Equilibrium`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

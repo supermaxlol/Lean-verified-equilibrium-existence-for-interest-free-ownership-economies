@@ -2,6 +2,8 @@
 
 File: [`formal/CRRAPrecaution.lean`](../../formal/CRRAPrecaution.lean) (8 audited declarations; imports `CRRAVerification`, `UncertainChoice`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Finite return risk comparison only. Labour income risk and infinite support are not covered.
+
 **Results.**
 
 * `sstar_eq`: the optimal saving rate of Stage 769 is `s* = κ^{1/γ}`, with `κ = β R^{1-γ} E[ρ^{1-γ}]`.
@@ -14,7 +16,6 @@ File: [`formal/CRRAPrecaution.lean`](../../formal/CRRAPrecaution.lean) (8 audite
 
 **Built on.** Stage 768 (`kap`, `Astar`, `key`, `pow_root`, `kap_pos`), Stage 769 (`sstar`), Stage 1042 (`risk_irrelevant_log`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

@@ -9,6 +9,7 @@ import LabourConverge
 import CRRAValueIteration
 
 /-!
+Status: PARTIAL. Log utility and full depreciation in this stage. Euler pinning and transversality are stated. Owner worker equilibrium with partial depreciation is OPEN. Worker optimality with partial depreciation is OPEN. The planner problem with partial depreciation is OPEN.
 # A stochastic economy with production and saving (Stage 1108)
 
 Setting: finitely many shock states `s` with any Markov kernel `P` (Stage 1040,

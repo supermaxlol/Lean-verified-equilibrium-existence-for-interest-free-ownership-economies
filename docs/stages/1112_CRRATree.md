@@ -2,6 +2,8 @@
 
 File: [`formal/CRRATree.lean`](../../formal/CRRATree.lean) (8 audited declarations; imports `LucasTree`, `BellmanContraction`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Optimality updates are conditional. Risk aversion not equal to one and transversality where required remain.
+
 **Results.**
 
 * `ratio_exists`: there is exactly one price-dividend ratio `q` with `q s = ∑ M s s' (q s' + 1)`, `M s s' = β π s s' (Y s' / Y s)^{1-γ}`, and value iteration converges to it from any start (Stage 258's Blackwell theorem).
@@ -13,7 +15,6 @@ File: [`formal/CRRATree.lean`](../../formal/CRRATree.lean) (8 audited declaratio
 
 **Built on.** Stage 258 (`blackwell_fixed_point`), Stage 286 (`tree_clears`, and the log price it recovers).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

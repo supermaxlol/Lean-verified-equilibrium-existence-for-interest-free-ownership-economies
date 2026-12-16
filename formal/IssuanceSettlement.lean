@@ -30,7 +30,7 @@ the issued units. Its bid is an obligation to the enterprise, and settlement pay
 `grant_transfer`, `financed`), Stage 1028 (`issuanceFinances`), Stage 909
 (`saveStep_simplex`), Stage 967 (`mass_pos`), Stage 1013 (`price`).
 
-**Status: PARTIAL.** The saving share `s` is still a parameter of the economy. It is chosen by
+**Status: PARTIAL. Settlement is defined from investment shares. Equilibrium is assumed. Independent settlement equal to investment is not derived.
 owners only at the stationary state (Stage 1106). That each bid is entered as one obligation in
 the ESC book is a modelling step, stated as a hypothesis in `book_matches`.
 

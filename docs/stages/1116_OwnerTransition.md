@@ -2,6 +2,8 @@
 
 File: [`formal/OwnerTransition.lean`](../../formal/OwnerTransition.lean) (4 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Log owner living on returns along a given positive return path. No labour income.
+
 **Results.**
 
 * `budget`: every plan meets `∑_{t<n} c_t / D_t + W_n / D_n = W_0`, with `D_t` the product of returns up to `t`.
@@ -11,7 +13,6 @@ File: [`formal/OwnerTransition.lean`](../../formal/OwnerTransition.lean) (4 audi
 
 **Built on.** The method of Stage 947 (telescoping against the budget; its lemmas are tied to the planner's path, so the short argument is restated for a general return path). Stage 671 (the finite-horizon rate, taken here to the infinite horizon).
 
-Status: **PROVED**.
 
 ## Not claimed
 

@@ -2,6 +2,8 @@
 
 File: [`formal/NetworkPrices.lean`](../../formal/NetworkPrices.lean) (7 audited declarations; imports `IntegratedNetwork`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Network price restrictions remain.
+
 **Results.**
 
 * `owners_stationary`: an owner following Stage 1116's rule at the constant gross return `1 + π` keeps wealth constant at every date exactly when `β (1 + π) = 1`. So the stationary return is `π = 1/β - 1`.
@@ -13,7 +15,6 @@ File: [`formal/NetworkPrices.lean`](../../formal/NetworkPrices.lean) (7 audited 
 
 **Built on.** Stage 1116 (`polW`, `D`), Stage 876 (`ownership_prices`), Stage 1070 (`leontief_unique`), Stage 1078 (`output_mono_technology`), Stage 1079 (`income_identity`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeOwnershipDistribution.lean`](../../formal/ComputeOwnershipDistribution.lean) (5 audited declarations; imports `AdversarialComputeEvidence`, `NoArbitrageIssue`, `HardwareObsolescenceShocks`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Corollary bundle. One issue at a time, known firm value, given shares and fee. Behavioural holding claims are not proved.
+
 **Results.**
 
 * Setting: a compute firm worth `V₀ > 0` issues new units to fund hardware, pays dividends from free cash, may charge a platform fee, and bears losses.
@@ -13,7 +15,6 @@ File: [`formal/ComputeOwnershipDistribution.lean`](../../formal/ComputeOwnership
 
 **Built on.** Stage 887 (`pstar_one`, `pstar_lt`, `dilution_equals_grant`), Stage 1140 (`free_cash_safe`), Stage 1138 (`loss_shared`), Stage 1137 (owners' rate), `EnergyComputeOwnership` (allocation identity).
 
-Status: **PROVED**.
 
 ## Not claimed
 

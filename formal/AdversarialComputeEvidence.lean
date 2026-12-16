@@ -38,7 +38,7 @@ report jobs it did not run, meters may fail together, and buyers may appeal.
 1055 (`all_wrong_vanishes`), Stage 1056 (`rounds_error`, `rounds_vanish`), Stage 1062
 (`false_recognised`), Stage 1142 (`certified_not_done`).
 
-**Status: PROVED** for the stated model: risk-neutral operator, known audit rate and fine.
+**Status: PARTIAL. Corollary bundle. Arithmetic and probability formulas only. Collusion and falsity of a job are not modelled in the threshold theorem.
 
 **Not claimed.** That real fines can be collected. Any number about real meters.
 -/

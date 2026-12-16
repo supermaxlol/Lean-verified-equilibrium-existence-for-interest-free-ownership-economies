@@ -2,6 +2,8 @@
 
 File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (6 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Short run at given capacities.
+
 **Results.**
 
 * Setting: inputs (hardware, energy, grid, cooling, network), each a capacity `X_k > 0` held by its own owners, measured so a unit of compute needs one unit of each. Input prices `w_k ≥ 0`. Compute firms have constant returns; buyers spend `M`. Input markets clear: use is at most capacity, and an input with unused capacity has price zero.
@@ -13,7 +15,6 @@ File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment
 
 **Built on.** Stage 1134 (the energy market), Stage 1133 (demand `M/p`), Stage 1125 (`hardware_optimal`), Stage 205 (the compute enterprise's `min` of inputs).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

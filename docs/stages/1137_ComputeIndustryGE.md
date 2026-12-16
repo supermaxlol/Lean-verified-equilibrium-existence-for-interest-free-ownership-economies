@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeIndustryGE.lean`](../../formal/ComputeIndustryGE.lean) (7 audited declarations; imports `JointComputeFactorChoice`, `EndogenousStationaryGE`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Buyer spending is given. Industry restrictions remain.
+
 **Results.**
 
 * Setting: inputs `k` with requirements `a_k > 0` and unit prices `q_k ≥ 0`, unit cost `c = Σ q_k a_k` (Stage 1136). Energy is one input, priced at `uE + f` by Stage 1134. Operators `j` serve demand shares `σ_j ≥ 0` that add up to 1. Buyers spend `M`.
@@ -14,7 +16,6 @@ File: [`formal/ComputeIndustryGE.lean`](../../formal/ComputeIndustryGE.lean) (7 
 
 **Built on.** Stage 1136 (`Feasible`, `profit`, `unitCost`, `joint_optimal`, `profit_prop`), Stage 1134 (`long_run_general`, `energyDemand`), Stage 1133 (`long_run_iff`), Stage 1131 (`stationary_return`), Stage 1125 (holding cost).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

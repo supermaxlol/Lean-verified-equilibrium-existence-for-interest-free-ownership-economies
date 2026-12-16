@@ -2,6 +2,8 @@
 
 File: [`formal/OwnerSavingPath.lean`](../../formal/OwnerSavingPath.lean) (5 audited declarations; imports `HouseholdSaving`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Owner saving path restrictions remain. Stage 1124 bounds competing no borrowing plans. Feasibility of that rule is separate.
+
 **Results.**
 
 * `Ko`, `Ko_pos`: the owner path `K_{t+1} = β (1 - δ + r_t) K_t` stays positive from every `K_0 > 0`, with labour set by households' hours at every date.
@@ -13,7 +15,6 @@ File: [`formal/OwnerSavingPath.lean`](../../formal/OwnerSavingPath.lean) (5 audi
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `policy_optimal`), Stage 1106 (`rent_capital`), Stage 1009 (`sstar`), Stage 1005 (`output`, `rent`, `prices_pos`), Stage 1007 (`Leq`, `Leq_spec`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeEventStateContracts.lean`](../../formal/ComputeEventStateContracts.lean) (8 audited declarations; imports `EventsToStates`, `ComputeLifecycleFinance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Stated contracts only. Truth of recognised jobs needs the honesty bound.
+
 **Results.**
 
 * Setting: a finished job and an outage are ESC events (`JobKind`). The buyer's `useContract` pays the operator `price` per recognised finished job; the `serviceContract` pays the buyer `penalty` per recognised outage.
@@ -15,7 +17,6 @@ File: [`formal/ComputeEventStateContracts.lean`](../../formal/ComputeEventStateC
 
 **Built on.** Stage 1060 (`Event`, `Contract`, `triggered`), Stage 1064 (`duty_contract`), Stage 1069 (`total_mono`), Stage 1062 (`honest_quorum_true`, `false_recognised`), Stage 1100 (`institutional_consistent`), Stage 1101.
 
-Status: **PROVED**.
 
 ## Not claimed
 

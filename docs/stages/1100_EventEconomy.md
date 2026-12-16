@@ -2,6 +2,8 @@
 
 File: [`formal/EventEconomy.lean`](../../formal/EventEconomy.lean) (4 audited declarations; imports `EscTransition`, `IntegratedNetwork`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Reachable state and productive network assumptions are stated. Payments do not set demand or prices.
+
 **Results.**
 
 * `payable`, `payable_mono`: what a book of contracts owes at a set of recognised events, and that it grows with the set.
@@ -10,7 +12,6 @@ File: [`formal/EventEconomy.lean`](../../formal/EventEconomy.lean) (4 audited de
 
 **Built on.** Stages 1063, 1064, 1068 (`reach_inv`), 1069 (`total_mono`), 1079 (`network_equilibrium`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

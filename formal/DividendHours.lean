@@ -6,6 +6,7 @@ Authors: Shehzad Ahmed
 import HouseholdSaving
 
 /-!
+Status: PROVED. Stationary state, positive masses, partial depreciation and grant share below one. Hours equal the stated rule at dividend income. Household optimality beyond that is not concluded.
 # Dividend income inside the hours decision (Stage 1107)
 
 In Stages 1006-1028 the non-labour income `m_i` in the hours decision is a given number. Here it

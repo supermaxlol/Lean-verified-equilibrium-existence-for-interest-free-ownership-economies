@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeLifecycleFinance.lean`](../../formal/ComputeLifecycleFinance.lean) (8 audited declarations; imports `ComputeProjectFinanceability`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Identical cycles with constant rent and replacement cost.
+
 **Results.**
 
 * Setting: hardware is replaced in lumps. Each cycle has `k + 1` periods, earns net rent `r ≥ 0` in each and pays a replacement `Q` in its last period. The project lives `n` cycles (`cycle`, `life`).
@@ -13,7 +15,6 @@ File: [`formal/ComputeLifecycleFinance.lean`](../../formal/ComputeLifecycleFinan
 
 **Built on.** Stage 1140 (`financeable_iff`, the free-cash rule), `FormationLedgerCore` (`bufferNeeded`, `safe_iff_buffer`), Stage 1125 (holding cost), Stage 1139 (`owners_surplus`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

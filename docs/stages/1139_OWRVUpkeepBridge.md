@@ -2,6 +2,8 @@
 
 File: [`formal/OWRVUpkeepBridge.lean`](../../formal/OWRVUpkeepBridge.lean) (5 audited declarations; imports `OpenWorldRecursiveViability.Resources.CapacityCost`, `HardwareObsolescenceShocks`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Linear one project bridge model only.
+
 **Results.**
 
 * The OWRV library (`OpenWorldRecursiveViabilityLib`, MIT, same author, pinned at commit 3551b64) is now a Lake dependency. Its `CapacityCost` model is `e' = (1 - η) e + v - u`, `R' = R + g - κ|u|`, viable while `|e| ≤ X` and `R ≥ 0`.
@@ -13,7 +15,6 @@ File: [`formal/OWRVUpkeepBridge.lean`](../../formal/OWRVUpkeepBridge.lean) (5 au
 
 **Built on.** OWRV `CapacityCost` (`costSys`, `kern_nonempty_iff`), Stage 1138 (`V`), Stage 1125 (holding cost).
 
-Status: **PROVED**.
 
 ## Not claimed
 

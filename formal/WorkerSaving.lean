@@ -33,7 +33,7 @@ Setting: a worker with log utility and discount `β`, gross returns `R (t + 1) >
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `gain_bound`), Stage 885 (total wealth with
 grants, at a constant return), Stage 908 and Stage 950 (when a worker holds capital).
 
-**Status: PARTIAL.** Wages and returns are given paths. Feeding workers' saving back into capital,
+**Status: PARTIAL. Given wage and return paths. The no borrowing theorem bounds competing plans. It does not assume or prove the rule itself never carries a negative amount.
 and the equilibrium path when the no-borrowing limit binds, are OPEN.
 
 **Not claimed.** Any number from simulation or data.
@@ -56,7 +56,7 @@ theorem total_plan (hH : ∀ t, R (t + 1) * H t = w (t + 1) + H (t + 1))
   pos := hc
   nb := hcX
 
-/-- **The rule `c = (1 - β)(a + H)` is optimal against every plan that may borrow against
+/-- **The rule `c = (1 - β)(a + H)` is optimal against transversality plans that may borrow against
 future wages.** -/
 theorem worker_gain_bound (hR : ∀ t, 0 < R t) {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hX : 0 < a 0 + H 0) (hH : ∀ t, R (t + 1) * H t = w (t + 1) + H (t + 1))

@@ -2,6 +2,8 @@
 
 File: [`formal/EndogenousStationaryGE.lean`](../../formal/EndogenousStationaryGE.lean) (7 audited declarations; imports `JointHouseholdSaving`, `LabourConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Log utility, one discount factor and full depreciation. Household optimality is a gain bound. Distribution freedom is a construction fact. Unequal patience nonexistence is not proved here.
+
 **Results.**
 
 * Setting as in Stage 1130: output `A K^α` with one unit of labour, households with labour and capital, log utility, one discount `β`, full depreciation, and the saving that households choose.
@@ -10,11 +12,10 @@ File: [`formal/EndogenousStationaryGE.lean`](../../formal/EndogenousStationaryGE
 * `stationary_return`: at `Ks` the gross return is `1/β`; the wage is the marginal product of labour there.
 * `stationary_equilibrium`: starting at `Ks`, capital, prices, each household's capital and consumption (`ℓ_i w* + (1 - β)/β · k_i`) stay constant, every household is optimal and goods clear.
 * `matches_capstone`: the households' saving share `α β` is `sstar α β 1` of Stages 974-978, and `Ks` is the Solow state `ks A α (sstar α β 1) 1` and `kstar_d α A β 1`. The share the capstone family took as given is the one households choose.
-* `distribution_free` (NEGATIVE): any division of `Ks` among households is a stationary equilibrium with the same aggregates. The economy pins capital, prices and output, not who owns what. With unequal patience no stationary division exists (Stage 1122, `patient_grows`).
+* `distribution_free` (NEGATIVE): any division of `Ks` among households is a stationary equilibrium with the same aggregates. The economy pins capital, prices and output, not who owns what. Unequal patience nonexistence is not proved in this stage.
 
 **Built on.** Stage 1130 (`JointHouseholdSaving`), Stage 1129 (`WorkerCapital`), Stage 976 (`LabourTransition.ks`), Stages 974-978 (`LabourConverge.sstar`, `ks_sstar`), Stage 1022 (`DepreciationGolden.kstar_d`), Stage 966 (`FactorPrices`), Stage 1122 (`patient_grows`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

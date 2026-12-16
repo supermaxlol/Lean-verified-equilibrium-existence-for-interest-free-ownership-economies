@@ -35,7 +35,7 @@ run from `s` to a later state `t`; a productive network `A` with ownership margi
 `recognition_not_truth_1069` (NEGATIVE): drop assumption 1 and a quorum can make the economy
 pay on an event that did not happen.
 
-**Status: PARTIAL.** Every link above is proved. Three gaps remain.
+**Status: PARTIAL. Settlement financing assumes validity, equilibrium and the investment identity. Stage 1121 defines bids from investment. It does not derive independent settlement.
 * The settled amount enters production as a given investment stream. It is not derived from
   household choice. Targets 1106 and 1107 address this.
 * The link to the Stage 1024 economy of Stage 1028 is \`settlement_finances_issuance\`: when

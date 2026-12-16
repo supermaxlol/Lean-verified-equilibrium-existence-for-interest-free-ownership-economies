@@ -2,6 +2,8 @@
 
 File: [`formal/ConcaveDecentral.lean`](../../formal/ConcaveDecentral.lean) (7 audited declarations; imports `RamseyDecentral`, `NonStationaryEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Euler supergradient existence and interiority remain OPEN.
+
 **Results.**
 
 * `tele_eq`, `gain_tele`: at any prices `R_t, w_t`, with supergradients `d_t ≥ 0` of `u` at the plan's consumption meeting the Euler equation `d_t = β R_{t+1} d_{t+1}`, any other plan whose consumption is within its budget gains at most `β^T d_T (a_{T+1} - a'_{T+1})` up to date `T`. No differentiability is used.
@@ -13,7 +15,6 @@ File: [`formal/ConcaveDecentral.lean`](../../formal/ConcaveDecentral.lean) (7 au
 
 **Built on.** Stage 1002 (`hcons`, `budget_resources`, `household_cons_eq`, its telescoping method), Stage 979 (`fK`, `fK_concave`), Stage 996 (`feasibleInf`, `valueInf`), Stage 1021 (`tendsto_partial`), Stage 1038 (`optimal_nonstationary`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

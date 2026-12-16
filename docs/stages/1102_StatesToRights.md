@@ -2,6 +2,8 @@
 
 File: [`formal/StatesToRights.lean`](../../formal/StatesToRights.lean) (6 audited declarations; imports `EventEconomy`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Rights and obligation consistency only. Money settlement is not proved here.
+
 **Results.**
 
 * `init_owes_nothing`: at the initial state no one is owed anything.
@@ -11,7 +13,6 @@ File: [`formal/StatesToRights.lean`](../../formal/StatesToRights.lean) (6 audite
 
 **Built on.** Stage 1064 (`book_source`, `duty_eq_right`, `no_recognition_no_duty`), Stage 1068 (`paid_final`), Stage 1100 (`payable_mono`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

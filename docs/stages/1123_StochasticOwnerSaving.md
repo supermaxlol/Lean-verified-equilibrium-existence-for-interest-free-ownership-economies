@@ -2,6 +2,8 @@
 
 File: [`formal/StochasticOwnerSaving.lean`](../../formal/StochasticOwnerSaving.lean) (6 audited declarations; imports `StochasticProduction`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Owners living on returns. Workers do not save. This is not an owner worker equilibrium with partial depreciation.
+
 **Results.**
 
 * `owner_path_eq_policy`: when capital follows the owners' rule `k_{t+1} = β W_t`, with `W = (1 - δ) k + α Y`, owners' wealth along any shock history equals Stage 1116's optimal wealth path at that history's realised returns.
@@ -13,7 +15,6 @@ File: [`formal/StochasticOwnerSaving.lean`](../../formal/StochasticOwnerSaving.l
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `D`, `gain_bound`), Stage 1117 (the same formula without shocks), Stage 1108 (`StochasticProduction`), Stage 1040 (`Stochastic`, `expect`, `expect_const`), Stage 966 (`output`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

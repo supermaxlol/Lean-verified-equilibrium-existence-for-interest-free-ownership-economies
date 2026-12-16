@@ -2,6 +2,8 @@
 
 File: [`formal/WorkerSaving.lean`](../../formal/WorkerSaving.lean) (7 audited declarations; imports `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Given wage and return paths. The no borrowing theorem bounds competing plans. It does not assume or prove the rule itself never carries a negative amount.
+
 **Results.**
 
 * `total_plan`: with financial wealth `a` (including the current wage) and the value of future wages `H`, where `R (t + 1) H t = w (t + 1) + H (t + 1)`, total wealth `a + H` moves exactly as an owner's wealth in Stage 1116. Every plan with `0 < c ≤ a + H` is a Stage 1116 plan.
@@ -13,7 +15,6 @@ File: [`formal/WorkerSaving.lean`](../../formal/WorkerSaving.lean) (7 audited de
 
 **Built on.** Stage 1116 (`Plan`, `polC`, `gain_bound`), Stage 885 (total wealth with grants at a constant return), Stage 908 and Stage 950 (when a worker holds capital).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

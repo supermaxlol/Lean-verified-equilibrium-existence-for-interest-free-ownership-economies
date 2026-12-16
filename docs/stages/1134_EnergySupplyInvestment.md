@@ -2,6 +2,8 @@
 
 File: [`formal/EnergySupplyInvestment.lean`](../../formal/EnergySupplyInvestment.lean) (6 audited declarations; imports `ComputeDemandClearing`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Energy supply investment restrictions remain.
+
 **Results.**
 
 * Setting: a unit of compute needs `e` units of energy, a unit of hardware (cost `u`) and other inputs (cost `v`). Buyers spend `M`. Generation capacity is held at `uE = qE(δE + ρ) + m` (wear, patience, maintenance); fuel costs `f`. Energy demand comes from compute: `eM/(u + e pE + v)`.
@@ -13,7 +15,6 @@ File: [`formal/EnergySupplyInvestment.lean`](../../formal/EnergySupplyInvestment
 
 **Built on.** Stage 1133 (`LongRunEq`, `long_run_iff`, `owners_earn_patience`), Stage 1125 (`value`, `hardware_optimal`), Stage 1126 (`cashFlow`, `owner_return`), Stage 1073 (replacement in the holding cost).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

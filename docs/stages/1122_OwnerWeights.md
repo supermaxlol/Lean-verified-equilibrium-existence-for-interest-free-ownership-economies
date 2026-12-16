@@ -2,6 +2,8 @@
 
 File: [`formal/OwnerWeights.lean`](../../formal/OwnerWeights.lean) (8 audited declarations; imports `IssuanceSettlement`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Owners living on returns only. Kappa level is scale free only and is not pinned.
+
 **Results.**
 
 * `owner_carry`: under Stage 1116's optimal rule an owner who starts with wealth `W0` carries `β W0` into the next date, and next-date wealth is the gross return times that.
@@ -14,7 +16,6 @@ File: [`formal/OwnerWeights.lean`](../../formal/OwnerWeights.lean) (8 audited de
 
 **Built on.** Stage 1116 (`polW`, `polC`, `D`), Stage 909 (`saveStep`, `stepK`), Stage 882 (`issue`), Stage 1024 (`Equilibrium`), Stage 1121 (import chain), Stage 908 (who holds capital at a stationary point).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

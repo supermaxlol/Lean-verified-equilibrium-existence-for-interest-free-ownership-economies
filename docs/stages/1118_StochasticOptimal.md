@@ -1,6 +1,8 @@
-# Stage 1118: StochasticOptimal (saving `α β` under shocks is optimal against every plan)
+# Stage 1118: StochasticOptimal (saving `α β` under shocks is optimal against transversality plans)
 
 File: [`formal/StochasticOptimal.lean`](../../formal/StochasticOptimal.lean) (7 audited declarations; imports `StochasticProduction`, `SaverOptimalityAll`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+Status: **PARTIAL**. Log utility, full depreciation, finite Markov states and transversality plans only. Partial depreciation and non log CRRA are not claimed.
 
 **Results.**
 
@@ -13,7 +15,6 @@ File: [`formal/StochasticOptimal.lean`](../../formal/StochasticOptimal.lean) (7 
 
 **Built on.** Stage 1108 (the setting), Stage 1040 (`Stochastic`, `expect`), Stage 258 (`blackwell_fixed_point`, through Stage 277's copy), Stage 1114 (the `val`, `tail`, `split` argument, here with production).
 
-Status: **PROVED**.
 
 ## Not claimed
 

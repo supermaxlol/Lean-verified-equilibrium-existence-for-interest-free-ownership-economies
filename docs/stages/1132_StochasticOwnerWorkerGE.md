@@ -2,6 +2,8 @@
 
 File: [`formal/StochasticOwnerWorkerGE.lean`](../../formal/StochasticOwnerWorkerGE.lean) (8 audited declarations; imports `EndogenousStationaryGE`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Full depreciation and log utility restrictions remain. Partial depreciation is OPEN.
+
 **Results.**
 
 * Setting: productivity `Z(h_t)` along any history `h`, capital on Stage 1108's path `K_{t+1} = α β Z(h_t) K_t^α`, households with labour and capital as in Stage 1130, log utility, full depreciation.
@@ -13,7 +15,6 @@ File: [`formal/StochasticOwnerWorkerGE.lean`](../../formal/StochasticOwnerWorker
 
 **Built on.** Stage 1129 (`WorkerCapital`), Stage 1130 (`Households`), Stage 1108 (`StochasticProduction.path`, `path_pos`), Stage 1118 (`α β` optimal for owners under shocks), Stage 966 (`FactorPrices`), `EnterpriseInvest.rent_mul`, `wage_mul`.
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

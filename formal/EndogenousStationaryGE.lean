@@ -37,7 +37,7 @@ discount `β`, full depreciation.
 (`LabourTransition.ks`, `ks_pow_one_sub`), Stages 974-978 (`LabourConverge.sstar`, `ks_sstar`),
 Stage 1022 (`DepreciationGolden.kstar_d`), Stage 966 (`FactorPrices`).
 
-**Status: PROVED** for log utility, one discount factor and full depreciation.
+**Status: PARTIAL. Log utility, one discount factor and full depreciation. Household optimality is a gain bound. Distribution freedom is a construction fact. Unequal patience nonexistence is not proved here.
 
 **Not claimed.** Partial depreciation (Stage 1117: shares then move along the transition).
 Different discount factors. Labour choice. Shocks (Stage 1132).

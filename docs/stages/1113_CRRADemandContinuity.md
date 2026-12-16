@@ -2,6 +2,8 @@
 
 File: [`formal/CRRADemandContinuity.lean`](../../formal/CRRADemandContinuity.lean) (6 audited declarations; imports `IncompleteMultiAsset`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. CRRA demand continuity at positive state prices. Price fixed point and equilibrium existence are OPEN.
+
 **Results.**
 
 * `floor_bound`: at an optimum, every state's consumption below half the endowment's smallest payoff `m` obeys `π s x_s^{-γ} (m/2) ≤ (∑ π) m^{-γ} (W/c)`, where `c` bounds the state prices from below and `W` bounds wealth from above.
@@ -12,7 +14,6 @@ File: [`formal/CRRADemandContinuity.lean`](../../formal/CRRADemandContinuity.lea
 
 **Built on.** Stage 380 (`exists_optimum`, `optimum_payoff_unique`, `hasDeriv_line`, `deriv_nonpos`, `isClosed_Mset`, `payL`, `cost_qp`, `pay_line`, `cost_line`), Stage 768 (`root_pow`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

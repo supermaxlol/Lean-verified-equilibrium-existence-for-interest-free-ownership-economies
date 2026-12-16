@@ -36,7 +36,7 @@ minus replacement, and its subscriptions are what households settle (Stage 1121)
 `obsolete_unsustainable`), Stage 1138 (the shock), Stage 1125 (holding cost), Stage 1121 (the
 settled subscriptions).
 
-**Status: PROVED** for the stated model: one project, dated cash flows given.
+**Status: PARTIAL. Corollary bundle with subscriptions and dated cash given. Stage 1121 is not imported or applied.
 
 **Not claimed.** That the subscriptions `S` are chosen here; that comes from Stage 1121. Any number
 about a real project.

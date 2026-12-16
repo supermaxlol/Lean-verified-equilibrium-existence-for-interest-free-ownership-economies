@@ -38,7 +38,7 @@ So `V` is the value and saving `α β` is optimal among all plans meeting transv
 Stage 258 (`blackwell_fixed_point`, through Stage 277's copy), Stage 1114 (the `val`, `tail`, `split` argument, here for
 production).
 
-Status: **PROVED.**
+Status: PARTIAL. Log utility, full depreciation, finite Markov states and transversality plans only. Partial depreciation and non log CRRA are not claimed.
 
 **Not claimed here.** Plans that violate transversality. Partial depreciation `δ < 1`, which has
 no closed form. Other CRRA levels.

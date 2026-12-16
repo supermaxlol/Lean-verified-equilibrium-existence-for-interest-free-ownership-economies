@@ -1,17 +1,18 @@
-# Stage 1121: IssuanceSettlement (settlement equals the investment it funds)
+# Stage 1121: IssuanceSettlement (settlement defined from the investment share)
 
 File: [`formal/IssuanceSettlement.lean`](../../formal/IssuanceSettlement.lean) (4 audited declarations; imports `InstitutionalFinance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+
+Status: **PARTIAL**. Settlement is defined from investment shares. Equilibrium is assumed. Independent settlement equal to investment is not derived.
 
 **Results.**
 
 * `settled_is_invest`: when every unit is sold (`λ = 1`), each household's bid is investment times its saving-weighted share. The bids sum to investment, clear the unit market at the price `p_t`, and the priced issue gives next period's shares `x (t + 1)`.
-* `settlement_derived`: the amount settled on those bids buys exactly `γ_t` units at `p_t`, equals the saving share of output and is positive. This is Stage 1105's link with its matching assumption removed.
+* `settlement_derived`: the amount settled on those bids buys exactly `γ_t` units at `p_t`, equals the saving share of output and is positive. This is Stage 1105's link with its matching amount is defined from investment.
 * `book_matches`: if the obligations in an ESC book are the bids, measured in a unit `u > 0`, the paid amount of that book, in that unit, is investment, `p_t γ_t` and the saving share of output.
 * `grant_shortfall` (NEGATIVE): with `0 < λ < 1`, the bids that clear the market sum to `λ` times investment, which is strictly less than investment. The rest is granted, not settled.
 
 **Built on.** Stage 1105 (`settlement_finances_issuance`), Stage 1026 (`no_transfer_one`, `grant_transfer`, `financed`), Stage 1028 (`issuanceFinances`), Stage 909 (`saveStep_simplex`), Stage 967 (`mass_pos`), Stage 1013 (`price`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

@@ -2,6 +2,8 @@
 
 File: [`formal/HardwareObsolescenceShocks.lean`](../../formal/HardwareObsolescenceShocks.lean) (10 audited declarations; imports `ComputeInvestment`, `ComputeDemandClearing`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Corollary bundle for a defined value, one known shock and constant parameters. No scrapping decision is proved.
+
 **Results.**
 
 * Setting: a unit of old hardware costs `q > 0`, has running cost `u ≥ 0` per unit of compute, decays at `δh` and is held at rate `ρ`, with `δh + ρ > 0`. Running at the price `p` it earns `p - u` per period, so its value is `V(p) = (p - u)/(δh + ρ)`.
@@ -16,7 +18,6 @@ File: [`formal/HardwareObsolescenceShocks.lean`](../../formal/HardwareObsolescen
 
 **Built on.** Stage 1125 (`reserve_keeps`, `demand_loss_shared`, holding cost), Stage 1133 (`long_run_iff`), the ownership allocation identity of `EnergyComputeOwnership`, Stage 1073 replacement law (`CapacityReplacement.K`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

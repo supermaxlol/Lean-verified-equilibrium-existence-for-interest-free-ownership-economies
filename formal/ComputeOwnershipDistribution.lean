@@ -31,7 +31,7 @@ may charge a platform fee, and bears losses. This stage collects what reaches ea
 (`free_cash_safe`), Stage 1138 (`loss_shared`), Stage 1137 (`rho_from_households`), the ownership
 allocation identity of `EnergyComputeOwnership`.
 
-**Status: PROVED** for the stated model: one issue at a time, known firm value.
+**Status: PARTIAL. Corollary bundle. One issue at a time, known firm value, given shares and fee. Behavioural holding claims are not proved.
 
 **Not claimed.** Who chooses `λ`, `γ` and the fee: that is Stage 1145 (governance). Uncertain firm
 value.

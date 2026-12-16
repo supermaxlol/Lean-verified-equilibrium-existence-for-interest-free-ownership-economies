@@ -2,6 +2,8 @@
 
 File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (5 audited declarations; imports `IntegratedStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Stationary state only. Transition saving and household shares remain restricted.
+
 **Results.**
 
 * `rent_capital`, `stationary_rent`: rent times capital is `α` times output, so at a stationary state `r = α δ / s`.
@@ -11,7 +13,6 @@ File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (5 audi
 
 **Built on.** Stage 1011 (`HouseholdPlan.optimal`, `lopt_intra`), Stage 1015 (`IsStationary`), Stage 1003 (`lopt_mem`), Stage 1005 (`euler`).
 
-Status: **PROVED (stationary state)**.
 
 ## Not claimed
 

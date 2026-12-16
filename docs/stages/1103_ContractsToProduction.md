@@ -2,6 +2,8 @@
 
 File: [`formal/ContractsToProduction.lean`](../../formal/ContractsToProduction.lean) (2 audited declarations; imports `EventEconomy`, `CapacityReplacement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. The function, bundle and margin are given. They are not equilibrium choices.
+
 **Results.**
 
 * `claims_keep_total`: paid obligations turned into claims, and traded, keep their total.
@@ -9,7 +11,6 @@ File: [`formal/ContractsToProduction.lean`](../../formal/ContractsToProduction.l
 
 **Built on.** Stage 1067 (`claims_total`, `total_assign`, `units_value`), Stage 1073 (`converges`), Stage 1079 (`network_equilibrium`, `income_identity`), Stage 1100 (`payable`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

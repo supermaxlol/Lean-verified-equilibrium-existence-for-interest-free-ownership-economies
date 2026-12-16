@@ -2,6 +2,8 @@
 
 File: [`formal/AdversarialComputeEvidence.lean`](../../formal/AdversarialComputeEvidence.lean) (8 audited declarations; imports `ComputeEventStateContracts`, `TruthfulReporting`, `OptimalAudit`, `CorrelatedAttesters`, `AppealsCorrection`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Corollary bundle. Arithmetic and probability formulas only. Collusion and falsity of a job are not modelled in the threshold theorem.
+
 **Results.**
 
 * Setting: Stage 1142 showed a certified job is paid whether or not it was done. Here an operator may report jobs it did not run, meters may fail together, and buyers may appeal.
@@ -15,7 +17,6 @@ File: [`formal/AdversarialComputeEvidence.lean`](../../formal/AdversarialCompute
 
 **Built on.** Stage 1052 (`slash_truthful`), Stage 1053 (`deter_all_iff`, `budget_short`), Stage 1055 (`all_wrong_vanishes`), Stage 1056 (`rounds_error`, `rounds_vanish`), Stage 1062 (`false_recognised`), Stage 1142 (`certified_not_done`).
 
-Status: **PROVED**.
 
 ## Not claimed
 

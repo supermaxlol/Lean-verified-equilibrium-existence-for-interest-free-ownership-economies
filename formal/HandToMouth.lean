@@ -25,7 +25,7 @@ no borrowing, `c t ≤ a t`.
 **Built on.** Stage 1124 (`WorkerSaving`), Stage 908 (`β R ≤ 1` at a stationary point),
 Stage 950 (the condition can fail along a transition).
 
-**Status: PROVED** for given paths of wages and returns.
+**Status: PARTIAL. Given wage and return paths under the stated wage growth condition. Price formation is not proved.
 
 **Not claimed.** That the condition holds along a particular equilibrium path. Stage 1129 checks
 it in the owner and worker economy.

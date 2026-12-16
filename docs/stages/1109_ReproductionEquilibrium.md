@@ -2,6 +2,8 @@
 
 File: [`formal/ReproductionEquilibrium.lean`](../../formal/ReproductionEquilibrium.lean) (4 audited declarations; imports Mathlib, `ReproductionBridge`, `HouseholdSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Restrictions in the results and not claimed sections remain.
+
 **Results.**
 
 * `sstar_lt_alpha`, `sstar_lt_one`: the patient saving share satisfies `s* < α < 1` whenever `β < 1`, so the two conditions Stage 1019 needed (`s < 1` and `s ≤ α`) hold by themselves at `s*`.
@@ -12,7 +14,6 @@ File: [`formal/ReproductionEquilibrium.lean`](../../formal/ReproductionEquilibri
 
 **Built on.** Stage 1015 (`exists_unique`, `sstar_intensity`), Stage 1019 (`stationary_reproduction`, `ownership_prices_apply`, `pi_nonneg_iff`, `pi_sstar`), Stage 1106 (`constant_plan_optimal`), Stage 1009 (`sstar`, `sstar_pos`), Stage 1005 (`prices_pos`), Stage 875 (`leontief_unique`, through Stage 1019).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

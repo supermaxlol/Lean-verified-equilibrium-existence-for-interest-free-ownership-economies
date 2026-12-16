@@ -125,3 +125,17 @@ The labels review rows file was not available in the workspace. Seven named over
 ## Changed statements, stages 250 to 1099
 
 No Lean hypothesis or conclusion was changed. Labels and prose only.
+
+## Priority 0 labels and notes, stages 1100 to 1146
+
+Stages 1118, 1128, 1129, 1130, 1131, 1138, 1140, 1143 and 1144 changed from PROVED to PARTIAL.
+Stages 1110 and 1113 remain PROVED with restrictions at the top of each note.
+Stages 1109, 1112, 1117, 1120, 1122, 1123, 1125, 1127, 1132, 1133 and 1134 remain PARTIAL.
+Every note in the range now has a top status line.
+Settlement in Stages 1105 and 1121 is defined from investment. Equilibrium remains assumed.
+Stage 1131 no longer claims unequal patience nonexistence.
+Stage 1143 no longer claims a collusion model. Stage 1136 no longer claims a bottleneck rent result.
+
+## Changed statements, stages 1100 to 1146
+
+No Lean hypothesis or conclusion was changed. Labels and prose only.

@@ -2,6 +2,8 @@
 
 File: [`formal/CRRATreeBellman.lean`](../../formal/CRRATreeBellman.lean) (9 audited declarations; imports `CRRATree`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PROVED**. Risk aversion not equal to one. Positive ratio and transversality where required remain.
+
 **Results.**
 
 * `K_eq`: the effective weight on saving `K s = β ∑ π s s' (1 + q s')^γ R s s'^{1-γ}` equals `q s ^ γ`. This is Stage 1112's pricing equation in another form.
@@ -15,7 +17,6 @@ File: [`formal/CRRATreeBellman.lean`](../../formal/CRRATreeBellman.lean) (9 audi
 
 **Built on.** Stage 1112 (`T`, `M`, `Hyp`), Stage 768 (`bound`, `attain`), Stage 769 (`val_le`, `limit_le`, `greedy_attains`, extended to Markov states), Stage 286 (the log case).
 
-Status: **PROVED**.
 
 ## Not claimed
 

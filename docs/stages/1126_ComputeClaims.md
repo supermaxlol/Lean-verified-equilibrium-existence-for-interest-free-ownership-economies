@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeClaims.lean`](../../formal/ComputeClaims.lean) (6 audited declarations; imports `ComputeInvestment`, `OLGMoney`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Compute claims restrictions remain.
+
 **Results.**
 
 * `cash_flow`: with hardware at the binding capacity `B`, cash flow after the replacement reserve is `(p - q δh) B - c`.
@@ -12,7 +14,6 @@ File: [`formal/ComputeClaims.lean`](../../formal/ComputeClaims.lean) (6 audited 
 
 **Built on.** Stage 1125 (`threshold_iff`), Stage 205 (`ownership_allocation_conservation`), Stage 369 (`OLGMoney.price`, `price_return`).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

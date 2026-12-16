@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeInvestment.lean`](../../formal/ComputeInvestment.lean) (8 audited declarations; imports `EnergyComputeOwnership`, `CapacityReplacement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Compute investment restrictions remain.
+
 **Results.**
 
 * `output_eq`, `cap_nonneg`: output is `min(hardware, B)`, where `B = min(energy / e, cooling, network, demand)` is the capacity fixed by every other input.
@@ -13,7 +15,6 @@ File: [`formal/ComputeInvestment.lean`](../../formal/ComputeInvestment.lean) (8 
 
 **Built on.** Stage 205 (`EnergyComputeOwnership`: `Capacity`, `output`, `ownership_allocation_conservation`), Stage 1073 (`CapacityReplacement`: `K`, `replacement_holds`, `converges`), Stage 1120 (`ρ = 1/β - 1` at the stationary state).
 
-Status: **PARTIAL**.
 
 ## Not claimed
 

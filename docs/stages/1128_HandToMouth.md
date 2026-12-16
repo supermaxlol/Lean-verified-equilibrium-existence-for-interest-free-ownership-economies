@@ -2,6 +2,8 @@
 
 File: [`formal/HandToMouth.lean`](../../formal/HandToMouth.lean) (4 audited declarations; imports `WorkerSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Given wage and return paths under the stated wage growth condition. Price formation is not proved.
+
 **Results.**
 
 * `tele_bound`: for a log worker with wages `w_t > 0`, returns `R_t > 0`, wealth `a_0 = w_0`, `a_{t+1} = R_{t+1}(a_t - c_t) + w_{t+1}` and no borrowing `c_t ≤ a_t`, the sum `Σ_{t<n} β^t (c_t - w_t)/w_t + β^n (a_n - w_n)/w_n` is at most zero at every date, provided `β R_{t+1} w_t ≤ w_{t+1}` at every date.
@@ -11,7 +13,6 @@ File: [`formal/HandToMouth.lean`](../../formal/HandToMouth.lean) (4 audited decl
 
 **Built on.** Stage 1124 (`WorkerSaving`, the binding no-borrowing limit), Stage 908 (`β R ≤ 1`), Stage 950 (the condition can fail on a transition).
 
-Status: **PROVED**.
 
 ## Not claimed
 

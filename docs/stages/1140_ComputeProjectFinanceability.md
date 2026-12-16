@@ -2,6 +2,8 @@
 
 File: [`formal/ComputeProjectFinanceability.lean`](../../formal/ComputeProjectFinanceability.lean) (8 audited declarations; imports `FormationLedgerCore`, `OWRVUpkeepBridge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
+Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given. Stage 1121 is not imported or applied.
+
 **Results.**
 
 * Uses Stage 222's frontier tools in `FormationLedgerCore`: subscriptions `S`, construction `K`, suppliers' outside option `R`, dated net cash `xs`.
@@ -14,8 +16,7 @@ File: [`formal/ComputeProjectFinanceability.lean`](../../formal/ComputeProjectFi
 
 **Built on.** `FormationLedgerCore` (`bufferNeeded`, `CashSafe`, `safe_iff_buffer`, `formation_funding_iff`, as in Stage 222), Stage 1139 (`owners_surplus`), Stage 1138 (the shock), Stage 1125 (holding cost), Stage 1121 (settled subscriptions).
 
-Status: **PROVED**.
 
 ## Not claimed
 
-That the subscriptions `S` are chosen here; Stage 1121 gives them. Any number about a real project.
+That the subscriptions `S` are chosen here; subscriptions are given. Any number about a real project.
