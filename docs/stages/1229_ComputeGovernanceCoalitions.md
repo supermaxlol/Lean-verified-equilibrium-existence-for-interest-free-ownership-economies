@@ -1,9 +1,9 @@
-# Stage 1229: ComputeGovernanceCoalitions — who can decide at dated weights
+# Stage 1229: ComputeGovernanceCoalitions: who can decide at dated weights
 
 **Status: PARTIAL.** Decisive, blocking and minimal winning structure is
 characterised at abstract weights and along the Stage 1181 share path at
 constant issuance rule. The retaken vote of Stage 1227 and the
-unequal-patience rule capture of Stage 1228 are not yet landed, so
+unequal-patience rule capture of Stage 1228 are integrated but not imported here; binding is OPEN, so
 `decisiveAt` is stated over the Stage 1181 path and slots onto the 1227
 vote path without restatement once that lands. Coalition formation and
 bargaining are supplied, not modelled. Integrated in v2.31, compiled in the library; CI is
@@ -33,7 +33,7 @@ the concentration link, and the Stage 863 core boundary.
 - `coalition_dynamics`: full sale with a uniquely most patient type —
   `{i}` eventually decisive at every quota `q < 1`, every coalition
   excluding `i` eventually non-blocking at every `q < 1`
-  (`patient_concentration`, 1181). Equal grant — the issuance floor
+  (`patient_concentration`, 1181). Equal grant: the issuance floor
   bounds every singleton, so none is decisive at quota
   `1 - (n - 1) * floor` after the first issuance
   (`cap_binds_eventually`, 1181). Stage 359 inheritance regressions:
@@ -52,7 +52,7 @@ the concentration link, and the Stage 863 core boundary.
   with Herfindahl index above `1/4` (`majority_floor`, 1083); no
   singleton decisive at `q` bounds every share and the index by `q`
   (`herfindahl_le_max`, 1083).
-- `core_boundary_join`: equal weights, three owners, quota `1/2` — the
+- `core_boundary_join`: equal weights, three owners, quota `1/2`: the
   decisive coalitions are exactly the Stage 863 majority game's
   winning coalitions, whose core is empty
   (`majority_blocking_empty_core_limit`): no allocation is
@@ -91,7 +91,7 @@ incidence, concentration link, core boundary.
 - Stages 1227/1228 are not in `formal/` yet, so the design's
   `decisiveAt` over the 1227 `RepeatedVote`/`votePath` and the
   `eventual_rule_capture` / `grant_floor_protects_rule` citations are
-  replaced by the landed Stage 1181 equivalents
+  replaced by the integrated Stage 1181 equivalents
   (`patient_concentration` for capture, `cap_binds_eventually` floor
   leg for grant protection), stated over `sharePath` at constant
   issuance rule. The abstract `Blocking`/`MinimalWinning` forms are as
@@ -102,13 +102,13 @@ incidence, concentration link, core boundary.
   singleton is decisive at that quota, after the first issuance
   (date `t + 1`, matching `cap_binds_eventually`).
 - The design's quota leg "at `q ≥ 1` only unanimity decides" is false
-  under strict decisiveness — at `q ≥ 1` no coalition decides, not
-  even unanimity — and is stated corrected, with every coalition
+  under strict decisiveness: at `q ≥ 1` no coalition decides, not
+  even unanimity: and is stated corrected, with every coalition
   blocking.
 - The blocking characterisation needs neither non-negative weights nor
   positive total; non-negativity is carried for the monotonicity and
   majority-quota regression legs that use it.
 - Not claimed: power indices (1081 boundary retained), coalition
   formation or bargaining, legitimacy of blocking, or any particular
-  quota. Manifest/lakefile/axiom-log entries follow CI confirmation
+  quota. Manifest, lakefile and axiom log entries are integrated
   at the wave boundary.

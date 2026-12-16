@@ -1,5 +1,7 @@
-# Stage 1210 — RiskAdjustedComputeEquityValuation
+# Stage 1210: RiskAdjustedComputeEquityValuation
 
+
+Status: **PARTIAL**. Issue price transfer arithmetic uses a supplied value. Stage 1208 value leg is not derived. Instantiation into Stage 1208 is OPEN.
 **Status: PARTIAL.** Value given state prices and a supplied cash-flow
 process. Price formation is Stages 1208/1213, liquidity is Stage 1211,
 span endogeneity is Waves 8/10.
@@ -22,23 +24,23 @@ the safe factor `β` is a state-price normalisation.
 
 ## Results
 
-- `value_state_price` — equity value is the state-price sum of Stage
+- `value_state_price`: equity value is the state-price sum of Stage
   1126 `cashFlow`; ownership shares summing to one exhaust it exactly
   (`claims_conserve`); a demand shortfall reduces value by exactly
   the state-price value of unserved demand (`claim_bears_demand`
   summed at state prices). Owners bear demand risk in value.
-- `value_fixed_point` — multi-date value is the unique bounded fixed
+- `value_fixed_point`: multi-date value is the unique bounded fixed
   point of the valuation recursion and equals the discounted sum
   (`ForwardValuation.value_fixed`, `value_unique`, `value_eq`);
   stationary regression `cf / (1 - β)` for constant cash flow; at
   `β = 1` no bounded value exists (`beta_one_no_bounded`).
-- `covariance_discount_signed` — at `ψ s = μ s * g s`, `E_μ[g] = 1`,
+- `covariance_discount_signed`: at `ψ s = μ s * g s`, `E_μ[g] = 1`,
   value is expected owner cash flow plus `cov μ (ownerClaim) g`
   (Stage 1197 `claim_covariance_discount`), and that covariance is
   exactly `B * cov μ p g`: only the price leg covaries, reserve and
   running-cost legs are state-independent. Sign of the discount
   derived, not a supplied risk premium.
-- `book_vs_market` — market value between extremal vintage unit
+- `book_vs_market`: market value between extremal vintage unit
   values times total stock (Stage 1165 `value_bounds`); wave gap
   exactly total stock times capitalised price gap, borne by owners
   in share proportion (`book_value_overstates_after_wave`), strictly
@@ -46,28 +48,28 @@ the safe factor `β` is a state-price normalisation.
   cheaper vintages worth more by the capitalised cost gap
   (`cheaper_vintage_worth_more`); book value the replacement-cost
   mark `q * totalStock`.
-- `issue_price_anchor` — issuing `n` claims at `π` against pre-issue
+- `issue_price_anchor`: issuing `n` claims at `π` against pre-issue
   market value `V` over `N` claims: subscriber gain
   `n * (V - N * π) / (N + n)`, zero at fair price `π = V / N`,
   strictly negative above it, existing owners gain the opposite.
   Derives the pre-issue value leg Stage 1208 takes as supplied;
   issuing at a stale book mark above market is a signed transfer.
-- `return_decomposition` — value additive over cash-flow components
+- `return_decomposition`: value additive over cash-flow components
   at state prices (cash yield plus continuation); cash-yield leg
   Stage 1126 `owner_return` `p / q - δh` with its hurdle equivalence;
   statewise return equalisation fails (Stage 1190
   `no_statewise_return_equalisation`). Equalisation holds only
   state-price-weighted.
-- `expected_discounting_overstates` (NEGATIVE) — safe-rate
+- `expected_discounting_overstates` (NEGATIVE): safe-rate
   discounting of expected cash flow overstates value by exactly
   `-β * cov μ cf g` when cash flow covaries negatively with marginal
   utility (positively with income). Naive DCF bias signed and sized.
-- `value_not_liquidity` (NEGATIVE) — strictly positive state-price
+- `value_not_liquidity` (NEGATIVE): strictly positive state-price
   value with zero subscriber cash funds no positive spend; valuation,
   funding, liquidity are three objects. Incomplete span: two
   positive state-price vectors price the safe claim alike and an
   untraded claim at `1 / 2` vs `1 / 4` (Stage 1197
-  `state_prices_not_unique_incomplete`) — untraded-component value is
+  `state_prices_not_unique_incomplete`): untraded-component value is
   interval-valued.
 
 Definitions: `equityValue` (Stage 1197 `priceOf` of the enterprise
@@ -104,7 +106,7 @@ signed transfer, return decomposition, both NEGATIVE boundaries.
 
 ## Corrections to the design
 
-- Stage 1208 has not landed (stages through 1203 in `formal/`), so
+- Stage 1208 has integrated but not imported here; binding is OPEN (stages through 1203 in `formal/`), so
   `issue_price_anchor` cannot instantiate its
   `off_price_transfer_signed`. The transfer is proved as direct
   arithmetic here and slots into Stage 1208's clearing theorem later
@@ -124,7 +126,7 @@ signed transfer, return decomposition, both NEGATIVE boundaries.
   `return_decomposition`.
 - `value_not_liquidity`'s funding leg is stated in its minimal exact
   form (zero cash funds no positive spend) since Stage 1208's cash
-  limit and Stage 1211/1213 liquidity objects have not landed; the
+  limit and Stage 1211/1213 liquidity objects have integrated but not imported here; binding is OPEN; the
   interval-valued leg is Stage 1197's exhibited pair.
 
 ## Not claimed

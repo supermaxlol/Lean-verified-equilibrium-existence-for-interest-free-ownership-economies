@@ -1,5 +1,7 @@
-# Stage 1216: MultiProjectComputePortfolioGE — many projects, one saving pool
+# Stage 1216: MultiProjectComputePortfolioGE: many projects, one saving pool
 
+
+Status: **PARTIAL**. Clearing predicate has no price. Price existence and accounting assembly are separate. Clearing at clearing prices with price derived allocations is not proved.
 **Status: PARTIAL.** Restricted-form multi-project clearing given
 supplied demand forms, cash-flow processes, state prices and the
 institutional rules of Stages 1207–1215. Integrated in v2.31, compiled in the library;
@@ -61,7 +63,7 @@ only as boundary comparisons.
   unique under the stated smallness condition
   (`MultiFundUnique.multi_fund_unique`).
 - `acceptance_tests_wave7`: the nine wave legs bundled at their
-  landed forms (table below).
+  integrated forms (table below).
 - `regressions`: one project recovers the Stage 1209
   `FundingClearing` object and identity; the Stage 1186 worked
   economy is recovered at its exact aggregates (K = 8, C = 4,
@@ -118,7 +120,7 @@ acceptance, worked example.
 
 - Stages 1204–1206 (`ComputeSystemViability`,
   `PostShockComputeRecovery`, `ComputeResilienceWelfareBoundary`)
-  have landed since the design was written, contrary to the
+  are integrated since the design was written, contrary to the
   design's retained-open note. They are not imported or restated
   here; the system viability, recovery and resilience legs stand
   as their own modules and slot into a later assembly without
@@ -126,7 +128,7 @@ acceptance, worked example.
   is therefore already met on that point; manifest and axiom-log
   sync, full build and publish remain gate work, not done here.
 - Design theorem 4's "optimal portfolio interior iff project
-  returns not perfectly correlated" is not a landed result in
+  returns not perfectly correlated" is not a proved result in
   that form. Stated instead in proved form: interior allocations
   (`tau > 0`) under `MultiFund.multi_fund`'s stated return
   condition, and the correlation statement as the Stage 1202

@@ -1,4 +1,4 @@
-# Stage 1175 — Stationary productive-compute path
+# Stage 1175: Stationary productive-compute path
 
 Module: `formal/StationaryProductiveComputePath.lean`
 Namespace: `StationaryProductiveComputePath`
@@ -37,7 +37,7 @@ consumption, and all identities.
   `Cs = (γ * A * ratio ^ α / uc) ^ (1 / (1 - α - γ))`,
   `ratio = α * β * (1 - γ) * uc / γ`, `KsC = ratio * Cs` satisfies
   `uc * Cs = γ * Ys`, `KsC = α * β * (1 - γ) * Ys`, and
-  `Cs = Cstar uc` — Stage 1174's spending-consistency hypothesis is
+  `Cs = Cstar uc`: Stage 1174's spending-consistency hypothesis is
   discharged, not assumed.
 - `stationary_exists_pos` (headline): positive stationary triple in
   the region `α + γ < 1` by explicit construction; no fixed-point
@@ -53,7 +53,7 @@ consumption, and all identities.
 - `reproduction_exact`: under Stage 1173 funding, goods plus compute
   investment equals saving plus retained cash (no external term), and
   consumption plus goods investment is net output (Stage 1171).
-- `legs_converge`: inherited legs converge — goods capital under Stage
+- `legs_converge`: inherited legs converge: goods capital under Stage
   1131's law to `Ks`, compute capital under Stage 1147's transition to
   investment over outflow, cited by name with named arguments.
   Coupled transition convergence is **not** claimed (Stage 1185).
@@ -88,6 +88,6 @@ convention rather than derived from a joint household problem with
 productive compute; coupled transition convergence is not proved.
 Partial depreciation and transition stability are Stages 1184–1185;
 integrated equilibrium is Stage 1176. Balanced growth not claimed.
-Draft compiled in the library (Stage 1174 is itself a draft and no
+Integrated compiled in the library (Stage 1174 is itself a integrated and no
 oleans for the import chain are in this checkout); CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.

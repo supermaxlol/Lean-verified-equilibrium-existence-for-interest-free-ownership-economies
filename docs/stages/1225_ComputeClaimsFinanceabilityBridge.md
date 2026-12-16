@@ -1,10 +1,10 @@
-# Stage 1225: ComputeClaimsFinanceabilityBridge — financeability from settled claims with a friction-priced haircut
+# Stage 1225: ComputeClaimsFinanceabilityBridge: financeability from settled claims with a friction-priced haircut
 
 **Status: PARTIAL.** The bridge equivalence, overstatement amount,
 haircut monotonicities and frontier shift are proved for supplied
 subscriptions, costs, settled flow process and friction parameters.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8 (ESC events
-to financeable cash flows); no release gate follows this stage — the
+to financeable cash flows); no this stage is integrated and published in v2.33: the
 next gate is v2.35 after Stage 1236, with manifest/axiom-log sync at
 the wave boundary.
 
@@ -43,7 +43,7 @@ reserve) on the settled net flow path; `haircut` is
   exhibited parameters (subscriptions 1, construction and reserve 0,
   settled flows [-2, 2], gap 2) pass the par test, fail
   financeability, and carry signed shortfall exactly 1 with haircut
-  exactly 2 — stored loss as receivables gap; distributions are
+  exactly 2: stored loss as receivables gap; distributions are
   bounded by free cash after the buffer (Stage B3
   `distributions_only_free`), so the gap is recognised before
   distribution or not at all.
@@ -72,7 +72,7 @@ reserve) on the settled net flow path; `haircut` is
   (`deterrence_budget_exact`), its spend is positive and equal to the
   threshold amount (`audit_not_self_financing`), and underfunding
   leaves a job cheating profitably at scale with signed shortfall
-  (`underfunded_audit_theatre`) — the frontier does not shift back,
+  (`underfunded_audit_theatre`): the frontier does not shift back,
   the false-job channel reopens. Stage 1209 `frontier_form` and
   `insolvency_boundary` joins stated at the bridge.
 - `rights_sale_bounded`: a contingent right prices strictly
@@ -95,9 +95,9 @@ reserve) on the settled net flow path; `haircut` is
   Stage 1126 cash flow; at the competitive price with zero operating
   cost the buffer vanishes and solvency is construction plus outside
   option inside subscriptions); one project at the escrow budget's net
-  path recovers Stage B2 exactly — bridge financeability equivalent to
+  path recovers Stage B2 exactly: bridge financeability equivalent to
   dated solvency, receivables gap carried as the receivables change;
-  Stage 1207 `financeable_iff_subscribed` at derived subscriptions
+  Stage 1207 `financeable_iff_subscribed` at defined subscriptions
   with its gap decomposition.
 - `recognised_not_financeable` (NEGATIVE): empty recognition under
   positive upkeep grows the buffer at least linearly in the horizon
@@ -132,9 +132,9 @@ under institutional spend, the sale-proceeds bounds and price–cash
 gap, and both NEGATIVE boundaries. Not claimed: endogenous
 subscriptions (Stage 1207's, joined not re-proved), the multi-project
 joint form (named open; Stage 1216 not cited), governance of the
-recognition rules (Wave 9), honesty of the underlying metering — a
+recognition rules (Wave 9), honesty of the underlying metering: a
 falsely recognised job settles into the same flows and buffer
-arithmetic as a true one — additivity of friction components, or any
+arithmetic as a true one: additivity of friction components, or any
 number about a real economy.
 
 ## Design corrections and adaptations
@@ -150,7 +150,7 @@ number about a real economy.
   error floor itself is not claimed (Stage 1221's own boundary).
   Non-additivity is exhibited concretely (joint increase strictly
   below the sum of separate increases) rather than stated as a general
-  subadditivity theorem, which no landed module proves.
+  subadditivity theorem, which no integrated module proves.
 - `audit_budget_in_frontier` states the frontier shift as exact
   arithmetic on the frontier inequality and on the bridge test with
   construction augmented by the spend, joined to the Stage 1220 exact
@@ -178,14 +178,14 @@ Imports: `EscFinancedProject`, `RecognisedReceipts`,
 `ComputeEquityIssueClearing`, `ComputeFirmBudgetPath`,
 `ComputeSecondaryOwnershipMarket`, `FirmComputeInvestmentFunding`,
 `VoluntaryPrimaryMarket`, `PrimaryCRRAFormation`, `ComputeClaims`,
-`DisputeFinality`, `NoArbitrageIssue` — each used by name in the
+`DisputeFinality`, `NoArbitrageIssue`: each used by name in the
 module. 11 declarations (1 structure, 2 definitions, 8 theorems),
 `#print axioms` on each. Manifest, lakefile and axiom-log entries
 follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 defeq unfolding of `financeable`/`haircut` against Stage 1140
 `financeable_iff` at the bridge and at anonymous-constructor exhibits;
 `norm_num [haircut, FormationLedgerCore.bufferNeeded]` reducing

@@ -1,4 +1,4 @@
-# Stage 1238 — Compute feasible state invariant
+# Stage 1238: Compute feasible state invariant
 
 **Label: PARTIAL.** The truncation and the selection bounds are
 supplied; compactness and convexity are proved for the truncated
@@ -24,13 +24,13 @@ solution is Stage 1244's.
 - `FeasibleStates par tr`: Stage 1237 states with shares on the
   simplex, both stocks in their caps, budget receipts exactly the
   book's settled receipts (the register-free part of Stage 1237
-  coherence — the register is a dated object, not state), cumulative
+  coherence: the register is a dated object, not state), cumulative
   budget solvency at every date in Stage 1149's cumulative form,
   governance ranges, and positive saving weights.
 
 ## Theorems
 
-1. `feasible_nonempty_compact_convex` — under `ParamsValid` and
+1. `feasible_nonempty_compact_convex`: under `ParamsValid` and
    truncation bounds, the projection
    `Icc 0 Kmax ×ˢ Icc 0 Kcmax ×ˢ shareSet I ×ˢ PriceBox tr` is
    nonempty, compact and convex (products of `isCompact_Icc`,
@@ -39,9 +39,9 @@ solution is Stage 1244's.
    it; the Stage 1186 worked example (`K = 8`, `Kc = 4`) is a
    feasible state at the explicit truncation `⟨8, 4, 1 / 2, 2⟩`
    with `Step s s`. Budget, book and constitution components carry
-   no topology claim — Stage 1244's fixed point lives on this
+   no topology claim: Stage 1244's fixed point lives on this
    projection.
-2. `feasible_invariant` — a feasible state steps to a feasible
+2. `feasible_invariant`: a feasible state steps to a feasible
    state at stated selection bounds: issuance rate non-negative,
    goods investment in `[0, δ * Kmax]`, compute investment in
    `[0, outflowRate par * Kcmax]`, governance ranges at the
@@ -53,26 +53,26 @@ solution is Stage 1244's.
    carried alongside in quantified form: Stage 1181
    `share_dynamics`, Stage 1227 `vote_path_simplex`, Stage 1190
    `band_invariant_compute`.
-3. `feasible_projection_regressions` — Stage 1184 stationary tuple
+3. `feasible_projection_regressions`: Stage 1184 stationary tuple
    aggregates positive with simplex shares and unit labour
    aggregation; Stage 1175 closed-form aggregates positive with
    `uc * Cstar = γ * Ystar` and `Kstar = kappa * Ystar`; one-date
    split is Stage 1171 `ResourceFeasible`, existing exactly when
    net output is non-negative; zero-compute feasible state sits in
    Stage 1024's `Valid` region.
-4. `kernel_inside_feasible` — a feasible state at or above the
+4. `kernel_inside_feasible`: a feasible state at or above the
    floor maps into Stage 1204's `ViabilityKernel` at its own budget
    net flow with opening cash as reserve; kernel shrinks in the
    horizon (`kernel_monotone`); neither inclusion reverses:
    feasibility alone implies no positive floor (exhibited
    `Kc = 0` feasible state), and the kernel alone implies no cap
    (exhibited kernel state above `Kcmax`).
-5. `feasible_not_viable` (NEGATIVE) — from any feasible state with
+5. `feasible_not_viable` (NEGATIVE): from any feasible state with
    positive compute stock and stationary shares, the
    zero-compute-investment path is feasible and admissible at every
    date and decays below any stated floor eventually. Stage 1156
    `finite_reserve_negative_upkeep` carried in quantified form.
-6. `invariant_not_attracting` (NEGATIVE) — the Stage 1185 boundary
+6. `invariant_not_attracting` (NEGATIVE): the Stage 1185 boundary
    two-cycle at `γ = 2 - δc` (exhibited `δc = 1 / 2`, rest point
    `4`, initial `2`, values in `[0, 6]`) lies in the truncated
    projection at every date, satisfies its dated recursion, and
@@ -81,8 +81,8 @@ solution is Stage 1244's.
 
 ## Corrections and adaptations to the design
 
-- Stage 1237 is draft-only, so the module imports
-  `DynamicComputeEquilibriumState` as landed-form; it must land
+- Stage 1237 is integrated-only, so the module imports
+  `DynamicComputeEquilibriumState` as integrated-form; it must land
   before or with 1238. The state type is `DynamicState I P` (1237
   dropped the operator index from the state), not
   `DynamicState I κ J P` as sketched in the design.
@@ -98,7 +98,7 @@ solution is Stage 1244's.
   ranges are not preserved by `Step` alone.
 - Stage 1195 `band_tightness` (stationary-mean form) is not
   restated or imported; the pathwise band leg is Stage 1190's.
-  Stage 1185 `transition_well_defined` is not restated — its
+  Stage 1185 `transition_well_defined` is not restated: its
   simplex leg is Stage 1181's, already carried.
 - 12 declarations against the design's 9–11 (`shareSet`,
   `GovRanges` and the simplex equivalence named for reuse by
@@ -107,7 +107,7 @@ solution is Stage 1244's.
 ## Citations verified
 
 By grep in `formal/` (and `GEOverlap.lean` at repo root):
-1237 draft (`ComputeEquilibriumParams`, `ParamsValid`, `DynamicState`,
+1237 integrated (`ComputeEquilibriumParams`, `ParamsValid`, `DynamicState`,
 `Selection`, `StepWith`, `Step`, `outflowRate`), `ManySaverInvariant.step_simplex`
 (`[Nonempty I]` section instance), `UnequalPatienceComputeGE.share_dynamics`,
 `RepeatedComputeIssuanceVoting.vote_path_simplex`/`RepeatedVote`,
@@ -136,7 +136,7 @@ Named arguments supplied on section-implicit citations
 
 ## Risks
 
-Not compiled; CI compiles the integrated library (1237 must land first).
+Integrated and compiled in the library the integrated library (1237 must land first).
 Main fix-forward spots: `shareSet_eq_priceSimplex` by `rfl`
 (definition unfolding of `Simplex` against `priceSimplex`);
 anonymous-constructor projection reduction in the worked-example
@@ -149,7 +149,7 @@ quantified path legs of `feasible_invariant`; transcription of the
 Stage 1156 quantified leg (implicit `Clearing`/`B` determined only
 by the goal); `gt_mem_nhds` form in the decay leg; transitive name
 resolution (`ComputeCapacityCycles`, `ComputeAugmentedProduction`,
-`ComputeTechnologyMarkovShocks`, `DisputeFinality` — all reachable
+`ComputeTechnologyMarkovShocks`, `DisputeFinality`: all reachable
 via direct imports, standard in this repo); possible unused-import
 lint if any import resolves only transitively (all 14 imports used
 by name). Proofs are otherwise direct citations, `linarith`, and

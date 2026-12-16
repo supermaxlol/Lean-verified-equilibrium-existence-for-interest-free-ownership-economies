@@ -1,4 +1,4 @@
-# Stage 1193 — Stochastic worker-owner GE, partial depreciation
+# Stage 1193: Stochastic worker-owner GE, partial depreciation
 
 Module: `formal/StochasticWorkerOwnerGEPartialDepreciation.lean`
 Namespace: `StochasticWorkerOwnerGEPartialDepreciation`
@@ -32,7 +32,7 @@ retained NEGATIVE.
 
 ## Results
 
-- `StochGE`, `outPath`: the economy object — `TechShock` + `DemandShock`
+- `StochGE`, `outPath`: the economy object: `TechShock` + `DemandShock`
   on one finite state space, parameters, `Households ι K0` extended not
   replaced (no competing household definition), paths by history;
   output is Stage 1167 `Y` at the realised state.
@@ -44,7 +44,7 @@ retained NEGATIVE.
   claimed.
 - `incomes_exhaust_every_history` (pathwise, regression leg): Stage
   1132 capital clearing, income exhaustion and goods clearing at
-  productivity `A (h t)` — the `δ = 1`, no-compute leg retained exactly.
+  productivity `A (h t)`: the `δ = 1`, no-compute leg retained exactly.
 - `owner_optimal_pathwise` (pathwise, then in expectation): Stage 1123
   `owner_pathwise_optimal` at partial depreciation, `expected_gain`
   under any supplied probability over histories, and Stage 1177
@@ -60,8 +60,8 @@ retained NEGATIVE.
   with worker saving inside it and next date's capital read off it along
   the history, `hand_to_mouth_optimal_path` below the threshold.
 - `saving_share_state_contingent` (pathwise): Stage 1123 `saving_share`
-  at the realised state — `α * β - (1 - β) * (1 - δ) * K / Y`, not the
-  constant `α * β` — plus `resources`, and `δ = 1` recovering `α * β`
+  at the realised state: `α * β - (1 - β) * (1 - δ) * K / Y`, not the
+  constant `α * β`: plus `resources`, and `δ = 1` recovering `α * β`
   exactly (regression to Stage 1132).
 - `precautionary_leg` (in expectation, saving-share comparison only):
   curvature `σ > 1` return risk raises the optimal saving share (Stage
@@ -82,7 +82,7 @@ retained NEGATIVE.
   before `t`, differing in the shock at `t`, give different consumption
   (Stage 1132 `wage_risk` inside the partial-depreciation compute
   economy); below the accumulation threshold it cannot self-insure by
-  saving either — consumption moves one-for-one with the wage state
+  saving either: consumption moves one-for-one with the wage state
   (Stage 1180 `ownership_not_insurance`). Ownership shares return risk
   proportionally; it does not share wage risk. Insurance requires Stage
   1194's state-contingent instruments, not shares alone.
@@ -109,12 +109,12 @@ and signature was verified by grep against `formal/`.
 
 PARTIAL, restricted form as designed: log-utility pathwise core, CRRA
 only as a saving-sign leg, paths constructed from policy rules rather
-than a general fixed-point existence theorem — Stage 1046's open item
+than a general fixed-point existence theorem: Stage 1046's open item
 (dynamic production existence in general) stays open and is named.
 Finite shock states only; no measure on histories; no stationary law
 for capital (Stage 1195); no risk-sharing instruments (Stage 1194).
 Design note: the design's `StochGE` sketch listed kernel/productivity
-fields separately; implementation carries the landed Stage 1188
+fields separately; implementation carries the integrated Stage 1188
 `TechShock` and Stage 1187 `DemandShock` structures instead, so the
 kernel language is inherited, not redefined. The worker-saving leg
 along a history is stated at a supplied constant productivity `A₀` for

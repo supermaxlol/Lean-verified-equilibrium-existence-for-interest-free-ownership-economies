@@ -21,6 +21,7 @@ import ComputeControllerPrivateBenefits
 import ComputeAuditBudgetEquilibrium
 
 /-!
+Status: PARTIAL. Characterisation of viability for a supplied equilibrium path. Existence is OPEN until Stage 1244 is repaired. The worked example has trivial clearing and is not an equilibrium witness.
 # Compute equilibrium viability (Stage 1246)
 
 The last stage of the programme, and deliberately not a capstone
@@ -33,7 +34,7 @@ all. This stage proves the three joins. When is a Stage 1244
 equilibrium path viable to its horizon, in the cumulative form
 Stages 1156/1204 derived? What does a governance decision —
 an amendment changing the audit budget, a controller fee, appeal
-financing — do to that viability, priced as a dated cost line
+financing: do to that viability, priced as a dated cost line
 against slack? And does post-shock recovery re-enter the
 viability kernel, by what date, with ownership drift stated
 alongside rather than wished away? Acceptance and boundary
@@ -54,7 +55,7 @@ feasible equilibrium states lie in the kernel form of Stage
 at an explicit date. The budget and book persist along an
 equilibrium path (Stage 1237 steps), so the budget in the
 viability statement is the initial state's, and receipts are
-the book's settled receipts at feasible states — clearing- and
+the book's settled receipts at feasible states: clearing- and
 recognition-pinned, the join Stage 1156 lacked.
 
 **Supplied:** the floor `B`, the shared reserve where the
@@ -67,7 +68,7 @@ governance cost line against `viabilitySlack`, the kernel
 re-entry date, and the constant-case regressions.
 
 **Results.**
-* `viabilitySlack`: cash slack at a date — the smaller of
+* `viabilitySlack`: cash slack at a date: the smaller of
   opening cash plus cumulative net flow and that cash less the
   reserve earmarking, the two cumulative quantities Stage
   1156's criterion binds.
@@ -77,7 +78,7 @@ re-entry date, and the constant-case regressions.
   clearing predicate. Data plus proof, no new economy bundle.
 * `equilibrium_paths`: the investment path and budget
   persistence are extracted from an equilibrium's steps, not
-  supplied — every equilibrium carries the paths viability is
+  supplied: every equilibrium carries the paths viability is
   stated about.
 * `viable_equilibrium_exists_iff_cumulative`: an equilibrium
   is viable to horizon `T` exactly when the cumulative
@@ -117,18 +118,18 @@ re-entry date, and the constant-case regressions.
 * `acceptance_tests_wave10`: quantified headline legs of
   Stages 1237–1245, acceptance table in the stage note.
 * `worked_example_viable_equilibrium`: the Stage 1186 numbers
-  continued — stationary stock `Kc = 4` viable at floor `2`
+  continued: stationary stock `Kc = 4` viable at floor `2`
   with slack computed by unfolding, one governance act priced
   against that slack, and one shock with its recovery
   re-entry date computed.
 * `boundaries_wave10` (NEGATIVE): the wave's boundaries
-  bundled — state is not equilibrium, feasible is not viable,
+  bundled: state is not equilibrium, feasible is not viable,
   invariant is not attracting, supply is not a function, no
   zero-price extension, no fake convexity, governance is not
   continuous, the clearing map is not a function, Walras is
   not clearing, par accounting breaks Walras, existence is
   not uniqueness and not viability, multiplicity is not
-  identification failure — with retained opens named.
+  identification failure: with retained opens named.
 * `viability_not_stability` (NEGATIVE): a viable two-cycle
   that does not converge (Stage 1185 inside the kernel form)
   and viable systems with consumption below any positive
@@ -147,7 +148,7 @@ re-entry date, and the constant-case regressions.
 1239–1241 (best-response correspondences, fixed-rule
 determinacy); Stage 1242 (`ClearingSelection`,
 `clearing_identification`); Stage 1243 (`walras_inequality`,
-budget telescope); Stage 1245 (identified fibres — viability
+budget telescope); Stage 1245 (identified fibres: viability
 of which equilibrium, when several share the observables);
 Stage 1156 (`Viable`, `viable_iff_cumulative`,
 `viable_financeable`, `failure_date`,
@@ -188,7 +189,7 @@ variable {I κ J P ι : Type*} [Fintype I] [DecidableEq I] [Fintype κ]
   [Fintype J] [DecidableEq J] [Fintype ι]
 
 /-- Cash slack at a date: the smaller of the two cumulative
-quantities Stage 1156's viability criterion binds — opening
+quantities Stage 1156's viability criterion binds: opening
 cash plus cumulative net flow before the date, and that cash
 less the reserve earmarking. A dated cost line booked on
 maintenance preserves both exactly when its cumulative cost
@@ -283,7 +284,7 @@ omit [DecidableEq I] [DecidableEq J] in
 /-- **Equilibrium viability is a cumulative condition
 (headline join).** For a Stage 1244 equilibrium and an
 investment path realising its compute-stock transitions —
-extracted, not supplied, by `equilibrium_paths` — Stage 1156
+extracted, not supplied, by `equilibrium_paths`: Stage 1156
 viability at the equilibrium's own budget, stock path and
 clearing predicate holds exactly when the cumulative
 shortfall bound, the cumulative cash inequality and reserve
@@ -451,7 +452,7 @@ theorem viable_equilibrium_exists_iff_cumulative
 
 /-- A budget with a dated governance cost path booked on the
 maintenance line: an amendment's audit spend, a controller
-fee, appeal financing — every governance act in the base
+fee, appeal financing: every governance act in the base
 reaches viability through a dated cost line of this form
 (Stages 1230/1232/1234), and no other line moves. -/
 def governanceBudget (b : ComputeFirmBudgetPath.Budget)
@@ -464,8 +465,8 @@ omit [DecidableEq I] [Fintype κ] [DecidableEq J] [Fintype ι] in
 /-- **A governance decision preserves viability exactly when
 its cost fits the slack (headline join).** Booking a
 non-negative dated cost path on the maintenance line of an
-equilibrium's budget preserves Stage 1156 viability — same
-clearing predicate, same stock path, same floor — exactly
+equilibrium's budget preserves Stage 1156 viability: same
+clearing predicate, same stock path, same floor: exactly
 when cumulative cost never exceeds `viabilitySlack` at any
 date to the horizon. The decision itself is priced by the
 cited incidence legs, none re-derived here: amendment cost
@@ -685,7 +686,7 @@ theorem governance_decision_preserves_viability
 the invariant band's lower edge, reaches any floor below that
 edge by an explicit first date, and at that date the system
 state lies in Stage 1204's viability kernel under the stated
-reserve condition — the link back to `Viable` Stage 1205
+reserve condition: the link back to `Viable` Stage 1205
 lacked. The refill that pays for recovery is priced inside
 the budget identity (Stage 1205 `reserve_refill_tradeoff`);
 ownership drift during recovery and the failure of
@@ -838,7 +839,7 @@ distributions, opening cash zero and floor at the initial
 stock, equilibrium viability over every horizon forces the
 Stage 1139 inequalities, the constant replacement path is
 viable when rent covers upkeep, and the kernel form is
-exactly Stage 1139 `sustainable_iff` — through Stage 1156
+exactly Stage 1139 `sustainable_iff`: through Stage 1156
 `constant_case_1139` at one project and Stage 1204
 `owrv_bridge_system` at a system with shared reserve. The
 obsolescence shock empties the kernel (Stage 1139
@@ -1060,8 +1061,8 @@ theorem worked_example_viable_equilibrium :
 /-- **NEGATIVE: viability is not stability, and not
 welfare.** The Stage 1185 two-cycle at outflow rate `1 / 2`
 around stock `4` from `2` is viable at floor `2` over every
-horizon — clearing by construction, stock in `{2, 6}`, unit
-net receipts — and does not converge to `4`. And for every
+horizon: clearing by construction, stock in `{2, 6}`, unit
+net receipts: and does not converge to `4`. And for every
 positive bound a system viable over every horizon exists
 with consumption below it (Stage 1204
 `viability_not_welfare`), the Stage 1206 frontier pricing

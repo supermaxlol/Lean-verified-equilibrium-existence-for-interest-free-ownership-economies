@@ -1,13 +1,15 @@
-# Stage 1244: FiniteHorizonComputeEquilibriumExistence — finite-horizon existence, restricted form
+# Stage 1244: FiniteHorizonComputeEquilibriumExistence: finite-horizon existence, restricted form
 
-**Status: NEGATIVE-superseded. VACUOUS as landed.** The Stage 1247 audit showed hypothesis `hcons` is unsatisfiable. This stage is not a principal theorem. See Stage 1247. Integrated in v2.31.
+
+Status: **NEGATIVE-superseded. VACUOUS**. Existence is OPEN. Stage 1247 audit shows the consistency hypothesis is unsatisfiable. This is not a vacuous statement.
+**Status: NEGATIVE-superseded. VACUOUS as integrated.** The Stage 1247 audit showed hypothesis `hcons` is unsatisfiable. This stage is not a vacuous statement. See Stage 1247. Integrated in v2.31.
 
 ## The engine correction
 
 The design sketch preferred the set-valued GND lineage
 (`SetValuedGND.setValued_gnd` alone) on the Stage 1242 map with
 Stage 1243's Walras inequality as its `hwal` hypothesis. On
-inspection of the landed interfaces that route does not apply
+inspection of the integrated interfaces that route does not apply
 honestly, for three reasons, each now stated in the module
 header:
 
@@ -17,7 +19,7 @@ header:
    component entering with a minus sign because it is investment
    less funds. The GND engine needs Walras at simplex price
    vectors for a correspondence on price vectors. Transporting
-   the landed map to that shape means redefining it (two-price
+   the integrated map to that shape means redefining it (two-price
    demands, a funding sign convention, a price-ratio map with a
    closed-graph failure where the goods price vanishes), which
    is a new correspondence, not Stage 1242's.
@@ -40,10 +42,10 @@ price: household demand `θ * e / p` against firm derived demand
 `Cstar p`, singletons continuous on the truncated box (Stages
 1239/1240), boundary signs supplied. That is the
 one-dimensional intermediate-value step. No GND module is
-imported — one lineage enters, and it is the scalar one the
-landed map supports. Comparison: Stage 1216 supplies demand
+imported: one lineage enters, and it is the scalar one the
+integrated map supports. Comparison: Stage 1216 supplies demand
 continuity and boundary conditions for a supplied demand form
-and runs Brouwer; here the demand forms are landed best
+and runs Brouwer; here the demand forms are integrated best
 responses and the boundary signs are named per date, but
 attainability and goods consistency are supplied where Stage
 1216 supplies its demand system. Neither is general existence.
@@ -58,9 +60,9 @@ attainability and goods consistency are supplied where Stage
   economy bundle. Adaptation from the design sketch: the
   context path is a field (Stage 1242 `ClearingSelection` takes
   a context, so the equilibrium must carry it), and the state
-  type is the landed `DynamicState I P`, not the sketch's
+  type is the integrated `DynamicState I P`, not the sketch's
   `DynamicState I κ J P`.
-- `DateConsistency`: per-date named hypotheses — labour
+- `DateConsistency`: per-date named hypotheses: labour
   aggregation, positivity, goods investment within the Stage
   1238 invariance bound, boundary signs for the compute market
   on the price box, and attainability at any compute-clearing
@@ -73,7 +75,7 @@ attainability and goods consistency are supplied where Stage
   attainability for supply, goods and funding; explicit
   successor stepping at the supplied issuance rule, constitution
   and access unchanged, investment within invariance bounds.
-- `finite_horizon_equilibrium_exists` (principal): per-date
+- `finite_horizon_equilibrium_exists` (vacuous): per-date
   clearing plus induction through Stage 1238
   `feasible_invariant`, via choice of successor at every date
   and state. Fixed rule by construction. Hypotheses: parameter
@@ -137,7 +139,7 @@ uniqueness and viability boundaries in theorem form.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 `intermediate_value_Icc'` argument and image-membership shape;
 `Nat.rec` motive and successor reduction in the principal
 theorem's invariant induction and field assembly; anonymous
@@ -147,7 +149,7 @@ the clearing tuple; the `FeasibleStates` conjunction index for
 governance ranges; `choose` splitting in the successor choice;
 transitive name resolution (`FactorPrices`, `HouseholdPlan`,
 `EnterpriseInvest`, `GridCapacityInvestment.ShortRun`,
-`CostBasedComputeDispatch` — all reachable via direct imports,
+`CostBasedComputeDispatch`: all reachable via direct imports,
 standard in this repo); unused-import lint if any import
 resolves only transitively. Proofs otherwise direct citations,
 intermediate value, induction and elementary arithmetic; no

@@ -1,4 +1,4 @@
-# Stage 1206 — ComputeResilienceWelfareBoundary
+# Stage 1206: ComputeResilienceWelfareBoundary
 
 **Status: PARTIAL.** Wave 6 assembly and boundary statement. Every
 leg cites a Wave 6 stage; welfare rankings hold only under the
@@ -10,8 +10,8 @@ manifest/axiom sync; no publish gate named in PLAN_V2 for 1206
 ## What this stage does
 
 A resilience policy (reserve, pool premium, claim-span size,
-redundancy) moves three objectives — expected consumption, insolvent
-mass (Stage 1192), worst-state shortfall — along a frontier.
+redundancy) moves three objectives: expected consumption, insolvent
+mass (Stage 1192), worst-state shortfall: along a frontier.
 Consumption in a state is income minus holding cost, minus premium,
 minus the loss the reserve does not cover (`consAt`, `frontier`).
 The stage states where ranking policies is legitimate (Jensen /
@@ -22,21 +22,21 @@ proves the payment identity: resilience is bought, not free.
 
 Imports Stages 1197–1205 plus 1196, 1194 and `RiskWelfare`.
 Stages 1204 `ComputeSystemViability` and 1205
-`PostShockComputeRecovery` were draft-only when this stage was
-drafted; they must land in `formal/` before or with 1206, per the
+`PostShockComputeRecovery` were local-only when this stage was
+written; they must land in `formal/` before or with 1206, per the
 design sequencing (1206 last).
 
 ## Results
 
-- `expected_cons_identity` — expected consumption is exactly mean
+- `expected_cons_identity`: expected consumption is exactly mean
   income minus holding cost, premium and expected uncovered
   shortfall, for any law.
-- `resilience_frontier` — raising the reserve weakly lowers
+- `resilience_frontier`: raising the reserve weakly lowers
   insolvent mass and worst-state shortfall and weakly raises
   holding cost. Past full cover, extra reserve at positive holding
   cost strictly lowers expected consumption with insolvent mass
   already zero at both reserves: that frontier segment is pure cost.
-- `welfare_ranking_where_valid` — full pooling at the mean weakly
+- `welfare_ranking_where_valid`: full pooling at the mean weakly
   raises expected utility for concave utility (`RiskWelfare.pooling_gain`);
   pooled variance share is strictly below unpooled variance when
   `ρ < 1` (more than one member, positive variance) and equals it
@@ -44,7 +44,7 @@ design sequencing (1206 last).
   purely common risk. Span expansion weakly raises attainable value
   and can be strict (Stage 1200). No scalar ranking across the
   three frontier objectives is claimed.
-- `acceptance_tests_wave6` — nine quantified legs: span criterion
+- `acceptance_tests_wave6`: nine quantified legs: span criterion
   (1197 `span_characterisation`), voluntary participation at the
   actuarially fair premium (1198 `participation_iff_premium_bound`),
   reserve quantile bracket (1199 `quantile_rule`), span expansion
@@ -54,7 +54,7 @@ design sequencing (1206 last).
   multiplier (1203 `propagation_multiplier`), system viability
   criterion (1204 `system_viable_iff_cumulative`), recovery
   criterion (1205 `capital_recovery_path`).
-- `boundaries_wave6` — bundled NEGATIVEs: unspanned wage risk
+- `boundaries_wave6`: bundled NEGATIVEs: unspanned wage risk
   (1197), voluntary pooling excludes worst risks at a pooled
   premium (1198), expected-cost optimal reserve leaves positive
   insolvent mass and is not law-solvent (1199), incidence cannot
@@ -64,7 +64,7 @@ design sequencing (1206 last).
   viability is not viability and viability is not welfare (1204),
   recovery is not restoration of the original ownership
   distribution (1205).
-- `worked_example_resilience` — Stage 1196 numbers: law
+- `worked_example_resilience`: Stage 1196 numbers: law
   `(2/3, 1/3)`, income `(16, 8)`, mean income `40/3`; loss
   `(0, 3)`, holding cost `1/4`. Reserve `3` is optimal (cost `3/4`
   vs `1` at zero reserve, proved against every reserve level);
@@ -73,19 +73,19 @@ design sequencing (1206 last).
   `u c = -(20 - c)^2` by exactly `21`; frontier points
   `(37/3, 1/3, 3)` at zero reserve and `(151/12, 0, 0)` at
   reserve `3`.
-- `regressions` — `ρ = 0` recovers `σ2 / n` independent pooling;
+- `regressions`: `ρ = 0` recovers `σ2 / n` independent pooling;
   complete span makes the wage-floor claim tradeable and the Stage
   1194 Borch condition applies; one state collapses the frontier to
   deterministic consumption with zero-one insolvent mass; zero
   reserve and no pool leave income minus uncovered loss.
-- `no_free_resilience` (NEGATIVE) — payment identity: a policy
+- `no_free_resilience` (NEGATIVE): payment identity: a policy
   change weakly raising consumption in every state pays, in every
   state, extra holding cost plus extra premium at most the
   shortfall reduction achieved. Unchanged reserve and premium mean
   unchanged consumption; past full cover extra reserve strictly
   lowers consumption everywhere. Aggregate form is Stage 1201
   incidence exhaustion. Simultaneous improvement with no payment
-  requires changing the loss or the feasible set — reducing the
+  requires changing the loss or the feasible set: reducing the
   common component or expanding the span, the two genuine free
   parameters.
 

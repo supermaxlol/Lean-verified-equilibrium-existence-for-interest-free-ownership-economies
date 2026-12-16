@@ -1,4 +1,4 @@
-# Stage 1178 — CRRA compute households
+# Stage 1178: CRRA compute households
 
 Module: `formal/CRRAComputeHouseholds.lean`
 Namespace: `CRRAComputeHouseholds`
@@ -46,9 +46,9 @@ Euler growth factor, and the sign of the saving and share responses.
 - `compute_share_price_response`: expenditure share falls strictly in
   the price when `σ < 1`, rises strictly when `σ > 1`, and is
   price-invariant at `σ = 1`. Design correction, recorded here: the
-  design draft stated the share falls when `σ > 1`; under standard
+  design note stated the share falls when `σ > 1`; under standard
   CRRA with elasticity of substitution `1 / σ` the sign is the
-  reverse — low substitutability means a price rise raises the share
+  reverse: low substitutability means a price rise raises the share
   spent on compute. The theorem proves the correct sign.
 - `precautionary_bridge` (cited boundary): under Stage 1111's
   hypotheses, return risk raises the saving rate when `σ > 1`
@@ -85,7 +85,7 @@ predecessor result, not used in proofs at `σ ≠ 1`.
 Integrated in v2.31, compiled in the library (no local
 oleans for `CRRAPrecaution`/`HouseholdComputeDemand` in this
 checkout); a stub-signature compile attempt timed out at 280s during
-Mathlib import loading with no errors emitted — inconclusive, not a
+Mathlib import loading with no errors emitted: inconclusive, not a
 pass. Integration build / CI compiles the integrated library. No
 sorry/admit; `#print axioms` per declaration. Named arguments
 supplied explicitly on citations with implicit parameters.

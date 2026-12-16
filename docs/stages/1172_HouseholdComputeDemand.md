@@ -1,4 +1,4 @@
-# Stage 1172 — Household compute demand endogenous
+# Stage 1172: Household compute demand endogenous
 
 Module: `formal/HouseholdComputeDemand.lean`
 Namespace: `HouseholdComputeDemand`
@@ -15,7 +15,7 @@ every price, and quantity demand `c = θ * e / p` is price-elastic.
 - `demand_derived` (headline): for `0 < θ < 1`, `p > 0`, `e > 0` the unique
   optimum is `g = (1 - θ) * e`, `c = θ * e / p`, spending `p * c = θ * e`.
   Proved from Stage 252's per-good comparison lemmas
-  (`CobbDouglasDemand.term_le`, `term_lt`) — the two-good Cobb–Douglas demand
+  (`CobbDouglasDemand.term_le`, `term_lt`): the two-good Cobb–Douglas demand
   lemma already existed in the library, so nothing is re-derived.
 - `aggregate_spending`: summed over Stage 1130 households at expenditure
   `con i` (positive consumption hypothesised; no `con_pos` lemma exists in
@@ -25,7 +25,7 @@ every price, and quantity demand `c = θ * e / p` is price-elastic.
 - `demand_elasticity`: quantity demand falls strictly in price, spending
   invariant (log case).
 - `theta_endogenous_share`: expenditure share `p * c / e = θ` derived; any
-  observed share `s ∈ (0, 1)` is rationalised by `θ = s` — identification
+  observed share `s ∈ (0, 1)` is rationalised by `θ = s`: identification
   boundary stated openly.
 - `corner_zero_taste`: at `θ = 0` the optimum is `g = e`, `c = 0`, aggregate
   demand and spending zero, recovering Stage 1146's `no_compute_demand` from
@@ -59,12 +59,12 @@ the two demands. No overlap with Stage 1171 (resource identity).
 ## Status and limits
 
 PARTIAL: intratemporal demand derived and aggregated, but expenditure,
-saving and labour are Stage 1130's and the price is supplied — clearing is
+saving and labour are Stage 1130's and the price is supplied: clearing is
 Stage 1174. No equilibrium is claimed.
 
-Compile status: draft, compiled in the library; CI compiles the integrated library. A
+Compile status: integrated, compiled in the library; CI compiles the integrated library. A
 stub-signature check of the module body (Stage 252 lemmas real, Stage
-1130/1146/1133 signatures stubbed to source) was attempted at drafting time
+1130/1146/1133 signatures stubbed to source) was attempted at integrateding time
 but did not finish within the local time limit (Mathlib import), so no local
 compile is claimed. Manifest, lakefile and axiom-log entries follow CI
 confirmation.

@@ -40,7 +40,7 @@ patience `aggPatience βi x = β`; the compute-claim price condition
 `computeReturn δc p ph = 1 / β`; input prices with `unitCost q a = uc`.
 **Derived:** the full stationary tuple `(K, Kc, C, w, r, cons, savings,
 retained)` and every leg below. Stages 1180 (worker saving feedback) and
-1183 (borrowing constraints) are not yet landed, so their legs enter only
+1183 (borrowing constraints) are integrated but not imported here; binding is OPEN, so their legs enter only
 through the supplied distribution and hours consistency, stated as
 hypotheses; binding them is deferred, not claimed.
 
@@ -58,7 +58,7 @@ hypotheses; binding them is deferred, not claimed.
 * `stationary_unique_aggregates`: any positive state paying the compute
   bill with `K = kappa * Y` is the closed form. Aggregates are unique;
   the distribution is not pinned by aggregates (Stage 1181).
-* `distribution_leg`: Stage 1181 at the stationary shares — an interior
+* `distribution_leg`: Stage 1181 at the stationary shares: an interior
   stationary distribution under full sale forces equal patience; with an
   issuance floor every stationary share is held above the floor.
 * `reproduction_exact_wave4`: on any `Wave4Eq`, replacement of both
@@ -67,12 +67,12 @@ hypotheses; binding them is deferred, not claimed.
   deducted once), factor incomes are the `1 - γ` share, and the compute
   shortfall is zero. Zero external inflow.
 * `regressions`: `δ = 1` gives `kappa = α * β` and effective patience
-  `β / (1 - γ)` — Stage 1175's form at that patience, *not* at `β`,
+  `β / (1 - γ)`: Stage 1175's form at that patience, *not* at `β`,
   because Stage 1175 saves out of net output and the Euler ratio is
   against gross output; `σ = 1` recovers the constant share `θ`
   (Stage 1178); `γ = 0` recovers two-factor output.
 * `parameter_region_boundary`: outside the region the state fails in
-  named ways — `α + γ ≥ 1` makes the wage non-positive, a replacement
+  named ways: `α + γ ≥ 1` makes the wage non-positive, a replacement
   bill `δ * kappa ≥ 1 - γ` leaves no positive consumption, and any
   capital-output ratio other than `kappa` breaks the Euler equation.
 * `stationary_not_free_wave4` (NEGATIVE): if saving plus retained cash

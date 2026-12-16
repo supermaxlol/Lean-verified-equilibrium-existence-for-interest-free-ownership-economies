@@ -10,6 +10,7 @@ import TiedBottleneckRentAllocation
 import StationaryProductiveComputePath
 
 /-!
+Status: NEGATIVE-superseded. VACUOUS. Existence is OPEN. Stage 1247 audit shows the consistency hypothesis is unsatisfiable. This is not a principal theorem.
 # Finite-horizon compute equilibrium existence (Stage 1244)
 
 The principal existence theorem of the programme, in restricted
@@ -22,8 +23,8 @@ access fixed throughout, and a named terminal condition.
 
 **The engine, and why it is scalar.** Stage 1242's map has one
 price: the compute price, with goods as numéraire. Stage 1243's
-Walras weights are `(1, p, p, -1)` — the funding component enters
-with a minus sign, since it is investment less funds — so the
+Walras weights are `(1, p, p, -1)`: the funding component enters
+with a minus sign, since it is investment less funds: so the
 weights are not a simplex price vector, and the set-valued
 Gale–Nikaido–Debreu engine, whose hypothesis is Walras at simplex
 prices for a correspondence on price vectors, does not apply to
@@ -51,7 +52,7 @@ deliver, and its distance from exact clearing, is stated in
 their validity, the truncation, the initial feasible state, the
 per-date clearing contexts, the terminal condition form, and —
 per date and feasible state, as the named `DateConsistency`
-structure — labour aggregation, positivity, the two boundary
+structure: labour aggregation, positivity, the two boundary
 signs for the compute market, and attainability at any
 compute-clearing price: a supply best response aggregating to
 firm demand, a portfolio split funding the investment legs, the
@@ -66,20 +67,20 @@ force (Stage 1243 `walras_not_clearing`), and truncation caps
 every date, the successor state, feasibility and fixed rule
 along the whole path by Stage 1238 invariance, and the
 identification of the resulting path with the programme's
-economy — Stage 1174 `JointClearing`, Stage 1155 `ClearsAt`,
+economy: Stage 1174 `JointClearing`, Stage 1155 `ClearsAt`,
 Stage 1173 `Funding`, the derived spending share, and the Stage
 1024 finite-horizon projection.
 
 **Results.**
 * `FiniteHorizonEquilibrium`: data plus proof fields over the
-  Stage 1237 state — state and price paths, the supplied context
+  Stage 1237 state: state and price paths, the supplied context
   path, feasibility, boxed prices, Stage 1242 clearing selections,
   Stage 1237 steps, constitution and access fixed, terminal
   condition named. No new economy bundle.
 * `DateConsistency`: the per-date named hypotheses, each field
   on its own line with its own type.
 * `per_date_clearing_exists`: one date of the joined economy
-  clears — intermediate value on household-versus-firm compute
+  clears: intermediate value on household-versus-firm compute
   excess demand over the price box, attainability for the supply,
   goods and funding components, and an explicit successor state
   stepping at the supplied issuance rule with constitution and
@@ -89,13 +90,13 @@ Stage 1173 `Funding`, the derived spending share, and the Stage
   hypothesis is named; the hypothesis list is part of the
   theorem's honesty.
 * `equilibrium_identification`: a finite-horizon equilibrium is
-  the programme's economy, not an abstract fixed point — per-date
+  the programme's economy, not an abstract fixed point: per-date
   `JointClearing` / `ClearsAt` / `Funding` under the Stage 1242
   identification hypotheses, the spending share derived, and the
   Stage 1024 `Finite T` projection under its named legs.
 * `stationary_regression`: a constant feasible clearing state is
   a finite-horizon equilibrium at every horizon, and stationary
-  aggregates are unique in the Stage 1175 form — the distribution
+  aggregates are unique in the Stage 1175 form: the distribution
   is not pinned, which is Stage 1245's question.
 * `existence_scope`: the boundary stated as theorems —
   restriction to shorter horizons, boundary prices are not joint
@@ -105,9 +106,9 @@ Stage 1173 `Funding`, the derived spending share, and the Stage
   are essential, not conveniences.
 * `existence_not_uniqueness` (NEGATIVE): dispatch ties and tied
   bottleneck rents persist alongside one and the same equilibrium
-  transition — existence does not pin the equilibrium.
+  transition: existence does not pin the equilibrium.
 * `existence_not_viability` (NEGATIVE): clearing at every date
-  of the horizon does not imply surviving — finite reserve with
+  of the horizon does not imply surviving: finite reserve with
   negative upkeep exits viability at some horizon (Stage 1156),
   which is Stage 1246's question.
 
@@ -202,7 +203,7 @@ labour, expenditure and funds are positive or non-negative as
 the correspondences require; goods investment is non-negative
 and within the Stage 1238 invariance bound; saving and retained
 cash are non-negative; the compute market has the boundary
-signs on the price box — household compute demand covers firm
+signs on the price box: household compute demand covers firm
 demand at the floor and is covered by it at the cap, the
 truncation hypothesis in named form; and at any price where
 household and firm compute demand agree, the remaining
@@ -489,9 +490,9 @@ theorem finite_horizon_equilibrium_exists [Nonempty I]
 omit [DecidableEq I] in
 /-- **Identification.** A finite-horizon equilibrium is the
 programme's economy: at every date before the horizon, under
-the Stage 1242 identification hypotheses — price at unit cost,
+the Stage 1242 identification hypotheses: price at unit cost,
 non-negative investment, saving and retained cash, operator
-costs identified, attainable dispatch — its tuple satisfies
+costs identified, attainable dispatch: its tuple satisfies
 Stage 1174 `JointClearing`, Stage 1155 `ClearsAt` and Stage
 1173 `Funding`; the household spending share is derived, not
 assumed; and under the Stage 1237 within-period legs its goods
@@ -595,7 +596,7 @@ steps to itself and clears at a boxed price is a
 finite-horizon equilibrium at every horizon, with constant
 state and price paths; and stationary aggregates are unique in
 the Stage 1175 form, so a constant equilibrium's aggregates are
-pinned while its distribution is not — Stage 1245's question,
+pinned while its distribution is not: Stage 1245's question,
 not settled here. -/
 theorem stationary_regression
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams

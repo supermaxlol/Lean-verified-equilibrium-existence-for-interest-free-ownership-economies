@@ -15,7 +15,7 @@ enter only as a positive constant.
 - `cstar_pos`, `cstar_pow`: demand is positive and
   `Cstar ^ (1 - γ) = γ * A * K ^ α * L ^ (1 - α - γ) / p`.
 - `demand_derived`: expenditure at the optimum is the compute share of
-  output, `p * Cstar = γ * Y A α γ K L Cstar` — an optimum, not accounting.
+  output, `p * Cstar = γ * Y A α γ K L Cstar`: an optimum, not accounting.
 - `marginal_at_cstar`: Stage 1167 marginal product at `Cstar` equals `p`.
 - `profit_max`: `Cstar` is the unique global maximiser over `C ≥ 0`
   (weighted AM–GM / concavity of `C ^ γ`); every other feasible quantity
@@ -47,7 +47,7 @@ share, price responses, both price boundaries.
 
 Stage 1167 (`ComputeAugmentedProduction.Y`, `rC`, `rC_eq`), Stage 1146
 (`ComputationalOwnershipEquilibrium.no_compute_demand`). Stage 1168 is not
-imported (not yet landed); the expenditure-share identity is proved here
+imported (integrated but not imported here; binding is OPEN); the expenditure-share identity is proved here
 directly as an optimum. Stage 1136 is the supply-side mirror and is not
 cited.
 
@@ -60,6 +60,6 @@ real economy.
 
 ## Compile status
 
-Draft. Import oleans are not present in the local build tree, so CI is the
+Integrated. Import oleans are not present in the local build tree, so CI is the
 first full compiler; a stub-import compile of the module body was used to
 check proof scripts where possible.

@@ -1,9 +1,9 @@
-# Stage 1167 — Compute-augmented production
+# Stage 1167: Compute-augmented production
 
 Module: `formal/ComputeAugmentedProduction.lean`
 Namespace: `ComputeAugmentedProduction`
-Status: **PROVED** for the production-function objective (draft; not yet
-compiled — CI compiles the integrated library). Equilibrium not claimed.
+Status: **PROVED**. Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
+compiled: CI compiles the integrated library). Equilibrium not claimed.
 
 ## Question
 
@@ -38,7 +38,7 @@ Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
 - `rC_strictAntiOn_C`: marginal product of compute strictly diminishing
   in `C`.
 - `recovers_factor_prices`: at `γ = 0`, `C > 0`, output is exactly
-  `FactorPrices.output A α K L` — identity, not a limit. (The `C = 1`
+  `FactorPrices.output A α K L`: identity, not a limit. (The `C = 1`
   normalisation does not recover two-factor output when `γ > 0`, since
   the labour exponent has already moved; only `γ = 0` does.)
 - `no_compute_no_output` (NEGATIVE): `γ > 0` and `C = 0` give `Y = 0`
@@ -56,14 +56,14 @@ Stage 1005 `FactorPrices` (`output`, `euler`, `prices_pos`, `homogeneous`,
 `hasDerivAt_K`, `hasDerivAt_L`), imported and cited; recovery at `γ = 0`
 is proved against `FactorPrices.output` by name. Stage 1131's economy and
 Stage 1147/1151's compute stock/dispatch are the intended setting but are
-not imported — no result here cites them, and the dated identification of
+not imported: no result here cites them, and the dated identification of
 `C` belongs to later stages. No existing module has compute in goods
 production; `output` was two-factor.
 
 ## Not claimed
 
 Any equilibrium: no factor quantity chosen, no price clearing, resource
-cost of compute not yet deducted from goods output (Stage 1168).
+cost of compute not deducted from goods output (Stage 1168).
 Cobb–Douglas essentiality of compute is a modelling choice, flagged;
 relaxing it is a later substitution question. Any number about a real
 economy.

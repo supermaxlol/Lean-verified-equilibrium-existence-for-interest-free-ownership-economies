@@ -1,4 +1,4 @@
-# Stage 1239: OperatorBestResponseCorrespondence — dispatch, supply and firm demand as correspondences
+# Stage 1239: OperatorBestResponseCorrespondence: dispatch, supply and firm demand as correspondences
 
 **Status: PARTIAL.** The three operator/firm correspondences
 carry the Kakutani properties where they are true, with
@@ -17,17 +17,17 @@ are the content: exactly where the correspondence is genuinely
 set-valued, no continuous selection exists, and correspondence
 methods are necessary rather than decorative. `dispatchBR` is
 cost-minimal feasible dispatch (Stage 1154) encoded through
-`MaximumTheorem.argmax` — that lineage only, no other `argmax`
+`MaximumTheorem.argmax`: that lineage only, no other `argmax`
 convention imported. `supplyBR` is profit-maximal output at a
 common price against Stage 1153 unit costs, one date.
 `firmDemandBR` is Stage 1169 derived demand as a singleton. The
 price truncation is stated locally as `Set.Icc pmin pmax` with
-`0 < pmin`, since Stage 1238's price box is not yet landed.
+`0 < pmin`, since Stage 1238's price box is integrated but not imported here; binding is OPEN.
 
 - `dispatchBR_properties`: at non-negative capacities with
   attainable demand, the feasible polytope is compact (closed by
-  sequences — bounds, total and shared inputs preserved under
-  pointwise limits — inside the capacity box), so `dispatchBR`
+  sequences: bounds, total and shared inputs preserved under
+  pointwise limits: inside the capacity box), so `dispatchBR`
   is nonempty (`argmax_nonempty`), convex-valued (linear
   objective; quasi-concavity proved as level-set convexity,
   including convexity of the feasible polytope), and
@@ -41,7 +41,7 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
   threshold (`pairwise_merit_of_optimal`,
   `merit_order_of_optimal`); with binding shared inputs the
   shadow-price identification holds only under
-  `ShadowPriceExistence` (`optimal_iff_shadow_prices`) — LP
+  `ShadowPriceExistence` (`optimal_iff_shadow_prices`): LP
   duality is not smuggled in; demand above total capacity makes
   the value empty (`infeasible_above_capacity`); identical costs
   recover Stage 1137 (every feasible dispatch is a best
@@ -57,7 +57,7 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
   through the characterisation (product of points and
   intervals), closed-graph in price by sequences (profit linear
   in price and quantity), and at a tie the value contains the
-  full segment of the tied coordinate — convex-valuedness is
+  full segment of the tied coordinate: convex-valuedness is
   tight, not an artifact.
 - `firmDemandBR_singleton_continuous`: on the truncated domain
   demand is the singleton `{Cstar … p}`; `Cstar` is continuous
@@ -77,8 +77,8 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
   Asymmetric existence is not claimed.
 - `supply_not_function` (NEGATIVE): at a tie the supply value
   contains two distinct points and every selection is
-  discontinuous at the tie — capacity from above, zero from
-  below, by one-sided limits — so no continuous-selection
+  discontinuous at the tie: capacity from above, zero from
+  below, by one-sided limits: so no continuous-selection
   (Berge) route exists for the operator side. Dispatch ties
   contain two distinct best responses (`ties_not_pinned`), and
   identical unit costs make every split of a fixed total
@@ -96,7 +96,7 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
    parameter; the objective is `-dispatchCost pr.1 pr.2` with
    the cost vector as parameter, so `argmax_closedGraph` gives
    closed graph in costs with the feasible correspondence
-   constant — lower hemicontinuity exact.
+   constant: lower hemicontinuity exact.
 2. Closed graph jointly in `(c, D)` is not claimed: lower
    hemicontinuity of the feasible set in demand fails at the
    capacity boundary (demand above total capacity is
@@ -108,7 +108,7 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
    `supply_regimes`, whose statement is about feasible plans and
    frontier profit, not the bounded-output profit sum defining
    `supplyBR`. Same economics, exact form.
-4. Stage 1238's `PriceBox` is not landed, so the truncation is
+4. Stage 1238's `PriceBox` is integrated but not imported here; binding is OPEN, so the truncation is
    `Set.Icc pmin pmax` with `0 < pmin` stated locally; it slots
    onto the 1238 domain without restatement.
 5. Firm-demand membership-as-maximality carries `0 ≤ C`:
@@ -117,7 +117,7 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
    not the economics. The marginal leg carries `0 < C` as in
    Stage 1169.
 6. No per-operator strategic BR definitions are introduced;
-   `strategic_identification` states the landed membership
+   `strategic_identification` states the integrated membership
    characterisations (`markup_equation`, `best_response_iff`)
    in correspondence-consumable form, keeping 11 declarations.
 
@@ -135,7 +135,7 @@ supplied by name where included); Stage 1153 `unitCostOp`,
 `optimal_iff_marginal`, `demand_derived`,
 `demand_unbounded_low_price`; Stage 257 `MaximumTheorem.argmax`,
 `argmax_nonempty`, `argmax_convex`, `argmax_closedGraph` (this
-lineage only — `HorizonOptimal` and `SetValuedGND`-duplicating
+lineage only: `HorizonOptimal` and `SetValuedGND`-duplicating
 modules are not imported, directly or through the chosen
 imports' heads); Stage 1160 `ShadowPriceExistence`,
 `ShadowPrices`, `optimal_iff_shadow_prices`; Stage 1158
@@ -146,7 +146,7 @@ marginal statements.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 defeq unfolding of `dispatchBR`/`supplyBR` membership into
 `argmax`/set-builder form for anonymous constructors and `.1`/`.2`
 projections; `QuasiconcaveOn` level-set intro pattern;

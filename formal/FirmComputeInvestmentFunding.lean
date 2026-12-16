@@ -11,6 +11,7 @@ import ComputeClaims
 import JointHouseholdSaving
 
 /-!
+Status: PARTIAL. Subscriptions are defined as allocated saving plus retained reserve. Allocation and reserve are supplied. Household choice is not derived.
 # Firm compute investment funded (Stage 1173)
 
 Stage 1147 derived compute investment `I_t` and Stage 1149 gave one firm a dated
@@ -55,7 +56,7 @@ the replacement fundability condition against Stage 1150's requirement.
   cash; zero saving and zero retained cash mean zero investment of both kinds.
 * `distribution_crowds_out`: raising distributions by `Δ` at fixed receipts,
   operating lines and saving lowers fundable compute investment by exactly
-  `Δ` — the dated funding-margin form of Stage 1149's `payout_unfunds_path`.
+  `Δ`: the dated funding-margin form of Stage 1149's `payout_unfunds_path`.
 * `derived_investment_terms`: the named terms at Stages 1130/1147 values —
   goods investment is next date's capital, household capital holdings sum to
   it (`capital_clears`), incomes exhaust output (`incomes_exhaust`), and
@@ -70,7 +71,7 @@ the replacement fundability condition against Stage 1150's requirement.
   insolvent at the next date. Investment plans are not self-financing by
   declaration.
 * `double_funded` (NEGATIVE): counting a reserve as funds on top of saving
-  plus retained cash overstates funds by exactly the reserve — the investment
+  plus retained cash overstates funds by exactly the reserve: the investment
   form of Stage 1149's `reserve_double_count`. The reserve is already inside
   retained cash; it cannot also fund distributions and investment.
 
@@ -81,7 +82,7 @@ the replacement fundability condition against Stage 1150's requirement.
 `capital_clears`, `incomes_exhaust`). Stage 1169 supplies the investment
 motive; this stage proves funding, not motive, and does not import it.
 
-**Status: PARTIAL.** The funding identity, derived subscriptions and
+**Status: PARTIAL.** The funding identity, defined subscriptions and
 replacement fundability are proved for the stated date, but the allocation of
 saving between goods and compute capital and the distribution policy are
 supplied, no subscription market clears (Stage 1207), and no joint

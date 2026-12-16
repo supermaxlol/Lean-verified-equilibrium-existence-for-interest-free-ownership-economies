@@ -14,7 +14,7 @@ import HouseholdPortfolioComputeEquilibrium
 /-!
 # Endogenous compute subscriptions (Stage 1207)
 
-Stage 1173 derived subscriptions as an identity, allocated household saving
+Stage 1173 defined subscriptions as an identity, allocated household saving
 plus retained reserve, and deferred the market: who subscribes, at what
 terms, and what happens when the amount subscribed is not the amount
 sought. This stage closes that deferral for one project at one date.

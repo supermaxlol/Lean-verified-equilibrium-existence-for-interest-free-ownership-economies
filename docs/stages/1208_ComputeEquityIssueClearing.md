@@ -1,10 +1,10 @@
-# Stage 1208 — Compute equity issue clearing
+# Stage 1208: Compute equity issue clearing
 
 Module: `formal/ComputeEquityIssueClearing.lean`
 Namespace: `ComputeEquityIssueClearing`
 Status: **PARTIAL**
 
-Stage 1207 cleared the subscription quantity — cash subscribed out of
+Stage 1207 cleared the subscription quantity: cash subscribed out of
 derived saving plus the firm's retained leg. This stage prices the new
 issue that cash buys. A compute firm worth `V0` before the issue (one
 unit outstanding, Stage 887 normalisation) issues `gi` new units
@@ -23,7 +23,7 @@ price does not create saving (Stage 1173 `no_external_funds`, Stage 1207
 between existing owners and subscribers; a discount is partly a grant,
 stated in money, never netted away.
 
-**Supplied:** pre-issue value `V0` (derived risk-adjusted in Stage 1210,
+**Supplied:** pre-issue value `V0` (supplied in Stage 1210, with instantiation OPEN,
 which builds on this price leg, so `V0` is a parameter here), issue size
 `gi`, sold fraction `lam`, subscriber cash and demand form, parameters.
 Renames: issuance `γ` is `gi` here (not the Stage 1167 compute
@@ -90,7 +90,7 @@ Stage 887 (`unitValue`, `pstar`, `below_profitable`, `unitValue_pstar`,
 `cash_short_holders_lose`), Stage 1031 (`gains_sum_zero`,
 `transfer_free_iff`, `above_transfers`, `no_monopoly_optimum`,
 `budget_monopoly`, `budget_extraction`, `fair_unique_one`), Stage 884
-(`PricedVote.clearPrice`, `price_clears`, `price_unique` — namespace is
+(`PricedVote.clearPrice`, `price_clears`, `price_unique`: namespace is
 `PricedVote`, not the module name), `MultiIssueEquilibrium`
 (`logDemand`, `log_exists`, `MultiJoint`; supply schedule is
 `JointProduction.supplyAt`), `CRRAMultiIssue` (`crra_exists_unique`;
@@ -109,4 +109,4 @@ PARTIAL: one issue, one date. `V0` supplied here, derived in Stage
 repeated-issue price path (`PricedIssuance`, `NavPricedIssuance`) not
 re-derived; recognition quality behind subscriber cash supplied
 (Wave 8); bidding-rule governance Wave 9. No number about a real
-economy. Manifest/lakefile/axiom-log entries follow CI confirmation.
+economy. Manifest, lakefile and axiom log entries are integrated.

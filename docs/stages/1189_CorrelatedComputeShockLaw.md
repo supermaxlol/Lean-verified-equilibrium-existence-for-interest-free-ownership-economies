@@ -1,4 +1,4 @@
-# Stage 1189 — Correlated compute shock law
+# Stage 1189: Correlated compute shock law
 
 Module: `formal/CorrelatedComputeShockLaw.lean`
 Namespace: `CorrelatedComputeShockLaw`
@@ -18,7 +18,7 @@ admissibility definition (Stage 1040 language only). Imports
 `ComputeDemandMarkovProcess` (1187) and
 `ComputeTechnologyMarkovShocks` (1188) by name; their declarations
 (`DemandShock`, `spend`, `TechShock`, `δcS`) were verified from the
-draft files, since neither is in `formal/` yet.
+integrated files, since neither is in `formal/` yet.
 
 **Supplied:** the joint kernel `P` (the correlation), marginal
 weighting laws, state-contingent price/quantity/revenue/shortfall
@@ -63,13 +63,13 @@ covariance decomposition.
   single-operator variance scaled by `(card J) ^ 2`, not divided;
   pricing form Stage 598 `aggregate_discount`, ownership form
   Stage 972 `path_scale` (common proportional shocks do not move
-  shares — and do not insure anyone either), both cited with named
+  shares: and do not insure anyone either), both cited with named
   arguments.
 - `price_cov_bridge` (in expectation): a claim on compute revenue
   over joint states is priced at expected payoff plus covariance
   with marginal utility over mean marginal utility (Stage 598
   `price_cov`, all parameters by name); nonpositive covariance
-  prices at or below expected payoff — claims paying in
+  prices at or below expected payoff: claims paying in
   high-demand states are discounted exactly when households are
   already flush.
 - `expected_shortfall_mono` (in expectation): expected shortfall
@@ -77,7 +77,7 @@ covariance decomposition.
   obligation at a share `α ≤ 1` of own revenue never falls short
   (`own_shortfall_zero`).
 - `degenerate_recovers` (regression, wave discipline 5):
-  covariance against a constant is zero under any law — constant
+  covariance against a constant is zero under any law: constant
   demand or technology recovers the deterministic stages.
 - `correlation_not_hedge_by_default` (NEGATIVE): equal marginals,
   equal means, adverse correlation strictly raises expected
@@ -126,4 +126,4 @@ almost-sure statements of any kind; that dividends insure anyone
 (the wage-risk NEGATIVE line is retained, not repaired); any
 number about a real economy. Infrastructure for stochastic
 dispatch (1191) and the restricted stochastic owner–worker economy
-(1193/1196), not a closed economy — hence PARTIAL.
+(1193/1196), not a closed economy: hence PARTIAL.

@@ -1,5 +1,7 @@
-# Stage 1155 — DynamicOperatorMarketClearing
+# Stage 1155: DynamicOperatorMarketClearing
 
+
+Status: **PARTIAL**. Clearing and solvency are supplied fields and hypotheses. Path existence is assembly from supplied clearing and solvency. It is not derived.
 **Status: PARTIAL.** Dated equilibrium path defined and its identities,
 price regimes, budget feeding, conditional/stationary existence and both
 negative boundaries proved for the stated model; general existence (1244),
@@ -8,7 +10,7 @@ claimed. Integrated in v2.31, compiled in CI.
 
 ## What it proves
 
-- `ClearsAt`: one-date spending-mode clearing — demand `M / p` equals
+- `ClearsAt`: one-date spending-mode clearing: demand `M / p` equals
   merit-order dispatch (1154), price at least marginal cost, equality under
   slack capacity. Physical (1152) mode kept separate.
 - `DynamicEq`: equilibrium path as one structure over supplied economy
@@ -26,7 +28,7 @@ claimed. Integrated in v2.31, compiled in CI.
   spending; aggregate capex = hardware bill for cumulative investment.
 - `capacity_path`: total capacity within serviceable stock; dated capex
   exactly `q * I t`.
-- `net_eq_rent`: operator net flow in rent form — the bridge 1156 consumes.
+- `net_eq_rent`: operator net flow in rent form: the bridge 1156 consumes.
 - `exists_path_of_per_date_dispatch`: conditional assembly, no cross-date
   fixed point (investment derived, allocation supplied; per-date dispatch
   existence inherited from 1154).
@@ -41,7 +43,7 @@ claimed. Integrated in v2.31, compiled in CI.
 
 Supplied: costs/requirements, shared inputs, spending path (derived only
 in 1146's setting), serviceable stock and investment paths (1148/1147 at
-instantiation — kept as parameters `serv`/`I` rather than binding the full
+instantiation: kept as parameters `serv`/`I` rather than binding the full
 1147 parameter list), additions allocation, non-market budget lines,
 opening cash. Derived: everything listed above. Wages/maintenance sit
 outside unit cost `c j t` as separate budget lines, stated in the module.
@@ -54,7 +56,7 @@ Not claimed: entry (1157), bidding (1158), rationing (1159), tied rents
 (1160), optimal investment (1163), long-run equilibrium (1164), viability
 (1156), general existence (1244), identical-cost recovery of 1133/1137 as a
 separate theorem (full/slack regimes give its shapes; a named corollary
-can be added at integration), tie multiplicity along the path.
+is integrated), tie multiplicity along the path.
 
 ## Compile risks (integrated stage)
 
@@ -63,6 +65,6 @@ can be added at integration), tie multiplicity along the path.
 - `clearing_identities` final `rfl` relies on `dispatchCost` unfolding
   definitionally.
 - Implicit-argument unification in `infeasible_above_capacity.1 hD x`.
-- Imports assume 1154/1149/1152 drafts land under their draft module
+- Imports assume 1154/1149/1152 integrateds land under their integrated module
   names; `ComputeDemandClearing` is imported for the demand shape but no
-  name from it is cited directly — drop if lint requires.
+  name from it is cited directly: drop if lint requires.

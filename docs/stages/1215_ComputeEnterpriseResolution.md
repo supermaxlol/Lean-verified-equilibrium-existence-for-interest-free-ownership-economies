@@ -1,4 +1,4 @@
-# Stage 1215: ComputeEnterpriseResolution — resolving the failed enterprise
+# Stage 1215: ComputeEnterpriseResolution: resolving the failed enterprise
 
 **Status: PARTIAL.** One enterprise plus one-step contagion. The trigger
 rule, Stage 1214 waterfall, Stage 1210 values and link structure are
@@ -6,9 +6,9 @@ supplied. Integrated in v2.31, compiled in the library; CI compiles the integrat
 
 ## What is proved
 
-Failure has three distinct triggers — balance-sheet insolvency (dues
+Failure has three distinct triggers: balance-sheet insolvency (dues
 above enterprise value), illiquidity (dated need above cash), and
-non-viability (Stage 1156's cumulative criterion) — and resolution
+non-viability (Stage 1156's cumulative criterion): and resolution
 differs by trigger: top up, liquidate against register resale value,
 transfer to new owners, or write off. Fixed dues appear only as the
 boundary comparison that creates default and contagion; no debt
@@ -22,7 +22,7 @@ instrument or interest payment is introduced as a financing leg.
 - `continuation_vs_liquidation`: continuation dominates iff
   going-concern value net of required top-up exceeds liquidation
   proceeds; liquidation leg is Stage 1148 resale accounting
-  (`resale_proceeds_and_loss` — resold units leave the serviceable
+  (`resale_proceeds_and_loss`: resold units leave the serviceable
   stock, seller's loss borne by owners by share), scrapped units retire
   at zero running value (`scrapped_units_must_retire`), claims reconcile
   with the serviceable stock (`claims_reconcile`). No ghost `Kc`.
@@ -63,7 +63,7 @@ instrument or interest payment is introduced as a financing leg.
   (`CycleResolution.unlimited_liability_can_stop`).
 - `bailout_is_transfer` (NEGATIVE): rescue counted in compute
   investment is bounded by saving plus retained cash (Stage 1173
-  `funding_identity` — no investment from outside the economy),
+  `funding_identity`: no investment from outside the economy),
   making claimants whole costs exactly the shortfall, and no priority
   order pays every leg in full from short receipts (Stage 1214
   `priority_not_elimination`).
@@ -77,18 +77,18 @@ forbearance cost, transfer conditions.
 
 ## Corrections to design (flagged)
 
-- Stage 1211 (liquidity/capital-call equilibrium) is not landed in
+- Stage 1211 (liquidity/capital-call equilibrium) is integrated but not imported here; binding is OPEN in
   `formal/`, so `solvent_but_illiquid` cannot be cited: the illiquidity
   trigger is stated here as the dated-need criterion (`Illiquid`) that
   1211 will endogenise, and the continuation top-up is supplied, not
   cleared. Slot 1211 in later without restatement.
-- Stage 1213 (secondary ownership market) is not landed, so the
+- Stage 1213 (secondary ownership market) is integrated but not imported here; binding is OPEN, so the
   transfer fair-price anchor is Stage 1210's `issue_price_anchor`
   (primary-issue form) rather than a secondary price.
 - Stage 1192 stochastic failure mass / `failure_date_stochastic` not
   restated; the deterministic first-failure-date leg is cited instead.
   Designed 1205 recovery-versus-restoration cited as design only in
-  the NEGATIVE's framing, not as a landed theorem.
+  the NEGATIVE's framing, not as a integrated theorem.
 - `CycleResolution.limitedLoss` caps at gross output `N j * out j`
   (Stage 402's equity-value proxy), instantiated at `J = Unit` for the
   single enterprise; the assets/dues/residual identity is stated

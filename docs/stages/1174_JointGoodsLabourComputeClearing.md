@@ -1,4 +1,4 @@
-# Stage 1174 — Joint goods/labour/compute clearing
+# Stage 1174: Joint goods/labour/compute clearing
 
 Module: `formal/JointGoodsLabourComputeClearing.lean`
 Namespace: `JointGoodsLabourComputeClearing`
@@ -51,7 +51,7 @@ rent, slack-regime price, quantity, and all consistency identities.
 - `compute_raises_wage`: compute deepening and cheaper compute both
   raise the wage level (Stage 1170), complementarity in levels.
 - `clearing_without_funding` (NEGATIVE): joint clearing does not fund
-  investment — at zero saving and zero retained cash, Stage 1173's
+  investment: at zero saving and zero retained cash, Stage 1173's
   funding identity cannot hold for the clearing split. Clearing is not
   reproduction (cf. Stage 1155 `clearing_not_reproduction`).
 - `price_cannot_clear_physical_shortage` (NEGATIVE): demand above total
@@ -79,6 +79,6 @@ on the spending-consistency equation, binding-capacity prices are
 characterised rather than derived from dispatch, and log utility with
 full depreciation of goods capital is inherited. No general existence
 claim. Stationarity is Stage 1175; the integrated equilibrium is Stage
-1176. Draft compiled in the library (no oleans for the import chain in
+1176. Integrated compiled in the library (no oleans for the import chain in
 this checkout); CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.

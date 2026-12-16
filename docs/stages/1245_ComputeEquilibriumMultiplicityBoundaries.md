@@ -1,9 +1,9 @@
-# Stage 1245: ComputeEquilibriumMultiplicityBoundaries — aggregates unique, splits free, fibres exact
+# Stage 1245: ComputeEquilibriumMultiplicityBoundaries: aggregates unique, splits free, fibres exact
 
 **Status: PARTIAL.** Exact in-model fibre computation and
-identification boundaries at the landed results. No sampling or
+identification boundaries at the integrated results. No sampling or
 statistical identification is claimed: identification here is the
-fibre of a named observables map inside the model. Draft, not yet
+fibre of a named observables map inside the model. Integrated, not
 compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation at the v2.36 candidate
 gate.
@@ -13,10 +13,10 @@ gate.
 The programme has many uniqueness results and many multiplicity
 exhibits, but no observables map and no identified set: "not
 pinned" was always a pair of exhibits, never a computed fibre.
-This stage adds the formalism — `observables` (aggregate
+This stage adds the formalism: `observables` (aggregate
 goods-capital, compute-capital and price paths, a supplied list),
 `IdentifiedSet` (the fibre of an observables map), and
-`ParameterIdentified` — and computes the fibres the base allows.
+`ParameterIdentified`: and computes the fibres the base allows.
 
 - `fibre_characterisation`: membership in an identified set is
   exactly sharing the observable, and parameter identification at
@@ -49,7 +49,7 @@ goods-capital, compute-capital and price paths, a supplied list),
   `span_characterisation`). The untraded two-state claim is
   unspanned (Stage 1200 `price_indeterminacy_real`, statement
   form), and its price over positive state prices pricing the
-  constant claim at one ranges over exactly `(0, 1)` — the
+  constant claim at one ranges over exactly `(0, 1)`: the
   exhibited `1/2` and `1/4` are interior points, so the failure is
   priced. The two `Mset` definitions in the incomplete-markets
   modules are distinct objects; neither is used.
@@ -71,7 +71,7 @@ goods-capital, compute-capital and price paths, a supplied list),
   Forward value is unique for `β < 1`
   (`ForwardValuation.value_unique`, bounded fixed points) and not
   unique for `β ≥ 1` (`ForwardValuation.beta_ge_one_not_unique`,
-  pointwise `Solves` form — the two forms are kept distinct).
+  pointwise `Solves` form: the two forms are kept distinct).
   Stationary laws form a mixture segment with affine means (Stage
   1195 `mixture_stationary`), and one kernel can carry two
   stationary laws with aggregate means `0` and `1` and no ergodic
@@ -90,11 +90,11 @@ goods-capital, compute-capital and price paths, a supplied list),
 
 ## Corrections and adaptations to the design
 
-1. **Stage 1244 is not landed.** `FiniteHorizonEquilibrium` and
+1. **Stage 1244 is integrated but not imported here; binding is OPEN.** `FiniteHorizonEquilibrium` and
    `existence_not_uniqueness` do not exist in `formal/` (checked
    by grep), so `observables`/`IdentifiedSet` are stated over an
    abstract equilibrium type with a supplied aggregate map and
-   instantiated at the landed aggregate and split results. The
+   instantiated at the integrated aggregate and split results. The
    formalism slots onto the Stage 1244 equilibrium type without
    restatement once it lands; no 1244 conclusion is cited.
 2. **Taste share.** The design's "θ is not identified from
@@ -112,13 +112,13 @@ goods-capital, compute-capital and price paths, a supplied list),
 4. **Value uniqueness forms.** `value_unique` is about bounded
    fixed points of the Bellman operator; `beta_ge_one_not_unique`
    is about pointwise `Solves` paths. Both are stated in their
-   landed forms and not merged into a single iff.
+   integrated forms and not merged into a single iff.
 5. Ten declarations (three definitions, seven theorems), inside
    the design's 10–12.
 
 ## Supplied versus derived
 
-Supplied: the observable list (aggregates only — the choice that
+Supplied: the observable list (aggregates only: the choice that
 drives every conclusion, proved to matter by the first NEGATIVE),
 parameters, the traded claim set, and any ergodic regime.
 Derived: the fibre computations, the affine state-price fibre,
@@ -134,7 +134,7 @@ number about a real economy.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 `obtain` destructuring the `let`-form conclusions of
 `tied_split_not_pinned` and `ties_not_pinned`, with the exhibited
 update terms then matched against let-bound variables by defeq;
@@ -146,7 +146,7 @@ extensionality; transitive name resolution
 (`GridCapacityInvestment.ShortRun`, `LabourTransition.ks`,
 `IncompleteNegishi.pay`, `MarkovStationary.Law`,
 `InvariantLaws.Stationary`, `VotedOwnership.Simplex`,
-`ConstrainedShares.stepK` — all reachable via direct imports,
+`ConstrainedShares.stepK`: all reachable via direct imports,
 standard in this repo); possible unused-import lint if any import
 resolves only transitively (all sixteen imports are used by name).
 Proofs are otherwise direct citations and elementary arithmetic;

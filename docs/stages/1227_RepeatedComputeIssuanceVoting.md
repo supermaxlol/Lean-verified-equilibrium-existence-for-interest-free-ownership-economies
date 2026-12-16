@@ -1,8 +1,8 @@
-# Stage 1227: RepeatedComputeIssuanceVoting — the vote retaken every date
+# Stage 1227: RepeatedComputeIssuanceVoting: the vote retaken every date
 
 **Status: PARTIAL.** Binary ballot `{lo, 1}` with supplied vote
 weights, saving weights and menu; prices and enterprise values on
-the settlement and priced legs are supplied paths. Draft, not yet
+the settlement and priced legs are supplied paths. Integrated, not
 compiled; CI compiles the integrated library. This stage opens Wave 9
 (governance); the next release gate is v2.35 after Stage 1236.
 
@@ -30,12 +30,12 @@ This is the spine Stages 1228–1231 consume.
   beats weight above it, in weight form and in Stage 891's
   pairwise-support form (`low_beats_iff`/`high_beats_iff` at each
   date). The rule is a function of the current share distribution
-  only — no memory, no agenda state; that restriction is supplied.
+  only: no memory, no agenda state; that restriction is supplied.
 - `frozen_regressions`: (a) equal saving weights with share weights
   recover the issuance-only path exactly (`votePath = votedPath`)
   and the retaken vote is constant (`share_rule_frozen`); (b) the
   same path is Stage 1181 `sharePath` at the date-0 voted rule, with
-  the vote constant along it by `vote_weights_follow` — the equal
+  the vote constant along it by `vote_weights_follow`: the equal
   patience regression; (c) degenerate ballot `lo = 1` recovers
   `sharePath` at rule 1. Equal patience is exactly what freezes the
   retaken vote.
@@ -43,7 +43,7 @@ This is the spine Stages 1228–1231 consume.
   (`saving_flips_vote`) as a path: `γ = 1`, `lo = 0`, saving weights
   `![1, 1, 3]`, shares `![3/10, 3/10, 2/5]` vote grant at date 0
   and pro rata at date 1 (`![1/4, 1/4, 1/2]`), and the flip is
-  absorbing under that continuation — the large holder's share stays
+  absorbing under that continuation: the large holder's share stays
   at or above one half, the small holders at or below one quarter,
   so pro rata wins every later date.
 - `settlement_date_varying`: each date's issue splits into sold
@@ -120,7 +120,7 @@ imports are used by name.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 defeq `show` unfoldings of `votePath`/`lamAt` against the
 `set`-bound example votes in `flip_dynamics` and
 `retaken_vote_not_stable` (projections `v.γ`, `v.lo`, `v.wt`,

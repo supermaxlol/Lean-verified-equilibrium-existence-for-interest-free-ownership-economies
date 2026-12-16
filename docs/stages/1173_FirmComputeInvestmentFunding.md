@@ -1,8 +1,8 @@
-# Stage 1173 — Firm compute investment funded
+# Stage 1173: Firm compute investment funded
 
 Module: `formal/FirmComputeInvestmentFunding.lean`
 Namespace: `FirmComputeInvestmentFunding`
-Status: **PARTIAL**
+Status: **PARTIAL**. Subscriptions are defined as allocated saving plus retained reserve. Allocation and reserve are supplied. Household choice is not derived.
 
 Stage 1147 derived compute investment and Stage 1149 gave one firm a dated
 budget, but Stage 1140's subscriptions `S` were supplied and Stage 1130's
@@ -66,14 +66,14 @@ stage proves funding, not motive.
 
 ## Status and limits
 
-PARTIAL: identity, derived subscriptions and fundability are closed, but the
+PARTIAL: identity, defined subscriptions and fundability are closed, but the
 saving allocation and distribution policy are supplied, no subscription
 market clears (Stage 1207), and joint clearing is Stage 1174. The headline
 consolidation assumes aggregate operator cash is unchanged across the date
 and finance-in is exactly the allocated saving; relaxing either adds a
 cash-change term to the identity rather than changing its content.
 
-Compile status: draft, compiled in the library; CI is
+Compile status: integrated, compiled in the library; CI is
 the integrated library build. A stub-signature check of the exact module body (cited
 results as axioms with their checked signatures) compiled clean with no
 warnings; residual risk is real-import signature drift only. Manifest,

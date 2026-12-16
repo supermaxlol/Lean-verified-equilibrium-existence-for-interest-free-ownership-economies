@@ -1,4 +1,4 @@
-# Stage 1223: ComputeEscrowReserveWaterfall — three containers, one accounting
+# Stage 1223: ComputeEscrowReserveWaterfall: three containers, one accounting
 
 **Status: PARTIAL.** The join is proved for the stated containers: one
 enterprise, supplied escrow terms, gate list, role holders, consent and
@@ -6,7 +6,7 @@ settled-transfer evidence predicates, dated budget lines, reserve-first
 parameters, waterfall dues and priority order, and owner shares.
 Custody and authentication of gate decisions are outside the model, as
 the escrow headers state; who sets the gate list, quorum and deadlines,
-and how those rules are amended, is Wave 9 governance. Draft, not yet
+and how those rules are amended, is Wave 9 governance. Integrated, not
 compiled; CI compiles the integrated library.
 
 ## What is proved
@@ -18,7 +18,7 @@ release boundary with no double counting: escrowed cash is not reserve,
 reserve is not distributable, waterfall payments exhaust receipts
 exactly once.
 
-- `EscrowReserveState` / `seedBudget`: the joined state — terms, initial
+- `EscrowReserveState` / `seedBudget`: the joined state: terms, initial
   cash, escrow state, post-release budget, escrow validity, and the join
   equations `budget.cash0 = operating`, `budget.reserve0 = operating`.
   Released operating cash seeds opening cash and opening reserve each
@@ -124,5 +124,5 @@ gate blocking, and the two negative boundaries.
 - Not claimed: escrow gating is welfare-superior, any particular gate
   list is right, release implies later solvency (that is the dated
   budget's cumulative condition), or custody/authentication of gate
-  decisions. Manifest/lakefile/axiom-log entries follow CI confirmation
+  decisions. Manifest, lakefile and axiom log entries are integrated
   at the wave boundary.

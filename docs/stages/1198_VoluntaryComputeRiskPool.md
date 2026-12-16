@@ -1,4 +1,4 @@
-# Stage 1198 — Voluntary compute risk pool
+# Stage 1198: Voluntary compute risk pool
 
 Module: `formal/VoluntaryComputeRiskPool.lean`
 Namespace: `VoluntaryComputeRiskPool`
@@ -34,8 +34,8 @@ pool-size trade-off, and the two NEGATIVE boundaries.
 - `participation_iff_premium_bound` (in expectation): for a
   full-insurance payout lifting income to floor `F` in every state,
   participation is exactly the premium bound `E u(y) ≤ u(F - prem)`.
-  At the actuarially fair premium — the Stage 1197 state-price value
-  `priceOf μ pay` — every concave-utility member participates
+  At the actuarially fair premium: the Stage 1197 state-price value
+  `priceOf μ pay`: every concave-utility member participates
   (`RiskWelfare.pooling_gain`, Jensen).
 - `pool_funds_floor_iff` (statewise): with payouts equal to member
   shortfalls below `F`, every member reaches at least `F` in every
@@ -62,7 +62,7 @@ pool-size trade-off, and the two NEGATIVE boundaries.
   maximiser over `Finset.Icc 1 N`. No closed form claimed.
 - `voluntary_pool_excludes_worst_risks` (NEGATIVE, in expectation):
   two types with expected payouts `a < b` at the pooled break-even
-  premium `(a+b)/2` — the low-risk type violates participation and
+  premium `(a+b)/2`: the low-risk type violates participation and
   exits, the high-risk type participates, and after the exit any
   premium the low type would have accepted is below the `b` needed to
   fund the remaining pool. Risk-rated premiums restore participation
@@ -105,7 +105,7 @@ pool-size trade-off, and the two NEGATIVE boundaries.
 6. **Pool-size maximiser over `Icc 1 N`.** `share 0` is degenerate
    (division by zero), so the finite range starts at `1`.
 7. **Stage 1197 import.** `StateContingentComputeClaims` was
-   draft-only when this stage was drafted; integrate 1197 before
+   local-only when this stage was written; integrate 1197 before
    1198 so the import resolves. Only `priceOf` is used.
 
 ## Limits

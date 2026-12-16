@@ -1,4 +1,4 @@
-# Stage 1186 — EndogenousReproducingEconomy (capstone)
+# Stage 1186: EndogenousReproducingEconomy (capstone)
 
 **Label: PARTIAL** as a model (Cobb-Douglas, deterministic, conditional
 parameter region, unit-labour normalisation, supplied consistency rows
@@ -35,7 +35,7 @@ wedge, complementary slackness).
 - `welfare`: intratemporal CRRA optimality of the compute bundle and
   wedge accounting (positive wedge forces zero wealth). Intertemporal
   welfare against the stationary state is not claimed.
-- `boundaries`: NEGATIVE bundle by citation — 1177 fixed share, 1178
+- `boundaries`: NEGATIVE bundle by citation: 1177 fixed share, 1178
   log not generic, 1179 fixed labour, 1180 ownership not insurance,
   1181 no interior stationary distribution, 1182 supplied allocation,
   1184 stationary not free, 1185 clearing not stability, 1146 owners
@@ -56,15 +56,15 @@ wedge, complementary slackness).
 | Endogenous households: labour | proved, aggregate supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
 | Endogenous households: portfolio allocation | proved | 1182 return equalisation + interior optimum |
 | Endogenous households: worker saving feedback | proved (dated), not bound into stationary tuple | 1180 `saving_feedback`, `worker_policy` |
-| No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_equilibrium` (landed), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
+| No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_equilibrium` (integrated), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
 | Endogenous firms: compute input demand | proved | 1169 firm-optimal demand in clearing |
 | Endogenous firms: dispatch/clearing of operators | proved at predecessor level, not re-joined | 1154/1155 stand separately; not fields of `Wave4Eq` |
 | Ownership issuance/retained/distributions/claims | proved at predecessor level; distribution supplied | 1126/1144/1181/1182; shares, patience types and aggregate patience supplied to 1184 |
 | Financing from actual saving + retained, no debt, no external inflow | proved | 1173 funding identity in 1184; `acceptance_tests` |
 | Joint clearing goods/labour/compute | proved | 1174 `JointClearing` field; spending = Euler share derived |
 | Positive stationary reproduction path | proved | 1184 `stationary_exists`, aggregates unique |
-| Dynamic consistency | proved for landed margins | 1185 via `dynamic_leg`; borrowing wedge cited in `no_borrowing_boundary`, binding to dated leg supplied |
-| Convergence to stationary state | **partially proved / binding deferred** | 1185 leg limits via `convergence_leg`; identification of limits with the 1184 tuple not yet proved |
+| Dynamic consistency | proved for integrated margins | 1185 via `dynamic_leg`; borrowing wedge cited in `no_borrowing_boundary`, binding to dated leg supplied |
+| Convergence to stationary state | **partially proved / binding deferred** | 1185 leg limits via `convergence_leg`; identification of limits with the 1184 tuple not proved |
 | Worked example, explicit parameters | proved | `worked_example_wave4` |
 | Verification: joint compile, axiom audit, fresh full build, manifest | release gate | not a theorem; run at freeze |
 
@@ -95,10 +95,10 @@ identities, acceptance properties, worked-example values, boundaries.
 ## Design corrections
 
 1. The design sketched `ReproducingEconomy` extending Stage 1176's
-   `ProductiveComputeEq`. The landed Stage 1184 `Wave4Eq` is strictly
+   `ProductiveComputeEq`. The integrated Stage 1184 `Wave4Eq` is strictly
    richer (partial depreciation, CRRA, chosen hours, distribution,
    portfolio) and is what the structure wraps.
-2. Stage 1183 has landed (`NoBorrowingComputeEquilibrium`:
+2. Stage 1183 is integrated (`NoBorrowingComputeEquilibrium`:
    `kkt_equilibrium`, `constraint_wedge`,
    `unconstrained_euler_false`) and is imported here;
    `no_borrowing_boundary` cites its NEGATIVE leg. The remaining
@@ -110,14 +110,14 @@ identities, acceptance properties, worked-example values, boundaries.
    with binding to the Stage 1184 tuple explicitly deferred there.
    The capstone therefore does not claim convergence to the stationary
    tuple; that identification is an open binding step, scored above.
-4. Welfare is stated at landed strength (intratemporal optimality +
+4. Welfare is stated at integrated strength (intratemporal optimality +
    wedge accounting), not transition-versus-stationary utility
    comparison, which binds with Stage 1183's plans.
 
 ## Not claimed
 
 Stochastic risk (Wave 5), incomplete markets (Wave 6),
-subscription-market clearing (Wave 7 — funding identity plus portfolio
+subscription-market clearing (Wave 7: funding identity plus portfolio
 allocation is the Stage 1186 standard), ESC settlement generality
 (Wave 8; B1–B3 compute instance stands separately), governance
 dynamics (Wave 9), general existence (Stage 1244), endogenous growth

@@ -1,4 +1,4 @@
-# Stage 1163 — LongRunComputeIndustryEquilibrium
+# Stage 1163: LongRunComputeIndustryEquilibrium
 
 **Status: PARTIAL.** Symmetric/boundary existence exact; asymmetric
 existence with binding shared inputs conditional on Stage 1160's
@@ -8,7 +8,7 @@ equilibrium existence.
 
 ## What is proved
 
-- `LongRunEq`: stationary representative — clearing at capacity (full
+- `LongRunEq`: stationary representative: clearing at capacity (full
   regime, resolved by definition: zero economic profit with `u > 0`
   forces `p = c + u > c`, so capacity binds and capacity rent funds
   reproduction), replacement-exact additions, zero economic profit
@@ -22,7 +22,7 @@ equilibrium existence.
   inputs, `p* = c + u`, `Ktot* = M / (c + u)`, any nonnegative split.
 - `nash_gap_exact`: Stage 1161 finite-`n` Nash total falls short of
   `Ktot*` by exactly `M / (n * (c + u))`. No limit invoked; Stage 1161
-  is not imported (not yet landed in `formal/`), the gap is stated
+  is not imported (integrated but not imported here; binding is OPEN in `formal/`), the gap is stated
   arithmetically against its formula.
 - `long_run_aggregate_unique`: aggregates pinned, split free.
 - `replacement_funded_in_long_run`: rent funds replacement/holding
@@ -54,4 +54,4 @@ with binding inputs beyond the Stage 1160 interface, dated
 stationarity re-proof (Stage 1155), dynamic stability beyond the
 Stage 1162 boundary.
 
-Compile status: draft, compiled in the library; CI compiles the integrated library.
+Compile status: integrated, compiled in the library; CI compiles the integrated library.

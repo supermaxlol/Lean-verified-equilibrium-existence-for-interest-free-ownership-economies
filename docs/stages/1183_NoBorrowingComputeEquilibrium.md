@@ -1,4 +1,4 @@
-# Stage 1183 — Equilibrium with no-borrowing constraints
+# Stage 1183: Equilibrium with no-borrowing constraints
 
 Module: `formal/NoBorrowingComputeEquilibrium.lean`
 Namespace: `NoBorrowingComputeEquilibrium`
@@ -28,7 +28,7 @@ pattern; general existence is Stage 1244), Stage 1182 claim prices.
 threshold, exact wedge accounting, debt-free funding with constraints
 binding, recovery of the Stage 1182 allocation in the relaxation
 limit. Stages 1180 (worker-saving feedback) and 1181 (share dynamics)
-are not landed and not imported; those citations are deferred.
+are integrated but not imported here; binding is OPEN and not imported; those citations are deferred.
 
 ## Results
 
@@ -63,6 +63,6 @@ are not landed and not imported; those citations are deferred.
 
 Equilibrium construction from primitives (Stage 1244), stationary
 state (Stage 1184), CRRA wedge accounting beyond the log case,
-worker-saving price feedback (Stage 1180, not landed), share dynamics
-under constraints (Stage 1181, not landed), any number about a real
+worker-saving price feedback (Stage 1180, integrated but not imported here; binding is OPEN), share dynamics
+under constraints (Stage 1181, integrated but not imported here; binding is OPEN), any number about a real
 economy.

@@ -1,8 +1,8 @@
-# Stage 1218: EndogenousComputeEvidenceQuality — evidence quality as a choice
+# Stage 1218: EndogenousComputeEvidenceQuality: evidence quality as a choice
 
 **Status: PARTIAL.** One test, supplied cost schedule and linear error
 technology; multi-test design and strategic metering named open (Stage
-1221 covers attester correlation, not meter design). Draft, not yet
+1221 covers attester correlation, not meter design). Integrated, not
 compiled; CI compiles the integrated library.
 
 ## What is proved
@@ -12,8 +12,8 @@ but the metering deciding recognition was supplied. Here quality `σq`
 (renamed at the boundary: not CRRA `σ`) is chosen at a supplied cost
 schedule, moving Stage 821's false-accept rate `al a σq = a (1 - σq)`
 and false-reject rate `be b σq = b σq`. Receipts are B1's single-book
-`RecognisedReceipts.receipts` — Stage 1217's multi-contract ledger is
-not yet landed, so the join is stated against B1/B2, as the design
+`RecognisedReceipts.receipts`: Stage 1217's multi-contract ledger is
+integrated but not imported here; binding is OPEN, so the join is stated against B1/B2, as the design
 allowed. Recognised ≠ settled ≠ cash; recognition is not truth.
 
 - `quality_moves_receipts`: expected accepted claims fall in `σq`,
@@ -21,17 +21,17 @@ allowed. Recognised ≠ settled ≠ cash; recognition is not truth.
   false-accept exposure `price * al a σq` falls (`rates`); accuracy
   monotone in each error rate separately (`accuracy_mono_alpha/beta`),
   perfect only at zero rates (`perfect_test`). Opposite signs on
-  receipts — quality is not "more revenue".
+  receipts: quality is not "more revenue".
 - `optimal_quality_exists`: Stage 824 `best_exists` at the linear
   family (feasible = deterring tests have a floor-numerator
   maximiser); net evidence value attains its maximum on `[0, 1]`
-  under continuous cost; Stage 821 closed form is a corner — `sstar`
+  under continuous cost; Stage 821 closed form is a corner: `sstar`
   is `1` or the IC floor `s0 a B k`, deterring and floor-maximal
   (`evidence_equilibrium`). No interior claim in general.
 - `quality_deterrence_joint`: at/above `s0 a B k` false-job gain
   nonpositive (`ic_of_strict`); below the floor strictly positive;
   least deterring penalty `al a σq * B / (1 - al a σq)`
-  (`least_penalty_eq`) rises as quality falls — exact exchange rate.
+  (`least_penalty_eq`) rises as quality falls: exact exchange rate.
   Undeterred dishonest excess positive (`dishonest_excess`).
 - `quality_buffer_tradeoff`: smaller/later net receipts need weakly
   larger buffer (`bufferNeeded_antitone`,
@@ -86,4 +86,4 @@ quality–penalty exchange rate, financeability dependence, incidence.
 - Interior optimum only under stated curvature of `cost`; not claimed.
 - Who should pay for evidence is governance (Wave 9); incidence given
   the assignment is what is proved.
-- Manifest/lakefile/axiom-log entries follow CI confirmation.
+- Manifest, lakefile and axiom log entries are integrated.

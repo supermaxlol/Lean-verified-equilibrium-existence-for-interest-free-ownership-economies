@@ -1,4 +1,4 @@
-# Stage 1194 — Compute income risk sharing
+# Stage 1194: Compute income risk sharing
 
 Module: `formal/ComputeIncomeRiskSharing.lean`
 Namespace: `ComputeIncomeRiskSharing`
@@ -7,7 +7,7 @@ Status: **PARTIAL**
 Wave 5 (stochastic ownership economy, milestone C). The retained
 NEGATIVE line of the wave is that ownership shares do not insure wage
 risk. This stage proves what would share compute-economy income risk —
-state-contingent transfers and nonlinear default-free contracts — and
+state-contingent transfers and nonlinear default-free contracts: and
 where the boundary lies. Contract statements are *statewise*, welfare
 comparisons are *in expectation* under a supplied law, and no
 almost-sure claim is made (Wave 5 has no measure on histories).
@@ -50,7 +50,7 @@ Nothing about the shock law is derived.
   `reserve_backed_floor_zero_default`,
   `reserve_floor_capacity_boundary`); a two-state example solvent in
   expectation (Stage 1192 `ExpectedSolvent`) is still short in the bad
-  state — expected funding does not fund the floor.
+  state: expected funding does not fund the floor.
 - `log_benchmark` (in expectation): proportional-to-shares sharing is
   efficient for log households under a common belief (Stage 1046
   `equilibrium_efficient`), and is a knife-edge: at curvature `σ ≠ 1`
@@ -64,19 +64,19 @@ Nothing about the shock law is derived.
   example has strictly positive wage–dividend covariance, and comoving
   wages and dividends make the consumption gap exceed the wage gap.
 - `constant_income_no_risk` (regression): constant income, zero
-  transfers, constant consumption — the deterministic economy as the
+  transfers, constant consumption: the deterministic economy as the
   degenerate case.
 
 ## Design corrections / deviations
 
-1. **Stage 1193 not landed.** No `StochasticWorkerOwnerGEPartialDepreciation`
-   module in `formal/` and no draft in `drafts/1193/` at drafting time,
+1. **Stage 1193 integrated but not imported here; binding is OPEN.** No `StochasticWorkerOwnerGEPartialDepreciation`
+   module in `formal/` and no integrated in `integrateds/1193/` at integrateding time,
    so the design's "1193 income processes" import could not be honoured.
    The income process enters as a supplied object (`Income`) and the
    insurability criterion is stated for an arbitrary wage process; when
    1193 lands, its wage/dividend processes instantiate `w` and `y`
    directly. The complementarity with
-   `ownership_does_not_insure_wage_risk` is therefore stated, not yet
+   `ownership_does_not_insure_wage_risk` is therefore stated, not
    joined by import.
 2. **`Balanced` drops the design's law argument.** The design wrote
    `Balanced (μ : S → ℝ) (τ)` but balance is statewise and `μ` was

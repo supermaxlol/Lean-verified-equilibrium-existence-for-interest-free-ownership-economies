@@ -24,6 +24,7 @@ import ComputeReplacementPolicy
 import StrategicIssuance
 
 /-!
+Status: PARTIAL. Clearing predicate has no price. Price existence and accounting assembly are separate. Clearing at clearing prices with price derived allocations is not proved.
 # Multi-project compute portfolio equilibrium (Stage 1216)
 
 Wave 7 endogenised the financing of one compute project at a time:
@@ -241,7 +242,7 @@ theorem multi_project_clearing_exists [Nonempty ι]
 projects: aggregate goods plus compute investment equals
 aggregate saving plus aggregate retained cash, aggregate
 subscribed funds equal aggregate sought funds, and secondary
-trades between households net to zero in aggregate funding — no
+trades between households net to zero in aggregate funding: no
 positive top-up to aggregate compute investment is funded by
 secondary volume, however large (Stage 1213). Primary and
 retained channels only; the channels are never summed without

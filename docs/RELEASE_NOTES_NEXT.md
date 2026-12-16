@@ -139,3 +139,16 @@ Stage 1143 no longer claims a collusion model. Stage 1136 no longer claims a bot
 ## Changed statements, stages 1100 to 1146
 
 No Lean hypothesis or conclusion was changed. Labels and prose only.
+
+## Priority 0 notes and stale text, stages 1147 to 1246
+
+Stage 1167 remains PROVED for the production function objective only.
+Stage 1181 remains PARTIAL with its NEGATIVE preserved.
+Stage 1244 remains NEGATIVE-superseded and VACUOUS. Existence is OPEN.
+Stage 1246 is a characterisation for a supplied equilibrium path. Existence is OPEN.
+Stages 1155, 1156, 1173, 1180, 1185, 1210, 1216 and 1226 remain PARTIAL with supplied inputs named at the top of each note.
+Integrated but not imported bindings remain OPEN for later composition batches.
+
+## Changed statements, stages 1147 to 1246
+
+No Lean hypothesis or conclusion was changed. Labels and prose only.

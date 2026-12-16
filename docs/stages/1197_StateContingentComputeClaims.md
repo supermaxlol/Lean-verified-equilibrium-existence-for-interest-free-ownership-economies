@@ -1,4 +1,4 @@
-# Stage 1197 — State-contingent compute claims
+# Stage 1197: State-contingent compute claims
 
 Module: `formal/StateContingentComputeClaims.lean`
 Namespace: `StateContingentComputeClaims`
@@ -12,7 +12,7 @@ claim costs at an interior optimum, which transfers trading can
 implement, and where the boundary lies. Payoff, span and default
 statements are *statewise*; price-versus-expected-payoff comparisons
 are *in expectation* under a supplied law; no almost-sure claim is
-made. Stage 1195's stationary law has landed but no leg here needs it:
+made. Stage 1195's stationary law is integrated but no leg here needs it:
 beliefs `π` and the law `μ` are supplied, and a stationary law can
 instantiate them later without restatement.
 
@@ -41,7 +41,7 @@ the two NEGATIVE boundaries.
   (`clearing_every_history`).
 - `wage_insurance_priced` (statewise + price): the floor claim lifts
   wage income to exactly `max (w s) F`; its premium is positive iff
-  some positive-price state has wage below the floor — insurance is
+  some positive-price state has wage below the floor: insurance is
   bought, not free. Necessity retained from Stage 1194: any transfer
   holding consumption constant across two states moves by minus the
   wage difference.
@@ -109,7 +109,7 @@ the two NEGATIVE boundaries.
    `F - w s` which removes all wage variation. The necessity leg and
    the covariance leg cite the full transfer; the priced instrument is
    the floor claim. Flagged in the module doc.
-5. **Stage 1195 landed, not joined.** The design predates
+5. **Stage 1195 integrated, not joined.** The design predates
    `StationaryDistributionComputeGE` landing in `formal/`. No leg of
    1197 needs a stationary law; `π`/`μ` remain supplied so 1195 can
    instantiate them later without restatement.

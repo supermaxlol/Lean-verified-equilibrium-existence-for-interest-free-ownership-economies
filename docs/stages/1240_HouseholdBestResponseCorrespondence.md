@@ -1,4 +1,4 @@
-# Stage 1240: HouseholdBestResponseCorrespondence — household demand, portfolio and saving as correspondences
+# Stage 1240: HouseholdBestResponseCorrespondence: household demand, portfolio and saving as correspondences
 
 **Status: PARTIAL.** Correspondences with proved properties on
 truncated domains only. CRRA demand uniqueness is open (not claimed
@@ -41,7 +41,7 @@ the explicit forms make direct proofs shorter).
   `corner_characterisation`); nonempty, convex, sequential closed
   graph in `(Rg, Rc)` proved directly from the value-difference
   identity `(Rg - Rc) * (y - x)`; interior split optimal iff
-  returns equalise — the equation Stage 1242 must solve.
+  returns equalise: the equation Stage 1242 must solve.
 - `savingBR_continuous`: saving share continuous in gross return
   on `R ≥ Rmin > 0` (rpow form, new proof via
   `ContinuousOn.rpow_const`); Euler identification in Stage 1178
@@ -78,7 +78,7 @@ the explicit forms make direct proofs shorter).
    (design allowed encodings to be fixed at implementation), and
    `demandBR_corner_artefact` exhibits the corner membership that
    forces it. Without the clause the value would be two-point and
-   non-convex at those parameters — exactly what Stage 1244 cannot
+   non-convex at those parameters: exactly what Stage 1244 cannot
    use.
 2. **`σ = 1` CRRA recovery is membership, not set equality.**
    Stage 1178 utility at `σ = 1` divides by `1 - σ = 0` and is
@@ -90,7 +90,7 @@ the explicit forms make direct proofs shorter).
    definitions; the CRRA set needs a name for the membership
    statement), keeping 12 declarations: 4 definitions, 8 theorems.
 4. **Price box stated locally.** Stage 1238 `PriceBox`/`Truncation`
-   not yet landed, so the box is `Set.Icc pmin pmax` with
+   integrated but not imported here; binding is OPEN, so the box is `Set.Icc pmin pmax` with
    `0 < pmin` hypothesis, in `PriceBox` form; slots onto Stage
    1238 without restatement.
 5. **Direct topology, no `MaximumTheorem` import** (design
@@ -116,7 +116,7 @@ number.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 anonymous-constructor membership in the setOf-defined
 correspondences (projection reduction on pair literals);
 `ContinuousOn.prodMk` name/form and the `show` unfoldings of

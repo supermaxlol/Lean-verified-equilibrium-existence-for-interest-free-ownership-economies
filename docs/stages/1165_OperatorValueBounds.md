@@ -1,4 +1,4 @@
-# Stage 1165 — Operator value bounds
+# Stage 1165: Operator value bounds
 
 Module: `formal/OperatorValueBounds.lean`
 Namespace: `OperatorValueBounds`
@@ -57,4 +57,4 @@ PARTIAL: composition, costs and wave prices supplied, not derived from entry
 or dispatch; no priced obsolescence risk before arrival; replacement choice
 after a wave is Stages 1150/1161. `HeterogeneousComputeOperators` is imported
 for the unit-cost reading of `u v` but no 1153 name is cited in proofs —
-drop at integration if lint flags the unused import.
+drop in the integrated library if lint flags the unused import.

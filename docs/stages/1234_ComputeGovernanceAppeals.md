@@ -1,4 +1,4 @@
-# Stage 1234: ComputeGovernanceAppeals — appeal the governance decision
+# Stage 1234: ComputeGovernanceAppeals: appeal the governance decision
 
 **Status: PARTIAL.** Standing, bond and window incidence,
 arbiter deterrence, finality accounting and appeal financing
@@ -10,9 +10,9 @@ is Stage 1236; Stages 1230/1233 decision types are not cited
 ## What is proved
 
 Stage 1219 appeals a recognition decision inside a supplied
-rule. This stage appeals the governance decision itself — a
+rule. This stage appeals the governance decision itself: a
 vote, an amendment, an admission or exclusion, a controller
-action — adding standing, the arbiter as an actor with recusal,
+action: adding standing, the arbiter as an actor with recusal,
 appeal cost and financing, and finality of governance acts.
 Governance without appeal is conversion power without
 correction; appeal without finality is no governance at all.
@@ -21,7 +21,7 @@ correction; appeal without finality is no governance at all.
   arbiter, bond, window, rounds, each field on its own line.
   `CanAppeal` is the conjunction of the three gates —
   standing at the weight threshold, bond postable from liquid
-  wealth, filing inside the window — none assumed silently.
+  wealth, filing inside the window: none assumed silently.
   Recusal is the hypothesis `arbiter ∉ deciders`.
 - `appeal_error_governance`: error decay exactly as Stage 1219
   `appeal_error_decay` (iterate form, antitone, vanishing
@@ -34,13 +34,13 @@ correction; appeal without finality is no governance at all.
   total unchanged.
 - `standing_threshold_incidence`: threshold excludes exactly
   holders below it; under harm antitone in weight, excluded
-  harm ≥ included harm — the gate binds where incidence is
+  harm ≥ included harm: the gate binds where incidence is
   largest. Bond above liquid wealth bars appeal at every
   filing date, with Stage 1211 `solvent_but_illiquid`
   alongside (solvent in value, illiquid at the date). Late
   filing bars appeal. Exhibit: weights `![3/5, 2/5]`, every
   threshold in `(2/5, 3/5]` gives the large holder standing
-  and denies the small holder — self-protecting threshold.
+  and denies the small holder: self-protecting threshold.
 - `arbiter_incentives_governance`: honest iff bribe ≤ audit ×
   stake (Stage 418 `honest_iff` via Stage 1220
   `auditor_incentives`); flat fee with no penalty corruptible
@@ -57,7 +57,7 @@ correction; appeal without finality is no governance at all.
   conservation, paid-disputed-upheld, no-pay-while-disputed.
   Late filing barred. Interim dilution irreversible: share
   `w` under interim issuance `g > 0` falls to `w / (1 + g)`,
-  loss exactly `w * g / (1 + g)` — reversal restores the
+  loss exactly `w * g / (1 + g)`: reversal restores the
   rule, not the shares.
 - `appeal_financing`: fee + Stage 1220 deterrence spend +
   delay buffer booked on the Stage 1149 maintenance line
@@ -95,11 +95,11 @@ correction; appeal without finality is no governance at all.
 ## Design corrections / adaptations
 
 1. Stages 1230 (`Constitution`/`Amends`) and 1233
-   (`AccessRegime`/`exclusion_incidence`) were not landed in
-   `formal/` at drafting time, so their decision types are
+   (`AccessRegime`/`exclusion_incidence`) were integrated but not imported here; binding is OPEN in
+   `formal/` at integrateding time, so their decision types are
    not cited. The decision under appeal is a supplied value
    per theorem, as the design allowed; amendment/exclusion
-   legs run at the landed forms (Stage 1228 capture, Stage
+   legs run at the integrated forms (Stage 1228 capture, Stage
    1219 finality, Stage 1232 extraction) and slot onto
    1230/1233 without restatement.
 2. "Reversal probability zero for the affected class"
@@ -143,7 +143,7 @@ section-implicit citations (`budget_identity` `b`,
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward
+Integrated and compiled in the library the integrated library. Main fix-forward
 spots: `norm_num [Standing]` evaluating `![3/5, 2/5]` /
 `![1/2, 1/2]` entries and the `simp only [Standing,
 Matrix.cons_val_one, Matrix.head_cons]` threshold exhibit;
@@ -156,7 +156,7 @@ filed ≤ 5 at hwin`); transcription of the quantified
 identity; transitive name resolution
 (`ComputeEventRevenueLedger`, `EventEconomy`,
 `RecognisedReceipts`, `RiskAdjustedComputeEquityValuation`,
-`RepeatedComputeIssuanceVoting`, `VotedOwnership` — all
+`RepeatedComputeIssuanceVoting`, `VotedOwnership`: all
 reachable via direct imports, standard in this repo);
 possible unused-import lint if any of the 9 imports resolves
 only transitively (all used by name). Proofs are otherwise

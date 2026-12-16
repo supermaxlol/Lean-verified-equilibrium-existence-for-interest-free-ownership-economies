@@ -16,6 +16,7 @@ import HouseholdPortfolioComputeEquilibrium
 open scoped BoundedContinuousFunction
 
 /-!
+Status: PARTIAL. Issue price transfer arithmetic uses a supplied value. Stage 1208 value leg is not derived. Instantiation into Stage 1208 is OPEN.
 # Risk-adjusted compute equity valuation (Stage 1210)
 
 Through Stage 1203 compute equity has a cash flow (Stage 1126), state
@@ -108,12 +109,12 @@ NEGATIVE boundaries.
   risk (Stage 1190 `no_statewise_return_equalisation`): no single
   allocation is optimal in both a state where goods dominate and a
   state where compute dominates. Equalisation holds only in the
-  state-price-weighted form proved here — the correct Euler form at
+  state-price-weighted form proved here: the correct Euler form at
   market value.
 * `expected_discounting_overstates` (NEGATIVE, in expectation):
   discounting expected cash flow at the safe factor `β` overstates
   equity value whenever cash flow covaries negatively with marginal
-  utility — positively with income — by exactly `-β * cov μ cf g`.
+  utility: positively with income: by exactly `-β * cov μ cf g`.
   Naive discounted-cash-flow valuation is biased, and the direction
   and size of the bias are proved, not asserted.
 * `value_not_liquidity` (NEGATIVE): strictly positive state-price
@@ -249,7 +250,7 @@ cash flow plus `cov μ (ownerClaim p q δh c B) g` (Stage 1197
 cost legs are state-independent. Nonpositive covariance prices equity
 at or below expected cash flow, nonnegative at or above; with
 nonnegative stock, a compute price covarying nonpositively with
-marginal utility — paying in high-income states — is discounted. -/
+marginal utility: paying in high-income states: is discounted. -/
 theorem covariance_discount_signed (μ g p : S → ℝ) (q δh c B : ℝ)
     (hμ : MarkovStationary.Law μ) (hg : ∑ s, μ s * g s = 1) :
     equityValue (fun s => μ s * g s) (ownerClaim p q δh c B)
@@ -358,7 +359,7 @@ theorem book_vs_market (KcV : ι → ℕ → ℝ) (u : ι → ℝ)
 /-- **Fair issue price anchor.** Issuing `n` new claims at price `π`
 against pre-issue market value `V` over `N` existing claims gives
 subscribers signed gain `n * (V - N * π) / (N + n)`: zero at the fair
-price `π = V / N`, strictly negative above it — issuing at a stale
+price `π = V / N`, strictly negative above it: issuing at a stale
 book mark above market value transfers wealth to existing owners, who
 gain exactly the opposite amount. This derives the pre-issue value
 leg Stage 1208 takes as supplied. -/
@@ -389,8 +390,8 @@ theorem issue_price_anchor (V N n π : ℝ) (hN : 0 < N) (hn : 0 < n) :
     ring
 
 /-- **Return decomposition at market value.** Value is additive over
-cash-flow components at state prices — cash yield plus continuation
-value — and the cash-yield leg is Stage 1126 `owner_return`,
+cash-flow components at state prices: cash yield plus continuation
+value: and the cash-yield leg is Stage 1126 `owner_return`,
 `p / q - δh`, above hurdle `ρ` exactly when `q * (δh + ρ) < p`.
 Statewise return equalisation fails under risk (Stage 1190
 `no_statewise_return_equalisation`): no allocation is optimal in both
@@ -440,7 +441,7 @@ expectation).** At safe discount factor `β > 0` and state prices
 `β * μ s * g s`, equity value is `β * (E_μ[cf] + cov μ cf g)`, so
 naive safe-rate discounting of expected cash flow overstates value by
 exactly `-β * cov μ cf g` whenever cash flow covaries negatively with
-marginal utility — positively with income. The bias is signed and
+marginal utility: positively with income. The bias is signed and
 sized. -/
 theorem expected_discounting_overstates (μ g cf : S → ℝ) (β : ℝ)
     (hβ : 0 < β) (hμ : MarkovStationary.Law μ)

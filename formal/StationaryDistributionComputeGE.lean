@@ -23,7 +23,7 @@ states (Stage 1110) joined to state-contingent aggregates, giving
 stationary means of output, rent, wages, the compute bill, investment
 and depreciation requirement; the two-state closed form; the long-run
 ownership share; tightness of compute capital from the Stage 1190
-invariant band; and the boundaries — non-uniqueness and
+invariant band; and the boundaries: non-uniqueness and
 non-convergence without ergodicity, and mean reproduction without
 solvency.
 
@@ -32,12 +32,12 @@ Quantifier discipline (wave rule): stationary means are
 is *pathwise* (every history), solvency comparisons use the Stage 1192
 quantifiers, and almost-sure language appears only in
 `share_long_run`, where an ergodic measure on histories is supplied as
-in the Stage 638 family — Wave 5 constructs no such measure.
+in the Stage 638 family: Wave 5 constructs no such measure.
 Ergodicity, where claimed, is supplied, never derived.
 
 **Supplied:** the kernel and its stochasticity, the state-contingent
 aggregate processes (output, rent, wage, compute bill, investment,
-stock; the Stage 1193 equilibrium generating them is not yet landed,
+stock; the Stage 1193 equilibrium generating them is integrated but not imported here; binding is OPEN,
 so they enter as supplied processes and every result is conditional on
 them, as in Stage 1194), the replacement policy and band data, the
 ergodic measure and return process in `share_long_run`, patience
@@ -94,7 +94,7 @@ laws and means.
 * `mixture_stationary` (stationary-law): convex mixtures of
   stationary laws are laws and stationary (Stage 1047
   `stationary_convex`), and stationary aggregates are affine in the
-  law — non-uniqueness propagates linearly to means.
+  law: non-uniqueness propagates linearly to means.
 * `stationary_not_unique_not_convergent` (NEGATIVE): the flip kernel
   (`p = q = 1`) has a stationary law but no convergence from any
   start off `1 / 2` (Stage 1049 `flip_boundary`), and a reducible
@@ -102,7 +102,7 @@ laws and means.
   it is not an ergodic regime: "the" long-run distribution does not
   exist without an ergodicity hypothesis.
 * `mean_reproduction_not_solvency` (NEGATIVE): stationary-mean
-  reproduction coexists with positive insolvent mass — mean
+  reproduction coexists with positive insolvent mass: mean
   investment equals mean requirement while the bad state underinvests
   and is insolvent with mass `1 / 2` (Stage 1192
   `expected_solvent_not_pathwise` lifted). Long-run average balance
@@ -120,7 +120,7 @@ Stage 1192 (`ExpectedSolvent`, `LawSolvent`, `PathwiseSolvent`,
 (`sharePath`, `aggPatience`, `patient_concentration`,
 `no_interior_stationary_unequal`, `stationary_distribution`). The
 Stage 1193 aggregates are supplied, not imported: that stage had not
-landed when this module was drafted.
+integrated when this module was written.
 
 **Status: PARTIAL.** Stationary means over shock states are proved,
 but there is no invariant law for compute capital `Kc` on `ℝ`: band
@@ -128,7 +128,7 @@ tightness is not an invariant distribution, and constructing one needs
 Feller/continuity machinery not in the repo (named open, as in Stage
 1132). Uniqueness and convergence hold only under supplied ergodicity
 hypotheses; no convergence rates beyond the two-state gap; the
-aggregate processes are conditional on the unlanded Stage 1193
+aggregate processes are conditional on the integrated but not imported here; binding is OPEN Stage 1193
 equilibrium.
 
 **Not claimed.** A capital invariant law on a continuum; uniqueness or
@@ -201,7 +201,7 @@ theorem stationary_aggregates_exist [Nonempty S] (P : S → S → ℝ)
 
 /-- **Reproduction in mean (stationary-law).** If the state-contingent
 compute stock is stationary in mean under the Stage 1188 outflow
-rates — mean next stock equals mean stock — then mean investment
+rates: mean next stock equals mean stock: then mean investment
 equals mean depreciation requirement. This is an average identity
 only: it does not hold statewise, and it implies neither Stage 1186
 pathwise reproduction nor Stage 1192 pathwise solvency. -/
@@ -275,7 +275,7 @@ theorem two_state_closed_form {p q : ℝ} (h : 0 < p + q) (f : Fin 2 → ℝ) :
 
 /-- **Ownership share in the long run (almost surely, supplied
 ergodic measure).** Under a supplied ergodic measure on histories —
-the Stage 638 interface, not constructed here — the unique highest
+the Stage 638 interface, not constructed here: the unique highest
 long-run log return takes the whole share without contributions
 (`share_one_ae`), and a non-contributor `k` with lower long-run log
 return than `h` vanishes relative to `h` even when other types
@@ -346,7 +346,7 @@ stays in the Stage 1190 invariant band on every history
 (`band_invariant_compute`); under any law, the stationary mean of a
 band-bounded aggregate lies in the band, and in particular the mean
 of the stock itself lies in the band at every date. This is tightness
-stated as band plus bounded means — explicitly not an invariant law
+stated as band plus bounded means: explicitly not an invariant law
 for `Kc` on `ℝ`, which remains open. -/
 theorem band_tightness
     (tech : ComputeTechnologyMarkovShocks.TechShock S)
@@ -439,7 +439,7 @@ theorem mixture_stationary (P : S → S → ℝ) (μ ν : S → ℝ)
 convergent.** The flip kernel (`p = q = 1`) has the stationary law
 `![1 / (1 + 1), 1 / (1 + 1)]` yet the good-state probability converges
 from no start off `1 / 2` (Stage 1049 `flip_boundary`). A reducible
-kernel — the identity on two states — has two stationary laws whose
+kernel: the identity on two states: has two stationary laws whose
 means of the same aggregate are `0` and `1`, so it is not an ergodic
 regime. "The" long-run distribution does not exist without an
 ergodicity hypothesis, which is supplied, never derived. -/
@@ -489,7 +489,7 @@ theorem stationary_not_unique_not_convergent :
     simp at h0
 
 /-- **NEGATIVE: mean reproduction is not solvency (stationary-law vs
-pathwise).** Under the uniform law — stationary for the flip kernel —
+pathwise).** Under the uniform law: stationary for the flip kernel:
 mean investment equals mean depreciation requirement while investment
 in the bad state falls short of requirement, expected cash is
 positive, yet insolvent mass is `1 / 2`, law solvency fails and

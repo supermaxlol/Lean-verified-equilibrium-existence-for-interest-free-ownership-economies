@@ -1,4 +1,4 @@
-# Stage 1184 — Stationary partial-depreciation compute GE
+# Stage 1184: Stationary partial-depreciation compute GE
 
 **Module:** `formal/StationaryPartialDepreciationComputeGE.lean`
 **Status: PARTIAL.** Cobb–Douglas, deterministic, conditional parameter
@@ -32,22 +32,22 @@ shares with `aggPatience βi x = β` (1181), zero compute shortfall
 
 ## Theorems
 
-1. `stationary_aggregates` — closed form positive, bill paid,
+1. `stationary_aggregates`: closed form positive, bill paid,
    `K = kappa · Y`, firm-optimal, Euler exact, prices positive.
-2. `stationary_exists` (headline) — `Wave4Eq` at the closed form, all
+2. `stationary_exists` (headline): `Wave4Eq` at the closed form, all
    legs simultaneously, plus interior portfolio optimum.
-3. `stationary_unique_aggregates` — bill + Euler ratio ⇒ closed form.
-4. `distribution_leg` — 1181: interior stationary distribution under
+3. `stationary_unique_aggregates`: bill + Euler ratio ⇒ closed form.
+4. `distribution_leg`: 1181: interior stationary distribution under
    full sale forces equal patience; issuance floor bounds shares below.
-5. `reproduction_exact_wave4` — both bills funded internally,
+5. `reproduction_exact_wave4`: both bills funded internally,
    `cons + δK + uc·C = Y` (resource cost once), factor incomes
    `(1 − γ)Y`, zero shortfall, zero external inflow.
-6. `regressions` — `δ = 1`: `kappa = αβ`, `betaEff = β/(1 − γ)`;
+6. `regressions`: `δ = 1`: `kappa = αβ`, `betaEff = β/(1 − γ)`;
    `σ = 1`: share `= θ`; `γ = 0`: two-factor output.
-7. `parameter_region_boundary` — `α + γ ≥ 1` kills the wage;
+7. `parameter_region_boundary`: `α + γ ≥ 1` kills the wage;
    `δ·kappa ≥ 1 − γ` leaves no positive consumption; Euler only at
    ratio `kappa`.
-8. `stationary_not_free_wave4` (NEGATIVE) — funds below the two
+8. `stationary_not_free_wave4` (NEGATIVE): funds below the two
    replacement bills ⇒ no internal funding identity at those funds.
 
 ## Supplied vs derived
@@ -56,9 +56,9 @@ Supplied: parameters; distribution primitives `μ, φ, βi, x, m, ℓ` with
 hours aggregating to `L = 1` and share-weighted patience `β`; claim
 price condition `computeReturn δc p ph = 1/β`; `unitCost q a = uc`.
 Derived: full tuple `(K, Kc, C, w, r, cons, savings, retained)` and all
-legs. Stages 1180/1183 were not landed at drafting time, so worker
+legs. Stages 1180/1183 were integrated but not imported here; binding is OPEN at integrateding time, so worker
 saving feedback and borrowing-constraint wedges enter only through the
-supplied consistency hypotheses — deferred, flagged in the module, not
+supplied consistency hypotheses: deferred, flagged in the module, not
 claimed.
 
 ## Design corrections

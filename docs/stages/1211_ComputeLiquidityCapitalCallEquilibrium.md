@@ -1,4 +1,4 @@
-# Stage 1211 — ComputeLiquidityCapitalCallEquilibrium
+# Stage 1211: ComputeLiquidityCapitalCallEquilibrium
 
 **Status: PARTIAL.** One project, one dated need at a time, supplied
 commitment rule and stack ordering. Enforcement, appeals and governance
@@ -8,8 +8,8 @@ of the commitment rule are Waves 8/9.
 
 Through Stage 1210 the compute enterprise can be subscribed (Stage
 1207), valued risk-adjusted (Stage 1210), reserved against (Stage 1199)
-and pooled (Stage 1198), but a dated cash need — upkeep, replacement, a
-shortfall state — has no financing leg of its own. This stage adds it:
+and pooled (Stage 1198), but a dated cash need: upkeep, replacement, a
+shortfall state: has no financing leg of its own. This stage adds it:
 owners under a prior commitment meet a pro-rata capital call, each
 payment capped by that owner's liquid wealth in that state. The
 liquidity stack is reserve first, pool payout second, capital call
@@ -24,55 +24,55 @@ rather than defaults.
 
 ## Results
 
-- `call_clears_iff_liquid` — maximal capped pro-rata payments clear
+- `call_clears_iff_liquid`: maximal capped pro-rata payments clear
   the call exactly when every owner's liquid wealth covers their share
   of the need. Shortfall is exactly the sum of binding liquidity caps,
   `∑ i, max (share i * need - liquid i) 0`, statewise. A
   zero-liquidity owner (the Stage 1183 hand-to-mouth case) pays
   nothing.
-- `liquidity_equilibrium_exists` — an `OwnershipEconomy` with
+- `liquidity_equilibrium_exists`: an `OwnershipEconomy` with
   semistrictly quasi-concave utilities admits a liquid ownership
   equilibrium (`liquid_ownership_equilibrium`) that is individually
   rational against autarky (`liquid_individually_rational`). Exact
   clearing under strict monotonicity is
   `liquid_strict_monotone_clearing`, cited not restated (see
   corrections).
-- `reserve_pool_call_stack` — residual need after reserve and pool
+- `reserve_pool_call_stack`: residual need after reserve and pool
   layers is met exactly when it fits inside capped call capacity. An
   expected-cost-optimal reserve exists (Stage 1199
   `optimal_reserve_exists`) but with positive tail mass leaves
   positive insolvent mass, at most `κ`, and fails law-solvency
   (`expected_cost_optimum_not_solvent`); a pathwise reserve covering
-  every state's loss leaves insolvent mass zero — the price of the
+  every state's loss leaves insolvent mass zero: the price of the
   quantifier. The pool layer pays at most premiums plus pool reserve
   in every state (Stage 1198 `Pool.hfund`).
-- `nonpayment_dilutes` — call payments buy new units at the issue
+- `nonpayment_dilutes`: call payments buy new units at the issue
   price: post-call shares sum to one, a non-payer with positive share
   is strictly diluted when anyone pays, share gains and losses sum to
   zero. Cash-bound forced issuance prices below the no-arbitrage price
   (`CashLimitedIssue.cash_short_price`), so the shortfall is issued at
   a discount to those who pay. Repeated issuance keeps shares on the
   simplex (Stage 1181 `share_dynamics`).
-- `participation_in_commitment` — owners commit exactly when the
+- `participation_in_commitment`: owners commit exactly when the
   commitment benefit covers the state-price value of the call
   obligation (Stage 1197 `priceOf`, additive over components); pool
   participation has the Stage 1198 premium-bound form
   (`participation_iff_premium_bound`); an uncommitted spot call is a
   voluntary subscription and does not clear above saving plus retained
   cash (Stage 1207 `subscriptions_cannot_exceed_saving`).
-- `solvent_but_illiquid` — a budget solvent through the horizon in
+- `solvent_but_illiquid`: a budget solvent through the horizon in
   Stage 1149's cumulative sense (`solvent_iff_cumulative`), with
   strictly positive Stage 1210 equity value (`value_not_liquidity`),
   cannot meet a dated need above reserve plus pool plus callable
   capacity. Liquidity failure is a dated cash event, not a value
   event; free cash is cash less the reserve earmarking.
-- `call_cannot_extract_beyond_liquid` (NEGATIVE) — every payment
+- `call_cannot_extract_beyond_liquid` (NEGATIVE): every payment
   schedule bounded by liquid wealth collects at most aggregate liquid
   wealth; a need above that bound is unmeetable by any schedule,
   penalty or dilution threat. Penalties reallocate shares, they do not
   create cash. Capped payments never exceed the need; capped capacity
   never exceeds aggregate liquid wealth.
-- `calls_fail_together` (NEGATIVE) — in a common-mode bad state where
+- `calls_fail_together` (NEGATIVE): in a common-mode bad state where
   need is maximal and every owner's liquid wealth is minimal, callable
   capacity is minimal exactly when need is maximal, and a need above
   aggregate liquid wealth there fails under every payment schedule.
@@ -123,7 +123,7 @@ illiquidity failure criterion, both NEGATIVE boundaries.
 
 ## Corrections to the design
 
-- Stage 1208 `ComputeEquityIssueClearing` has not landed in `formal/`
+- Stage 1208 `ComputeEquityIssueClearing` has integrated but not imported here; binding is OPEN in `formal/`
   (1207, 1210 and 1214 have), so the forced-issue price leg cites
   `CashLimitedIssue.cash_short_price` from its source module rather
   than through Stage 1208; it slots into 1208's clearing theorem

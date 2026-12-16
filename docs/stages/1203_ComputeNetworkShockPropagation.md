@@ -1,4 +1,4 @@
-# Stage 1203 — ComputeNetworkShockPropagation
+# Stage 1203: ComputeNetworkShockPropagation
 
 **Status: PARTIAL.** Finite network, fixed coefficients, productivity
 assumed. No substitution, no endogenous network formation, no cyclic
@@ -15,41 +15,41 @@ quantifiers of Stage 1192.
 
 ## Results
 
-- `propagation_multiplier` — a non-negative final-demand shock `Δf`
+- `propagation_multiplier`: a non-negative final-demand shock `Δf`
   raises gross output at every node by at least the direct shock;
   total response ≥ total direct shock, equality iff the induced input
   requirement `A (x' - x)` vanishes node by node; `A = 0` recovers the
   shock itself. Also `∑ j, Δf j ≤ nodeShortfall x' x`.
-- `demand_drop_bounded_compute` — demand drop `c' ≤ c` served with
+- `demand_drop_bounded_compute`: demand drop `c' ≤ c` served with
   `0 ≤ x' ≤ x` node by node (Stage 1078 `demand_drop_bounded`
   instantiated); total loss bounded by baseline total output.
-- `propagation_bound_margin` — column sums of `A` at most `ρ < 1`
+- `propagation_bound_margin`: column sums of `A` at most `ρ < 1`
   give `(1 - ρ) * total output loss ≤ total demand drop`: multiplier
   at most `1 / (1 - ρ)`, tightening with the productivity margin.
-- `technology_shock_transmission` — a unit-cost increase (`w * l`
+- `technology_shock_transmission`: a unit-cost increase (`w * l`
   rising node by node, the form a Stage 1188 technology state takes)
   raises the ownership price at every node under Stage 1081's scaled
   productivity hypothesis; final-demand value increase = owners'
   residual increase + unit-cost increase on gross output (Stage 1081
   `income_identity` at both prices). Incidence lands downstream.
-- `ownership_vs_debt_links` — ownership links transmit proportional
+- `ownership_vs_debt_links`: ownership links transmit proportional
   loss to every downstream node without cut-off and never pay more
   than was earned upstream (Stage 1076 `own_reaches`, `own_total_le`);
   a debt link cuts off at the first shortfall (`debt_cut_off`).
   Continuous propagation under equity, discontinuous under fixed
   claims.
-- `network_shortfall_mass` — expected system shortfall (Stage 1191
+- `network_shortfall_mass`: expected system shortfall (Stage 1191
   `shortfallMass`) is monotone in capacity loss `ℓ`; loss in binding
   states passes through in full (exactly `∑ s, μ s * ℓ s`), loss
   absorbed by slack does not register. Common-mode loss dominates
   slack-absorbed loss of equal size.
-- `network_amplification` (NEGATIVE) — for every bound, a productive
+- `network_amplification` (NEGATIVE): for every bound, a productive
   single-node network (`r < 1`) whose unit final demand needs gross
   output above the bound; at `r = 1` no non-negative gross output
   serves unit demand (Stage 1078 `unproductive_fails`).
   Diversification across nodes does not bound system loss near the
   productivity boundary.
-- `local_viability_not_system_viability` (NEGATIVE) — every node
+- `local_viability_not_system_viability` (NEGATIVE): every node
   law-solvent (Stage 1192 `LawSolvent`) does not imply zero expected
   system shortfall. Input to Stage 1204: system viability is not the
   conjunction of project viabilities.
@@ -81,7 +81,7 @@ NEGATIVE boundaries.
 ## Corrections to the design
 
 - Stages 1201 (loss incidence) and 1202 (common-mode failures) are
-  not in `formal/` (1201/1202 draft-only at drafting time), so they
+  not in `formal/` (1201/1202 integrated-only at integrateding time), so they
   are not cited. Incidence is stated through the price/residual
   channels of Stage 1081, and common-mode loss through binding-state
   capacity loss in `network_shortfall_mass`; both slot in later
@@ -98,7 +98,7 @@ NEGATIVE boundaries.
 ## Not claimed
 
 That local solvency plus a reserve bounds system shortfall (Stage
-1204). That ownership links make the system viable — only that they
+1204). That ownership links make the system viable: only that they
 do not cut off. Joint shock laws across nodes beyond the
 binding/slack distinction. Any number about a real network.
 

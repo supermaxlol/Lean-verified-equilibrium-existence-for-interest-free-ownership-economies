@@ -1,10 +1,10 @@
-# Stage 1224: ComputeSettlementReplayConsistency — replayable settlement, consistency separated from truth
+# Stage 1224: ComputeSettlementReplayConsistency: replayable settlement, consistency separated from truth
 
 **Status: PARTIAL.** Consistency of the specified settlement machine,
 given supplied log, gate and dispatch rules, snapshot context, and check
 functions with soundness hypotheses. Integrated in v2.31, compiled in the library; CI is the
 integrated library build. Wave 8 (ESC events to financeable cash flows); no
-release gate follows this stage — the next gate is v2.35 after Stage
+this stage is integrated and published in v2.33: the next gate is v2.35 after Stage
 1236, with manifest/axiom-log sync at the wave boundary.
 
 ## What is proved
@@ -37,7 +37,7 @@ the log does not already contain.
   committed request replays the cached outcome
   (`AtomicEscrow.cached_retry`) and still does so after later
   transactions under changed check functions
-  (`AtomicEscrow.fresh_retry`) — the retry does not rerun evidence
+  (`AtomicEscrow.fresh_retry`): the retry does not rerun evidence
   checks; conflicting identifier reuse and stale revisions are rejected
   unchanged (`AtomicEscrow.conflicting_retry`,
   `AtomicEscrow.stale_unchanged`); journal entries are retained and
@@ -91,7 +91,7 @@ the log does not already contain.
   concrete admitted done-event at price 5 pays exactly `price` in
   receipts, with nothing in the log recording whether the work was
   done; replay still reproduces the resulting state exactly.
-  Consistency certifies the computation, never the inputs — marketing
+  Consistency certifies the computation, never the inputs: marketing
   determinism as correctness is the conversion-layer version of booking
   receivables at par (Stage 1225 prices that gap).
 - `consistency_not_liveness` (NEGATIVE): a gate that never certifies
@@ -127,11 +127,11 @@ who sets gate, quorum and check rules (Wave 9).
   identifiers retained and duplicate-free through runs; stored rows
   injective; duplicated history pays twice and is not well-formed)
   rather than as a single new no-double-settlement predicate, which no
-  landed module defines.
+  integrated module defines.
 - `replay_not_truth` exhibits the false-job leg concretely (one
   attester, quorum 1, price 5, paid at date 1) instead of restating the
   quantified Stage B1 form already used in `regressions`; whether the
-  job was done is not in the log, which is the point — the
+  job was done is not in the log, which is the point: the
   `certified_not_true` leg carries the reported-versus-truth gap.
 - `AtomicEscrow.run_reachable`/`run_valid` are not restated:
   reachability and validity of runs are carried by the dispatcher and
@@ -146,14 +146,14 @@ Imports: `EvidenceGate`, `RecognitionTransitions`, `EventHistory`,
 `IntegerEscrowRefinement`, `ComputeEventRevenueLedger`,
 `RecognisedReceipts`, `EventEconomy`, `EscPrimitives`,
 `CanonicalState`, `EvidenceAdmission`, `ComputeEventStateContracts`,
-`RightsObligations`, `PrimaryEscrow` — each used by name in the module.
+`RightsObligations`, `PrimaryEscrow`: each used by name in the module.
 10 declarations (1 structure, 1 definition, 8 theorems), `#print axioms`
 on the definition and every theorem. Manifest, lakefile and axiom-log
 entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 anonymous-constructor flattening in the multi-leg conjunctions and the
 concrete `DatedBook` exhibit; projection reduction in the exhibit's
 `rfl` hypotheses (history, paid sets) and in

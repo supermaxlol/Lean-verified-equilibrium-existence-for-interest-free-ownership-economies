@@ -1,4 +1,4 @@
-# Stage 1196 — StochasticProductiveComputeGE
+# Stage 1196: StochasticProductiveComputeGE
 
 Wave 5 capstone and v2.33 gate stage. Assembly of Stages 1187–1194
 into one structure, `StochasticComputeEconomy`, with the milestone C
@@ -20,17 +20,17 @@ theorem with `#print axioms`; no sorry/admit.
 (1186), `StochasticOwnerWorkerGE` (1132). Stage 1184's `Wave4Eq`
 enters inside Stage 1186.
 
-Stage 1195 (`StationaryDistributionComputeGE`) is not yet drafted, so
+Stage 1195 (`StationaryDistributionComputeGE`) is integrated but not imported here; binding is OPEN, so
 it is not imported. The stationary leg is carried by the supplied law
 field plus Stages 1187/1188 stationary-mean existence
 (`stationary_mean_demand`, `stationary_mean_depreciation`) in the
 acceptance table; Stage 1195's aggregates slot into this structure
 when it lands, and the non-uniqueness/non-convergence boundary is
 cited from Stage 1041 (`no_convergence_flip`) in the meantime. This
-is a deviation from the design's import list, forced by drafting
+is a deviation from the design's import list, forced by integrateding
 order, and is flagged in the module doc comment.
 
-Stage 1193 was verified from its draft in `drafts/1193/` (structure
+Stage 1193 was verified from its integrated in `integrateds/1193/` (structure
 `StochGE`, `clearing_every_history`, `saving_share_state_contingent`,
 `worker_euler_statewise`, `precautionary_leg`,
 `ownership_does_not_insure_wage_risk`,
@@ -51,13 +51,13 @@ legs are fields, per the design.
 
 ## Theorems, with quantifiers
 
-1. `stochastic_economy_exists_restricted` — existence by the explicit
+1. `stochastic_economy_exists_restricted`: existence by the explicit
    Stage 1193 policy construction (log households, partial
    depreciation, finite Markov shocks), not a fixed-point theorem:
    the assembly exists, dispatch is cost-minimal in every state
    (statewise), and solvency chains pathwise → stationary-law →
    in expectation (1192 `implication_chain`).
-2. `acceptance_tests_stochastic` — milestone C acceptance table:
+2. `acceptance_tests_stochastic`: milestone C acceptance table:
    factor-share exhaustion and compute bill on every history
    (pathwise, 1193 `clearing_every_history`); state-contingent saving
    share (pathwise, 1193); dispatch optimal statewise and in
@@ -67,19 +67,19 @@ legs are fields, per the design.
    with positive mean productivity (1188) (stationary-law); balanced
    transfers conserve aggregate income statewise (1194
    `aggregate_risk_unshareable`).
-3. `euler_and_precautionary_leg` — interior worker Euler equality
+3. `euler_and_precautionary_leg`: interior worker Euler equality
    state by state and hand-to-mouth optimality below the threshold
    (pathwise, 1193 `worker_euler_statewise`); precautionary sign at
    curvature `σ > 1` and log neutrality (in expectation, saving-share
    comparison only, 1193 `precautionary_leg` via 1190/1111).
    Curvature is written `σ`; `γ` is the compute exponent.
-4. `boundaries_stochastic` (NEGATIVE bundle) — ownership does not
+4. `boundaries_stochastic` (NEGATIVE bundle): ownership does not
    insure wage risk (1193, retained line); expected and law solvency
    do not imply pathwise solvency, insolvent mass `1/2` in the 1192
    example; mean demand does not clear statewise (1187
    `mean_demand_not_demand`); aggregate risk unshareable and linear
    equity not insurance (1194); flip kernel non-convergence (1041).
-5. `worked_example_two_state` — explicit numbers continuing Stage
+5. `worked_example_two_state`: explicit numbers continuing Stage
    1186's worked example (good output `16`, `Kc = 4`, `α = 1/2`,
    `γ = 1/4`, `θ = 1/4`). Kernel good→bad `1/4`, bad→good `1/2`;
    stationary law `(2/3, 1/3)` verified directly; mean output
@@ -88,7 +88,7 @@ legs are fields, per the design.
    requirement `3` (gap `2/3`); mean compute spending `10/3`; cash
    `(3, -1)`: expected solvency holds, law solvency fails, insolvent
    mass `1/3`. Exact rational arithmetic by unfolding/`norm_num`.
-6. `regressions` — degenerate-kernel regression: constant
+6. `regressions`: degenerate-kernel regression: constant
    productivity and history-independent paths collapse output to the
    deterministic Stage 1167 form on every history (1193
    `degenerate_and_independent_regression`), and Stage 1186's worked
@@ -98,12 +98,12 @@ legs are fields, per the design.
    depreciation `δ = 1` recovers saving share `α * β` (1193) and
    Stage 1132 `wage_risk`; log utility saving split is
    kernel-independent (1111 `log_neutral`, named arguments).
-7. `welfare_leg` — shared (constant mean) consumption weakly beats
+7. `welfare_leg`: shared (constant mean) consumption weakly beats
    unshared in expected concave welfare (1194 `convex_order_ranking`
    Jensen leg), equality for state-independent consumption. The
    design's "equality iff" is not claimed: the converse needs strict
    concavity and support hypotheses absent from Stage 1194.
-8. `no_complete_stochastic_economy_claim` (NEGATIVE) — each
+8. `no_complete_stochastic_economy_claim` (NEGATIVE): each
    strengthening a complete claim would need fails in general:
    expected solvency with insolvent mass `1/2` (1192); mean demand
    not statewise clearing (1187); expected dispatch not feasible,
@@ -123,21 +123,21 @@ shock law is derived except stationary laws/means from Stages
 ## Open items (named, not papered over)
 
 - (i) General CRRA stochastic GE existence with production, workers
-  and partial depreciation — Stage 1046's open item; home is Wave 10
+  and partial depreciation: Stage 1046's open item; home is Wave 10
   (Stage 1244), not Wave 5.
-- (ii) Invariant law for capital `Kc` on ℝ — band tightness (1190)
+- (ii) Invariant law for capital `Kc` on ℝ: band tightness (1190)
   is not an invariant distribution; needs Feller/continuity
   machinery not in the repo.
 - (iii) Almost-sure ruin/survival probabilities and SLLN frequencies
-  for aggregates — no measure on histories is constructed in Wave 5.
-- (iv) Insurance of wage risk by ownership — false, retained
+  for aggregates: no measure on histories is constructed in Wave 5.
+- (iv) Insurance of wage risk by ownership: false, retained
   NEGATIVE (1132, 1193); insurance requires state-contingent
   instruments (1194; Wave 6 Stages 1197–1200).
-- Stage 1195 stationary aggregates pending drafting; see Imports.
+- Stage 1195 stationary aggregates pending integrateding; see Imports.
 
 ## Design corrections
 
-- Stage 1195 not imported (not yet drafted); stationary leg via
+- Stage 1195 not imported (integrated but not imported; binding OPEN); stationary leg via
   1187/1188 means + supplied law, boundary via 1041. Flagged in
   module doc.
 - `welfare_leg` equality is one direction only (state-independent ⇒
@@ -170,5 +170,5 @@ against Stages 1191/1189 statements (binder names differ, should be
 alpha-equivalent); (7) named-argument citations `wage_risk` (1132,
 section variables `Z α β K0 h`) and `log_neutral` (1111 alias).
 All citations were verified by grep against `formal/` (1187–1192,
-1194, 1186, 1132) and the 1193 draft. Manifest/lakefile/axiom-log
+1194, 1186, 1132) and the 1193 integrated. Manifest/lakefile/axiom-log
 entries follow CI confirmation; v2.33 gate after this stage.

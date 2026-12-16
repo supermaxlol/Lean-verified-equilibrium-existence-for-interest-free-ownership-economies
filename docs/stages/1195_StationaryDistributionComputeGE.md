@@ -1,4 +1,4 @@
-# Stage 1195 — Stationary distribution of the stochastic compute economy
+# Stage 1195: Stationary distribution of the stochastic compute economy
 
 Module: `formal/StationaryDistributionComputeGE.lean`
 Namespace: `StationaryDistributionComputeGE`
@@ -10,7 +10,7 @@ to state-contingent aggregates, giving stationary means of output,
 rent, wages, the compute bill, investment and depreciation
 requirement; the two-state closed form; the long-run ownership share;
 tightness of compute capital from the Stage 1190 invariant band; and
-the boundaries — non-uniqueness and non-convergence without
+the boundaries: non-uniqueness and non-convergence without
 ergodicity, and mean reproduction without solvency. Stationary means
 are *stationary-law* statements, the band is *pathwise*, solvency
 comparisons use the Stage 1192 quantifiers, and almost-sure language
@@ -90,9 +90,9 @@ means.
 
 ## Design corrections / deviations
 
-1. **Stage 1193 not landed.** No
+1. **Stage 1193 integrated but not imported here; binding is OPEN.** No
    `StochasticWorkerOwnerGEPartialDepreciation` module in `formal/`
-   and no `drafts/1193/` at drafting time, so the design's "1193
+   and no `integrateds/1193/` at integrateding time, so the design's "1193
    aggregates" import could not be honoured. The aggregate processes
    enter as supplied objects and the resource identity is the
    supplied statewise `incomes_exhaust` form averaged, as Stage 1194
@@ -128,12 +128,12 @@ means.
 ## Limits
 
 PARTIAL: stationary means over shock states are proved, but there is
-no invariant law for compute capital `Kc` on `ℝ` — band tightness is
+no invariant law for compute capital `Kc` on `ℝ`: band tightness is
 not an invariant distribution, and constructing one needs
 Feller/continuity machinery not in the repo (named open, as in Stage
 1132). Uniqueness and convergence hold only under supplied ergodicity
 hypotheses; no convergence rates beyond the two-state gap; aggregate
-processes conditional on the unlanded Stage 1193 equilibrium. Not
+processes conditional on the integrated but not imported here; binding is OPEN Stage 1193 equilibrium. Not
 claimed: a capital invariant law on a continuum, uniqueness or
 convergence in general, mean reproduction implying solvency, dividends
 insuring wages, any number about a real economy.

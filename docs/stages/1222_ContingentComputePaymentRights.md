@@ -1,9 +1,9 @@
-# Stage 1222: ContingentComputePaymentRights — receipt rights as contingent claims
+# Stage 1222: ContingentComputePaymentRights: receipt rights as contingent claims
 
 **Status: PARTIAL.** Pricing, default-freedom, span and waterfall
 results given supplied state prices (or traded span), shares and
 settled-receipts payoff process. Integrated in v2.31, compiled in the library; CI is the
-integrated library build. No release gate follows this stage; the next gate is
+integrated library build. No this stage is integrated and published in v2.33; the next gate is
 v2.35 after Stage 1236.
 
 ## What is proved
@@ -46,7 +46,7 @@ price is not cash, and recognition is not truth.
 - `span_and_residual`: a right in the span of traded claims is
   replicable and priced by portfolio cost (`span_characterisation`);
   price vectors agreeing on traded claims can disagree on unspanned
-  receipt rights — wage-floor form (`unspanned_wage_risk`) and the
+  receipt rights: wage-floor form (`unspanned_wage_risk`) and the
   exhibited low-state claim at `1 / 2` versus `1 / 4`
   (`state_prices_not_unique_incomplete`). Recognition risk is the
   unspanned component until Stages 1218–1221 shrink it.
@@ -64,15 +64,15 @@ price is not cash, and recognition is not truth.
   exactly zero receipts when settled amounts do not move (Stage B1
   `recognised_unsettled_not_cash`), zero cash funds no positive spend
   (Stage 1210 `value_not_liquidity`); sale is zero-sum
-  (`sale_zero_sum`) and creates no funding — proceeds are the buyer's
+  (`sale_zero_sum`) and creates no funding: proceeds are the buyer's
   cash bounded by saving plus retained (Stage 1213
   `secondary_creates_no_funding`).
 - `fixed_right_reintroduces_default` (NEGATIVE, headline): fixing the
   amount above realised receipts in some state reintroduces exactly
-  the default state the contingent form eliminates — positive
+  the default state the contingent form eliminates: positive
   shortfall, state in the default set, some claimant unpaid (Stage
   1214 `senior_fixed_claim_reintroduces_default`), fixed claim not
-  default-free — while the share form's shortfall there is zero.
+  default-free: while the share form's shortfall there is zero.
 
 ## Supplied versus derived
 
@@ -85,7 +85,7 @@ clearing, both boundaries.
 
 ## Corrections and adaptations to the design
 
-- Stage 1217 is draft-only, not in `formal/`, so the ledger settled
+- Stage 1217 is integrated-only, not in `formal/`, so the ledger settled
   stock is cited in prose as the payoff source and the payoff process
   is supplied, exactly as the design's supplied list states; no
   1217 name is imported.
@@ -110,7 +110,7 @@ Endogenous price formation for rights (Stage 1200/1216 territory),
 that a market clears at the state-price value, uniqueness of state
 prices outside the span, or any number about a real economy.
 Recognition is not truth: a right on receipts from false recognised
-jobs prices exactly like a right on real ones. Rule choice — priority
-order, gate list — is Wave 9.
+jobs prices exactly like a right on real ones. Rule choice: priority
+order, gate list: is Wave 9.
 
 Manifest, lakefile and axiom-log entries follow CI confirmation.

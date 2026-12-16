@@ -1,12 +1,14 @@
-# Stage 1226: ESCDerivedComputeFinanceEquilibrium — restricted ESC-derived finance equilibrium
+# Stage 1226: ESCDerivedComputeFinanceEquilibrium: restricted ESC-derived finance equilibrium
 
+
+Status: **PARTIAL**. Accounting assembly over supplied numbers and assumed identity. Equilibrium derivation is not proved.
 **Status: PARTIAL.** The assembly, accounting, cost share, acceptance
 legs and worked example are proved for supplied rules, prices,
 parameters and incidence assignments; existence is restricted-form
 assembly under the stage clearing conditions, with no new fixed-point
 argument. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8
 (ESC events to financeable cash flows) closes here; no release gate
-follows this stage — the next gate is v2.35 after Stage 1236, with
+follows this stage: the next gate is v2.35 after Stage 1236, with
 manifest/axiom-log sync at the wave boundary so that gate does not
 carry two waves of backlog.
 
@@ -43,7 +45,7 @@ trade and right prices never appear on the funding side.
   financeability at the bridge test (Stage 1225
   `claims_financeable_iff`), escrow released with free cash zero at
   date zero and reserve seeded (Stage 1223 `release_join_identity`)
-  — an equilibrium bundle exists at exactly those stage values:
+ : an equilibrium bundle exists at exactly those stage values:
   quality at the Stage 1218 optimum, audit budget at the deterrence
   spend inside the financed budget, subscriptions, proceeds and
   buffer at their stage values, construction plus reserve plus
@@ -72,7 +74,7 @@ trade and right prices never appear on the funding side.
   who bears it is the supplied incidence assignment, a decomposition
   of the proved total, restated not derived.
 - `acceptance_tests_wave8`: the wave's headline legs in quantified
-  form — ledger telescope (1217 `ledger_telescope`), optimal quality
+  form: ledger telescope (1217 `ledger_telescope`), optimal quality
   (1218), appeal decay and finality (1219 `appeal_error_decay`,
   `finality_bounds_correction`), deterrence budget exact (1220),
   attestation floor and bribery bound (1221 `attestation_floor`,
@@ -80,7 +82,7 @@ trade and right prices never appear on the funding side.
   `contingent_never_defaults`), escrow release join (1223
   `release_join_identity`), replay determinism and retry idempotence
   (1224 `replay_deterministic`, `retry_idempotent`), financeability
-  haircut (1225 `claims_financeable_iff`) — with regressions: one
+  haircut (1225 `claims_financeable_iff`): with regressions: one
   project recovers Stage B3 `esc_project_milestone`, zero initial
   appeal error stays zero, zero common-mode correlation recovers
   vanishing joint error, and one book recovers Stage B2
@@ -90,7 +92,7 @@ trade and right prices never appear on the funding side.
   threshold exactly `1` (one job class, gain `2`, penalty `2`, unit
   cost `1`); one appeal round takes residual error from `1 / 2` to
   `1 / 4`; two contracts of `5` and `3` settle `8` at date one, and
-  the `5` contract is a certified false job — admitted by an on-time
+  the `5` contract is a certified false job: admitted by an on-time
   quorum and paid into receipts at exactly `5` (Stage B1
   `false_job_funds` at price `5`), priced in the example rather than
   assumed away; subscriptions `10` finance construction `5`, reserve
@@ -139,8 +141,8 @@ boundaries. Not claimed: that the supplied rules are the right
 rules, that the incidence assignment is fair, that conversion cost
 can be driven to zero at positive receipts, governance of the rules
 (Wave 9), general existence with production (Stage 1244), honesty of
-the underlying metering — the worked example prices a false job
-inside the equilibrium — or any number about a real economy.
+the underlying metering: the worked example prices a false job
+inside the equilibrium: or any number about a real economy.
 
 ## Design corrections and adaptations
 
@@ -153,23 +155,23 @@ inside the equilibrium — or any number about a real economy.
   rather than about external parameters. `IsEscEquilibrium` is the
   explicit conjunction of clearing conditions, not the design's
   placeholder.
-- Existence hypotheses are the stage conditions in their landed
+- Existence hypotheses are the stage conditions in their integrated
   forms: Stage 1218 optimality in net-evidence-value form (the
   feasible-set and corner forms stay in Stage 1218), Stage 1220
   deterrence as the exact budget inequality, Stage 1207 clearing as
   the nonempty-range equivalence, Stage 1208 clearing at the
   no-arbitrage price, Stage 1225 financeability, Stage 1223 release
   join. The aggregate funding identity at supplied uses is a listed
-  hypothesis, since no landed stage derives the use split; deriving
+  hypothesis, since no integrated stage derives the use split; deriving
   it is not claimed.
 - Acceptance and boundary legs state each stage's headline form in
-  quantified form — the legs the assembly consumes — rather than
+  quantified form: the legs the assembly consumes: rather than
   transcribing every conjunct of every cited theorem; full
   statements live in the cited modules. The Stage B3 milestone
   regression appears in both `institutional_cost_share` (zero-
   friction boundary) and the acceptance regressions, cited directly
   each time.
-- Stage 1216 `MultiProjectComputePortfolioGE` has landed since the
+- Stage 1216 `MultiProjectComputePortfolioGE` is integrated since the
   design was written; it is not cited here, since the assembly's
   multi-project legs are Stages 1207–1209 as designed and nothing in
   this stage needs the joint form restated.
@@ -203,7 +205,7 @@ and axiom-log entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 anonymous-constructor projection reduction in the existence assembly
 and worked-example bundle (the funding-identity `show` step and the
 `rfl` field legs); `Set.Icc` membership used as the quality-range

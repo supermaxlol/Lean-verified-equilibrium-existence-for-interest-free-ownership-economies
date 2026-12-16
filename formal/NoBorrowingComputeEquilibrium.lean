@@ -45,7 +45,7 @@ the constrained set as a wealth/income threshold, the exact wedge accounting of
 aggregate saving, debt-free funding with constraints binding, and recovery of the
 Stage 1182 allocation when the wealth floor is high enough that nobody is
 constrained. The worker-saving feedback of Stage 1180 and the share dynamics of
-Stage 1181 are not yet landed and are not imported; incomes and shares enter as
+Stage 1181 are integrated but not imported here; binding is OPEN and are not imported; incomes and shares enter as
 supplied paths, so those citations are deferred.
 
 * `kkt_equilibrium` (headline): given a Stage 1174 `JointClearing` tuple and, for
@@ -58,7 +58,7 @@ supplied paths, so those citations are deferred.
   `{i | β * R * W i ≤ y i}`; on it actual saving is zero, date-0 consumption at the
   zero plan is wealth in hand, and when `β * R ≤ 1` saving nothing is optimal at
   every horizon (Stage 907 `hand_to_mouth_optimal`).
-* `constrained_worker_hand_to_mouth`: the Stage 1128 worker form — under
+* `constrained_worker_hand_to_mouth`: the Stage 1128 worker form: under
   `β * R (t+1) * w t ≤ w (t+1)` consuming the wage is optimal among no-borrowing
   plans at every horizon (Stage 1128 `hand_to_mouth_optimal`).
 * `constraint_wedge`: aggregate actual saving equals aggregate desired
@@ -92,7 +92,7 @@ tuple and KKT plans are supplied and shown mutually consistent and optimal, not
 constructed from primitives; general existence is Stage 1244 and the stationary
 state is Stage 1184. Log utility for the wedge accounting (CRRA wedges are the
 same construction with `c ^ (-σ)` in place of `1 / c`, not formalised here).
-Stages 1180 and 1181 are not landed, so worker-saving feedback into prices and
+Stages 1180 and 1181 are integrated but not imported here; binding is OPEN, so worker-saving feedback into prices and
 share dynamics under constraints are deferred, not claimed.
 
 **Not claimed.** Any equilibrium construction from primitives, any number about a

@@ -1,11 +1,11 @@
-# Stage 1233: ComputeParticipationAccessGovernance — who controls the boundary
+# Stage 1233: ComputeParticipationAccessGovernance: who controls the boundary
 
 **Status: PARTIAL.** Admission, exclusion, rationing and exit are
-stated as governance decisions — decisive coalition at a stated
-quota, versioned in the Stage 1230 form — with incidence derived
+stated as governance decisions: decisive coalition at a stated
+quota, versioned in the Stage 1230 form: with incidence derived
 from the proved consequences in Stages 356/357, 1062, 1157, 1198,
 1207, 1210, 1221, 1229, 1230 and 1231. Identity assignment, quotas,
-thresholds and admission preferences are supplied. Draft, not yet
+thresholds and admission preferences are supplied. Integrated, not
 compiled; CI compiles the integrated library.
 
 ## What is proved
@@ -40,7 +40,7 @@ ownership.
   floor protection under a grant rule (`excluded_floor`,
   `excluded_floor_eventually`); full-access regression
   (`full_access_prorata`); singleton decisive along the path iff
-  share exceeds quota — exclusion from subscription is eventual
+  share exceeds quota: exclusion from subscription is eventual
   exclusion from governance at the stated rate.
 - `access_trap_governed` (subscribe, operate): below threshold
   `θ` the excluded never re-qualify by saving alone (`trapped`,
@@ -51,7 +51,7 @@ ownership.
   permanent since its complement cannot decide. Entry is rent
   against entry cost plus financeability (1157 `entry_threshold`);
   the salvage/entry-cost gap is a hysteresis band
-  (`hysteresis_band`) — the active set is path-dependent
+  (`hysteresis_band`): the active set is path-dependent
   governance, not a price.
 - `rationing_rule_governed` (subscribe): both rules allocate
   exactly the cap; non-owner positive under pro-rata, zero under
@@ -80,14 +80,14 @@ ownership.
   equity value funds no spending at zero cash (1210
   `value_not_liquidity`).
 - `access_control_is_control` (NEGATIVE): three holders, equal
-  weights `1 / 3`, quota `1 / 2` — egalitarian shares, Stage 1231
-  cap holds at `κ = 1 / 3`, no singleton decisive — and `{0, 1}`
+  weights `1 / 3`, quota `1 / 2`: egalitarian shares, Stage 1231
+  cap holds at `κ = 1 / 3`, no singleton decisive: and `{0, 1}`
   is decisive, excludes holder `2` from attester and subscriber
   sets by a versioned change, after which `2`'s reports cannot
   affect recognition and the remaining quorum recognises any
   on-time event. Decentralised votes, centralised boundary.
 - `exclusion_without_expropriation` (NEGATIVE): no shares or cash
-  taken — share strictly positive every date — yet under pro-rata
+  taken: share strictly positive every date: yet under pro-rata
   issuance at floor saving rate, share and vote weight tend to
   zero and the holder is eventually not decisive alone at any
   positive quota. Dilution arithmetic, every step valid.
@@ -137,7 +137,7 @@ rationing entrenchment, compounded exclusion, exit pricing.
   `access_trap_governed`, not decided by quota alone.
 - `DynamicOwnershipVoteCaps` (1231) is imported for the cap leg
   of the NEGATIVE exhibit, beyond the design's import list; 1231
-  has landed since design time.
+  is integrated since design time.
 - Admission preferences and coalition formation around the vote
   are supplied, not modelled (1234 appeals next). No claim that
   any quota, threshold or authorised set is right, or that

@@ -19,7 +19,7 @@ The retained NEGATIVE line of the wave is that ownership shares do not
 insure wage risk: a household paid a state-contingent wage consumes a
 state-contingent amount, and linear dividends move with the same shocks
 that move wages. This stage proves what *would* share the risk —
-state-contingent transfers and nonlinear default-free contracts — and
+state-contingent transfers and nonlinear default-free contracts: and
 where the boundary lies: aggregate risk cannot be shared away, and a
 guaranteed floor is funded statewise or not at all.
 
@@ -29,7 +29,7 @@ supplied law, and no almost-sure claim is made anywhere; Wave 5 has no
 measure on histories. Dividends are never phrased as insurance.
 
 **Supplied:** the household income process (wage plus dividend by state;
-the Stage 1193 equilibrium that generates it is not yet landed, so the
+the Stage 1193 equilibrium that generates it is integrated but not imported here; binding is OPEN, so the
 process enters here as a supplied object and every result is conditional
 on it), the law `μ` / state weights `π`, utilities and curvatures,
 contract weights, the reserve path. **Derived:** the Borch condition,
@@ -90,7 +90,7 @@ the two NEGATIVE boundaries. Nothing about the shock law is derived.
   together the consumption gap across states strictly exceeds the wage
   gap: equity income amplifies rather than hedges wage risk.
 * `constant_income_no_risk` (regression): constant income with zero
-  transfers gives constant consumption — the deterministic Stage 1186
+  transfers gives constant consumption: the deterministic Stage 1186
   economy is the degenerate case of this one.
 
 **Built on.** Stage 853 (`IsDefaultFree`,
@@ -101,7 +101,7 @@ Stage 862 (`IsConvexOrderLe`,
 (`equilibrium_efficient`), Stage 450 (`expected_jensen`), Stage 1189
 (`cov`), Stage 1192 (`ExpectedSolvent`), Stage 1178 (`log_not_generic`).
 The Stage 1193 income process is supplied, not imported: that stage had
-not landed when this module was drafted, so the wage/dividend split
+integrated but not imported here; binding is OPEN when this module was written, so the wage/dividend split
 enters as data and the insurability criterion is stated for an arbitrary
 wage process.
 
@@ -126,7 +126,7 @@ open scoped BigOperators
 variable {S ι : Type*} [Fintype S] [Fintype ι]
 
 /-- Household income by state: wage plus dividend, supplied as a process.
-The Stage 1193 equilibrium generating it is not yet landed. -/
+The Stage 1193 equilibrium generating it is integrated but not imported here; binding is OPEN. -/
 def Income (S ι : Type*) := ι → S → ℝ
 
 /-- A state-contingent transfer rule. -/
@@ -189,7 +189,7 @@ process `w` under a law `μ`:
    constant, and its covariance with the wage is minus the wage variance,
    hence non-positive (Stage 1189 `cov`);
 2. any transfer holding consumption constant across two states must
-   differ across them by minus the wage difference — contingency is
+   differ across them by minus the wage difference: contingency is
    necessary, not a design choice;
 3. any state-independent (share-only) transfer leaves consumption
    different across states where the wage differs.

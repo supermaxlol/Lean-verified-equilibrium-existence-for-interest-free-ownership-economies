@@ -1,5 +1,7 @@
-# Stage 1156 — ComputeProjectViabilityPath
+# Stage 1156: ComputeProjectViabilityPath
 
+
+Status: **PARTIAL**. Viability takes a supplied dynamic equilibrium with supplied clearing and solvency fields. A viable path is not derived from primitives.
 **Status: PARTIAL.** Wave 1 close; the v2.31 release gate (joint import,
 axiom audit, full-library build, manifest) follows this stage.
 
@@ -10,32 +12,32 @@ legs: the market clears at every date before `T`, capacity stays at or
 above a supplied floor `B`, the Stage 1149 budget is solvent, and the
 replacement reserve stays an earmarking inside cash.
 
-- `viable_mono` — viability is downward closed in the horizon.
-- `viable_iff_cumulative` (headline) — viability is clearing plus two
+- `viable_mono`: viability is downward closed in the horizon.
+- `viable_iff_cumulative` (headline): viability is clearing plus two
   cumulative inequalities: cumulative replacement shortfall (1150)
   against capacity slack `Kc 0 - B`, cumulative net cash flow (1149)
   against opening cash, plus reserve integrity.
-- `viable_financeable` — a viable horizon has an exact subscription
+- `viable_financeable`: a viable horizon has an exact subscription
   price: Stage 1140's buffer criterion on the itemised net path.
-- `replacement_funded_of_viable` — cumulative capex is `q` times
+- `replacement_funded_of_viable`: cumulative capex is `q` times
   cumulative investment, cumulative investment is at least cumulative
   required less capacity slack, and the spend is covered by opening cash
   plus cumulative inflows with finance-in explicit.
-- `constraints_independent` — each leg can bind alone (three explicit
+- `constraints_independent`: each leg can bind alone (three explicit
   witnesses); no leg is redundant.
-- `failure_date` — a first failure date at or before `T`, binding
+- `failure_date`: a first failure date at or before `T`, binding
   constraint named, no earlier date failing.
-- `finite_reserve_negative_upkeep` (NEGATIVE) — permanently positive net
+- `finite_reserve_negative_upkeep` (NEGATIVE): permanently positive net
   upkeep (maintenance + required replacement + inputs + wages, net of
   receipts and resale) defeats every finite opening cash: invest at the
   requirement and cash fails, cut investment and capacity fails. The
   failure horizon satisfies `cash0 + q * (Kc 0 - B) < T * s`. A reserve
   delays the date; it does not change the sign.
-- `constant_case_1139` — constant rates and net receipts: viability over
+- `constant_case_1139`: constant rates and net receipts: viability over
   every horizon forces `δ * B ≤ r` and `q * δ * B ≤ g`, the constant
   path `I t = δ * B` is viable when they hold, and the kernel form is
   Stage 1139 `sustainable_iff`. No dated kernel claim.
-- `viability_wave1` — for a Stage 1155 dynamic-equilibrium operator,
+- `viability_wave1`: for a Stage 1155 dynamic-equilibrium operator,
   clearing, solvency and market-pinned receipts/input costs/capex hold
   by construction, so viability is exactly capacity floor plus reserve
   integrity.

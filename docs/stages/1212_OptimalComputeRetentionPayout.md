@@ -1,4 +1,4 @@
-# Stage 1212 — OptimalComputeRetentionPayout
+# Stage 1212: OptimalComputeRetentionPayout
 
 **Status: PARTIAL.** Policy optimisation given receipts, a supplied
 target fund and a supplied objective. Receipts endogeneity through
@@ -31,15 +31,15 @@ before any optimum is reached.
 
 ## Results
 
-- `optimal_retention_exists` — an optimal `RetentionPolicy` exists: the
+- `optimal_retention_exists`: an optimal `RetentionPolicy` exists: the
   least retention holding target fund `T` (payout share
   `SustainablePayout.best κ I T`), paying the most among target-meeting
   policies, uniquely; retention below it misses the target. Interior
-  margin condition: Stage 1182 `portfolio_optimal` — an interior funded
+  margin condition: Stage 1182 `portfolio_optimal`: an interior funded
   split is optimal exactly at goods/compute gross-return equalisation,
   so marginal consumption value of payout equals marginal value of
   funded replacement at an interior optimum.
-- `reserve_first_constrains` — feasible distributions bounded by free
+- `reserve_first_constrains`: feasible distributions bounded by free
   cash after the reserve earmarking, split by shares, later bills
   affordable (Stage B3 `distributions_only_free`); `topUp` earmarks no
   more than free cash or the uncovered obligation (`topUp_bounds`);
@@ -48,21 +48,21 @@ before any optimum is reached.
   operating surplus out while capex recurs unfunds the path
   (`payout_before_reserve_unfunds`). The constraint binds before the
   optimum in shortfall states.
-- `payout_crowds_investment` — distributions up by `Δ` lower retained
+- `payout_crowds_investment`: distributions up by `Δ` lower retained
   cash and funded compute investment by exactly `Δ` (Stage 1173
   `distribution_crowds_out`, Stage 1182
   `payout_shrinks_compute_allocation`). Substitution incidence: the
   same money as subscription raises Stage 1207 `subscribed` funds
   one-for-one, post shares sum to one, and a non-subscribing owner ends
-  with zero post share (`post_subscription_shares`) — subscription
+  with zero post share (`post_subscription_shares`): subscription
   dilutes non-subscribers, retention preserves shares.
-- `sustainable_payout_path` — steady fund is the unique fixed point of
+- `sustainable_payout_path`: steady fund is the unique fixed point of
   the fund recursion (`fund_unique`); path converges from any opening
   balance (`path_tendsto`) with exact geometric gap (`path_gap`);
   trichotomy against the sustainable share: below it fund exceeds
   target (`fund_anti`), at it target met with maximal payout, above it
   fund misses target.
-- `median_vs_optimal` — weighted-median ideal retention `rmed` in
+- `median_vs_optimal`: weighted-median ideal retention `rmed` in
   `[0, 1]`, undefeated under single-peaked preferences
   (`rmed_undefeated`); signed gap: all ideal rates at or below a bound
   puts the median at or below it, all at or above a bound with positive
@@ -73,15 +73,15 @@ before any optimum is reached.
   patience concentration moves weight to the most patient owner
   (Stage 1181 `patient_concentration`). Dynamics stated; rule
   governance deferred to Wave 9.
-- `retention_reserve_joint` — jointly optimal pair: reserve stock
+- `retention_reserve_joint`: jointly optimal pair: reserve stock
   minimises holding plus expected-shortfall cost
   (`optimal_reserve_exists`) at the quantile bracket (`quantile_rule`:
   tail mass beyond the optimum at most holding cost, at least it below);
   retention funds the top-up flow bounded by the uncovered obligation;
   flow retention rate feasible exactly when the obsolescence bound is
   below yield, obsolescence component inside required replacement
-  (`obsolescence_reserve_leg`) — stock-reserve condition in flow form.
-- `full_payout_unfunds_replacement` (NEGATIVE) — retention rate zero:
+  (`obsolescence_reserve_leg`): stock-reserve condition in flow form.
+- `full_payout_unfunds_replacement` (NEGATIVE): retention rate zero:
   distributing the whole operating surplus while replacement capex of
   at least `c > 0` recurs drives cash down by at least `c` per date,
   breaks solvency in finite time, buffer need is the full replacement
@@ -89,7 +89,7 @@ before any optimum is reached.
   exhausts capacity below any level
   (`persistent_shortfall_exhausts_capacity`). Distribution policy can
   liquidate the enterprise slowly while every payout looks like income.
-- `retention_not_rescue` (NEGATIVE) — no retention rate at most one
+- `retention_not_rescue` (NEGATIVE): no retention rate at most one
   funds persistent negative net cash flow: retained inflow is at most
   receipts, and if required replacement spend exceeds even
   full-retention receipts by a floor every date, every finite reserve
@@ -148,10 +148,10 @@ statement), `RetentionVote`, `PayoutVote`,
 
 ## Limits
 
-Receipts and inflow are given, not yet cleared against investment
+Receipts and inflow are given, not cleared against investment
 funding (1209) or priced at issue (1208); the welfare objective is a
 target fund, not a household utility aggregator; median-vote results
 are one-date, with cross-date rule governance in Wave 9; reserve
 optimality is expected-cost under a supplied law, and the Stage 1199
-boundary stands — the expected-cost optimum is not pathwise solvent.
+boundary stands: the expected-cost optimum is not pathwise solvent.
 No claim about any real enterprise.

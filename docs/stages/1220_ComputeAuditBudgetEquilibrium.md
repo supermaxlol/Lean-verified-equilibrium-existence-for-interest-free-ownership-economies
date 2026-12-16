@@ -1,4 +1,4 @@
-# Stage 1220: ComputeAuditBudgetEquilibrium — the audit budget, allocated and financed
+# Stage 1220: ComputeAuditBudgetEquilibrium: the audit budget, allocated and financed
 
 **Status: PARTIAL.** Gains, penalty, unit cost, budget and auditor
 payment form are supplied; the exact deterrence budget, least-cost
@@ -49,7 +49,7 @@ were supplied remain a false-recognition channel, named open.
   1149 lines reduces closing cash one-for-one (`budget_identity`,
   spend added to the maintenance line); financed from subscriptions
   it is bounded by aggregate saving plus retained (Stage 1207
-  `subscriptions_cannot_exceed_saving`) — deterrence is bought out of
+  `subscriptions_cannot_exceed_saving`): deterrence is bought out of
   the same saving that funds capacity. Stage 1059
   `financing_feasible` form and the Stage 821 `ic_of_strict` quality
   leg stated alongside: quality and audit substitute along the `s0`
@@ -61,7 +61,7 @@ were supplied remain a false-recognition channel, named open.
   `need_tendsto` form, plus `gain i / F → 0` directly); zero gains
   recover zero budget.
 - `underfunded_audit_theatre` (NEGATIVE): below the threshold there is
-  no partial aggregate deterrence — some job cheats profitably at
+  no partial aggregate deterrence: some job cheats profitably at
   scale while the budget is still spent, and the shortfall against
   the exact threshold is positive. Reporting spend as assurance
   overstates recognition quality by the undeterred gain.
@@ -84,4 +84,4 @@ That real fines can be collected; that supplied gains bound real
 false-job gains; which jobs to leave undeterred under a short budget;
 auditor market structure or endogenous gains; any number about a real
 audit market. Governance choice of penalty, fee form and budget is
-Wave 9. Manifest/lakefile/axiom-log entries follow CI confirmation.
+Wave 9. Manifest, lakefile and axiom log entries are integrated.

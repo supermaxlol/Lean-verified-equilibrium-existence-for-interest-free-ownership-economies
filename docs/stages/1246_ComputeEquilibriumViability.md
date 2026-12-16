@@ -1,11 +1,13 @@
-# Stage 1246: ComputeEquilibriumViability — equilibrium intersected with viability
+# Stage 1246: ComputeEquilibriumViability: equilibrium intersected with viability
 
+
+Status: **PARTIAL**. Characterisation of viability for a supplied equilibrium path. Existence is OPEN until Stage 1244 is repaired. The worked example has trivial clearing and is not an equilibrium witness.
 **Status: PARTIAL.** The final stage, and deliberately not a
 capstone restatement. Finite horizon, fixed constitution and
 access within the horizon, supplied floor, reserve, shock and
 cost paths, constant-case OWRV only. Integrated in v2.31, compiled in the library;
 CI compiles the integrated library. Manifest, lakefile and axiom-log
-entries follow CI confirmation at the v2.36 candidate gate.
+entries follow CI confirmation at the v2.36 integrated stage.
 No complete-economy claim is made.
 
 ## What is proved
@@ -17,7 +19,7 @@ clearing at every date does not imply surviving, and Stage
 1205's recovery path has no link back to `Viable` at all.
 This stage proves the three joins.
 
-- `viabilitySlack`: cash slack at a date — the smaller of
+- `viabilitySlack`: cash slack at a date: the smaller of
   opening cash plus cumulative net flow and that cash less
   the reserve earmarking, the two cumulative quantities Stage
   1156's criterion binds.
@@ -62,8 +64,8 @@ This stage proves the three joins.
   budget identity (`reserve_refill_tradeoff`, restated with
   earmarking less draws on the right-hand side), ownership
   drift during recovery (`ownership_drift_recovery`),
-  `recovery_not_restoration` retained — capital viability is
-  restored, the distribution is not — and
+  `recovery_not_restoration` retained: capital viability is
+  restored, the distribution is not: and
   `repeated_shocks_no_recovery`.
 - `owrv_constant_regression`: constant-case viability recovers
   Stage 1139 `sustainable_iff` through Stage 1156
@@ -74,7 +76,7 @@ This stage proves the three joins.
   `singleton_recovers`). Constant case only; no stochastic
   OWRV claim.
 - `worked_example_viable_equilibrium`: the Stage 1186 numbers
-  continued — goods capital `8`, compute capital `4`,
+  continued: goods capital `8`, compute capital `4`,
   consumption `8`, saving plus retained `6`. At stationary
   stock `4`, outflow rate `1/2`, replacement `2`, unit net
   receipts and opening cash `3`: viable at floor `2` over
@@ -107,7 +109,7 @@ in the leg; derived means the cited stage proved it.
 | 1241 | `fixed_rule_esc_determinate` | rule agreement, audit/attestation bounds | audit budget iff, joint-error floor, cap agreement |
 | 1241 | `governanceBR_finite_closed` | weights non-negative | governance BR finite, nonempty iff, closed |
 | 1242 | `excessDemand_nonempty_convex_closed` | parameter/state/context positivity | excess demand nonempty, convex, closed graph in price |
-| 1242 | `clearing_identification` | unit-cost price, funding signs, dispatch merit order | clearing selection iff landed clearing bundle |
+| 1242 | `clearing_identification` | unit-cost price, funding signs, dispatch merit order | clearing selection iff integrated clearing bundle |
 | 1243 | `walras_inequality` | positivity, price box, budget consistency | Walras value non-positive |
 | 1244 | `finite_horizon_equilibrium_exists` | feasible start, date consistency, terminal condition | finite-horizon equilibrium exists |
 | 1244 | `stationary_regression` | feasible stationary state, clearing selection | constant equilibrium at every horizon; stationary aggregates pinned |

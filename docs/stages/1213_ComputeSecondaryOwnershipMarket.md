@@ -1,4 +1,4 @@
-# Stage 1213 — ComputeSecondaryOwnershipMarket
+# Stage 1213: ComputeSecondaryOwnershipMarket
 
 **Status: PARTIAL.** One claim class, risk-neutral traders who agree
 on value, supplied liquidity needs and market form. Multi-project
@@ -22,42 +22,42 @@ zero funding contribution of secondary volume.
 
 ## Results
 
-- `secondary_clearing` — optimal clearing profile exists exactly at
+- `secondary_clearing`: optimal clearing profile exists exactly at
   price equal to per-claim value (`SecondaryTrading.clearing_iff`);
   post-trade shares sum to pre-trade shares. Ownership moves, claims
   outstanding do not.
-- `register_conserved` — post-trade shares exhaust Stage 1148
+- `register_conserved`: post-trade shares exhaust Stage 1148
   register book value; owner cash flow splits by outflow cause
   (`claims_reconcile` at post-trade shares).
-- `fair_price_no_gain` — at Stage 1210 per-claim value no trader
+- `fair_price_no_gain`: at Stage 1210 per-claim value no trader
   gains or loses (`fair_no_gain`); signed gains sum to zero at any
   price over a clearing profile (`trade_sum_zero`).
-- `primary_secondary_anchor` — fair primary issue keeps the
+- `primary_secondary_anchor`: fair primary issue keeps the
   secondary price at value (`fair_issue_keeps_price`,
   `law_one_price`); Stage 1210 fair issue price `V / N` gives zero
   subscriber gain, discounted issue gives strictly positive signed
   gain `n * (V - N * π) / (N + n)` (`issue_price_anchor`).
-- `amm_form` — constant-function market maker buy rate equals sell
+- `amm_form`: constant-function market maker buy rate equals sell
   rate and is positive; under strict convexity finite-trade sell
   rate < marginal rate < buy rate. Price impact signed; reserves
   are locked liquidity, market making is funded not free.
-- `liquidity_discount` — forced seller facing buyer cash `B < v * u`
+- `liquidity_discount`: forced seller facing buyer cash `B < v * u`
   transacts at `B / u < v`; discount `u * v - B` is a signed
   transfer to the liquid buyer, whose share rises.
-- `patient_accumulation` — Stage 1181 `patient_concentration`
+- `patient_accumulation`: Stage 1181 `patient_concentration`
   restated as the secondary channel: most patient share monotone to
   one, less patient shares to zero.
-- `round_trip_cost` — buy then resell nets `u * (p₂ - p₁)`; zero at
+- `round_trip_cost`: buy then resell nets `u * (p₂ - p₁)`; zero at
   one price, strictly negative under any spread. Churn creates no
   funding and no value.
-- `secondary_creates_no_funding` (NEGATIVE, headline) — aggregate
+- `secondary_creates_no_funding` (NEGATIVE, headline): aggregate
   cash paid by secondary traders is zero; Stage 1173 funding
   identity unchanged; no positive top-up to compute investment is
   funded by trading; gross volume unbounded (two traders swapping
   `t` units at any price) with funding contribution zero. Secondary
   volume funds nothing; only primary issuance puts cash into the
   firm.
-- `price_signal_not_capacity` (NEGATIVE) — with no saving and no
+- `price_signal_not_capacity` (NEGATIVE): with no saving and no
   retained cash, funded compute investment is zero at every price
   above replacement cost; next-period compute capital is the
   depreciated stock. Signal without subscription response leaves
@@ -73,7 +73,7 @@ Stage 1181 (`sharePath`, `patient_concentration`).
 ## Corrections and deferred joins
 
 Stage 1208 (primary subscription clearing) and Stage 1211
-(liquidity stack) are not yet in `formal/`, so the anchor is stated
+(liquidity stack) are not in `formal/`, so the anchor is stated
 through Stage 1210's fair issue price plus the abstract
 no-arbitrage issue price, and the forced-sale motive is supplied
 rather than derived from a liquidity call. Design theorem 6's
@@ -84,7 +84,7 @@ priced; that leg belongs with Stage 1211.
 
 ## Not claimed
 
-That secondary markets are useless — liquidity, rebalancing and
+That secondary markets are useless: liquidity, rebalancing and
 price discovery are real; the claim is only that they fund no
 investment. Price formation under disagreement, inventory-risk
 spreads, borrowing to buy claims, multi-project relative prices

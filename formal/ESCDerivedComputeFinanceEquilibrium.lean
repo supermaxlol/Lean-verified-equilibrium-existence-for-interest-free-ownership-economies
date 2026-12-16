@@ -42,6 +42,7 @@ import ComputeReplacementPolicy
 import NoArbitrageIssue
 
 /-!
+Status: PARTIAL. Accounting assembly over supplied numbers and assumed identity. Equilibrium derivation is not proved.
 # ESC-derived compute finance equilibrium (Stage 1226)
 
 Stages 1217–1225 built and priced the conversion layer: a dated revenue
@@ -64,7 +65,7 @@ Recognised, settled and cash remain three different stocks. The
 equilibrium bundle below carries settled receipts and primary issue
 proceeds on the funding side only: recognised-but-unsettled claims,
 secondary trade and right prices never appear as funding. Every
-institutional gate is costed in the bundle — evidence cost, audit
+institutional gate is costed in the bundle: evidence cost, audit
 budget, delay buffer and attestation buffer sum to the institutional
 cost, and its share of settled receipts is the price of conversion
 made explicit. Who bears that cost is the supplied incidence
@@ -78,7 +79,7 @@ assignment, restated in the accounting, not derived.
   nonempty (Stage 1207), subscriber cash clears the issue at the
   no-arbitrage price (Stage 1208), the project is financeable at the
   Stage 1225 bridge test, and escrow has released with free cash zero
-  at date zero (Stage 1223) — an equilibrium bundle exists, with
+  at date zero (Stage 1223): an equilibrium bundle exists, with
   quality at the Stage 1218 optimum, audit budget at the deterrence
   spend, subscriptions, proceeds and buffer at their stage values,
   and the aggregate funding identity holding. Constructive assembly;
@@ -106,11 +107,11 @@ assignment, restated in the accounting, not derived.
   replacement, and construction plus reserve plus buffer inside
   subscriptions.
 * `acceptance_tests_wave8`: the wave's headline legs in one statement
-  — ledger telescope (1217), optimal quality (1218), appeal decay and
+ : ledger telescope (1217), optimal quality (1218), appeal decay and
   finality (1219), deterrence budget exact (1220), attestation floor
   and bribery bound (1221), contingent rights default-free (1222),
   escrow release join (1223), replay determinism and retry
-  idempotence (1224), financeability haircut (1225) — with
+  idempotence (1224), financeability haircut (1225): with
   regressions: one project recovers Stage B3, zero initial error
   stays zero, zero common-mode correlation recovers vanishing joint
   error, and one book recovers Stage B2 `financeable_from_activity`.
@@ -174,7 +175,7 @@ parameters and incidence assignments. Existence is restricted-form:
 the hypotheses are exactly the stage clearing conditions, and no new
 fixed-point argument is made. Rule governance is Wave 9, general
 existence with production is Stage 1244, and no stage proves the
-underlying metering honest — the worked example prices a false job
+underlying metering honest: the worked example prices a false job
 inside the equilibrium rather than excluding it.
 
 **Not claimed.** That the supplied rules are the right rules, that the
@@ -189,7 +190,7 @@ open scoped BigOperators
 /-- The equilibrium bundle: chosen evidence quality, financed audit
 budget, subscriptions raised, primary issue proceeds, the buffer
 settled timing forces, settled receipts, and the uses those receipts
-and proceeds fund — operating cost, replacement, distribution — with
+and proceeds fund: operating cost, replacement, distribution: with
 the institutional cost components carried separately so their total
 and incidence are theorems. Each field on its own line with its own
 type. -/

@@ -1,8 +1,8 @@
-# Stage 1180 — Worker saving under partial depreciation
+# Stage 1180: Worker saving under partial depreciation
 
 Module: `formal/WorkerSavingPartialDepreciation.lean`
 Namespace: `WorkerSavingPartialDepreciation`
-Status: **PARTIAL**
+Status: **PARTIAL**. Worker saving amount is a free real in the feedback headline. Finance identities are conditional. Optimal worker saving feedback is not derived.
 
 Stage 1124 derived the worker's saving rule for supplied wage and return
 paths and never fed the saving back; Stage 1128 showed hand-to-mouth is
@@ -22,7 +22,7 @@ worker policy, accumulation threshold, saving feedback.
 - `wagePath`, `retPath`: wage at date `t` is `wageC` at the date-`t`
   state; `retPath (t + 1)` is `grossReturn` at the date-`t` state,
   matching the `R (t + 1)` indexing of Stages 1124/1128.
-- `worker_policy`: no-borrowing KKT form — a plan satisfying the
+- `worker_policy`: no-borrowing KKT form: a plan satisfying the
   constrained Euler inequality with equality wherever saving is positive
   is optimal (`ConstrainedEuler.kkt_optimal`); consumption grows at
   least at `β * R` everywhere, exactly at `β * R` where the worker
@@ -47,7 +47,7 @@ worker policy, accumulation threshold, saving feedback.
 - `worker_share_positive`: above the threshold, `(1 - β) * H t < β *
   w t`, the optimal rule carries a positive amount, next date's wealth
   exceeds next date's wage, and the carried share of next date's capital
-  is positive — accumulation in one date. Contrast Stage 1130
+  is positive: accumulation in one date. Contrast Stage 1130
   `worker_owns_nothing` (no saving margin) and Stage A2
   `no_wage_only_type` (issuance excludes the wage-only type): three
   distinct mechanisms, here the worker buys in by saving.
@@ -67,8 +67,8 @@ worker policy, accumulation threshold, saving feedback.
 
 ## Not claimed
 
-Labour and compute paths supplied (Stages 1179, 1174 — 1179 had not
-landed when this was drafted, so the wage is read directly from Stage
+Labour and compute paths supplied (Stages 1179, 1174: 1179 had not
+integrated when this was written, so the wage is read directly from Stage
 1167's `wageC` rather than through a Stage 1179 wage path). The KKT
 policy is at a constant return `R`; the dated return enters through
 `hand_to_mouth_optimal_path` and the threshold. Initial worker wealth

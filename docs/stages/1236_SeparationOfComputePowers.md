@@ -1,4 +1,4 @@
-# Stage 1236: SeparationOfComputePowers — no single participant controls evidence, payment, audit, appeal and amendment
+# Stage 1236: SeparationOfComputePowers: no single participant controls evidence, payment, audit, appeal and amendment
 
 **Status: PARTIAL.** Restricted assembly in the Stage 1216/1226
 form. Separation is proved as a property of a supplied role
@@ -17,7 +17,7 @@ distinctness previously existed only constructively, and
 `PrimaryEscrow.Terms` allows full coincidence of issuer, custodian,
 verifier and resolver. `Powers` makes the assignment an object —
 evidence as an attester set, payment, audit and appeal as single
-holders, amendment as a coalition — and `Separated` is the
+holders, amendment as a coalition: and `Separated` is the
 conjunction that the payment, audit and appeal holders sit outside
 the evidence set and are pairwise distinct. Amendment separation
 is stated through decisiveness (no singleton decisive at the
@@ -30,7 +30,7 @@ decorative separation.
   attester differs from the other three holders; no holder amends
   alone when no singleton is decisive at the amendment quota
   (Stage 1230 `Amends`, entrenched form); and each leg's gate is
-  carried quantified — attestation floor at every attester count
+  carried quantified: attestation floor at every attester count
   (Stage 1221 `attestation_floor`), escrow gates blocking release
   before the released phase (Stage 1223 `gates_block_release`),
   the exact deterrence budget (Stage 1220
@@ -41,13 +41,13 @@ decorative separation.
   the sum of capturing each.
 - `coincidence_costs`: each pairwise coincidence with its channel.
   Escrow terms with issuer, custodian, verifier and resolver all
-  one actor are valid terms — coincidence is permitted by the
+  one actor are valid terms: coincidence is permitted by the
   type; gate revocation and release pause are payment vetoes with
   funds and validity untouched (Stage 1223 `gates_are_vetoes`);
   refunds are not repeatable and disputes do not block them
   (`EscrowFundingBridge`); an auditor-arbiter at zero audit
   probability strictly prefers the wrong ruling at any positive
-  bribe (`flat_fee_corruptible` — audit suppression plus appeal
+  bribe (`flat_fee_corruptible`: audit suppression plus appeal
   denial in one actor); certified evidence need not be true
   (`EvidenceGate.certified_not_true`, retained metering boundary);
   an attester inside an amendment-decisive coalition amends the
@@ -55,7 +55,7 @@ decorative separation.
   a controller with stake `1 / 10` and benefit `1` extracts
   against a value loss of `5` at every date (Stage 1232).
 - `separation_cost_incidence`: separation is not free. Stage 1226
-  landed since design time, so its cost-share form is used
+  integrated since design time, so its cost-share form is used
   directly: institutional cost is evidence plus audit budget plus
   delay buffer plus attestation buffer, booked once; its share of
   receipts is stated; the audit budget sits inside it under
@@ -86,7 +86,7 @@ decorative separation.
   form through the Stage 1226 cost share, arbiter honest at the
   threshold.
 - `boundaries_wave9` (NEGATIVE): the nine wave boundaries in
-  quantified headline form — retaken vote flips forever (1227),
+  quantified headline form: retaken vote flips forever (1227),
   patience captures the rule (1228), blocking minority veto at
   `![2, 2, 3]`, quota `2 / 3` (1229), amendment capture with
   audit budget halving to zero (1230), splitting evades the cap
@@ -139,7 +139,7 @@ private benefits are transfers with named incidence.
 
 ## Design corrections and adaptations
 
-- Stages 1225/1226 have landed in `formal/` since design time, so
+- Stages 1225/1226 are integrated in `formal/` since design time, so
   `separation_cost_incidence` uses the Stage 1226
   `institutionalCost` / `costShare` form directly rather than
   Stage 1149 lines, and the zero-cost regression runs through
@@ -147,7 +147,7 @@ private benefits are transfers with named incidence.
 - The bribery sum is stated as `briberyCost`, the sum of the three
   leg bounds with the exact lower-bound form (capturing all costs
   at least the sum of the leg bounds), rather than a single
-  capture-price theorem no landed stage states; the attestation
+  capture-price theorem no integrated stage states; the attestation
   leg bound itself is Stage 1221 `bribery_bound`, carried in the
   Stage 1226 acceptance form in the design and priced concretely
   in the worked example (`2 * (1 + 2)`).

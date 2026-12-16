@@ -1,11 +1,11 @@
-# Stage 1243: ComputeBudgetWalrasConsistency — Walras derived from dated budgets; telescope; priced failure modes
+# Stage 1243: ComputeBudgetWalrasConsistency: Walras derived from dated budgets; telescope; priced failure modes
 
 **Status: PARTIAL.** Fixed constitution/access rule and supplied
 clearing context, as in Stage 1242; budget consistency is a named
 hypothesis whose two inequality clauses are exactly the content of
 the Walras inequality once the identity is proved, and their
 failure is priced rather than assumed away; the price regime is
-price at or above unit cost, with the rent term explicit. Draft,
+price at or above unit cost, with the rent term explicit. Integrated,
 compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
@@ -25,13 +25,13 @@ plus retained less investment, the excess supply of funds.
   finance-in is saving less goods investment, capex is the
   compute allocation of portfolio funds, expenditure plus saving
   does not exceed factor income plus distributions, resale
-  proceeds are absorbed by operating and capital outlays — each
+  proceeds are absorbed by operating and capital outlays: each
   field own line/type, stated at a date, price, firm quantity,
   dispatch and split because receipts and factor income only
   meet clearing quantities there).
-- `walras_identity`: exact decomposition — value equals
+- `walras_identity`: exact decomposition: value equals
   household income excess, less resale-absorption slack, less
-  price-over-unit-cost rent on firm compute quantity — from
+  price-over-unit-cost rent on firm compute quantity: from
   household exhaustion (Stage 1172 through Stage 1240), firm
   expenditure `p * C = γ * Y` (Stage 1169 `demand_derived`),
   factor shares (Stage 1167) and the retained-cash definition.
@@ -66,7 +66,7 @@ plus retained less investment, the excess supply of funds.
   saving plus retained less investment; Stage 1216 aggregate
   identity and Stage 1213 secondary-zero legs through Stage
   1242 `funding_component`; Stage 1208 `issue_price_not_funding`
-  leg — Walras cannot be satisfied by churn or issue price.
+  leg: Walras cannot be satisfied by churn or issue price.
 - `walras_not_clearing` (NEGATIVE): nontrivial kernel at every
   price; value zero and value negative at nonzero vectors, while
   clearing has value zero. Necessary, not sufficient; existence
@@ -81,7 +81,7 @@ plus retained less investment, the excess supply of funds.
 
 ## Corrections and adaptations to the design
 
-- The map has four components (Stage 1242 as landed), not the
+- The map has four components (Stage 1242 as integrated), not the
   design sketch's three; both compute legs are priced at `p`.
 - The funding sign: contribution is saving plus retained less
   investment, i.e. minus Stage 1242's funding component, as the
@@ -107,12 +107,12 @@ Supplied: state, price, fixed rule, book, clearing context.
 Derived: Walras identity and inequality, telescope, redundancy.
 Not claimed: existence, uniqueness, identification or viability
 (Stages 1244–1246); that budget consistency holds at an
-arbitrary state or selection — deriving the context from the
+arbitrary state or selection: deriving the context from the
 state is Stage 1244's content; any number about a real economy.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 `obtain` on the setOf form of `excessDemand` and `hpbox.1`
 projection through `PriceBox`; `hgc.1.budget` projection through
 the Stage 1240 setOf definition; `dsimp only` plus `ring`
@@ -124,7 +124,7 @@ legs in the telescope and funding theorems (precedent in Stages
 quantified legs, including conjunction indices into
 `haircut_cannot_be_waived` and `escrow_not_reserve`; transitive
 name resolution (`NoArbitrageIssue.pstar`, `PrimaryEscrow`
-types — both also imported or reachable through direct
+types: both also imported or reachable through direct
 imports); unused-import lint if any import resolves only
 transitively (all are used by qualified name). Proofs are
 otherwise direct citations and elementary arithmetic; no

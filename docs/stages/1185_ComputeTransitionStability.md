@@ -1,5 +1,7 @@
-# Stage 1185 — Compute transition stability
+# Stage 1185: Compute transition stability
 
+
+Status: **PARTIAL**. Goods convergence uses full depreciation and fixed labour. Goods output has no productive compute. Coupled partial depreciation convergence is OPEN.
 **Module:** `formal/ComputeTransitionStability.lean`
 **Label:** PARTIAL
 **Declarations:** 8 theorems, each with `#print axioms`.
@@ -44,11 +46,11 @@ optimality margins, limits, rates, stability region.
 ## Deferred citations (flagged in module)
 
 Stages 1183 (`NoBorrowingComputeEquilibrium`) and 1184
-(`StationaryPartialDepreciationComputeGE`) had not landed in `formal/` when
-this stage was drafted. Consequences, stated rather than papered over:
+(`StationaryPartialDepreciationComputeGE`) had integrated but not imported here; binding is OPEN in `formal/` when
+this stage was written. Consequences, stated rather than papered over:
 
-- Convergence is to the landed legs' own limits (`Ks`, investment over
-  outflow, concentration boundary), not yet bound to Stage 1184's joint
+- Convergence is to the integrated legs' own limits (`Ks`, investment over
+  outflow, concentration boundary), not bound to Stage 1184's joint
   stationary tuple.
 - `dynamic_consistency` contains the Euler, portfolio and funding margins;
   the Stage 1183 no-borrowing KKT wedge is the missing conjunct.

@@ -1,4 +1,4 @@
-# Stage 1242: ComputeMarketClearingMap — excess-demand correspondence; zero identified with landed clearing
+# Stage 1242: ComputeMarketClearingMap: excess-demand correspondence; zero identified with integrated clearing
 
 **Status: PARTIAL.** Fixed constitution/access rule and supplied
 clearing context; the attainable-dispatch interface (shared-input
@@ -16,7 +16,7 @@ The clearing predicates existed (Stages 1174, 1155, 1173) and the
 best-response correspondences existed (Stages 1239, 1240), but no
 excess-demand map existed in the compute line. This stage builds
 it: four components fixed against Stage 1174 `JointClearing`'s
-fields — goods excess (Stage 1171 resource exhaustion rearranged),
+fields: goods excess (Stage 1171 resource exhaustion rearranged),
 household-versus-firm compute excess, firm-versus-supply compute
 excess, funding excess (Stage 1173 identity rearranged, compute
 allocation `funds - alloc` as compute investment cash). Labour and
@@ -27,13 +27,13 @@ lineage, chosen there.
 
 - `ClearingContext` (operator cap/cost/requirements/input
   prices/inputs, labour, expenditure, goods investment, returns,
-  funds, saving, retained — each field own line/type, all
+  funds, saving, retained: each field own line/type, all
   supplied and named), `excessDemand`, `ClearingSelection`
   (boxed price and zero in the map; truncation is part of the
   predicate so boundary zeros are visible).
 - `excessDemand_nonempty_convex_closed`: on `PriceBox` with
   positive floor, interior taste, positive expenditure,
-  non-negative capacities/funds — nonempty, convex-valued,
+  non-negative capacities/funds: nonempty, convex-valued,
   sequential closed graph in price at fixed state/context.
   Household/firm components are Stage 1240/1239 singletons;
   convexity inherited from supply/portfolio values under the
@@ -45,13 +45,13 @@ lineage, chosen there.
 - `clearing_identification`: `ClearingSelection` iff a
   best-response tuple satisfies Stage 1174 `JointClearing` at
   state stocks (all six fields), Stage 1155 `ClearsAt`, and
-  Stage 1173 `Funding` — field by field both directions. Forward
+  Stage 1173 `Funding`: field by field both directions. Forward
   uses the named attainable-dispatch interface; reverse recovers
   the supply best response from `ClearsAt` under
   `cost j = unitCostOp … j` (slack clause forces price = marginal
   cost, so cheaper-than-price operators are at capacity).
 - `clearing_spending_share`: at a clearing selection,
-  `θ * expenditure = γ * Y` at firm-optimal quantity — Stage 1174
+  `θ * expenditure = γ * Y` at firm-optimal quantity: Stage 1174
   `existence_conditional`'s hypothesis `hMh` (at
   `Mh = θ * expenditure`) is the compute component of zero in the
   map, derived rather than assumed.
@@ -59,10 +59,10 @@ lineage, chosen there.
   `Funding`, in Stage 1209 residual-claimant `FundingClearing`
   form; Stage 1216 aggregate identity (subscribed = sought,
   secondary cash zero, no top-up); Stage 1213 secondary trades
-  contribute zero at any volume — the map cannot be cleared by
+  contribute zero at any volume: the map cannot be cleared by
   churn.
 - `clearing_map_regressions`: log/singleton regime (interior
-  taste, unequal returns, no operator cost inside the box) — map
+  taste, unequal returns, no operator cost inside the box): map
   is the explicit continuous function stated, function-valued GND
   route as special case with hypotheses checked; Stage 1184
   stationary aggregates (`uc * Cstar = γ * Ystar`, firm-optimality
@@ -115,7 +115,7 @@ lineage, chosen there.
 7. Stage 1209 `funding_clearing_exists` is not restated; the
    residual-claimant form is constructed directly as a
    `FundingClearing` from the vanishing component. Stage 1241
-   (draft) is not cited; fixed rule is stated as supplied.
+   (integrated) is not cited; fixed rule is stated as supplied.
 
 ## Citations verified by grep in `formal/`
 
@@ -143,7 +143,7 @@ demand leg).
 
 Not compiled (no oleans for the import chain locally; a Mathlib
 stub compile of the topology lemma shapes timed out inconclusive
-under local contention — CI compiles the integrated library). Main
+under local contention: CI compiles the integrated library). Main
 fix-forward spots: anonymous-constructor flattening in the
 nonempty/identification/regression witnesses; `Prod.ext` +
 `dsimp only` component reduction and `linear_combination` closings
@@ -154,7 +154,7 @@ order, `Tendsto.prodMk_nhds`, `Tendsto.rpow_const`,
 transitive name resolution (`ComputeAugmentedProduction`,
 `GoodsComputeResourceConstraint`, `JointComputeFactorChoice`,
 `HouseholdComputeDemand`, `FirmOptimalComputeDemand`,
-`CostBasedComputeDispatch`, `HeterogeneousComputeOperators` — all
+`CostBasedComputeDispatch`, `HeterogeneousComputeOperators`: all
 reachable via direct imports, standard in this repo);
 unused-import lint if any of the 10 imports resolves only
 transitively (all used by qualified name). Proofs otherwise direct

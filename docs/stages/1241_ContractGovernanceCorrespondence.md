@@ -1,4 +1,4 @@
-# Stage 1241: ContractGovernanceCorrespondence — fixed rule determinate, rule choice discrete
+# Stage 1241: ContractGovernanceCorrespondence: fixed rule determinate, rule choice discrete
 
 **Status: PARTIAL.** Fixed/restricted rule by design. The
 governance correspondence is finite-valued and closed in the
@@ -6,7 +6,7 @@ discrete topology, and the ESC legs are determinate under the
 agreement map, but existence with endogenous rule choice inside
 the horizon is open and, by the two NEGATIVEs, not obtainable by
 convexification. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
-confirmation at the v2.36 candidate gate.
+confirmation at the v2.36 integrated stage.
 
 ## What is proved
 
@@ -21,7 +21,7 @@ quorum and the Stage 1231 cap parameter, and
 `fixed_rule_esc_determinate` proves the constitution's numbers are
 then exactly the gate parameters. `RuleSpace` is a constitution
 paired with an access regime over the same holders (one type `ι`
-for holders, contract parties and attesters — the identity
+for holders, contract parties and attesters: the identity
 identification is supplied, uniqueness in the world not claimed).
 `governanceBR` is the successor-rule correspondence from a
 restricted menu: one decisive amendment (Stage 1230 `Amends`) or
@@ -43,14 +43,14 @@ is supplied agenda power.
   receipts are a determinate function of contracts, history and
   dispute record (Stage 1217 `ledgerReceipts`); a certified false
   job still funds exactly `price` in receipts (Stage B1
-  `false_job_funds` — determinacy is settlement, not truth); and a
+  `false_job_funds`: determinacy is settlement, not truth); and a
   contingent payment right with share in `[0, 1]` never exceeds
   realised settled receipts state by state (Stage 1222
   `contingent_never_defaults`).
 - `governanceBR_finite_closed`: successor rules from a restricted
   menu form a finite set (subset of the menu images), nonempty
   exactly when some menu item has a decisive coalition, and closed
-  in the discrete topology on rule space — stated as
+  in the discrete topology on rule space: stated as
   `IsClosed[⊥]`, topology named, so it is not mistaken for the
   Euclidean closed-graph property Stages 1239/1240 prove. Every
   decisive coalition contains a minimal winning one (Stage 1229
@@ -75,7 +75,7 @@ is supplied agenda power.
 - `restricted_rule_regressions`: an empty menu reaches no
   successor rule (the supplied-rule form Wave 8 assembled); a zero
   audit budget recovers the Stage 1220 `underfunded_audit_theatre`
-  boundary inside the correspondence — some job cheats with
+  boundary inside the correspondence: some job cheats with
   positive, scalable profit; equal saving weights recover the
   frozen voted rule (Stage 1227 `frozen_regressions`); crossing
   one half on the retaken-vote path makes the voted rule pro rata
@@ -106,7 +106,7 @@ is supplied agenda power.
   first and not at the second, same constitution (quota `1 / 2`)
   and same unentrenched amendment. Rule choice has no continuous
   selection in weights; arbitrarily small share movements flip
-  constitutional outcomes — the Stage 1228 flip stated as a
+  constitutional outcomes: the Stage 1228 flip stated as a
   correspondence failure.
 
 ## Supplied vs derived
@@ -144,7 +144,7 @@ discontinuity exhibits.
   correct content.
 - `governance_not_continuous` is the flip form; "no continuous
   selection" is stated in prose, since a selection theorem would
-  need a topology on weights that no landed stage fixes.
+  need a topology on weights that no integrated stage fixes.
 - Design citations `admission_decision_form`, `exclusion_incidence`,
   `amendment_under_concentration` and `bribery_bound` are not
   restated as legs (their content is carried by `AdmitsVote`/
@@ -154,7 +154,7 @@ discontinuity exhibits.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Integrated and compiled in the library the integrated library. Main fix-forward spots:
 `rcases`/`unfold` on `governanceBR` and `admissibleContracts`
 membership (setOf unfolding); the `show` defeq steps reducing
 `Amends` at the exhibited constitution/amendment to

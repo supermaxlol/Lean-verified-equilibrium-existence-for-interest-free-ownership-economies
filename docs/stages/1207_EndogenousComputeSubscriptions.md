@@ -1,11 +1,11 @@
-# Stage 1207 — Endogenous compute subscriptions
+# Stage 1207: Endogenous compute subscriptions
 
 Module: `formal/EndogenousComputeSubscriptions.lean`
 Namespace: `EndogenousComputeSubscriptions`
 Status: **PARTIAL**
 
-Stage 1173 derived subscriptions as an identity — allocated household
-saving plus retained reserve — and deferred the market. This stage
+Stage 1173 defined subscriptions as an identity: allocated household
+saving plus retained reserve: and deferred the market. This stage
 closes that deferral for one project at one date: households subscribe
 out of saving whose expenditure leg is derived in Stage 1178 and whose
 allocation to compute claims is derived in Stage 1182 at equalised
@@ -56,7 +56,7 @@ signed gap, rationing incidence, the access boundary.
   `HeterogeneousIssuance.post` simplex (`post_sum`); share times
   aggregate household subscriptions returns each household's subscribed
   amount; positive post share exactly when the subscription is
-  positive — entry into ownership through subscription, quantified
+  positive: entry into ownership through subscription, quantified
   (compare Stage A2 `no_wage_only_type`).
 - `financeable_iff_subscribed`: financeable (Stage 1140
   `financeable_iff`) exactly when subscribed funds cover construction,

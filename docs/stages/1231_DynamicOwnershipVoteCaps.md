@@ -1,4 +1,4 @@
-# Stage 1231: DynamicOwnershipVoteCaps — the cap across dates, and its evasion
+# Stage 1231: DynamicOwnershipVoteCaps: the cap across dates, and its evasion
 
 **Status: PARTIAL.** Dated cap validity, the exact break threshold,
 distortion bounds, splitting arithmetic and deterrence thresholds
@@ -21,7 +21,7 @@ objects throughout.
 
 - `cappedWeights` / `CapHolds` / `splitHolding`: Stage 1084
   `capped` named for dated use (not the Stage 406 share-normalised
-  cap, same name, reversed arguments — always qualified); the cap
+  cap, same name, reversed arguments: always qualified); the cap
   condition at dated shares; one holder's share divided over `n`
   supplied identities.
 - `cap_holds_along_path`: on the Stage 1227 path with the vote
@@ -32,11 +32,11 @@ objects throughout.
   `κ ≤ q * (card * min f κ)` the cap condition holds at every date
   and no singleton is ever decisive. Equal shares with
   `1 / card ≤ κ ≤ q` recover Stage 1145 `cap_no_dictator`.
-- `cap_breaks_under_concentration`: Stage 1228 is not yet landed,
+- `cap_breaks_under_concentration`: Stage 1228 is integrated but not imported here; binding is OPEN,
   so the capture regime is the Stage 1181 full-sale path itself
   (`lam = 1`, uniquely most patient type); the statement slots onto
   the 1228 path without restatement. The capped total tends to
-  `κ` — not to `κ + (card - 1) * floor`, since at `lam = 1` there
+  `κ`: not to `κ + (card - 1) * floor`, since at `lam = 1` there
   is no grant floor and the other shares tend to zero. The break
   threshold is exactly `q = 1`: for every `q < 1` the cap
   condition eventually fails and the patient type is eventually
@@ -81,15 +81,15 @@ objects throughout.
   stop a majority holder deciding uncapped
   (`uncapped_dictator`).
 - `cap_not_decentralisation` (NEGATIVE): `![3/5, 1/5, 1/5]` at cap
-  `2/5`, quota `1/2`, constant across dates — cap condition holds
+  `2/5`, quota `1/2`, constant across dates: cap condition holds
   every date, no singleton ever decisive, yet the large holder
   plus any one ally decides, the others together do not, and
   every decisive coalition contains the large holder: a veto
   player with formal non-dictatorship. Herfindahl index above
   `1/4` (`majority_floor`). Design correction, flagged: the
   stronger "no coalition without the patient type blocks" form is
-  false by complementarity — the others block exactly because the
-  patient type alone cannot decide — so the veto form is stated,
+  false by complementarity: the others block exactly because the
+  patient type alone cannot decide: so the veto form is stated,
   which is the true content.
 - `cap_evasion_free_lunch` (NEGATIVE): at zero identity cost the
   `3/5` holder splits into four identities, recovers its full
@@ -110,7 +110,7 @@ exhibits and the capped-away bound, splitting arithmetic
 
 ## Not claimed
 
-That any registry can enforce one identity per holder — no stage
+That any registry can enforce one identity per holder: no stage
 proves identities are unique in the world, and the splitting
 results are arithmetic given a supplied assignment. That the
 stated identity cost is any real system's cost. That a cap at any

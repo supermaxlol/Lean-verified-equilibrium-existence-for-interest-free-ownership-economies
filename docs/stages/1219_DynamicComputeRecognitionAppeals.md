@@ -1,9 +1,9 @@
-# Stage 1219: DynamicComputeRecognitionAppeals — appeal rounds, delay priced, finality bounds correction
+# Stage 1219: DynamicComputeRecognitionAppeals: appeal rounds, delay priced, finality bounds correction
 
 **Status: PARTIAL.** Error technology and appeal rule supplied; strategic
 appeal filing and rule governance are Wave 9. Integrated in v2.31, compiled in the library; CI
 compiles the integrated library. Requires Stage 1217 (`ComputeEventRevenueLedger`)
-landed first — it is cited for the correctable-stock identity. No release
+integrated first: it is cited for the correctable-stock identity. No release
 gate follows this stage; the next gate is v2.35 after Stage 1236.
 
 ## What is proved
@@ -22,7 +22,7 @@ maximal correctable amount.
   (`AppealsCorrection.rounds_error`), antitone in `r` for `e₂ ≤ 1`,
   vanishing as rounds grow for `e₂ < 1`
   (`AppealsCorrection.rounds_vanish`), and exactly `e₁` at every round
-  count for `e₂ = 1` — stated, not assumed away.
+  count for `e₂ = 1`: stated, not assumed away.
 - `appeal_delay_buffer`: delaying a settled receipt by one date weakly
   raises the required buffer (`recognition_lag_costs_buffer`), strictly
   by exactly the delayed amount at a binding deficit date
@@ -125,4 +125,4 @@ transcription of the `recognised_happened` signature in `regressions`
 `FormationLedgerCore.bufferNeeded` (all reachable via direct imports);
 possible unused-import lint if any import's names resolve only
 transitively. Proofs are otherwise direct citations and elementary
-arithmetic. Manifest/lakefile/axiom-log entries follow CI confirmation.
+arithmetic. Manifest, lakefile and axiom log entries are integrated.

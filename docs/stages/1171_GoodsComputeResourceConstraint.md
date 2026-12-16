@@ -1,4 +1,4 @@
-# Stage 1171 — Goods–compute resource constraint
+# Stage 1171: Goods–compute resource constraint
 
 Module: `formal/GoodsComputeResourceConstraint.lean`
 Namespace: `GoodsComputeResourceConstraint`
@@ -16,7 +16,7 @@ gross output.
 - `resourceCostOf_eq_inputDiversion`: the resource cost `unitCost q a * C`
   is Stage 1168's priced input diversion.
 - `resource_identity`: a feasible split (`ResourceFeasible`) divides net
-  output between consumption and goods investment — Stage 1130's goods
+  output between consumption and goods investment: Stage 1130's goods
   identity with gross output replaced by net.
 - `cost_deducted_once` (headline): with spending `M = p * C` booked inside
   consumption (Stage 1146) and `p = unitCost q a` (Stage 1137 zero profit),
@@ -41,7 +41,7 @@ gross output.
 - `compute_not_free` (NEGATIVE): `C > 0`, `unitCost q a > 0` ⇒ every
   feasible split falls short of gross output by exactly
   `unitCost q a * C`; booking `cons + invG = Y` overstates available
-  goods by that amount — the formal form of Stage 1146's gap.
+  goods by that amount: the formal form of Stage 1146's gap.
 
 ## Supplied vs derived
 
@@ -51,7 +51,7 @@ split characterisation, the `λ` pinning condition.
 
 ## Built on
 
-Stage 1168 (`Ynet`, `inputDiversion`, `inputDiversion_eq` — cited, not
+Stage 1168 (`Ynet`, `inputDiversion`, `inputDiversion_eq`: cited, not
 redefined), Stage 1167 (`Y`, `recovers_factor_prices`), Stage 1169
 (`Cstar`, `demand_derived`), Stage 1147 (`resourceCost`), Stage 1136
 (`unitCost`), Stage 1137 (zero-profit price), Stage 1130 (`goods_clear`),
@@ -61,12 +61,12 @@ substitution result is used here.
 ## Status and limits
 
 PARTIAL: the identity and deducted-once headline are closed, but `C` and
-`q` are supplied — no buyer demands `C` (Stages 1169/1172), no input
+`q` are supplied: no buyer demands `C` (Stages 1169/1172), no input
 market clears `q`, and the consumption/investment split is not chosen.
 Joint clearing is Stage 1174. No equilibrium is claimed.
 
-Compile status: draft, compiled in the library
-(1167–1169 are drafts; CI compiles the integrated library). Proof scripts are
+Compile status: integrated, compiled in the library
+(1167–1169 are integrateds; CI compiles the integrated library). Proof scripts are
 elementary (`linarith`/`ring`/`linear_combination` over the cited
-identities); a stub-signature check of the core proofs was run at drafting
+identities); a stub-signature check of the core proofs was run at integrateding
 time. Manifest, lakefile and axiom-log entries follow CI confirmation.

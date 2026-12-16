@@ -1,11 +1,11 @@
-# Stage 1237: DynamicComputeEquilibriumState — one state and transition for the joined economy
+# Stage 1237: DynamicComputeEquilibriumState: one state and transition for the joined economy
 
 **Status: PARTIAL.** Definition-and-joins stage, the spine of Wave
 10. One state/transition object extending Stage 1024, with
 projection, stationary embedding, determinacy boundary, coherence
 and governance characterisations. Equilibrium itself is Stage 1244
 (expected PARTIAL); feasibility, invariance and truncation are
-Stage 1238; correspondences are Stages 1239–1241. Draft, not yet
+Stage 1238; correspondences are Stages 1239–1241. Integrated, not
 compiled; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation at the v2.36 candidate
 gate.
@@ -32,14 +32,14 @@ prejudge clearing. `Step` is a relation over selections (labour,
 both investments, issuance rate and rule), with budget/book path
 objects persisting and constitution/access fixed or changed by a
 decisive coalition. The issuance rule is a named disjunction —
-supplied `par.lam` or retaken vote — never conflated.
+supplied `par.lam` or retaken vote: never conflated.
 
 - `state_projection_1024`: a `Step` path with goods-only selections
   (investment the saving share of output, issuance at the supplied
   rule) satisfying the within-period positivity, hours,
   factor-price, issuance-rate and simplex legs projects to Stage
   1024's `Finite T`, by exact abbrev unfolding to Stage 1014's
-  `FiniteEq` — accumulation, share step and labour aggregation are
+  `FiniteEq`: accumulation, share step and labour aggregation are
   the `Step` legs, the rest named hypotheses. Conversely Stage
   1024's constructed path lifts to a `Step` path at zero compute
   stock with institutional fields fixed. The goods-only economy is
@@ -78,7 +78,7 @@ supplied `par.lam` or retaken vote — never conflated.
   satisfy the two disjunctions. No third channel.
 - `state_not_equilibrium` (NEGATIVE): unit stocks, simplex shares,
   reconciling register, zero settled receipts on an empty book —
-  coherent and `Step`-admissible — at price `2` against unit input
+  coherent and `Step`-admissible: at price `2` against unit input
   cost `1`, where no joint-clearing selection exists at that price.
   State, feasibility and admissibility are not equilibrium.
 - `supplied_lam_not_voted_lam` (NEGATIVE): on the Stage 1127 flip

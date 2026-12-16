@@ -1,4 +1,4 @@
-# Stage 1188 — ComputeTechnologyMarkovShocks
+# Stage 1188: ComputeTechnologyMarkovShocks
 
 **Label: PARTIAL** (per design). Wave 5 supply leg: technology shocks to
 compute supply. Finite states only; every claim tagged pathwise, in
@@ -61,7 +61,7 @@ outflow rate in state `s`), `requiredS tech Kc s = δcS tech s * Kc`,
   Planning replacement at mean depreciation underfunds exactly in
   persistent bad states.
 - `reserve_not_insurance_statewise` (NEGATIVE, statewise): Stage 1138
-  `reserve_not_insurance` at each state — a physical reserve maintains
+  `reserve_not_insurance` at each state: a physical reserve maintains
   quantity, not value, in obsolescence states; value loss strictly
   positive below the pre-shock price.
 - `degenerate_regression`: constant history recovers the deterministic
@@ -86,7 +86,7 @@ derived beyond stationary existence and means.
    price `u + q * (δh + ρ)` and the new cost `c'`. The theorem states
    the 1138 form exactly; `(c - c')` is recovered only if `c` denotes
    that pre-shock price.
-2. Design theorem 2 cited Stage 1150 `target_preserved_iff`; the landed
+2. Design theorem 2 cited Stage 1150 `target_preserved_iff`; the integrated
    statement is about a constant target held at all dates. The stage
    proves the dated iff directly and identifies `requiredS` with Stage
    1150 `required` at the dated rates, which is the state-contingent
@@ -117,8 +117,8 @@ Label PARTIAL: infrastructure for 1189–1193, not a closed economy.
 
 ## Verification status
 
-Draft only, not compiled; no local build run. Citations verified by
-reading the landed modules: `StochasticEconomy.Stochastic/expect`
+Integrated only, not compiled; no local build run. Citations verified by
+reading the integrated modules: `StochasticEconomy.Stochastic/expect`
 (1040), `MarkovShocks.mean/stationary_mean` (1041),
 `MarkovStationary.Law/exists_stationary` (1110, conclusion uses
 `InvariantLaws.Stationary`), `ComputeCapitalTransition.δc` (1147),
@@ -132,5 +132,5 @@ frontier_cost/cheapest_cannot_serve_all` (1153, section-implicit
 `a q cap` supplied by name), `ComputeAugmentedProduction.Y/rentC/wageC/
 rC/output_pos/factor_shares` (1167, explicit arguments).
 `CapacityReplacement.K` in `reserve_not_insurance_statewise` is named
-through the transitive import via Stage 1138/1150, as in other landed
+through the transitive import via Stage 1138/1150, as in other integrated
 stages. Manifest, lakefile and axiom-log entries follow CI confirmation.
