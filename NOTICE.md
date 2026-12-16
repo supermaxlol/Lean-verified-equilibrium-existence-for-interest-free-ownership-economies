@@ -69,4 +69,4 @@ to Stages 995–998. Each file carries an attribution line in its header.
 
 Stage 1139 (`formal/OWRVUpkeepBridge.lean`) imports `OpenWorldRecursiveViability.Resources.CapacityCost`
 from OpenWorldRecursiveViabilityLib (MIT license, by the same author), a Lake dependency pinned to
-commit adacdd46020588cdc3c6ae342604c82ca3940d18. Only its proved theorems are used.
+commit 3551b64b93f1af7ba505acd063fc555ca793055b. Only its proved theorems are used.
