@@ -21,7 +21,7 @@ minus replacement, and its subscriptions are what households settle (Stage 1121)
 * `financeable_iff`: the project forms and pays every dated bill exactly when
   `K + R + bufferNeeded xs ≤ S`, with `S` the subscriptions, `K` construction, `R` the suppliers'
   outside option and `xs` the dated net cash.
-* `competitive_no_buffer`: at the competitive rent the net cash each period is `q ρ B ≥ 0`
+* `nonnegative_replicate_no_buffer`: at the competitive rent the net cash each period is `q ρ B ≥ 0`
   (Stage 1139 `owners_surplus`), no buffer is needed, and the project is financeable exactly when
   `K + R ≤ S`.
 * `free_cash_safe`: paying out any amount up to the cash above the buffer the rest of the path
@@ -62,7 +62,7 @@ theorem buffer_nonneg_path : ∀ xs : List ℝ, (∀ x ∈ xs, 0 ≤ x) → buff
     exact max_eq_left (by linarith [h x List.mem_cons_self])
 
 /-- **At the competitive rent no buffer is needed.** -/
-theorem competitive_no_buffer {q δh ρ B : ℝ} (hq : 0 ≤ q) (hρ : 0 ≤ ρ) (hB : 0 ≤ B)
+theorem nonnegative_replicate_no_buffer {q δh ρ B : ℝ} (hq : 0 ≤ q) (hρ : 0 ≤ ρ) (hB : 0 ≤ B)
     (S K R : ℝ) (n : ℕ) :
     q * (δh + ρ) * B - q * (δh * B) = q * ρ * B ∧
       (CashSafe (S - (K + R)) (List.replicate n (q * ρ * B)) ↔ K + R ≤ S) := by
@@ -109,7 +109,7 @@ end ComputeProjectFinanceability
 
 #print axioms ComputeProjectFinanceability.financeable_iff
 #print axioms ComputeProjectFinanceability.buffer_nonneg_path
-#print axioms ComputeProjectFinanceability.competitive_no_buffer
+#print axioms ComputeProjectFinanceability.nonnegative_replicate_no_buffer
 #print axioms ComputeProjectFinanceability.free_cash_safe
 #print axioms ComputeProjectFinanceability.overpay_unsafe
 #print axioms ComputeProjectFinanceability.start_loss_needs_buffer

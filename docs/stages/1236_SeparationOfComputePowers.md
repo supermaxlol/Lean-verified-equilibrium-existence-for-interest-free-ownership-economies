@@ -25,7 +25,7 @@ amendment quota), not set disjointness, because amendment power is
 a coalition. Every clause of `Separated` is used; there is no
 decorative separation.
 
-- `separation_blocks_single_actor`: under `Separated`, no single
+- `separated_assignment_consequences_and_gate_legs`: under `Separated`, no single
   actor holds evidence, payment, audit and appeal together; every
   attester differs from the other three holders; no holder amends
   alone when no singleton is decisive at the amendment quota
@@ -186,4 +186,4 @@ line with their own type.
 
 ## Batch F hollow audit
 
-PARTIAL supplied-assignment result. Separation is a property of a supplied role assignment. Arising or persistence of separated assignments in equilibrium is OPEN.
+PARTIAL supplied-assignment result. Separation is a property of a supplied role assignment. Arising or persistence of separated assignments in equilibrium is OPEN. Exact hollow legs: distinctness conjuncts project the supplied Separated definition. Gate legs do not mention the assignment. Bribery cost is defined as sum of supplied leg bounds. Capture cost theorem is OPEN.

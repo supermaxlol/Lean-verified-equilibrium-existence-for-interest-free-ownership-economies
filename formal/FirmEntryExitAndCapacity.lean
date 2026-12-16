@@ -92,7 +92,7 @@ conclusion here.
 * `obsolescence_scraps_capacity_NEGATIVE` (NEGATIVE): when the new
   technology's price falls below the old unit's running cost, running
   value is negative, scrap value is zero and the whole hardware cost is
-  lost (Stage 1138 `scrapped` cited). Exit at salvage is not always
+  lost (Stage 1138 `negative_running_value_at_zero_scrap` cited). Exit at salvage is not always
   available at a positive value.
 * `fixed_entry_cost_uncovered_NEGATIVE` (NEGATIVE): with a positive
   sunk entry cost, exact zero economic profit in the joined
@@ -125,7 +125,7 @@ Stage 1161 (`nash_markup_and_underinvestment`,
 `long_run_characterisation`, `long_run_aggregate_unique`,
 `nash_gap_exact`, `fixed_entry_cost_breaks_exact_zero_profit`), Stage
 1150 (`required_decomposition`, `obsolescence_raises_required`,
-`wear_only_reserve_shortfall`), Stage 1138 (`scrapped`), and through
+`wear_only_reserve_shortfall`), Stage 1138 (`negative_running_value_at_zero_scrap`), and through
 them Stage 1155 clearing (`ClearsAt`), Stage 1140 financeability
 (`CashSafe`, `bufferNeeded`) and the dispatch accounts
 (`dispatchCost`). Originals are imported and cited, not re-derived.
@@ -571,7 +571,7 @@ theorem obsolescence_raises_replacement_and_widens_band
 /-- **NEGATIVE: obsolescence can scrap capacity outright.** When the
 new technology's price falls below the old unit's running cost, running
 value is negative, scrap value is zero and the whole hardware cost is
-lost (Stage 1138 `scrapped` cited). Salvage-funded exit at a positive
+lost (Stage 1138 `negative_running_value_at_zero_scrap` cited). Salvage-funded exit at a positive
 value is not always available. -/
 theorem obsolescence_scraps_capacity_NEGATIVE
     {q : ℝ} {runCost : ℝ} {dh : ℝ} {rho : ℝ} {cNew : ℝ}
@@ -580,7 +580,7 @@ theorem obsolescence_scraps_capacity_NEGATIVE
     HardwareObsolescenceShocks.V runCost dh rho cNew < 0 ∧
     max (HardwareObsolescenceShocks.V runCost dh rho cNew) 0 = 0 ∧
     q - max (HardwareObsolescenceShocks.V runCost dh rho cNew) 0 = q :=
-  HardwareObsolescenceShocks.scrapped
+  HardwareObsolescenceShocks.negative_running_value_at_zero_scrap
     (q := q) (u := runCost) (δh := dh) (ρ := rho) (c' := cNew) hr hc
 
 omit [Fintype ι] in

@@ -69,4 +69,4 @@ economy.
 
 ## Batch F hollow audit
 
-PARTIAL conditional KKT. A supplied clearing tuple is assumed. Wedge accounting is derived from supplied wealth, income and prices. Existence of the clearing tuple is OPEN here.
+PARTIAL conditional KKT. A supplied clearing tuple is assumed. Wedge accounting is derived from supplied wealth, income and prices. Existence of the clearing tuple is OPEN here. Exact hollow leg: first conjunct returns supplied clearing verbatim. Household plans are not linked to clearing aggregates. That link is OPEN.

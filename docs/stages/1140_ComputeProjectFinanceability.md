@@ -8,7 +8,7 @@ Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given. S
 
 * Uses Stage 222's frontier tools in `FormationLedgerCore`: subscriptions `S`, construction `K`, suppliers' outside option `R`, dated net cash `xs`.
 * `financeable_iff`: the project forms and pays every dated bill exactly when `K + R + bufferNeeded xs ≤ S`.
-* `competitive_no_buffer`: at the competitive rent the net cash each period is `q ρ B ≥ 0` (Stage 1139), no buffer is needed, and the project is financeable exactly when `K + R ≤ S`.
+* `nonnegative_replicate_no_buffer`: at the competitive rent the net cash each period is `q ρ B ≥ 0` (Stage 1139), no buffer is needed, and the project is financeable exactly when `K + R ≤ S`.
 * `free_cash_safe`: paying out any amount up to the cash above the buffer the rest of the path needs keeps every later bill affordable. Only free cash is distributed.
 * `overpay_unsafe` (NEGATIVE): paying out more than free cash makes some later bill unaffordable.
 * `start_loss_needs_buffer` (NEGATIVE): a first-period loss `L`, for instance during a Stage 1138 shock, raises the subscriptions needed by exactly `L`, even when every later period earns.

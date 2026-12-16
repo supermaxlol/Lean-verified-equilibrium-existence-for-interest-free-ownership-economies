@@ -14,7 +14,7 @@ Stage 1147 gave the aggregate compute capital stock but not where the hardware p
 * additions_funded: additions allocated by supplied operator shares aggregate to derived investment and cost exactly the hardware share lambda M_t of derived spending (Stage 1147 spending_split). The allocation is supplied; dispatch determines it at Stage 1154.
 * claims_reconcile: owner claims sum to the book value q Kreg t of serviceable hardware that exists (Stage 1126 claims_conserve), and the replacement reserve in Stage 1126's cash flow splits by outflow cause.
 * resale_proceeds_and_loss: resold units leave the serviceable stock in the date their proceeds arrive, so proceeds plus remaining book value conserve; the seller's loss is borne by owners in proportion to shares (Stage 1144 losses_by_share), and the used buyer earns exactly rho (Stage 1138 used_buyer_earns).
-* scrapped_units_must_retire: when running cost exceeds the new price, running value is negative with scrap value zero (Stage 1138 scrapped), so book claims on such units overstate the register by their whole book value, borne by share.
+* scrapped_units_must_retire: when running cost exceeds the new price, running value is negative with scrap value zero (Stage 1138 negative_running_value_at_zero_scrap), so book claims on such units overstate the register by their whole book value, borne by share.
 * no_double_count (NEGATIVE): wear booked as the whole outflow while retirement or resale is positive cannot reconcile with Stage 1147, and the gap is exactly retirement plus resale. Claims on installed hardware overstate by q times degraded stock; claims on dispatched hardware understate by q times idle stock.
 
 **Built on.** Stages 1147, 1126, 1138, 1144; Stage 1125 as the optimum benchmark for idle.

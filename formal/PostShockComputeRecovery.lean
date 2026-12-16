@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 
 **Batch F hollow audit.** PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN.
+ Exact hollow leg: ownership drift theorem returns assumed capital convergence verbatim, then joins imported concentration.
 
 -/
 import StochasticComputeCapitalPolicy
@@ -50,7 +51,7 @@ constructed, so no recovery probability is claimed.
   `r` with non-falling cash caps distributions plus capex at net
   inflows less `r` plus earmarking less draws.
   The refill target exists as Stage 1199's optimal reserve.
-* `ownership_drift_recovery`: aggregates can recover while ownership
+* `ownership_drift_despite_assumed_capital_convergence`: aggregates can recover while ownership
   does not. Under unequal patience with every unit sold, the most
   patient type's share tends to one and every less patient type's
   share tends to zero (Stage 1181 `patient_concentration`), falling
@@ -63,7 +64,7 @@ constructed, so no recovery probability is claimed.
   rates, `max |1 - p - q| (1 - δhi)`, to the power `n`.
 * `recovery_not_restoration` (NEGATIVE): recovery is not restoration.
   A less patient type's share does not return to its positive
-  pre-shock level — its limit is zero — and capacity scrapped in the
+  pre-shock level, its limit is zero, and capacity scrapped in the
   bad state (Stage 1188 `scrap_region`) has zero continuation value
   with positive stationary mass. The post-shock stationary allocation
   differs from the pre-shock one; resilience as return to the
@@ -319,7 +320,7 @@ to one, every less patient type's share tends to zero and falls below
 its pre-shock level at some date (Stage 1181
 `patient_concentration`). Households that could not buy during the
 bad state do not get their share back when the stock rebuilds. -/
-theorem ownership_drift_recovery [Nonempty I] {γ : ℝ} {β x0 : I → ℝ}
+theorem ownership_drift_despite_assumed_capital_convergence [Nonempty I] {γ : ℝ} {β x0 : I → ℝ}
     {i : I} (hγ : 0 ≤ γ) (hβ : ∀ j, 0 < β j)
     (hx0 : VotedOwnership.Simplex x0) (hi0 : 0 < x0 i)
     (hmax : ∀ j, j ≠ i → β j < β i)
@@ -394,7 +395,7 @@ theorem law_recovery_rate {p q a b x δhi G : ℝ} (h : 0 < p + q)
 
 /-- **NEGATIVE: recovery is not restoration.** A less patient type's
 share does not return to its positive pre-shock level — its limit
-under unequal patience is zero, not `x0 j` — and capacity scrapped in
+under unequal patience is zero, not `x0 j`, and capacity scrapped in
 the bad state has zero continuation value while carrying positive
 stationary mass (Stage 1188 `scrap_region`). Ownership drift plus
 scrapped capacity make the post-shock stationary allocation differ
@@ -525,7 +526,7 @@ theorem degenerate_recovery (tech : TechShock S) (h : ℕ → S)
 #print axioms PostShockComputeRecovery.capital_recovery_path
 #print axioms PostShockComputeRecovery.backlog_clearance
 #print axioms PostShockComputeRecovery.reserve_refill_tradeoff
-#print axioms PostShockComputeRecovery.ownership_drift_recovery
+#print axioms PostShockComputeRecovery.ownership_drift_despite_assumed_capital_convergence
 #print axioms PostShockComputeRecovery.law_recovery_rate
 #print axioms PostShockComputeRecovery.recovery_not_restoration
 #print axioms PostShockComputeRecovery.repeated_shocks_no_recovery

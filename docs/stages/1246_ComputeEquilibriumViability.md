@@ -56,7 +56,7 @@ This stage proves the three joins.
   `recoveryTime_spec`, the refill trade-off priced inside the
   budget identity (`reserve_refill_tradeoff`, restated with
   earmarking less draws on the right-hand side), ownership
-  drift during recovery (`ownership_drift_recovery`),
+  drift during recovery (`ownership_drift_despite_assumed_capital_convergence`),
   `recovery_not_restoration` retained: capital viability is
   restored, the distribution is not: and
   `repeated_shocks_no_recovery`.

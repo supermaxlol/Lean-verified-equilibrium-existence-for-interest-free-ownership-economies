@@ -39,7 +39,7 @@ book-value overstatement.
   which units scrap, not the loss on units that keep running.
 - `scrapped_vintage_exits`: post-wave price below running cost ⇒ floored unit
   value zero, zero contribution, book overstatement `q * KcV v t` (Stage 1138
-  `scrapped`, joining Stage 1148 `scrapped_units_must_retire`).
+  `negative_running_value_at_zero_scrap`, joining Stage 1148 `scrapped_units_must_retire`).
 - `book_value_overstates_after_wave` (NEGATIVE): pre-wave book claims
   overstate post-wave value by exactly the wave loss; owners bear it by share
   (Stage 1126 `claims_conserve`); no reserve restores book value (Stage 1138

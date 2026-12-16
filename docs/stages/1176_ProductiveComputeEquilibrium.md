@@ -37,7 +37,7 @@ funding, reproduction identities.
   Stage 1175 parameter region at the closed-form state
   `(KsC, Cs, Kcs)`, clearing every date on the constant path.
   Construction by assembly; no new analysis.
-- `reproduction_loop_closed`: Euler exhaustion, factor incomes equal
+- `reproduction_identities`: Euler exhaustion, factor incomes equal
   net output, household spending is compute's Euler share, investment
   equals saving plus retained cash with no external financing term,
   replacement shortfall zero: each arrow cited to its stage.
@@ -73,4 +73,4 @@ so integration build / CI compiles the integrated library. No sorry/admit;
 
 ## Batch F hollow audit
 
-PARTIAL assembly. Saving allocation between stocks is supplied, with log utility, full goods depreciation, common patience and fixed labour. Coupled transition convergence is OPEN.
+PARTIAL assembly. Saving allocation between stocks is supplied, with log utility, full goods depreciation, common patience and fixed labour. Coupled transition convergence is OPEN. Exact construction: savings is set equal to the investment bill and retained is zero. Funding identity holds by construction. Derivation from household and operator budgets is OPEN. Reproduction legs 3 to 5 are field projections.

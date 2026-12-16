@@ -93,7 +93,7 @@ Stage B1 `RecognisedReceipts` (`receipts_telescope`,
   book whose net path is that list; the financeability reading is
   `appeal_delay_buffer`'s `financeable_from_activity` leg. Flagged
   here rather than silently weakened.
-- `collusion_threshold`, `state_valid`, `reach_run`, `reach_inv`,
+- `authorised_threshold_admits_and_pays`, `state_valid`, `reach_run`, `reach_inv`,
   `reversed_unpaid` and B1 `reversal_before_payment` are cited in prose
   only; their forms are not needed for the statements proved
   (`settlement_path` already packages the reversed-unpaid leg).

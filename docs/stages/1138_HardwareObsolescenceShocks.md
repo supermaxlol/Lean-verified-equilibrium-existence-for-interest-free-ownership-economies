@@ -12,7 +12,7 @@ Status: **PARTIAL**. Corollary bundle for a defined value, one known shock and c
 * `capital_loss`, `loss_pos`: the old unit is then worth `q - (c - c')/(δh + ρ)`, strictly less than `q` when `c' < c`. The loss is the cost gap capitalised at `δh + ρ`.
 * `used_buyer_earns`: a buyer of the used unit at the price `V(c')` earns exactly `ρ` after decay. Resale moves the whole loss to the seller.
 * `keep_running_iff`: old hardware keeps a nonnegative cash flow exactly when `u ≤ c'`.
-* `scrapped` (NEGATIVE): when `c' < u` every period of running loses money, the unit is scrapped and its whole cost `q` is lost.
+* `negative_running_value_at_zero_scrap` (NEGATIVE): when `c' < u` every period of running loses money, the unit is scrapped and its whole cost `q` is lost.
 * `loss_shared`, `demand_shock`: owners bear the loss, and a demand shortfall, in proportion to their shares, and nobody else does.
 * `reserve_not_insurance` (NEGATIVE): Stage 1125's replacement reserve keeps the quantity at `B` while the value of the stock still falls by `B(c - c')/(δh + ρ)`. A physical reserve does not cover obsolescence.
 

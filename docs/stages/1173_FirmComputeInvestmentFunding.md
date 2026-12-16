@@ -81,4 +81,4 @@ lakefile and axiom-log entries follow CI confirmation.
 
 ## Batch F hollow audit
 
-PARTIAL funding identity. Allocated saving and retained reserve are supplied, and subscriptions are defined from them. Household allocation choice is OPEN.
+PARTIAL funding identity. Allocated saving and retained reserve are supplied, and subscriptions are defined from them. Household allocation choice is OPEN. Subscriptions existential witness is defined sum, first conjunct rfl. Funding identity aggregation is substantive under supplied finance, cash and capex identifications.

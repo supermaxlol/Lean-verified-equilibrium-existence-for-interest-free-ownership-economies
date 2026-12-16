@@ -37,7 +37,7 @@ criterion on each side, and exhibits hysteresis.
   at least `r` with non-falling cash caps distributions + capex at
   net inflows − `r` + earmarking − draws. (Restated: the earlier
   form carried draws with the wrong sign and omitted earmarking.)
-- `ownership_drift_recovery`: capital converging back to target
+- `ownership_drift_despite_assumed_capital_convergence`: capital converging back to target
   coexists with ownership concentrating on the most patient type
   (Stage 1181 `patient_concentration`, `lam = 1`): less patient
   shares tend to zero and fall below pre-shock levels.
@@ -81,4 +81,4 @@ real economy.
 
 ## Batch F hollow audit
 
-PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN.
+PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN. Exact hollow leg: ownership drift theorem returns assumed capital convergence verbatim, then joins imported concentration.

@@ -55,7 +55,7 @@ the `Unbeaten`/`Beats` names in statements; all landed in `formal/`
   and antitonicity in rounds (1234 `appeal_error_governance`), appeal
   holder outside evidence and distinct from payment/audit, no
   single-actor capture, no unilateral entrenched amendment (1236
-  `separation_blocks_single_actor`). Scope stated in-module: landed
+  `separated_assignment_consequences_and_gate_legs`). Scope stated in-module: landed
   content is error decay plus capture bounds, not a proved overturn by
   any arbiter.
 - NEGATIVE `safeguards_amendable`: any coalition decisive at the
@@ -104,7 +104,7 @@ legitimacy of any floor or agenda; anything about a real economy.
   in the witness stabilising leg.
 - Anonymous-constructor flattening in witness bundles; defeq
   projections (`witnessOpen.auth = univ`, `witnessShares i = 1/4`).
-- Component indices into `Separated`, `separation_blocks_single_actor`
+- Component indices into `Separated`, `separated_assignment_consequences_and_gate_legs`
   and `appeal_error_governance` conjunctions — checked against source.
 - Unused-import lint if any import resolves only transitively (all six
   used by qualified name).

@@ -63,7 +63,7 @@ is the named open interface.
   hysteresis band.
 * `obsolescence_scraps_capacity_NEGATIVE` (NEGATIVE): new-technology price below running cost
   makes running value negative, scrap value zero, and the whole hardware cost is lost (Stage
-  1138 `scrapped`). Positive-salvage exit is not always available.
+  1138 `negative_running_value_at_zero_scrap`). Positive-salvage exit is not always available.
 * `fixed_entry_cost_uncovered_NEGATIVE` (NEGATIVE): positive sunk entry cost cannot be covered
   at exact zero economic profit; covering it needs the price band `p ≥ c j + u j + F j / cap
   j`, contradicting the active price (Stage 1163 `fixed_entry_cost_breaks_exact_zero_profit`).
@@ -88,7 +88,7 @@ is the named open interface.
 Stage 1161 (`nash_markup_and_underinvestment`, `entry_deterrence_boundary`), Stage 1163
 (`LongRunEq`, `long_run_characterisation`, `long_run_aggregate_unique`, `nash_gap_exact`,
 `fixed_entry_cost_breaks_exact_zero_profit`), Stage 1150 (`required_decomposition`,
-`obsolescence_raises_required`, `wear_only_reserve_shortfall`), Stage 1138 (`scrapped`);
+`obsolescence_raises_required`, `wear_only_reserve_shortfall`), Stage 1138 (`negative_running_value_at_zero_scrap`);
 through them Stage 1155 `ClearsAt`, Stage 1140 `CashSafe`/`bufferNeeded`, `dispatchCost`. Every
 cited name and signature grep-verified in `lean-work/formal/`; named arguments supplied
 explicitly for section-implicit parameters. Originals imported and cited, not re-derived. Draft

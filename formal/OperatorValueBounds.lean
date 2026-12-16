@@ -42,8 +42,8 @@ exit condition, and the book-value overstatement.
   1138's `V` is affine in price with the same slope for every vintage, it
   collapses to total stock times the capitalised price gap,
   `K * (p - p') / (δ + ρ)`. Vintage composition does not change the loss on
-  units that keep running; it decides which units are scrapped.
-* `scrapped_vintage_exits`: a vintage with `p' < u v` (Stage 1138 `scrapped`)
+  units that keep running; it decides which units are negative_running_value_at_zero_scrap.
+* `scrapped_vintage_exits`: a vintage with `p' < u v` (Stage 1138 `negative_running_value_at_zero_scrap`)
   has zero floored unit value, contributes nothing to floored value, and
   carried on the register at book price `q` overstates value by `q * KcV v t`
   (joining Stage 1148's `scrapped_units_must_retire`).
@@ -63,7 +63,7 @@ exit condition, and the book-value overstatement.
   register, `∑ v, KcV v t = Kreg t`, the bounds are stated on the register's
   own serviceable stock.
 
-**Built on.** Stage 1138 (`V`, `value_before`, `capital_loss`, `scrapped`,
+**Built on.** Stage 1138 (`V`, `value_before`, `capital_loss`, `negative_running_value_at_zero_scrap`,
 `loss_shared`, `reserve_not_insurance`), Stage 1148 (register, `Kreg`,
 `scrapped_units_must_retire`), Stage 1153 (operator unit costs), Stage 1126
 (`claims_conserve`).
@@ -95,7 +95,7 @@ noncomputable def Val (KcV : ι → ℕ → ℝ) (u : ι → ℝ) (δ ρ : ℝ) 
   ∑ v, HardwareObsolescenceShocks.V (u v) δ ρ p * KcV v t
 
 /-- Floored unit value of a vintage: running value with scrap value zero,
-as in Stage 1138's `scrapped`. -/
+as in Stage 1138's `negative_running_value_at_zero_scrap`. -/
 noncomputable def unitValue (u : ι → ℝ) (δ ρ p : ℝ) (v : ι) : ℝ :=
   max (HardwareObsolescenceShocks.V (u v) δ ρ p) 0
 
@@ -214,7 +214,7 @@ theorem wave_loss_pos (hr : 0 < δ + ρ) {p' : ℝ}
 
 omit [Fintype ι] [Nonempty ι] in
 /-- **Scrapped vintages exit.** When the post-wave price is below vintage
-`v`'s running cost, its floored unit value is zero (Stage 1138 `scrapped`),
+`v`'s running cost, its floored unit value is zero (Stage 1138 `negative_running_value_at_zero_scrap`),
 it contributes nothing to floored value, and carrying it on the register at
 book price `q` overstates value by `q * KcV v t`. -/
 theorem scrapped_vintage_exits (hr : 0 < δ + ρ) {v : ι} {p' q : ℝ}
@@ -223,7 +223,7 @@ theorem scrapped_vintage_exits (hr : 0 < δ + ρ) {v : ι} {p' q : ℝ}
       unitValue u δ ρ p' v * KcV v t = 0 ∧
       q * KcV v t - unitValue u δ ρ p' v * KcV v t = q * KcV v t := by
   have h : unitValue u δ ρ p' v = 0 :=
-    (HardwareObsolescenceShocks.scrapped (q := q) hr hc).2.2.1
+    (HardwareObsolescenceShocks.negative_running_value_at_zero_scrap (q := q) hr hc).2.2.1
   refine ⟨h, by rw [h, zero_mul], by rw [h, zero_mul, sub_zero]⟩
 
 omit [Nonempty ι] in

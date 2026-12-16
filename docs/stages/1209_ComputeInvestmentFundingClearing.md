@@ -122,4 +122,4 @@ economy.
 
 ## Batch F hollow audit
 
-PARTIAL funding split. Saving, retained cash, subscription quantity and issue terms are supplied inputs to the split. Funding does not create saving or capacity. Endogenous fund supply is OPEN.
+PARTIAL funding split. Saving, retained cash, subscription quantity and issue terms are supplied inputs to the split. Funding does not create saving or capacity. Endogenous fund supply is OPEN. Exact construction: residual investment leg is defined as savings plus retained minus the priority leg. Market clearing, proceeds and return legs are supplied on disconnected objects. Identification with subscribed funds and operator retained cash is OPEN.

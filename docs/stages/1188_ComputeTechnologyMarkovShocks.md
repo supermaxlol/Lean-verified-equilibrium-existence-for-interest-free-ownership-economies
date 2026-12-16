@@ -33,7 +33,7 @@ outflow rate in state `s`), `requiredS tech Kc s = δcS tech s * Kc`,
   gap is strict (`loss_pos`), and one-step expected loss
   (`StochasticEconomy.expect`) is nonnegative.
 - `scrap_region` (statewise and stationary-law): `c s < u` states are
-  Stage 1138 `scrapped` states; complement is `keep_running_iff`;
+  Stage 1138 `negative_running_value_at_zero_scrap` states; complement is `keep_running_iff`;
   stationary scrap mass in `[0, 1]`, positive when a scrap state carries
   positive mass. Law mass, not a frequency.
 - `stationary_mean_depreciation` (stationary-law): a stationary law
@@ -125,7 +125,7 @@ reading the integrated modules: `StochasticEconomy.Stochastic/expect`
 `ComputeReplacementPolicy.required/shortfall/obsolescence_raises_required/
 shortfall_accounting` (1150, section-implicit `Kc I δw δr δo` supplied by
 name), `HardwareObsolescenceShocks.V/capital_loss/loss_pos/loss_shared/
-scrapped/keep_running_iff/reserve_not_insurance` (1138, section-implicit
+negative_running_value_at_zero_scrap/keep_running_iff/reserve_not_insurance` (1138, section-implicit
 `q u δh ρ` supplied by name where they occur; `keep_running_iff` takes
 only `u`), `HeterogeneousComputeOperators.unitCostOp/FeasibleOp/
 frontier_cost/cheapest_cannot_serve_all` (1153, section-implicit

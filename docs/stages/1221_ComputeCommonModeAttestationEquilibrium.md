@@ -65,7 +65,7 @@ what price). Who sets quorum, reward and slash is Wave 9 governance.
   Headcount is not decentralisation when failure is shared.
 - `quorum_not_truth` (NEGATIVE): an on-time authorised quorum recognises
   a false job, the triggered book owes its price (Stage 1143
-  `collusion_threshold`), settlement pays it into receipts exactly as a
+  `authorised_threshold_admits_and_pays`), settlement pays it into receipts exactly as a
   real job (Stage B1 `false_job_funds`), and certification without an
   honest quorum does not imply truth (`EvidenceGate.certified_not_true`).
   The gate certifies reports, never the world.

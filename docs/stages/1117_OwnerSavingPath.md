@@ -7,7 +7,7 @@ Status: **PARTIAL**. Owner saving path restrictions remain. Stage 1124 bounds co
 **Results.**
 
 * `Ko`, `Ko_pos`: the owner path `K_{t+1} = β (1 - δ + r_t) K_t` stays positive from every `K_0 > 0`, with labour set by households' hours at every date.
-* `owner_wealth`, `owner_cons`, `owner_optimal`: along it the owners' wealth and consumption are the Stage 1116 rule for the return path the economy produces, so no plan of the owners beats it. Saving is a perfect-foresight choice at every date, not only at the stationary state.
+* `owner_wealth`, `owner_cons`, `owner_plan_optimal_at_generated_returns`: along it the owners' wealth and consumption are the Stage 1116 rule for the return path the economy produces, so no plan of the owners beats it. Saving is a perfect-foresight choice at every date, not only at the stationary state.
 * `saving_share`: the implied saving share is `s_t = α β - (1 - β)(1 - δ) K_t / Y_t`.
 * `full_depreciation`: with `δ = 1` it is `α β` at every date.
 * `share_eq_sstar_iff`: with `δ < 1`, `s_t = s*` exactly at the stationary capital-output ratio `s* / δ`.

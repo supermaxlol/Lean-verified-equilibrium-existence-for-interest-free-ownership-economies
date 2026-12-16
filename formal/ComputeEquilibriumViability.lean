@@ -107,7 +107,7 @@ re-entry date, and the constant-case regressions.
   reserve conditions, with the refill trade-off priced (Stage
   1205 `reserve_refill_tradeoff`), ownership drift during
   recovery stated alongside (Stage 1205
-  `ownership_drift_recovery`), and `recovery_not_restoration`
+  `ownership_drift_despite_assumed_capital_convergence`), and `recovery_not_restoration`
   retained: capital viability is restored, the distribution
   is not.
 * `owrv_constant_regression`: constant-case equilibrium
@@ -160,7 +160,7 @@ Stage 1156 (`Viable`, `viable_iff_cumulative`,
 `owrv_bridge_system`, `viability_not_welfare`,
 `singleton_recovers`); Stage 1205 (`capital_recovery_path`,
 `recoveryTime`, `reserve_refill_tradeoff`,
-`ownership_drift_recovery`, `recovery_not_restoration`,
+`ownership_drift_despite_assumed_capital_convergence`, `recovery_not_restoration`,
 `repeated_shocks_no_recovery`); Stage 1206
 (`resilience_frontier`, `no_free_resilience`); Stage 1139
 (`sustainable_iff`, `obsolete_unsustainable`, the only OWRV
@@ -821,7 +821,7 @@ theorem recovery_reenters_kernel {S I : Type*} [Fintype S]
     exact PostShockComputeRecovery.reserve_refill_tradeoff
       hμ hκ0 hκ1 hL0 hLB hB b t r hrefill hcash
   · intro I' _ _ γ β x0 i hγ hβ hx0 hi0 hmax Kc Kstar hKc
-    exact PostShockComputeRecovery.ownership_drift_recovery
+    exact PostShockComputeRecovery.ownership_drift_despite_assumed_capital_convergence
       hγ hβ hx0 hi0 hmax Kc Kstar hKc
   · intro S' I' _ _ _ γ β x0 i j hγ hβ hx0 hi0 hmax hj hxj
       tech c q u δh ρ hr μ hμ s hs hμs

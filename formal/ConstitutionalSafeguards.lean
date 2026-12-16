@@ -95,7 +95,7 @@ error decay plus capture bounds, and the theorem says so.
   `appeal_error_governance`), appeal holder separated from
   evidence/payment/audit, no single-actor capture and no
   unilateral entrenched amendment (Stage 1236
-  `separation_blocks_single_actor`).
+  `separated_assignment_consequences_and_gate_legs`).
 * NEGATIVE `safeguards_amendable`. Any decisive coalition
   amends the quota itself. It can lower it to any value. The
   version increments validly. Capture costs at least each leg
@@ -117,7 +117,7 @@ error decay plus capture bounds, and the theorem says so.
 `AccessRegime`; Stage 1234 `Standing`, `CanAppeal`,
 `appeal_error_governance`, `appeal_theatre`; Stage 1236
 `Powers`, `Separated`, `briberyCost`,
-`separation_blocks_single_actor`; Stage 1230 `Constitution`,
+`separated_assignment_consequences_and_gate_legs`; Stage 1230 `Constitution`,
 `Amendment`, `Amends`, `applyAmendment`,
 `entrenchment_not_protection`; Stage 1267
 `supermajority_stable_choice`, `quota_one_paralysis` and its
@@ -458,7 +458,7 @@ theorem appeal_overturns_exclusion
       ¬ ComputeConstitutionalAmendments.Amends x c am {y}) := by
   have hsep := sg.separated
   have hblock :=
-    SeparationOfComputePowers.separation_blocks_single_actor.{u_1, 0, 0}
+    SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs.{u_1, 0, 0}
       (A := I) sg.powers hsep x c am hent hnodict
   have herr := ComputeGovernanceAppeals.appeal_error_governance
     a p v hv h1 h0 h2 hdelay

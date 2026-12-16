@@ -20,7 +20,7 @@ were supplied remain a false-recognition channel, named open.
 - `deterrence_budget_exact`: deterring every job at the least per-job
   rates fits the financed budget iff
   `unitCost * (∑ i, gain i) / penalty ≤ budget` (Stage 1143
-  `audit_budget_iff` / Stage 1053 `deter_all_iff`); per-job least
+  `audit_budget_sum_form` / Stage 1053 `deter_all_iff`); per-job least
   deterring rate `gain i / penalty` (Stage 1051 `least_audit`), cost
   falling in the penalty (`least_audit_cost`, Stage 313 `need_anti`);
   stake–audit substitution at the exact rate `B / S` (Stage 418

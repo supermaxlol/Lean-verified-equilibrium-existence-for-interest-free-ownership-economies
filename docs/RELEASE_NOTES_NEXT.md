@@ -205,3 +205,13 @@ Stage 1209. `funding_clearing_exists` is now `funding_split_of_supplied_funds`.
 Stage 1244. `finite_horizon_equilibrium_exists` is now `finite_horizon_equilibrium_of_unsatisfiable_consistency`.
 Stage 1246. `viable_equilibrium_exists_iff_cumulative` is now `viable_iff_cumulative_of_supplied_equilibrium`.
 Stage 1596. `general_reproductive_viability_capstone` is now `endogenous_reproduction_capital_projection`.
+Stage 1117. `owner_optimal` is now `owner_plan_optimal_at_generated_returns`.
+Stage 1126. `credit_fixed` is now `credit_fixed_by_definition`.
+Stage 1138. `scrapped` is now `negative_running_value_at_zero_scrap`.
+Stage 1140. `competitive_no_buffer` is now `nonnegative_replicate_no_buffer`.
+Stage 1143. `audit_budget_iff` is now `audit_budget_sum_form`.
+Stage 1143. `collusion_threshold` is now `authorised_threshold_admits_and_pays`.
+Stage 1176. `reproduction_loop_closed` is now `reproduction_identities`.
+Stage 1205. `ownership_drift_recovery` is now `ownership_drift_despite_assumed_capital_convergence`.
+Stage 1236. `separation_blocks_single_actor` is now `separated_assignment_consequences_and_gate_legs`.
+Funding in Stages 1176, 1184 and 1209 is identity by construction at set or residual funds. Budget derivation remains OPEN.

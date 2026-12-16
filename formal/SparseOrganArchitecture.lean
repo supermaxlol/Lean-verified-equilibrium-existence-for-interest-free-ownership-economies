@@ -33,7 +33,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Supplied:** the five separately stated organ weights.
 **Derived:** the sparse score over skin, spotlight, brake and watcher, its memory-independence, and the NEGATIVE.
 
-**Built on.** `SeparationOfComputePowers`: `Separated`, `separation_blocks_single_actor`, `separation_not_stability`. No organ is redefined; only separately stated organ weights enter, and the memory/reflexive NEGATIVE is preserved by construction of the sparse score.
+**Built on.** `SeparationOfComputePowers`: `Separated`, `separated_assignment_consequences_and_gate_legs`, `separation_not_stability`. No organ is redefined; only separately stated organ weights enter, and the memory/reflexive NEGATIVE is preserved by construction of the sparse score.
 
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported

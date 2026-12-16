@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 
 **Batch F hollow audit.** PARTIAL identity. Spending equals price times quantity and price equals unit cost are supplied hypotheses. The theorem rearranges them. Price and quantity choice are not derived here.
+ Headline substitutes supplied price and spending equalities into assumed feasible split.
 
 -/
 import NetOutputAfterComputeCosts

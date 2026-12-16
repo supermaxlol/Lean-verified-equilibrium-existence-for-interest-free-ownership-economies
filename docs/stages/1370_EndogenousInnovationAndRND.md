@@ -72,7 +72,7 @@ revenue.
   tech_pos / tech_zero`, `AutomationOwnership.income_total /
   assetless_income / income_tendsto`,
   `HardwareObsolescenceShocks.capital_loss / loss_pos /
-  scrapped`,
+  negative_running_value_at_zero_scrap`,
   `ComputeNetworkShockPropagation.technology_shock_transmission`,
   cited whole with named arguments.
 

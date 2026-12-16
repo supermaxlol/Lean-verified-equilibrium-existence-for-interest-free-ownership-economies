@@ -51,7 +51,7 @@ satisfy `Budget.Valid`; no theorem assumes it.
 
 Stage B1 (`DatedBook`, `receipts`, `receivables`, `owed_increment_eq`,
 `unrecognised_unpaid`), Stage 1149 (`Budget`, `budget_identity`,
-`financeable_budget`), Stage 1140 (`buffer_nonneg_path`, `competitive_no_buffer`
+`financeable_budget`), Stage 1140 (`buffer_nonneg_path`, `nonnegative_replicate_no_buffer`
 regime, `no_reserve_forever` shape), Stage 1126 (`cashFlow`, `cash_flow`),
 `FormationLedgerCore` (`bufferNeeded`, `CashSafe`, `safe_iff_buffer`). Capex policy
 is a supplied budget line here; binding it to Stage 1147's derived investment is

@@ -34,7 +34,7 @@ and the financing identity.
 
 * `deterrence_budget_exact`: deterring every job fits the budget exactly
   when `unitCost * (∑ i, gain i) / penalty ≤ budget` (Stage 1143
-  `audit_budget_iff`, Stage 1053 `deter_all_iff`); per job the least
+  `audit_budget_sum_form`, Stage 1053 `deter_all_iff`); per job the least
   deterring audit probability is `gain i / penalty` (Stage 1051
   `least_audit`), its cost falls as the penalty rises
   (`least_audit_cost`, Stage 313 `need_anti`), and stake and audit
@@ -95,7 +95,7 @@ and the financing identity.
   positive unit cost breaks unique least-cost audit. A larger
   deterring allocation then spends the same.
 
-**Built on.** Stage 1143 (`audit_budget_iff`,
+**Built on.** Stage 1143 (`audit_budget_sum_form`,
 `budget_short_someone_cheats`, `false_job_unprofitable`,
 `underaudit_profits`), Stage 1053 (`deter_all_iff`, `budget_short`),
 Stage 1051 (`deters_iff`, `least_audit`, `least_audit_cost`,
@@ -170,7 +170,7 @@ theorem deterrence_budget_exact (m : AuditMarket ι) (hF : 0 < m.penalty)
     fun D F F' hD hF0 hFF => BoundedPenalty.need_anti D F F' hD hF0 hFF,
     fun B S₁ S₂ hB h1 h12 => ArbiterIncentives.stake_audit_tradeoff hB h1 h12⟩
   show (∑ i, m.unitCost * (m.gain i / m.penalty)) ≤ m.budget ↔ _
-  exact AdversarialComputeEvidence.audit_budget_iff Finset.univ m.gain
+  exact AdversarialComputeEvidence.audit_budget_sum_form Finset.univ m.gain
     (F := m.penalty) (c := m.unitCost) (B := m.budget)
 
 /-- **NEGATIVE: a short budget leaves someone cheating.** Any allocation
@@ -190,7 +190,7 @@ theorem short_budget_someone_cheats (m : AuditMarket ι) (hF : 0 < m.penalty)
     by_contra h
     have hle : (∑ i, m.unitCost * (m.gain i / m.penalty)) ≤ m.budget :=
       le_of_not_gt h
-    have := (AdversarialComputeEvidence.audit_budget_iff Finset.univ m.gain
+    have := (AdversarialComputeEvidence.audit_budget_sum_form Finset.univ m.gain
       (F := m.penalty) (c := m.unitCost) (B := m.budget)).mp hle
     linarith
   obtain ⟨i, -, hi⟩ := AdversarialComputeEvidence.budget_short_someone_cheats
@@ -239,12 +239,12 @@ theorem audit_allocation_equilibrium (m : AuditMarket ι) (hF : 0 < m.penalty)
   refine ⟨hdet, ?_, ?_, ?_, ?_⟩
   · have h1 : m.unitCost * (∑ i, m.gain i) / m.penalty
         ≤ ∑ i, m.unitCost * (m.gain i / m.penalty) :=
-      (AdversarialComputeEvidence.audit_budget_iff Finset.univ m.gain
+      (AdversarialComputeEvidence.audit_budget_sum_form Finset.univ m.gain
         (F := m.penalty) (c := m.unitCost)
         (B := ∑ i, m.unitCost * (m.gain i / m.penalty))).mp le_rfl
     have h2 : (∑ i, m.unitCost * (m.gain i / m.penalty))
         ≤ m.unitCost * (∑ i, m.gain i) / m.penalty :=
-      (AdversarialComputeEvidence.audit_budget_iff Finset.univ m.gain
+      (AdversarialComputeEvidence.audit_budget_sum_form Finset.univ m.gain
         (F := m.penalty) (c := m.unitCost)
         (B := m.unitCost * (∑ i, m.gain i) / m.penalty)).mpr le_rfl
     show (∑ i, m.unitCost * (m.gain i / m.penalty)) = _
@@ -358,7 +358,7 @@ theorem regressions (m : AuditMarket ι) :
     ((∀ i, m.gain i = 0) → auditSpend m (requiredAudit m) = 0) := by
   refine ⟨?_, ?_, fun D => BoundedPenalty.need_tendsto D, ?_, ?_⟩
   · intro g F c B
-    have h := AdversarialComputeEvidence.audit_budget_iff
+    have h := AdversarialComputeEvidence.audit_budget_sum_form
       (Finset.univ : Finset (Fin 1)) (fun _ => g) (F := F) (c := c) (B := B)
     simpa [Fin.sum_univ_one] using h
   · intro P b lines price a F A auth k w t r e hdone hk h1 h2

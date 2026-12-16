@@ -29,7 +29,7 @@ prices at the joint tuple -- are Stages 1631 and 1641/1643/1646,
 not this bridge.
 
 **Results.** `transition_saving_rule_budget_and_aggregate`
-composes, inside its proof, `OwnerSavingPath.owner_optimal` and
+composes, inside its proof, `OwnerSavingPath.owner_plan_optimal_at_generated_returns` and
 `OwnerSavingPath.saving_share` (Stage 1117),
 `PartialDepreciationHouseholdSaving.policy_optimal_partial` and
 `PartialDepreciationHouseholdSaving.saving_share_partial`
@@ -45,7 +45,7 @@ the same log saving rule at shared parameters, and proving they
 coincide at one joint tuple with derived returns is later work.
 
 **Built on.** Stage 1117 (`OwnerSavingPath.Ko`, `Rk`, `Yk`,
-`owner_optimal`, `saving_share`, `constant_share_negative`),
+`owner_plan_optimal_at_generated_returns`, `saving_share`, `constant_share_negative`),
 Stage 1177 (`PartialDepreciationHouseholdSaving.grossReturn`,
 `policyWealth`, `policyCons`, `saveShare`,
 `policy_optimal_partial`, `saving_share_partial`,
@@ -63,7 +63,7 @@ Stage 1129 (`WorkerCapital.worker_optimal`).
 | Labour and compute paths `Lpath`, `Cpath` for Stage 1177, and positivity of its policy wealth path | Supplied paths, not chosen hours; chosen-hours consistency is Stages 1628/1632/1636 |
 | Many-household data `hh` (labour endowments summing to one, initial capital summing to `K0`) | Supplied; hours are endowments here, as in Stage 1130 |
 | Feasible plans `P`, `Pp` and convergence of both discounted utilities in each reading | Supplied hypotheses of Stages 1117 and 1177 |
-| Owner optimality along the generated return path `Rk`, and the moving share `α * β - (1 - β) * (1 - δ) * K / Y` | Derived (Stage 1117 `owner_optimal`, `saving_share`) |
+| Owner optimality along the generated return path `Rk`, and the moving share `α * β - (1 - β) * (1 - δ) * K / Y` | Derived (Stage 1117 `owner_plan_optimal_at_generated_returns`, `saving_share`) |
 | Partial-depreciation policy optimality at the dated gross returns, and net investment as the same moving share of compute-augmented output plus surviving capital | Derived (Stage 1177 `policy_optimal_partial`, `saving_share_partial`) |
 | Marginal-product rent, capital clearing, goods clearing, income exhaustion, every household optimal among no-borrowing plans | Derived (Stage 1130 `equilibrium`) |
 | Coincidence of `Ko`, policy wealth and `Kp` at one tuple; aggregate share from heterogeneous patience; returns from clearing prices; derived `κ` | Not claimed; Stages 1630, 1631, 1635, 1641, 1643, 1646 |
@@ -189,7 +189,7 @@ theorem transition_saving_rule_budget_and_aggregate
             - Real.log (JointHouseholdSaving.con A α β K0 hh i u))
         ≤ β ^ n / (1 - β)) := by
   have howner :=
-    OwnerSavingPath.owner_optimal H hβ hβ1 hδ1 hK0 P hU hU'
+    OwnerSavingPath.owner_plan_optimal_at_generated_returns H hβ hβ1 hδ1 hK0 P hU hU'
   have hshare := OwnerSavingPath.saving_share H hβ hδ1 hK0 t
   have hpolicy :=
     PartialDepreciationHouseholdSaving.policy_optimal_partial H.hα hγ

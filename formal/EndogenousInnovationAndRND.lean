@@ -150,7 +150,7 @@ decomposition, and both NEGATIVEs.
 rate this stage derives), `AutomationOwnership` (`income`,
 `income_total`, `assetless_income`, `income_tendsto`: the
 wage/ownership incidence split), `HardwareObsolescenceShocks`
-(`V`, `capital_loss`, `loss_pos`, `scrapped`: creative
+(`V`, `capital_loss`, `loss_pos`, `negative_running_value_at_zero_scrap`: creative
 destruction as capital loss on the old vintage),
 `ComputeNetworkShockPropagation`
 (`technology_shock_transmission`: technology shocks through
@@ -659,7 +659,7 @@ receives only its wage channel, and as the labour share
 vanishes income converges to the ownership share of revenue.
 Landed obsolescence: when a cheaper technology arrives the
 old unit's capital loss is the cost gap capitalised, the loss
-is positive, and below running cost the unit is scrapped for
+is positive, and below running cost the unit has negative running value at zero scrap for
 its whole cost -- creative destruction on the old vintage.
 Landed network transmission: a unit-cost increase at any
 nodes raises the ownership price at every node, with the
@@ -741,7 +741,7 @@ theorem cited_technology_legs :
         HardwareObsolescenceShocks.loss_pos
           (q := q) (u := u) (δh := δh) (ρ := ρ) hr hc,
       fun c' : ℝ => fun hc : c' < u =>
-        HardwareObsolescenceShocks.scrapped
+        HardwareObsolescenceShocks.negative_running_value_at_zero_scrap
           (q := q) (u := u) (δh := δh) (ρ := ρ) hr hc⟩
   · intro J _ A π w w' l l' p p' c x hA hπ hPπ hp hp'
       hcost hc hx

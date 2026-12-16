@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 
 **Batch F hollow audit.** PARTIAL assembly. Saving allocation between stocks is supplied, with log utility, full goods depreciation, common patience and fixed labour. Coupled transition convergence is OPEN.
+ Exact construction: savings is set equal to the investment bill and retained is zero. Funding identity holds by construction. Derivation from household and operator budgets is OPEN. Reproduction legs 3 to 5 are field projections.
 
 -/
 import StationaryProductiveComputePath
@@ -43,7 +44,7 @@ quantities, funding, and the reproduction identities.
 * `productive_compute_assembly_supplied_allocation` (headline): in the Stage 1175
   parameter region a `ProductiveComputeEq` exists, with positive
   stocks at the closed-form stationary state, clearing every date.
-* `reproduction_loop_closed`: on any such equilibrium the loop
+* `reproduction_identities`: on any such equilibrium the loop
   resources → production → distribution → household spending → funded
   investment → next-period state holds as identities, each arrow cited
   to its stage, with no external financing term.
@@ -102,7 +103,7 @@ structure ProductiveComputeEq (A α β γ uc lam ph δw δr δo : ℝ)
 
 /-- **Headline: a productive-compute equilibrium exists.** In the
 Stage 1175 parameter region the closed-form stationary state clears
-jointly, is funded from inside the economy, and reproduces its
+jointly, states funding at constructed funds, and reproduces its
 compute stock with zero replacement shortfall. Construction by
 assembly of Stages 1174 and 1175; no new analysis. -/
 theorem productive_compute_assembly_supplied_allocation (A α β γ uc lam ph δw δr δo : ℝ)
@@ -138,7 +139,7 @@ net output (1174), household spending is compute's Euler share
 (1172/1174), goods plus compute investment equals saving plus
 retained cash with no external financing term (1173), and compute
 replacement shortfall is zero (1150). -/
-theorem reproduction_loop_closed (A α β γ uc lam ph δw δr δo : ℝ)
+theorem reproduction_identities (A α β γ uc lam ph δw δr δo : ℝ)
     (q a : κ → ℝ) (hA : 0 < A) (hγ : 0 < γ) (hγ1 : γ < 1) (huc : 0 < uc)
     (eq : ProductiveComputeEq A α β γ uc lam ph δw δr δo q a) :
     eq.w * 1 + eq.r * eq.K + uc * eq.C = Y A α γ eq.K 1 eq.C ∧
@@ -264,7 +265,7 @@ theorem regressions (A α β γ K C : ℝ)
 end ProductiveComputeEquilibrium
 
 #print axioms ProductiveComputeEquilibrium.productive_compute_assembly_supplied_allocation
-#print axioms ProductiveComputeEquilibrium.reproduction_loop_closed
+#print axioms ProductiveComputeEquilibrium.reproduction_identities
 #print axioms ProductiveComputeEquilibrium.worked_example
 #print axioms ProductiveComputeEquilibrium.boundaries
 #print axioms ProductiveComputeEquilibrium.regressions

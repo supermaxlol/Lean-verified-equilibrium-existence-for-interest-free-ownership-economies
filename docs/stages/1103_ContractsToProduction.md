@@ -19,4 +19,4 @@ That `F`, the bundle `b` or the margin `π` are chosen in equilibrium. They are 
 
 ## Batch F hollow audit
 
-PARTIAL bundle. Paid amount, investment bundle, margin and productive matrix are supplied. Units, capacity convergence and network legs are cited or derived from those supplied objects. Equilibrium choice of funding is OPEN.
+PARTIAL bundle. Paid amount, investment bundle, margin and productive matrix are supplied. Units, capacity convergence and network legs are cited or derived from those supplied objects. Equilibrium choice of funding is OPEN. Exact severed link: funding amount is a free natural, not payable from contracts in the statement.

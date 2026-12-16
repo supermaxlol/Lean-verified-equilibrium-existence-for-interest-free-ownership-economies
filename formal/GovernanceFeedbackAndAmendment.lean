@@ -518,7 +518,7 @@ theorem audit_attest_feedback :
     ?_⟩
   intro p hsep w c a hent hnodict
   obtain ⟨h1, -, -, h4, -⟩ :=
-    SeparationOfComputePowers.separation_blocks_single_actor.{u_1, 0, 0}
+    SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs.{u_1, 0, 0}
       p hsep w c a hent hnodict
   exact ⟨h1, h4⟩
 
