@@ -3,7 +3,7 @@
 Module: `formal/ComputeAugmentedProduction.lean`
 Namespace: `ComputeAugmentedProduction`
 Status: **PROVED**. Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
-compiled: CI compiles the integrated library). Equilibrium not claimed.
+Integrated in v2.31 and compiled in the library. Equilibrium not claimed.
 
 ## Question
 

@@ -136,7 +136,7 @@ Named arguments supplied on section-implicit citations
 
 ## Risks
 
-Integrated and compiled in the library the integrated library (1237 must land first).
+Integrated and compiled in the library.
 Main fix-forward spots: `shareSet_eq_priceSimplex` by `rfl`
 (definition unfolding of `Simplex` against `priceSimplex`);
 anonymous-constructor projection reduction in the worked-example

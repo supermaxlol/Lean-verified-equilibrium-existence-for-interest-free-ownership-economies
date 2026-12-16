@@ -153,7 +153,7 @@ entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 anonymous-constructor flattening in the multi-leg conjunctions and the
 concrete `DatedBook` exhibit; projection reduction in the exhibit's
 `rfl` hypotheses (history, paid sets) and in

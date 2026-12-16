@@ -1,14 +1,7 @@
 # Stage 1246: ComputeEquilibriumViability: equilibrium intersected with viability
 
 
-Status: **PARTIAL**. Characterisation of viability for a supplied equilibrium path. Existence is OPEN until Stage 1244 is repaired. The worked example has trivial clearing and is not an equilibrium witness.
-**Status: PARTIAL.** The final stage, and deliberately not a
-capstone restatement. Finite horizon, fixed constitution and
-access within the horizon, supplied floor, reserve, shock and
-cost paths, constant-case OWRV only. Integrated in v2.31, compiled in the library;
-CI compiles the integrated library. Manifest, lakefile and axiom-log
-entries follow CI confirmation at the v2.36 integrated stage.
-No complete-economy claim is made.
+**Status: PARTIAL.** Characterisation of viability for a supplied equilibrium path. Existence is OPEN until Stage 1244 is repaired. The worked example has trivial clearing and is not an equilibrium witness. Finite horizon, fixed constitution and access within the horizon, supplied floor, reserve, shock and cost paths, constant-case OWRV only. Integrated in v2.31 and compiled in the library. Manifest, lakefile and axiom-log entries are in the integrated library. No complete-economy claim is made.
 
 ## What is proved
 

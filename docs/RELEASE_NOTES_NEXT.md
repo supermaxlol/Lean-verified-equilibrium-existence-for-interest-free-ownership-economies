@@ -120,7 +120,7 @@ Stage 259 remains PARTIAL. Its convergence result is trivial under Walras law an
 Stage 372 remains PARTIAL. Its decomposition headline is vacuous as stated.
 Stage 255 remains OPEN. Stage 1079 remains PARTIAL with joint choice OPEN.
 Stage 1097 remains PROVED for two functions only.
-The labels review rows file was not available in the workspace. Seven named overclaim rows were fixed. The remaining rows stay OPEN until the rows are supplied.
+The labels review rows file was not available in the workspace. Eight stages are listed above as changed from PROVED to PARTIAL. The remaining review rows stay OPEN until the rows are supplied. No exact count of remaining rows is claimed.
 
 ## Changed statements, stages 250 to 1099
 
@@ -148,6 +148,7 @@ Stage 1244 remains NEGATIVE-superseded and VACUOUS. Existence is OPEN.
 Stage 1246 is a characterisation for a supplied equilibrium path. Existence is OPEN.
 Stages 1155, 1156, 1173, 1180, 1185, 1210, 1216 and 1226 remain PARTIAL with supplied inputs named at the top of each note.
 Integrated but not imported bindings remain OPEN for later composition batches.
+Stale text check. Exact pattern: `v2\.36|Integrated and compiled in the library the integrated library`. Scope: `docs/stages` and `formal`. Result after this repair: 0 hits.
 
 ## Changed statements, stages 1147 to 1246
 

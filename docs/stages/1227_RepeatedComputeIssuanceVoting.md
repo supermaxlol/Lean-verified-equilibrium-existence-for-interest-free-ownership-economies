@@ -120,7 +120,7 @@ imports are used by name.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 defeq `show` unfoldings of `votePath`/`lamAt` against the
 `set`-bound example votes in `flip_dynamics` and
 `retaken_vote_not_stable` (projections `v.γ`, `v.lo`, `v.wt`,

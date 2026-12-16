@@ -1,8 +1,7 @@
 # Stage 1244: FiniteHorizonComputeEquilibriumExistence: finite-horizon existence, restricted form
 
 
-Status: **NEGATIVE-superseded. VACUOUS**. Existence is OPEN. Stage 1247 audit shows the consistency hypothesis is unsatisfiable. This is not a vacuous statement.
-**Status: NEGATIVE-superseded. VACUOUS as integrated.** The Stage 1247 audit showed hypothesis `hcons` is unsatisfiable. This stage is not a vacuous statement. See Stage 1247. Integrated in v2.31.
+**Status: NEGATIVE-superseded. VACUOUS as integrated.** Existence is OPEN. The Stage 1247 audit showed hypothesis `hcons` is unsatisfiable, so the headline is vacuous. See Stage 1247. Integrated in v2.31.
 
 ## The engine correction
 
@@ -139,7 +138,7 @@ uniqueness and viability boundaries in theorem form.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 `intermediate_value_Icc'` argument and image-membership shape;
 `Nat.rec` motive and successor reduction in the principal
 theorem's invariant induction and field assembly; anonymous

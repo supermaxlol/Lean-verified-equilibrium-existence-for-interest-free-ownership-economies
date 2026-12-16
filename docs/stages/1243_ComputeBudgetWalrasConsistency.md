@@ -112,7 +112,7 @@ state is Stage 1244's content; any number about a real economy.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 `obtain` on the setOf form of `excessDemand` and `hpbox.1`
 projection through `PriceBox`; `hgc.1.budget` projection through
 the Stage 1240 setOf definition; `dsimp only` plus `ring`

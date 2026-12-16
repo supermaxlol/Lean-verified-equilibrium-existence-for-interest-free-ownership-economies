@@ -185,7 +185,7 @@ follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 defeq unfolding of `financeable`/`haircut` against Stage 1140
 `financeable_iff` at the bridge and at anonymous-constructor exhibits;
 `norm_num [haircut, FormationLedgerCore.bufferNeeded]` reducing

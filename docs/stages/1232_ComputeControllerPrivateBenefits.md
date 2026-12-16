@@ -142,7 +142,7 @@ Named arguments supplied on section-implicit citations
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 defeq `show` unfoldings of `extractionGain`/`feeAt`/
 `payReplacement` on anonymous constructors; `norm_num` computing
 the capped objective on Bool weights and the `Fin 1` audit

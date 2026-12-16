@@ -205,7 +205,7 @@ and axiom-log entries follow CI confirmation at the wave boundary.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 anonymous-constructor projection reduction in the existence assembly
 and worked-example bundle (the funding-identity `show` step and the
 `rfl` field legs); `Set.Icc` membership used as the quality-range

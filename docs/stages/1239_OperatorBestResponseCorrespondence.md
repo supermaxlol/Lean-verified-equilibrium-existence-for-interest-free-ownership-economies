@@ -146,7 +146,7 @@ marginal statements.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 defeq unfolding of `dispatchBR`/`supplyBR` membership into
 `argmax`/set-builder form for anonymous constructors and `.1`/`.2`
 projections; `QuasiconcaveOn` level-set intro pattern;

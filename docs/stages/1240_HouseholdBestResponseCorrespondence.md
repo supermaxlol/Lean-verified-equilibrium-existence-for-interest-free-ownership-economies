@@ -116,7 +116,7 @@ number.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 anonymous-constructor membership in the setOf-defined
 correspondences (projection reduction on pair literals);
 `ContinuousOn.prodMk` name/form and the `show` unfoldings of

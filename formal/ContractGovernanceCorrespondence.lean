@@ -150,9 +150,8 @@ correspondence is finite-valued and discrete-closed, and the ESC
 legs are determinate under agreement, but existence with endogenous
 rule choice inside the horizon is open and, by the two NEGATIVEs,
 not obtainable by convexification. The menu, quotas, identity
-identification and book are supplied. Integrated in the integrated library, compiled in the library; CI
-compiles the integrated library. Manifest, lakefile and axiom-log entries
-follow CI confirmation at the v2.36 candidate gate.
+identification and book are supplied. Integrated in v2.31 and compiled in the library. Manifest, lakefile and
+axiom-log entries are in the integrated library.
 
 **Not claimed.** That any menu, quota or agreement parameter is
 right; that a decisive coalition forms or proposes the exhibited

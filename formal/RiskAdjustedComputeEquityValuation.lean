@@ -98,9 +98,9 @@ NEGATIVE boundaries.
   pre-issue value leg `V0` that Stage 1208 takes as supplied:
   issuing at a stale book mark above market value is a transfer
   mechanism from subscribers to existing owners, signed and sized.
-  Stage 1208 has not landed, so the transfer is proved here as
-  direct arithmetic and slots into its clearing theorem later
-  without restatement.
+  Stage 1208 is integrated. The transfer is proved here as direct
+  arithmetic. It is not imported from Stage 1208, and joining it to
+  that clearing theorem remains composition work.
 * `return_decomposition`: value is additive over cash-flow components
   at state prices, so expected owner return decomposes into cash
   yield plus continuation value; the cash-yield leg is Stage 1126

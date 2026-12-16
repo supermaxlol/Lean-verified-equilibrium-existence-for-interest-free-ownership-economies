@@ -143,7 +143,7 @@ section-implicit citations (`budget_identity` `b`,
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward
+Integrated and compiled in the library. Main fix-forward
 spots: `norm_num [Standing]` evaluating `![3/5, 2/5]` /
 `![1/2, 1/2]` entries and the `simp only [Standing,
 Matrix.cons_val_one, Matrix.head_cons]` threshold exhibit;

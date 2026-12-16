@@ -3,10 +3,8 @@
 **Status: PARTIAL.** Exact in-model fibre computation and
 identification boundaries at the integrated results. No sampling or
 statistical identification is claimed: identification here is the
-fibre of a named observables map inside the model. Integrated, not
-compiled; CI compiles the integrated library. Manifest, lakefile and
-axiom-log entries follow CI confirmation at the v2.36 candidate
-gate.
+fibre of a named observables map inside the model. Integrated in v2.31 and compiled in the library. Manifest, lakefile and
+axiom-log entries are in the integrated library.
 
 ## What is proved
 
@@ -134,7 +132,7 @@ number about a real economy.
 
 ## Risks
 
-Integrated and compiled in the library the integrated library. Main fix-forward spots:
+Integrated and compiled in the library. Main fix-forward spots:
 `obtain` destructuring the `let`-form conclusions of
 `tied_split_not_pinned` and `ties_not_pinned`, with the exhibited
 update terms then matched against let-bound variables by defeq;
