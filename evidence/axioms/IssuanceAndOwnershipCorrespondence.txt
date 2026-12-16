@@ -1,0 +1,7 @@
+'IssuanceAndOwnershipCorrespondence.issuance_and_ownership_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IssuanceAndOwnershipCorrespondence.full_pro_rata_no_positive_floor_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IssuanceAndOwnershipCorrespondence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

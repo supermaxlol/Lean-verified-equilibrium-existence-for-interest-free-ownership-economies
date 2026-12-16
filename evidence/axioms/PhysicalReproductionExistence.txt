@@ -1,0 +1,3 @@
+'PhysicalReproductionExistence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalReproductionExistence.unit_coefficient_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalReproductionExistence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

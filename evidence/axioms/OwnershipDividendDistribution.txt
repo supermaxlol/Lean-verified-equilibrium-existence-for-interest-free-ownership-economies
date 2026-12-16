@@ -1,0 +1,5 @@
+'OwnershipDividendDistribution.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDividendDistribution.assetless_no_dividend_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipDividendDistribution.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

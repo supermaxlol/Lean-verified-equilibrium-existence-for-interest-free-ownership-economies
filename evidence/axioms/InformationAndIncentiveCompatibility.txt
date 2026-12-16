@@ -1,0 +1,5 @@
+'InformationAndIncentiveCompatibility.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationAndIncentiveCompatibility.welfare_not_above_max_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationAndIncentiveCompatibility.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

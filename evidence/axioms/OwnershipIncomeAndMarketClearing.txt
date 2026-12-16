@@ -1,0 +1,17 @@
+'OwnershipIncomeAndMarketClearing.ClearingSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.nonWageIncome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.consumptionUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.unitDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.excessDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.requiredDividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.clearing_iff_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.excess_demand_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.price_erodes_fixed_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.ownership_income_and_market_clearing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipIncomeAndMarketClearing.unowned_supply_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.price_rise_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.witnessSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipIncomeAndMarketClearing.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

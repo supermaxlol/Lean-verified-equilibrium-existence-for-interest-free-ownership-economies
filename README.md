@@ -3,9 +3,9 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.32, Stages up to 1416)
+## Where we stand (v2.33, Stages up to 1666)
 
-Release v2.32 (Stages up to 1416) has 1,262 Lean modules and 12,561 audited declarations,
+Release v2.33 (Stages up to 1666) has 1,500 Lean modules and 13,909 audited declarations,
 verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
 modules.
 
@@ -86,7 +86,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.32 has 1,262 Lean modules and 12,561 audited results, each resting only on
+- **Scale.** Release v2.33 has 1,500 Lean modules and 13,909 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -138,7 +138,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.32 has 1,262 Lean modules and 12,561 audited
+- **Every step is machine-checked.** Release v2.33 has 1,500 Lean modules and 13,909 audited
   results; this branch has 1,136 modules and 7,101 audited declarations through Stage 1146.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

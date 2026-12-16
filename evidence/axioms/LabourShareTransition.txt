@@ -1,0 +1,5 @@
+'LabourShareTransition.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourShareTransition.share_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourShareTransition.share_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourShareTransition.falling_share_rising_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourShareTransition.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

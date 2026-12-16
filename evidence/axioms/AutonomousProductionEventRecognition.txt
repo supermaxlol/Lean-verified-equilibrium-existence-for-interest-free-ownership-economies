@@ -1,0 +1,5 @@
+'AutonomousProductionEventRecognition.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousProductionEventRecognition.recognised_without_production_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AutonomousProductionEventRecognition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

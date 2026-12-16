@@ -1,0 +1,6 @@
+'ReconciliationDelay.delayDetachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReconciliationDelay.delay_detachment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReconciliationDelay.delay_detachment_mono_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReconciliationDelay.delay_exceeds_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReconciliationDelay.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReconciliationDelay.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

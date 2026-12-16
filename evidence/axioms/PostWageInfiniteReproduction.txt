@@ -1,0 +1,15 @@
+'PostWageInfiniteReproduction.ReproductionSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.reserveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.reserve_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.viable_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.reserve_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.constant_reserve_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.constant_shortfall_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.post_wage_infinite_reproduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageInfiniteReproduction.small_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.zero_surplus_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.witnessSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageInfiniteReproduction.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

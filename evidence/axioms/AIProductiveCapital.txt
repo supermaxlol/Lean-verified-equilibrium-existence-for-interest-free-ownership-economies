@@ -1,0 +1,5 @@
+'AIProductiveCapital.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIProductiveCapital.output_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIProductiveCapital.zero_stock_no_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIProductiveCapital.one_component_zero_still_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIProductiveCapital.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'OwnershipDebtAndGrantFinancing.FinancingPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.fundingGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.fundingGap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.required_le_of_gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.fundingGap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.package_underfunded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDebtAndGrantFinancing.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

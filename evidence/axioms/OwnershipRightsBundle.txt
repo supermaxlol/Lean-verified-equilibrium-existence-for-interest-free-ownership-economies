@@ -1,0 +1,11 @@
+'OwnershipRightsBundle.BundleLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.bundleTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.bundleSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipRightsBundle.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsBundle.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

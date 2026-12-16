@@ -1,0 +1,3 @@
+'EndogenousOwnershipIssuance.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousOwnershipIssuance.zero_price_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousOwnershipIssuance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

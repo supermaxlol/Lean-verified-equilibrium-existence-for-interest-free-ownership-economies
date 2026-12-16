@@ -1,0 +1,39 @@
+# Stage 1477 — ContestabilityKernel
+
+# Contestability kernel (Stage 1477)
+
+Full Formula roadmap 1467--1516, Stage 1477: `ContestabilityKernel`. Separate
+draft, not integrated into the formal library. It composes the
+existing base named under Built on; it does not redefine the state,
+the viability kernel, ESC settlement, or any organ. Where this layer
+overlaps a landed result, that result is headline as a bridge leg
+(`headline`), not re-derived. The formula reading is
+S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
+this stage proves only the stated scalar layer of that reading.
+
+**Results.**
+
+* `contestedError`
+* `contestGain`
+* `contested_le_error`
+* `contest_gain_nonneg`
+* `ineffective_appeal_NEGATIVE`
+* `headline`
+* `witness_concrete`
+
+The NEGATIVE and the concrete witness are among the results above;
+`headline` joins the principal bound or criterion with its companion.
+
+**Supplied:** the pre-contest error and the appeal effect factor.
+**Derived:** contested error, contest gain, and the NEGATIVE.
+
+**Built on.** `AppealsCorrection`: `appeal_helps`, `rounds_error`, `rounds_vanish`. The contestability shrinkage below is proved by composing `appeal_helps`, not by restating its proof.
+
+**Status: PARTIAL.** The stated-numbers layer above is complete as
+stated. Not yet joined: the full kernel dynamics over the imported
+state, the empirical measurement of the supplied quantities, and the
+neighbouring Full Formula stages, which are prose-headline only and not
+imported here.
+
+**Not claimed.** No claim that contestability always succeeds, or that appeals are costless. Witness numbers are stated
+numbers, not measurements.

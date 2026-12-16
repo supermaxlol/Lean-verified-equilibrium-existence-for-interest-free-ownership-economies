@@ -1,0 +1,4 @@
+'DetachmentPrediction.detachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetachmentPrediction.stale_valuation_detached_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetachmentPrediction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetachmentPrediction.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

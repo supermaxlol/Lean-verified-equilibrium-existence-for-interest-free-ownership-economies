@@ -1,0 +1,7 @@
+'EndogenousNonLabourIncome.dated_nonlabour_income_is_dividend_plus_transfers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousNonLabourIncome.high_dividend_type_not_positive_hours_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousNonLabourIncome.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

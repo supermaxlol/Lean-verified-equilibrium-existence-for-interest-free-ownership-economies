@@ -1,0 +1,11 @@
+'ContractualClaimOntology.ClaimLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.totalClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.claimSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContractualClaimOntology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimOntology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

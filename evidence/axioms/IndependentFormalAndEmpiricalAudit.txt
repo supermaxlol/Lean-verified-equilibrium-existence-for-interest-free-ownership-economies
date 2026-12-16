@@ -1,0 +1,12 @@
+'IndependentFormalAndEmpiricalAudit.auditMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentFormalAndEmpiricalAudit.auditMargin_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentFormalAndEmpiricalAudit.auditMargin_mono_available' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentFormalAndEmpiricalAudit.auditMargin_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentFormalAndEmpiricalAudit.independent_formal_and_empirical_audit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentFormalAndEmpiricalAudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

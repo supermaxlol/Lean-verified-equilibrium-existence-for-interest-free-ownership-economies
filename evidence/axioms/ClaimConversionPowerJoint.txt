@@ -1,0 +1,7 @@
+'ClaimConversionPowerJoint.claim_conversion_power_at_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClaimConversionPowerJoint.productive_majority_not_institutional_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClaimConversionPowerJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

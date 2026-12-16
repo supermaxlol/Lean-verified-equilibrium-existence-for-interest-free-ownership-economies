@@ -1,0 +1,7 @@
+'ContestabilityKernel.contestedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.contestGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.contested_le_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.contest_gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.ineffective_appeal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

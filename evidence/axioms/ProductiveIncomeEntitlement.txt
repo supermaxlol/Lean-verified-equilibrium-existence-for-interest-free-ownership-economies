@@ -1,0 +1,3 @@
+'ProductiveIncomeEntitlement.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveIncomeEntitlement.over_unit_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveIncomeEntitlement.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

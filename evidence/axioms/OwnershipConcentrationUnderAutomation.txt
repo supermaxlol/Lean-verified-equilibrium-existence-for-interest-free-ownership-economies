@@ -1,0 +1,9 @@
+'OwnershipConcentrationUnderAutomation.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipConcentrationUnderAutomation.herfindahl_eq_herf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipConcentrationUnderAutomation.herfindahl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipConcentrationUnderAutomation.herfindahl_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipConcentrationUnderAutomation.dividend_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipConcentrationUnderAutomation.monopoly_persists_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipConcentrationUnderAutomation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

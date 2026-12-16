@@ -1,0 +1,10 @@
+'EndogenousInstitutionalRuleEvolution.RuleEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.nextQuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.nextQuality_gt_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.nextQuality_eq_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.nextQuality_lt_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.contestation_dominates_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousInstitutionalRuleEvolution.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousInstitutionalRuleEvolution.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

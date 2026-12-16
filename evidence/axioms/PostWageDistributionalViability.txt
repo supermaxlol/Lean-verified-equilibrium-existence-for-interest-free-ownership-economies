@@ -1,0 +1,5 @@
+'PostWageDistributionalViability.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageDistributionalViability.floor_paid_maintenance_starved_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDistributionalViability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

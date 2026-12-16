@@ -1,0 +1,8 @@
+'StationaryReproductiveEquilibrium.stationaryMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryReproductiveEquilibrium.stationaryMargin_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryReproductiveEquilibrium.stationary_reproductive_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryReproductiveEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

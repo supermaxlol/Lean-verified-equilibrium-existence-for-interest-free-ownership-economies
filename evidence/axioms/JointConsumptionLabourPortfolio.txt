@@ -1,0 +1,12 @@
+'JointConsumptionLabourPortfolio.joint_argmax_of_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointConsumptionLabourPortfolio.joint_argmax_bundle_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConsumptionLabourPortfolio.crra_bundle_at_expenditure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConsumptionLabourPortfolio.supplied_split_not_joint_argmax_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointConsumptionLabourPortfolio.binding_hours_not_joint_at_lower_expenditure_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointConsumptionLabourPortfolio.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

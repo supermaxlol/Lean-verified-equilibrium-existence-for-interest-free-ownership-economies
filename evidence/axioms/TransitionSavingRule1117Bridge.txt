@@ -1,0 +1,7 @@
+'TransitionSavingRule1117Bridge.transition_saving_rule_budget_and_aggregate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TransitionSavingRule1117Bridge.constant_share_fails_at_second_state_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TransitionSavingRule1117Bridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

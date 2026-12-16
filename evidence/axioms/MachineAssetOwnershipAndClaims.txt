@@ -1,0 +1,5 @@
+'MachineAssetOwnershipAndClaims.headline_bridge' depends on axioms: [propext, Quot.sound]
+'MachineAssetOwnershipAndClaims.claims_exceed_output_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MachineAssetOwnershipAndClaims.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

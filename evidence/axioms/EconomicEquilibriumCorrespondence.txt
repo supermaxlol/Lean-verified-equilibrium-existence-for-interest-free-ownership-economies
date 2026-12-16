@@ -1,0 +1,3 @@
+'EconomicEquilibriumCorrespondence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicEquilibriumCorrespondence.empty_factor_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'EconomicEquilibriumCorrespondence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

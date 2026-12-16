@@ -1,0 +1,13 @@
+'FinanceInstitutionConsistencyMap.financeResidualVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinanceInstitutionConsistencyMap.financeResidualVector_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FinanceInstitutionConsistencyMap.recognition_residual_nonzero_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FinanceInstitutionConsistencyMap.finance_institution_consistency_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FinanceInstitutionConsistencyMap.witnessQuantities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinanceInstitutionConsistencyMap.witnessStocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinanceInstitutionConsistencyMap.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

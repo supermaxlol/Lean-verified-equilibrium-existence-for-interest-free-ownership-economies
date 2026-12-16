@@ -1,0 +1,5 @@
+'AutonomousEnergyAndComputeSupply.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousEnergyAndComputeSupply.extra_capacity_idle_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AutonomousEnergyAndComputeSupply.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

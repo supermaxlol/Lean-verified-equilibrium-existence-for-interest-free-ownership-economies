@@ -1,0 +1,8 @@
+'PostWageDistributionalReproduction.postWageMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageDistributionalReproduction.postWageMargin_below_required_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDistributionalReproduction.post_wage_distributional_reproduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDistributionalReproduction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

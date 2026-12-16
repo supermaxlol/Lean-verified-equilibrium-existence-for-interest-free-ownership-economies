@@ -1,0 +1,8 @@
+'ClaimConversionPower.PowerLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.institutionalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.constitutionalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.gaps_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.institutional_gap_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.productive_not_institutional_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaimConversionPower.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

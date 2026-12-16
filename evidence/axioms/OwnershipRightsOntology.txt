@@ -1,0 +1,11 @@
+'OwnershipRightsOntology.RightsLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.totalRights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.rightsSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipRightsOntology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipRightsOntology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

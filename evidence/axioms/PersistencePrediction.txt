@@ -1,0 +1,4 @@
+'PersistencePrediction.remainingBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistencePrediction.positive_buffer_exhausted_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistencePrediction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistencePrediction.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

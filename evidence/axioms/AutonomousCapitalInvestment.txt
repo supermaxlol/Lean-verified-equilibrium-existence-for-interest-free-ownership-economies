@@ -1,0 +1,5 @@
+'AutonomousCapitalInvestment.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalInvestment.value_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalInvestment.xStar_maximises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalInvestment.autonomous_not_always_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousCapitalInvestment.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'WatcherAudit.watcherRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WatcherAudit.residualDetachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WatcherAudit.zero_watcher_no_repair_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WatcherAudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WatcherAudit.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

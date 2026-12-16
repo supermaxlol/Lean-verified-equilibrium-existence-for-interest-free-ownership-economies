@@ -1,0 +1,7 @@
+'IntertemporalBudgetConsistency.IntertemporalAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntertemporalBudgetConsistency.terminalWealth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntertemporalBudgetConsistency.spending_exceeds_resources_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IntertemporalBudgetConsistency.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntertemporalBudgetConsistency.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

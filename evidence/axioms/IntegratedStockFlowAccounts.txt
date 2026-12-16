@@ -1,0 +1,8 @@
+'IntegratedStockFlowAccounts.StockFlowAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.closingStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.closingStock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.closingStock_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.closingStock_le_of_no_inflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.outflow_exceeds_stock_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStockFlowAccounts.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

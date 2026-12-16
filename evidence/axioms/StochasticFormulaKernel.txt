@@ -1,0 +1,3 @@
+'StochasticFormulaKernel.survival_decays_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

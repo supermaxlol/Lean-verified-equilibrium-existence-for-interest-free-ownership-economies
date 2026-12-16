@@ -1,0 +1,5 @@
+'ZeroHumanLabourProduction.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroHumanLabourProduction.output_zero_labour_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroHumanLabourProduction.zero_energy_zero_labour_no_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroHumanLabourProduction.cobbDouglas_zero_labour_no_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroHumanLabourProduction.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

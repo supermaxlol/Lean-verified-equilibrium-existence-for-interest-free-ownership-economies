@@ -1,0 +1,18 @@
+'ConcentratedPrivateOwnershipRegime.ownerIncome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.nonOwnerIncome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.twoGroupConcentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.total_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.nonowner_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.concentration_hurts_nonowners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConcentratedPrivateOwnershipRegime.two_group_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.per_capita_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.positive_output_below_floor_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConcentratedPrivateOwnershipRegime.concentrated_private_ownership_regime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConcentratedPrivateOwnershipRegime.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcentratedPrivateOwnershipRegime.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

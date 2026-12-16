@@ -1,0 +1,13 @@
+'OwnershipLiabilityAndRiskIncidence.LiabilityLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.liabilityTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.liabilitySlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.slack_nonneg_of_due_le_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipLiabilityAndRiskIncidence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'AutonomousEconomyCrisisRecovery.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousEconomyCrisisRecovery.no_recovery_at_or_below_depreciation_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AutonomousEconomyCrisisRecovery.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

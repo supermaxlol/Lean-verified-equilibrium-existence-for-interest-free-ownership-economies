@@ -1,0 +1,7 @@
+'ContractualClaimFulfilment.paidAmount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.outstandingAmount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.fulfilled_of_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.paid_le_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.shortfall_outstanding_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualClaimFulfilment.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

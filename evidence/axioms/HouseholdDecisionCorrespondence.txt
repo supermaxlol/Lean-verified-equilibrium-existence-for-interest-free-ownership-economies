@@ -1,0 +1,3 @@
+'HouseholdDecisionCorrespondence.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdDecisionCorrespondence.positive_goods_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdDecisionCorrespondence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

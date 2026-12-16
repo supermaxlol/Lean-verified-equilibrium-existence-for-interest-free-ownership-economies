@@ -1,0 +1,12 @@
+'InstitutionalReproductionProposition.ReproductionMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalReproductionProposition.weakestReproductionMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalReproductionProposition.weakest_le_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalReproductionProposition.weakest_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalReproductionProposition.weakest_pos_of_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalReproductionProposition.zero_budget_margin_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalReproductionProposition.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalReproductionProposition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

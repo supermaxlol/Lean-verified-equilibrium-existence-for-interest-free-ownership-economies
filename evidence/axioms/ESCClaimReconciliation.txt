@@ -1,0 +1,3 @@
+'ESCClaimReconciliation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCClaimReconciliation.empty_horizon_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCClaimReconciliation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

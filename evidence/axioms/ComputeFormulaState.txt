@@ -1,0 +1,4 @@
+'ComputeFormulaState.computeShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFormulaState.compute_minority_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFormulaState.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFormulaState.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

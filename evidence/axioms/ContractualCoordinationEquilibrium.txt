@@ -1,0 +1,7 @@
+'ContractualCoordinationEquilibrium.firstGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.secondGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.gains_exhaust_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.both_gains_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.one_sided_split_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractualCoordinationEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

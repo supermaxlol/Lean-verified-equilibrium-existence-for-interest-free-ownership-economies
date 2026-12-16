@@ -1,0 +1,3 @@
+'CanonicalEconomicStateTEEROntology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalEconomicStateTEEROntology.capital_ne_cash_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalEconomicStateTEEROntology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

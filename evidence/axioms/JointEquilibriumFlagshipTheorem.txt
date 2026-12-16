@@ -1,0 +1,5 @@
+'JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointEquilibriumFlagshipTheorem.flagship_boundary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointEquilibriumFlagshipTheorem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

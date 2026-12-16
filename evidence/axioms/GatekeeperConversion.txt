@@ -1,0 +1,8 @@
+'GatekeeperConversion.lifecycleMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.margin_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.margin_mono_operating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.entry_gain_not_cover_exit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.entryGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatekeeperConversion.entry_gain_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
