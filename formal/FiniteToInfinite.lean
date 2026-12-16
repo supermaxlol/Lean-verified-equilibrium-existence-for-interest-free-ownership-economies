@@ -331,7 +331,7 @@ structure InfiniteEndogenousEquilibrium
 
 #print axioms FiniteToInfinite.InfiniteEndogenousEquilibrium
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Headline: the canonical finite family is coherent.**
 Under a named selection rule, the finite equilibria at horizons
 `T, T'` from the same initial state agree on state, selection
@@ -375,7 +375,7 @@ theorem finite_family_coherent
 
 #print axioms FiniteToInfinite.finite_family_coherent
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **The coherent family converges to an infinite
 equilibrium.** Componentwise at each fixed date — goods and
 compute capital, cash, reserve, shares, hours and serviceable

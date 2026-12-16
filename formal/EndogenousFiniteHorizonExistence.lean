@@ -552,7 +552,7 @@ theorem acceptance_tests_wave11 :
 
 #print axioms EndogenousFiniteHorizonExistence.acceptance_tests_wave11
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq I] in
 /-- **Boundaries of the elimination (NEGATIVE).** What remains
 open or false outside the regime, bundled in landed form: each
 domain and regime condition is necessary in exhibited form, so
@@ -674,7 +674,7 @@ theorem boundaries_wave11 :
 
 #print axioms EndogenousFiniteHorizonExistence.boundaries_wave11
 
-omit [Nonempty I] in
+omit [Nonempty I] [DecidableEq J] in
 /-- **Regressions.** Restriction: an equilibrium at horizon `T`
 restricts to every shorter horizon, same path. Discharge
 corollary: along an equilibrium, literal Stage 1244
