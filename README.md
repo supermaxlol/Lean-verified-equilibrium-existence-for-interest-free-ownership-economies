@@ -81,8 +81,12 @@ What has been proved, from the ground up:
    saving `αβ` beats every plan (1118), and for any concave utility the optimum is a market
    equilibrium when Euler conditions hold (1119). Around the core, v2.30 adds uncertainty, evidence,
    Event-State-Contract finance, productive networks and governance, and joins the ESC chain to
-   production and issuance (1040–1105). One dynamic equilibrium joining all of these is the next
-   milestone.
+   production and issuance (1040–1105). Later stages run through Stage 1666 in v2.33,
+   including post-wage economies (1417–1466), the Full Formula (1467–1516), TEER
+   (1517–1616) and joint endogenous equilibrium (1617–1666); the Stage 1656 joint
+   capstone and Stage 1665 flagship are PARTIAL, with the supplied-versus-derived
+   residuals stated in their module headers, so one unconditional dynamic equilibrium
+   joining all of these is not claimed.
 
 **Why this is not nothing.**
 
@@ -99,7 +103,9 @@ What has been proved, from the ground up:
 **Not yet claimed.** In the integrated economy the saving share `s`, the saving fractions `κ_i`
 and the incomes `m_i` used in the hours decision are given numbers. The fixed point that makes
 them the outcome of households' own problems at equilibrium prices is not built (Stage 1028,
-PARTIAL). Optimal saving is proved for one representative household with bounded utility
+PARTIAL). Stages 1656 and 1665, integrated and published in v2.33, are likewise
+PARTIAL and do not discharge that fixed point unconditionally. Optimal saving is proved
+for one representative household with bounded utility
 (Stages 1020–1021); for log utility with `δ < 1` an optimal plan is not shown to exist. Growth is
 at the given rate `g`, and for this technology saving cannot change it (Stage 1022). The floor
 under every share is paid by the equal grant, which is a value transfer (Stage 1013); with
@@ -139,7 +145,7 @@ Shariah ruling.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
 - **Every step is machine-checked.** Release v2.33 has 1,500 Lean modules and 13,909 audited
-  results; this branch has 1,136 modules and 7,101 audited declarations through Stage 1146.
+  results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
 
@@ -310,18 +316,18 @@ authentication, real custody, legal title and demonstrated social outcomes are
 not supplied by these results. See the [connected example](docs/CONNECTED_DEMO.md),
 [implementation contract](runtime/README.md) and [roadmap](docs/ROADMAP.md).
 
-## Unreleased on this branch: Stages 1120–1146
+## Stages 1120–1146 (historical tranche summary; released)
 
-27 modules (183 audited declarations) in 27 stages, on top of v2.30: 1,136 modules in
-total at Stage 1290 (7,101 audited declarations through Stage 1146). Labels are the stage
+27 modules (183 audited declarations) in 27 stages, on top of v2.30. Labels are the stage
 notes' own: 12 PROVED (1128–1131, 1136, 1138–1144) and 15 PARTIAL (1120–1127,
 1132–1135, 1137, 1145, 1146). Per-stage statements, labels and limits are in
 [`docs/stages/`](docs/stages/) (`1120_*.md` to `1146_*.md`). Stages 1147–1290
 (1 PROVED, 143 PARTIAL by the same first-label count) are documented per-stage in
-[`docs/stages/`](docs/stages/) (`1147_*.md` to `1290_*.md`); their tranche summary has
-not yet been written into this README, and their audited-declaration total has not been
-re-audited into the headline figures above.
-Nothing in this section is part of a release.
+[`docs/stages/`](docs/stages/) (`1147_*.md` to `1290_*.md`). These stages, and Stages
+1291–1666 after them, are integrated and published in release v2.33 (1,500 modules,
+13,909 audited declarations, Stages up to 1666); this section is retained as the
+historical summary of the 1120–1146 tranche, and its figures are that tranche's,
+not the current totals.
 
 - **Closing v2.30 gaps (1120–1124, PARTIAL).** Network return and wage set by owners and a
   numeraire (1120); settlement equal to the investment it funds in the cases stated (1121);
@@ -346,15 +352,14 @@ Nothing in this section is part of a release.
   (1140) and reserves over its whole life (1141); compute jobs as ESC events, states and
   rights (1142); adversarial compute evidence (1143); who owns the compute firm and what
   reaches them (1144).
-- **Capstone so far (1145–1146, PARTIAL).** Governing the compute firm (1145) and a
+- **Compute capstone of that tranche (1145–1146, PARTIAL).** Governing the compute firm (1145) and a
   one-period computational ownership equilibrium (1146: log utility, full depreciation).
   Not claimed: dates linked by compute capital, partial depreciation or CRRA in the
-  capstone, or any number about a real economy. The next block is planned in
-  [`docs/ROADMAP.md`](docs/ROADMAP.md): Stage 1147 links dates through compute capital, and
-  Stage 1148 follows ownership shares from a given split to where they end up, or shows
-  they stay stuck.
+  capstone, or any number about a real economy. Later stages, through Stage 1666 in
+  v2.33, follow this tranche; see [`docs/ROADMAP.md`](docs/ROADMAP.md) and the stage
+  notes.
 
-## New in this release: Stages 1040–1119 (v2.30)
+## Earlier release: Stages 1040–1119 (v2.30)
 
 77 modules (465 audited declarations) in 77 stages; Stages 1095, 1096 and 1098 are data and simulation
 work, outside Lean. One earlier module changed: `ArrowDebreuGeneral` now imports `MaximumTheorem`
@@ -1428,7 +1433,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1146; Stages 1120–1146 are unreleased on this branch).
+- `formal/` — accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1666).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

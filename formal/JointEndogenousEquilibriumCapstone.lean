@@ -10,15 +10,15 @@ import WholeDomainSuccessorClosure
 # Joint endogenous equilibrium capstone (Stage 1656, Gate D)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1656: `JointEndogenousEquilibriumCapstone`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1656: `JointEndogenousEquilibriumCapstone`, integrated into
+the formal library and published in v2.33. Classified
 COMPOSE by the overlap audit, and the primary stopping point: Gate D
 accepts only a common-fixed-point statement with the
 supplied-vs-derived table of Stage 1618 updated leg by leg; a
 conjunction of subsystem theorems, the format of Stage 1290
 `FinalCapstone.final_capstone` and Stage 1276 `InfiniteCapstone`, is
-explicitly not closure. Draft stages 1636/1646/1647--1654 are
-separate drafts and are not imported; this file composes their named
+explicitly not closure. Stages 1636/1646/1647--1654 are not
+imported by this file; this file composes their named
 published base theorems directly. Stage 1655 is DROP-DUPLICATE and
 is not created: the stochastic partial-depreciation leg is already
 proved at Stage 1193

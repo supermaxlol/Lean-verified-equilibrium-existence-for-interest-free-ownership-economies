@@ -9,16 +9,15 @@ import FinalCapstone
 # Joint equilibrium flagship theorem (Stage 1665)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
-Stage 1665: `JointEquilibriumFlagshipTheorem`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1665: `JointEquilibriumFlagshipTheorem`, integrated into
+the formal library and published in v2.33. Classified
 BRIDGE by the overlap audit: this is the paper-ready assembly of
 the Stage 1656 capstone and Stages 1657--1664 with their boundary
 and negative atlas, and any theorem content beyond Stage 1656
-belongs in Stage 1656, not here. Draft Stage 1615 is a name only
-and is not composed; the near-name collision with it and with
-Stage 1290 `FinalCapstone.final_capstone` is differentiated by
-this header. Draft stages 1656--1664 are separate drafts and are
-not imported, so their conclusions are not discharged here: the
+belongs in Stage 1656, not here. Stage 1615 is not composed
+here; the near-name collision with it and with Stage 1290 `FinalCapstone.final_capstone` is differentiated by
+this header. Stages 1656--1664 are not imported by this file,
+so their conclusions are not discharged here: the
 formal assembly composed inside the headline proof is Stage 1290
 `FinalCapstone.final_capstone`, read off at one supplied
 assumption package in the grant/floor regime, with the Stage 1656
@@ -73,11 +72,11 @@ its legs separately.
 
 **Status: PARTIAL (BRIDGE).** The paper-ready assembly and its
 negative boundary are proved as stated from Stage 1290. This is
-not a new equilibrium theorem, not Stage 1656 closure, and not a
-release: Gate D remains conditional on the residuals tabled
-above, Stages 1657--1664 are not composed here, dropped Stages
-1663 and 1666 add no formal content, and Gate E remains an
-unearned process gate exactly as tabled.
+not a new equilibrium theorem and not Stage 1656 closure:
+Gate D remains conditional on the residuals tabled above,
+Stages 1657--1664 are not composed here, and dropped Stages
+1663 and 1666 add no formal content. Integrated and published
+in v2.33 with this PARTIAL label.
 -/
 
 namespace JointEquilibriumFlagshipTheorem
