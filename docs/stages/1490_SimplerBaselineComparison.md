@@ -1,0 +1,38 @@
+# Stage 1490 — SimplerBaselineComparison
+
+# Simpler baseline comparison (Stage 1490)
+
+Full Formula roadmap 1467--1516, Stage 1490: `SimplerBaselineComparison`. Separate
+draft, not integrated into the formal library. It composes the
+existing base named under Built on; it does not redefine the state,
+the viability kernel, ESC settlement, or any organ. Where this layer
+overlaps a landed result, that result is headline as a bridge leg
+(`headline`), not re-derived. The formula reading is
+S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
+this stage proves only the stated scalar layer of that reading.
+
+**Results.**
+
+* `baselineAdvantage`
+* `advantage_pos_iff`
+* `advantage_mono_baseline`
+* `formula_loses_to_baseline_NEGATIVE`
+* `headline`
+* `witness_concrete`
+
+The NEGATIVE and the concrete witness are among the results above;
+`headline` joins the principal bound or criterion with its companion.
+
+**Supplied:** the formula error and the simpler baseline error.
+**Derived:** the baseline advantage, its sign criterion, and the NEGATIVE.
+
+**Built on.** `BenchmarkEconomicModels`: `matched_primitives`, `ramsey_net_rate_eq`, `ramsey_net_rate_pos`, `less_patient_strict`. This stage states when the formula error beats a simpler baseline error at matched primitives.
+
+**Status: PARTIAL.** The stated-numbers layer above is complete as
+stated. Not yet joined: the full kernel dynamics over the imported
+state, the empirical measurement of the supplied quantities, and the
+neighbouring Full Formula stages, which are prose-headline only and not
+imported here.
+
+**Not claimed.** No claim that the formula beats any baseline on real data, or a measured error. Witness numbers are stated
+numbers, not measurements.

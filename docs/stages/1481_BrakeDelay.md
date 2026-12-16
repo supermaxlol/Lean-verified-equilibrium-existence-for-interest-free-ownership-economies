@@ -1,0 +1,37 @@
+# Stage 1481 — BrakeDelay
+
+# Brake delay (Stage 1481)
+
+Full Formula roadmap 1467--1516, Stage 1481: `BrakeDelay`. Separate
+draft, not integrated into the formal library. It composes the
+existing base named under Built on; it does not redefine the state,
+the viability kernel, ESC settlement, or any organ. Where this layer
+overlaps a landed result, that result is bridge_headline as a bridge leg
+(`bridge_headline`), not re-derived. The formula reading is
+S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
+this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
+
+**Results.**
+
+* `brakeDelayCost`
+* `remainingMargin`
+* `long_delay_exhausts_margin_NEGATIVE`
+* `witness_concrete`
+* `bridge_headline`
+
+The NEGATIVE and the concrete witness are among the results above;
+`headline` joins the principal bound or criterion with its companion.
+
+**Supplied:** the margin, the divergence rate and the brake delay.
+**Derived:** the delay cost, the remaining margin criterion, and the NEGATIVE.
+
+**Built on.** `DelayedClaims`: `net_eq`, `net_succ`, `clear_by`, `sum_paid`. This stage states brake-delay cost against a persistence margin; settlement dynamics are not redefined.
+
+**Status: PARTIAL.** The stated-numbers layer above is complete as
+stated. Not yet joined: the full kernel dynamics over the imported
+state, the empirical measurement of the supplied quantities, and the
+neighbouring Full Formula stages, which are prose-mentioned only and not
+imported here.
+
+**Not claimed.** No claim that braking always arrives in time, or a measured delay. Witness numbers are stated
+numbers, not measurements.
