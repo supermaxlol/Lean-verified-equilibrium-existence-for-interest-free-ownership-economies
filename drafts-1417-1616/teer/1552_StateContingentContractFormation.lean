@@ -50,7 +50,7 @@ noncomputable section
 def claimAmount (share payoff : ℝ) : ℝ := share * payoff
 
 theorem claim_le_payoff (share payoff : ℝ)
-    (h0 : 0 ≤ share) (h1 : share ≤ 1) (hp : 0 ≤ payoff) :
+    (_h0 : 0 ≤ share) (h1 : share ≤ 1) (hp : 0 ≤ payoff) :
     claimAmount share payoff ≤ payoff := by
   unfold claimAmount
   have h := mul_le_mul_of_nonneg_right h1 hp

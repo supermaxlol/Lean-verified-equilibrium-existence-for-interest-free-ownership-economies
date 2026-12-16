@@ -80,11 +80,10 @@ theorem outflow_exceeds_stock_NEGATIVE :
 
 /-- Cited landed leg, whole: `ESCIntegratedSettlementEquilibrium.package_ledger_telescope`, imported not
 re-derived. -/
-abbrev cited_leg := ESCIntegratedSettlementEquilibrium.package_ledger_telescope
+abbrev cited_leg := @ESCIntegratedSettlementEquilibrium.package_ledger_telescope
 
 theorem headline (s : StockFlowAccount) :
     s.outflow ≤ s.openingStock + s.inflow → 0 ≤ closingStock s ∧ closingStock s = s.openingStock + s.inflow - s.outflow := by
-  have _cited := cited_leg
   intro h; exact ⟨closingStock_nonneg s h, closingStock_eq s⟩
 
 theorem witness_concrete : closingStock ⟨10, 3, 4⟩ = 9 ∧ 0 ≤ closingStock ⟨10, 3, 4⟩ :=

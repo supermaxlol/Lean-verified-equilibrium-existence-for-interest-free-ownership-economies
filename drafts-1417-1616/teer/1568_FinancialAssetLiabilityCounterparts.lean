@@ -80,11 +80,10 @@ theorem liabilities_exceed_assets_NEGATIVE :
 
 /-- Cited landed leg, whole: `FinancingClaims.sale_zero_sum`, imported not
 re-derived. -/
-abbrev cited_leg := FinancingClaims.sale_zero_sum
+abbrev cited_leg := @FinancingClaims.sale_zero_sum
 
 theorem headline (s : CounterpartSheet) :
     s.assets = s.liabilities + s.equity → netWorth s = s.equity ∧ (s.liabilities ≤ s.assets → 0 ≤ netWorth s) := by
-  have _cited := cited_leg
   intro h; exact ⟨netWorth_eq_equity s h, netWorth_nonneg s⟩
 
 theorem witness_concrete : netWorth ⟨10, 4, 6⟩ = 6 ∧ 0 ≤ netWorth ⟨10, 4, 6⟩ :=

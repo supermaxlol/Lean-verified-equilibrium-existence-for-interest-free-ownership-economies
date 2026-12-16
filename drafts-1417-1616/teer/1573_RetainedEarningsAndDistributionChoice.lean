@@ -81,11 +81,10 @@ theorem over_distribution_NEGATIVE :
 
 /-- Cited landed leg, whole: `StationaryDividendEquilibrium.equilibrium_exists_unique`, imported not
 re-derived. -/
-abbrev cited_leg := StationaryDividendEquilibrium.equilibrium_exists_unique
+abbrev cited_leg := @StationaryDividendEquilibrium.equilibrium_exists_unique
 
 theorem headline (s : SurplusAllocation) :
     s.retained + s.distributed + s.reserveAlloc = s.surplus → allocationResidual s = 0 ∧ 0 ≤ allocationResidual s := by
-  have _cited := cited_leg
   intro h; exact ⟨allocationResidual_eq_zero s h, allocationResidual_nonneg s (by linarith)⟩
 
 theorem witness_concrete : allocationResidual ⟨10, 4, 4, 2⟩ = 0 ∧ 0 ≤ allocationResidual ⟨10, 4, 4, 2⟩ :=

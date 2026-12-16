@@ -81,11 +81,10 @@ theorem maintenance_unfunded_NEGATIVE :
 
 /-- Cited landed leg, whole: `ESCIntegratedSettlementEquilibrium.package_institutional_cost`, imported not
 re-derived. -/
-abbrev cited_leg := ESCIntegratedSettlementEquilibrium.package_institutional_cost
+abbrev cited_leg := @ESCIntegratedSettlementEquilibrium.package_institutional_cost
 
 theorem headline (s : InstitutionalBudget) :
     s.monitoringCost + s.enforcementCost + s.disputeCost ≤ s.budget → 0 ≤ budgetResidual s ∧ s.monitoringCost + s.enforcementCost + s.disputeCost ≤ s.budget := by
-  have _cited := cited_leg
   intro h; exact ⟨budgetResidual_nonneg s h, costs_le_of_residual_nonneg s (budgetResidual_nonneg s h)⟩
 
 theorem witness_concrete : budgetResidual ⟨10, 3, 4, 2⟩ = 1 ∧ 0 ≤ budgetResidual ⟨10, 3, 4, 2⟩ :=

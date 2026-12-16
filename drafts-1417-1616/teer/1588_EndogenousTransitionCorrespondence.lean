@@ -80,11 +80,10 @@ theorem successor_financially_boundary_NEGATIVE :
 
 /-- Cited landed leg, whole: `WholeDomainSuccessorClosure.mem_kernel_iff_successor`, imported not
 re-derived. -/
-abbrev cited_leg := WholeDomainSuccessorClosure.mem_kernel_iff_successor
+abbrev cited_leg := @WholeDomainSuccessorClosure.mem_kernel_iff_successor
 
 theorem headline (s : SuccessorMargins) :
     0 < s.successorPhysical → 0 < s.successorFinancial → 0 < s.successorInstitutional → 0 < weakestSuccessorMargin s ∧ weakestSuccessorMargin s ≤ s.successorPhysical := by
-  have _cited := cited_leg
   intro h1 h2 h3; exact ⟨weakest_pos_of_all_pos s h1 h2 h3, weakest_le_physical s⟩
 
 theorem witness_concrete : weakestSuccessorMargin ⟨4, 3, 5⟩ = 3 ∧ 0 < weakestSuccessorMargin ⟨4, 3, 5⟩ :=

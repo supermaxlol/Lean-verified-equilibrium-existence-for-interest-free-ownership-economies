@@ -80,11 +80,10 @@ theorem recovery_below_decay_NEGATIVE :
 
 /-- Cited landed leg, whole: `AppealsCorrection.rounds_vanish`, imported not
 re-derived. -/
-abbrev cited_leg := AppealsCorrection.rounds_vanish
+abbrev cited_leg := @AppealsCorrection.rounds_vanish
 
 theorem headline (s : RecoveryPosition) :
     s.decayLoss < s.recoveryInvestment → s.damagedCapacity < recoveredCapacity s ∧ recoveredCapacity s = s.damagedCapacity + s.recoveryInvestment - s.decayLoss := by
-  have _cited := cited_leg
   intro h; exact ⟨recovered_gt_damaged s h, rfl⟩
 
 theorem witness_concrete : recoveredCapacity ⟨10, 6, 2⟩ = 14 ∧ 10 < recoveredCapacity ⟨10, 6, 2⟩ :=

@@ -80,11 +80,10 @@ theorem profitable_deviation_NEGATIVE :
 
 /-- Cited landed leg, whole: `MarkovGovernance.mixed_stationary_equilibrium_exists`, imported not
 re-derived. -/
-abbrev cited_leg := MarkovGovernance.mixed_stationary_equilibrium_exists
+abbrev cited_leg := @MarkovGovernance.mixed_stationary_equilibrium_exists
 
 theorem headline (s : GovernancePayoffs) :
     s.deviationPayoff + s.switchingCost < s.chosenPayoff → 0 < stabilityMargin s ∧ s.deviationPayoff + s.switchingCost < s.chosenPayoff := by
-  have _cited := cited_leg
   intro h; exact ⟨stabilityMargin_pos s h, chosen_gt_of_margin_pos s (stabilityMargin_pos s h)⟩
 
 theorem witness_concrete : stabilityMargin ⟨10, 6, 1⟩ = 3 ∧ 0 < stabilityMargin ⟨10, 6, 1⟩ :=

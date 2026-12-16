@@ -80,11 +80,10 @@ theorem zero_legitimacy_NEGATIVE :
 
 /-- Cited landed leg, whole: `GovernanceProductionFeedback.step_constitution_version`, imported not
 re-derived. -/
-abbrev cited_leg := GovernanceProductionFeedback.step_constitution_version
+abbrev cited_leg := @GovernanceProductionFeedback.step_constitution_version
 
 theorem headline (s : InstitutionalMargins) :
     0 < s.ruleMargin → 0 < s.enforcementMargin → 0 < s.legitimacyMargin → 0 < weakestInstitutionalMargin s ∧ weakestInstitutionalMargin s ≤ s.ruleMargin := by
-  have _cited := cited_leg
   intro h1 h2 h3; exact ⟨weakest_pos_of_all_pos s h1 h2 h3, weakest_le_rule s⟩
 
 theorem witness_concrete : weakestInstitutionalMargin ⟨3, 2, 4⟩ = 2 ∧ 0 < weakestInstitutionalMargin ⟨3, 2, 4⟩ :=

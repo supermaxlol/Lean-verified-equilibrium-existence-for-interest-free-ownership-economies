@@ -81,11 +81,10 @@ theorem package_underfunded_NEGATIVE :
 
 /-- Cited landed leg, whole: `ComparativeFinancialArchitecture.joint_matched_comparison`, imported not
 re-derived. -/
-abbrev cited_leg := ComparativeFinancialArchitecture.joint_matched_comparison
+abbrev cited_leg := @ComparativeFinancialArchitecture.joint_matched_comparison
 
 theorem headline (s : FinancingPackage) :
     s.requiredFunding ≤ s.ownershipFinance + s.debtFinance + s.grantFinance → 0 ≤ fundingGap s ∧ s.requiredFunding ≤ s.ownershipFinance + s.debtFinance + s.grantFinance := by
-  have _cited := cited_leg
   intro h; exact ⟨fundingGap_nonneg s h, required_le_of_gap_nonneg s (fundingGap_nonneg s h)⟩
 
 theorem witness_concrete : fundingGap ⟨4, 3, 2, 8⟩ = 1 ∧ 0 ≤ fundingGap ⟨4, 3, 2, 8⟩ :=

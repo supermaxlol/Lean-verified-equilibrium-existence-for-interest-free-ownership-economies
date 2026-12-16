@@ -80,11 +80,10 @@ theorem support_below_quota_NEGATIVE :
 
 /-- Cited landed leg, whole: `GovernanceFeedbackAndAmendment.capped_decisive_amendment`, imported not
 re-derived. -/
-abbrev cited_leg := GovernanceFeedbackAndAmendment.capped_decisive_amendment
+abbrev cited_leg := @GovernanceFeedbackAndAmendment.capped_decisive_amendment
 
 theorem headline (s : AmendmentVote) :
     s.quota ≤ s.supportShare → s.supportShare ≤ s.totalShare → 0 ≤ amendmentMargin s ∧ amendmentMargin s ≤ s.totalShare - s.quota := by
-  have _cited := cited_leg
   intro h1 h2; exact ⟨amendmentMargin_nonneg s h1, amendmentMargin_le_total_gap s h2⟩
 
 theorem witness_concrete : amendmentMargin ⟨7, 6, 10⟩ = 1 ∧ 0 ≤ amendmentMargin ⟨7, 6, 10⟩ :=

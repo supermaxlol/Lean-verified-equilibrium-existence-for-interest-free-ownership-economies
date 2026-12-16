@@ -81,11 +81,10 @@ theorem finance_without_physical_NEGATIVE :
 
 /-- Cited landed leg, whole: `FinanceabilityFrontier.exact_frontier`, imported not
 re-derived. -/
-abbrev cited_leg := FinanceabilityFrontier.exact_frontier
+abbrev cited_leg := @FinanceabilityFrontier.exact_frontier
 
 theorem headline (s : ViabilityMargins) :
     s.requiredFinance < s.availableFinance → s.physicalNeed < s.physicalCapacity → 0 < weakestViabilityMargin s ∧ weakestViabilityMargin s ≤ s.availableFinance - s.requiredFinance := by
-  have _cited := cited_leg
   intro h1 h2; exact ⟨weakest_pos_of_both s h1 h2, weakest_le_financial s⟩
 
 theorem witness_concrete : weakestViabilityMargin ⟨10, 4, 9, 5⟩ = 4 ∧ 0 < weakestViabilityMargin ⟨10, 4, 9, 5⟩ :=

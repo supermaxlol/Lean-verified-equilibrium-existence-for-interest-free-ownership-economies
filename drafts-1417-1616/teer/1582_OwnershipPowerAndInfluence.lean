@@ -80,11 +80,10 @@ theorem below_decisiveness_NEGATIVE :
 
 /-- Cited landed leg, whole: `VotingPower.single_decisive_iff`, imported not
 re-derived. -/
-abbrev cited_leg := VotingPower.single_decisive_iff
+abbrev cited_leg := @VotingPower.single_decisive_iff
 
 theorem headline (s : OwnershipPowerPosition) :
     s.decisivenessThreshold < s.ownershipShare → 0 < powerMargin s ∧ s.decisivenessThreshold < s.ownershipShare := by
-  have _cited := cited_leg
   intro h; exact ⟨powerMargin_pos s h, threshold_lt_of_margin_pos s (powerMargin_pos s h)⟩
 
 theorem witness_concrete : powerMargin ⟨7, 5, 3⟩ = 2 ∧ 0 < powerMargin ⟨7, 5, 3⟩ :=

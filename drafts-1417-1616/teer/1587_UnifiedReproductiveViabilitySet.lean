@@ -81,11 +81,10 @@ theorem physical_without_financial_NEGATIVE :
 
 /-- Cited landed leg, whole: `MacroeconomicViabilityAndResilience.viability_invariance`, imported not
 re-derived. -/
-abbrev cited_leg := MacroeconomicViabilityAndResilience.viability_invariance
+abbrev cited_leg := @MacroeconomicViabilityAndResilience.viability_invariance
 
 theorem headline (s : JointMargins) :
     0 < s.physicalMargin → 0 < s.financialMargin → 0 < s.institutionalMargin → 0 < s.coordinationMargin → 0 < weakestJointMargin s ∧ weakestJointMargin s ≤ s.physicalMargin := by
-  have _cited := cited_leg
   intro h1 h2 h3 h4; exact ⟨weakest_pos_of_all_pos s h1 h2 h3 h4, weakest_le_physical s⟩
 
 theorem witness_concrete : weakestJointMargin ⟨5, 4, 3, 6⟩ = 3 ∧ 0 < weakestJointMargin ⟨5, 4, 3, 6⟩ :=

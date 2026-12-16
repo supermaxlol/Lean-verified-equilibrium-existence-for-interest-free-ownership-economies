@@ -80,11 +80,10 @@ theorem unaccounted_issuance_NEGATIVE :
 
 /-- Cited landed leg, whole: `PaymentMediaAndSettlementEquilibrium.settlement_equilibrium_bundle`, imported not
 re-derived. -/
-abbrev cited_leg := PaymentMediaAndSettlementEquilibrium.settlement_equilibrium_bundle
+abbrev cited_leg := @PaymentMediaAndSettlementEquilibrium.settlement_equilibrium_bundle
 
 theorem headline (s : SettlementAccount) :
     s.issued = s.redeemed + s.outstanding → settlementGap s = 0 ∧ 0 ≤ settlementGap s := by
-  have _cited := cited_leg
   intro h; exact ⟨settlementGap_eq_zero s h, settlementGap_nonneg s (by linarith)⟩
 
 theorem witness_concrete : settlementGap ⟨10, 6, 4⟩ = 0 ∧ 0 ≤ settlementGap ⟨10, 6, 4⟩ :=

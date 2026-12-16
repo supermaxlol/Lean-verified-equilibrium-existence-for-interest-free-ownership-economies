@@ -80,11 +80,10 @@ theorem double_counted_claims_NEGATIVE :
 
 /-- Cited landed leg, whole: `FinancingClaims.waterfall_sum`, imported not
 re-derived. -/
-abbrev cited_leg := FinancingClaims.waterfall_sum
+abbrev cited_leg := @FinancingClaims.waterfall_sum
 
 theorem headline (s : ClaimStack) :
     s.seniorClaim + s.juniorClaim ≤ s.underlyingCashFlow → 0 ≤ residualCashFlow s ∧ s.seniorClaim + s.juniorClaim ≤ s.underlyingCashFlow := by
-  have _cited := cited_leg
   intro h; exact ⟨residualCashFlow_nonneg s h, claims_le_of_residual_nonneg s (residualCashFlow_nonneg s h)⟩
 
 theorem witness_concrete : residualCashFlow ⟨10, 4, 3⟩ = 3 ∧ 0 ≤ residualCashFlow ⟨10, 4, 3⟩ :=

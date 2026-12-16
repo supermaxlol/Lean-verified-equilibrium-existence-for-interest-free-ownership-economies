@@ -80,11 +80,10 @@ theorem violation_pays_NEGATIVE :
 
 /-- Cited landed leg, whole: `LegalContractEnforceabilityFramework.enforceability_criteria`, imported not
 re-derived. -/
-abbrev cited_leg := LegalContractEnforceabilityFramework.enforceability_criteria
+abbrev cited_leg := @LegalContractEnforceabilityFramework.enforceability_criteria
 
 theorem headline (s : CompliancePosition) :
     s.violationGain + s.complianceCost < s.expectedSanction → 0 < deterrenceMargin s ∧ s.violationGain + s.complianceCost < s.expectedSanction := by
-  have _cited := cited_leg
   intro h; exact ⟨deterrenceMargin_pos s h, sanction_gt_of_margin_pos s (deterrenceMargin_pos s h)⟩
 
 theorem witness_concrete : deterrenceMargin ⟨9, 4, 2⟩ = 3 ∧ 0 < deterrenceMargin ⟨9, 4, 2⟩ :=

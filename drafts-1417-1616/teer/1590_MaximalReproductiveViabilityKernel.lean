@@ -80,11 +80,10 @@ theorem candidate_beyond_kernel_NEGATIVE :
 
 /-- Cited landed leg, whole: `WholeDomainSuccessorClosure.kernel_maximal`, imported not
 re-derived. -/
-abbrev cited_leg := WholeDomainSuccessorClosure.kernel_maximal
+abbrev cited_leg := @WholeDomainSuccessorClosure.kernel_maximal
 
 theorem headline (s : KernelGapPosition) :
     s.candidateMargin ≤ s.kernelMargin → 0 ≤ kernelGap s ∧ s.candidateMargin ≤ s.kernelMargin := by
-  have _cited := cited_leg
   intro h; exact ⟨kernelGap_nonneg s h, candidate_le_of_gap_nonneg s (kernelGap_nonneg s h)⟩
 
 theorem witness_concrete : kernelGap ⟨3, 5, 1⟩ = 2 ∧ 0 ≤ kernelGap ⟨3, 5, 1⟩ :=

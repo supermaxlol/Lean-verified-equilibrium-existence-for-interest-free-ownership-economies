@@ -80,11 +80,10 @@ theorem contestation_dominates_NEGATIVE :
 
 /-- Cited landed leg, whole: `GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure`, imported not
 re-derived. -/
-abbrev cited_leg := GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure
+abbrev cited_leg := @GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure
 
 theorem headline (s : RuleEvolution) :
     s.contestation < s.outcomeSignal → s.currentQuality < nextQuality s ∧ nextQuality s = s.currentQuality + s.outcomeSignal - s.contestation := by
-  have _cited := cited_leg
   intro h; exact ⟨nextQuality_gt_current s h, rfl⟩
 
 theorem witness_concrete : nextQuality ⟨10, 5, 2⟩ = 13 ∧ 10 < nextQuality ⟨10, 5, 2⟩ :=

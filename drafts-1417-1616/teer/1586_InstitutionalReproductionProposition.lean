@@ -80,11 +80,10 @@ theorem zero_budget_margin_NEGATIVE :
 
 /-- Cited landed leg, whole: `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, imported not
 re-derived. -/
-abbrev cited_leg := ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline
+abbrev cited_leg := @ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline
 
 theorem headline (s : ReproductionMargins) :
     0 < s.capacityMargin → 0 < s.budgetMargin → 0 < s.legitimacyMargin → 0 < weakestReproductionMargin s ∧ weakestReproductionMargin s ≤ s.capacityMargin := by
-  have _cited := cited_leg
   intro h1 h2 h3; exact ⟨weakest_pos_of_all_pos s h1 h2 h3, weakest_le_capacity s⟩
 
 theorem witness_concrete : weakestReproductionMargin ⟨4, 3, 5⟩ = 3 ∧ 0 < weakestReproductionMargin ⟨4, 3, 5⟩ :=

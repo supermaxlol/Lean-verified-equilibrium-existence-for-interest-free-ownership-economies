@@ -80,11 +80,10 @@ theorem insolvent_before_resolution_NEGATIVE :
 
 /-- Cited landed leg, whole: `SolvencyByConstruction.share_solvent`, imported not
 re-derived. -/
-abbrev cited_leg := SolvencyByConstruction.share_solvent
+abbrev cited_leg := @SolvencyByConstruction.share_solvent
 
 theorem headline (s : SolvencySheet) :
     s.liabilities + s.resolutionCost < s.assets → 0 < solvencyMargin s ∧ s.liabilities + s.resolutionCost < s.assets := by
-  have _cited := cited_leg
   intro h; exact ⟨solvencyMargin_pos s h, assets_gt_of_margin_pos s (solvencyMargin_pos s h)⟩
 
 theorem witness_concrete : solvencyMargin ⟨12, 7, 2⟩ = 3 ∧ 0 < solvencyMargin ⟨12, 7, 2⟩ :=

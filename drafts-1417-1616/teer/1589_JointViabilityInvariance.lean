@@ -80,11 +80,10 @@ theorem shock_exceeds_successor_NEGATIVE :
 
 /-- Cited landed leg, whole: `WholeDomainSuccessorClosure.kernel_good`, imported not
 re-derived. -/
-abbrev cited_leg := WholeDomainSuccessorClosure.kernel_good
+abbrev cited_leg := @WholeDomainSuccessorClosure.kernel_good
 
 theorem headline (s : InvariancePosition) :
     s.shock < s.successorMargin → 0 < preservedMargin s ∧ s.shock < s.successorMargin := by
-  have _cited := cited_leg
   intro h; exact ⟨preservedMargin_pos s h, shock_lt_of_preserved_pos s (preservedMargin_pos s h)⟩
 
 theorem witness_concrete : preservedMargin ⟨5, 6, 2⟩ = 4 ∧ 0 < preservedMargin ⟨5, 6, 2⟩ :=

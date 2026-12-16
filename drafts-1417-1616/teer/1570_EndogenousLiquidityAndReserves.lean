@@ -80,11 +80,10 @@ theorem reserves_below_need_NEGATIVE :
 
 /-- Cited landed leg, whole: `EndogenousLiquidityDemand.optimal_balance`, imported not
 re-derived. -/
-abbrev cited_leg := EndogenousLiquidityDemand.optimal_balance
+abbrev cited_leg := @EndogenousLiquidityDemand.optimal_balance
 
 theorem headline (s : LiquidityPosition) :
     s.transactionNeed + s.precautionaryNeed ≤ s.reserves → 0 ≤ liquidityGap s ∧ s.transactionNeed + s.precautionaryNeed ≤ s.reserves := by
-  have _cited := cited_leg
   intro h; exact ⟨liquidityGap_nonneg s h, reserves_ge_of_gap_nonneg s (liquidityGap_nonneg s h)⟩
 
 theorem witness_concrete : liquidityGap ⟨3, 2, 6⟩ = 1 ∧ 0 ≤ liquidityGap ⟨3, 2, 6⟩ :=

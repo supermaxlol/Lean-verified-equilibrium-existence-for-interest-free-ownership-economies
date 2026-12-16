@@ -80,11 +80,10 @@ theorem spending_exceeds_resources_NEGATIVE :
 
 /-- Cited landed leg, whole: `IntertemporalBudgetAndTVC.intertemporal_budget`, imported not
 re-derived. -/
-abbrev cited_leg := IntertemporalBudgetAndTVC.intertemporal_budget
+abbrev cited_leg := @IntertemporalBudgetAndTVC.intertemporal_budget
 
 theorem headline (s : IntertemporalAccount) :
     s.spendingValue ≤ s.initialWealth + s.incomeValue → 0 ≤ terminalWealth s ∧ s.spendingValue ≤ s.initialWealth + s.incomeValue := by
-  have _cited := cited_leg
   intro h; exact ⟨terminalWealth_nonneg s h, spending_le_of_terminal_nonneg s (terminalWealth_nonneg s h)⟩
 
 theorem witness_concrete : terminalWealth ⟨5, 4, 6⟩ = 3 ∧ 0 ≤ terminalWealth ⟨5, 4, 6⟩ :=

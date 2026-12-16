@@ -80,11 +80,10 @@ theorem boundary_not_interior_NEGATIVE :
 
 /-- Cited landed leg, whole: `WholeDomainSuccessorClosure.kernel_nonempty_witness`, imported not
 re-derived. -/
-abbrev cited_leg := WholeDomainSuccessorClosure.kernel_nonempty_witness
+abbrev cited_leg := @WholeDomainSuccessorClosure.kernel_nonempty_witness
 
 theorem headline (s : ExistenceMargins) :
     0 < s.physicalMargin → 0 < s.financialMargin → 0 < s.institutionalMargin → 0 < weakestExistenceMargin s ∧ weakestExistenceMargin s ≤ s.physicalMargin := by
-  have _cited := cited_leg
   intro h1 h2 h3; exact ⟨weakest_pos_of_all_pos s h1 h2 h3, weakest_le_physical s⟩
 
 theorem witness_concrete : weakestExistenceMargin ⟨4, 3, 5⟩ = 3 ∧ 0 < weakestExistenceMargin ⟨4, 3, 5⟩ :=

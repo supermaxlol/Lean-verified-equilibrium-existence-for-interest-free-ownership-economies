@@ -80,11 +80,10 @@ theorem contestability_blocks_capture_NEGATIVE :
 
 /-- Cited landed leg, whole: `CaptureConcentration.majority_floor`, imported not
 re-derived. -/
-abbrev cited_leg := CaptureConcentration.majority_floor
+abbrev cited_leg := @CaptureConcentration.majority_floor
 
 theorem headline (s : CapturePosition) :
     s.participationFloor + s.contestability < s.concentratedShare → 0 < captureMargin s ∧ s.participationFloor + s.contestability < s.concentratedShare := by
-  have _cited := cited_leg
   intro h; exact ⟨captureMargin_pos s h, concentrated_gt_of_margin_pos s (captureMargin_pos s h)⟩
 
 theorem witness_concrete : captureMargin ⟨9, 3, 2⟩ = 4 ∧ 0 < captureMargin ⟨9, 3, 2⟩ :=
