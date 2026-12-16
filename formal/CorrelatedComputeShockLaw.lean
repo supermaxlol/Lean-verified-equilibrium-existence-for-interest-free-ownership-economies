@@ -427,7 +427,8 @@ theorem correlation_not_hedge_by_default :
   · fin_cases s <;> simp [margLawL] <;> norm_num
   · fin_cases t <;> simp [margLawR] <;> norm_num
   all_goals
-    simp [Fintype.sum_prod_type, Fin.sum_univ_two] ; norm_num
+    simp [Fintype.sum_prod_type, Fin.sum_univ_two]
+  all_goals norm_num
 
 end CorrelatedComputeShockLaw
 
