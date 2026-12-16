@@ -10,7 +10,7 @@ File: [`formal/IntegratedNetwork.lean`](../../formal/IntegratedNetwork.lean) (3 
 
 **Built on.** Stages 1070, 1075 (`no_double_count_1075`), 1078 (`resilience_1078`), 878 (`stationary_878`), 879 (`balanced_growth_879`), 880 (`growing_funded_880`), 817 (`energy_fund_817`).
 
-Status: **PARTIAL. One theorem in which enterprises, cross-holdings, factor choice and household saving are all chosen together is OPEN**.
+Status: **PARTIAL**. Profit rate and wage are given. Gross output is unique for each demand. One theorem choosing enterprises, cross holdings, factors and household saving together is OPEN. Network hours are not joined.
 
 ## Not claimed
 

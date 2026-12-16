@@ -1,6 +1,6 @@
 # Stage 852 — OwnershipLiquidityEfficiency (secondary equity liquidity and the exact Pareto-efficiency boundary)
 
-Status: PROVED
+Status: **PARTIAL**. Liquid equilibrium existence is proved. Efficiency assumes spanning, interior holdings, supplied shadow weights, a valuation identity, enterprise optimality and exact clearing. Shadow weights are not derived from household optimality.
 
 File: [`formal/OwnershipLiquidityEfficiency.lean`](../../formal/OwnershipLiquidityEfficiency.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 
@@ -11,7 +11,7 @@ credit can fail Pareto efficiency (`integrated_date_budgets_inefficient`), and o
 under an exogenous alignment assumption (`integrated_first_welfare`). Here we extend Stage 846's
 `OwnershipEconomy` (without changing any of its fields) by allowing households to trade non-negative direct
 enterprise equity `s i j ≥ 0` at date `d₀` at the endogenous equity price `v j` — pure secondary ownership
-liquidity, with no short-selling, no borrowing, and no fixed interest rate — and derive the exact endogenous
+liquidity, with no short-selling, no borrowing, and no fixed interest rate, and state the exact conditional
 conditions under which ownership liquidity restores Pareto efficiency and the exact conditions under which it
 still fails.
 
@@ -28,12 +28,12 @@ still fails.
   every household weakly beats keeping its founding shares (`h = 0, s = θ₀`), and under strict monotonicity
   every goods price is strictly positive, every date budget binds, date-`d₀` goods clear with exact equality,
   and equity satisfies complementary slackness `v j * (1 − ∑ i, s i j − ∑ f, A f j) = 0`.
-- **Endogenous First Welfare Theorem from pure ownership liquidity (`liquid_ownership_pareto_efficient`)**:
+- **Conditional first welfare theorem from pure ownership liquidity (`liquid_ownership_pareto_efficient`)**:
   when a subset of enterprises `spanJ` spans the later operating dates with strictly positive state weights
   `lw d > 0` (`lw d₀ = 1`, `v j = ∑_{d ≠ d₀} lw d * vd p d (y j)`), every household holds strictly interior
   equity `s i j > 0` for `j ∈ spanJ`, enterprises maximise intertemporal value `∑ d, lw d * vd p d (y j)`,
   and markets clear with equality (`h = 0`), then the liquid ownership equilibrium is **Pareto efficient** —
-  the intertemporal shadow prices are derived endogenously from household optimality over tradable shares,
+  the intertemporal shadow weights are supplied, not derived from household optimality,
   without debt or forward-sales contracts.
 - **Capitalized interior Pareto-efficient witness (`capitalized_liquid_efficient_witness`)**:
   in `liquidEffEconomy` (2 households, 2 dates, aggregate resources `(10, 10)` with `8` date-1 units

@@ -1,6 +1,6 @@
 # Stage 856 — PriceOfTimeAndRiba (price of time without ribā: Theorems A–D and incomplete equity-only markets)
 
-Status: PROVED
+Status: **PARTIAL**. Theorem A is largely definitional. Theorem B is an identity at supplied shadow weights and one later date. Salam efficiency is one concrete economy. The Arrow Debreu equivalence is a budget identity at supplied prices.
 
 File: [`formal/PriceOfTimeAndRiba.lean`](../../formal/PriceOfTimeAndRiba.lean) (7 audited declarations; imports OwnershipLiquidityEfficiency, RiskSharingContracts, CRRAOwnershipLimit, PriceSeparation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 

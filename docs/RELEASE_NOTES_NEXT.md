@@ -111,3 +111,17 @@ Stage 1289. The witness gained a nonconstant absorbing path.
 Stage 1290. Acceptance and boundary legs were strengthened.
 Downstream acceptance in `StochasticEndogenousEquilibrium`
 was updated to the new Stage 1283 and Stage 1284 forms.
+
+## Priority 0 labels, stages 250 to 1099
+
+Stages 404, 673, 712, 844, 848, 852, 856 and 857 changed from PROVED to PARTIAL.
+Stages 284, 407, 788, 837, 878, 880, 884, 894, 896, 899 and 900 remain PROVED with restrictions at the top of each note.
+Stage 259 remains PARTIAL. Its convergence result is trivial under Walras law and the global weak axiom.
+Stage 372 remains PARTIAL. Its decomposition headline is vacuous as stated.
+Stage 255 remains OPEN. Stage 1079 remains PARTIAL with joint choice OPEN.
+Stage 1097 remains PROVED for two functions only.
+The labels review rows file was not available in the workspace. Seven named overclaim rows were fixed. The remaining rows stay OPEN until the rows are supplied.
+
+## Changed statements, stages 250 to 1099
+
+No Lean hypothesis or conclusion was changed. Labels and prose only.

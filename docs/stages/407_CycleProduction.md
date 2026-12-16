@@ -1,8 +1,8 @@
 # Stage 407: production chosen at every date
 
-Status: PROVED
+Status: **PROVED**. Capacity is optimal at the supplied price sequence. That price is not shown to equal the cycle equilibrium price. Price taking and sequential. No investment lags.
 
-Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleProduction.lean`](../../formal/CycleProduction.lean).
+Lean 4.35 + Mathlib. Compiled (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleProduction.lean`](../../formal/CycleProduction.lean).
 
 ## What is proved
 * At any price, an optimal capacity exists on a finite menu.

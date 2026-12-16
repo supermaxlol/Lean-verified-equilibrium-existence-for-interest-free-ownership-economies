@@ -1,6 +1,7 @@
 import Mathlib
 
 /-!
+Status: PARTIAL. The continuous decomposition headline is vacuous for two or more goods. Its interior hypothesis cannot hold on the whole positive unit sphere. Supporting lemmas are real. The interior decomposition is Stage 606. Preference regularity is OPEN here.
 # Stage 372: Debreu's decomposition for continuous excess demand, with revealed-preference
 # rationalisation of each consumer
 
@@ -12,8 +13,7 @@ hypothesis enters at exactly one place: the continuum Afriat inequalities (`debr
 `debreu_weight_afriat`), which build the *utility*. The decomposition itself
 (`debreu_decomp`) is algebra and needs nothing.
 
-This file separates the two steps and proves the first in full for continuous `z`, and the
-second in a weaker form.
+The supporting lemmas are real. The decomposition headline is vacuous as stated. See the status line.
 
 * `dot_le_one`, `dot_eq_one`: for unit vectors, `p · q ≤ 1`, with equality only if `p = q`.
 * `decomp`: for unit `p` with `p · z(p) = 0`, `z(p) = Σ_k x_k(p)` (any weights `A p_k + z_k`).

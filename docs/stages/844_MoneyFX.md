@@ -1,6 +1,6 @@
 # Stage 844 — MoneyFX (money and nominal exchange rates)
 
-Status: PROVED
+Status: **PARTIAL**. Fiat worthlessness assumes the backward induction step. Price level, nominal exchange rate and neutrality are identities at supplied equations and real trade values. Money demand and price formation are not derived.
 
 File: [`formal/MoneyFX.lean`](../../formal/MoneyFX.lean) (6 audited declarations; imports DynamicEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 

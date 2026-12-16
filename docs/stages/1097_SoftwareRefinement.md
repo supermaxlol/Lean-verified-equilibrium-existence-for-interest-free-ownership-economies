@@ -11,7 +11,7 @@ File: [`formal/SoftwareRefinement.lean`](../../formal/SoftwareRefinement.lean) (
 
 **Built on.** Stage 1067 (`waterfall`), Stage 1088 (`mix`).
 
-Status: **PROVED (for these two functions only)**.
+Status: **PROVED**. For two functions only. The waterfall implementation and rational payout rule refine their specifications. Runtime worker, database adapter and compiler correctness are tested, not proved.
 
 ## Not claimed
 

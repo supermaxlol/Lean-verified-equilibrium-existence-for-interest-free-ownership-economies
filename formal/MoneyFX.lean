@@ -1,6 +1,7 @@
 import DynamicEconomy
 
 /-! Stage 844: money and nominal exchange rates.
+Status: PARTIAL. Fiat worthlessness assumes the backward induction step. Price level, nominal exchange rate and neutrality are identities at supplied equations and real trade values. Money demand and price formation are not derived.
 
 Stages 839/840 determine relative prices of goods; the real exchange rate is a relative price of goods. Here money is
 added in two ways.

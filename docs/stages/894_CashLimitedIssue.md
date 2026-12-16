@@ -1,6 +1,6 @@
 # Stage 894 — CashLimitedIssue (bidders with limited cash)
 
-Status: PROVED
+Status: **PROVED**. Bidders are one cash pool and bid all cash below the threshold price. No borrowing. No heterogeneous cash or valuations.
 
 File: [`formal/CashLimitedIssue.lean`](../../formal/CashLimitedIssue.lean) (6 audited declarations; imports Mathlib, `NoArbitrageIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

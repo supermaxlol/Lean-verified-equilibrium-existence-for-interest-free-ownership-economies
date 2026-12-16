@@ -1,8 +1,8 @@
 # Stage 673: the box condition for 669's saving functions (removes 672's last hypothesis)
 
-Status: PROVED
+Status: **PARTIAL**. The box exists. The market step assumes equilibrium existence and value uniqueness for every positive budget vector. Those inputs are supplied. Kappa is defined from supplied parameters. Its level is not pinned.
 
-File: [`formal/EISBox.lean`](../../formal/EISBox.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/EISBox.lean`](../../formal/EISBox.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 A household in stage 669 saves sav(m) = y·κ/(1+κ), where κ = (γ·m^ρ)^(1/(1−ρ)) and m is its certainty equivalent per unit spent.
 

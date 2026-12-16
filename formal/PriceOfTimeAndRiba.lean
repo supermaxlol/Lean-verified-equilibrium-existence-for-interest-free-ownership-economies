@@ -4,6 +4,7 @@ import CRRAOwnershipLimit
 import PriceSeparation
 
 /-!
+Status: PARTIAL. Theorem A is largely definitional. Theorem B is an identity at supplied shadow weights and one later date. Salam efficiency is one concrete economy. The Arrow Debreu equivalence is a budget identity at supplied prices.
 # Stage 856: Price of time without ribā — Theorems A–D and incomplete equity-only markets
 
 Addresses the "hidden interest rate" objection to intertemporal ownership models with full

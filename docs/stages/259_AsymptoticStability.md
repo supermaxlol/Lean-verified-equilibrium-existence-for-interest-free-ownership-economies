@@ -1,6 +1,6 @@
 # Stage 259 — Convergence of price adjustment under the weak axiom
 
-Status: PARTIAL
+Status: **PARTIAL**. Walras law plus the global weak axiom force excess demand to zero at every price. The convergence theorem is trivial under its hypotheses. The path is constant. Path existence and sphere uniqueness are supplied.
 
 Lean 4.35 / Mathlib, 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`.
 Mathlib-only. The stage-255 source is inlined.

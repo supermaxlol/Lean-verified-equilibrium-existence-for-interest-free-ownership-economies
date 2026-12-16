@@ -1,6 +1,6 @@
 # Stage 857 — DrezeScaleInvariance (cross-date price rescaling, the Drèze 1974 shareholder objective, and Fisher unanimity)
 
-Status: PROVED
+Status: **PARTIAL**. Existence and scale invariance use a supplied continuous scale covariant MRS field. That field is not derived from household optimisation. Fisher unanimity assumes shareholders already agree on it.
 
 File: [`formal/DrezeScaleInvariance.lean`](../../formal/DrezeScaleInvariance.lean) (7 audited declarations; imports OwnershipLiquidityEfficiency). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
 

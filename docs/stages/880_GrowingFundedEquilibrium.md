@@ -1,6 +1,6 @@
 # Stage 880 — GrowingFundedEquilibrium (a growing equilibrium with a fund that owns enterprises)
 
-Status: PROVED
+Status: **PROVED**. Fixed basket and linear technology. Labour growth is given. The return is tied to patience and growth by an assumed equation. Convergence from finite horizon equilibrium is not proved.
 
 File: [`formal/GrowingFundedEquilibrium.lean`](../../formal/GrowingFundedEquilibrium.lean) (4 audited declarations; imports Stages 876, 878 and 879). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

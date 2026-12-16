@@ -1,6 +1,6 @@
 # Stage 884 — VotedPricedIssuance (a price inside the issuance step)
 
-Status: PROVED
+Status: **PROVED**. Bids follow a supplied rule. They are not chosen optimally at the price. No secondary market clearing is shown.
 
 File: [`formal/VotedPricedIssuance.lean`](../../formal/VotedPricedIssuance.lean) (13 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

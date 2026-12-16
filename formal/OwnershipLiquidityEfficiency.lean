@@ -1,6 +1,7 @@
 import DynamicIntegratedEconomy
 
 /-!
+Status: PARTIAL. Liquid equilibrium existence is proved. Efficiency assumes spanning, interior holdings, supplied shadow weights, a valuation identity, enterprise optimality and exact clearing. Shadow weights are not derived from household optimality.
 # Stage 852: Intertemporal ownership liquidity and the Pareto-efficiency boundary
 
 Stage 846 (`IntegratedOwnershipEconomy`) integrated voluntary household contributions, enterprise

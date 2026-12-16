@@ -1,6 +1,7 @@
 import Mathlib
 
 /-!
+Status: PARTIAL. Walras law plus the global weak axiom force excess demand to zero at every price. The convergence theorem is trivial under its hypotheses. The path is constant. Path existence and sphere uniqueness are supplied.
 Stage 255: stability of price adjustment under the weak axiom.
 
 Excess demand `z` satisfies Walras' law `q · z q = 0` and the weak axiom in the form used

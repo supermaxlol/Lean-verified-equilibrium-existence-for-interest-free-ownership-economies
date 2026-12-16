@@ -1,7 +1,8 @@
 import CRRALotsExecution
 import CycleResolution
 
-/-! Stage 404 (draft): the integrated productive-ownership cycle.
+/-! Stage 404: the integrated productive-ownership cycle.
+Status: PARTIAL. Formation equilibrium, whole lots, consent and settlement evidence, cash safe flows, incomes and losses are supplied. Formation optimality and evidence are not derived. Later markets are sequential.
 
 One theorem composes accepted and new stages, each output state being the next input:
 

@@ -1,6 +1,6 @@
 # Stage 896 — CashShareBidders (bidders who differ in cash)
 
-Status: PROVED
+Status: **PROVED**. Bidders spend all cash below the threshold price and take price as given. No heterogeneous valuations or strategic bidding.
 
 File: [`formal/CashShareBidders.lean`](../../formal/CashShareBidders.lean) (4 audited declarations; imports Mathlib, `CashLimitedIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

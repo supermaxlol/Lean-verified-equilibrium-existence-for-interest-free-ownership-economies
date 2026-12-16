@@ -1,8 +1,8 @@
 # Stage 712 — RetentionVote
 
-Status: PROVED
+Status: **PARTIAL**. Ideal retention rates, weights and single peaked preferences are supplied. Deriving ideal points from household optimisation is OPEN. Later stages partly close it.
 
-File: [`formal/RetentionVote.lean`](../../formal/RetentionVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/RetentionVote.lean`](../../formal/RetentionVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
 A2: the retention rate is voted, not given.
 

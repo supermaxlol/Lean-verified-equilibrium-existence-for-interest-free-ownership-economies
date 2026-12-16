@@ -1,8 +1,8 @@
 # Stage 404: the integrated productive-ownership cycle
 
-Status: PROVED
+Status: **PARTIAL**. Formation equilibrium, whole lots, consent and settlement evidence, cash safe flows, incomes and losses are supplied. Formation optimality and evidence are not derived. Later markets are sequential.
 
-Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/IntegratedCycle.lean`](../../formal/IntegratedCycle.lean).
+Lean 4.35 + Mathlib. Compiled (full compile: 0 errors, 0 warnings, 3 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/IntegratedCycle.lean`](../../formal/IntegratedCycle.lean).
 
 ## What is proved
 `integrated_cycle` is one theorem in which each output is the next input:

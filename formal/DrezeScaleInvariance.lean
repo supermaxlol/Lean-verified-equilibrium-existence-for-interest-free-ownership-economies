@@ -1,6 +1,7 @@
 import OwnershipLiquidityEfficiency
 
 /-!
+Status: PARTIAL. Existence and scale invariance use a supplied continuous scale covariant MRS field. That field is not derived from household optimisation. Fisher unanimity assumes shareholders already agree on it.
 # Stage 857: Cross-date price rescaling, the Drèze (1974) shareholder objective, and Fisher unanimity
 
 Addresses the incomplete-markets firm-objective critique (Drèze 1974; Grossman–Hart 1979) directly:

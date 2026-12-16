@@ -4,6 +4,7 @@ import MoneyFX
 import GrossSubstitutes
 
 /-!
+Status: PARTIAL. Foreign receipt and exchange results are algebra at revenues of an assumed Stage 846 equilibrium. Money stocks and price equations are supplied. Uniqueness and stability use a supplied excess demand and path properties.
 # Stage 848: Foreign investor receipt, nominal exchange rates, and price uniqueness in the integrated economy
 
 Builds directly on Stage 846 (`IntegratedOwnershipEconomy`) and composes Stages 813 (`NetFX`),

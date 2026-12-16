@@ -1,6 +1,7 @@
 import CycleIterate
 
-/-! Stage 407 (draft): production as a choice that responds to price, inside the cycle.
+/-! Stage 407: production as a choice that responds to price, inside the cycle.
+Status: PROVED. Capacity is optimal at the supplied price sequence. That price is not shown to equal the cycle equilibrium price. Price taking and sequential. No investment lags.
 
 At each date the enterprise chooses capacity `k` from a finite nonempty menu to maximise
 `q * k − cost k` at the date's unit price `q` (taken as given: price-taking,

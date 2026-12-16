@@ -1,6 +1,6 @@
 # Stage 878 — StationaryOwnershipEquilibrium (the stationary equilibrium is the reproduction path)
 
-Status: PROVED
+Status: **PROVED**. Fixed basket, fixed labour and linear technology. Wage is given. The return is tied to patience by an assumed equation. It is not derived from a market for the advance.
 
 File: [`formal/StationaryOwnershipEquilibrium.lean`](../../formal/StationaryOwnershipEquilibrium.lean) (4 audited declarations; imports Mathlib and Stage 876). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

@@ -1,6 +1,7 @@
 import Mathlib
 
 /-!
+Status: OPEN. Only a Lyapunov distance result under Walras law, the weak axiom, a supplied equilibrium and a supplied path. Convergence is not proved. Those axioms force excess demand to zero. This is not stability evidence for nonzero excess demand.
 Stage 255: stability of price adjustment under the weak axiom.
 
 Excess demand `z` satisfies Walras' law `q · z q = 0` and the weak axiom in the form used

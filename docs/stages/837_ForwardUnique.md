@@ -1,6 +1,6 @@
 # Stage 837 — ForwardUnique (uniqueness of the forward-looking equilibrium without a contraction)
 
-Status: PROVED
+Status: **PROVED**. Uniqueness is conditional on monotonicity and strict subhomogeneity, or antitonicity in one state. Those properties are not shown for the Stage 788 map in general.
 
 File: [`formal/ForwardUnique.lean`](../../formal/ForwardUnique.lean) (4 theorems; imports ForwardFormation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
