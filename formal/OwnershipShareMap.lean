@@ -301,9 +301,8 @@ theorem weights_derived_log (par : ComputeEquilibriumParams I κ J)
     fun i w hw =>
       OwnerWeights.owner_saving_shares par.βi
         (VotedOwnership.shareOf W) hw i, ?_, fun V0 s =>
-      ⟨(ComputeOwnershipDistribution.fair_issue hγi).1,
-        (ComputeOwnershipDistribution.fair_issue hγi).2.1,
-        (ComputeOwnershipDistribution.fair_issue hγi).2.2.1⟩⟩
+      let hf := ComputeOwnershipDistribution.fair_issue (V0 := V0) (γ := γi) (s := s) hγi
+      ⟨hf.1, hf.2.1, hf.2.2.1⟩⟩
   · unfold HouseholdBestResponseCorrespondence.savingBR
       CRRAComputeHouseholds.savingShare
     rw [hσ]
