@@ -535,5 +535,6 @@ roots = [
   "CanonicalObstructionAtlas1798",
   "PrimitiveMap1799", "GoodsIssuanceAccounting1800",
   "EntryContestabilityStrong1801", "RestatedCanonicalSemantics1802",
-  "ConstructiveDatedEconomy1803",
+  "ConstructiveDatedEconomy1803", "CanonicalBridge1804",
+  "FirmEntryContestability1805", "ViabilityTVCStrong1806",
 ]

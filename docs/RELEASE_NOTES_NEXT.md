@@ -1353,3 +1353,11 @@ Removed or renamed declaration names against v2.33 main (330):
 ## Stage 1802 restated canonical semantics
 
 - PARTIAL Option 1 vocabulary saveRate, household log regime, productive compute labour, income ledger, goods ph regimes, successor Vminus+R, capacity entry contestability uniform, viability TVC separate, Strong rebuild. Counts unchanged 0 / 2 / 10.
+
+## Stages 1803-1806 constructive dated economy
+
+- Stage 1803 PARTIAL constructive dated economy, primitives rules only and outcomes derived functions. Witness corrected: aggregate saving S = 3/4, claim price ph = 1/2 (not 7/12, 7/10); noncomputable definitions and goods/sector proofs fixed.
+- Stage 1804 PARTIAL canonical bridge on explicit simplex, zero-omega and positive-capacity domains; s_eq, contestability, entry-capacity, esc legacy and successor-base obstructions iff-characterised.
+- Stage 1805 PARTIAL firm entry contestability; sector CS exact condition, earned floor and uniform floor under named issuance intensity. General firm optimisation OPEN.
+- Stage 1806 PARTIAL viability, boundedness/TVC separation, restricted Strong legs and residual recount. Counts unchanged 0 / 2 / 10; no closed-conditional upgrade.
+- Evidence manifest stale: regenerate from full build axiom log after CI, not hash patch.
