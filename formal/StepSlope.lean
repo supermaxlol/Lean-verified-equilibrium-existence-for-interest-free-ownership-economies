@@ -1,6 +1,6 @@
 import ForeseenSurplus
 
-/-! Stage 785 (draft): uniqueness of the foreseen-surplus step WITHOUT the monotone ratio (ledger item 9).
+/-! Stage 785: uniqueness of the foreseen-surplus step WITHOUT the monotone ratio (ledger item 9).
 
 Stages 656/665 prove the step of 654 unique when the lump-sum-to-return ratio `r(A) = c(A)/a(A)` does not fall as
 the anticipated aggregate `A` rises. Under increasing returns to pooling `a` rises with `A`, so `r` can fall and

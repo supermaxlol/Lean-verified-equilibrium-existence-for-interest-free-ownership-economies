@@ -1,6 +1,6 @@
 import BirkhoffBounded
 
-/-! Stage 626 (draft): unbounded log returns.
+/-! Stage 626: unbounded log returns.
 
 Stages 624–625 assume log returns bounded (returns in `[gmin, Gmax]`). Driving a non-contributor out needs only that
 its cumulative log-return gap drifts to `−∞`, a one-sided statement. That follows from Garsia's maximal lemma for

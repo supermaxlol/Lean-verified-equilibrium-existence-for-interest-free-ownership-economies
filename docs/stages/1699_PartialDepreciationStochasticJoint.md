@@ -1,4 +1,4 @@
-# Stage 1699 — PartialDepreciationStochasticJoint
+# Stage 1699 -- PartialDepreciationStochasticJoint
 
 # Partial-depreciation stochastic joint (Stage 1699)
 

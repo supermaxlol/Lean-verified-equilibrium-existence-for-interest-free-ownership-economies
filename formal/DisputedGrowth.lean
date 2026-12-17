@@ -1,7 +1,7 @@
 import GatedGrowth
 import DisputeAudit
 
-/-! Stage 447 (draft): the stage-413 claims and dispute process wired into the growing
+/-! Stage 447: the stage-413 claims and dispute process wired into the growing
 stochastic run.
 
 Enterprises are `Fin n`. For each date `t`, a protection-claims record `D t` gives the stage-413

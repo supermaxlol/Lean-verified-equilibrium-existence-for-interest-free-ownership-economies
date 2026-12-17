@@ -1,6 +1,6 @@
 import PrimaryCRRAFormation
 
-/-! Stage 413 (draft): audit attestation and dispute resolution for protection claims.
+/-! Stage 413: audit attestation and dispute resolution for protection claims.
 
 A protection pool holds `funds` and `n` claims. Each claim moves through
 

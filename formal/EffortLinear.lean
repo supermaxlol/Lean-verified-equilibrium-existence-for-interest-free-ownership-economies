@@ -1,6 +1,6 @@
 import EffortContract
 
-/-! Stage 750 (draft): 714's open item (monotonicity of the 507 valuation in contract values) checked for the
+/-! Stage 750: 714's open item (monotonicity of the 507 valuation in contract values) checked for the
 fixed-control case, with a degeneracy finding.
 
 In 507 managers choose effort `e_j = σ m_j / κ_j` (`EffortContract.effort`) and owners, at the share `σ = 1/2`, get

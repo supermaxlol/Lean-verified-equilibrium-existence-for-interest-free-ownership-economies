@@ -1,7 +1,7 @@
 import ConcavePeak
 import ForeseenRate
 
-/-! Stage 534 (draft): a foreseen majority rate.
+/-! Stage 534: a foreseen majority rate.
 
 Stage 525 finds a foreseen rate (the rate everyone anticipates is the rate the vote picks) when the vote map is
 continuous or increasing. Stage 533 gives a majority winner on a grid. Here voters' values depend on the anticipated

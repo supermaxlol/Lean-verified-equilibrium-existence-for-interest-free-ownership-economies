@@ -1,6 +1,6 @@
 import MarkovLimit
 
-/-! Stage 743 (draft): the persistent-Markov value coefficient WITHOUT Blackwell discounting (741's open case).
+/-! Stage 743: the persistent-Markov value coefficient WITHOUT Blackwell discounting (741's open case).
 
 741 needed Blackwell discounting `M_e(B + c) ≤ M_e(B) + ahi·c`, which holds for power-mean certainty equivalents
 with exponent `≥ 1` but can fail below 1. Here only two properties are used, both true for every power mean (any

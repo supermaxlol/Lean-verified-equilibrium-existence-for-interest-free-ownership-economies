@@ -1,6 +1,6 @@
 import IntermittentContrib
 
-/-! Stage 639 (draft): intermittent contributors with UNBOUNDED gaps between contributions.
+/-! Stage 639: intermittent contributors with UNBOUNDED gaps between contributions.
 
 Stage 610 gave a uniform share floor when every `K`-period window contains a contribution of at least `ε`, and left
 unbounded gaps OPEN. Both directions are settled here.

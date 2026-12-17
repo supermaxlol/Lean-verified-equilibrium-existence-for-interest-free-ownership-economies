@@ -1,4 +1,4 @@
-# Stage 1703 — GovernanceP9Coordinates
+# Stage 1703 -- GovernanceP9Coordinates
 
 # Governance and P9 coordinates in the tuple (Stage 1703)
 

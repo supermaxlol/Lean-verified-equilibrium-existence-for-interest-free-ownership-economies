@@ -1,6 +1,6 @@
 import ValueCoeff
 
-/-! Stage 732 (draft): log utility gives a closed form under ANY reaction, including random (Markov) reaction
+/-! Stage 732: log utility gives a closed form under ANY reaction, including random (Markov) reaction
 (725's open item, log case).
 
 (i)   `aeff_log`: at `ρ = 0` the effective discount factor is `β`, whatever the return `m`: reaction of returns to

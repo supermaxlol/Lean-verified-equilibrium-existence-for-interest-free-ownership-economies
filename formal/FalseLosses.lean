@@ -1,6 +1,6 @@
 import ExactClaims
 
-/-! Stage 519 (draft): claiming too little, damage done on purpose, and side deals.
+/-! Stage 519: claiming too little, damage done on purpose, and side deals.
 
 Same claims pool as stages 502, 513 and 518.
 

@@ -1,4 +1,4 @@
-# Stage 1692 — WalrasClearingDerivedIncomes
+# Stage 1692 -- WalrasClearingDerivedIncomes
 
 # Walras clearing, derived incomes (Stage 1692)
 

@@ -1,7 +1,7 @@
 import PooledLoop
 import WindDownEmbed
 
-/-! Stage 683 (draft): project failure and wind-down inside the loop, reducing installed capacity.
+/-! Stage 683: project failure and wind-down inside the loop, reducing installed capacity.
 
 Stages 649/650 put failure and wind-down inside a single period: a failed project's owners receive its salvage net
 of outside claims (`WindDownEmbed.Rf`), claims first, owners last, and stage 602 shows every holder prices failure

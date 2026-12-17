@@ -1,6 +1,6 @@
 import ExactGrowth
 
-/-! Stage 522 (draft): growth with different saving rates.
+/-! Stage 522: growth with different saving rates.
 
 Scale follows total savings and beliefs are common, as in stage 511; saving rates `β_h` may differ. Write `w_s` for
 output and `σ₀` for surplus per unit of total savings.

@@ -1,7 +1,7 @@
 import ShockRange
 import StochasticInfinite
 
-/-! Stage 766 (draft): the 746 theorem on the wealth range `(0, R]`, `1 ≤ R < 2` (762's open item).
+/-! Stage 766: the 746 theorem on the wealth range `(0, R]`, `1 ≤ R < 2` (762's open item).
 
 Stage 746 proved that log rewards with finitely many multiplicative shocks `ρ(s) ∈ (0, 1]` in 708's price-impact
 model have an optimal stationary policy. Stage 762 showed that for shocks up to `R < 2` the range `(0, R]` is

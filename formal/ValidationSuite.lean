@@ -4,7 +4,7 @@ import EndogenousContribution
 import RiskAverseContribution
 import ReinvestmentRules
 
-/-! Stage 457 (draft): the validation suite in one checked statement.
+/-! Stage 457: the validation suite in one checked statement.
 
 Required outcome 8 asks for an end-to-end multi-household, multi-period example with productive
 investment, uncertain outcomes, operating cashflows, adverse events, protection, distributions

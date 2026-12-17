@@ -1,6 +1,6 @@
 import DynamicContribution
 
-/-! Stage 459 (draft): ownership issued at a market price.
+/-! Stage 459: ownership issued at a market price.
 
 Stage 455 issued one unit per unit contributed. Here new units are sold at a positive price
 `p_s` at date `s`: household `i` contributes `c_i > 0` each date and receives `c_i / p_s`

@@ -1,4 +1,4 @@
-# Stage 410 (draft): control with economic effect
+# Stage 410: control with economic effect
 
 Status: PROVED
 

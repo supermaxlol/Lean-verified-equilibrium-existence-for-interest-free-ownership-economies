@@ -1,4 +1,4 @@
-# Stage 1742 — GeneralShocks
+# Stage 1742 -- GeneralShocks
 
 # General shocks (Stage 1742)
 
@@ -19,9 +19,9 @@ base `saving_share_state_contingent`). No Markov, i.i.d. or
 log-utility restriction is used in either leg; those are the
 Stage 1118 special case, not the general claim.
 
-**Kill criterion applied.** The shock process itself — the
+**Kill criterion applied.** The shock process itself -- the
 transition law, its stationary distribution, and the identification
-of this stochastic tuple with the deterministic/1656 tuple — is
+of this stochastic tuple with the deterministic/1656 tuple -- is
 supplied structure (`StochGE` fields), not derived. Deriving the law
 from primitives or identifying tuples would need new supplied
 fields; per the kill criterion this stage stops at PARTIAL and does
@@ -37,7 +37,7 @@ not conjoin the stochastic legs with the deterministic capstone.
 
 **NEGATIVE.** `ownership_does_not_insure_NEGATIVE` (base
 `ownership_does_not_insure_wage_risk`, transported): an assetless
-worker's consumption still moves with the realised shock —
+worker's consumption still moves with the realised shock --
 general shocks are not insured away by the ownership structure.
 
 **Non-vacuity.** `witness_concrete`: the state-contingent share

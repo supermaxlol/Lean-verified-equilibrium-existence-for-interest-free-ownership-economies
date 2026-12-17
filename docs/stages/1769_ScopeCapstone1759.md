@@ -1,4 +1,4 @@
-# Stage 1769 — ScopeCapstone1759
+# Stage 1769 -- ScopeCapstone1759
 
 # Scope capstone 1759+ (Stage 1769)
 

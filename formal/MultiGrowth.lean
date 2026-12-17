@@ -1,6 +1,6 @@
 import InvestmentGrowth
 
-/-! Stage 505 (draft): growth with many projects.
+/-! Stage 505: growth with many projects.
 
 Setting of stage 498 (scale follows total savings, assumed) with any number of projects, no start-up
 cost and `√θ_j ≤ K_j`. Household beliefs, shares and saving rates may differ.

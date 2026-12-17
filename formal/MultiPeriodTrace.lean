@@ -1,7 +1,7 @@
 import CycleWaterfall
 import CycleGovernance
 
-/-! Stage 423 (draft): an exact three-household, two-enterprise, multi-date trace.
+/-! Stage 423: an exact three-household, two-enterprise, multi-date trace.
 
 Two enterprises (0: farm, 1: workshop), each with 10 units outstanding. Households hold
 (5, 0), (3, 5) and (2, 5) units, and each has income 1 per date. Reserves are 1 (farm) and

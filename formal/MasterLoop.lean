@@ -2,7 +2,7 @@ import CombinedLoop
 import RobustLoop
 import EffortLearning
 
-/-! Stage 703 (draft): ONE master loop for the productive economy.
+/-! Stage 703: ONE master loop for the productive economy.
 
 702 put the reserve (689), operating costs (690), installed votes (691) and outside claims (700) into one step.
 Here the remaining features join it, so a single step relation `MStep` determines, date by date:

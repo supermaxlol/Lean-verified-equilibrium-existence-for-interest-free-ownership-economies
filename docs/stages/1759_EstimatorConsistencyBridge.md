@@ -1,4 +1,4 @@
-# Stage 1759 — EstimatorConsistencyBridge
+# Stage 1759 -- EstimatorConsistencyBridge
 
 # Estimator consistency bridge (Stage 1759)
 

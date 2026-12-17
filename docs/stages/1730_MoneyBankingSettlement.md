@@ -1,4 +1,4 @@
-# Stage 1730 — MoneyBankingSettlement
+# Stage 1730 -- MoneyBankingSettlement
 
 # Money / banking / settlement (Stage 1730)
 

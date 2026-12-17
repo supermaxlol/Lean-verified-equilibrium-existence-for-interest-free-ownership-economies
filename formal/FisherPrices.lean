@@ -1,6 +1,6 @@
 import FisherUnique
 
-/-! Stage 663 (draft): unique equilibrium prices in the mixed market of stage 661 (662's open item).
+/-! Stage 663: unique equilibrium prices in the mixed market of stage 661 (662's open item).
 
 662 proved that values are unique in every equilibrium and that prices are unique in the linear (risk-neutral) case.
 Here prices are unique for ANY certainty equivalents satisfying 661's `CE` (continuous, homogeneous, supergradients,

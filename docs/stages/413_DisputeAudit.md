@@ -1,4 +1,4 @@
-# Stage 413 (draft): audit attestation and dispute resolution
+# Stage 413: audit attestation and dispute resolution
 
 Status: PROVED
 

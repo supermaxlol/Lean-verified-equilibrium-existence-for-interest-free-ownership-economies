@@ -11,7 +11,7 @@ import EndToEnd
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
 Stage 1649: `StationaryJointEndogenousEquilibrium`. Integrated stage;
-integrated into the formal library in the integrated library and integrated. Classified
+integrated into the formal library and integrated. Classified
 BRIDGE by the overlap audit: a stationary joint equilibrium with
 derived saving share and dividend income already exists (the
 stationary dividend equilibrium, single patience, supplied `κ`

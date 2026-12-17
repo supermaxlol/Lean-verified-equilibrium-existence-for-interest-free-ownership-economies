@@ -1,6 +1,6 @@
 import OverlapUniqueness
 
-/-! Stage 701 (draft): a resale market for installed units (678's open item).
+/-! Stage 701: a resale market for installed units (678's open item).
 
 In 678–691 installed holdings move only by purchase and depreciation; no one can sell an installed unit. Here an
 installed unit of project `j` (after depreciation) is offered for sale alongside new units, at its own price `p_j`.

@@ -122,7 +122,7 @@ invariance with signed incidence, threshold iteration, and the
 NEGATIVE transports. Supplied throughout: constitution and menu
 behind `lam`, identity assignment, prices and returns, the
 threshold sequence `H`, and successor adequacy (Stage 1254).
-Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Population entry or exit of types; that the

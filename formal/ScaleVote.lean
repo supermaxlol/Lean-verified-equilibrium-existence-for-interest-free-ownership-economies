@@ -1,7 +1,7 @@
 import ChosenScale
 import PoolVote
 
-/-! Stage 540 (draft): owners vote on the share of savings spent on scale.
+/-! Stage 540: owners vote on the share of savings spent on scale.
 
 Stage 537 shows that some `σ*` maximises the growth bound `φ σ = min (A σ) (B σ)` (falling savings side `A`, rising
 scale side `B`), but leaves open who sets `σ`. Here owners vote. Each owner `k` may hold different beliefs about the

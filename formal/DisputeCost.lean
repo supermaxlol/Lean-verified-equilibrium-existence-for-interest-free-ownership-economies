@@ -1,6 +1,6 @@
 import PooledLoop
 
-/-! Stage 779 (draft): the cost of disputes in the claims pool (685's "cost of disputes" item).
+/-! Stage 779: the cost of disputes in the claims pool (685's "cost of disputes" item).
 
 685 (and 502) settle disputed claims by an adjudication rule that costs nothing. Here pursuing a claim costs the
 claimant the share `φ_hs ∈ [0, 1]` of what the pool pays on it (filing, evidence, lawyers). That cost leaves the

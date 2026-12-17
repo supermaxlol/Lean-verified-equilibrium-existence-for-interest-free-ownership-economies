@@ -1,7 +1,7 @@
 import KnifeWindow
 import Mathlib.Probability.Independence.InfinitePi
 
-/-! Stage 631 (draft): the visit-sum criterion for recurrence, any i.i.d. real moves (no boundedness, no moments).
+/-! Stage 631: the visit-sum criterion for recurrence, any i.i.d. real moves (no boundedness, no moments).
 
 If `∑ₙ P(|S_n| < ε) = ∞` then almost surely `|S_n| < 2ε` infinitely often.
 

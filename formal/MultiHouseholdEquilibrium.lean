@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 234 (draft): fully micro-founded multi-household competitive equilibrium.
+Stage 234: fully micro-founded multi-household competitive equilibrium.
 
 `general_preferences_equilibrium` is single representative agent. This generalizes to
 finitely many heterogeneous households, each with its own continuous strictly-concave

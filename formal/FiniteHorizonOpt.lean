@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 726 (draft): optimal policies exist in size-reactive environments, finite horizon (708's open item).
+/-! Stage 726: optimal policies exist in size-reactive environments, finite horizon (708's open item).
 
 708 showed that when the environment reacts to the SIZE of a household's position the optimal rate depends on
 wealth. Here: an optimal plan still exists. State `x` (wealth and environment, any topological space), actions in a

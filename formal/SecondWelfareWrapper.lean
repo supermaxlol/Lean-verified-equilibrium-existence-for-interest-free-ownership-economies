@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 246 (draft): Second Welfare Theorem from PREFERENCES (econ-wrapper for ③).
+Stage 246: Second Welfare Theorem from PREFERENCES (econ-wrapper for ③).
 
 Builds the aggregate strictly-preferred set `B = {∑ x_h | ∀h, U_h(x_h) > U_h(c*_h)}` from
 continuous convex preferences, shows it is convex, open, nonempty with the efficient

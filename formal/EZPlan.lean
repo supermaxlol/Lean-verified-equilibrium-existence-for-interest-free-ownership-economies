@@ -1,6 +1,6 @@
 import EZBest
 
-/-! Stage 694 (draft): the history-by-history plan theorem (676/677 open item).
+/-! Stage 694: the history-by-history plan theorem (676/677 open item).
 
 676/677 prove the Bellman step at a single node. Here the steps are assembled into a theorem about whole plans on
 the event tree. A history is a list of realised states. At history `h` the household faces prices `q h`, payoffs

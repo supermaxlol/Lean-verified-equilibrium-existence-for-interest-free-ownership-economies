@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 565 (draft): equilibria with issuance lie in a fixed box (open-problems finding 52 (ii)).
+/-! Stage 565: equilibria with issuance lie in a fixed box (open-problems finding 52 (ii)).
 
 The stage-364 path with issuance, in the normal form of finding 45 (derived from stage 364 in Lean by stages 568–569;
 this stage takes the normal form as its definition), reads for `t = 1..N`, with `ρ 0 = 1`, `p > 1`, `e ≥ 0`:

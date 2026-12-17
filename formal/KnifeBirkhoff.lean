@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 634 (draft): Birkhoff's pointwise ergodic theorem.
+/-! Stage 634: Birkhoff's pointwise ergodic theorem.
 
 For a measure-preserving `f` on a probability space and integrable `φ : α → ℝ`, the time averages
 `(1/n) ∑_{k<n} φ (f^[k] x)` converge for a.e. `x` to `μ[φ | invariants f] x`.

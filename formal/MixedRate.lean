@@ -1,6 +1,6 @@
 import MixedWelfarePath
 
-/-! Stage 475 (draft): the rate of convergence under mixed payout rules.
+/-! Stage 475: the rate of convergence under mixed payout rules.
 
 Stages 463–464: under a mixed rule (fraction `lam` of output to contributors), the distance of
 holdings from equal shares is `P_t` times its initial value, and the welfare shortfall is

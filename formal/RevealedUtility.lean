@@ -1,6 +1,6 @@
 import ContinuousMantel
 
-/-! Stage 606 (draft): a monotone, quasi-concave utility for each Debreu consumer, for any bounded excess demand.
+/-! Stage 606: a monotone, quasi-concave utility for each Debreu consumer, for any bounded excess demand.
 
 Stage 372 (`ContinuousMantel`) splits a Walras excess demand `z` into `n` trades
 `x_k(p) = (A p_k + z_k(p)) (e_k − p_k p)` and rationalises each by a linear order (Szpilrajn), with no regularity.

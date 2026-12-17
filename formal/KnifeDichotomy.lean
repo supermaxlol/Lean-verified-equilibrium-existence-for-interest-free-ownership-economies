@@ -1,7 +1,7 @@
 import KnifeGeneral
 import Mathlib.Probability.StrongLaw
 
-/-! Stage 630 (draft): the knife-edge dichotomy for bounded moves.
+/-! Stage 630: the knife-edge dichotomy for bounded moves.
 
 For i.i.d. real moves bounded by `c` with `P(X ≠ 0) > 0`:
 (i)  `escape`: if the mean is not zero, then almost surely `|S_n| → ∞` (strong law of large numbers:

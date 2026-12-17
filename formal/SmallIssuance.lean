@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 564 (draft): uniqueness survives small issuance (the abstract steps of open-problems finding 52).
+/-! Stage 564: uniqueness survives small issuance (the abstract steps of open-problems finding 52).
 
 Gap B asks for path uniqueness with issuance (`g > 0`) and households of different patience. Stage 397 proves
 uniqueness without issuance (`e = 0`) for any patience. Finding 52 (paper) extends this to small issuance by a

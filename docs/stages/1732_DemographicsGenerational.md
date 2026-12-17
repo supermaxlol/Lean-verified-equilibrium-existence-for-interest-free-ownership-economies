@@ -1,4 +1,4 @@
-# Stage 1732 — DemographicsGenerational
+# Stage 1732 -- DemographicsGenerational
 
 # Demographics / generational (Stage 1732)
 

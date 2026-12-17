@@ -1,7 +1,7 @@
 import KnifeReturn
 import Mathlib.Probability.BorelCantelli
 
-/-! Stage 628 (draft): knife-edge oscillation and window recurrence for ANY bounded move law.
+/-! Stage 628: knife-edge oscillation and window recurrence for ANY bounded move law.
 
 Stages 592/594 need finitely many states. Here the one-period log ratios `X i` are real, i.i.d., bounded by
 `c`, with mean zero and `P(X 0 ≠ 0) > 0`; their law is otherwise arbitrary (continuous, countable, mixed).

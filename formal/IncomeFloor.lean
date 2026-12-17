@@ -1,6 +1,6 @@
 import SelfSustaining
 
-/-! Stage 688 (draft): the income floor and the investment floor from primitives.
+/-! Stage 688: the income floor and the investment floor from primitives.
 
 Stage 687 (`SelfSustaining`) bounded aggregate savings from below ASSUMING an income floor (`hInc`) and an
 investment floor (`hInv`). Here both come from the primitives of the setup, and the floor on savings follows.

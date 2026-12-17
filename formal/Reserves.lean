@@ -1,6 +1,6 @@
 import PooledLoop
 
-/-! Stage 689 (draft): protection reserves carried from one period to the next.
+/-! Stage 689: protection reserves carried from one period to the next.
 
 In stage 680 the claims fund is the period's contributions `τ · Σ finc2`; what it does not pay out is returned
 equally within the same period, so protection has no balance sheet over time. Here the fund keeps a fraction `lam`

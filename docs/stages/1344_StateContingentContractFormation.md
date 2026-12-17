@@ -4,7 +4,7 @@
 PARTIAL stage (952 lines, 44 declarations, 44 qualified
 `#print axioms`, 8 NEGATIVEs, no `sorry`/`admit`). Not
 integrated; draft only, separate from the repo. Not compiled
-locally (no local oleans) — CI compiles the integrated library.
+locally (no local oleans) -- CI compiles the integrated library.
 
 ## Gap and what closes it
 

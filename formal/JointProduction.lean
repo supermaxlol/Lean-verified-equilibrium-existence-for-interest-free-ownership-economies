@@ -1,6 +1,6 @@
 import PrimaryCRRAFormation
 
-/-! Stage 408 (draft): joint same-date equilibrium of production and ownership demand.
+/-! Stage 408: joint same-date equilibrium of production and ownership demand.
 
 Closes the sequential gap of stage 407 for one issue at one date. An enterprise chooses
 capacity `k ∈ [0, K]` to maximise `q k − k² / (2θ)` at the market price `q`, taking `q`

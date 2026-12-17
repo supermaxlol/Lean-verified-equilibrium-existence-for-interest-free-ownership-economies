@@ -148,7 +148,7 @@ the cited stages, not in the frame).
 
 CI risk: stage is integrated, integrated in v2.32, not compiled
 locally; no local oleans, so the integration build and axiom
-harvest are the integrated library build check — stated honestly, no
+harvest are the integrated library build check -- stated honestly, no
 compiler verification is claimed. Main risks: the quantified
 restatements matching their sources exactly (instance and
 section-implicit binders in `cited_recognition_shortfall`,

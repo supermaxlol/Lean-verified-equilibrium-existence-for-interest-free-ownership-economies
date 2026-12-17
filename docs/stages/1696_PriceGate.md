@@ -1,4 +1,4 @@
-# Stage 1696 — PriceGate
+# Stage 1696 -- PriceGate
 
 # Price gate (Stage 1696, Gate M48)
 

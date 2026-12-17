@@ -1,4 +1,4 @@
-# Stage 1682 — CrraGeneralSigma
+# Stage 1682 -- CrraGeneralSigma
 
 # CRRA general sigma (Stage 1682)
 

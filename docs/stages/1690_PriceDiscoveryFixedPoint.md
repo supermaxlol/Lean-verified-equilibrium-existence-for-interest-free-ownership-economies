@@ -1,4 +1,4 @@
-# Stage 1690 — PriceDiscoveryFixedPoint
+# Stage 1690 -- PriceDiscoveryFixedPoint
 
 # Price discovery fixed point (Stage 1690)
 

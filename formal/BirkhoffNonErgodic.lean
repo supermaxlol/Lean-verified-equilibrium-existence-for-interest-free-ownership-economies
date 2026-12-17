@@ -1,6 +1,6 @@
 import BirkhoffBounded
 
-/-! Stage 625 (draft): stationary returns without ergodicity.
+/-! Stage 625: stationary returns without ergodicity.
 
 Stage 624 needs the return process to be ergodic. Here `T` is only measure-preserving on a finite measure.
 

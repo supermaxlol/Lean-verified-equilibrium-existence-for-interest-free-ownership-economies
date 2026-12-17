@@ -1,6 +1,6 @@
 import SelectionAS
 
-/-! Stage 546 (draft): market selection when saving rates differ.
+/-! Stage 546: market selection when saving rates differ.
 
 Stage 545 assumes a common saving fraction. With fractions `b h`, `b k`, the wealth ratio moves each period by
 `(b h / b k) · (π h s / π k s)`, so the log ratio gains the fixed amount `log (b h / b k)` per period.

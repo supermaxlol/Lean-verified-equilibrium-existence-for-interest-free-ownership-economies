@@ -1,6 +1,6 @@
 import ProtectionIncentives
 
-/-! Stage 417 (draft): optimal protection coverage for a risk-averse member.
+/-! Stage 417: optimal protection coverage for a risk-averse member.
 
 Stage 411 isolated incentives with a risk-neutral member. Here a member faces loss `L > 0`
 with probability `p ∈ (0, 1)`. They choose coverage `α`, pay the contribution

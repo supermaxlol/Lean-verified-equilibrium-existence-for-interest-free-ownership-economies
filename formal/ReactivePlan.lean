@@ -1,6 +1,6 @@
 import EZPlan
 
-/-! Stage 695 (draft): environments that react to the household's own plan (677 open item).
+/-! Stage 695: environments that react to the household's own plan (677 open item).
 
 In 694 the environment (prices, payoffs, beliefs) may depend arbitrarily on the history of states, but not on what
 the household itself does. Here it may. The environment has a state `e` that moves to `T e κ θ s` after the

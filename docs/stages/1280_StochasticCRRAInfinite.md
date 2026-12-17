@@ -35,7 +35,7 @@ existence, and the two claims must not be confused.
   demand selections at one clearing price (Stage 1278
   `existence_not_uniqueness`); horizon-parity selection alternates,
   coherence fails. Coherence has content.
-- NEGATIVE `limit_not_stationary` — the capital path `K t = t` is unrelated to the equilibrium in `limit_not_stationary`. It does not show that the equilibrium clears along that path. No stationary law is manufactured.
+- NEGATIVE `limit_not_stationary` -- the capital path `K t = t` is unrelated to the equilibrium in `limit_not_stationary`. It does not show that the equilibrium clears along that path. No stationary law is manufactured.
 - `finite_regression` — restriction to dates `≤ T` is Stage
   1278-form clearing at each date; selection non-uniqueness named.
 - `infinite_witness` — non-vacuity: Stage 1278 witness economy

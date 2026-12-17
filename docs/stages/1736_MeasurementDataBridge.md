@@ -1,4 +1,4 @@
-# Stage 1736 — MeasurementDataBridge
+# Stage 1736 -- MeasurementDataBridge
 
 # Measurement / data bridge (Stage 1736)
 

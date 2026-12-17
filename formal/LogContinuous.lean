@@ -1,6 +1,6 @@
 import CRRAContinuous
 
-/-! Stage 786 (draft): the LOG saver with a CONTINUOUS shock distribution (ledger item 10, "continuous distributions
+/-! Stage 786: the LOG saver with a CONTINUOUS shock distribution (ledger item 10, "continuous distributions
 for the log reward"), the `γ = 1` companion of stage 770.
 
 Wealth `W > 0`; the saver keeps a fraction `s ∈ (0, 1)`, consumes `(1 − s) W` with reward `log((1 − s) W)`, and next

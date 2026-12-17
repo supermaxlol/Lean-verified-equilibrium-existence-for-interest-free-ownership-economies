@@ -1,4 +1,4 @@
-# Stage 1763 — ForeignInterestArbitrage
+# Stage 1763 -- ForeignInterestArbitrage
 
 # Foreign interest arbitrage (Stage 1763)
 

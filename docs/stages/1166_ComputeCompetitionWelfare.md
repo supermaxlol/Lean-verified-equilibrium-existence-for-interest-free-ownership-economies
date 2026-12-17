@@ -2,7 +2,7 @@
 
 Module: `formal/ComputeCompetitionWelfare.lean`
 Namespace: `ComputeCompetitionWelfare`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library —
+Status: **PARTIAL** (integrated in v2.31; compiled in the library --
 CI compiles the integrated library)
 
 ## Question

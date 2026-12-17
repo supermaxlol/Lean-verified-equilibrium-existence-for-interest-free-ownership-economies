@@ -1,4 +1,4 @@
-# Stage 1695 — PriceViabilityJoin
+# Stage 1695 -- PriceViabilityJoin
 
 # Price-viability join (Stage 1695)
 

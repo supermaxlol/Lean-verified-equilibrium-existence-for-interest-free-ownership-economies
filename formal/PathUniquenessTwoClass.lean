@@ -1,7 +1,7 @@
 import PathUniquenessNoIssuance
 
 /-!
-# Stage 396 (draft): path uniqueness with two patience classes, every γ > 1, every horizon
+# Stage 396: path uniqueness with two patience classes, every γ > 1, every horizon
 
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with
 `c h k = b h ^ k`, where every household's patience is one of two values `bL ≤ bU`
@@ -345,7 +345,7 @@ theorem Tc_step (N : ℕ) (c₀ ρ : ℕ → ℝ) {t : ℕ} (ht : t ≤ N) :
 theorem Tc_end (N : ℕ) (c₀ ρ : ℕ → ℝ) : Tc N c₀ ρ (N + 1) = 0 := by
   simp [Tc]
 
-/-- **Stage 396 (draft), abstract form.** Two patience classes `bL ≤ bU`, any `0 < κ < 1`,
+/-- **Stage 396, abstract form.** Two patience classes `bL ≤ bU`, any `0 < κ < 1`,
 any horizon: the fixed point of the stage-364 system is unique. -/
 theorem unique_fix_two (N : ℕ) (π b : H → ℝ) (bL bU : ℝ) (hL : 0 < bL) (hLU : bL ≤ bU)
     (hb : ∀ h, b h = bL ∨ b h = bU) (hπ : ∀ h, 0 ≤ π h) (κ : ℝ) (hκ0 : 0 < κ) (hκ1 : κ < 1)
@@ -483,7 +483,7 @@ theorem unique_fix_two (N : ℕ) (π b : H → ℝ) (bL bU : ℝ) (hL : 0 < bL) 
 
 /-! ## The model -/
 
-/-- **Stage 396 (draft).** No issuance, every household's patience is `bL` or `bU`
+/-- **Stage 396.** No issuance, every household's patience is `bL` or `bU`
 (`0 < bL ≤ bU`, any number of households of each kind), any `γ > 1`, any horizon `N`:
 any two equilibria with positive returns coincide at every date. -/
 theorem unique_noissuance_two (σ c γ bL bU : ℝ) (b x0 : H → ℝ)

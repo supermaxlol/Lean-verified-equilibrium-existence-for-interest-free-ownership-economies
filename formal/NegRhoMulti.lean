@@ -1,7 +1,7 @@
 import NonLogLoop
 import EffortSelect
 
-/-! Stage 718 (draft): saving with EIS below one can have several fixed points (696/706's open item (a)).
+/-! Stage 718: saving with EIS below one can have several fixed points (696/706's open item (a)).
 
 696 proved the within-period saving fixed point `S = Σ_h sr ρ γ_h (m S) W_h` exists, and is unique when `ρ > 0`
 and the return does not rise with saving. For `ρ < 0` (EIS below one) uniqueness was OPEN.

@@ -1,6 +1,6 @@
 import EndogenousCycle
 
-/-! Stage 600 (draft): joint failure of every risky project inside the recurring cycle, via a storage project.
+/-! Stage 600: joint failure of every risky project inside the recurring cycle, via a storage project.
 
 Stage 491's economy (`EndogenousCycle.Economy`, the base of stages 507–524) assumes `hcov`: in every state some project
 pays. It is there because the economy has no cash, so a state where everything fails would leave nothing to consume.

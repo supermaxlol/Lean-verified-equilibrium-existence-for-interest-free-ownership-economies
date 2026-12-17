@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 249 (draft): expenditure minimization (② application).
+Stage 249: expenditure minimization (② application).
 
 The dual consumer problem: minimize cost `p·x` over bundles in the box `[0,M]^S` meeting a
 utility floor `U x ≥ u`. The feasible set is compact (closed utility-floor ∩ compact box), so

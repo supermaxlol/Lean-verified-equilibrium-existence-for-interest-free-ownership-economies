@@ -1,6 +1,6 @@
 import TradeLimit
 
-/-! Stage 486 (draft): secondary trade that responds to holdings.
+/-! Stage 486: secondary trade that responds to holdings.
 
 Stage 472 treated date-`t` trade `e_t` as a given sequence and showed `x_t → 1/n` iff
 `e_t → 0`. Here trade depends on the household's own position `d_t = y_t − 1/n`, through the

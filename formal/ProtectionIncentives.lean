@@ -1,6 +1,6 @@
 import PrimaryCRRAFormation
 
-/-! Stage 411 (draft): pricing protection contributions, moral hazard and verification.
+/-! Stage 411: pricing protection contributions, moral hazard and verification.
 
 A member of a mutual protection pool faces a loss `L > 0` that occurs with probability
 `p e` depending on effort `e ∈ {0, 1}`; effort lowers the loss probability

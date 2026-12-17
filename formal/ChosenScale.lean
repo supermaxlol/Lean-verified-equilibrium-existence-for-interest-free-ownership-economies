@@ -1,6 +1,6 @@
 import CostlyScale
 
-/-! Stage 537 (draft): choosing the share of savings spent on scale.
+/-! Stage 537: choosing the share of savings spent on scale.
 
 Stage 527's growth condition needs a rate `g > 1` with `g ≤ (1 − σ) β0 L` (savings side, falling in `σ`) and
 `g ≤ 1 − dep + κ σ / (1 − σ)` (scale side, rising in `σ`). So the best rate the condition allows at `σ` is

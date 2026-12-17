@@ -1,6 +1,6 @@
 import ForeseenSurplus
 
-/-! Stage 655 (draft): the stage 654 step has POSITIVE aggregate saving (654 left `A > 0` open).
+/-! Stage 655: the stage 654 step has POSITIVE aggregate saving (654 left `A > 0` open).
 
 (i)   `V_deriv`: the one-period-ahead value has derivative `−1/(y − x) + γ Σ π t · a t /(a t x + c t)`.
 (ii)  `opt_pos`: if the marginal value of saving at zero is positive,

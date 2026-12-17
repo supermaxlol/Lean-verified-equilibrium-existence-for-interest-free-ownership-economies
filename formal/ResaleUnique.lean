@@ -1,6 +1,6 @@
 import ResaleDemand
 
-/-! Stage 731 (draft): a UNIQUE clearing resale price (727's open item: uniqueness).
+/-! Stage 731: a UNIQUE clearing resale price (727's open item: uniqueness).
 
 Quasilinear households: household `k` values a trade share `x ∈ [0, 1]` at `u k x − p · b k · x` (`b k > 0` a buyer
 paying `p` per unit, `b k < 0` a seller receiving it), `u k` continuous with the whole value strictly concave in `x`.

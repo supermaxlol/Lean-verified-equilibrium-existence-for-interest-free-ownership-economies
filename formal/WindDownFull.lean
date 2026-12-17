@@ -1,7 +1,7 @@
 import WindDownEmbed
 import StorageSetup
 
-/-! Stage 650 (draft): stage 524's claims and tilt layers ARE the wind-down of stage 538.
+/-! Stage 650: stage 524's claims and tilt layers ARE the wind-down of stage 538.
 
 Stage 649 embedded the wind-down in the stage-491 economy and left the tilt and pool layers of stage 524 unchecked.
 Here they are checked. Stage 524 (`CombinedCycle`) is generic over any `FullCycle.Setup P`: the owners' gross

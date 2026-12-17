@@ -1,4 +1,4 @@
-# Stage 411 (draft): protection pricing, moral hazard, verification
+# Stage 411: protection pricing, moral hazard, verification
 
 Status: PROVED
 

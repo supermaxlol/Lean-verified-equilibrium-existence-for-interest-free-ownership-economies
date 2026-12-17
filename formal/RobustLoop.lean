@@ -1,7 +1,7 @@
 import EndogenousMenu
 import FailureLoop
 
-/-! Stage 685 (draft): shocks, disputed claims and failure together in the loop.
+/-! Stage 685: shocks, disputed claims and failure together in the loop.
 
 Stages 680–683 each add one feature. Here they run together, and the accounts are checked in every branch.
 

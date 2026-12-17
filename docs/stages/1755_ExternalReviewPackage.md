@@ -1,4 +1,4 @@
-# Stage 1755 — ExternalReviewPackage
+# Stage 1755 -- ExternalReviewPackage
 
 # External review package (Stage 1755)
 

@@ -1,7 +1,7 @@
 import FavouriteContinuity
 import StrictPoolCRRA
 
-/-! Stage 645 (draft): prices that anticipate a majority vote on design when owners DISAGREE.
+/-! Stage 645: prices that anticipate a majority vote on design when owners DISAGREE.
 
 Stage 514 shows that with common beliefs the vote on how a project is run is unanimous and prices anticipate it,
 and leaves OPEN the case of different beliefs, where owners disagree and the outcome is a majority vote. Stages

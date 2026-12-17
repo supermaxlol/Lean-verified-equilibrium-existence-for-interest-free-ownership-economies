@@ -1,6 +1,6 @@
 import CrossPriceUniqueness
 
-/-! Stage 431 (draft): existence (and uniqueness) of the multi-issue equilibrium with CES
+/-! Stage 431: existence (and uniqueness) of the multi-issue equilibrium with CES
 demand across issues.
 
 Stage 429 proved uniqueness for CES demand `D_j(q) = W a_j q_j^(−σ) / Σ_k a_k q_k^(1−σ)`

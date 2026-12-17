@@ -1,4 +1,4 @@
-# Stage 1746 — GeneralViabilityKernel
+# Stage 1746 -- GeneralViabilityKernel
 
 # General viability kernel (Stage 1746)
 
@@ -36,7 +36,7 @@ whole domain (NEGATIVE below), so "general" does not mean "total".
 **NEGATIVE.** `feasible_not_viable_NEGATIVE` (base
 `feasible_not_viable_kernel`): the zero-hours state is in the
 invariant domain but outside the kernel, and the kernel is a
-strict subset of the domain — feasible is not viable, in general.
+strict subset of the domain -- feasible is not viable, in general.
 
 **Non-vacuity.** `witness_concrete`: base kernel-nonempty witness,
 a kernel state with `K = Kc = 1`.

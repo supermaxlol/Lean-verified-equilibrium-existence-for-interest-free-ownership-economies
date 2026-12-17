@@ -1,6 +1,6 @@
 import EZHorizon
 
-/-! Stage 719 (draft): closed form of the value coefficient (694/695's open item, non-reactive case).
+/-! Stage 719: closed form of the value coefficient (694/695's open item, non-reactive case).
 
 676/694 define the value coefficient by the recursion `A_0 = 1`, `A_{n+1} = (1 + κ(β A_n, ρ, m))^{1−ρ}`
 (`EZHorizon.Aseq`), with `κ(γ, ρ, m) = (γ m^ρ)^{1/(1−ρ)}`. With a constant best certainty-equivalent return `m`:

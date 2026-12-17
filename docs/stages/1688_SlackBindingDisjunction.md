@@ -1,4 +1,4 @@
-# Stage 1688 — SlackBindingDisjunction
+# Stage 1688 -- SlackBindingDisjunction
 
 # Slack/binding disjunction (Stage 1688)
 

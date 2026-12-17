@@ -3,7 +3,7 @@ import Mathlib.Probability.Martingale.BorelCantelli
 import Mathlib.Probability.ConditionalExpectation
 import Mathlib.Probability.IdentDistrib
 
-/-! Stage 609 (draft): exact return for every lattice knife edge, step (c) in Lean, without the strong Markov
+/-! Stage 609: exact return for every lattice knife edge, step (c) in Lean, without the strong Markov
 property.
 
 Stage 604 proves (a) a lattice path that keeps coming back to a bounded window visits some point `x*` infinitely

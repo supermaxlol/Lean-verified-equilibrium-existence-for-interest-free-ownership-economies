@@ -1,6 +1,6 @@
 import WriteOffIncidence
 
-/-! Stage 416 (draft): several creditors with legal priority.
+/-! Stage 416: several creditors with legal priority.
 
 Stage 412 had one trade creditor. Here a senior and a junior creditor deliver inputs of cost
 `cs > 0` and `cj > 0` and are owed `Ps` and `Pj`. In state `s` the enterprise can pay at most

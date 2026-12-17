@@ -1,4 +1,4 @@
-# Stage 1750 — DuplicateReuseZeroAudit
+# Stage 1750 -- DuplicateReuseZeroAudit
 
 # Duplicate/reuse zero audit (Stage 1750)
 

@@ -1,4 +1,4 @@
-# Stage 1684 — TransversalityDerived
+# Stage 1684 -- TransversalityDerived
 
 # Transversality derived (Stage 1684)
 

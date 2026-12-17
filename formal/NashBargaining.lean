@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 247 (draft): Nash bargaining solution (② application).
+Stage 247: Nash bargaining solution (② application).
 
 A strictly-concave continuous objective over a compact convex nonempty bargaining set has a
 UNIQUE maximizer (existence by Weierstrass, uniqueness by `unique_max_of_strictConcaveOn`).

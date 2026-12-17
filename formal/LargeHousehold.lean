@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 708 (draft): large households, whose own size moves the environment (695's open item).
+/-! Stage 708: large households, whose own size moves the environment (695's open item).
 
 695 proved that the optimal consumption rate and portfolio shares do not depend on wealth when the environment
 reacts only to scale-free choices. Here the environment reacts to the SIZE of the household's position: a large

@@ -1,6 +1,6 @@
 import HeteroFailurePricing
 
-/-! Stage 784 (draft): what households with different beliefs and different risk aversion share under incomplete
+/-! Stage 784: what households with different beliefs and different risk aversion share under incomplete
 markets (item 8 of the ledger: incomplete markets with different beliefs and different γ under correlated failure).
 
 Stage 602 prices each project by the kernel of each of its holders. Stage 767 shows that with incomplete markets

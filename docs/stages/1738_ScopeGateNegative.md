@@ -1,4 +1,4 @@
-# Stage 1738 — ScopeGateNegative
+# Stage 1738 -- ScopeGateNegative
 
 # Scope gate (NEGATIVE) (Stage 1738)
 

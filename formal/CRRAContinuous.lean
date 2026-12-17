@@ -1,6 +1,6 @@
 import CRRAValueIteration
 
-/-! Stage 770 (draft): the CRRA saver of Stage 768 with a CONTINUOUS shock distribution (partly closes the
+/-! Stage 770: the CRRA saver of Stage 768 with a CONTINUOUS shock distribution (partly closes the
 "continuous shock distributions" item).
 
 Shocks are now drawn from any probability measure `μ` on `ℝ` with `μ`-almost every shock `ρ > 0` (lognormal, gamma,

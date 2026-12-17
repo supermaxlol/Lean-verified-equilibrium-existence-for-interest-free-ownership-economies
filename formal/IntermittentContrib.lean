@@ -1,6 +1,6 @@
 import RandomContrib
 
-/-! Stage 610 (draft): households that contribute only some of the time.
+/-! Stage 610: households that contribute only some of the time.
 
 Stage 607 (`RandomContrib.floor`) gives a contributor a share floor in the period after each contribution. Here the
 household contributes only intermittently: at least `ε` in every window of `K` consecutive periods, with returns

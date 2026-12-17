@@ -2,7 +2,7 @@
 
 Module: `formal/NetOutputAfterComputeCosts.lean`
 Namespace: `NetOutputAfterComputeCosts`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library — CI compiles the integrated library).
+Status: **PARTIAL** (integrated in v2.31; compiled in the library -- CI compiles the integrated library).
 
 ## Question
 

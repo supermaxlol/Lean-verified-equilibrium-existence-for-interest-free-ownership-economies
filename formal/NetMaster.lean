@@ -1,7 +1,7 @@
 import MasterLoop
 import NetVote
 
-/-! Stage 711 (draft): the master loop with net-income votes and a chosen retention rate (A1 + A2 of CLOSE_PLAN).
+/-! Stage 711: the master loop with net-income votes and a chosen retention rate (A1 + A2 of CLOSE_PLAN).
 
 703 built the master loop on 702's `KStep`, whose control votes compare incomes GROSS of operating cost and outside
 claims. 705 built `NStep`, whose votes compare NET incomes, but outside the master loop. Here `NMStep` is 703's step

@@ -11,7 +11,7 @@ import PublicGoodsAndCollectiveInvestment
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 27 (1447--1451), alternative institutional distribution systems, Stage 1449: `PublicProductiveCapitalRegime`. This is a separate
-draft for that roadmap; it is integrated into the formal library in the integrated library
+draft for that roadmap; it is integrated into the formal library
 and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 

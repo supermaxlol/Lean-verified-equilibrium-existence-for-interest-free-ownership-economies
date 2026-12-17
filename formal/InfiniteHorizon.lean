@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 736 (draft): the INFINITE-horizon problem (708/726's open item).
+/-! Stage 736: the INFINITE-horizon problem (708/726's open item).
 
 State `x` in any topological space, actions in a fixed nonempty compact set `A`, deterministic transition `f`
 (size-reactive allowed), continuous bounded reward `|r| ≤ Rb`, discount `0 ≤ β < 1`.

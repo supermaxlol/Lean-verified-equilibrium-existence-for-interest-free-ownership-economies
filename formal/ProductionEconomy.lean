@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 245 (draft): a reusable `ProductionEconomy` structure (upstream ④).
+Stage 245: a reusable `ProductionEconomy` structure (upstream ④).
 
 Bundles consumer excess demand `z` and aggregate net production `η` with the production
 Walras law (consumer spending bounded by production value), and proves a clearing price

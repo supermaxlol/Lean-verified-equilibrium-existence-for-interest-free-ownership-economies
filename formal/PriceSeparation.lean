@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 244 (draft): price-extraction + separating-price, factored standalone (upstream ③).
+Stage 244: price-extraction + separating-price, factored standalone (upstream ③).
 
 `exists_price_repr` — every continuous linear functional on the finite good space `S → ℝ`
 is given by a price vector `p`: `f x = ∑ p·x`. This is the dual-representation core (the

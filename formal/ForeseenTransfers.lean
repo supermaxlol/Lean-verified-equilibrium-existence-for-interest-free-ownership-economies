@@ -1,6 +1,6 @@
 import ForeseenSurplus
 
-/-! Stage 660 (draft): saving that foresees later transfers, for every CRRA `δ > −1` (stage 517's open limit).
+/-! Stage 660: saving that foresees later transfers, for every CRRA `δ > −1` (stage 517's open limit).
 
 Stage 517 values consumption now and wealth later by `log c + γ Val`, with `Val` the log certainty equivalent of
 stage 516, and gets the closed form `c = y/(1+γ)` because `Val` is log-homogeneous in wealth. That closed form

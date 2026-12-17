@@ -2,7 +2,7 @@ import GapStationary
 import Mathlib.Dynamics.Ergodic.Ergodic
 import Mathlib.Dynamics.Ergodic.Conservative
 
-/-! Stage 622 (draft): share dynamics in a stationary, dependent environment (Loynes–Brandt construction).
+/-! Stage 622: share dynamics in a stationary, dependent environment (Loynes–Brandt construction).
 
 Stages 618–621 need windows drawn i.i.d. Here windows form a two-sided sequence `ω : ℤ → B` whose law `μ` is only
 stationary: shifting time does not change it. Windows may depend on each other in any way.

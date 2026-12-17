@@ -45,7 +45,7 @@ No return sequence is supplied anywhere in the headline.
 
 **NEGATIVE.** `wage_rent_bills_do_not_exhaust_NEGATIVE`: with
 compute present, wage bill plus rent bill is strictly below
-output — factor exhaustion leaves exactly the positive compute
+output -- factor exhaustion leaves exactly the positive compute
 bill to the third channel. A two-channel supplied-return reading
 cannot exhaust output in the compute economy.
 

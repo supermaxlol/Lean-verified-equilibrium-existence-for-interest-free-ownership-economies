@@ -1,4 +1,4 @@
-# Stage 1766 — EquilibriumComputationComplexity
+# Stage 1766 -- EquilibriumComputationComplexity
 
 # Equilibrium computation complexity (Stage 1766)
 

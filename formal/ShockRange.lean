@@ -1,6 +1,6 @@
 import LogInfinite
 
-/-! Stage 762 (draft): shocks with ρ > 1 in 708's price-impact model (746's open item; CLOSE_PLAN_2 T8).
+/-! Stage 762: shocks with ρ > 1 in 708's price-impact model (746's open item; CLOSE_PLAN_2 T8).
 
 746 needs `0 < ρ(s) ≤ 1` so that wealth stays in `(0,1]`. Here the shock bound is `R` with `1 < R`.
 

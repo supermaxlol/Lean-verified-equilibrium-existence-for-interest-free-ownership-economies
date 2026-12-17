@@ -1,6 +1,6 @@
 import FormedCycle
 
-/-! Stage 794 (draft): formation and the cycle as one equilibrium, with correct expectations at the handoff.
+/-! Stage 794: formation and the cycle as one equilibrium, with correct expectations at the handoff.
 
 In 791 formation is solved first and the cycle is started from its result: buyers value date 1 at the formation
 economy's payoff `income_s + a · output_s`, but the cycle actually hands them `(1 − τ₀) · res_i` (after the

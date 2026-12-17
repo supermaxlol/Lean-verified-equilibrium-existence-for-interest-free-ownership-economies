@@ -1,7 +1,7 @@
 import UnequalSaving
 import CrraCycle
 
-/-! Stage 510 (draft): the recurring cycle with a foreseen pool.
+/-! Stage 510: the recurring cycle with a foreseen pool.
 
 Common beliefs. `E : Economy Sx J Unit` gives projects, payoffs, beliefs and the pooling rate `τ = E.τ > 0`;
 its saving rate and surplus share are not used. A period starts with savings `S_h ≥ 0` with positive

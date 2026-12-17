@@ -1,7 +1,7 @@
 import FixedPointTheorems.kakutani
 import ForeseenUndefeated
 
-/-! Stage 657 (draft): ALL of stage 524's control votes foreseen at once, with different beliefs and share weights.
+/-! Stage 657: ALL of stage 524's control votes foreseen at once, with different beliefs and share weights.
 
 Stage 645 found a foreseen design mixture for ONE project (a 1-D connectedness argument, weights moving with
 prices). In 524 each project `j ∈ J` has its own control vote, and every holder's favourite mixture for `j` depends

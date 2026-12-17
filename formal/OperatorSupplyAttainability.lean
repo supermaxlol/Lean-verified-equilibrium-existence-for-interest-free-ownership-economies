@@ -115,7 +115,7 @@ stage. The Stage 1247 supply-interval audit is not in `formal/` at
 drafting time, so the interval and its sufficiency fill are proved
 here rather than imported; if Stage 1247 lands first, this stage's
 interval should be identified with it rather than duplicated.
-Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Heterogeneous supply elimination beyond the exact

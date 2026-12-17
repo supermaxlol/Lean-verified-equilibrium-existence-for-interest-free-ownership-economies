@@ -1,6 +1,6 @@
 import ForeseenSurplus
 
-/-! Stage 665 (draft): uniqueness of the foreseen-surplus step (654's open item "uniqueness of the step").
+/-! Stage 665: uniqueness of the foreseen-surplus step (654's open item "uniqueness of the step").
 
 In 654 household `h` facing anticipated aggregate `A` saves `σ_h(A)`, the unique maximiser over `[0, y_h)` of
 `log(y − x) + γ Σ π_t log(a_t(A) x + c_t(A))`, and a step is a fixed point `A = Σ_h σ_h(A)`.

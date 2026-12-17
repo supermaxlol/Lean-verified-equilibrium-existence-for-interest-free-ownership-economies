@@ -1,7 +1,7 @@
 import FullCycle
 import InstalledCapital
 
-/-! Stage 679 (draft): production, financing, protection and governance jointly determine the next state.
+/-! Stage 679: production, financing, protection and governance jointly determine the next state.
 
 Stage 507 (`FullCycle`) runs one full period: managers' effort under the preferred contract, financing at the
 stage-490 equilibrium, project-by-project control votes, the claims pool for private losses, the voted income pool,

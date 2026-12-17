@@ -1,6 +1,6 @@
 import PrimaryCRRAFormation
 
-/-! Stage 418 (draft): incentives of whoever decides disputed claims.
+/-! Stage 418: incentives of whoever decides disputed claims.
 
 Stage 413 proved that a dispute process keeps pool accounting sound for *whatever* the arbiter
 decides. This stage asks when the arbiter decides honestly. The arbiter receives a fee `f`

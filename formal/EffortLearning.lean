@@ -1,6 +1,6 @@
 import PooledLoop
 
-/-! Stage 681 (draft): the managers' contract value is determined by the loop.
+/-! Stage 681: the managers' contract value is determined by the loop.
 
 In stages 507–680 the managers' contract value `m_j` (expected unit payoff at unit effort, which sets effort
 `m_j / (2 κ_j)` and pay under the preferred contract, 495) is part of the date's setup and supplied from outside.

@@ -1,4 +1,4 @@
-# Stage 1711 — Compute1656Strengthened
+# Stage 1711 -- Compute1656Strengthened
 
 # Compute Stage 1656 strengthened (Stage 1711)
 

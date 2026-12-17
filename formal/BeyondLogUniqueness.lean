@@ -1,6 +1,6 @@
 import LogUniqueness
 
-/-! Stage 425 (draft): uniqueness of the stage-414 multi-issue equilibrium beyond log households.
+/-! Stage 425: uniqueness of the stage-414 multi-issue equilibrium beyond log households.
 
 Stage 421 proved uniqueness when demand for issue `j` is `A j / q j` (log households: constant
 spending). Here demand for each issue may be any function of that issue's own price

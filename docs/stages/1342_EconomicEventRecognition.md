@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Covered target, deepened as a
 composition/citation stage: recognition content is cited from the
 landed ESC work, not rebuilt. integrated in v2.32; draft only. Not
-compiled locally (no local oleans) — CI compiles the integrated library.
+compiled locally (no local oleans) -- CI compiles the integrated library.
 
 ## Coverage verdict
 

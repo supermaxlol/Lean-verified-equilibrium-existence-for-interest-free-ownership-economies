@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 669 (draft): consumption and saving with ANY elasticity of intertemporal substitution (517's limit
+/-! Stage 669: consumption and saving with ANY elasticity of intertemporal substitution (517's limit
 "the elasticity of substitution between consumption now and wealth later is one").
 
 Stage 517 valued consumption now and wealth later by `log c + γ log CE`. Here the felicity is the power function

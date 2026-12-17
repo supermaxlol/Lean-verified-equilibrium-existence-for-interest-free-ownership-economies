@@ -1,4 +1,4 @@
-# Stage 1713 — NegativeAtlas
+# Stage 1713 -- NegativeAtlas
 
 # NEGATIVE atlas (Stage 1713)
 

@@ -1,4 +1,4 @@
-# Stage 1689 — FactorPricesDerived
+# Stage 1689 -- FactorPricesDerived
 
 # Factor prices derived (Stage 1689)
 

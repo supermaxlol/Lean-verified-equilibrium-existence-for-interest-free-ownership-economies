@@ -1,4 +1,4 @@
-# Stage 1747 — RegimeComparisonAtlas
+# Stage 1747 -- RegimeComparisonAtlas
 
 # Regime comparison atlas (Stage 1747)
 
@@ -34,7 +34,7 @@ quantified.
 | Cross-regime identification or welfare ranking; regime selection | Not claimed; PARTIAL residual |
 
 **NEGATIVE.** `class_decides_NEGATIVE` (base): the production class
-alone moves price from `2` to `6` at identical data — no
+alone moves price from `2` to `6` at identical data -- no
 regime-free price exists. `discontinuous_supply_NEGATIVE` (base):
 with discontinuous supply no equilibrium price exists at all.
 

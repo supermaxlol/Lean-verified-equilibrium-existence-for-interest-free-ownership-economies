@@ -1,6 +1,6 @@
 import StationaryLaw
 
-/-! Stage 614 (draft): the stationary share law of stage 613 is unique.
+/-! Stage 614: the stationary share law of stage 613 is unique.
 
 Setting as in 613: i.i.d. states with law `ν`, sequence law `μ = infinitePi (fun _ ↦ ν)`, measurable one-step map
 `Φ (a, z) = next z (g a) (e a)`, and `π = μ.map Zlim`.

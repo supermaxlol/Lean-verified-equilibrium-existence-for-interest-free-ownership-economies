@@ -1,4 +1,4 @@
-# Stage 1758 — CompleteCapstone
+# Stage 1758 -- CompleteCapstone
 
 # Complete capstone, honest label (Stage 1758)
 

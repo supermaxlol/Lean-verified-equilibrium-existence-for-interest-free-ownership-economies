@@ -1,7 +1,7 @@
 import CycleGovernance
 import CycleProduction
 
-/-! Stage 410 (draft): control with economic effect — owners vote on production.
+/-! Stage 410: control with economic effect — owners vote on production.
 
 At each date the capacity `k` of each enterprise is chosen by its owners from the finite
 menu of stage 407. Household `i` with ownership share `s i` values capacity `k` at

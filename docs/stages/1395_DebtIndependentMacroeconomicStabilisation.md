@@ -10,7 +10,7 @@ spanning interest-free contracts enlarges no budget set
 (`InterestFreeImpl.debt_adds_nothing`, Stage 320); share
 claims solvent in every state, fixed claims short
 exactly below threshold (`SolvencyByConstruction`,
-Stage 272) — grep-verified in `formal/`. stage integrated in v2.32
+Stage 272) -- grep-verified in `formal/`. stage integrated in v2.32
 only; integrated in v2.32, no repo edits or commits.
 Neighbouring stages 1392–1394, 1396 prose-cited only,
 not imported.

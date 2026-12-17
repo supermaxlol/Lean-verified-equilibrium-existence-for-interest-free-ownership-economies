@@ -1,7 +1,7 @@
 import CorrelatedFailure
 import StateContingentCRRA
 
-/-! Stage 598 (draft): correlated failure pricing with CRRA utility.
+/-! Stage 598: correlated failure pricing with CRRA utility.
 
 Stage 595 prices several projects with correlated failures for a log household. Here the household has CRRA utility
 `c^e / e` with `e = 1 − γ`, `e < 1`, `e ≠ 0` (every `γ > 0` except the log case `γ = 1`). Same economy: finite states,

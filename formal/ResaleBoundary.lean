@@ -1,6 +1,6 @@
 import ResaleUnique
 
-/-! Stage 734 (draft): the boundary signs of resale excess demand, derived (717/727/731's open item).
+/-! Stage 734: the boundary signs of resale excess demand, derived (717/727/731's open item).
 
 Setting of 731 (quasilinear households, trade value `u k x − p · b k · x` strictly concave in `x ∈ [0, 1]`,
 `b k > 0` buyers, `b k < 0` sellers; outside supply `sup` continuous and strictly increasing).

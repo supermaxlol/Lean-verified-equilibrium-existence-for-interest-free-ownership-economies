@@ -1,4 +1,4 @@
-# Stage 1721 — GovernanceBallotEquilibrium
+# Stage 1721 -- GovernanceBallotEquilibrium
 
 # Governance ballot equilibrium at derived shares (Stage 1721)
 

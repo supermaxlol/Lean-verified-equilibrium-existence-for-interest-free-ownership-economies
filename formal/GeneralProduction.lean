@@ -44,7 +44,7 @@ Per the kill criterion this stage stops at PARTIAL.
 
 **NEGATIVE.** `factor_shares_not_pinned_NEGATIVE` (base): two CRS
 technologies with the same output `3` at `(1,1)` carry different
-marginal shares `(2,1)` vs `(1,2)` — generality of production does
+marginal shares `(2,1)` vs `(1,2)` -- generality of production does
 not pin factor shares. Increasing returns are also excluded by the
 axioms (`increasing_returns_NEGATIVE`, base).
 

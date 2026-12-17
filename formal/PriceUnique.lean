@@ -1,6 +1,6 @@
 import FisherUnique
 
-/-! Stage 674 (draft): unique holdings and unique prices in the Fisher markets of stages 661/662 for
+/-! Stage 674: unique holdings and unique prices in the Fisher markets of stages 661/662 for
 strictly quasi-concave certainty equivalents (662's open item: price uniqueness beyond the linear case).
 
 Setting as in 662: `Eqm B M x q` is any competitive equilibrium, each `M k` is concave and homogeneous of

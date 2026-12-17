@@ -1,4 +1,4 @@
-# Stage 1671 — TransitionLabourDividends
+# Stage 1671 -- TransitionLabourDividends
 
 # Transition labour and dividends (Stage 1671)
 
@@ -16,7 +16,7 @@ between zero and total mass (Stage 1179 `hours_path`), and
 aggregate derived income equals the net return on the dated
 stock plus aggregate transfers (in-file identity). Labour supply
 along the whole transition is therefore a function of derived
-dividends, ownership and wages — no supplied `m_i` path enters.
+dividends, ownership and wages -- no supplied `m_i` path enters.
 
 **Supplied vs derived.**
 
@@ -37,7 +37,7 @@ interior (Stage 1179 `idle_corner_path`). The transition labour
 path is not interior type by type.
 
 **Non-vacuity.** `witness_concrete`: unit data, wage `2`, zero
-transfers — derived income `1` at date `0`, hours in `[0, 1)`,
+transfers -- derived income `1` at date `0`, hours in `[0, 1)`,
 aggregate labour at most total mass.
 
 **Status: PARTIAL (COMPOSE).** Transition labour is derived from

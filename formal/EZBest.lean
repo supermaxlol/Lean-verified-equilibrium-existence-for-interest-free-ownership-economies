@@ -1,6 +1,6 @@
 import EZHorizonHist
 
-/-! Stage 693 (draft): existence of the best portfolio for a weighted certainty equivalent (677 open item).
+/-! Stage 693: existence of the best portfolio for a weighted certainty equivalent (677 open item).
 
 676/677 take as given a best certainty equivalent per unit spent: `m` and `z*` with `q·z* = 1`, `M z* = m`, and
 `M z ≤ m · q·z` for every `z ≥ 0`. Here they are derived.

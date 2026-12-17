@@ -1,4 +1,4 @@
-# Stage 1731 — OpenEconomyTrade
+# Stage 1731 -- OpenEconomyTrade
 
 # Open economy / trade (Stage 1731)
 

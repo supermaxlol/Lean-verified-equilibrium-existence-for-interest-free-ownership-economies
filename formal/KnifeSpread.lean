@@ -1,6 +1,6 @@
 import KnifeEdge
 
-/-! Stage 563 (draft): at the knife edge the wealth ratio spreads out.
+/-! Stage 563: at the knife edge the wealth ratio spreads out.
 
 Stage 557 shows that with zero drift the expected log wealth ratio stays at its start. Here, with independent
 periods:

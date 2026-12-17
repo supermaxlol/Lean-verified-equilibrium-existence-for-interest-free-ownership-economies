@@ -1,7 +1,7 @@
 import InstalledCapital
 import Lemons
 
-/-! Stage 760 (draft): lemons inside the installed-capital loop (716's open item; CLOSE_PLAN_2 T8).
+/-! Stage 760: lemons inside the installed-capital loop (716's open item; CLOSE_PLAN_2 T8).
 
 At every date `t` the installed units carry qualities `v t k` known only to their holders and weights `w t k > 0`
 (units held). Buyers value quality at `g t ≥ 0` per unit; sellers receive `(1 − f t) p` (710's friction).

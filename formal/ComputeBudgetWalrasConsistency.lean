@@ -151,7 +151,7 @@ Stage 1242; budget consistency is a named hypothesis whose two
 inequality clauses are exactly the content of the inequality
 once the identity is proved, and their failure is priced rather
 than assumed away; the price regime is price at or above unit
-cost, with the rent term explicit. Integrated in the integrated library, compiled in the library; CI
+cost, with the rent term explicit. Integrated; CI
 compiles the integrated library. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 

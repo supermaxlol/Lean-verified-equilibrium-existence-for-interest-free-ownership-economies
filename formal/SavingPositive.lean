@@ -1,6 +1,6 @@
 import ForeseenSurplus
 
-/-! Stage 664 (draft): when is the foreseen-surplus saving positive? (654's open item "A > 0 not derived".)
+/-! Stage 664: when is the foreseen-surplus saving positive? (654's open item "A > 0 not derived".)
 
 In stage 654 a household with income `y > 0` saves `x ∈ [0, y)` to maximise
 `V x = log(y − x) + γ Σ π_t log(a_t x + c_t)` with `a_t, c_t > 0`. Let `D = γ Σ π_t a_t / c_t` (the marginal

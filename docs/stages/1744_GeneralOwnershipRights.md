@@ -1,4 +1,4 @@
-# Stage 1744 — GeneralOwnershipRights
+# Stage 1744 -- GeneralOwnershipRights
 
 # General ownership rights (Stage 1744)
 
@@ -37,10 +37,10 @@ here are share/floor/positivity rights, not a general rights bundle.
 
 **NEGATIVE.** `pro_rata_no_rights_NEGATIVE`: at `lam = 1` issuance
 freezes shares exactly (`VotedOwnership.issue_one`), so an assetless
-holder stays assetless — ownership rights do not broaden under
+holder stays assetless -- ownership rights do not broaden under
 pure pro-rata issuance, however large `γi`.
 
-**Non-vacuity.** `witness_concrete`: base share-map witness —
+**Non-vacuity.** `witness_concrete`: base share-map witness --
 successor shares `(3 / 8, 5 / 8)` from `(1 / 2, 1 / 2)` at
 `γi = 1 / 4`, on the simplex.
 

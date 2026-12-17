@@ -1,4 +1,4 @@
-# Stage 1712 — SuppliedDerivedFinalAudit
+# Stage 1712 -- SuppliedDerivedFinalAudit
 
 # Supplied-versus-derived final audit (Stage 1712)
 

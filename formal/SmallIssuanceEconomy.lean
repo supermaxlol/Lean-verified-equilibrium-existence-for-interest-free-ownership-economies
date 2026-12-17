@@ -1,7 +1,7 @@
 import SmallIssuanceModel
 import CohortNormalForm
 
-/-! Stage 578 (draft): uniqueness for small issuance in the stage-364 economy itself (Gap B, small issuance,
+/-! Stage 578: uniqueness for small issuance in the stage-364 economy itself (Gap B, small issuance,
 both bookkeeping links of stage 573 closed).
 
 (1) `no_zero_near`: if the map has no zero at `e = 0` inside a compact set, it has none for small `e`. This

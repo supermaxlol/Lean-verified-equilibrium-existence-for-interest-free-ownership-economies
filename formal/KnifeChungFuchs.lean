@@ -3,7 +3,7 @@ import KnifeDichotomy
 import Mathlib.Probability.StrongLaw
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
-/-! Stage 633 (draft): the Chung–Fuchs theorem on the line, for every integrable i.i.d. move law.
+/-! Stage 633: the Chung–Fuchs theorem on the line, for every integrable i.i.d. move law.
 
 If the moves are i.i.d., integrable and have mean zero, then almost surely, for every `δ > 0`, `|S_n| < δ`
 infinitely often. No boundedness, no finite support, no lattice/non-lattice split, no nondegeneracy needed.

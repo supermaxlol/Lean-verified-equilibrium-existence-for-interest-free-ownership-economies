@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 659 (draft): risk-neutral households (`δ = −1`) in the stage 517 step, with different beliefs.
+/-! Stage 659: risk-neutral households (`δ = −1`) in the stage 517 step, with different beliefs.
 
 Stage 517 covers CRRA `δ > −1` and lists risk neutrality as not covered. At `δ = −1` the log certainty equivalent of
 stage 516 is `log` of EXPECTED wealth under the household's own beliefs, so household `k` with savings `B k > 0`

@@ -1,4 +1,4 @@
-# Stage 1756 — EmpiricalProtocolGate
+# Stage 1756 -- EmpiricalProtocolGate
 
 # Empirical protocol gate (Stage 1756)
 

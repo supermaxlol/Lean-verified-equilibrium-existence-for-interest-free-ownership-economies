@@ -1,7 +1,7 @@
 import CycleLifecycle
 import CombinedCycle
 
-/-! Stage 543 (draft): stage 524's period payouts as a stage 530 settlement.
+/-! Stage 543: stage 524's period payouts as a stage 530 settlement.
 
 Stage 538 leaves open embedding the period accounts (deposit, release, spend, settle; wind-down) into stage 524.
 This stage does the accounting part for the settle step.

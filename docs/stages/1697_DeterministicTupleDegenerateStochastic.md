@@ -1,4 +1,4 @@
-# Stage 1697 — DeterministicTupleDegenerateStochastic
+# Stage 1697 -- DeterministicTupleDegenerateStochastic
 
 # Deterministic tuple as degenerate stochastic (Stage 1697)
 

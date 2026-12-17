@@ -1,6 +1,6 @@
 import DesignRule
 
-/-! Stage 533 (draft): concave voter values give a majority winner on a grid of rates.
+/-! Stage 533: concave voter values give a majority winner on a grid of rates.
 
 Stage 524 shows that each voter's expected value of the pooling rate is concave on `[0, 1]` (`VC_concave`), with
 different beliefs and different CRRA. Stage 526 shows that single-peaked preferences over ordered designs have a

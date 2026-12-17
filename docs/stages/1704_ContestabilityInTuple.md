@@ -1,4 +1,4 @@
-# Stage 1704 — ContestabilityInTuple
+# Stage 1704 -- ContestabilityInTuple
 
 # Contestability in the tuple (Stage 1704)
 

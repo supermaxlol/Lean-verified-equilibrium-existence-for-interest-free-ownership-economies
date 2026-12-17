@@ -1,6 +1,6 @@
 import PoolVote
 
-/-! Stage 548 (draft): owners who value both growth and today's payout.
+/-! Stage 548: owners who value both growth and today's payout.
 
 Stage 540 lets owners vote on the scale share `σ` when they value only the growth bound. Here owner `k` values
 `V k σ = p k σ + g k σ`: a payout part `p k` (what is paid out now, which falls with `σ`) and a growth part `g k`.

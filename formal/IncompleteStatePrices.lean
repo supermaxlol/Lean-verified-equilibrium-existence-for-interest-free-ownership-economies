@@ -1,6 +1,6 @@
 import StatePrices
 
-/-! Stage 643 (draft): positive state prices at a household optimum with incomplete markets, for ANY smooth
+/-! Stage 643: positive state prices at a household optimum with incomplete markets, for ANY smooth
 increasing utility.
 
 Stage 551 derived stage 544's price form `q j = ∑ s p s R s j`, `p > 0`, by inverting `R` (as many firms as states)

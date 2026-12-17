@@ -1,6 +1,6 @@
 import RiskNeutralStep
 
-/-! Stage 661 (draft): one market with risk-neutral and risk-averse households together (659's open item).
+/-! Stage 661: one market with risk-neutral and risk-averse households together (659's open item).
 
 Household `k` spends savings `B k > 0` on holdings `z : J → ℝ`, `z ≥ 0`, of issues in unit supply, and values them by
 `log (M k z)`, where `M k` is ANY certainty equivalent that is continuous, nonnegative, concave (via supergradients

@@ -1,7 +1,7 @@
 import IntegratedCycle
 import CycleGovernance
 
-/-! Stage 409 (draft): one canonical economic state with verified interfaces.
+/-! Stage 409: one canonical economic state with verified interfaces.
 
 `State H J N` is the single date state of the productive-ownership economy:
 household resources, ownership, enterprise reserves and the protection pool, with the

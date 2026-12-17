@@ -146,7 +146,7 @@ trichotomy are derived, but the policy is not derived as a firm
 best response to the clearing state prices, and the Stage 1190
 NEGATIVE bounds what statewise joint optimality could mean.
 Per-state domain membership and regimes remain supplied, as in
-Stage 1279. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
+Stage 1279. Integrated; CI compiles the library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That separate household and firm optima are

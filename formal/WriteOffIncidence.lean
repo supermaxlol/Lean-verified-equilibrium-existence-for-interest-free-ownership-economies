@@ -1,6 +1,6 @@
 import PrimaryCRRAFormation
 
-/-! Stage 412 (draft): who bears the write-off, as a competitive equilibrium.
+/-! Stage 412: who bears the write-off, as a competitive equilibrium.
 
 Stages 401–404 end with a write-off: loss beyond the reserve, the pool and owners'
 limited liability. Someone outside the owners bears it. Here that party is a supplier

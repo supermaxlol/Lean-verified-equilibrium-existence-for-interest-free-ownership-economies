@@ -1,7 +1,7 @@
 import ValueCoeff
 import EZHorizonHist
 
-/-! Stage 725 (draft): closed form of the value coefficient when the environment changes deterministically
+/-! Stage 725: closed form of the value coefficient when the environment changes deterministically
 (719's open item "closed form under reaction", deterministic part).
 
 When the best certainty-equivalent return per unit spent moves along a known path `m n` (the environment reacts

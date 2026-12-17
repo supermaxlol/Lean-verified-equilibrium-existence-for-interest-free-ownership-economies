@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Milestone 6 institutional release point,
 deepened from the 61-line stub to a full composition stage. Not
 integrated; draft only, separate from the branch. Not compiled
-locally (no local oleans) — CI compiles the integrated library.
+locally (no local oleans) -- CI compiles the integrated library.
 
 ## What this stage does
 

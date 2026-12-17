@@ -1,4 +1,4 @@
-# Stage 1729 — ContinuumInvariantLawBridge
+# Stage 1729 -- ContinuumInvariantLawBridge
 
 # Continuum agents / invariant law bridge (Stage 1729)
 

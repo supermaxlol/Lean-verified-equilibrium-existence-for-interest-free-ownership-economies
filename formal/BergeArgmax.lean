@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 243 (draft): general Berge maximum theorem — argmax existence over an abstract
+Stage 243: general Berge maximum theorem — argmax existence over an abstract
 continuous compact-valued constraint correspondence (upstream ②).
 
 `berge_argmax` upgrades `continuous_of_unique_maximizer_subset` (which takes the maximizer

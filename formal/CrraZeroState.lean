@@ -1,6 +1,6 @@
 import CrraStrictQC
 
-/-! Stage 775 (draft): 675 with zero-payoff states when relative risk aversion is below one (closes 675's
+/-! Stage 775: 675 with zero-payoff states when relative risk aversion is below one (closes 675's
 first open item).
 
 675 needed strictly positive payoffs in every state, because its utility `ut δ x = −(1/δ)·exp(−δ log x)`

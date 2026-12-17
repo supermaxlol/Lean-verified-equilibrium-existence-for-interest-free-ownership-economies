@@ -1,4 +1,4 @@
-# Stage 1709 — UniquenessMultiplicity
+# Stage 1709 -- UniquenessMultiplicity
 
 # Uniqueness and multiplicity characterised (Stage 1709)
 

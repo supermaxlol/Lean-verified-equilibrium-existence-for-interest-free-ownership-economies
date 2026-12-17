@@ -1,7 +1,7 @@
 import CohortNondegenerate
 import SmallIssuance
 
-/-! Stage 570 (draft): the linearisation of stage 566 is the Fréchet derivative, and it is bounded below
+/-! Stage 570: the linearisation of stage 566 is the Fréchet derivative, and it is bounded below
 (open-problems finding 57, link (b)).
 
 The cohort system in class form (patience classes `j < m`, `B` strictly increasing, initial weights `π`,

@@ -1,4 +1,4 @@
-# Stage 1705 — InfiniteViabilityStochastic
+# Stage 1705 -- InfiniteViabilityStochastic
 
 # Infinite viability, stochastic leg (Stage 1705)
 

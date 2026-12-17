@@ -1,7 +1,7 @@
 import ShareDynamics
 import SelectionAS
 
-/-! Stage 605 (draft): ownership shares under random returns.
+/-! Stage 605: ownership shares under random returns.
 
 Stage 531 lets shares evolve by `x' h ∝ x h · g h` (no new contributions) and proves concentration when one
 household's return is uniformly lower, every period. It left convergence under random returns OPEN. Here the state of

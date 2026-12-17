@@ -1,4 +1,4 @@
-# Stage 1720 — StochasticPartialDepreciationGeneral
+# Stage 1720 -- StochasticPartialDepreciationGeneral
 
 # Stochastic partial depreciation, general (Stage 1720)
 

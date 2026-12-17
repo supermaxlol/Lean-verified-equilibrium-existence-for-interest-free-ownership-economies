@@ -34,7 +34,7 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Stage 1179 labour clearing at concrete wage `2`, as in Stage 1650.
 
-**Status: PARTIAL (BRIDGE). Obstruction characterised; path identification NOT closed — a dated-share equilibrium replacing constant `e.s` is still required.**
+**Status: PARTIAL (BRIDGE). Obstruction characterised; path identification NOT closed -- a dated-share equilibrium replacing constant `e.s` is still required.**
 -/
 
 namespace PathIdentification1650

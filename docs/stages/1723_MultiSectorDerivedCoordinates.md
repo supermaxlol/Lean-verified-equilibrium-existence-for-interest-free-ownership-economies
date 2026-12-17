@@ -1,4 +1,4 @@
-# Stage 1723 — MultiSectorDerivedCoordinates
+# Stage 1723 -- MultiSectorDerivedCoordinates
 
 # Multi-sector restated in derived coordinates (Stage 1723)
 

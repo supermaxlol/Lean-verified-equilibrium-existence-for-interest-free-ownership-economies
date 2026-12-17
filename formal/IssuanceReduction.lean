@@ -1,6 +1,6 @@
 import PathUniquenessNoIssuance
 
-/-! Stage 568 (draft): the stage-364 equilibrium with issuance in cohort form (open-problems finding 41, link (a)).
+/-! Stage 568: the stage-364 equilibrium with issuance in cohort form (open-problems finding 41, link (a)).
 
 Stage 389 (`eq_to_fix`) reduces the stage-364 equilibrium to a fixed-point system when there is no issuance (`g = 0`).
 Here the same reduction is done for **any** `g` (with `1 + g ≠ 0`). Write `ρ = rho (rr γ Q)` for the return path,

@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 716 (draft): resale of units of hidden quality (lemons; 701/710's open item).
+/-! Stage 716: resale of units of hidden quality (lemons; 701/710's open item).
 
 701/710 treat installed units as identical to new ones. Here installed units differ in quality `v_k` (what the unit
 is worth to its holder), which the holder knows and a buyer does not. A buyer pays for the AVERAGE quality of the

@@ -1,6 +1,6 @@
 import OverlapUniqueness
 
-/-! Stage 728 (draft): why reserve income breaks the planner route to equilibrium (A3, 713's open item).
+/-! Stage 728: why reserve income breaks the planner route to equilibrium (A3, 713's open item).
 
 Without income, a log (Kelly) household's spending at its reservation prices is exactly its savings
 (`Σ_j u_j · resv_j = S`, OverlapUniqueness/`resv_budget`), because `Σ_s π_s W_s / W_s = 1`. That identity is what

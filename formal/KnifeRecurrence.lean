@@ -1,7 +1,7 @@
 import KnifeWindow
 import KnifeReturn
 
-/-! Stage 627 (draft): recurrence for every finite-state knife edge (Chung–Fuchs for finitely many moves).
+/-! Stage 627: recurrence for every finite-state knife edge (Chung–Fuchs for finitely many moves).
 
 Setting of stage 594: i.i.d. periods with finitely many states `Sx`, one-period log ratio `f : Sx → ℝ` with mean
 zero and some move `f s ≠ 0` of positive probability. Stages 603/604/609 (lattice moves) and 617 (an incommensurate

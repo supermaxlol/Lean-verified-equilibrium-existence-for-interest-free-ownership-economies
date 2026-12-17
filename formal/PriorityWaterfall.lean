@@ -1,6 +1,6 @@
 import CreditorPriority
 
-/-! Stage 419 (draft): any number of creditor classes; priority versus pro rata.
+/-! Stage 419: any number of creditor classes; priority versus pro rata.
 
 Stage 416 had two creditors. Here a list of claims `P₁, P₂, …` (most senior first) is paid
 from capacity `r ≥ 0` by absolute priority: each class takes `min Pₖ (what is left)` and

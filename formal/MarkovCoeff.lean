@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 733 (draft): the value coefficient for `ρ ≠ 0` under RANDOM (Markov) reaction (719/725/732's open item).
+/-! Stage 733: the value coefficient for `ρ ≠ 0` under RANDOM (Markov) reaction (719/725/732's open item).
 
 With CRRA/EIS utility and a Markov environment `e`, the root coefficient (725's `Bseq`, `A_n = B_n^{1−ρ}`) obeys
 `B_{n+1}(e) = 1 + M_e(B_n)`, where `M_e` is the discounted certainty equivalent of next period's coefficient

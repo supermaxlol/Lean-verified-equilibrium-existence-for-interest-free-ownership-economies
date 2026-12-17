@@ -1,6 +1,6 @@
 import RedundantFirms
 
-/-! Stage 559 (draft): the law of one price from a household optimum.
+/-! Stage 559: the law of one price from a household optimum.
 
 Stage 555 assumes the law of one price. Here a household values final payoffs and leftover cash, more of either being
 strictly better, and chooses firm shares within its budget. If it is at an optimum at prices `q`:

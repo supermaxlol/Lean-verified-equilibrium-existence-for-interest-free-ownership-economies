@@ -1,6 +1,6 @@
 import UnequalSaving
 
-/-! Stage 542 (draft): the increasing-differences condition of stage 534 can fail.
+/-! Stage 542: the increasing-differences condition of stage 534 can fail.
 
 Stage 534 finds a foreseen majority rate when every voter's favourite rises with the anticipated rate, and checks
 that by strictly increasing differences (`ForeseenMedian.fav_mono`). We test this in the simplest special case of

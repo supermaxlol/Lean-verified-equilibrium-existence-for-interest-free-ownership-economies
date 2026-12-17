@@ -1,6 +1,6 @@
 import ClaimsCycle
 
-/-! Stage 782 (draft): delayed payment and strategic filing in the claims pool (685's remaining items).
+/-! Stage 782: delayed payment and strategic filing in the claims pool (685's remaining items).
 
 The pool of stage 502 pays allowed claims in full when the fund covers them and pro rata otherwise (`frac`). Here an
 unpaid part is not dropped: it is carried as a backlog and claimed again next period, and the unspent fund is carried

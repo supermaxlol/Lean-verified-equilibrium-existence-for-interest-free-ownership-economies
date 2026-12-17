@@ -1,6 +1,6 @@
 import KnifeErgodic
 
-/-! Stage 636 (draft): Atkinson's recurrence theorem — the dependent Chung–Fuchs.
+/-! Stage 636: Atkinson's recurrence theorem — the dependent Chung–Fuchs.
 
 `f` ergodic for a probability `μ`, `φ` integrable with `∫ φ = 0`. Then for a.e. `x`, for every `δ > 0`,
 `|∑_{k<n} φ (f^[k] x)| < δ` for infinitely many `n`. No independence anywhere.

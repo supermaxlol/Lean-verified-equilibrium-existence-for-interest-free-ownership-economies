@@ -105,7 +105,7 @@ Stage 1033 (`ReserveExit.fireStay`, `run_incentive`,
 stability statement and the exhibit are proved as stated; the
 menu, payoff channels, shares, floor maintenance and (outside
 the illiquidity leg) the exit cost are supplied primitives, as
-in Stages 1264–1270 and 1303. Integrated in the integrated library, compiled in the library; CI is
+in Stages 1264–1270 and 1303. Integrated; CI is
 the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 

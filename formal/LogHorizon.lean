@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 670 (draft): saving with a long horizon (510's limit "utility looks one period ahead").
+/-! Stage 670: saving with a long horizon (510's limit "utility looks one period ahead").
 
 Stages 509/510/517 let a household value consumption now and the log certainty equivalent of wealth next period,
 `log c + γ E log W'`. Here the household plans over `n` further periods with discount factor `β > 0`:

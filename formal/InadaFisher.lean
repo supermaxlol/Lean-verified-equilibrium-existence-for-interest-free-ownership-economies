@@ -1,6 +1,6 @@
 import MixedFisher
 
-/-! Stage 668 (draft): the Inada argument for 661 with risk aversion below one.
+/-! Stage 668: the Inada argument for 661 with risk aversion below one.
 
 Stage 661 assumed the certainty equivalent `M k` has a supergradient and directional derivatives at EVERY holding of
 positive value. For CRRA with risk aversion below one (661's `δ ∈ (−1, 0)`) this fails: a holding can have positive

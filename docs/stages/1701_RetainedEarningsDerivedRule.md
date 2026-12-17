@@ -1,4 +1,4 @@
-# Stage 1701 — RetainedEarningsDerivedRule
+# Stage 1701 -- RetainedEarningsDerivedRule
 
 # Retained-earnings derived rule (Stage 1701)
 

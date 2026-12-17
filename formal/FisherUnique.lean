@@ -1,6 +1,6 @@
 import MixedFisher
 
-/-! Stage 662 (draft): uniqueness in the markets of stages 659 and 661.
+/-! Stage 662: uniqueness in the markets of stages 659 and 661.
 
 Stage 659 (risk neutral) and 661 (mixed risk attitudes) built an equilibrium from the Eisenberg–Gale maximiser and
 left uniqueness open. Here `Eqm B M x q` is ANY competitive equilibrium (prices positive, markets clear, budgets

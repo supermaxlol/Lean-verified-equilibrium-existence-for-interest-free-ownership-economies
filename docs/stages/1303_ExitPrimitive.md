@@ -3,7 +3,7 @@
 Label: **PARTIAL** (definitions + band characterisation proved as
 stated; exit cost and arrangement values supplied primitives).
 18 declarations, each with qualified `#print axioms`.
-Module: `ExitPrimitive.lean` (draft; CI compiles the integrated library).
+Module: `ExitPrimitive.lean` (integrated; CI compiles the library).
 
 ## Question
 

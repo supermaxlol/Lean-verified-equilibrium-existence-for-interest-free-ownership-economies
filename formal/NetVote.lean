@@ -1,6 +1,6 @@
 import CombinedLoop
 
-/-! Stage 705 (draft): votes on net-of-cost incomes (702's open item).
+/-! Stage 705: votes on net-of-cost incomes (702's open item).
 
 In 691/702 the incomes compared in each project's control vote count installed payoff GROSS of operating cost and of
 outside claims. Owners actually receive `max(payoff − oc, 0) · (1 − ω_j) · H h j` (690/700). Here the vote compares

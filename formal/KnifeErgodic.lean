@@ -1,6 +1,6 @@
 import KnifeBirkhoff
 
-/-! Stage 635 (draft): the ergodic law of large numbers for dependent (stationary ergodic) returns.
+/-! Stage 635: the ergodic law of large numbers for dependent (stationary ergodic) returns.
 
 (i)   `ergodic_average`: if `f` is ergodic for a probability `μ` and `φ` is integrable, the time averages of `φ`
       converge a.s. to the constant `∫ φ dμ`. (634 gives the limit `μ[φ | invariants f]`; it is `f`-invariant,

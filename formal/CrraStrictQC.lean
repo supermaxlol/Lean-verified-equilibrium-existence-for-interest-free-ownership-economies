@@ -1,7 +1,7 @@
 import PriceUnique
 import StrictPoolCRRA
 
-/-! Stage 675 (draft): CRRA certainty equivalents satisfy stage 674's `StrictQC`, so CRRA Fisher markets with
+/-! Stage 675: CRRA certainty equivalents satisfy stage 674's `StrictQC`, so CRRA Fisher markets with
 independent payoffs have unique holdings and unique prices. This removes the one on-paper step of 674.
 
 Holdings `z` pay `pay R z s = Σ_j R s j z_j` in state `s`. The value `M k z` is a certainty equivalent:

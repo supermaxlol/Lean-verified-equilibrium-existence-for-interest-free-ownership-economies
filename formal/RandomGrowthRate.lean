@@ -2,7 +2,7 @@ import StationaryDependent
 import KnifeErgodic
 import UnequalGrowth
 
-/-! Stage 642 (draft): the exact long-run growth rate with state-varying output and incomplete pooling.
+/-! Stage 642: the exact long-run growth rate with state-varying output and incomplete pooling.
 
 Stage 522 (`UnequalGrowth`) proved the exact rate `log λ` only when output per unit is the same in every state, and
 otherwise only the bounds `β_min (w + σ₀) ≤ factor ≤ β_max (w + σ₀)`, noting that "the exact rate is then a growth

@@ -2,7 +2,7 @@ import KellyClosed
 import EqFloors
 import EquilibriumContinuity
 
-/-! Stage 729 (draft): continuity of unique period equilibria from primitives (B3 wiring: 722 + 724 + 651).
+/-! Stage 729: continuity of unique period equilibria from primitives (B3 wiring: 722 + 724 + 651).
 
 Parameters `τ ∈ T` move beliefs, payoffs and savings continuously. Under 724's uniform bounds (positive floors on
 savings, beliefs and the covering payoff `r0`; ceilings on payoffs, total savings and costs; floors on slopes and

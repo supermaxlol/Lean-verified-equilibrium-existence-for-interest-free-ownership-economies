@@ -1,7 +1,7 @@
 import IncomeMultiplier
 import FixedPointTheorems.brouwer
 
-/-! Stage 737 (draft): the Negishi weight fixed point for reserve income (D1, 728's open item).
+/-! Stage 737: the Negishi weight fixed point for reserve income (D1, 728's open item).
 
 728 showed that with a state-independent income term `y > 0` a household facing income-adjusted reservation prices
 spends only the share `phi < 1` of its savings, so the planner weight `S` must be replaced by a weight `w` with

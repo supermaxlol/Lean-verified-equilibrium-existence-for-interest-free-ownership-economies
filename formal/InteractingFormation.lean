@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 231 (draft): interacting multi-issue funded formation.
+Stage 231: interacting multi-issue funded formation.
 
 `J` issues clear *jointly*: issue `j`'s excess demand `z p j` depends on the whole price
 vector `p` (shared household budgets, cross-price interaction). Gale–Nikaido–Debreu (the

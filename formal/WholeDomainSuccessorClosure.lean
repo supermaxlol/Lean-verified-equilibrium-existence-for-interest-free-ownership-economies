@@ -166,7 +166,7 @@ and Stage 1322's admissible domain, which are drafts not yet
 in the landed tree, so this stage is stated on the Stage
 1254/1256 endogenous state; and finite-horizon existence
 from the kernel as a headline theorem (Stage 1326, fed by
-`equilibrium_from_kernel`). Integrated in the integrated library, compiled in the library; CI is
+`equilibrium_from_kernel`). Integrated; CI is
 the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 

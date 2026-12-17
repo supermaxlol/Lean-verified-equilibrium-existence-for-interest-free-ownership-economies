@@ -1,7 +1,7 @@
 import ShareForgetting
 import IntermittentContrib
 
-/-! Stage 612 (draft): a stationary share distribution when every household contributes (Letac's backward
+/-! Stage 612: a stationary share distribution when every household contributes (Letac's backward
 iteration).
 
 The share step is `F a x = next x (g a) (e a)`, for states `a ∈ A`, with `0 ≤ g a ≤ G`, `e a ≥ ε > 0` and

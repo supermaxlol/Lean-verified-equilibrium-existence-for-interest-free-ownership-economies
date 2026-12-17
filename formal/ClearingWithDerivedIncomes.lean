@@ -24,7 +24,7 @@ uniqueness of price/quantity/spending, and a claim price clearing
 exactly the goods-investment quantity hold simultaneously
 (`clearing_identities`, `clearing_regimes`,
 `clearing_price_unique`, `joint_clearing_consistent`,
-`clearing_existence_uniqueness`) — and at the same state derived
+`clearing_existence_uniqueness`) -- and at the same state derived
 dividend income aggregates to the capital share of output with
 rent and wage positive (Stage 1248 `wage_rent_consistency`), so
 the income feeding household spending in clearing is derived
@@ -45,9 +45,9 @@ from ownership, not supplied.
 | Clearing tuple existence from primitives | Not here; supplied hypothesis, M50 |
 
 **NEGATIVE.** `binding_price_not_slack_pin_NEGATIVE`: a binding
-tuple is not cleared by the slack unit-cost pin — Stage 1174
+tuple is not cleared by the slack unit-cost pin -- Stage 1174
 `JointClearing` at the same coordinates would force price to unit
-cost, contradicting binding — and every other clearing tuple has
+cost, contradicting binding -- and every other clearing tuple has
 the same price, quantity and spending.
 
 **Non-vacuity.** `witness_concrete`: Stage 1320

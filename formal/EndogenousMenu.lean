@@ -1,6 +1,6 @@
 import PooledLoop
 
-/-! Stage 682 (draft): the menu of projects is determined by the loop.
+/-! Stage 682: the menu of projects is determined by the loop.
 
 In stages 507–681 the set of projects `J` is fixed. Here the projects open at a date are a function of installed
 capacity: `Av X ⊆ J`. The date's setup is `P X`, a stage-507 setup on the projects in `Av X` only. The period is

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 237 (draft): Second Welfare Theorem — separating-hyperplane core.
+Stage 237: Second Welfare Theorem — separating-hyperplane core.
 
 The novel step of the SWT: given the aggregate strictly-preferred set `B` (convex, open,
 nonempty — from convex preferences and continuity) and the efficient aggregate `Ω ∉ B`

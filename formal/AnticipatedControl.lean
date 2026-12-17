@@ -1,6 +1,6 @@
 import OverlapHeteroExistence
 
-/-! Stage 514 (draft): prices that anticipate how projects will be run.
+/-! Stage 514: prices that anticipate how projects will be run.
 
 In stage 501 unit holders vote on designs after prices are set, and prices do not anticipate the vote. Here each
 project can be run under any mixture of finitely many designs `D t` (stage 501 is the case of two designs), households

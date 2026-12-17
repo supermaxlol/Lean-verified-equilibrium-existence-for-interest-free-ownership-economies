@@ -1,6 +1,6 @@
 import InvestmentGrowth
 
-/-! Stage 503 (draft): households that foresee the pool.
+/-! Stage 503: households that foresee the pool.
 
 Common beliefs `π`. Portfolio payoffs are pooled at rate `τ`: household `h` keeps `1 − τ` of its payoff and
 receives `τ/N` of all payoffs. Each household knows this, counts its own effect on the pool and takes

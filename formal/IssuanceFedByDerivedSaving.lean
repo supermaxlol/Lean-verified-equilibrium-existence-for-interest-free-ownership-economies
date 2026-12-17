@@ -17,12 +17,12 @@ Roadmap Closure 1667--1716, Milestone 46, Stage 1673:
 
 Stage 1638 joined issuance supply to the derived aggregate share
 but kept the supplied `e.κ` in the next-shares leg. This stage
-closes that leg: under the named identifications — supplied share
+closes that leg: under the named identifications -- supplied share
 equals the derived share at aggregate patience (`hsid`, Stage
 1670 object) and supplied fractions equal patience weights
 (`hκid : e.κ = par.βi`, Stage 1668 derived fractions, with
 `par.κ = weightsOf par` at log curvature so Stage 1318
-`kappa_pinned` applies at the equilibrium tuple) — settled
+`kappa_pinned` applies at the equilibrium tuple) -- settled
 issuance at full sale equals investment, clears at the unit
 price, delivers next shares by the saving step at the derived
 fractions, and equals the derived share of output. The compute

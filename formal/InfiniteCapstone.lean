@@ -131,7 +131,7 @@ over.
 **Status: PARTIAL.** Restricted model: slack price at unit
 cost, identical operator technology, fixed menu, supplied
 stationary point and basin, grant-regime ownership leg.
-Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** A complete economy; existence at general

@@ -116,7 +116,7 @@ Stage 1238 (governance ranges inside the domain).
 **Status: PARTIAL.** Fixed-rule equilibrium and value composed
 with Stage 1256 path existence at the singleton menu, under a
 closed good set there as a named hypothesis; selection-dependent
-values; payoff channels supplied. Integrated in the integrated library, compiled in the library; CI is
+values; payoff channels supplied. Integrated; CI is
 the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 

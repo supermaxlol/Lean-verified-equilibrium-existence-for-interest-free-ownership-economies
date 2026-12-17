@@ -1,6 +1,6 @@
 import CorrelatedFailure
 
-/-! Stage 596 (draft): correlated failure pricing with many households of different wealth.
+/-! Stage 596: correlated failure pricing with many households of different wealth.
 
 Stage 595 prices several projects with correlated failures for one representative log household. Here there are
 finitely many households `i` with wealth `w i > 0`, total `W = ∑ w i`, the same beliefs `p` and log utility.

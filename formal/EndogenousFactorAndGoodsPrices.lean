@@ -154,7 +154,7 @@ chosen labour, rent distribution, dynamics.
 **Not claimed.** That the basket is chosen by households, that
 relative prices equal any market outcome with substitution
 between inputs (requirements `a` are fixed proportions), or
-any number about a real economy. Integrated in the integrated library, compiled in the library; CI
+any number about a real economy. Integrated; CI
 compiles the integrated library.
 -/
 

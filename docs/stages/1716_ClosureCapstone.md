@@ -1,4 +1,4 @@
-# Stage 1716 — ClosureCapstone
+# Stage 1716 -- ClosureCapstone
 
 # Closure capstone (Stage 1716)
 

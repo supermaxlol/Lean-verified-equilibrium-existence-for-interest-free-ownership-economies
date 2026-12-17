@@ -1,7 +1,7 @@
 import EISPlan
 import EISBox
 
-/-! Stage 676 (draft): long-horizon saving for any elasticity of intertemporal substitution and any homogeneous
+/-! Stage 676: long-horizon saving for any elasticity of intertemporal substitution and any homogeneous
 certainty equivalent (670's open item "other utilities"; 670/671 covered log utility only).
 
 The household has recursive (Epstein–Zin) preferences with power felicity `U ρ c = c^ρ / ρ`

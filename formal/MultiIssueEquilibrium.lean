@@ -1,7 +1,7 @@
 import FixedPointTheorems.brouwer
 import JointProduction
 
-/-! Stage 414 (draft): joint same-date equilibrium of several issues.
+/-! Stage 414: joint same-date equilibrium of several issues.
 
 Stage 408 proved joint equilibrium of production and ownership demand for one issue, by the
 intermediate value theorem. With several issues at once, demand for one issue can depend on

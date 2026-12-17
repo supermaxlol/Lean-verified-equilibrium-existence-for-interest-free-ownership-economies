@@ -1,7 +1,7 @@
 import PathUniquenessGeneral
 
 /-!
-# Stage 398 (draft): nondegeneracy of the no-issuance fixed point
+# Stage 398: nondegeneracy of the no-issuance fixed point
 
 Gap B (issuance with heterogeneous patience), step (i) of the small-issuance argument
 (NOTES finding 52). At the unique fixed point `ρ` of the stage-364 system with no issuance,
@@ -32,7 +32,7 @@ noncomputable def dG (N : ℕ) (π b : H → ℝ) (ρ X : ℕ → ℝ) (t : ℕ)
     - Tc N (fun k => b h ^ k) ρ t * Tc N (fun k => b h ^ k) X 0
         / Tc N (fun k => b h ^ k) ρ 0 ^ 2)
 
-/-- **Stage 398 (draft).** The linearised no-issuance system is nonsingular: any direction
+/-- **Stage 398.** The linearised no-issuance system is nonsingular: any direction
 `X` with `X 0 = 0` solving `p ρ_t^p X_t = ρ_t · dG_t(X)` for `1 ≤ t ≤ N` is zero. -/
 theorem lin_kernel_zero (N : ℕ) (π b : H → ℝ) (hbpos : ∀ h, 0 < b h) (hπ : ∀ h, 0 ≤ π h)
     (κ : ℝ) (hκ0 : 0 < κ) (hκ1 : κ < 1)

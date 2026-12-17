@@ -1,4 +1,4 @@
-# Stage 1707 — CommonCorrespondence
+# Stage 1707 -- CommonCorrespondence
 
 # Common correspondence legs (Stage 1707)
 

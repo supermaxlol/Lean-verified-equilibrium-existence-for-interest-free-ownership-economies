@@ -1,4 +1,4 @@
-# Stage 414 (draft): joint equilibrium of several issues
+# Stage 414: joint equilibrium of several issues
 
 Status: PARTIAL
 

@@ -2,7 +2,7 @@
 
 Label: **PARTIAL**, principal NEGATIVE.
 14 declarations, each with qualified `#print axioms`.
-Module: `GovernanceExit.lean` (draft; CI compiles the integrated library —
+Module: `GovernanceExit.lean` (draft; CI compiles the integrated library --
 local oleans cover only a few modules, import chain not built).
 
 ## Question

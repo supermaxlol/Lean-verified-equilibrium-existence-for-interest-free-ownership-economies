@@ -1,6 +1,6 @@
 import SelectProfile
 
-/-! Stage 721 (draft): a GREATEST foreseen profile (707's "symmetric, on paper" item).
+/-! Stage 721: a GREATEST foreseen profile (707's "symmetric, on paper" item).
 
 Reflection `τ ↦ 1 − τ` swaps the two median conditions: "at least half the weight has favourite ≤ m" for the
 reflected favourites `1 − t` at `1 − m` is "at least half the weight has favourite ≥ m" for `t` at `m`

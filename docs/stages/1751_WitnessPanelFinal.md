@@ -1,4 +1,4 @@
-# Stage 1751 — WitnessPanelFinal
+# Stage 1751 -- WitnessPanelFinal
 
 # Witness panel, final (Stage 1751)
 

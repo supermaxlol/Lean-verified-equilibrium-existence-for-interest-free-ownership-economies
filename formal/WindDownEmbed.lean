@@ -1,7 +1,7 @@
 import EndogenousCycle
 import CycleLifecycle
 
-/-! Stage 649 (draft): the wind-down branch of stage 538 embedded in the equilibrium economy.
+/-! Stage 649: the wind-down branch of stage 538 embedded in the equilibrium economy.
 
 Stages 538 and 543 left OPEN "the wind-down branch needs project failure in stage 524". Stage 524 is built on the
 stage-491 economy (`EndogenousCycle.Economy`, via `eco P`), whose payoffs only need `0 ≤ R s j`, so individual

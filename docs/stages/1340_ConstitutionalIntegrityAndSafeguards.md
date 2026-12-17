@@ -1,7 +1,7 @@
 # Stage 1340: ConstitutionalIntegrityAndSafeguards
 
 **Status: PARTIAL.** Draft only, separate from the programme;
-integrated in v2.32, not compiled locally (no local oleans — CI is
+integrated in v2.32, not compiled locally (no local oleans -- CI is
 the integrated library build).
 
 ## Target

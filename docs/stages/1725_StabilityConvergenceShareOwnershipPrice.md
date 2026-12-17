@@ -1,4 +1,4 @@
-# Stage 1725 — StabilityConvergenceShareOwnershipPrice
+# Stage 1725 -- StabilityConvergenceShareOwnershipPrice
 
 # Stability and convergence: saving share, ownership, price (Stage 1725)
 

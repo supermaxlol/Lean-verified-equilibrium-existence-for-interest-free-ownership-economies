@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 248 (draft): continuous profit-maximizing firm supply over a production set
+Stage 248: continuous profit-maximizing firm supply over a production set
 (② application — finishes the endogenous-`η` capstone properly).
 
 A firm maximizing profit `p·y − Cost y` (strictly concave in `y`, e.g. strictly convex cost)

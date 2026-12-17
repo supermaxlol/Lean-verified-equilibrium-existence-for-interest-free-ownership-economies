@@ -1,4 +1,4 @@
-# Stage 1677 — PatienceScaleInvariance
+# Stage 1677 -- PatienceScaleInvariance
 
 # Patience scale invariance (Stage 1677)
 

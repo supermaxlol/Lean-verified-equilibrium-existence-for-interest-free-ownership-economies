@@ -1,6 +1,6 @@
 import Reserves
 
-/-! Stage 690 (draft): operating costs on installed units.
+/-! Stage 690: operating costs on installed units.
 
 In stages 678–689 an installed unit pays its full payoff `netT s j` every period at no running cost; it only
 depreciates. Here every installed unit of project `j` that runs in state `s` uses up the operating cost `oc s j ≥ 0`

@@ -1,6 +1,6 @@
 import PathUniquenessGeneral
 
-/-! Stage 566 (draft): the no-issuance system is nondegenerate (open-problems finding 52 (i)).
+/-! Stage 566: the no-issuance system is nondegenerate (open-problems finding 52 (i)).
 
 At `e = 0` the cohort system of stage 565 is `ρ t ^ p = ∑_j π j T_j(t)/T_j(0)` (`t = 1..N`), where
 `T_j(t) = ∑_{t ≤ k ≤ N} B_j^k ρ k`, after merging households of equal patience into classes `j < m` with patience

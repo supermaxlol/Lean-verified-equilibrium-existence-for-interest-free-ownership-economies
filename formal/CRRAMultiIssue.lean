@@ -1,7 +1,7 @@
 import BeyondLogUniqueness
 import IncompleteMarketsExistence
 
-/-! Stage 426 (draft): CRRA households in the stage-414 multi-issue equilibrium.
+/-! Stage 426: CRRA households in the stage-414 multi-issue equilibrium.
 
 Stage 414 proved existence of a joint equilibrium of several issues (Brouwer) under three
 conditions on aggregate demand: continuity, a spending bound, and excess demand at the lowest

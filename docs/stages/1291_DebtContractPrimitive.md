@@ -2,8 +2,7 @@
 
 Label: **PARTIAL** (payoff-shape lemmas proved as stated).
 33 declarations, each with `#print axioms` (qualified names).
-Module: `DebtContractPrimitive.lean` (draft; CI is first
-compiler — no oleans for the import chain locally).
+Module: `DebtContractPrimitive.lean` (integrated; CI compiles the library).
 
 ## Question
 

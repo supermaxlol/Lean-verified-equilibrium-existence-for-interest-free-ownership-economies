@@ -1,6 +1,6 @@
 import ContinuousRevealed
 
-/-! Stage 763 (draft): CONCAVE utilities for equilibrium data (Gap D, concave variant).
+/-! Stage 763: CONCAVE utilities for equilibrium data (Gap D, concave variant).
 
 Stages 606, 637, 647 and 648 decompose any excess demand `z` on the `ε`-interior of the price cap
 into Debreu trades `x_k(p) = w_k(p) (e_k − p_k p)` and rationalise each trade by a monotone,

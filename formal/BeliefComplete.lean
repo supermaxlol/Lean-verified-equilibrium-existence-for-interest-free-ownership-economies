@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 597 (draft): households with different beliefs, complete state claims.
+/-! Stage 597: households with different beliefs, complete state claims.
 
 Stages 595–596 price correlated projects when all households share the same beliefs. Here households disagree. There
 is one claim for each state `s` (paying one unit in `s`, nothing otherwise), so markets are complete; aggregate

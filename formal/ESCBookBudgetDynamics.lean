@@ -119,7 +119,7 @@ the constitution), event truth and dispute outcomes remain supplied
 — metering truth is open, and the false-settled leg is priced, not
 eliminated — and the successor serviceable slice is an interface
 field whose generation from dispatch and replacement is Stage
-1250/1254 content. Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
+1250/1254 content. Integrated; CI compiles the library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** That recognition is truth; that `ψ` is derived

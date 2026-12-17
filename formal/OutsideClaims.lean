@@ -1,6 +1,6 @@
 import OperatingCost
 
-/-! Stage 700 (draft): outside claims on installed output (680/690 open item).
+/-! Stage 700: outside claims on installed output (680/690 open item).
 
 In 680–690 installed units pay their whole operating cash flow to their owners. 507's outside claimants (`paidT`)
 are paid on NEW units only. Here each project `j` also owes outside claimants the share `ω_j ∈ [0,1]` of its

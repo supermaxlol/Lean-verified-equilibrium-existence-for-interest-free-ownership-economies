@@ -1,7 +1,7 @@
 # Stage 1284: stochastic capstone — general CRRA under shocks assembled
 
 **Label: PARTIAL** (assembly of PARTIAL stages). Module:
-`formal/StochasticCapstone.lean` (draft at `drafts/1284/`).
+`formal/StochasticCapstone.lean` (integrated).
 Milestone 6 capstone; depends on 1277–1283, regression to 1196,
 1256, 1270. Design: `STAGE_1277_1284_DESIGN.md` §1284.
 

@@ -1,7 +1,7 @@
 import KnifeLevy
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
-/-! Stage 617 (draft): arbitrarily small windows for incommensurate knife edges (the window half of Chung–Fuchs
+/-! Stage 617: arbitrarily small windows for incommensurate knife edges (the window half of Chung–Fuchs
 for walks with finitely many moves).
 
 Stage 603 showed that with incommensurate moves the knife-edge ratio never returns exactly to its start. Left OPEN

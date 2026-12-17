@@ -1,7 +1,7 @@
 import NegishiContinuity
 import NegishiIncome
 
-/-! Stage 780 (draft): overlapping payoffs with utilities outside the CRRA class (490's open item).
+/-! Stage 780: overlapping payoffs with utilities outside the CRRA class (490's open item).
 
 Stages 490 (log), 504 (RRA > 1), 512 (RRA < 1) and 516 (mixed CRRA) all rest on homotheticity: the planner weight
 is the household's savings. Here household `h` has expected utility `Σ_s π_hs v_h(W_hs)` with

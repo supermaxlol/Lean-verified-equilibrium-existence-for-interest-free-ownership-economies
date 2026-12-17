@@ -65,7 +65,7 @@ restates leg 5's escape obstruction as the gate's sharpest form:
 ranking the equilibria (Stage 1727) does not move the economy.
 
 **Non-vacuity.** `witness_concrete`: the negatives coexist with
-inhabited positive content — Stage 1388 witness market clears at
+inhabited positive content -- Stage 1388 witness market clears at
 `20`, and Stage 1305 witness has both equilibria with payoffs
 `10` against `13`.
 

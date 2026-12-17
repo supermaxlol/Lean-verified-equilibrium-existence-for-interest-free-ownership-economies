@@ -1,6 +1,6 @@
 import CrraOverlap
 
-/-! Stage 602 (draft): how failure is priced with different beliefs, different risk aversions and incomplete markets.
+/-! Stage 602: how failure is priced with different beliefs, different risk aversions and incomplete markets.
 
 Stages 595–599 give closed-form prices for correlated failure when households share beliefs and risk aversion.
 Stages 516/524 (with storage, 601) give existence with different beliefs `π_h`, different relative risk aversions

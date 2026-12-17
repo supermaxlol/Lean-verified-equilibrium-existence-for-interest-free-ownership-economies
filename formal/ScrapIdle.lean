@@ -1,6 +1,6 @@
 import OperatingCost
 
-/-! Stage 777 (draft): scrapping idle units (closes 690's scrapping item).
+/-! Stage 777: scrapping idle units (closes 690's scrapping item).
 
 In 690 a unit that stands idle in the realised state (its payoff does not cover its operating cost) still only
 depreciates at `d_j` and may run again later. Here a share `ρ_j ∈ [0, 1]` of the units of project `j` that stand

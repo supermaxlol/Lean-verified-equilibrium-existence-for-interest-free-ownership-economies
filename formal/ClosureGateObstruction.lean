@@ -21,7 +21,7 @@ distribution (1670), transition labour (1671), generated returns
 (1672), issuance fed by derived saving (1673), the ownership
 successor at derived `κ` (1674) and clearing with derived
 incomes (1675). This gate assembles, as one proved theorem, the
-exact obstructions that survive M46 — the list M47--M50 must
+exact obstructions that survive M46 -- the list M47--M50 must
 close, each leg proved from named base theorems, none merely
 asserted:
 

@@ -1,4 +1,4 @@
-# Stage 1693 — ComputePriceGeneral
+# Stage 1693 -- ComputePriceGeneral
 
 # Compute price general (Stage 1693)
 

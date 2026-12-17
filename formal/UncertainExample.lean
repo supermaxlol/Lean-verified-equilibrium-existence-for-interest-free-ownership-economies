@@ -1,7 +1,7 @@
 import MultiPeriodTrace
 import GovernanceWelfare
 
-/-! Stage 434 (draft): exact example under uncertainty with alternative governance rules.
+/-! Stage 434: exact example under uncertainty with alternative governance rules.
 
 Same economy as stage 423: households (5, 0), (3, 5), (2, 5) units of farm and workshop, 10
 units each, outputs (2, 1), farm reserve 1, pool resources 6 at date 2. Date 1 is normal and

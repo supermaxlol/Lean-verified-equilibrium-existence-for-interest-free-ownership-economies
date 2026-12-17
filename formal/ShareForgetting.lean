@@ -1,6 +1,6 @@
 import ContribContraction
 
-/-! Stage 611 (draft): with every household contributing, shares forget their start geometrically, on every path,
+/-! Stage 611: with every household contributing, shares forget their start geometrically, on every path,
 for ANY bounded returns.
 
 Stage 608 bounds each ratio of ratios after one step by `B = (1 + θ̄(M − 1))/(1 − θ̄(1 − m))`, where

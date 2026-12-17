@@ -3,10 +3,7 @@
 Label: **PARTIAL**, principal NEGATIVE.
 29 declarations (15 theorems), each with `#print axioms`
 (qualified names).
-Module: `DefaultFragility.lean` (draft; CI is first
-compiler — no oleans for the import chain locally, and
-`DebtContractPrimitive` is itself a Stage 1291 draft until
-integrated).
+Module: `DefaultFragility.lean` (integrated; CI compiles the library).
 
 ## Question
 

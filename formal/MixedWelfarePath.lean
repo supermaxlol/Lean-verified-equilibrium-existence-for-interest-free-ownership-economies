@@ -1,6 +1,6 @@
 import MixedPayoutFeedback
 
-/-! Stage 464 (draft): the welfare path under mixed payout rules.
+/-! Stage 464: the welfare path under mixed payout rules.
 
 In stage 463's dynamic (fraction `lam` of output to contributors, `1 − lam` pro rata to
 holdings), household `i` keeps `k_i = lam + (1−lam)x_i` of what its contribution produces. Total

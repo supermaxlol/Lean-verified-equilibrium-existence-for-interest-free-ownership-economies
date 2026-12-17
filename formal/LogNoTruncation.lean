@@ -1,6 +1,6 @@
 import FiniteHorizonOpt
 
-/-! Stage 735 (draft): log rewards WITHOUT truncating the consumption rate (708/726's open item).
+/-! Stage 735: log rewards WITHOUT truncating the consumption rate (708/726's open item).
 
 726 needed continuous rewards, so log utility was handled only with the consumption rate kept in `[δ, 1 − δ]`.
 Here no truncation. Per-period consumption `c x a ≥ 0` and terminal wealth `gT x ≥ 0`, continuous, over the FULL

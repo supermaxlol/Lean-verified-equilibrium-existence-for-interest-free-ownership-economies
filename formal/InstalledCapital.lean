@@ -1,6 +1,6 @@
 import EndogenousCycle
 
-/-! Stage 678 (draft): installed capital carried across periods (the missing joint of the v2.9 loop plan).
+/-! Stage 678: installed capital carried across periods (the missing joint of the v2.9 loop plan).
 
 In stage 491 every period re-forms the economy from scratch: what households finance this period is gone next
 period, and cashflows reach the next round only through savings. Here capacity persists.

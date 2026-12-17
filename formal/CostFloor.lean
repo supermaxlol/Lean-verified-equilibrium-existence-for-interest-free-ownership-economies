@@ -1,6 +1,6 @@
 import IncomeFloor
 
-/-! Stage 709 (draft): the investment floor when EVERY project has positive unit cost (688's open item).
+/-! Stage 709: the investment floor when EVERY project has positive unit cost (688's open item).
 
 688 derived the floor on new capacity from a COSTLESS project (`c_{j0} = 0`) and recorded the all-positive-cost case
 as holding "only above a threshold": the worry was that at low savings prices fall to cost and investment stops.

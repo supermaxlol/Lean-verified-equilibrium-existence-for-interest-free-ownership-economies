@@ -1,4 +1,4 @@
-# Stage 1761 — ContinuumLimitIdentification
+# Stage 1761 -- ContinuumLimitIdentification
 
 # Continuum limit identification (Stage 1761)
 

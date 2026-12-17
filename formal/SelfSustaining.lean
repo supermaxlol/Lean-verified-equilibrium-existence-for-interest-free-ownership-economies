@@ -1,6 +1,6 @@
 import PooledLoop
 
-/-! Stage 687 (draft): when the loop sustains itself.
+/-! Stage 687: when the loop sustains itself.
 
 "Self-sustaining" (LOOP_PLAN): along every path, total savings and installed capacity stay bounded away from zero
 (the economy never dies out) and total savings stay bounded (it never explodes without real growth).

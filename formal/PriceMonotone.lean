@@ -1,6 +1,6 @@
 import FailurePricing
 
-/-! Stage 558 (draft): the price of a risky project rises with its success probability.
+/-! Stage 558: the price of a risky project rises with its success probability.
 
 Stage 556 finds a clearing price `q ∈ (0, π X)` for a project that fails with probability `1 − π`. Here:
 

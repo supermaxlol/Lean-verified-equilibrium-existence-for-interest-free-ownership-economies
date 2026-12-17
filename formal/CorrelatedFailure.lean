@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 595 (draft): pricing several projects whose failures are correlated.
+/-! Stage 595: pricing several projects whose failures are correlated.
 
 Stage 556 prices one project with two outcomes; stage 562 notes that several projects with correlated failures remain
 open. Here: a finite set of states `S` with probabilities `p`, a finite set of projects `J`, project `j` paying

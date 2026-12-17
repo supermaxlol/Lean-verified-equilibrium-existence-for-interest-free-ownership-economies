@@ -1,7 +1,7 @@
 import EquilibriumContinuity
 import FixedPointTheorems.kakutani
 
-/-! Stage 672 (draft): the market step when saving depends on prices (669's open item; 517's EIS ≠ 1 limit at the
+/-! Stage 672: the market step when saving depends on prices (669's open item; 517's EIS ≠ 1 limit at the
 market level).
 
 Households `k` have incomes `y k > 0`. At budgets `B` (what each saves), the issue market is a Fisher market

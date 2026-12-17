@@ -1,7 +1,7 @@
 import WealthSplit
 import CorrelatedCRRA
 
-/-! Stage 599 (draft): CRRA correlated failure pricing with households of different wealth.
+/-! Stage 599: CRRA correlated failure pricing with households of different wealth.
 
 Stage 598 prices correlated projects for one representative CRRA household (`c^e / e`, `e = 1 − γ`). Here there are
 households of any wealth `w > 0` (total `W`) with the same `γ` and the same beliefs. Because CRRA utility is

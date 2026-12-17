@@ -1,6 +1,6 @@
 import ConcaveRevealed
 
-/-! Stage 783 (draft): concave utilities for continuous excess demand, up to any precision (Gap D, concave variant).
+/-! Stage 783: concave utilities for continuous excess demand, up to any precision (Gap D, concave variant).
 
 Stage 763 (`ConcaveRevealed`) decomposes an excess demand `z` on the `ε`-interior `P` of the price cap into trades
 of consumers with continuous, monotone, CONCAVE utilities when `z` is Lipschitz on `P`. Here `z` is only continuous.

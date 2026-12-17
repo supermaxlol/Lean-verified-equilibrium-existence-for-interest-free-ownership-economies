@@ -1,4 +1,4 @@
-# Stage 1708 — JointExistenceKernel
+# Stage 1708 -- JointExistenceKernel
 
 # Joint existence from the kernel (Stage 1708)
 

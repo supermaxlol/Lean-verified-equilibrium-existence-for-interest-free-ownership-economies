@@ -1,4 +1,4 @@
-# Stage 1719 — EntryExitJoint
+# Stage 1719 -- EntryExitJoint
 
 # Entry/exit, joint (Stage 1719)
 

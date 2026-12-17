@@ -1,4 +1,4 @@
-# Stage 1762 — BankingReentryNegative
+# Stage 1762 -- BankingReentryNegative
 
 # Banking re-entry negative (Stage 1762)
 

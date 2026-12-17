@@ -1,6 +1,6 @@
 import ForeseenPoolCRRA
 
-/-! Stage 653 (draft): the foreseen pooling rate of stage 652 is an undefeated choice in stage 524's own vote.
+/-! Stage 653: the foreseen pooling rate of stage 652 is an undefeated choice in stage 524's own vote.
 
 Stage 524's pool vote picks (`csel`) a rate that no rival defeats under weights `w` (`CUndef`). Stage 652 finds a
 rate `τ` that is a weighted median of the favourites of households anticipating `τ`. Here:

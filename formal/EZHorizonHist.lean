@@ -1,6 +1,6 @@
 import EZHorizon
 
-/-! Stage 677 (draft): stage 676 with time-varying prices and history-dependent continuation values
+/-! Stage 677: stage 676 with time-varying prices and history-dependent continuation values
 (676's open item; 671 did this for log utility only).
 
 (i)   `AseqT`, `AseqT_pos`, `dated_value`: prices, payoffs and the certainty equivalent may change with the date.

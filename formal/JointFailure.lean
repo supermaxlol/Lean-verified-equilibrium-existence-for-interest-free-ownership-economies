@@ -1,6 +1,6 @@
 import OverlapHeteroExistence
 
-/-! Stage 698 (draft): every project failing in the same state (683's open item, excluded there by `hcov`).
+/-! Stage 698: every project failing in the same state (683's open item, excluded there by `hcov`).
 
 683 (`FailureLoop`) and the period equilibrium it runs on (`OverlapHeteroExistence.sel_exists`) assume `hcov`:
 in every state some project pays. Here that assumption is removed.

@@ -1,6 +1,6 @@
 import BoundedMixedLimit
 
-/-! Stage 485 (draft): mixed payout does not always equalise under strongly convex costs.
+/-! Stage 485: mixed payout does not always equalise under strongly convex costs.
 
 Stage 479 proved that under the mixed payout rule (each household keeps the fraction
 `k = lam + (1 − lam)·x` of its own contribution's output) power costs with response

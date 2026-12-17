@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 714 (draft): effort without the contraction condition (704's open item).
+/-! Stage 714: effort without the contraction condition (704's open item).
 
 704 proved a consistent contract value `m = Φ(m)` exists (Brouwer) and is unique when the valuation `Φ` reacts to
 `m` by less than one for one. Without that condition:

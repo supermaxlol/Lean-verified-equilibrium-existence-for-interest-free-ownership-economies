@@ -1,6 +1,6 @@
 import CycleIterate
 
-/-! Stage 403 (draft): reinvestment. Cycle resources finance the next formation.
+/-! Stage 403: reinvestment. Cycle resources finance the next formation.
 
 A new issue (plan `P`) is offered at date `t` to buyers whose cash is their date-`t`
 cycle resources `e t i`; preferences, outside income and the new asset's output are

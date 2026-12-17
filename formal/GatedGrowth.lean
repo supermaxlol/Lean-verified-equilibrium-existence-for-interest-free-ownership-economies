@@ -1,7 +1,7 @@
 import StochasticGrowth
 import EvidenceGate
 
-/-! Stage 444 (draft): evidence gating, record and audit replay inside the growing stochastic run.
+/-! Stage 444: evidence gating, record and audit replay inside the growing stochastic run.
 
 Stage 443's run executes every date. Here a date (market step plus issuance) executes only when
 the stage-428 gate certifies it: a quorum of `k` authorized attesters signed every enterprise's

@@ -1,4 +1,4 @@
-# Stage 1765 — AIAgentMisalignmentEquilibrium
+# Stage 1765 -- AIAgentMisalignmentEquilibrium
 
 # AI agent misalignment equilibrium (Stage 1765)
 

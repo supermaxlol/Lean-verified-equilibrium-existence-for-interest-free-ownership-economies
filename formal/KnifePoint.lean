@@ -1,6 +1,6 @@
 import KnifeReturn
 
-/-! Stage 603 (draft): exact return of the knife-edge wealth ratio, settled in two cases.
+/-! Stage 603: exact return of the knife-edge wealth ratio, settled in two cases.
 
 Stage 594 shows that at the knife edge (mean-zero one-period log ratio `f`, independent identically distributed
 periods) the log ratio `S_n = ∑_{i<n} f(ω_i)` almost surely swings to both sides without bound and returns to within

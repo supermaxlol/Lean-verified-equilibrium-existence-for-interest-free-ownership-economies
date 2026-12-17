@@ -1,7 +1,7 @@
 import MarkovCoeff
 import SaverOptimalityAll
 
-/-! Stage 741 (draft): the persistent-Markov value coefficient for `ρ ≠ 0` (733's open item), as far as it goes.
+/-! Stage 741: the persistent-Markov value coefficient for `ρ ≠ 0` (733's open item), as far as it goes.
 
 733 proved two-sided geometric bounds on `B_n(e)` and the exact closed form when the certainty equivalent scales
 constants by a state-free factor. For persistent Markov reaction no closed form is claimed. What 741 adds, reusing

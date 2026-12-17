@@ -13,7 +13,7 @@ Author: Shehzad Ahmed
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
 Stage 1623: `FinanceInstitutionConsistencyMap`. Integrated stage in
-`drafts-1617-1666/`; integrated into the formal library in the integrated library, not
+`drafts-1617-1666/`; integrated into the formal library, not
 published, and no neighbouring Stage is claimed. Drafts
 1567/1574/1586 are cited by name and question only; no scalar margin
 from them is composed here.

@@ -1,6 +1,6 @@
 import BeliefVote
 
-/-! Stage 651 (draft): continuity of unique equilibria in a parameter; discharges stage 645's continuity input.
+/-! Stage 651: continuity of unique equilibria in a parameter; discharges stage 645's continuity input.
 
 Stage 645 (`BeliefVote.foreseen_vote`) finds a design mixture `τ` that anticipates the share-weighted vote. It
 assumes that incomes `A k τ s`, `B k τ s` and voting weights `w k τ` move continuously with `τ`. Here that input

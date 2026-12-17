@@ -1,8 +1,7 @@
 # Stage 1258 — EqualPatienceFrozen
 
 **Label: PARTIAL** (assembly). Milestone 2, who owns what.
-Module: `formal/EqualPatienceFrozen.lean` (draft, not yet
-compiled; CI compiles the integrated library). Manifest, lakefile and
+Module: `formal/EqualPatienceFrozen.lean` (integrated). Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective

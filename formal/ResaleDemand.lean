@@ -1,7 +1,7 @@
 import FavouriteContinuity
 import ResalePrice
 
-/-! Stage 727 (draft): continuity of resale excess demand derived from household problems (717's open item).
+/-! Stage 727: continuity of resale excess demand derived from household problems (717's open item).
 
 717 proved a clearing resale price exists in `[0, q]` IF excess demand is continuous with the right boundary signs.
 Here continuity is derived. Household `k` chooses a trade share `x ∈ [0, 1]` of its trade capacity `Xb k`

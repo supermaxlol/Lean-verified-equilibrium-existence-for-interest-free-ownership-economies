@@ -1,7 +1,7 @@
 import InstalledVote
 import OutsideClaims
 
-/-! Stage 702 (draft): reserve, operating costs, installed votes and outside claims in ONE loop (691's open item).
+/-! Stage 702: reserve, operating costs, installed votes and outside claims in ONE loop (691's open item).
 
 689 (carried reserve), 690 (operating costs on installed units), 691 (installed units vote) and 700 (outside claims on
 installed output) were separate loops. Here they run together in a single step relation `KStep`:

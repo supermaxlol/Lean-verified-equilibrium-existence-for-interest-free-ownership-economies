@@ -103,7 +103,7 @@ Stage 1317, so bearer classes, shares, dues and the buffer are supplied rather t
 an ownership register, budget lines and a reserve account in one transition; that port is
 pending integration of the canonical state. The Stage 1296 regime identification is likewise
 pending its integration. Equilibrium incidence response — prices feeding back into which structure
-is chosen — remains open where Stage 1201 left it. Integrated; compiler
+is chosen -- remains open where Stage 1201 left it. Integrated; compiler
 verification is pending, so every cited signature here is a claim the integration build must
 check.
 

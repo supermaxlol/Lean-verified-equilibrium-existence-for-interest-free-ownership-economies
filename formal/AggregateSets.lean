@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 240 (draft): aggregate-set lemmas for the SWT econ-wrapper and Mantel aggregation.
+Stage 240: aggregate-set lemmas for the SWT econ-wrapper and Mantel aggregation.
 
 Two high-reuse facts about the finite Minkowski sum `∑ i, A i` of a family of sets in the
 good space `S → ℝ`:

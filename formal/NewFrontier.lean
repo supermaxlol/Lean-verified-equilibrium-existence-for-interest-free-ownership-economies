@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 232 (draft): three frontier slices.
+Stage 232: three frontier slices.
 - Decreasing-returns production → strictly positive economic rent (item 3c).
 - A certified worked example (item 4).
 - Money object: value from convenience yield, not cashflow (item 1, slice).

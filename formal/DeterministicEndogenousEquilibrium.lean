@@ -122,7 +122,7 @@ identical operator technology, finite governance menu, named
 closed good set (whole-domain closure is Stage 1324's gap, not
 closed here), household KKT binding an interface hypothesis
 (Stage 1318), exact replacement only at stationary dates.
-Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
+Integrated; CI compiles the library.
 
 **Not claimed.** Price formation beyond unit cost; heterogeneous
 input-price formation; existence from arbitrary feasible or domain

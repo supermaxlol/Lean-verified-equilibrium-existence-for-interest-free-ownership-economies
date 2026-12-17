@@ -106,7 +106,7 @@ budget that generates retained cash and surplus is Stage 1252.
 The slack price is Stage 1250's regime. Return equalisation or a
 corner regime, the sign condition `γ ≤ θ`, and the fundable
 interval are domain conditions whose preservation is deferred to
-Stage 1254. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
+Stage 1254. Integrated; CI compiles the library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That returns equalise in equilibrium; that the

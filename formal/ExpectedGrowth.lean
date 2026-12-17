@@ -1,6 +1,6 @@
 import StochasticGrowth
 
-/-! Stage 445 (draft): a probability law on shocks and expectations for the stage-443 run.
+/-! Stage 445: a probability law on shocks and expectations for the stage-443 run.
 
 Shocks are i.i.d. over dates with law `π` on a finite set of states (`π ≥ 0`, `Σ π = 1`).
 Over a horizon `T`, a path is `p : Fin T → Sh` with probability `Π_t π(p_t)`; it is extended

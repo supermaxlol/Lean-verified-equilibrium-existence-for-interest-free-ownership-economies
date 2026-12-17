@@ -1,4 +1,4 @@
-# Stage 1727 — WelfareSelectionMultiplicityRanking
+# Stage 1727 -- WelfareSelectionMultiplicityRanking
 
 # Welfare and selection ranking under multiplicity (Stage 1727)
 

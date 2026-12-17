@@ -1,7 +1,7 @@
 import OwnershipComposition
 import IntegratedExample
 
-/-! Stage 438 (draft): the integrated theorem on a concrete accepted economy.
+/-! Stage 438: the integrated theorem on a concrete accepted economy.
 
 The economy is the accepted stage-405 voluntary formation: two CRRA households with cash 16
 and 20, plan cap 6, physical cost 7, reserve 5, risky output, equilibrium price 2 and 3 units

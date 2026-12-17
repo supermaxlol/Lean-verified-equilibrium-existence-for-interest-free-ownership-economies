@@ -1,4 +1,4 @@
-# Stage 1681 — BoundarySupergradientNegative
+# Stage 1681 -- BoundarySupergradientNegative
 
 # Boundary supergradient, NEGATIVE (Stage 1681)
 

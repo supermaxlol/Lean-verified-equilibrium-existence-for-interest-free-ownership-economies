@@ -133,7 +133,7 @@ the world.
 
 **Not claimed.** Any repair of Stage 1244 in this stage, any
 existence, uniqueness, identification or viability theorem, or
-any number about a real economy. Integrated in the integrated library, compiled in the library; CI is
+any number about a real economy. Integrated; CI is
 the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 -/

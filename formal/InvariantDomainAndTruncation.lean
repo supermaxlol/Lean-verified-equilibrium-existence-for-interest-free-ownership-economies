@@ -98,7 +98,7 @@ Stage 1175 (stationary uniqueness), many-saver simplex invariance.
 **Status: PARTIAL.** Preservation is proved at named per-date
 conditions and named successor adequacy; the domain is nonempty at
 an explicit instance, not for arbitrary parameters; the basin of
-attraction is open. Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
+attraction is open. Integrated; CI compiles the library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** That every feasible state enters the domain; that

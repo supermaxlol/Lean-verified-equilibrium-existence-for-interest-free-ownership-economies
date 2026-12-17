@@ -1,7 +1,7 @@
 import CycleIterate
 import FundedProtection
 
-/-! Stage 401 (draft): one loss waterfall inside the repeated cycle.
+/-! Stage 401: one loss waterfall inside the repeated cycle.
 
 At a date, enterprise `j` has realised operating loss `L j`, a reserve (buffer) `B j`
 held from formation, gross output per unit `out j` and supply `N j`. Order of loss:

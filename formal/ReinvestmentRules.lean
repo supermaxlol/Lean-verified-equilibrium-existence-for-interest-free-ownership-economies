@@ -1,6 +1,6 @@
 import GovernanceWelfare
 
-/-! Stage 456 (draft): how distribution rules change future resources through reinvestment.
+/-! Stage 456: how distribution rules change future resources through reinvestment.
 
 A total payout `T ≥ 0` is distributed as `d` (`Σ d = T`, `d ≥ 0`). Household `i` reinvests a
 fraction `ρ_i` of its payout in productive issues with gross output `g_i`; its reinvestment

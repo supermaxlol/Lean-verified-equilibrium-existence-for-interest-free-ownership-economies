@@ -2,7 +2,7 @@ import Laguerre
 import PathUniquenessTwoClass
 
 /-!
-# Stage 397 (draft): path uniqueness for every patience profile, every γ > 1, every horizon
+# Stage 397: path uniqueness for every patience profile, every γ > 1, every horizon
 
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with
 `c h k = b h ^ k`, any finite set of households with patience `b h > 0` (no restriction on
@@ -501,7 +501,7 @@ theorem core_general {N : ℕ} {X E u r : ℕ → ℝ} (h : RecS N X E u r) (hX0
 
 variable {H : Type*} [Fintype H]
 
-/-- **Stage 397 (draft), abstract form.** Any patience profile `b h > 0`, any `0 < κ < 1`,
+/-- **Stage 397, abstract form.** Any patience profile `b h > 0`, any `0 < κ < 1`,
 any horizon: the fixed point of the stage-364 system is unique. -/
 theorem unique_fix_general (N : ℕ) (π b : H → ℝ) (hbpos : ∀ h, 0 < b h) (hπ : ∀ h, 0 ≤ π h)
     (κ : ℝ) (hκ0 : 0 < κ) (hκ1 : κ < 1)
@@ -657,7 +657,7 @@ theorem unique_fix_general (N : ℕ) (π b : H → ℝ) (hbpos : ∀ h, 0 < b h)
     simp only [hX] at this
     linarith
 
-/-- **Stage 397 (draft).** No issuance, any patience profile `b h > 0` (any number of
+/-- **Stage 397.** No issuance, any patience profile `b h > 0` (any number of
 distinct values), any `γ > 1`, any horizon `N`: any two equilibria with positive returns
 coincide at every date. -/
 theorem unique_noissuance_general (σ c γ : ℝ) (b x0 : H → ℝ)

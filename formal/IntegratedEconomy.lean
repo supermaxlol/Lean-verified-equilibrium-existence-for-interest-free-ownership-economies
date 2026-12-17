@@ -33,7 +33,7 @@ import EndToEndRun
 import CESExistence
 import GovernanceWelfare
 
-/-! Stage 433 (draft): the integrated productive-ownership economy in one environment.
+/-! Stage 433: the integrated productive-ownership economy in one environment.
 
 This file imports every stage 399–432 together, so all definitions and theorems are checked to
 coexist in one Lean environment (no clashes, one shared canonical state from stage 409).

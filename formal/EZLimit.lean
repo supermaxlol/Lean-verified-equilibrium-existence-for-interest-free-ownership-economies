@@ -1,6 +1,6 @@
 import EZHorizonHist
 
-/-! Stage 692 (draft): the infinite-horizon limit of 676's value coefficients (676/677 open item).
+/-! Stage 692: the infinite-horizon limit of 676's value coefficients (676/677 open item).
 
 676: with `n` periods left the Epstein–Zin household's value is `A n · U W`, `A 0 = 1`,
 `A (n+1) = (1 + kap (β A n) ρ m)^(1−ρ)`, and it consumes the fraction `1/(1 + kap (β A n) ρ m)` of wealth.

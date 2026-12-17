@@ -11,7 +11,7 @@ import EmpiricalIdentificationAndCalibration
 
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy),
 Milestone 30 (1462--1466), general theory and independent validation, Stage 1462: `PostWageEconomicIdentification`. This is a separate
-draft for that roadmap; it is integrated into the formal library in the integrated library
+draft for that roadmap; it is integrated into the formal library
 and it does not claim the neighbouring stages 1417--1446, which
 are cited in prose only where named.
 

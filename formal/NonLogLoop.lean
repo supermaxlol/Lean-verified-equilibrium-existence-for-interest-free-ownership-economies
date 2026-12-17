@@ -1,6 +1,6 @@
 import EISBox
 
-/-! Stage 696 (draft): non-log households inside the loop, as a within-period fixed point (open item).
+/-! Stage 696: non-log households inside the loop, as a within-period fixed point (open item).
 
 With log utility the savings rate is `β/(1+β)`, the same at every price, so the loop's step is explicit. With
 CRRA/Epstein–Zin felicity `c^ρ/ρ` (`ρ < 1`, `ρ ≠ 0`) the one-period-ahead savings rate is

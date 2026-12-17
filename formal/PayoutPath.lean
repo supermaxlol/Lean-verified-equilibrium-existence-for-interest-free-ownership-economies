@@ -1,6 +1,6 @@
 import IndividualWelfarePath
 
-/-! Stage 466 (draft): the path of payouts received under mixed payout rules.
+/-! Stage 466: the path of payouts received under mixed payout rules.
 
 In stage 463's dynamic household `i` receives `lam·θc_i` (the contributor share of its own
 output) plus `(1−lam)x_i` of the pooled output `θΣc_j`.

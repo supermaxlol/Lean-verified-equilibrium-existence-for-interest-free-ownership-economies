@@ -1,6 +1,6 @@
 import OverlapHeteroExistence
 
-/-! Stage 722 (draft): the period equilibrium has a closed graph once prices and wealth are floored (B3, part 1).
+/-! Stage 722: the period equilibrium has a closed graph once prices and wealth are floored (B3, part 1).
 
 651 `cont_of_unique` needs the equilibrium graph to be closed. 490/680's equilibrium (`SelEq`, `Kelly`) is stated with
 strict inequalities (`0 < q j`, `0 < W s`) and a first-order condition guarded by `0 < u j`, none of which is closed.

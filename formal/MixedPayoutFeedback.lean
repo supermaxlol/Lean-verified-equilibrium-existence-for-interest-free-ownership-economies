@@ -1,6 +1,6 @@
 import HoldingsFeedback
 
-/-! Stage 463 (draft): mixed payout rules in the holdings-feedback dynamic.
+/-! Stage 463: mixed payout rules in the holdings-feedback dynamic.
 
 Stage 462 paid all output pro rata to holdings, and shares were frozen forever. Here a fraction
 `lam ∈ [0, 1]` of the output of each contribution goes to its contributor and `1 − lam` is paid

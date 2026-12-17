@@ -1,6 +1,6 @@
 import KnifePoint
 
-/-! Stage 604 (draft): exact return for every lattice knife edge, the deterministic half in Lean.
+/-! Stage 604: exact return for every lattice knife edge, the deterministic half in Lean.
 
 Stage 603 settles exact return for skip-free lattice moves (true) and incommensurate moves (false). Left: lattice
 moves that can fall by more than one step. Proof on paper, building on stage 594:

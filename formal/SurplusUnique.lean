@@ -1,6 +1,6 @@
 import SurplusPositive
 
-/-! Stage 656 (draft): uniqueness of the stage 654 step (left OPEN by 654/655).
+/-! Stage 656: uniqueness of the stage 654 step (left OPEN by 654/655).
 
 Next period's terms depend on the anticipated aggregate `A`: return per unit saved `a t A > 0`, lump sum `c t A > 0`.
 The only thing that matters for the comparison is the ratio `r t A = c t A / a t A` (the lump sum measured in units of

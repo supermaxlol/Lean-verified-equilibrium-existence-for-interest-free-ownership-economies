@@ -1,6 +1,6 @@
 import SurplusUnique
 
-/-! Stage 765 (draft): without the monotone ratio the step of Stage 654 need NOT be unique (NEGATIVE; the
+/-! Stage 765: without the monotone ratio the step of Stage 654 need NOT be unique (NEGATIVE; the
 open item of Stage 656).
 
 Stage 656 proved the step unique when, in every state, `c/a` (next period's lump sum over the return per unit

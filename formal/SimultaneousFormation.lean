@@ -1,7 +1,7 @@
 import PrimaryCRRAFormation
 
 /-!
-Stage 229 (draft): multiple simultaneous primary formations.
+Stage 229: multiple simultaneous primary formations.
 
 The accepted `PrimaryCRRAFormation` proves single-issue voluntary formation. Here a
 family of issues `j : J`, each with its own plan `P j` and economy `E j`, forms

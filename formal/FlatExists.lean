@@ -1,6 +1,6 @@
 import StrictRevealed
 
-/-! Stage 648 (draft): a compatible flattening exists for every CONTINUOUS weight. This closes Gap D.
+/-! Stage 648: a compatible flattening exists for every CONTINUOUS weight. This closes Gap D.
 
 Stage 647 reduced strict convexity to a flattening `h` (continuous, strictly convex, `h 0 = 0`, `h > 0` off `0`,
 slope below one) compatible with the trades: `∑_s q_s h(x_s(p) − x_s(q)) ≤ ε²(1 − q · p)` on `P`.

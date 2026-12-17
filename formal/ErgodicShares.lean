@@ -1,7 +1,7 @@
 import KnifeErgodic
 import RandomContrib
 
-/-! Stage 638 (draft): ownership shares under DEPENDENT (stationary ergodic) random returns.
+/-! Stage 638: ownership shares under DEPENDENT (stationary ergodic) random returns.
 
 Stages 605 and 607 drew the state of each period independently from a fixed law. Here the state sequence
 `y : ℕ → Sx` has ANY shift-ergodic law `ν`: Markov regimes, persistent booms and busts, long memory, all allowed.

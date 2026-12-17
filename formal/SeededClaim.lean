@@ -1,7 +1,7 @@
 import ForwardFormation
 import FormedCycle
 
-/-! Stage 797 (draft): the first-date continuation claim derived from the cycle's own seeding mechanism.
+/-! Stage 797: the first-date continuation claim derived from the cycle's own seeding mechanism.
 
 795 takes the continuation map `C : holdings → value` as a supplied primitive. Here its first-date part is derived
 from 791's actual mechanism: after formation, state `s` and operating loss `L s`, the fund is seeded with the

@@ -1,4 +1,4 @@
-# Stage 1694 — OwnershipPriceDividendYield
+# Stage 1694 -- OwnershipPriceDividendYield
 
 # Ownership price and dividend yield (Stage 1694)
 

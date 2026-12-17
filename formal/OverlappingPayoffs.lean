@@ -1,6 +1,6 @@
 import StateContingentIssues
 
-/-! Stage 480 (draft): log portfolios when issue payoffs overlap across outcome states.
+/-! Stage 480: log portfolios when issue payoffs overlap across outcome states.
 
 Stage 453 assumed each issue pays only in its own outcome state; then a log household spends
 `π_j S` on issue `j` whatever the payoffs. Here payoffs are general: issue `j` pays

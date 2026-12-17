@@ -47,7 +47,7 @@ hours, not positive hours, while aggregate labour stays positive
 positive labour supply type by type.
 
 **Non-vacuity.** `witness_concrete`: unit mass/taste/return/share/
-capital, wage `2`, zero transfers — derived income is `1`, hours
+capital, wage `2`, zero transfers -- derived income is `1`, hours
 in `[0, 1)`, aggregate labour at most total mass.
 
 **Status: PARTIAL (COMPOSE).** `m` is derived from dividends and

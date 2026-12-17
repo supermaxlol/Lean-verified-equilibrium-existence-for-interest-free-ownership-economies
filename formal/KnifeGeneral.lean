@@ -1,7 +1,7 @@
 import KnifeBounded
 import KnifeWindow
 
-/-! Stage 629 (draft): Chung–Fuchs for every bounded move law: `liminf |S_n| = 0` almost surely.
+/-! Stage 629: Chung–Fuchs for every bounded move law: `liminf |S_n| = 0` almost surely.
 
 Stage 628 gives, for i.i.d. real moves bounded by `c` with mean zero and `P(X ≠ 0) > 0`, return to `[−c, c]`
 infinitely often. Stage 627 gave small windows for finitely many states. Here: small windows for ANY such law.

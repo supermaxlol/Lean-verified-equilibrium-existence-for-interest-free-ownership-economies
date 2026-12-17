@@ -1,7 +1,7 @@
 import GapStationary
 import RandomContrib
 
-/-! Stage 623 (draft): who is driven out, on every path, for any return and contribution process.
+/-! Stage 623: who is driven out, on every path, for any return and contribution process.
 
 Stages 605 and 607 need returns drawn i.i.d. Here returns `g t` and contributions `e t` are arbitrary sequences
 (`g t h > 0`, `e t h ≥ 0`): they may be dependent, non-stationary, chosen adversarially. Shares follow stage 531,

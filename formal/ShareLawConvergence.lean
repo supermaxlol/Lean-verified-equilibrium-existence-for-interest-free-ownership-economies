@@ -1,6 +1,6 @@
 import StationaryUnique
 
-/-! Stage 615 (draft): from every start above the floor, the forward share chain converges in law to the stationary
+/-! Stage 615: from every start above the floor, the forward share chain converges in law to the stationary
 law `π` of stages 612–614.
 
 Forward chain: `X 0 ω x = x`, `X (n+1) ω x = X n (shift ω) (Φ (ω 0, x))`. By `X_succ'`,

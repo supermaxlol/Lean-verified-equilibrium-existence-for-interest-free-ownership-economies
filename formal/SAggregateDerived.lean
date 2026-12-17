@@ -54,7 +54,7 @@ this way.
 
 **Non-vacuity.** `witness_concrete`: patience `(1/2, 3/4)` at
 equal shares, aggregate patience `5/8`, derived share `1/8` at
-`α = δ = 1/2`, `K = Y = 1` — inside the type bounds, different
+`α = δ = 1/2`, `K = Y = 1` -- inside the type bounds, different
 from both type weights.
 
 **Status: PARTIAL (COMPOSE).** Aggregate `s` is derived as a

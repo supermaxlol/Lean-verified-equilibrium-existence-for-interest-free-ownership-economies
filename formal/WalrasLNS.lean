@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Stage 241 (draft): Walras' law from local non-satiation.
+Stage 241: Walras' law from local non-satiation.
 
 `budget_binds_of_lns`: a utility maximizer over a budget set exhausts its budget
 (`p·d = w`) whenever preferences are locally non-satiated and the price is nonzero. This is

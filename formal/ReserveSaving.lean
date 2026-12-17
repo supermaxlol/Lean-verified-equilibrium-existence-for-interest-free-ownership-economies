@@ -1,6 +1,6 @@
 import BellmanContraction
 
-/-! Stage 759 (draft): 751's savings rule `S_{t+1} = β·(resources)` derived from an intertemporal log problem
+/-! Stage 759: 751's savings rule `S_{t+1} = β·(resources)` derived from an intertemporal log problem
 (CLOSE_PLAN_2 T8a), with its exact scope.
 
 A log household with discount factor `β ∈ (0,1)` holds resources `X > 0`, consumes `c ∈ (0, X)`, and saves

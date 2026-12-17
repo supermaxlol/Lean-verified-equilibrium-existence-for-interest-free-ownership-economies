@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 720 (draft): the committed fee set by a log-utility supplier (699's open item).
+/-! Stage 720: the committed fee set by a log-utility supplier (699's open item).
 
 699: the supplier of a committed running cost `c` receives `min(n_s, f)` in state `s` (owners keep
 `max(n_s − f, 0)`), and a fee breaking even IN EXPECTATION exists iff `c ≤ E[n]`. Here the supplier is a household

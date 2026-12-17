@@ -1,7 +1,7 @@
 import IssuanceReduction
 import CohortBox
 
-/-! Stage 569 (draft): the stage-364 equilibrium with issuance satisfies stage 565's normal form (link (a)).
+/-! Stage 569: the stage-364 equilibrium with issuance satisfies stage 565's normal form (link (a)).
 
 Stage 568 gives the forward cohort form. Here it is solved and rescaled (finding 45). Put
 `κ = (γ−1)/γ`, `a = amp g σ/(1+g)`, `e = gσc/(1+g)`, `α = a^κ`, and

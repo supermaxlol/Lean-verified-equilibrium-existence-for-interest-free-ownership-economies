@@ -1,7 +1,7 @@
 import RecurrentFloor
 import ForwardFormation
 
-/-! Stage 799 (draft): later-date claims, part 1. The path, boundedness and assembly layer.
+/-! Stage 799: later-date claims, part 1. The path, boundedness and assembly layer.
 
 797 derived the date-1 claim. A unit also carries every later date's payout from the fund, and pricing that stream
 by 795 (iii) needs each date's per-unit payout to be continuous in formation holdings and uniformly bounded. Here the

@@ -1,7 +1,7 @@
 import FixedPointTheorems.brouwer
 import EquilibriumContinuity
 
-/-! Stage 704 (draft): the within-period effort fixed point (681's open item).
+/-! Stage 704: the within-period effort fixed point (681's open item).
 
 In 681 contract values `m_j` are a state variable updated from realised payoffs: managers learn across dates. The
 open question was a within-period CONSISTENT value: contract values `m` set effort, effort and the date's

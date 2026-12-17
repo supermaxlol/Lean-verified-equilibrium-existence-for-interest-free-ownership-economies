@@ -1,7 +1,7 @@
 import RetentionIdeal
 import CombinedCycle
 
-/-! Stage 745 (draft): ideal retention rates derived for CRRA households (723's assumed concavity, affine case).
+/-! Stage 745: ideal retention rates derived for CRRA households (723's assumed concavity, affine case).
 
 Household `k` has relative risk aversion `1 + δ_k` (`δ_k > −1`; `δ_k = 0` is log), beliefs `π_k ≥ 0`, and
 resources `a_k(s) > 0` if the whole surplus is paid out and `Y_k(s) > 0` if it is all retained, affine in between:

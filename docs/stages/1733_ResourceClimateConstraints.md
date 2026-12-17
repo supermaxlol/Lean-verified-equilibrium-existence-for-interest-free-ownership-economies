@@ -1,4 +1,4 @@
-# Stage 1733 — ResourceClimateConstraints
+# Stage 1733 -- ResourceClimateConstraints
 
 # Resource / climate constraints (Stage 1733)
 

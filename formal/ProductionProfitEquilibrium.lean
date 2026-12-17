@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 230 (draft): the simultaneous production–price fixed point with distributed profit.
+Stage 230: the simultaneous production–price fixed point with distributed profit.
 
 The accepted `GEOverlap.production_equilibrium_exists` handles constant-returns production
 (net supply `η` earns zero profit at every price). This generalizes it to profit-bearing

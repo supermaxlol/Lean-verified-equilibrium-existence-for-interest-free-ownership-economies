@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 717 (draft): the resale price when valuations leave the inaction band (710's open item).
+/-! Stage 717: the resale price when valuations leave the inaction band (710's open item).
 
 710 left open how the resale price of installed units is set when some holders sell (valuations below
 `(1 − f) q`). Two facts settle it.

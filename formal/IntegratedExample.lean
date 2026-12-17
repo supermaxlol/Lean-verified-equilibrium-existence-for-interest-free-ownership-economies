@@ -1,6 +1,6 @@
 import IntegratedCycle
 
-/-! Stage 405 (draft): an exact two-household, multi-period instance of stage 404.
+/-! Stage 405: an exact two-household, multi-period instance of stage 404.
 
 Formation data are the accepted `ConnectedEnterpriseDemo` fixture, restated here so the
 example does not depend on the persistent-database modules: two CRRA buyers with cash

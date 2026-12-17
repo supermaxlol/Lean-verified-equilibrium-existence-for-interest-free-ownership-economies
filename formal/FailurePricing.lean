@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 556 (draft): an equilibrium that prices project failure.
+/-! Stage 556: an equilibrium that prices project failure.
 
 Stage 552 adds failure states to the accounts but leaves open an equilibrium in which holdings price failure. Here is
 the simplest such economy. A project pays `X > 0` on success (probability `π`) and nothing on failure. Households with

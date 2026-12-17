@@ -1,4 +1,4 @@
-# Stage 1687 — Scarcity1320Compose
+# Stage 1687 -- Scarcity1320Compose
 
 # Scarcity 1320 compose (Stage 1687)
 

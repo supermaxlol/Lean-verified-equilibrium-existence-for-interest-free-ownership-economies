@@ -1,4 +1,4 @@
-# Stage 1724 — PostWageDerivedCoordinates
+# Stage 1724 -- PostWageDerivedCoordinates
 
 # Post-wage restated in derived coordinates (Stage 1724)
 

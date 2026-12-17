@@ -153,7 +153,7 @@ shadow prices remain a named interface (LP strong duality is not
 in the programme); closed graph in demand is not claimed (lower
 hemicontinuity fails at the capacity boundary); strategic
 asymmetric existence is deferred to Stage 1244 under its stated
-restrictions. Integrated in the integrated library, compiled in the library; CI compiles the integrated library.
+restrictions. Integrated; CI compiles the library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Any equilibrium or existence theorem (Stage

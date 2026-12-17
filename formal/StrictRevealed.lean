@@ -1,6 +1,6 @@
 import ContinuousRevealed
 
-/-! Stage 647 (draft): STRICTLY quasi-concave, strictly monotone, continuous utilities for Debreu consumers.
+/-! Stage 647: STRICTLY quasi-concave, strictly monotone, continuous utilities for Debreu consumers.
 
 Stage 637 gave each Debreu consumer `x_k(p) = w(p)(e_k − p_k p)` a continuous, monotone, quasi-concave utility, but
 with flat pieces (the ray through `x_k(p)` is indifferent), so choices were not unique. Gap D asked for STRICT

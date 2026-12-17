@@ -1,6 +1,6 @@
 import CycleWaterfall
 
-/-! Stage 402 (draft): resolution past the boundary, and two liability rules.
+/-! Stage 402: resolution past the boundary, and two liability rules.
 
 Stage 401 needs owner loss at most gross output (`ownerLoss ≤ N * out`). Past that point
 something must give. Two institutional rules are compared.

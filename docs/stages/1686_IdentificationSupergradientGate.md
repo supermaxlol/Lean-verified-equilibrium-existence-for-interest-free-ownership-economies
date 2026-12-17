@@ -1,4 +1,4 @@
-# Stage 1686 — IdentificationSupergradientGate
+# Stage 1686 -- IdentificationSupergradientGate
 
 # Identification and supergradient gate (Stage 1686, Gate M47)
 

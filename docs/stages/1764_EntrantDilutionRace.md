@@ -1,4 +1,4 @@
-# Stage 1764 — EntrantDilutionRace
+# Stage 1764 -- EntrantDilutionRace
 
 # Entrant dilution race (Stage 1764)
 

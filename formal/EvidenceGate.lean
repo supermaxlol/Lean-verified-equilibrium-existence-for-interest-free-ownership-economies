@@ -1,6 +1,6 @@
 import UncertainRun
 
-/-! Stage 428 (draft): evidence gating, persistent records and audit replay for the canonical run.
+/-! Stage 428: evidence gating, persistent records and audit replay for the canonical run.
 
 Stage 409 takes each date's `Inputs` (reported losses, output, reserves, ...) as data. Here a
 date's transition is executed only when its inputs carry evidence:

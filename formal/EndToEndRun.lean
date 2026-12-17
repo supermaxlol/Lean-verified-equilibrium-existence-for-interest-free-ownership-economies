@@ -1,6 +1,6 @@
 import EvidenceGate
 
-/-! Stage 430 (draft): general end-to-end run: uncertainty, governance rule, protection,
+/-! Stage 430: general end-to-end run: uncertainty, governance rule, protection,
 evidence gating and audit, for any number of households, enterprises and dates.
 
 Stage 423 checked one fixed three-household trace number by number. Here nothing is fixed:

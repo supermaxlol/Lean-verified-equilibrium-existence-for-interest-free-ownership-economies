@@ -1,4 +1,4 @@
-# Stage 1668 — KappaFromEulerBudget
+# Stage 1668 -- KappaFromEulerBudget
 
 # Kappa from Euler and budget (Stage 1668)
 

@@ -1,4 +1,4 @@
-# Stage 1683 — LogLimit
+# Stage 1683 -- LogLimit
 
 # Log limit (Stage 1683)
 

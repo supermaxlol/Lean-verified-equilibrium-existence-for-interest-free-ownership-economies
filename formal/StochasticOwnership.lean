@@ -1,7 +1,7 @@
 import ShareConvergence
 import UncertainExample
 
-/-! Stage 436 (draft): multi-period stochastic ownership example with alternative rules.
+/-! Stage 436: multi-period stochastic ownership example with alternative rules.
 
 The stage-423/434 economy has 3 households, and the largest farm holder starts with share 1/2.
 Over two dates the shock is Good (reinvestment issuance γ = 1) or Bad (γ = 1/2). Each of the

@@ -1,7 +1,7 @@
 import PooledLoop
 import LogHorizon
 
-/-! Stage 686 (draft): forward-looking households inside the loop.
+/-! Stage 686: forward-looking households inside the loop.
 
 In stages 678–685 households save the fraction `γ/(1+γ)` of their resources, with `γ` supplied by the setup
 (the one-period-ahead household of 509/510). Stages 670/671 show that a log household planning `n` further periods

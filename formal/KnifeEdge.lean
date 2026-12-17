@@ -1,6 +1,6 @@
 import SelectionDrift
 
-/-! Stage 557 (draft): the knife-edge case of market selection.
+/-! Stage 557: the knife-edge case of market selection.
 
 Stage 546 decides survival by the sign of `log (b h / b k) + KL(q‖π k) − KL(q‖π h)`. Here that sum is zero.
 

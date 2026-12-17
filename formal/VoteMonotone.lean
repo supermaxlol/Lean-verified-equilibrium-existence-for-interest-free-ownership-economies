@@ -2,7 +2,7 @@ import LeastFromBottom
 import EffortLinear
 import EffortSelect
 
-/-! Stage 758 (draft): effort when the control vote reacts to contract values (714/750's open item; CLOSE_PLAN_2 T3).
+/-! Stage 758: effort when the control vote reacts to contract values (714/750's open item; CLOSE_PLAN_2 T3).
 
 750 showed the 507 owner valuation `val m j = m_j · E_p[r_j] / (4 κ_j)` is monotone in contract values `m` when the
 control outcome is held fixed. Here the payoffs depend on the voted control profile `τ(m)`, the lowest weighted median

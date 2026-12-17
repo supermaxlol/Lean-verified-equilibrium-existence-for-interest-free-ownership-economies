@@ -1,4 +1,4 @@
-# Stage 1702 — InstitutionalSelectionDerived
+# Stage 1702 -- InstitutionalSelectionDerived
 
 # Institutional selection derived (Stage 1702)
 

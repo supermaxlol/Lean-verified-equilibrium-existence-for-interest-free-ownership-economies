@@ -1,7 +1,7 @@
 import OverlapUniqueness
 import IncompleteMarketsExistence
 
-/-! Stage 488 (draft): a Kelly portfolio exists at every positive price vector.
+/-! Stage 488: a Kelly portfolio exists at every positive price vector.
 
 Stage 480 showed that a portfolio satisfying the Kelly (Kuhn–Tucker) conditions is optimal for a
 log household when issue `j` pays `R s j ≥ 0` per unit in state `s`, and stage 483 used the

@@ -1,6 +1,6 @@
 import DynamicContribution
 
-/-! Stage 458 (draft): contributions that depend on current holdings.
+/-! Stage 458: contributions that depend on current holdings.
 
 Stage 455 had constant contributions, and initial endowments washed out. Here household `i`
 contributes `a_i + k u_i(t)` (a fixed part `a_i ≥ 0` plus a fraction `k > 0` of its current

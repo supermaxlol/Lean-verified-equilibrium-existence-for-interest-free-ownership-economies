@@ -11,7 +11,7 @@ import ViabilityAndDomainBounds
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
 Stage 1624: `JointDomainCompactConvex`. This is a Integrated stage in
-`drafts-1617-1666/`; it is integrated into the formal library in the integrated library and
+`drafts-1617-1666/`; it is integrated into the formal library and
 integrated. Stage 1625 is dropped as a duplicate of the landed
 correspondence regularity stage and is not created here.
 

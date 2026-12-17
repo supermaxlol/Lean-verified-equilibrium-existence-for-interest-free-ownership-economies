@@ -1,6 +1,6 @@
 import StationaryShares
 
-/-! Stage 640 (draft): the stationary share process when every household contributes, for DEPENDENT returns.
+/-! Stage 640: the stationary share process when every household contributes, for DEPENDENT returns.
 
 Stage 612 built the backward limit `Zlim` and a stationary law for i.i.d. states (product-measure step on paper);
 stage 638 left "the stationary law of shares among contributors under dependent returns" OPEN. Here the states are

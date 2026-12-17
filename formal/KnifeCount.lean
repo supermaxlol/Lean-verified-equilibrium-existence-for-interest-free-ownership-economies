@@ -1,6 +1,6 @@
 import KnifeSum
 
-/-! Stage 632 (draft): the counting lemma, any i.i.d. real moves.
+/-! Stage 632: the counting lemma, any i.i.d. real moves.
 
 `∑ₙ P(|S_n| < kε) ≤ 2k · ∑ₙ P(|S_n| < ε)` for every `k` and `ε > 0`.
 

@@ -1,6 +1,6 @@
 import ResaleMarket
 
-/-! Stage 761 (draft): installed units of a different productivity (701's open item; CLOSE_PLAN_2 T8).
+/-! Stage 761: installed units of a different productivity (701's open item; CLOSE_PLAN_2 T8).
 
 701 treats an installed unit of `j` and a new unit of `k` as perfect substitutes (`R s j = R s k`). Here the installed
 unit has productivity `a > 0` relative to the new one: `R s j = a · R s k` in every state (`a < 1`: worn or older

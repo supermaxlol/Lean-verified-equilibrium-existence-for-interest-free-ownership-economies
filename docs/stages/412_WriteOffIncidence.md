@@ -1,4 +1,4 @@
-# Stage 412 (draft): who bears the write-off
+# Stage 412: who bears the write-off
 
 Status: PROVED
 

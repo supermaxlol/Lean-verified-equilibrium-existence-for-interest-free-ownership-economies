@@ -1,8 +1,7 @@
 # Stage 1259 — UnequalPatienceLimit
 
 **Label: PARTIAL.** Milestone 2 (who owns what). Module:
-`formal/UnequalPatienceLimit.lean` (draft, compiled in the library; CI is
-the integrated library build).
+`formal/UnequalPatienceLimit.lean` (integrated; CI compiles the library).
 
 ## Objective
 

@@ -1,6 +1,6 @@
 import StatePrices
 
-/-! Stage 555 (draft): state prices with more firms than states.
+/-! Stage 555: state prices with more firms than states.
 
 Stage 551 needs exactly as many firms as states. Here there are any number of firms `J`, of which some `b s`
 (one per state) have linearly independent payoffs. Every other firm's payoff is then a combination of theirs.

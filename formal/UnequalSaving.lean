@@ -1,6 +1,6 @@
 import ForeseenPool
 
-/-! Stage 509 (draft): saving when the pool is foreseen and incomes differ.
+/-! Stage 509: saving when the pool is foreseen and incomes differ.
 
 Setting of stage 503: common beliefs, portfolio payoffs pooled at rate `τ ∈ [0, 1]`, each household counting its own
 effect on the pool. Incomes `y_h > 0` and weights `γ_h > 0` may differ. Write `k = keep τ N`, `A` for total savings.

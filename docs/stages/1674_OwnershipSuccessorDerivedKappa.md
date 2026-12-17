@@ -1,4 +1,4 @@
-# Stage 1674 — OwnershipSuccessorDerivedKappa
+# Stage 1674 -- OwnershipSuccessorDerivedKappa
 
 # Ownership successor at derived kappa (Stage 1674)
 
@@ -16,7 +16,7 @@ Stage 1261 levy successor at the derived fractions stays on the
 simplex with floor `τ / card I`
 (`levySuccessor_simplex_floor`), zero interest recovers the derived-fraction successor
 from the regime successor (`zero_interest_recovers`),
-and — the M47 identification input — rescaling the derived
+and -- the M47 identification input -- rescaling the derived
 fractions by any nonzero factor leaves the saving step, hence the
 successor shares, unchanged (Stage 1249
 `saving_weights_not_identified`).

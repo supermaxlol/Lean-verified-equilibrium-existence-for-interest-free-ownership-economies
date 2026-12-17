@@ -1,6 +1,6 @@
 import MedianStrategyProof
 
-/-! Stage 756 (draft): learning from the bottom reaches the least foreseen profile (684/697/707's open item "that the
+/-! Stage 756: learning from the bottom reaches the least foreseen profile (684/697/707's open item "that the
 least profile is the one reached by adaptive learning"; T4 of CLOSE_PLAN_2).
 
 (i)   `kleene_cube`: for a monotone self-map `f` of the cube `[0,1]^J`, the iterates from `0` rise, stay below every

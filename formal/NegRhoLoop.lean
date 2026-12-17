@@ -1,7 +1,7 @@
 import NonLogLoop
 import EquilibriumContinuity
 
-/-! Stage 706 (draft): non-log households with EIS below one (`ρ < 0`), and the wiring of 696 (696's open items).
+/-! Stage 706: non-log households with EIS below one (`ρ < 0`), and the wiring of 696 (696's open items).
 
 696 solved the within-period saving fixed point `S = Σ_h sr ρ (γ h) (m S) · W h` for any `ρ < 1, ρ ≠ 0`, and
 proved uniqueness only for `0 < ρ < 1`. For `ρ < 0` the savings rate FALLS with the return (`sr_anti`), so a

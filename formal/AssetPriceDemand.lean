@@ -1,6 +1,6 @@
 import IncompleteMarketsExistence
 
-/-! Stage 424 (draft): CRRA demand in incomplete markets is continuous in ASSET prices.
+/-! Stage 424: CRRA demand in incomplete markets is continuous in ASSET prices.
 
 Stage 382 (`IncompleteMarketsExistence`, accepted, not modified) proved that a CRRA household's
 optimal marketed payoff `dem ψ` is continuous in the STATE prices `ψ > 0`. Stage 414 needs

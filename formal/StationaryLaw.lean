@@ -1,7 +1,7 @@
 import StationaryShares
 import Mathlib.Probability.Independence.InfinitePi
 
-/-! Stage 613 (draft): the backward limit of stage 612 has a stationary law, with i.i.d. states, in Lean.
+/-! Stage 613: the backward limit of stage 612 has a stationary law, with i.i.d. states, in Lean.
 
 States are i.i.d. with law `ν`: the state sequence `ω : ℕ → A` has law `μ = infinitePi (fun _ ↦ ν)`. Write
 `Φ (a, z) = next z (g a) (e a)` for one share step, assumed jointly measurable (true for instance when `A` is countable

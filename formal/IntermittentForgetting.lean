@@ -1,7 +1,7 @@
 import ShareForgetting
 import IntermittentContrib
 
-/-! Stage 616 (draft): households that contribute only some of the time still make shares forget their start.
+/-! Stage 616: households that contribute only some of the time still make shares forget their start.
 
 Stage 611 contracts the ratio oscillation in every period, but needs every household to contribute every period.
 Stage 610 handles intermittent contributors (at least `ε` in every window of `D` periods) but only gives a share

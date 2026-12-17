@@ -1,7 +1,7 @@
 import StationaryDependent
 import GapStationary
 
-/-! Stage 641 (draft): stationary share processes for DEPENDENT window sequences, including intermittent
+/-! Stage 641: stationary share processes for DEPENDENT window sequences, including intermittent
 contributions.
 
 Stage 618 (`Contracting`) and 619 (windows) gave a unique stationary law for i.i.d. windows; 621 handled windows

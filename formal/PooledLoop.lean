@@ -1,6 +1,6 @@
 import JointLoop
 
-/-! Stage 680 (draft): installed capacity inside protection (679's open item).
+/-! Stage 680: installed capacity inside protection (679's open item).
 
 In stage 679 installed units pay their owners after the claims pool and the income pool, so protection and pooling
 cover only the period's new units. Here installed output passes through the same steps as everything else:

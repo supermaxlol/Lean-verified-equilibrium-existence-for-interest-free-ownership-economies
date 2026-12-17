@@ -1,6 +1,6 @@
 import LetacGeneral
 
-/-! Stage 620 (draft): Letac's principle when backward compositions merge only almost surely, at no fixed rate.
+/-! Stage 620: Letac's principle when backward compositions merge only almost surely, at no fixed rate.
 
 Stage 618 asked that backward compositions bring any two starts within `C κⁿ` on every path. Here that is weakened
 to: there is a measurable set of paths `Ω₀`, closed under the shift, of full measure, on which

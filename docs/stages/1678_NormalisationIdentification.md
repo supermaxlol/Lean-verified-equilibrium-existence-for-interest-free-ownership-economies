@@ -1,4 +1,4 @@
-# Stage 1678 — NormalisationIdentification
+# Stage 1678 -- NormalisationIdentification
 
 # Normalisation identification (Stage 1678)
 

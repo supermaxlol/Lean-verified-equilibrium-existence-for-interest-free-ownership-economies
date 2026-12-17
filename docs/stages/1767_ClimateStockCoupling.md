@@ -1,4 +1,4 @@
-# Stage 1767 — ClimateStockCoupling
+# Stage 1767 -- ClimateStockCoupling
 
 # Climate stock coupling (Stage 1767)
 

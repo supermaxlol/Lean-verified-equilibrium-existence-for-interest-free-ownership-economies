@@ -1,6 +1,6 @@
 import OverlapHeteroExistence
 
-/-! Stage 724 (draft): uniform price and wealth floors and a compact range for every period equilibrium, from
+/-! Stage 724: uniform price and wealth floors and a compact range for every period equilibrium, from
 primitives (B3 part 2; 722 needed floors `ε` on prices and state wealth).
 
 Primitives (uniform over parameters): savings `Smin ≤ S h`, `Σ S ≤ Sb`; beliefs `πmin ≤ π h s`; payoffs

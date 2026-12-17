@@ -9,7 +9,7 @@ import BoundaryInterior
 # Skin boundary (Stage 1482)
 
 Full Formula roadmap 1467--1516, Stage 1482: `SkinBoundary`. Separate
-draft, integrated into the formal library in the integrated library. It composes the
+draft, integrated into the formal library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
 overlaps a landed result, that result is supplied_bundle_projection as a bridge leg

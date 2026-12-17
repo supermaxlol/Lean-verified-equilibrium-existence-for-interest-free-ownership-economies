@@ -2,7 +2,7 @@ import LetacAe
 import WindowStationary
 import Mathlib.Probability.BorelCantelli
 
-/-! Stage 621 (draft): a unique stationary share law, and convergence in law to it, when contribution gaps are
+/-! Stage 621: a unique stationary share law, and convergence in law to it, when contribution gaps are
 unbounded.
 
 Windows `b ∈ B` of `2L` periods are i.i.d. with law `ν`. Returns satisfy `gmin ≤ g ≤ G` (`gmin > 0`), contributions

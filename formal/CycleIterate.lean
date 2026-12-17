@@ -1,6 +1,6 @@
 import CycleHandoff
 
-/-! Stage 400 (draft): the ownership cycle repeated for every period.
+/-! Stage 400: the ownership cycle repeated for every period.
 
 State at date `t`: household resources `e t` and initial ownership `a0 t` of a fixed
 issue family `J` with positive supply. At each date an actual equilibrium of the

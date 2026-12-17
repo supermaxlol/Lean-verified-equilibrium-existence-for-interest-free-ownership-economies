@@ -1,7 +1,7 @@
 import LetacGeneral
 import IntermittentForgetting
 
-/-! Stage 619 (draft): a unique stationary share law, and convergence in law to it, when households contribute only
+/-! Stage 619: a unique stationary share law, and convergence in law to it, when households contribute only
 some of the time.
 
 Time is cut into windows of `D` periods. A window `b ∈ B` carries the returns `gW b s` and contributions `eW b s` for

@@ -1,6 +1,6 @@
 import OperatingCost
 
-/-! Stage 699 (draft): running costs committed before the state is known, with limited liability (690's open item).
+/-! Stage 699: running costs committed before the state is known, with limited liability (690's open item).
 
 In 690 a unit runs only after the state is known, so its operating cost is paid only when covered. Here the cost is
 COMMITTED: a supplier (labour, materials) is promised the fee `f ≥ 0` per unit before the state is known. Under

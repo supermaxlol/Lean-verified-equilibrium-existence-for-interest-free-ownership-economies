@@ -1,6 +1,6 @@
 import OwnershipComposition
 
-/-! Stage 439 (draft): new issuance as a transition of the canonical state, deriving the
+/-! Stage 439: new issuance as a transition of the canonical state, deriving the
 stage-435 share law.
 
 Stage 409 fixes the units outstanding `N` in the type of `State`. Here the economy carries its

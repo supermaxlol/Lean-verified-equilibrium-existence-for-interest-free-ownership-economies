@@ -1,7 +1,7 @@
 import PooledLoop
 import ControlVotesForeseen
 
-/-! Stage 684 (draft): prices that anticipate every control vote, inside the loop.
+/-! Stage 684: prices that anticipate every control vote, inside the loop.
 
 In stages 679–683 the control votes are taken after prices are set (507's `votes`), so prices do not anticipate how
 projects will be run. Stage 657 (`ControlVotesForeseen.foreseen_profile`) shows, for one period, that some

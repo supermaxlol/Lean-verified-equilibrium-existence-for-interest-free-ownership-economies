@@ -1,7 +1,7 @@
 import TradeConvergence
 import EndogenousContribution
 
-/-! Stage 443 (draft): one composed multi-period stochastic run, compared under alternative
+/-! Stage 443: one composed multi-period stochastic run, compared under alternative
 governance rules on every shock path.
 
 Shocks `ω : ℕ → Sh` (any type of states, any path) select at each date both

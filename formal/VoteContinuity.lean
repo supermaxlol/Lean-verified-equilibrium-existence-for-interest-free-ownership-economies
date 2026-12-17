@@ -2,7 +2,7 @@ import BeliefVote
 import BeliefLink
 import StatePrices
 
-/-! Stage 646 (draft): the continuous equilibrium family that stage 645 assumes, for log holders under spanning.
+/-! Stage 646: the continuous equilibrium family that stage 645 assumes, for log holders under spanning.
 
 Stage 645 found a foreseen share-weighted majority design when owners disagree, GIVEN a family of price equilibria
 indexed by the anticipated design `τ` with incomes and holdings continuous in `τ`. Here that family is built.

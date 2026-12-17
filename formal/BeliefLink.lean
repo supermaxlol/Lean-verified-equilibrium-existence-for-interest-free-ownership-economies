@@ -1,7 +1,7 @@
 import IncompleteStatePrices
 import BeliefGrowth
 
-/-! Stage 644 (draft): stage 528's log-utility market DERIVED from household optimisation with firm shares.
+/-! Stage 644: stage 528's log-utility market DERIVED from household optimisation with firm shares.
 
 Stage 528 took as its model that next-period wealth is `W h s = R s · S h · π h s / P s` (log rule at state prices
 `P s / R s`), and left linking it to stage 522's economy (households buying firm shares) OPEN; stage 536 derived the

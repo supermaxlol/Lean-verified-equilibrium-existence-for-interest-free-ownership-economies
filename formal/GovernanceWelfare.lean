@@ -1,6 +1,6 @@
 import CycleGovernance
 
-/-! Stage 432 (draft): welfare comparison of distribution (governance) rules.
+/-! Stage 432: welfare comparison of distribution (governance) rules.
 
 At the end of a cycle a total payout `T` is distributed among households with prior resources
 `b`. A rule gives payouts `d` with `Σ d = T`. Compared rules: pro rata to ownership shares `x`

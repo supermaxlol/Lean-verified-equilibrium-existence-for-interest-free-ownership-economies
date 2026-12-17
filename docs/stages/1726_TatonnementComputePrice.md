@@ -1,4 +1,4 @@
-# Stage 1726 — TatonnementComputePrice
+# Stage 1726 -- TatonnementComputePrice
 
 # Tâtonnement for the compute price (Stage 1726)
 

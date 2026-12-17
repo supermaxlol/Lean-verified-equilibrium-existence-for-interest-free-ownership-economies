@@ -17,11 +17,11 @@ base object and imports no neighbouring stage.
 **Headline.** Depreciation is general in the base at every
 `δ ∈ [0, 1)` and both endpoints are regressions, not assumptions:
 `general_depreciation_PARTIAL` composes (i) Stage
-`DepreciationGolden.golden_rule_d` — the Euler/golden condition
+`DepreciationGolden.golden_rule_d` -- the Euler/golden condition
 `β * rgross α A δ (kstar_d α A β δ) = 1` for every `δ ≥ 0`, with
 steady capital strictly decreasing in `δ` (`kstar_d_anti`) and the
 `δ = 0` regression `kstar_d_zero`; and (ii)
-`PartialDepreciationHouseholdSaving.stationary_share` — at partial
+`PartialDepreciationHouseholdSaving.stationary_share` -- at partial
 depreciation the dated saving share equals `s*` iff the
 capital-output ratio is `s* / δ` iff `β * grossReturn = 1`. Full
 depreciation recovers the Stage 1130 policy
@@ -44,7 +44,7 @@ PARTIAL; no endogenous-depreciation claim is made.
 
 **NEGATIVE.** `fixed_share_suboptimal_NEGATIVE` (base
 `fixed_share_suboptimal`): at partial depreciation any constant
-saving share `s ≠ saveShare` breaks the Euler equation — the
+saving share `s ≠ saveShare` breaks the Euler equation -- the
 full-depreciation constant-share rule does not generalise.
 
 **Non-vacuity.** `witness_concrete`: `saveShare` at

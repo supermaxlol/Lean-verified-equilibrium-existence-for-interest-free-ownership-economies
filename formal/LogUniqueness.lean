@@ -1,6 +1,6 @@
 import SecondaryJoint
 
-/-! Stage 421 (draft): uniqueness of the log-household equilibria of stages 414 and 415.
+/-! Stage 421: uniqueness of the log-household equilibria of stages 414 and 415.
 
 Stages 414 and 415 proved existence. For log households both equilibria are also unique.
 

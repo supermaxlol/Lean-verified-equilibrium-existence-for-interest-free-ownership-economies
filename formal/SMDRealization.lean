@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 233 (draft): excess-demand realizability (SMD, function level).
+Stage 233: excess-demand realizability (SMD, function level).
 
 Every continuous excess-demand map `z` on the price simplex obeying Walras' law is the
 aggregate excess demand of an explicit exchange economy — a single household with demand

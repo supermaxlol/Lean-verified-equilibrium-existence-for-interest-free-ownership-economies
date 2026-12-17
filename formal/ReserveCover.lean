@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 713 (draft): can a carried reserve replace storage under joint failure? (698/703's open item; A3.)
+/-! Stage 713: can a carried reserve replace storage under joint failure? (698/703's open item; A3.)
 
 698: if every asset pays zero in some state, no household portfolio has finite expected log wealth, so no period
 equilibrium exists; a storage asset paying in every state restores existence. Here, instead of storage, the household

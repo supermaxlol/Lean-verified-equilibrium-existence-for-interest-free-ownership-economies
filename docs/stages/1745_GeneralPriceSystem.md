@@ -1,4 +1,4 @@
-# Stage 1745 — GeneralPriceSystem
+# Stage 1745 -- GeneralPriceSystem
 
 # General price system (Stage 1745)
 
@@ -34,7 +34,7 @@ Per the kill criterion this stage stops at PARTIAL.
 
 **NEGATIVE.** `no_clearing_below_cost_NEGATIVE` (base
 `no_clearing_below_cost_or_capacity`): no clearing tuple exists
-below unit cost, and none at all at nonpositive total capacity —
+below unit cost, and none at all at nonpositive total capacity --
 the general price system has a floor and a feasibility boundary.
 
 **Non-vacuity.** `witness_concrete`: base clearing witness at

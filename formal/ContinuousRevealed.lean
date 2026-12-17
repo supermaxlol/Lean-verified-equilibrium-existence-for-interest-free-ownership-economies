@@ -1,6 +1,6 @@
 import RevealedUtility
 
-/-! Stage 637 (draft): a CONTINUOUS (Lipschitz), monotone, quasi-concave utility for each Debreu consumer.
+/-! Stage 637: a CONTINUOUS (Lipschitz), monotone, quasi-concave utility for each Debreu consumer.
 
 Stage 606 rationalised each trade `x_k(p) = w(p)(e_k − p_k p)` by `U_k(y) = −sup{p_k : p ∈ P, p · y ≤ 0}`, which is
 monotone and quasi-concave but in general only semicontinuous (it jumps where `y` stops being affordable at any

@@ -1,4 +1,4 @@
-# Stage 1768 — ZakatLevyCoordinate
+# Stage 1768 -- ZakatLevyCoordinate
 
 # Zakat levy coordinate (Stage 1768)
 

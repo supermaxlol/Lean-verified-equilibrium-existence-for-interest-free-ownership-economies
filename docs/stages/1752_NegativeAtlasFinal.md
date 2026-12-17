@@ -1,4 +1,4 @@
-# Stage 1752 — NegativeAtlasFinal
+# Stage 1752 -- NegativeAtlasFinal
 
 # NEGATIVE atlas, final (Stage 1752)
 

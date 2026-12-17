@@ -1,4 +1,4 @@
-# Stage 1753 — DocsAboutSync
+# Stage 1753 -- DocsAboutSync
 
 # Docs/About sync, stage note (Stage 1753)
 

@@ -1,6 +1,6 @@
 import EquilibriumContinuity
 
-/-! Stage 652 (draft): a foreseen pooling rate in stage 524 with different beliefs and any CRRA.
+/-! Stage 652: a foreseen pooling rate in stage 524 with different beliefs and any CRRA.
 
 Stage 524 does not let households foresee the pooling rate when they buy. Stage 525 needs a continuous or
 increasing vote map; 534 needs increasing differences, which fail (542); 550/554 need favourites that are continuous

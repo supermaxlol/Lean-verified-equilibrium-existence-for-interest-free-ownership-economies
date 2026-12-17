@@ -1,4 +1,4 @@
-# Stage 1714 — WitnessPanel
+# Stage 1714 -- WitnessPanel
 
 # Witness panel, non-vacuity (Stage 1714)
 

@@ -1,6 +1,6 @@
 import HeteroFailurePricing
 
-/-! Stage 767 (draft): with incomplete markets there is NO common pricing kernel and NO common overweighting of
+/-! Stage 767: with incomplete markets there is NO common pricing kernel and NO common overweighting of
 failure (NEGATIVE; the part of "incomplete markets with different beliefs and risk aversion under correlated
 failure" that Stage 602 left unclaimed).
 

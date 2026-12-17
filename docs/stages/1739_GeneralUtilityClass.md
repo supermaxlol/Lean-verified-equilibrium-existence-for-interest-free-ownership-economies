@@ -1,4 +1,4 @@
-# Stage 1739 — GeneralUtilityClass
+# Stage 1739 -- GeneralUtilityClass
 
 # General utility class (Stage 1739)
 

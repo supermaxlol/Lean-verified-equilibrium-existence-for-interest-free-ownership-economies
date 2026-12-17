@@ -1,6 +1,6 @@
 import ResaleMarket
 
-/-! Stage 710 (draft): a resale market for installed units WITH frictions (701's open item).
+/-! Stage 710: a resale market for installed units WITH frictions (701's open item).
 
 701: without frictions an installed unit trades at the new-unit price and resale is outcome-neutral. Here a seller
 of an installed unit receives only `(1 − f)` of the price (`0 ≤ f < 1`: a transaction cost, a bid–ask spread, or

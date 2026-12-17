@@ -1,6 +1,6 @@
 import StationaryUnique
 
-/-! Stage 618 (draft): stationary law, uniqueness and convergence in law for any i.i.d. random map whose backward
+/-! Stage 618: stationary law, uniqueness and convergence in law for any i.i.d. random map whose backward
 compositions contract (Letac's principle, general form).
 
 Stages 612–615 did this for the one-period share map when every household contributes. The argument uses only

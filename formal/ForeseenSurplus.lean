@@ -1,6 +1,6 @@
 import EquilibriumContinuity
 
-/-! Stage 654 (draft): saving that foresees next period's founders' surplus (stage 510's open limit).
+/-! Stage 654: saving that foresees next period's founders' surplus (stage 510's open limit).
 
 In stage 510 a household foresees next period's pooled portfolio income when it saves, but not its share `ς h` of
 next period's founders' surplus. Next period, with aggregate savings `A`, the household's foreseen income in state

@@ -1,6 +1,6 @@
 import RandomShares
 
-/-! Stage 607 (draft): ownership shares under random returns WITH new contributions.
+/-! Stage 607: ownership shares under random returns WITH new contributions.
 
 Stage 531 lets shares evolve by `x' h = (x h · g h + e h) / ∑_k (x k · g k + e k)`; stage 605 treats random i.i.d.
 returns with no contributions (`e = 0`) and leaves `e > 0` open. Here:

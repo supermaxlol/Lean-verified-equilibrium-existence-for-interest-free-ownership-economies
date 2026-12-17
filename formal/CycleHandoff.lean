@@ -1,7 +1,7 @@
 import PrimaryCRRAFormation
 import CRRAOwnershipLimit
 
-/-! Stage 399 (draft): a two-period hand-off.
+/-! Stage 399: a two-period hand-off.
 
 Period 1 is the accepted voluntary formation (`PrimaryCRRAFormation.Equilibrium`):
 buyers choose actual CRRA optima, ownership clears the fixed issue, and the issue

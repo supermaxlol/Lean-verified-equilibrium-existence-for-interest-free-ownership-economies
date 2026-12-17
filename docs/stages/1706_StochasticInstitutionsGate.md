@@ -1,4 +1,4 @@
-# Stage 1706 — StochasticInstitutionsGate
+# Stage 1706 -- StochasticInstitutionsGate
 
 # Stochastic-institutions gate (Stage 1706)
 

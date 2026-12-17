@@ -1,6 +1,6 @@
 import FailurePricing
 
-/-! Stage 562 (draft): failure pricing with households who disagree.
+/-! Stage 562: failure pricing with households who disagree.
 
 Stage 556 has one representative household. Here there are any number of log households `i` with wealth `W i > 0`
 and their own success probabilities `π i ∈ (0, 1)` for the same project.

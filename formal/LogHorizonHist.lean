@@ -1,6 +1,6 @@
 import LogHorizon
 
-/-! Stage 671 (draft): long-horizon log saving when prices, payoffs and probabilities change over time
+/-! Stage 671: long-horizon log saving when prices, payoffs and probabilities change over time
 (670's open items: time-varying prices, Markov states, any exogenous dependence).
 
 Everything in stage 670 may now depend on the history `h : List S` of past states: probabilities `π h`,

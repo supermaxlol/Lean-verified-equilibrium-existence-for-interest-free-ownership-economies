@@ -1,7 +1,7 @@
 import CombinedCycle
 import StorageCycle
 
-/-! Stage 601 (draft): joint failure of every risky project inside the full cycle of stage 524, via storage.
+/-! Stage 601: joint failure of every risky project inside the full cycle of stage 524, via storage.
 
 Stage 600 removes `hcov` from the base cycle by adding a storage project. Stage 524's cycle runs on a stage-507
 `FullCycle.Setup`, whose own `hcov` asks that in every state some project pays its owners something after effort and

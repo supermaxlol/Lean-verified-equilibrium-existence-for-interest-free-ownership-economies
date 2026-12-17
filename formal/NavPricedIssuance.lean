@@ -1,6 +1,6 @@
 import PricedIssuance
 
-/-! Stage 470 (draft): issue prices determined jointly with contributions.
+/-! Stage 470: issue prices determined jointly with contributions.
 
 Stage 459 took the issue-price path `p_s` as given. Here the price is set inside the model as
 value per unit (net asset value): `p_t = V_t / N_t`. Contributions `C = Σ c_i` buy

@@ -1,4 +1,4 @@
-# Stage 1718 — HeterogeneousAgentsJoint
+# Stage 1718 -- HeterogeneousAgentsJoint
 
 # Heterogeneous agents, joint (Stage 1718)
 

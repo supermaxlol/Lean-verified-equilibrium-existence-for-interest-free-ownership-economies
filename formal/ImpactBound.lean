@@ -1,6 +1,6 @@
 import LargeHousehold
 
-/-! Stage 715 (draft): how far the saving rate moves under small price impact (708's open item).
+/-! Stage 715: how far the saving rate moves under small price impact (708's open item).
 
 708: with linear price impact (gross return `2 − (1−κ)W`), the optimal consumption rate depends on wealth. Here the
 size of that dependence is bounded: the rate moves at most linearly in the impact.

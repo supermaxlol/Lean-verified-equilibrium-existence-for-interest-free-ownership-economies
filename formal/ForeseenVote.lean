@@ -1,6 +1,6 @@
 import UnequalSaving
 
-/-! Stage 520 (draft): a pooling rate that is voted after saving and foreseen before it.
+/-! Stage 520: a pooling rate that is voted after saving and foreseen before it.
 
 Beliefs are common, so after the pool household `h` has `((1−τ) S_h + τ m) w_s / A`, where `m` is mean savings
 (stages 503, 509). Households choose savings foreseeing `τ`; the rate is then put to a majority vote. A rate is

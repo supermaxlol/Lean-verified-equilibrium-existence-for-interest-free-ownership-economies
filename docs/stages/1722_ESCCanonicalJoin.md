@@ -1,4 +1,4 @@
-# Stage 1722 — ESCCanonicalJoin
+# Stage 1722 -- ESCCanonicalJoin
 
 # ESC canonical join (Stage 1722)
 

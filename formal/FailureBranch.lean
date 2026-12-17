@@ -1,6 +1,6 @@
 import CycleEmbed
 
-/-! Stage 552 (draft): success and failure in one period's accounts.
+/-! Stage 552: success and failure in one period's accounts.
 
 Stage 543 embeds the settle step into stage 524; stage 538 has the wind-down. Here each state `s` is marked as success
 or failure, and the period ends with settlement in successful states and wind-down in failed ones, using the same

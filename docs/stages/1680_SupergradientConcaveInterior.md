@@ -1,4 +1,4 @@
-# Stage 1680 — SupergradientConcaveInterior
+# Stage 1680 -- SupergradientConcaveInterior
 
 # Supergradient, concave interior (Stage 1680)
 

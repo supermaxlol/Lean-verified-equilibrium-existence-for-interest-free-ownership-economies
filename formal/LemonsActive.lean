@@ -1,6 +1,6 @@
 import Lemons
 
-/-! Stage 764 (draft): ACTIVE lemons resale (`g (1 − f) > 1`), the open item of Stage 760.
+/-! Stage 764: ACTIVE lemons resale (`g (1 − f) > 1`), the open item of Stage 760.
 
 Units `k ∈ U` have qualities `v k > 0` known to their holders and weights `w k > 0`. At price `p` the
 units offered are `Sel p = {k ∈ U : v k < (1 − f) p}`; buyers pay `g` times the average quality offered.

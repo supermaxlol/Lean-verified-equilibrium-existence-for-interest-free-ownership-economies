@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 730 (draft): optimal policies with random transitions, finite horizon (726's open item; 708).
+/-! Stage 730: optimal policies with random transitions, finite horizon (726's open item; 708).
 
 As 726, but the next state is random: `f x a s` with finitely many shocks `s` of weights `p s ≥ 0`. Policies are
 closed-loop (`σ n x`: action with `n + 1` periods left at state `x`).

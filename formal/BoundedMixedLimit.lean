@@ -1,6 +1,6 @@
 import MixedGeneralLimit
 
-/-! Stage 479 (draft): equalisation under mixed payout rules without monotone contributions.
+/-! Stage 479: equalisation under mixed payout rules without monotone contributions.
 
 Stage 476 assumed the contribution response `g` is nondecreasing on `[lam, 1]` and that
 `g(k)/k` is nonincreasing. That left two cases open when `lam > 0`: risk aversion with

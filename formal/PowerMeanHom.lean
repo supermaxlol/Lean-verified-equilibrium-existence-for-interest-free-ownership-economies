@@ -1,6 +1,6 @@
 import MarkovHom
 
-/-! Stage 772 (draft): power-mean certainty equivalents satisfy 743's hypotheses (closes the "Lean proof of
+/-! Stage 772: power-mean certainty equivalents satisfy 743's hypotheses (closes the "Lean proof of
 power-mean homogeneity" item; 743 stated it as a hypothesis).
 
 For state-dependent discount factors `a e ≥ 0`, transition weights `π e x ≥ 0` with `∑ₓ π e x = 1`, and any exponent

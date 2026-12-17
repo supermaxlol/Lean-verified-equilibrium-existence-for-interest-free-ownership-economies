@@ -69,7 +69,7 @@ against `(50, 50)`, gaining agent's gain `25` below exit cost
 
 **Status: PARTIAL.** The headline is proved as stated for the
 supplied values and costs; values and exit costs are primitives
-(1303), not derived. Integrated in the integrated library, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
+(1303), not derived. Integrated; CI compiles the library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** Coordination lock-in (1305), inability to

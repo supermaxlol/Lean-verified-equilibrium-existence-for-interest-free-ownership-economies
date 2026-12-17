@@ -1,6 +1,6 @@
 import ForeseenTransfers
 
-/-! Stage 666 (draft): uniqueness of the portfolio in stage 660 (660's "only saving is unique").
+/-! Stage 666: uniqueness of the portfolio in stage 660 (660's "only saving is unique").
 
 Stage 660: a household chooses holdings `z ≥ 0` with `q·z < y` to maximise
 `log(y − q·z) + γ L(Rz + τ)`, `L = log M`, `M` the CRRA certainty equivalent `(Σ π w^ρ)^(1/ρ)` (`ρ < 1, ρ ≠ 0`)

@@ -1,4 +1,4 @@
-# Stage 1679 — KappaIdentificationConditions
+# Stage 1679 -- KappaIdentificationConditions
 
 # Kappa identification conditions (Stage 1679)
 
