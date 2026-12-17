@@ -358,6 +358,18 @@ theorem omega_not_transition_NEGATIVE :
     CanonicalJointTuple.ownershipWeight, Fin.sum_univ_two]
 
 
+/-- Governing heterogeneous witness: beta `1/2,1/4`, candidate
+log rates `1/3,1/5`, rate/patience ratios `2/3,4/5`, and
+saving-rate ratio `5/3`. -/
+theorem governing_heterogeneous_witness :
+    (1 / 2 : ℝ) / (1 + 1 / 2) = 1 / 3 ∧
+    (1 / 4 : ℝ) / (1 + 1 / 4) = 1 / 5 ∧
+    ((1 / 3 : ℝ) / (1 / 2)) = 2 / 3 ∧
+    ((1 / 5 : ℝ) / (1 / 4)) = 4 / 5 ∧
+    ((1 / 3 : ℝ) / (1 / 5)) = 5 / 3 := by
+  norm_num
+
+
 end KappaCompatibilityAudit
 
 #print axioms KappaCompatibilityAudit.common_c_forced
@@ -380,3 +392,4 @@ end KappaCompatibilityAudit
 #print axioms KappaCompatibilityAudit.postIssuanceShares_zero_saving
 #print axioms KappaCompatibilityAudit.postIssuanceShares_decomposition
 #print axioms KappaCompatibilityAudit.omega_not_transition_NEGATIVE
+#print axioms KappaCompatibilityAudit.governing_heterogeneous_witness
