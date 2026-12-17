@@ -1,0 +1,4 @@
+'CanonicalBridge1804.canonical_bridge_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalBridge1804.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalBridge1804.obstructions_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalBridge1804.postIssuance_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'EntryContestabilityStrong1801.entry_NEGATIVE_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryContestabilityStrong1801.postIssuance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryContestabilityStrong1801.successor_NEGATIVE_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryContestabilityStrong1801.transversal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryContestabilityStrong1801.headline_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]

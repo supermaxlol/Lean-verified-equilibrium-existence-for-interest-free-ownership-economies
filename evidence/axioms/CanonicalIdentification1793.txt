@@ -1,0 +1,5 @@
+'CanonicalIdentification1793.heterogeneous_kappa_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalIdentification1793.canonical_identification_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CanonicalIdentification1793.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'SectorAllocationDerived.sectorAlloc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorAllocationDerived.sectorAlloc_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorAllocationDerived.sectorAlloc_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorAllocationDerived.sector_allocation_same_path_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorAllocationDerived.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorAllocationDerived.zero_capacity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

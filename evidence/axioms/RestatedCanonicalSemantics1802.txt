@@ -1,0 +1,3 @@
+'RestatedCanonicalSemantics1802.restated_semantics_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedCanonicalSemantics1802.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedCanonicalSemantics1802.old_semantics_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

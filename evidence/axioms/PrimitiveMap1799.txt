@@ -1,0 +1,7 @@
+'PrimitiveMap1799.toCanonicalPrimitives_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.production_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.kc_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.profit_split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.primitive_map_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveMap1799.production_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

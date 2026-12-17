@@ -1,0 +1,4 @@
+'FirmPriceSamePath.firm_labour_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmPriceSamePath.firm_price_same_path_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmPriceSamePath.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmPriceSamePath.alpha_one_not_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

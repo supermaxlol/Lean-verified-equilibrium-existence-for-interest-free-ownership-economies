@@ -2,9 +2,18 @@
 'PathIdentificationCanonical.toDatedState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.jointEquilibrium_iff_dated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.ofDatedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentificationCanonical.dated_existence_on_this_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.canonical_coordinates_dated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentificationCanonical.owner_path_identification_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PathIdentificationCanonical.labour_at_canonical_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.constant_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentificationCanonical.s_distribution_dependent_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PathIdentificationCanonical.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PathIdentificationCanonical.canonical_corrected_leg_on_path' depends on axioms: [propext, Classical.choice, Quot.sound]

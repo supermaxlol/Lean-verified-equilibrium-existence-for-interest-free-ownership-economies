@@ -1,6 +1,6 @@
 {
   "release": "2026-12-17",
-  "latest_stage": 1784,
+  "latest_stage": 1806,
   "lean_version": "4.35.0",
   "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned.",
   "dependency_revisions": {
@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1618,
-  "audited_endpoints": 14799,
+  "module_count": 1640,
+  "audited_endpoints": 14939,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -4399,8 +4399,8 @@
         "EndogenousRest.exists_rest_access",
         "EndogenousRest.stationary_rule",
         "EndogenousRest.exists_stationary_forward",
-        "EndogenousRest.\u03c6c_cont",
-        "EndogenousRest.\u03c6c_mono",
+        "EndogenousRest.φc_cont",
+        "EndogenousRest.φc_mono",
         "EndogenousRest.two_rest_continuous"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -11388,7 +11388,7 @@
       "audit_log": "evidence/axioms/ConcaveApprox.txt",
       "audit_log_sha256": "2e48ecca7fb2abd8927aafc81ed6d6ee43bd1894f3b399edb45841a8aa60021c",
       "audited_declarations": [
-        "ConcaveApprox.P\u03b5_compact",
+        "ConcaveApprox.Pε_compact",
         "ConcaveApprox.infc_ge",
         "ConcaveApprox.infc_abs_lip",
         "ConcaveApprox.approx",
@@ -12561,7 +12561,7 @@
         "SequentialEconomy.SeqEconomy.date_wealth_pos",
         "SequentialEconomy.SeqEconomy.bud_lhc",
         "SequentialEconomy.SeqEconomy.dem_closed",
-        "SequentialEconomy.SeqEconomy.\u0393_closed",
+        "SequentialEconomy.SeqEconomy.Γ_closed",
         "SequentialEconomy.SeqEconomy.sequential_bounded",
         "SequentialEconomy.SeqEconomy.sequential_unbounded",
         "SequentialEconomy.SeqEconomy.sequential_equilibrium",
@@ -15810,7 +15810,7 @@
         "IntegratedFinite.Lp_spec",
         "IntegratedFinite.invest_eq",
         "IntegratedFinite.invest_pos",
-        "IntegratedFinite.\u03b3p_pos",
+        "IntegratedFinite.γp_pos",
         "IntegratedFinite.wp_pos",
         "IntegratedFinite.path_eq",
         "IntegratedFinite.L_eq_Leq",
@@ -16017,7 +16017,7 @@
       "audit_log_sha256": "8ad469f1b4fa636990e7c3cbf1335f767c1fefd26c632f3bdf39b7d69c5af3ed",
       "audited_declarations": [
         "InfiniteBoundary.path_infEq_of",
-        "InfiniteBoundary.\u03b3p_pos_of",
+        "InfiniteBoundary.γp_pos_of",
         "InfiniteBoundary.nonpos_lower",
         "InfiniteBoundary.nonpos_pos",
         "InfiniteBoundary.nonpos_diverges",
@@ -16562,7 +16562,7 @@
         "NonStationaryEquilibrium.hypAt",
         "NonStationaryEquilibrium.capT_pos",
         "NonStationaryEquilibrium.wT_pos",
-        "NonStationaryEquilibrium.\u03b3T_pos",
+        "NonStationaryEquilibrium.γT_pos",
         "NonStationaryEquilibrium.techPath",
         "NonStationaryEquilibrium.L_eq",
         "NonStationaryEquilibrium.techUnique",
@@ -18956,7 +18956,7 @@
         "EscFinancedProject.esc_budget_identity",
         "EscFinancedProject.esc_net",
         "EscFinancedProject.financeable_from_activity",
-        "EscFinancedProject.forall\u2082_le_refl",
+        "EscFinancedProject.forall₂_le_refl",
         "EscFinancedProject.bufferNeeded_antitone",
         "EscFinancedProject.recognition_lag_costs_buffer",
         "EscFinancedProject.recognition_lag_strict",
@@ -22135,7 +22135,7 @@
       "audit_log": "evidence/axioms/InfiniteAmendmentCycles.txt",
       "audit_log_sha256": "eb75b6e492daa40eb638375e028994a11779956f9ae29a484051a5216a892dab",
       "audited_declarations": [
-        "InfiniteAmendmentCycles.cycleValue\u03b2",
+        "InfiniteAmendmentCycles.cycleValueβ",
         "InfiniteAmendmentCycles.cyclePath",
         "InfiniteAmendmentCycles.cyclePropG_ne_self",
         "InfiniteAmendmentCycles.cyclePropG_cube",
@@ -22858,10 +22858,10 @@
         "ObservableMap.observable_ranges",
         "ObservableMap.concentration_observable_bounds",
         "ObservableMap.observable_scale_invariant",
-        "ObservableMap.fibrePoint\u2081",
-        "ObservableMap.fibrePoint\u2082",
-        "ObservableMap.topShare_fibre\u2081",
-        "ObservableMap.topShare_fibre\u2082",
+        "ObservableMap.fibrePoint₁",
+        "ObservableMap.fibrePoint₂",
+        "ObservableMap.topShare_fibre₁",
+        "ObservableMap.topShare_fibre₂",
         "ObservableMap.observable_not_parameter",
         "ObservableMap.share_rationalises",
         "ObservableMap.observable_witness"
@@ -33238,7 +33238,7 @@
       "audited_declarations": [
         "EquilibriumComputationComplexity.witness_concrete",
         "EquilibriumComputationComplexity.headline_witness",
-        "EquilibriumComputationComplexity.h\u03b5_drop_NEGATIVE"
+        "EquilibriumComputationComplexity.hε_drop_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -33294,8 +33294,9 @@
     },
     "CanonicalJointTuple": {
       "stage": 1770,
+      "title": "CANONICAL_JOINT_TUPLE",
       "source": "formal/CanonicalJointTuple.lean",
-      "source_sha256": "2aa0f0c221f13c0af7fa0a8ee92f5471647d02130ffb1aded863caf05f86e5f9",
+      "source_sha256": "857a21e8088a4b665639534e31e3bf0568e8092742e93ec15120e441102303a2",
       "audit_log": "evidence/axioms/CanonicalJointTuple.txt",
       "audit_log_sha256": "8828cacd53c3aad541d2087096fb5660e310b181462f901843795186fc77e7ac",
       "audited_declarations": [
@@ -33316,60 +33317,68 @@
         "CanonicalJointTuple.canonical_strong_joint_tuple_PARTIAL",
         "CanonicalJointTuple.original_s_leg_fails_witness_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "DatedJointExistence": {
       "stage": 1771,
+      "title": "DATED_JOINT_EXISTENCE",
       "source": "formal/DatedJointExistence.lean",
-      "source_sha256": "f8ce0d3fa65ff125b3abbbd43c4f9b2174d414b57e9679086fda1334b7c9252d",
+      "source_sha256": "5ec01d2a05c3a74bb3baa306670dd9247e9cdfdafe612b0b2791b6fd86bf4beb",
       "audit_log": "evidence/axioms/DatedJointExistence.txt",
-      "audit_log_sha256": "3458aa09a9fd2bc628aa2e14651bc8eec90e32fbf8fef70f2b09f4805106b475",
+      "audit_log_sha256": "69d99988a85896ed63e9090ae7c8ad951704426014d3767b6a91ec0ceed05872",
       "audited_declarations": [
         "DatedJointExistence.dated_joint_existence_PARTIAL",
         "DatedJointExistence.equilibrium_path_unique",
         "DatedJointExistence.constant_share_NEGATIVE",
         "DatedJointExistence.witness_concrete",
         "DatedJointExistence.toCanonical_fields",
-        "DatedJointExistence.original_s_leg_iff_strong",
+        "DatedJointExistence.original_s_leg_iff_foc",
         "DatedJointExistence.canonical_surviving_legs",
         "DatedJointExistence.canonical_m_leg_iff",
         "DatedJointExistence.canonical_sector_sum_iff",
         "DatedJointExistence.canonical_sector_sum_NEGATIVE",
         "DatedJointExistence.strong_saving_leg_NEGATIVE",
+        "DatedJointExistence.sketch_equilibrium_not_canonical_strong_NEGATIVE",
         "DatedJointExistence.corrected_leg_of_state_legs",
         "DatedJointExistence.dated_path_corrected_leg_PARTIAL",
         "DatedJointExistence.corrected_leg_witness",
         "DatedJointExistence.canonical_corrected_s_leg"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "PathIdentificationCanonical": {
       "stage": 1772,
+      "title": "PATH_IDENTIFICATION_CANONICAL",
       "source": "formal/PathIdentificationCanonical.lean",
-      "source_sha256": "eb3f5c502e050cfe03181eeee771823b14179c10db6b5bd4219fce6ab6af7ff1",
+      "source_sha256": "5722fc73e295fa883f1199dc999ac85a0c51828cc326c461c047488963d3dd81",
       "audit_log": "evidence/axioms/PathIdentificationCanonical.txt",
-      "audit_log_sha256": "78d84b88602cb1f92eff241302d83346307f2b2811a5bf2ce432e1db867e8f61",
+      "audit_log_sha256": "3059aa634729d561c57760a9552fd7d7745fbf652ecfc140b4f6334a1755a99a",
       "audited_declarations": [
         "PathIdentificationCanonical.toDatedPrimitives",
         "PathIdentificationCanonical.toDatedState",
         "PathIdentificationCanonical.jointEquilibrium_iff_dated",
         "PathIdentificationCanonical.ofDatedState",
+        "PathIdentificationCanonical.dated_existence_on_this_tuple",
         "PathIdentificationCanonical.canonical_coordinates_dated",
+        "PathIdentificationCanonical.owner_path_identification_PARTIAL",
         "PathIdentificationCanonical.labour_at_canonical_wage",
         "PathIdentificationCanonical.constant_share_NEGATIVE",
+        "PathIdentificationCanonical.s_distribution_dependent_NEGATIVE",
         "PathIdentificationCanonical.witness_concrete",
         "PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE",
         "PathIdentificationCanonical.canonical_corrected_leg_on_path"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "BindingPriceOwnershipPrice": {
       "stage": 1773,
+      "title": "BINDING_PRICE_OWNERSHIP_PRICE",
       "source": "formal/BindingPriceOwnershipPrice.lean",
-      "source_sha256": "baf938b192ea5532c5da481343b1f1a3c9f2b3eeb66b7789f15bd0e239aa8fac",
+      "source_sha256": "19dd3e3ed04d93103635accdb0a1287b60bb175264f560614c9a113ef92a7fce",
       "audit_log": "evidence/axioms/BindingPriceOwnershipPrice.txt",
-      "audit_log_sha256": "0a8742a60e308ba3899b4772cd8da06dd6bc2a6f987d809796be738d5b5f49d8",
+      "audit_log_sha256": "0b028341f56c52973320388913237a55455956870e1b69ce9a56f3c63ea03fd6",
       "audited_declarations": [
+        "BindingPriceOwnershipPrice.canonical_tuple_price_kappa_ballot",
         "BindingPriceOwnershipPrice.binding_price_in_tuple_PARTIAL",
         "BindingPriceOwnershipPrice.price_unique_in_tuple",
         "BindingPriceOwnershipPrice.binding_price_along_path_PARTIAL",
@@ -33380,10 +33389,13 @@
         "BindingPriceOwnershipPrice.toCanonical_coordinate_legs",
         "BindingPriceOwnershipPrice.toCanonical_s_eq_iff",
         "BindingPriceOwnershipPrice.ofCanonical_toCanonical",
+        "BindingPriceOwnershipPrice.canonical_projection_lossy_NEGATIVE",
+        "BindingPriceOwnershipPrice.kappa_level_not_identified_NEGATIVE",
         "BindingPriceOwnershipPrice.dividends_not_pin_ph_NEGATIVE",
+        "BindingPriceOwnershipPrice.canonical_s_eq_not_implied_NEGATIVE",
         "BindingPriceOwnershipPrice.witness_concrete"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "EnvelopeInteriorityTVC": {
       "stage": 1774,
@@ -33403,15 +33415,21 @@
     },
     "UniquenessMultiplicityDichotomy": {
       "stage": 1775,
+      "title": "UNIQUENESS_MULTIPLICITY_DICHOTOMY",
       "source": "formal/UniquenessMultiplicityDichotomy.lean",
-      "source_sha256": "27a11212e6de46c6de3acb651ef153350323c05b3bc0fe35321c3b91d08d60e6",
+      "source_sha256": "d2ca3052036c7914445c542447507d8a5eb8203dbc200302dd9ba416c7620e80",
       "audit_log": "evidence/axioms/UniquenessMultiplicityDichotomy.txt",
-      "audit_log_sha256": "c21dc699df3605f20cea712103e73e304c0132dbd059cba4997f6434d63f116d",
+      "audit_log_sha256": "88ea55cd5db242ef8510ec4581152c50adfdcafe3117f9c5559da5d86fb26ce9",
       "audited_declarations": [
+        "UniquenessMultiplicityDichotomy.canonical_tuple_multiplicity",
+        "UniquenessMultiplicityDichotomy.conditional_economic_uniqueness",
+        "UniquenessMultiplicityDichotomy.multiplicity_two_equilibria_ranked",
+        "UniquenessMultiplicityDichotomy.full_sale_continuum_NEGATIVE",
+        "UniquenessMultiplicityDichotomy.no_criterion_free_ranking_NEGATIVE",
         "UniquenessMultiplicityDichotomy.witness_concrete",
         "UniquenessMultiplicityDichotomy.canonical_tuple_bridge"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "BallotRetainedContestability": {
       "stage": 1776,
@@ -33453,16 +33471,19 @@
     },
     "StochasticJointGeneral": {
       "stage": 1779,
+      "title": "STOCHASTIC_JOINT_GENERAL",
       "source": "formal/StochasticJointGeneral.lean",
-      "source_sha256": "c5973ab76c4672b1306b7ab6bcc7fda9bba5929416a9a42c98cba5695ca3e875",
+      "source_sha256": "b27b130947c2a5dfe5e9705d1c1c86aec230edc2779b03fb516b06031d233199",
       "audit_log": "evidence/axioms/StochasticJointGeneral.txt",
-      "audit_log_sha256": "858c7169e0028b362b0a2f95373671f253ef85e4965ddfccf4b52c9f774ebd92",
+      "audit_log_sha256": "8d255a33b0add5d4d4369f16114ae12ad32e436ff7092c414f46b81e9519deaa",
       "audited_declarations": [
+        "StochasticJointGeneral.deterministic_restriction_targets",
         "StochasticJointGeneral.stochastic_joint_general_PARTIAL",
+        "StochasticJointGeneral.constant_share_false_general_NEGATIVE",
         "StochasticJointGeneral.witness_concrete",
         "StochasticJointGeneral.canonical_tuple_bridge"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "ScopeProcessReaudit": {
       "stage": 1780,
@@ -33543,44 +33564,414 @@
     },
     "StrongSavingImpossibility": {
       "stage": 1782,
+      "title": "STRONG_SAVING_IMPOSSIBILITY",
       "source": "formal/StrongSavingImpossibility.lean",
+      "source_sha256": "861171f70a114a091e83b914d03c8f8fa4517c8f27194800c4464e8173a034ea",
       "audit_log": "evidence/axioms/StrongSavingImpossibility.txt",
-      "source_sha256": "fde40d1da582c91ea648f3b4716a0cbc015a958e610ad82036992a1b8ec3649d",
-      "audit_log_sha256": "665710dfa1e690389cab493139ca2128b535a65ad05df8ac3d59cf7d93e9cf15",
+      "audit_log_sha256": "52a617540defb652c29da7e6e9845b4953a4255c16621a083aedb621205b1f31",
       "audited_declarations": [
         "StrongSavingImpossibility.sOf_closed_form",
         "StrongSavingImpossibility.strong_iff",
-        "StrongSavingImpossibility.strong_boundary_iff"
+        "StrongSavingImpossibility.interior_no_strong_saving_NEGATIVE",
+        "StrongSavingImpossibility.dated_path_no_strong_saving_NEGATIVE",
+        "StrongSavingImpossibility.strong_boundary_iff",
+        "StrongSavingImpossibility.boundary_path_strong_witness"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "CorrectedSavingLeg": {
       "stage": 1783,
+      "title": "CORRECTED_SAVING_LEG",
       "source": "formal/CorrectedSavingLeg.lean",
+      "source_sha256": "d61f9177ec0f3c4af51c9be02550fe30ed0af2027257f000f4cda46d5fd4bbdf",
       "audit_log": "evidence/axioms/CorrectedSavingLeg.txt",
-      "source_sha256": "124ede171a6f808dd21871b243d310d5df2aaee966d060c23e3003b33febb6a9",
-      "audit_log_sha256": "8f89eefe7929551407b10fdc8b75837ee14cff5c2858bb3b1d14f4d4427e77a4",
+      "audit_log_sha256": "fdeb357f6fc832af30e1dfb69d522a3538c6e62687a6a5a3a60dc07c88175ef5",
       "audited_declarations": [
         "CorrectedSavingLeg.corrected_of_state_legs",
         "CorrectedSavingLeg.dated_path_corrected_PARTIAL",
         "CorrectedSavingLeg.witness_concrete",
+        "CorrectedSavingLeg.constant_share_corrected_NEGATIVE",
         "CorrectedSavingLeg.required_normalisation_iff",
         "CorrectedSavingLeg.pinned_level_unique",
         "CorrectedSavingLeg.level_one_impossible_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
     },
     "StrongSavingDisposition": {
       "stage": 1784,
+      "title": "STRONG_SAVING_DISPOSITION",
       "source": "formal/StrongSavingDisposition.lean",
+      "source_sha256": "4c1f6da79f7469eb6136fa5e1edc736ab7afc7548a29fc298e5bd8c2c5abfce3",
       "audit_log": "evidence/axioms/StrongSavingDisposition.txt",
-      "source_sha256": "6285a1b1074fe0a94b21c503bc08d60fec72750e23a949bb9d16d0b294f21747",
-      "audit_log_sha256": "7d7ef8127bce6c96acc0a65feb617b89ec7d99f3cd81a43790a96b22f88f9a0d",
+      "audit_log_sha256": "2e1621ce3d72068d3b58de35b16036fe2d068ab8548c188a0ef6773ebc8ae1b5",
       "audited_declarations": [
         "StrongSavingDisposition.disposition_PARTIAL",
-        "StrongSavingDisposition.witness_concrete"
+        "StrongSavingDisposition.witness_concrete",
+        "StrongSavingDisposition.boundary_breaks_disposition_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "lint_warnings": 0
+    },
+    "OnePathObstruction": {
+      "stage": 1785,
+      "title": "ONE_PATH_OBSTRUCTION",
+      "source": "formal/OnePathObstruction.lean",
+      "source_sha256": "f87f0eab58c27edb2e9f6bfc3a30880a565d160a2c31751ffdad1359214f6f7e",
+      "audit_log": "evidence/axioms/OnePathObstruction.txt",
+      "audit_log_sha256": "e646415bcb07372bf6113c8f0e9e655ff5f8bc5da6d27a0d375ffc04650f2e58",
+      "audited_declarations": [
+        "OnePathObstruction.kappa_conflict_NEGATIVE",
+        "OnePathObstruction.one_path_obstruction_PARTIAL",
+        "OnePathObstruction.one_path_obstruction_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "HouseholdOptimalityDerived": {
+      "stage": 1786,
+      "title": "HOUSEHOLD_OPTIMALITY_DERIVED",
+      "source": "formal/HouseholdOptimalityDerived.lean",
+      "source_sha256": "29ec504848b3520f930ce4a10a196ed8010e42252334bef2a047d9dc0a57eb98",
+      "audit_log": "evidence/axioms/HouseholdOptimalityDerived.txt",
+      "audit_log_sha256": "756e87b47658b3e473b4fc2b32a4cd3be3234a0dd7bff027ac3ac2c92eda5099",
+      "audited_declarations": [
+        "HouseholdOptimalityDerived.log_optimum",
+        "HouseholdOptimalityDerived.household_optimality_same_path_PARTIAL",
+        "HouseholdOptimalityDerived.witness_concrete",
+        "HouseholdOptimalityDerived.zero_beta_interior_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "FirmPriceSamePath": {
+      "stage": 1787,
+      "title": "FIRM_PRICE_SAME_PATH",
+      "source": "formal/FirmPriceSamePath.lean",
+      "source_sha256": "9004290f7fcfe318757c6cc3f3d9de3e1eddd691dbc30a5078ad27c9e81823ce",
+      "audit_log": "evidence/axioms/FirmPriceSamePath.txt",
+      "audit_log_sha256": "8f3596703bf576d6f2f3ca05dbd5a5f818a169ab93e72e82d4490d4cdb5f3cd3",
+      "audited_declarations": [
+        "FirmPriceSamePath.firm_labour_optimum",
+        "FirmPriceSamePath.firm_price_same_path_PARTIAL",
+        "FirmPriceSamePath.witness_concrete",
+        "FirmPriceSamePath.alpha_one_not_unique_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernanceSamePath": {
+      "stage": 1788,
+      "title": "GOVERNANCE_SAME_PATH",
+      "source": "formal/GovernanceSamePath.lean",
+      "source_sha256": "c6a41213972610a2c21d3ab048cd5df58a8c31b9da06c06a53408af3b6fb78cc",
+      "audit_log": "evidence/axioms/GovernanceSamePath.txt",
+      "audit_log_sha256": "923132b55a44592d41baa1c6a21b3e11dfed58bcf6009e3d993b8a792bed32ef",
+      "audited_declarations": [
+        "GovernanceSamePath.governance_legs",
+        "GovernanceSamePath.governance_same_path_PARTIAL",
+        "GovernanceSamePath.witness_concrete",
+        "GovernanceSamePath.floor_rate_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ViabilitySamePath": {
+      "stage": 1789,
+      "title": "VIABILITY_SAME_PATH",
+      "source": "formal/ViabilitySamePath.lean",
+      "source_sha256": "8e36f0095fa945906731418e155abe8bc1805e5513202f31d4fc6a67ea7e1929",
+      "audit_log": "evidence/axioms/ViabilitySamePath.txt",
+      "audit_log_sha256": "5fb3f4527fe6954abf6e97dedc7d55dcab765533c34c1088d893800dfdd2c8c9",
+      "audited_declarations": [
+        "ViabilitySamePath.viability_legs",
+        "ViabilitySamePath.successor_positive",
+        "ViabilitySamePath.viability_same_path_PARTIAL",
+        "ViabilitySamePath.witness_concrete",
+        "ViabilitySamePath.depreciation_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "OnePathCapstone": {
+      "stage": 1790,
+      "title": "ONE_PATH_CAPSTONE",
+      "source": "formal/OnePathCapstone.lean",
+      "source_sha256": "f1f3b8786b27668e23cf997bdaa47aba7e7f435f910eb73bc2cb807761b3052e",
+      "audit_log": "evidence/axioms/OnePathCapstone.txt",
+      "audit_log_sha256": "c6cf39cbfecb9d8eb2a1aee7fa3e5b4ddb7066627b7a6cd15362531c1140a41c",
+      "audited_declarations": [
+        "OnePathCapstone.one_path_capstone_PARTIAL",
+        "OnePathCapstone.witness_concrete",
+        "OnePathCapstone.sector_survivor_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "KappaCompatibilityAudit": {
+      "stage": 1791,
+      "title": "KAPPA_COMPATIBILITY_AUDIT",
+      "source": "formal/KappaCompatibilityAudit.lean",
+      "source_sha256": "42526493cb145922dcce22d7a4686ec13f8ef295e8f29652151b1c26fc1100b9",
+      "audit_log": "evidence/axioms/KappaCompatibilityAudit.txt",
+      "audit_log_sha256": "0ab27dc96d9471c4dc30864cfae9345ac9ac4ec0b13caf439b9df3a60cd825a2",
+      "audited_declarations": [
+        "KappaCompatibilityAudit.common_c_forced",
+        "KappaCompatibilityAudit.foc_old_forces_homogeneous",
+        "KappaCompatibilityAudit.homogeneous_boundary",
+        "KappaCompatibilityAudit.heterogeneous_old_kappa_NEGATIVE",
+        "KappaCompatibilityAudit.kappa_compatibility_PARTIAL",
+        "KappaCompatibilityAudit.witness_concrete",
+        "KappaCompatibilityAudit.ownershipWeight_sum",
+        "KappaCompatibilityAudit.ownershipWeight_ratio",
+        "KappaCompatibilityAudit.log_saving_rate_ratio",
+        "KappaCompatibilityAudit.heterogeneous_semantic_witness",
+        "KappaCompatibilityAudit.saveStep_eq_ownershipWeight_of_income_proportional",
+        "KappaCompatibilityAudit.saveStep_conflation_NEGATIVE",
+        "KappaCompatibilityAudit.log_two_period_rate_derived",
+        "KappaCompatibilityAudit.log_regime_conflation_NEGATIVE",
+        "KappaCompatibilityAudit.constrained_saving_zero_of_threshold",
+        "KappaCompatibilityAudit.postIssuanceShares_sum",
+        "KappaCompatibilityAudit.postIssuanceShares_zero_saving",
+        "KappaCompatibilityAudit.postIssuanceShares_decomposition",
+        "KappaCompatibilityAudit.omega_not_transition_NEGATIVE",
+        "KappaCompatibilityAudit.governing_heterogeneous_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "SectorAllocationDerived": {
+      "stage": 1792,
+      "title": "SECTOR_ALLOCATION_DERIVED",
+      "source": "formal/SectorAllocationDerived.lean",
+      "source_sha256": "479b59c6cb15699281c260d269b9ab352fe8fae8aef546b21e7aa6cfd4f08555",
+      "audit_log": "evidence/axioms/SectorAllocationDerived.txt",
+      "audit_log_sha256": "bdb8ec2a739aae481d31e262571d3dd2b042041cce0798ccd4be0cef9023f17e",
+      "audited_declarations": [
+        "SectorAllocationDerived.sectorAlloc_sum",
+        "SectorAllocationDerived.sectorAlloc_nonneg",
+        "SectorAllocationDerived.sectorAlloc_pos_iff",
+        "SectorAllocationDerived.sector_allocation_same_path_PARTIAL",
+        "SectorAllocationDerived.witness_concrete",
+        "SectorAllocationDerived.zero_capacity_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CanonicalIdentification1793": {
+      "stage": 1793,
+      "title": "CANONICAL_IDENTIFICATION1793",
+      "source": "formal/CanonicalIdentification1793.lean",
+      "source_sha256": "94582eb0f3f9b68e1c7593f8cac732dcd98e05b935f43a709f18d360956f746a",
+      "audit_log": "evidence/axioms/CanonicalIdentification1793.txt",
+      "audit_log_sha256": "54ad5f7d005748b4c82776b66866009522ff27c26043df3f9b3ed44dd31478f2",
+      "audited_declarations": [
+        "CanonicalIdentification1793.heterogeneous_kappa_NEGATIVE",
+        "CanonicalIdentification1793.canonical_identification_PARTIAL",
+        "CanonicalIdentification1793.witness_concrete"
+      ],
+      "lint_warnings": 0
+    },
+    "BindingPriceSamePath1794": {
+      "stage": 1794,
+      "title": "BINDING_PRICE_SAME_PATH1794",
+      "source": "formal/BindingPriceSamePath1794.lean",
+      "source_sha256": "7088a753e7b34a8a2e384b802f8377bdb57ce36aec7864867d86b31796319670",
+      "audit_log": "evidence/axioms/BindingPriceSamePath1794.txt",
+      "audit_log_sha256": "a74944a234c334fbc54d71c434df320153bc35505e2b2ceaa0989c5410742326",
+      "audited_declarations": [
+        "BindingPriceSamePath1794.binding_price_same_path_PARTIAL",
+        "BindingPriceSamePath1794.scarcity_unit_cost_NEGATIVE",
+        "BindingPriceSamePath1794.witness_concrete"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernanceMenuDerived1795": {
+      "stage": 1795,
+      "title": "GOVERNANCE_MENU_DERIVED1795",
+      "source": "formal/GovernanceMenuDerived1795.lean",
+      "source_sha256": "50fdffcb2e1ef15a50a28eb1b16ebf95f3b06378995dd5e7d152b6b054e3fa68",
+      "audit_log": "evidence/axioms/GovernanceMenuDerived1795.txt",
+      "audit_log_sha256": "100f9bfb291fd8143d1be13df5a1de5747bf7a7018d32cf01df36fd75541496f",
+      "audited_declarations": [
+        "GovernanceMenuDerived1795.ballot_payoff_antitone",
+        "GovernanceMenuDerived1795.governance_menu_same_path_PARTIAL",
+        "GovernanceMenuDerived1795.witness_concrete",
+        "GovernanceMenuDerived1795.beta_above_one_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ViabilityKernelTVC1796": {
+      "stage": 1796,
+      "title": "VIABILITY_KERNEL_TVC1796",
+      "source": "formal/ViabilityKernelTVC1796.lean",
+      "source_sha256": "e39067d2da4621c3751057c9db874bc9acd74e8e5794fe212f7ccc1e80839335",
+      "audit_log": "evidence/axioms/ViabilityKernelTVC1796.txt",
+      "audit_log_sha256": "09f7a0bf878bdd46416c0a82d4413cd7a590c2b578577ffa42e094b612121109",
+      "audited_declarations": [
+        "ViabilityKernelTVC1796.kernel_invariant",
+        "ViabilityKernelTVC1796.kernel_maximal",
+        "ViabilityKernelTVC1796.endowment_mem_kernel",
+        "ViabilityKernelTVC1796.capital_growth",
+        "ViabilityKernelTVC1796.capital_tvc_of_factor_lt_one",
+        "ViabilityKernelTVC1796.viability_kernel_same_path_PARTIAL",
+        "ViabilityKernelTVC1796.witness_concrete",
+        "ViabilityKernelTVC1796.unbounded_factor_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "OnePathIdentification1797": {
+      "stage": 1797,
+      "title": "ONE_PATH_IDENTIFICATION1797",
+      "source": "formal/OnePathIdentification1797.lean",
+      "source_sha256": "908725d7434180a94b08e98700a82ee3072d6f508e7f72e73cdda7440186878c",
+      "audit_log": "evidence/axioms/OnePathIdentification1797.txt",
+      "audit_log_sha256": "00638de43653ae2410d9290b2da4d1635d6c627fcc6b60073c19f01fdcb4e83c",
+      "audited_declarations": [
+        "OnePathIdentification1797.one_path_identification_PARTIAL",
+        "OnePathIdentification1797.witness_concrete",
+        "OnePathIdentification1797.heterogeneous_survivor_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CanonicalObstructionAtlas1798": {
+      "stage": 1798,
+      "title": "CANONICAL_OBSTRUCTION_ATLAS1798",
+      "source": "formal/CanonicalObstructionAtlas1798.lean",
+      "source_sha256": "fa295c565702c62c77355d8af60f4e216e63888c130cc8104ad62ce53c78bb44",
+      "audit_log": "evidence/axioms/CanonicalObstructionAtlas1798.txt",
+      "audit_log_sha256": "920e802bc80adc491934b7fbc50979047fcb45aa3933e2acc4ab91494f4629a1",
+      "audited_declarations": [
+        "CanonicalObstructionAtlas1798.witness_concrete",
+        "CanonicalObstructionAtlas1798.profit_NEGATIVE",
+        "CanonicalObstructionAtlas1798.goods_NEGATIVE",
+        "CanonicalObstructionAtlas1798.issuance_NEGATIVE",
+        "CanonicalObstructionAtlas1798.successor_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "PrimitiveMap1799": {
+      "stage": 1799,
+      "title": "PRIMITIVE_MAP1799",
+      "source": "formal/PrimitiveMap1799.lean",
+      "source_sha256": "c1fac5ab9f8902574956ceb7b7238656e920324cb996d846dab2a36d4bb790cc",
+      "audit_log": "evidence/axioms/PrimitiveMap1799.txt",
+      "audit_log_sha256": "3c88fbc7fb4525be4e2d4e424260e31cd792e19c7052a09c4c83dcf18f5cb4bf",
+      "audited_declarations": [
+        "PrimitiveMap1799.toCanonicalPrimitives_valid",
+        "PrimitiveMap1799.production_iff",
+        "PrimitiveMap1799.kc_succ_iff",
+        "PrimitiveMap1799.profit_split_iff",
+        "PrimitiveMap1799.primitive_map_PARTIAL",
+        "PrimitiveMap1799.witness_concrete",
+        "PrimitiveMap1799.production_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "GoodsIssuanceAccounting1800": {
+      "stage": 1800,
+      "title": "GOODS_ISSUANCE_ACCOUNTING1800",
+      "source": "formal/GoodsIssuanceAccounting1800.lean",
+      "source_sha256": "dd958d33f85376d67d24e33104a8c9bca8f559854c855e8528bc3367d2cd51d3",
+      "audit_log": "evidence/axioms/GoodsIssuanceAccounting1800.txt",
+      "audit_log_sha256": "33764494896e50ccc4f3b133a6fda2df1fa6d6a8537f3fd4e9786395cdad475d",
+      "audited_declarations": [
+        "GoodsIssuanceAccounting1800.goods_issuance_accounting_PARTIAL",
+        "GoodsIssuanceAccounting1800.witness_concrete",
+        "GoodsIssuanceAccounting1800.price_one_NEGATIVE",
+        "GoodsIssuanceAccounting1800.witness_translation_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "EntryContestabilityStrong1801": {
+      "stage": 1801,
+      "title": "ENTRY_CONTESTABILITY_STRONG1801",
+      "source": "formal/EntryContestabilityStrong1801.lean",
+      "source_sha256": "f8c0b0cdc1167b5fa1c9dc1d381f4b070637cf733fa2a66ed612f7f951701bee",
+      "audit_log": "evidence/axioms/EntryContestabilityStrong1801.txt",
+      "audit_log_sha256": "820b7bc0ba4e16798a1d59bc748a75ee032a6bdb33c2633900ff555c84db98f3",
+      "audited_declarations": [
+        "EntryContestabilityStrong1801.entry_NEGATIVE_pair",
+        "EntryContestabilityStrong1801.postIssuance_bound",
+        "EntryContestabilityStrong1801.successor_NEGATIVE_triple",
+        "EntryContestabilityStrong1801.transversal_NEGATIVE",
+        "EntryContestabilityStrong1801.headline_PARTIAL"
+      ],
+      "lint_warnings": 0
+    },
+    "RestatedCanonicalSemantics1802": {
+      "stage": 1802,
+      "title": "RESTATED_CANONICAL_SEMANTICS1802",
+      "source": "formal/RestatedCanonicalSemantics1802.lean",
+      "source_sha256": "91f9a8cba0914c8a39246d2e4cc21d3536f9b79d973132f23b087896736ddf87",
+      "audit_log": "evidence/axioms/RestatedCanonicalSemantics1802.txt",
+      "audit_log_sha256": "ba508fb3d917bb4f169e2e3acfd85f20461b29dacd500241e78308a7e2de0aa2",
+      "audited_declarations": [
+        "RestatedCanonicalSemantics1802.restated_semantics_PARTIAL",
+        "RestatedCanonicalSemantics1802.witness_concrete",
+        "RestatedCanonicalSemantics1802.old_semantics_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ConstructiveDatedEconomy1803": {
+      "stage": 1803,
+      "title": "CONSTRUCTIVE_DATED_ECONOMY1803",
+      "source": "formal/ConstructiveDatedEconomy1803.lean",
+      "source_sha256": "c20d66b28165c23308b000ea36d20fe3da4113dde5937ddf1af2a07830c523dc",
+      "audit_log": "evidence/axioms/ConstructiveDatedEconomy1803.txt",
+      "audit_log_sha256": "20fc7e768c557bf14017824f7f3b89e37fb6acf9e15729e7bbc62b091d990726",
+      "audited_declarations": [
+        "ConstructiveDatedEconomy1803.constructive_step_PARTIAL",
+        "ConstructiveDatedEconomy1803.household_optimum",
+        "ConstructiveDatedEconomy1803.witness_concrete",
+        "ConstructiveDatedEconomy1803.zero_regime_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CanonicalBridge1804": {
+      "stage": 1804,
+      "title": "CANONICAL_BRIDGE1804",
+      "source": "formal/CanonicalBridge1804.lean",
+      "source_sha256": "b92187a7c306a72594f18812fb6de68d06fb533777f1f495d57b16e1643ab8ef",
+      "audit_log": "evidence/axioms/CanonicalBridge1804.txt",
+      "audit_log_sha256": "b76a7267ee96df0683fca5231ed4aa1f8bf992acfb28617d33d1d2d5045d23ef",
+      "audited_declarations": [
+        "CanonicalBridge1804.canonical_bridge_PARTIAL",
+        "CanonicalBridge1804.witness_concrete",
+        "CanonicalBridge1804.obstructions_NEGATIVE",
+        "CanonicalBridge1804.postIssuance_eq_iff"
+      ],
+      "lint_warnings": 0
+    },
+    "FirmEntryContestability1805": {
+      "stage": 1805,
+      "title": "FIRM_ENTRY_CONTESTABILITY1805",
+      "source": "formal/FirmEntryContestability1805.lean",
+      "source_sha256": "5dd039832b8295ae4c7431e96e168b180871f7539c464e603049dad3dc008079",
+      "audit_log": "evidence/axioms/FirmEntryContestability1805.txt",
+      "audit_log_sha256": "adb461e27a26c616a29484879aba90cf0d90de696f0dc219bae5c6824eb48e29",
+      "audited_declarations": [
+        "FirmEntryContestability1805.cs_iff_exact",
+        "FirmEntryContestability1805.successor_share_le_earnedFloor",
+        "FirmEntryContestability1805.successor_le_of_uniform_path",
+        "FirmEntryContestability1805.headline_PARTIAL",
+        "FirmEntryContestability1805.witness_concrete",
+        "FirmEntryContestability1805.entry_capacity_NEGATIVE",
+        "FirmEntryContestability1805.tiny_issuance_NEGATIVE",
+        "FirmEntryContestability1805.witness_headline_application"
+      ],
+      "lint_warnings": 0
+    },
+    "ViabilityTVCStrong1806": {
+      "stage": 1806,
+      "title": "VIABILITY_TVC_STRONG1806",
+      "source": "formal/ViabilityTVCStrong1806.lean",
+      "source_sha256": "2390e22aed73fe5f2efbe9fc91b3babb66fdb49402555bd92e608831cbcfd2fa",
+      "audit_log": "evidence/axioms/ViabilityTVCStrong1806.txt",
+      "audit_log_sha256": "258c5dd04a7223fec26c3cb4153cd1fc54259c9791893117f2274ce18c2c2363",
+      "audited_declarations": [
+        "ViabilityTVCStrong1806.successor_viable",
+        "ViabilityTVCStrong1806.path_viable",
+        "ViabilityTVCStrong1806.kernel_invariant",
+        "ViabilityTVCStrong1806.kernel_maximal",
+        "ViabilityTVCStrong1806.tvc_of_bounded_shadow",
+        "ViabilityTVCStrong1806.bounded_of_contraction",
+        "ViabilityTVCStrong1806.restricted_strong_PARTIAL",
+        "ViabilityTVCStrong1806.witness_concrete",
+        "ViabilityTVCStrong1806.euler_candidate_NEGATIVE",
+        "ViabilityTVCStrong1806.residual_recount_PARTIAL"
+      ],
+      "lint_warnings": 0
     }
   },
   "controls": {

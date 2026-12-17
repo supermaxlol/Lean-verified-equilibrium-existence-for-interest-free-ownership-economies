@@ -1,0 +1,3 @@
+'OnePathCapstone.one_path_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePathCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePathCapstone.sector_survivor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

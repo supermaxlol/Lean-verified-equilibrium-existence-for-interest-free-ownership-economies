@@ -1,2 +1,5 @@
 'StrongSavingDisposition.disposition_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrongSavingDisposition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongSavingDisposition.boundary_breaks_disposition_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

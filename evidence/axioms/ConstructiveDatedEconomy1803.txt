@@ -1,0 +1,4 @@
+'ConstructiveDatedEconomy1803.constructive_step_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveDatedEconomy1803.household_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveDatedEconomy1803.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveDatedEconomy1803.zero_regime_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

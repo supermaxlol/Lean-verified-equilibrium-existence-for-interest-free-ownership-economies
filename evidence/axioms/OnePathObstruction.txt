@@ -1,0 +1,3 @@
+'OnePathObstruction.kappa_conflict_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePathObstruction.one_path_obstruction_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePathObstruction.one_path_obstruction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

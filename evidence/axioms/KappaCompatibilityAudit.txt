@@ -1,0 +1,24 @@
+'KappaCompatibilityAudit.common_c_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.foc_old_forces_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.homogeneous_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.heterogeneous_old_kappa_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.kappa_compatibility_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.ownershipWeight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.ownershipWeight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.log_saving_rate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.heterogeneous_semantic_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.saveStep_eq_ownershipWeight_of_income_proportional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KappaCompatibilityAudit.saveStep_conflation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.log_two_period_rate_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.log_regime_conflation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.constrained_saving_zero_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KappaCompatibilityAudit.postIssuanceShares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.postIssuanceShares_zero_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.postIssuanceShares_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.omega_not_transition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaCompatibilityAudit.governing_heterogeneous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

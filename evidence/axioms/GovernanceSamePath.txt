@@ -1,0 +1,4 @@
+'GovernanceSamePath.governance_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceSamePath.governance_same_path_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceSamePath.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceSamePath.floor_rate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

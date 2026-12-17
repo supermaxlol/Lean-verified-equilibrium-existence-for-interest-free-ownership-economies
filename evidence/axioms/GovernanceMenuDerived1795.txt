@@ -1,0 +1,4 @@
+'GovernanceMenuDerived1795.ballot_payoff_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceMenuDerived1795.governance_menu_same_path_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceMenuDerived1795.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceMenuDerived1795.beta_above_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

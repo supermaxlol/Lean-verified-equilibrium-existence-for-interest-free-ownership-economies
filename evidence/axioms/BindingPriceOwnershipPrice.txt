@@ -1,3 +1,6 @@
+'BindingPriceOwnershipPrice.canonical_tuple_price_kappa_ballot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BindingPriceOwnershipPrice.binding_price_in_tuple_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BindingPriceOwnershipPrice.price_unique_in_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BindingPriceOwnershipPrice.binding_price_along_path_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,5 +11,14 @@
 'BindingPriceOwnershipPrice.toCanonical_coordinate_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BindingPriceOwnershipPrice.toCanonical_s_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BindingPriceOwnershipPrice.ofCanonical_toCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BindingPriceOwnershipPrice.canonical_projection_lossy_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BindingPriceOwnershipPrice.kappa_level_not_identified_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BindingPriceOwnershipPrice.dividends_not_pin_ph_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BindingPriceOwnershipPrice.canonical_s_eq_not_implied_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BindingPriceOwnershipPrice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

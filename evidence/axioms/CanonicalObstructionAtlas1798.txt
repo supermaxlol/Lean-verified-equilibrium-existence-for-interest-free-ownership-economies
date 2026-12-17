@@ -1,0 +1,5 @@
+'CanonicalObstructionAtlas1798.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalObstructionAtlas1798.profit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalObstructionAtlas1798.goods_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalObstructionAtlas1798.issuance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalObstructionAtlas1798.successor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

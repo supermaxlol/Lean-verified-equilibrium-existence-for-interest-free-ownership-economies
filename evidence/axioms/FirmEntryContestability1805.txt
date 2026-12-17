@@ -1,0 +1,8 @@
+'FirmEntryContestability1805.cs_iff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.successor_share_le_earnedFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.successor_le_of_uniform_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.headline_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.entry_capacity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.tiny_issuance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmEntryContestability1805.witness_headline_application' depends on axioms: [propext, Classical.choice, Quot.sound]
