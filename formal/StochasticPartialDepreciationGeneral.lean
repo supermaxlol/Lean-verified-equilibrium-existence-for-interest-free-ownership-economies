@@ -47,6 +47,8 @@ partial depreciation: the share is strictly below it whenever
 **Non-vacuity.** Concrete `α = β = δ = 1 / 2` gives deviation
 factor `(1 - β) * (1 - δ) = 1 / 4 > 0`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at concrete `witnessStochGE`, history `fun _ => 0`, date `0`. `full_depreciation_drop_NEGATIVE` sets `δ = 1`, dropping `δ < 1`; the strict-below-`αβ` leg fails with equality instead. No hollow leg; `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE). General-`δ` stochastic legs at one
 supplied economy proved; joint fixed point and tuple identification
 not claimed.**
@@ -131,6 +133,132 @@ theorem witness_concrete :
   refine ⟨1 / 2, 1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num, by norm_num⟩
 
+/-- Concrete stochastic economy for the strict witness: one
+shock state, one household type, unit stocks, `α = β = δ = 1/2`,
+`γ = δc = 1/4`. -/
+noncomputable def witnessStochGE : StochGE (Fin 1) (Fin 1) where
+  tech :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      A := fun _ => 1
+      hA := fun _ => by norm_num
+      δw := fun _ => 1 / 4
+      δr := fun _ => 0
+      δo := fun _ => 0
+      hδ := fun _ => by norm_num }
+  demand :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      e := fun _ => 1
+      he := fun _ => by norm_num }
+  α := 1 / 2
+  γ := 1 / 4
+  β := 1 / 2
+  δ := 1 / 2
+  δc := 1 / 4
+  K0 := 1
+  H :=
+    { ℓ := fun _ => 1
+      k0 := fun _ => 1
+      ℓ_nonneg := fun _ => by norm_num
+      k0_nonneg := fun _ => by norm_num
+      has := fun _ => Or.inl (by norm_num)
+      ℓ_sum := by simp
+      k0_sum := by simp }
+  K := fun _ _ => 1
+  Kc := fun _ _ => 1
+  L := fun _ _ => 1
+  C := fun _ _ => 1
+
+/-- **Strict witness.** The headline at `witnessStochGE`,
+history `fun _ => 0`, date `0`, `θ = 1/2`, `p = 1`. -/
+theorem headline_witness :
+    (∀ h t,
+        ComputeAugmentedProduction.rentC
+            (witnessStochGE.tech.A (h t)) witnessStochGE.α
+            witnessStochGE.γ (witnessStochGE.K h t)
+            (witnessStochGE.L h t) (witnessStochGE.C h t)
+          * witnessStochGE.K h t
+        + ComputeAugmentedProduction.wageC
+            (witnessStochGE.tech.A (h t)) witnessStochGE.α
+            witnessStochGE.γ (witnessStochGE.K h t)
+            (witnessStochGE.L h t) (witnessStochGE.C h t)
+          * witnessStochGE.L h t
+        + ComputeAugmentedProduction.rC
+            (witnessStochGE.tech.A (h t)) witnessStochGE.α
+            witnessStochGE.γ (witnessStochGE.K h t)
+            (witnessStochGE.L h t) (witnessStochGE.C h t)
+          * witnessStochGE.C h t
+        = outPath witnessStochGE h t) ∧
+    (witnessStochGE.β * StochasticOwnerSaving.wealth
+          witnessStochGE.δ witnessStochGE.α
+          (witnessStochGE.tech.A ((fun _ : ℕ => (0 : Fin 1)) 0))
+          (witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0)
+        - (1 - witnessStochGE.δ)
+          * witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0)
+      / FactorPrices.output
+          (witnessStochGE.tech.A ((fun _ : ℕ => (0 : Fin 1)) 0))
+          witnessStochGE.α
+          (witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0) 1
+      = witnessStochGE.α * witnessStochGE.β
+        - (1 - witnessStochGE.β) * (1 - witnessStochGE.δ)
+          * witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0
+          / FactorPrices.output
+              (witnessStochGE.tech.A
+                ((fun _ : ℕ => (0 : Fin 1)) 0))
+              witnessStochGE.α
+              (witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0) 1 ∧
+    (witnessStochGE.β * StochasticOwnerSaving.wealth
+          witnessStochGE.δ witnessStochGE.α
+          (witnessStochGE.tech.A ((fun _ : ℕ => (0 : Fin 1)) 0))
+          (witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0)
+        - (1 - witnessStochGE.δ)
+          * witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0)
+      / FactorPrices.output
+          (witnessStochGE.tech.A ((fun _ : ℕ => (0 : Fin 1)) 0))
+          witnessStochGE.α
+          (witnessStochGE.K (fun _ : ℕ => (0 : Fin 1)) 0) 1
+      < witnessStochGE.α * witnessStochGE.β :=
+  stochastic_partial_depreciation_general_PARTIAL witnessStochGE
+    (θ := 1 / 2) (p := 1) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ _ => by norm_num [witnessStochGE])
+    (fun _ _ => by norm_num [witnessStochGE])
+    (fun _ _ => by norm_num [witnessStochGE])
+    (by norm_num [witnessStochGE])
+    (by norm_num [witnessStochGE]) (fun _ => 0) 0
+
+/-- **Strict NEGATIVE.** Depreciation hypothesis `δ < 1`
+dropped at `δ = 1` in the same economy: the saving share
+equals `α * β`, so the strict-below leg is false. -/
+theorem full_depreciation_drop_NEGATIVE :
+    ¬ ({ witnessStochGE with δ := 1 }.δ < 1) ∧
+      ¬ (({ witnessStochGE with δ := 1 }.β
+            * StochasticOwnerSaving.wealth
+              { witnessStochGE with δ := 1 }.δ
+              { witnessStochGE with δ := 1 }.α
+              ({ witnessStochGE with δ := 1 }.tech.A
+                ((fun _ : ℕ => (0 : Fin 1)) 0))
+              ({ witnessStochGE with δ := 1 }.K
+                (fun _ : ℕ => (0 : Fin 1)) 0)
+            - (1 - { witnessStochGE with δ := 1 }.δ)
+              * { witnessStochGE with δ := 1 }.K
+                (fun _ : ℕ => (0 : Fin 1)) 0)
+          / FactorPrices.output
+              ({ witnessStochGE with δ := 1 }.tech.A
+                ((fun _ : ℕ => (0 : Fin 1)) 0))
+              { witnessStochGE with δ := 1 }.α
+              ({ witnessStochGE with δ := 1 }.K
+                (fun _ : ℕ => (0 : Fin 1)) 0) 1
+        < { witnessStochGE with δ := 1 }.α
+          * { witnessStochGE with δ := 1 }.β) := by
+  have hshare := (saving_share_state_contingent
+    { witnessStochGE with δ := 1 } (fun _ => 0) 0
+    (by norm_num [witnessStochGE])).1.2.1
+  refine ⟨by norm_num [witnessStochGE], ?_⟩
+  rw [hshare]
+  norm_num [witnessStochGE]
+
+
 end StochasticPartialDepreciationGeneral
 
 #print axioms
@@ -138,3 +266,6 @@ end StochasticPartialDepreciationGeneral
 #print axioms
   StochasticPartialDepreciationGeneral.constant_share_false_general_NEGATIVE
 #print axioms StochasticPartialDepreciationGeneral.witness_concrete
+#print axioms StochasticPartialDepreciationGeneral.witnessStochGE
+#print axioms StochasticPartialDepreciationGeneral.headline_witness
+#print axioms StochasticPartialDepreciationGeneral.full_depreciation_drop_NEGATIVE

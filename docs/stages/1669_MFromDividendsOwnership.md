@@ -49,3 +49,5 @@ ownership plus named transfers; transfers and the return path
 remain supplied here, and the three readings are not identified at
 one tuple. Quoting derived `m` without the transfer term
 overclaims by exactly that term.
+
+Strict witness: `headline_witness` applies the headline at concrete one-type data, parameters and state. Strict NEGATIVE: `share_sum_drop_NEGATIVE` drops the share-sum hypothesis and falsifies the aggregate income leg.

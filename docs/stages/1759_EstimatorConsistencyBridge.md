@@ -61,5 +61,7 @@ valid (Stage 1360 `calibration_witness` leg) and the product moment
 `12` is attained at the distinct parameter pairs `(2, 6)` and
 `(4, 3)`, so the weak-identification fibre is inhabited.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the exact recovery, weak identification and tolerance legs at the concrete calibration witness system, factor `2` and tolerances `1/10` and `1/5`. `hfactor_drop_NEGATIVE` drops the nonzero-factor hypothesis at factor `0` in the same system; the rescaled product moment equality is false. Hollow legs: the exact recovery and weak identification legs are algebra of the unfolded definitions `momentOf` and `productMomentOf`, so those legs are PARTIAL as identification content.
+
 **Status: PARTIAL (BRIDGE).** The boundary legs are exact; estimator
 consistency is not discharged and must not be quoted as closed.

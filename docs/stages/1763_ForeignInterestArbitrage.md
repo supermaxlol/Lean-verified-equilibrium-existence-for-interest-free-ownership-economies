@@ -46,6 +46,8 @@ free.
 **Non-vacuity.** `witness_concrete`: base witness overall balance
 is `40`, and `50` after an extra inflow of `10`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness system with extra inflow `10`. `offset_drop_NEGATIVE` drops the repatriation offset in the same system and inflow; the balance moves from `40` to `50`, so the invariance leg is false. This is an offset-condition drop, since the only headline hypothesis is the positive nominal rate. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL.** The counterpart-obligation identity is exact;
 the foreign-rate, capital-supply and tuple-identification
 residuals above are not discharged.

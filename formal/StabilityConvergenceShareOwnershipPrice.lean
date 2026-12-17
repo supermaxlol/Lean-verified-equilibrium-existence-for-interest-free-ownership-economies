@@ -57,6 +57,8 @@ equalising rule, not of issuance as such.
 `s* = 1 / 6`, the stationary ratio is `1 / 3`, and the dated share
 at that ratio equals `s*` exactly.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the share iff at `α = β = δ = 1/2`, unit mass, income and leisure weights, `A = K0 = 1`, and the ownership leg at unit issuance, `lam = 1/2`, `n = 2`, `x0 = 0`. `lam_one_drop_NEGATIVE` sets `lam = 1` in that ownership model; convergence to the equal share fails. OPEN: the rent leg hypothesis `hratio` is the unproved owner-path ratio convergence and cannot be discharged concretely. No hollow leg in the iff or ownership legs.
+
 **Status: PARTIAL (BRIDGE).** The convergence question for `s_t` and
 the rent is reduced exactly to ratio convergence on the owner path,
 and ownership convergence is geometric under its stated rule; the
@@ -185,6 +187,63 @@ theorem witness_concrete :
         = LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2) := by
   norm_num [LabourConverge.sstar]
 
+/-- **Strict witness.** The share iff at `α = β = δ = 1/2`,
+unit mass, zero non-labour income, unit leisure weight,
+`A = K0 = 1`, together with geometric ownership convergence at
+unit issuance, `lam = 1/2`, `n = 2`, `x0 = 0`. -/
+theorem headline_witness :
+    (Tendsto (fun t => (1 / 2 : ℝ) * (1 / 2)
+        - (1 - 1 / 2) * (1 - 1 / 2) *
+          (OwnerSavingPath.Ko (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              1 (1 / 2) (1 / 2) (1 / 2) 1 t /
+            OwnerSavingPath.Yk (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              1 (1 / 2)
+              (OwnerSavingPath.Ko (fun _ : Fin 1 => (1 : ℝ))
+                (fun _ : Fin 1 => (0 : ℝ))
+                (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+                (1 / 2) 1 t)))
+      atTop (𝓝 (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2))) ↔
+    Tendsto (fun t => OwnerSavingPath.Ko (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1 t /
+        OwnerSavingPath.Yk (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2)
+          (OwnerSavingPath.Ko (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            1 (1 / 2) (1 / 2) (1 / 2) 1 t))
+      atTop (𝓝 (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)
+        / (1 / 2)))) ∧
+    Tendsto (ShareConvergence.path (fun _ => 1) (1 / 2) 2 0)
+      atTop (𝓝 (1 / 2)) ∧
+    ∀ t, |ShareConvergence.path (fun _ => 1) (1 / 2) 2 0 t
+        - 1 / 2|
+      ≤ ShareConvergence.rho 1 (1 / 2) ^ t * |(0 : ℝ) - 1 / 2| := by
+  have hHyp : LabourCorners.Hyp (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num,
+      fun _ => by norm_num, by norm_num, by norm_num, one_pos,
+      rfl, by norm_num⟩
+  refine ⟨share_tendsto_iff_sstar hHyp (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) one_pos, ?_⟩
+  exact ownership_converges_geometric (fun _ => 1) one_pos
+    (fun _ => le_rfl) (by norm_num) (by norm_num) (by norm_num)
+
+/-- **Strict NEGATIVE.** Mixing hypothesis `lam < 1` dropped at
+`lam = 1` in the same ownership model: shares stay at `0` and
+do not converge to the equal share `1/2`. -/
+theorem lam_one_drop_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧
+      ¬ Tendsto (ShareConvergence.path (fun _ => 1) 1 2 0)
+        atTop (𝓝 (1 / 2)) :=
+  ⟨by norm_num,
+    pro_rata_no_convergence_NEGATIVE (fun _ => 1)
+      (fun _ => by norm_num) (by norm_num)⟩
+
+
 end StabilityConvergenceShareOwnershipPrice
 
 #print axioms
@@ -196,3 +255,5 @@ end StabilityConvergenceShareOwnershipPrice
 #print axioms
   StabilityConvergenceShareOwnershipPrice.pro_rata_no_convergence_NEGATIVE
 #print axioms StabilityConvergenceShareOwnershipPrice.witness_concrete
+#print axioms StabilityConvergenceShareOwnershipPrice.headline_witness
+#print axioms StabilityConvergenceShareOwnershipPrice.lam_one_drop_NEGATIVE

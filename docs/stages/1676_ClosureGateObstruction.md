@@ -55,3 +55,5 @@ proper-subset statement, not vacuity.
 **Status: NEGATIVE, proved as stated (BRIDGE, Gate M46).** M46
 closes the derivation of `s/κ/m` transition legs under named
 identifications; the gate records precisely what remains.
+
+Strict witness: OPEN. The gate needs supplied equilibrium objects `eq` and `E` with no concrete inhabitants in the imports. Strict NEGATIVE: `second_type_drop_NEGATIVE` drops the second-type hypothesis on one type and falsifies the `m`-movement part of the first gate leg.

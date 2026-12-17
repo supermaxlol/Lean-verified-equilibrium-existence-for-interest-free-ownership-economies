@@ -128,6 +128,27 @@ theorem witness_concrete :
     simp [normalised, Finset.sum_fin_eq_sum_range,
       Finset.sum_range_succ] <;> norm_num
 
+
+/-- **Strict witness.** The headline applied at weights `(1, 2)`
+and scale `1 / 3`, whose rescaling sums to one. -/
+theorem headline_witness :
+    (fun i : Fin 2 => (1 / 3 : ℝ)
+        * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2) i)
+      = normalised (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2) :=
+  normalised_unique_in_fibre _ (by
+    simp only [Fin.sum_univ_two]; norm_num) (by
+    simp only [Fin.sum_univ_two]; norm_num)
+
+/-- **Strict NEGATIVE: `hsum` dropped.** At scale `1` the same
+weights do not sum to one and are not the normalised point. -/
+theorem scale_one_drop_NEGATIVE :
+    (fun i : Fin 2 => (1 : ℝ)
+        * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2) i)
+      ≠ normalised (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2) := by
+  intro h
+  have h0 := congrFun h 0
+  simp [normalised, Fin.sum_univ_two] at h0
+
 end NormalisationIdentification
 
 #print axioms NormalisationIdentification.normalised_sum_one
@@ -136,3 +157,6 @@ end NormalisationIdentification
 #print axioms
   NormalisationIdentification.normalisation_loses_level_NEGATIVE
 #print axioms NormalisationIdentification.witness_concrete
+
+#print axioms NormalisationIdentification.headline_witness
+#print axioms NormalisationIdentification.scale_one_drop_NEGATIVE

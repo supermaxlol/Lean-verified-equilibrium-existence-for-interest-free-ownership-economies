@@ -119,9 +119,22 @@ theorem witness_concrete :
       crraUtility 2 x ≤ crraUtility 2 1 + (1 : ℝ) ^ (-2 : ℝ) * (x - 1) :=
   crra_supergradient_general (by norm_num) (by norm_num) one_pos
 
+
+/-- **Strict NEGATIVE: `hσ` dropped.** At `σ = -1`, `c = 1` the
+support inequality fails at `x = 3`: `4 ≤ 2` is false. -/
+theorem sigma_negative_drop_NEGATIVE :
+    ¬ ∀ x : ℝ, 0 < x →
+      crraUtility (-1) x
+        ≤ crraUtility (-1) 1 + (1 : ℝ) ^ (1 : ℝ) * (x - 1) := by
+  intro h
+  have h3 := h 3 (by norm_num)
+  norm_num [crraUtility] at h3
+
 end CrraGeneralSigma
 
 #print axioms CrraGeneralSigma.crra_supergradient_general
 #print axioms CrraGeneralSigma.crra_supergradient_nonneg_domain
 #print axioms CrraGeneralSigma.sigma_gt_one_fails_at_zero_NEGATIVE
 #print axioms CrraGeneralSigma.witness_concrete
+
+#print axioms CrraGeneralSigma.sigma_negative_drop_NEGATIVE

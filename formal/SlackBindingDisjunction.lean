@@ -111,9 +111,42 @@ theorem witness_concrete :
           (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) = 1 / 4 :=
   ⟨witness_clearing.1, witness_clearing.2.2.1⟩
 
+
+/-- **Strict witness.** The headline applied at the binding
+clearing tuple `A = 2`, `α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`,
+capacity `1 / 4`, price `2`, quantity `1 / 4`. -/
+theorem headline_witness :
+    (((2 : ℝ) = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+        ((2 : ℝ) - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) = 0 ∧
+        (1 / 4 : ℝ) ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+      (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < 2 ∧ (∀ j : Fin 1, (fun _ : Fin 1 => (1 / 4 : ℝ)) j = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+        (1 / 4 : ℝ) = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+        0 < ((2 : ℝ) - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4))) ∧
+    ¬ (((2 : ℝ) = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧ JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < 2) :=
+  slack_xor_binding 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (1 / 4) (1 / 4) 2 (1 / 4) (1 / 2) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) one_pos one_pos (by norm_num)
+    EndogenousFactorPriceClearing.witness_clearing.1
+
+/-- **Strict NEGATIVE: clearing hypothesis `h` dropped.** At the
+same primitives and quantity with price `1 / 2`, below unit cost
+`1`, neither the slack nor the binding leg holds. -/
+theorem price_below_cost_drop_NEGATIVE :
+    ¬ (((1 / 2 : ℝ) = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+          ((1 / 2 : ℝ) - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) = 0 ∧
+          (1 / 4 : ℝ) ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+        (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < 1 / 2 ∧ (∀ j : Fin 1, (fun _ : Fin 1 => (1 / 4 : ℝ)) j = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+          (1 / 4 : ℝ) = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+          0 < ((1 / 2 : ℝ) - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4))) := by
+  rw [EndogenousFactorPriceClearing.witness_unit_cost]
+  norm_num
+
 end SlackBindingDisjunction
 
 #print axioms SlackBindingDisjunction.slack_xor_binding
 #print axioms SlackBindingDisjunction.rent_sign_dichotomy
 #print axioms SlackBindingDisjunction.binding_not_slack_NEGATIVE
 #print axioms SlackBindingDisjunction.witness_concrete
+
+#print axioms SlackBindingDisjunction.headline_witness
+#print axioms SlackBindingDisjunction.price_below_cost_drop_NEGATIVE

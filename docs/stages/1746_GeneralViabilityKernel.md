@@ -41,6 +41,8 @@ strict subset of the domain — feasible is not viable, in general.
 **Non-vacuity.** `witness_concrete`: base kernel-nonempty witness,
 a kernel state with `K = Kc = 1`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the stationary parameters, witness menu and bounds, with `S` the kernel itself and `s` the zero-hours state. `hS_drop_NEGATIVE` drops the post-fixed hypothesis at the same parameters with `S` the whole invariant domain; the containment leg is false there. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Coinductively general kernel at
 supplied parameters/menu/bounds; totality and tuple identification
 remain open (totality is false, by the NEGATIVE).**

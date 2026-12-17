@@ -50,6 +50,8 @@ equalising rule, not of issuance as such.
 `s* = 1 / 6`, the stationary ratio is `1 / 3`, and the dated share
 at that ratio equals `s*` exactly.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the share iff at `α = β = δ = 1/2`, unit mass, income and leisure weights, `A = K0 = 1`, and the ownership leg at unit issuance, `lam = 1/2`, `n = 2`, `x0 = 0`. `lam_one_drop_NEGATIVE` sets `lam = 1` in that ownership model; convergence to the equal share fails. OPEN: the rent leg hypothesis `hratio` is the unproved owner-path ratio convergence and cannot be discharged concretely. No hollow leg in the iff or ownership legs.
+
 **Status: PARTIAL (BRIDGE).** The convergence question for `s_t` and
 the rent is reduced exactly to ratio convergence on the owner path,
 and ownership convergence is geometric under its stated rule; the

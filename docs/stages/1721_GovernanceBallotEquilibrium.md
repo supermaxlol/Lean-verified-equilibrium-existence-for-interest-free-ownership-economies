@@ -44,6 +44,8 @@ do not select a unique adoption rule.
 **Non-vacuity.** Concrete admissible ballot data at equal derived
 weights `![1/2, 1/2]`, quota `1/2`, zero payoff, discount `1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline on the stationary witness parameters with constitution floor `0`, issuance `1/4`, unit shares, quotas `1/2`, identity proposal, zero payoff, discount `1/2`. `discount_drop_NEGATIVE` sets discount `2` and payoff bound `1`, dropping `discount < 1`; the value-bound leg is unsatisfiable. No hollow leg; quotas, proposal, payoff and discount are supplied as stated.
+
 **Status: PARTIAL (COMPOSE). Ballot equilibrium at derived
 ownership-share weights; agenda/payoff/quotas supplied, no
 identification with the economic tuple claimed.**

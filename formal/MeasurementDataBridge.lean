@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: coverage identity `coverageRate s * eligibleRecords = includedRecords` whenever eligible is nonzero, extracted from the base theorem.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `coverage_and_reproduction` at the concrete base `witnessSystem`. Strict NEGATIVE is OPEN: the headline has no hypothesis to drop and its conclusion holds for every dataset system, so no same-model hypothesis-drop counterexample exists. Hollow legs: both headline conjuncts are unfolded definitions (`coverageRate` is included over eligible by definition; `reproductionGap` is included less reproduced by definition), so this stage is PARTIAL accounting, not derived measurement.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -66,8 +68,21 @@ theorem witness_concrete (s : DatasetSystem)
     coverageRate s * s.eligibleRecords = s.includedRecords :=
   (coverage_and_exclusion s).2.2.2.2.1 h
 
+
+/-- **Strict headline witness.** Headline applied at the base
+concrete `witnessSystem` dataset. -/
+theorem headline_witness :
+    (coverageRate witnessSystem
+        = witnessSystem.includedRecords
+          / witnessSystem.eligibleRecords) ∧
+    (reproductionGap witnessSystem = 0 ↔
+      witnessSystem.reproducedRecords
+        = witnessSystem.includedRecords) :=
+  coverage_and_reproduction witnessSystem
+
 end MeasurementDataBridge
 
 #print axioms MeasurementDataBridge.coverage_and_reproduction
 #print axioms MeasurementDataBridge.gap_positive_iff_NEGATIVE
 #print axioms MeasurementDataBridge.witness_concrete
+#print axioms MeasurementDataBridge.headline_witness

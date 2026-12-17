@@ -65,6 +65,8 @@ exactly as before.
 `(1/2, 3/4)`, equal distribution, `α = δ = 1/2`, `K = Y = 1`
 (Stage 1670 witness values, recomputed from base).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the two-sector witness network, unit stocks, `A = 1`, `α = 1/2`, `γ = 1/4`, wage `1/4`, rent and compute price `1/2` and `1/4`, patience `![1/2, 3/4]` at equal distribution. `distribution_drop_NEGATIVE` drops the distribution simplex at `![1, 1]`; aggregate patience breaks the upper bound leg. Hollow leg named: consumption plus investment equals factor income by `(1 - s) + s` algebra.
+
 **Status: PARTIAL (BRIDGE restatement). Multi-sector bridge in
 derived `s` coordinates; clearing tuple and final demand still
 supplied, by the kill criterion.**
@@ -174,6 +176,124 @@ theorem witness_concrete :
   rw [hagg]
   norm_num [PartialDepreciationHouseholdSaving.saveShare]
 
+/-- **Strict witness.** The headline at the two-sector witness
+network, `A = 1`, `α = 1/2`, `γ = 1/4`, unit `K`, `L`, `C`,
+wage `1/4`, rent `1/2`, compute price `1/4`, household spending
+`1/4`, patience `![1/2, 3/4]` at equal distribution, bounds
+`1/2` and `3/4`. Joint clearing is checked field by field. -/
+theorem headline_witness :
+    (1 / 2 : ℝ) ≤ UnequalPatienceComputeGE.aggPatience
+        ![1 / 2, 3 / 4] ![1 / 2, 1 / 2] ∧
+    UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+        ![1 / 2, 1 / 2] ≤ 3 / 4 ∧
+    ∃ x : Fin 2 → ℝ, (∀ j : Fin 2, 0 ≤ x j) ∧
+      MultiSectorProductionNetwork.Serves
+        MultiSectorProductionNetwork.witnessNetwork x ∧
+      (∀ j : Fin 2,
+        MultiSectorProductionNetwork.witnessNetwork.finalDemand j
+          ≤ x j) ∧
+      (∀ y : Fin 2 → ℝ, (∀ j : Fin 2, 0 ≤ y j) →
+        MultiSectorProductionNetwork.Serves
+          MultiSectorProductionNetwork.witnessNetwork y → y = x) ∧
+      ((1 / 4 : ℝ) * 1 + (1 / 2) * 1 + (1 / 4) * 1
+          = ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1 ∧
+        (1 / 4 : ℝ) * 1 + (1 / 2) * 1
+          = GoodsComputeResourceConstraint.netOutput 1 (1 / 2)
+              (1 / 4) 1 1 1 (fun _ : Fin 1 => (1 / 4 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) ∧
+        (1 / 4 : ℝ)
+          = (1 / 4) * ComputeAugmentedProduction.Y 1 (1 / 2)
+              (1 / 4) 1 1 1 ∧
+        (1 - PartialDepreciationHouseholdSaving.saveShare (1 / 2)
+            (UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+              ![1 / 2, 1 / 2]) (1 / 2) 1
+            (ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4)
+              1 1 1))
+          * ((1 / 4 : ℝ) * 1 + (1 / 2) * 1)
+        + PartialDepreciationHouseholdSaving.saveShare (1 / 2)
+            (UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+              ![1 / 2, 1 / 2]) (1 / 2) 1
+            (ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4)
+              1 1 1)
+          * ((1 / 4 : ℝ) * 1 + (1 / 2) * 1)
+          = (1 / 4 : ℝ) * 1 + (1 / 2) * 1 ∧
+        NetOutputAfterComputeCosts.inputDiversion
+            (fun _ : Fin 1 => (1 / 4 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 = 1 / 4) := by
+  obtain ⟨hadm, -, -, -, -⟩ :=
+    MultiSectorProductionNetwork.witness_two_sector
+  have hY : ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4)
+      1 1 1 = 1 := by
+    simp [ComputeAugmentedProduction.Y]
+  have hagg : UnequalPatienceComputeGE.aggPatience
+        (![1 / 2, 3 / 4] : Fin 2 → ℝ)
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) = 5 / 8 := by
+    unfold UnequalPatienceComputeGE.aggPatience
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hsDer : PartialDepreciationHouseholdSaving.saveShare
+        (1 / 2)
+        (UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+          ![1 / 2, 1 / 2]) (1 / 2) 1
+        (ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1)
+      = 1 / 8 := by
+    rw [hY, hagg]
+    norm_num [PartialDepreciationHouseholdSaving.saveShare]
+  have hJoint : JointGoodsLabourComputeClearing.JointClearing
+      1 (1 / 2) (1 / 4) 1 1 1 (1 / 4) (1 / 2) (1 / 4)
+      ((1 - PartialDepreciationHouseholdSaving.saveShare (1 / 2)
+          (UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+            ![1 / 2, 1 / 2]) (1 / 2) 1
+          (ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4)
+            1 1 1)) * ((1 / 4 : ℝ) * 1 + (1 / 2) * 1))
+      (PartialDepreciationHouseholdSaving.saveShare (1 / 2)
+          (UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+            ![1 / 2, 1 / 2]) (1 / 2) 1
+          (ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4)
+            1 1 1) * ((1 / 4 : ℝ) * 1 + (1 / 2) * 1))
+      (1 / 4) (fun _ : Fin 1 => (1 / 4 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) := by
+    refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [hsDer]; norm_num
+    · rw [hsDer]; norm_num
+    · rw [hsDer, hY]
+      norm_num [GoodsComputeResourceConstraint.resourceCostOf,
+        JointComputeFactorChoice.unitCost]
+    · norm_num [ComputeAugmentedProduction.wageC]
+    · norm_num [ComputeAugmentedProduction.rentC]
+    · norm_num [JointComputeFactorChoice.unitCost]
+    · norm_num
+    · simp [FirmOptimalComputeDemand.Cstar,
+        FirmOptimalComputeDemand.base]
+  exact multi_sector_derived_coordinates_PARTIAL
+    MultiSectorProductionNetwork.witnessNetwork hadm 1 (1 / 2)
+    (1 / 4) 1 1 1 (1 / 4) (1 / 2) (1 / 4) (1 / 4) (1 / 2)
+    (1 / 2) (3 / 4) (fun _ => 1 / 4) (fun _ => 1)
+    ![1 / 2, 3 / 4] ![1 / 2, 1 / 2]
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩
+    (fun i => by fin_cases i <;> norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    one_pos one_pos one_pos (by norm_num) (by norm_num)
+    (by norm_num) hJoint
+
+/-- **Strict NEGATIVE.** Distribution simplex hypothesis
+dropped at `![1, 1]` with the same patience and bounds:
+aggregate patience is `5/4`, above the upper bound `3/4`. -/
+theorem distribution_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex (![1, 1] : Fin 2 → ℝ) ∧
+      ¬ ((1 / 2 : ℝ) ≤ UnequalPatienceComputeGE.aggPatience
+            ![1 / 2, 3 / 4] ![1, 1] ∧
+          UnequalPatienceComputeGE.aggPatience ![1 / 2, 3 / 4]
+            ![1, 1] ≤ 3 / 4) := by
+  refine ⟨by norm_num [VotedOwnership.Simplex, Fin.sum_univ_two],
+    ?_⟩
+  rintro ⟨-, hle⟩
+  unfold UnequalPatienceComputeGE.aggPatience at hle
+  rw [Fin.sum_univ_two] at hle
+  norm_num at hle
+
+
 end MultiSectorDerivedCoordinates
 
 #print axioms
@@ -181,3 +301,5 @@ end MultiSectorDerivedCoordinates
 #print axioms
   MultiSectorDerivedCoordinates.productive_not_feasible_NEGATIVE
 #print axioms MultiSectorDerivedCoordinates.witness_concrete
+#print axioms MultiSectorDerivedCoordinates.headline_witness
+#print axioms MultiSectorDerivedCoordinates.distribution_drop_NEGATIVE

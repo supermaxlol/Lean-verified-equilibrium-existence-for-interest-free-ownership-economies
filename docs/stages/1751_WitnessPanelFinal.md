@@ -35,5 +35,7 @@ same ten components.
 **Non-vacuity.** The headline itself; `witness_concrete` restates the
 economy leg with its primitive values.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed panel headline itself at the concrete witness economy and kernel witness. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; `panel_does_not_pin_NEGATIVE` is a non-uniqueness fact, not a drop. Hollow leg: `releaseGate 0 0 0` is the unfolded gate definition at zero counts, so that leg is PARTIAL bookkeeping.
+
 **Status: PROVED as stated (COMPOSE of witnesses); non-vacuity only,
 no new equilibrium or completeness claim.**

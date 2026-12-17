@@ -46,3 +46,5 @@ selection, which no stage here supplies.
 
 **Not claimed.** Same-tuple binding price, or viability of
 clearing-tuple states.
+
+Strict witness: `headline_witness` applies the headline at stationary parameters, witness menu and bounds, and concrete clearing primitives. Strict NEGATIVE: `capacity_zero_drop_NEGATIVE` drops positive capacity and falsifies clearing existence.

@@ -42,5 +42,7 @@ checklist with About unsynced is not complete.
 **Non-vacuity.** Base audit witness ledger passes with manifest sync;
 all-true checklist is complete.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness ledger with fuel `10`. `hpass_drop_NEGATIVE` drops the passing hypothesis at the same ledger with manifest ids cut to `[101]`; the passing hypothesis and the two-way sync leg are both false. Hollow leg: the `docsComplete` conjunct is a checklist definition projection (the `about = false` field), so that leg is PARTIAL process bookkeeping, not derived sync.
+
 **Status: PARTIAL (process bridge). Specification proved; docs sync
 itself unearned until integration.**

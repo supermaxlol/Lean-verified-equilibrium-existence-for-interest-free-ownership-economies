@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness parameters, menu and bounds. `good_states_drop_NEGATIVE` drops the good-states hypothesis of the maximality leg at the universal set; that set is not contained in the kernel. Hollow/disconnected leg named: the whole-domain closure failure leg is at fixed witness parameters, independent of the headline arguments `par`, `menu`, `b`.
+
 **Status: PARTIAL (gate). Gate passes kernel-selected only; unconditional gate not claimed.**

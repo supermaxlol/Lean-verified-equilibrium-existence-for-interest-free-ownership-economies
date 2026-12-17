@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: base witness system margin `200` and carbon headroom `100` by direct computation.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the witness system and evaluates both constraint legs. `extraction_drop_NEGATIVE` raises extraction to `400`; next natural stock falls below critical, so that leg fails. Hollow legs named: both iffs are accounting algebra from the stock definitions.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

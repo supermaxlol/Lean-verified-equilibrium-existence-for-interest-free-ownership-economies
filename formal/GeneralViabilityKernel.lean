@@ -47,6 +47,8 @@ strict subset of the domain — feasible is not viable, in general.
 **Non-vacuity.** `witness_concrete`: base kernel-nonempty witness,
 a kernel state with `K = Kc = 1`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the stationary parameters, witness menu and bounds, with `S` the kernel itself and `s` the zero-hours state. `hS_drop_NEGATIVE` drops the post-fixed hypothesis at the same parameters with `S` the whole invariant domain; the containment leg is false there. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Coinductively general kernel at
 supplied parameters/menu/bounds; totality and tuple identification
 remain open (totality is false, by the NEGATIVE).**
@@ -118,8 +120,87 @@ theorem witness_concrete :
   obtain ⟨par, menu, b, s0, h1, -, h3, h4⟩ := kernel_nonempty_witness
   exact ⟨par, menu, b, s0, h1, h3, h4⟩
 
+
+/-- **Strict headline witness.** Headline applied at the base
+stationary parameters, witness menu and bounds, with `S` the
+kernel itself (post-fixed by the base fixed-point identity)
+and `s` the zero-hours state. -/
+theorem headline_witness :
+    SuccessorViabilityKernel (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds
+      ⊆ SuccessorViabilityKernel (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+    (WholeDomainSuccessorClosure.zeroHoursState
+        ∈ SuccessorViabilityKernel (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds ↔
+      ∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState
+            (Fin 1) Unit (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection
+            (Fin 1)),
+        state 0 = WholeDomainSuccessorClosure.zeroHoursState ∧
+        ∀ t : ℕ,
+          state t ∈ InvariantDomainAndTruncation.InvariantStates
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessMenu
+              EndogenousDateConsistency.witnessBounds ∧
+            EndogenousDateConsistency.DerivedRegime
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessBounds
+              (state t) (sel t) ∧
+            EndogenousFiniteHorizonExistence.Step'
+              EndogenousFiniteHorizonExistence.stationaryParams
+              (sel t) (state t) (state (t + 1))) := by
+  have hS : SuccessorViabilityKernel (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds
+      ⊆ PredecessorSet (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds
+          (SuccessorViabilityKernel (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds) := by
+    rw [← kernel_eq_predecessor]
+  exact general_viability_kernel_PARTIAL
+    EndogenousFiniteHorizonExistence.stationaryParams
+    EndogenousDateConsistency.witnessMenu
+    EndogenousDateConsistency.witnessBounds
+    (SuccessorViabilityKernel (P := Unit)
+      EndogenousFiniteHorizonExistence.stationaryParams
+      EndogenousDateConsistency.witnessMenu
+      EndogenousDateConsistency.witnessBounds)
+    hS WholeDomainSuccessorClosure.zeroHoursState
+
+/-- **Strict NEGATIVE (drop `hS`).** Same parameters, menu and
+bounds, with `S` the whole invariant domain: the domain is not
+contained in the kernel, since the zero-hours state is in the
+domain and outside the kernel. The headline containment leg
+is false for this `S`. -/
+theorem hS_drop_NEGATIVE :
+    ¬ (InvariantDomainAndTruncation.InvariantStates (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds
+        ⊆ SuccessorViabilityKernel (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds) := by
+  intro hsub
+  exact feasible_not_viable_kernel.2.2.1
+    (hsub feasible_not_viable_kernel.1)
+
 end GeneralViabilityKernel
 
 #print axioms GeneralViabilityKernel.general_viability_kernel_PARTIAL
 #print axioms GeneralViabilityKernel.feasible_not_viable_NEGATIVE
 #print axioms GeneralViabilityKernel.witness_concrete
+#print axioms GeneralViabilityKernel.headline_witness
+#print axioms GeneralViabilityKernel.hS_drop_NEGATIVE

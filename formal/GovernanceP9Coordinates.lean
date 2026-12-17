@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete Herfindahl witness `![3/4,1/4]`/`![1/2,1/2]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness economy with the singleton governance game, good set `{s0}` and distributions `fun _ => 1` on `Fin 1`. `distribution_sum_drop_NEGATIVE` drops the distribution sum hypothesis at `fun _ => 2`; the Herfindahl bound leg fails. Hollow/disconnected legs named: the three Herfindahl legs concern supplied distributions `x`, `w`, `v` that are not identified with the governed tuple shares.
+
 **Status: PARTIAL (COMPOSE). Governance inside tuple plus P9 reading; P9 distributions and feedback closure supplied.**
 -/
 
@@ -106,8 +108,97 @@ theorem witness_concrete :
   norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
 
+/-- **Strict witness.** The headline at the stationary witness
+economy, singleton governance game at the witness state, good
+set `{s0}`, and unit distributions on `Fin 1`. Every headline
+hypothesis is discharged from the base equilibrium witness. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (game : AmendmentBackwardInduction.GovernanceGame (Fin 1))
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (∃ ge : GovernedEconomyFinite.GovernedEquilibrium
+          (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Unit)
+          par b game,
+        ge.eq.state 0 = s0 ∧
+        AmendmentBackwardInduction.SubgamePerfect (I := Fin 1)
+          (GovernedEconomyFinite.realisedGame (I := Fin 1)
+            (P := Unit) (J := Fin 1) game ge.eq.state)
+          (AmendmentBackwardInduction.govPath (I := Fin 1)
+            (GovernedEconomyFinite.realisedGame (I := Fin 1)
+              (P := Unit) (J := Fin 1) game ge.eq.state)
+            (ge.eq.state 0).constitution
+            (ge.eq.state 0).access)) ∧
+      (1 / (Fintype.card (Fin 1) : ℝ) ≤
+          CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ)) ∧
+        CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ))
+          ≤ 1) ∧
+      (1 / (Fintype.card (Fin 1) : ℝ) ≤
+          CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ)) ∧
+        CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ))
+          ≤ 1) ∧
+      (1 / (Fintype.card (Fin 1) : ℝ) ≤
+          CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ)) ∧
+        CaptureConcentration.herf (fun _ : Fin 1 => (1 : ℝ))
+          ≤ 1) := by
+  obtain ⟨par, V, menu, b, Good, s0, sel, hGoodStates, hs0good,
+    hbK, hbKc, hdom, hreg, hstep, -, -, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  obtain ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash,
+    hres, hresle, hesc, -, -, hgov, hreceipts, hκpos⟩ := hdom
+  set game := GovernanceProductionFeedback.singletonGame
+    s0.constitution s0.access s0.x with hgame
+  have hdom' : s0 ∈ InvariantDomainAndTruncation.InvariantStates
+      (P := Unit) par game.menu b :=
+    ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash, hres,
+      hresle, hesc, Finset.mem_singleton_self _,
+      Finset.mem_singleton_self _, hgov, hreceipts, hκpos⟩
+  have hGood : ({s0} :
+        Set (ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1))) ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit)
+        par game.menu b := by
+    intro s hs
+    rw [Set.mem_singleton_iff.mp hs]
+    exact hdom'
+  have hclose : GovernanceProductionFeedback.FeedbackClosure
+      (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Unit)
+      par b game {s0} := by
+    intro t s hs _hx
+    rw [Set.mem_singleton_iff.mp hs]
+    refine ⟨sel, s0, hreg, hstep, Set.mem_singleton s0, ?_, ?_,
+      rfl⟩
+    · simp [hgame,
+        GovernanceProductionFeedback.govSuccessor_singletonGame]
+    · simp [hgame,
+        GovernanceProductionFeedback.govSuccessor_singletonGame]
+  refine ⟨par, b, game, s0, ?_⟩
+  exact governance_p9_coordinates_PARTIAL par V b game {s0} s0
+    hGood (Set.mem_singleton s0) rfl hclose hbK hbKc
+    (fun _ => 1) (fun _ => 1) (fun _ => 1)
+    (fun _ => by norm_num) (by simp) (fun _ => by norm_num)
+    (by simp) (fun _ => by norm_num) (by simp)
+
+/-- **Strict NEGATIVE.** Same `Fin 1` distribution leg with the
+sum hypothesis dropped: `fun _ => 2` sums to `2`, and its
+Herfindahl index `4` breaks the headline bound `herf ≤ 1`. -/
+theorem distribution_sum_drop_NEGATIVE :
+    (∑ _i : Fin 1, (2 : ℝ)) ≠ 1 ∧
+      ¬ (1 / (Fintype.card (Fin 1) : ℝ) ≤
+            CaptureConcentration.herf (fun _ : Fin 1 => (2 : ℝ)) ∧
+          CaptureConcentration.herf (fun _ : Fin 1 => (2 : ℝ))
+            ≤ 1) := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨-, hle⟩
+  norm_num [CaptureConcentration.herf] at hle
+
+
 end GovernanceP9Coordinates
 
 #print axioms GovernanceP9Coordinates.governance_p9_coordinates_PARTIAL
 #print axioms GovernanceP9Coordinates.version_mismatch_no_governed_step_NEGATIVE
 #print axioms GovernanceP9Coordinates.witness_concrete
+#print axioms GovernanceP9Coordinates.headline_witness
+#print axioms GovernanceP9Coordinates.distribution_sum_drop_NEGATIVE

@@ -46,3 +46,5 @@ consumption; that price is unchanged and named.
 
 **Not claimed.** Log decentralisation on the Stage 1119 domain,
 or convergence of discounted utility sums as `σ → 1`.
+
+Strict witness: already present in `witness_concrete`. Strict NEGATIVE: `x_zero_drop_NEGATIVE` drops interior `x` and shows the limit fails at `x = 0`.

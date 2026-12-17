@@ -48,3 +48,5 @@ stage keeps them apart.
 
 **Not claimed.** Equilibrium multiplicity, selection, or welfare
 ranking across zeros.
+
+Strict witness: `headline_witness` names both zeros explicitly with the headline legs there. Strict NEGATIVE: `sigma_one_drop_NEGATIVE` drops `1 < σ` and falsifies strict share increase.

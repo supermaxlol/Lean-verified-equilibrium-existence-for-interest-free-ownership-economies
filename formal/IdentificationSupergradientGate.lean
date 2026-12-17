@@ -199,8 +199,54 @@ theorem witness_concrete :
   have hexp : (1 : ℝ) - 1 / 2 - 1 = -(1 / 2) := by norm_num
   simpa only [hexp] using h
 
+
+/-- **Strict witness.** The gate headline applied at
+`κ = β = (1, 2)`, equal shares, `σ = 1 / 2`, `c = 4`,
+`α = δ = βd = 1 / 2`, `A = 1`, zero utility, zero supergradient
+sequence, constant capital and alternative paths `1`, and
+values `U = U' = 0`. Every hypothesis is discharged at these
+values in the proof. -/
+theorem headline_witness :
+    (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2)
+        = (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2) ∧
+      (∀ y : ℝ, 0 ≤ y →
+        1 / (1 - 1 / 2 : ℝ) * y ^ (1 - 1 / 2 : ℝ)
+          ≤ 1 / (1 - 1 / 2 : ℝ) * (4 : ℝ) ^ (1 - 1 / 2 : ℝ)
+            + (4 : ℝ) ^ (-(1 / 2) : ℝ) * (y - 4)) ∧
+      (0 : ℝ) ≤ 0 := by
+  have hhcons : ∀ t, 0 ≤ RamseyDecentral.hcons
+      (ConcaveDecentral.Rp (1 / 2) 1 (1 / 2) (fun _ => (1 : ℝ)))
+      (ConcaveDecentral.wp (1 / 2) 1 (fun _ => (1 : ℝ)))
+      (fun _ => (1 : ℝ)) t := by
+    intro t
+    have h := RamseyDecentral.budget_resources (1 / 2) 1 (1 / 2)
+      1 one_pos
+    unfold RamseyDecentral.hcons ConcaveDecentral.Rp
+      ConcaveDecentral.wp
+    norm_num [RamseyConcave.fK] at h ⊢
+    linarith [h]
+  exact m47_gate_PARTIAL
+    (κ := fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2)
+    (β := fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2)
+    (x := fun _ => (1 / 2 : ℝ))
+    (fun _ => by norm_num)
+    (by simp only [Fin.sum_univ_two]; norm_num)
+    rfl rfl (by simp only [Fin.sum_univ_two]; norm_num)
+    (σ := 1 / 2) (c := 4) (by norm_num) (by norm_num)
+    (by norm_num)
+    (α := 1 / 2) (A := 1) (δ := 1 / 2) (βd := 1 / 2)
+    (u := fun _ : ℝ => (0 : ℝ)) (k := fun _ => (1 : ℝ))
+    (d := fun _ => (0 : ℝ))
+    (by norm_num) (fun _ => one_pos)
+    (fun _ y _ => by simp) (fun _ => le_rfl)
+    (fun _ => by simp) (by simp)
+    (a' := fun _ => (1 : ℝ)) rfl (fun _ => by norm_num) hhcons
+    0 0 (by simp) (by simp)
+
 end IdentificationSupergradientGate
 
 #print axioms IdentificationSupergradientGate.m47_gate_PARTIAL
 #print axioms IdentificationSupergradientGate.gate_residuals_NEGATIVE
 #print axioms IdentificationSupergradientGate.witness_concrete
+
+#print axioms IdentificationSupergradientGate.headline_witness

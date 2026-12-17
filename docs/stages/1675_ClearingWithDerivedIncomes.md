@@ -51,3 +51,5 @@ price.
 incomes at the same tuple, in both regimes, with uniqueness.
 Price formation beyond the pin and existence from primitives
 remain M48/M50.
+
+Strict witness: `headline_witness` applies the headline at concrete parameters, state, clearing tuple and claim market. Strict NEGATIVE: `claim_qty_drop_NEGATIVE` drops the clearing-quantity identification and falsifies the claim-clearing leg.

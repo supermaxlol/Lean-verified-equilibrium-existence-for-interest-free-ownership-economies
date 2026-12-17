@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete retention optimum at stated numbers.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `κ = 1/2`, `I = 3/2`, `T = 2`, surplus `3`, top-up `1`, minimum retained `1`. `bound_drop_NEGATIVE` drops the surplus bound at surplus `2` in the same model. No hollow leg: every conclusion leg is produced by the two base theorems.
+
 **Status: PARTIAL (COMPOSE). Retained rule derived as split; insertion into the common 1656 tuple not proved.**
 -/
 
@@ -99,8 +101,58 @@ theorem witness_concrete :
       (by norm_num)
   exact ⟨pol, hshare, htarget⟩
 
+/-- **Strict witness.** The headline applied at `κ = 1/2`,
+inflow `3/2`, target `2`, surplus `3`, top-up `1`, minimum
+retained `1`. The distribution at these numbers is `1`. -/
+theorem headline_witness :
+    ∃ (pol : OptimalComputeRetentionPayout.RetentionPolicy)
+        (D retained : ℝ),
+      OptimalComputeRetentionPayout.payoutShare pol
+          = SustainablePayout.best (1 / 2) (3 / 2) 2 ∧
+        2 ≤ SustainablePayout.fund (1 / 2) (3 / 2)
+          (OptimalComputeRetentionPayout.payoutShare pol) ∧
+        D = SustainablePayout.pay (1 / 2) (3 / 2)
+          (OptimalComputeRetentionPayout.payoutShare pol) ∧
+        0 ≤ D ∧ 1 ≤ retained ∧ 0 ≤ retained ∧
+        D + retained + 1 = 3 := by
+  have hpay : SustainablePayout.pay (1 / 2) (3 / 2)
+      (SustainablePayout.best (1 / 2) (3 / 2) 2) = 1 := by
+    norm_num [SustainablePayout.pay, SustainablePayout.fund,
+      SustainablePayout.best]
+  exact retained_earnings_derived_rule_PARTIAL (1 / 2) (3 / 2) 2
+    3 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by rw [hpay]; norm_num)
+    (by rw [hpay]; norm_num) (by rw [hpay]; norm_num)
+
+/-- **Strict NEGATIVE.** Same model with surplus `2`: the bound
+`pay + topUp + retMin ≤ surplus` fails (`1 + 1 + 1 > 2`) and the
+headline conclusion is false. -/
+theorem bound_drop_NEGATIVE :
+    ¬ (SustainablePayout.pay (1 / 2) (3 / 2)
+          (SustainablePayout.best (1 / 2) (3 / 2) 2) + 1 + 1 ≤ 2) ∧
+    ¬ ∃ (pol : OptimalComputeRetentionPayout.RetentionPolicy)
+        (D retained : ℝ),
+      OptimalComputeRetentionPayout.payoutShare pol
+          = SustainablePayout.best (1 / 2) (3 / 2) 2 ∧
+        2 ≤ SustainablePayout.fund (1 / 2) (3 / 2)
+          (OptimalComputeRetentionPayout.payoutShare pol) ∧
+        D = SustainablePayout.pay (1 / 2) (3 / 2)
+          (OptimalComputeRetentionPayout.payoutShare pol) ∧
+        0 ≤ D ∧ 1 ≤ retained ∧ 0 ≤ retained ∧
+        D + retained + 1 = 2 := by
+  have hpay : SustainablePayout.pay (1 / 2) (3 / 2)
+      (SustainablePayout.best (1 / 2) (3 / 2) 2) = 1 := by
+    norm_num [SustainablePayout.pay, SustainablePayout.fund,
+      SustainablePayout.best]
+  refine ⟨by rw [hpay]; norm_num, ?_⟩
+  rintro ⟨pol, D, retained, hshare, -, hD, -, hretmin, -, hsplit⟩
+  rw [hshare, hpay] at hD
+  linarith
+
 end RetainedEarningsDerivedRule
 
 #print axioms RetainedEarningsDerivedRule.retained_earnings_derived_rule_PARTIAL
 #print axioms RetainedEarningsDerivedRule.distribution_above_surplus_no_split_NEGATIVE
 #print axioms RetainedEarningsDerivedRule.witness_concrete
+#print axioms RetainedEarningsDerivedRule.headline_witness
+#print axioms RetainedEarningsDerivedRule.bound_drop_NEGATIVE

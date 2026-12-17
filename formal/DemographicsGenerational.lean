@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: the threshold equivalence `netReproductionRate e < 1 ↔ fertilityRate < 1 / childSurvival` at positive fertility/survival, extracted from the base theorem.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at fertility `2`, child survival `1/2`, net reproduction rate `1`. `fertility_drop_NEGATIVE` sets fertility `-1`, dropping positivity; the positive net reproduction leg fails. Hollow leg named: the generational map is the net reproduction rate times adults by definition.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -77,8 +79,56 @@ theorem witness_concrete {e : DemographicEconomy}
   ⟨(replacement_threshold hf hsc).2.2.2.1,
     (replacement_threshold hf hsc).1⟩
 
+/-- Concrete demographic economy for the strict witness:
+fertility `2`, child survival `1/2`, net reproduction rate `1`. -/
+noncomputable def witnessDemography : DemographicEconomy where
+  fertilityRate := 2
+  childSurvival := 1 / 2
+  adultSurvival := 1
+  oldSurvival := 0
+  householdFormationRate := 0
+  householdDissolutionRate := 0
+  netMigrationRate := 0
+  migrationCost := 0
+  childRearingCost := 0
+  fixedHouseholdCost := 0
+
+/-- **Strict witness.** The headline at `witnessDemography`,
+with replacement exactly at rate `1`. -/
+theorem headline_witness :
+    0 < netReproductionRate witnessDemography ∧
+    (∀ adults : ℝ, 0 < adults →
+      (netReproductionRate witnessDemography < 1 →
+        generationAdults witnessDemography adults < adults) ∧
+      (netReproductionRate witnessDemography = 1 →
+        generationAdults witnessDemography adults = adults) ∧
+      (1 < netReproductionRate witnessDemography →
+        adults < generationAdults witnessDemography adults)) ∧
+    generationAdults witnessDemography 100 = 100 := by
+  have h := replacement_threshold_bridge
+    (e := witnessDemography) (by norm_num [witnessDemography])
+    (by norm_num [witnessDemography])
+  refine ⟨h.1, h.2, ?_⟩
+  norm_num [generationAdults, netReproductionRate,
+    witnessDemography]
+
+/-- **Strict NEGATIVE.** Fertility positivity dropped at
+fertility `-1` in the same economy: net reproduction rate is
+negative, so the positivity leg fails. -/
+theorem fertility_drop_NEGATIVE :
+    ¬ (0 : ℝ)
+        < { witnessDemography with fertilityRate := -1
+          }.fertilityRate ∧
+      ¬ 0 < netReproductionRate
+          { witnessDemography with fertilityRate := -1 } := by
+  norm_num [netReproductionRate, witnessDemography]
+
+
 end DemographicsGenerational
 
 #print axioms DemographicsGenerational.replacement_threshold_bridge
 #print axioms DemographicsGenerational.below_replacement_shrinks_NEGATIVE
 #print axioms DemographicsGenerational.witness_concrete
+#print axioms DemographicsGenerational.witnessDemography
+#print axioms DemographicsGenerational.headline_witness
+#print axioms DemographicsGenerational.fertility_drop_NEGATIVE

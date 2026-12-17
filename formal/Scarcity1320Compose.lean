@@ -130,8 +130,58 @@ theorem witness_concrete :
         (fun _ : Fin 1 => (1 / 4 : ℝ)) ∧ (1 : ℝ) < 2 :=
   ⟨witness_clearing.1, witness_clearing.2.1⟩
 
+
+/-- **Strict witness.** The headline applied at `A = 2`,
+`α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`, unit input price and
+requirement, and capacity `1 / 4`. The full headline conclusion
+is stated, not a weakened form. -/
+theorem headline_witness :
+    ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+      FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+          w r p C cons invG Mh x ∧
+        JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ≤ p ∧
+        ((p = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧ (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C = 0 ∧
+            C ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+          (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < p ∧ (∀ j : Fin 1, x j = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+            C = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+            0 < (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C)) ∧
+        (w * 1 + r * 1 + p * C
+            = ComputeAugmentedProduction.Y 2 (1 / 4) (1 / 2) 1 1 C ∧
+          Mh = (1 / 2)
+            * ComputeAugmentedProduction.Y 2 (1 / 4) (1 / 2) 1 1 C ∧
+          cons + invG = w * 1 + r * 1 + (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C ∧
+          ComputeAugmentedProduction.rC 2 (1 / 4) (1 / 2) 1 1 C
+            = p ∧
+          0 < w ∧ 0 < r) ∧
+        ∀ w' r' p' C' cons' invG' Mh' : ℝ,
+          ∀ x' : Fin 1 → ℝ,
+            FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+                (fun _ : Fin 1 => (1 / 4 : ℝ)) w' r' p' C' cons' invG' Mh' x' →
+              p = p' ∧ C = C' ∧ Mh = Mh' :=
+  scarcity_clearing_exists 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) one_pos one_pos
+    (by norm_num) (by norm_num)
+    (by rw [witness_unit_cost]; norm_num)
+    (fun _ => by norm_num) (by simp)
+
+/-- **Strict NEGATIVE: `hcapPos` dropped.** At the same
+primitives with capacity `0` there is no clearing tuple at all,
+so the headline existence leg fails. -/
+theorem capacity_zero_drop_NEGATIVE :
+    ¬ ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+      FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ)) w r p C cons invG Mh x := by
+  rintro ⟨w, r, p, C, cons, invG, Mh, x, hclear⟩
+  exact (no_clearing_below_cost_NEGATIVE 2 (1 / 4) (1 / 2) 1 1
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+    (by norm_num) one_pos one_pos (by norm_num)).2
+    (by simp) w r p C cons invG Mh x hclear
+
 end Scarcity1320Compose
 
 #print axioms Scarcity1320Compose.scarcity_clearing_exists
 #print axioms Scarcity1320Compose.no_clearing_below_cost_NEGATIVE
 #print axioms Scarcity1320Compose.witness_concrete
+
+#print axioms Scarcity1320Compose.headline_witness
+#print axioms Scarcity1320Compose.capacity_zero_drop_NEGATIVE

@@ -51,3 +51,5 @@ condition remain supplied/open exactly as tabled.
 
 **Not claimed.** Unconditional joint fixed point, envelope
 theorem, or identification from successor shares alone.
+
+Strict witness: `headline_witness` applies the gate at concrete identification, curvature and zero-utility data. Strict NEGATIVE: the level-condition leg of `gate_residuals_NEGATIVE` already drops the level condition at concrete weights.

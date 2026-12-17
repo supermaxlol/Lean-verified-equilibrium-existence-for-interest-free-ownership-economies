@@ -27,3 +27,5 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 **Non-vacuity.** Stage 1324 `kernel_nonempty_witness`: the deterministic kernel hypothesis is inhabited at unit stocks.
 
 **Status: PARTIAL (BRIDGE). Degenerate regression proved; deterministic-tuple identification not discharged.**
+
+Hollow leg: the output leg substitutes constant hypotheses into the definition of `outPath`. Strict witness: `headline_witness` applies the headline at a concrete one-state tuple. Strict NEGATIVE: `technology_drop_NEGATIVE` drops constant technology at a wrong constant.

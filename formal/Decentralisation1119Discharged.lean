@@ -167,6 +167,84 @@ theorem witness_concrete :
     linarith [hab]
   exact supergradient_of_concave one_pos hu differentiableAt_id
 
+
+/-- **Strict witness.** The headline applied at `α = δ = β = 1 / 2`,
+`A = 1`, zero utility, constant capital `1`, constant
+alternative and planner paths `1`, and values `U = U' = U'' = 0`.
+Consumption on the constant path is `1 / 2`. Every hypothesis
+is discharged at these values in the proof. -/
+theorem headline_witness :
+    (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0 ∧
+      ∀ t, ∀ x : ℝ, 0 ≤ x →
+        (fun _ : ℝ => (0 : ℝ)) x
+          ≤ (fun _ : ℝ => (0 : ℝ))
+              (RamseySufficient.cons (1 / 2) 1 (1 / 2)
+                (fun _ => (1 : ℝ)) t)
+            + deriv (fun _ : ℝ => (0 : ℝ))
+                (RamseySufficient.cons (1 / 2) 1 (1 / 2)
+                  (fun _ => (1 : ℝ)) t)
+              * (x - RamseySufficient.cons (1 / 2) 1 (1 / 2)
+                  (fun _ => (1 : ℝ)) t) := by
+  have hcons : ∀ t, RamseySufficient.cons (1 / 2) 1 (1 / 2)
+      (fun _ => (1 : ℝ)) t = 1 / 2 := by
+    intro t
+    norm_num [RamseySufficient.cons, RamseyConcave.fK]
+  have hhcons : ∀ t, 0 ≤ RamseyDecentral.hcons
+      (ConcaveDecentral.Rp (1 / 2) 1 (1 / 2) (fun _ => (1 : ℝ)))
+      (ConcaveDecentral.wp (1 / 2) 1 (fun _ => (1 : ℝ)))
+      (fun _ => (1 : ℝ)) t := by
+    intro t
+    have h := RamseyDecentral.budget_resources (1 / 2) 1 (1 / 2)
+      1 one_pos
+    unfold RamseyDecentral.hcons ConcaveDecentral.Rp
+      ConcaveDecentral.wp
+    norm_num [RamseyConcave.fK] at h ⊢
+    linarith [h]
+  exact decentralisation_derived (α := 1 / 2) (A := 1)
+    (δ := 1 / 2) (β := 1 / 2) (u := fun _ : ℝ => (0 : ℝ))
+    (by norm_num) (by norm_num) one_pos (by norm_num)
+    ⟨convex_Ici 0, fun x _ y _ a b _ _ _ => by simp⟩
+    (k := fun _ => (1 : ℝ)) (fun _ => one_pos)
+    (fun t => by rw [hcons t]; norm_num)
+    (fun _ => differentiableAt_const 0)
+    (fun _ => by simp)
+    (fun _ => by simp)
+    (by simp)
+    (a' := fun _ => (1 : ℝ)) rfl (fun _ => by norm_num) hhcons
+    (q := fun _ => (1 : ℝ)) rfl (fun _ => by norm_num)
+    (fun _ => by norm_num [RamseyConcave.fK])
+    0 0 0 (by simp) (by simp) (by simp)
+
+/-- **Strict NEGATIVE: `hU'` dropped.** Same concrete model, but
+with the alternative value restamped to `U' = 1`. The discounted
+utility sums are still `0`, so the convergence hypothesis for
+`U' = 1` is false and the headline leg `U' ≤ U` is `1 ≤ 0`,
+also false. -/
+theorem alternative_value_drop_NEGATIVE :
+    (Tendsto (fun n : ℕ => ∑ t ∈ Finset.range n,
+        (1 / 2 : ℝ) ^ t * (fun _ : ℝ => (0 : ℝ))
+          (RamseySufficient.cons (1 / 2) 1 (1 / 2)
+            (fun _ => (1 : ℝ)) t)) atTop (𝓝 0)) ∧
+      ¬ Tendsto (fun n : ℕ => ∑ t ∈ Finset.range n,
+          (1 / 2 : ℝ) ^ t * (fun _ : ℝ => (0 : ℝ))
+            (RamseyDecentral.hcons
+              (ConcaveDecentral.Rp (1 / 2) 1 (1 / 2)
+                (fun _ => (1 : ℝ)))
+              (ConcaveDecentral.wp (1 / 2) 1 (fun _ => (1 : ℝ)))
+              (fun _ => (1 : ℝ)) t)) atTop (𝓝 1) ∧
+      ¬ (1 : ℝ) ≤ 0 := by
+  refine ⟨by simp, ?_, by norm_num⟩
+  have h0 : Tendsto (fun n : ℕ => ∑ t ∈ Finset.range n,
+      (1 / 2 : ℝ) ^ t * (fun _ : ℝ => (0 : ℝ))
+        (RamseyDecentral.hcons
+          (ConcaveDecentral.Rp (1 / 2) 1 (1 / 2)
+            (fun _ => (1 : ℝ)))
+          (ConcaveDecentral.wp (1 / 2) 1 (fun _ => (1 : ℝ)))
+          (fun _ => (1 : ℝ)) t)) atTop (𝓝 0) := by simp
+  intro h1
+  have := tendsto_nhds_unique h0 h1
+  norm_num at this
+
 end Decentralisation1119Discharged
 
 #print axioms Decentralisation1119Discharged.supergradient_of_concave
@@ -174,3 +252,6 @@ end Decentralisation1119Discharged
 #print axioms
   Decentralisation1119Discharged.corner_blocks_discharge_NEGATIVE
 #print axioms Decentralisation1119Discharged.witness_concrete
+
+#print axioms Decentralisation1119Discharged.headline_witness
+#print axioms Decentralisation1119Discharged.alternative_value_drop_NEGATIVE

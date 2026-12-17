@@ -52,3 +52,5 @@ from both type weights.
 function of the current distribution, with the stationary pin as
 its Euler special case. It is not a constant of the economy, and
 convergence along the joint path is not claimed here.
+
+Strict witness: `headline_witness` applies the headline at concrete one-type data with a concrete stationary tuple. It states the bound and Euler legs. Strict NEGATIVE: `simplex_drop_NEGATIVE` drops the simplex hypothesis and falsifies the upper-bound leg.

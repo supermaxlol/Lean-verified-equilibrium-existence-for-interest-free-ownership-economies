@@ -74,6 +74,8 @@ not selected by stationarity alone.
 stationary law is `![1 / 2, 1 / 2]` (Stage 1195
 `two_state_closed_form` leg), so the stationary leg is inhabited.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the continuum-price leg on `Fin 1` with price set `{1}`, `ε = 1/2`, `c = 1`. `hpos_drop_NEGATIVE` drops price positivity in the same model with price set `{-1}`; the positivity hypothesis and the headline conclusion are both false. No hollow leg identified in the continuum-price conclusion.
+
 **Status: PARTIAL (BRIDGE).** The separate legs and obstructions
 are exact; continuum-limit identification is not discharged and
 must not be quoted as closed.
@@ -188,6 +190,68 @@ theorem witness_concrete :
   norm_num at h ⊢
   exact h
 
+
+/-- **Strict headline witness.** Continuum-price leg applied
+on `Fin 1` with price set `{1}`, `ε = 1/2`, `c = 1`, `k = 0`;
+every hypothesis is discharged concretely. -/
+theorem headline_witness :
+    ∃ u : (Fin 1 → ℝ) → ℝ, Continuous u ∧
+      ConcaveOn ℝ Set.univ u ∧
+      (∀ y z : Fin 1 → ℝ, (∀ s, y s ≤ z s) →
+        (∃ s, y s < z s) → u y < u z) ∧
+      ∀ p ∈ ({fun _ => (1 : ℝ)} : Set (Fin 1 → ℝ)),
+        ContinuumAfriat.dot p
+            (fun s => 1 * ContinuumAfriat.dirk 0 p s) = 0 ∧
+          ∀ y, ContinuumAfriat.dot p y ≤ 0 →
+            u y ≤ u (fun s => 1 * ContinuumAfriat.dirk 0 p s) := by
+  apply continuum_price_afriat_leg ({fun _ => (1 : ℝ)} :
+    Set (Fin 1 → ℝ)) (1 / 2) 1 (by norm_num) one_pos 0
+  · intro q hq
+    simp only [Set.mem_singleton_iff] at hq
+    rw [hq]
+    simp
+  · intro q hq s
+    simp only [Set.mem_singleton_iff] at hq
+    rw [hq]
+    norm_num
+  · exact ⟨fun _ => 1, rfl⟩
+
+/-- **Strict NEGATIVE (drop `hpos`).** Same `Fin 1` model with
+price set `{-1}`: the unit-norm and nonempty hypotheses hold,
+the positivity hypothesis `1/2 ≤ -1` is false, and the
+headline conclusion is false. Strict monotonicity forces
+`u 1 > u 0`, while the maximiser leg at price `-1` forces
+`u 1 ≤ u 0`. -/
+theorem hpos_drop_NEGATIVE :
+    ¬ (∀ q ∈ ({fun _ => (-1 : ℝ)} : Set (Fin 1 → ℝ)),
+        ∀ s, (1 / 2 : ℝ) ≤ q s) ∧
+    ¬ ∃ u : (Fin 1 → ℝ) → ℝ, Continuous u ∧
+        ConcaveOn ℝ Set.univ u ∧
+        (∀ y z : Fin 1 → ℝ, (∀ s, y s ≤ z s) →
+          (∃ s, y s < z s) → u y < u z) ∧
+        ∀ p ∈ ({fun _ => (-1 : ℝ)} : Set (Fin 1 → ℝ)),
+          ContinuumAfriat.dot p
+              (fun s => 1 * ContinuumAfriat.dirk 0 p s) = 0 ∧
+            ∀ y, ContinuumAfriat.dot p y ≤ 0 →
+              u y ≤ u (fun s => 1 * ContinuumAfriat.dirk 0 p s) := by
+  constructor
+  · intro h
+    have h1 := h (fun _ => -1) rfl 0
+    norm_num at h1
+  · rintro ⟨u, -, -, hmono, hmax⟩
+    have hdirk : (fun s : Fin 1 =>
+        1 * ContinuumAfriat.dirk 0 (fun _ => (-1 : ℝ)) s)
+        = fun _ => 0 := by
+      funext s
+      fin_cases s
+      simp [ContinuumAfriat.dirk]
+    have hle := (hmax (fun _ => -1) rfl).2 (fun _ => 1) (by
+      simp [ContinuumAfriat.dot])
+    rw [hdirk] at hle
+    have hlt := hmono (fun _ => 0) (fun _ => 1)
+      (fun _ => by norm_num) ⟨0, by norm_num⟩
+    linarith
+
 end ContinuumLimitIdentification
 
 #print axioms ContinuumLimitIdentification.continuum_price_afriat_leg
@@ -198,3 +262,5 @@ end ContinuumLimitIdentification
 #print axioms ContinuumLimitIdentification.stationary_selection_NEGATIVE
 #print axioms ContinuumLimitIdentification.escaping_no_tightness_NEGATIVE
 #print axioms ContinuumLimitIdentification.witness_concrete
+#print axioms ContinuumLimitIdentification.headline_witness
+#print axioms ContinuumLimitIdentification.hpos_drop_NEGATIVE

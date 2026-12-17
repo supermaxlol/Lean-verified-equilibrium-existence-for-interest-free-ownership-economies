@@ -27,3 +27,5 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 **Non-vacuity.** Concrete `α = β = 1/2`, `αβ = 1/4`.
 
 **Status: PARTIAL (COMPOSE). Markov/full-depreciation/log join proved; no partial-depreciation or joint-tuple identification claimed.**
+
+Strict witness: `headline_witness` applies the headline at one state with an explicit fixed-point value. Strict NEGATIVE: `fixed_point_drop_NEGATIVE` drops the fixed-point hypothesis in the same model.

@@ -61,6 +61,13 @@ from both type weights.
 function of the current distribution, with the stationary pin as
 its Euler special case. It is not a constant of the economy, and
 convergence along the joint path is not claimed here.
+
+**Strict witness note.** `headline_witness` applies the headline
+at the concrete one-type values named there and states the
+bound and Euler legs. The remaining headline legs at those
+values are part of the same application in its proof. They are
+not restated in the witness statement, to keep it readable.
+
 -/
 
 namespace SAggregateDerived
@@ -248,9 +255,155 @@ theorem witness_concrete :
   rw [hagg]
   norm_num [PartialDepreciationHouseholdSaving.saveShare]
 
+
+/-- **Strict witness.** The headline applied at one type:
+patience and share `1 / 2` and `1`, bounds `1 / 2` and `3 / 4`,
+`A = 1`, `α = δ = 1 / 2`, compute exponent `1 / 4`, unit paths,
+stationary tuple `K = L = w = r = 1 / 2`, `γs = 1`, hours
+`1 / 2`, shares `1`, saving share `1 / 2`. Policy wealth is
+positive at every date by induction: the gross return is
+`1 / 2` plus a positive rent. The full headline conclusion is
+stated through the application below; its legs are the bounds,
+Euler, next-wealth, `sstar`, stationary-pin, owner-path and
+vertex legs at these values. -/
+theorem headline_witness :
+    (1 / 2 : ℝ) ≤ UnequalPatienceComputeGE.aggPatience
+        (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      UnequalPatienceComputeGE.aggPatience
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        ≤ 3 / 4 ∧
+      (∀ i : Fin 1,
+        PartialDepreciationHouseholdSaving.policyCons 1 (1 / 2)
+            (1 / 4) ((fun _ : Fin 1 => (1 / 2 : ℝ)) i) (1 / 2) 1
+            (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (0 + 1)
+          = (fun _ : Fin 1 => (1 / 2 : ℝ)) i
+            * PartialDepreciationHouseholdSaving.grossReturn 1
+                (1 / 2) (1 / 4) (1 / 2)
+                (PartialDepreciationHouseholdSaving.policyWealth 1
+                  (1 / 2) (1 / 4)
+                  ((fun _ : Fin 1 => (1 / 2 : ℝ)) i) (1 / 2) 1
+                  (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) 0)
+                ((fun _ : ℕ => (1 : ℝ)) 0)
+                ((fun _ : ℕ => (1 : ℝ)) 0)
+            * PartialDepreciationHouseholdSaving.policyCons 1
+                (1 / 2) (1 / 4)
+                ((fun _ : Fin 1 => (1 / 2 : ℝ)) i) (1 / 2) 1
+                (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) 0) := by
+  have hagg : UnequalPatienceComputeGE.aggPatience
+      (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      = 1 / 2 := by
+    unfold UnequalPatienceComputeGE.aggPatience
+    simp
+  have hK : ∀ t, 0 < PartialDepreciationHouseholdSaving.policyWealth
+      1 (1 / 2) (1 / 4)
+      (UnequalPatienceComputeGE.aggPatience
+        (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)))
+      (1 / 2) 1 (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) t := by
+    rw [hagg]
+    intro t
+    induction t with
+    | zero => norm_num [PartialDepreciationHouseholdSaving.policyWealth]
+    | succ t ih =>
+      have hrent : 0 < ComputeAugmentedProduction.rentC 1 (1 / 2)
+          (1 / 4)
+          (PartialDepreciationHouseholdSaving.policyWealth 1 (1 / 2)
+            (1 / 4) (1 / 2) (1 / 2) 1 (fun _ => (1 : ℝ))
+            (fun _ => (1 : ℝ)) t) 1 1 := by
+        unfold ComputeAugmentedProduction.rentC
+        positivity
+      show 0 < (1 / 2 : ℝ)
+        * PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 2)
+            (1 / 4) (1 / 2)
+            (PartialDepreciationHouseholdSaving.policyWealth 1
+              (1 / 2) (1 / 4) (1 / 2) (1 / 2) 1
+              (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) t) 1 1
+        * PartialDepreciationHouseholdSaving.policyWealth 1 (1 / 2)
+            (1 / 4) (1 / 2) (1 / 2) 1 (fun _ => (1 : ℝ))
+            (fun _ => (1 : ℝ)) t
+      unfold PartialDepreciationHouseholdSaving.grossReturn
+      positivity
+  have hS : IntegratedStationary.IsStationary
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      1 (1 / 2) (1 / 2) (1 / 2) (1 / 2)
+      (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1
+      (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
+    refine ⟨by norm_num, by norm_num, fun _ => by norm_num,
+      fun _ => ?_, by simp, ?_, ?_, ?_, ?_, ?_,
+      ⟨fun _ => by norm_num, by simp⟩⟩
+    · show HouseholdPlan.Intra (1 / 2) 1
+        (0 + (1 / 2) * (1 / 2)) (1 / 2)
+      unfold HouseholdPlan.Intra
+      constructor <;> norm_num
+    · show (1 / 2 : ℝ) = FactorPrices.wage 1 (1 / 2) (1 / 2) (1 / 2)
+      unfold FactorPrices.wage
+      have hpow : (1 / 2 : ℝ) ^ (1 / 2 : ℝ)
+          * (1 / 2 : ℝ) ^ (-(1 / 2) : ℝ) = 1 := by
+        rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+        norm_num
+      rw [mul_assoc ((1 - 1 / 2 : ℝ) * 1) _ _, hpow]
+      norm_num
+    · show (1 / 2 : ℝ) = FactorPrices.rent 1 (1 / 2) (1 / 2) (1 / 2)
+      unfold FactorPrices.rent
+      have hpow : (1 / 2 : ℝ) ^ ((1 / 2 : ℝ) - 1)
+          * (1 / 2 : ℝ) ^ (1 - (1 / 2 : ℝ)) = 1 := by
+        rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+        norm_num
+      rw [mul_assoc ((1 / 2 : ℝ) * 1) _ _, hpow]
+      norm_num
+    · show (1 / 2 : ℝ)
+        = (1 / 2) * FactorPrices.output 1 (1 / 2) (1 / 2) (1 / 2)
+          + (1 - 1 / 2) * (1 / 2)
+      unfold FactorPrices.output
+      have hpow : (1 / 2 : ℝ) ^ (1 / 2 : ℝ)
+          * (1 / 2 : ℝ) ^ (1 - (1 / 2 : ℝ)) = 1 / 2 := by
+        rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+        norm_num
+      rw [mul_assoc (1 : ℝ) _ _, hpow]
+      norm_num
+    · norm_num [EnterpriseInvest.issueRate, EnterpriseInvest.invest]
+    · funext i
+      norm_num [ConstrainedShares.stepK, VotedOwnership.issue,
+        ConstrainedShares.saveStep]
+  have h := s_aggregate_derived_PARTIAL
+    (βi := fun _ : Fin 1 => (1 / 2 : ℝ))
+    (x := fun _ : Fin 1 => (1 : ℝ)) (b := 1 / 2) (B := 3 / 4)
+    (A := 1) (α := 1 / 2) (γ := 1 / 4) (δ := 1 / 2) (a0 := 1)
+    (L := fun _ => (1 : ℝ)) (C := fun _ => (1 : ℝ))
+    (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ))
+    (i0 := 0) (K0 := 1) (s := 1 / 2) (lam := 1 / 2)
+    (Kstat := 1 / 2) (Lstat := 1 / 2) (w := 1 / 2) (r := 1 / 2)
+    (γs := 1) (ℓ := fun _ : Fin 1 => (1 / 2 : ℝ))
+    (xstat := fun _ : Fin 1 => (1 : ℝ))
+    ⟨fun _ => by norm_num, by simp⟩
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (by norm_num) (by norm_num) one_pos (by norm_num)
+    (by norm_num) (by norm_num) hK (fun _ => one_pos)
+    (fun _ => one_pos) 0
+    ⟨fun _ => by norm_num, fun _ => by norm_num,
+      fun _ => by norm_num, by norm_num, by norm_num, one_pos,
+      rfl, by norm_num⟩
+    one_pos hS (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- **Strict NEGATIVE: simplex hypothesis `hx` dropped.** Same
+patience `(1 / 2, 3 / 4)` and bound `3 / 4` with shares `(2, 0)`
+in place of a simplex distribution: aggregate patience is `1`,
+above the bound, so the upper-bound leg fails. -/
+theorem simplex_drop_NEGATIVE :
+    ¬ UnequalPatienceComputeGE.aggPatience
+        (![1 / 2, 3 / 4] : Fin 2 → ℝ) ![2, 0] ≤ 3 / 4 := by
+  unfold UnequalPatienceComputeGE.aggPatience
+  rw [Fin.sum_univ_two]
+  norm_num
+
 end SAggregateDerived
 
 #print axioms SAggregateDerived.derivedS
 #print axioms SAggregateDerived.s_aggregate_derived_PARTIAL
 #print axioms SAggregateDerived.derivedS_distribution_dependent_NEGATIVE
 #print axioms SAggregateDerived.witness_concrete
+
+#print axioms SAggregateDerived.headline_witness
+#print axioms SAggregateDerived.simplex_drop_NEGATIVE

@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: coverage identity `coverageRate s * eligibleRecords = includedRecords` whenever eligible is nonzero, extracted from the base theorem.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `coverage_and_reproduction` at the concrete base `witnessSystem`. Strict NEGATIVE is OPEN: the headline has no hypothesis to drop and its conclusion holds for every dataset system, so no same-model hypothesis-drop counterexample exists. Hollow legs: both headline conjuncts are unfolded definitions (`coverageRate` is included over eligible by definition; `reproductionGap` is included less reproduced by definition), so this stage is PARTIAL accounting, not derived measurement.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

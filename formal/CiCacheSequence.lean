@@ -46,6 +46,8 @@ sound hit; one warning blocks the release gate.
 
 **Non-vacuity.** All-match key is a hit; zero gate is satisfiable.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at zero gate counts. `hgate_drop_NEGATIVE` drops the gate hypothesis at counts `0, 1, 0`; the gate hypothesis and the total leg are both false. Hollow legs: the `soundHit` conjuncts are projections of the checklist definition `soundHit`, so those legs are PARTIAL process bookkeeping.
+
 **Status: PARTIAL (process bridge). Specification proved; CI
 sequence itself unearned until the workflow is changed and run.**
 -/
@@ -91,8 +93,30 @@ theorem witness_concrete :
   ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,
     FormulaReleaseGate.gate_of_zero⟩
 
+
+/-- **Strict headline witness.** Headline applied at zero gate
+counts, gate hypothesis discharged by the base zero gate. -/
+theorem headline_witness :
+    (∀ toolchain manifest lakefile : Bool,
+      soundHit toolchain manifest lakefile → manifest = true) ∧
+    ¬ soundHit true false true ∧
+    0 + 0 + 0 = 0 ∧
+    ¬ FormulaReleaseGate.releaseGate 0 1 0 :=
+  ci_cache_sequence_PARTIAL FormulaReleaseGate.gate_of_zero
+
+/-- **Strict NEGATIVE (drop `hgate`).** Gate counts `0, 1, 0`:
+the gate hypothesis is false and the headline total leg
+`0 + 1 + 0 = 0` is false. -/
+theorem hgate_drop_NEGATIVE :
+    ¬ FormulaReleaseGate.releaseGate 0 1 0 ∧
+    ¬ (0 + 1 + 0 = 0) :=
+  ⟨fun h => FormulaReleaseGate.warning_blocks_release_NEGATIVE.1 h,
+    by norm_num⟩
+
 end CiCacheSequence
 
 #print axioms CiCacheSequence.ci_cache_sequence_PARTIAL
 #print axioms CiCacheSequence.lakefile_only_NEGATIVE
 #print axioms CiCacheSequence.witness_concrete
+#print axioms CiCacheSequence.headline_witness
+#print axioms CiCacheSequence.hgate_drop_NEGATIVE

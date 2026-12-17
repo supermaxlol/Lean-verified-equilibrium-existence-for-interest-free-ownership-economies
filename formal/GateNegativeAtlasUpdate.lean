@@ -69,6 +69,8 @@ inhabited positive content — Stage 1388 witness market clears at
 `20`, and Stage 1305 witness has both equilibria with payoffs
 `10` against `13`.
 
+**Strict witness/NEGATIVE.** `concrete_atlas_witness` applies the atlas legs at concrete values: unit issuance and unequal start, equal unit ratios are excluded by the ratio leg hypothesis, witness market at price `0`, and the two exhibit legs. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis; that leg conclusion fails. No hollow leg; legs remain separate regimes.
+
 **Status: PARTIAL gate (COMPOSE of negatives).** Proved as stated;
 it proves no positive equilibrium claim and the unconditional
 closure gate remains not passed. Survivors after 1725--1728:
@@ -199,6 +201,71 @@ theorem headline_witness :
         WelfareComparison.exhibitNoSubscriptionConsumption) ∧
     (¬ ∃! p : ℝ, 0 < p ∧ CRRAMultiplicity.exhibitExcess p = 0) := negative_atlas_update
 
+/-- **Strict witness.** Atlas legs at concrete values: unit
+issuance from `0` against equal share `1/2`, the constant-share
+leg at unit values with distinct ratios `1` and `1/2`, witness
+market at price `0`, exhibit dominance and non-selection. -/
+theorem concrete_atlas_witness :
+    (¬ Tendsto (ShareConvergence.path (fun _ => 1) 1 2 0)
+        atTop (𝓝 (1 / 2))) ∧
+    ¬ ((1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1 ∧
+        (1 / 4 : ℝ) * 2 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 2) * 1) ∧
+    ((EndogenousPriceDiscovery.witnessMarket.adjustmentSpeed
+          * (EndogenousPriceDiscovery.witnessMarket.demandSlope
+            + EndogenousPriceDiscovery.witnessMarket.supplySlope)
+        = 2 →
+        EndogenousPriceDiscovery.nextPrice
+            EndogenousPriceDiscovery.witnessMarket 0
+          ≠ EndogenousPriceDiscovery.clearingPrice
+            EndogenousPriceDiscovery.witnessMarket) ∧
+      (EndogenousPriceDiscovery.witnessMarket.adjustmentSpeed
+          = 0 →
+        EndogenousPriceDiscovery.nextPrice
+            EndogenousPriceDiscovery.witnessMarket 0 = 0 ∧
+          EndogenousPriceDiscovery.excess
+            EndogenousPriceDiscovery.witnessMarket 0 ≠ 0) ∧
+      EndogenousPriceDiscovery.clearingPrice
+          { EndogenousPriceDiscovery.witnessMarket with
+            demandIntercept :=
+              EndogenousPriceDiscovery.witnessMarket.demandIntercept
+              + (EndogenousPriceDiscovery.witnessMarket.demandSlope
+                + EndogenousPriceDiscovery.witnessMarket.supplySlope) }
+        = EndogenousPriceDiscovery.clearingPrice
+            EndogenousPriceDiscovery.witnessMarket + 1) ∧
+    (WelfareComparison.ParetoDominates
+        WelfareComparison.exhibitR0Consumption
+        WelfareComparison.exhibitR1Consumption ∧
+      WelfareComparison.ParetoDominates
+        WelfareComparison.exhibitDebtConsumption
+        WelfareComparison.exhibitNoSubscriptionConsumption) ∧
+    (¬ ∃! p : ℝ, 0 < p ∧ CRRAMultiplicity.exhibitExcess p = 0) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := negative_atlas_update
+  refine ⟨h1 (fun _ => 1) (fun _ => by norm_num) 2 0
+      (by norm_num),
+    h2 1 (1 / 4) (1 / 2) (1 / 2) 1 1 1 1 2 2
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num),
+    h3 EndogenousPriceDiscovery.witnessMarket
+      (by norm_num [EndogenousPriceDiscovery.witnessMarket])
+      (by norm_num [EndogenousPriceDiscovery.witnessMarket]) 0
+      (by norm_num [EndogenousPriceDiscovery.clearingPrice,
+        EndogenousPriceDiscovery.witnessMarket]),
+    h4, h5⟩
+
+/-- **Strict NEGATIVE.** Distinct-ratio hypothesis dropped in
+the constant-share leg: at equal unit ratios both owner-rule
+equations hold with `s = 1/4`, `β = δ = 1/2`. -/
+theorem ratio_drop_NEGATIVE :
+    ¬ ((1 : ℝ) / 1 ≠ 1 / 1) ∧
+      ((1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1 ∧
+        (1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1) := by
+  norm_num
+
+
 end GateNegativeAtlasUpdate
 
 #print axioms GateNegativeAtlasUpdate.negative_atlas_update
@@ -206,3 +273,5 @@ end GateNegativeAtlasUpdate
   GateNegativeAtlasUpdate.dominated_equilibrium_persists_NEGATIVE
 #print axioms GateNegativeAtlasUpdate.witness_concrete
 #print axioms GateNegativeAtlasUpdate.headline_witness
+#print axioms GateNegativeAtlasUpdate.concrete_atlas_witness
+#print axioms GateNegativeAtlasUpdate.ratio_drop_NEGATIVE

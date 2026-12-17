@@ -65,6 +65,8 @@ nominal creation does not repair a real shortfall.
 `[3, 4]` settles `5` in total, and the Stage 1381 witness economy
 has positive money supply.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the settlement bundle, price level, settlement capacity and waterfall legs at the base concrete witness economies and numbers. `hq1_drop_NEGATIVE` drops `nettingShare < 1` in the same payment economy at netting share `1`; that hypothesis and the positive net obligations leg are both false. Hollow leg: the price level leg is algebra of the unfolded definition `priceLevel = moneyStock * velocity / realOutput`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL (BRIDGE).** The non-creation legs are exact;
 banking re-entry exclusion/coexistence is not discharged and must
 not be quoted as closed.

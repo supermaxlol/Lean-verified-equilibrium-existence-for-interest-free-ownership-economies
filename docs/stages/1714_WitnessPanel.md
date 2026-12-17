@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Entrenchment witness components.
 
+**Strict witness/NEGATIVE.** `headline_witness` is the headline itself, a concrete witness statement with no supplied hypotheses. `quota_drop_NEGATIVE` raises the quota in the non-paralysis leg from `3/4` to `1`, dropping `q < 1`; non-paralysis then fails at the same shares. No hollow leg; kernel and entrenchment legs are separate witnesses.
+
 **Status: PROVED as stated (COMPOSE of witnesses); non-vacuity only, no new equilibrium claim.**

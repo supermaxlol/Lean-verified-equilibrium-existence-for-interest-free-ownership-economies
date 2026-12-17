@@ -76,8 +76,87 @@ theorem witness_concrete :
   refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num⟩
 
+
+/-- **Strict witness.** The headline applied at one state,
+transition probability `1`, productivity `1`, `α = β = 1 / 2`,
+and constant state value
+`B = 2 * (log (3 / 4) + (1 / 3) * log (1 / 4))`, which solves
+the fixed-point equation at these values. -/
+theorem headline_witness :
+    (∀ s k, 0 < k →
+      Real.log ((1 - (1 / 2 : ℝ) * (1 / 2))
+          * StochasticOptimal.Yo (fun _ : Fin 1 => (1 : ℝ))
+              (1 / 2) s k)
+        + (1 / 2) * StochasticEconomy.expect
+            (fun _ _ : Fin 1 => (1 : ℝ))
+            (fun s' => StochasticOptimal.V (1 / 2) (1 / 2)
+              (fun _ : Fin 1 =>
+                2 * (Real.log (3 / 4)
+                  + (1 / 3) * Real.log (1 / 4))) s'
+              ((1 / 2 : ℝ) * (1 / 2)
+                * StochasticOptimal.Yo (fun _ : Fin 1 => (1 : ℝ))
+                    (1 / 2) s k)) s
+        = StochasticOptimal.V (1 / 2) (1 / 2)
+            (fun _ : Fin 1 =>
+              2 * (Real.log (3 / 4) + (1 / 3) * Real.log (1 / 4)))
+            s k) ∧
+    ∀ s0 k0, 0 < k0 →
+      Filter.Tendsto
+        (fun n => StochasticOptimal.val
+          (fun _ _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (1 / 2) (1 / 2) (StochasticOptimal.pol (1 / 2) (1 / 2))
+          (fun _ _ => 0) n [] s0 k0)
+        Filter.atTop
+        (nhds (StochasticOptimal.V (1 / 2) (1 / 2)
+          (fun _ : Fin 1 =>
+            2 * (Real.log (3 / 4) + (1 / 3) * Real.log (1 / 4)))
+          s0 k0)) := by
+  apply markov1118_joint_PARTIAL
+    (P := fun _ _ : Fin 1 => (1 : ℝ))
+    (Z := fun _ : Fin 1 => (1 : ℝ)) (α := 1 / 2) (β := 1 / 2)
+    (B := fun _ : Fin 1 =>
+      2 * (Real.log (3 / 4) + (1 / 3) * Real.log (1 / 4)))
+  · exact ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+  · exact fun _ => one_pos
+  · norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+  · funext s
+    norm_num [StochasticOptimal.TB, StochasticOptimal.g,
+      StochasticOptimal.C0, StochasticEconomy.expect]
+    ring
+
+/-- **Strict NEGATIVE: `hB` dropped.** Same one-state model
+with `B = 0` in place of the fixed point: the Bellman leg at
+capital `1` is `log (3 / 4) + (1 / 3) * log (1 / 4) = 0`,
+which is false since both logarithms are negative. -/
+theorem fixed_point_drop_NEGATIVE :
+    ¬ (Real.log ((1 - (1 / 2 : ℝ) * (1 / 2))
+          * StochasticOptimal.Yo (fun _ : Fin 1 => (1 : ℝ))
+              (1 / 2) 0 1)
+        + (1 / 2) * StochasticEconomy.expect
+            (fun _ _ : Fin 1 => (1 : ℝ))
+            (fun s' => StochasticOptimal.V (1 / 2) (1 / 2)
+              (fun _ : Fin 1 => (0 : ℝ)) s'
+              ((1 / 2 : ℝ) * (1 / 2)
+                * StochasticOptimal.Yo (fun _ : Fin 1 => (1 : ℝ))
+                    (1 / 2) 0 1)) 0
+        = StochasticOptimal.V (1 / 2) (1 / 2)
+            (fun _ : Fin 1 => (0 : ℝ)) 0 1) := by
+  have hlog1 : Real.log (3 / 4 : ℝ) < 0 :=
+    Real.log_neg (by norm_num) (by norm_num)
+  have hlog2 : Real.log (1 / 4 : ℝ) < 0 :=
+    Real.log_neg (by norm_num) (by norm_num)
+  norm_num [StochasticOptimal.Yo, StochasticOptimal.V,
+    StochasticOptimal.a, StochasticEconomy.expect]
+  linarith [hlog1, hlog2]
+
 end Markov1118Joint
 
 #print axioms Markov1118Joint.markov1118_joint_PARTIAL
 #print axioms Markov1118Joint.constant_share_not_owner_rule_NEGATIVE
 #print axioms Markov1118Joint.witness_concrete
+
+#print axioms Markov1118Joint.headline_witness
+#print axioms Markov1118Joint.fixed_point_drop_NEGATIVE

@@ -46,6 +46,8 @@ per capita -- no issuance-free stationarity.
 `10` is `10` per capita; issuance factor `3/2` against population
 factor `2` gives `15/2 < 10`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at shares `100`, population `10`, issuance factor `3/2`, entrant factor `2`. `hgh_drop_NEGATIVE` drops `g < h` in the same model at issuance factor `3`; that hypothesis and the dilution leg are both false. Hollow leg: the exact factor equality is algebra of the unfolded definition `ownershipPerCapita = totalShares / population`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL.** The race threshold is exact; the demographic
 dynamics and tuple-identification residuals above are not
 discharged.

@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete alternative weights `![2,1]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at horizon `1`, date `0`, on the stationary witness tuple. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis in the constant-share leg at concrete equal ratios; the obstruction conclusion fails. Hollow/disconnected leg named: the constant-share leg is a universal statement about scalars, not about the equilibrium tuple in the first leg.
+
 **Status: PARTIAL (audit). κ/s not derived on path; audit does not close them.**

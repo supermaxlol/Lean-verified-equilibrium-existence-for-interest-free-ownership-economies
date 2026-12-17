@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty: negatives coexist with inhabited kernel.
 
+**Strict witness/NEGATIVE.** `headline_witness` is the headline itself, which has no supplied hypotheses and concrete first leg. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis in the constant-share leg at concrete equal ratios; that leg conclusion fails. No hollow leg; the three legs are separate regimes, not one tuple.
+
 **Status: PROVED as stated (COMPOSE of negatives); it proves no positive equilibrium claim.**

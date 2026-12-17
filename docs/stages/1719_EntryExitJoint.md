@@ -40,6 +40,8 @@ at the same price and aggregate quantity (base
 **Non-vacuity.** Identical-operator equilibrium exists by explicit
 witness (base `exists_entry_eq_identical`).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the identical-operator equilibrium. `salvage_drop_NEGATIVE` drops the no-exit field at salvage `1`, price equal to cost; the marginal-active leg fails. Hollow legs named: inactive-zero, salvage cover and no-entry legs are `EntryEq` fields projected; only the marginal-active leg is derived in the headline proof.
+
 **Status: PARTIAL (COMPOSE). Entry/exit boundary at one supplied
 tuple characterised; general existence and in-tuple salvage
 feedback not claimed.**

@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: `ret 2 1 = 1` and a pool of `5` against claims `[3, 4]` settles `5` in total.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies both headline legs at unit stocks and balances, `G = 2`, `μ = 1`, `m = 1`, date `0`, pool `5`, claims `[3, 4]`. `balance_drop_NEGATIVE` sets `m = 0`, dropping `0 < m`; the price-return equality fails. No hollow leg; money and settlement legs are separate, as stated.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

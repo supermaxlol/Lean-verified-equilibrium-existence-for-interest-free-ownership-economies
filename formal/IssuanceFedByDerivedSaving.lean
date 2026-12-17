@@ -60,6 +60,17 @@ patience `(1/2, 3/4)` equal shares, derived share `1/8` at
 aggregate and household levels under the two named
 identifications. Discharging those identifications is M47; the
 grant boundary stands exactly as tabled.
+
+**Hollow legs and strict witness.** The headline leg
+`par.κ = par.βi` is hollow: it follows from the supplied
+identification `hκpar` through the definition of `weightsOf`.
+The settled-equals-derived-share leg routes through the
+supplied identification `hsid`. Strict witness status is OPEN.
+The headline needs supplied equilibrium objects `E` and `eq`,
+with no concrete inhabitants available in the imports. The
+strict NEGATIVE `identification_drop_NEGATIVE` drops `hκpar`
+at restamped witness parameters and falsifies that leg.
+
 -/
 
 namespace IssuanceFedByDerivedSaving
@@ -249,9 +260,40 @@ theorem witness_concrete :
   · exact EquilibriumIssuance.equilibrium_price (1 / 2) 2 0 1 1
       one_pos (by norm_num) (by norm_num)
 
+
+/-- **Strict NEGATIVE: identification `hκpar` dropped.** The
+witness parameters restamped with saving fractions `(1, 1)` in
+place of patience `(1 / 2, 5 / 6)`: the headline leg
+`par.κ = par.βi` is false. That leg is hollow in the headline.
+It follows from the supplied identification `hκpar` through
+the definition of `weightsOf`. The settled-equals-derived-share
+leg also routes through the supplied identification `hsid`.
+Strict witness status: OPEN. The headline needs a supplied
+equilibrium path `E` and a supplied finite-horizon equilibrium
+tuple `eq`. No concrete inhabitants of those objects are
+available in the imports, only existential witnesses. -/
+theorem identification_drop_NEGATIVE :
+    ¬ ({ OwnershipShareMap.witnessParamsOf 1 with
+          toProductiveOwnershipEconomy :=
+            { (OwnershipShareMap.witnessParamsOf 1).toProductiveOwnershipEconomy with
+              «κ» := fun _ => 1 } } :
+        DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 2) (Fin 1) (Fin 1)).κ
+      = ({ OwnershipShareMap.witnessParamsOf 1 with
+          toProductiveOwnershipEconomy :=
+            { (OwnershipShareMap.witnessParamsOf 1).toProductiveOwnershipEconomy with
+              «κ» := fun _ => 1 } } :
+        DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 2) (Fin 1) (Fin 1)).βi := by
+  intro h
+  have h0 := congrFun h 0
+  norm_num [OwnershipShareMap.witnessParamsOf] at h0
+
 end IssuanceFedByDerivedSaving
 
 #print axioms IssuanceFedByDerivedSaving.issuance_fed_by_derived_saving_PARTIAL
 #print axioms
   IssuanceFedByDerivedSaving.grant_regime_settlement_shortfall_NEGATIVE
 #print axioms IssuanceFedByDerivedSaving.witness_concrete
+
+#print axioms IssuanceFedByDerivedSaving.identification_drop_NEGATIVE

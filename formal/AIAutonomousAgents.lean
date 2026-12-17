@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: margin at `(12, 5)` is `7 ≥ 0`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at wage shares `![1/2, 1/2]`, ownership `![3/8, 5/8]`, return `8`, `lam = 0`, floor `1/4`, holder `0`. `floor_drop_NEGATIVE` raises the floor to `1/2`, dropping `m ≤ θ h`; the income-floor inequality fails. No hollow leg; the floor hypothesis is supplied as stated.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -61,8 +63,32 @@ theorem witness_concrete :
     (12 : ℝ) - 5 = 7 ∧ 0 ≤ (12 : ℝ) - 5 ∧ (5 : ℝ) ≤ 12 := by
   norm_num
 
+/-- **Strict witness.** The headline at wage shares
+`![1/2, 1/2]`, ownership `![3/8, 5/8]`, return `8`,
+`lam = 0`, floor `1/4`, holder `0`. -/
+theorem headline_witness :
+    (1 - (0 : ℝ)) * (1 / 4) * 8
+      ≤ AutomationOwnership.income ![1 / 2, 1 / 2]
+          ![3 / 8, 5 / 8] 8 0 0 :=
+  ai_agent_income_floor ![1 / 2, 1 / 2] ![3 / 8, 5 / 8] 8 0
+    (1 / 4) 0 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- **Strict NEGATIVE.** Floor hypothesis `m ≤ θ h` dropped at
+floor `1/2` above ownership `3/8` in the same model: the
+income-floor inequality reads `4 ≤ 3` and is false. -/
+theorem floor_drop_NEGATIVE :
+    ¬ ((1 / 2 : ℝ) ≤ ![3 / 8, 5 / 8] 0) ∧
+      ¬ ((1 - (0 : ℝ)) * (1 / 2) * 8
+        ≤ AutomationOwnership.income ![1 / 2, 1 / 2]
+            ![3 / 8, 5 / 8] 8 0 0) := by
+  norm_num [AutomationOwnership.income]
+
+
 end AIAutonomousAgents
 
 #print axioms AIAutonomousAgents.ai_agent_income_floor
 #print axioms AIAutonomousAgents.below_required_margin_NEGATIVE
 #print axioms AIAutonomousAgents.witness_concrete
+#print axioms AIAutonomousAgents.headline_witness
+#print axioms AIAutonomousAgents.floor_drop_NEGATIVE

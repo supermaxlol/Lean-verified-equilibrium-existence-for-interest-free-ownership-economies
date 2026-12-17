@@ -75,6 +75,8 @@ nominal creation does not repair a real shortfall.
 `[3, 4]` settles `5` in total, and the Stage 1381 witness economy
 has positive money supply.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the settlement bundle, price level, settlement capacity and waterfall legs at the base concrete witness economies and numbers. `hq1_drop_NEGATIVE` drops `nettingShare < 1` in the same payment economy at netting share `1`; that hypothesis and the positive net obligations leg are both false. Hollow leg: the price level leg is algebra of the unfolded definition `priceLevel = moneyStock * velocity / realOutput`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL (BRIDGE).** The non-creation legs are exact;
 banking re-entry exclusion/coexistence is not discharged and must
 not be quoted as closed.
@@ -185,6 +187,62 @@ theorem witness_concrete :
   rw [waterfall_leg]
   norm_num
 
+
+/-- **Strict headline witness.** Settlement bundle, price level,
+settlement capacity and waterfall legs applied at the base
+concrete witness economies and waterfall numbers `5`, `[3, 4]`,
+with hypotheses discharged from the base witnesses. -/
+theorem headline_witness :
+    (PaymentMediaAndSettlementEquilibrium.settledVolume
+          PaymentMediaAndSettlementEquilibrium.witnessEconomy 1
+          (PaymentMediaAndSettlementEquilibrium.requiredStock
+            PaymentMediaAndSettlementEquilibrium.witnessEconomy 1)
+        = PaymentMediaAndSettlementEquilibrium.witnessEconomy.paymentVolume ∧
+      PaymentMediaAndSettlementEquilibrium.redemptionShortfall
+          PaymentMediaAndSettlementEquilibrium.witnessEconomy
+          (PaymentMediaAndSettlementEquilibrium.requiredStock
+            PaymentMediaAndSettlementEquilibrium.witnessEconomy 1)
+        ≤ 0) ∧
+    (PriceLevelAndInflationDynamics.priceLevel
+          PriceLevelAndInflationDynamics.witnessEconomy
+        * PriceLevelAndInflationDynamics.witnessEconomy.realOutput
+      = PriceLevelAndInflationDynamics.witnessEconomy.moneyStock
+          * PriceLevelAndInflationDynamics.witnessEconomy.velocity) ∧
+    (DebtIndependentMonetaryEquilibrium.settlementCapacity
+          DebtIndependentMonetaryEquilibrium.witnessEconomy
+          (DebtIndependentMonetaryEquilibrium.clearingPrice
+            DebtIndependentMonetaryEquilibrium.witnessEconomy)
+        = DebtIndependentMonetaryEquilibrium.witnessEconomy.settlementEfficiency
+          * DebtIndependentMonetaryEquilibrium.witnessEconomy.liquidityNeed) ∧
+    (FinancingClaims.waterfall 5 [3, 4]).sum = min 5 [3, 4].sum := by
+  have hp := PaymentMediaAndSettlementEquilibrium.witness_concrete
+  have hpr := PriceLevelAndInflationDynamics.witness_concrete
+  have hm := DebtIndependentMonetaryEquilibrium.witness_concrete
+  exact ⟨settlement_bundle_leg hp.1 hp.2.2.2.1 hp.2.2.2.2.1
+      hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.1 hp.2.2.1.le
+      hp.2.2.2.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.2.2.2.1,
+    price_level_leg hpr.1 hpr.2.1 hpr.2.2.1,
+    settlement_capacity_leg hm.1 hm.2.1 hm.2.2.2.2.1
+      hm.2.2.2.1,
+    waterfall_leg 5 [3, 4]⟩
+
+/-- **Strict NEGATIVE (drop `hq1`).** Same payment witness
+economy with netting share raised to `1`: the hypothesis
+`nettingShare < 1` is false and the netting leg conclusion
+`0 < netObligations` is false; net obligations are `0`. -/
+theorem hq1_drop_NEGATIVE :
+    ¬ (({ PaymentMediaAndSettlementEquilibrium.witnessEconomy with
+        nettingShare := 1 } :
+        PaymentMediaAndSettlementEquilibrium.PaymentEconomy).nettingShare
+      < 1) ∧
+    ¬ (0 < PaymentMediaAndSettlementEquilibrium.netObligations
+        { PaymentMediaAndSettlementEquilibrium.witnessEconomy with
+          nettingShare := 1 }) := by
+  constructor
+  · norm_num
+  · norm_num [PaymentMediaAndSettlementEquilibrium.netObligations,
+      PaymentMediaAndSettlementEquilibrium.witnessEconomy]
+
 end BankingReentryNegative
 
 #print axioms BankingReentryNegative.settlement_bundle_leg
@@ -196,3 +254,5 @@ end BankingReentryNegative
 #print axioms
   BankingReentryNegative.money_does_not_create_resources_NEGATIVE
 #print axioms BankingReentryNegative.witness_concrete
+#print axioms BankingReentryNegative.headline_witness
+#print axioms BankingReentryNegative.hq1_drop_NEGATIVE

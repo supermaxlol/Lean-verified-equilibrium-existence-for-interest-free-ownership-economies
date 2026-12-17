@@ -43,6 +43,8 @@ above are not conjoined into a joint tuple.
 together with binding-regime price above unit cost (1745 witness),
 so the PARTIAL verdict is about boundaries, not emptiness.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed gate statement itself at its concrete boundary objects. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the gate headline has no hypothesis to drop and is itself a conjunction of boundary NEGATIVE facts, so no same-model drop counterexample exists. No hollow leg identified; the price leg is a universally quantified base theorem statement, not a supplied field.
+
 **Status: PARTIAL (GATE). Generality dimension-by-dimension at
 supplied structure; unconditional generality is false at every
 dimension checked, and no joint tuple is claimed.**

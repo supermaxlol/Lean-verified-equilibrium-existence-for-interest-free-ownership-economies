@@ -59,6 +59,8 @@ honest record, acceptance fails.
 inhabited at `true = 2 / 5`, `observed = 1 / 2`, `ε = 1 / 10`, and
 the Stage 1548 honest-record witness accepts.
 
+**Strict witness/NEGATIVE (fix pass).** `witness_concrete` already applies `bounded_error_interval` concretely at true value `2/5`, observed `1/2`, tolerance `1/10`, so it is the strict witness. `error_bound_drop_NEGATIVE` drops the error bound at the same observed value and tolerance with true value `2`; the bound and the interval conclusion are both false. Hollow leg: the provenance rate conjunct of `dataset_accounting_leg` is the unfolded definition of `provenanceRate`, so that leg is PARTIAL accounting.
+
 **Status: PARTIAL (BRIDGE).** The interval and base legs are exact;
 measurement-error identification beyond the interval is not
 discharged and must not be quoted as closed.

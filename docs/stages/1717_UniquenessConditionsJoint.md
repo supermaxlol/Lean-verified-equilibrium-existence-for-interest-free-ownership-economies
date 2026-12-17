@@ -38,5 +38,7 @@ distinct stationary distributions: uniqueness fails outside the
 `kstar_d` is positive and satisfies the Euler condition
 (`DepreciationGolden.kstar_d_pos`, `golden_rule_d`).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `α = β = δ = 1/2`, `A = φ = 1`, `Lw = 0`, both candidates at the pinned stock and labour fixed point. `euler_drop_NEGATIVE` drops the Euler hypothesis at twice the pinned stock; the equality conclusion fails there. No hollow leg; candidate equality is the derived conclusion.
+
 **Status: PARTIAL (COMPOSE). Two-candidate uniqueness inside one
 economy proved; full joint-tuple uniqueness not claimed.**

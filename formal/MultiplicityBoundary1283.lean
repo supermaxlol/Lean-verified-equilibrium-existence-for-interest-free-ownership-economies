@@ -104,6 +104,45 @@ theorem witness_concrete :
     multiplicity_witness.2
   exact ⟨p₁, p₂, hp₁, hp₂, hne, h₁, h₂⟩
 
+
+/-- **Strict witness.** The two zeros named explicitly,
+`(7 - 3 * sqrt 5) / 2` and `(7 + 3 * sqrt 5) / 2`, with the
+headline legs at those prices. The no-unique-selection leg is
+the headline's own last leg. -/
+theorem headline_witness :
+    0 < (7 - 3 * Real.sqrt 5) / 2 ∧
+      0 < (7 + 3 * Real.sqrt 5) / 2 ∧
+      (7 - 3 * Real.sqrt 5) / 2 ≠ (7 + 3 * Real.sqrt 5) / 2 ∧
+      exhibitExcess ((7 - 3 * Real.sqrt 5) / 2) = 0 ∧
+      exhibitExcess ((7 + 3 * Real.sqrt 5) / 2) = 0 ∧
+      0 < goodsExcess ((7 - 3 * Real.sqrt 5) / 2) ∧
+      0 < goodsExcess ((7 + 3 * Real.sqrt 5) / 2) ∧
+      ¬ ∃! p : ℝ, 0 < p ∧ exhibitExcess p = 0 := by
+  have h5pos : 0 < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+  have h5lt : Real.sqrt 5 < 7 / 3 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hp₁ : (0 : ℝ) < (7 - 3 * Real.sqrt 5) / 2 := by linarith
+  have hp₂ : (0 : ℝ) < (7 + 3 * Real.sqrt 5) / 2 := by linarith
+  have h₁ : exhibitExcess ((7 - 3 * Real.sqrt 5) / 2) = 0 :=
+    (clearing_iff hp₁).mpr (Or.inl rfl)
+  have h₂ : exhibitExcess ((7 + 3 * Real.sqrt 5) / 2) = 0 :=
+    (clearing_iff hp₂).mpr (Or.inr rfl)
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, huniq⟩ :=
+    multiplicity_boundary
+  exact ⟨hp₁, hp₂, by intro h; linarith, h₁, h₂,
+    (walras_gap hp₁ h₁).2, (walras_gap hp₂ h₂).2, huniq⟩
+
+/-- **Strict NEGATIVE: `1 < σ` dropped.** At `σ = 1`, taste
+`1 / 2`, prices `1 < 2`, the share does not strictly rise. It is
+price-invariant, so the curvature leg fails. -/
+theorem sigma_one_drop_NEGATIVE :
+    ¬ CRRAComputeHouseholds.share 1 (1 / 2) 1
+      < CRRAComputeHouseholds.share 1 (1 / 2) 2 := by
+  have heq := curvature_threshold.2 (1 / 2) 1 2 (by norm_num)
+    (by norm_num) one_pos (by norm_num) (by norm_num)
+  rw [heq]
+  exact lt_irrefl _
+
 end MultiplicityBoundary1283
 
 #print axioms MultiplicityBoundary1283.multiplicity_boundary
@@ -111,3 +150,6 @@ end MultiplicityBoundary1283
 #print axioms
   MultiplicityBoundary1283.zeros_not_equilibria_NEGATIVE
 #print axioms MultiplicityBoundary1283.witness_concrete
+
+#print axioms MultiplicityBoundary1283.headline_witness
+#print axioms MultiplicityBoundary1283.sigma_one_drop_NEGATIVE

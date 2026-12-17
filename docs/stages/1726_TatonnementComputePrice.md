@@ -56,6 +56,8 @@ at zero speed the price never moves.
 **Non-vacuity.** `witness_concrete`: Stage 1388 witness market,
 band value `1 / 2`, revision from any start converges to `20`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the compute-price headline at the binding-regime clearing witness with price `2` and a market calibrated to `2`. `speed_band_drop_NEGATIVE` raises the witness market speed to `2/5`, so the band value is `2`, dropping the strict band hypothesis; revision from `0` does not converge to `20`. Hollow leg named: the calibration hypothesis encodes the target price and is supplied, as stated.
+
 **Status: PARTIAL.** Scalar tâtonnement convergence is proved in
 the full stability band; its application to the compute price is
 calibration-conditional, and the calibration is supplied, not

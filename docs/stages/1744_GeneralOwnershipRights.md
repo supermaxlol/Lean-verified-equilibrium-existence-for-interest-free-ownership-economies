@@ -44,6 +44,8 @@ pure pro-rata issuance, however large `γi`.
 successor shares `(3 / 8, 5 / 8)` from `(1 / 2, 1 / 2)` at
 `γi = 1 / 4`, on the simplex.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness parameters and constitution with issuance `1/4` and shares `(1/2, 1/2)`, and the issuance leg at `γ = 1`, `lam = 1/2`, shares `(1, 0)`. `hl1_drop_NEGATIVE` drops `lam < 1` in the same issuance model at `lam = 1`; the positivity leg is false at the assetless holder. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Rule-general share rights at supplied
 constitution/issuance; derived constitution and non-share rights
 remain open.**

@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness (Stage 1324).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the kernel witness tuple and the concrete `witnessStochGE` economy. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state; the infinite path leg is then false. Hollow/disconnected legs named: the viability path and the stochastic exhaustion leg concern unidentified tuples, and `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE). Infinite viability and stochastic clearing joined, not identified.**

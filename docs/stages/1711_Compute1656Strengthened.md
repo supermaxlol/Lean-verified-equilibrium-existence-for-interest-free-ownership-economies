@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete regime witness `γ = lam = 1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness economy with singleton governance game and good set `{s0}`. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state with the witness menu as game menu; the finite-horizon existence leg fails. No hollow leg; governed and deterministic tuples are not identified, as stated.
+
 **Status: PARTIAL (COMPOSE). Strengthened by governance leg; tuple identification and 1656 residuals remain.**

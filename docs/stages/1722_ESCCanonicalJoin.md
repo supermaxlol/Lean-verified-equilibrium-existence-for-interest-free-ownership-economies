@@ -51,6 +51,8 @@ escrow is set to zero (`recognition_gap_unfundable`).
 derived receipts, wages and distributions at date `0` are `0`,
 at stocks with cash `3`, reserve `1` inside cash, escrow `2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `witnessStocks`, full recognition and zero quantities at every date. `reserve_drop_NEGATIVE` raises opening reserve to `5` above cash `3`, dropping `reserve ≤ cash`; the reserve-inside-cash leg fails at date `0`. Hollow legs named: the budget-line equalities unfold the `budgetOf` and `budgetLinesOf` definitions.
+
 **Status: PARTIAL (BRIDGE). ESC book canonical as an account
 system with no double counting; join to the equilibrium tuple
 accounts not claimed, by the kill criterion.**

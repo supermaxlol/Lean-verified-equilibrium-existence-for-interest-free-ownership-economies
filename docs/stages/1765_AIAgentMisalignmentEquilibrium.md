@@ -49,6 +49,8 @@ align the agent.
 concentration `5/8 > 1/4`; gain `2` against penalty `3` deters,
 against penalty `1` does not.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the control headline at shares `![3/4, 1/4]` with cap `3/4`, and the alignment leg at gain `2`, penalty `3`. `hM_drop_NEGATIVE` drops the cap hypothesis in the same share model at cap `1/2`; that hypothesis and the concentration cap leg are both false. Hollow legs: the penalty alignment and misalignment legs are arithmetic rearrangements, so those legs are PARTIAL as equilibrium content.
+
 **Status: PARTIAL.** The concentration and deterrence boundaries
 are exact; agent-objective, tuple-identification and
 equilibrium-selection residuals above are not discharged.

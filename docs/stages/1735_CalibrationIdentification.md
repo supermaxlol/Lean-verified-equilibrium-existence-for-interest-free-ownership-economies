@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: both regime economies are valid (`EmpiricalIdentificationAndCalibration.calibration_witness` leg).
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `calibration_bounds_bridge` at `r0Economy`, observed vector `(1, 1/2, 3/4, 5/8, 1/4)`, tolerance `1/10`. `hclose_drop_NEGATIVE` drops approximate consistency at the same economy and tolerance with observed land share `2`; that hypothesis and the land-share bound leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

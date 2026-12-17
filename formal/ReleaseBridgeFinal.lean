@@ -43,6 +43,8 @@ the mathematical label PARTIAL regardless of gate arithmetic.
 
 **Non-vacuity.** Zero gate satisfiable; kernel nonempty witness.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at zero gate counts and the stationary parameters, witness menu and bounds. `hgate_drop_NEGATIVE` drops the gate hypothesis at counts `0, 1, 0`; the gate hypothesis and the total leg are both false. No hollow leg identified in the headline conclusion; no release is claimed.
+
 **Status: PARTIAL (BRIDGE). Not a release.**
 -/
 
@@ -89,8 +91,40 @@ theorem witness_concrete :
   exact ⟨FormulaReleaseGate.gate_of_zero,
     ⟨par, menu, b, s0, hker, hK, hKc⟩⟩
 
+
+/-- **Strict headline witness.** Headline applied at zero gate
+counts and the base stationary parameters, witness menu and
+bounds. -/
+theorem headline_witness :
+    0 + 0 + 0 = 0 ∧ 0 = 0 ∧
+      WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ⊆
+        InvariantDomainAndTruncation.InvariantStates
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+      ¬ FormulaReleaseGate.releaseGate 0 1 0 :=
+  release_bridge_final_PARTIAL FormulaReleaseGate.gate_of_zero
+    EndogenousFiniteHorizonExistence.stationaryParams
+    EndogenousDateConsistency.witnessMenu
+    EndogenousDateConsistency.witnessBounds
+
+/-- **Strict NEGATIVE (drop `hgate`).** Gate counts `0, 1, 0`
+at the same parameters, menu and bounds: the gate hypothesis
+is false and the headline total leg `0 + 1 + 0 = 0` is false. -/
+theorem hgate_drop_NEGATIVE :
+    ¬ FormulaReleaseGate.releaseGate 0 1 0 ∧
+    ¬ (0 + 1 + 0 = 0) :=
+  ⟨warning_blocks_NEGATIVE, by norm_num⟩
+
 end ReleaseBridgeFinal
 
 #print axioms ReleaseBridgeFinal.release_bridge_final_PARTIAL
 #print axioms ReleaseBridgeFinal.warning_blocks_NEGATIVE
 #print axioms ReleaseBridgeFinal.witness_concrete
+#print axioms ReleaseBridgeFinal.headline_witness
+#print axioms ReleaseBridgeFinal.hgate_drop_NEGATIVE

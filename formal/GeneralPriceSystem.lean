@@ -47,6 +47,8 @@ the general price system has a floor and a feasibility boundary.
 price `2` above unit cost `1`, scarcity rent `(2 - 1) * (1 / 4)
 = 1 / 4` (binding regime, not the pin).
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the existence headline on `Fin 1` at unit aggregates, `α = γ = 1/2`, unit cost inputs and unit capacity. `hcapPos_drop_NEGATIVE` drops positive total capacity in the same model at zero capacity; the existence conclusion is false there. No hollow leg identified in the existence conclusion.
+
 **Status: PARTIAL (BRIDGE). Two-regime general price at supplied
 technology/capacities; in-tuple price identification remains
 open.**
@@ -123,9 +125,56 @@ theorem witness_concrete :
         * (1 / 4) = 1 / 4 :=
   ⟨witness_unit_cost, witness_clearing.2.1, witness_clearing.2.2.1⟩
 
+
+/-- **Strict headline witness.** Existence headline applied on
+`Fin 1` at `A = K = L = 1`, `α = γ = 1/2`, unit cost inputs
+and unit capacity. -/
+theorem headline_witness :
+    ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+      FactorPriceClearing 1 (1 / 2) (1 / 2) 1 1
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          w r p C cons invG Mh x ∧
+        0 < C ∧
+        ((p = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) ∧
+            C ≤ Finset.sum Finset.univ (fun _ : Fin 1 => (1 : ℝ))) ∨
+          (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) < p ∧
+            C = Finset.sum Finset.univ (fun _ : Fin 1 => (1 : ℝ)) ∧
+            (∀ j : Fin 1, x j = (fun _ => (1 : ℝ)) j) ∧
+            0 < (p - JointComputeFactorChoice.unitCost
+              (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C)) := by
+  have huc : 0 < JointComputeFactorChoice.unitCost
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
+    rw [witness_unit_cost]
+    norm_num
+  exact general_price_exists_PARTIAL 1 (1 / 2) (1 / 2) 1 1
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+    one_pos one_pos one_pos (by norm_num) (by norm_num) huc
+    (fun _ : Fin 1 => by norm_num) (by simp)
+
+/-- **Strict NEGATIVE (drop `hcapPos`).** Same `Fin 1` model
+with zero capacity: positive total capacity is false and the
+headline existence conclusion is false, since no clearing
+tuple exists at nonpositive total capacity. -/
+theorem hcapPos_drop_NEGATIVE :
+    ¬ (0 < Finset.sum Finset.univ (fun _ : Fin 1 => (0 : ℝ))) ∧
+    ¬ ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+        FactorPriceClearing 1 (1 / 2) (1 / 2) 1 1
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            w r p C cons invG Mh x ∧ 0 < C := by
+  refine ⟨by simp, ?_⟩
+  rintro ⟨w, r, p, C, cons, invG, Mh, x, hclear, -⟩
+  exact (no_clearing_below_cost_NEGATIVE 1 (1 / 2) (1 / 2) 1 1
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+    one_pos one_pos one_pos (by norm_num)).2
+    (by simp) w r p C cons invG Mh x hclear
+
 end GeneralPriceSystem
 
 #print axioms GeneralPriceSystem.general_price_exists_PARTIAL
 #print axioms GeneralPriceSystem.general_price_unique_PARTIAL
 #print axioms GeneralPriceSystem.no_clearing_below_cost_NEGATIVE
 #print axioms GeneralPriceSystem.witness_concrete
+#print axioms GeneralPriceSystem.headline_witness
+#print axioms GeneralPriceSystem.hcapPos_drop_NEGATIVE

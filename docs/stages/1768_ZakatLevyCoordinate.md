@@ -53,5 +53,7 @@ equalisation theorem.
 **Non-vacuity.** `witness_concrete`: nisab `100`, wealth `500` ⇒
 due `10`, post-zakat `490`; wealth `80` ⇒ due `0`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the coordinate headline at nisab `100`, the share floor at shares `![1/2, 1/2]`, and grant funding at value `400`. `simplex_drop_NEGATIVE` drops the simplex hypothesis at shares `![2, 0]`; that hypothesis and the stepped-simplex leg are both false. Hollow leg: `zakatDue` and `postZakat` are the base levy definitions specialised at the supplied rate `1/40` and supplied nisab, so the coordinate is PARTIAL as derivation of the rate or threshold.
+
 **Status: PARTIAL.** Exact levy coordinate and incidence; supplied
 parameters and tuple identification not discharged.

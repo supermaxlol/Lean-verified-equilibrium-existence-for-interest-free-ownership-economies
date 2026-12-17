@@ -247,6 +247,72 @@ theorem witness_concrete :
     tenComponents_of_valid witnessEconomy_valid
       (by show (1 : ℝ) / 2 < 1; norm_num)⟩
 
+
+/-- Two-type witness economy for the headline: equal masses and
+shares, zero non-labour income, unit saving fractions. -/
+noncomputable def witnessEconomy2 : ProductiveOwnershipEconomy (Fin 2) where
+  μ := fun _ => 1 / 2
+  φ := fun _ => 1
+  m := fun _ => 0
+  κ := fun _ => 1
+  i0 := 0
+  A := 1
+  α := 1 / 2
+  δ := 1 / 2
+  s := 1 / 2
+  lam := 1 / 2
+  g := 0
+  K0 := 1
+  x0 := fun _ => 1 / 2
+
+theorem witnessEconomy2_valid : witnessEconomy2.Valid where
+  hμ := fun _ => by show (0 : ℝ) ≤ 1 / 2; norm_num
+  hm := fun _ => by show (0 : ℝ) ≤ 0; norm_num
+  hφ := fun _ => by show (0 : ℝ) < 1; norm_num
+  hκ := fun _ => by show (0 : ℝ) < 1; norm_num
+  hα := by show (0 : ℝ) < 1 / 2; norm_num
+  hα1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hA := by show (0 : ℝ) < 1; norm_num
+  hm0 := by show (0 : ℝ) = 0; norm_num
+  hμ0 := by show (0 : ℝ) < 1 / 2; norm_num
+  hδ := by show (0 : ℝ) < 1 / 2; norm_num
+  hδ1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hs := by show (0 : ℝ) < 1 / 2; norm_num
+  hs1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hl0 := by show (0 : ℝ) ≤ 1 / 2; norm_num
+  hl1 := by show (1 : ℝ) / 2 ≤ 1; norm_num
+  hg := by show (0 : ℝ) < 1 + 0; norm_num
+  hdg := by show (0 : ℝ) < 1 / 2 + 0; norm_num
+  hK0 := by show (0 : ℝ) < 1; norm_num
+  hx0 := ⟨fun _ => by show (0 : ℝ) ≤ 1 / 2; norm_num, by
+    simp [witnessEconomy2]⟩
+
+/-- **Strict witness.** The headline applied at the two-type
+witness economy with second type `1 ≠ 0`. -/
+theorem headline_witness :
+    TenComponents witnessEconomy2 ∧
+      ∃ e' : ProductiveOwnershipEconomy (Fin 2),
+        e'.Valid ∧ e'.lam < 1 ∧ witnessEconomy2.s < e'.s ∧
+          e'.κ ≠ witnessEconomy2.κ ∧ e'.m ≠ witnessEconomy2.m ∧
+          e'.lam = witnessEconomy2.lam ∧
+          e'.g = witnessEconomy2.g ∧ TenComponents e' :=
+  supplied_map_not_pinned_NEGATIVE witnessEconomy2_valid
+    (by show (1 : ℝ) / 2 < 1; norm_num) (j := 1) (by decide)
+
+/-- **Strict NEGATIVE: `hj` dropped.** On the one-type witness
+economy there is no second type, and the `m`-movement leg of
+the headline conclusion is false: every valid one-type economy
+has `m = 0` at its only type, which is the reference type. -/
+theorem second_type_drop_NEGATIVE :
+    ¬ ∃ e' : ProductiveOwnershipEconomy (Fin 1),
+      e'.Valid ∧ e'.m ≠ witnessEconomy.m := by
+  rintro ⟨e', hV', hm'⟩
+  apply hm'
+  funext i
+  have hi : i = e'.i0 := Subsingleton.elim i e'.i0
+  rw [hi, hV'.hm0]
+  rfl
+
 end SuppliedMapAuditClosure
 
 #print axioms SuppliedMapAuditClosure.TenComponents
@@ -262,3 +328,8 @@ end SuppliedMapAuditClosure
 #print axioms SuppliedMapAuditClosure.witnessEconomy
 #print axioms SuppliedMapAuditClosure.witnessEconomy_valid
 #print axioms SuppliedMapAuditClosure.witness_concrete
+
+#print axioms SuppliedMapAuditClosure.witnessEconomy2
+#print axioms SuppliedMapAuditClosure.witnessEconomy2_valid
+#print axioms SuppliedMapAuditClosure.headline_witness
+#print axioms SuppliedMapAuditClosure.second_type_drop_NEGATIVE

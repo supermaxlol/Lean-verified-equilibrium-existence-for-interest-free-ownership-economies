@@ -47,5 +47,7 @@ supergradient hypothesis.
 inequality between `a = 9` and `b = 4`, and log between `1` and `e`-free
 points `a = 2, b = 1` in inequality form.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the household headline at `β = 1/2`, utility `-(x - 1)^2`, unit return and wage, constant unit assets and consumption, zero supergradient path and zero totals. `hsg_drop_NEGATIVE` drops the supergradient hypothesis in the same budget model with convex utility `x^2` and alternative consumption `-2`; the totals are `2` and `8`, so the conclusion leg is false. No hollow leg identified in the household headline conclusion.
+
 **Status: PARTIAL (BRIDGE). General-`u` decentralisation at supplied
 supergradient path; deriving the path from `u` remains open.**

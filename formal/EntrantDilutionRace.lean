@@ -52,6 +52,8 @@ per capita -- no issuance-free stationarity.
 `10` is `10` per capita; issuance factor `3/2` against population
 factor `2` gives `15/2 < 10`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at shares `100`, population `10`, issuance factor `3/2`, entrant factor `2`. `hgh_drop_NEGATIVE` drops `g < h` in the same model at issuance factor `3`; that hypothesis and the dilution leg are both false. Hollow leg: the exact factor equality is algebra of the unfolded definition `ownershipPerCapita = totalShares / population`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL.** The race threshold is exact; the demographic
 dynamics and tuple-identification residuals above are not
 discharged.
@@ -121,6 +123,28 @@ theorem witness_concrete :
       < ownershipPerCapita 100 10 := by
   norm_num [ownershipPerCapita]
 
+
+/-- **Strict headline witness.** Headline applied at total
+shares `100`, population `10`, issuance factor `3/2` and
+entrant factor `2`. -/
+theorem headline_witness :
+    ownershipPerCapita ((3 / 2) * 100) (2 * 10)
+        = ((3 / 2) / 2) * ownershipPerCapita 100 10 ∧
+    ownershipPerCapita ((3 / 2) * 100) (2 * 10)
+        < ownershipPerCapita 100 10 :=
+  issuance_race_threshold (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- **Strict NEGATIVE (drop `hgh`).** Same shares and
+population with issuance factor `3` against entrant factor
+`2`: the hypothesis `g < h` is false and the dilution leg
+is false; ownership per capita rises to `15`. -/
+theorem hgh_drop_NEGATIVE :
+    ¬ ((3 : ℝ) < 2) ∧
+    ¬ (ownershipPerCapita (3 * 100) (2 * 10)
+        < ownershipPerCapita 100 10) := by
+  norm_num [ownershipPerCapita]
+
 end EntrantDilutionRace
 
 #print axioms EntrantDilutionRace.issuance_race_threshold
@@ -128,3 +152,5 @@ end EntrantDilutionRace
 #print axioms EntrantDilutionRace.entrant_dependency_rises
 #print axioms EntrantDilutionRace.fixed_shares_dilute_NEGATIVE
 #print axioms EntrantDilutionRace.witness_concrete
+#print axioms EntrantDilutionRace.headline_witness
+#print axioms EntrantDilutionRace.hgh_drop_NEGATIVE

@@ -47,3 +47,5 @@ with the Stage 1321 selection, named in Stage 1695.
 
 **Not claimed.** That the Stage 1656 tuple's price is this price
 at binding dates; that identification is not supplied here.
+
+Strict witness: `headline_witness` applies the headline at concrete primitives and capacity `1 / 4`, stating the full conclusion. Strict NEGATIVE: `capacity_zero_drop_NEGATIVE` drops positive capacity at the same primitives.

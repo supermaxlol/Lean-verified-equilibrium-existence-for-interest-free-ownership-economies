@@ -32,6 +32,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness parameters, menu and bounds. `good_states_drop_NEGATIVE` drops the good-states hypothesis of the maximality leg at the universal set; that set is not contained in the kernel. Hollow/disconnected leg named: the whole-domain closure failure leg is at fixed witness parameters, independent of the headline arguments `par`, `menu`, `b`.
+
 **Status: PARTIAL (gate). Gate passes kernel-selected only; unconditional gate not claimed.**
 -/
 
@@ -88,8 +90,65 @@ theorem witness_concrete :
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
 
+/-- **Strict witness.** The headline at the stationary witness
+parameters, menu and bounds. -/
+theorem headline_witness :
+    EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds
+        (WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) ∧
+    (∀ S : Set (ESCBookBudgetDynamics.EndogenousState (Fin 1)
+          Unit (Fin 1)),
+      EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds S →
+      S ⊆ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) ∧
+    ¬ WholeDomainSuccessorClosure.WholeDomainClosureClauses
+        (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds :=
+  stochastic_institutions_gate_PARTIAL
+    EndogenousFiniteHorizonExistence.stationaryParams
+    EndogenousDateConsistency.witnessMenu
+    EndogenousDateConsistency.witnessBounds
+
+/-- **Strict NEGATIVE.** The good-states hypothesis of the
+maximality leg dropped at the universal set in the witness
+economy: the universal set is not good and is not contained in
+the kernel, since the zero-hours state lies outside it. -/
+theorem good_states_drop_NEGATIVE :
+    ¬ EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds Set.univ ∧
+      ¬ (Set.univ ⊆
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) := by
+  refine ⟨fun hgood => ?_, fun hsub => ?_⟩
+  · exact feasible_not_selected_NEGATIVE.1
+      (headline_witness.2.1 Set.univ hgood (Set.mem_univ _))
+  · exact feasible_not_selected_NEGATIVE.1
+      (hsub (Set.mem_univ _))
+
+
 end StochasticInstitutionsGate
 
 #print axioms StochasticInstitutionsGate.stochastic_institutions_gate_PARTIAL
 #print axioms StochasticInstitutionsGate.feasible_not_selected_NEGATIVE
 #print axioms StochasticInstitutionsGate.witness_concrete
+#print axioms StochasticInstitutionsGate.headline_witness
+#print axioms StochasticInstitutionsGate.good_states_drop_NEGATIVE

@@ -48,6 +48,8 @@ link fails exactly where heterogeneity bites.
 wealth shares give `B = 3 / 8` and unique clearing value `3` at
 dividends `5`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at saving rates `![1/2, 1/4]`, equal wealth shares, bounds `1/4` and `1/2`, dividends `5`, issuance `g = 1`, `σ = 1/2`, `c = 1`. `wealth_sum_drop_NEGATIVE` drops the wealth-share sum at `![1, 1]`; the aggregate bound leg fails. No hollow leg; the clearing value is the derived Stage 356 value.
+
 **Status: PARTIAL (COMPOSE). Heterogeneous clearing, uniqueness,
 distribution and floor at one tuple proved; derivation of `s` and
 joint fixed point not claimed.**
@@ -121,6 +123,61 @@ theorem witness_concrete :
   rw [hB] at h
   rw [h]; norm_num
 
+/-- **Strict witness.** The headline at saving rates
+`![1/2, 1/4]`, equal wealth shares, bounds `1/4` and `1/2`,
+dividends `5`, `g = 1`, `σ = 1/2`, `c = 1`, access set `{0}`. -/
+theorem headline_witness :
+    ((1 / 4 : ℝ) ≤ HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+          ![1 / 2, 1 / 2] ∧
+        HeterogeneousIssuance.B ![1 / 2, 1 / 4] ![1 / 2, 1 / 2]
+          ≤ 1 / 2) ∧
+      HeterogeneousIssuance.B ![1 / 2, 1 / 4] ![1 / 2, 1 / 2]
+          * (HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+              ![1 / 2, 1 / 2] * 5
+            / (1 - HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+                ![1 / 2, 1 / 2]) + 5)
+        = HeterogeneousIssuance.B ![1 / 2, 1 / 4] ![1 / 2, 1 / 2]
+            * 5
+          / (1 - HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+              ![1 / 2, 1 / 2]) ∧
+      (∀ Q : ℝ,
+        HeterogeneousIssuance.B ![1 / 2, 1 / 4] ![1 / 2, 1 / 2]
+            * (Q + 5) = Q →
+          Q = HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+              ![1 / 2, 1 / 2] * 5
+            / (1 - HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+                ![1 / 2, 1 / 2])) ∧
+      (∑ h, HeterogeneousIssuance.post ![1 / 2, 1 / 4]
+          ![1 / 2, 1 / 2] h = 1) ∧
+      (∀ h, 0 ≤ HeterogeneousIssuance.post ![1 / 2, 1 / 4]
+          ![1 / 2, 1 / 2] h) ∧
+      (∀ h, 1 * (1 / 2) * 1 / (1 + 1) ≤
+        HeterogeneousIssuance.step 1 (1 / 2) 1 {0}
+          ![1 / 2, 1 / 4] ![1 / 2, 1 / 2] h) := by
+  refine heterogeneous_agents_joint_PARTIAL ![1 / 2, 1 / 4]
+    ![1 / 2, 1 / 2] (1 / 4) (1 / 2) 5 1 (1 / 2) 1 {0} ?_ ?_
+    (by norm_num) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num)
+  · intro h; fin_cases h <;> norm_num
+  · intro h; fin_cases h <;> norm_num
+  · intro h; fin_cases h <;> norm_num
+  · intro h; fin_cases h <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · norm_num [HeterogeneousIssuance.B, Fin.sum_univ_two]
+
+/-- **Strict NEGATIVE.** Wealth-share sum hypothesis dropped at
+shares `![1, 1]` with the same saving rates and bounds: the
+aggregate is `3/4`, above the upper bound `1/2`. -/
+theorem wealth_sum_drop_NEGATIVE :
+    (∑ h, (![1, 1] : Fin 2 → ℝ) h) ≠ 1 ∧
+      ¬ ((1 / 4 : ℝ) ≤ HeterogeneousIssuance.B ![1 / 2, 1 / 4]
+            ![1, 1] ∧
+          HeterogeneousIssuance.B ![1 / 2, 1 / 4] ![1, 1]
+            ≤ 1 / 2) := by
+  refine ⟨by norm_num [Fin.sum_univ_two], ?_⟩
+  rintro ⟨-, hle⟩
+  norm_num [HeterogeneousIssuance.B, Fin.sum_univ_two] at hle
+
+
 end HeterogeneousAgentsJoint
 
 #print axioms
@@ -128,3 +185,5 @@ end HeterogeneousAgentsJoint
 #print axioms
   HeterogeneousAgentsJoint.consumption_share_not_wealth_share_NEGATIVE
 #print axioms HeterogeneousAgentsJoint.witness_concrete
+#print axioms HeterogeneousAgentsJoint.headline_witness
+#print axioms HeterogeneousAgentsJoint.wealth_sum_drop_NEGATIVE

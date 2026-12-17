@@ -41,6 +41,8 @@ partial depreciation: the share is strictly below it whenever
 **Non-vacuity.** Concrete `α = β = δ = 1 / 2` gives deviation
 factor `(1 - β) * (1 - δ) = 1 / 4 > 0`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at concrete `witnessStochGE`, history `fun _ => 0`, date `0`. `full_depreciation_drop_NEGATIVE` sets `δ = 1`, dropping `δ < 1`; the strict-below-`αβ` leg fails with equality instead. No hollow leg; `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE). General-`δ` stochastic legs at one
 supplied economy proved; joint fixed point and tuple identification
 not claimed.**

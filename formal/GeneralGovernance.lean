@@ -51,6 +51,8 @@ the same data — generality does not select).
 itself — equilibria with adoption identically `0` and identically
 `1` at identical data.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the existence headline at the concrete base `cycleData` with discharged admissibility. `discount_drop_NEGATIVE` drops the admissibility discount bound at concrete `Fin 1` data with discount `1` and constant payoff `1`; no equilibrium exists there because the value equation reads `V = 1 + V`. Hollow legs: the first two dichotomy legs are structure-field projections (`adopt_of_beats` and `reject_of_beats` of the supplied equilibrium), so the dichotomy headline is PARTIAL as derivation; the existence headline is the derived leg.
+
 **Status: PARTIAL (BRIDGE). Data-general governance existence and
 dichotomy at supplied data/admissibility; derived-share ballots
 remain open.**
@@ -119,6 +121,39 @@ theorem witness_concrete :
       (∀ c, eq₀.p c = 0) ∧ (∀ c, eq₁.p c = 1) :=
   equilibrium_not_unique_NEGATIVE
 
+
+/-- **Strict headline witness.** Existence headline applied at
+the base concrete `cycleData` with its discharged admissibility. -/
+theorem headline_witness :
+    ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+        cycleData.weights cycleData.quotas cycleData.proposal
+        cycleData.payoff cycleData.discount,
+      ∃ μ : Fin 3 → ℝ, MarkovStationary.Law μ ∧
+        InvariantLaws.Stationary
+          (MarkovGovernance.kernelOf cycleData.proposal eq.p) μ :=
+  general_governance_exists_PARTIAL cycleData cycleData_admissible
+
+/-- **Strict NEGATIVE (drop admissibility discount bound).**
+`Fin 1` data with unit weights, quota `1/2`, identity proposal,
+constant payoff `1` and discount `1`: the discount bound
+`discount < 1` is false, and no stationary voting equilibrium
+exists, since the value equation would read `V = 1 + V`. Hence
+the headline existence conclusion is false for this data. -/
+theorem discount_drop_NEGATIVE :
+    ¬ ((1 : ℝ) < 1) ∧
+    ¬ ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ => 1 / 2)
+        (fun c : Fin 1 => c) (fun (_ : Fin 1) (_ : Fin 1) => 1)
+        1,
+      ∃ μ : Fin 1 → ℝ, MarkovStationary.Law μ ∧
+        InvariantLaws.Stationary
+          (MarkovGovernance.kernelOf (fun c : Fin 1 => c) eq.p) μ := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨eq, -⟩
+  have hv := congrFun (congrFun eq.value_eq 0) 0
+  simp [MarkovGovernance.valueOp] at hv
+  linarith
+
 end GeneralGovernance
 
 #print axioms GeneralGovernance.general_governance_exists_PARTIAL
@@ -126,3 +161,5 @@ end GeneralGovernance
 #print axioms GeneralGovernance.no_pure_ballot_NEGATIVE
 #print axioms GeneralGovernance.equilibrium_not_unique_NEGATIVE
 #print axioms GeneralGovernance.witness_concrete
+#print axioms GeneralGovernance.headline_witness
+#print axioms GeneralGovernance.discount_drop_NEGATIVE

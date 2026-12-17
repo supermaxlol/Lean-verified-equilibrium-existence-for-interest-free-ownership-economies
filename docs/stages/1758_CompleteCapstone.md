@@ -56,5 +56,7 @@ interface restatement, counted as bridge reuse in
 
 **Non-vacuity.** Witness economy and kernel witness legs.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed capstone headline itself at the concrete witness economy and kernel witness. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; `not_completeProved_NEGATIVE` is a leg of the headline, not a drop. Hollow legs: `residualCount = 12` is a `decide` evaluation of the stage's own residual list and `releaseGate 0 0 0` is the unfolded gate definition at zero counts, so those legs are PARTIAL bookkeeping and the capstone remains PARTIAL.
+
 **Status: PARTIAL (capstone). Honest label per residual; complete
 only as an audit, not as a theorem of completeness.**

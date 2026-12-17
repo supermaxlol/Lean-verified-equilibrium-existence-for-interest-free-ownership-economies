@@ -70,6 +70,8 @@ valid (Stage 1360 `calibration_witness` leg) and the product moment
 `12` is attained at the distinct parameter pairs `(2, 6)` and
 `(4, 3)`, so the weak-identification fibre is inhabited.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the exact recovery, weak identification and tolerance legs at the concrete calibration witness system, factor `2` and tolerances `1/10` and `1/5`. `hfactor_drop_NEGATIVE` drops the nonzero-factor hypothesis at factor `0` in the same system; the rescaled product moment equality is false. Hollow legs: the exact recovery and weak identification legs are algebra of the unfolded definitions `momentOf` and `productMomentOf`, so those legs are PARTIAL as identification content.
+
 **Status: PARTIAL (BRIDGE).** The boundary legs are exact; estimator
 consistency is not discharged and must not be quoted as closed.
 -/
@@ -154,6 +156,55 @@ theorem witness_concrete :
     ?_, ?_, by norm_num⟩ <;>
     norm_num [StructuralIdentificationAndCalibration.productMomentOf]
 
+
+/-- **Strict headline witness.** Exact recovery, weak
+identification and tolerance legs applied at the base concrete
+calibration witness system, rescaling factor `2`, and the
+witness observable vector with tolerances `1/10` and `1/5`. -/
+theorem headline_witness :
+    ((StructuralIdentificationAndCalibration.momentOf
+          StructuralIdentificationAndCalibration.witnessSystem.alpha
+          StructuralIdentificationAndCalibration.witnessSystem.scale
+        = StructuralIdentificationAndCalibration.witnessSystem.observedMoment)
+      ↔ StructuralIdentificationAndCalibration.witnessSystem.alpha
+        = StructuralIdentificationAndCalibration.witnessSystem.observedMoment
+          / StructuralIdentificationAndCalibration.witnessSystem.scale) ∧
+    (StructuralIdentificationAndCalibration.productMomentOf
+        (2 * StructuralIdentificationAndCalibration.witnessSystem.alpha)
+        (StructuralIdentificationAndCalibration.witnessSystem.beta / 2)
+      = StructuralIdentificationAndCalibration.productMomentOf
+          StructuralIdentificationAndCalibration.witnessSystem.alpha
+          StructuralIdentificationAndCalibration.witnessSystem.beta) ∧
+    (EmpiricalIdentificationAndCalibration.approxFibre (I := Fin 2)
+        ⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ (1 / 10) ⊆
+      EmpiricalIdentificationAndCalibration.approxFibre (I := Fin 2)
+        ⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ (1 / 5)) :=
+  ⟨exact_recovery_at_nonzero_scale
+      StructuralIdentificationAndCalibration.witnessSystem
+      (by norm_num [StructuralIdentificationAndCalibration.witnessSystem]),
+    weak_identification_rescaling
+      StructuralIdentificationAndCalibration.witnessSystem 2
+      (by norm_num),
+    tolerance_widens_fibre ⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩
+      (by norm_num)⟩
+
+/-- **Strict NEGATIVE (drop `hfactor`).** Same calibration
+witness system with rescaling factor `0`: the nonzero-factor
+hypothesis is false and the weak-identification equality leg
+is false; the rescaled product moment is `0`, not `2/25`. -/
+theorem hfactor_drop_NEGATIVE :
+    ¬ ((0 : ℝ) ≠ 0) ∧
+    ¬ (StructuralIdentificationAndCalibration.productMomentOf
+        (0 * StructuralIdentificationAndCalibration.witnessSystem.alpha)
+        (StructuralIdentificationAndCalibration.witnessSystem.beta / 0)
+      = StructuralIdentificationAndCalibration.productMomentOf
+          StructuralIdentificationAndCalibration.witnessSystem.alpha
+          StructuralIdentificationAndCalibration.witnessSystem.beta) := by
+  constructor
+  · exact fun h => h rfl
+  · norm_num [StructuralIdentificationAndCalibration.productMomentOf,
+      StructuralIdentificationAndCalibration.witnessSystem]
+
 end EstimatorConsistencyBridge
 
 #print axioms EstimatorConsistencyBridge.exact_recovery_at_nonzero_scale
@@ -163,3 +214,5 @@ end EstimatorConsistencyBridge
 #print axioms
   EstimatorConsistencyBridge.no_observable_only_estimator_NEGATIVE
 #print axioms EstimatorConsistencyBridge.witness_concrete
+#print axioms EstimatorConsistencyBridge.headline_witness
+#print axioms EstimatorConsistencyBridge.hfactor_drop_NEGATIVE

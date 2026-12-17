@@ -65,6 +65,14 @@ proper-subset statement, not vacuity.
 **Status: NEGATIVE, proved as stated (BRIDGE, Gate M46).** M46
 closes the derivation of `s/κ/m` transition legs under named
 identifications; the gate records precisely what remains.
+
+**Strict witness.** Status OPEN. The gate headline needs a
+supplied equilibrium tuple `eq` and equilibrium path `E`, with
+no concrete inhabitants available in the imports. The strict
+NEGATIVE `second_type_drop_NEGATIVE` drops the second-type
+hypothesis `hj` on one type and falsifies the `m`-movement
+part of the first gate leg there.
+
 -/
 
 namespace ClosureGateObstruction
@@ -209,8 +217,30 @@ theorem witness_concrete :
       s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+
+/-- **Strict NEGATIVE: `hj` dropped.** On one type there is no
+second type, and the `m`-movement part of the first gate leg
+is false at the stationary parameters: every valid one-type
+economy has `m = 0` at its only type.
+Strict witness status: OPEN. The gate headline needs a
+supplied finite-horizon equilibrium tuple `eq` and a supplied
+equilibrium path `E`. No concrete inhabitants of those objects
+are available in the imports, only existential witnesses. -/
+theorem second_type_drop_NEGATIVE :
+    ¬ ∃ e' : ProductiveOwnershipEconomy (Fin 1),
+      e'.Valid ∧ e'.m
+        ≠ EndogenousFiniteHorizonExistence.stationaryParams.m := by
+  rintro ⟨e', hV', hm'⟩
+  apply hm'
+  funext i
+  have hi : i = e'.i0 := Subsingleton.elim i e'.i0
+  rw [hi, hV'.hm0]
+  rfl
+
 end ClosureGateObstruction
 
 #print axioms ClosureGateObstruction.TenComponents
 #print axioms ClosureGateObstruction.closure_gate_obstruction_NEGATIVE
 #print axioms ClosureGateObstruction.witness_concrete
+
+#print axioms ClosureGateObstruction.second_type_drop_NEGATIVE

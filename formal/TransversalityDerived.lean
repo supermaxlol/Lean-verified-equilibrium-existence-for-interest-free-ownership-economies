@@ -57,6 +57,15 @@ overclaim.
 
 **Not claimed.** Transversality for arbitrary paths, or that the
 Stage 1119 hypothesis is discharged in general.
+
+**Strict witness and NEGATIVE.** Both OPEN. The headline needs
+a supplied infinite equilibrium tuple `eq`, available in the
+imports only existentially through a limit construction, with
+no concrete named inhabitant. Bounded holdings is a
+consequence of the tuple domain, not a droppable hypothesis
+at a concrete tuple. The bubble NEGATIVE is a different model
+and is not a strict NEGATIVE.
+
 -/
 
 namespace TransversalityDerived
@@ -130,6 +139,8 @@ theorem witness_concrete :
         (TransversalityNoBubble.claimPrice par menu b eq) :=
   TransversalityNoBubble.transversality_witness.1
 
+
+
 end TransversalityDerived
 
 #print axioms TransversalityDerived.transversality_derived_on_tuple
@@ -137,3 +148,4 @@ end TransversalityDerived
   TransversalityDerived.claim_price_fundamental_composed
 #print axioms TransversalityDerived.bubble_without_tvc_NEGATIVE
 #print axioms TransversalityDerived.witness_concrete
+

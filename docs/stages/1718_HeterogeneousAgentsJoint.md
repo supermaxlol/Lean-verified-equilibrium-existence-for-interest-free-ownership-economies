@@ -42,6 +42,8 @@ link fails exactly where heterogeneity bites.
 wealth shares give `B = 3 / 8` and unique clearing value `3` at
 dividends `5`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at saving rates `![1/2, 1/4]`, equal wealth shares, bounds `1/4` and `1/2`, dividends `5`, issuance `g = 1`, `σ = 1/2`, `c = 1`. `wealth_sum_drop_NEGATIVE` drops the wealth-share sum at `![1, 1]`; the aggregate bound leg fails. No hollow leg; the clearing value is the derived Stage 356 value.
+
 **Status: PARTIAL (COMPOSE). Heterogeneous clearing, uniqueness,
 distribution and floor at one tuple proved; derivation of `s` and
 joint fixed point not claimed.**

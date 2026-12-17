@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness at unit stocks.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at horizon `1`, date `0`, on the stationary witness tuple. `horizon_drop_NEGATIVE` drops `t < T` at `t = T = 1` with the price path raised after the horizon; the price leg fails there. Hollow leg named: the price leg is the equilibrium structure field `price_eq` projected, not derived in this stage.
+
 **Status: PARTIAL (COMPOSE). Same-tuple legs; full correspondence existence is Stage 1708, price beyond unit-cost pin open.**

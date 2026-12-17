@@ -33,6 +33,15 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 **Non-vacuity.** Concrete `α = β = δ = 1/2`.
 
 **Status: PARTIAL (COMPOSE). Stochastic partial-depreciation legs joined; identification with 1656 and derivation of supplied coordinates remain open.**
+
+**Strict NEGATIVE.** OPEN, with reason. The stated conclusion
+does not use the hypotheses on `θ` or price, and the
+exhaustion leg is a coefficient identity in the production
+shares `α`, `1 - α - γ`, `γ`. Dropping a named hypothesis at
+the concrete tuple does not falsify a headline leg. The
+second leg is conditional on `δ = 1` inside the conclusion.
+No strict NEGATIVE is claimed for this stage.
+
 -/
 
 namespace PartialDepreciationStochasticJoint
@@ -77,8 +86,80 @@ theorem witness_concrete :
   refine ⟨1 / 2, 1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num⟩
 
+
+/-- Concrete one-state stochastic tuple for the strict witness:
+productivity `2`, unit stocks at every history and date. -/
+noncomputable def witnessE :
+    StochasticWorkerOwnerGEPartialDepreciation.StochGE (Fin 1)
+      (Fin 1) where
+  tech :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      A := fun _ => 2
+      hA := fun _ => by norm_num
+      δw := fun _ => 0
+      δr := fun _ => 0
+      δo := fun _ => 0
+      hδ := fun _ => ⟨by norm_num, by norm_num, by norm_num,
+        by norm_num⟩ }
+  demand :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      e := fun _ => 1
+      he := fun _ => one_pos }
+  α := 1 / 4
+  γ := 1 / 2
+  β := 1 / 2
+  δ := 1 / 2
+  δc := 0
+  K0 := 1
+  H :=
+    { ℓ := fun _ => 1
+      k0 := fun _ => 1
+      ℓ_nonneg := fun _ => by norm_num
+      k0_nonneg := fun _ => by norm_num
+      has := fun _ => Or.inl one_pos
+      ℓ_sum := by simp
+      k0_sum := by simp }
+  K := fun _ _ => 1
+  Kc := fun _ _ => 1
+  L := fun _ _ => 1
+  C := fun _ _ => 1
+
+/-- **Strict witness.** The headline applied at the concrete
+one-state tuple above, `θ = 1 / 2`, price `1`, unit stocks.
+The exhaustion leg is a coefficient identity in the production
+shares. The hypotheses on `θ` and price do not enter the
+stated conclusion. -/
+theorem headline_witness :
+    (∀ h t,
+      ComputeAugmentedProduction.rentC (witnessE.tech.A (h t))
+            witnessE.α witnessE.γ (witnessE.K h t)
+            (witnessE.L h t) (witnessE.C h t) * witnessE.K h t
+          + ComputeAugmentedProduction.wageC (witnessE.tech.A (h t))
+              witnessE.α witnessE.γ (witnessE.K h t)
+              (witnessE.L h t) (witnessE.C h t) * witnessE.L h t
+          + ComputeAugmentedProduction.rC (witnessE.tech.A (h t))
+              witnessE.α witnessE.γ (witnessE.K h t)
+              (witnessE.L h t) (witnessE.C h t) * witnessE.C h t
+        = StochasticWorkerOwnerGEPartialDepreciation.outPath
+            witnessE h t) ∧
+    ∀ h t, 0 < witnessE.K h t → witnessE.δ = 1 →
+      (witnessE.β * StochasticOwnerSaving.wealth witnessE.δ
+            witnessE.α (witnessE.tech.A (h t)) (witnessE.K h t)
+          - (1 - witnessE.δ) * witnessE.K h t)
+        / FactorPrices.output (witnessE.tech.A (h t)) witnessE.α
+            (witnessE.K h t) 1
+        = witnessE.α * witnessE.β :=
+  partial_depreciation_stochastic_PARTIAL witnessE (θ := 1 / 2)
+    (p := 1) (by norm_num) (by norm_num) one_pos
+    (fun _ _ => one_pos) (fun _ _ => one_pos) (fun _ _ => one_pos)
+
 end PartialDepreciationStochasticJoint
 
 #print axioms PartialDepreciationStochasticJoint.partial_depreciation_stochastic_PARTIAL
 #print axioms PartialDepreciationStochasticJoint.ownership_does_not_insure_NEGATIVE
 #print axioms PartialDepreciationStochasticJoint.witness_concrete
+
+#print axioms PartialDepreciationStochasticJoint.witnessE
+#print axioms PartialDepreciationStochasticJoint.headline_witness

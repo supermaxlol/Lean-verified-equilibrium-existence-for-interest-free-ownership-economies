@@ -41,6 +41,8 @@ the general price system has a floor and a feasibility boundary.
 price `2` above unit cost `1`, scarcity rent `(2 - 1) * (1 / 4)
 = 1 / 4` (binding regime, not the pin).
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the existence headline on `Fin 1` at unit aggregates, `α = γ = 1/2`, unit cost inputs and unit capacity. `hcapPos_drop_NEGATIVE` drops positive total capacity in the same model at zero capacity; the existence conclusion is false there. No hollow leg identified in the existence conclusion.
+
 **Status: PARTIAL (BRIDGE). Two-regime general price at supplied
 technology/capacities; in-tuple price identification remains
 open.**

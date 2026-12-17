@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness tuple, concrete `witnessStochGE` and concrete `witnessEconomy`. `simplex_drop_NEGATIVE` drops the validity simplex hypothesis on initial shares; the unique-equilibrium component fails. Hollow/disconnected legs named: kernel existence, stochastic exhaustion and the ten components concern unidentified tuples, and `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE capstone). Every gap in the headline doc remains; quoting without them overclaims.**

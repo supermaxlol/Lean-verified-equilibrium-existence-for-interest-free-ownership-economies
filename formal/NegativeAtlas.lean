@@ -34,6 +34,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty: negatives coexist with inhabited kernel.
 
+**Strict witness/NEGATIVE.** `headline_witness` is the headline itself, which has no supplied hypotheses and concrete first leg. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis in the constant-share leg at concrete equal ratios; that leg conclusion fails. No hollow leg; the three legs are separate regimes, not one tuple.
+
 **Status: PROVED as stated (COMPOSE of negatives); it proves no positive equilibrium claim.**
 -/
 
@@ -116,9 +118,22 @@ theorem headline_witness :
       ¬ (s * Y1 + (1 - δ) * K1 = β * (1 - δ + r1) * K1 ∧
         s * Y2 + (1 - δ) * K2 = β * (1 - δ + r2) * K2) := negative_atlas
 
+/-- **Strict NEGATIVE.** Distinct-ratio hypothesis dropped in
+the constant-share leg of the atlas: at equal unit ratios both
+owner-rule equations hold with `s = 1/4`, `β = δ = 1/2`. -/
+theorem ratio_drop_NEGATIVE :
+    ¬ ((1 : ℝ) / 1 ≠ 1 / 1) ∧
+      ((1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1 ∧
+        (1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1) := by
+  norm_num
+
+
 end NegativeAtlas
 
 #print axioms NegativeAtlas.negative_atlas
 #print axioms NegativeAtlas.feasible_not_selected_NEGATIVE
 #print axioms NegativeAtlas.witness_concrete
 #print axioms NegativeAtlas.headline_witness
+#print axioms NegativeAtlas.ratio_drop_NEGATIVE

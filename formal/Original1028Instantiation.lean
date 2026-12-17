@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Stage 1028 uniqueness component form.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete `witnessEconomy`. `simplex_drop_NEGATIVE` drops the validity simplex hypothesis on initial shares; the unique-equilibrium component fails. No hollow leg among the ten components; supplied `s`, `κ`, `m` fields are named as supplied.
+
 **Status: PARTIAL (BRIDGE). Unconditional instantiation NOT achieved; supplied primitives remain as tabled.**
 -/
 
@@ -66,8 +68,79 @@ theorem witness_concrete {I : Type*} [Fintype I]
     EndToEnd.UniqueEquilibrium e :=
   EndToEnd.uniqueEquilibrium V
 
+/-- Concrete one-type economy for the strict witness: unit mass,
+no non-labour income, `κ = α = δ = s = lam = 1/2`, unit initial
+capital and full initial ownership. -/
+noncomputable def witnessEconomy :
+    ProductiveOwnershipEconomy (Fin 1) where
+  μ := fun _ => 1
+  φ := fun _ => 1
+  m := fun _ => 0
+  κ := fun _ => 1 / 2
+  i0 := 0
+  A := 1
+  α := 1 / 2
+  δ := 1 / 2
+  s := 1 / 2
+  lam := 1 / 2
+  g := 0
+  K0 := 1
+  x0 := fun _ => 1
+
+/-- Validity of `witnessEconomy`, field by field. -/
+theorem witnessEconomy_valid : witnessEconomy.Valid :=
+  ⟨fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    ⟨fun _ => by norm_num [witnessEconomy],
+      by simp [witnessEconomy]⟩⟩
+
+/-- **Strict NEGATIVE.** Validity hypothesis `hx0` dropped: the
+same economy with initial shares `fun _ => 2`, off the simplex.
+The unique-equilibrium leg is false, since an equilibrium from
+that initial split would need simplex shares at date `0`. -/
+theorem simplex_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex
+        ({ witnessEconomy with x0 := fun _ => (2 : ℝ) }.x0) ∧
+      ¬ EndToEnd.UniqueEquilibrium
+        { witnessEconomy with x0 := fun _ => (2 : ℝ) } := by
+  refine ⟨by norm_num [VotedOwnership.Simplex], fun h => ?_⟩
+  obtain ⟨K, L, w, r, γ, ℓ, x, hE, -, hx0⟩ := h.1
+  have hsum := (hE.simplex 0).2
+  rw [hx0] at hsum
+  simp at hsum
+
+/-- **Strict witness.** The headline ten components at
+`witnessEconomy`. -/
+theorem headline_witness :
+    EndToEnd.OutputDerived witnessEconomy ∧
+      EndToEnd.UniqueEquilibrium witnessEconomy ∧
+      EndToEnd.IssuanceFinances witnessEconomy ∧
+      EndToEnd.StationaryUnique witnessEconomy ∧
+      EndToEnd.GlobalConvergence witnessEconomy ∧
+      EndToEnd.ShareFloor witnessEconomy ∧
+      EndToEnd.PatientRamsey witnessEconomy ∧
+      EndToEnd.BalancedGrowth witnessEconomy ∧
+      EndToEnd.StationaryPlanner witnessEconomy ∧
+      EndToEnd.RepresentativePlanner witnessEconomy :=
+  original1028_instantiation_PARTIAL witnessEconomy
+    witnessEconomy_valid (by norm_num [witnessEconomy])
+
+
 end Original1028Instantiation
 
 #print axioms Original1028Instantiation.original1028_instantiation_PARTIAL
 #print axioms Original1028Instantiation.constant_share_not_owner_rule_NEGATIVE
 #print axioms Original1028Instantiation.witness_concrete
+#print axioms Original1028Instantiation.witnessEconomy
+#print axioms Original1028Instantiation.witnessEconomy_valid
+#print axioms Original1028Instantiation.simplex_drop_NEGATIVE
+#print axioms Original1028Instantiation.headline_witness

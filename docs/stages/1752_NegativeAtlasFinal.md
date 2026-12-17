@@ -38,5 +38,7 @@ one-hop audit certification, and circular justification.
 **Non-vacuity.** Kernel nonempty: the negatives coexist with an
 inhabited viability kernel.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the concrete two-type economy defined in this file, with validity discharged field by field and distinct types `0` and `1`. Strict NEGATIVE is OPEN: the second and third headline legs are unconditional, and no concrete invalid economy was found where the stationary non-uniqueness leg fails, so dropping validity or distinctness is not known to falsify a leg. No hollow leg identified in the headline conclusion.
+
 **Status: PROVED as stated (COMPOSE of negatives); proves no
 positive equilibrium claim.**

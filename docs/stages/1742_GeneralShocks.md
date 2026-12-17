@@ -44,6 +44,8 @@ general shocks are not insured away by the ownership structure.
 formula at `α = β = δ = 1 / 2`, `K / Y = 1 / 3` is `1 / 6`, and at
 `δ = 1` it is the constant `αβ = 1 / 4`, by computation.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies both headline legs at the concrete `Fin 1` economy `headlineWitnessEconomy` defined in this file. Strict NEGATIVE is OPEN: dropping the positivity hypotheses does not falsify the clearing identity at the concrete zero-stock variant, where both sides are `0`, and the share leg failure at zero capital rests on division by zero, which does not count. No hollow leg identified in the headline conclusions; the paths and shock objects remain supplied fields of the economy.
+
 **Status: PARTIAL (BRIDGE). History-general clearing/share at
 supplied shock structure; law derivation and tuple identification
 remain open.**

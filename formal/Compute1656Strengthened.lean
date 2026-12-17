@@ -34,6 +34,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete regime witness `γ = lam = 1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness economy with singleton governance game and good set `{s0}`. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state with the witness menu as game menu; the finite-horizon existence leg fails. No hollow leg; governed and deterministic tuples are not identified, as stated.
+
 **Status: PARTIAL (COMPOSE). Strengthened by governance leg; tuple identification and 1656 residuals remain.**
 -/
 
@@ -103,8 +105,111 @@ theorem witness_concrete :
   refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num,
     by norm_num⟩
 
+/-- **Strict witness.** The headline at the stationary witness
+economy, singleton governance game, good set `{s0}`. Kernel
+membership is by maximality at the singleton menu. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (game : AmendmentBackwardInduction.GovernanceGame (Fin 1))
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (∀ T : ℕ, ∃ eq :
+          DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+            (P := Unit) par game.menu b T,
+        eq.eq.state 0 = s0) ∧
+      ∃ ge : GovernedEconomyFinite.GovernedEquilibrium
+          (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Unit)
+          par b game,
+        ge.eq.state 0 = s0 ∧
+        AmendmentBackwardInduction.SubgamePerfect (I := Fin 1)
+          (GovernedEconomyFinite.realisedGame (I := Fin 1)
+            (P := Unit) (J := Fin 1) game ge.eq.state)
+          (AmendmentBackwardInduction.govPath (I := Fin 1)
+            (GovernedEconomyFinite.realisedGame (I := Fin 1)
+              (P := Unit) (J := Fin 1) game ge.eq.state)
+            (ge.eq.state 0).constitution
+            (ge.eq.state 0).access) := by
+  obtain ⟨par, V, menu, b, Good, s0, sel, hGoodStates, hs0good,
+    hbK, hbKc, hdom, hreg, hstep, -, -, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  obtain ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash,
+    hres, hresle, hesc, -, -, hgov, hreceipts, hκpos⟩ := hdom
+  set game := GovernanceProductionFeedback.singletonGame
+    s0.constitution s0.access s0.x with hgame
+  have hdom' : s0 ∈ InvariantDomainAndTruncation.InvariantStates
+      (P := Unit) par game.menu b :=
+    ⟨hKmin, hKmax, hKcmin, hKcmax, hadeq, hsimplex, hcash, hres,
+      hresle, hesc, Finset.mem_singleton_self _,
+      Finset.mem_singleton_self _, hgov, hreceipts, hκpos⟩
+  have hGood : ({s0} :
+        Set (ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1))) ⊆
+      InvariantDomainAndTruncation.InvariantStates (P := Unit)
+        par game.menu b := by
+    intro s hs
+    rw [Set.mem_singleton_iff.mp hs]
+    exact hdom'
+  have hGoodStates' :
+      EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+        par game.menu b {s0} := by
+    intro s hs
+    rw [Set.mem_singleton_iff.mp hs]
+    exact ⟨hdom', sel, s0, hreg, hstep, Set.mem_singleton s0⟩
+  have hs0k : s0 ∈
+      WholeDomainSuccessorClosure.SuccessorViabilityKernel
+        (P := Unit) par game.menu b :=
+    WholeDomainSuccessorClosure.kernel_maximal (P := Unit)
+      par game.menu b {s0} hGoodStates' (Set.mem_singleton s0)
+  have hclose : GovernanceProductionFeedback.FeedbackClosure
+      (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Unit)
+      par b game {s0} := by
+    intro t s hs _hx
+    rw [Set.mem_singleton_iff.mp hs]
+    refine ⟨sel, s0, hreg, hstep, Set.mem_singleton s0, ?_, ?_,
+      rfl⟩
+    · simp [hgame,
+        GovernanceProductionFeedback.govSuccessor_singletonGame]
+    · simp [hgame,
+        GovernanceProductionFeedback.govSuccessor_singletonGame]
+  exact ⟨par, b, game, s0,
+    compute1656_strengthened_PARTIAL par V b game {s0} s0 hs0k
+      hGood (Set.mem_singleton s0) rfl hclose hbK hbKc⟩
+
+/-- **Strict NEGATIVE.** Kernel membership dropped at the
+zero-hours state, game menu the witness menu: no horizon-one
+deterministic equilibrium starts there, since its date-zero
+regime would contradict `zeroHours_no_regime`. -/
+theorem kernel_drop_NEGATIVE :
+    WholeDomainSuccessorClosure.zeroHoursState ∉
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+      ¬ ∀ T : ℕ, ∃ eq :
+          DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+            (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds T,
+        eq.eq.state 0
+          = WholeDomainSuccessorClosure.zeroHoursState := by
+  refine ⟨?_, fun hfin => ?_⟩
+  · exact (WholeDomainSuccessorClosure.feasible_not_viable_kernel
+      ).2.2.1
+  · obtain ⟨eq, h0⟩ := hfin 1
+    have hreg := eq.eq.regime 0 (by norm_num)
+    rw [h0] at hreg
+    exact WholeDomainSuccessorClosure.zeroHours_no_regime
+      (eq.eq.sel 0) hreg
+
+
 end Compute1656Strengthened
 
 #print axioms Compute1656Strengthened.compute1656_strengthened_PARTIAL
 #print axioms Compute1656Strengthened.version_mismatch_no_governed_step_NEGATIVE
 #print axioms Compute1656Strengthened.witness_concrete
+#print axioms Compute1656Strengthened.headline_witness
+#print axioms Compute1656Strengthened.kernel_drop_NEGATIVE

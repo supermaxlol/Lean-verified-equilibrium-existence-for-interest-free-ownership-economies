@@ -49,6 +49,8 @@ create no claim without an ownership share.
 witness, via Stage 1668 values recomputed from base) at revenue
 `8` give post-wage incomes `3` and `5`, totalling `8`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline on the stationary witness parameters with constitution floor `0`, issuance `1/4`, unit shares and wage shares, zero labour incomes, revenue and profit `8`. `labour_income_drop_NEGATIVE` sets labour income `1`, dropping `L h = 0`; the wealth leg fails. Hollow legs named: income and wealth equalities unfold their definitions at zero labour share and zero labour income.
+
 **Status: PARTIAL (BRIDGE restatement). Post-wage restriction
 at derived ownership shares and derived floor; automation,
 revenue and prices still supplied, by the kill criterion.**

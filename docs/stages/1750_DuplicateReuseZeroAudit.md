@@ -38,5 +38,7 @@ gap fails the closure audit even when direct lists look clean.
 
 **Non-vacuity.** `witness_concrete`: the ten distinct stage numbers.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed audit headline itself. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists. Hollow legs: `stageNumbers.Nodup` and `stageNumbers.length = 10` are `decide` evaluations of the stage's own list definition, so those legs are PARTIAL audit bookkeeping.
+
 **Status: PARTIAL (audit). Block-local duplicate-zero proved;
 programme-wide duplicate-zero uncertified on current evidence.**

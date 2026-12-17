@@ -53,3 +53,5 @@ transversality (Stages 1684--1685).
 **Not claimed.** An envelope theorem, supergradients for the
 general Class B optimum at corners, or Euler growth derived from
 planner optimality.
+
+Strict witness: already present in `witness_concrete`. Strict NEGATIVE: `concavity_drop_NEGATIVE` drops concavity and shows no slope supports `x ^ 2` at `1`.

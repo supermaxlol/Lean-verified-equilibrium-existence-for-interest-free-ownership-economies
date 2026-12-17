@@ -55,6 +55,8 @@ align the agent.
 concentration `5/8 > 1/4`; gain `2` against penalty `3` deters,
 against penalty `1` does not.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the control headline at shares `![3/4, 1/4]` with cap `3/4`, and the alignment leg at gain `2`, penalty `3`. `hM_drop_NEGATIVE` drops the cap hypothesis in the same share model at cap `1/2`; that hypothesis and the concentration cap leg are both false. Hollow legs: the penalty alignment and misalignment legs are arithmetic rearrangements, so those legs are PARTIAL as equilibrium content.
+
 **Status: PARTIAL.** The concentration and deterrence boundaries
 are exact; agent-objective, tuple-identification and
 equilibrium-selection residuals above are not discharged.
@@ -105,6 +107,40 @@ theorem witness_concrete :
   norm_num [CaptureConcentration.herf, Fin.sum_univ_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
 
+
+/-- **Strict headline witness.** Control headline applied at
+shares `![3/4, 1/4]` with cap `3/4`, and the alignment leg at
+utility `10`, deviation gain `2`, penalty `3`. -/
+theorem headline_witness :
+    (1 / (Fintype.card (Fin 2) : ℝ)
+        ≤ CaptureConcentration.herf ![3 / 4, 1 / 4] ∧
+      CaptureConcentration.herf ![3 / 4, 1 / 4] ≤ 3 / 4 ∧
+      ∀ k, (1 : ℝ) / 2 < ![3 / 4, 1 / 4] k →
+        1 / 4 < CaptureConcentration.herf ![3 / 4, 1 / 4]) ∧
+    (10 : ℝ) + 2 - 3 < 10 := by
+  have hx0 : ∀ i : Fin 2, 0 ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) i :=
+    Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩
+  have hx1 : ∑ i, (![3 / 4, 1 / 4] : Fin 2 → ℝ) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hM : ∀ i : Fin 2,
+      (![3 / 4, 1 / 4] : Fin 2 → ℝ) i ≤ 3 / 4 :=
+    Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩
+  exact ⟨control_cap_and_majority hx0 hx1 hM,
+    penalty_above_gain_aligns (by norm_num)⟩
+
+/-- **Strict NEGATIVE (drop `hM`).** Same shares `![3/4, 1/4]`
+with cap lowered to `1/2`: the cap hypothesis is false at
+holder `0` and the headline concentration cap leg
+`herf ≤ 1/2` is false; the concentration is `5/8`. -/
+theorem hM_drop_NEGATIVE :
+    ¬ (∀ i, ![3 / 4, 1 / 4] i ≤ (1 / 2 : ℝ)) ∧
+    ¬ (CaptureConcentration.herf ![3 / 4, 1 / 4] ≤ 1 / 2) := by
+  constructor
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · norm_num [CaptureConcentration.herf, Fin.sum_univ_two]
+
 end AIAgentMisalignmentEquilibrium
 
 #print axioms AIAgentMisalignmentEquilibrium.control_cap_and_majority
@@ -113,3 +149,5 @@ end AIAgentMisalignmentEquilibrium
 #print axioms
   AIAgentMisalignmentEquilibrium.penalty_below_gain_misaligns_NEGATIVE
 #print axioms AIAgentMisalignmentEquilibrium.witness_concrete
+#print axioms AIAgentMisalignmentEquilibrium.headline_witness
+#print axioms AIAgentMisalignmentEquilibrium.hM_drop_NEGATIVE

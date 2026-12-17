@@ -48,6 +48,8 @@ checklist with About unsynced is not complete.
 **Non-vacuity.** Base audit witness ledger passes with manifest sync;
 all-true checklist is complete.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness ledger with fuel `10`. `hpass_drop_NEGATIVE` drops the passing hypothesis at the same ledger with manifest ids cut to `[101]`; the passing hypothesis and the two-way sync leg are both false. Hollow leg: the `docsComplete` conjunct is a checklist definition projection (the `about = false` field), so that leg is PARTIAL process bookkeeping, not derived sync.
+
 **Status: PARTIAL (process bridge). Specification proved; docs sync
 itself unearned until integration.**
 -/
@@ -101,8 +103,71 @@ theorem witness_concrete :
     GlobalAssumptionAndDependencyAudit.audit_witness.2.1,
     ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
 
+
+/-- **Strict headline witness.** Headline applied at the base
+witness ledger with fuel `10`, passing hypothesis discharged
+from the base audit witness. -/
+theorem headline_witness :
+    ((∀ t : GlobalAssumptionAndDependencyAudit.TheoremEntry,
+        t ∈ GlobalAssumptionAndDependencyAudit.witnessLedger.theorems
+          → t.id ∈ GlobalAssumptionAndDependencyAudit.witnessLedger.manifestIds) ∧
+      (∀ i : Nat,
+          i ∈ GlobalAssumptionAndDependencyAudit.witnessLedger.manifestIds →
+        ∃ t : GlobalAssumptionAndDependencyAudit.TheoremEntry,
+          t ∈ GlobalAssumptionAndDependencyAudit.witnessLedger.theorems
+            ∧ t.id = i)) ∧
+    GlobalAssumptionAndDependencyAudit.manifestSync
+        { GlobalAssumptionAndDependencyAudit.witnessLedger with
+          manifestIds := [101, 102] } = false ∧
+    ¬ docsComplete true false true true true true :=
+  docs_about_sync_PARTIAL
+    GlobalAssumptionAndDependencyAudit.witnessLedger 10
+    GlobalAssumptionAndDependencyAudit.audit_witness.1
+
+/-- **Strict NEGATIVE (drop `hpass`).** Same witness ledger
+with manifest ids cut to `[101]`: the passing hypothesis is
+false by computation, and the two-way manifest sync leg is
+false, since the recorded theorems are not all in `[101]`,
+as the manifest sync computation shows. -/
+theorem hpass_drop_NEGATIVE :
+    ¬ (GlobalAssumptionAndDependencyAudit.ledgerAuditPass
+        { GlobalAssumptionAndDependencyAudit.witnessLedger with
+          manifestIds := [101] } 10 = true) ∧
+    ¬ ((∀ t : GlobalAssumptionAndDependencyAudit.TheoremEntry,
+          t ∈ { GlobalAssumptionAndDependencyAudit.witnessLedger with
+              manifestIds := [101] }.theorems
+            → t.id ∈ { GlobalAssumptionAndDependencyAudit.witnessLedger
+                with manifestIds := [101] }.manifestIds) ∧
+        (∀ i : Nat,
+            i ∈ { GlobalAssumptionAndDependencyAudit.witnessLedger with
+                manifestIds := [101] }.manifestIds →
+          ∃ t : GlobalAssumptionAndDependencyAudit.TheoremEntry,
+            t ∈ { GlobalAssumptionAndDependencyAudit.witnessLedger with
+                manifestIds := [101] }.theorems ∧ t.id = i)) := by
+  have hsync : GlobalAssumptionAndDependencyAudit.manifestSync
+      { GlobalAssumptionAndDependencyAudit.witnessLedger with
+        manifestIds := [101] } = false := by decide
+  constructor
+  · decide
+  · rintro ⟨h1, h2⟩
+    have hsyncTrue : GlobalAssumptionAndDependencyAudit.manifestSync
+        { GlobalAssumptionAndDependencyAudit.witnessLedger with
+          manifestIds := [101] } = true := by
+      unfold GlobalAssumptionAndDependencyAudit.manifestSync
+      rw [Bool.and_eq_true, List.all_eq_true, List.all_eq_true]
+      constructor
+      · intro t ht
+        simpa using h1 t ht
+      · intro i hi
+        obtain ⟨t, ht, rfl⟩ := h2 i hi
+        simpa using List.mem_map.mpr ⟨t, ht, rfl⟩
+    rw [hsync] at hsyncTrue
+    exact Bool.false_ne_true hsyncTrue
+
 end DocsAboutSync
 
 #print axioms DocsAboutSync.docs_about_sync_PARTIAL
 #print axioms DocsAboutSync.about_unsynced_NEGATIVE
 #print axioms DocsAboutSync.witness_concrete
+#print axioms DocsAboutSync.headline_witness
+#print axioms DocsAboutSync.hpass_drop_NEGATIVE

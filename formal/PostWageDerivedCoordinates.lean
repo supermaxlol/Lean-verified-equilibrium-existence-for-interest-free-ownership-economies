@@ -57,6 +57,8 @@ create no claim without an ownership share.
 witness, via Stage 1668 values recomputed from base) at revenue
 `8` give post-wage incomes `3` and `5`, totalling `8`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline on the stationary witness parameters with constitution floor `0`, issuance `1/4`, unit shares and wage shares, zero labour incomes, revenue and profit `8`. `labour_income_drop_NEGATIVE` sets labour income `1`, dropping `L h = 0`; the wealth leg fails. Hollow legs named: income and wealth equalities unfold their definitions at zero labour share and zero labour income.
+
 **Status: PARTIAL (BRIDGE restatement). Post-wage restriction
 at derived ownership shares and derived floor; automation,
 revenue and prices still supplied, by the kill criterion.**
@@ -147,6 +149,96 @@ theorem witness_concrete :
     by norm_num [AutomationOwnership.income], ?_⟩
   norm_num [AutomationOwnership.income, Fin.sum_univ_two]
 
+/-- **Strict witness.** The headline on the stationary witness
+parameters, constitution floor `0`, issuance `1/4`, unit shares
+and wage shares, zero labour incomes, revenue and profit `8`,
+unit demand weights and prices. -/
+theorem headline_witness :
+    ∃ par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1),
+      (∀ h, AutomationOwnership.income (fun _ : Fin 1 => (1 : ℝ))
+          (OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 0 h
+        = OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ)) h * 8) ∧
+      (∑ h, AutomationOwnership.income (fun _ : Fin 1 => (1 : ℝ))
+          (OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 0 h = 8) ∧
+      (∀ h, ((1 - GovernanceFeedbackAndAmendment.lamUsed
+              (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                ComputeConstitutionalAmendments.Constitution)
+              (fun _ : Fin 1 => (1 : ℝ)))
+            * (1 / 4) / (Fintype.card (Fin 1) : ℝ)
+            / (1 + 1 / 4)) * 8
+          ≤ AutomationOwnership.income (fun _ : Fin 1 => (1 : ℝ))
+              (OwnershipShareMap.shareSuccessor par
+                (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                  ComputeConstitutionalAmendments.Constitution)
+                (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 0 h) ∧
+      (∀ h, OwnershipDistribution.wealth (fun _ : Fin 1 => (0 : ℝ))
+          (OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 h
+        = OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ)) h * 8) ∧
+      (∀ h s, OwnershipDistribution.cdDemand
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (OwnershipDistribution.wealth (fun _ : Fin 1 => (0 : ℝ))
+            (OwnershipShareMap.shareSuccessor par
+              (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                ComputeConstitutionalAmendments.Constitution)
+              (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 h) s
+        = OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ)) h
+          * OwnershipDistribution.cdDemand
+              (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) 8 s) := by
+  obtain ⟨par, V, menu, b, s0, sel, -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousDateConsistency.consistency_witness
+  refine ⟨par, ?_⟩
+  exact post_wage_derived_coordinates_PARTIAL par V
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ (by norm_num) (by norm_num)
+    (1 / 4) (by norm_num) (fun _ => 1) (fun _ => 1) (fun _ => 0)
+    ⟨fun _ => by norm_num, by simp⟩ 8 8 (fun _ => 1) (fun _ => 1)
+    (by simp) (by norm_num) (fun _ => by norm_num)
+    (fun _ => rfl)
+
+/-- **Strict NEGATIVE.** Zero labour income hypothesis dropped
+at labour income `1` in the same model: wealth exceeds the
+ownership share of profit by exactly that income, so the
+wealth leg is false. -/
+theorem labour_income_drop_NEGATIVE :
+    ∃ par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1),
+      (fun _ : Fin 1 => (1 : ℝ)) 0 ≠ 0 ∧
+      ¬ (∀ h, OwnershipDistribution.wealth
+          (fun _ : Fin 1 => (1 : ℝ))
+          (OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ))) 8 h
+        = OwnershipShareMap.shareSuccessor par
+            (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+              ComputeConstitutionalAmendments.Constitution)
+            (1 / 4) (fun _ : Fin 1 => (1 : ℝ)) h * 8) := by
+  obtain ⟨par, V, menu, b, s0, sel, -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousDateConsistency.consistency_witness
+  refine ⟨par, by norm_num, fun hwealth => ?_⟩
+  have h0 := hwealth 0
+  simp [OwnershipDistribution.wealth] at h0
+
+
 end PostWageDerivedCoordinates
 
 #print axioms
@@ -154,3 +246,5 @@ end PostWageDerivedCoordinates
 #print axioms
   PostWageDerivedCoordinates.assetless_post_wage_zero_income_NEGATIVE
 #print axioms PostWageDerivedCoordinates.witness_concrete
+#print axioms PostWageDerivedCoordinates.headline_witness
+#print axioms PostWageDerivedCoordinates.labour_income_drop_NEGATIVE

@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: the base witness system has home overall balance `45` and foreign `-45`, summing to zero.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the witness system and evaluates the mirrored zero-sum leg. `mirror_drop_NEGATIVE` raises foreign exports to `36`, dropping mirroring; overall balances then sum to `1`, not zero. Hollow leg named: balance mirroring is accounting algebra from the balance definitions.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

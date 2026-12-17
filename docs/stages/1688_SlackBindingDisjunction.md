@@ -43,3 +43,5 @@ theorem.
 
 **Not claimed.** A slack witness at the binding primitives, or
 regime selection dynamics.
+
+Strict witness: `headline_witness` applies the headline at the concrete binding clearing tuple. Strict NEGATIVE: `price_below_cost_drop_NEGATIVE` drops clearing at price below unit cost.

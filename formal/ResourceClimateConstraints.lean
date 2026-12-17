@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: base witness system margin `200` and carbon headroom `100` by direct computation.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the witness system and evaluates both constraint legs. `extraction_drop_NEGATIVE` raises extraction to `400`; next natural stock falls below critical, so that leg fails. Hollow legs named: both iffs are accounting algebra from the stock definitions.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -68,8 +70,38 @@ theorem witness_concrete :
       carbonHeadroom witnessSystem = 100 := by
   norm_num [criticalMargin, carbonHeadroom, witnessSystem]
 
+/-- **Strict witness.** The headline at the witness system,
+with both constraint legs holding at the witness values. -/
+theorem headline_witness :
+    (witnessSystem.criticalStock ≤ naturalNext witnessSystem ↔
+      witnessSystem.criticalStock - witnessSystem.naturalStock
+        ≤ netChange witnessSystem) ∧
+    (carbonNext witnessSystem ≤ witnessSystem.carbonBudget ↔
+      witnessSystem.emissions - witnessSystem.sequestration
+        ≤ carbonHeadroom witnessSystem) ∧
+    witnessSystem.criticalStock ≤ naturalNext witnessSystem ∧
+    carbonNext witnessSystem ≤ witnessSystem.carbonBudget := by
+  have h := critical_and_carbon_constraints witnessSystem
+  refine ⟨h.1, h.2, ?_, ?_⟩ <;>
+    norm_num [naturalNext, naturalNextOf, carbonNext,
+      carbonNextOf, witnessSystem]
+
+/-- **Strict NEGATIVE.** Extraction raised to `400` in the
+witness system: net change no longer covers the margin and
+next natural stock falls below the critical stock. -/
+theorem extraction_drop_NEGATIVE :
+    naturalNext { witnessSystem with extraction := 400 }
+        < { witnessSystem with extraction := 400
+          }.criticalStock ∧
+      ¬ ({ witnessSystem with extraction := 400 }.criticalStock
+        ≤ naturalNext { witnessSystem with extraction := 400 }) := by
+  norm_num [naturalNext, naturalNextOf, witnessSystem]
+
+
 end ResourceClimateConstraints
 
 #print axioms ResourceClimateConstraints.critical_and_carbon_constraints
 #print axioms ResourceClimateConstraints.breach_iff_NEGATIVE
 #print axioms ResourceClimateConstraints.witness_concrete
+#print axioms ResourceClimateConstraints.headline_witness
+#print axioms ResourceClimateConstraints.extraction_drop_NEGATIVE

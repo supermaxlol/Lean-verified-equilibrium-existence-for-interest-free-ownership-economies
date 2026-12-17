@@ -46,3 +46,5 @@ the domain boundary at `x = 0` for `σ ≥ 1`, exactly as tabled.
 
 **Not claimed.** Support at zero consumption for `σ ≥ 1`, or the
 log case.
+
+Strict witness: already present in `witness_concrete`. Strict NEGATIVE: `sigma_negative_drop_NEGATIVE` drops positive curvature at `σ = -1`.

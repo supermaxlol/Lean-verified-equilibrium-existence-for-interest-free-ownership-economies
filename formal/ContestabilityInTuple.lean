@@ -32,6 +32,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Entrenchment witness at three equal holders (Stage 1659).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at three equal holders, floor `1/3`, quota `3/4`, constant constitution. `floor_drop_NEGATIVE` keeps floor and quota and replaces the shares by `![1, 0, 0]`; the floor hypothesis fails and singleton decisiveness, excluded by the headline, holds. Hollow legs named: the final conjuncts `1 - f ≤ q` and `q < 1` are the supplied hypotheses `hqlo` and `hqhi` restated.
+
 **Status: PARTIAL (BRIDGE). Contestability boundary at supplied floor; floor derivation open.**
 -/
 
@@ -82,10 +84,58 @@ theorem witness_concrete :
     Entrenchment.Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) := by
   obtain ⟨hfloor, hsum, -, hnonpar, -, habs, -⟩ :=
     Entrenchment.entrenchment_witness
-  exact ⟨hfloor, hsum, hnonpar, habs⟩
+  exact ⟨hfloor, hsum, hnonpar, habs.1⟩
+
+/-- **Strict witness.** The headline at three equal holders,
+floor `1/3`, quota `3/4`, zero payoff, constant constitution. -/
+theorem headline_witness :
+    Entrenchment.Absorbing (fun _ : ℕ => (0 : Fin 3)) ∧
+      (∀ t : ℕ, Entrenchment.NonParalysing
+        ((fun _ : ℕ => fun _ : Fin 3 => (1 : ℝ) / 3) t) (3 / 4)) ∧
+      (∀ t : ℕ, ∀ i : Fin 3,
+        ¬ VotingPower.Decisive
+          ((fun _ : ℕ => fun _ : Fin 3 => (1 : ℝ) / 3) t)
+          (3 / 4) (Finset.univ \ {i})) ∧
+      (∀ t : ℕ, ∀ i : Fin 3,
+        ¬ VotingPower.Decisive
+          ((fun _ : ℕ => fun _ : Fin 3 => (1 : ℝ) / 3) t)
+          (3 / 4) {i}) ∧
+      1 - (1 / 3 : ℝ) ≤ 3 / 4 ∧ (3 / 4 : ℝ) < 1 := by
+  refine contestability_in_tuple_PARTIAL (fun _ _ => 0)
+    (fun _ _ => 1 / 3) ?_ (1 / 3) (3 / 4) ?_ (by norm_num)
+    (by norm_num) (fun _ => 0) ?_ ?_
+  · intro t
+    norm_num [Fin.sum_univ_three]
+  · intro t i
+    norm_num
+  · exact (Set.finite_singleton (0 : Fin 3)).subset
+      (by rintro y ⟨t, ht⟩; rw [← ht]; exact rfl)
+  · intro t
+    exact Or.inl rfl
+
+/-- **Strict NEGATIVE.** Same floor `1/3` and quota `3/4`, shares
+`![1, 0, 0]`: the floor hypothesis fails and holder `0` is
+decisive alone, which the headline conclusion excludes. -/
+theorem floor_drop_NEGATIVE :
+    (¬ ∀ i : Fin 3, (1 : ℝ) / 3 ≤ ![1, 0, 0] i) ∧
+      VotingPower.Decisive (![1, 0, 0] : Fin 3 → ℝ) (3 / 4) {0} ∧
+      ¬ (∀ i : Fin 3,
+        ¬ VotingPower.Decisive (![1, 0, 0] : Fin 3 → ℝ)
+          (3 / 4) {i}) := by
+  have hdec : VotingPower.Decisive (![1, 0, 0] : Fin 3 → ℝ)
+      (3 / 4) {0} := by
+    norm_num [VotingPower.Decisive, VotingPower.weight,
+      Fin.sum_univ_three]
+  refine ⟨?_, hdec, fun h => h 0 hdec⟩
+  intro hfloor
+  have h := hfloor 1
+  norm_num at h
+
 
 end ContestabilityInTuple
 
 #print axioms ContestabilityInTuple.contestability_in_tuple_PARTIAL
 #print axioms ContestabilityInTuple.capture_without_floor_NEGATIVE
 #print axioms ContestabilityInTuple.witness_concrete
+#print axioms ContestabilityInTuple.headline_witness
+#print axioms ContestabilityInTuple.floor_drop_NEGATIVE

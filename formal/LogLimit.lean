@@ -126,6 +126,47 @@ theorem witness_concrete :
       Tendsto (fun σ : ℝ => (1 : ℝ) ^ (-σ)) (𝓝 1) (𝓝 (1 : ℝ)⁻¹) :=
   ⟨crra_tendsto_log one_pos, supergradient_tendsto one_pos⟩
 
+
+/-- **Strict NEGATIVE: `hx` dropped.** At `x = 0` the normalised
+CRRA utility does not tend to `Real.log 0` as `σ → 1` through
+`σ ≠ 1`. From below it is `-1 / (1 - σ)`, below `-1` near `1`. -/
+theorem x_zero_drop_NEGATIVE :
+    ¬ Tendsto (fun σ : ℝ => crraUtility σ 0) (𝓝[≠] 1)
+      (𝓝 (Real.log 0)) := by
+  intro h
+  rw [Metric.tendsto_nhdsWithin_nhds] at h
+  obtain ⟨δ, hδ, hclose⟩ := h 1 one_pos
+  set ε := min (δ / 2) (1 / 2) with hεdef
+  have hε : 0 < ε := lt_min (by linarith) (by norm_num)
+  have hεle : ε ≤ 1 / 2 := min_le_right _ _
+  have hσne : (1 - ε : ℝ) ≠ 1 := by
+    intro hcontra
+    linarith
+  have hdist : dist (1 - ε : ℝ) 1 < δ := by
+    rw [Real.dist_eq]
+    have : |1 - ε - 1| = ε := by
+      rw [show (1 - ε - 1 : ℝ) = -ε by ring, abs_neg,
+        abs_of_pos hε]
+    rw [this]
+    exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hval := hclose hσne hdist
+  have hcrra : crraUtility (1 - ε) 0 = -1 / ε := by
+    unfold crraUtility
+    rw [show (1 - (1 - ε) : ℝ) = ε by ring,
+      Real.zero_rpow hε.ne']
+    field_simp
+    ring
+  have hneg : (-1 / ε : ℝ) < 0 := by
+    rw [neg_div]
+    exact neg_lt_zero.mpr (by positivity)
+  rw [hcrra, Real.log_zero, Real.dist_eq, sub_zero,
+    abs_of_neg hneg] at hval
+  have hge : (2 : ℝ) ≤ 1 / ε := by
+    rw [le_div_iff₀ hε]
+    nlinarith [hεle, hε]
+  simp only [neg_div, neg_neg] at hval
+  linarith
+
 end LogLimit
 
 #print axioms LogLimit.crra_tendsto_log
@@ -133,3 +174,5 @@ end LogLimit
 #print axioms LogLimit.log_supergradient_interior
 #print axioms LogLimit.log_limit_not_on_closed_domain_NEGATIVE
 #print axioms LogLimit.witness_concrete
+
+#print axioms LogLimit.x_zero_drop_NEGATIVE

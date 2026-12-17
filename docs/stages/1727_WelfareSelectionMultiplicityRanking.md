@@ -51,6 +51,8 @@ a price, so selection cannot be read off multiplicity alone.
 agents, payoffs `10` at all-stay against `13` at all-leave, both
 equilibria, sum ranking `30 < 39`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at three agents, `vA = 10`, exit cost `1`, `vB m = 8 + 2m`. `full_coordination_drop_NEGATIVE` raises `vA` to `20`, dropping the full-coordination inequality; all-leave no longer Pareto-dominates all-stay. No hollow leg; the Pareto criterion is chosen explicitly as stated.
+
 **Status: PARTIAL (BRIDGE).** Ranked multiplicity is proved inside
 the coordination regime under an explicit criterion; selection and
 joint-tuple ranking remain open, and cross-regime ranking without

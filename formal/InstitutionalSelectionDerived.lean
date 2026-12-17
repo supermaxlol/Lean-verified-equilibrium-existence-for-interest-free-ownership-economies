@@ -32,6 +32,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete distribution witness `![1,0]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete cycle data with its admissibility proof. `discount_drop_NEGATIVE` replaces discount `1/2` by `2`, dropping `discount < 1`; the value-bound leg is then unsatisfiable. The payoff bound in that leg is the supplied admissibility field, named here as supplied, not derived.
+
 **Status: PARTIAL (COMPOSE). Selection derived from supplied admissibility; derivation of admissibility/institutional coordinates from the economic tuple remains open.**
 -/
 
@@ -80,8 +82,78 @@ theorem witness_concrete :
   refine ⟨![1, 0], by norm_num, by norm_num, ?_⟩
   norm_num [Fin.sum_univ_two]
 
+/-- **Strict witness.** The headline applied at the concrete
+cycle governance data with admissibility discharged in the base. -/
+theorem headline_witness :
+    ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+        MarkovPerfectGovernanceExistence.cycleData.weights
+        MarkovPerfectGovernanceExistence.cycleData.quotas
+        MarkovPerfectGovernanceExistence.cycleData.proposal
+        MarkovPerfectGovernanceExistence.cycleData.payoff
+        MarkovPerfectGovernanceExistence.cycleData.discount,
+      ∃ μ : Fin 3 → ℝ, MarkovStationary.Law μ ∧
+        InvariantLaws.Stationary
+          (MarkovGovernance.kernelOf
+            MarkovPerfectGovernanceExistence.cycleData.proposal
+            eq.p) μ ∧
+        (∀ c i, |eq.V c i| ≤
+          MarkovPerfectGovernanceExistence.cycleData_admissible.payoffBound
+            / (1 -
+              MarkovPerfectGovernanceExistence.cycleData.discount)) ∧
+        ∀ c, (MarkovGovernance.BeatsG
+            MarkovPerfectGovernanceExistence.cycleData.weights
+            MarkovPerfectGovernanceExistence.cycleData.quotas eq.V
+            (MarkovPerfectGovernanceExistence.cycleData.proposal c)
+            c → eq.p c = 1) ∧
+          (MarkovGovernance.StatusQuoBeats
+            MarkovPerfectGovernanceExistence.cycleData.weights
+            MarkovPerfectGovernanceExistence.cycleData.quotas
+            MarkovPerfectGovernanceExistence.cycleData.proposal
+            eq.V c → eq.p c = 0) ∧
+          (0 < eq.p c → eq.p c < 1 →
+            ¬ MarkovGovernance.BeatsG
+                MarkovPerfectGovernanceExistence.cycleData.weights
+                MarkovPerfectGovernanceExistence.cycleData.quotas
+                eq.V
+                (MarkovPerfectGovernanceExistence.cycleData.proposal c)
+                c ∧
+            ¬ MarkovGovernance.StatusQuoBeats
+                MarkovPerfectGovernanceExistence.cycleData.weights
+                MarkovPerfectGovernanceExistence.cycleData.quotas
+                MarkovPerfectGovernanceExistence.cycleData.proposal
+                eq.V c) :=
+  institutional_selection_derived_PARTIAL
+    MarkovPerfectGovernanceExistence.cycleData
+    MarkovPerfectGovernanceExistence.cycleData_admissible
+
+/-- **Strict NEGATIVE.** Same cycle data with discount `2` in
+place of `1/2`, so the admissibility hypothesis `discount < 1`
+fails. The headline value-bound leg with payoff bound `2` is
+then `|V| ≤ 2 / (1 - 2) = -2`, which no equilibrium satisfies. -/
+theorem discount_drop_NEGATIVE :
+    ¬ (2 : ℝ) < 1 ∧
+    ¬ ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+        MarkovPerfectGovernanceExistence.cycleData.weights
+        MarkovPerfectGovernanceExistence.cycleData.quotas
+        MarkovPerfectGovernanceExistence.cycleData.proposal
+        MarkovPerfectGovernanceExistence.cycleData.payoff 2,
+      ∃ μ : Fin 3 → ℝ, MarkovStationary.Law μ ∧
+        InvariantLaws.Stationary
+          (MarkovGovernance.kernelOf
+            MarkovPerfectGovernanceExistence.cycleData.proposal
+            eq.p) μ ∧
+        (∀ c i, |eq.V c i| ≤ 2 / (1 - 2 : ℝ)) := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨eq, μ, -, -, hbound⟩
+  have h := hbound 0 0
+  norm_num at h
+  linarith [abs_nonneg (eq.V 0 0)]
+
+
 end InstitutionalSelectionDerived
 
 #print axioms InstitutionalSelectionDerived.institutional_selection_derived_PARTIAL
 #print axioms InstitutionalSelectionDerived.institutional_selection_not_unique_NEGATIVE
 #print axioms InstitutionalSelectionDerived.witness_concrete
+#print axioms InstitutionalSelectionDerived.headline_witness
+#print axioms InstitutionalSelectionDerived.discount_drop_NEGATIVE

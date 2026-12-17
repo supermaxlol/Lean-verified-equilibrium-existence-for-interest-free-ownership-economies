@@ -46,3 +46,5 @@ by exactly `par.ph`.
 
 **Not claimed.** Endogenous ownership price formation, or yield
 constancy across dates.
+
+Hollow legs: the claim-price leg is the unfolded definition of `claimPrice`, and the yield leg is the definition of `dividendYield` with division cancelled. Strict witness: OPEN. The headline needs a supplied infinite tuple `eq`, available only existentially in the imports. Strict NEGATIVE: OPEN for the same reason. The bubble NEGATIVE is a different model and is not counted as strict.

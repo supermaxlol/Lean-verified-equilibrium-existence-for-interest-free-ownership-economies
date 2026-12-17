@@ -113,8 +113,43 @@ theorem witness_concrete :
     (by norm_num) (by norm_num) one_pos one_pos one_pos
   exact ⟨hw, hr, FactorPrices.euler 1 (1 / 2) 1 1 one_pos one_pos⟩
 
+
+/-- **Strict witness.** The headline applied at the binding
+clearing tuple `A = 2`, `α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`,
+capacity `1 / 4`, price `2`, quantity `1 / 4`. -/
+theorem headline_witness :
+    HasDerivAt (fun y => FactorPrices.output 2 (1 / 4) 1 y)
+        (FactorPrices.wage 2 (1 / 4) 1 1) 1 ∧
+      HasDerivAt (fun y => FactorPrices.output 2 (1 / 4) y 1)
+        (FactorPrices.rent 2 (1 / 4) 1 1) 1 ∧
+      0 < FactorPrices.wage 2 (1 / 4) 1 1 ∧
+      0 < FactorPrices.rent 2 (1 / 4) 1 1 ∧
+      FactorPrices.wage 2 (1 / 4) 1 1 * 1
+          + FactorPrices.rent 2 (1 / 4) 1 1 * 1
+        = FactorPrices.output 2 (1 / 4) 1 1 ∧
+      (1 / 4 : ℝ) * 1 + (1 / 4 : ℝ) * 1 + 2 * (1 / 4)
+        = ComputeAugmentedProduction.Y 2 (1 / 4) (1 / 2) 1 1
+            (1 / 4) ∧
+      ComputeAugmentedProduction.rC 2 (1 / 4) (1 / 2) 1 1 (1 / 4)
+        = 2 ∧
+      0 < (1 / 4 : ℝ) ∧ 0 < (1 / 4 : ℝ) :=
+  factor_prices_derived (by norm_num) (by norm_num) (by norm_num)
+    one_pos one_pos (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ)) (1 / 4) (1 / 4) 2 (1 / 4) (1 / 2) (1 / 4)
+    (1 / 2) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    EndogenousFactorPriceClearing.witness_clearing.1
+
+/-- **Strict NEGATIVE: `hα1` dropped.** At `α = 2`, `A = K = L = 1`
+the wage leg is negative, not positive. -/
+theorem alpha_two_drop_NEGATIVE :
+    ¬ 0 < FactorPrices.wage 1 2 1 1 := by
+  norm_num [FactorPrices.wage]
+
 end FactorPricesDerived
 
 #print axioms FactorPricesDerived.factor_prices_derived
 #print axioms FactorPricesDerived.wage_not_constant_NEGATIVE
 #print axioms FactorPricesDerived.witness_concrete
+
+#print axioms FactorPricesDerived.headline_witness
+#print axioms FactorPricesDerived.alpha_two_drop_NEGATIVE

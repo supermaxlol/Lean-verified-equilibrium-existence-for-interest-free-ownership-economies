@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete alternative weights `![2,1]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at horizon `1`, date `0`, on the stationary witness tuple. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis in the constant-share leg at concrete equal ratios; the obstruction conclusion fails. Hollow/disconnected leg named: the constant-share leg is a universal statement about scalars, not about the equilibrium tuple in the first leg.
+
 **Status: PARTIAL (audit). κ/s not derived on path; audit does not close them.**
 -/
 
@@ -86,8 +88,55 @@ theorem witness_concrete :
     have h0 := congrFun h 0
     norm_num at h0
 
+/-- **Strict witness.** The headline at horizon `1`, date `0`,
+on the stationary witness tuple. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (eq : EndogenousFiniteHorizonExistence.EndogenousEquilibrium
+          (P := Unit) par menu b 1),
+      ((∃ w : Fin 1 → ℝ, (∀ i, 0 < w i) ∧ w ≠ par.βi ∧
+          ConstrainedShares.saveStep w (eq.state 0).x
+            = ConstrainedShares.saveStep par.βi
+              (eq.state 0).x) ∧
+        ∀ c : ℝ, c ≠ 0 →
+          ConstrainedShares.saveStep (fun i => c * par.βi i)
+              (eq.state 0).x
+            = ConstrainedShares.saveStep par.βi
+              (eq.state 0).x) ∧
+      ∀ α s β δ K1 Y1 r1 K2 Y2 r2 : ℝ, β < 1 → δ < 1 →
+        0 < Y1 → 0 < Y2 → r1 * K1 = α * Y1 → r2 * K2 = α * Y2 →
+        K1 / Y1 ≠ K2 / Y2 →
+        ¬ (s * Y1 + (1 - δ) * K1 = β * (1 - δ + r1) * K1 ∧
+          s * Y2 + (1 - δ) * K2 = β * (1 - δ + r2) * K2) := by
+  obtain ⟨par, V, menu, b, Good, s0, sel, hGood, hs0, hbK, hbKc,
+    -, -, -, hfin, -, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  obtain ⟨eq, -⟩ := hfin 1
+  exact ⟨par, menu, b, eq,
+    supplied_derived_final_audit_PARTIAL par V menu b 1 eq 0
+      (by norm_num)⟩
+
+/-- **Strict NEGATIVE.** Distinct-ratio hypothesis dropped in
+the constant-share leg: at `α = K1 = Y1 = r1 = K2 = Y2 = r2 = 1`,
+`β = δ = 1/2`, `s = 1/4`, both owner-rule equations hold, so
+the obstruction conclusion is false. -/
+theorem ratio_drop_NEGATIVE :
+    (1 : ℝ) / 2 < 1 ∧ (1 : ℝ) / 2 < 1 ∧ (0 : ℝ) < 1 ∧
+      (1 : ℝ) * 1 = 1 * 1 ∧ ¬ ((1 : ℝ) / 1 ≠ 1 / 1) ∧
+      ((1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1 ∧
+        (1 / 4 : ℝ) * 1 + (1 - 1 / 2) * 1
+          = (1 / 2) * (1 - 1 / 2 + 1) * 1) := by
+  norm_num
+
+
 end SuppliedDerivedFinalAudit
 
 #print axioms SuppliedDerivedFinalAudit.supplied_derived_final_audit_PARTIAL
 #print axioms SuppliedDerivedFinalAudit.constant_share_not_owner_rule_NEGATIVE
 #print axioms SuppliedDerivedFinalAudit.witness_concrete
+#print axioms SuppliedDerivedFinalAudit.headline_witness
+#print axioms SuppliedDerivedFinalAudit.ratio_drop_NEGATIVE

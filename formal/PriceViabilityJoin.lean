@@ -134,8 +134,68 @@ theorem witness_concrete :
     WholeDomainSuccessorClosure.kernel_nonempty_witness
   exact ⟨⟨par, menu, b, s0, hs0, hK, hKc⟩, witness_clearing.1⟩
 
+
+/-- **Strict witness.** The headline applied at the stationary
+parameters, witness menu and bounds, with `A = 2`, `α = 1 / 4`,
+`γ = 1 / 2`, `K = L = 1`, unit input price and requirement, and
+capacity `1 / 4`. The full headline conclusion is stated. -/
+theorem headline_witness :
+    EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+        EndogenousFiniteHorizonExistence.stationaryParams
+        EndogenousDateConsistency.witnessMenu
+        EndogenousDateConsistency.witnessBounds
+        (WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) ∧
+      (∀ S : Set (ESCBookBudgetDynamics.EndogenousState
+            (Fin 1) Unit (Fin 1)),
+        EndogenousFiniteHorizonExistence.GoodStates (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds S →
+          S ⊆ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+            (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessMenu
+            EndogenousDateConsistency.witnessBounds) ∧
+      ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+        FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+            w r p C cons invG Mh x ∧
+          JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ≤ p ∧
+          ((p = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧ (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C = 0 ∧
+              C ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+            (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < p ∧ (∀ j : Fin 1, x j = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+              C = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+              0 < (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C)) :=
+  price_viability_join_PARTIAL
+    EndogenousFiniteHorizonExistence.stationaryParams
+    EndogenousDateConsistency.witnessMenu
+    EndogenousDateConsistency.witnessBounds
+    2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) one_pos one_pos (by norm_num) (by norm_num)
+    (by rw [witness_unit_cost]; norm_num)
+    (fun _ => by norm_num) (by simp)
+
+/-- **Strict NEGATIVE: `hcapPos` dropped.** At the same
+primitives with capacity `0` the clearing existence leg fails:
+there is no clearing tuple. -/
+theorem capacity_zero_drop_NEGATIVE :
+    ¬ ∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+      FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ)) w r p C cons invG Mh x := by
+  rintro ⟨w, r, p, C, cons, invG, Mh, x, hclear⟩
+  exact (no_clearing_below_cost_or_capacity 2 (1 / 4) (1 / 2) 1 1
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+    (by norm_num) one_pos one_pos (by norm_num)).2
+    (by simp) w r p C cons invG Mh x hclear
+
 end PriceViabilityJoin
 
 #print axioms PriceViabilityJoin.price_viability_join_PARTIAL
 #print axioms PriceViabilityJoin.feasible_not_viable_NEGATIVE
 #print axioms PriceViabilityJoin.witness_concrete
+
+#print axioms PriceViabilityJoin.headline_witness
+#print axioms PriceViabilityJoin.capacity_zero_drop_NEGATIVE

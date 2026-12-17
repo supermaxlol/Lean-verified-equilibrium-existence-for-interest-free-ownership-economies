@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: margin at `(12, 5)` is `7 ≥ 0`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at wage shares `![1/2, 1/2]`, ownership `![3/8, 5/8]`, return `8`, `lam = 0`, floor `1/4`, holder `0`. `floor_drop_NEGATIVE` raises the floor to `1/2`, dropping `m ≤ θ h`; the income-floor inequality fails. No hollow leg; the floor hypothesis is supplied as stated.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

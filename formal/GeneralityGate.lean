@@ -53,6 +53,8 @@ above are not conjoined into a joint tuple.
 together with binding-regime price above unit cost (1745 witness),
 so the PARTIAL verdict is about boundaries, not emptiness.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed gate statement itself at its concrete boundary objects. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the gate headline has no hypothesis to drop and is itself a conjunction of boundary NEGATIVE facts, so no same-model drop counterexample exists. No hollow leg identified; the price leg is a universally quantified base theorem statement, not a supplied field.
+
 **Status: PARTIAL (GATE). Generality dimension-by-dimension at
 supplied structure; unconditional generality is false at every
 dimension checked, and no joint tuple is claimed.**
@@ -126,8 +128,38 @@ theorem unconditional_generality_NEGATIVE :
   ⟨MarkovPerfectGovernanceExistence.negative_no_pure_ballot_equilibrium,
     GeneralProductionEquilibrium.discontinuous_supply_no_equilibrium_NEGATIVE.1⟩
 
+
+/-- **Strict headline witness.** The closed gate statement
+itself at its concrete boundary objects; it has no hypothesis
+to discharge. -/
+theorem headline_witness :
+    ((GeneralProductionTechnology.weightedLinear 2 1
+          (by norm_num) (by norm_num)).output
+        (fun _ : Fin 2 => (1 : ℝ)) = 3 ∧
+      (GeneralProductionTechnology.weightedLinear 1 2
+          (by norm_num) (by norm_num)).output
+        (fun _ : Fin 2 => (1 : ℝ)) = 3) ∧
+    (¬ Nonempty (MarkovPerfectGovernanceExistence.PureBallotMarkovPerfect
+        MarkovPerfectGovernanceExistence.matchingPenniesGame)) ∧
+    (∀ {κ J : Type*} [Fintype κ] [Fintype J] [DecidableEq J]
+        (A α γ K L : ℝ) (q a : κ → ℝ) (cap : J → ℝ),
+      0 < A → 0 < K → 0 < L → 0 < γ →
+      ∀ w r p C cons invG Mh : ℝ, ∀ x : J → ℝ,
+        p < JointComputeFactorChoice.unitCost q a →
+          ¬ EndogenousFactorPriceClearing.FactorPriceClearing
+            A α γ K L q a cap w r p C cons invG Mh x) ∧
+    (WholeDomainSuccessorClosure.zeroHoursState ∉
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds) ∧
+    (¬ ∃ p : ℝ, 6 - p = (if p < 2 then (0 : ℝ) else 10)) :=
+  generality_gate_PARTIAL
+
 end GeneralityGate
 
 #print axioms GeneralityGate.generality_gate_PARTIAL
 #print axioms GeneralityGate.witness_concrete
 #print axioms GeneralityGate.unconditional_generality_NEGATIVE
+#print axioms GeneralityGate.headline_witness

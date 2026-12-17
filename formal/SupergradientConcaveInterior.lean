@@ -120,6 +120,17 @@ theorem witness_concrete :
     (differentiableAt_id)
   exact ⟨d, hd⟩
 
+
+/-- **Strict NEGATIVE: concavity dropped.** For `u x = x ^ 2` at
+`c = 1` no slope at all supports on `x ≥ 0`, so the headline
+conclusion fails, not only the derivative candidate. -/
+theorem concavity_drop_NEGATIVE :
+    ¬ ∃ d : ℝ, ∀ x : ℝ, 0 ≤ x → x ^ 2 ≤ 1 ^ 2 + d * (x - 1) := by
+  rintro ⟨d, hd⟩
+  have hx := hd (|d| + 3) (by positivity)
+  have hdle : d ≤ |d| := le_abs_self d
+  nlinarith [hx, hdle, abs_nonneg d, sq_nonneg (|d| - d)]
+
 end SupergradientConcaveInterior
 
 #print axioms
@@ -128,3 +139,5 @@ end SupergradientConcaveInterior
 #print axioms
   SupergradientConcaveInterior.concavity_load_bearing_NEGATIVE
 #print axioms SupergradientConcaveInterior.witness_concrete
+
+#print axioms SupergradientConcaveInterior.concavity_drop_NEGATIVE

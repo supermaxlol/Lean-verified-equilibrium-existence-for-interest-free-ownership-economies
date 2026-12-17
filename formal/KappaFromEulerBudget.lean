@@ -64,6 +64,17 @@ return factor), under the named identification. Removing the
 identification and pinning the level from observables is M47;
 quoting derived `κ` without the scale qualification overclaims by
 exactly that freedom.
+
+**Hollow legs and strict witness.** In the headline, the leg
+`derivedKappa par = par.βi` is hollow: it is the unfolded
+definition of `derivedKappa` and `weightsOf`. The leg
+`par.κ = derivedKappa par` is hollow: it restates the supplied
+identification hypothesis `hκ`. Strict witness status is OPEN.
+The headline needs a supplied equilibrium tuple `eq`, and no
+concrete inhabitant of that tuple is available in the imports.
+The strict NEGATIVE `identification_drop_NEGATIVE` drops `hκ`
+at restamped witness parameters and falsifies that leg.
+
 -/
 
 namespace KappaFromEulerBudget
@@ -227,6 +238,39 @@ theorem witness_concrete :
     OwnershipShareMap.share_map_witness
   exact ⟨hV, hκ, hsuccessor, hsavingBR⟩
 
+
+/-- **Strict NEGATIVE: identification `hκ` dropped.** The witness
+parameters restamped with saving fractions `(1, 1)` in place of
+patience `(1 / 2, 5 / 6)`: the headline leg
+`par.κ = derivedKappa par` is false. That leg is hollow in the
+headline. It restates the supplied identification `hκ` through
+the definition of `derivedKappa`. The first headline leg
+`derivedKappa par = par.βi` is also hollow. It is the unfolded
+definition of `derivedKappa` and `weightsOf`.
+Strict witness status: OPEN. The headline needs a supplied
+finite-horizon equilibrium tuple `eq`. No concrete inhabitant
+of that tuple is available in the imports, only existential
+witnesses, so the headline cannot be applied to concrete
+objects here. -/
+theorem identification_drop_NEGATIVE :
+    ¬ ({ OwnershipShareMap.witnessParamsOf 1 with
+          toProductiveOwnershipEconomy :=
+            { (OwnershipShareMap.witnessParamsOf 1).toProductiveOwnershipEconomy with
+              «κ» := fun _ => 1 } } :
+        DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 2) (Fin 1) (Fin 1)).κ
+      = derivedKappa
+          ({ OwnershipShareMap.witnessParamsOf 1 with
+            toProductiveOwnershipEconomy :=
+              { (OwnershipShareMap.witnessParamsOf 1).toProductiveOwnershipEconomy with
+                «κ» := fun _ => 1 } } :
+        DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 2) (Fin 1) (Fin 1)) := by
+  intro h
+  have h0 := congrFun h 0
+  norm_num [derivedKappa, OwnershipShareMap.weightsOf,
+    OwnershipShareMap.witnessParamsOf] at h0
+
 end KappaFromEulerBudget
 
 #print axioms KappaFromEulerBudget.derivedKappa
@@ -234,3 +278,5 @@ end KappaFromEulerBudget
 #print axioms KappaFromEulerBudget.kappa_crra_up_to_common_factor
 #print axioms KappaFromEulerBudget.kappa_level_not_identified_NEGATIVE
 #print axioms KappaFromEulerBudget.witness_concrete
+
+#print axioms KappaFromEulerBudget.identification_drop_NEGATIVE

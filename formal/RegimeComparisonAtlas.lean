@@ -49,6 +49,8 @@ with discontinuous supply no equilibrium price exists at all.
 `2 < 10 / 3 < 6` across CRS/DRS/Leontief by computation from base
 values.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the CRS versus Leontief leg at the base witness economy. `hcap_drop_NEGATIVE` drops the capacity hypothesis in the same economy with capacity `8`; the Leontief quantity leg is false there. Hollow leg: `crsPrice e = 2` is the unfolded definition `crsPrice e = e.unitCost` combined with the supplied hypothesis `e.unitCost = 2`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL (ATLAS). Regime comparisons leg by leg; no joint
 tuple, no selection, no ranking claimed.**
 -/
@@ -108,9 +110,37 @@ theorem witness_concrete :
   exact ⟨h1, h4, h7, by rw [h1, h4]; norm_num,
     by rw [h4, h7]; norm_num⟩
 
+
+/-- **Strict headline witness.** CRS versus Leontief leg applied
+at the base witness economy, whose fields discharge the four
+field hypotheses. -/
+theorem headline_witness :
+    crsPrice witnessEconomy = 2 ∧ crsQuantity witnessEconomy = 8 ∧
+      leontiefPrice witnessEconomy = 6 ∧
+      leontiefQuantity witnessEconomy = 4 ∧
+      crsPrice witnessEconomy < leontiefPrice witnessEconomy ∧
+      leontiefQuantity witnessEconomy < crsQuantity witnessEconomy :=
+  crs_vs_leontief_PARTIAL (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy])
+    (by norm_num [witnessEconomy])
+
+/-- **Strict NEGATIVE (drop `hcap`).** Same witness economy with
+capacity raised to `8`: the capacity hypothesis is false and
+the Leontief quantity leg `= 4` is false; it is `8`. -/
+theorem hcap_drop_NEGATIVE :
+    ¬ (({ witnessEconomy with capacity := 8 } :
+        EquilibriumEconomy).capacity = 4) ∧
+    ¬ (leontiefQuantity { witnessEconomy with capacity := 8 }
+        = 4) := by
+  constructor
+  · norm_num [witnessEconomy]
+  · norm_num [leontiefQuantity, demand, witnessEconomy]
+
 end RegimeComparisonAtlas
 
 #print axioms RegimeComparisonAtlas.crs_vs_leontief_PARTIAL
 #print axioms RegimeComparisonAtlas.slack_vs_binding_PARTIAL
 #print axioms RegimeComparisonAtlas.discontinuous_supply_NEGATIVE
 #print axioms RegimeComparisonAtlas.witness_concrete
+#print axioms RegimeComparisonAtlas.headline_witness
+#print axioms RegimeComparisonAtlas.hcap_drop_NEGATIVE

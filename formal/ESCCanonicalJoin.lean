@@ -57,6 +57,8 @@ escrow is set to zero (`recognition_gap_unfundable`).
 derived receipts, wages and distributions at date `0` are `0`,
 at stocks with cash `3`, reserve `1` inside cash, escrow `2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `witnessStocks`, full recognition and zero quantities at every date. `reserve_drop_NEGATIVE` raises opening reserve to `5` above cash `3`, dropping `reserve ≤ cash`; the reserve-inside-cash leg fails at date `0`. Hollow legs named: the budget-line equalities unfold the `budgetOf` and `budgetLinesOf` definitions.
+
 **Status: PARTIAL (BRIDGE). ESC book canonical as an account
 system with no double counting; join to the equilibrium tuple
 accounts not claimed, by the kill criterion.**
@@ -191,8 +193,186 @@ theorem witness_concrete :
     simp [witnessQuantities] at hrec hwage hdist ⊢ <;>
     assumption
 
+/-- **Strict witness.** The headline at `witnessStocks`, full
+recognition and zero clearing quantities at every date. Stock
+values are constant along the path, which discharges `hpol`. -/
+theorem headline_witness :
+    (∀ t, (ESCBookBudgetDynamics.budgetOf witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities)).receipts t
+        = 1 * witnessQuantities.p * witnessQuantities.C
+          + witnessQuantities.falseSettled ∧
+      (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+          (fun _ => witnessQuantities)).wages t
+        = witnessQuantities.wage * witnessQuantities.labour ∧
+      (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+          (fun _ => witnessQuantities)).inputCost t
+        = witnessQuantities.inputBill ∧
+      (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+          (fun _ => witnessQuantities)).capex t
+        = witnessQuantities.capex ∧
+      (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+          (fun _ => witnessQuantities)).financeIn t
+        = witnessQuantities.financeIn ∧
+      (ESCBookBudgetDynamics.budgetOf witnessStocks (fun _ => 1)
+          (fun _ => witnessQuantities)).distributions t
+        = witnessQuantities.distributions ∧
+      FirmComputeInvestmentFunding.retainedOf
+          (ESCBookBudgetDynamics.budgetOf witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities)) t
+        = ESCBookBudgetDynamics.retainedOfLines
+            (ESCBookBudgetDynamics.budgetLinesOf 1
+              witnessQuantities) ∧
+      ESCBookBudgetDynamics.netOf
+          (ESCBookBudgetDynamics.budgetLinesOf 1
+            witnessQuantities)
+        = ESCBookBudgetDynamics.retainedOfLines
+            (ESCBookBudgetDynamics.budgetLinesOf 1
+              witnessQuantities)
+          + witnessQuantities.financeIn
+          - witnessQuantities.capex) ∧
+    (∀ t, 0 ≤ (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).reserve ∧
+      (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).reserve
+        ≤ (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).cash ∧
+      0 ≤ (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).cash ∧
+      0 ≤ (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).escrow) ∧
+    (∀ T, (ESCBookBudgetDynamics.budgetOf witnessStocks
+      (fun _ => 1) (fun _ => witnessQuantities)).Solvent T) ∧
+    (∀ t, 0 ≤ (ESCBookBudgetDynamics.stepStocks 1
+          witnessQuantities
+          (ESCBookBudgetDynamics.stocksPath witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities)
+            t)).reserve ∧
+      (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+          (ESCBookBudgetDynamics.stocksPath witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities) t)).reserve
+        ≤ (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+          (ESCBookBudgetDynamics.stocksPath witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities) t)).cash ∧
+      0 ≤ (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+          (ESCBookBudgetDynamics.stocksPath witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities) t)).cash ∧
+      0 ≤ (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+          (ESCBookBudgetDynamics.stocksPath witnessStocks
+            (fun _ => 1) (fun _ => witnessQuantities) t)).escrow ∧
+      (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+          { ESCBookBudgetDynamics.stocksPath witnessStocks
+              (fun _ => 1) (fun _ => witnessQuantities) t with
+            escrow := 0 }).cash
+        = (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+            (ESCBookBudgetDynamics.stocksPath witnessStocks
+              (fun _ => 1) (fun _ => witnessQuantities)
+              t)).cash) := by
+  have hstocks : ∀ t : ℕ,
+      (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).cash = 3 ∧
+      (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).reserve
+        = 1 ∧
+      (ESCBookBudgetDynamics.stocksPath witnessStocks
+          (fun _ => 1) (fun _ => witnessQuantities) t).escrow
+        = 2 := by
+    intro t
+    induction t with
+    | zero =>
+      refine ⟨?_, ?_, ?_⟩
+      · show witnessStocks.cash = 3
+        norm_num [witnessStocks]
+      · show witnessStocks.reserve = 1
+        norm_num [witnessStocks]
+      · show witnessStocks.escrow = 2
+        norm_num [witnessStocks]
+    | succ t ih =>
+      have hstep : ∀ s : ESCBookBudgetDynamics.DatedStocks
+            (Fin 1),
+          (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+              s).cash = s.cash ∧
+          (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+              s).reserve = s.reserve ∧
+          (ESCBookBudgetDynamics.stepStocks 1 witnessQuantities
+              s).escrow = s.escrow := by
+        intro s
+        have hnet : ESCBookBudgetDynamics.netOf
+            (ESCBookBudgetDynamics.budgetLinesOf 1
+              witnessQuantities) = 0 := by
+          norm_num [ESCBookBudgetDynamics.netOf,
+            ESCBookBudgetDynamics.budgetLinesOf, witnessQuantities]
+        refine ⟨?_, ?_, ?_⟩
+        · show s.cash + ESCBookBudgetDynamics.netOf
+              (ESCBookBudgetDynamics.budgetLinesOf 1
+                witnessQuantities) = s.cash
+          rw [hnet, add_zero]
+        · show s.reserve + witnessQuantities.reserveIn
+              - witnessQuantities.reserveDraw = s.reserve
+          norm_num [witnessQuantities]
+        · show s.escrow + witnessQuantities.escrowIn
+              - witnessQuantities.escrowOut = s.escrow
+          norm_num [witnessQuantities]
+      refine ⟨?_, ?_, ?_⟩
+      · show (ESCBookBudgetDynamics.stepStocks 1
+            witnessQuantities
+            (ESCBookBudgetDynamics.stocksPath witnessStocks
+              (fun _ => 1) (fun _ => witnessQuantities) t)).cash
+          = 3
+        rw [(hstep _).1, ih.1]
+      · show (ESCBookBudgetDynamics.stepStocks 1
+            witnessQuantities
+            (ESCBookBudgetDynamics.stocksPath witnessStocks
+              (fun _ => 1) (fun _ => witnessQuantities) t)).reserve
+          = 1
+        rw [(hstep _).2.1, ih.2.1]
+      · show (ESCBookBudgetDynamics.stepStocks 1
+            witnessQuantities
+            (ESCBookBudgetDynamics.stocksPath witnessStocks
+              (fun _ => 1) (fun _ => witnessQuantities) t)).escrow
+          = 2
+        rw [(hstep _).2.2, ih.2.2]
+  refine esc_canonical_join_PARTIAL witnessStocks (fun _ => 1)
+    (fun _ => witnessQuantities) (by norm_num [witnessStocks])
+    (by norm_num [witnessStocks]) (by norm_num [witnessStocks])
+    (fun t => ?_)
+  obtain ⟨hcash, hreserve, hescrow⟩ := hstocks t
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · norm_num [witnessQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf]
+  · rw [hreserve]
+    norm_num [witnessQuantities]
+  · rw [hcash, hreserve]
+    norm_num [witnessQuantities, ESCBookBudgetDynamics.netOf,
+      ESCBookBudgetDynamics.budgetLinesOf]
+  · rw [hescrow]
+    norm_num [witnessQuantities]
+
+/-- **Strict NEGATIVE.** Opening reserve-inside-cash hypothesis
+dropped: reserve `5` above cash `3` at the same stocks, zero
+quantities and full recognition. The reserve-inside-cash leg
+fails at date `0`. -/
+theorem reserve_drop_NEGATIVE :
+    ¬ ({ witnessStocks with reserve := 5 }.reserve
+        ≤ { witnessStocks with reserve := 5 }.cash) ∧
+      ¬ (∀ t, 0 ≤ (ESCBookBudgetDynamics.stocksPath
+            { witnessStocks with reserve := 5 } (fun _ => 1)
+            (fun _ => witnessQuantities) t).reserve ∧
+        (ESCBookBudgetDynamics.stocksPath
+            { witnessStocks with reserve := 5 } (fun _ => 1)
+            (fun _ => witnessQuantities) t).reserve
+          ≤ (ESCBookBudgetDynamics.stocksPath
+            { witnessStocks with reserve := 5 } (fun _ => 1)
+            (fun _ => witnessQuantities) t).cash) := by
+  refine ⟨by norm_num [witnessStocks], fun h => ?_⟩
+  have h0 := (h 0).2
+  norm_num [ESCBookBudgetDynamics.stocksPath, witnessStocks]
+    at h0
+
+
 end ESCCanonicalJoin
 
 #print axioms ESCCanonicalJoin.esc_canonical_join_PARTIAL
 #print axioms ESCCanonicalJoin.escrow_not_reserve_NEGATIVE
 #print axioms ESCCanonicalJoin.witness_concrete
+#print axioms ESCCanonicalJoin.headline_witness
+#print axioms ESCCanonicalJoin.reserve_drop_NEGATIVE

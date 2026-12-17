@@ -48,3 +48,5 @@ interiority as a hypothesis, honestly.
 
 **Not claimed.** That corners arise in the Class B optimum, or
 that they do not; that is interiority of the optimum, still open.
+
+Strict witness: already present in `witness_concrete`. Strict NEGATIVE: `kink_slope_two_drop_NEGATIVE` drops the slope bound at the same kink.

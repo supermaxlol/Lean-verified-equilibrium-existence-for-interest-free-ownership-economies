@@ -162,6 +162,86 @@ theorem witness_concrete :
     OwnershipShareMap.share_map_witness
   exact ⟨hV, hsimplex, hsucc, LeviesAndInheritance.levy_witness.1⟩
 
+
+/-- Concrete two-type state for the strict witness: unit stocks,
+equal shares. -/
+noncomputable def witnessState :
+    DynamicComputeEquilibriumState.DynamicState (Fin 2) Unit :=
+  ⟨1, 1, ![1 / 2, 1 / 2], fun _ => 1 / 4,
+    ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      0, 0⟩,
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+    ⟨∅, ∅, 1 / 2, 0⟩,
+    ⟨(), (), 0, 0, fun _ => [], fun _ => DisputeFinality.init⟩⟩
+
+/-- **Strict witness.** The headline applied at the witness
+parameters and constitution, issuance and levy rates `1 / 4`,
+lender `0`, equal shares, and the concrete state above. The
+simplex and floor legs are stated; the full application is in
+the proof. -/
+theorem headline_witness :
+    VotedOwnership.Simplex
+        (OwnershipShareMap.shareSuccessor
+          (OwnershipShareMap.witnessParamsOf 1)
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          ![1 / 2, 1 / 2]) ∧
+      VotedOwnership.Simplex
+        (LeviesAndInheritance.levySuccessor (1 / 4)
+          (GovernanceFeedbackAndAmendment.lamUsed
+            OwnershipShareMap.witnessConstitution ![1 / 2, 1 / 2])
+          (OwnershipShareMap.weightsOf
+            (OwnershipShareMap.witnessParamsOf 1)) (1 / 4)
+          ![1 / 2, 1 / 2]) := by
+  have h := ownership_successor_derived_kappa_PARTIAL
+    (OwnershipShareMap.witnessParamsOf 1)
+    (OwnershipShareMap.witness_valid 1 one_pos)
+    OwnershipShareMap.witnessConstitution
+    (by norm_num [OwnershipShareMap.witnessConstitution])
+    (by norm_num [OwnershipShareMap.witnessConstitution])
+    (1 / 4) (1 / 4) (by norm_num) (by norm_num) (by norm_num)
+    0 ![1 / 2, 1 / 2]
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩
+    witnessState
+    ⟨fun i => by fin_cases i <;> norm_num [witnessState],
+      by norm_num [witnessState, Fin.sum_univ_two]⟩
+  exact ⟨h.1, h.2.2.2.1⟩
+
+/-- **Strict NEGATIVE: `hτ1` dropped.** Same witness model with
+levy rate `2` in place of `1 / 4`: the levy floor leg fails at
+type `0`. The levy successor there is `5 / 8`, below the floor
+`2 / 2 = 1`. -/
+theorem levy_rate_two_drop_NEGATIVE :
+    ¬ (2 : ℝ) / (Fintype.card (Fin 2) : ℝ)
+      ≤ LeviesAndInheritance.levySuccessor (1 / 4)
+          (GovernanceFeedbackAndAmendment.lamUsed
+            OwnershipShareMap.witnessConstitution ![1 / 2, 1 / 2])
+          (OwnershipShareMap.weightsOf
+            (OwnershipShareMap.witnessParamsOf 1)) 2
+          ![1 / 2, 1 / 2] 0 := by
+  have hlam := OwnershipShareMap.share_map_witness.2.2.2.1
+  have hsucc := OwnershipShareMap.share_map_witness.2.2.2.2.2.2.2.1
+  have hlevy : LeviesAndInheritance.levySuccessor (1 / 4)
+        (GovernanceFeedbackAndAmendment.lamUsed
+          OwnershipShareMap.witnessConstitution ![1 / 2, 1 / 2])
+        (OwnershipShareMap.weightsOf
+          (OwnershipShareMap.witnessParamsOf 1)) 2
+        ![1 / 2, 1 / 2] 0 = 5 / 8 := by
+    unfold LeviesAndInheritance.levySuccessor
+      LeviesAndInheritance.levyStep
+    rw [hlam]
+    have hstep : ConstrainedShares.stepK (1 / 4) 1
+        (OwnershipShareMap.weightsOf
+          (OwnershipShareMap.witnessParamsOf 1)) ![1 / 2, 1 / 2]
+        = ![3 / 8, 5 / 8] := by
+      unfold OwnershipShareMap.shareSuccessor at hsucc
+      rwa [hlam] at hsucc
+    rw [hstep]
+    norm_num
+  rw [hlevy]
+  norm_num
+
 end OwnershipSuccessorDerivedKappa
 
 #print axioms
@@ -169,3 +249,7 @@ end OwnershipSuccessorDerivedKappa
 #print axioms
   OwnershipSuccessorDerivedKappa.successor_does_not_pin_kappa_level_NEGATIVE
 #print axioms OwnershipSuccessorDerivedKappa.witness_concrete
+
+#print axioms OwnershipSuccessorDerivedKappa.witnessState
+#print axioms OwnershipSuccessorDerivedKappa.headline_witness
+#print axioms OwnershipSuccessorDerivedKappa.levy_rate_two_drop_NEGATIVE

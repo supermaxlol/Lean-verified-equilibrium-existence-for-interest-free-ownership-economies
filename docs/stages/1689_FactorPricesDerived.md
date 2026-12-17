@@ -45,3 +45,5 @@ the compute-augmented one.
 
 **Not claimed.** Equality of the two wage concepts, or factor
 prices in the Stage 1024 economy beyond the clearing tuple.
+
+Strict witness: `headline_witness` applies the headline at the concrete binding clearing tuple. Strict NEGATIVE: `alpha_two_drop_NEGATIVE` drops `α < 1` and falsifies wage positivity.

@@ -216,6 +216,96 @@ theorem witness_concrete :
   unfold derivedM TransitionDividendLabour.dividend
   norm_num
 
+
+/-- Concrete one-type parameters for the strict witness. -/
+noncomputable def witnessPar :
+    DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 1) (Fin 1) (Fin 1) :=
+  ⟨⟨fun _ => 1, fun _ => 2, fun _ => 0, fun _ => 1 / 2, 0, 8,
+      1 / 4, 1 / 2, 1 / 2, 0, 0, 1, fun _ => 1⟩,
+    1 / 4, 1 / 2, 0, 0, 2 / 7, 2, 1, 1, fun _ => 1 / 2,
+    fun _ => 1, fun _ => 1, 0⟩
+
+/-- Concrete one-type state for the strict witness: unit stocks,
+full ownership. -/
+noncomputable def witnessState :
+    DynamicComputeEquilibriumState.DynamicState (Fin 1) Unit :=
+  ⟨1, 1, fun _ => 1, fun _ => 1 / 4,
+    ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      0, 0⟩,
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+    ⟨∅, ∅, 1 / 2, 0⟩,
+    ⟨(), (), 0, 0, fun _ => [], fun _ => DisputeFinality.init⟩⟩
+
+/-- **Strict witness.** The headline applied at one type with
+unit masses, weights and shares, wage `2`, unit return and
+capital, zero transfers, `A = 1`, `α = δ = lam = β = 1 / 2`,
+the concrete parameters and state above, `L = C = 1`, date `0`.
+The full headline conclusion is stated. -/
+theorem headline_witness :
+    (∀ i : Fin 1, TransitionDividendLabour.hours (fun _ => (2 : ℝ))
+        (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) i 0
+      = LabourAllTypes.lopt 2
+          (derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ))
+            (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ _ => (0 : ℝ)) 0 i) 1) ∧
+    (∀ i : Fin 1, 0 ≤ TransitionDividendLabour.hours
+        (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) i 0 ∧
+      TransitionDividendLabour.hours (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i)
+          (fun _ => (1 : ℝ)) i 0 < 1) ∧
+    0 ≤ TransitionDividendLabour.labourAgg (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) 0 ∧
+    TransitionDividendLabour.labourAgg (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) 0
+      ≤ ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i ∧
+    (∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+        * derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ))
+            (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ _ => (0 : ℝ)) 0 i
+      = 1 * 1 + ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+          * (fun _ _ => (0 : ℝ)) 0 i) ∧
+    (∑ i : Fin 1, witnessPar.μ i
+        * EndogenousLabourAndHours.dividendIncome witnessPar
+            witnessState 1 1 i
+      = ComputeAugmentedProduction.rentC witnessPar.A witnessPar.α
+          witnessPar.γ witnessState.K 1 1 * witnessState.K) ∧
+    ∃ Ks Ls ws rs γs : ℝ, ∃ ℓ xs ms : Fin 1 → ℝ,
+      IntegratedStationary.IsStationary (fun _ => (1 : ℝ)) ms
+          (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) 1 (1 / 2)
+          (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)) (1 / 2)
+          (1 / 2) Ks Ls ws rs γs ℓ xs ∧
+        (∀ i, ms i = (rs - 1 / 2) * (xs i * Ks)
+          / (fun _ : Fin 1 => (1 : ℝ)) i) ∧
+        (∀ i, ℓ i = LabourAllTypes.lopt ws (ms i)
+          ((fun _ : Fin 1 => (1 : ℝ)) i)) ∧
+        (1 / 2 : ℝ) * (1 - 1 / 2 + rs) = 1 :=
+  m_from_dividends_ownership_PARTIAL (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => 2) (fun _ => 1) (fun _ => 1)
+    (fun _ _ => 1) (fun _ _ => 0) 1 (1 / 2) (1 / 2) (1 / 2)
+    (1 / 2) witnessPar witnessState 1 1
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ => by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num) (fun _ _ => by norm_num)
+    (by norm_num) (by norm_num) one_pos (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ => by norm_num [witnessPar])
+    ⟨fun _ => by norm_num [witnessState], by simp [witnessState]⟩
+    0 (by simp)
+
+/-- **Strict NEGATIVE: `hxsum` dropped.** Same unit data with
+share `2` in place of `1`: aggregate derived income is `2`, not
+the return on capital `1`, so the aggregate leg fails. -/
+theorem share_sum_drop_NEGATIVE :
+    ¬ (∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+        * derivedM (fun _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
+            (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ _ => (0 : ℝ)) 0 i
+      = 1 * 1 + ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+          * (fun _ _ => (0 : ℝ)) 0 i) := by
+  norm_num [derivedM, TransitionDividendLabour.dividend]
+
 end MFromDividendsOwnership
 
 #print axioms MFromDividendsOwnership.derivedM
@@ -223,3 +313,8 @@ end MFromDividendsOwnership
 #print axioms
   MFromDividendsOwnership.high_dividend_type_not_positive_hours_NEGATIVE
 #print axioms MFromDividendsOwnership.witness_concrete
+#print axioms MFromDividendsOwnership.witnessPar
+#print axioms MFromDividendsOwnership.witnessState
+
+#print axioms MFromDividendsOwnership.headline_witness
+#print axioms MFromDividendsOwnership.share_sum_drop_NEGATIVE

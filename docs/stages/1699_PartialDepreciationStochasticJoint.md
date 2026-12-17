@@ -27,3 +27,5 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 **Non-vacuity.** Concrete `α = β = δ = 1/2`.
 
 **Status: PARTIAL (COMPOSE). Stochastic partial-depreciation legs joined; identification with 1656 and derivation of supplied coordinates remain open.**
+
+Strict witness: `headline_witness` applies the headline at a concrete one-state tuple. Strict NEGATIVE: OPEN. The conclusion does not use the `θ` or price hypotheses, and exhaustion is a coefficient identity, so dropping a named hypothesis does not falsify a leg at the concrete tuple.

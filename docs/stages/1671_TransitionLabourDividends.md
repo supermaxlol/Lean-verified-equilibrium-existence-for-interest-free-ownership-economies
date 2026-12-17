@@ -44,3 +44,5 @@ aggregate labour at most total mass.
 dividends and ownership at every date, modulo named transfers and
 supplied wage/return/share paths, whose generation is Stages
 1672/1674.
+
+Strict witness: `headline_witness` applies the headline at concrete one-type data. Strict NEGATIVE: `share_sum_drop_NEGATIVE` drops the share-sum hypothesis and falsifies the aggregate income leg.

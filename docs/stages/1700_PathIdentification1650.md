@@ -27,3 +27,5 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 **Non-vacuity.** Stage 1179 labour clearing at concrete wage `2`, as in Stage 1650.
 
 **Status: PARTIAL (BRIDGE). Obstruction characterised; path identification NOT closed — a dated-share equilibrium replacing constant `e.s` is still required.**
+
+Strict witness: `headline_witness` applies the headline at a concrete one-type economy and stationary tuple. Strict NEGATIVE: `initial_capital_drop_NEGATIVE` drops the initial-capital disequality and shows the capital path is constant at stationary capital.

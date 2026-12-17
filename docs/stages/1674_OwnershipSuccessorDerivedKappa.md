@@ -48,3 +48,5 @@ Stage 1261 `levy_witness` levy successor `(1/8, 7/8)`.
 **Status: PARTIAL (BRIDGE).** The ownership successor at derived
 `κ` is characterised with simplex, floors and scale invariance.
 Pinning the level of `κ` from observables is M47.
+
+Strict witness: `headline_witness` applies the headline at witness parameters, equal shares and a concrete state. Strict NEGATIVE: `levy_rate_two_drop_NEGATIVE` drops the levy-rate bound and falsifies the levy floor leg.

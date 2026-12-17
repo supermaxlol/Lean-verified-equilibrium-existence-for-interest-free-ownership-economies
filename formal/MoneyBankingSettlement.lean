@@ -37,6 +37,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: `ret 2 1 = 1` and a pool of `5` against claims `[3, 4]` settles `5` in total.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies both headline legs at unit stocks and balances, `G = 2`, `μ = 1`, `m = 1`, date `0`, pool `5`, claims `[3, 4]`. `balance_drop_NEGATIVE` sets `m = 0`, dropping `0 < m`; the price-return equality fails. No hollow leg; money and settlement legs are separate, as stated.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -73,9 +75,35 @@ theorem witness_concrete :
   rw [settlement_waterfall_total]
   norm_num
 
+/-- **Strict witness.** Both headline legs at unit initial
+stock and population, `G = 2`, `μ = 1`, `m = 1`, date `0`,
+pool `5`, claims `[3, 4]`. -/
+theorem headline_witness :
+    EndogenousMoney.price 1 1 2 1 1 0
+        / EndogenousMoney.price 1 1 2 1 1 (0 + 1)
+      = EndogenousMoney.ret 2 1 ∧
+    (FinancingClaims.waterfall 5 [3, 4]).sum = min 5 [3, 4].sum :=
+  ⟨money_price_return 1 1 2 1 1 one_pos one_pos (by norm_num)
+    (by norm_num) one_pos 0,
+    settlement_waterfall_total 5 [3, 4]⟩
+
+/-- **Strict NEGATIVE.** Positive balance hypothesis dropped
+at `m = 0` in the same model: both prices vanish through the
+zero denominator and the price-return equality is false. -/
+theorem balance_drop_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+      EndogenousMoney.price 1 1 2 1 0 0
+          / EndogenousMoney.price 1 1 2 1 0 (0 + 1)
+        ≠ EndogenousMoney.ret 2 1 := by
+  norm_num [EndogenousMoney.price, EndogenousMoney.Mstock,
+    EndogenousMoney.Npop, EndogenousMoney.ret]
+
+
 end MoneyBankingSettlement
 
 #print axioms MoneyBankingSettlement.money_price_return
 #print axioms MoneyBankingSettlement.settlement_waterfall_total
 #print axioms MoneyBankingSettlement.money_growth_dilutes_NEGATIVE
 #print axioms MoneyBankingSettlement.witness_concrete
+#print axioms MoneyBankingSettlement.headline_witness
+#print axioms MoneyBankingSettlement.balance_drop_NEGATIVE

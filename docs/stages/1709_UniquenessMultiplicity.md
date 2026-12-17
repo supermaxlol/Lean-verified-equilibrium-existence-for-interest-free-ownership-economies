@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Stage 1028 productive ownership: hypothesis form inhabited conditional on validity.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete `witnessEconomy`. `simplex_drop_NEGATIVE` drops the validity simplex hypothesis on initial shares; the unique-equilibrium leg fails. No hollow leg in the headline; the supplied `s`, `κ`, `m` fields of the economy are named as supplied.
+
 **Status: PARTIAL (COMPOSE). Uniqueness economic/conditional, multiplicity institutional; joint-tuple uniqueness open.**

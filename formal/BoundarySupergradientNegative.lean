@@ -116,6 +116,15 @@ theorem witness_concrete :
   ⟨kink_supergradients_interval (by norm_num) (by norm_num),
     log_supergradient_interior one_pos⟩
 
+
+/-- **Strict NEGATIVE: `hd1` dropped.** Slope `2` at the same kink
+fails at `x = 0`: `0 ≤ -1` is false. -/
+theorem kink_slope_two_drop_NEGATIVE :
+    ¬ ∀ x : ℝ, 0 ≤ x → min x 1 ≤ min 1 1 + 2 * (x - 1) := by
+  intro h
+  have h0 := h 0 le_rfl
+  norm_num at h0
+
 end BoundarySupergradientNegative
 
 #print axioms
@@ -127,3 +136,5 @@ end BoundarySupergradientNegative
 #print axioms
   BoundarySupergradientNegative.kink_supergradients_interval
 #print axioms BoundarySupergradientNegative.witness_concrete
+
+#print axioms BoundarySupergradientNegative.kink_slope_two_drop_NEGATIVE

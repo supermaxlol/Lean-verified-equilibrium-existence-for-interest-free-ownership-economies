@@ -48,3 +48,5 @@ named, not closed.
 
 **Not claimed.** Tatonnement in the joint tuple, or stability at
 arbitrary adjustment speed.
+
+Strict witness: `headline_witness` applies the headline at the witness market. Strict NEGATIVE: `speed_zero_drop_NEGATIVE` drops nonzero adjustment speed in the same market.

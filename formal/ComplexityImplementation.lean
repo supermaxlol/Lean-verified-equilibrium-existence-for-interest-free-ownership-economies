@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: `width 8 3 = 1` by the width formula.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `certified_bounds_bridge` on `Fin 1` with zero matrix, demand `1`, output `1`, certificates `0` and `2`. `hup_drop_NEGATIVE` drops the upper-certificate hypothesis in the same model with upper certificate `1/2`; that hypothesis and the upper-bound leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -74,9 +76,48 @@ theorem witness_concrete :
   rw [bisection_width_bridge]
   norm_num
 
+
+/-- **Strict headline witness.** Headline applied on `Fin 1` with
+zero productive matrix, demand `1`, true output `1`, lower
+certificate `0` and upper certificate `2`. -/
+theorem headline_witness :
+    (fun _ : Fin 1 => (0 : ℝ)) 0
+        ≤ (fun _ : Fin 1 => (1 : ℝ)) 0 ∧
+      (fun _ : Fin 1 => (1 : ℝ)) 0
+        ≤ (fun _ : Fin 1 => (2 : ℝ)) 0 :=
+  certified_bounds_bridge (G := Fin 1)
+    (A := fun _ _ => 0) (c := fun _ => 1)
+    (x := fun _ => 1) (lo := fun _ => 0) (up := fun _ => 2)
+    (fun _ _ => le_refl 0)
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp [SelfReproduction.mulVec]⟩
+    (fun g => by simp [SelfReproduction.mulVec])
+    (fun g => by simp [SelfReproduction.mulVec])
+    (fun g => by simp [SelfReproduction.mulVec])
+    0
+
+/-- **Strict NEGATIVE (drop `hup`).** Same `Fin 1` model with
+upper certificate `1/2`: the upper-certificate hypothesis is
+false and the headline upper-bound leg `1 ≤ 1/2` is false. -/
+theorem hup_drop_NEGATIVE :
+    ¬ (∀ g : Fin 1,
+        SelfReproduction.mulVec (fun _ _ => (0 : ℝ))
+            (fun _ => 1 / 2) g + (fun _ => (1 : ℝ)) g
+          ≤ (fun _ => (1 / 2 : ℝ)) g) ∧
+    ¬ ((fun _ : Fin 1 => (1 : ℝ)) 0
+        ≤ (fun _ : Fin 1 => (1 / 2 : ℝ)) 0) := by
+  constructor
+  · intro h
+    have h0 := h 0
+    simp [SelfReproduction.mulVec] at h0
+    norm_num at h0
+  · norm_num
+
 end ComplexityImplementation
 
 #print axioms ComplexityImplementation.certified_bounds_bridge
 #print axioms ComplexityImplementation.bisection_width_bridge
 #print axioms ComplexityImplementation.width_positive_NEGATIVE
 #print axioms ComplexityImplementation.witness_concrete
+#print axioms ComplexityImplementation.headline_witness
+#print axioms ComplexityImplementation.hup_drop_NEGATIVE

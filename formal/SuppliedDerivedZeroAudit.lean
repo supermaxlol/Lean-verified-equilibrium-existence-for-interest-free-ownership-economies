@@ -58,6 +58,8 @@ exhibit: supplied primitives are not outputs of Stage 1028.
 **Non-vacuity.** `witness_concrete`: base witness economy, valid,
 ten components hold.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed audit headline itself at the concrete witness economy. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; `not_all_derived_NEGATIVE` is a leg of the headline, not a drop. Hollow legs: `residualCount = 12` is a `decide` evaluation of the stage's own residual list definition, and `isDerived` is constantly `false` by definition, so the residual legs are PARTIAL audit bookkeeping, not derived economics.
+
 **Status: PARTIAL (audit). Zero target not met on current evidence.**
 -/
 

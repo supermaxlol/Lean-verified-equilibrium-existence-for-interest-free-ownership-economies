@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness tuple with kernel membership from maximality. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state; the infinite path leg is then false. No hollow leg: the price and simplex legs inside the finite-horizon part come from the base tuple fields and domain membership, named here as base-supplied structure content.
+
 **Status: PARTIAL (COMPOSE). Existence kernel-selected; unconditional existence not claimed.**

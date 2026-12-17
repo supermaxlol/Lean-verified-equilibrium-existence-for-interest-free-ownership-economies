@@ -128,9 +128,55 @@ theorem witness_concrete :
         (fun _ : Fin 1 => (1 / 4 : ℝ)) :=
   witness_clearing.1
 
+
+/-- **Strict witness.** The headline applied at `A = 2`,
+`α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`, unit input price and
+requirement, and capacity `1 / 4`. The full headline conclusion
+is stated. -/
+theorem headline_witness :
+    ∃ p C : ℝ, JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ≤ p ∧
+      ((p = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧ C ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+        (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < p ∧ C = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j)) ∧
+      ∀ p' C' : ℝ,
+        (∃ w' r' cons' invG' Mh' : ℝ, ∃ x' : Fin 1 → ℝ,
+          FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 / 4 : ℝ)) w' r' p' C' cons' invG' Mh' x') →
+        p = p' ∧ C = C' :=
+  compute_price_general 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) one_pos one_pos (by norm_num) (by norm_num)
+    (by rw [witness_unit_cost]; norm_num)
+    (fun _ => by norm_num) (by simp)
+
+/-- **Strict NEGATIVE: `hbind` dropped.** At capacity `1`, equal
+to firm demand at unit cost, there is no scarcity price above
+unit cost clearing capacity `1`. Demand there is `(1 / p) ^ 2`,
+below `1` for `p > 1`. -/
+theorem capacity_one_drop_NEGATIVE :
+    ¬ ∃! p : ℝ, JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < p ∧
+      FirmOptimalComputeDemand.Cstar 2 (1 / 4) (1 / 2) 1 1 p
+        = ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j := by
+  rintro ⟨p, ⟨hp, hC⟩, -⟩
+  rw [witness_unit_cost] at hp
+  have hCstar : FirmOptimalComputeDemand.Cstar 2 (1 / 4) (1 / 2)
+      1 1 p = (1 / p) ^ 2 := by
+    norm_num [FirmOptimalComputeDemand.Cstar,
+      FirmOptimalComputeDemand.base]
+  rw [hCstar] at hC
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    one_smul] at hC
+  have hp0 : (0 : ℝ) < p := by linarith
+  have hlt : (1 / p) ^ 2 < 1 := by
+    rw [sq_lt_one_iff_abs_lt_one, abs_of_pos (by positivity)]
+    rw [div_lt_one hp0]
+    exact hp
+  linarith
+
 end ComputePriceGeneral
 
 #print axioms ComputePriceGeneral.compute_price_general
 #print axioms ComputePriceGeneral.scarcity_price_unique
 #print axioms ComputePriceGeneral.pin_not_general_NEGATIVE
 #print axioms ComputePriceGeneral.witness_concrete
+
+#print axioms ComputePriceGeneral.headline_witness
+#print axioms ComputePriceGeneral.capacity_one_drop_NEGATIVE

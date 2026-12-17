@@ -59,6 +59,8 @@ a price, so selection cannot be read off multiplicity alone.
 agents, payoffs `10` at all-stay against `13` at all-leave, both
 equilibria, sum ranking `30 < 39`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at three agents, `vA = 10`, exit cost `1`, `vB m = 8 + 2m`. `full_coordination_drop_NEGATIVE` raises `vA` to `20`, dropping the full-coordination inequality; all-leave no longer Pareto-dominates all-stay. No hollow leg; the Pareto criterion is chosen explicitly as stated.
+
 **Status: PARTIAL (BRIDGE).** Ranked multiplicity is proved inside
 the coordination regime under an explicit criterion; selection and
 joint-tuple ranking remain open, and cross-regime ranking without
@@ -131,6 +133,42 @@ theorem witness_concrete :
   simp_rw [h10, h13]
   norm_num [Finset.sum_const, Finset.card_univ]
 
+/-- **Strict witness.** The headline at three agents,
+`vA = 10`, exit cost `1`, `vB m = 8 + 2m`. -/
+theorem headline_witness :
+    CoordinationLockIn.Equilibrium (I := Fin 3) 10 1
+        (fun m => 8 + 2 * (m : ℝ)) (fun _ => false) ∧
+    CoordinationLockIn.Equilibrium (I := Fin 3) 10 1
+        (fun m => 8 + 2 * (m : ℝ)) (fun _ => true) ∧
+    WelfareComparison.ParetoDominates (ι := Fin 3)
+      (CoordinationLockIn.payoff (I := Fin 3) 10 1
+        (fun m => 8 + 2 * (m : ℝ)) (fun _ => true))
+      (CoordinationLockIn.payoff (I := Fin 3) 10 1
+        (fun m => 8 + 2 * (m : ℝ)) (fun _ => false)) ∧
+    (∑ i, CoordinationLockIn.payoff (I := Fin 3) 10 1
+        (fun m => 8 + 2 * (m : ℝ)) (fun _ => false) i)
+      < ∑ i, CoordinationLockIn.payoff (I := Fin 3) 10 1
+          (fun m => 8 + 2 * (m : ℝ)) (fun _ => true) i :=
+  pareto_ranked_multiplicity 10 1 (fun m => 8 + 2 * (m : ℝ))
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- **Strict NEGATIVE.** Full-coordination inequality dropped
+at `vA = 20` with the same exit cost and `vB`: all-leave pays
+`13` against all-stay `20`, so Pareto dominance fails. -/
+theorem full_coordination_drop_NEGATIVE :
+    ¬ ((20 : ℝ)
+        < (fun m => 8 + 2 * (m : ℝ)) (Fintype.card (Fin 3)) - 1) ∧
+      ¬ WelfareComparison.ParetoDominates (ι := Fin 3)
+        (CoordinationLockIn.payoff (I := Fin 3) 20 1
+          (fun m => 8 + 2 * (m : ℝ)) (fun _ => true))
+        (CoordinationLockIn.payoff (I := Fin 3) 20 1
+          (fun m => 8 + 2 * (m : ℝ)) (fun _ => false)) := by
+  refine ⟨by norm_num, fun hdom => ?_⟩
+  have h0 := hdom.1 0
+  norm_num [CoordinationLockIn.payoff,
+    CoordinationLockIn.switchCount, Fin.sum_univ_three] at h0
+
+
 end WelfareSelectionMultiplicityRanking
 
 #print axioms
@@ -140,3 +178,5 @@ end WelfareSelectionMultiplicityRanking
 #print axioms
   WelfareSelectionMultiplicityRanking.selection_not_canonical_NEGATIVE
 #print axioms WelfareSelectionMultiplicityRanking.witness_concrete
+#print axioms WelfareSelectionMultiplicityRanking.headline_witness
+#print axioms WelfareSelectionMultiplicityRanking.full_coordination_drop_NEGATIVE

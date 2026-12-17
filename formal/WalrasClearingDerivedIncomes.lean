@@ -100,6 +100,37 @@ theorem witness_concrete :
           (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) = 1 / 4 :=
   ⟨witness_clearing.2.2.2.1, witness_clearing.2.2.1⟩
 
+
+/-- **Strict witness.** The headline applied at the binding
+clearing tuple `A = 2`, `α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`,
+capacity `1 / 4`, price `2`, quantity `1 / 4`. -/
+theorem headline_witness :
+    (1 / 2 : ℝ) + 1 / 4
+        = (1 / 4 : ℝ) * 1 + (1 / 4 : ℝ) * 1
+          + (2 - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) ∧
+      (1 / 2 : ℝ) = (1 / 2)
+        * ComputeAugmentedProduction.Y 2 (1 / 4) (1 / 2) 1 1
+            (1 / 4) ∧
+      (1 / 4 : ℝ) * 1 + (1 / 4 : ℝ) * 1 + 2 * (1 / 4)
+        = ComputeAugmentedProduction.Y 2 (1 / 4) (1 / 2) 1 1
+            (1 / 4) ∧
+      0 < (1 / 4 : ℝ) ∧ 0 < (1 / 4 : ℝ) ∧
+      ((2 : ℝ) = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) → (1 / 2 : ℝ) + 1 / 4
+        = (1 / 4 : ℝ) * 1 + (1 / 4 : ℝ) * 1) :=
+  walras_clearing_derived_incomes 2 (1 / 4) (1 / 2) 1 1
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ)) (1 / 4) (1 / 4) 2 (1 / 4) (1 / 2) (1 / 4)
+    (1 / 2) (fun _ : Fin 1 => (1 / 4 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    one_pos one_pos (by norm_num) (by norm_num)
+    EndogenousFactorPriceClearing.witness_clearing.1
+
+/-- **Strict NEGATIVE: `hγ1` dropped.** At `γ = 2` with the same
+`A = 2`, `α = 1 / 4`, `K = L = 1`, `C = 1 / 4`, the spending leg
+`Mh = γ * Y` fails at `Mh = 1 / 2`: the right side is `1 / 4`. -/
+theorem gamma_two_drop_NEGATIVE :
+    ¬ (1 / 2 : ℝ) = 2
+      * ComputeAugmentedProduction.Y 2 (1 / 4) 2 1 1 (1 / 4) := by
+  norm_num [ComputeAugmentedProduction.Y]
+
 end WalrasClearingDerivedIncomes
 
 #print axioms
@@ -107,3 +138,6 @@ end WalrasClearingDerivedIncomes
 #print axioms
   WalrasClearingDerivedIncomes.walras_not_automatic_NEGATIVE
 #print axioms WalrasClearingDerivedIncomes.witness_concrete
+
+#print axioms WalrasClearingDerivedIncomes.headline_witness
+#print axioms WalrasClearingDerivedIncomes.gamma_two_drop_NEGATIVE

@@ -40,5 +40,7 @@ a package missing the residual list is not complete.
 
 **Non-vacuity.** All-true package; margin witness `12 - 5 = 7`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at available `12` and required `5`. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop and its conclusion holds at every pair of capacities, so no same-model drop counterexample exists. Hollow legs: the `packageComplete` conjuncts are projections of the checklist definition, and `auditMargin` is available less required by definition, so those legs are PARTIAL process bookkeeping.
+
 **Status: PARTIAL (process bridge). Package specified and assembled
 as a note; external verdict unearned.**

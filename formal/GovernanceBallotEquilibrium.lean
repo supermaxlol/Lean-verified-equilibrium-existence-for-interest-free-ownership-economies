@@ -51,6 +51,8 @@ do not select a unique adoption rule.
 **Non-vacuity.** Concrete admissible ballot data at equal derived
 weights `![1/2, 1/2]`, quota `1/2`, zero payoff, discount `1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline on the stationary witness parameters with constitution floor `0`, issuance `1/4`, unit shares, quotas `1/2`, identity proposal, zero payoff, discount `1/2`. `discount_drop_NEGATIVE` sets discount `2` and payoff bound `1`, dropping `discount < 1`; the value-bound leg is unsatisfiable. No hollow leg; quotas, proposal, payoff and discount are supplied as stated.
+
 **Status: PARTIAL (COMPOSE). Ballot equilibrium at derived
 ownership-share weights; agenda/payoff/quotas supplied, no
 identification with the economic tuple claimed.**
@@ -150,6 +152,91 @@ theorem witness_concrete :
     0, le_rfl, fun c i => by norm_num⟩, rfl⟩
   fin_cases i <;> norm_num
 
+/-- **Strict witness.** The headline on the stationary witness
+parameters, constitution with floor `0`, issuance `1/4`, unit
+shares on `Fin 1`, quotas `1/2`, identity proposal on `Fin 2`,
+zero payoff, discount `1/2`, payoff bound `0`. -/
+theorem headline_witness :
+    ∃ par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1),
+      ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+          (fun _ : Fin 2 =>
+            OwnershipShareMap.shareSuccessor par
+              (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                ComputeConstitutionalAmendments.Constitution)
+              (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+          (fun _ => 1 / 2) id (fun _ _ => 0) (1 / 2),
+        ∃ μ : Fin 2 → ℝ, MarkovStationary.Law μ ∧
+          InvariantLaws.Stationary
+            (MarkovGovernance.kernelOf id eq.p) μ ∧
+          (∀ c i, |eq.V c i| ≤ 0 / (1 - 1 / 2 : ℝ)) ∧
+          ∀ c, (MarkovGovernance.BeatsG
+              (fun _ : Fin 2 =>
+                OwnershipShareMap.shareSuccessor par
+                  (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                    ComputeConstitutionalAmendments.Constitution)
+                  (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+              (fun _ => 1 / 2) eq.V (id c) c → eq.p c = 1) ∧
+            (MarkovGovernance.StatusQuoBeats
+              (fun _ : Fin 2 =>
+                OwnershipShareMap.shareSuccessor par
+                  (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                    ComputeConstitutionalAmendments.Constitution)
+                  (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+              (fun _ => 1 / 2) id eq.V c → eq.p c = 0) ∧
+            (0 < eq.p c → eq.p c < 1 →
+              ¬ MarkovGovernance.BeatsG
+                  (fun _ : Fin 2 =>
+                    OwnershipShareMap.shareSuccessor par
+                      (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                        ComputeConstitutionalAmendments.Constitution)
+                      (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+                  (fun _ => 1 / 2) eq.V (id c) c ∧
+              ¬ MarkovGovernance.StatusQuoBeats
+                  (fun _ : Fin 2 =>
+                    OwnershipShareMap.shareSuccessor par
+                      (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                        ComputeConstitutionalAmendments.Constitution)
+                      (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+                  (fun _ => 1 / 2) id eq.V c) := by
+  obtain ⟨par, V, menu, b, s0, sel, -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousDateConsistency.consistency_witness
+  refine ⟨par, ?_⟩
+  exact governance_ballot_equilibrium_PARTIAL par V
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ (by norm_num) (by norm_num)
+    (1 / 4) (by norm_num) (fun _ => 1)
+    ⟨fun _ => by norm_num, by simp⟩ (fun _ => 1 / 2) id
+    (fun _ _ => 0) (1 / 2) 0 (fun _ => le_rfl) (by norm_num)
+    (by norm_num) le_rfl (fun _ _ => by norm_num)
+
+/-- **Strict NEGATIVE.** Discount hypothesis dropped at
+discount `2` with payoff bound `1` in the same ballot model:
+the value-bound leg reads `|V| ≤ 1 / (1 - 2) = -1` and is
+unsatisfiable. -/
+theorem discount_drop_NEGATIVE :
+    ¬ (2 : ℝ) < 1 ∧
+    ∃ par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 1) (Fin 1) (Fin 1),
+      ¬ ∃ eq : MarkovGovernance.MixedStationaryVotingEquilibrium
+          (fun _ : Fin 2 =>
+            OwnershipShareMap.shareSuccessor par
+              (⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩ :
+                ComputeConstitutionalAmendments.Constitution)
+              (1 / 4) (fun _ : Fin 1 => (1 : ℝ)))
+          (fun _ => 1 / 2) id (fun _ _ => 0) 2,
+        ∃ μ : Fin 2 → ℝ, MarkovStationary.Law μ ∧
+          InvariantLaws.Stationary
+            (MarkovGovernance.kernelOf id eq.p) μ ∧
+          (∀ c i, |eq.V c i| ≤ 1 / (1 - 2 : ℝ)) := by
+  obtain ⟨par, V, menu, b, s0, sel, -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousDateConsistency.consistency_witness
+  refine ⟨by norm_num, par, ?_⟩
+  rintro ⟨eq, μ, -, -, hbound⟩
+  have h := hbound 0 0
+  norm_num at h
+  linarith [abs_nonneg (eq.V 0 0)]
+
+
 end GovernanceBallotEquilibrium
 
 #print axioms
@@ -157,3 +244,5 @@ end GovernanceBallotEquilibrium
 #print axioms
   GovernanceBallotEquilibrium.ballot_equilibrium_not_unique_NEGATIVE
 #print axioms GovernanceBallotEquilibrium.witness_concrete
+#print axioms GovernanceBallotEquilibrium.headline_witness
+#print axioms GovernanceBallotEquilibrium.discount_drop_NEGATIVE

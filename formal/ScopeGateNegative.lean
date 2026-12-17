@@ -37,6 +37,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: both regime economies valid, so the non-identification is not vacuous.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed headline statement itself at its concrete boundary objects; it has no hypothesis to discharge. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline is itself a conjunction of boundary NEGATIVE facts and has no hypothesis to drop, so no same-model drop counterexample exists. No hollow leg identified; the legs are base boundary facts, not supplied fields.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

@@ -49,3 +49,5 @@ fibre that a normalisation or an identification condition must cut.
 
 **Not claimed.** Identification of patience levels, of `par.κ`, or
 of saving fractions in any equilibrium tuple.
+
+Strict witness: `headline_witness` applies scale invariance at weights `(1, 2)`, equal shares, scale `2`. Strict NEGATIVE: `scale_zero_drop_NEGATIVE` drops the nonzero-scale hypothesis.

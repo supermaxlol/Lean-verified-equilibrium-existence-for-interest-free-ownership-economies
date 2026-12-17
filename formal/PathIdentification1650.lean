@@ -127,8 +127,142 @@ theorem witness_concrete :
     (by intro i; rw [Pi.one_apply]; norm_num)
     (by intro t i; exact le_refl 0) 0
 
+
+/-- Concrete one-type economy for the strict witness. Initial
+capital `1` differs from stationary capital `1 / 2`. -/
+noncomputable def witnessEconomy : ProductiveOwnershipEconomy (Fin 1) where
+  μ := fun _ => 1
+  φ := fun _ => 1
+  m := fun _ => 0
+  κ := fun _ => 1
+  i0 := 0
+  A := 1
+  α := 1 / 2
+  δ := 1 / 2
+  s := 1 / 2
+  lam := 1 / 2
+  g := 0
+  K0 := 1
+  x0 := fun _ => 1
+
+theorem witnessEconomy_valid : witnessEconomy.Valid where
+  hμ := fun _ => by show (0 : ℝ) ≤ 1; norm_num
+  hm := fun _ => by show (0 : ℝ) ≤ 0; norm_num
+  hφ := fun _ => by show (0 : ℝ) < 1; norm_num
+  hκ := fun _ => by show (0 : ℝ) < 1; norm_num
+  hα := by show (0 : ℝ) < 1 / 2; norm_num
+  hα1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hA := by show (0 : ℝ) < 1; norm_num
+  hm0 := by show (0 : ℝ) = 0; norm_num
+  hμ0 := by show (0 : ℝ) < 1; norm_num
+  hδ := by show (0 : ℝ) < 1 / 2; norm_num
+  hδ1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hs := by show (0 : ℝ) < 1 / 2; norm_num
+  hs1 := by show (1 : ℝ) / 2 < 1; norm_num
+  hl0 := by show (0 : ℝ) ≤ 1 / 2; norm_num
+  hl1 := by show (1 : ℝ) / 2 ≤ 1; norm_num
+  hg := by show (0 : ℝ) < 1 + 0; norm_num
+  hdg := by show (0 : ℝ) < 1 / 2 + 0; norm_num
+  hK0 := by show (0 : ℝ) < 1; norm_num
+  hx0 := ⟨fun _ => by show (0 : ℝ) ≤ 1; norm_num, by
+    simp [witnessEconomy]⟩
+
+/-- Stationary tuple at the witness economy:
+`K = L = w = r = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`. -/
+theorem witnessEconomy_stationary :
+    witnessEconomy.Stationary (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1
+      (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
+  refine ⟨by norm_num, by norm_num, fun _ => by norm_num,
+    fun _ => ?_, by simp [witnessEconomy], ?_, ?_, ?_, ?_, ?_,
+    ⟨fun _ => by norm_num, by simp⟩⟩
+  · show HouseholdPlan.Intra (1 / 2) 1 (0 + (1 / 2) * (1 / 2))
+      (1 / 2)
+    unfold HouseholdPlan.Intra
+    constructor <;> norm_num
+  · show (1 / 2 : ℝ) = FactorPrices.wage 1 (1 / 2) (1 / 2) (1 / 2)
+    unfold FactorPrices.wage
+    have hpow : (1 / 2 : ℝ) ^ (1 / 2 : ℝ)
+        * (1 / 2 : ℝ) ^ (-(1 / 2) : ℝ) = 1 := by
+      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+      norm_num
+    rw [mul_assoc ((1 - 1 / 2 : ℝ) * 1) _ _, hpow]
+    norm_num
+  · show (1 / 2 : ℝ) = FactorPrices.rent 1 (1 / 2) (1 / 2) (1 / 2)
+    unfold FactorPrices.rent
+    have hpow : (1 / 2 : ℝ) ^ ((1 / 2 : ℝ) - 1)
+        * (1 / 2 : ℝ) ^ (1 - (1 / 2 : ℝ)) = 1 := by
+      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+      norm_num
+    rw [mul_assoc ((1 / 2 : ℝ) * 1) _ _, hpow]
+    norm_num
+  · show (1 / 2 : ℝ)
+      = (1 / 2) * FactorPrices.output 1 (1 / 2) (1 / 2) (1 / 2)
+        + (1 - 1 / 2) * (1 / 2)
+    unfold FactorPrices.output
+    have hpow : (1 / 2 : ℝ) ^ (1 / 2 : ℝ)
+        * (1 / 2 : ℝ) ^ (1 - (1 / 2 : ℝ)) = 1 / 2 := by
+      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 1 / 2)]
+      norm_num
+    rw [mul_assoc (1 : ℝ) _ _, hpow]
+    norm_num
+  · norm_num [EnterpriseInvest.issueRate, EnterpriseInvest.invest,
+      witnessEconomy]
+  · funext i
+    norm_num [ConstrainedShares.stepK, VotedOwnership.issue,
+      ConstrainedShares.saveStep, witnessEconomy]
+
+/-- **Strict witness.** The headline applied at the witness
+economy, stationary tuple above, `β = 1 / 2`, zero transfers.
+The non-constancy and labour legs are stated; the full
+application is in the proof. -/
+theorem headline_witness :
+    ¬ (∀ t, IntegratedFinite.Kp witnessEconomy.μ witnessEconomy.m
+        witnessEconomy.φ witnessEconomy.A witnessEconomy.α
+        witnessEconomy.s witnessEconomy.δ witnessEconomy.K0 t
+      = witnessEconomy.K0) ∧
+    (∀ t, ∃! L : ℝ, 0 < L ∧
+      DividendHours.supply
+        (IntegratedFinite.wp witnessEconomy.μ witnessEconomy.m
+          witnessEconomy.φ witnessEconomy.A witnessEconomy.α
+          witnessEconomy.s witnessEconomy.δ witnessEconomy.K0 t)
+        witnessEconomy.μ witnessEconomy.φ
+        ((fun _ _ => (0 : ℝ)) t) L = L) := by
+  have h := path_identification1650_PARTIAL witnessEconomy
+    witnessEconomy_valid (by show (1 : ℝ) / 2 < 1; norm_num)
+    (fun _ => by norm_num [witnessEconomy])
+    witnessEconomy_stationary (by norm_num [witnessEconomy])
+    (β := 1 / 2) (by norm_num) (by norm_num)
+    (fun _ _ => 0) (fun _ _ => le_rfl)
+  exact ⟨h.2.1, h.2.2.2.2.1⟩
+
+/-- **Strict NEGATIVE: `hne` dropped.** Same economy restamped
+with initial capital `1 / 2`, equal to stationary capital: the
+capital path is constant, so the non-constancy leg fails. -/
+theorem initial_capital_drop_NEGATIVE :
+    ∀ t, IntegratedFinite.Kp witnessEconomy.μ witnessEconomy.m
+        witnessEconomy.φ witnessEconomy.A witnessEconomy.α
+        witnessEconomy.s witnessEconomy.δ (1 / 2) t = 1 / 2 := by
+  intro t
+  have hH : LabourCorners.Hyp witnessEconomy.μ witnessEconomy.m
+      witnessEconomy.φ witnessEconomy.A witnessEconomy.α
+      witnessEconomy.i0 :=
+    ⟨fun _ => by norm_num [witnessEconomy],
+      fun _ => by norm_num [witnessEconomy],
+      fun _ => by norm_num [witnessEconomy],
+      by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+      by norm_num [witnessEconomy], rfl,
+      by norm_num [witnessEconomy]⟩
+  exact (IntegratedStationary.path_constant hH
+    witnessEconomy_stationary t).1
+
 end PathIdentification1650
 
 #print axioms PathIdentification1650.path_identification1650_PARTIAL
 #print axioms PathIdentification1650.constant_share_not_owner_rule_NEGATIVE
 #print axioms PathIdentification1650.witness_concrete
+
+#print axioms PathIdentification1650.witnessEconomy
+#print axioms PathIdentification1650.witnessEconomy_valid
+#print axioms PathIdentification1650.witnessEconomy_stationary
+#print axioms PathIdentification1650.headline_witness
+#print axioms PathIdentification1650.initial_capital_drop_NEGATIVE

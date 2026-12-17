@@ -51,6 +51,8 @@ axioms (`increasing_returns_NEGATIVE`, base).
 **Non-vacuity.** `witness_concrete`: base sqrt technology, output
 `5` at `(4,9)`, degree `1 / 2`, payments `5 / 2`, residual `5 / 2`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the sqrt technology, witness marginals and input `(4, 9)`. `hray_drop_NEGATIVE` drops the ray-derivative hypothesis at the same technology and input with constant marginals `10`; that hypothesis and the residual identity leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Exhaustion/residual for general
 technology at supplied marginal products; deriving `m` and its
 identification with tuple prices remains open.**
@@ -113,8 +115,60 @@ theorem witness_concrete :
   ⟨witness_sqrt.2.2.1, witness_sqrt.2.2.2.1, witness_sqrt.2.2.2.2.2.1,
     witness_sqrt.2.2.2.2.2.2.1⟩
 
+
+/-- **Strict headline witness.** Headline applied at the base
+sqrt technology, witness marginals and witness input `(4, 9)`,
+with nonnegativity, ray derivative, positive output discharged
+from the base sqrt witness. -/
+theorem headline_witness :
+    (sqrtTechnology.output witnessInput
+        - (∑ i : Fin 2, witnessMarginal i * witnessInput i)
+      = (1 - sqrtTechnology.degree)
+          * sqrtTechnology.output witnessInput) ∧
+      0 ≤ (1 - sqrtTechnology.degree)
+          * sqrtTechnology.output witnessInput ∧
+      ((∑ i : Fin 2, witnessMarginal i * witnessInput i)
+          = sqrtTechnology.output witnessInput
+        ↔ sqrtTechnology.degree = 1) ∧
+      (sqrtTechnology.degree < 1 →
+        (∑ i : Fin 2, witnessMarginal i * witnessInput i)
+          < sqrtTechnology.output witnessInput) := by
+  have hx : ∀ i : Fin 2, 0 ≤ witnessInput i := by
+    intro i
+    fin_cases i <;> simp [witnessInput]
+  exact general_production_exhaustion_PARTIAL sqrtTechnology
+    witnessMarginal witnessInput hx
+    witness_sqrt.2.2.2.2.2.2.2.1
+    ⟨witnessInput, hx, by rw [witness_sqrt.2.2.1]; norm_num⟩
+    (by rw [witness_sqrt.2.2.1]; norm_num)
+
+/-- **Strict NEGATIVE (drop `hray`).** Same sqrt technology and
+input, but marginal vector constantly `10`: the ray-derivative
+hypothesis is false by derivative uniqueness against the base
+witness derivative, and the residual identity leg is false. -/
+theorem hray_drop_NEGATIVE :
+    ¬ HasDerivAt (fun c : ℝ =>
+        sqrtTechnology.output (fun i : Fin 2 => c * witnessInput i))
+        (∑ i : Fin 2, (fun _ => (10 : ℝ)) i * witnessInput i) 1 ∧
+    ¬ (sqrtTechnology.output witnessInput
+        - (∑ i : Fin 2, (fun _ => (10 : ℝ)) i * witnessInput i)
+      = (1 - sqrtTechnology.degree)
+          * sqrtTechnology.output witnessInput) := by
+  have hsum : (∑ i : Fin 2, (fun _ => (10 : ℝ)) i
+      * witnessInput i) = 130 := by
+    norm_num [Fin.sum_univ_two, witnessInput]
+  constructor
+  · intro h
+    have huniq := h.unique witness_sqrt.2.2.2.2.2.2.2.1
+    rw [hsum, witness_concrete.2.2.1] at huniq
+    norm_num at huniq
+  · rw [hsum, witness_concrete.1, witness_concrete.2.1]
+    norm_num
+
 end GeneralProduction
 
 #print axioms GeneralProduction.general_production_exhaustion_PARTIAL
 #print axioms GeneralProduction.factor_shares_not_pinned_NEGATIVE
 #print axioms GeneralProduction.witness_concrete
+#print axioms GeneralProduction.headline_witness
+#print axioms GeneralProduction.hray_drop_NEGATIVE

@@ -40,4 +40,6 @@ gate however complete the rest of the checklist is.
 predicate -- a satisfiability witness for the specification only,
 explicitly not an empirical claim.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed gate headline itself. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; the stopped gate leg is inside the headline. Hollow legs: the `gatePass` conjuncts are projections of the checklist definition, so those legs are PARTIAL process bookkeeping and the empirical scope remains stopped.
+
 **Status: PARTIAL (process gate, stopped). No empirical claim.**

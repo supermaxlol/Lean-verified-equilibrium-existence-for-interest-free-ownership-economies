@@ -32,6 +32,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete regime witness `γ = lam = 1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete final-assumptions witness, where `γ = 1/4` and `lam = 0`. `gamma_drop_NEGATIVE` replaces `γ` by `-1`, dropping `0 < γ`; the successor simplex leg fails. Hollow legs named: `0 < A.γ`, `0 ≤ A.lam` and `A.lam < 1` are field projections of the supplied assumptions structure, and `A.lam` does not enter the successor leg.
+
 **Status: PARTIAL (BRIDGE). Not a release; process gates and 1656/1700/1712 residuals remain.**
 -/
 
@@ -79,8 +81,50 @@ theorem witness_concrete :
   refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num,
     by norm_num⟩
 
+/-- **Strict witness.** The headline at the concrete
+final-assumptions witness with `γ = 1/4` and `lam = 0`. -/
+theorem headline_witness :
+    ∃ A : FinalCapstone.FinalAssumptions (S := Fin 2)
+        (I := Fin 2) (κ := Fin 1) (J := Fin 1) (P := Unit)
+        (SG := Fin 2) (G := Fin 3),
+      A.γ = 1 / 4 ∧ A.lam = 0 ∧
+      0 < A.γ ∧ 0 ≤ A.lam ∧ A.lam < 1 ∧
+      VotedOwnership.Simplex
+          (OwnershipShareMap.shareSuccessor A.own.par A.own.con
+            A.γ A.own.x0) ∧
+      ∀ i, (1 - GovernanceFeedbackAndAmendment.lamUsed
+              A.own.con A.own.x0) * A.γ
+            / (Fintype.card (Fin 2) : ℝ) / (1 + A.γ)
+            ≤ OwnershipShareMap.shareSuccessor A.own.par
+              A.own.con A.γ A.own.x0 i := by
+  obtain ⟨A, -, -, -, -, -, -, hγ, hlam, -, -⟩ :=
+    FinalCapstone.final_assumptions_witness
+  exact ⟨A, hγ, hlam, release_bridge1665_PARTIAL A⟩
+
+/-- **Strict NEGATIVE.** Positivity of `γ` dropped at the same
+witness assumptions: at `γ = -1` the successor shares all
+vanish through the zero denominator, so the simplex leg of the
+headline conclusion is false. -/
+theorem gamma_drop_NEGATIVE :
+    ∃ A : FinalCapstone.FinalAssumptions (S := Fin 2)
+        (I := Fin 2) (κ := Fin 1) (J := Fin 1) (P := Unit)
+        (SG := Fin 2) (G := Fin 3),
+      A.γ = 1 / 4 ∧ ¬ (0 : ℝ) < -1 ∧
+        ¬ VotedOwnership.Simplex
+          (OwnershipShareMap.shareSuccessor A.own.par A.own.con
+            (-1) A.own.x0) := by
+  obtain ⟨A, -, -, -, -, -, -, hγ, -, -, -⟩ :=
+    FinalCapstone.final_assumptions_witness
+  refine ⟨A, hγ, by norm_num, fun hsimplex => ?_⟩
+  have hsum := hsimplex.2
+  simp [OwnershipShareMap.shareSuccessor,
+    ConstrainedShares.stepK, VotedOwnership.issue] at hsum
+
+
 end ReleaseBridge1665
 
 #print axioms ReleaseBridge1665.release_bridge1665_PARTIAL
 #print axioms ReleaseBridge1665.release_bridge_boundary_NEGATIVE
 #print axioms ReleaseBridge1665.witness_concrete
+#print axioms ReleaseBridge1665.headline_witness
+#print axioms ReleaseBridge1665.gamma_drop_NEGATIVE

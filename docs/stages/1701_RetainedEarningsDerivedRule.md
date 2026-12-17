@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete retention optimum at stated numbers.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `κ = 1/2`, `I = 3/2`, `T = 2`, surplus `3`, top-up `1`, minimum retained `1`. `bound_drop_NEGATIVE` drops the surplus bound at surplus `2` in the same model. No hollow leg: every conclusion leg is produced by the two base theorems.
+
 **Status: PARTIAL (COMPOSE). Retained rule derived as split; insertion into the common 1656 tuple not proved.**

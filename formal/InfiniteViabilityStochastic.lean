@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness (Stage 1324).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the kernel witness tuple and the concrete `witnessStochGE` economy. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state; the infinite path leg is then false. Hollow/disconnected legs named: the viability path and the stochastic exhaustion leg concern unidentified tuples, and `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE). Infinite viability and stochastic clearing joined, not identified.**
 -/
 
@@ -103,8 +105,138 @@ theorem witness_concrete :
           (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+/-- Concrete stochastic economy for the strict witness: one
+shock state, one household type, unit stocks on every history,
+`α = β = δ = 1/2`, `γ = δc = 1/4`. -/
+noncomputable def witnessStochGE :
+    StochasticWorkerOwnerGEPartialDepreciation.StochGE
+      (Fin 1) (Fin 1) where
+  tech :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      A := fun _ => 1
+      hA := fun _ => by norm_num
+      δw := fun _ => 1 / 4
+      δr := fun _ => 0
+      δo := fun _ => 0
+      hδ := fun _ => by norm_num }
+  demand :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      e := fun _ => 1
+      he := fun _ => by norm_num }
+  α := 1 / 2
+  γ := 1 / 4
+  β := 1 / 2
+  δ := 1 / 2
+  δc := 1 / 4
+  K0 := 1
+  H :=
+    { ℓ := fun _ => 1
+      k0 := fun _ => 1
+      ℓ_nonneg := fun _ => by norm_num
+      k0_nonneg := fun _ => by norm_num
+      has := fun _ => Or.inl (by norm_num)
+      ℓ_sum := by simp
+      k0_sum := by simp }
+  K := fun _ _ => 1
+  Kc := fun _ _ => 1
+  L := fun _ _ => 1
+  C := fun _ _ => 1
+
+/-- **Strict witness.** The headline at the kernel witness tuple
+and `witnessStochGE`, with `θ = 1/2` and `p = 1`. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection
+            (Fin 1)),
+        state 0 = s0 ∧
+        ∀ t : ℕ,
+          state t ∈ InvariantDomainAndTruncation.InvariantStates
+              (P := Unit) par menu b ∧
+          EndogenousDateConsistency.DerivedRegime (P := Unit)
+            par b (state t) (sel t) ∧
+          EndogenousFiniteHorizonExistence.Step' (P := Unit) par
+            (sel t) (state t) (state (t + 1))) ∧
+      (∀ h t,
+          ComputeAugmentedProduction.rentC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.K h t
+          + ComputeAugmentedProduction.wageC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.L h t
+          + ComputeAugmentedProduction.rC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.C h t
+          = StochasticWorkerOwnerGEPartialDepreciation.outPath
+              witnessStochGE h t) := by
+  obtain ⟨par, menu, b, s0, hs0, -, -, -⟩ :=
+    WholeDomainSuccessorClosure.kernel_nonempty_witness
+  exact ⟨par, menu, b, s0,
+    infinite_viability_stochastic_PARTIAL par menu b s0 hs0
+      witnessStochGE (θ := 1 / 2) (p := 1) (by norm_num)
+      (by norm_num) (by norm_num)
+      (fun _ _ => by norm_num [witnessStochGE])
+      (fun _ _ => by norm_num [witnessStochGE])
+      (fun _ _ => by norm_num [witnessStochGE])⟩
+
+/-- **Strict NEGATIVE.** Kernel membership dropped at the
+zero-hours state in the witness economy: no infinite derived
+path starts there, so the headline path leg is false. -/
+theorem kernel_drop_NEGATIVE :
+    WholeDomainSuccessorClosure.zeroHoursState ∉
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+      ¬ ∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection
+            (Fin 1)),
+        state 0 = WholeDomainSuccessorClosure.zeroHoursState ∧
+        ∀ t : ℕ,
+          state t ∈ InvariantDomainAndTruncation.InvariantStates
+              (P := Unit)
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessMenu
+              EndogenousDateConsistency.witnessBounds ∧
+          EndogenousDateConsistency.DerivedRegime (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessBounds
+            (state t) (sel t) ∧
+          EndogenousFiniteHorizonExistence.Step' (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            (sel t) (state t) (state (t + 1)) := by
+  refine ⟨feasible_not_selected_NEGATIVE.1, fun hpath => ?_⟩
+  exact feasible_not_selected_NEGATIVE.1
+    ((WholeDomainSuccessorClosure.mem_kernel_iff_path (P := Unit)
+      EndogenousFiniteHorizonExistence.stationaryParams
+      EndogenousDateConsistency.witnessMenu
+      EndogenousDateConsistency.witnessBounds
+      WholeDomainSuccessorClosure.zeroHoursState).mpr hpath)
+
+
 end InfiniteViabilityStochastic
 
 #print axioms InfiniteViabilityStochastic.infinite_viability_stochastic_PARTIAL
 #print axioms InfiniteViabilityStochastic.feasible_not_selected_NEGATIVE
 #print axioms InfiniteViabilityStochastic.witness_concrete
+#print axioms InfiniteViabilityStochastic.witnessStochGE
+#print axioms InfiniteViabilityStochastic.headline_witness
+#print axioms InfiniteViabilityStochastic.kernel_drop_NEGATIVE

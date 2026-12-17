@@ -46,6 +46,8 @@ at the same price and aggregate quantity (base
 **Non-vacuity.** Identical-operator equilibrium exists by explicit
 witness (base `exists_entry_eq_identical`).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the identical-operator equilibrium. `salvage_drop_NEGATIVE` drops the no-exit field at salvage `1`, price equal to cost; the marginal-active leg fails. Hollow legs named: inactive-zero, salvage cover and no-entry legs are `EntryEq` fields projected; only the marginal-active leg is derived in the headline proof.
+
 **Status: PARTIAL (COMPOSE). Entry/exit boundary at one supplied
 tuple characterised; general existence and in-tuple salvage
 feedback not claimed.**
@@ -98,8 +100,46 @@ theorem witness_concrete :
         (fun _ : Fin 1 => (0 : ℝ)) 1 1 A 1 1 x :=
   exists_entry_eq_identical
 
+/-- **Strict witness.** The headline at the identical-operator
+equilibrium: unit costs and capacities, zero entry and salvage,
+unit spending, horizon, price and quantity. -/
+theorem headline_witness :
+    ∃ A : Finset (Fin 2), ∃ x : Fin 2 → ℝ,
+      (∀ j ∉ A, x j = 0) ∧
+      (∀ j ∈ A, (fun _ => (0 : ℝ)) j / (1 : ℕ)
+        ≤ rent (fun _ => 1) 1 x j) ∧
+      (∀ j ∉ A, ∀ p' x',
+        DynamicOperatorMarketClearing.ClearsAt (fun _ => 1)
+            (fun i => if i ∈ insert j A then (fun _ => (1 : ℝ)) i
+              else 0)
+            (fun (_ : Fin 2) (_ : Fin 1) => (0 : ℝ))
+            (fun _ : Fin 1 => (0 : ℝ)) 1 p' 1 x' →
+          rent (fun _ => 1) p' x' j
+            ≤ (fun _ => (0 : ℝ)) j / (1 : ℕ)) ∧
+      (∀ j ∈ A, (1 : ℝ) = (fun _ => (1 : ℝ)) j →
+        (fun _ => (0 : ℝ)) j ≤ 0) := by
+  obtain ⟨A, x, hE⟩ := exists_entry_eq_identical
+  exact ⟨A, x, entry_exit_joint_PARTIAL hE (by norm_num)⟩
+
+/-- **Strict NEGATIVE.** No-exit field dropped at salvage `1`
+with price equal to unit cost and active set `{0}`: salvage
+cover fails and the marginal-active conclusion `S j ≤ 0` is
+false. -/
+theorem salvage_drop_NEGATIVE :
+    ¬ ((1 : ℝ) / (1 : ℕ)
+        ≤ rent (fun _ : Fin 2 => (1 : ℝ)) 1 ![1, 0] 0) ∧
+      ¬ (∀ j ∈ ({0} : Finset (Fin 2)),
+        (1 : ℝ) = (fun _ : Fin 2 => (1 : ℝ)) j →
+          (fun _ : Fin 2 => (1 : ℝ)) j ≤ 0) := by
+  refine ⟨by norm_num [rent], fun h => ?_⟩
+  have h0 := h 0 (by simp) rfl
+  norm_num at h0
+
+
 end EntryExitJoint
 
 #print axioms EntryExitJoint.entry_exit_joint_PARTIAL
 #print axioms EntryExitJoint.active_set_not_pinned_NEGATIVE
 #print axioms EntryExitJoint.witness_concrete
+#print axioms EntryExitJoint.headline_witness
+#print axioms EntryExitJoint.salvage_drop_NEGATIVE

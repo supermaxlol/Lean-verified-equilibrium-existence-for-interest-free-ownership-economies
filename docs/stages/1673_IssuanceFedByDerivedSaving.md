@@ -50,3 +50,5 @@ patience `(1/2, 3/4)` equal shares, derived share `1/8` at
 aggregate and household levels under the two named
 identifications. Discharging those identifications is M47; the
 grant boundary stands exactly as tabled.
+
+Strict witness: OPEN. The headline needs supplied equilibrium objects `E` and `eq` with no concrete inhabitants in the imports. Hollow leg: `par.κ = par.βi` follows from the supplied identification through the definition of `weightsOf`. The settled-share leg routes through the supplied identification `hsid`. Strict NEGATIVE: `identification_drop_NEGATIVE` drops the identification at restamped witness parameters.

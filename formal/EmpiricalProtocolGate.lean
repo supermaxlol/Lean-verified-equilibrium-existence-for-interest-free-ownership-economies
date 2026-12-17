@@ -46,6 +46,8 @@ gate however complete the rest of the checklist is.
 predicate -- a satisfiability witness for the specification only,
 explicitly not an empirical claim.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed gate headline itself. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; the stopped gate leg is inside the headline. Hollow legs: the `gatePass` conjuncts are projections of the checklist definition, so those legs are PARTIAL process bookkeeping and the empirical scope remains stopped.
+
 **Status: PARTIAL (process gate, stopped). No empirical claim.**
 -/
 
@@ -86,8 +88,22 @@ theorem witness_concrete :
     gatePass true true true true true true :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+
+/-- **Strict headline witness.** The closed gate headline
+itself; it has no hypothesis to discharge. -/
+theorem headline_witness :
+    (∀ resumed registeredProtocol directMeasurement namedFalsifiers
+        simplerModelComparison holdout : Bool,
+      gatePass resumed registeredProtocol directMeasurement
+          namedFalsifiers simplerModelComparison holdout →
+        resumed = true) ∧
+    ¬ gatePass false true true true true true ∧
+    IndependentFormalAndEmpiricalAudit.auditMargin 3 10 < 0 :=
+  empirical_protocol_gate_PARTIAL
+
 end EmpiricalProtocolGate
 
 #print axioms EmpiricalProtocolGate.empirical_protocol_gate_PARTIAL
 #print axioms EmpiricalProtocolGate.stopped_gate_NEGATIVE
 #print axioms EmpiricalProtocolGate.witness_concrete
+#print axioms EmpiricalProtocolGate.headline_witness

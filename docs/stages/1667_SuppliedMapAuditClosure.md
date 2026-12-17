@@ -49,3 +49,5 @@ not witnessed on `Fin 1`, exactly as stated.
 derives nothing. Its content is the exact starting point of M46:
 `(s, κ, m)` are inputs to Stage 1028, and Stages 1668--1676 must
 derive them or prove the obstruction.
+
+Strict witness: `headline_witness` applies the headline at a concrete two-type economy. Strict NEGATIVE: `second_type_drop_NEGATIVE` drops the second-type hypothesis on one type and falsifies the `m`-movement leg there.

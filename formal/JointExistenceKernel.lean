@@ -33,6 +33,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness tuple with kernel membership from maximality. `kernel_drop_NEGATIVE` drops kernel membership at the zero-hours state; the infinite path leg is then false. No hollow leg: the price and simplex legs inside the finite-horizon part come from the base tuple fields and domain membership, named here as base-supplied structure content.
+
 **Status: PARTIAL (COMPOSE). Existence kernel-selected; unconditional existence not claimed.**
 -/
 
@@ -112,8 +114,125 @@ theorem witness_concrete :
           (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+/-- **Strict witness.** The headline at the stationary witness
+tuple, kernel membership by maximality of the witness good set. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (∀ T : ℕ, ∃ eq :
+          DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+            (P := Unit) par menu b T,
+        eq.eq.state 0 = s0 ∧
+        ∀ t : ℕ, t < T →
+          DeterministicEndogenousEquilibrium.settlementCash par
+              (eq.eq.state t) (eq.eq.sel t)
+            = DeterministicEndogenousEquilibrium.investmentCash par
+              (eq.eq.state t) (eq.eq.sel t) ∧
+          VotedOwnership.Simplex (eq.eq.state t).x ∧
+          eq.eq.price t
+            = JointComputeFactorChoice.unitCost par.q par.a) ∧
+      ∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection
+            (Fin 1)),
+        state 0 = s0 ∧
+        ∀ t : ℕ,
+          state t ∈ InvariantDomainAndTruncation.InvariantStates
+              (P := Unit) par menu b ∧
+          EndogenousDateConsistency.DerivedRegime (P := Unit)
+            par b (state t) (sel t) ∧
+          FiniteHorizonComputeEquilibriumExistence.DateConsistency
+            par (InvariantDomainAndTruncation.truncationOf par b)
+            (EndogenousDateConsistency.ctxOf par (state t)
+              (sel t)) (state t).toDynamicState ∧
+          ComputeMarketClearingMap.ClearingSelection par
+            (InvariantDomainAndTruncation.truncationOf par b)
+            (EndogenousDateConsistency.ctxOf par (state t)
+              (sel t)) (state t).toDynamicState
+            (JointComputeFactorChoice.unitCost par.q par.a) ∧
+          EndogenousFiniteHorizonExistence.Step' (P := Unit) par
+            (sel t) (state t) (state (t + 1)) := by
+  obtain ⟨par, V, menu, b, Good, s0, sel, hGood, hs0, hbK, hbKc,
+    -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  have hs0k : s0 ∈
+      WholeDomainSuccessorClosure.SuccessorViabilityKernel
+        (P := Unit) par menu b :=
+    WholeDomainSuccessorClosure.kernel_maximal (P := Unit)
+      par menu b Good hGood hs0
+  exact ⟨par, menu, b, s0,
+    joint_existence_kernel_PARTIAL par V menu b s0 hs0k hbK hbKc⟩
+
+/-- **Strict NEGATIVE.** Kernel membership dropped at the
+zero-hours state in the witness economy: the infinite path leg
+of the headline conclusion is false there. -/
+theorem kernel_drop_NEGATIVE :
+    WholeDomainSuccessorClosure.zeroHoursState ∉
+        WholeDomainSuccessorClosure.SuccessorViabilityKernel
+          (P := Unit)
+          EndogenousFiniteHorizonExistence.stationaryParams
+          EndogenousDateConsistency.witnessMenu
+          EndogenousDateConsistency.witnessBounds ∧
+      ¬ ∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection
+            (Fin 1)),
+        state 0 = WholeDomainSuccessorClosure.zeroHoursState ∧
+        ∀ t : ℕ,
+          state t ∈ InvariantDomainAndTruncation.InvariantStates
+              (P := Unit)
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessMenu
+              EndogenousDateConsistency.witnessBounds ∧
+          EndogenousDateConsistency.DerivedRegime (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            EndogenousDateConsistency.witnessBounds
+            (state t) (sel t) ∧
+          FiniteHorizonComputeEquilibriumExistence.DateConsistency
+            EndogenousFiniteHorizonExistence.stationaryParams
+            (InvariantDomainAndTruncation.truncationOf
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessBounds)
+            (EndogenousDateConsistency.ctxOf
+              EndogenousFiniteHorizonExistence.stationaryParams
+              (state t) (sel t)) (state t).toDynamicState ∧
+          ComputeMarketClearingMap.ClearingSelection
+            EndogenousFiniteHorizonExistence.stationaryParams
+            (InvariantDomainAndTruncation.truncationOf
+              EndogenousFiniteHorizonExistence.stationaryParams
+              EndogenousDateConsistency.witnessBounds)
+            (EndogenousDateConsistency.ctxOf
+              EndogenousFiniteHorizonExistence.stationaryParams
+              (state t) (sel t)) (state t).toDynamicState
+            (JointComputeFactorChoice.unitCost
+              EndogenousFiniteHorizonExistence.stationaryParams.q
+              EndogenousFiniteHorizonExistence.stationaryParams.a) ∧
+          EndogenousFiniteHorizonExistence.Step' (P := Unit)
+            EndogenousFiniteHorizonExistence.stationaryParams
+            (sel t) (state t) (state (t + 1)) := by
+  refine ⟨feasible_not_selected_NEGATIVE.1,
+    fun ⟨state, sel, h0, hpath⟩ => ?_⟩
+  exact feasible_not_selected_NEGATIVE.1
+    ((WholeDomainSuccessorClosure.mem_kernel_iff_path (P := Unit)
+      EndogenousFiniteHorizonExistence.stationaryParams
+      EndogenousDateConsistency.witnessMenu
+      EndogenousDateConsistency.witnessBounds
+      WholeDomainSuccessorClosure.zeroHoursState).mpr
+      ⟨state, sel, h0, fun t =>
+        ⟨(hpath t).1, (hpath t).2.1,
+          (hpath t).2.2.2.2⟩⟩)
+
+
 end JointExistenceKernel
 
 #print axioms JointExistenceKernel.joint_existence_kernel_PARTIAL
 #print axioms JointExistenceKernel.feasible_not_selected_NEGATIVE
 #print axioms JointExistenceKernel.witness_concrete
+#print axioms JointExistenceKernel.headline_witness
+#print axioms JointExistenceKernel.kernel_drop_NEGATIVE

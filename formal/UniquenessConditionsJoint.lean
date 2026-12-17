@@ -45,6 +45,8 @@ distinct stationary distributions: uniqueness fails outside the
 `kstar_d` is positive and satisfies the Euler condition
 (`DepreciationGolden.kstar_d_pos`, `golden_rule_d`).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at `α = β = δ = 1/2`, `A = φ = 1`, `Lw = 0`, both candidates at the pinned stock and labour fixed point. `euler_drop_NEGATIVE` drops the Euler hypothesis at twice the pinned stock; the equality conclusion fails there. No hollow leg; candidate equality is the derived conclusion.
+
 **Status: PARTIAL (COMPOSE). Two-candidate uniqueness inside one
 economy proved; full joint-tuple uniqueness not claimed.**
 -/
@@ -96,6 +98,96 @@ theorem witness_concrete :
       (by norm_num) one_pos (by norm_num) (by norm_num)
       (by norm_num)⟩
 
+/-- **Strict witness.** The headline at `α = β = δ = 1/2`,
+`A = φ = 1`, `Lw = 0`, both candidates at the pinned stock
+`kstar_d` and its labour fixed point. -/
+theorem headline_witness :
+    (1 / 2 : ℝ) * DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+        (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2))
+      = 1 ∧
+    HolderFixedPoint.Lstar
+        (WageGrant.wage (1 / 2) 1
+          (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2)))
+        ((DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+            (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2))
+          - 1)
+          * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2))
+        1 0
+      = 0 + LabourChoice.lstar
+          (WageGrant.wage (1 / 2) 1
+            (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2)))
+          ((DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+              (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+                (1 / 2)) - 1)
+            * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2)
+            * HolderFixedPoint.Lstar
+              (WageGrant.wage (1 / 2) 1
+                (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+                  (1 / 2)))
+              ((DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+                  (DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+                    (1 / 2)) - 1)
+                * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+                  (1 / 2)) 1 0) 1 ∧
+    DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2)
+      = DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2) := by
+  set kstar := DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+    (1 / 2) with hkstar
+  have hkpos : 0 < kstar :=
+    DepreciationGolden.kstar_d_pos _ _ _ _ (by norm_num) one_pos
+      (by norm_num) (by norm_num) (by norm_num)
+  have hR : (1 / 2 : ℝ)
+      * DepreciationGolden.rgross (1 / 2) 1 (1 / 2) kstar = 1 :=
+    DepreciationGolden.golden_rule_d _ _ _ _ (by norm_num)
+      (by norm_num) one_pos (by norm_num) (by norm_num)
+      (by norm_num)
+  have hrgross : DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+      kstar = 2 := by linarith
+  have hρ : 0 ≤ (DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+      kstar - 1) * kstar := by
+    rw [hrgross]; linarith
+  have hwage : 0 < WageGrant.wage (1 / 2) 1 kstar :=
+    WageGrant.wage_pos _ _ _ (by norm_num) one_pos hkpos
+  have hL := HolderFixedPoint.fixed hwage hρ
+    (φ := (1 : ℝ)) (Lw := (0 : ℝ)) (by norm_num)
+  have hmain := joint_uniqueness_conditions_PARTIAL (1 / 2) 1
+    (1 / 2) (1 / 2) 1 0 kstar
+    (HolderFixedPoint.Lstar (WageGrant.wage (1 / 2) 1 kstar)
+      ((DepreciationGolden.rgross (1 / 2) 1 (1 / 2) kstar - 1)
+        * kstar) 1 0)
+    kstar
+    (HolderFixedPoint.Lstar (WageGrant.wage (1 / 2) 1 kstar)
+      ((DepreciationGolden.rgross (1 / 2) 1 (1 / 2) kstar - 1)
+        * kstar) 1 0)
+    (by norm_num) (by norm_num) one_pos (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hkpos hkpos hR hR
+    hL hL
+  exact ⟨hR, hL, hmain.1⟩
+
+/-- **Strict NEGATIVE.** Euler hypothesis dropped at twice the
+pinned stock in the same economy: the Euler equation fails
+there and the candidate differs from the pinned stock, so the
+headline equality conclusion is false for that pair. -/
+theorem euler_drop_NEGATIVE :
+    ¬ (1 / 2 : ℝ) * DepreciationGolden.rgross (1 / 2) 1 (1 / 2)
+        (2 * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2))
+      = 1 ∧
+    DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2)
+      ≠ 2 * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+        (1 / 2) := by
+  have hkpos : 0 < DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2)
+      (1 / 2) :=
+    DepreciationGolden.kstar_d_pos _ _ _ _ (by norm_num) one_pos
+      (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨fun hR => ?_, by linarith⟩
+  have hEq := DepreciationGolden.golden_unique_d (1 / 2) 1
+    (1 / 2) (1 / 2)
+    (2 * DepreciationGolden.kstar_d (1 / 2) 1 (1 / 2) (1 / 2))
+    (by norm_num) (by norm_num) one_pos (by norm_num)
+    (by norm_num) (by norm_num) (by linarith) hR
+  linarith
+
+
 end UniquenessConditionsJoint
 
 #print axioms
@@ -103,3 +195,5 @@ end UniquenessConditionsJoint
 #print axioms
   UniquenessConditionsJoint.equal_fractions_full_sale_not_unique_NEGATIVE
 #print axioms UniquenessConditionsJoint.witness_concrete
+#print axioms UniquenessConditionsJoint.headline_witness
+#print axioms UniquenessConditionsJoint.euler_drop_NEGATIVE

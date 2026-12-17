@@ -44,6 +44,8 @@ gap fails the closure audit even when direct lists look clean.
 
 **Non-vacuity.** `witness_concrete`: the ten distinct stage numbers.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed audit headline itself. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists. Hollow legs: `stageNumbers.Nodup` and `stageNumbers.length = 10` are `decide` evaluations of the stage's own list definition, so those legs are PARTIAL audit bookkeeping.
+
 **Status: PARTIAL (audit). Block-local duplicate-zero proved;
 programme-wide duplicate-zero uncertified on current evidence.**
 -/
@@ -77,8 +79,19 @@ theorem witness_concrete :
       1757, 1758] ∧ stageNumbers.Nodup :=
   ⟨rfl, stageNumbers_nodup⟩
 
+
+/-- **Strict headline witness.** The closed audit headline
+itself; it has no hypothesis to discharge. -/
+theorem headline_witness :
+    stageNumbers.Nodup ∧ stageNumbers.length = 10 ∧
+      GlobalAssumptionAndDependencyAudit.ledgerAuditPass
+          GlobalAssumptionAndDependencyAudit.hiddenLedger 10 = false ∧
+      ¬ ([1749, 1749] : List Nat).Nodup :=
+  duplicate_reuse_zero_audit_PARTIAL
+
 end DuplicateReuseZeroAudit
 
 #print axioms DuplicateReuseZeroAudit.duplicate_reuse_zero_audit_PARTIAL
 #print axioms DuplicateReuseZeroAudit.duplicate_stage_NEGATIVE
 #print axioms DuplicateReuseZeroAudit.witness_concrete
+#print axioms DuplicateReuseZeroAudit.headline_witness

@@ -45,6 +45,8 @@ the same data — generality does not select).
 itself — equilibria with adoption identically `0` and identically
 `1` at identical data.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the existence headline at the concrete base `cycleData` with discharged admissibility. `discount_drop_NEGATIVE` drops the admissibility discount bound at concrete `Fin 1` data with discount `1` and constant payoff `1`; no equilibrium exists there because the value equation reads `V = 1 + V`. Hollow legs: the first two dichotomy legs are structure-field projections (`adopt_of_beats` and `reject_of_beats` of the supplied equilibrium), so the dichotomy headline is PARTIAL as derivation; the existence headline is the derived leg.
+
 **Status: PARTIAL (BRIDGE). Data-general governance existence and
 dichotomy at supplied data/admissibility; derived-share ballots
 remain open.**

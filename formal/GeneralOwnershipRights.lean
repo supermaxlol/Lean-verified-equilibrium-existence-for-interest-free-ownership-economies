@@ -51,6 +51,8 @@ pure pro-rata issuance, however large `γi`.
 successor shares `(3 / 8, 5 / 8)` from `(1 / 2, 1 / 2)` at
 `γi = 1 / 4`, on the simplex.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness parameters and constitution with issuance `1/4` and shares `(1/2, 1/2)`, and the issuance leg at `γ = 1`, `lam = 1/2`, shares `(1, 0)`. `hl1_drop_NEGATIVE` drops `lam < 1` in the same issuance model at `lam = 1`; the positivity leg is false at the assetless holder. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Rule-general share rights at supplied
 constitution/issuance; derived constitution and non-share rights
 remain open.**
@@ -117,9 +119,68 @@ theorem witness_concrete :
   ⟨OwnershipShareMap.share_map_witness.2.2.2.2.2.2.2.1,
     OwnershipShareMap.share_map_witness.2.2.1⟩
 
+
+/-- **Strict headline witness.** Headline applied at the base
+witness parameters, witness constitution, issuance `1/4` and
+shares `(1/2, 1/2)`; issuance leg applied at `γ = 1`,
+`lam = 1/2`, shares `(1, 0)`. -/
+theorem headline_witness :
+    (VotedOwnership.Simplex
+        (OwnershipShareMap.shareSuccessor
+          (OwnershipShareMap.witnessParamsOf 1)
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          ![1 / 2, 1 / 2]) ∧
+      (∀ i, (1 - GovernanceFeedbackAndAmendment.lamUsed
+              OwnershipShareMap.witnessConstitution ![1 / 2, 1 / 2])
+            * (1 / 4) / (Fintype.card (Fin 2) : ℝ) / (1 + 1 / 4)
+          ≤ OwnershipShareMap.shareSuccessor
+              (OwnershipShareMap.witnessParamsOf 1)
+              OwnershipShareMap.witnessConstitution (1 / 4)
+              ![1 / 2, 1 / 2] i) ∧
+      ((0 : ℝ) < 1 / 4 →
+        GovernanceFeedbackAndAmendment.lamUsed
+            OwnershipShareMap.witnessConstitution ![1 / 2, 1 / 2]
+          < 1 →
+        ∀ i, 0 < OwnershipShareMap.shareSuccessor
+          (OwnershipShareMap.witnessParamsOf 1)
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          ![1 / 2, 1 / 2] i)) ∧
+    (VotedOwnership.Simplex
+        (VotedOwnership.issue 1 (1 / 2) ![1, 0]) ∧
+      ∀ i, 0 < VotedOwnership.issue 1 (1 / 2) ![1, 0] i) := by
+  refine ⟨?_, ?_⟩
+  · exact general_ownership_rights_PARTIAL
+      (OwnershipShareMap.witnessParamsOf 1)
+      OwnershipShareMap.share_map_witness.1
+      OwnershipShareMap.witnessConstitution
+      (by norm_num [OwnershipShareMap.witnessConstitution])
+      (by norm_num [OwnershipShareMap.witnessConstitution])
+      (1 / 4) (by norm_num) ![1 / 2, 1 / 2] witness_concrete.2
+  · exact general_issuance_rule_PARTIAL 1 (1 / 2) ![1, 0]
+      one_pos (by norm_num) (by norm_num)
+      ⟨fun i => by fin_cases i <;> norm_num,
+        by norm_num [Fin.sum_univ_two]⟩
+
+/-- **Strict NEGATIVE (drop `hl1`).** Same issuance model with
+`γ = 1`, shares `(1, 0)`, but pure pro-rata `lam = 1`: the
+hypothesis `lam < 1` is false and the positivity leg is false
+at holder `1`, who remains at `0`. -/
+theorem hl1_drop_NEGATIVE :
+    ¬ ((1 : ℝ) < 1) ∧
+    ¬ (∀ i, 0 < VotedOwnership.issue 1 1 ![1, 0] i) := by
+  refine ⟨by norm_num, ?_⟩
+  intro h
+  have h1 := h 1
+  have h0 : VotedOwnership.issue 1 1 ![1, 0] 1 = 0 :=
+    pro_rata_no_rights_NEGATIVE 1 ![1, 0] (by norm_num) 1 (by norm_num)
+  rw [h0] at h1
+  exact lt_irrefl 0 h1
+
 end GeneralOwnershipRights
 
 #print axioms GeneralOwnershipRights.general_ownership_rights_PARTIAL
 #print axioms GeneralOwnershipRights.general_issuance_rule_PARTIAL
 #print axioms GeneralOwnershipRights.pro_rata_no_rights_NEGATIVE
 #print axioms GeneralOwnershipRights.witness_concrete
+#print axioms GeneralOwnershipRights.headline_witness
+#print axioms GeneralOwnershipRights.hl1_drop_NEGATIVE

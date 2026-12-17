@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: `width 8 3 = 1` by the width formula.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `certified_bounds_bridge` on `Fin 1` with zero matrix, demand `1`, output `1`, certificates `0` and `2`. `hup_drop_NEGATIVE` drops the upper-certificate hypothesis in the same model with upper certificate `1/2`; that hypothesis and the upper-bound leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

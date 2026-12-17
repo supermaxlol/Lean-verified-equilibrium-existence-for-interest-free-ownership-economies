@@ -113,6 +113,35 @@ theorem witness_concrete :
     EndogenousPriceDiscovery.witness_concrete
   exact ⟨h1, h2, h5⟩
 
+
+/-- **Strict witness.** The headline applied at the witness
+market: demand slope `2`, supply slope `3`, adjustment speed
+`1 / 10`. -/
+theorem headline_witness :
+    (∀ p : ℝ, nextPrice witnessMarket p = p
+        ↔ p = clearingPrice witnessMarket) ∧
+      excess witnessMarket (clearingPrice witnessMarket) = 0 ∧
+      (∀ p : ℝ, excess witnessMarket p = 0
+        → p = clearingPrice witnessMarket) :=
+  clearing_is_unique_fixed_point witnessMarket
+    (by norm_num [witnessMarket]) (by norm_num [witnessMarket])
+    (by norm_num [witnessMarket])
+
+/-- **Strict NEGATIVE: `hk` dropped.** The same market with
+adjustment speed `0` fixes price `0`, which is not the clearing
+price `20`, so the fixed-point leg fails. -/
+theorem speed_zero_drop_NEGATIVE :
+    ¬ ∀ p : ℝ,
+      nextPrice { witnessMarket with adjustmentSpeed := 0 } p = p
+        ↔ p = clearingPrice
+            { witnessMarket with adjustmentSpeed := 0 } := by
+  intro h
+  have hfix : nextPrice
+      { witnessMarket with adjustmentSpeed := 0 } 0 = 0 := by
+    norm_num [nextPrice]
+  have hprice := (h 0).mp hfix
+  norm_num [clearingPrice, witnessMarket] at hprice
+
 end PriceDiscoveryFixedPoint
 
 #print axioms
@@ -121,3 +150,6 @@ end PriceDiscoveryFixedPoint
 #print axioms
   PriceDiscoveryFixedPoint.speed_destroys_discovery_NEGATIVE
 #print axioms PriceDiscoveryFixedPoint.witness_concrete
+
+#print axioms PriceDiscoveryFixedPoint.headline_witness
+#print axioms PriceDiscoveryFixedPoint.speed_zero_drop_NEGATIVE

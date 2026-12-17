@@ -46,6 +46,8 @@ one-hop audit certification, and circular justification.
 **Non-vacuity.** Kernel nonempty: the negatives coexist with an
 inhabited viability kernel.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the concrete two-type economy defined in this file, with validity discharged field by field and distinct types `0` and `1`. Strict NEGATIVE is OPEN: the second and third headline legs are unconditional, and no concrete invalid economy was found where the stationary non-uniqueness leg fails, so dropping validity or distinctness is not known to falsify a leg. No hollow leg identified in the headline conclusion.
+
 **Status: PROVED as stated (COMPOSE of negatives); proves no
 positive equilibrium claim.**
 -/
@@ -88,8 +90,71 @@ theorem witness_concrete :
   exact ⟨par, menu, b, s0, hker, hK, hKc⟩
 
 
+
+/-- Concrete two-type economy for the strict witness: equal
+masses and shares `1/2`, unit productivity and capital, and
+the same scalar parameters as the base one-type witness. -/
+noncomputable def headlineWitnessEconomy :
+    ProductiveOwnershipEconomy (Fin 2) where
+  μ := fun _ => 1 / 2
+  φ := fun _ => 1
+  m := fun _ => 0
+  κ := fun _ => 1
+  i0 := 0
+  A := 1
+  α := 1 / 2
+  δ := 1 / 2
+  s := 1 / 2
+  lam := 1 / 2
+  g := 0
+  K0 := 1
+  x0 := fun _ => 1 / 2
+
+theorem headlineWitnessEconomy_valid :
+    headlineWitnessEconomy.Valid where
+  hμ := fun _ => by norm_num [headlineWitnessEconomy]
+  hm := fun _ => by norm_num [headlineWitnessEconomy]
+  hφ := fun _ => by norm_num [headlineWitnessEconomy]
+  hκ := fun _ => by norm_num [headlineWitnessEconomy]
+  hα := by norm_num [headlineWitnessEconomy]
+  hα1 := by norm_num [headlineWitnessEconomy]
+  hA := by norm_num [headlineWitnessEconomy]
+  hm0 := by norm_num [headlineWitnessEconomy]
+  hμ0 := by norm_num [headlineWitnessEconomy]
+  hδ := by norm_num [headlineWitnessEconomy]
+  hδ1 := by norm_num [headlineWitnessEconomy]
+  hs := by norm_num [headlineWitnessEconomy]
+  hs1 := by norm_num [headlineWitnessEconomy]
+  hl0 := by norm_num [headlineWitnessEconomy]
+  hl1 := by norm_num [headlineWitnessEconomy]
+  hg := by norm_num [headlineWitnessEconomy]
+  hdg := by norm_num [headlineWitnessEconomy]
+  hK0 := by norm_num [headlineWitnessEconomy]
+  hx0 := ⟨fun _ => by norm_num [headlineWitnessEconomy], by
+    norm_num [headlineWitnessEconomy, Fin.sum_univ_two]⟩
+
+/-- **Strict headline witness.** Headline applied at the
+concrete two-type `headlineWitnessEconomy`, with validity
+discharged field by field and distinct types `0` and `1`. -/
+theorem headline_witness :
+    (∃ K L w r γ : ℝ, ∃ ℓ y y' : Fin 2 → ℝ,
+      ({ headlineWitnessEconomy with lam := 1 } :
+        ProductiveOwnershipEconomy (Fin 2)).Stationary
+          K L w r γ ℓ y ∧
+      ({ headlineWitnessEconomy with lam := 1 } :
+        ProductiveOwnershipEconomy (Fin 2)).Stationary
+          K L w r γ ℓ y' ∧
+      y ≠ y') ∧
+    GlobalAssumptionAndDependencyAudit.ledgerAuditPass
+        GlobalAssumptionAndDependencyAudit.hiddenLedger 10 = false ∧
+    ¬ ∃ (rank : Nat → Nat), rank 2 < rank 1 ∧ rank 1 < rank 2 :=
+  negative_atlas_final headlineWitnessEconomy_valid
+    (by norm_num : (0 : Fin 2) ≠ 1)
+
 end NegativeAtlasFinal
 
 #print axioms NegativeAtlasFinal.negative_atlas_final
 #print axioms NegativeAtlasFinal.cycle_no_rank_NEGATIVE
 #print axioms NegativeAtlasFinal.witness_concrete
+#print axioms NegativeAtlasFinal.headlineWitnessEconomy_valid
+#print axioms NegativeAtlasFinal.headline_witness

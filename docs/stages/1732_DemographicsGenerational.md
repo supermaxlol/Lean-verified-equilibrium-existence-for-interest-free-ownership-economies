@@ -30,6 +30,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: the threshold equivalence `netReproductionRate e < 1 ↔ fertilityRate < 1 / childSurvival` at positive fertility/survival, extracted from the base theorem.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at fertility `2`, child survival `1/2`, net reproduction rate `1`. `fertility_drop_NEGATIVE` sets fertility `-1`, dropping positivity; the positive net reproduction leg fails. Hollow leg named: the generational map is the net reproduction rate times adults by definition.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.

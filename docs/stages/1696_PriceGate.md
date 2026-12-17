@@ -50,3 +50,5 @@ price, equilibrium multiplicity, compute-market dynamics.
 
 **Not claimed.** Unconditional joint fixed point with binding
 price inside the tuple.
+
+Strict witness: `headline_witness` applies the gate at concrete clearing primitives and the witness market, stating the full conclusion. Strict NEGATIVE: `speed_zero_drop_NEGATIVE` drops nonzero adjustment speed in the same market.

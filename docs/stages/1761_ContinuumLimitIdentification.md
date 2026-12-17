@@ -64,6 +64,8 @@ not selected by stationarity alone.
 stationary law is `![1 / 2, 1 / 2]` (Stage 1195
 `two_state_closed_form` leg), so the stationary leg is inhabited.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the continuum-price leg on `Fin 1` with price set `{1}`, `ε = 1/2`, `c = 1`. `hpos_drop_NEGATIVE` drops price positivity in the same model with price set `{-1}`; the positivity hypothesis and the headline conclusion are both false. No hollow leg identified in the continuum-price conclusion.
+
 **Status: PARTIAL (BRIDGE).** The separate legs and obstructions
 are exact; continuum-limit identification is not discharged and
 must not be quoted as closed.

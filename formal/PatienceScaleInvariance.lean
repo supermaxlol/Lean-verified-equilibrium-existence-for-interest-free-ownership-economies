@@ -112,9 +112,40 @@ theorem witness_concrete :
     simp [ConstrainedShares.saveStep, Finset.sum_fin_eq_sum_range,
       Finset.sum_range_succ] <;> norm_num
 
+
+/-- **Strict witness.** The headline applied at weights `(1, 2)`,
+equal shares and scale `2`. -/
+theorem headline_witness :
+    ConstrainedShares.saveStep
+        (fun i : Fin 2 => 2 * (fun i : Fin 2 =>
+          if i = 0 then (1 : ℝ) else 2) i)
+        (fun _ => 1 / 2)
+      = ConstrainedShares.saveStep
+          (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2)
+          (fun _ => 1 / 2) :=
+  saveStep_scale_invariant _ _ (by norm_num)
+
+/-- **Strict NEGATIVE: `hc` dropped.** At scale `0` the same
+weights and shares give the zero step, not the headline step. -/
+theorem scale_zero_drop_NEGATIVE :
+    ConstrainedShares.saveStep
+        (fun i : Fin 2 => (0 : ℝ) * (fun i : Fin 2 =>
+          if i = 0 then (1 : ℝ) else 2) i)
+        (fun _ => 1 / 2)
+      ≠ ConstrainedShares.saveStep
+          (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 2)
+          (fun _ => 1 / 2) := by
+  intro h
+  have h0 := congrFun h 0
+  simp [ConstrainedShares.saveStep, Fin.sum_univ_two] at h0
+  norm_num at h0
+
 end PatienceScaleInvariance
 
 #print axioms PatienceScaleInvariance.saveStep_scale_invariant
 #print axioms PatienceScaleInvariance.saveStep_ratio
 #print axioms PatienceScaleInvariance.level_not_identified_NEGATIVE
 #print axioms PatienceScaleInvariance.witness_concrete
+
+#print axioms PatienceScaleInvariance.headline_witness
+#print axioms PatienceScaleInvariance.scale_zero_drop_NEGATIVE

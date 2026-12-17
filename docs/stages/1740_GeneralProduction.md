@@ -45,6 +45,8 @@ axioms (`increasing_returns_NEGATIVE`, base).
 **Non-vacuity.** `witness_concrete`: base sqrt technology, output
 `5` at `(4,9)`, degree `1 / 2`, payments `5 / 2`, residual `5 / 2`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the sqrt technology, witness marginals and input `(4, 9)`. `hray_drop_NEGATIVE` drops the ray-derivative hypothesis at the same technology and input with constant marginals `10`; that hypothesis and the residual identity leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE). Exhaustion/residual for general
 technology at supplied marginal products; deriving `m` and its
 identification with tuple prices remains open.**

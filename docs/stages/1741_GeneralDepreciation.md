@@ -44,5 +44,7 @@ full-depreciation constant-share rule does not generalise.
 `α = β = δ = 1 / 2`, `K / Y = 1 / 3` equals `1 / 6 = s*` by direct
 computation, and `kstar_d` at `δ = 0` is the no-depreciation stock.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies both headline legs at concrete parameters (`α = β = 1/2`, `A = 2`, `δ = 1/4`, `δ₂ = 1/2`, and unit stocks in the share leg). `hdelta_drop_NEGATIVE` reverses the depreciation order in the same model; the order hypothesis and the antitonicity leg are both false. No hollow leg identified in the headline conclusions.
+
 **Status: PARTIAL (BRIDGE). All-`δ` golden/share theory at supplied
 `δ`; endogenous depreciation remains open.**

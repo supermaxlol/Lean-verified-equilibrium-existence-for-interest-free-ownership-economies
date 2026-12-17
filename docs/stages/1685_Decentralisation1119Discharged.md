@@ -49,3 +49,5 @@ this as unconditional decentralisation overclaims by those legs.
 
 **Not claimed.** Unconditional decentralisation, Class B
 interiority, or Euler growth from planner optimality.
+
+Strict witness: `headline_witness` applies the headline at concrete zero-utility, constant-capital data. Strict NEGATIVE: `alternative_value_drop_NEGATIVE` drops the alternative-value convergence hypothesis in the same model.

@@ -67,6 +67,8 @@ honest record, acceptance fails.
 inhabited at `true = 2 / 5`, `observed = 1 / 2`, `ε = 1 / 10`, and
 the Stage 1548 honest-record witness accepts.
 
+**Strict witness/NEGATIVE (fix pass).** `witness_concrete` already applies `bounded_error_interval` concretely at true value `2/5`, observed `1/2`, tolerance `1/10`, so it is the strict witness. `error_bound_drop_NEGATIVE` drops the error bound at the same observed value and tolerance with true value `2`; the bound and the interval conclusion are both false. Hollow leg: the provenance rate conjunct of `dataset_accounting_leg` is the unfolded definition of `provenanceRate`, so that leg is PARTIAL accounting.
+
 **Status: PARTIAL (BRIDGE).** The interval and base legs are exact;
 measurement-error identification beyond the interval is not
 discharged and must not be quoted as closed.
@@ -157,6 +159,16 @@ theorem witness_concrete :
   ⟨bounded_error_interval (by norm_num),
     EvidenceRecordAndProvenance.witness_concrete⟩
 
+
+/-- **Strict NEGATIVE (drop the error bound).** Same observed
+value `1/2` and tolerance `1/10` as the witness, but true
+value `2`: the bound hypothesis is false and the headline
+interval conclusion is false. -/
+theorem error_bound_drop_NEGATIVE :
+    ¬ (|(1 / 2 : ℝ) - 2| ≤ 1 / 10) ∧
+    (2 : ℝ) ∉ Set.Icc (1 / 2 - 1 / 10) (1 / 2 + 1 / 10) := by
+  norm_num
+
 end MeasurementErrorIdentification
 
 #print axioms MeasurementErrorIdentification.bounded_error_interval
@@ -169,3 +181,4 @@ end MeasurementErrorIdentification
   MeasurementErrorIdentification.same_observed_distinct_truths_NEGATIVE
 #print axioms MeasurementErrorIdentification.provenance_rejection_NEGATIVE
 #print axioms MeasurementErrorIdentification.witness_concrete
+#print axioms MeasurementErrorIdentification.error_bound_drop_NEGATIVE

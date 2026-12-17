@@ -52,6 +52,8 @@ free.
 **Non-vacuity.** `witness_concrete`: base witness overall balance
 is `40`, and `50` after an extra inflow of `10`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at the base witness system with extra inflow `10`. `offset_drop_NEGATIVE` drops the repatriation offset in the same system and inflow; the balance moves from `40` to `50`, so the invariance leg is false. This is an offset-condition drop, since the only headline hypothesis is the positive nominal rate. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL.** The counterpart-obligation identity is exact;
 the foreign-rate, capital-supply and tuple-identification
 residuals above are not discharged.
@@ -123,8 +125,45 @@ theorem witness_concrete :
     capitalBalanceForeign, incomeReceiptsForeign,
     repatriationForeign, foreignValueOf, witnessSystem]
 
+
+/-- **Strict headline witness.** Headline applied at the base
+concrete witness system with extra inflow `10`; the positive
+nominal rate hypothesis is discharged from the witness fields. -/
+theorem headline_witness :
+    overallBalanceForeign
+        { witnessSystem with
+          investmentInflowForeign :=
+            witnessSystem.investmentInflowForeign + 10
+          repatriationHome :=
+            witnessSystem.repatriationHome
+              + witnessSystem.nominalRate * 10 }
+      = overallBalanceForeign witnessSystem :=
+  inflow_offset_by_repatriation witnessSystem
+    (by norm_num [witnessSystem])
+
+/-- **Strict NEGATIVE (drop the repatriation offset).** Same
+witness system and extra inflow `10`, without the offsetting
+repatriation rise: the overall balance moves from `40` to
+`50`, so the headline invariance leg is false. -/
+theorem offset_drop_NEGATIVE :
+    overallBalanceForeign
+        { witnessSystem with
+          investmentInflowForeign :=
+            witnessSystem.investmentInflowForeign + 10 } = 50 ∧
+    overallBalanceForeign
+        { witnessSystem with
+          investmentInflowForeign :=
+            witnessSystem.investmentInflowForeign + 10 }
+      ≠ overallBalanceForeign witnessSystem := by
+  constructor
+  · exact witness_concrete.2
+  · rw [witness_concrete.2, witness_concrete.1]
+    norm_num
+
 end ForeignInterestArbitrage
 
 #print axioms ForeignInterestArbitrage.inflow_offset_by_repatriation
 #print axioms ForeignInterestArbitrage.inflow_without_offset_NEGATIVE
 #print axioms ForeignInterestArbitrage.witness_concrete
+#print axioms ForeignInterestArbitrage.headline_witness
+#print axioms ForeignInterestArbitrage.offset_drop_NEGATIVE

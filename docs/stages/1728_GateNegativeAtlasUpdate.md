@@ -58,6 +58,8 @@ inhabited positive content — Stage 1388 witness market clears at
 `20`, and Stage 1305 witness has both equilibria with payoffs
 `10` against `13`.
 
+**Strict witness/NEGATIVE.** `concrete_atlas_witness` applies the atlas legs at concrete values: unit issuance and unequal start, equal unit ratios are excluded by the ratio leg hypothesis, witness market at price `0`, and the two exhibit legs. `ratio_drop_NEGATIVE` drops the distinct-ratio hypothesis; that leg conclusion fails. No hollow leg; legs remain separate regimes.
+
 **Status: PARTIAL gate (COMPOSE of negatives).** Proved as stated;
 it proves no positive equilibrium claim and the unconditional
 closure gate remains not passed. Survivors after 1725--1728:

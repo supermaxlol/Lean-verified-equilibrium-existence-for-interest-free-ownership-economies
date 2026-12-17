@@ -63,6 +63,8 @@ at zero speed the price never moves.
 **Non-vacuity.** `witness_concrete`: Stage 1388 witness market,
 band value `1 / 2`, revision from any start converges to `20`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the compute-price headline at the binding-regime clearing witness with price `2` and a market calibrated to `2`. `speed_band_drop_NEGATIVE` raises the witness market speed to `2/5`, so the band value is `2`, dropping the strict band hypothesis; revision from `0` does not converge to `20`. Hollow leg named: the calibration hypothesis encodes the target price and is supplied, as stated.
+
 **Status: PARTIAL.** Scalar tâtonnement convergence is proved in
 the full stability band; its application to the compute price is
 calibration-conditional, and the calibration is supplied, not
@@ -185,6 +187,79 @@ theorem witness_concrete :
     (by norm_num [witnessMarket]) (by norm_num [witnessMarket])
     (by norm_num [witnessMarket]) (by norm_num [witnessMarket]) 0
 
+/-- **Strict witness.** The compute-price headline at the
+binding clearing witness (price `2`, quantity `1/4`) and the
+market with intercept `30`, slopes `2` and `3`, supply base
+`20`, speed `1/10`, calibrated to price `2`, starting at `0`. -/
+theorem headline_witness :
+    (((2 : ℝ) = JointComputeFactorChoice.unitCost
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+        (2 - JointComputeFactorChoice.unitCost
+            (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4) = 0 ∧
+        (1 / 4 : ℝ) ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+      (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) < 2 ∧
+        (∀ j : Fin 1,
+          (fun _ : Fin 1 => (1 / 4 : ℝ)) j
+            = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+        (1 / 4 : ℝ) = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+        0 < (2 - JointComputeFactorChoice.unitCost
+            (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ))) * (1 / 4))) ∧
+      Tendsto (priceIter
+          ⟨30, 2, 20, 3, 1 / 10, 0, 0, 0, 0, 0, 0⟩ 0)
+        atTop (𝓝 2) :=
+  compute_price_tatonnement_PARTIAL 2 (1 / 4) (1 / 2) 1 1
+    (fun _ => 1) (fun _ => 1) (fun _ => 1 / 4)
+    (1 / 4) (1 / 4) 2 (1 / 4) (1 / 2) (1 / 4) (1 / 2)
+    (fun _ => 1 / 4) (by norm_num) one_pos one_pos (by norm_num)
+    EndogenousFactorPriceClearing.witness_clearing.1
+    ⟨30, 2, 20, 3, 1 / 10, 0, 0, 0, 0, 0, 0⟩
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) 0
+
+/-- **Strict NEGATIVE.** Strict band hypothesis dropped at
+speed `2/5` in the witness market, band value exactly `2`:
+the gap flips sign at magnitude `20`, so revision from `0`
+does not converge to the clearing price `20`. -/
+theorem speed_band_drop_NEGATIVE :
+    ¬ ({ witnessMarket with adjustmentSpeed := 2 / 5
+        }.adjustmentSpeed
+      * ({ witnessMarket with adjustmentSpeed := 2 / 5
+          }.demandSlope
+        + { witnessMarket with adjustmentSpeed := 2 / 5
+          }.supplySlope) < 2) ∧
+      ¬ Tendsto (priceIter
+          { witnessMarket with adjustmentSpeed := 2 / 5 } 0)
+        atTop (𝓝 20) := by
+  set m := { witnessMarket with adjustmentSpeed := 2 / 5 }
+    with hm
+  have hclear : clearingPrice m = 20 := by
+    norm_num [hm, clearingPrice, witnessMarket]
+  refine ⟨by norm_num [hm, witnessMarket], fun htend => ?_⟩
+  have hgap := (tatonnement_dynamics m (by norm_num [hm,
+    witnessMarket]) (by norm_num [hm, witnessMarket])).2.1 0
+  have hgap0 : Tendsto (fun n : ℕ => priceIter m 0 n - 20)
+      atTop (𝓝 0) := by
+    have h := htend.sub (tendsto_const_nhds (x := (20 : ℝ))
+      (f := (atTop : Filter ℕ)))
+    simpa using h
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hgap0 1 one_pos
+  have hN' := hN N le_rfl
+  have hformula := hgap N
+  rw [hclear] at hformula
+  have hfac : (1 : ℝ) - m.adjustmentSpeed
+      * (m.demandSlope + m.supplySlope) = -1 := by
+    norm_num [hm, witnessMarket]
+  rw [hfac] at hformula
+  rw [dist_zero_right, Real.norm_eq_abs] at hN'
+  have habs : |(priceIter m 0 N - 20 : ℝ)| = 20 := by
+    rw [hformula]
+    norm_num [abs_mul, abs_pow]
+  linarith
+
+
 end TatonnementComputePrice
 
 #print axioms TatonnementComputePrice.tatonnement_tendsto_clearing
@@ -194,3 +269,5 @@ end TatonnementComputePrice
   TatonnementComputePrice.calibration_not_derived_NEGATIVE
 #print axioms TatonnementComputePrice.speed_band_sharp_NEGATIVE
 #print axioms TatonnementComputePrice.witness_concrete
+#print axioms TatonnementComputePrice.headline_witness
+#print axioms TatonnementComputePrice.speed_band_drop_NEGATIVE

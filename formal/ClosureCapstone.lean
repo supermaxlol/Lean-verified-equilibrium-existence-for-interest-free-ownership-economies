@@ -35,6 +35,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Kernel nonempty witness.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness tuple, concrete `witnessStochGE` and concrete `witnessEconomy`. `simplex_drop_NEGATIVE` drops the validity simplex hypothesis on initial shares; the unique-equilibrium component fails. Hollow/disconnected legs named: kernel existence, stochastic exhaustion and the ten components concern unidentified tuples, and `θ`, `p` occur only in hypotheses.
+
 **Status: PARTIAL (COMPOSE capstone). Every gap in the headline doc remains; quoting without them overclaims.**
 -/
 
@@ -113,8 +115,158 @@ theorem witness_concrete :
           (P := Unit) par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 :=
   WholeDomainSuccessorClosure.kernel_nonempty_witness
 
+/-- Concrete stochastic economy for the strict witness: one
+shock state, one household type, unit stocks, `α = β = δ = 1/2`,
+`γ = δc = 1/4`. -/
+noncomputable def witnessStochGE :
+    StochasticWorkerOwnerGEPartialDepreciation.StochGE
+      (Fin 1) (Fin 1) where
+  tech :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      A := fun _ => 1
+      hA := fun _ => by norm_num
+      δw := fun _ => 1 / 4
+      δr := fun _ => 0
+      δo := fun _ => 0
+      hδ := fun _ => by norm_num }
+  demand :=
+    { P := fun _ _ => 1
+      hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      e := fun _ => 1
+      he := fun _ => by norm_num }
+  α := 1 / 2
+  γ := 1 / 4
+  β := 1 / 2
+  δ := 1 / 2
+  δc := 1 / 4
+  K0 := 1
+  H :=
+    { ℓ := fun _ => 1
+      k0 := fun _ => 1
+      ℓ_nonneg := fun _ => by norm_num
+      k0_nonneg := fun _ => by norm_num
+      has := fun _ => Or.inl (by norm_num)
+      ℓ_sum := by simp
+      k0_sum := by simp }
+  K := fun _ _ => 1
+  Kc := fun _ _ => 1
+  L := fun _ _ => 1
+  C := fun _ _ => 1
+
+/-- Concrete one-type economy for the strict witness. -/
+noncomputable def witnessEconomy :
+    ProductiveOwnershipEconomy (Fin 1) where
+  μ := fun _ => 1
+  φ := fun _ => 1
+  m := fun _ => 0
+  κ := fun _ => 1 / 2
+  i0 := 0
+  A := 1
+  α := 1 / 2
+  δ := 1 / 2
+  s := 1 / 2
+  lam := 1 / 2
+  g := 0
+  K0 := 1
+  x0 := fun _ => 1
+
+/-- Validity of `witnessEconomy`, field by field. -/
+theorem witnessEconomy_valid : witnessEconomy.Valid :=
+  ⟨fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    fun _ => by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    by norm_num [witnessEconomy], by norm_num [witnessEconomy],
+    ⟨fun _ => by norm_num [witnessEconomy],
+      by simp [witnessEconomy]⟩⟩
+
+/-- **Strict witness.** The headline at the stationary witness
+tuple, `witnessStochGE` and `witnessEconomy`. -/
+theorem headline_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+        (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+        (b : InvariantDomainAndTruncation.DomainBounds)
+        (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (∀ T : ℕ, ∃ eq :
+          DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+            (P := Unit) par menu b T, eq.eq.state 0 = s0) ∧
+      (∀ h t,
+          ComputeAugmentedProduction.rentC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.K h t
+          + ComputeAugmentedProduction.wageC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.L h t
+          + ComputeAugmentedProduction.rC
+              (witnessStochGE.tech.A (h t)) witnessStochGE.α
+              witnessStochGE.γ (witnessStochGE.K h t)
+              (witnessStochGE.L h t) (witnessStochGE.C h t)
+            * witnessStochGE.C h t
+          = StochasticWorkerOwnerGEPartialDepreciation.outPath
+              witnessStochGE h t) ∧
+      (EndToEnd.OutputDerived witnessEconomy ∧
+        EndToEnd.UniqueEquilibrium witnessEconomy ∧
+        EndToEnd.IssuanceFinances witnessEconomy ∧
+        EndToEnd.StationaryUnique witnessEconomy ∧
+        EndToEnd.GlobalConvergence witnessEconomy ∧
+        EndToEnd.ShareFloor witnessEconomy ∧
+        EndToEnd.PatientRamsey witnessEconomy ∧
+        EndToEnd.BalancedGrowth witnessEconomy ∧
+        EndToEnd.StationaryPlanner witnessEconomy ∧
+        EndToEnd.RepresentativePlanner witnessEconomy) := by
+  obtain ⟨par, V, menu, b, Good, s0, sel, hGood, hs0, hbK, hbKc,
+    -, -, -, -, -, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  have hs0k : s0 ∈
+      WholeDomainSuccessorClosure.SuccessorViabilityKernel
+        (P := Unit) par menu b :=
+    WholeDomainSuccessorClosure.kernel_maximal (P := Unit)
+      par menu b Good hGood hs0
+  exact ⟨par, menu, b, s0,
+    closure_capstone_PARTIAL par V menu b s0 hs0k hbK hbKc
+      witnessStochGE (θ := 1 / 2) (p := 1) (by norm_num)
+      (by norm_num) (by norm_num)
+      (fun _ _ => by norm_num [witnessStochGE])
+      (fun _ _ => by norm_num [witnessStochGE])
+      (fun _ _ => by norm_num [witnessStochGE])
+      witnessEconomy witnessEconomy_valid
+      (by norm_num [witnessEconomy])⟩
+
+/-- **Strict NEGATIVE.** Validity simplex hypothesis dropped:
+initial shares `fun _ => 2`. The unique-equilibrium component
+of the headline conclusion is false. -/
+theorem simplex_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex
+        ({ witnessEconomy with x0 := fun _ => (2 : ℝ) }.x0) ∧
+      ¬ EndToEnd.UniqueEquilibrium
+        { witnessEconomy with x0 := fun _ => (2 : ℝ) } := by
+  refine ⟨by norm_num [VotedOwnership.Simplex], fun h => ?_⟩
+  obtain ⟨K, L, w, r, γ, ℓ, x, hE, -, hx0⟩ := h.1
+  have hsum := (hE.simplex 0).2
+  rw [hx0] at hsum
+  simp at hsum
+
+
 end ClosureCapstone
 
 #print axioms ClosureCapstone.closure_capstone_PARTIAL
 #print axioms ClosureCapstone.feasible_not_selected_NEGATIVE
 #print axioms ClosureCapstone.witness_concrete
+#print axioms ClosureCapstone.witnessStochGE
+#print axioms ClosureCapstone.witnessEconomy
+#print axioms ClosureCapstone.witnessEconomy_valid
+#print axioms ClosureCapstone.headline_witness
+#print axioms ClosureCapstone.simplex_drop_NEGATIVE

@@ -58,6 +58,8 @@ does not identify the exact equilibrium value.
 **Non-vacuity.** `witness_concrete`: width `100` after `7`
 halvings is `100/128 ≤ 1`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the bisection leg at width `100`, tolerance `1`, and the certificate and iterate legs on the concrete `Fin 1` zero-matrix model. `hε_drop_NEGATIVE` drops positive tolerance at tolerance `0` in the same width model; that hypothesis and the bisection conclusion are both false. No hollow leg identified in the headline conclusions.
+
 **Status: PARTIAL.** The approximation guarantees are exact; the
 complexity-classification residual above is not discharged.
 -/
@@ -123,6 +125,60 @@ theorem witness_concrete :
   rw [CertifiedAlgorithms.bisection_width]
   norm_num
 
+
+/-- **Strict headline witness.** Bisection leg applied at
+width `100`, tolerance `1`; certificate and iterate legs
+applied on `Fin 1` with zero matrix, demand `1`, output `1`,
+certificates `0` and `2`, tolerance `2`, iterate count `3`. -/
+theorem headline_witness :
+    (∃ n : ℕ, CertifiedAlgorithms.width 100 n ≤ 1) ∧
+    ((fun _ : Fin 1 => (1 : ℝ)) 0
+          - (fun _ : Fin 1 => (0 : ℝ)) 0 ≤ 2 ∧
+        (fun _ : Fin 1 => (2 : ℝ)) 0
+          - (fun _ : Fin 1 => (1 : ℝ)) 0 ≤ 2) ∧
+    (SelfReproduction.iter (fun _ _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => 1) 3 0
+        ≤ (fun _ : Fin 1 => (1 : ℝ)) 0 ∧
+      (fun _ : Fin 1 => (1 : ℝ)) 0
+        ≤ (fun _ : Fin 1 => (2 : ℝ)) 0) := by
+  have hA : ∀ g j : Fin 1, 0 ≤ (fun _ _ => (0 : ℝ)) g j :=
+    fun _ _ => le_refl 0
+  have hP : SelfReproduction.Productive
+      (fun _ _ : Fin 1 => (0 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp [SelfReproduction.mulVec]⟩
+  have hx : ∀ g : Fin 1, (fun _ => (1 : ℝ)) g
+      = SelfReproduction.mulVec (fun _ _ => 0) (fun _ => 1) g
+        + (fun _ => (1 : ℝ)) g :=
+    fun g => by simp [SelfReproduction.mulVec]
+  have hup : ∀ g : Fin 1,
+      SelfReproduction.mulVec (fun _ _ => (0 : ℝ))
+          (fun _ => 2) g + (fun _ => (1 : ℝ)) g
+        ≤ (fun _ => (2 : ℝ)) g :=
+    fun g => by simp [SelfReproduction.mulVec]
+  refine ⟨bisection_reaches_epsilon (by norm_num) one_pos, ?_, ?_⟩
+  · exact certified_epsilon_pin (ε := 2) (c := fun _ : Fin 1 => 1)
+      (x := fun _ : Fin 1 => 1) (lo := fun _ : Fin 1 => 0)
+      (up := fun _ : Fin 1 => 2) hA hP hx
+      (fun g => by simp [SelfReproduction.mulVec]) hup
+      (fun g => by norm_num) 0
+  · exact iterate_certificate_pin (c := fun _ : Fin 1 => 1)
+      (x := fun _ : Fin 1 => 1) (up := fun _ : Fin 1 => 2) hA hP
+      (fun _ => by norm_num) hx hup 3 0
+
+/-- **Strict NEGATIVE (drop `hε`).** Same initial width `100`
+with tolerance `0`: the positive tolerance hypothesis is
+false and the bisection conclusion is false, since every
+finite width is positive. -/
+theorem hε_drop_NEGATIVE :
+    ¬ ((0 : ℝ) < 0) ∧
+    ¬ ∃ n : ℕ, CertifiedAlgorithms.width 100 n ≤ 0 := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨n, hn⟩
+  rw [CertifiedAlgorithms.bisection_width] at hn
+  have hpos : (0 : ℝ) < 100 / 2 ^ n := by positivity
+  linarith
+
 end EquilibriumComputationComplexity
 
 #print axioms
@@ -134,3 +190,5 @@ end EquilibriumComputationComplexity
 #print axioms
   EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE
 #print axioms EquilibriumComputationComplexity.witness_concrete
+#print axioms EquilibriumComputationComplexity.headline_witness
+#print axioms EquilibriumComputationComplexity.hε_drop_NEGATIVE

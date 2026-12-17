@@ -52,5 +52,7 @@ does not identify the exact equilibrium value.
 **Non-vacuity.** `witness_concrete`: width `100` after `7`
 halvings is `100/128 ≤ 1`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the bisection leg at width `100`, tolerance `1`, and the certificate and iterate legs on the concrete `Fin 1` zero-matrix model. `hε_drop_NEGATIVE` drops positive tolerance at tolerance `0` in the same width model; that hypothesis and the bisection conclusion are both false. No hollow leg identified in the headline conclusions.
+
 **Status: PARTIAL.** The approximation guarantees are exact; the
 complexity-classification residual above is not discharged.

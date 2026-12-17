@@ -60,6 +60,8 @@ explicit period bound.
 net emissions `30`, path value `590` after 3 periods, inside budget
 `600`; one further period breaches it.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the closed form at stock `500`, emissions `80`, sequestration `50`, three periods, and the return condition at the witness system. `levy_rate_drop_NEGATIVE` drops the levy rate equality condition in the damage leg at the same externality witness system with levy rate `1`; levy due no longer equals net damage. Hollow leg: the closed form is the unfolded iteration definition of `carbonPath` with supplied constant flows, so that leg is PARTIAL as climate content.
+
 **Status: PARTIAL.** Stock accumulation, damage coupling and
 irreversibility are exact as stated; the supplied-coordinate
 residual above is not discharged and must not be quoted as closed.
@@ -172,6 +174,46 @@ theorem witness_concrete :
   refine ⟨?_, ?_, ?_⟩ <;>
     norm_num [carbon_path_closed_form, witnessSystem]
 
+
+/-- **Strict headline witness.** Closed form applied at stock
+`500`, emissions `80`, sequestration `50`, three periods;
+return condition applied at the base witness system. -/
+theorem headline_witness :
+    carbonPath 500 80 50 3 = 500 + 3 * (80 - 50) ∧
+    (carbonPath witnessSystem.carbonStock witnessSystem.emissions
+          witnessSystem.sequestration 3
+        ≤ witnessSystem.carbonBudget ↔
+      3 * (witnessSystem.emissions - witnessSystem.sequestration)
+        ≤ carbonHeadroom witnessSystem) :=
+  ⟨carbon_path_closed_form 500 80 50 3,
+    return_condition witnessSystem 3⟩
+
+/-- **Strict NEGATIVE (drop the levy rate condition).** Same
+base externality witness system with levy rate lowered to
+`1`, below damage per unit `2`: the rate equality condition
+in the damage leg is false and levy due no longer equals
+net damage. -/
+theorem levy_rate_drop_NEGATIVE :
+    ({ ExternalitiesAndCommonResources.witnessSystem with
+        levyRate := 1 } :
+        ExternalitiesAndCommonResources.ExternalitySystem).levyRate
+      ≠ ({ ExternalitiesAndCommonResources.witnessSystem with
+          levyRate := 1 } :
+          ExternalitiesAndCommonResources.ExternalitySystem).damagePerUnit ∧
+    ExternalitiesAndCommonResources.levyDue
+        { ExternalitiesAndCommonResources.witnessSystem with
+          levyRate := 1 }
+      ≠ ExternalitiesAndCommonResources.netDamage
+          { ExternalitiesAndCommonResources.witnessSystem with
+            levyRate := 1 } := by
+  norm_num [ExternalitiesAndCommonResources.levyDue,
+    ExternalitiesAndCommonResources.netDamage,
+    ExternalitiesAndCommonResources.levyDueOf,
+    ExternalitiesAndCommonResources.damageOf,
+    ExternalitiesAndCommonResources.totalNetEmissions,
+    ExternalitiesAndCommonResources.netEmissionOf,
+    ExternalitiesAndCommonResources.witnessSystem]
+
 end ClimateStockCoupling
 
 #print axioms ClimateStockCoupling.carbon_path_closed_form
@@ -180,3 +222,5 @@ end ClimateStockCoupling
 #print axioms ClimateStockCoupling.breach_not_self_correcting_NEGATIVE
 #print axioms ClimateStockCoupling.positive_net_emissions_breach_eventually_NEGATIVE
 #print axioms ClimateStockCoupling.witness_concrete
+#print axioms ClimateStockCoupling.headline_witness
+#print axioms ClimateStockCoupling.levy_rate_drop_NEGATIVE

@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: the base witness system has home overall balance `45` and foreign `-45`, summing to zero.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the witness system and evaluates the mirrored zero-sum leg. `mirror_drop_NEGATIVE` raises foreign exports to `36`, dropping mirroring; overall balances then sum to `1`, not zero. Hollow leg named: balance mirroring is accounting algebra from the balance definitions.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -76,8 +78,47 @@ theorem witness_concrete :
     homeTradeBalanceForeign, foreignTradeBalanceForeign,
     homeCapitalBalanceForeign, witnessSystem]
 
+/-- **Strict witness.** The headline at the witness system,
+with the mirrored zero-sum leg evaluated. -/
+theorem headline_witness :
+    (homeOverallBalanceForeign witnessSystem
+        + foreignOverallBalanceForeign witnessSystem
+      = homeTradeBalanceForeign witnessSystem
+        + foreignTradeBalanceForeign witnessSystem) ∧
+    (witnessSystem.foreignExportsForeign
+        = witnessSystem.homeImportsForeign →
+      witnessSystem.foreignImportsForeign
+        = witnessSystem.homeExportsForeign →
+      homeOverallBalanceForeign witnessSystem
+        + foreignOverallBalanceForeign witnessSystem = 0) ∧
+    homeOverallBalanceForeign witnessSystem
+      + foreignOverallBalanceForeign witnessSystem = 0 := by
+  have h := overall_balances_mirror witnessSystem
+  exact ⟨h.1, h.2, h.2 (by norm_num [witnessSystem])
+    (by norm_num [witnessSystem])⟩
+
+/-- **Strict NEGATIVE.** Mirroring hypothesis dropped: foreign
+exports raised from `35` to `36` in the witness system. The
+overall balances then sum to `1`, so the zero-sum leg fails. -/
+theorem mirror_drop_NEGATIVE :
+    ({ witnessSystem with foreignExportsForeign := 36
+        }.foreignExportsForeign
+      ≠ { witnessSystem with foreignExportsForeign := 36
+        }.homeImportsForeign) ∧
+    homeOverallBalanceForeign
+        { witnessSystem with foreignExportsForeign := 36 }
+      + foreignOverallBalanceForeign
+        { witnessSystem with foreignExportsForeign := 36 }
+      ≠ 0 := by
+  norm_num [homeOverallBalanceForeign, foreignOverallBalanceForeign,
+    homeTradeBalanceForeign, foreignTradeBalanceForeign,
+    homeCapitalBalanceForeign, witnessSystem]
+
+
 end OpenEconomyTrade
 
 #print axioms OpenEconomyTrade.overall_balances_mirror
 #print axioms OpenEconomyTrade.surplus_is_counterpart_deficit_NEGATIVE
 #print axioms OpenEconomyTrade.witness_concrete
+#print axioms OpenEconomyTrade.headline_witness
+#print axioms OpenEconomyTrade.mirror_drop_NEGATIVE

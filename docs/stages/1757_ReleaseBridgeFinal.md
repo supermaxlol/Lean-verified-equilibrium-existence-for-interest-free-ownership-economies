@@ -36,4 +36,6 @@ the mathematical label PARTIAL regardless of gate arithmetic.
 
 **Non-vacuity.** Zero gate satisfiable; kernel nonempty witness.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at zero gate counts and the stationary parameters, witness menu and bounds. `hgate_drop_NEGATIVE` drops the gate hypothesis at counts `0, 1, 0`; the gate hypothesis and the total leg are both false. No hollow leg identified in the headline conclusion; no release is claimed.
+
 **Status: PARTIAL (BRIDGE). Not a release.**

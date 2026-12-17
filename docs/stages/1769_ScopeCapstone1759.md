@@ -67,6 +67,8 @@ review remain process gates, not Lean stages.
 
 **Non-vacuity.** The three base witness legs in the headline.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` is the closed scope capstone headline itself at its concrete base witness legs. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop, so no same-model drop counterexample exists; `not_scopeComplete_NEGATIVE` is a leg of the headline, not a drop. Hollow leg: `residualCount = 10` is a `decide` evaluation of the stage's own residual list, so that leg is PARTIAL audit bookkeeping and the capstone remains PARTIAL.
+
 **Status: PARTIAL (gate).** Honest label per residual; complete
 only as an atlas of scope survivors, not as a scope theorem. If
 1759--1768 later close in-tuple (or each is bounded by a proved

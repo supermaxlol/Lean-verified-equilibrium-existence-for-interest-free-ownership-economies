@@ -34,6 +34,8 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Entrenchment witness components.
 
+**Strict witness/NEGATIVE.** `headline_witness` is the headline itself, a concrete witness statement with no supplied hypotheses. `quota_drop_NEGATIVE` raises the quota in the non-paralysis leg from `3/4` to `1`, dropping `q < 1`; non-paralysis then fails at the same shares. No hollow leg; kernel and entrenchment legs are separate witnesses.
+
 **Status: PROVED as stated (COMPOSE of witnesses); non-vacuity only, no new equilibrium claim.**
 -/
 
@@ -59,7 +61,7 @@ theorem witness_panel :
   obtain ⟨hfloor, hsum, -, hnonpar, -, habs, -⟩ :=
     Entrenchment.entrenchment_witness
   exact ⟨WholeDomainSuccessorClosure.kernel_nonempty_witness,
-    hfloor, hsum, hnonpar, habs⟩
+    hfloor, hsum, hnonpar, habs.1⟩
 
 theorem feasible_not_selected_NEGATIVE :
     WholeDomainSuccessorClosure.zeroHoursState ∉
@@ -83,7 +85,7 @@ theorem witness_concrete :
     Entrenchment.Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) := by
   obtain ⟨hfloor, hsum, -, hnonpar, -, habs, -⟩ :=
     Entrenchment.entrenchment_witness
-  exact ⟨hfloor, hsum, hnonpar, habs⟩
+  exact ⟨hfloor, hsum, hnonpar, habs.1⟩
 
 /-- Headline witness. The headline statement itself, applied
 with no supplied evidence beyond its own proof. -/
@@ -103,9 +105,22 @@ theorem headline_witness :
     Entrenchment.NonParalysing AmendmentCycles.cycleShares (3 / 4) ∧
     Entrenchment.Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) := witness_panel
 
+/-- **Strict NEGATIVE.** Quota hypothesis `q < 1` dropped in
+the non-paralysis leg: at the same equal shares and quota `1`,
+the whole set is not decisive, since `1 * 1` is not below `1`. -/
+theorem quota_drop_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧
+      ¬ Entrenchment.NonParalysing AmendmentCycles.cycleShares 1 := by
+  refine ⟨by norm_num, ?_⟩
+  norm_num [Entrenchment.NonParalysing, VotingPower.Decisive,
+    VotingPower.weight, AmendmentCycles.cycleShares,
+    Fin.sum_univ_three]
+
+
 end WitnessPanel
 
 #print axioms WitnessPanel.witness_panel
 #print axioms WitnessPanel.feasible_not_selected_NEGATIVE
 #print axioms WitnessPanel.witness_concrete
 #print axioms WitnessPanel.headline_witness
+#print axioms WitnessPanel.quota_drop_NEGATIVE

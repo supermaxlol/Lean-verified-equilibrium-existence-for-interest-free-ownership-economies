@@ -56,6 +56,8 @@ exactly as before.
 `(1/2, 3/4)`, equal distribution, `α = δ = 1/2`, `K = Y = 1`
 (Stage 1670 witness values, recomputed from base).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the two-sector witness network, unit stocks, `A = 1`, `α = 1/2`, `γ = 1/4`, wage `1/4`, rent and compute price `1/2` and `1/4`, patience `![1/2, 3/4]` at equal distribution. `distribution_drop_NEGATIVE` drops the distribution simplex at `![1, 1]`; aggregate patience breaks the upper bound leg. Hollow leg named: consumption plus investment equals factor income by `(1 - s) + s` algebra.
+
 **Status: PARTIAL (BRIDGE restatement). Multi-sector bridge in
 derived `s` coordinates; clearing tuple and final demand still
 supplied, by the kill criterion.**

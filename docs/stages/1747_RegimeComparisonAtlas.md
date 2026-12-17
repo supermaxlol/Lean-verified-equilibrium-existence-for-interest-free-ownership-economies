@@ -42,5 +42,7 @@ with discontinuous supply no equilibrium price exists at all.
 `2 < 10 / 3 < 6` across CRS/DRS/Leontief by computation from base
 values.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the CRS versus Leontief leg at the base witness economy. `hcap_drop_NEGATIVE` drops the capacity hypothesis in the same economy with capacity `8`; the Leontief quantity leg is false there. Hollow leg: `crsPrice e = 2` is the unfolded definition `crsPrice e = e.unitCost` combined with the supplied hypothesis `e.unitCost = 2`, so that leg is PARTIAL as derivation.
+
 **Status: PARTIAL (ATLAS). Regime comparisons leg by leg; no joint
 tuple, no selection, no ranking claimed.**

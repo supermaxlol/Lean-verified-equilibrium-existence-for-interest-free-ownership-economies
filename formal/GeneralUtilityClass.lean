@@ -54,6 +54,8 @@ supergradient hypothesis.
 inequality between `a = 9` and `b = 4`, and log between `1` and `e`-free
 points `a = 2, b = 1` in inequality form.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the household headline at `β = 1/2`, utility `-(x - 1)^2`, unit return and wage, constant unit assets and consumption, zero supergradient path and zero totals. `hsg_drop_NEGATIVE` drops the supergradient hypothesis in the same budget model with convex utility `x^2` and alternative consumption `-2`; the totals are `2` and `8`, so the conclusion leg is false. No hollow leg identified in the household headline conclusion.
+
 **Status: PARTIAL (BRIDGE). General-`u` decentralisation at supplied
 supergradient path; deriving the path from `u` remains open.**
 -/
@@ -144,6 +146,79 @@ theorem witness_concrete :
     (crra_and_log_in_general_class (1 / 2) 2 1 (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)).2⟩
 
+
+/-- **Strict headline witness.** Household headline applied at
+`β = 1/2`, utility `u x = -(x - 1)^2`, return `1`, wage `1`,
+assets and alternative assets constantly `1`, supergradient path
+`0`, alternative consumption constantly `1`, and both utility
+totals `0`. Every hypothesis is discharged concretely. -/
+theorem headline_witness : (0 : ℝ) ≤ 0 :=
+  general_utility_household_PARTIAL (1 / 2) (by norm_num)
+    (fun x => -(x - 1) ^ 2) (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => 1) (fun _ => 0) (fun _ => 1)
+    rfl (fun _ => by norm_num)
+    (fun t => by simp [RamseyDecentral.hcons])
+    (fun t => by simp [RamseyDecentral.hcons])
+    (fun _ => le_refl 0) (fun _ => by norm_num)
+    (by simp) 0 0 (by simp [RamseyDecentral.hcons]) (by simp)
+
+/-- **Strict NEGATIVE (drop `hsg`).** Same discount, return, wage
+and asset paths, but convex utility `u x = x^2` and alternative
+consumption constantly `-2`, which satisfies the budget bound.
+The supergradient hypothesis is false. The utility totals are
+`2` and `8`, so the headline conclusion `8 ≤ 2` is false. -/
+theorem hsg_drop_NEGATIVE :
+    (¬ ∀ t : ℕ, (fun x : ℝ => x ^ 2) ((fun _ => (-2 : ℝ)) t)
+        ≤ (fun x : ℝ => x ^ 2)
+            (RamseyDecentral.hcons (fun _ => 1) (fun _ => 1)
+              (fun _ => 1) t)
+          + (fun _ => (0 : ℝ)) t
+            * ((fun _ => (-2 : ℝ)) t
+              - RamseyDecentral.hcons (fun _ => 1) (fun _ => 1)
+                  (fun _ => 1) t)) ∧
+    Tendsto (fun n => ∑ t ∈ Finset.range n,
+        (1 / 2 : ℝ) ^ t * (fun x : ℝ => x ^ 2)
+          (RamseyDecentral.hcons (fun _ => 1) (fun _ => 1)
+            (fun _ => 1) t)) atTop (𝓝 2) ∧
+    Tendsto (fun n => ∑ t ∈ Finset.range n,
+        (1 / 2 : ℝ) ^ t * (fun x : ℝ => x ^ 2)
+          ((fun _ => (-2 : ℝ)) t)) atTop (𝓝 8) ∧
+    ¬ ((8 : ℝ) ≤ 2) := by
+  have hgeo : Tendsto (fun n => ∑ t ∈ Finset.range n,
+      (1 / 2 : ℝ) ^ t) atTop (𝓝 2) := by
+    have h := (hasSum_geometric_of_lt_one (by norm_num)
+      (by norm_num : (1 / 2 : ℝ) < 1)).tendsto_sum_nat
+    have hval : (1 - (1 / 2 : ℝ))⁻¹ = 2 := by norm_num
+    rwa [hval] at h
+  refine ⟨?_, ?_, ?_, by norm_num⟩
+  · intro h
+    have h0 := h 0
+    simp [RamseyDecentral.hcons] at h0
+  · have heq : (fun n => ∑ t ∈ Finset.range n,
+        (1 / 2 : ℝ) ^ t * (fun x : ℝ => x ^ 2)
+          (RamseyDecentral.hcons (fun _ => 1) (fun _ => 1)
+            (fun _ => 1) t))
+        = (fun n => ∑ t ∈ Finset.range n, (1 / 2 : ℝ) ^ t) := by
+      funext n
+      apply Finset.sum_congr rfl
+      intro t _
+      simp [RamseyDecentral.hcons]
+    rw [heq]
+    exact hgeo
+  · have heq : (fun n => ∑ t ∈ Finset.range n,
+        (1 / 2 : ℝ) ^ t * (fun x : ℝ => x ^ 2)
+          ((fun _ => (-2 : ℝ)) t))
+        = (fun n => 4 * ∑ t ∈ Finset.range n, (1 / 2 : ℝ) ^ t) := by
+      funext n
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro t _
+      ring
+    rw [heq]
+    have h := hgeo.const_mul 4
+    have hval : (4 : ℝ) * 2 = 8 := by norm_num
+    rwa [hval] at h
+
 end GeneralUtilityClass
 
 #print axioms GeneralUtilityClass.general_utility_household_PARTIAL
@@ -151,3 +226,5 @@ end GeneralUtilityClass
 #print axioms GeneralUtilityClass.crra_and_log_in_general_class
 #print axioms GeneralUtilityClass.convex_utility_no_supergradient_NEGATIVE
 #print axioms GeneralUtilityClass.witness_concrete
+#print axioms GeneralUtilityClass.headline_witness
+#print axioms GeneralUtilityClass.hsg_drop_NEGATIVE

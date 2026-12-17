@@ -60,6 +60,8 @@ equalisation theorem.
 **Non-vacuity.** `witness_concrete`: nisab `100`, wealth `500` ⇒
 due `10`, post-zakat `490`; wealth `80` ⇒ due `0`.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the coordinate headline at nisab `100`, the share floor at shares `![1/2, 1/2]`, and grant funding at value `400`. `simplex_drop_NEGATIVE` drops the simplex hypothesis at shares `![2, 0]`; that hypothesis and the stepped-simplex leg are both false. Hollow leg: `zakatDue` and `postZakat` are the base levy definitions specialised at the supplied rate `1/40` and supplied nisab, so the coordinate is PARTIAL as derivation of the rate or threshold.
+
 **Status: PARTIAL.** Exact levy coordinate and incidence; supplied
 parameters and tuple identification not discharged.
 -/
@@ -204,6 +206,63 @@ theorem witness_concrete :
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     norm_num [zakatDue, postZakat, levyDueOf, postLevyOf]
 
+
+/-- **Strict headline witness.** Coordinate headline applied
+at nisab `100`; share floor applied at shares `![1/2, 1/2]`;
+grant funding applied at value `400`, issuance `1/4`,
+mixing weight `1/2`, holder `0`. -/
+theorem headline_witness :
+    ((∀ wealth : ℝ, wealth ≤ 100 → zakatDue 100 wealth = 0)
+      ∧ (∀ wealth : ℝ, 100 ≤ wealth →
+          zakatDue 100 wealth = (wealth - 100) / 40)
+      ∧ (∀ wealth₁ wealth₂ : ℝ, wealth₁ ≤ wealth₂ →
+          zakatDue 100 wealth₁ ≤ zakatDue 100 wealth₂)
+      ∧ (∀ wealth₁ wealth₂ : ℝ, 100 ≤ wealth₁ → 100 ≤ wealth₂ →
+          postZakat 100 wealth₁ - postZakat 100 wealth₂
+            = (39 / 40) * (wealth₁ - wealth₂))
+      ∧ (∀ wealth : ℝ, wealth ≤ 100 →
+          postZakat 100 wealth = wealth)) ∧
+    (VotedOwnership.Simplex
+        (LeviesAndInheritance.levyStep (1 / 40) ![1 / 2, 1 / 2]) ∧
+      ∀ i, 1 / (40 * (Fintype.card (Fin 2) : ℝ))
+          ≤ LeviesAndInheritance.levyStep (1 / 40)
+              ![1 / 2, 1 / 2] i) ∧
+    ((∑ _i : Fin 2, LeviesAndInheritance.grantPerCapita
+          (I := Fin 2) (1 / 40) 400)
+        = LeviesAndInheritance.levyRevenue (1 / 40) 400 ∧
+      ((![1 / 2, 1 / 2] : Fin 2 → ℝ) 0 = 0 →
+        LeviesAndInheritance.levyStep (1 / 40) ![1 / 2, 1 / 2] 0
+            * 400
+          = LeviesAndInheritance.grantPerCapita (I := Fin 2)
+              (1 / 40) 400)) := by
+  refine ⟨zakat_coordinate 100, ?_, ?_⟩
+  · exact zakat_share_floor (I := Fin 2) (x := ![1 / 2, 1 / 2])
+      ⟨fun i => by fin_cases i <;> norm_num,
+        by norm_num [Fin.sum_univ_two]⟩
+  · exact zakat_funds_grant (I := Fin 2) (V := 400) (γi := 1 / 4)
+      (lam := 1 / 2) (x := ![1 / 2, 1 / 2]) (j := 0) (by norm_num)
+      ⟨fun i => by fin_cases i <;> norm_num,
+        by norm_num [Fin.sum_univ_two]⟩
+      (by norm_num) (by norm_num)
+
+/-- **Strict NEGATIVE (drop the simplex hypothesis).** Same
+levy step at shares `![2, 0]`, which are not a simplex: the
+simplex hypothesis is false and the share floor conclusion
+leg that the stepped shares form a simplex is false; they
+sum to `39/20 + 1/40`, not `1`. -/
+theorem simplex_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex (![2, 0] : Fin 2 → ℝ) ∧
+    ¬ VotedOwnership.Simplex
+        (LeviesAndInheritance.levyStep (1 / 40) ![2, 0]) := by
+  constructor
+  · intro h
+    have hsum := h.2
+    norm_num [Fin.sum_univ_two] at hsum
+  · intro h
+    have hsum := h.2
+    norm_num [LeviesAndInheritance.levyStep, Fin.sum_univ_two]
+      at hsum
+
 end ZakatLevyCoordinate
 
 #print axioms ZakatLevyCoordinate.zakat_coordinate
@@ -211,3 +270,5 @@ end ZakatLevyCoordinate
 #print axioms ZakatLevyCoordinate.zakat_funds_grant
 #print axioms ZakatLevyCoordinate.zakat_does_not_equalise_NEGATIVE
 #print axioms ZakatLevyCoordinate.witness_concrete
+#print axioms ZakatLevyCoordinate.headline_witness
+#print axioms ZakatLevyCoordinate.simplex_drop_NEGATIVE

@@ -37,6 +37,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: at `p = q = 1` the stationary law is `![1/2, 1/2]`.
 
+**Strict witness.** `headline_witness` applies the headline at the concrete witness grid sequence. **Strict NEGATIVE: OPEN.** Tightness, band and mesh hypotheses are fields of the supplied `GridSequence` structure, so no inhabitant of that structure drops tightness alone. The escaping NEGATIVE is a separate model, not the witness model, and is not counted strict. No hollow leg in the refinement statement.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -84,8 +86,25 @@ theorem witness_concrete :
   norm_num at h ⊢
   exact h
 
+/-- **Strict witness.** The headline at the concrete witness
+grid sequence. -/
+theorem headline_witness :
+    ∃ R : InvariantLawRefinementLimit.RefinementData (Fin 1),
+      R.seq = InvariantLawRefinementLimit.witnessGridSeq ∧
+      (∀ n : ℕ, R.seq.lo
+          ≤ InvariantLawRefinementLimit.meanSeq R n ∧
+        InvariantLawRefinementLimit.meanSeq R n ≤ R.seq.hi) ∧
+      (∀ (f : ℝ → ℝ) (L : ℝ),
+        InvariantLawRefinementLimit.LipschitzBound f L →
+        Tendsto (InvariantLawRefinementLimit.defectSeq R f) atTop
+          (𝓝 0)) :=
+  invariant_law_refinement_limit
+    InvariantLawRefinementLimit.witnessGridSeq
+
+
 end ContinuumInvariantLawBridge
 
 #print axioms ContinuumInvariantLawBridge.invariant_law_refinement_limit
 #print axioms ContinuumInvariantLawBridge.escaping_no_tightness_NEGATIVE
 #print axioms ContinuumInvariantLawBridge.witness_concrete
+#print axioms ContinuumInvariantLawBridge.headline_witness

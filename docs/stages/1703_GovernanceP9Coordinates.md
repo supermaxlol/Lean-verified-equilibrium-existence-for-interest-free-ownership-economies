@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete Herfindahl witness `![3/4,1/4]`/`![1/2,1/2]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the stationary witness economy with the singleton governance game, good set `{s0}` and distributions `fun _ => 1` on `Fin 1`. `distribution_sum_drop_NEGATIVE` drops the distribution sum hypothesis at `fun _ => 2`; the Herfindahl bound leg fails. Hollow/disconnected legs named: the three Herfindahl legs concern supplied distributions `x`, `w`, `v` that are not identified with the governed tuple shares.
+
 **Status: PARTIAL (COMPOSE). Governance inside tuple plus P9 reading; P9 distributions and feedback closure supplied.**

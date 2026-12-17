@@ -51,6 +51,8 @@ full-depreciation constant-share rule does not generalise.
 `α = β = δ = 1 / 2`, `K / Y = 1 / 3` equals `1 / 6 = s*` by direct
 computation, and `kstar_d` at `δ = 0` is the no-depreciation stock.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies both headline legs at concrete parameters (`α = β = 1/2`, `A = 2`, `δ = 1/4`, `δ₂ = 1/2`, and unit stocks in the share leg). `hdelta_drop_NEGATIVE` reverses the depreciation order in the same model; the order hypothesis and the antitonicity leg are both false. No hollow leg identified in the headline conclusions.
+
 **Status: PARTIAL (BRIDGE). All-`δ` golden/share theory at supplied
 `δ`; endogenous depreciation remains open.**
 -/
@@ -117,9 +119,57 @@ theorem witness_concrete :
   · norm_num [PartialDepreciationHouseholdSaving.saveShare]
   · exact DepreciationGolden.kstar_d_zero _ _ _
 
+
+/-- **Strict headline witness.** Both headline legs applied at
+concrete parameters: golden leg at `α = 1/2`, `A = 2`,
+`β = 1/2`, `δ = 1/4`, `δ₂ = 1/2`; share leg at `A = 2`,
+`α = 1/2`, `γ = 1/4`, `β = 1/2`, `δ = 1/4`, `K = L = C = 1`. -/
+theorem headline_witness :
+    ((1 / 2 : ℝ) * DepreciationGolden.rgross (1 / 2) 2 (1 / 4)
+        (DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) (1 / 4)) = 1 ∧
+      DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) (1 / 2)
+        < DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) (1 / 4) ∧
+      DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) 0
+        = ModifiedGoldenRule.kstar (1 / 2) 2 (1 / 2)) ∧
+    ((PartialDepreciationHouseholdSaving.saveShare (1 / 2) (1 / 2)
+          (1 / 4) 1
+          (ComputeAugmentedProduction.Y 2 (1 / 2) (1 / 4) 1 1 1)
+        = LabourConverge.sstar (1 / 2) (1 / 2) (1 / 4)
+      ↔ 1 / ComputeAugmentedProduction.Y 2 (1 / 2) (1 / 4) 1 1 1
+        = LabourConverge.sstar (1 / 2) (1 / 2) (1 / 4) / (1 / 4)) ∧
+    ((1 / 2 : ℝ)
+          * PartialDepreciationHouseholdSaving.grossReturn 2 (1 / 2)
+              (1 / 4) (1 / 4) 1 1 1
+        = 1
+      ↔ 1 / ComputeAugmentedProduction.Y 2 (1 / 2) (1 / 4) 1 1 1
+        = LabourConverge.sstar (1 / 2) (1 / 2) (1 / 4) / (1 / 4))) :=
+  ⟨general_depreciation_golden_PARTIAL (1 / 2) 2 (1 / 2) (1 / 4)
+      (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    @general_depreciation_share_PARTIAL 2 (1 / 2) (1 / 4) (1 / 2)
+      (1 / 4) 1 1 1 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)⟩
+
+/-- **Strict NEGATIVE (drop `hδ₂`).** Same golden parameters with
+the depreciation order reversed, `δ = 1/2` and `δ₂ = 1/4`: the
+hypothesis `δ < δ₂` is false and the headline antitonicity leg
+`kstar_d at 1/4 < kstar_d at 1/2` is false. -/
+theorem hdelta_drop_NEGATIVE :
+    ¬ ((1 / 2 : ℝ) < 1 / 4) ∧
+    ¬ (DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) (1 / 4)
+        < DepreciationGolden.kstar_d (1 / 2) 2 (1 / 2) (1 / 2)) := by
+  have hanti := (general_depreciation_golden_PARTIAL (1 / 2) 2
+    (1 / 2) (1 / 4) (1 / 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)).2.1
+  exact ⟨by norm_num, by linarith⟩
+
 end GeneralDepreciation
 
 #print axioms GeneralDepreciation.general_depreciation_golden_PARTIAL
 #print axioms GeneralDepreciation.general_depreciation_share_PARTIAL
 #print axioms GeneralDepreciation.fixed_share_suboptimal_NEGATIVE
 #print axioms GeneralDepreciation.witness_concrete
+#print axioms GeneralDepreciation.headline_witness
+#print axioms GeneralDepreciation.hdelta_drop_NEGATIVE

@@ -46,3 +46,5 @@ named join.
 
 **Not claimed.** That every Stage 1321 date is slack, or a price
 path.
+
+Strict witness: `headline_witness` applies the headline at concrete primitives and capacity `1 / 4`, stating the full conclusion. Strict NEGATIVE: `capacity_one_drop_NEGATIVE` drops the binding-capacity hypothesis.

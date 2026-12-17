@@ -188,9 +188,66 @@ theorem witness_concrete :
   unfold derivedM TransitionDividendLabour.dividend
   norm_num
 
+
+/-- **Strict witness.** The headline applied at one type with
+unit masses, weights and shares, wage `2`, unit return and
+capital, and zero transfers. The full headline conclusion is
+stated. -/
+theorem headline_witness :
+    ∀ t : ℕ,
+      (∀ i : Fin 1, TransitionDividendLabour.hours
+          (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) i t
+        = LabourAllTypes.lopt 2
+            (derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ))
+              (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ _ => (0 : ℝ)) t i) 1) ∧
+      (∀ i : Fin 1, 0 ≤ TransitionDividendLabour.hours
+          (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) i t ∧
+        TransitionDividendLabour.hours (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i)
+            (fun _ => (1 : ℝ)) i t < 1) ∧
+      TransitionDividendLabour.labourAgg (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) t
+        = ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+            * TransitionDividendLabour.hours (fun _ => (2 : ℝ))
+                (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) i t ∧
+      0 ≤ TransitionDividendLabour.labourAgg
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i)
+          (fun _ => (1 : ℝ)) t ∧
+      TransitionDividendLabour.labourAgg (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ => (2 : ℝ)) (fun t i => derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) t i) (fun _ => (1 : ℝ)) t
+        ≤ ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i ∧
+      (∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+          * derivedM (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ))
+              (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ _ => (0 : ℝ)) t i
+        = 1 * 1 + ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+            * (fun _ _ => (0 : ℝ)) t i) :=
+  transition_labour_dividends_PARTIAL (fun _ => 1) (fun _ => 1)
+    (fun _ => 2) (fun _ => 1) (fun _ => 1) (fun _ _ => 1)
+    (fun _ _ => 0)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ => by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ => by norm_num) (fun _ => by simp)
+
+/-- **Strict NEGATIVE: `hxsum` dropped.** Same unit data with
+share `2` in place of `1`: aggregate derived income is `2`, not
+`1`, so the aggregate leg fails at date `0`. -/
+theorem share_sum_drop_NEGATIVE :
+    ¬ (∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+        * derivedM (fun _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
+            (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ _ => (0 : ℝ)) 0 i
+      = 1 * 1 + ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) i
+          * (fun _ _ => (0 : ℝ)) 0 i) := by
+  norm_num [derivedM, TransitionDividendLabour.dividend]
+
 end TransitionLabourDividends
 
 #print axioms TransitionLabourDividends.derivedM
 #print axioms TransitionLabourDividends.transition_labour_dividends_PARTIAL
 #print axioms TransitionLabourDividends.idle_corner_on_transition_NEGATIVE
 #print axioms TransitionLabourDividends.witness_concrete
+
+#print axioms TransitionLabourDividends.headline_witness
+#print axioms TransitionLabourDividends.share_sum_drop_NEGATIVE

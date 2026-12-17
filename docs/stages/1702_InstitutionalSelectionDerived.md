@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete distribution witness `![1,0]`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete cycle data with its admissibility proof. `discount_drop_NEGATIVE` replaces discount `1/2` by `2`, dropping `discount < 1`; the value-bound leg is then unsatisfiable. The payoff bound in that leg is the supplied admissibility field, named here as supplied, not derived.
+
 **Status: PARTIAL (COMPOSE). Selection derived from supplied admissibility; derivation of admissibility/institutional coordinates from the economic tuple remains open.**

@@ -43,3 +43,5 @@ residual is not closed by this stage and is not claimed to be.
 
 **Not claimed.** Derivation of household non-labour incomes, or a
 general Walras law.
+
+Strict witness: `headline_witness` applies the headline at the concrete binding clearing tuple. Strict NEGATIVE: `gamma_two_drop_NEGATIVE` drops `γ < 1` and falsifies the spending leg.

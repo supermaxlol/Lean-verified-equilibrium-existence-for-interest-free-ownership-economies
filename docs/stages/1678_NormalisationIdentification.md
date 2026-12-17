@@ -47,3 +47,5 @@ the level itself still needs Stage 1679's condition.
 
 **Not claimed.** Recovery of unnormalised patience, or that any
 equilibrium imposes this normalisation.
+
+Strict witness: `headline_witness` applies fibre uniqueness at weights `(1, 2)`, scale `1 / 3`. Strict NEGATIVE: `scale_one_drop_NEGATIVE` drops the sum-to-one hypothesis.

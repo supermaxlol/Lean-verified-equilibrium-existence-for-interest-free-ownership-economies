@@ -52,6 +52,16 @@ by exactly `par.ph`.
 
 **Not claimed.** Endogenous ownership price formation, or yield
 constancy across dates.
+
+**Hollow leg and strict witness.** The leg
+`claimPrice par menu b eq t = par.ph` is hollow: it is the
+unfolded definition of `claimPrice`. The yield leg is the
+definition of `dividendYield` with division cancelled. Strict
+witness and strict NEGATIVE are OPEN. The headline needs a
+supplied infinite tuple `eq`, available only existentially in
+the imports. The bubble NEGATIVE is a different model and is
+not a strict NEGATIVE.
+
 -/
 
 namespace OwnershipPriceDividendYield
@@ -117,9 +127,12 @@ theorem witness_concrete :
     TransversalityNoBubble.transversality_witness.1
   exact ⟨par, V, menu, b, eq, hTVC⟩
 
+
+
 end OwnershipPriceDividendYield
 
 #print axioms OwnershipPriceDividendYield.ownership_price_yield
 #print axioms
   OwnershipPriceDividendYield.price_not_pinned_by_dividends_NEGATIVE
 #print axioms OwnershipPriceDividendYield.witness_concrete
+

@@ -157,8 +157,71 @@ theorem witness_concrete :
   ⟨witness_clearing.1,
     EndogenousPriceDiscovery.witness_concrete.1⟩
 
+
+/-- **Strict witness.** The gate headline applied at `A = 2`,
+`α = 1 / 4`, `γ = 1 / 2`, `K = L = 1`, unit input price and
+requirement, capacity `1 / 4`, and the witness market. The full
+headline conclusion is stated. -/
+theorem headline_witness :
+    (∃ w r p C cons invG Mh : ℝ, ∃ x : Fin 1 → ℝ,
+      FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+          w r p C cons invG Mh x ∧
+        JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ≤ p ∧
+        ((p = JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧ (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C = 0 ∧
+            C ≤ ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∨
+          (JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) < p ∧ (∀ j : Fin 1, x j = (fun _ : Fin 1 => (1 / 4 : ℝ)) j) ∧
+            C = ∑ j, (fun _ : Fin 1 => (1 / 4 : ℝ)) j ∧
+            0 < (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C)) ∧
+        cons + invG = w * 1 + r * 1 + (p - JointComputeFactorChoice.unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) * C ∧
+        ∀ w' r' p' C' cons' invG' Mh' : ℝ, ∀ x' : Fin 1 → ℝ,
+          FactorPriceClearing 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 / 4 : ℝ)) w' r' p' C' cons' invG' Mh' x' →
+            p = p' ∧ C = C' ∧ Mh = Mh') ∧
+    (∀ p : ℝ,
+      EndogenousPriceDiscovery.nextPrice
+          EndogenousPriceDiscovery.witnessMarket p = p ↔
+        p = EndogenousPriceDiscovery.clearingPrice
+          EndogenousPriceDiscovery.witnessMarket) ∧
+    (∃ p₁ p₂ : ℝ, 0 < p₁ ∧ 0 < p₂ ∧ p₁ ≠ p₂ ∧
+      CRRAMultiplicity.exhibitExcess p₁ = 0 ∧
+      CRRAMultiplicity.exhibitExcess p₂ = 0 ∧
+      0 < CRRAMultiplicity.goodsExcess p₁ ∧
+      0 < CRRAMultiplicity.goodsExcess p₂) :=
+  m48_gate_PARTIAL 2 (1 / 4) (1 / 2) 1 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) one_pos one_pos
+    (by norm_num) (by norm_num)
+    (by rw [witness_unit_cost]; norm_num)
+    (fun _ => by norm_num) (by simp)
+    EndogenousPriceDiscovery.witnessMarket
+    (by norm_num [EndogenousPriceDiscovery.witnessMarket])
+    (by norm_num [EndogenousPriceDiscovery.witnessMarket])
+    (by norm_num [EndogenousPriceDiscovery.witnessMarket])
+
+/-- **Strict NEGATIVE: `hk` dropped.** The witness market with
+adjustment speed `0` fixes price `0`, not the clearing price
+`20`, so the gate fixed-point leg fails. -/
+theorem speed_zero_drop_NEGATIVE :
+    ¬ ∀ p : ℝ,
+      EndogenousPriceDiscovery.nextPrice
+          { EndogenousPriceDiscovery.witnessMarket with
+            adjustmentSpeed := 0 } p = p ↔
+        p = EndogenousPriceDiscovery.clearingPrice
+          { EndogenousPriceDiscovery.witnessMarket with
+            adjustmentSpeed := 0 } := by
+  intro h
+  have hfix : EndogenousPriceDiscovery.nextPrice
+      { EndogenousPriceDiscovery.witnessMarket with
+        adjustmentSpeed := 0 } 0 = 0 := by
+    norm_num [EndogenousPriceDiscovery.nextPrice]
+  have hprice := (h 0).mp hfix
+  norm_num [EndogenousPriceDiscovery.clearingPrice,
+    EndogenousPriceDiscovery.witnessMarket] at hprice
+
 end PriceGate
 
 #print axioms PriceGate.m48_gate_PARTIAL
 #print axioms PriceGate.gate_residuals_NEGATIVE
 #print axioms PriceGate.witness_concrete
+
+#print axioms PriceGate.headline_witness
+#print axioms PriceGate.speed_zero_drop_NEGATIVE

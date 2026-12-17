@@ -51,3 +51,5 @@ overclaim.
 
 **Not claimed.** Transversality for arbitrary paths, or that the
 Stage 1119 hypothesis is discharged in general.
+
+Strict witness: OPEN. The headline needs a supplied infinite tuple `eq`, available only existentially in the imports. Strict NEGATIVE: OPEN for the same reason. The bubble NEGATIVE is a different model and is not counted as strict.

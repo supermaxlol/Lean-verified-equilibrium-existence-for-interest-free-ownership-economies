@@ -56,3 +56,5 @@ return factor), under the named identification. Removing the
 identification and pinning the level from observables is M47;
 quoting derived `κ` without the scale qualification overclaims by
 exactly that freedom.
+
+Strict witness: OPEN. The headline needs a supplied equilibrium tuple `eq` with no concrete inhabitant in the imports. Hollow legs: `derivedKappa par = par.βi` is the unfolded definition, and `par.κ = derivedKappa par` restates the supplied identification. Strict NEGATIVE: `identification_drop_NEGATIVE` drops that identification at restamped witness parameters.

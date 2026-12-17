@@ -222,8 +222,134 @@ theorem witness_concrete :
   rw [EndogenousFactorPriceClearing.witness_unit_cost]
   norm_num
 
+
+/-- Concrete one-type parameters for the strict witness. -/
+noncomputable def witnessPar :
+    DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 1) (Fin 1) (Fin 1) :=
+  ⟨⟨fun _ => 1, fun _ => 2, fun _ => 0, fun _ => 1 / 2, 0, 2,
+      1 / 4, 1 / 2, 1 / 2, 0, 0, 1, fun _ => 1⟩,
+    1 / 2, 1 / 2, 0, 0, 2 / 7, 2, 1, 1, fun _ => 1 / 2,
+    fun _ => 1, fun _ => 1, 0⟩
+
+theorem witnessPar_valid :
+    DynamicComputeEquilibriumState.ParamsValid witnessPar where
+  toValid :=
+    { hμ := fun _ => by norm_num [witnessPar],
+       hm := fun _ => by norm_num [witnessPar],
+       hφ := fun _ => by norm_num [witnessPar],
+       hκ := fun _ => by norm_num [witnessPar],
+       hα := by norm_num [witnessPar],
+       hα1 := by norm_num [witnessPar],
+       hA := by norm_num [witnessPar],
+       hm0 := by norm_num [witnessPar],
+       hμ0 := by norm_num [witnessPar],
+       hδ := by norm_num [witnessPar],
+       hδ1 := by norm_num [witnessPar],
+       hs := by norm_num [witnessPar],
+       hs1 := by norm_num [witnessPar],
+       hl0 := by norm_num [witnessPar],
+       hl1 := by norm_num [witnessPar],
+       hg := by norm_num [witnessPar],
+       hdg := by norm_num [witnessPar],
+       hK0 := by norm_num [witnessPar],
+       hx0 := ⟨fun _ => by norm_num [witnessPar],
+         by simp [witnessPar]⟩ }
+  hγ := by norm_num [witnessPar]
+  hγ1 := by norm_num [witnessPar]
+  hαγ := by norm_num [witnessPar]
+  hδw := by norm_num [witnessPar]
+  hδr := by norm_num [witnessPar]
+  hδo := by norm_num [witnessPar]
+  hδc_pos := by
+    unfold DynamicComputeEquilibriumState.outflowRate
+    norm_num [witnessPar]
+  hδc_lt := by
+    unfold DynamicComputeEquilibriumState.outflowRate
+    norm_num [witnessPar]
+  hθ0 := by norm_num [witnessPar]
+  hθ1 := by norm_num [witnessPar]
+  hσ := by norm_num [witnessPar]
+  huc := by norm_num [witnessPar]
+  hph := by norm_num [witnessPar]
+  hβi := fun _ => by norm_num [witnessPar]
+  hβi1 := fun _ => by norm_num [witnessPar]
+  hq := fun _ => by norm_num [witnessPar]
+  ha := fun _ => by norm_num [witnessPar]
+  hlo0 := by norm_num [witnessPar]
+  hlo1 := by norm_num [witnessPar]
+
+/-- Concrete one-type state for the strict witness: unit stocks,
+full ownership. -/
+noncomputable def witnessState :
+    DynamicComputeEquilibriumState.DynamicState (Fin 1) Unit :=
+  ⟨1, 1, fun _ => 1, fun _ => 1 / 4,
+    ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      0, 0⟩,
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+    ⟨∅, ∅, 1 / 2, 0⟩,
+    ⟨(), (), 0, 0, fun _ => [], fun _ => DisputeFinality.init⟩⟩
+
+/-- **Strict witness.** The headline applied at the concrete
+parameters above (`A = 2`, `α = 1 / 4`, `γ = 1 / 2`), the
+concrete state, `L = 1`, `C = 1 / 4`, the binding clearing
+tuple, and the claim market with demand intercept `1 / 2`,
+slopes `1` and `1`, supply base `0`. The exhaustion and price
+legs are stated; the full application is in the proof. -/
+theorem headline_witness :
+    (1 / 2 : ℝ) + 1 / 4
+        + GoodsComputeResourceConstraint.resourceCostOf
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (1 / 4)
+      = ComputeAugmentedProduction.Y witnessPar.A witnessPar.α
+          witnessPar.γ witnessState.K 1 (1 / 4) ∧
+    (1 / 4 : ℝ) = ComputeAugmentedProduction.wageC witnessPar.A
+        witnessPar.α witnessPar.γ witnessState.K 1 (1 / 4) ∧
+    (1 / 4 : ℝ) = ComputeAugmentedProduction.rentC witnessPar.A
+        witnessPar.α witnessPar.γ witnessState.K 1 (1 / 4) ∧
+    0 < EndogenousPriceDiscovery.clearingPrice
+        (⟨1 / 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0⟩ :
+          EndogenousPriceDiscovery.PriceMarket) := by
+  have h := clearing_with_derived_incomes_PARTIAL witnessPar
+    witnessState witnessPar_valid
+    (fun _ => by norm_num [witnessPar])
+    ⟨fun _ => by norm_num [witnessState], by simp [witnessState]⟩
+    1 (1 / 4) (by norm_num [witnessState]) one_pos (by norm_num)
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+    (fun _ : Fin 1 => (1 / 4 : ℝ)) (1 / 4) (1 / 4) 2 (1 / 2)
+    (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (⟨1 / 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0⟩ :
+      EndogenousPriceDiscovery.PriceMarket)
+    (by norm_num [witnessPar])
+    (by rw [EndogenousFactorPriceClearing.witness_unit_cost]; norm_num)
+    EndogenousFactorPriceClearing.witness_clearing.1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [EndogenousPriceDiscovery.clearingQty])
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+/-- **Strict NEGATIVE: `hclaimQty` dropped.** Same claim market,
+but goods investment `1 / 2` in place of the clearing quantity
+`1 / 4`: demand at the clearing price is `1 / 4`, not `1 / 2`,
+so the claim-clearing leg fails. -/
+theorem claim_qty_drop_NEGATIVE :
+    ¬ EndogenousPriceDiscovery.demand
+        (⟨1 / 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0⟩ :
+          EndogenousPriceDiscovery.PriceMarket)
+        (EndogenousPriceDiscovery.clearingPrice
+          (⟨1 / 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0⟩ :
+            EndogenousPriceDiscovery.PriceMarket))
+      = 1 / 2 := by
+  norm_num [EndogenousPriceDiscovery.demand,
+    EndogenousPriceDiscovery.clearingPrice]
+
 end ClearingWithDerivedIncomes
 
 #print axioms ClearingWithDerivedIncomes.clearing_with_derived_incomes_PARTIAL
 #print axioms ClearingWithDerivedIncomes.binding_price_not_slack_pin_NEGATIVE
 #print axioms ClearingWithDerivedIncomes.witness_concrete
+
+#print axioms ClearingWithDerivedIncomes.witnessPar
+#print axioms ClearingWithDerivedIncomes.witnessPar_valid
+#print axioms ClearingWithDerivedIncomes.witnessState
+#print axioms ClearingWithDerivedIncomes.headline_witness
+#print axioms ClearingWithDerivedIncomes.claim_qty_drop_NEGATIVE

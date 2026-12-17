@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Concrete regime witness `γ = lam = 1/2`.
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at the concrete final-assumptions witness, where `γ = 1/4` and `lam = 0`. `gamma_drop_NEGATIVE` replaces `γ` by `-1`, dropping `0 < γ`; the successor simplex leg fails. Hollow legs named: `0 < A.γ`, `0 ≤ A.lam` and `A.lam < 1` are field projections of the supplied assumptions structure, and `A.lam` does not enter the successor leg.
+
 **Status: PARTIAL (BRIDGE). Not a release; process gates and 1656/1700/1712 residuals remain.**

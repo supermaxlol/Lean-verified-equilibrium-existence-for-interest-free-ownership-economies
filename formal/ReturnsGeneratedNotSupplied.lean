@@ -173,8 +173,118 @@ theorem witness_concrete :
     norm_num
   · norm_num [Fin.sum_univ_one, TransitionDividendLabour.dividend]
 
+
+/-- Concrete one-type parameters for the strict witness. -/
+noncomputable def witnessPar :
+    DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 1) (Fin 1) (Fin 1) :=
+  ⟨⟨fun _ => 1, fun _ => 2, fun _ => 0, fun _ => 1 / 2, 0, 8,
+      1 / 4, 1 / 2, 1 / 2, 0, 0, 1, fun _ => 1⟩,
+    1 / 4, 1 / 2, 0, 0, 2 / 7, 2, 1, 1, fun _ => 1 / 2,
+    fun _ => 1, fun _ => 1, 0⟩
+
+theorem witnessPar_valid :
+    DynamicComputeEquilibriumState.ParamsValid witnessPar where
+  toValid :=
+    { hμ := fun _ => by norm_num [witnessPar],
+       hm := fun _ => by norm_num [witnessPar],
+       hφ := fun _ => by norm_num [witnessPar],
+       hκ := fun _ => by norm_num [witnessPar],
+       hα := by norm_num [witnessPar],
+       hα1 := by norm_num [witnessPar],
+       hA := by norm_num [witnessPar],
+       hm0 := by norm_num [witnessPar],
+       hμ0 := by norm_num [witnessPar],
+       hδ := by norm_num [witnessPar],
+       hδ1 := by norm_num [witnessPar],
+       hs := by norm_num [witnessPar],
+       hs1 := by norm_num [witnessPar],
+       hl0 := by norm_num [witnessPar],
+       hl1 := by norm_num [witnessPar],
+       hg := by norm_num [witnessPar],
+       hdg := by norm_num [witnessPar],
+       hK0 := by norm_num [witnessPar],
+       hx0 := ⟨fun _ => by norm_num [witnessPar],
+         by simp [witnessPar]⟩ }
+  hγ := by norm_num [witnessPar]
+  hγ1 := by norm_num [witnessPar]
+  hαγ := by norm_num [witnessPar]
+  hδw := by norm_num [witnessPar]
+  hδr := by norm_num [witnessPar]
+  hδo := by norm_num [witnessPar]
+  hδc_pos := by
+    unfold DynamicComputeEquilibriumState.outflowRate
+    norm_num [witnessPar]
+  hδc_lt := by
+    unfold DynamicComputeEquilibriumState.outflowRate
+    norm_num [witnessPar]
+  hθ0 := by norm_num [witnessPar]
+  hθ1 := by norm_num [witnessPar]
+  hσ := by norm_num [witnessPar]
+  huc := by norm_num [witnessPar]
+  hph := by norm_num [witnessPar]
+  hβi := fun _ => by norm_num [witnessPar]
+  hβi1 := fun _ => by norm_num [witnessPar]
+  hq := fun _ => by norm_num [witnessPar]
+  ha := fun _ => by norm_num [witnessPar]
+  hlo0 := by norm_num [witnessPar]
+  hlo1 := by norm_num [witnessPar]
+
+/-- Concrete one-type state for the strict witness: unit stocks,
+full ownership. -/
+noncomputable def witnessState :
+    DynamicComputeEquilibriumState.DynamicState (Fin 1) Unit :=
+  ⟨1, 1, fun _ => 1, fun _ => 1 / 4,
+    ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0,
+      0, 0⟩,
+    ⟨0, 1 / 2, 2 / 3, 1, 0, 0, 0, 0⟩,
+    ⟨∅, ∅, 1 / 2, 0⟩,
+    ⟨(), (), 0, 0, fun _ => [], fun _ => DisputeFinality.init⟩⟩
+
+/-- **Strict witness.** The headline applied at `A = 1`,
+`α = β = 1 / 2`, `K0 = ℓ = 1`, date `0`, the concrete
+parameters and state above, `C = L = 1`, patience `1 / 2`,
+`γ = 1 / 4`, `δ = 1 / 2`, unit paths. The bound and positivity
+legs are stated; the full application is in the proof. -/
+theorem headline_witness :
+    WorkerCapital.R (1 / 2)
+        (JointHouseholdSaving.Yp 1 (1 / 2) (1 / 2) 1)
+        (JointHouseholdSaving.Kp 1 (1 / 2) (1 / 2) 1) 0
+      = FactorPrices.rent 1 (1 / 2)
+          (JointHouseholdSaving.Kp 1 (1 / 2) (1 / 2) 1 0) 1 ∧
+    0 < ComputeAugmentedProduction.rentC witnessPar.A witnessPar.α
+        witnessPar.γ witnessState.K 1 1 ∧
+    0 < ComputeAugmentedProduction.wageC witnessPar.A witnessPar.α
+        witnessPar.γ witnessState.K 1 1 ∧
+    0 < ComputeAugmentedProduction.rC witnessPar.A witnessPar.α
+        witnessPar.γ witnessState.K 1 1 := by
+  have h := returns_generated_not_supplied_PARTIAL 1 (1 / 2)
+    (1 / 2) 1 1 one_pos (by norm_num) (by norm_num) one_pos 0
+    witnessPar witnessState 1 1 witnessPar_valid
+    (fun _ => by norm_num [witnessPar])
+    ⟨fun _ => by norm_num [witnessState], by simp [witnessState]⟩
+    (by norm_num [witnessState]) one_pos one_pos
+    (fun _ => 1 / 2) (1 / 4) (1 / 2) 1 (fun _ => 1) (fun _ => 1)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+
+/-- **Strict NEGATIVE: `hC` dropped.** Same concrete parameters
+and state with `C = 0`: the rent leg is not positive. Compute
+input is absent, so the compute-augmented rent is zero. -/
+theorem compute_zero_drop_NEGATIVE :
+    ¬ 0 < ComputeAugmentedProduction.rentC witnessPar.A
+        witnessPar.α witnessPar.γ witnessState.K 1 0 := by
+  norm_num [ComputeAugmentedProduction.rentC, witnessPar,
+    witnessState]
+
 end ReturnsGeneratedNotSupplied
 
 #print axioms ReturnsGeneratedNotSupplied.returns_generated_not_supplied_PARTIAL
 #print axioms ReturnsGeneratedNotSupplied.wage_rent_bills_do_not_exhaust_NEGATIVE
 #print axioms ReturnsGeneratedNotSupplied.witness_concrete
+
+#print axioms ReturnsGeneratedNotSupplied.witnessPar
+#print axioms ReturnsGeneratedNotSupplied.witnessPar_valid
+#print axioms ReturnsGeneratedNotSupplied.witnessState
+#print axioms ReturnsGeneratedNotSupplied.headline_witness
+#print axioms ReturnsGeneratedNotSupplied.compute_zero_drop_NEGATIVE

@@ -53,6 +53,8 @@ explicit period bound.
 net emissions `30`, path value `590` after 3 periods, inside budget
 `600`; one further period breaches it.
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the closed form at stock `500`, emissions `80`, sequestration `50`, three periods, and the return condition at the witness system. `levy_rate_drop_NEGATIVE` drops the levy rate equality condition in the damage leg at the same externality witness system with levy rate `1`; levy due no longer equals net damage. Hollow leg: the closed form is the unfolded iteration definition of `carbonPath` with supplied constant flows, so that leg is PARTIAL as climate content.
+
 **Status: PARTIAL.** Stock accumulation, damage coupling and
 irreversibility are exact as stated; the supplied-coordinate
 residual above is not discharged and must not be quoted as closed.

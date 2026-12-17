@@ -36,6 +36,8 @@ one equilibrium claim.
 
 **Non-vacuity.** `witness_concrete`: both regime economies are valid (`EmpiricalIdentificationAndCalibration.calibration_witness` leg).
 
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies `calibration_bounds_bridge` at `r0Economy`, observed vector `(1, 1/2, 3/4, 5/8, 1/4)`, tolerance `1/10`. `hclose_drop_NEGATIVE` drops approximate consistency at the same economy and tolerance with observed land share `2`; that hypothesis and the land-share bound leg are both false. No hollow leg identified in the headline conclusion.
+
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
@@ -81,8 +83,55 @@ theorem witness_concrete :
   ⟨EmpiricalIdentificationAndCalibration.calibration_witness.1,
     EmpiricalIdentificationAndCalibration.calibration_witness.2.1⟩
 
+
+/-- **Strict headline witness.** Headline applied at the valid
+`r0Economy`, observed vector `(1, 1/2, 3/4, 5/8, 1/4)` and
+tolerance `1/10`, with approximate consistency discharged from
+the base calibration witness fibre membership. -/
+theorem headline_witness :
+    (⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ :
+        ObservableMap.ObservableVector).landCollateralShare
+        ∈ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) ∧
+    (⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ :
+        ObservableMap.ObservableVector).investmentRate
+        ∈ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) ∧
+    (⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ :
+        ObservableMap.ObservableVector).topShare
+        ∈ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) ∧
+    (⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ :
+        ObservableMap.ObservableVector).herf
+        ∈ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) ∧
+    (⟨1, 1 / 2, 3 / 4, 5 / 8, 1 / 4⟩ :
+        ObservableMap.ObservableVector).defaultRate
+        ∈ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) :=
+  calibration_bounds_bridge witness_concrete.1
+    (EmpiricalIdentificationAndCalibration.calibration_witness
+      |>.2.2.2.2.1)
+
+/-- **Strict NEGATIVE (drop `hclose`).** Same valid economy and
+tolerance `1/10`, but observed land share `2`: approximate
+consistency is false and the headline bound leg for that
+coordinate is false. -/
+theorem hclose_drop_NEGATIVE :
+    ¬ EmpiricalIdentificationAndCalibration.ApproxConsistent
+        (⟨2, 0, 0, 0, 0⟩ : ObservableMap.ObservableVector) (1 / 10)
+        (IdentificationLimits.regimeObservables
+          IdentificationLimits.r0Economy) ∧
+    (⟨2, 0, 0, 0, 0⟩ :
+        ObservableMap.ObservableVector).landCollateralShare
+        ∉ Set.Icc (-(1 / 10 : ℝ)) (1 + 1 / 10) := by
+  obtain ⟨ho0, -⟩ := IdentificationLimits.observables_pair
+  constructor
+  · intro h
+    have hc := h.landCollateralShare_close
+    rw [ho0] at hc
+    norm_num at hc
+  · norm_num
+
 end CalibrationIdentification
 
 #print axioms CalibrationIdentification.calibration_bounds_bridge
 #print axioms CalibrationIdentification.regime_not_identified_NEGATIVE
 #print axioms CalibrationIdentification.witness_concrete
+#print axioms CalibrationIdentification.headline_witness
+#print axioms CalibrationIdentification.hclose_drop_NEGATIVE

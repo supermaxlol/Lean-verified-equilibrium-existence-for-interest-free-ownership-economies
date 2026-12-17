@@ -26,4 +26,6 @@ imports no neighbouring stage. Exact base module/theorem per stage is in
 
 **Non-vacuity.** Entrenchment witness at three equal holders (Stage 1659).
 
+**Strict witness/NEGATIVE.** `headline_witness` applies the headline at three equal holders, floor `1/3`, quota `3/4`, constant constitution. `floor_drop_NEGATIVE` keeps floor and quota and replaces the shares by `![1, 0, 0]`; the floor hypothesis fails and singleton decisiveness, excluded by the headline, holds. Hollow legs named: the final conjuncts `1 - f ≤ q` and `q < 1` are the supplied hypotheses `hqlo` and `hqhi` restated.
+
 **Status: PARTIAL (BRIDGE). Contestability boundary at supplied floor; floor derivation open.**

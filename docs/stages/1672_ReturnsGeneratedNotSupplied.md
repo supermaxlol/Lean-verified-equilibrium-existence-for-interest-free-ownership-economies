@@ -49,3 +49,5 @@ channel fed by generated returns is inhabited.
 products with exhaustion and Euler legs at the same states.
 Feeding them into issuance, ownership and clearing is Stages
 1673--1675; price formation beyond marginal products is M48.
+
+Strict witness: `headline_witness` applies the headline at concrete parameters and state. Strict NEGATIVE: `compute_zero_drop_NEGATIVE` drops positive compute input and falsifies the rent positivity leg.
