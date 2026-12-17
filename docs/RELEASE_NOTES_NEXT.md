@@ -1303,8 +1303,8 @@ Removed or renamed declaration names against v2.33 main (330):
 
 ## Stages 1791-1797 identification round
 
-- Stage 1791 PARTIAL kappa compatibility audit: old common-c proportionality plus supplied normalisation forces homogeneous patience under FOC kappa; corrected heterogeneous kappa adopted.
-- Changed statement Stage 1770: old `kappaS i = c * beta i` common c and `sum kappaS = kappaNorm` supplied; new `kappaS i = beta i / (1 + beta i)` and derived sum. `kappaNorm` primitive removed, primitive fields 13 to 12. Old obstruction retained NEGATIVE Stage 1791.
+- Stage 1791 PARTIAL semantic split and kappa compatibility audit: beta patience, s_i,t actual saving rate by exact household problem, omega_i,t ownership weight from saving amounts; old common-c obstruction retained; candidate beta/(1+beta) log two-period regime only.
+- Changed statement Stage 1770: old `kappaS i = c * beta i` common c and `sum kappaS = kappaNorm` supplied; new actual saving rate candidate `kappaS i = beta i / (1 + beta i)` log two-period regime and derived sum. `kappaNorm` primitive removed, primitive fields 13 to 12. Successor old `saveStep kappaS x`; new ownership weight `kappaS i * income i / sum_j kappaS j * income j` mixed with equalising issuance. Old obstruction and saveStep conflation retained NEGATIVE Stage 1791.
 - Stage 1792 PARTIAL: sector allocation derived from primitive capacities, sums to capital.
 - Stage 1793 PARTIAL: corrected 22-field translation legs; remaining canonical legs not claimed.
 - Stage 1794 PARTIAL: clearing price regime on same capital path; binding price not yet dated p coordinate.
