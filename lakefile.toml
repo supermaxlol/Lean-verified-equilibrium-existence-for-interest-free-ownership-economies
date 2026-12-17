@@ -526,4 +526,5 @@ roots = [
   "EnvelopeInteriorityTVC", "UniquenessMultiplicityDichotomy", "BallotRetainedContestability", "HeterogeneityEntryExitESC",
   "MultiSectorPostWageStability", "StochasticJointGeneral", "ScopeProcessReaudit", "ClosedConditionalCapstone",
   "StrongSavingImpossibility", "CorrectedSavingLeg", "StrongSavingDisposition",
+  "OnePathObstruction",
 ]
