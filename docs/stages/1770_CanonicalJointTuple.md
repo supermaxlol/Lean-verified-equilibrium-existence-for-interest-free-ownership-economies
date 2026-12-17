@@ -118,3 +118,5 @@ named in each file. Where a downstream stage carries its own
 tuple or base predicates, identification with this tuple
 remains OPEN for the exact field or coordinate mismatch stated
 in that stage. No statement in this stage changed.
+
+Update stages 1782 to 1784: s_eq is the corrected successor leg. Old form s equals sum kappaS x. New form surviving capital plus sY equals aggregate patience times surviving capital plus div plus retained. Witness s is 1/4. Original leg NEGATIVE. Label PARTIAL.

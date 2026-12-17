@@ -69,9 +69,10 @@ successor legs or assemble into a path.
 22-field translation and its coordinate legs, including
 `escAssets = K + Kc = escLiabilities` and `ballot = x`.
 `toCanonical_s_eq_iff`: the translated state satisfies Stage
-1770's `s_eq` (`s = ∑ kappaS * x`) if and only if the named
-`SEqOptimalityEquality` condition `sOf par K x = ∑ kappa * x`
-holds; the sketch legs alone do not imply it (NEGATIVE below).
+1770's corrected successor `s_eq` leg if and only if the named
+`CorrectedSEqCondition` holds; this sketch's legs alone do
+not imply it, because its translation carries the dividend
+pool as `div` plus separate positive `retained` (NEGATIVE).
 
 **Built on.** Stage 1770's landed canonical field list (22
 fields, `s_eq`, `escAssets = K + Kc = escLiabilities`,
@@ -100,7 +101,7 @@ normalisation discipline for the `kappa` leg.
 | `kappa` ratios; `kappa` level given `kappaNorm` | Derived; level itself is the named normalisation primitive |
 | `kappa` level from successor shares alone; `ph` from dividends alone | Not derived; NEGATIVE boundaries below |
 | `CanonicalJointTuple.JointState` 22 fields: 13 sketch coordinates carried across (`kappa` renamed `kappaS`; per-agent `esc` not carried); the 9 canonical-only fields defined. `escAssets`/`escLiabilities` as `K + Kc`, `active`, `c`, `hours`, `Y`, `invK`, `invC`, `div` by named translation definitions | Field-shape translation only; the defined fields are definitions, not derived optimality, and Stage 1770's `DateEquilibrium` is not claimed for the translation |
-| Stage 1770 `s_eq` for the translation | Holds iff the named `SEqOptimalityEquality` condition holds; not implied by the sketch legs (NEGATIVE) |
+| Stage 1770 `s_eq` for the translation | Holds iff the named `CorrectedSEqCondition` condition holds; not implied by the sketch legs (NEGATIVE) |
 | Identification with Stage 1770/1771 primitives and predicates | OPEN; the translation is field-shape only and does not identify the predicates |
 | Price, kappa ratio, ballot and floor conclusions at the Stage 1770 tuple | Derived there, composing Stage 1770 in `canonical_tuple_price_kappa_ballot` |
 | Identification of this file's tuple with the Stage 1770 or 1771 tuple | OPEN: this tuple adds `kappaNorm` to the Stage 1771 primitives and replaces its slack price, wage, compute and sector legs with the binding `PriceLeg`, and it lacks the Stage 1770 consumption, hours, output, investment, dividend, active-set and ESC asset and liability coordinates; the `toCanonical` translation above is field-shape only and does not identify the predicates |
@@ -114,10 +115,10 @@ bubble price satisfies the pricing recursion and violates
 transversality (Stage 1272), so dividends alone do not pin `ph`;
 claim clearing plus the fundamental leg in this tuple does.
 `canonical_s_eq_not_implied_NEGATIVE`: a concrete state
-satisfying every sketch leg has `s = sOf = 1/8` but
-`∑ kappa * x = 1/3`, so `sOf ≠ ∑ kappa * x` in general and the
-translation does not automatically satisfy Stage 1770's `s_eq`;
-the named `SEqOptimalityEquality` condition is load-bearing.
+satisfying every sketch leg has corrected-leg sides `1/4`
+and `1/3`, so the translation does not automatically satisfy
+Stage 1770's corrected `s_eq`; the named
+`CorrectedSEqCondition` is load-bearing for this stage.
 `canonical_projection_lossy_NEGATIVE`: the 22-to-14 projection
 forgets coordinates (e.g. `div`), so the translation is not an
 equivalence of state spaces.
@@ -133,7 +134,7 @@ hold at every date of that path, derived from its legs with no
 new supplied field; the exact 22-field `CanonicalJointTuple.JointState`
 translation with its coordinate legs, including the ESC balance
 and ballot legs; and Stage 1770's `s_eq` for the translation
-exactly under the named `SEqOptimalityEquality` condition, with
+exactly under the named `CorrectedSEqCondition` condition, with
 a NEGATIVE showing the condition cannot be dropped.
 `ph`/`kappa` have exactly the derived-or-normalised status the
 audit requires.
@@ -167,7 +168,7 @@ and the active-set iff are not claimed for the translation.
 The sketch per-agent `esc` coordinate (a retained-earnings
 share, summing to `retained`) is not the canonical aggregate
 `escAssets`; the translation defines the latter as `K + Kc`
-following Stage 1770. (3) Deriving `SEqOptimalityEquality`
+following Stage 1770. (3) Deriving `CorrectedSEqCondition`
 from household optimality, rather than naming it as a
 condition, remains open. (4) The fundamental `ph` leg is stated
 at total claims normalised to one rather than derived from a
@@ -365,15 +366,20 @@ def ofCanonical (c : CanonicalJointTuple.JointState I κ J) : JointState I κ J 
   esc := fun i => c.x i * c.retained
   sector := c.sector
 
-/-- **The `s_eq` optimality equality condition.** Stage 1770's
-`s_eq` asks `s = ∑ kappaS * x`; this file's sketch leg asks
-`s = sOf par K x`, the dated derived share form. The two agree
-exactly under this named condition. It is a condition, not a
-theorem of the sketch legs (NEGATIVE below), and deriving it
-from household optimality is a survivor. -/
-def SEqOptimalityEquality (par : Primitives I κ J)
+/-- **The corrected `s_eq` condition.** Stage 1770's `s_eq`
+is now the corrected successor leg (statement change, Stages
+1782-1784): surviving capital plus saving out of output
+equals aggregate patience times surviving capital plus
+`div + retained`. This file's translation sets
+`div = dividendPool` with `retained` separate, so the leg
+holds exactly under this named condition, which fails when
+the retained rate is positive (NEGATIVE below). The original
+leg `s = ∑ kappaS * x` is interior-impossible (Stage 1782). -/
+def CorrectedSEqCondition (par : Primitives I κ J)
     (z : JointState I κ J) : Prop :=
-  sOf par z.K z.x = ∑ i, z.kappa i * z.x i
+  (1 - par.δ) * z.K + sOf par z.K z.x * (par.A * z.K)
+    = aggPatience par z.x
+      * ((1 - par.δ) * z.K + dividendPool par z.K + z.retained)
 
 omit [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
   [Nonempty I] [Nonempty κ] in
@@ -457,20 +463,27 @@ theorem toCanonical_coordinate_legs (par : Primitives I κ J)
       simp⟩
 
 omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
-/-- **Canonical `s_eq` exactly under the named condition.** At a
-sketch state satisfying the legs, the translation satisfies
-Stage 1770's `s_eq` (`s = ∑ kappaS * x`) if and only if
-`SEqOptimalityEquality` holds: `sOf par K x = ∑ kappa * x`. -/
+/-- **Canonical corrected `s_eq` exactly under the named
+condition.** At a sketch state satisfying the legs, the
+translation satisfies Stage 1770's corrected successor leg
+if and only if `CorrectedSEqCondition` holds. -/
 theorem toCanonical_s_eq_iff (par : Primitives I κ J)
     {z : JointState I κ J} (hz : StateLegs par z) :
-    (toCanonical par z).s
-        = ∑ i, (toCanonical par z).kappaS i
-            * (toCanonical par z).x i
-      ↔ SEqOptimalityEquality par z := by
+    (1 - par.δ) * (toCanonical par z).K
+        + (toCanonical par z).s * (toCanonical par z).Y
+      = (∑ i, par.β i * (toCanonical par z).x i)
+        * ((1 - par.δ) * (toCanonical par z).K
+          + (toCanonical par z).div
+          + (toCanonical par z).retained)
+      ↔ CorrectedSEqCondition par z := by
   obtain ⟨-, -, -, -, -, -, hs, -, -, -, -, -, -⟩ := hz
-  show z.s = (∑ i, z.kappa i * z.x i) ↔ SEqOptimalityEquality par z
-  unfold SEqOptimalityEquality
-  rw [hs]
+  show (1 - par.δ) * z.K + z.s * (par.A * z.K)
+      = (∑ i, par.β i * z.x i)
+        * ((1 - par.δ) * z.K + dividendPool par z.K + z.retained)
+    ↔ CorrectedSEqCondition par z
+  unfold CorrectedSEqCondition aggPatience
+  rw [hs, show (∑ i, par.β i * z.x i) = ∑ i, z.x i * par.β i from
+    Finset.sum_congr rfl fun i _ => mul_comm _ _]
 
 omit [DecidableEq J] [Nonempty I] [Nonempty κ] in
 /-- **Round trip on the sketch tuple.** Projecting the
@@ -800,24 +813,24 @@ noncomputable def sEqNegativeState :
   esc := fun _ => 1 / 6
   sector := fun _ => 1 / 4
 
-/-- **NEGATIVE: canonical `s_eq` is not implied by the sketch
-legs.** A concrete state satisfying every sketch leg, binding
-price leg included, has `sOf = 1/8 ≠ 1/3 = ∑ kappa * x`; hence
-`sOf ≠ ∑ kappa * x` in general, `SEqOptimalityEquality` fails,
-and the 22-field translation does not satisfy Stage 1770's
-`s_eq` for this state. The named condition in
-`toCanonical_s_eq_iff` is therefore load-bearing, and deriving
-it from optimality remains a survivor. -/
+/-- **NEGATIVE: canonical corrected `s_eq` is not implied by
+this sketch's legs.** A concrete state satisfying every
+sketch leg, binding price leg included, has corrected-leg
+left side `1/4` and right side `1/3`, because this
+translation carries `div = dividendPool` plus separate
+positive `retained`. Hence `CorrectedSEqCondition` fails and
+the translation does not satisfy Stage 1770's corrected
+`s_eq` for this state. The retained-rate identification is
+the named survivor for this stage. -/
 theorem canonical_s_eq_not_implied_NEGATIVE :
     ∃ (par : Primitives (Fin 1) (Fin 1) (Fin 1))
       (z : JointState (Fin 1) (Fin 1) (Fin 1)),
-      StateLegs par z ∧ ¬ SEqOptimalityEquality par z ∧
-      z.s ≠ ∑ i, z.kappa i * z.x i ∧
-      (toCanonical par z).s
-        ≠ ∑ i, (toCanonical par z).kappaS i
-            * (toCanonical par z).x i := by
-  refine ⟨sEqNegativePrimitives, sEqNegativeState, ?_, ?_, ?_,
-    ?_⟩
+      StateLegs par z ∧ ¬ CorrectedSEqCondition par z ∧
+      (1 - par.δ) * z.K + z.s * (par.A * z.K)
+        ≠ aggPatience par z.x
+          * ((1 - par.δ) * z.K + dividendPool par z.K
+            + z.retained) := by
+  refine ⟨sEqNegativePrimitives, sEqNegativeState, ?_, ?_, ?_⟩
   · refine ⟨by simp [sEqNegativeState],
       fun i => by simp [sEqNegativeState],
       by simp [sEqNegativeState], rfl,
@@ -847,10 +860,10 @@ theorem canonical_s_eq_not_implied_NEGATIVE :
         norm_num,
       by simp [sEqNegativeState, sEqNegativePrimitives],
       fun i => by simp [sEqNegativeState]⟩
-  · simp [SEqOptimalityEquality, sOf, aggPatience,
+  · simp [CorrectedSEqCondition, sOf, aggPatience, dividendPool,
       sEqNegativePrimitives, sEqNegativeState]; norm_num
-  · simp [sEqNegativeState]
-  · simp [sEqNegativeState, toCanonical]
+  · simp [aggPatience, dividendPool,
+      sEqNegativePrimitives, sEqNegativeState]; norm_num
 
 /-- **Non-vacuity witness.** Binding clearing at price `2` above
 unit cost `1`, rent `1/4` (Stage 1320): the pin is not general. -/

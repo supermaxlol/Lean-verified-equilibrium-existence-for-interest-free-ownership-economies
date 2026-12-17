@@ -1,5 +1,36 @@
 # Next release notes
 
+## Stages 1782 to 1784, corrected saving leg adopted
+
+Stage 1782 proves the original StrongSavingLeg interior-impossible.
+Stage 1783 proves the corrected successor leg every date.
+Stage 1784 records the disposition.
+Capstones remain PARTIAL. Closed-conditional is not earned.
+Residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
+10 PARTIAL survivors.
+
+## Changed statements, stages 1770 to 1774
+
+Stage 1770 DateEquilibrium.s_eq changed.
+Old form: s = sum kappaS x.
+New form: (1 - delta) K + s Y = (sum beta x) ((1 - delta) K + div + retained).
+Witness saving share changed 1/3 to 1/4.
+equilibrium_derived_coordinates first leg changed to the new form.
+
+Stage 1771 canonical_s_leg_iff_strong renamed original_s_leg_iff_strong.
+New CorrectedSuccessorLeg, corrected_leg_of_state_legs,
+dated_path_corrected_leg_PARTIAL and canonical_corrected_s_leg added.
+
+Stage 1772 canonical_corrected_leg_on_path added.
+Original leg obstruction is impossibility, not open existence.
+
+Stage 1773 SEqOptimalityEquality replaced by CorrectedSEqCondition.
+toCanonical_s_eq_iff and canonical_s_eq_not_implied_NEGATIVE
+now state the corrected leg, sides 1/4 and 1/3 at the witness.
+
+Stage 1774 canonical_tuple_interior_coordinates final leg
+changed from the original saving equation to the corrected leg.
+
 ## Priority 1 and 3 fixes, stages 1247 to 1316
 
 Witnesses were added for Stages 1247 to 1253 and Stage 1260.

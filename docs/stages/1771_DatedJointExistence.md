@@ -98,3 +98,5 @@ Stage 1779 applies `dated_joint_existence_PARTIAL` as one of
 its deterministic restriction targets. Identification of this
 tuple with the Stage 1770 tuple is not proved here or
 downstream. No statement in this stage changed.
+
+Update stages 1782 to 1784: dated path satisfies corrected successor leg every date, derived. Original StrongSavingLeg interior-impossible, NEGATIVE only. Label PARTIAL.

@@ -155,6 +155,14 @@ return `3`; accounting equilibrium does not imply optimality.
 **Non-vacuity.** `witness_concrete`: the scale-one witness path,
 with every coordinate computed.
 
+**Statement change (Stages 1782-1784, adopted).** The `s_eq`
+leg was `s = ∑ kappaS * x`. Stage 1782 proved that leg
+interior-impossible at `kappa = beta`. It is replaced by the
+corrected successor leg in `DateEquilibrium.s_eq` above, and
+the witness saving share changes `1/3` to `1/4`. The original
+leg is retained only as the NEGATIVE
+`original_s_leg_fails_witness_NEGATIVE`.
+
 **Status: PARTIAL (definition stage, strengthened).** The
 canonical tuple and its field discipline are defined and
 audited, the base predicate is non-vacuous and non-universal,
@@ -286,8 +294,14 @@ structure DateEquilibrium {I G J : Type*} [Fintype I] [Fintype G]
   kappa_proportional :
     ∃ c : ℝ, 0 < c ∧ ∀ i, z.kappaS i = c * par.beta i
   kappa_sum : ∑ i, z.kappaS i = par.kappaNorm
-  /-- Aggregate saving share is a dated output. -/
-  s_eq : z.s = ∑ i, z.kappaS i * z.x i
+  /-- Corrected successor saving leg (statement change,
+  Stage 1782-1784): surviving capital plus saving out of
+  output equals aggregate patience times surviving capital
+  plus the dividend pool `div + retained`. The original leg
+  `s = ∑ kappaS * x` is interior-impossible (Stage 1782). -/
+  s_eq : (1 - par.delta) * z.K + z.s * z.Y
+    = (∑ i, par.beta i * z.x i)
+      * ((1 - par.delta) * z.K + z.div + z.retained)
   /-- Non-labour income is a dated output: dividends by share
   plus endowment. -/
   m_eq : ∀ i, z.m i = z.div * z.x i + par.endowment i
@@ -598,7 +612,10 @@ the supplied normalisation level. -/
 theorem equilibrium_derived_coordinates {I G J : Type*}
     [Fintype I] [Fintype G] [Fintype J] {par : Primitives I J}
     {z : ℕ → JointState I G J} (h : JointEquilibrium par z) :
-    ∀ t, (z t).s = ∑ i, (z t).kappaS i * (z t).x i ∧
+    ∀ t, (1 - par.delta) * (z t).K + (z t).s * (z t).Y
+        = (∑ i, par.beta i * (z t).x i)
+          * ((1 - par.delta) * (z t).K + (z t).div
+            + (z t).retained) ∧
       (∀ i, (z t).m i = (z t).div * (z t).x i + par.endowment i) ∧
       (z t).ballot = (z t).x ∧
       (z t).floor = par.floorRule ∧
@@ -651,7 +668,7 @@ noncomputable def witnessState (a : ℝ) : JointState (Fin 1) (Fin 1) (Fin 1) wh
   K := a
   Kc := a
   x := fun _ => 1
-  s := 1 / 3
+  s := 1 / 4
   kappaS := fun _ => 1 / 3
   m := fun _ => a
   p := fun _ => 1
@@ -712,13 +729,13 @@ theorem witness_equilibrium {a : ℝ} (ha : 0 < a) :
     by simp [witnessState]⟩⟩
 
 /-- **Non-vacuity witness, computed.** Scale one: capital `1`,
-output `2`, dated saving share and fraction `1/3`, claim price
+output `2`, dated saving share `1/4` and fraction `1/3`, claim price
 `1/2`, ballot equal to the sole share. -/
 theorem witness_concrete :
     JointEquilibrium witnessPrimitives
         (fun _ => witnessState 1) ∧
       (witnessState 1).K = 1 ∧ (witnessState 1).Y = 2 ∧
-      (witnessState 1).s = 1 / 3 ∧ (witnessState 1).ph = 1 / 2 ∧
+      (witnessState 1).s = 1 / 4 ∧ (witnessState 1).ph = 1 / 2 ∧
       (witnessState 1).ballot = (witnessState 1).x := by
   exact ⟨witness_equilibrium one_pos, rfl, by simp [witnessState], rfl, rfl,
     rfl⟩
@@ -930,6 +947,25 @@ theorem canonical_strong_joint_tuple_PARTIAL :
   exact ⟨fun _ h => strong_to_base h, witness_strong_equilibrium,
     base_witness_not_strong_NEGATIVE.2⟩
 
+/-- **NEGATIVE: original saving leg fails at the witness.**
+The corrected successor leg holds at the witness state, while
+the original leg `s = ∑ kappaS * x` reads `1/4 = 1/3` and
+fails. Dropping the corrected form for the original form
+breaks the date leg at the same model. -/
+theorem original_s_leg_fails_witness_NEGATIVE :
+    (1 - witnessPrimitives.delta) * (witnessState 1).K
+        + (witnessState 1).s * (witnessState 1).Y
+      = (∑ i, witnessPrimitives.beta i * (witnessState 1).x i)
+        * ((1 - witnessPrimitives.delta) * (witnessState 1).K
+          + (witnessState 1).div + (witnessState 1).retained)
+    ∧ (witnessState 1).s
+        ≠ ∑ i, (witnessState 1).kappaS i * (witnessState 1).x i := by
+  constructor
+  · simp only [witnessState, witnessPrimitives]
+    norm_num
+  · simp only [witnessState]
+    norm_num
+
 end CanonicalJointTuple
 
 #print axioms CanonicalJointTuple.field_audit
@@ -947,3 +983,4 @@ end CanonicalJointTuple
 #print axioms CanonicalJointTuple.witness_strong_scale_unique
 #print axioms CanonicalJointTuple.base_witness_not_strong_NEGATIVE
 #print axioms CanonicalJointTuple.canonical_strong_joint_tuple_PARTIAL
+#print axioms CanonicalJointTuple.original_s_leg_fails_witness_NEGATIVE

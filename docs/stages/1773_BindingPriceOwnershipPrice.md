@@ -97,3 +97,5 @@ fraction ratios at the Stage 1770 tuple, applying Stage 1770
 Identification of this file's tuple with Stage 1770 or 1771 is
 OPEN for the field and leg mismatches stated in the header
 table. Label remains PARTIAL.
+
+Update stages 1782 to 1784: canonical s_eq is corrected successor leg. This translation satisfies it iff CorrectedSEqCondition. Retained identification survivor. Label PARTIAL.

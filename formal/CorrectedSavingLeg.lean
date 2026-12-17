@@ -50,10 +50,11 @@ leg forces `s = 1 / 8` at `b = 1 / 2` and `s = 3 / 8` at
 **Witness.** The dated path at witness primitives satisfies
 the corrected leg at every date, headline applied.
 
-**Not claimed.** That the corrected leg is the canonical
-1770 `s_eq` leg (it is a proposed replacement, a statement
-change); household optimality for heterogeneous patience
-beyond aggregate form; binding price or ballot legs.
+**Adopted.** The corrected leg is now the canonical 1770
+`s_eq` leg and the Stage 1771 dated-path leg, as a listed
+statement change. **Not claimed.** Household optimality for
+heterogeneous patience beyond aggregate form; binding price
+or ballot legs.
 -/
 
 namespace CorrectedSavingLeg

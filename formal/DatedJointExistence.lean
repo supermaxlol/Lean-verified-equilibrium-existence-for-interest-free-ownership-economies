@@ -43,7 +43,7 @@ unconditionally a canonical strong equilibrium.
 **Results.** Reconciliation: `toCanonical_fields` (all 22
 coordinates), `canonical_surviving_legs`,
 `canonical_m_leg_iff`, `canonical_sector_sum_iff`,
-`canonical_s_leg_iff_strong`, and the NEGATIVEs
+`original_s_leg_iff_strong`, and the NEGATIVEs
 `canonical_sector_sum_NEGATIVE`, `strong_saving_leg_NEGATIVE`,
 `sketch_equilibrium_not_canonical_strong_NEGATIVE`.
 Sketch existence: `dated_joint_existence_PARTIAL`: from primitives alone
@@ -532,7 +532,7 @@ def StrongSavingLeg (par : Primitives I κ J)
 omit [Nonempty I] in
 /-- Under the sketch state legs, the canonical `s_eq` leg for
 the translation is exactly `StrongSavingLeg`. -/
-theorem canonical_s_leg_iff_strong (par : Primitives I κ J)
+theorem original_s_leg_iff_strong (par : Primitives I κ J)
     (entryCost sectorTech : J → ℝ) {z : JointState I κ J}
     (hz : StateLegs par z) :
     ((toCanonical par entryCost sectorTech z).s
@@ -657,10 +657,11 @@ theorem strong_saving_leg_NEGATIVE :
 /-- **NEGATIVE: sketch equilibrium is not canonical strong
 equilibrium.** The witness primitives admit a sketch
 equilibrium path (existence above), yet at date `0` its
-translation violates the canonical `s_eq` leg
-(`s = 1 / 8`, `∑ kappaS * x = 1 / 2`). Closing the residual
-therefore requires imposing `StrongSavingLeg` (and the other
-1770 legs), not merely translating coordinates. -/
+translation violates the original saving leg
+(`s = 1 / 8`, `∑ kappaS * x = 1 / 2`). That original leg is
+interior-impossible (Stage 1782) and is no longer the
+canonical `s_eq` leg; the corrected successor leg holds on
+this path at every date (`dated_path_corrected_leg`). -/
 theorem sketch_equilibrium_not_canonical_strong_NEGATIVE :
     ∃ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
       JointEquilibrium witnessPar z ∧
@@ -695,6 +696,87 @@ theorem sketch_equilibrium_not_canonical_strong_NEGATIVE :
     norm_num at hcanon'
 
 
+/-- **Corrected successor leg (adopted statement change).**
+Surviving capital plus saving out of output equals aggregate
+patience times surviving capital plus the dividend pool.
+This replaces the original `StrongSavingLeg` equation as the
+canonical saving leg; the original is retained above only as
+a NEGATIVE boundary. -/
+def CorrectedSuccessorLeg (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
+  (1 - par.δ) * z.K + z.s * (par.A * z.K)
+    = aggPatience par z.x
+      * ((1 - par.δ) * z.K + dividendPool par z.K)
+
+omit [Nonempty I] in
+/-- The corrected leg is derived at every leg-satisfying
+state, from the Stage 1117 share form. No supplied field. -/
+theorem corrected_leg_of_state_legs (par : Primitives I κ J)
+    (hA : 0 < par.A) {z : JointState I κ J}
+    (hz : StateLegs par z) :
+    CorrectedSuccessorLeg par z := by
+  unfold CorrectedSuccessorLeg dividendPool
+  rw [hz.2.2.2.2.2.1, sOf_mul_output par hA hz.1]
+  ring
+
+/-- **Headline update (PARTIAL).** The dated path exists from
+primitives only and satisfies the corrected successor leg at
+every date, derived. The original leg fails in the interior
+(Stage 1782); other canonical legs remain as audited above. -/
+theorem dated_path_corrected_leg_PARTIAL
+    (par : Primitives I κ J)
+    (hβ : ∀ i, 0 < par.β i) (hA : 0 < par.A) (hα : 0 < par.α)
+    (hδ : par.δ ≤ 1) (hK0 : 0 < par.K0)
+    (hx0 : ∀ i, 0 < par.x0 i) (hx0sum : (∑ i, par.x0 i) = 1) :
+    ∃ z : ℕ → JointState I κ J, JointEquilibrium par z ∧
+      ∀ t, CorrectedSuccessorLeg par (z t) := by
+  obtain ⟨z, hz, -, -, -, -, -⟩ :=
+    dated_joint_existence_PARTIAL par hβ hA hα hδ hK0 hx0 hx0sum
+  exact ⟨z, hz, fun t =>
+    corrected_leg_of_state_legs par hA (hz.1 t)⟩
+
+/-- **Witness.** Corrected leg at every date, headline applied
+at witness primitives. -/
+theorem corrected_leg_witness :
+    ∃ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
+      JointEquilibrium witnessPar z ∧
+      ∀ t, CorrectedSuccessorLeg witnessPar (z t) :=
+  dated_path_corrected_leg_PARTIAL witnessPar
+    (fun _ => by norm_num [witnessPar])
+    (by norm_num [witnessPar]) (by norm_num [witnessPar])
+    (by norm_num [witnessPar]) (by norm_num [witnessPar])
+    (fun _ => by norm_num [witnessPar]) (by simp [witnessPar])
+
+omit [Nonempty I] in
+/-- **Canonical corrected leg for the translation.** With
+canonical patience `par.β` and depreciation `par.δ`, the
+translated state satisfies the Stage 1770 corrected `s_eq`
+equation exactly, since translated `div + retained` is the
+dividend pool. -/
+theorem canonical_corrected_s_leg (par : Primitives I κ J)
+    (entryCost sectorTech : J → ℝ) (hA : 0 < par.A)
+    {z : JointState I κ J} (hz : StateLegs par z) :
+    (1 - par.δ) * (toCanonical par entryCost sectorTech z).K
+        + (toCanonical par entryCost sectorTech z).s
+          * (toCanonical par entryCost sectorTech z).Y
+      = (∑ i, par.β i
+          * (toCanonical par entryCost sectorTech z).x i)
+        * ((1 - par.δ)
+            * (toCanonical par entryCost sectorTech z).K
+          + (toCanonical par entryCost sectorTech z).div
+          + (toCanonical par entryCost sectorTech z).retained) := by
+  have h := corrected_leg_of_state_legs par hA hz
+  unfold CorrectedSuccessorLeg aggPatience dividendPool at h
+  show (1 - par.δ) * z.K + z.s * (par.A * z.K)
+      = (∑ i, par.β i * z.x i)
+        * ((1 - par.δ) * z.K
+          + (dividendPool par z.K - z.retained) + z.retained)
+  rw [show (∑ i, par.β i * z.x i)
+        = ∑ i, z.x i * par.β i from
+      Finset.sum_congr rfl fun i _ => mul_comm _ _]
+  unfold dividendPool
+  linarith [h]
+
 end DatedJointExistence
 
 #print axioms DatedJointExistence.dated_joint_existence_PARTIAL
@@ -702,7 +784,7 @@ end DatedJointExistence
 #print axioms DatedJointExistence.constant_share_NEGATIVE
 #print axioms DatedJointExistence.witness_concrete
 #print axioms DatedJointExistence.toCanonical_fields
-#print axioms DatedJointExistence.canonical_s_leg_iff_strong
+#print axioms DatedJointExistence.original_s_leg_iff_strong
 #print axioms DatedJointExistence.canonical_surviving_legs
 #print axioms DatedJointExistence.canonical_m_leg_iff
 #print axioms DatedJointExistence.canonical_sector_sum_iff
@@ -710,3 +792,7 @@ end DatedJointExistence
 #print axioms DatedJointExistence.strong_saving_leg_NEGATIVE
 #print axioms
   DatedJointExistence.sketch_equilibrium_not_canonical_strong_NEGATIVE
+#print axioms DatedJointExistence.corrected_leg_of_state_legs
+#print axioms DatedJointExistence.dated_path_corrected_leg_PARTIAL
+#print axioms DatedJointExistence.corrected_leg_witness
+#print axioms DatedJointExistence.canonical_corrected_s_leg

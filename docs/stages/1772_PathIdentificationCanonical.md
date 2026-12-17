@@ -100,3 +100,5 @@ translation: `toDatedPrimitives`, `toDatedState`,
 1770 tuple is OPEN: its primitives and state fields do not
 match this tuple field by field, as stated exactly in the file
 header. Label remains PARTIAL.
+
+Update stages 1782 to 1784: corrected leg holds on dated path. Original leg obstruction is impossibility, not open existence. Label PARTIAL.

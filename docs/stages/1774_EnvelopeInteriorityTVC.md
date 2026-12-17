@@ -95,3 +95,5 @@ tuple has no marginal utility or gross return coordinate and
 imposes no Euler equation, and the Ramsey state has no
 ownership, price, ballot, retained, floor, ESC, sector or
 active-set coordinates. Label remains PARTIAL.
+
+Update stages 1782 to 1784: canonical interior coordinates carry corrected successor leg. Label PARTIAL.

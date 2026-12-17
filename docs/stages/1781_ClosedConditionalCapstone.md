@@ -138,3 +138,5 @@ general is impossible and covers no other residual. The name
 is retained because downstream references are only in this
 note and the file itself; the wording everywhere now states
 the narrow content. Label remains PARTIAL.
+
+Update stages 1782 to 1784: saving leg corrected and derived on dated path. Counts unchanged honestly: closed-conditional 0, NEGATIVE-bounded 2, PARTIAL survivors 10. Label not earned. Label PARTIAL.

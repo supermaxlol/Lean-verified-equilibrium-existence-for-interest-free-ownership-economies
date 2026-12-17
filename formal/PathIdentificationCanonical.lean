@@ -538,6 +538,17 @@ theorem dated_existence_on_this_tuple (par : Primitives I κ J)
 #print axioms
   PathIdentificationCanonical.dated_existence_on_this_tuple
 
+/-- **Corrected leg identification (composition).** Stage 1771
+dated existence, with the corrected successor leg at every
+date. This is the identification the original leg blocked. -/
+theorem canonical_corrected_leg_on_path :
+    ∃ z : ℕ → DatedJointExistence.JointState (Fin 1) (Fin 1) (Fin 1),
+      DatedJointExistence.JointEquilibrium
+        DatedJointExistence.witnessPar z ∧
+      ∀ t, DatedJointExistence.CorrectedSuccessorLeg
+        DatedJointExistence.witnessPar (z t) :=
+  DatedJointExistence.corrected_leg_witness
+
 end PathIdentificationCanonical
 
 #print axioms PathIdentificationCanonical.canonical_coordinates_dated
@@ -549,3 +560,4 @@ end PathIdentificationCanonical
   PathIdentificationCanonical.s_distribution_dependent_NEGATIVE
 #print axioms PathIdentificationCanonical.witness_concrete
 #print axioms PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE
+#print axioms PathIdentificationCanonical.canonical_corrected_leg_on_path

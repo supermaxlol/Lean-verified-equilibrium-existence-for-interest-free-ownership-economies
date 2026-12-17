@@ -359,8 +359,8 @@ theorem canonical_tuple_bridge :
 /-- **Interior coordinates at the Stage 1770 canonical
 tuple.** At any Stage 1770 joint equilibrium, at every date
 productive and compute capital and the ownership-claim price
-are positive, and the dated saving share is the
-share-weighted sum of saving fractions. This applies Stage
+are positive, and the corrected successor saving leg holds.
+This applies Stage
 1770 `equilibrium_derived_coordinates`; the Euler equation of
 this stage is not thereby stated on that tuple, which has no
 marginal utility coordinate. -/
@@ -370,7 +370,10 @@ theorem canonical_tuple_interior_coordinates
     {z : ℕ → CanonicalJointTuple.JointState I G J}
     (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
     0 < (z t).K ∧ 0 < (z t).Kc ∧ 0 < (z t).ph ∧
-      (z t).s = ∑ i, (z t).kappaS i * (z t).x i := by
+      (1 - par.delta) * (z t).K + (z t).s * (z t).Y
+        = (∑ i, par.beta i * (z t).x i)
+          * ((1 - par.delta) * (z t).K + (z t).div
+            + (z t).retained) := by
   obtain ⟨hs, -, -, -, -, -⟩ :=
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨(h.viable t).1, (h.viable t).2, (h.date t).ph_pos, hs⟩
