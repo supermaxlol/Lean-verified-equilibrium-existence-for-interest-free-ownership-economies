@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25298747
     description: "Version 2.33"
+  - type: doi
+    value: 10.5281/zenodo.25319898
+    description: "Version 2.34"
 repository-code: "https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies"
 license: MIT
 version: "2.34"
