@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/IssuanceLevers.lean`](../../formal/IssuanceLevers.lean) (4 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IssuanceLevers.lean`](../../formal/IssuanceLevers.lean) (7 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the single-saver state of Stages 909 and 910, each non-saver holds the floor
 `f = (1 - λ) γ / n / (1 + γ)` and the saver holds the rest. This stage records how the two
@@ -19,3 +19,12 @@ change who holds the capital (Stage 908). It changes how much of the ownership t
 ## Not claimed
 
 Which `(λ, γ)` an economy should choose, or how voting picks it (Stage 882).
+
+## Batch H audit
+
+Witness: `floor_levers_witness` applies both lever results at four
+households. NEGATIVE: `floor_anti_lam_NEGATIVE` drops `0 < γ` and the
+floor does not fall. Composition: `other_share_floor_composition` shows
+the floor is the Stage 909 non-saver share at the same issuance parameters,
+so the formula is no longer detached from the model. Hollow test: the
+arithmetic headline is now tied to Stage 909. Label unchanged: PROVED.

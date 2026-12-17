@@ -422,3 +422,44 @@ All other Batch H Lean changes add witness, composition or
 NEGATIVE theorems. No existing hypothesis or conclusion was
 weakened. Labels were not upgraded. Stages 763 to 780 except
 774 gained a top Status line from their own note bodies.
+## Batch H audit, stages 900 to 1099
+
+Audit counts at head 817d3fd. Stage notes: 199 notes over 197 distinct
+stage numbers. Stages 1095, 1096 and 1098 have no note. Stages 1020 and
+1021 have two notes each. Labels: 164 PROVED, 29 PARTIAL and 6 NEGATIVE.
+Lean in the 199 modules: 1513 theorems and lemmas, 320 definitions and
+structures, and 244 aliases in 56 stages. Named witness or example
+declarations: 6 declarations in 5 stages (1021, 1032, 1033, 1065 and
+1097). Of these, Stage 1033 applies its headline in the example. The
+others are a model definition, concrete arithmetic, a generic contract or
+a computation example, not a headline witness. Concrete numeral theorems
+appear in 33 stages. NEGATIVE is named in 48 notes. Theorems with a
+negation or inequality in the statement appear in 49 stages, 105 theorems
+in total. Composition: 401 direct formal import edges, 383 with a detected
+direct declaration use and 18 without. Seven stages import no formal
+module (907, 916, 931, 933, 951, 953 and 1036). Hollow headlines: 2 stages
+are alias only (1039 with 52 aliases and 1099 with 26), 25 stages have at
+least as many aliases as theorems, and Stages 1010 and 1024 are definition
+and bridge bundles. Capstone conjunctions at Stages 1025, 1028 and 1089
+were already PARTIAL. Stage 1079 remains PARTIAL with joint choice OPEN.
+The kappa level remains OPEN. Stage 1097 remains PROVED for two functions
+only.
+
+Witness, NEGATIVE and composition theorems were added for Stages 901,
+914, 931, 933, 943, 951, 953 and 1040. Each new NEGATIVE drops one named
+headline hypothesis in the same model. Stages 931 and 933 now import and
+apply Stages 928 and 909, so their formulas are tied to the model. Stage
+1024 changed from PROVED to PARTIAL as a definitions and projections
+bundle, with a concrete valid economy witness OPEN and kappa level OPEN.
+Stage 1039 changed from PROVED by import to PARTIAL as an atlas. No label
+was upgraded. Remaining stages without a named headline witness or a
+same-model NEGATIVE stay as audited above. That gap is OPEN for later
+batches and is not claimed closed here.
+
+## Changed statements, Batch H 900 to 1099
+
+No headline hypothesis or conclusion was weakened. New theorems are
+additions only. Stage 931 gained an import of `FactorShares`. Stage 933
+gained an import of `ConstrainedShares`. Stage 1024 label changed from
+PROVED to PARTIAL. Stage 1039 label changed from PROVED by import to
+PARTIAL atlas. All other touched stages keep their label.

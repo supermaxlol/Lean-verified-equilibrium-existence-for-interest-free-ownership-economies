@@ -48,10 +48,20 @@ constructed path of Stage 1014 is `capital`, `labour`, `wagePath`, `rentPath`, `
   the constructed path (Stage 1014).
 * `Valid.derived_pos`: derived output is positive at positive capital (Stage 1018).
 
-Status: **PROVED** (definitions and projections). Nothing new about the economy is proved here.
+Status: **PARTIAL** (definitions and projections bundle). Nothing new about the economy is proved here. A concrete valid economy witness is OPEN. The level of `κ_i` is OPEN: the fractions are given, not pinned by household choice.
 
 ## Not claimed
 
 That the primitives are derived from anything: `κ_i`, `m_i` and `s` are
 given numbers. `Valid` does not make saving optimal and does not put dividend income into the
 hours decision.
+
+## Batch H audit
+
+Hollow test: this stage bundles primitives and projects hypotheses to
+earlier modules. It is relabelled PARTIAL as a bundle. Witness: no concrete
+valid economy is exhibited here, and that witness remains OPEN. NEGATIVE:
+the boundary failures are in Stages 1016, 1023 and 1027, not proved here.
+Composition: the projection theorems apply earlier results to the bundled
+object. The saving share, incomes and `κ_i` levels remain given. Kappa
+level determination is OPEN.

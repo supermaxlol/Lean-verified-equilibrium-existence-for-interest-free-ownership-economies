@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/SolowStep.lean`](../../formal/SolowStep.lean) (6 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/SolowStep.lean`](../../formal/SolowStep.lean) (9 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stages 945 to 948 needed full depreciation. Here `0 < δ ≤ 1`. Reinvest a fixed share `s` of
 output:
@@ -19,3 +19,14 @@ output:
 ## Not claimed
 
 The saving share `s` is fixed, not chosen. Convergence is Stage 952.
+
+## Batch H audit
+
+Witness: `solow_step_witness` gives rest stock four at the stated
+parameters, with growth below it and shrinkage above it. NEGATIVE:
+`grow_NEGATIVE` drops `0 < s` and growth fails. Composition:
+`fixed_grow_shrink_composition` joins the fixed point, growth and
+shrinkage results at the same parameters. External composition with later
+convergence stages is downstream and remains with Stage 952. Hollow test:
+the headline map is proved in the file, with saving share supplied. Label
+unchanged: PROVED for the supplied saving share.

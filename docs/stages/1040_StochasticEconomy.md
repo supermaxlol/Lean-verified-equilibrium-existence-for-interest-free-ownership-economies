@@ -1,6 +1,6 @@
 # Stage 1040: StochasticEconomy (canonical stochastic economy)
 
-File: [`formal/StochasticEconomy.lean`](../../formal/StochasticEconomy.lean) (13 audited declarations; imports Mathlib, `StochasticHistory`, `StochasticInfinite`, `StochasticOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StochasticEconomy.lean`](../../formal/StochasticEconomy.lean) (16 audited declarations; imports Mathlib, `StochasticHistory`, `StochasticInfinite`, `StochasticOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Finite states, a Markov kernel, histories, and admissible policies that depend only on the states seen so far.
 
@@ -17,3 +17,14 @@ Status: **PROVED**.
 ## Not claimed
 
 General probability spaces. Only finite states are built.
+
+## Batch H audit
+
+Witness: `stochastic_kernel_witness` applies the kernel and expectation
+results to the two-state kernel with every entry one half. NEGATIVE:
+`expect_const_NEGATIVE` drops the row-sum hypothesis and constants are not
+kept. Composition: `two_step_expect_composition` joins the two-step kernel
+and expectation results at the same kernel. The earlier-stage aliases are
+re-exports and are not counted as new composition. Hollow test: the kernel
+and expectation headlines are proved in the file. Label unchanged: PROVED
+for finite states only.

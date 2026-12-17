@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/PathResources.lean`](../../formal/PathResources.lean) (5 audited declarations; imports Mathlib, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/PathResources.lean`](../../formal/PathResources.lean) (8 audited declarations; imports Mathlib, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 927 checked the goods market only at the stationary state. This stage checks it at every
 date, for any capital holdings and any saving choices.
@@ -26,3 +26,12 @@ So the goods market clears at every date by aggregation of budgets, with no stat
 ## Not claimed
 
 That the choices are optimal, or that consumption stays non-negative. Those are the household problem, not the accounting.
+
+## Batch H audit
+
+Witness: `income_total_witness` applies the income identity at one
+household with capital four. NEGATIVE: `income_total_NEGATIVE` drops the
+labour weights summing to one and the identity fails. Composition:
+`net_income_resources_composition` applies Stage 923 net product at the
+same technology and total capital. Hollow test: the headline is proved
+from budgets in the file. Label unchanged: PROVED.

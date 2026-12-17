@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
 import Mathlib
+import FactorShares
 
 /-!
 # Many households (Stage 931)
@@ -56,9 +57,42 @@ theorem floor_limit (γ lam : ℝ) :
   have h2 := h.div_const (1 + γ)
   rwa [zero_div] at h2
 
+/-- Concrete witness. Capital share one half. The holder fraction of
+consumption falls from three quarters at two households to five eighths at
+four households, by `holder_share_falls`. -/
+theorem holder_share_falls_witness :
+    (1 : ℝ) / 2 + (1 - 1 / 2) / 4 < 1 / 2 + (1 - 1 / 2) / 2 :=
+  holder_share_falls (1 / 2) 2 4 (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the hypothesis `α < 1`. At capital share two the formula
+rises with the number of households, so the fall fails. -/
+theorem holder_share_falls_NEGATIVE :
+    ¬ (2 : ℝ) + (1 - 2) / 4 < 2 + (1 - 2) / 2 := by
+  norm_num
+
+/-- Composition with Stage 928. The holder consumption share of
+`FactorShares.holder_share`, at the same technology and patience, is
+strictly smaller with more households. -/
+theorem holder_share_falls_factor_composition (α A b n m : ℝ) (hα : 0 < α)
+    (hα1 : α < 1) (hA : 0 < A) (hb : 0 < b) (hb1 : b < 1) (hn : 0 < n)
+    (hnm : n < m) :
+    ((ProductionHolder.rstar α A b - 1) * ModifiedGoldenRule.kstar α A b +
+        WageGrant.wage α A (ModifiedGoldenRule.kstar α A b) / m) /
+        (A * ModifiedGoldenRule.kstar α A b ^ α) <
+      ((ProductionHolder.rstar α A b - 1) * ModifiedGoldenRule.kstar α A b +
+        WageGrant.wage α A (ModifiedGoldenRule.kstar α A b) / n) /
+        (A * ModifiedGoldenRule.kstar α A b ^ α) := by
+  rw [FactorShares.holder_share α A b m hα hA hb hb1 (hn.trans hnm),
+    FactorShares.holder_share α A b n hα hA hb hb1 hn]
+  exact holder_share_falls α n m hα1 hn hnm
+
+
 end LargeEconomy
 
 #print axioms LargeEconomy.holder_share_falls
 #print axioms LargeEconomy.holder_share_limit
 #print axioms LargeEconomy.saver_share_limit
 #print axioms LargeEconomy.floor_limit
+#print axioms LargeEconomy.holder_share_falls_witness
+#print axioms LargeEconomy.holder_share_falls_NEGATIVE
+#print axioms LargeEconomy.holder_share_falls_factor_composition

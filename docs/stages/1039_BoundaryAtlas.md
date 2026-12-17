@@ -65,7 +65,7 @@ nothing, the original is listed. Stage 1038 has no boundary theorem. Stage 1035'
 | B51 | 1037 | `b51_fiat_zero` (`FiatNoBubble.fiat_zero`): fiat money worth `0` | NEGATIVE | finite households, own Euler equations with equality, own transversality, fixed `M > 0` |
 | B52 | 1035 | `b52_les_two_equilibria` (`StoneGearyComplements.les_two_equilibria`): two equilibria | NEGATIVE | Stone-Geary demand with subsistence equal to capacity, `γ = K` |
 
-Status: **PROVED** (by import) for every entry listed. **PARTIAL** relative to a complete atlas of the
+Status: **PARTIAL** (atlas by import). Every entry listed is proved in its home stage and re-exported here. PARTIAL relative to a complete atlas of the
 library: the atlas covers theorem-level boundaries of Stages 984-1038 only.
 
 ## Not claimed
@@ -73,3 +73,10 @@ library: the atlas covers theorem-level boundaries of Stages 984-1038 only.
 Boundaries stated only in a stage note, without a theorem. Boundaries of stages before 984
 (collected in `docs/PROVED_LIMITS.md`, not edited here). Restatements in Stage 1027 that repeat
 Stages 989, 993, 1000, 1016 and 1023 for the economy of Stage 1024 are not listed twice.
+
+## Batch H audit
+
+Hollow test: all 52 declarations are aliases, so this stage is an atlas,
+not a new proof. It is relabelled PARTIAL as an atlas. Witness and
+NEGATIVE content sits in the home stages listed in the table. Composition
+is by import only. No entry statement was changed.

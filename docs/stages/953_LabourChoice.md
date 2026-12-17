@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LabourChoice.lean`](../../formal/LabourChoice.lean) (5 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourChoice.lean`](../../formal/LabourChoice.lean) (8 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 So far labour weights were primitives. Here a household chooses how much to work. It has
 non-labour income `m ≥ 0` (for example capital income), wage `w > 0`, and weight `φ > 0` on
@@ -20,3 +20,13 @@ The proof uses only `log x ≤ x - 1`, applied to both terms, and the first-orde
 ## Not claimed
 
 Labour supply inside the full economy, where `w` and `m` depend on the capital stock. Stage 954 gives the corner case and how labour responds to non-labour income.
+
+## Batch H audit
+
+Witness: `labour_choice_witness` gives chosen hours one half at wage two,
+income zero and leisure weight one, and applies optimality. NEGATIVE:
+`lstar_mem_NEGATIVE` drops the interior hypothesis and the formula leaves
+the feasible set. Composition: `optimal_foc_composition` joins optimality
+and the first-order condition at the same parameters. Labour supply inside
+the full economy remains with later stages. Hollow test: the headline is
+proved in the file. Label unchanged: PROVED.
