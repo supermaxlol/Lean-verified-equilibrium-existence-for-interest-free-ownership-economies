@@ -1,0 +1,4 @@
+'JointMarketOwnershipBalance1810.headline_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointMarketOwnershipBalance1810.path_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointMarketOwnershipBalance1810.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointMarketOwnershipBalance1810.obstructions_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

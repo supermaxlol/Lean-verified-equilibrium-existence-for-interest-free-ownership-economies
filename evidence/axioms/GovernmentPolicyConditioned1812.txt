@@ -1,0 +1,4 @@
+'GovernmentPolicyConditioned1812.headline_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.unfunded_policy_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.fiscal_balance_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

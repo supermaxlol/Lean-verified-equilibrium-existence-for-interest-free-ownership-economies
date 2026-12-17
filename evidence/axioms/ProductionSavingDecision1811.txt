@@ -1,0 +1,3 @@
+'ProductionSavingDecision1811.headline_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionSavingDecision1811.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductionSavingDecision1811.restatement_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
