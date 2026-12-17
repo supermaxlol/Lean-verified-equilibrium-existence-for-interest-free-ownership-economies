@@ -11,10 +11,11 @@ Stage B1 derived dated receipts from recognised-and-settled activity,
 but the metering deciding recognition was supplied. Here quality `σq`
 (renamed at the boundary: not CRRA `σ`) is chosen at a supplied cost
 schedule, moving Stage 821's false-accept rate `al a σq = a (1 - σq)`
-and false-reject rate `be b σq = b σq`. Receipts are B1's single-book
-`RecognisedReceipts.receipts`: Stage 1217's multi-contract ledger is
-integrated but not imported here; binding is OPEN, so the join is stated against B1/B2, as the design
-allowed. Recognised ≠ settled ≠ cash; recognition is not truth.
+and false-reject rate `be b σq = b σq`. Main receipts results use
+B1's single-book `RecognisedReceipts.receipts`. The composition
+theorem binds evidence cost to Stage 1217 ledger receipts in the
+same dated budget. Recognised ≠ settled ≠ cash; recognition is not
+truth.
 
 - `quality_moves_receipts`: expected accepted claims fall in `σq`,
   exactly `Eacc b σq m = m - b σq m` (821 `accepted_claims`), while
@@ -51,6 +52,11 @@ allowed. Recognised ≠ settled ≠ cash; recognition is not truth.
   recognition and B1 `all_settled`; zero cost at the 821 optimum
   recovers deterrence with net value = expected accepted claims;
   constant cost recovers the corner (net value antitone in quality).
+- `ledger_evidence_cost_composition`: Stage 1217 ledger receipts on
+  the receipts line, evidence cost on the input-cost line. Dated net
+  falls by exactly the cost. The operator net fibre of the
+  two-contract ledger is B1 receipts (`ledger_budget_join`). The
+  first-date buffer leg is retained.
 - `quality_not_truth` (NEGATIVE): every `σq < 1` with `a > 0` leaves
   strictly positive false-accept rate, and a certified false job
   admitted and paid funds exactly like a real one (B1
@@ -67,7 +73,8 @@ Imports: `EvidenceMechanism` (821), `GeneralEvidence` (824),
 `EvidenceEconomy` (1050), `ClaimsIncentive` (805),
 `RecognisedReceipts` (B1), `EscFinancedProject` (B2),
 `ComputeProjectFinanceability` (1140),
-`EscReplacementAndDistribution` (B3), `ComputeFirmBudgetPath` (1149).
+`EscReplacementAndDistribution` (B3), `ComputeFirmBudgetPath` (1149),
+`ComputeEventRevenueLedger` (1217).
 `EvidenceAdmission`, `EvidenceGate`, `EscPrimitives`,
 `ComputeEventStateContracts`, `FormationLedgerCore` names resolve
 transitively through B1/B2. All section-implicit citations supply

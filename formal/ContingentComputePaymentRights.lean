@@ -12,6 +12,7 @@ import DelayedClaims
 import ComputeSupplierOwnerLossPriority
 import RecognisedReceipts
 import ComputeSecondaryOwnershipMarket
+import ComputeEventRevenueLedger
 
 /-!
 # Contingent compute payment rights (Stage 1222)
@@ -115,6 +116,10 @@ risk Stages 1218–1221 shrink but do not remove (`span_and_residual`).
   their amount is what manufactures default; the interest-free form
   of financeable cash flow is the contingent one.
 
+* `ledger_right_never_defaults`: a right whose payoff in each state
+  is Stage 1217 ledger receipts in that state never defaults at share
+  in `[0, 1]`. Cumulative ledger receipts telescope to the settled
+  stock change. Receivables stay non-negative at reachable records.
 * `share_above_one_defaults_NEGATIVE` (NEGATIVE): dropping
   `share ≤ 1` makes the claim exceed receipts. Default-freedom
   fails and the shortfall is positive.
@@ -147,9 +152,10 @@ boundaries.
 `RecognisedReceipts` (`DatedBook`, `receipts`, `settledDone`,
 `settledOutage`, `recognised_unsettled_not_cash`), Stage 1213
 `ComputeSecondaryOwnershipMarket` (`SecondaryMarket`,
-`secondary_creates_no_funding`), Stage 1217's ledger settled stock as
-the payoff source (cited in prose; the payoff process itself is
-supplied here, as the design states).
+`secondary_creates_no_funding`), Stage 1217
+`ComputeEventRevenueLedger` (`RevenueLedger`, `ledgerReceipts`,
+`ledgerReceivables`, `settledAt`, `ledger_telescope`,
+`settled_le_owed_ledger`).
 
 **Status: PARTIAL.** Pricing, default-freedom, span and waterfall
 results are proved given supplied state prices, shares and payoff
@@ -520,6 +526,46 @@ theorem share_above_one_defaults_NEGATIVE (r : PaymentRight P S)
   unfold ShockIncidence.shortfall
   exact lt_max_of_lt_left (by linarith)
 
+/-- **Composition with Stage 1217.** The payoff in each state is
+ledger receipts in that state. At share in `[0, 1]` the right never
+defaults against those receipts. Cumulative receipts telescope to
+the settled stock change in each state. Receivables are the
+recognised unsettled gap and stay non-negative at reachable
+records. Non-negative ledger receipts are supplied. -/
+theorem ledger_right_never_defaults (holder : P) (share : ℝ)
+    (L : S → ComputeEventRevenueLedger.RevenueLedger P K) (t T : ℕ)
+    {adm upholds closed : ℕ → Prop}
+    (hshare0 : 0 ≤ share) (hshare1 : share ≤ 1)
+    (hnonneg : ∀ s, 0 ≤ ComputeEventRevenueLedger.ledgerReceipts
+      (L s) t)
+    (hreach : ∀ s, DisputeFinality.Reach adm upholds closed
+      ((L s).state t)) :
+    (∀ s, rightClaim ⟨holder, share,
+        fun s => ComputeEventRevenueLedger.ledgerReceipts (L s) t⟩ s
+      ≤ ComputeEventRevenueLedger.ledgerReceipts (L s) t) ∧
+    RiskSharingContracts.IsDefaultFree Finset.univ
+      (fun s => ComputeEventRevenueLedger.ledgerReceipts (L s) t)
+      (rightClaim ⟨holder, share,
+        fun s => ComputeEventRevenueLedger.ledgerReceipts (L s) t⟩) ∧
+    (∀ s, ShockIncidence.shortfall
+        (rightClaim ⟨holder, share,
+          fun s => ComputeEventRevenueLedger.ledgerReceipts (L s) t⟩ s)
+        (ComputeEventRevenueLedger.ledgerReceipts (L s) t) = 0) ∧
+    (∀ s, (∑ u ∈ Finset.range T,
+        ComputeEventRevenueLedger.ledgerReceipts (L s) u)
+      = (ComputeEventRevenueLedger.settledAt (L s) T : ℝ)
+        - ComputeEventRevenueLedger.settledAt (L s) 0) ∧
+    (∀ s, 0 ≤ ComputeEventRevenueLedger.ledgerReceivables (L s) t) := by
+  have hnever := contingent_never_defaults
+    ⟨holder, share,
+      fun s => ComputeEventRevenueLedger.ledgerReceipts (L s) t⟩
+    hshare0 hshare1 hnonneg
+  refine ⟨hnever.1, hnever.2.1, hnever.2.2.1, fun s => ?_,
+    fun s => ?_⟩
+  · exact (ComputeEventRevenueLedger.ledger_telescope (L s) T).1
+  · exact (ComputeEventRevenueLedger.settled_le_owed_ledger
+      (L s) t (hreach s)).2.2.2
+
 end ContingentComputePaymentRights
 
 #print axioms ContingentComputePaymentRights.PaymentRight
@@ -534,3 +580,4 @@ end ContingentComputePaymentRights
 #print axioms ContingentComputePaymentRights.contingent_right_not_cash
 #print axioms ContingentComputePaymentRights.fixed_right_reintroduces_default
 #print axioms ContingentComputePaymentRights.share_above_one_defaults_NEGATIVE
+#print axioms ContingentComputePaymentRights.ledger_right_never_defaults

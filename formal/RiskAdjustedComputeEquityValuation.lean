@@ -12,11 +12,12 @@ import CorrelatedComputeShockLaw
 import MarkovStationary
 import ComputeTechnologyMarkovShocks
 import HouseholdPortfolioComputeEquilibrium
+import ComputeEquityIssueClearing
 
 open scoped BoundedContinuousFunction
 
 /-!
-Status: PARTIAL. Issue price transfer arithmetic uses a supplied value. Stage 1208 value leg is not derived. Instantiation into Stage 1208 is OPEN.
+Status: PARTIAL. The full-sale issue in `equity_value_clears_issue` uses the derived equity value as the Stage 1208 pre-issue value. Partial-sale and cash-short clearing at that value are not joined here.
 # Risk-adjusted compute equity valuation (Stage 1210)
 
 Through Stage 1203 compute equity has a cash flow (Stage 1126), state
@@ -98,9 +99,12 @@ NEGATIVE boundaries.
   pre-issue value leg `V0` that Stage 1208 takes as supplied:
   issuing at a stale book mark above market value is a transfer
   mechanism from subscribers to existing owners, signed and sized.
-  Stage 1208 is integrated. The transfer is proved here as direct
-  arithmetic. It is not imported from Stage 1208, and joining it to
-  that clearing theorem remains composition work.
+* `equity_value_clears_issue` (composition): the derived equity
+  value is the pre-issue value in a Stage 1208 full-sale issue.
+  With enough subscriber cash, Stage 1208 clearing gives issue
+  price equal to equity value and zero subscriber gain. The anchor
+  transfer at that price is also zero. Proceeds are issue size
+  times equity value.
 * `return_decomposition`: value is additive over cash-flow components
   at state prices, so expected owner return decomposes into cash
   yield plus continuation value; the cash-yield leg is Stage 1126
@@ -135,13 +139,15 @@ Stage 1189 (`cov`); `ForwardValuation` (`value`, `value_fixed`,
 `beta_one_no_bounded`); Stage 1165 (`Val`, `totalStock`,
 `value_bounds`, `book_value_overstates_after_wave`, `wave_loss_pos`,
 `cheaper_vintage_worth_more`); Stage 1190 (`grossReturnC`,
-`no_statewise_return_equalisation`); Stage 1188 (`TechShock`).
+`no_statewise_return_equalisation`); Stage 1188 (`TechShock`); Stage
+1208 (`EquityIssue`, `issuePrice`, `proceeds`,
+`issue_clears_at_pstar`).
 
 **Status: PARTIAL.** Value given state prices and a supplied
 cash-flow process: price formation is Stages 1208/1213, liquidity is
-Stage 1211, span endogeneity is Waves 8/10. Stage 1208 has not
-landed, so the issue-price anchor is direct transfer arithmetic
-rather than an instantiation of its clearing theorem. Stage 1189's
+Stage 1211, span endogeneity is Waves 8/10. The Stage 1208 join is
+the full-sale cash-sufficient case. Partial-sale and cash-short
+clearing at the derived value are not joined here. Stage 1189's
 `price_cov_bridge` is the covariance decomposition specialised to a
 single-asset CRRA price on a product state space; the general-claim
 identity of Stage 1197 is used instead.
@@ -508,6 +514,52 @@ theorem value_not_liquidity (ψ cf : S → ℝ) (hψ : ∀ s, 0 < ψ s)
     hinc.2.2.2.2.1, hinc.2.2.2.2.2.1, hinc.2.2.2.2.2.2.1,
     hinc.2.2.2.2.2.2.2⟩
 
+/-- **Derived equity value clears a full-sale issue (composition).**
+The pre-issue value is `equityValue ψ cf`. It is positive by
+`value_not_liquidity`. The issue is full sale. Subscriber cash covers
+issue size times equity value. Stage 1208 `issue_clears_at_pstar`
+then gives issue price equal to equity value and zero subscriber
+gain. `issue_price_anchor` gives zero anchor transfer at that price.
+Proceeds are issue size times equity value. -/
+theorem equity_value_clears_issue (ψ cf : S → ℝ)
+    (hψ : ∀ s, 0 < ψ s) (hcf : ∀ s, 0 ≤ cf s) (s₀ : S)
+    (hs₀ : 0 < cf s₀) (gi cash : ℝ) (hgi : 0 < gi)
+    (hcash : gi * equityValue ψ cf ≤ cash) :
+    ∃ e : ComputeEquityIssueClearing.EquityIssue,
+      e.V0 = equityValue ψ cf ∧ e.gi = gi ∧ e.lam = 1 ∧
+      e.cash = cash ∧ 0 < equityValue ψ cf ∧
+      ComputeEquityIssueClearing.issuePrice e = equityValue ψ cf ∧
+      StrategicIssuance.buyerGain e.V0 e.gi e.lam
+          (ComputeEquityIssueClearing.issuePrice e) = 0 ∧
+      gi * ((equityValue ψ cf
+            + gi * ComputeEquityIssueClearing.issuePrice e) / (1 + gi))
+        - gi * ComputeEquityIssueClearing.issuePrice e = 0 ∧
+      ComputeEquityIssueClearing.proceeds e
+        = gi * equityValue ψ cf := by
+  obtain ⟨hpos, -⟩ := value_not_liquidity ψ cf hψ hcf s₀ hs₀
+  set e : ComputeEquityIssueClearing.EquityIssue :=
+    ⟨equityValue ψ cf, gi, 1, cash⟩
+  have hcash' : e.lam * e.gi
+        * NoArbitrageIssue.pstar e.V0 e.gi e.lam ≤ e.cash := by
+    show 1 * gi * NoArbitrageIssue.pstar (equityValue ψ cf) gi 1 ≤ cash
+    rw [NoArbitrageIssue.pstar_one]
+    linarith
+  have hclear := ComputeEquityIssueClearing.issue_clears_at_pstar e hgi
+    one_pos le_rfl hcash'
+  have hprice : ComputeEquityIssueClearing.issuePrice e
+      = equityValue ψ cf := (hclear.2.2.2 rfl).1
+  have hanchor := (issue_price_anchor (equityValue ψ cf) 1 gi
+    (ComputeEquityIssueClearing.issuePrice e) one_pos hgi).2.1
+    (by rw [div_one]; exact hprice)
+  have hproceeds : ComputeEquityIssueClearing.proceeds e
+      = gi * equityValue ψ cf := by
+    unfold ComputeEquityIssueClearing.proceeds
+    rw [hprice]
+    show equityValue ψ cf * (1 * gi) = gi * equityValue ψ cf
+    ring
+  exact ⟨e, rfl, rfl, rfl, rfl, hpos, hprice, hclear.2.2.1, hanchor,
+    hproceeds⟩
+
 end RiskAdjustedComputeEquityValuation
 
 #print axioms RiskAdjustedComputeEquityValuation.equityValue
@@ -521,3 +573,4 @@ end RiskAdjustedComputeEquityValuation
 #print axioms RiskAdjustedComputeEquityValuation.return_decomposition
 #print axioms RiskAdjustedComputeEquityValuation.expected_discounting_overstates
 #print axioms RiskAdjustedComputeEquityValuation.value_not_liquidity
+#print axioms RiskAdjustedComputeEquityValuation.equity_value_clears_issue

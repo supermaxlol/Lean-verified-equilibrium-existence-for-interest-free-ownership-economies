@@ -40,8 +40,11 @@ equilibrium existence.
 - `cycles_around_long_run`: rest point of Stage 1162, convergence iff
   `|1 - δ - γ| < 1`, exact two-cycle at `γ = 2 - δ`.
 - `recover_1133_1137`: `u = 0` recovers Stage 1133 `long_run_iff`.
+- `composition_entry_and_zero_profits`: at that same price, Stage 1157 costless entry gives zero rent for every dispatch and owners earning `ρ`. Stage 1137 gives zero operator profit at the long-run price when unit cost equals `c₀`, and the split of output among operators is free at the same spending `M`.
 
-10 audited declarations, `#print axioms` each, no sorry/admit.
+11 audited declarations, `#print axioms` each, no sorry/admit.
+
+**Built on.** Stage 1155 (`ClearsAt`, used in `LongRunEq`), Stage 1157 (`ComputeOperatorEntryExit.costless_entry_recovers_1133`, applied in `composition_entry_and_zero_profits`), Stage 1160 (`TiedBottleneckRentAllocation.rent_accounting_identity`, applied in `bottleneck_rent_survives_long_run`), Stage 1162 (`ComputeCapacityCycles.stability_boundary` and `persistent_cycle`, applied in `cycles_around_long_run`), Stage 1133 (`ComputeDemandClearing.long_run_iff`, applied in `recover_1133_1137`), and Stage 1137 (`ComputeIndustryGE.zero_profits` and `split_free`, applied in `composition_entry_and_zero_profits`). Stage 1155 `stationary_equilibrium_exists` and `clearing_not_reproduction` are not applied here. Stage 1157 `EntryEq` is not applied here. Joining `LongRunEq` to the `EntryEq` active-set form is OPEN. Stage 1160 tied-split indeterminacy is not applied here.
 
 ## Supplied vs derived
 

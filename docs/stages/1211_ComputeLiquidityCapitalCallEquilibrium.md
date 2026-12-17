@@ -53,6 +53,11 @@ rather than defaults.
   (`CashLimitedIssue.cash_short_price`), so the shortfall is issued at
   a discount to those who pay. Repeated issuance keeps shares on the
   simplex (Stage 1181 `share_dynamics`).
+- `dilution_at_cash_limited_issue_price` (composition): Stage 1208
+  `cash_limited_discount` gives the forced issue price, discount,
+  subscriber gain and proceeds equal to cash. Call payments buy
+  units at that price. Post-call shares sum to one. A non-payer
+  with positive share is strictly diluted when anyone pays.
 - `participation_in_commitment`: owners commit exactly when the
   commitment benefit covers the state-price value of the call
   obligation (Stage 1197 `priceOf`, additive over components); pool
@@ -84,7 +89,7 @@ rather than defaults.
 Definitions: `CapitalCall` (dated need, shares, statewise liquid
 wealth, capped payments), `CallClears`, `cappedCapacity` (aggregate
 capped pro-rata payments), `postCallShare` (dilution share formula).
-12 declarations, each with `#print axioms`.
+13 declarations, each with `#print axioms`.
 
 ## Built on
 
@@ -99,7 +104,10 @@ cited), `IntegratedOwnershipEconomy` (`OwnershipEconomy`, `pg`),
 `Participates`, `participation_iff_premium_bound`), Stage 1183
 `NoBorrowingComputeEquilibrium` (hand-to-mouth owners as the
 zero-liquidity case), `CashLimitedIssue` (`cash_short_price`),
-`NoArbitrageIssue` (`pstar`), Stage 1192 `StochasticComputeSolvency`
+`NoArbitrageIssue` (`pstar`), Stage 1208
+`ComputeEquityIssueClearing` (`EquityIssue`, `issuePrice`,
+`proceeds`, `cash_limited_discount`), Stage 1192
+`StochasticComputeSolvency`
 (`insolventMass`, `LawSolvent`), Stage 1202
 `CommonModeComputeFailures` (`pool_and_dispatch_fail_together`,
 `shortCommon`, `aggCommon`), Stage 1181 `UnequalPatienceComputeGE`
@@ -123,11 +131,10 @@ illiquidity failure criterion, both NEGATIVE boundaries.
 
 ## Corrections to the design
 
-- Stage 1208 `ComputeEquityIssueClearing` has integrated but not imported here; binding is OPEN in `formal/`
-  (1207, 1210 and 1214 have), so the forced-issue price leg cites
-  `CashLimitedIssue.cash_short_price` from its source module rather
-  than through Stage 1208; it slots into 1208's clearing theorem
-  later without restatement.
+- Stage 1208 `ComputeEquityIssueClearing` is imported. The forced
+  issue price is bound in `dilution_at_cash_limited_issue_price`.
+  The older `nonpayment_dilutes` leg still cites
+  `CashLimitedIssue.cash_short_price` directly.
 - The design's "strict monotone clearing pins the liquidity price" is
   not what `liquid_strict_monotone_clearing` proves: it gives exact
   clearing (positive prices, binding budgets, complementary

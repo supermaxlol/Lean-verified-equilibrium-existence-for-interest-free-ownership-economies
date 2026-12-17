@@ -63,21 +63,24 @@ Nothing about the shock law is derived.
   the dividend pool at rate `β` (Stage 1189 `cov` scaling), the signed
   example has strictly positive wage–dividend covariance, and comoving
   wages and dividends make the consumption gap exceed the wage gap.
+- `wageBillOfStochGE`, `wage_bill_risk_sharing_on_stochGE`
+  (composition): the aggregate wage bill of a Stage 1193 economy is
+  read at the constant history of each state. Stage 1193
+  `clearing_every_history` gives it as the wage share of output.
+  The headline insurability criterion is applied to that process.
+  A contingent transfer makes the sum constant. A state-independent
+  transfer does not.
 - `constant_income_no_risk` (regression): constant income, zero
   transfers, constant consumption: the deterministic economy as the
   degenerate case.
 
 ## Design corrections / deviations
 
-1. **Stage 1193 integrated but not imported here; binding is OPEN.** No `StochasticWorkerOwnerGEPartialDepreciation`
-   module in `formal/` and no integrated in `integrateds/1193/` at integrateding time,
-   so the design's "1193 income processes" import could not be honoured.
-   The income process enters as a supplied object (`Income`) and the
-   insurability criterion is stated for an arbitrary wage process; when
-   1193 lands, its wage/dividend processes instantiate `w` and `y`
-   directly. The complementarity with
-   `ownership_does_not_insure_wage_risk` is therefore stated, not
-   joined by import.
+1. **Stage 1193 composition.** `StochasticWorkerOwnerGEPartialDepreciation`
+   is imported. The aggregate wage bill is bound in
+   `wage_bill_risk_sharing_on_stochGE`. The household income process
+   still enters as a supplied object (`Income`). The household wage
+   and dividend split is not derived here.
 2. **`Balanced` drops the design's law argument.** The design wrote
    `Balanced (μ : S → ℝ) (τ)` but balance is statewise and `μ` was
    unused in the body; the definition here takes only `τ`.
@@ -103,5 +106,6 @@ any almost-sure statement, any number about a real economy.
 
 Imports: `RiskSharingContracts`, `ConvexOrderRiskSharing`,
 `StochasticExistence`, `ExpectedWelfare`, `CorrelatedComputeShockLaw`,
-`StochasticComputeSolvency`, `CRRAComputeHouseholds`. Manifest,
+`StochasticComputeSolvency`, `CRRAComputeHouseholds`,
+`StochasticWorkerOwnerGEPartialDepreciation`. Manifest,
 lakefile root and axiom-log entries follow CI confirmation.

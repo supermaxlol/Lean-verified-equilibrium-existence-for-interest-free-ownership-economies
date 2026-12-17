@@ -35,10 +35,16 @@ use is at most capacity, and an input with unused capacity has price zero.
 * `exists_equilibrium`: that allocation is an equilibrium.
 * `bottleneck_pays_iff`: adding capacity to the bottleneck pays exactly when `M / X k0` beats
   the input's holding cost.
+* `composition_bottleneck_markets`: at a strict bottleneck, the same price and quantity
+  clear Stage 1134's general market, form Stage 1133's short-run equilibrium with the
+  bottleneck as the fixed stock, and make the bottleneck capacity Stage 1125's optimal
+  holding when its holding cost is below the bottleneck price.
 
-**Built on.** Stage 1134 (`long_run_general`, the energy market), Stage 1133 (demand `M / p`),
-Stage 1125 (`hardware_optimal`, the binding capacity), Stage 205 (the compute enterprise
-`min(hardware, energy / e, cooling, network, demand)`).
+**Built on.** Stage 1134 (`EnergySupplyInvestment.long_run_general`), Stage 1133
+(`ComputeDemandClearing.ShortRunEq` and `short_run_full`), and Stage 1125
+(`ComputeInvestment.hardware_optimal`). All three are applied in
+`composition_bottleneck_markets` at the strict bottleneck. Stage 205 is not imported or
+applied here. Its `min` of inputs is context only.
 
 **Status: PARTIAL.** Short run with given capacities; capacities are chosen in the long run in
 Stage 1136. With ties between bottlenecks the split of the rent among them is not pinned.
@@ -130,6 +136,44 @@ theorem exists_equilibrium [DecidableEq ι] (hM : 0 < M) {k0 : ι} (hX : ∀ k, 
 theorem bottleneck_pays_iff {M Xk u : ℝ} (hX : 0 < Xk) : u < M / Xk ↔ u * Xk < M := by
   rw [lt_div_iff₀ hX]
 
+/-- **Composition at a strict bottleneck.** One price and one quantity
+join four statements. This stage gives `Q = X k0`, `p = M / X k0` and
+rent `M` to the bottleneck owners. Stage 1134 then reads `(p, Q)` as a
+general market clearing at unit cost `M / X k0` against demand `M / x`.
+Stage 1133 reads it as a short-run equilibrium with fixed stock `X k0`
+and other-input cost `M / X k0`. Stage 1125 says holding exactly
+`X k0` is optimal at that price when the holding cost `u` is below it. -/
+theorem composition_bottleneck_markets (hM : 0 < M) (E : ShortRun X M p Q w)
+    {k0 : ι} (hk0 : ∀ j, j ≠ k0 → X k0 < X j)
+    {u : ℝ} (hu : 0 ≤ u) (hup : u < M / X k0) :
+    Q = X k0 ∧ w k0 * X k0 = M ∧ p = M / X k0 ∧
+      EnergySupplyInvestment.LongRunEqD (M / X k0) (fun x : ℝ => M / x) p Q ∧
+      ComputeDemandClearing.ShortRunEq (M / X k0) (X k0) M p Q ∧
+      p = M / X k0 ∧ Q = X k0 ∧
+      (∀ h, 0 ≤ h → ComputeInvestment.value (M / X k0) u (X k0) h ≤
+        ComputeInvestment.value (M / X k0) u (X k0) (X k0)) ∧
+      (0 < u → ∀ h, 0 ≤ h →
+        ComputeInvestment.value (M / X k0) u (X k0) h =
+          ComputeInvestment.value (M / X k0) u (X k0) (X k0) → h = X k0) := by
+  obtain ⟨hQ, -, -, hp, hrent⟩ := unique_bottleneck hM E hk0
+  have hXk : 0 < X k0 := by
+    rw [← hQ, E.demand]
+    exact div_pos hM E.p_pos
+  have hc : 0 < M / X k0 := div_pos hM hXk
+  have h1134 : EnergySupplyInvestment.LongRunEqD (M / X k0)
+      (fun x : ℝ => M / x) p Q := by
+    refine (EnergySupplyInvestment.long_run_general (D := fun x : ℝ => M / x)
+      hc (fun x hx => div_pos hM hx)).mpr ⟨hp, ?_⟩
+    show Q = M / (M / X k0)
+    rw [hQ, div_div_eq_mul_div, mul_div_cancel_left₀ _ hM.ne']
+  have hrecord : ComputeDemandClearing.ShortRunEq (M / X k0) (X k0) M p Q :=
+    ⟨E.p_pos, E.Q_nonneg, hQ.le, fun Q' _ _ => by rw [hp]; simp, E.demand⟩
+  have h1133 : p = M / X k0 ∧ Q = X k0 := by
+    refine (ComputeDemandClearing.short_run_full hc hXk ?_).mp hrecord
+    rw [div_mul_cancel₀ M hXk.ne']
+  have h1125 := ComputeInvestment.hardware_optimal (B := X k0) hu hup
+  exact ⟨hQ, hrent, hp, h1134, hrecord, h1133.1, h1133.2, h1125.1, h1125.2⟩
+
 /-- **NEGATIVE: without complementary slackness a slack input takes rent.**
 Two inputs. Capacities are `1` and `2`. Spending is `1`. Output is `1`. Price is `1`.
 Each input price is `1 / 2`.
@@ -185,4 +229,5 @@ end GridCapacityInvestment
 #print axioms GridCapacityInvestment.unique_bottleneck
 #print axioms GridCapacityInvestment.exists_equilibrium
 #print axioms GridCapacityInvestment.bottleneck_pays_iff
+#print axioms GridCapacityInvestment.composition_bottleneck_markets
 #print axioms GridCapacityInvestment.slack_input_takes_rent_NEGATIVE

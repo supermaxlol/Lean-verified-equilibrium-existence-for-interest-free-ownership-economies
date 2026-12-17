@@ -4,7 +4,8 @@
 truncated domains only. CRRA demand uniqueness is open (not claimed
 in Stage 1178, not claimed here); expenditure and return
 endogeneity are deferred to Stages 1242/1244; the price box is
-supplied. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
+supplied as a Stage 1238 truncation and bound by proof in
+`householdDemandBR_on_priceBox`. Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 ## What is proved
@@ -29,6 +30,19 @@ the explicit forms make direct proofs shorter).
   1146's `M t` and `M t / p` with `M t = θ * (1 - α * β) * Yp t`
   (Stage 1172 `aggregate_spending` cited with named section
   arguments).
+- `householdDemandBR_on_priceBox` (composition with Stage 1238):
+  at one shared truncation `tr` with non-negative stock caps and
+  `0 < pmin ≤ pmax` and interior taste, Stage 1238
+  `feasible_nonempty_compact_convex`, applied at its concrete
+  valid witness parameters (validity discharged, not supplied),
+  gives the nonempty, compact, convex stock/share/price
+  projection ending in `PriceBox tr`; at every price in that same
+  `PriceBox tr` and positive expenditure the household best
+  response is the singleton Stage 1172 demand, budget-exhausting
+  with compute spending `θ * e`, and the demand selection is
+  continuous on `PriceBox tr ×ˢ Set.Ioi 0`. Satisfiable, for
+  example `tr = ⟨8, 4, 1 / 2, 2⟩` with `θ = 1 / 2`. Whether the
+  box binds at a solution is not claimed.
 - `crraDemandBR_membership`: for `σ ≠ 1` the explicit Stage 1178
   demands lie in the CRRA best-response set, exhaust the budget,
   spend share `share σ θ p`; share price-response sign by `σ`
@@ -88,11 +102,15 @@ the explicit forms make direct proofs shorter).
    with log demand and lie in the log best-response set.
 3. **`crraDemandBR` named as a definition** (design listed three
    definitions; the CRRA set needs a name for the membership
-   statement), keeping 12 declarations: 4 definitions, 8 theorems.
-4. **Price box stated locally.** Stage 1238 `PriceBox`/`Truncation`
-   integrated but not imported here; binding is OPEN, so the box is `Set.Icc pmin pmax` with
-   `0 < pmin` hypothesis, in `PriceBox` form; slots onto Stage
-   1238 without restatement.
+   statement), keeping 13 declarations with the Stage 1238
+   composition theorem: 4 definitions, 9 theorems.
+4. **Price box bound to Stage 1238.** `PriceBox`/`Truncation` are
+   imported and the binding is proved in
+   `householdDemandBR_on_priceBox`: the headline box
+   `Set.Icc tr.pmin tr.pmax` is the price coordinate of the Stage
+   1238 feasible projection at the same `tr`, with the singleton,
+   budget and continuity conclusions stated on `PriceBox tr`
+   itself. Non-binding at a solution remains unclaimed.
 5. **Direct topology, no `MaximumTheorem` import** (design
    preference: one lineage per file). Continuity and closed graph
    are proved from the explicit forms.

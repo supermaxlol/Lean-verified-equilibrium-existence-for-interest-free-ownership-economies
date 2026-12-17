@@ -1,7 +1,12 @@
 # Stage 1245: ComputeEquilibriumMultiplicityBoundaries: aggregates unique, splits free, fibres exact
 
 **Status: PARTIAL.** Exact in-model fibre computation and
-identification boundaries at the integrated results. No sampling or
+identification boundaries at the integrated results. Dependence on
+Stage 1244 is OPEN: its current headline
+`finite_horizon_equilibrium_of_unsatisfiable_consistency` is
+VACUOUS, its consistency hypothesis is unsatisfiable, and finite
+horizon equilibrium existence there is OPEN, so it is not imported
+and no statement here is about a Stage 1244 equilibrium. No sampling or
 statistical identification is claimed: identification here is the
 fibre of a named observables map inside the model. Integrated in v2.31 and compiled in the library. Manifest, lakefile and
 axiom-log entries are in the integrated library.
@@ -92,13 +97,17 @@ goods-capital, compute-capital and price paths, a supplied list),
 
 ## Corrections and adaptations to the design
 
-1. **Stage 1244 is integrated but not imported here; binding is OPEN.** `FiniteHorizonEquilibrium` and
-   `existence_not_uniqueness` do not exist in `formal/` (checked
-   by grep), so `observables`/`IdentifiedSet` are stated over an
-   abstract equilibrium type with a supplied aggregate map and
-   instantiated at the integrated aggregate and split results. The
-   formalism slots onto the Stage 1244 equilibrium type without
-   restatement once it lands; no 1244 conclusion is cited.
+1. **Stage 1244 is not imported here; dependence on it is OPEN.**
+   Its current headline
+   `finite_horizon_equilibrium_of_unsatisfiable_consistency` is
+   VACUOUS: the consistency hypothesis is unsatisfiable and finite
+   horizon equilibrium existence there is OPEN. Importing it as a
+   dependence would add no usable existence or equilibrium object,
+   so `observables`/`IdentifiedSet` remain stated over an abstract
+   equilibrium type with a supplied aggregate map, instantiated at
+   the integrated aggregate and split results. Binding this
+   formalism to a Stage 1244 equilibrium type waits on a repaired,
+   non-vacuous Stage 1244; no 1244 conclusion is cited.
 2. **Taste share.** The design's "θ is not identified from
    expenditure share alone" is false as stated: the share equals
    `θ` (Stage 1172), so the share identifies taste exactly, and

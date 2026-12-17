@@ -1,6 +1,6 @@
 # Stage 1135: GridCapacityInvestment (grid, cooling and network capacity: who earns the bottleneck rent)
 
-File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (7 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (8 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Status: **PARTIAL**. Short run at given capacities.
 
@@ -13,8 +13,9 @@ Status: **PARTIAL**. Short run at given capacities.
 * `slack_input_takes_rent_NEGATIVE` (NEGATIVE): with every other `ShortRun` field kept and complementary slackness dropped, a slack input takes half of spending and the strict bottleneck does not take all of it. Complementary slackness cannot be dropped.
 * `unique_bottleneck`, `exists_equilibrium`: when one input has strictly the smallest capacity, its owners receive all spending `M`, the others earn nothing, and the price of compute is `M / X_k0`; this allocation is an equilibrium.
 * `bottleneck_pays_iff`: adding bottleneck capacity pays exactly when `M / X_k0` beats its holding cost.
+* `composition_bottleneck_markets`: at a strict bottleneck, the same price and quantity clear Stage 1134's general market, form Stage 1133's short-run equilibrium with the bottleneck as the fixed stock, and make the bottleneck capacity Stage 1125's optimal holding when its holding cost is below the bottleneck price.
 
-**Built on.** Stage 1134 (the energy market), Stage 1133 (demand `M/p`), Stage 1125 (`hardware_optimal`), Stage 205 (the compute enterprise's `min` of inputs).
+**Built on.** Stage 1134 (`EnergySupplyInvestment.long_run_general`), Stage 1133 (`ComputeDemandClearing.ShortRunEq` and `short_run_full`), and Stage 1125 (`ComputeInvestment.hardware_optimal`). All three are applied in `composition_bottleneck_markets` at the strict bottleneck. Stage 205 is not imported or applied here. Its `min` of inputs is context only.
 
 
 ## Not claimed

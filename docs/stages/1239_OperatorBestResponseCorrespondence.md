@@ -21,8 +21,9 @@ cost-minimal feasible dispatch (Stage 1154) encoded through
 convention imported. `supplyBR` is profit-maximal output at a
 common price against Stage 1153 unit costs, one date.
 `firmDemandBR` is Stage 1169 derived demand as a singleton. The
-price truncation is stated locally as `Set.Icc pmin pmax` with
-`0 < pmin`, since Stage 1238's price box is integrated but not imported here; binding is OPEN.
+headline price truncation is `Set.Icc pmin pmax` with `0 < pmin`,
+and `firmDemandBR_on_priceBox` binds it to Stage 1238's
+`Truncation` and `PriceBox` by proof (see below).
 
 - `dispatchBR_properties`: at non-negative capacities with
   attainable demand, the feasible polytope is compact (closed by
@@ -68,6 +69,17 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
   exactly the marginal condition (`optimal_iff_marginal`);
   expenditure `p * Cstar = γ * Y` (`demand_derived`) is the
   budget leg Stage 1243 consumes.
+- `firmDemandBR_on_priceBox` (composition with Stage 1238): at one
+  shared truncation `tr` with non-negative stock caps and
+  `0 < pmin ≤ pmax`, Stage 1238
+  `feasible_nonempty_compact_convex`, applied at its concrete
+  valid witness parameters (validity discharged, not supplied),
+  gives the nonempty, compact, convex stock/share/price
+  projection ending in `PriceBox tr`; at every price in that same
+  `PriceBox tr` firm demand is the `Cstar` singleton with
+  `p * Cstar = γ * Y`, and `Cstar` is continuous on `PriceBox tr`.
+  Satisfiable, for example `tr = ⟨8, 4, 1 / 2, 2⟩`, `A = K = L = 1`,
+  `γ = 1 / 4`. Whether the box binds at a solution is not claimed.
 - `strategic_identification`: Nash equilibrium is the markup
   membership conditions (`markup_equation`); capacity best
   response is the corner-or-marginal-revenue dichotomy
@@ -108,9 +120,12 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
    `supply_regimes`, whose statement is about feasible plans and
    frontier profit, not the bounded-output profit sum defining
    `supplyBR`. Same economics, exact form.
-4. Stage 1238's `PriceBox` is integrated but not imported here; binding is OPEN, so the truncation is
-   `Set.Icc pmin pmax` with `0 < pmin` stated locally; it slots
-   onto the 1238 domain without restatement.
+4. Stage 1238's `PriceBox` is now imported and the binding is
+   proved in `firmDemandBR_on_priceBox`: the headline truncation
+   `Set.Icc tr.pmin tr.pmax` is the price coordinate of the Stage
+   1238 feasible projection at the same `tr`, with the singleton,
+   expenditure and continuity conclusions stated on `PriceBox tr`
+   itself. Non-binding at a solution remains unclaimed.
 5. Firm-demand membership-as-maximality carries `0 ≤ C`:
    `profit_max` uniqueness is over non-negative quantities, and
    negative-quantity profit (real power of a negative base) is
@@ -119,7 +134,8 @@ price truncation is stated locally as `Set.Icc pmin pmax` with
 6. No per-operator strategic BR definitions are introduced;
    `strategic_identification` states the integrated membership
    characterisations (`markup_equation`, `best_response_iff`)
-   in correspondence-consumable form, keeping 11 declarations.
+   in correspondence-consumable form, keeping 12 declarations
+   with the Stage 1238 composition theorem.
 
 ## Citations verified
 
@@ -142,7 +158,12 @@ imports' heads); Stage 1160 `ShadowPriceExistence`,
 `NashEq`, `markup_equation`, `symmetric_equilibrium`; Stage
 1161 `investPayoff`, `best_response_iff`. `ComputeAugmentedProduction`
 is imported directly for the `Y` appearing in expenditure and
-marginal statements.
+marginal statements. Stage 1238 `ComputeFeasibleStateInvariant`
+(`Truncation`, `PriceBox`, `shareSet`,
+`feasible_nonempty_compact_convex`) is imported and applied in
+`firmDemandBR_on_priceBox` at the concrete valid witness
+parameters `DynamicComputeEquilibriumState.witnessParamsFin1`
+with `witnessParamsFin1_valid`.
 
 ## Risks
 
@@ -155,7 +176,7 @@ and `continuousOn_const.div continuousOn_id` forms; one-sided
 limit uniqueness (`tendsto_nhds_unique` at `𝓝[>]`/`𝓝[<]`, NeBot
 instances on ℝ); `let`-form conclusion of `ties_not_pinned`
 under `obtain`; instance-binder handling in the symmetric
-equilibrium leg; possible unused-import lint if any of the 8
+equilibrium leg; possible unused-import lint if any of the 9
 imports resolves only transitively (all used by name). Proofs
 are otherwise direct citations, sequential closedness, and
 elementary sum arithmetic; no statement gaps known.

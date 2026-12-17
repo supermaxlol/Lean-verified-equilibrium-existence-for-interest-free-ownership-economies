@@ -61,6 +61,11 @@ instrument or interest payment is introduced as a financing leg.
   the excess over equity; unlimited liability can halt the cycle only
   by making owners bear losses beyond equity
   (`CycleResolution.unlimited_liability_can_stop`).
+- `liquidity_secondary_resolution_composition`: aggregate liquid
+  wealth below the dated need is the illiquidity trigger. No Stage
+  1211 call schedule bounded by liquid wealth meets that need.
+  Stage 1213 secondary trade creates no funding top-up. The
+  write-off stays positive under every resolution outcome.
 - `bailout_is_transfer` (NEGATIVE): rescue counted in compute
   investment is bounded by saving plus retained cash (Stage 1173
   `funding_identity`: no investment from outside the economy),
@@ -77,14 +82,13 @@ forbearance cost, transfer conditions.
 
 ## Corrections to design (flagged)
 
-- Stage 1211 (liquidity/capital-call equilibrium) is integrated but not imported here; binding is OPEN in
-  `formal/`, so `solvent_but_illiquid` cannot be cited: the illiquidity
-  trigger is stated here as the dated-need criterion (`Illiquid`) that
-  1211 will endogenise, and the continuation top-up is supplied, not
-  cleared. Slot 1211 in later without restatement.
-- Stage 1213 (secondary ownership market) is integrated but not imported here; binding is OPEN, so the
-  transfer fair-price anchor is Stage 1210's `issue_price_anchor`
-  (primary-issue form) rather than a secondary price.
+- Stage 1211 is imported. The composition theorem applies
+  `call_cannot_extract_beyond_liquid` at the dated need. The
+  continuation top-up is still supplied, not cleared.
+- Stage 1213 is imported. The composition theorem applies
+  `secondary_creates_no_funding`. The transfer fair-price anchor is
+  still Stage 1210's `issue_price_anchor` (primary-issue form), not a
+  secondary price. That price binding remains OPEN.
 - Stage 1192 stochastic failure mass / `failure_date_stochastic` not
   restated; the deterministic first-failure-date leg is cited instead.
   Designed 1205 recovery-versus-restoration cited as design only in

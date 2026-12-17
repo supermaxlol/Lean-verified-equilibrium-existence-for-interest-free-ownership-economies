@@ -13,6 +13,7 @@ import ComputeReserveOptimization
 import ComputeFirmBudgetPath
 import UnequalPatienceComputeGE
 import ComputeDemandMarkovProcess
+import ComputeSystemViability
 
 /-!
 # Post-shock compute recovery (Stage 1205)
@@ -76,6 +77,12 @@ constructed, so no recovery probability is claimed.
   pre-shock target, the stock falls below target in finite steps:
   recovery time against return time is the exact criterion, and here
   the return time wins.
+* `recovery_path_system_viable` (composition): the recovery stock
+  path is the aggregate capacity path in Stage 1204 system
+  viability. Clearing, the cumulative shortfall bound, cumulative
+  aggregate cash and reserve integrity are supplied. Stage 1204
+  `system_viable_iff_cumulative` then gives system viability. The
+  same path keeps the recovery gap bound and finite reach.
 * `degenerate_recovery`: with a constant outflow rate and constant
   investment, the gap to `I / δ` contracts by exactly `1 - δ` per
   date — the deterministic benchmark (Stage 1185) inside the
@@ -87,15 +94,16 @@ constructed, so no recovery probability is claimed.
 `persistent_overload_diverges`), Stage 1149 (`Budget`,
 `budget_identity`, `reserve_step`), Stage 1199
 (`optimal_reserve_exists`), Stage 1181 (`sharePath`,
-`patient_concentration`), Stage 1187 (`persistence_gap`).
+`patient_concentration`), Stage 1187 (`persistence_gap`), Stage 1204
+(`SystemViable`, `system_viable_iff_cumulative`).
 
 **Status: PARTIAL.** Recovery paths are conditional on histories
 without further bad states; the unconditional recovery probability
 needs a measure on histories, which is not constructed. Stage 1204
-`ComputeSystemViability` is not landed at drafting time, so system
-viability is not cited; the legs here are stated against Stages
-1190/1152/1149/1199/1181/1187 directly and can be re-read against
-1204's kernel when it lands. The refill frontier is the budget
+system viability is bound to the recovery path in
+`recovery_path_system_viable`. Its cumulative cash, shortfall and
+reserve conditions are supplied there. They are not derived from
+the recovery policy. The refill frontier is the budget
 identity plus the existence of Stage 1199's target; an optimum over
 refill speed under a stated smoothing cost is not claimed. Ownership
 drift uses the `lam = 1` concentration leg of Stage 1181; partial
@@ -531,5 +539,72 @@ theorem degenerate_recovery (tech : TechShock S) (h : ℕ → S)
 #print axioms PostShockComputeRecovery.recovery_not_restoration
 #print axioms PostShockComputeRecovery.repeated_shocks_no_recovery
 #print axioms PostShockComputeRecovery.degenerate_recovery
+
+/-- **Recovery path as a viable system (composition).** The recovery
+stock path is the aggregate capacity path. Investment is the policy
+investment along the same history. Outflow is the technology outflow
+along the same history. Clearing, the Stage 1204 cumulative
+shortfall bound, cumulative aggregate cash and reserve integrity are
+supplied. Stage 1204 `system_viable_iff_cumulative` then gives system
+viability and the capacity floor. `capital_recovery_path` gives the
+gap bound and finite reach for the same path. -/
+theorem recovery_path_system_viable {J : Type*} [Fintype J]
+    (tech : TechShock S) (π : Policy S) (h : ℕ → S)
+    (Kc0 Ilo Ihi δlo δhi : ℝ)
+    (hδlo : 0 < δlo) (hδle : δlo ≤ δhi) (hδhi : δhi < 1)
+    (hδ : ∀ s, δlo ≤ δcS tech s ∧ δcS tech s ≤ δhi)
+    (hIlo : 0 ≤ Ilo) (hIhi : Ilo ≤ Ihi)
+    (hI : ∀ s Kc, Ilo ≤ π s Kc ∧ π s Kc ≤ Ihi)
+    (hK0 : 0 ≤ Kc0) (hbelow : Kc0 ≤ Ilo / δhi)
+    (b : J → ComputeFirmBudgetPath.Budget)
+    (Clearing : ℕ → Prop) (Bfloor R : ℝ) (T : ℕ)
+    (hclear : ∀ t < T, Clearing t)
+    (hshort : ∀ t ≤ T, ∑ s ∈ Finset.range t,
+        ComputeReplacementPolicy.shortfall
+          (fun t => pathKc tech π h Kc0 t)
+          (fun t => π (h t) (pathKc tech π h Kc0 t))
+          (fun t => δcS tech (h t)) (fun _ => 0) (fun _ => 0) s
+      ≤ Kc0 - Bfloor)
+    (hcash : ∀ t ≤ T, 0 ≤ ((∑ j, (b j).cash0) + R)
+      + ∑ s ∈ Finset.range t, ∑ j, (b j).net s)
+    (hreserve : ∀ t ≤ T, R + ∑ j, (b j).reserve t
+      ≤ R + ∑ j, (b j).cash t) :
+    ComputeSystemViability.SystemViable b
+        (fun t => pathKc tech π h Kc0 t)
+        (fun t => π (h t) (pathKc tech π h Kc0 t))
+        (fun t => δcS tech (h t)) (fun _ => 0) (fun _ => 0)
+        Clearing Bfloor R T ∧
+    (∀ t ≤ T, Bfloor ≤ pathKc tech π h Kc0 t) ∧
+    (∀ t, 0 ≤ pathKc tech π h Kc0 t ∧
+        pathKc tech π h Kc0 t ≤ Ihi / δlo ∧
+        Ilo / δhi - pathKc tech π h Kc0 t
+          ≤ (1 - δhi) ^ t * (Ilo / δhi - Kc0)) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ t, Ilo / δhi - ε ≤ pathKc tech π h Kc0 t ∧
+      pathKc tech π h Kc0 t ≤ Ihi / δlo := by
+  have hrec : ∀ t, pathKc tech π h Kc0 (t + 1)
+      = (1 - (δcS tech (h t) + 0 + 0)) * pathKc tech π h Kc0 t
+        + π (h t) (pathKc tech π h Kc0 t) := by
+    intro t
+    show (1 - δcS tech (h t)) * pathKc tech π h Kc0 t
+        + π (h t) (pathKc tech π h Kc0 t) = _
+    ring
+  have hv : ComputeSystemViability.SystemViable b
+        (fun t => pathKc tech π h Kc0 t)
+        (fun t => π (h t) (pathKc tech π h Kc0 t))
+        (fun t => δcS tech (h t)) (fun _ => 0) (fun _ => 0)
+        Clearing Bfloor R T :=
+    (ComputeSystemViability.system_viable_iff_cumulative b hrec T).mpr
+      ⟨hclear, hshort, hcash, hreserve⟩
+  have hv' : ComputeProjectViabilityPath.Viable
+      (ComputeSystemViability.sysBudget b R)
+      (fun t => pathKc tech π h Kc0 t)
+      (fun t => π (h t) (pathKc tech π h Kc0 t))
+      (fun t => δcS tech (h t)) (fun _ => 0) (fun _ => 0)
+      Clearing Bfloor T := hv
+  have hrecover := capital_recovery_path tech π h Kc0 Ilo Ihi δlo δhi
+    hδlo hδle hδhi hδ hIlo hIhi hI hK0 hbelow
+  exact ⟨hv, hv'.2.1, hrecover.1, hrecover.2⟩
+
+#print axioms PostShockComputeRecovery.recovery_path_system_viable
 
 end PostShockComputeRecovery

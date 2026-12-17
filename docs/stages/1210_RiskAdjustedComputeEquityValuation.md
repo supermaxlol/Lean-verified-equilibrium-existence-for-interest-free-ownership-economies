@@ -1,7 +1,7 @@
 # Stage 1210: RiskAdjustedComputeEquityValuation
 
 
-Status: **PARTIAL**. Issue price transfer arithmetic uses a supplied value. Stage 1208 value leg is not derived. Instantiation into Stage 1208 is OPEN.
+Status: **PARTIAL**. The full-sale issue in `equity_value_clears_issue` uses the derived equity value as the Stage 1208 pre-issue value. Partial-sale and cash-short clearing at that value are not joined here.
 **Status: PARTIAL.** Value given state prices and a supplied cash-flow
 process. Price formation is Stages 1208/1213, liquidity is Stage 1211,
 span endogeneity is Waves 8/10.
@@ -54,6 +54,11 @@ the safe factor `β` is a state-price normalisation.
   strictly negative above it, existing owners gain the opposite.
   Derives the pre-issue value leg Stage 1208 takes as supplied;
   issuing at a stale book mark above market is a signed transfer.
+- `equity_value_clears_issue` (composition): derived equity value
+  is the Stage 1208 pre-issue value in a full-sale issue. With
+  enough subscriber cash, Stage 1208 `issue_clears_at_pstar` gives
+  issue price equal to equity value and zero subscriber gain. The
+  anchor transfer is zero. Proceeds are issue size times value.
 - `return_decomposition`: value additive over cash-flow components
   at state prices (cash yield plus continuation); cash-yield leg
   Stage 1126 `owner_return` `p / q - δh` with its hurdle equivalence;
@@ -74,7 +79,7 @@ the safe factor `β` is a state-price normalisation.
 
 Definitions: `equityValue` (Stage 1197 `priceOf` of the enterprise
 claim), `bookValue` (replacement-cost mark), `ownerClaim` (Stage 1126
-`cashFlow` at state-contingent price). 11 declarations, each with
+`cashFlow` at state-contingent price). 12 declarations, each with
 `#print axioms`.
 
 ## Built on
@@ -92,7 +97,9 @@ Stage 1189 `CorrelatedComputeShockLaw` (`cov`); `ForwardValuation`
 `StochasticComputeCapitalPolicy` (`grossReturnC`,
 `no_statewise_return_equalisation`); Stage 1188
 `ComputeTechnologyMarkovShocks` (`TechShock`); `MarkovStationary`
-(`Law`). All section-implicit citations supply named arguments.
+(`Law`); Stage 1208 `ComputeEquityIssueClearing` (`EquityIssue`,
+`issuePrice`, `proceeds`, `issue_clears_at_pstar`). All
+section-implicit citations supply named arguments.
 
 ## Supplied vs derived
 
@@ -106,12 +113,9 @@ signed transfer, return decomposition, both NEGATIVE boundaries.
 
 ## Corrections to the design
 
-- Stage 1208 has integrated but not imported here; binding is OPEN (stages through 1203 in `formal/`), so
-  `issue_price_anchor` cannot instantiate its
-  `off_price_transfer_signed`. The transfer is proved as direct
-  arithmetic here and slots into Stage 1208's clearing theorem later
-  without restatement; the derived `V0` leg is this stage's output,
-  as designed.
+- Stage 1208 is imported. `equity_value_clears_issue` joins the
+  derived value to its full-sale clearing theorem. Partial-sale and
+  cash-short clearing at the derived value are not joined here.
 - Stage 1189's `price_cov_bridge` is specialised to a single-asset
   CRRA price (`CorrelatedCRRA.priceC`) on a product state space, so
   it is not instantiated; the general-claim covariance identity of
@@ -125,9 +129,8 @@ signed transfer, return decomposition, both NEGATIVE boundaries.
   the equalisation content itself is carried by
   `return_decomposition`.
 - `value_not_liquidity`'s funding leg is stated in its minimal exact
-  form (zero cash funds no positive spend) since Stage 1208's cash
-  limit and Stage 1211/1213 liquidity objects have integrated but not imported here; binding is OPEN; the
-  interval-valued leg is Stage 1197's exhibited pair.
+  form (zero cash funds no positive spend). The interval-valued leg
+  is Stage 1197's exhibited pair.
 
 ## Not claimed
 

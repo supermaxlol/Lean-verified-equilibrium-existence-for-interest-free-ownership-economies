@@ -86,18 +86,30 @@ fixed-entry-cost band, the cycle bridge, and Stage 1133/1137 recovery.
   stability boundary, and at `γ = 2 - δ` the industry cycles around
   the long-run equilibrium without reaching it. Existence does not
   imply dynamic stability.
-* `recover_1133_1137`: at `u = 0` the construction recovers Stage 1133
-  `long_run_iff` (`p = c`, `Q = M / c`), and Stage 1137 `zero_profits`
-  is cited for the one-date identical-operator case. The generalisation
-  is exactly `c ↦ c + u` plus replacement-exact additions plus the
-  entry boundary.
+* `recover_1133_1137`: at `u = 0`, no holding or replacement charge,
+  an active long-run equilibrium is exactly Stage 1133's long run:
+  `p = c₀`, `D = M / c₀` (`long_run_iff` applied).
+* `composition_entry_and_zero_profits`: at that same price, Stage 1157
+  costless entry gives zero rent for every dispatch and owners earning
+  `ρ`. Stage 1137 gives zero operator profit at the long-run price
+  when unit cost equals `c₀`, and the split of output among operators
+  is free at the same spending `M`.
 
-**Built on.** Stage 1155 (`ClearsAt`, `stationary_equilibrium_exists`,
-`clearing_not_reproduction`), Stage 1157 (`EntryEq` boundary form,
-`costless_entry_recovers_1133`), Stage 1160
-(`rent_accounting_identity`, tied-split indeterminacy), Stage 1162
-(`stability_boundary`, `persistent_cycle`), Stage 1133
-(`long_run_iff`), Stage 1137 (`zero_profits`, `split_free`).
+**Built on.** Stage 1155 (`ClearsAt`, used in `LongRunEq`), Stage 1157
+(`ComputeOperatorEntryExit.costless_entry_recovers_1133`, applied in
+`composition_entry_and_zero_profits`), Stage 1160
+(`TiedBottleneckRentAllocation.rent_accounting_identity`, applied in
+`bottleneck_rent_survives_long_run`), Stage 1162
+(`ComputeCapacityCycles.stability_boundary` and `persistent_cycle`,
+applied in `cycles_around_long_run`), Stage 1133
+(`ComputeDemandClearing.long_run_iff`, applied in
+`recover_1133_1137`), and Stage 1137
+(`ComputeIndustryGE.zero_profits` and `split_free`, applied in
+`composition_entry_and_zero_profits`). Stage 1155
+`stationary_equilibrium_exists` and `clearing_not_reproduction` are
+not applied here. Stage 1157 `EntryEq` is not applied here. Joining
+`LongRunEq` to the `EntryEq` active-set form is OPEN. Stage 1160
+tied-split indeterminacy is not applied here.
 
 **Status: PARTIAL.** Symmetric/boundary existence is exact; asymmetric
 existence with binding shared inputs is conditional on the shadow-price
@@ -225,8 +237,9 @@ omit [Fintype ι] [DecidableEq J] in
 some active operator, any long-run equilibrium has price `c₀ + u₀` and
 total capacity `M / (c₀ + u₀)`. Combined with
 `long_run_exists_symmetric`, every split of that total is an
-equilibrium split: uniqueness of aggregates, indeterminacy of splits,
-the dated form of Stage 1137 `split_free`. -/
+equilibrium split: uniqueness of aggregates, indeterminacy of splits.
+Stage 1137 `split_free` is applied in
+`composition_entry_and_zero_profits`. -/
 theorem long_run_aggregate_unique {c₀ u₀ : ℝ}
     (E : LongRunEq (fun _ => c₀) (fun _ => u₀) a X M δc)
     (hact : ∃ j, E.cap j ≠ 0) :
@@ -358,9 +371,9 @@ theorem cycles_around_long_run {c₀ u₀ δ γ K0 : ℝ}
 omit [Fintype ι] [DecidableEq J] in
 /-- **Recovery of Stages 1133 and 1137.** At `u₀ = 0` — no holding or
 replacement charge — an active long-run equilibrium is exactly Stage
-1133's long run: `p = c₀`, `D = M / c₀` (`long_run_iff` cited). Stage
-1137 `zero_profits` is the one-date identical-operator operating-profit
-statement this stage generalises by `c ↦ c + u`. -/
+1133's long run: `p = c₀`, `D = M / c₀` (`long_run_iff` applied).
+Stage 1137 `zero_profits` is applied in
+`composition_entry_and_zero_profits`. -/
 theorem recover_1133_1137 {c₀ : ℝ} (hc : 0 < c₀) (hM : 0 < M)
     (E : LongRunEq (fun _ => c₀) (fun _ => 0) a X M δc)
     (hact : ∃ j, E.cap j ≠ 0) :
@@ -419,6 +432,50 @@ theorem binding_shared_input_no_long_run_NEGATIVE :
       norm_num at hsumx
       linarith
 
+omit [Fintype ι] [DecidableEq J] in
+/-- **Composition with costless entry and Stage 1137 zero profits.**
+At `u = 0` an active long-run equilibrium has price `c₀` and demand
+`M / c₀`. Stage 1157 costless entry then gives zero rent for every
+dispatch at that price, and owners earn exactly `ρ`. When Stage 1137
+unit cost also equals `c₀`, every operator earns zero profit at the
+long-run price. Two divisions of the same spending `M` among
+operators give the same total output and input use. -/
+theorem composition_entry_and_zero_profits {c₀ qh δh ρ B : ℝ}
+    {κ : Type*} [Fintype κ] {qinp ainp : κ → ℝ} {σ σ' : J → ℝ}
+    (hc : 0 < c₀) (hM : 0 < M)
+    (E : LongRunEq (fun _ => c₀) (fun _ => 0) a X M δc)
+    (hact : ∃ j, E.cap j ≠ 0) (hq : 0 < qh) (hB : 0 < B)
+    (hcost : JointComputeFactorChoice.unitCost qinp ainp = c₀)
+    (hσ : ∑ j, σ j = 1) (hσ' : ∑ j, σ' j = 1) (k : κ) :
+    E.p = c₀ ∧ E.D = M / c₀ ∧
+      (∀ x : J → ℝ, ∀ j,
+        ComputeOperatorEntryExit.rent (fun _ => c₀) E.p x j = 0) ∧
+      ComputeClaims.cashFlow (qh * (δh + ρ) + 0 - 0) qh δh 0 B /
+          (qh * B) = ρ ∧
+      (∀ j, JointComputeFactorChoice.profit E.p qinp
+          (ComputeIndustryGE.out qinp ainp M σ j)
+          (fun k => ainp k * ComputeIndustryGE.out qinp ainp M σ j) = 0) ∧
+      ∑ j, ComputeIndustryGE.out qinp ainp M σ j =
+        ∑ j, ComputeIndustryGE.out qinp ainp M σ' j ∧
+      ∑ j, ainp k * ComputeIndustryGE.out qinp ainp M σ j =
+        ∑ j, ainp k * ComputeIndustryGE.out qinp ainp M σ' j := by
+  obtain ⟨hp, hD, hEq⟩ := recover_1133_1137 hc hM E hact
+  obtain ⟨-, -, hrent, hrho⟩ :=
+    ComputeOperatorEntryExit.costless_entry_recovers_1133 hc hM hq hB hEq
+  have hprofit : ∀ j, JointComputeFactorChoice.profit E.p qinp
+      (ComputeIndustryGE.out qinp ainp M σ j)
+      (fun k => ainp k * ComputeIndustryGE.out qinp ainp M σ j) = 0 := by
+    intro j
+    have h := ComputeIndustryGE.zero_profits (a := ainp) (q := qinp)
+      (σ := σ) (M := M) j
+    rw [hcost] at h
+    rw [hp]
+    exact h
+  have hsplit := ComputeIndustryGE.split_free (a := ainp) (q := qinp)
+    (σ := σ) (σ' := σ') (M := M) hσ hσ' k
+  exact ⟨hp, hD, hrent, hrho, hprofit, hsplit.1, hsplit.2⟩
+
+
 end LongRunComputeIndustryEquilibrium
 
 #print axioms LongRunComputeIndustryEquilibrium.long_run_characterisation
@@ -431,3 +488,4 @@ end LongRunComputeIndustryEquilibrium
 #print axioms LongRunComputeIndustryEquilibrium.cycles_around_long_run
 #print axioms LongRunComputeIndustryEquilibrium.recover_1133_1137
 #print axioms LongRunComputeIndustryEquilibrium.binding_shared_input_no_long_run_NEGATIVE
+#print axioms LongRunComputeIndustryEquilibrium.composition_entry_and_zero_profits

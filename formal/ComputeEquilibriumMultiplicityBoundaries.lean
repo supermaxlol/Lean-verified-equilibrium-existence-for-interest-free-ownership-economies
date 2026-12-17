@@ -129,15 +129,24 @@ Stage 1200 (`price_indeterminacy_real`), Stage 1172
 (`theta_endogenous_share`), the saving-rate and stationary
 intensity monotonicity results, Stage 1195 (`mixture_stationary`,
 `stationary_not_unique_not_convergent`), and the many-saver
-boundary/interior ownership results. Stage 1244
-`FiniteHorizonComputeEquilibriumExistence` is not yet landed, so
-the formalism is stated over an abstract equilibrium type with a
-supplied observables map and instantiated at the landed aggregate
-and split results; it slots onto the Stage 1244 equilibrium type
-without restatement once that stage lands.
+boundary/interior ownership results. Stage 1244 is not built on:
+its current headline
+`finite_horizon_equilibrium_of_unsatisfiable_consistency` is
+VACUOUS, its consistency hypothesis is unsatisfiable, and finite
+horizon equilibrium existence there is OPEN. Importing it as a
+dependence would therefore add no usable existence or equilibrium
+object. Dependence on Stage 1244 is OPEN: the formalism here is
+stated over an abstract equilibrium type with a supplied
+observables map and instantiated at the landed aggregate and
+split results, and it can only be bound to a Stage 1244
+equilibrium type once that stage has a repaired, non-vacuous
+form. No Stage 1244 conclusion is cited anywhere in this file.
 
 **Status: PARTIAL.** Exact in-model fibres and identification
-boundaries at the landed results. No sampling or statistical
+boundaries at the landed results. Dependence on Stage 1244 is
+OPEN for the reason stated above: its headline is vacuous and
+existence there is open, so nothing here is a statement about a
+Stage 1244 equilibrium. No sampling or statistical
 identification, no estimator, no claim that the aggregate
 observable list is the empirically available one, and no new
 multiplicity example in the CES/log/overlap families, whose

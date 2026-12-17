@@ -23,7 +23,7 @@ stock; the dated identification is for later clearing stages.
 Supplied: `A`, `α`, `γ`, factor quantities `K`, `L`, `C`.
 Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
 
-## Results (13 audited declarations)
+## Results (14 audited declarations)
 
 - `output_pos`: output positive at positive factor quantities.
 - `homogeneous`: constant returns in `(K, L, C)` jointly.
@@ -33,6 +33,16 @@ Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
   `rC * C = γ * Y`. `rC_eq`: `rC = γ * Y / C`.
 - `euler_augmented`: marginal-product payments exhaust output, extending
   `FactorPrices.euler`. Shares re-split; they do not stack.
+- `euler_augmented_extends_factor_prices` (composition with Stage
+  1005): at shared `A`, `α`, `K`, `L`, `C` with `0 < α`, `0 < γ`,
+  `α + γ < 1` and positive quantities, the three-factor Euler
+  identity and positive three-factor prices hold; at `γ = 0`,
+  `rentC` and `wageC` are exactly `FactorPrices.rent` and
+  `FactorPrices.wage`, `rC = 0`, the augmented payments exhaust
+  `FactorPrices.output A α K L`, and the two-factor payments
+  exhaust that same output by `FactorPrices.euler` applied, with
+  positive two-factor prices by `FactorPrices.prices_pos` applied.
+  Satisfiable, for example `A = K = L = C = 1`, `α = γ = 1 / 4`.
 - `hasDerivAt_K` / `hasDerivAt_L` / `hasDerivAt_C`: marginal products are
   the partial derivatives, by the Stage 1005 pattern.
 - `rC_strictAntiOn_C`: marginal product of compute strictly diminishing
@@ -52,9 +62,12 @@ Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
 
 ## Built on
 
-Stage 1005 `FactorPrices` (`output`, `euler`, `prices_pos`, `homogeneous`,
-`hasDerivAt_K`, `hasDerivAt_L`), imported and cited; recovery at `γ = 0`
-is proved against `FactorPrices.output` by name. Stage 1131's economy and
+Stage 1005 `FactorPrices`, imported and applied: `output` in
+recovery at `γ = 0` and in the NEGATIVE, `euler` and `prices_pos`
+in `euler_augmented_extends_factor_prices` at the same `A`, `α`,
+`K`, `L` as the augmented identity. The two-factor `homogeneous`,
+`hasDerivAt_K` and `hasDerivAt_L` are the pattern for the
+three-factor proofs; they are not cited as dependence. Stage 1131's economy and
 Stage 1147/1151's compute stock/dispatch are the intended setting but are
 not imported: no result here cites them, and the dated identification of
 `C` belongs to later stages. No existing module has compute in goods

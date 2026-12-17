@@ -32,10 +32,10 @@ objects throughout.
   `κ ≤ q * (card * min f κ)` the cap condition holds at every date
   and no singleton is ever decisive. Equal shares with
   `1 / card ≤ κ ≤ q` recover Stage 1145 `cap_no_dictator`.
-- `cap_breaks_under_concentration`: Stage 1228 is integrated but not imported here; binding is OPEN,
-  so the capture regime is the Stage 1181 full-sale path itself
-  (`lam = 1`, uniquely most patient type); the statement slots onto
-  the 1228 path without restatement. The capped total tends to
+- `cap_breaks_under_concentration`: the capture regime is the Stage
+  1181 full-sale path itself (`lam = 1`, uniquely most patient
+  type). The composition theorem below transfers it to the Stage
+  1228 path. The capped total tends to
   `κ`: not to `κ + (card - 1) * floor`, since at `lam = 1` there
   is no grant floor and the other shares tend to zero. The break
   threshold is exactly `q = 1`: for every `q < 1` the cap
@@ -44,6 +44,13 @@ objects throughout.
   condition eventually holds. Either way its capped weight
   eventually exceeds all others' combined (decisive in effect),
   and its share eventually exceeds `κ` (`cap_binds_eventually`).
+- `patience_capture_breaks_cap`: Stage 1228 patience vote starting
+  above one half. It votes pro rata at every date
+  (`eventual_rule_capture`). Its retaken-vote path equals the
+  full-sale share path. The capped total tends to the cap there.
+  Every quota below one eventually fails the cap condition, with
+  the patient type decisive under capped weights. Quota one
+  eventually satisfies the cap condition.
 - `cap_distortion_priced`: capped majority and share majority
   disagree in both directions, exhibited (`![3/5, 1/5, 1/5]` at
   cap `1/4`: the two small holders decide capped, not by shares;

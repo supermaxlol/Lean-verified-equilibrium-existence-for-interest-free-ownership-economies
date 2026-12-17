@@ -81,6 +81,12 @@ means.
   stationary laws with aggregate means `0` and `1` and is not an
   ergodic regime. "The" long-run distribution does not exist without
   an ergodicity hypothesis.
+- `stationary_aggregates_of_stochGE` (composition): rent, wage
+  bill, compute bill and output of a Stage 1193 economy are read at
+  the constant history of each state. Stage 1193 clearing supplies
+  statewise exhaustion. A stationary law for the technology kernel
+  exists. Mean factor payments exhaust mean output. Each mean is
+  its factor share times mean output.
 - `mean_reproduction_not_solvency` (NEGATIVE): under the uniform law
   (stationary for the flip kernel) mean investment equals mean
   requirement while the bad state underinvests, expected cash is
@@ -90,14 +96,11 @@ means.
 
 ## Design corrections / deviations
 
-1. **Stage 1193 integrated but not imported here; binding is OPEN.** No
-   `StochasticWorkerOwnerGEPartialDepreciation` module in `formal/`
-   and no `integrateds/1193/` at integrateding time, so the design's "1193
-   aggregates" import could not be honoured. The aggregate processes
-   enter as supplied objects and the resource identity is the
-   supplied statewise `incomes_exhaust` form averaged, as Stage 1194
-   did for income; when 1193 lands, its processes instantiate
-   `rent`, `wage`, `bill`, `Y`, `Kc`, `I` directly.
+1. **Stage 1193 composition.** `StochasticWorkerOwnerGEPartialDepreciation`
+   is imported. Rent, wage bill, compute bill and output are bound
+   in `stationary_aggregates_of_stochGE`. The general theorems still
+   take supplied aggregate processes. The Stage 1193 economy itself
+   is supplied.
 2. **`StationaryAggregates` is Stage 1188's `meanUnder`.** The design
    wrote the sum out; Stage 1188 already defines exactly that mean,
    so the definition here is `meanUnder μ f` rather than a competing
@@ -132,8 +135,8 @@ no invariant law for compute capital `Kc` on `ℝ`: band tightness is
 not an invariant distribution, and constructing one needs
 Feller/continuity machinery not in the repo (named open, as in Stage
 1132). Uniqueness and convergence hold only under supplied ergodicity
-hypotheses; no convergence rates beyond the two-state gap; aggregate
-processes conditional on the integrated but not imported here; binding is OPEN Stage 1193 equilibrium. Not
+hypotheses; no convergence rates beyond the two-state gap. The
+composition binds aggregates to a supplied Stage 1193 economy. Not
 claimed: a capital invariant law on a continuum, uniqueness or
 convergence in general, mean reproduction implying solvency, dividends
 insuring wages, any number about a real economy.
@@ -141,5 +144,6 @@ insuring wages, any number about a real economy.
 Imports: `StochasticEconomy`, `MarkovStationary`, `InvariantLaws`,
 `MarkovShocks`, `StochasticBoundaries`, `ErgodicShares`,
 `ComputeTechnologyMarkovShocks`, `StochasticComputeCapitalPolicy`,
-`StochasticComputeSolvency`, `UnequalPatienceComputeGE`. Manifest,
+`StochasticComputeSolvency`, `UnequalPatienceComputeGE`,
+`StochasticWorkerOwnerGEPartialDepreciation`. Manifest,
 lakefile root and axiom-log entries follow CI confirmation.

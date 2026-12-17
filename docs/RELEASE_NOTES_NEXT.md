@@ -215,3 +215,31 @@ Stage 1176. `reproduction_loop_closed` is now `reproduction_identities`.
 Stage 1205. `ownership_drift_recovery` is now `ownership_drift_despite_assumed_capital_convergence`.
 Stage 1236. `separation_blocks_single_actor` is now `separated_assignment_consequences_and_gate_legs`.
 Funding in Stages 1176, 1184 and 1209 is identity by construction at set or residual funds. Budget derivation remains OPEN.
+
+## Batch G composition, stages 1100 to 1246
+
+Composition theorems were added at shared objects for Stages 1116, 1128, 1131, 1135, 1139, 1140, 1144, 1163 and 1167.
+Stage 1116 now applies Stage 947 `log_diff_le` in the proof of `gain_bound`.
+Joining Stage 947 planner optimality to Stage 1116 remains OPEN.
+Stages 1194 and 1195 now apply Stage 1193 clearing.
+Stage 1196 now applies Stage 1195 stationary aggregates.
+The supplied law in Stage 1196 is not shown to be that stationary law.
+Stage 1205 now applies Stage 1204 system viability on the recovery path.
+Stages 1210 and 1211 now apply Stage 1208 issue clearing and cash limited discount.
+Stage 1215 now applies Stages 1211 and 1213.
+Stages 1218 and 1222 now apply Stage 1217 ledger results.
+Stage 1229 now applies Stages 1227 and 1228.
+Stage 1231 now applies Stage 1228.
+Stage 1234 now applies Stages 1230 and 1233.
+Stages 1239 and 1240 now apply Stage 1238 feasible state results on the price box.
+Stage 1245 does not import Stage 1244.
+Stage 1244 remains VACUOUS and dependence on it remains OPEN.
+Labels are unchanged. Supplied objects and OPEN links are named in each module and note.
+
+## Changed statements, Batch G
+
+No headline hypothesis or conclusion was weakened.
+Stage 1116. `borrowing_gain_NEGATIVE` wealth path changed.
+Old form: wealth was `1 - t`, which does not meet the stated budget law after date zero.
+New form: wealth is one at date zero and `-t` after that, which meets the budget law.
+All other Batch G changes add composition theorems or correct Built on prose.

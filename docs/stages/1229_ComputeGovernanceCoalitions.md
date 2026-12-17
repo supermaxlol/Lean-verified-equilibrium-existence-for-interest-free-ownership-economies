@@ -2,12 +2,12 @@
 
 **Status: PARTIAL.** Decisive, blocking and minimal winning structure is
 characterised at abstract weights and along the Stage 1181 share path at
-constant issuance rule. The retaken vote of Stage 1227 and the
-unequal-patience rule capture of Stage 1228 are integrated but not imported here; binding is OPEN, so
-`decisiveAt` is stated over the Stage 1181 path and slots onto the 1227
-vote path without restatement once that lands. Coalition formation and
-bargaining are supplied, not modelled. Integrated in v2.31, compiled in the library; CI is
-the integrated library build.
+constant issuance rule. The composition theorem binds that structure
+to the Stage 1227 retaken-vote path under Stage 1228 patience
+capture. `decisiveAt` itself stays over the Stage 1181 path.
+Coalition formation and bargaining are supplied, not modelled.
+Integrated in v2.31, compiled in the library; CI is the integrated
+library build.
 
 ## What is proved
 
@@ -57,6 +57,12 @@ the concentration link, and the Stage 863 core boundary.
   winning coalitions, whose core is empty
   (`majority_blocking_empty_core_limit`): no allocation is
   coalition-proof against all decisive coalitions.
+- `retaken_vote_coalition_capture`: Stage 1228 patience vote on the
+  Stage 1227 retaken-vote path. Crossing one half makes the most
+  patient type decisive, minimal winning and blocking at quota
+  `1 / 2` at every later date. The rule is pro rata there.
+  Eventually that type is decisive at every quota below one.
+  Shares stay on the simplex. The rule stays on the ballot.
 - `blocking_minority_veto` (NEGATIVE): blocking without enacting is
   exactly the weight band `[(1 - q) W, q W]`. Exhibited at weights
   `![2, 2, 3]`, quota `2/3`: the weight-3 holder, a minority by weight
@@ -74,7 +80,8 @@ the concentration link, and the Stage 863 core boundary.
 Imports: `VotingPower` (1081), `UnequalPatienceComputeGE` (1181),
 `ControlInheritance` (359), `OwnershipFundCore` (863),
 `CaptureConcentration` (1083), `QuorumConsistency`,
-`ComputeGovernance` (1145). Section-implicit citations supply named
+`ComputeGovernance` (1145), `RepeatedComputeIssuanceVoting` (1227),
+`UnequalPatienceComputeVoting` (1228). Section-implicit citations supply named
 arguments (`share_dynamics` / `patient_concentration` /
 `cap_binds_eventually` with `(γ := γ) (lam := …) (β := β) (x0 := x0)`
 and `(i := i)` / `(κ := 0)`; `contradiction_possible` /
@@ -88,14 +95,11 @@ incidence, concentration link, core boundary.
 
 ## Design corrections and limits
 
-- Stages 1227/1228 are not in `formal/` yet, so the design's
-  `decisiveAt` over the 1227 `RepeatedVote`/`votePath` and the
-  `eventual_rule_capture` / `grant_floor_protects_rule` citations are
-  replaced by the integrated Stage 1181 equivalents
-  (`patient_concentration` for capture, `cap_binds_eventually` floor
-  leg for grant protection), stated over `sharePath` at constant
-  issuance rule. The abstract `Blocking`/`MinimalWinning` forms are as
-  designed, so 1230/1231/1236 reuse is unaffected.
+- Stages 1227/1228 are imported in the composition theorem. It
+  applies `vote_path_simplex` and `eventual_rule_capture` on the
+  `votePath`. `decisiveAt` and `coalition_dynamics` still run over
+  the Stage 1181 `sharePath` at constant issuance rule. The
+  `grant_floor_protects_rule` binding remains OPEN.
 - The design's grant-floor leg ("no singleton decisive at quota above
   the floor bound") is stated in its exact form: the floor `f` on each
   of `n` shares bounds every singleton by `1 - (n - 1) f`, so no

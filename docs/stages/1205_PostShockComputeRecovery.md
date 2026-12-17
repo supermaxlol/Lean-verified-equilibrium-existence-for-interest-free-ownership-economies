@@ -3,9 +3,9 @@
 **Status: PARTIAL.** Conditional recovery paths on histories without
 further bad states (pathwise, Stage 1192 quantifier discipline). The
 unconditional recovery probability needs a measure on histories, which
-is not constructed. Stage 1204 `ComputeSystemViability` was integrated but not imported here; binding is OPEN
-at integrateding time, so no system-viability kernel is cited; the legs are
-stated against Stages 1190/1152/1149/1199/1181/1187 directly.
+is not constructed. Stage 1204 system viability is bound to the
+recovery path in `recovery_path_system_viable`. Its cumulative
+conditions are supplied there.
 
 ## What this stage does
 
@@ -56,11 +56,17 @@ criterion on each side, and exhibits hysteresis.
   below target implies the stock falls below target in finite steps.
   Recovery time vs return time is the exact criterion, both sides
   exhibited (`capital_recovery_path` is the recovery side).
+- `recovery_path_system_viable` (composition): the recovery stock
+  path is the Stage 1204 aggregate capacity path. Clearing, the
+  cumulative shortfall bound, cumulative aggregate cash and reserve
+  integrity are supplied. Stage 1204
+  `system_viable_iff_cumulative` gives system viability and the
+  capacity floor. The same path keeps the recovery bounds.
 - `degenerate_recovery`: constant outflow and investment: gap to
   `I / δ` contracts by exactly `1 - δ` per date (deterministic
   benchmark, Stage 1185 form).
 
-10 declarations (1 definition, 9 theorems), each theorem with
+11 declarations (1 definition, 10 theorems), each theorem with
 `#print axioms`. No sorry/admit.
 
 ## Supplied vs derived
@@ -75,9 +81,9 @@ drift limits, slower-rate bound, both NEGATIVE boundaries.
 
 Recovery probabilities (no history measure); an optimum over refill
 speed under a smoothing cost (frontier identity plus target existence
-only); partial-issuance (`lam < 1`) drift rates; system-level
-viability (Stage 1204, integrated but not imported here; binding is OPEN at integrateding); any number about a
-real economy.
+only); partial-issuance (`lam < 1`) drift rates; derivation of the
+Stage 1204 cumulative conditions from the recovery policy; any
+number about a real economy.
 
 ## Batch F hollow audit
 

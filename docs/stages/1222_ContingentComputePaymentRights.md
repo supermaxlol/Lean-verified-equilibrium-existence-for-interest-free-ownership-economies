@@ -74,6 +74,12 @@ price is not cash, and recognition is not truth.
   1214 `senior_fixed_claim_reintroduces_default`), fixed claim not
   default-free: while the share form's shortfall there is zero.
 
+- `ledger_right_never_defaults`: payoff in each state is Stage 1217
+  ledger receipts in that state. At share in `[0, 1]` the right
+  never defaults against those receipts. Cumulative receipts
+  telescope to the settled stock change (`ledger_telescope`).
+  Receivables stay non-negative at reachable records
+  (`settled_le_owed_ledger`). Non-negative receipts are supplied.
 - `share_above_one_defaults_NEGATIVE` (NEGATIVE): dropping
   `share ≤ 1` makes the claim exceed receipts. Default-freedom
   fails. The shortfall is positive.
@@ -89,10 +95,9 @@ clearing, both boundaries.
 
 ## Corrections and adaptations to the design
 
-- Stage 1217 is integrated-only, not in `formal/`, so the ledger settled
-  stock is cited in prose as the payoff source and the payoff process
-  is supplied, exactly as the design's supplied list states; no
-  1217 name is imported.
+- Stage 1217 is imported. The composition theorem constructs the
+  payoff from `ledgerReceipts` by state. Other results still take a
+  supplied payoff process.
 - `contingent_never_defaults` states default-freedom against
   `r.payoff` directly; the Stage 1197 criterion is applied at zero
   reserve (`fun _ => 0`) and the `+ 0` simplified away, rather than

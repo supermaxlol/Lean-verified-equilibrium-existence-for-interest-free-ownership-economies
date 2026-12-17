@@ -12,6 +12,7 @@ import EscFinancedProject
 import ComputeProjectFinanceability
 import EscReplacementAndDistribution
 import ComputeFirmBudgetPath
+import ComputeEventRevenueLedger
 
 /-!
 # Endogenous compute evidence quality (Stage 1218)
@@ -27,9 +28,10 @@ functions of `σq`, and the optimal quality balances evidence cost against buffe
 false-job losses. This closes B1's supplied-metering gap in restricted form: one test,
 supplied cost schedule and error technology.
 
-Receipts here are B1's single-book `RecognisedReceipts.receipts`; Stage 1217's
-multi-contract ledger is not yet landed, so the join is stated against B1 and B2, not
-against the ledger. Recognised ≠ settled ≠ cash throughout: quality moves what is
+Receipts in the main results are B1's single-book
+`RecognisedReceipts.receipts`. The composition theorem binds evidence
+cost to Stage 1217 ledger receipts in the same dated budget.
+Recognised ≠ settled ≠ cash throughout: quality moves what is
 recognised and when cash arrives, never what settlement means. Recognition is not truth:
 every strengthening below states the false-recognition channel that remains open.
 
@@ -78,6 +80,10 @@ exchange rate, financeability dependence, and cost incidence on each leg.
   cost at the Stage 821 optimum recovers `evidence_equilibrium` deterrence with net
   value equal to expected accepted claims; constant cost recovers the corner — net
   value is antitone in quality, so the cheapest deterring quality wins.
+* `ledger_evidence_cost_composition`: with Stage 1217 ledger receipts
+  on the receipts line, booking evidence cost on the input-cost line
+  cuts dated net by exactly that cost. The operator net fibre of the
+  two-contract ledger is B1 receipts. The buffer leg is unchanged.
 * `quality_not_truth` (NEGATIVE): at every `σq < 1` with `a > 0` the false-accept
   rate is strictly positive and a certified false job still funds exactly like a real
   one when admitted and paid (B1 `false_job_funds`; Stage 428 `certified_not_true`).
@@ -96,7 +102,9 @@ exchange rate, financeability dependence, and cost incidence on each leg.
 Stage B2 (`financeable_from_activity`, `bufferNeeded_antitone`,
 `recognition_lag_costs_buffer`), Stage 1140 (`financeable_iff`,
 `start_loss_needs_buffer`), Stage B3 (`operatingSurplus`), Stage 1149 (`Budget`,
-`Budget.net`), Stage 428 (`certified_not_true`).
+`Budget.net`), Stage 428 (`certified_not_true`), Stage 1217
+(`RevenueLedger`, `ledgerReceipts`, `netReceipts`,
+`ledger_budget_join`).
 
 **Status: PARTIAL.** One test with supplied cost schedule and linear error technology;
 multi-test design and strategic metering are named open (Stage 1221 covers attester
@@ -475,6 +483,53 @@ theorem perfect_evidence_not_free (e : EvidenceChoice) {σq : ℝ}
     mul_pos (mul_pos hb (by linarith)) hm
   nlinarith [hpos, hcost]
 
+/-- **Composition with Stage 1217.** Put ledger receipts on the
+receipts line of the dated budget. Booking evidence cost on the
+input-cost line then cuts dated net by exactly that cost. The
+operator net fibre of the two-contract ledger is B1 receipts.
+Booking the cost against the first date weakly raises the buffer. -/
+theorem ledger_evidence_cost_composition {P K : Type*}
+    [DecidableEq P] [DecidableEq K]
+    (e : EvidenceChoice) {σq : ℝ}
+    (L : ComputeEventRevenueLedger.RevenueLedger P K)
+    (lines : ComputeFirmBudgetPath.Budget) (t : ℕ)
+    (b : RecognisedReceipts.DatedBook P) (hne : b.buyer ≠ b.op)
+    (hcost : 0 ≤ e.cost σq) :
+    ComputeFirmBudgetPath.Budget.net
+        { lines with
+          receipts := ComputeEventRevenueLedger.ledgerReceipts L
+          inputCost := fun s => lines.inputCost s + e.cost σq } t
+      = ComputeFirmBudgetPath.Budget.net
+          { lines with
+            receipts := ComputeEventRevenueLedger.ledgerReceipts L } t
+        - e.cost σq ∧
+    ComputeFirmBudgetPath.Budget.net
+        { lines with
+          receipts := ComputeEventRevenueLedger.ledgerReceipts L
+          inputCost := fun s => lines.inputCost s + e.cost σq } t
+      = ComputeEventRevenueLedger.ledgerReceipts L t
+        + lines.resaleProceeds t + lines.financeIn t
+        - (lines.inputCost t + e.cost σq) - lines.wages t
+        - lines.maintenance t - lines.capex t
+        - lines.distributions t ∧
+    ComputeEventRevenueLedger.netReceipts
+        ⟨[ComputeEventStateContracts.useContract b.buyer b.op b.price,
+          ComputeEventStateContracts.serviceContract b.op b.buyer
+            b.penalty], b.hist, b.state⟩ b.op t
+      = RecognisedReceipts.receipts b t ∧
+    (∀ (x : ℝ) (xs : List ℝ),
+      FormationLedgerCore.bufferNeeded (x :: xs)
+        ≤ FormationLedgerCore.bufferNeeded ((x - e.cost σq) :: xs)) := by
+  have hjoin := ComputeEventRevenueLedger.ledger_budget_join
+    L lines t b hne
+  have hinc := evidence_cost_incidence (σq := σq) e b
+    { lines with
+      receipts := ComputeEventRevenueLedger.ledgerReceipts L }
+    t hcost
+  refine ⟨hinc.2.1, ?_, hjoin.2.1, hinc.2.2.2⟩
+  unfold ComputeFirmBudgetPath.Budget.net
+  dsimp only
+
 end EndogenousComputeEvidenceQuality
 
 #print axioms EndogenousComputeEvidenceQuality.EvidenceChoice
@@ -487,3 +542,4 @@ end EndogenousComputeEvidenceQuality
 #print axioms EndogenousComputeEvidenceQuality.degenerate_regressions
 #print axioms EndogenousComputeEvidenceQuality.quality_not_truth
 #print axioms EndogenousComputeEvidenceQuality.perfect_evidence_not_free
+#print axioms EndogenousComputeEvidenceQuality.ledger_evidence_cost_composition

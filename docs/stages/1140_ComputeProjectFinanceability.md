@@ -1,8 +1,8 @@
 # Stage 1140: ComputeProjectFinanceability (when a compute project can be financed)
 
-File: [`formal/ComputeProjectFinanceability.lean`](../../formal/ComputeProjectFinanceability.lean) (8 audited declarations; imports `FormationLedgerCore`, `OWRVUpkeepBridge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ComputeProjectFinanceability.lean`](../../formal/ComputeProjectFinanceability.lean) (10 audited declarations; imports `FormationLedgerCore`, `OWRVUpkeepBridge`, `IssuanceSettlement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
-Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given. Stage 1121 is not imported or applied.
+Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given in the headline theorems. The settled amount is bound in the composition theorem. Subscription choice itself is not proved here.
 
 **Results.**
 
@@ -12,9 +12,11 @@ Status: **PARTIAL**. Corollary bundle with subscriptions and dated cash given. S
 * `free_cash_safe`: paying out any amount up to the cash above the buffer the rest of the path needs keeps every later bill affordable. Only free cash is distributed.
 * `overpay_unsafe` (NEGATIVE): paying out more than free cash makes some later bill unaffordable.
 * `start_loss_needs_buffer` (NEGATIVE): a first-period loss `L`, for instance during a Stage 1138 shock, raises the subscriptions needed by exactly `L`, even when every later period earns.
-* `losses_unbounded`, `no_reserve_forever` (NEGATIVE): when net cash is negative every period, as after Stage 1139's unsustainable shock, the buffer over `n` periods is `n` times the loss, and every fixed reserve runs out at some horizon.
+* `losses_unbounded`, `no_reserve_forever` (NEGATIVE): when net cash is negative every period, the buffer over `n` periods is `n` times the loss, and every fixed reserve runs out at some horizon.
+* `composition_settled_subscriptions`: with subscriptions set to Stage 1121's settled amount, financeability is exactly construction plus outside option plus buffer fitting inside that settled amount. The settled amount is also priced and positive.
+* `composition_shock_buffer`: after Stage 1139's unsustainable shock, no start is sustainable, the buffer for the shocked net cash grows linearly, and no fixed reserve covers every horizon.
 
-**Built on.** `FormationLedgerCore` (`bufferNeeded`, `CashSafe`, `safe_iff_buffer`, `formation_funding_iff`, as in Stage 222), Stage 1139 (`owners_surplus`), Stage 1138 (the shock), Stage 1125 (holding cost), Stage 1121 (settled subscriptions).
+**Built on.** `FormationLedgerCore` (`bufferNeeded`, `CashSafe`, `safe_iff_buffer`, `formation_funding_iff`, as in Stage 222), Stage 1139 (`owners_surplus`, applied in `nonnegative_replicate_no_buffer`, and `obsolete_unsustainable`, applied in `composition_shock_buffer`), and Stage 1121 (`IssuanceSettlement.settled` and `settlement_derived`, applied in `composition_settled_subscriptions`). Stage 1138 and Stage 1125 are not applied here. The shock and the holding cost are interpretation only.
 
 
 ## Not claimed
@@ -23,4 +25,4 @@ That the subscriptions `S` are chosen here; subscriptions are given. Any number 
 
 ## Batch F hollow audit
 
-PARTIAL corollary bundle. Subscriptions and dated cash are supplied. Subscription choice and Stage 1121 settlement binding are OPEN here.
+PARTIAL corollary bundle. Subscriptions and dated cash are supplied in the headline theorems. Subscription choice is OPEN here. Stage 1121 settlement is bound to the financeability statement in `composition_settled_subscriptions`.

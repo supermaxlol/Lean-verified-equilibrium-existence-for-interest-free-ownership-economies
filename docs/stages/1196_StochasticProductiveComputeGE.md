@@ -1,12 +1,12 @@
 # Stage 1196: StochasticProductiveComputeGE
 
-Wave 5 capstone and v2.33 gate stage. Assembly of Stages 1187–1194
+Wave 5 capstone and v2.33 gate stage. Assembly of Stages 1187–1195
 into one structure, `StochasticComputeEconomy`, with the milestone C
 acceptance table in restricted form, a worked two-state example,
 degenerate regressions to Stage 1186 (deterministic) and Stage 1132
 (full depreciation), and the bundled NEGATIVE boundaries.
 
-**Status: PARTIAL** (per design). 1 structure + 8 theorems, each
+**Status: PARTIAL** (per design). 1 structure + 9 theorems, each
 theorem with `#print axioms`; no sorry/admit.
 
 ## Imports
@@ -16,19 +16,15 @@ theorem with `#print axioms`; no sorry/admit.
 `StochasticComputeCapitalPolicy` (1190), `StochasticComputeDispatch`
 (1191), `StochasticComputeSolvency` (1192),
 `StochasticWorkerOwnerGEPartialDepreciation` (1193),
-`ComputeIncomeRiskSharing` (1194), `EndogenousReproducingEconomy`
-(1186), `StochasticOwnerWorkerGE` (1132). Stage 1184's `Wave4Eq`
-enters inside Stage 1186.
+`ComputeIncomeRiskSharing` (1194),
+`StationaryDistributionComputeGE` (1195),
+`EndogenousReproducingEconomy` (1186), `StochasticOwnerWorkerGE`
+(1132). Stage 1184's `Wave4Eq` enters inside Stage 1186.
 
-Stage 1195 (`StationaryDistributionComputeGE`) is integrated but not imported here; binding is OPEN, so
-it is not imported. The stationary leg is carried by the supplied law
-field plus Stages 1187/1188 stationary-mean existence
-(`stationary_mean_demand`, `stationary_mean_depreciation`) in the
-acceptance table; Stage 1195's aggregates slot into this structure
-when it lands, and the non-uniqueness/non-convergence boundary is
-cited from Stage 1041 (`no_convergence_flip`) in the meantime. This
-is a deviation from the design's import list, forced by integrateding
-order, and is flagged in the module doc comment.
+Stage 1195 stationary aggregates are bound to the assembled economy
+in `stationary_aggregates_of_assembled_economy`. The supplied law
+field `econ.μ` is not shown to be that stationary law. That link is
+OPEN. The joint kernel is also not linked to it.
 
 Stage 1193 was verified from its integrated in `integrateds/1193/` (structure
 `StochGE`, `clearing_every_history`, `saving_share_state_contingent`,
@@ -103,7 +99,12 @@ legs are fields, per the design.
    Jensen leg), equality for state-independent consumption. The
    design's "equality iff" is not claimed: the converse needs strict
    concavity and support hypotheses absent from Stage 1194.
-8. `no_complete_stochastic_economy_claim` (NEGATIVE): each
+8. `stationary_aggregates_of_assembled_economy` (composition):
+   Stage 1195 `stationary_aggregates_exist` gives a stationary law
+   for the assembled economy technology kernel. Mean rent, wage
+   bill and compute bill exhaust mean output. Acceptance clearing
+   holds on every history for the same economy.
+9. `no_complete_stochastic_economy_claim` (NEGATIVE): each
    strengthening a complete claim would need fails in general:
    expected solvency with insolvent mass `1/2` (1192); mean demand
    not statewise clearing (1187); expected dispatch not feasible,
@@ -118,7 +119,7 @@ state-contingent parameters), the Stage 1193 paths, leg data carried
 as fields, and leg-specific plans/bounds. Derived: the assembly,
 acceptance table, worked example, regressions. Nothing about the
 shock law is derived except stationary laws/means from Stages
-1187/1188 (and 1041/1047/1110 inside them).
+1187/1188/1195 (and 1041/1047/1110 inside them).
 
 ## Open items (named, not papered over)
 
@@ -133,13 +134,14 @@ shock law is derived except stationary laws/means from Stages
 - (iv) Insurance of wage risk by ownership: false, retained
   NEGATIVE (1132, 1193); insurance requires state-contingent
   instruments (1194; Wave 6 Stages 1197–1200).
-- Stage 1195 stationary aggregates pending integrateding; see Imports.
+- The supplied law field and joint kernel are not linked to the
+  Stage 1195 stationary law. That link is OPEN.
 
 ## Design corrections
 
-- Stage 1195 not imported (integrated but not imported; binding OPEN); stationary leg via
-  1187/1188 means + supplied law, boundary via 1041. Flagged in
-  module doc.
+- Stage 1195 is imported. Its stationary aggregates are bound in
+  `stationary_aggregates_of_assembled_economy`. The supplied law
+  field link remains OPEN.
 - `welfare_leg` equality is one direction only (state-independent ⇒
   equality); "iff" dropped, reason stated.
 - Euler/precautionary acceptance items are a separate theorem
@@ -177,4 +179,4 @@ Witness status: OPEN. Headline form is decided in Batch F before a witness is ad
 
 ## Batch F hollow audit
 
-PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Links between kernel, law and economy are OPEN. Worked example is arithmetic, not a structure witness.
+PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Stage 1195 stationary aggregates are bound to the assembled economy. The supplied law field and joint kernel links are OPEN. Worked example is arithmetic, not a structure witness.

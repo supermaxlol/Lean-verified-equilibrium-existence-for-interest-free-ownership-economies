@@ -4,8 +4,9 @@
 arbiter deterrence, finality accounting and appeal financing
 are proved given supplied standing rule, bond, arbiter
 selection, error model and window. Arbiter selection governance
-is Stage 1236; Stages 1230/1233 decision types are not cited
-(see corrections). Integrated in v2.31, compiled in the library; CI compiles the integrated library.
+is Stage 1236. The composition theorem cites Stage 1230 and Stage
+1233 decision types. Integrated in v2.31, compiled in the library;
+CI compiles the integrated library.
 
 ## What is proved
 
@@ -78,6 +79,13 @@ correction; appeal without finality is no governance at all.
   `regressions`). Zero threshold at non-negative weights is
   universal standing; zero bond at non-negative liquid wealth
   never bars on liquidity.
+- `amendment_access_appeal_composition`: one coalition at one quota
+  carries both decisions. Entrenched amendment decisiveness
+  (Stage 1230 `Amends`) gives access decisiveness (Stage 1233
+  `AdmitsVote`) when the access quota equals the amendment quota.
+  Both versions increment by one. A blocking coalition vetoes both
+  decisions for its complement. Bond and window gates still bar
+  the appeal.
 - `appeal_theatre` (NEGATIVE): weights `![3/5, 2/5]`,
   threshold `1/2`, small holder appellant, bond `1` against
   liquid `1/2`, large holder arbiter, window `5`, three
@@ -95,13 +103,10 @@ correction; appeal without finality is no governance at all.
 ## Design corrections / adaptations
 
 1. Stages 1230 (`Constitution`/`Amends`) and 1233
-   (`AccessRegime`/`exclusion_incidence`) were integrated but not imported here; binding is OPEN in
-   `formal/` at integrateding time, so their decision types are
-   not cited. The decision under appeal is a supplied value
-   per theorem, as the design allowed; amendment/exclusion
-   legs run at the integrated forms (Stage 1228 capture, Stage
-   1219 finality, Stage 1232 extraction) and slot onto
-   1230/1233 without restatement.
+   (`AccessRegime`/`AdmitsVote`) are imported. The composition
+   theorem binds them at one shared quota. Other theorems still
+   take the decision under appeal as a supplied value. The Stage
+   1233 `exclusion_incidence` binding remains OPEN.
 2. "Reversal probability zero for the affected class"
    (`appeal_theatre`) is formalised as `¬ CanAppeal` at every
    filing date plus arbiter corruptibility at zero audit —
