@@ -29,7 +29,7 @@ next share, a firm population selected firm-by-firm at common prices
 representative household, firm or owner is introduced, and no new
 state, correspondence or equilibrium notion is defined.
 
-**Headline.** `heterogeneous_joint_equilibrium_composition` composes,
+**Headline.** `heterogeneous_joint_equilibrium_composition_supplied_bundle` composes,
 inside its proof, `HeterogeneousIssuance.B_ge` and
 `HeterogeneousIssuance.B_le` (the aggregate saving rate trapped
 between the lowest and highest type rates),
@@ -92,7 +92,7 @@ clears at the Stage 356 value, post-trade owner shares form a
 distribution, the access institution floors every next share, each
 firm is active exactly above its own productivity cutoff, and the
 type-wise Pareto ranking is transitive. -/
-theorem heterogeneous_joint_equilibrium_composition
+theorem heterogeneous_joint_equilibrium_composition_supplied_bundle
     {H J : Type*} [Fintype H] [DecidableEq H]
     (s x : H → ℝ) (lo hi D g σ c p w : ℝ) (A : Finset H)
     (P : HeterogeneousFirmTechnology.FirmPopulation J)
@@ -168,6 +168,6 @@ theorem witness_concrete :
 
 end HeterogeneousJointEquilibrium
 
-#print axioms HeterogeneousJointEquilibrium.heterogeneous_joint_equilibrium_composition
+#print axioms HeterogeneousJointEquilibrium.heterogeneous_joint_equilibrium_composition_supplied_bundle
 #print axioms HeterogeneousJointEquilibrium.heterogeneous_consumption_share_not_wealth_share_NEGATIVE
 #print axioms HeterogeneousJointEquilibrium.witness_concrete

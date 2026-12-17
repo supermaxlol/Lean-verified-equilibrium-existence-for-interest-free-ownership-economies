@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1479: `SparseOrganArchitecture`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `sparse_score_memory_independent`
 * `sparse_score_eq`
 * `memory_weight_no_contribution_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the five separately stated organ weights.
 **Derived:** the sparse score over skin, spotlight, brake and watcher, its memory-independence, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that memory or reflexive feedback helps in integrated context (that claim stands withdrawn), or that separation alone gives stability. Witness numbers are stated
@@ -76,7 +76,7 @@ theorem memory_weight_no_contribution_NEGATIVE :
     sparseScore ⟨1, 10, 1, 1, 1⟩ = sparseScore ⟨1, 0, 1, 1, 1⟩ := by
   unfold sparseScore; norm_num
 
-theorem headline (w : OrganWeights) (m : ℝ)  :
+theorem supplied_bundle_projection (w : OrganWeights) (m : ℝ)  :
     (sparseScore ⟨w.skinWeight, m, w.spotlightWeight, w.brakeWeight,
       w.watcherWeight⟩ = sparseScore w ∧
     sparseScore w = w.skinWeight + w.spotlightWeight +
@@ -98,7 +98,7 @@ theorem witness_concrete : sparseScore ⟨2, 5, 3, 1, 1⟩ = 7 := by
 #print axioms SparseOrganArchitecture.sparse_score_memory_independent
 #print axioms SparseOrganArchitecture.sparse_score_eq
 #print axioms SparseOrganArchitecture.memory_weight_no_contribution_NEGATIVE
-#print axioms SparseOrganArchitecture.headline
+#print axioms SparseOrganArchitecture.supplied_bundle_projection
 #print axioms SparseOrganArchitecture.witness_concrete
 
 end

@@ -19,14 +19,14 @@ ESC settlement, organs, or Gamma.
 * `TransitionLedger` and `transitionTotal` / `transitionSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
 * `hdue_drop_NEGATIVE` (NEGATIVE)
-* `headline` (proof uses `TransitionPath.path_pos`)
-* `witness_concrete` (concrete headline instance)
+* `supplied_bundle_projection` (proof uses `TransitionPath.path_pos`)
+* `witness_concrete` (concrete supplied_bundle_projection instance)
 
 **Supplied:** successor totals and upkeep due.
 **Derived:** successor total, slack over upkeep, NEGATIVE.
 
 
-**Built on.** `TransitionPath.path_pos`, used directly in the `headline` proof; the scalar quantity is linked to the existing quantity by hypothesis, not conjoined as a separate leg.
+**Built on.** `TransitionPath.path_pos`, used directly in the `supplied_bundle_projection` proof; the scalar quantity is linked to the existing quantity by hypothesis, not conjoined as a separate leg.
 
 **Status: PARTIAL.** Scalar layer complete as stated; joining to the full
 TEER state dynamics, measured quantities, and neighbouring stages
@@ -88,7 +88,7 @@ theorem hdue_drop_NEGATIVE :
   simp only [transitionSlack, transitionTotal]
   norm_num
 
-theorem headline (a : TransitionLedger) (α A β K0 : ℝ) (t : ℕ)
+theorem supplied_bundle_projection (a : TransitionLedger) (α A β K0 : ℝ) (t : ℕ)
     (hα : 0 < α) (hA : 0 < A) (hβ : 0 < β) (hK0 : 0 < K0)
     (hlink : transitionTotal a = TransitionPath.kpath α A β K0 t)
     (hdue : a.upkeepDue ≤ 0) : 0 < transitionSlack a := by
@@ -108,7 +108,7 @@ theorem witness_concrete :
   have hdue : (⟨1, 0, 0, 0, 0, 0⟩ : TransitionLedger).upkeepDue ≤ 0 := by
     norm_num
   exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, hlink, hdue,
-    headline _ 1 1 1 1 0 (by norm_num) (by norm_num) (by norm_num)
+    supplied_bundle_projection _ 1 1 1 1 0 (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) hlink hdue⟩
 
 end
@@ -122,5 +122,5 @@ end EconomicTransitionSemantics
 #print axioms EconomicTransitionSemantics.slack_pos_iff
 #print axioms EconomicTransitionSemantics.slack_nonneg_of_due_le_total
 #print axioms EconomicTransitionSemantics.hdue_drop_NEGATIVE
-#print axioms EconomicTransitionSemantics.headline
+#print axioms EconomicTransitionSemantics.supplied_bundle_projection
 #print axioms EconomicTransitionSemantics.witness_concrete

@@ -17,7 +17,7 @@ explicitly unpinned) or Stage 1117 (aggregate owners, no `κ_i`).
 What the base already proves, at separate tuples, is: Stage 1257
 `OwnershipShareMap.weights_derived_log` / `weights_derived_crra`
 (saving weights derived from patience, log and CRRA), Stage 1318
-`HouseholdOptimalityBinding.kappa_pinned` (the equilibrium
+`HouseholdOptimalityBinding.kappa_equality_from_supplied_identification` (the equilibrium
 successor shares and the saving best response at patience weights,
 under the named identification `par.κ = weightsOf par`), Stage 1318
 `kappa_not_identified_on_path` and Stage 1249
@@ -95,3 +95,10 @@ positive scale as far as the successor shares can see. Removing
 the identification, dating the fractions, and closing the
 household block are Stages 1632--1636; Gate B inherits this
 residual exactly as tabled.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

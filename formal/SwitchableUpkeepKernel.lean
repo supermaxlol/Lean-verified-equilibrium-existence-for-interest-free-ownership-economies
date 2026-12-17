@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1478: `SwitchableUpkeepKernel`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `zero_usage_eq_base`
 * `saving_pos_iff`
 * `switchable_can_exceed_fixed_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the fixed upkeep, the switchable base, its rate and usage.
 **Derived:** the switchable amount, its saving criterion, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that switchable upkeep is always cheaper, or a measured upkeep cost. Witness numbers are stated
@@ -73,7 +73,7 @@ theorem switchable_can_exceed_fixed_NEGATIVE :
     upkeepSaving 5 1 2 3 = -2 := by
   unfold upkeepSaving switchableUpkeep; norm_num
 
-theorem headline (fixedUpkeep : ℝ) (base : ℝ) (rate : ℝ)
+theorem supplied_bundle_projection (fixedUpkeep : ℝ) (base : ℝ) (rate : ℝ)
     (usage : ℝ) (h : switchableUpkeep base rate usage < fixedUpkeep) (q : ℝ) (δh : ℝ) (ρ : ℝ) (B : ℝ) {qs : ℝ} {δB : ℝ} {r : ℝ} {X : ℝ}
     {g : ℝ} (hq : 0 < qs) (hd : 0 ≤ δB) (hX : 0 ≤ X) (hr : 0 ≤ r) :
     (0 < upkeepSaving fixedUpkeep base rate usage ∧
@@ -97,7 +97,7 @@ theorem witness_concrete :
 #print axioms SwitchableUpkeepKernel.zero_usage_eq_base
 #print axioms SwitchableUpkeepKernel.saving_pos_iff
 #print axioms SwitchableUpkeepKernel.switchable_can_exceed_fixed_NEGATIVE
-#print axioms SwitchableUpkeepKernel.headline
+#print axioms SwitchableUpkeepKernel.supplied_bundle_projection
 #print axioms SwitchableUpkeepKernel.witness_concrete
 
 end

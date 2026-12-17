@@ -19,12 +19,12 @@ exists (Stage 1248), and dated dividend income inside chosen
 hours already exists (Stage 1179). This file redefines no price,
 dividend or hours object. It only identifies dividends and wages
 as read off one production/ownership state in each of the three
-existing readings, in one headline. Simultaneous clearing of
+existing readings, in one supplied_bundle_projection. Simultaneous clearing of
 goods, labour, capital-service and claim prices at the
 derived-saving tuple is Stage 1643; the common fixed point is
 Stage 1646; neither is claimed here.
 
-**Headline.** `dividend_wage_from_one_state` composes, inside its
+**Headline.** `dividend_wage_from_one_state_supplied_bundle` composes, inside its
 proof, `JointHouseholdSaving.rent_eq` and
 `JointHouseholdSaving.wage_eq` (Stage 1130: the return households
 face is `FactorPrices.rent` and labour income is the endowment
@@ -42,7 +42,7 @@ dated counterpart of the Stage 1248 capital-share aggregate. No
 identification is supplied or claimed between the dated paths
 `w`, `ρ`, `x`, `Kpath`, the Stage 1248 state `s` and parameters
 `par`, and the Stage 1130 capital path: the three base models
-share no common state, so the headline is an identification of
+share no common state, so the supplied_bundle_projection is an identification of
 what the dividend and the wage are in each reading, not a proof
 that the three readings coincide at one tuple. That coincidence
 is exactly the joint fixed point of Stages 1643 and 1646.
@@ -97,7 +97,7 @@ capital share of output; and dated hours are chosen on dated
 dividend income, in `[0, 1)`, with dated aggregate dividend
 income equal to the net return on the dated stock. No
 identification between the three readings is claimed. -/
-theorem dividend_wage_from_one_state {I κ J P : Type*} [Fintype I]
+theorem dividend_wage_from_one_state_supplied_bundle {I κ J P : Type*} [Fintype I]
     (A α β K0 ℓ : ℝ) (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β)
     (hK0 : 0 < K0) (t : ℕ)
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -259,6 +259,6 @@ theorem witness_concrete :
 
 end DividendWageDerivationJoint
 
-#print axioms DividendWageDerivationJoint.dividend_wage_from_one_state
+#print axioms DividendWageDerivationJoint.dividend_wage_from_one_state_supplied_bundle
 #print axioms DividendWageDerivationJoint.wage_rent_bills_do_not_exhaust_with_compute_NEGATIVE
 #print axioms DividendWageDerivationJoint.witness_concrete

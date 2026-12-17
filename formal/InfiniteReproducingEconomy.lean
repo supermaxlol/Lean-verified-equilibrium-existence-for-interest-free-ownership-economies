@@ -63,32 +63,13 @@ tuple; the forever-viability criterion is Stage 1275's,
 quantified over budgets — joining a budget to the path's dated
 stocks is still not a landed identification and is not asserted.
 
-**Interface hypotheses for Stages 1317, 1321, 1330.** Those
-drafts are not imported, because their signatures are not fixed
-here; the obligations this stage needs from them are named
-instead, as supplied `Prop` fields of the structure:
-`canonical1317` (Stage 1317 canonical-state coherence of this
-economy's states), `deterministic1321` (Stage 1321 same-tuple
-deterministic legs, including household KKT binding), and
-`convergence1330` (Stage 1330 derived-basin convergence, with
-basin regularity derived rather than supplied). They are
-hypotheses carried by the economy and passed through by the
-headline, never conclusions. When those stages integrate, each
-field is instantiated by that stage's statement and discharged
-by its theorem; until then the content of each field is exactly
-what the constructor's caller supplies, and the witness below
-instantiates all three with concrete statements proved at the
-witness economy, so none is vacuous there. In particular the
-Stage 1274 basin regularity clauses inside `InfiniteAssumptions`
-remain supplied at general parameters: deriving them is Stage
-1330's obligation, recorded here as `convergence1330`, not
-discharged here.
+**Interface obligations for Stages 1317, 1321 and 1330 are OPEN.**
+No free Prop field carries them. No headline concludes them.
 
 **Results.**
 
 * `InfiniteReproducingEconomy` and `ofAssumptions`: the one
-  economy and its construction from Stage 1276 assumptions plus
-  the three named interface hypotheses.
+  economy and its construction from Stage 1276 assumptions.
 * `finite_restriction_eq_infinite`: every finite equilibrium's
   state, selection, price and projection paths equal the
   infinite paths at every date; horizons agree with each other
@@ -110,7 +91,7 @@ discharged here.
 * `viability_criterion`: forever-viability iff the cumulative
   criterion, and the exact-reserve criterion, quantified over
   budgets (Stage 1275). Budget-to-stocks joining not asserted.
-* `infinite_reproducing_economy` (headline): all of the above
+* `supplied_infinite_economy_projection_bundle` (headline): all of the above
   for one economy, with derived transversality, fundamental
   claim value under the pricing hypothesis, and the three
   interface hypotheses passed through as hypotheses.
@@ -196,12 +177,6 @@ structure InfiniteReproducingEconomy where
   finite_state : ∀ T : ℕ, (finite T).state = inf.state
   finite_sel : ∀ T : ℕ, (finite T).sel = inf.sel
   finite_price : ∀ T : ℕ, (finite T).price = inf.price
-  canonical1317 : Prop
-  canonical1317_holds : canonical1317
-  deterministic1321 : Prop
-  deterministic1321_holds : deterministic1321
-  convergence1330 : Prop
-  convergence1330_holds : convergence1330
 
 
 namespace InfiniteReproducingEconomy
@@ -210,16 +185,10 @@ namespace InfiniteReproducingEconomy
 is Stage 1276 `basinEquilibrium`; each finite object is Stage
 1271 `infinite_restricts_finite` applied to it, so the finite
 paths are the infinite paths by the restriction theorem, not by
-a coherence assumption. The three interface hypotheses are
-supplied by the caller and carried unchanged. -/
+a coherence assumption. -/
 def ofAssumptions
     (A : InfiniteCapstone.InfiniteAssumptions
-      (I := I) (κ := κ) (J := J) (P := P))
-    (canonical1317 : Prop) (deterministic1321 : Prop)
-    (convergence1330 : Prop)
-    (hcanonical : canonical1317)
-    (hdeterministic : deterministic1321)
-    (hconvergence : convergence1330) :
+      (I := I) (κ := κ) (J := J) (P := P)) :
     InfiniteReproducingEconomy (I := I) (κ := κ) (J := J)
       (P := P) where
   A := A
@@ -238,12 +207,6 @@ def ofAssumptions
   finite_price := fun (T : ℕ) => (Classical.choose_spec
     (FiniteToInfinite.infinite_restricts_finite A.par A.menu A.b
       (InfiniteCapstone.basinEquilibrium A) T)).2.2
-  canonical1317 := canonical1317
-  canonical1317_holds := hcanonical
-  deterministic1321 := deterministic1321
-  deterministic1321_holds := hdeterministic
-  convergence1330 := convergence1330
-  convergence1330_holds := hconvergence
 
 #print axioms InfiniteReproducingEconomy.ofAssumptions
 
@@ -542,7 +505,7 @@ viability criterion holds quantified over budgets; and the
 three interface hypotheses for Stages 1317, 1321 and 1330 are
 passed through as hypotheses, with exactly the content the
 economy carries. -/
-theorem infinite_reproducing_economy
+theorem supplied_infinite_economy_projection_bundle
     (E : InfiniteReproducingEconomy (I := I) (κ := κ) (J := J)
       (P := P)) :
     (∀ (T t : ℕ), (E.finite T).state t = E.inf.state t ∧
@@ -604,9 +567,7 @@ theorem infinite_reproducing_economy
       ∃ ss : I → ℝ, VotedOwnership.Simplex ss ∧
         ss = E.A.st.sStar.x ∧
         ∀ i : I, (1 - lam) * γ / (Fintype.card I : ℝ)
-            / (1 + γ) ≤ ss i ∧ 0 < ss i) ∧
-    E.canonical1317 ∧ E.deterministic1321 ∧
-    E.convergence1330 := by
+            / (1 + γ) ≤ ss i ∧ 0 < ss i) := by
   have hfin := (finite_restriction_eq_infinite E).1
   have hlim := limit_is_stationary_tuple E
   refine ⟨fun (T t : ℕ) =>
@@ -635,11 +596,9 @@ theorem infinite_reproducing_economy
         (ownership_grant_limit E γ lam hγ hl0 hl1 hγt hlamt
           hid).choose_spec.2.2.2.1,
         (ownership_grant_limit E γ lam hγ hl0 hl1 hγt hlamt
-          hid).choose_spec.2.2.2.2⟩,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds⟩
+          hid).choose_spec.2.2.2.2⟩⟩
 
-#print axioms InfiniteReproducingEconomy.infinite_reproducing_economy
+#print axioms InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Boundaries (NEGATIVE).** The price on this tuple is the
@@ -714,8 +673,6 @@ theorem acceptance_tests
         BddAbove (Set.range fun t =>
           -(∑ s ∈ Finset.range t, f s)) ∧
           ViabilityForever.prefixDeficit f ≤ R) ∧
-    E.canonical1317 ∧ E.deterministic1321 ∧
-    E.convergence1330 ∧
     ¬ Tendsto
         (fun t => ComputeCapacityCycles.cycleK (1 / 2)
           (2 - 1 / 2) 1 2 t) atTop (𝓝 1) := by
@@ -724,10 +681,8 @@ theorem acceptance_tests
     (same_tuple_legs E 0).1, (same_tuple_legs E 0).2.1,
     (limit_is_stationary_tuple E).1,
     (limit_is_stationary_tuple E).2.2.2.2.2.2.2.2.2.2.1,
-    (infinite_reproducing_economy E).2.2.2.2.2.2.2.1,
+    (supplied_infinite_economy_projection_bundle E).2.2.2.2.2.2.2.1,
     (viability_criterion E).2,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds,
     (boundaries_negative E).2.2.2.1⟩
 
 #print axioms InfiniteReproducingEconomy.acceptance_tests
@@ -757,9 +712,7 @@ theorem infinite_reproducing_witness :
         (E.finite T).sel t = E.inf.sel t ∧
         (E.finite T).price t = E.inf.price t) ∧
       Tendsto (fun t => (E.inf.state t).K) atTop (𝓝 1) ∧
-      Tendsto (fun t => (E.inf.state t).Kc) atTop (𝓝 1) ∧
-      E.canonical1317 ∧ E.deterministic1321 ∧
-      E.convergence1330 := by
+      Tendsto (fun t => (E.inf.state t).Kc) atTop (𝓝 1) := by
   obtain ⟨par, V, menu, b, st, hbK, hbKc, -, hL, hCqty, hY, hK,
     hKc, -⟩ := StationaryIntegratedPath.stationary_witness
   have hδ0 : 0 < par.δ := V.toValid.hδ
@@ -826,27 +779,9 @@ theorem infinite_reproducing_witness :
   let E : InfiniteReproducingEconomy (I := Fin 1)
       (κ := Fin 1) (J := Fin 1) (P := Unit) :=
     ofAssumptions A
-      ((StationaryIntegratedPath.projState st.sStar).1 = 1 ∧
-        (StationaryIntegratedPath.projState st.sStar).2.1 = 1)
-      (∀ t : ℕ, DerivedRegime par b (B.state t) (B.sel t) ∧
-        Step' par (B.sel t) (B.state t) (B.state (t + 1)))
-      (Tendsto (fun t => (B.state t).K) atTop (𝓝 1) ∧
-        Tendsto (fun t => (B.state t).Kc) atTop (𝓝 1))
-      ⟨hK, hKc⟩
-      (fun _ => ⟨st.regime, st.step_self⟩)
-      ⟨by
-        show Tendsto (fun _ : ℕ => st.sStar.K) atTop (𝓝 1)
-        rw [hK]
-        exact tendsto_const_nhds,
-       by
-        show Tendsto (fun _ : ℕ => st.sStar.Kc) atTop (𝓝 1)
-        rw [hKc]
-        exact tendsto_const_nhds⟩
   have hlim := limit_is_stationary_tuple E
   refine ⟨E, hL, hK, hKc, hCqty, hY,
-    (infinite_reproducing_economy E).1, ?_, ?_,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds⟩
+    (supplied_infinite_economy_projection_bundle E).1, ?_, ?_⟩
   · have hKlim := hlim.1
     rwa [show E.A.st.sStar.K = 1 from hK] at hKlim
   · have hKclim := hlim.2.1

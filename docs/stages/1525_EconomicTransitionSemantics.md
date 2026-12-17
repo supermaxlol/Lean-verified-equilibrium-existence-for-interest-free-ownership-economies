@@ -29,3 +29,9 @@ TEER state dynamics, measured quantities, and neighbouring stages
 **Not claimed.** no claim the successor is reached; admissibility is supplied. Witness numbers are stated numbers, not measurements.
 
 **Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hdue_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at unit parameters and date 0; the NEGATIVE keeps the parameters and link, drops hdue, and slack is not positive. Status remains PARTIAL as stated above.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

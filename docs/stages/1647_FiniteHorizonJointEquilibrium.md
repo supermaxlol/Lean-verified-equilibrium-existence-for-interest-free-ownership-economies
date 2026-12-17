@@ -104,3 +104,10 @@ joint fixed point in the Stage 1024 economy, and it is
 differentiated from Stages 1256/1321 only by the derived-saving,
 kernel, Kakutani and Stage 1024 legs joined here; the supplied
 objects above keep the label PARTIAL.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

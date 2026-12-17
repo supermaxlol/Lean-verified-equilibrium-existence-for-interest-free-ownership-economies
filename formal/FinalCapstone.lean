@@ -380,7 +380,7 @@ theorem final_capstone (A : FinalAssumptions (S := S)
             (Finset.univ \ {i})) := by
   have hown := (OwnershipCapstone.ownership_capstone
     A.own).1 A.γ A.hγ.le
-  have hgov := GovernedEconomyFinite.governed_equilibrium_exists A.inf.par A.inf.V A.inf.b
+  have hgov := GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path A.inf.par A.inf.V A.inf.b
     A.game A.s0 A.inf.hbK A.inf.hbKc A.hcomp
   obtain ⟨infEq, hstate, hsel, hprice, -, htvc, -⟩ :=
     InfiniteCapstone.infinite_capstone A.inf

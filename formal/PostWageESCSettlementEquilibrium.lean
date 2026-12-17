@@ -15,7 +15,7 @@ bridge/interface to the existing result it restated.
 
 **Results.**
 
-* `headline_bridge`: corollary/instantiation of the existing
+* `supplied_esc_bridge_corollary`: corollary/instantiation of the existing
   `ESCIntegratedSettlementEquilibrium.package_funding_identity`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
 * `single_leg_failures_NEGATIVE (NEGATIVE)`: the source witness package with distributions raised
@@ -45,7 +45,7 @@ namespace PostWageESCSettlementEquilibrium
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ESCIntegratedSettlementEquilibrium.package_funding_identity`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
-theorem headline_bridge :
+theorem supplied_esc_bridge_corollary :
     ∀ {P : Type*} {J : Type*} {H : Type*}
   [Fintype J] [Fintype H] (pkg : ESCIntegratedSettlementEquilibrium.SettlementPackage P J H) (t : ℕ)
   {adm upholds closed : ℕ → Prop},
@@ -56,7 +56,7 @@ theorem headline_bridge :
         ESCDerivedComputeFinanceEquilibrium.institutionalCost pkg.equilibrium =
       ComputeEventRevenueLedger.ledgerReceipts pkg.ledger t + pkg.quantities.financeIn :=
   @ESCIntegratedSettlementEquilibrium.package_funding_identity
-#print axioms PostWageESCSettlementEquilibrium.headline_bridge
+#print axioms PostWageESCSettlementEquilibrium.supplied_esc_bridge_corollary
 
 /-- NEGATIVE (same model, hypothesis dropped): the source witness
 package with the distributions leg raised from `1` to `100`. The

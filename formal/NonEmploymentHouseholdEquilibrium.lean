@@ -48,7 +48,7 @@ prices take supplied values, or that ownership income suffices for
 subsistence.
 **Reuse wiring (overlap audit).** Token cited-leg conjunctions are
 removed. `headline_bridge` below wires this stage to the existing
-`HouseholdOptimalityBinding.equilibrium_household_binding`, used as its proof; that theorem's
+`HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium`, used as its proof; that theorem's
 hypotheses are supplied, not re-derived here. Local content above
 is kept as the stage's own layer; status remains as stated above.
 -/
@@ -112,7 +112,7 @@ end
 
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
-is wired to the existing `HouseholdOptimalityBinding.equilibrium_household_binding`, used here as the proof;
+is wired to the existing `HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
 theorem headline_bridge :
     ∀ {I : Type*} {κ : Type*} {J : Type*}
@@ -128,7 +128,7 @@ theorem headline_bridge :
               eq.price t = JointComputeFactorChoice.unitCost par.q par.a ∧
                 (eq.state (t + 1)).x = ConstrainedShares.stepK (eq.sel t).γi (eq.sel t).lamUsed par.κ (eq.state t).x ∧
                   (t + 1 < T → ∑ i, par.μ i * (eq.state (t + 1)).ℓ i = (eq.sel (t + 1)).L) :=
-  @HouseholdOptimalityBinding.equilibrium_household_binding
+  @HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium
 #print axioms NonEmploymentHouseholdEquilibrium.headline_bridge
 
 end NonEmploymentHouseholdEquilibrium

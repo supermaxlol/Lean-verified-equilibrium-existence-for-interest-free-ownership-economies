@@ -22,7 +22,7 @@ this stage proves only the stated scalar layer of that reading.
 * `headline`
 * `witness_concrete`
 * `componentsOfSelection`
-* `headline_of_selection`
+* `supplied_bundle_projection_of_selection`
 
 The NEGATIVE and the concrete witness are among the results above;
 `headline` joins the principal bound or criterion with its companion.
@@ -40,3 +40,10 @@ imported here.
 
 **Not claimed.** No claim that the score is a welfare function, or that one component determines the architecture. Witness numbers are stated
 numbers, not measurements.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

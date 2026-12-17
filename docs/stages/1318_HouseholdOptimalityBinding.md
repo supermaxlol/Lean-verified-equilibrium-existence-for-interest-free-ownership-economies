@@ -47,7 +47,7 @@ compute quantity, distribution, returns and funds at every leg.
   makes the wedge zero; zero income: both zero). Demand is
   the Stage 1240 singleton at unit cost. Portfolio membership
   is the regime clause, identified with context funds.
-- `equilibrium_household_binding`: at every `t < T` of a Stage
+- `binding_and_field_projections_at_supplied_equilibrium`: at every `t < T` of a Stage
   1256 equilibrium, `Binding` at `(eq.state t, eq.sel t)`,
   price at unit cost, successor shares by `stepK` at `par.κ`,
   and stored hours at `t + 1` aggregating to `eq.sel (t + 1)`
@@ -157,3 +157,9 @@ Witness. `equilibrium_household_binding_witness` applies the headline at date `0
 NEGATIVE. `kappa_not_identified_on_path` shows the successor does not pin the saving weights.
 
 OPEN remainder. The regime at each date and the kappa identification remain supplied.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

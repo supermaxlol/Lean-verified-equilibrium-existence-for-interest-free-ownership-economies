@@ -22,3 +22,9 @@ stage content is claimed beyond the corollary, NEGATIVE, and witness.
 ## Witness and NEGATIVE fix
 
 Witness replaced: it no longer takes a package and history as hypotheses. It exhibits a concrete package with price five, distinct buyer and operator, and a two-event history, and applies `headline` there. NEGATIVE replaced by `recognised_trigger_NEGATIVE`: recognising the finished job triggers one obligation of five. Composition: `headline` uses `EconomicEventRecognition.package_nothing_unrecognised`. Hollow test: nothing-unrecognised is the whole content. OPEN: generation of productive events themselves, as opposed to non-triggering at the empty recognised set. Status remains PARTIAL.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

@@ -25,7 +25,7 @@ explicitly unpinned) or Stage 1117 (aggregate owners, no `κ_i`).
 What the base already proves, at separate tuples, is: Stage 1257
 `OwnershipShareMap.weights_derived_log` / `weights_derived_crra`
 (saving weights derived from patience, log and CRRA), Stage 1318
-`HouseholdOptimalityBinding.kappa_pinned` (the equilibrium
+`HouseholdOptimalityBinding.kappa_equality_from_supplied_identification` (the equilibrium
 successor shares and the saving best response at patience weights,
 under the named identification `par.κ = weightsOf par`), Stage 1318
 `kappa_not_identified_on_path` and Stage 1249
@@ -37,7 +37,7 @@ derived fraction of type `i` is `par.βi i` itself, read through
 Stage 1257 `weightsOf`, and the successor is Stage 1257
 `shareSuccessor`.
 
-**Headline.** `derived_household_saving_fractions_PARTIAL` composes,
+**Headline.** `saving_fractions_at_supplied_kappa_PARTIAL` composes,
 inside its proof, Stage 1318 `kappa_pinned`, Stage 1257
 `weights_derived_log` and Stage 1318
 `kappa_not_identified_on_path`, all at the same Stage 1256
@@ -117,7 +117,7 @@ wealth shares by `saveStep par.κ` -- and simultaneously not
 identified beyond scale by the successor: different positive
 weights and every rescaling of patience give the same saving
 step. -/
-theorem derived_household_saving_fractions_PARTIAL
+theorem saving_fractions_at_supplied_kappa_PARTIAL
     {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ]
     [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J]
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -158,7 +158,7 @@ theorem derived_household_saving_fractions_PARTIAL
           (eq.state t).x
         = ConstrainedShares.saveStep par.βi (eq.state t).x := by
   obtain ⟨-, hsavingBR, hsuccessor, hκβ⟩ :=
-    HouseholdOptimalityBinding.kappa_pinned par V menu b T eq hbK
+    HouseholdOptimalityBinding.kappa_equality_from_supplied_identification par V menu b T eq hbK
       t ht hσ hκ hlam
   have hshare := (OwnershipShareMap.weights_derived_log par V hσ R
     hR W hW (eq.state t).constitution (eq.sel t).γi hγi).2.2.1
@@ -265,7 +265,7 @@ theorem witness_concrete :
 
 end DerivedHouseholdSavingFractions
 
-#print axioms DerivedHouseholdSavingFractions.derived_household_saving_fractions_PARTIAL
+#print axioms DerivedHouseholdSavingFractions.saving_fractions_at_supplied_kappa_PARTIAL
 #print axioms DerivedHouseholdSavingFractions.crra_saving_fractions_up_to_common_factor
 #print axioms DerivedHouseholdSavingFractions.kappa_scale_not_identified_NEGATIVE
 #print axioms DerivedHouseholdSavingFractions.witness_concrete

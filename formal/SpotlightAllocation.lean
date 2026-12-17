@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1480: `SpotlightAllocation`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -23,11 +23,11 @@ this stage proves only the stated scalar layer of that reading.
 * `allocated_mono_value`
 * `ranking_preserved`
 * `zero_weight_allocates_nothing_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the spotlight weight, the salience factor and the candidate values.
 **Derived:** the allocated amount, ranking preservation, and the NEGATIVE.
@@ -37,7 +37,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that spotlight weights are measured attention, or an empirical allocation claim. Witness numbers are stated
@@ -70,7 +70,7 @@ theorem zero_weight_allocates_nothing_NEGATIVE :
     allocatedAmount 0 100 = 0 ∧ ¬ 0 < allocatedAmount 0 100 := by
   unfold allocatedAmount; norm_num
 
-theorem headline (weight : ℝ) (value : ℝ) (value' : ℝ)
+theorem supplied_bundle_projection (weight : ℝ) (value : ℝ) (value' : ℝ)
     (h1 : 0 ≤ weight) (h2 : value ≤ value') {w : ℝ} {ρ : ℝ} {V : ℝ} {V' : ℝ}
     (hw : 0 < w) (hρ : 0 < ρ) :
     (allocatedAmount weight value ≤ allocatedAmount weight value' ∧
@@ -90,7 +90,7 @@ theorem witness_concrete : allocatedAmount (1 / 4) 8 = 2 := by
 #print axioms SpotlightAllocation.allocated_mono_value
 #print axioms SpotlightAllocation.ranking_preserved
 #print axioms SpotlightAllocation.zero_weight_allocates_nothing_NEGATIVE
-#print axioms SpotlightAllocation.headline
+#print axioms SpotlightAllocation.supplied_bundle_projection
 #print axioms SpotlightAllocation.witness_concrete
 
 end

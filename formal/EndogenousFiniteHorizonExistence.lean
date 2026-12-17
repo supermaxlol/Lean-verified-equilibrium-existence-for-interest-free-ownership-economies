@@ -54,7 +54,7 @@ existence; no compactness argument is needed or claimed),
 per-date consistency and clearing, identification, and the
 viability floor at every date.
 
-* `endogenous_equilibrium_exists` (principal): under the named
+* `equilibrium_from_supplied_good_set` (principal): under the named
   hypotheses, an `EndogenousEquilibrium` exists at every horizon
   `T` from the initial state, and an infinite path of domain
   states with per-date derived regime, consistency, clearing and
@@ -234,7 +234,7 @@ validity and floors, the menu inside the domain definition, and
 closure of the good set, whose whole-domain form is open
 (`boundaries_wave11`) and whose satisfiability is exhibited in
 `equilibrium_witness`. -/
-theorem endogenous_equilibrium_exists
+theorem equilibrium_from_supplied_good_set
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
@@ -298,7 +298,7 @@ theorem endogenous_equilibrium_exists
         (hpath t).1 hbK hbKc (hpath t).2.1,
       (hpath t).2.2⟩⟩
 
-#print axioms EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+#print axioms EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
 
 omit [Nonempty I] in
 /-- **Identification at every date.** Along an endogenous
@@ -758,7 +758,7 @@ def stationarySelection : DerivedSelection (Fin 1) :=
 #print axioms EndogenousFiniteHorizonExistence.stationarySelection
 
 /-- **Non-vacuity witness.** Every hypothesis of
-`endogenous_equilibrium_exists` holds at an explicit stationary
+`equilibrium_from_supplied_good_set` holds at an explicit stationary
 instance extending the Stage 1255 witness: parameter validity,
 the singleton good set at the witness state closed under the
 derived step (the state steps to itself: allocation replaces
@@ -1087,7 +1087,7 @@ theorem equilibrium_witness :
     Set.mem_singleton witnessState,
     by norm_num [witnessBounds], by norm_num [witnessBounds], hs,
     hr, hstep,
-    (endogenous_equilibrium_exists stationaryParams hV witnessMenu
+    (equilibrium_from_supplied_good_set stationaryParams hV witnessMenu
       witnessBounds {witnessState} hGood witnessState
       (Set.mem_singleton witnessState)
       (by norm_num [witnessBounds])

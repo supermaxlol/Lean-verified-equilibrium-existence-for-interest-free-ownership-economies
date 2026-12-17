@@ -49,8 +49,8 @@ trichotomy (`arbitrage_trichotomy`) disciplines every later stage:
 below the goods return borrowing gain is unbounded without a cap,
 above it optimal borrowing is zero, and at equality gain is zero
 at every scale, so interior borrowing needs the rate equality or a
-binding cap. Overlay existence (`debt_equilibrium_exists`,
-`governed_debt_equilibrium_exists`) extends any Stage 1256/1270
+binding cap. Overlay existence (`debt_equilibrium_from_supplied_parts`,
+`governed_debt_equilibrium_from_supplied_parts`) extends any Stage 1256/1270
 equilibrium by a valid debt path, with compute investment cash as
 the funding residual; the good-set closure remnant is exactly
 Stage 1256's, named identically. Issuance responds to debt-funded
@@ -395,7 +395,7 @@ debt equilibrium by any valid debt path compute investment cash
 taken as the funding residual. The good-set closure remnant is
 Stage 1256's, unchanged and named: this theorem does not prove
 whole-domain closure with debt dynamics. -/
-theorem debt_equilibrium_exists
+theorem debt_equilibrium_from_supplied_parts
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) (T : ℕ)
@@ -418,7 +418,7 @@ theorem debt_equilibrium_exists
 omit [DecidableEq J] [Nonempty I] in
 /-- Governed overlay existence, same construction over Stage
 1270: governance succession is untouched by the debt path. -/
-theorem governed_debt_equilibrium_exists
+theorem governed_debt_equilibrium_from_supplied_parts
     (par : ComputeEquilibriumParams I κ J)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : AmendmentBackwardInduction.GovernanceGame I) (terms : DebtTerms)
@@ -576,7 +576,7 @@ theorem debt_regime_witness :
     · interval_cases t <;> norm_num [witnessDebt]
     · simp [witnessTerms] at h
     · norm_num [witnessDebt]
-  obtain ⟨eq, -, hdebtEq, -⟩ := debt_equilibrium_exists par menu b
+  obtain ⟨eq, -, hdebtEq, -⟩ := debt_equilibrium_from_supplied_parts par menu b
     2 witnessTerms hbase hpath1
   exact ⟨par, menu, b, eq, hdebtEq, by rw [hdebtEq]; norm_num [witnessDebt],
     by rw [hdebtEq]; norm_num [witnessDebt]⟩
@@ -590,8 +590,8 @@ theorem debt_regime_witness :
 #print axioms DebtRegimeEquilibrium.participation_type_dependent
 #print axioms DebtRegimeEquilibrium.arbitrage_trichotomy
 #print axioms DebtRegimeEquilibrium.debt_without_cap_unbounded
-#print axioms DebtRegimeEquilibrium.debt_equilibrium_exists
-#print axioms DebtRegimeEquilibrium.governed_debt_equilibrium_exists
+#print axioms DebtRegimeEquilibrium.debt_equilibrium_from_supplied_parts
+#print axioms DebtRegimeEquilibrium.governed_debt_equilibrium_from_supplied_parts
 #print axioms DebtRegimeEquilibrium.rate_above_return_no_debt
 #print axioms DebtRegimeEquilibrium.issuance_at_debt_funds
 #print axioms DebtRegimeEquilibrium.debt_regime_witness

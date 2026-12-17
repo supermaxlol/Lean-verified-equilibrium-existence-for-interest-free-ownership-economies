@@ -93,3 +93,10 @@ Not compiled; integrated library build is CI after Stage 1291 integrates
 anonymous-constructor flattening in the witness base equilibrium,
 `Fin.sum_univ_two` holdings sum, unused-import lint (all imports used
 by qualified name or type).
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

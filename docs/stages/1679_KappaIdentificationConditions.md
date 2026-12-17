@@ -4,7 +4,7 @@
 
 Roadmap closure 1667--1696, Milestone 47, Stage 1679:
 `KappaIdentificationConditions`. Integrated in v2.34. Classified COMPOSE by the overlap audit. Stage 1318
-`HouseholdOptimalityBinding.kappa_pinned` derives `par.κ = par.βi`
+`HouseholdOptimalityBinding.kappa_equality_from_supplied_identification` derives `par.κ = par.βi`
 only under the named identification `par.κ = weightsOf par`, and
 `kappa_not_identified_on_path` shows successor shares alone pin
 `κ` only up to scale. This stage states the exact extra conditions

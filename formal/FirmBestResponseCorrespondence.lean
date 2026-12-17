@@ -19,10 +19,10 @@ continuous production-set supply already exists (Stage 248). This file
 redefines no state, choice tuple or correspondence. It only identifies
 production, factor demand, dispatch, capacity/investment, replacement
 and retained-earnings funding as coordinates read off those existing
-objects, in one headline statement. Investment choice itself is
+objects, in one supplied_bundle_projection statement. Investment choice itself is
 Stage 1637; price formation and market clearing are not here.
 
-**Headline.** `firm_best_response_coordinates` composes, inside its
+**Headline.** `firm_best_response_coordinates_supplied_bundle` composes, inside its
 proof, `FirmOperatorJointOptimality.joint_pinned` (Stage 1319),
 `OperatorBestResponseCorrespondence.supplyBR_characterisation`
 (Stage 1239, applied to the jointly optimal dispatch at its own
@@ -64,7 +64,7 @@ by shutting the cheap operator down.
 `witness_joint`: a jointly optimal tuple exists at the witness
 environment with compute `1`, output `2`, dispatch `(1, 0)`, capacity
 `(2, 2)` and replacement `1`, so the joint-optimality hypothesis of
-the headline is inhabited. The Stage 248 production-set hypotheses
+the supplied_bundle_projection is inhabited. The Stage 248 production-set hypotheses
 remain supplied data and are not witnessed here.
 
 **Status: PARTIAL (BRIDGE).** The coordinate identification is proved
@@ -86,7 +86,7 @@ the corner-or-marginal-revenue dichotomy, replacement and funding
 (including supplied retained earnings) identified, and a continuous
 Stage 248 production-set supply existing alongside. No identification
 between that supply and the output coordinate is claimed. -/
-theorem firm_best_response_coordinates {J ι S : Type*}
+theorem firm_best_response_coordinates_supplied_bundle {J ι S : Type*}
     [Fintype J] [DecidableEq J] [Fintype ι] [Fintype S] [Nonempty S]
     (e : FirmOperatorJointOptimality.Environment J ι)
     (ch : FirmOperatorJointOptimality.Choice J ι)
@@ -184,6 +184,6 @@ theorem witness_concrete :
 
 end FirmBestResponseCorrespondence
 
-#print axioms FirmBestResponseCorrespondence.firm_best_response_coordinates
+#print axioms FirmBestResponseCorrespondence.firm_best_response_coordinates_supplied_bundle
 #print axioms FirmBestResponseCorrespondence.below_price_shutdown_not_best_response_NEGATIVE
 #print axioms FirmBestResponseCorrespondence.witness_concrete

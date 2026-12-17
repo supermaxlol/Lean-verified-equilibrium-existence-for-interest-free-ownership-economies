@@ -255,7 +255,7 @@ theorem governed_equilibrium_of_feedback_closure
                   (AmendmentBackwardInduction.govPath (I := I)
                     (GovernedEconomyFinite.realisedGame (I := I) (P := P) (J := J) game ge.eq.state)
                     (ge.eq.state 0).constitution (ge.eq.state 0).access (s + 1)).1 i :=
-  GovernedEconomyFinite.governed_equilibrium_exists (I := I)
+  GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path (I := I)
     (κ := κ) (J := J) (P := P) par V b game s0 hbK hbKc
     (compatibility_of_feedback_closure par b game Good s0 hGood hs0 hx0 hclose)
 

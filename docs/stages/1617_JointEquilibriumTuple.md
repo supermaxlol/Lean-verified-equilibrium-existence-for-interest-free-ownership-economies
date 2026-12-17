@@ -27,7 +27,7 @@ economy extended by the compute/ESC/governance fields, is the whole
 new content.
 
 **Headline.** `joint_tuple_of_endogenous_equilibrium` composes
-Stage 1256 `EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists`
+Stage 1256 `EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set`
 inside its proof: at every finite horizon the equilibrium it
 produces reads off as a path of tuples whose state coordinate
 projects back to the equilibrium state, whose capital, ownership,

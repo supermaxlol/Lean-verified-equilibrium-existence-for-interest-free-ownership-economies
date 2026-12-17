@@ -194,7 +194,7 @@ theorem issuance_fed_by_derived_saving_PARTIAL
   obtain ⟨-, hshare, hpos⟩ :=
     IssuanceSettlement.settlement_derived V hl E t
   obtain ⟨-, hsavingBR, -, hκβ⟩ :=
-    HouseholdOptimalityBinding.kappa_pinned par Vpar menu bnd T eq
+    HouseholdOptimalityBinding.kappa_equality_from_supplied_identification par Vpar menu bnd T eq
       hbK t ht hσ hκpar hlam
   obtain ⟨hissuePrice, -, -, -⟩ :=
     ComputeEquityIssueClearing.issue_clears_at_pstar issue hgi hlamI

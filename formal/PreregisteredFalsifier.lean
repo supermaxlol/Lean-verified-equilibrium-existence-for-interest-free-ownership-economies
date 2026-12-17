@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1491: `PreregisteredFalsifier`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `falsified_iff_margin_pos`
 * `exact_not_falsified`
 * `inside_tolerance_not_falsified_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the preregistered prediction, the tolerance fixed in advance, and the observed value.
 **Derived:** the falsification margin, when the falsifier fires, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that any prediction has been falsified or confirmed on real data, or that tolerance may be chosen after observation. Witness numbers are stated
@@ -79,7 +79,7 @@ theorem inside_tolerance_not_falsified_NEGATIVE :
     (10 : ℝ) ≠ 11 := by
   unfold falsifiedAt falsificationMargin; norm_num
 
-theorem headline (prediction : ℝ) (observed : ℝ) (tolerance : ℝ)
+theorem supplied_bundle_projection (prediction : ℝ) (observed : ℝ) (tolerance : ℝ)
     (h : tolerance < |prediction - observed|)  :
     (falsifiedAt prediction observed tolerance ∧
     0 < falsificationMargin prediction observed tolerance) ∧
@@ -103,7 +103,7 @@ theorem witness_concrete :
 #print axioms PreregisteredFalsifier.falsified_iff_margin_pos
 #print axioms PreregisteredFalsifier.exact_not_falsified
 #print axioms PreregisteredFalsifier.inside_tolerance_not_falsified_NEGATIVE
-#print axioms PreregisteredFalsifier.headline
+#print axioms PreregisteredFalsifier.supplied_bundle_projection
 #print axioms PreregisteredFalsifier.witness_concrete
 
 end

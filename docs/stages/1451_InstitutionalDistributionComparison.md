@@ -43,3 +43,10 @@ removed. `headline_bridge` below wires this stage to the existing
 `RegimeComparisonFrame.same_economy_shadow_rate`, used as its proof; that theorem's
 hypotheses are supplied, not re-derived here. Local content above
 is kept as the stage's own layer; status remains as stated above.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

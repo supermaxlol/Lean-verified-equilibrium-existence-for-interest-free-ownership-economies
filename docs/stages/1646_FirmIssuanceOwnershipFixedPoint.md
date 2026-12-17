@@ -54,7 +54,7 @@ case of the headline.
 | Stage 1024 economy `e` (including supplied `e.s`, `e.κ`, `e.m`), validity `Ve`, equilibrium paths, full sale `e.lam = 1` | Supplied; the grant regime `e.lam < 1` is excluded and its shortfall is the NEGATIVE |
 | Identification `hid`: Stage 1024 settled bids equal the tuple's settlement cash | Supplied hypothesis; this is the join, and it is not derived |
 | Retained earnings `sel.retained`, distribution `sel.D` inside type income, issuance rate `sel.γi` and used rule `sel.lamUsed` | Supplied selection coordinates; retention choice is Stage 1645, not re-derived at this tuple |
-| Household binding package at the tuple | Derived (Stage 1318 `equilibrium_household_binding`) |
+| Household binding package at the tuple | Derived (Stage 1318 `binding_and_field_projections_at_supplied_equilibrium`) |
 | Aggregate saving `savingsAt` as mass-weighted derived type saving, non-negative | Derived (Stage 1318 `Binding.income_saving`, aggregated here) |
 | Funding of allocation plus settlement from derived saving plus retained cash, no external term; settlement cash equals investment cash | Derived (Stage 1321 `same_tuple_legs`, citing the Stage 1173/1251 funding identity of dropped Stage 1639) |
 | Price equals unit cost; clearing selection at that price; spending identity at positive output | Derived (Stage 1321 `same_tuple_legs`); price formation beyond the unit-cost pin not claimed |
@@ -86,3 +86,10 @@ issuance and ownership closure in the Stage 1024 economy: the
 identification, `e.s`, retained earnings and the tuple itself
 remain supplied exactly as tabled, and joint dynamic closure is
 Milestone 44.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

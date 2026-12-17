@@ -5,6 +5,7 @@ Authors: Shehzad Ahmed
 -/
 import EndogenousFiniteHorizonExistence
 import GovernedEconomyFinite
+import WholeDomainSuccessorClosure
 
 /-!
 # Finite-horizon endogenous existence (Stage 1326)
@@ -435,6 +436,49 @@ theorem good_subset_viableForever
 #print axioms FiniteHorizonEndogenousExistence.good_subset_viableForever
 
 omit [DecidableEq J] [Nonempty I] in
+/-- **Stage 1324 kernel inside the finite-horizon intersection.**
+The integrated Stage 1324 kernel is a good set by
+`WholeDomainSuccessorClosure.kernel_good`, so maximality above
+puts it inside `ViableForever`. The reverse inclusion is OPEN:
+finite-horizon membership at every horizon does not by itself
+give one coherent successor choice. -/
+theorem stage1324_kernel_subset_viableForever
+    (par : ComputeEquilibriumParams I κ J)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds) :
+    WholeDomainSuccessorClosure.SuccessorViabilityKernel
+        (P := P) par menu b ⊆
+      ViableForever (P := P) par menu b :=
+  good_subset_viableForever par menu b _
+    (WholeDomainSuccessorClosure.kernel_good par menu b)
+
+#print axioms FiniteHorizonEndogenousExistence.stage1324_kernel_subset_viableForever
+
+omit [DecidableEq J] [Nonempty I] in
+/-- **Successor closure on the Stage 1324 kernel.** Every Stage
+1324 kernel state has a derived regime selection and step to a
+successor in `ViableForever`, by Stage 1324 `kernel_good` and
+the inclusion above. Closure at every `ViableForever` state
+remains OPEN. -/
+theorem successor_closure_on_stage1324_kernel
+    (par : ComputeEquilibriumParams I κ J)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds)
+    (s : ESCBookBudgetDynamics.EndogenousState I P J)
+    (hs : s ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel
+      (P := P) par menu b) :
+    ∃ (sel : DerivedSelection J)
+      (s' : ESCBookBudgetDynamics.EndogenousState I P J),
+      DerivedRegime par b s sel ∧ Step' par sel s s' ∧
+      s' ∈ ViableForever (P := P) par menu b := by
+  obtain ⟨-, sel, s', hr, hstep, hs'⟩ :=
+    WholeDomainSuccessorClosure.kernel_good par menu b s hs
+  exact ⟨sel, s', hr, hstep,
+    stage1324_kernel_subset_viableForever par menu b hs'⟩
+
+#print axioms FiniteHorizonEndogenousExistence.successor_closure_on_stage1324_kernel
+
+omit [DecidableEq J] [Nonempty I] in
 /-- **The Stage 1324 hypothesis, exactly.** Successor closure of
 the characterised kernel is equivalent to `ViableForever` being a
 Stage 1256 good set: closure gives the good-set clauses directly
@@ -528,7 +572,7 @@ theorem endogenous_existence_from_kernel
           (state t).toDynamicState
           (JointComputeFactorChoice.unitCost par.q par.a) ∧
         Step' par (sel t) (state t) (state (t + 1)) :=
-  endogenous_equilibrium_exists (par := par) (V := V) (menu := menu)
+  equilibrium_from_supplied_good_set (par := par) (V := V) (menu := menu)
     (b := b) (Good := ViableForever (P := P) par menu b)
     ((successorClosure1324_iff (par := par) (menu := menu)
       (b := b)).mp h1324)
@@ -562,7 +606,7 @@ theorem governed_existence_from_kernel
           (ge.eq.state 0).constitution (ge.eq.state 0).access) ∧
       s0 ∈ ViableForever par game.menu b := by
   obtain ⟨ge, h0, hsp, -⟩ :=
-    GovernedEconomyFinite.governed_equilibrium_exists (par := par)
+    GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path (par := par)
       (V := V) (b := b) (game := game) (s0 := s0) hbK hbKc hcomp
   exact ⟨ge, h0, hsp, hs0⟩
 

@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1485: `OwnershipCommonShock`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is bridge_headline as a bridge leg
-(`bridge_headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bridge_corollary as a bridge leg
+(`supplied_bridge_corollary`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
 
@@ -23,10 +23,10 @@ this file is a bridge/interface file only: duplicate scalar content is removed, 
 * `survivingValue`
 * `full_ownership_full_shock_NEGATIVE`
 * `witness_concrete`
-* `bridge_headline`
+* `supplied_bridge_corollary`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the ownership share, the common shock and the pre-shock value.
 **Derived:** share loss, surviving value, and the NEGATIVE.
@@ -64,8 +64,8 @@ theorem witness_concrete :
   · unfold ownershipLoss; norm_num
   · unfold survivingValue ownershipLoss; norm_num
 
-/-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
-theorem bridge_headline (E : ℝ) (F : ℝ) (L : ℝ) :
+/-- Bridge supplied_bundle_projection: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
+theorem supplied_bridge_corollary (E : ℝ) (F : ℝ) (L : ℝ) :
     ShockSharing.eqOutsider E F L + ShockSharing.eqEntrepreneur E F L = L :=
   ShockSharing.equity_conserves E F L
 
@@ -73,7 +73,7 @@ theorem bridge_headline (E : ℝ) (F : ℝ) (L : ℝ) :
 #print axioms OwnershipCommonShock.survivingValue
 #print axioms OwnershipCommonShock.full_ownership_full_shock_NEGATIVE
 #print axioms OwnershipCommonShock.witness_concrete
-#print axioms OwnershipCommonShock.bridge_headline
+#print axioms OwnershipCommonShock.supplied_bridge_corollary
 
 end
 

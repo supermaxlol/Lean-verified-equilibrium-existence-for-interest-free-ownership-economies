@@ -91,3 +91,10 @@ identification `hsid`; until that identification is discharged by
 the household closure at the same tuple, this is not yet issuance
 supply from derived saving inside the Stage 1024 economy, and not
 the joint fixed point.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

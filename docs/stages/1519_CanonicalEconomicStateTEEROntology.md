@@ -20,3 +20,9 @@ settlement, organs, and Gamma are not redefined.
 stage content is claimed beyond the corollary, NEGATIVE, and witness.
 
 **Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `witness_identity_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness applies headline at the witness state; the NEGATIVE keeps coherence, drops the witness-state identity by setting capital to 0, and capital plus cash is not 7. Status remains PARTIAL as stated above.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

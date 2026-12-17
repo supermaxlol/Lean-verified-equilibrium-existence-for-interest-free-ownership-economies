@@ -22,7 +22,7 @@ solvency Stage 1252 proves, identified with the cash path of the
 Stage 1334 solvency and risk-sharing package. It composes, inside
 its proof, `ESCBookBudgetDynamics.budget_lines_derived` and
 `ESCBookBudgetDynamics.solvency_preserved` (Stage 1252) and
-`PathwiseSolvencyAndRiskSharing.pathwise_solvency_and_risk_sharing`
+`PathwiseSolvencyAndRiskSharing.supplied_package_solvency_and_accounting_bundle`
 (Stage 1334), with Stage 1252 `cumulative_solvency` carrying the
 dated stocks to every date. Pathwise solvency of the package is
 derived from the ESC cash path under the identification, not
@@ -166,8 +166,7 @@ theorem stock_flow_solvency_joint {J S ι κ : Type*}
         = ∑ i, pkg.income i s) ∧
       (∀ s : S, ∑ k, pkg.incidence k s = pkg.loss s) ∧
       (∑ s, pkg.law s * ∑ k, pkg.incidence k s
-        = ∑ s, pkg.law s * pkg.loss s) ∧
-      pkg.canonical1317 := by
+        = ∑ s, pkg.law s * pkg.loss s) := by
   have hcum := ESCBookBudgetDynamics.cumulative_solvency
     s0 psi q hres0 hresle hesc0 hpol
   have hpath : StochasticComputeSolvency.PathwiseSolvent
@@ -176,13 +175,12 @@ theorem stock_flow_solvency_joint {J S ι κ : Type*}
     rw [hid h t]
     exact (hcum.1 t).2.2.1
   have hpack :=
-    PathwiseSolvencyAndRiskSharing.pathwise_solvency_and_risk_sharing
+    PathwiseSolvencyAndRiskSharing.supplied_package_solvency_and_accounting_bundle
       pkg hpath
   refine ⟨fun t => ESCBookBudgetDynamics.budget_lines_derived
       s0 psi q t, hcum.1, hcum.2, fun t => ?_, hpath,
     hpack.1, hpack.2.1, hpack.2.2.1, hpack.2.2.2.1,
-    hpack.2.2.2.2.2.1, hpack.2.2.2.2.2.2.1,
-    hpack.2.2.2.2.2.2.2.2⟩
+    hpack.2.2.2.2.2.1, hpack.2.2.2.2.2.2.1⟩
   exact ESCBookBudgetDynamics.solvency_preserved
     (psi t) (q t) (ESCBookBudgetDynamics.stocksPath s0 psi q t)
     (hcum.1 t).1 (hcum.1 t).2.1 (hpol t).1 (hpol t).2.1
@@ -257,8 +255,6 @@ noncomputable def witnessPackageJoint :
     rw [Fin.sum_univ_two]
     dsimp only
     ring
-  canonical1317 := ∀ _ : Fin 2, 0 ≤ (3 : ℝ)
-  canonical1317_holds := fun _ : Fin 2 => by norm_num
 
 /-- The witness dated stocks are constant at zero quantities and
 full recognition: cash `3`, reserve `1`, escrow `2` at every date. -/

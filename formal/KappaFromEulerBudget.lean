@@ -138,7 +138,7 @@ theorem kappa_from_euler_budget_PARTIAL
         = ConstrainedShares.saveStep (derivedKappa par)
             (eq.state t).x := by
   obtain ⟨-, hsavingBR, hsuccessor, hκβ⟩ :=
-    HouseholdOptimalityBinding.kappa_pinned par V menu b T eq hbK
+    HouseholdOptimalityBinding.kappa_equality_from_supplied_identification par V menu b T eq hbK
       t ht hσ hκ hlam
   have hshare := (OwnershipShareMap.weights_derived_log par V hσ R
     hR W hW (eq.state t).constitution (eq.sel t).γi hγi).2.2.1

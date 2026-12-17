@@ -33,19 +33,9 @@ supplied inside `InfiniteAssumptions`; deriving basin regularity
 is Stage 1330's obligation, carried here as a named interface
 hypothesis, not discharged.
 
-## Interface hypotheses (1317 / 1321 / 1330)
+## Interface obligations (1317 / 1321 / 1330)
 
-Those drafts are not imported; their signatures are not fixed
-here. The structure carries three supplied `Prop` fields with
-proofs — `canonical1317`, `deterministic1321`,
-`convergence1330` — carried as supplied structure fields. The headline concludes them. They are not derived here. Their content is exactly what
-the constructor's caller supplies until those stages integrate
-and instantiate each field with that stage's statement. The
-witness instantiates all three with concrete proved statements
-(canonical projection at unit stocks; derived regime + step at
-every date; both stocks converging to `1`), so none is vacuous
-at the witness economy — but that instantiation is weaker than
-the full 1317/1321/1330 statements and is scored as such below.
+OPEN. No free Prop field carries them. No headline concludes them.
 
 ## Declarations (11)
 
@@ -145,3 +135,9 @@ Witness. `infinite_reproducing_economy_witness` applies the headline at the conc
 NEGATIVE. `boundaries_negative` is retained at the same economy.
 
 OPEN remainder. OPEN. The witness has one household type. A multi-agent witness is not exhibited.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

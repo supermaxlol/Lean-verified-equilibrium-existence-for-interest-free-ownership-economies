@@ -10,7 +10,7 @@ returns and ownership are consistent at one tuple with `s`, `κ_i`,
 `m_i` derived there, differentiated from the compute-regime household
 leg of Stage 1321. This file composes at one date `t` of one Stage
 1321 deterministic equilibrium tuple: Stage 1318
-`equilibrium_household_binding` and `kappa_pinned`, Stage 1321
+`binding_and_field_projections_at_supplied_equilibrium` and `kappa_pinned`, Stage 1321
 `same_tuple_legs`, the Stage 1248 dividend aggregate, and Stage 1318
 `kappa_not_identified_on_path` carried inside the headline. No state,
 selection, saving concept or successor map is redefined.
@@ -82,3 +82,10 @@ unconditional derivation of `s`, `κ_i`, `m_i` in the Stage 1024
 economy: the tuple, the identification, the distribution coordinate
 and the saving-share pin remain supplied or open exactly as tabled,
 and firm/issuance/price closure is Milestone 43.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

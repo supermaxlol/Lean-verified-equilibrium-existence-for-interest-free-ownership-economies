@@ -48,7 +48,7 @@ noncomputable section
 def empiricalGate (persistence detachmentScore enlargement : ℝ) : Prop :=
   1 / 2 ≤ persistence ∧ detachmentScore ≤ 1 / 10 ∧ 0 < enlargement
 
-theorem gate_legs {p d e : ℝ} (h : empiricalGate p d e) :
+theorem supplied_gate_legs {p d e : ℝ} (h : empiricalGate p d e) :
     1 / 2 ≤ p ∧ d ≤ 1 / 10 ∧ 0 < e := h
 
 theorem gate_of_legs {p d e : ℝ} (hp : 1 / 2 ≤ p) (hd : d ≤ 1 / 10)
@@ -63,12 +63,12 @@ theorem two_legs_not_gate_NEGATIVE :
   intro h
   exact lt_irrefl 0 h.2.2
 
-theorem formula_empirical_gate {p d e : ℝ} (h : empiricalGate p d e) {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
+theorem supplied_gate_legs_and_accessor_identities {p d e : ℝ} (h : empiricalGate p d e) {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
     (1 / 2 ≤ p ∧ d ≤ 1 / 10 ∧ 0 < e) ∧
     (CanonicalEconomicState.capital sstate = sstate.K ∧ CanonicalEconomicState.computeCapacity sstate = sstate.Kc ∧ CanonicalEconomicState.cash sstate = sstate.stocks.cash ∧ CanonicalEconomicState.reserve sstate = sstate.stocks.reserve) := by
   refine ⟨?_, ?_⟩
   ·
-    exact gate_legs h
+    exact supplied_gate_legs h
   ·
     exact ⟨(CanonicalEconomicState.accessors_eq_fields sstate).1, (CanonicalEconomicState.accessors_eq_fields sstate).2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.2.1⟩
 
@@ -88,10 +88,10 @@ theorem bridge_witness :
     (gate_of_legs (by norm_num) (by norm_num) (by norm_num)) CanonicalEconomicState.witnessState
 
 #print axioms FormulaEmpiricalGate.empiricalGate
-#print axioms FormulaEmpiricalGate.gate_legs
+#print axioms FormulaEmpiricalGate.supplied_gate_legs
 #print axioms FormulaEmpiricalGate.gate_of_legs
 #print axioms FormulaEmpiricalGate.two_legs_not_gate_NEGATIVE
-#print axioms FormulaEmpiricalGate.formula_empirical_gate
+#print axioms FormulaEmpiricalGate.supplied_gate_legs_and_accessor_identities
 #print axioms FormulaEmpiricalGate.witness_concrete
 
 #print axioms FormulaEmpiricalGate.bridge_witness

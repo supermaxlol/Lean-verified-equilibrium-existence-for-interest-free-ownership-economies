@@ -463,7 +463,7 @@ theorem deterministic_exists (par : ComputeEquilibriumParams I κ J)
     rw [Fintype.sum_empty] at hsum
     exact zero_ne_one hsum
   obtain ⟨hfin, hinf⟩ :=
-    endogenous_equilibrium_exists (par := par) (V := V)
+    equilibrium_from_supplied_good_set (par := par) (V := V)
       (menu := menu) (b := b) (Good := Good) (hGood := hGood)
       (s0 := s0) (hs0 := hs0) (hbK := hbK) (hbKc := hbKc)
   refine ⟨fun T => ?_, hinf⟩

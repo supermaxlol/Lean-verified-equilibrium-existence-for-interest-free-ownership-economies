@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1467: `CanonicalFormulaState`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is bridge_headline as a bridge leg
-(`bridge_headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bridge_corollary as a bridge leg
+(`supplied_bridge_corollary`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
 
@@ -24,10 +24,10 @@ this file is a bridge/interface file only: duplicate scalar content is removed, 
 * `cashReserveSlack`
 * `positive_total_negative_slack_NEGATIVE`
 * `witness_concrete`
-* `bridge_headline`
+* `supplied_bridge_corollary`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the measured component values and the imported canonical state.
 **Derived:** the measured total, the cash-minus-reserve slack, and the NEGATIVE.
@@ -76,8 +76,8 @@ theorem witness_concrete :
     cashReserveSlack ⟨2, 3, 5, 2, 3 / 2, 4⟩ = 3 := by
   unfold measuredTotal cashReserveSlack; norm_num
 
-/-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
-theorem bridge_headline  :
+/-- Bridge supplied_bundle_projection: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
+theorem supplied_bridge_corollary  :
     CanonicalEconomicState.Coherent
       CanonicalEconomicState.witnessState ∧
     CanonicalEconomicState.capital
@@ -90,7 +90,7 @@ theorem bridge_headline  :
 #print axioms CanonicalFormulaState.cashReserveSlack
 #print axioms CanonicalFormulaState.positive_total_negative_slack_NEGATIVE
 #print axioms CanonicalFormulaState.witness_concrete
-#print axioms CanonicalFormulaState.bridge_headline
+#print axioms CanonicalFormulaState.supplied_bridge_corollary
 
 end
 

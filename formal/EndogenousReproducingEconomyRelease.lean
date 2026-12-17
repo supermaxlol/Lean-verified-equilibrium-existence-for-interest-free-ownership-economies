@@ -53,7 +53,7 @@ The supplied position is the v2.34 candidate record. Required milestones are cov
   release-ready covered set equals the required set.
   `release_all_milestones_covered` and
   `release_primary_covered`: readiness covers every required
-  milestone, 1331 in particular. `release_synthesis`: the
+  milestone, 1331 in particular. `release_ready_field_projection`: the
   headline consequences in one statement.
 * Necessity of every leg, as NEGATIVE results: a missing
   milestone cannot release (`missing_milestone_not_release`, and
@@ -295,7 +295,7 @@ the required milestone list covers the primary target, advances
 the version, has the DOI decision recorded, claims no complete
 economy and mislabels no PARTIAL stage: the headline content of
 the capstone release in one statement. -/
-theorem release_synthesis {e : ReleaseEvidence}
+theorem release_ready_field_projection {e : ReleaseEvidence}
     (h : ReleaseReady e)
     (hr : e.required = requiredMilestones) :
     1331 ∈ e.covered ∧ e.prevMinor < e.minor ∧
@@ -305,7 +305,7 @@ theorem release_synthesis {e : ReleaseEvidence}
   ⟨release_primary_covered h hr, h.version_advances,
     h.doi_recorded, h.no_complete_claim, h.labels_honest⟩
 
-#print axioms EndogenousReproducingEconomyRelease.release_synthesis
+#print axioms EndogenousReproducingEconomyRelease.release_ready_field_projection
 
 /-- **NEGATIVE: a missing milestone cannot release.** If some
 required stage is not covered, no other leg can compensate:

@@ -21,7 +21,7 @@ the core tuple, the network, or either clearing object. Drafts 1527,
 published module is Stage 1347 `MultiSectorProductionNetwork`, whose
 objects are read off here unchanged.
 
-**Headline.** `multi_sector_joint_equilibrium_bridge` composes,
+**Headline.** `multi_sector_joint_equilibrium_bridge_supplied_bundle` composes,
 inside its proof, `MultiSectorProductionNetwork.gross_exists_unique`
 (Stage 1347) and
 `JointGoodsLabourComputeClearing.joint_clearing_consistent`
@@ -68,7 +68,7 @@ from any joint-equilibrium reading.
 witness network: admissibility holds with every hypothesis proved,
 gross output two in each sector is feasible, intermediate demand is
 one in each sector, and the non-negative serving gross output is
-unique, so the network leg of the headline is inhabited with real
+unique, so the network leg of the supplied_bundle_projection is inhabited with real
 intermediate transactions. The Stage 1174 scalar clearing hypotheses
 remain supplied data and are not witnessed here.
 
@@ -91,7 +91,7 @@ dominating it sector by sector, with the scalar Euler-exhaustion,
 net-output, Euler-share, split and input-bill identities holding at
 the clearing tuple. No identification between the gross-output
 vector and the scalar coordinates is claimed. -/
-theorem multi_sector_joint_equilibrium_bridge {ι κ θ : Type*}
+theorem multi_sector_joint_equilibrium_bridge_supplied_bundle {ι κ θ : Type*}
     [Fintype ι] [Fintype κ] [Fintype θ]
     (N : MultiSectorProductionNetwork.Network ι κ)
     (hN : MultiSectorProductionNetwork.Admissible N)
@@ -161,6 +161,6 @@ theorem witness_concrete :
 
 end MultiSectorJointEquilibrium
 
-#print axioms MultiSectorJointEquilibrium.multi_sector_joint_equilibrium_bridge
+#print axioms MultiSectorJointEquilibrium.multi_sector_joint_equilibrium_bridge_supplied_bundle
 #print axioms MultiSectorJointEquilibrium.productive_not_feasible_NEGATIVE
 #print axioms MultiSectorJointEquilibrium.witness_concrete

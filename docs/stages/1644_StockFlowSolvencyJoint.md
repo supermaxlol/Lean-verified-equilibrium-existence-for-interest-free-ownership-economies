@@ -15,7 +15,7 @@ solvency Stage 1252 proves, identified with the cash path of the
 Stage 1334 solvency and risk-sharing package. It composes, inside
 its proof, `ESCBookBudgetDynamics.budget_lines_derived` and
 `ESCBookBudgetDynamics.solvency_preserved` (Stage 1252) and
-`PathwiseSolvencyAndRiskSharing.pathwise_solvency_and_risk_sharing`
+`PathwiseSolvencyAndRiskSharing.supplied_package_solvency_and_accounting_bundle`
 (Stage 1334), with Stage 1252 `cumulative_solvency` carrying the
 dated stocks to every date. Pathwise solvency of the package is
 derived from the ESC cash path under the identification, not

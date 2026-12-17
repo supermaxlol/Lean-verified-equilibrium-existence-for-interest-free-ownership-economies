@@ -50,7 +50,7 @@ one pure transition agree state by state, with no tolerance.
   specification beside its trace; the check recomputes the
   trace and compares. `replayCheck_eq_true_iff`: the check
   passes exactly when the recorded trace is the recomputed one.
-  `recorded_run_replays`: a recorded trace equal to the
+  `recorded_run_replay_projection`: a recorded trace equal to the
   recomputed trace passes the check, and replaying the recorded
   specification reproduces the recorded trace.
 * `economyStep`: a concrete transition — capital grows and
@@ -73,7 +73,7 @@ one pure transition agree state by state, with no tolerance.
   version is provenance metadata the concrete transition does
   not read (version bumped, trace unchanged), so equal outputs
   do not certify equal versions.
-* `experiment_witness`: non-vacuity at numbers. Version
+* `replay_specification_witness`: non-vacuity at numbers. Version
   `2.3.0`, growth `2000` bps, depreciation `1000` bps, reserve
   share `1000` bps, shock `1100` at period `1` for one period,
   seed `42`, horizon `3`, initial capital `10000` and reserves
@@ -346,7 +346,7 @@ theorem replayCheck_eq_true_iff
 trace recomputed from the recorded specification, the replay
 check passes and replaying the specification reproduces the
 recorded trace exactly. -/
-theorem recorded_run_replays
+theorem recorded_run_replay_projection
     (step : ExperimentSpec → Nat → EconState → EconState)
     (recorded : RecordedRun)
     (h : recorded.trace = runExperiment step recorded.spec) :
@@ -354,7 +354,7 @@ theorem recorded_run_replays
     runExperiment step recorded.spec = recorded.trace :=
   ⟨(replayCheck_eq_true_iff step recorded).mpr h, h.symm⟩
 
-#print axioms ReproducibleEconomicExperiments.recorded_run_replays
+#print axioms ReproducibleEconomicExperiments.recorded_run_replay_projection
 
 /-- Shock subtraction at period `t`: the recorded magnitude
 while the shock is active, zero otherwise. -/
@@ -506,7 +506,7 @@ whose shock starts one period past the horizon, records
 capital `10000, 11000, 12100, 13310` with reserves
 `1000, 2042, 3184, 4436`: rising through the whole recorded
 trace, one step before the collapse in `replay_not_truth`. -/
-theorem experiment_witness :
+theorem replay_specification_witness :
     runExperiment economyStep witnessSpec
       = [⟨10000, 1000⟩, ⟨11000, 2042⟩, ⟨11000, 3184⟩,
           ⟨12100, 4326⟩] ∧
@@ -518,7 +518,7 @@ theorem experiment_witness :
           ⟨13310, 4436⟩] := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
-#print axioms ReproducibleEconomicExperiments.experiment_witness
+#print axioms ReproducibleEconomicExperiments.replay_specification_witness
 
 
 /-- **Headline witness.** The replay result applied to the

@@ -186,3 +186,9 @@ Witness. `viableBoundsForever_iff_cumulative_witness` applies the forever charac
 NEGATIVE. `negative_positivity_not_bounds` and `negative_no_uniform_cap` are the negatives.
 
 OPEN remainder. The witness path is constant. Non-constant path bounds rest on the general theorems.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

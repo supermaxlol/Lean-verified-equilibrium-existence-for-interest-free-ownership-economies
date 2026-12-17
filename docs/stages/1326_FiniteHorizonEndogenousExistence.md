@@ -134,3 +134,9 @@ Witness. `finite_existence_from_kernel_witness` applies the headline at horizons
 NEGATIVE. `domain_not_viable` shows domain membership does not give viability.
 
 OPEN remainder. The witness step is stationary. A non-constant witness path is OPEN. The global closure hypothesis is not discharged.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

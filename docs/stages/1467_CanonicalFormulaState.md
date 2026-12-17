@@ -36,3 +36,10 @@ imported here.
 
 **Not claimed.** No claim that the measurements are accurate in any real economy, or that measured components determine the canonical state (Stage 1317 `projection_not_injective` says projections do not). Witness numbers are stated
 numbers, not measurements.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

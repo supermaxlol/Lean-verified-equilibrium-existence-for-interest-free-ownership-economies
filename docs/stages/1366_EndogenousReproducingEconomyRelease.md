@@ -199,3 +199,9 @@ prints).
 ## Priority 1 and 3 audit
 
 `release_synthesis_witness` now applies `release_synthesis` to the witness record. `version_held_not_release_NEGATIVE` changes only the minor version in that record. No release is performed. The stage stays PARTIAL.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

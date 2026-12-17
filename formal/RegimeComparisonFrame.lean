@@ -274,7 +274,7 @@ theorem r0_lifts_to_banned
       fun t _ => by simp, fun i t _ => le_rfl,
       fun _ => ⟨fun t _ => rfl, fun t _ => rfl⟩, le_rfl⟩
   obtain ⟨eq, hbase, hdebt, hnb⟩ :=
-    DebtRegimeEquilibrium.debt_equilibrium_exists par menu b T
+    DebtRegimeEquilibrium.debt_equilibrium_from_supplied_parts par menu b T
       terms base hpath
   have hd : ∀ t, eq.debt t = 0 := fun t => by rw [hdebt]
   have hn : ∀ t, eq.netBorrowing t = 0 := fun t => by rw [hnb]

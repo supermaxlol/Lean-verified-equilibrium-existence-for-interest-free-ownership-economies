@@ -19,14 +19,14 @@ ESC settlement, organs, or Gamma.
 * `ClaimLedger` and `totalClaims` / `claimSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
 * `hlink_drop_NEGATIVE` (NEGATIVE)
-* `headline` (proof uses `RightsObligations.no_recognition_no_duty`)
-* `witness_concrete` (concrete headline instance)
+* `supplied_bundle_projection` (proof uses `RightsObligations.no_recognition_no_duty`)
+* `witness_concrete` (concrete supplied_bundle_projection instance)
 
 **Supplied:** claim totals by type and priority.
 **Derived:** aggregate claims, slack over fulfilled, NEGATIVE.
 
 
-**Built on.** `RightsObligations.no_recognition_no_duty`, used directly in the `headline` proof; the scalar quantity is linked to the existing quantity by hypothesis, not conjoined as a separate leg.
+**Built on.** `RightsObligations.no_recognition_no_duty`, used directly in the `supplied_bundle_projection` proof; the scalar quantity is linked to the existing quantity by hypothesis, not conjoined as a separate leg.
 
 **Status: PARTIAL.** Scalar layer complete as stated; joining to the full
 TEER state dynamics, measured quantities, and neighbouring stages
@@ -87,7 +87,7 @@ theorem hlink_drop_NEGATIVE :
   simp only [claimSlack, totalClaims]
   norm_num
 
-theorem headline {P K : Type*} [DecidableEq K] (a : ClaimLedger)
+theorem supplied_bundle_projection {P K : Type*} [DecidableEq K] (a : ClaimLedger)
     (cs : List (EscPrimitives.Contract P K)) (h : List (EscPrimitives.Event K))
     (hlink : totalClaims a = ((RightsObligations.book cs h ∅).length : ℝ)) :
     claimSlack a = -a.claimsFulfilled := by
@@ -108,7 +108,7 @@ theorem witness_concrete :
         ([] : List (EscPrimitives.Contract Unit Unit))
         ([] : List (EscPrimitives.Event Unit)) ∅).length : ℝ) := by
     simp [totalClaims, RightsObligations.book]
-  exact ⟨hlink, headline _ [] [] hlink⟩
+  exact ⟨hlink, supplied_bundle_projection _ [] [] hlink⟩
 
 end
 
@@ -121,5 +121,5 @@ end ContractualClaimOntology
 #print axioms ContractualClaimOntology.slack_pos_iff
 #print axioms ContractualClaimOntology.slack_nonneg_of_due_le_total
 #print axioms ContractualClaimOntology.hlink_drop_NEGATIVE
-#print axioms ContractualClaimOntology.headline
+#print axioms ContractualClaimOntology.supplied_bundle_projection
 #print axioms ContractualClaimOntology.witness_concrete

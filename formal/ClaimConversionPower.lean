@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1486: `ClaimConversionPower`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -25,11 +25,11 @@ this stage proves only the stated scalar layer of that reading.
 * `gaps_sum`
 * `institutional_gap_pos_iff`
 * `productive_not_institutional_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the three separately stated power levels.
 **Derived:** the two conversion gaps, their sum, and the NEGATIVE.
@@ -39,7 +39,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that asset control is system control, or that the levels are measured. Witness numbers are stated
@@ -79,7 +79,7 @@ theorem productive_not_institutional_NEGATIVE :
     institutionalGap ⟨10, 2, 3⟩ = -8 ∧ institutionalGap ⟨10, 2, 3⟩ < 0 := by
   unfold institutionalGap; norm_num
 
-theorem headline (p : PowerLevels)
+theorem supplied_bundle_projection (p : PowerLevels)
     (h : p.productivePower < p.institutionalPower) {r : ℝ} {s : ℝ} {ρ : ℝ}
     (hr : 1 ≤ r) (hs : 1 ≤ s) (hsρ : s ≤ ρ) :
     (0 < institutionalGap p ∧
@@ -102,7 +102,7 @@ theorem witness_concrete :
 #print axioms ClaimConversionPower.gaps_sum
 #print axioms ClaimConversionPower.institutional_gap_pos_iff
 #print axioms ClaimConversionPower.productive_not_institutional_NEGATIVE
-#print axioms ClaimConversionPower.headline
+#print axioms ClaimConversionPower.supplied_bundle_projection
 #print axioms ClaimConversionPower.witness_concrete
 
 end

@@ -25,7 +25,7 @@ its own Euler factor, and the CRRA households keep their own wealth,
 elasticity and demand weights. Closure of the household block itself
 is Stage 1636.
 
-**Headline.** `heterogeneous_patience_household_bridge` composes,
+**Headline.** `heterogeneous_patience_household_bridge_supplied_bundle` composes,
 inside its proof, `UnequalPatienceComputeGE.aggregate_saving_heterogeneous`
 (Stage 1181), `UnequalPatienceLimit.sharePath_eq_jointPath`
 (Stage 1259, at the same patience weights and initial shares) and
@@ -82,7 +82,7 @@ type's Stage 1177 policy consumption grows at its own Euler factor
 `β i`, the Stage 1181 share path at weights `β` is the Stage 885 joint
 path at the same weights, and the heterogeneous-CRRA joint equilibrium
 price is unique. -/
-theorem heterogeneous_patience_household_bridge {I J Hh : Type*}
+theorem heterogeneous_patience_household_bridge_supplied_bundle {I J Hh : Type*}
     [Fintype I] [Fintype J] [Nonempty J] [Fintype Hh]
     (β x : I → ℝ) (hx : VotedOwnership.Simplex x)
     (b B γ lam : ℝ) (hb : ∀ i, b ≤ β i) (hB : ∀ i, β i ≤ B)
@@ -153,6 +153,6 @@ theorem witness_concrete :
 
 end HeterogeneousPatienceHouseholdClosure
 
-#print axioms HeterogeneousPatienceHouseholdClosure.heterogeneous_patience_household_bridge
+#print axioms HeterogeneousPatienceHouseholdClosure.heterogeneous_patience_household_bridge_supplied_bundle
 #print axioms HeterogeneousPatienceHouseholdClosure.no_interior_stationary_representative_NEGATIVE
 #print axioms HeterogeneousPatienceHouseholdClosure.witness_concrete

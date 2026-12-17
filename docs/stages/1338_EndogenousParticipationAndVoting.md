@@ -112,3 +112,9 @@ Witness. `participation_witness` applies the carrying characterisation through `
 NEGATIVE. `abstention_amplifies_decisiveness`, `share_alone_not_participation`, and `pure_fixed_point_may_fail` are the negatives.
 
 OPEN remainder. The voting rule and quota remain supplied.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

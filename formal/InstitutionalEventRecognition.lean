@@ -10,7 +10,7 @@ import RecognisedReceipts
 
 TEER roadmap 1517--1616, Stage 1549: `InstitutionalEventRecognition`. Integrated stage, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
-`OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
+`OVERLAP_AUDIT_1517_1616.md`: the supplied_bundle_projection content is already proved in
 the existing programme, so this file is reduced to a bridge/interface
 corollary of `RecognisedReceipts.unrecognised_unpaid` plus a NEGATIVE and a witness. No duplicate scalar
 layer is kept, and the canonical state, viability kernel, ESC
@@ -18,7 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Results.**
 
-* `headline` (bridge corollary; proof uses `RecognisedReceipts.unrecognised_unpaid`)
+* `supplied_bundle_projection` (bridge corollary; proof uses `RecognisedReceipts.unrecognised_unpaid`)
 * `unreachable_paid_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
@@ -30,7 +30,7 @@ namespace InstitutionalEventRecognition
 
 noncomputable section
 
-theorem headline {P : Type*} {adm upholds closed : ℕ → Prop}
+theorem supplied_bundle_projection {P : Type*} {adm upholds closed : ℕ → Prop}
     (b : RecognisedReceipts.DatedBook P)
     (hreach : ∀ t, DisputeFinality.Reach adm upholds closed (b.state t))
     (hrecog : ∀ t, (b.state t).recog = ∅) (t : ℕ) :
@@ -99,12 +99,12 @@ theorem witness_concrete :
   · rw [hb]
   · rw [hb]; decide
   · rw [hb]; rfl
-  · exact headline (adm := fun _ => False) (upholds := fun _ => False)
+  · exact supplied_bundle_projection (adm := fun _ => False) (upholds := fun _ => False)
       (closed := fun _ => False) b
       (fun _ => by rw [hb]; exact DisputeFinality.Reach.init)
       (fun _ => by rw [hb]; simp [DisputeFinality.init]) 0
 
-#print axioms InstitutionalEventRecognition.headline
+#print axioms InstitutionalEventRecognition.supplied_bundle_projection
 #print axioms InstitutionalEventRecognition.unreachable_paid_NEGATIVE
 #print axioms InstitutionalEventRecognition.witness_concrete
 

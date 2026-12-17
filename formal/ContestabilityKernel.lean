@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1477: `ContestabilityKernel`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `contested_le_error`
 * `contest_gain_nonneg`
 * `ineffective_appeal_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the pre-contest error and the appeal effect factor.
 **Derived:** contested error, contest gain, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that contestability always succeeds, or that appeals are costless. Witness numbers are stated
@@ -73,7 +73,7 @@ theorem ineffective_appeal_NEGATIVE :
     contestedError 5 1 = 5 ∧ contestGain 5 1 = 0 := by
   unfold contestGain contestedError; norm_num
 
-theorem headline (errorValue : ℝ) (appealEffect : ℝ)
+theorem supplied_bundle_projection (errorValue : ℝ) (appealEffect : ℝ)
     (h1 : 0 ≤ errorValue) (h2 : appealEffect ≤ 1) :
     contestedError errorValue appealEffect ≤ errorValue ∧
     0 ≤ contestGain errorValue appealEffect :=
@@ -89,7 +89,7 @@ theorem witness_concrete :
 #print axioms ContestabilityKernel.contested_le_error
 #print axioms ContestabilityKernel.contest_gain_nonneg
 #print axioms ContestabilityKernel.ineffective_appeal_NEGATIVE
-#print axioms ContestabilityKernel.headline
+#print axioms ContestabilityKernel.supplied_bundle_projection
 #print axioms ContestabilityKernel.witness_concrete
 
 end

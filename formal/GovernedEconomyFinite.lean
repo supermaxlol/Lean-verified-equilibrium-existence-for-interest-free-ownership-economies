@@ -56,7 +56,7 @@ and the value-sum identity at realised shares, per-date clearing
 identification and viability floors, and share consistency by
 definition.
 
-* `governed_equilibrium_exists` (principal): under validity,
+* `governed_equilibrium_from_supplied_compatibility_path` (principal): under validity,
   positive floors and `GovernedCompatibility`, a
   `GovernedEquilibrium` exists from the initial state, its
   governance path is subgame-perfect for the realised game, and
@@ -237,7 +237,7 @@ backward induction, clearing is derived date by date (Stage
 governance objects are the menu, agenda, rule and channels inside
 `game`, plus compatibility. Its satisfiability is `governed_witness`.
 Constant governance failure is proved below. -/
-theorem governed_equilibrium_exists
+theorem governed_equilibrium_from_supplied_compatibility_path
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : GovernanceGame I)
@@ -319,7 +319,7 @@ theorem governed_equilibrium_exists
   refine hval.trans (Finset.sum_congr rfl fun s _ => ?_)
   rfl
 
-#print axioms GovernedEconomyFinite.governed_equilibrium_exists
+#print axioms GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path
 
 omit [Nonempty I] in
 /-- **Identification along the governed path.** Each date before
@@ -851,7 +851,7 @@ economy — unit stocks, labour `1/4`, compute quantity `1`, output
 `4`, full ownership — extended to the two-constitution witness
 menu. The challenger is adopted at date `0` through the
 distribution channel, clearing holds at both dates, shares are
-realised, and every hypothesis of `governed_equilibrium_exists`
+realised, and every hypothesis of `governed_equilibrium_from_supplied_compatibility_path`
 holds: validity, positive floors, and compatibility of the path
 that steps from the status quo to the challenger state and rests
 there. Governance actually moves, so the loop is tested; Stage
@@ -1273,7 +1273,7 @@ theorem governed_witness :
       rw [hpath1 2 (by norm_num), hsucc1]
       exact ⟨rfl, rfl⟩
   obtain ⟨ge, hge0, hspe, -⟩ :=
-    governed_equilibrium_exists stationaryParams hV witnessBounds
+    governed_equilibrium_from_supplied_compatibility_path stationaryParams hV witnessBounds
       govGame witnessState (by norm_num [witnessBounds])
       (by norm_num [witnessBounds]) hcomp
   have hgov1 : (ge.eq.state 1).constitution = govC1 := by

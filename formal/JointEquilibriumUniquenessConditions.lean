@@ -14,7 +14,7 @@ Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1651:
 `JointEquilibriumUniquenessConditions`. Integrated stage; integrated
 into the formal library and integrated. Classified BRIDGE by the
 overlap audit: contraction/monotonicity uniqueness machinery already
-exists, and this file re-proves none of it. It states, in one headline,
+exists, and this file re-proves none of it. It states, in one supplied_bundle_projection,
 the exact conditions under which three existing uniqueness legs hold,
 and the exact failure boundary outside one of them. No joint map, no
 state type and no equilibrium concept is redefined, and no
@@ -26,7 +26,7 @@ so uniqueness of a Stage 1647--1650 joint fixed point is not proved
 here. That identification is the remaining work, and it is why the
 label is PARTIAL.
 
-**Headline.** `joint_uniqueness_conditions` composes, inside its
+**Headline.** `joint_uniqueness_conditions_supplied_bundle` composes, inside its
 proof, `JointUnique.unique` (Stage 977: a stationary capital intensity
 satisfying the patient holder's Euler condition and a labour total
 satisfying the labour fixed point are pinned to the unique stationary
@@ -59,7 +59,7 @@ sale (`lam = 1`) with equal saving fractions, every simplex split is
 a fixed point of the share step (Stage 1016
 `IntegratedStability.lambda_one_continuum`), so two distinct splits
 are both stationary and uniqueness fails exactly outside the
-`lam < 1` / distinct-fraction regime. The headline's conditions
+`lam < 1` / distinct-fraction regime. The supplied_bundle_projection's conditions
 cannot be dropped in that direction.
 
 **Non-vacuity.** `witness_concrete` exhibits two distinct simplex
@@ -82,7 +82,7 @@ base conditions: the stationary chosen-labour pair is pinned
 coincide under the sharp spread condition (Stage 394), and a
 sequence contracting by `q < 1` up to vanishing error tends to zero
 (Stage 1016). No common tuple across the three legs is claimed. -/
-theorem joint_uniqueness_conditions {H : Type*} [Fintype H] [Nonempty H]
+theorem joint_uniqueness_conditions_supplied_bundle {H : Type*} [Fintype H] [Nonempty H]
     (α A β δ φ Lw k L : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A)
     (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ) (hφ : 0 < φ) (hk : 0 < k)
     (hR : β * DepreciationGolden.rgross α A δ k = 1)
@@ -153,6 +153,6 @@ theorem witness_concrete :
 
 end JointEquilibriumUniquenessConditions
 
-#print axioms JointEquilibriumUniquenessConditions.joint_uniqueness_conditions
+#print axioms JointEquilibriumUniquenessConditions.joint_uniqueness_conditions_supplied_bundle
 #print axioms JointEquilibriumUniquenessConditions.equal_fractions_full_sale_not_unique_NEGATIVE
 #print axioms JointEquilibriumUniquenessConditions.witness_concrete

@@ -175,3 +175,9 @@ tool mentions).
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: all four NEGATIVEs. Old arithmetic legs. New same release record forms. One named criterion fails in each. The matching zero gap leg fails.
 - Ready record: `headlineWitnessRecord` sets audited equal to total. It also meets criteria, replication, empirical and defect conditions. The witness record stays not ready. It is the NEGATIVE record.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

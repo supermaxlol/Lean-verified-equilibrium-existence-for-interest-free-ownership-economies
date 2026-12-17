@@ -64,3 +64,10 @@ not witnessed here.
 stated from the three named base theorems. This is not a new
 retention optimum, not a derivation of the target, inflow or
 surplus, and not the firm/issuance/ownership fixed point.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

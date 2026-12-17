@@ -33,3 +33,9 @@ illustrative stated numbers, not measurements.
 ## Priority 3 fix
 
 `gate_of_legs` is the scalar headline. `two_legs_not_gate_NEGATIVE` drops `he : 0 < e` only, now stated explicitly. `witness_concrete` applies `gate_of_legs`. `bridge_witness` applies `formula_empirical_gate` at the landed witness state. Status remains PARTIAL.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

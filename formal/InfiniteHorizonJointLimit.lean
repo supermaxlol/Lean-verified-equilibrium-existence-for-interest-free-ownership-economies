@@ -267,7 +267,7 @@ theorem infinite_horizon_joint_limit {I κ J P : Type*}
     (InfiniteReproducingEconomy.viability_criterion E).1⟩
   intro t
   obtain ⟨hbind_fin, -, -, -⟩ :=
-    HouseholdOptimalityBinding.equilibrium_household_binding
+    HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium
       E.A.par E.A.V E.A.menu E.A.b (t + 1) (E.finite (t + 1))
       E.A.hbK E.A.hbKc t (Nat.lt_succ_self t)
   have hbind : HouseholdOptimalityBinding.Binding E.A.par

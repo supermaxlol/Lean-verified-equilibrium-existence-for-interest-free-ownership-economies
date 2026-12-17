@@ -12,19 +12,19 @@ TEER roadmap 1517--1616, Stage 1615: `EndogenousEconomicReproductionFlagshipPape
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
-**Headline.** `endogenous_economic_reproduction_flagship_paper` is wired directly to the audit-named existing
+**Headline.** `release_ready_required_projection` is wired directly to the audit-named existing
 theorem `EndogenousReproducingEconomyRelease.release_ready_iff` (imported from `EndogenousReproducingEconomyRelease`): it applies that theorem to
 the same objects and derives the first conjunct of the forward direction of the iff. There is no token cited leg
 and no unrelated scalar conjunction.
 
 **Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: a release evidence record covering its required milestone with all other legs satisfied, so it is release ready; the NEGATIVE drops coverage, so the record cannot release.
 
-**Results.** `endogenous_economic_reproduction_flagship_paper`, `witness_concrete`, `uncovered_milestone_NEGATIVE`.
+**Results.** `release_ready_required_projection`, `witness_concrete`, `uncovered_milestone_NEGATIVE`.
 
 **Supplied:** the hypotheses of `EndogenousReproducingEconomyRelease.release_ready_iff` and the concrete objects in
 the witness and NEGATIVE. **Derived:** the headline corollary above.
 
-**Built on.** `EndogenousReproducingEconomyRelease`: `EndogenousReproducingEconomyRelease.release_ready_iff`, applied in `endogenous_economic_reproduction_flagship_paper`.
+**Built on.** `EndogenousReproducingEconomyRelease`: `EndogenousReproducingEconomyRelease.release_ready_iff`, applied in `release_ready_required_projection`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
 stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
@@ -38,7 +38,7 @@ namespace EndogenousEconomicReproductionFlagshipPaper
 
 /-- Headline bridge/interface corollary: applies `EndogenousReproducingEconomyRelease.release_ready_iff` to the
 same objects and derives the statement instantiated whole (type inferred from the audit theorem). -/
-theorem endogenous_economic_reproduction_flagship_paper (e : EndogenousReproducingEconomyRelease.ReleaseEvidence) :
+theorem release_ready_required_projection (e : EndogenousReproducingEconomyRelease.ReleaseEvidence) :
     EndogenousReproducingEconomyRelease.ReleaseReady e → e.required ⊆ e.covered := by
   intro h
   exact ((EndogenousReproducingEconomyRelease.release_ready_iff e).mp h).1
@@ -59,7 +59,7 @@ theorem witness_concrete :
       no_errors := rfl
       no_sorry := rfl
       manifest_current := rfl }
-  exact ⟨hready, endogenous_economic_reproduction_flagship_paper _
+  exact ⟨hready, release_ready_required_projection _
     hready⟩
 /-- NEGATIVE: a required milestone left uncovered cannot
 release, whatever the other legs say. -/
@@ -71,6 +71,6 @@ theorem uncovered_milestone_NEGATIVE :
 
 end EndogenousEconomicReproductionFlagshipPaper
 
-#print axioms EndogenousEconomicReproductionFlagshipPaper.endogenous_economic_reproduction_flagship_paper
+#print axioms EndogenousEconomicReproductionFlagshipPaper.release_ready_required_projection
 #print axioms EndogenousEconomicReproductionFlagshipPaper.witness_concrete
 #print axioms EndogenousEconomicReproductionFlagshipPaper.uncovered_milestone_NEGATIVE

@@ -169,7 +169,7 @@ drafted before the evidence exists.
   by a common non-zero factor leaves their ratio unchanged; scaling
   approvals and reviewers scales net readiness; a per-unit figure times
   its base returns the amount.
-* `general_productive_ownership_theory_release` (headline): under the
+* `release_record_gap_arithmetic` (headline): under the
   stated completeness conditions, module, criteria, replication,
   empirical and defect gaps are zero, and result and pilot gaps take
   their stated forms. The headline is conditional: it does not assert
@@ -832,7 +832,7 @@ empirical and defect gaps are zero, and result and pilot gaps take their
 stated forms. The headline is conditional and does not assert that the
 conditions hold, that a release is ready, or that a complete economy has
 been proved. -/
-theorem general_productive_ownership_theory_release
+theorem release_record_gap_arithmetic
     (s : ReleaseRecord)
     (hmodules : s.modulesAudited = s.modulesTotal)
     (hcriteria : s.releaseCriteriaMet = s.releaseCriteriaTotal)
@@ -854,7 +854,7 @@ theorem general_productive_ownership_theory_release
     (by unfold replicationGap differenceOf; linarith),
     (by unfold empiricalGap differenceOf; linarith),
     (by unfold defectGap differenceOf; linarith), rfl, rfl, rfl⟩
-#print axioms GeneralProductiveOwnershipTheoryRelease.general_productive_ownership_theory_release
+#print axioms GeneralProductiveOwnershipTheoryRelease.release_record_gap_arithmetic
 
 /-- **Release criteria unmet (NEGATIVE).** The witness release record
 fails the headline criteria condition. Criteria met `7` is not

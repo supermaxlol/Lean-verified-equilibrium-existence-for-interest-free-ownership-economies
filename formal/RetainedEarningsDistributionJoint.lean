@@ -15,14 +15,14 @@ into the formal library and integrated. Classified BRIDGE by the
 overlap audit: the retention/distribution choice already exists
 (Stage 1212), and the exact surplus split already exists
 (Stage 1251). This file redefines no retention policy, payout rule,
-budget or funding predicate. It identifies, in one headline, the
+budget or funding predicate. It identifies, in one supplied_bundle_projection, the
 optimal retention policy, the distribution it pays, the retained
 cash left after reserve top-up, the one-for-one crowding of funded
 investment by extra distribution, and the ownership incidence of
 replacing retention by subscription. Draft 1573 is a name only in
 the audit and is not cited as a proved leg.
 
-**Headline.** `retained_distribution_joint` composes, inside its
+**Headline.** `retained_distribution_joint_supplied_bundle` composes, inside its
 proof, `OptimalComputeRetentionPayout.optimal_retention_exists` and
 `OptimalComputeRetentionPayout.payout_crowds_investment`
 (Stage 1212) with
@@ -84,7 +84,7 @@ distributions by `Δ` in the budget pair crowds funded compute
 investment out one-for-one, while subscription in place of retention
 leaves non-subscribers with zero post share; and an interior
 portfolio split exists exactly at return equalisation. -/
-theorem retained_distribution_joint
+theorem retained_distribution_joint_supplied_bundle
     (κ I T surplus topUp retMin : ℝ)
     (hκ0 : 0 < κ) (hκ1 : κ < 1) (hI : 0 < I) (hT : 0 < T)
     (hTI : T * κ ≤ I)
@@ -233,6 +233,6 @@ theorem witness_concrete :
 
 end RetainedEarningsDistributionJoint
 
-#print axioms RetainedEarningsDistributionJoint.retained_distribution_joint
+#print axioms RetainedEarningsDistributionJoint.retained_distribution_joint_supplied_bundle
 #print axioms RetainedEarningsDistributionJoint.distribution_above_surplus_no_split_NEGATIVE
 #print axioms RetainedEarningsDistributionJoint.witness_concrete

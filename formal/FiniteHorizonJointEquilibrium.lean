@@ -20,7 +20,7 @@ finite-horizon endogenous existence at a same-legs tuple is already
 proved in the compute regime (Stages 1256, 1321, 1326), and
 correspondence regularity with its Kakutani readiness is already
 assembled (Stage 1325, folded from dropped Stage 1625). This file
-therefore does not restate existence. Its headline joins, in one
+therefore does not restate existence. Its supplied_bundle_projection joins, in one
 statement, what those stages hold separately: a deterministic
 equilibrium family at every finite horizon from one initial state,
 with the Stage 1318 household binding package and derived aggregate
@@ -138,7 +138,7 @@ membership; an infinite path from `s0` carries domain, regime,
 consistency, clearing and derived steps at every date; and a
 Kakutani choice is a best response to its own identified
 signal. -/
-theorem finite_horizon_joint_equilibrium {I κ J P ι : Type*}
+theorem finite_horizon_joint_equilibrium_supplied_bundle {I κ J P ι : Type*}
     [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
     [DecidableEq J] [Fintype ι] [Nonempty I] [Nonempty J]
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -293,7 +293,7 @@ theorem finite_horizon_joint_equilibrium {I κ J P ι : Type*}
       menu b Good hGood s0 hs0 hbK hbKc
   choose eqFam heq0 _hlegs using hdet
   obtain ⟨-, hinf⟩ :=
-    EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+    EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
       par V menu b Good hGood s0 hs0 hbK hbKc
   have hviable : s0
       ∈ FiniteHorizonEndogenousExistence.ViableForever par menu b :=
@@ -313,7 +313,7 @@ theorem finite_horizon_joint_equilibrium {I κ J P ι : Type*}
   refine ⟨heq0 T, ?_⟩
   intro t ht
   obtain ⟨hbind, -, -, -⟩ :=
-    HouseholdOptimalityBinding.equilibrium_household_binding par V
+    HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium par V
       menu b T (eqFam T).eq hbK hbKc t ht
   obtain ⟨-, hsettle, hfund, hprice, hspend, hYpos, hsimplex, -,
     -, -, -, -, hclear, -, -, hsuccK, hsuccKc, hsuccX⟩ :=
@@ -380,6 +380,23 @@ theorem full_taste_no_kakutani_choice_NEGATIVE {J ι : Type*}
   rw [hempty] at hx
   exact hx
 
+/-- **NEGATIVE.** Empty amendment and access menus empty the
+governed product at every signal (Stage 1325
+`governedBR_empty_menu`): institutions cannot be adjoined to the
+finite-horizon supplied_bundle_projection for free. -/
+theorem governed_product_empty_menu_NEGATIVE {κ J ι : Type*}
+    [Fintype κ] [DecidableEq κ] [Fintype J] [Fintype ι]
+    (w : κ → ℝ)
+    (r : ContractGovernanceCorrespondence.RuleSpace κ)
+    (cpar : EquilibriumCorrespondenceRegularity.CanonicalParameters
+      J ι)
+    (s : EquilibriumCorrespondenceRegularity.Signal J) :
+    EquilibriumCorrespondenceRegularity.governedBR κ ∅ ∅ w r cpar s
+      = ∅ :=
+  EquilibriumCorrespondenceRegularity.governedBR_empty_menu κ w r
+    cpar s
+
+
 /-- **Non-vacuity witness.** Stage 1321 `deterministic_witness`
 inhabits the equilibrium tuple at concrete coordinates with its
 settlement, simplex and unit-cost price legs. -/
@@ -412,6 +429,7 @@ theorem witness_concrete :
 
 end FiniteHorizonJointEquilibrium
 
-#print axioms FiniteHorizonJointEquilibrium.finite_horizon_joint_equilibrium
+#print axioms FiniteHorizonJointEquilibrium.finite_horizon_joint_equilibrium_supplied_bundle
 #print axioms FiniteHorizonJointEquilibrium.full_taste_no_kakutani_choice_NEGATIVE
+#print axioms FiniteHorizonJointEquilibrium.governed_product_empty_menu_NEGATIVE
 #print axioms FiniteHorizonJointEquilibrium.witness_concrete

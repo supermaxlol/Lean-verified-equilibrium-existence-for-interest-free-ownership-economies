@@ -34,7 +34,7 @@ economy extended by the compute/ESC/governance fields, is the whole
 new content.
 
 **Headline.** `joint_tuple_of_endogenous_equilibrium` composes
-Stage 1256 `EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists`
+Stage 1256 `EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set`
 inside its proof: at every finite horizon the equilibrium it
 produces reads off as a path of tuples whose state coordinate
 projects back to the equilibrium state, whose capital, ownership,
@@ -180,7 +180,7 @@ theorem joint_tuple_of_endogenous_equilibrium
         (τ t).price =
           JointComputeFactorChoice.unitCost par.q par.a := by
   obtain ⟨hfin, -⟩ :=
-    EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+    EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
       par V menu b Good hGood s0 hs0 hbK hbKc
   obtain ⟨eq, heq0⟩ := hfin T
   refine ⟨eq,

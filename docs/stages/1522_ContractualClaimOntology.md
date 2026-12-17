@@ -29,3 +29,9 @@ TEER state dynamics, measured quantities, and neighbouring stages
 **Not claimed.** no claim priority ordering is legally settled by this typing. Witness numbers are stated numbers, not measurements.
 
 **Witness and NEGATIVE.** `witness_concrete` constructs the concrete objects, satisfies every headline hypothesis, and applies `headline`; `hlink_drop_NEGATIVE` is the same-model hypothesis-drop NEGATIVE: the witness builds the empty contract book, satisfies the link at total 0, and applies headline; the NEGATIVE keeps the book, drops hlink at total 50, and the slack identity fails. Status remains PARTIAL as stated above.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

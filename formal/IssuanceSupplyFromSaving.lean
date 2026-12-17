@@ -38,7 +38,7 @@ issue, delivers next shares, and the Stage 253 unit price is pinned
 at the same aggregate patience -- no supplied issuance rule remains
 anywhere else in the statement.
 
-**Headline.** `issuance_supply_from_derived_saving_PARTIAL`
+**Headline.** `issuance_supply_at_supplied_saving_identity_PARTIAL`
 composes, inside its proof,
 `UnequalPatienceComputeGE.aggregate_saving_heterogeneous`
 (Stage 1181, bounds on the aggregate patience),
@@ -113,7 +113,7 @@ issuance at full sale equals investment, clears at the unit price,
 delivers next shares, and equals the derived share of output; the
 compute equity issue clears at its no-arbitrage price; and the
 Stage 253 unit price is pinned at the same aggregate patience. -/
-theorem issuance_supply_from_derived_saving_PARTIAL
+theorem issuance_supply_at_supplied_saving_identity_PARTIAL
     {I : Type*} [Fintype I]
     (e : ProductiveOwnershipEconomy I) (V : e.Valid)
     (hl : e.lam = 1)
@@ -279,6 +279,6 @@ theorem witness_concrete :
 
 end IssuanceSupplyFromSaving
 
-#print axioms IssuanceSupplyFromSaving.issuance_supply_from_derived_saving_PARTIAL
+#print axioms IssuanceSupplyFromSaving.issuance_supply_at_supplied_saving_identity_PARTIAL
 #print axioms IssuanceSupplyFromSaving.grant_regime_settlement_shortfall_NEGATIVE
 #print axioms IssuanceSupplyFromSaving.witness_concrete

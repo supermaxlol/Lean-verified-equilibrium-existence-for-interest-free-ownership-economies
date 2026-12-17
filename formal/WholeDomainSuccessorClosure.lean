@@ -823,7 +823,7 @@ theorem equilibrium_from_kernel
           (JointComputeFactorChoice.unitCost par.q par.a) ∧
         EndogenousFiniteHorizonExistence.Step' par (sel t)
           (state t) (state (t + 1)) :=
-  EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+  EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
     (I := I) (κ := κ) (J := J) (P := P) par V menu b
     (SuccessorViabilityKernel (P := P) par menu b)
     (kernel_good par menu b) s0 hs0 hbK hbKc

@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1484: `NestedKernelGeometry`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `gap_neg_below_crossover`
 * `gap_zero_at_crossover`
 * `below_crossover_nested_loses_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the crossover point, the global-share parameter and the gap slope.
 **Derived:** the crossover gap, its sign on each side, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that the stated crossover is the empirical one, or that nesting always wins. Witness numbers are stated
@@ -76,7 +76,7 @@ theorem below_crossover_nested_loses_NEGATIVE :
     crossoverGap (1 / 5) (1 / 10) 2 < 0 := by
   unfold crossoverGap; norm_num
 
-theorem headline (crossover : ℝ) (share : ℝ) (slope : ℝ)
+theorem supplied_bundle_projection (crossover : ℝ) (share : ℝ) (slope : ℝ)
     (h1 : 0 < slope) (h2 : crossover < share) {Y : ℕ → ℝ} {a : ℕ → ℝ} {P : ℕ → ℝ}
     (hY : ∀ k : ℕ, 0 ≤ Y k) (ha : ∀ k : ℕ, 0 < a k)
     (ha1 : ∀ k : ℕ, a k ≤ 1) (hY0 : 0 < Y 0) {k : ℕ}
@@ -101,7 +101,7 @@ theorem witness_concrete : crossoverGap (1 / 5) (2 / 5) 5 = 1 := by
 #print axioms NestedKernelGeometry.gap_neg_below_crossover
 #print axioms NestedKernelGeometry.gap_zero_at_crossover
 #print axioms NestedKernelGeometry.below_crossover_nested_loses_NEGATIVE
-#print axioms NestedKernelGeometry.headline
+#print axioms NestedKernelGeometry.supplied_bundle_projection
 #print axioms NestedKernelGeometry.witness_concrete
 
 end

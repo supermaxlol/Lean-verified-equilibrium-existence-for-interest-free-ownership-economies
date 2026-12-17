@@ -61,3 +61,10 @@ the three named base theorems. This is not household closure: the
 patience profile, issuance rule and CRRA data remain supplied, the
 aggregate is not yet fed into issuance, prices or ownership at one
 tuple, and `κ_i` identification is Stage 1630/1636, exactly as tabled.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

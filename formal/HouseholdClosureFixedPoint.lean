@@ -17,7 +17,7 @@ returns and ownership are consistent at one tuple with `s`, `κ_i`,
 `m_i` derived there, differentiated from the compute-regime household
 leg of Stage 1321. This file composes at one date `t` of one Stage
 1321 deterministic equilibrium tuple: Stage 1318
-`equilibrium_household_binding` and `kappa_pinned`, Stage 1321
+`binding_and_field_projections_at_supplied_equilibrium` and `kappa_pinned`, Stage 1321
 `same_tuple_legs`, the Stage 1248 dividend aggregate, and Stage 1318
 `kappa_not_identified_on_path` carried inside the headline. No state,
 selection, saving concept or successor map is redefined.
@@ -110,7 +110,7 @@ in `stepK … par.κ` form; price, settlement, funding and the capital
 successor are consistent at the same tuple; and, as the carried
 NEGATIVE, successor shares alone do not identify the weights, by
 rescaling. -/
-theorem household_closure_fixed_point {I κ J P : Type*}
+theorem household_closure_at_supplied_kappa {I κ J P : Type*}
     [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J]
     [Nonempty I] [Nonempty J]
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -242,14 +242,14 @@ theorem household_closure_fixed_point {I κ J P : Type*}
               (eq.eq.state t).x
             = ConstrainedShares.saveStep par.βi (eq.eq.state t).x) := by
   obtain ⟨hbind, -, -, -⟩ :=
-    HouseholdOptimalityBinding.equilibrium_household_binding par V menu
+    HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium par V menu
       b T eq.eq hbK hbKc t ht
   obtain ⟨-, hsettle, hfund, hprice, -, -, hsimplex, hLagg, hLfix,
     -, -, -, -, -, -, hsuccK, -, hsuccX⟩ :=
     DeterministicEndogenousEquilibrium.same_tuple_legs par V menu b T eq
       hbK hbKc t ht
   obtain ⟨hweights, hsavingBR, hsuccShare, hκβ⟩ :=
-    HouseholdOptimalityBinding.kappa_pinned par V menu b T eq.eq hbK t ht
+    HouseholdOptimalityBinding.kappa_equality_from_supplied_identification par V menu b T eq.eq hbK t ht
       hσ hκ hlam
   have hrent := EndogenousLabourAndHours.dividendIncome_aggregate par
     (eq.eq.state t).toDynamicState (eq.eq.sel t).L
@@ -441,6 +441,6 @@ theorem witness_concrete :
 
 end HouseholdClosureFixedPoint
 
-#print axioms HouseholdClosureFixedPoint.household_closure_fixed_point
+#print axioms HouseholdClosureFixedPoint.household_closure_at_supplied_kappa
 #print axioms HouseholdClosureFixedPoint.kappa_doubling_not_identified_NEGATIVE
 #print axioms HouseholdClosureFixedPoint.witness_concrete

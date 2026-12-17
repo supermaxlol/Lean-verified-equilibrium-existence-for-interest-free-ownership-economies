@@ -34,7 +34,7 @@ strictly-preferring coalition at effective weights. `supporter_decisive_carries`
 no turnout carries nothing, and full turnout recovers `Beats` at the original rule -- abstention
 is the only wedge. `opposite_not_both_carry`: at quota at least one half opposite amendments
 cannot both carry. `blocking_iff_effective`, `minimal_winning_under_abstention`: Stage 1229
-blocking and minimal-winning structure at effective weights. `endogenous_rule_fixed_point`,
+blocking and minimal-winning structure at effective weights. `rule_fixed_point_at_supplied_weights`,
 `smoothed_rule_fixed_point`: the Stage 1285 fixed point and smoothed leg at this interface.
 NEGATIVE `abstention_amplifies_decisiveness`: carrying under participation does not imply
 `Beats` at full ownership weights -- abstention shrinks the denominator and a two-fifths holder
@@ -422,7 +422,7 @@ omit [DecidableEq I] in
 /-- **The endogenous-rule fixed point at this interface**: with unequal patience, positive issue
 size, low rule below one and `ss` the unique grant split, a steady state exists exactly when
 `ss` votes for the grant rule, and any steady state is `ss`. Stage 1285 restated. -/
-theorem endogenous_rule_fixed_point [Nonempty I] (γ low : ℝ) (β ss : I → ℝ)
+theorem rule_fixed_point_at_supplied_weights [Nonempty I] (γ low : ℝ) (β ss : I → ℝ)
     (hγ : 0 < γ) (hlow0 : 0 ≤ low) (hlow1 : low < 1) (hβ : ∀ i, 0 < β i)
     (huneq : ∃ i j, β i ≠ β j) (hss : VotedOwnership.Simplex ss)
     (hfix : ConstrainedShares.stepK γ low β ss = ss)
@@ -435,7 +435,7 @@ theorem endogenous_rule_fixed_point [Nonempty I] (γ low : ℝ) (β ss : I → �
     (I := I) γ low β ss hγ hlow0 hlow1 hβ huneq hss hfix huniq
   refine ⟨h.1, fun x hx => h.2 x hx.1 hx.2.1 hx.2.2⟩
 
-#print axioms EndogenousParticipationAndVoting.endogenous_rule_fixed_point
+#print axioms EndogenousParticipationAndVoting.rule_fixed_point_at_supplied_weights
 
 omit [DecidableEq I] in
 /-- **The smoothed leg**: a supplied continuous rule map into the ballot interval has a simplex

@@ -75,7 +75,7 @@ theorem practical_not_kernel_NEGATIVE :
     rw [hempty] at h0
     exact h0
 
-theorem boundary_crisis_gap {α : Type*} (Vp Vstar : Set α) {s : α}
+theorem crisis_gap_unfolding_and_kernel_subset {α : Type*} (Vp Vstar : Set α) {s : α}
     (hs : s ∈ crisisGap Vp Vstar) {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) :
     (s ∈ Vp ∧ s ∉ Vstar) ∧
     (WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P) par menu b ⊆ InvariantDomainAndTruncation.InvariantStates (P := P) par menu b) := by
@@ -120,7 +120,7 @@ theorem bridge_witness :
 #print axioms BoundaryCrisisGap.gap_disjoint_kernel
 #print axioms BoundaryCrisisGap.gap_empty_of_subset
 #print axioms BoundaryCrisisGap.practical_not_kernel_NEGATIVE
-#print axioms BoundaryCrisisGap.boundary_crisis_gap
+#print axioms BoundaryCrisisGap.crisis_gap_unfolding_and_kernel_subset
 #print axioms BoundaryCrisisGap.witness_concrete
 #print axioms BoundaryCrisisGap.crisisGapOfKernel
 #print axioms BoundaryCrisisGap.crisis_gap_disjoint_kernel

@@ -165,3 +165,10 @@ Selection multiplicity is proved. Value multiplicity is not.
 Distinct payoffs give distinct values conditionally.
 The median leg is removed from this theorem.
 It remains Stage 1253 content. Status remains PARTIAL.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

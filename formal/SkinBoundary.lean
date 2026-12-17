@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1482: `SkinBoundary`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `slack_nonneg_iff`
 * `net_influx_le_inflow`
 * `inflow_above_capacity_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the inflow, the outflow and the boundary capacity.
 **Derived:** net influx, skin slack and its sign criterion, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that the boundary filters harmful influx by itself, or a measured influx. Witness numbers are stated
@@ -67,7 +67,7 @@ theorem inflow_above_capacity_NEGATIVE :
     skinSlack 5 8 = -3 ∧ skinSlack 5 8 < 0 ∧ netInflux 8 1 = 7 := by
   unfold skinSlack netInflux; norm_num
 
-theorem headline (capacity : ℝ) (inflow : ℝ) (outflow : ℝ)
+theorem supplied_bundle_projection (capacity : ℝ) (inflow : ℝ) (outflow : ℝ)
     (h1 : inflow ≤ capacity) (h2 : 0 ≤ outflow) (a : ℝ) (ha : 0 < a) :
     (0 ≤ skinSlack capacity inflow ∧ netInflux inflow outflow ≤ inflow) ∧
     (∃ M : ℝ, ∀ c : ℝ, ∀ d : ℝ, a ≤ d → d ≤ c →
@@ -88,7 +88,7 @@ theorem witness_concrete :
 #print axioms SkinBoundary.slack_nonneg_iff
 #print axioms SkinBoundary.net_influx_le_inflow
 #print axioms SkinBoundary.inflow_above_capacity_NEGATIVE
-#print axioms SkinBoundary.headline
+#print axioms SkinBoundary.supplied_bundle_projection
 #print axioms SkinBoundary.witness_concrete
 
 end

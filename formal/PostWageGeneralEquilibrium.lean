@@ -15,7 +15,7 @@ bridge/interface to the existing result it restated.
 
 **Results.**
 
-* `headline_bridge`: corollary/instantiation of the existing
+* `supplied_good_set_bridge_corollary`: corollary/instantiation of the existing
   `DeterministicEndogenousEquilibrium.deterministic_exists`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
 * `initial_state_outside_good_set_NEGATIVE (NEGATIVE)`: dropping the initial-state hypothesis `s0 ∈ Good`, using the source witness economy with ownership shares replaced by zero and `Good = {s0}` for the original witness state, makes the headline conclusion fail because its ownership simplex leg fails at date zero.
@@ -42,7 +42,7 @@ namespace PostWageGeneralEquilibrium
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `DeterministicEndogenousEquilibrium.deterministic_exists`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
-theorem headline_bridge :
+theorem supplied_good_set_bridge_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} {P : Type*}
   [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J]
   [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J),
@@ -76,7 +76,7 @@ theorem headline_bridge :
                                 (JointComputeFactorChoice.unitCost par.q par.a) ∧
                               EndogenousFiniteHorizonExistence.Step' par (sel t) (state t) (state (t + 1)) :=
   @DeterministicEndogenousEquilibrium.deterministic_exists
-#print axioms PostWageGeneralEquilibrium.headline_bridge
+#print axioms PostWageGeneralEquilibrium.supplied_good_set_bridge_corollary
 
 /-- NEGATIVE (hypothesis drop): the initial-state hypothesis
 `s0 ∈ Good` cannot be dropped. Take the source witness economy,

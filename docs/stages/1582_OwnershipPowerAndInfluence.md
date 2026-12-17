@@ -23,3 +23,10 @@ TEER roadmap 1517--1616, Stage 1582: `OwnershipPowerAndInfluence`. Integrated st
 **Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving ownership shares and influence from the canonical economy.
 
 **Not claimed.** No new proof of `CaptureConcentration.herfindahl_ge`, no measured-economy claim, and no claim that the witness numbers are measurements.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1470: `ViabilityKernelNonempty`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is bridge_headline as a bridge leg
-(`bridge_headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bridge_corollary as a bridge leg
+(`supplied_bridge_corollary`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
 
@@ -23,10 +23,10 @@ this file is a bridge/interface file only: duplicate scalar content is removed, 
 * `weakestMargin`
 * `boundary_not_interior_NEGATIVE`
 * `witness_concrete`
-* `bridge_headline`
+* `supplied_bridge_corollary`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the domain, successor and floor margins at a candidate state.
 **Derived:** the weakest margin, its positivity criterion, and the NEGATIVE.
@@ -66,15 +66,15 @@ theorem witness_concrete : weakestMargin ⟨1, 2, 3⟩ = 1 ∧
     0 < weakestMargin ⟨1, 2, 3⟩ := by
   unfold weakestMargin; norm_num
 
-/-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
-theorem bridge_headline  :
+/-- Bridge supplied_bundle_projection: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
+theorem supplied_bridge_corollary  :
     ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1)) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1)) (b : InvariantDomainAndTruncation.DomainBounds) (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit (Fin 1)), s0 ∈ WholeDomainSuccessorClosure.SuccessorViabilityKernel par menu b ∧ s0.K = 1 ∧ s0.Kc = 1 := by obtain ⟨par, menu, b, s0, hk, -, hK, hKc⟩ := WholeDomainSuccessorClosure.kernel_nonempty_witness; exact ⟨par, menu, b, s0, hk, hK, hKc⟩
 
 #print axioms ViabilityKernelNonempty.KernelMargins
 #print axioms ViabilityKernelNonempty.weakestMargin
 #print axioms ViabilityKernelNonempty.boundary_not_interior_NEGATIVE
 #print axioms ViabilityKernelNonempty.witness_concrete
-#print axioms ViabilityKernelNonempty.bridge_headline
+#print axioms ViabilityKernelNonempty.supplied_bridge_corollary
 
 end
 

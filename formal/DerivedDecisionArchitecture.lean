@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1468: `DerivedDecisionArchitecture`. Sepa
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -25,13 +25,13 @@ this stage proves only the stated scalar layer of that reading.
 * `score_eq_parts`
 * `score_mono_retained`
 * `retained_not_determine_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 * `componentsOfSelection`
-* `headline_of_selection`
+* `supplied_bundle_projection_of_selection`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the component values of a derived selection.
 **Derived:** the joint score, the non-retained part, monotonicity in retained cash, and the NEGATIVE.
@@ -41,7 +41,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that the score is a welfare function, or that one component determines the architecture. Witness numbers are stated
@@ -83,7 +83,7 @@ theorem retained_not_determine_NEGATIVE :
     jointScore ⟨1, 1, 1, 1, 2⟩ ≠ jointScore ⟨3, 1, 1, 1, 2⟩ := by
   unfold jointScore; norm_num
 
-theorem headline (j : JointComponents) :
+theorem supplied_bundle_projection (j : JointComponents) :
     jointScore j = nonRetainedPart j + j.retained ∧
     jointScore j ≤ jointScore ⟨j.labour, j.distribution, j.allocation,
       j.issuance, j.retained + 1⟩ :=
@@ -97,13 +97,13 @@ theorem witness_concrete :
 def componentsOfSelection {J : Type*} (sel : EndogenousDateConsistency.DerivedSelection J) : JointComponents :=
   ⟨sel.L, sel.D, sel.alloc, sel.γi, sel.retained⟩
 
-theorem headline_of_selection {J : Type*} (sel : EndogenousDateConsistency.DerivedSelection J) :
+theorem supplied_bundle_projection_of_selection {J : Type*} (sel : EndogenousDateConsistency.DerivedSelection J) :
     jointScore (componentsOfSelection sel) =
         nonRetainedPart (componentsOfSelection sel) + sel.retained ∧
       (componentsOfSelection sel).labour = sel.L ∧
       (componentsOfSelection sel).allocation = sel.alloc := by
   refine ⟨?_, rfl, rfl⟩
-  have h := headline (componentsOfSelection sel)
+  have h := supplied_bundle_projection (componentsOfSelection sel)
   exact h.1
 
 #print axioms DerivedDecisionArchitecture.JointComponents
@@ -112,10 +112,10 @@ theorem headline_of_selection {J : Type*} (sel : EndogenousDateConsistency.Deriv
 #print axioms DerivedDecisionArchitecture.score_eq_parts
 #print axioms DerivedDecisionArchitecture.score_mono_retained
 #print axioms DerivedDecisionArchitecture.retained_not_determine_NEGATIVE
-#print axioms DerivedDecisionArchitecture.headline
+#print axioms DerivedDecisionArchitecture.supplied_bundle_projection
 #print axioms DerivedDecisionArchitecture.witness_concrete
 #print axioms DerivedDecisionArchitecture.componentsOfSelection
-#print axioms DerivedDecisionArchitecture.headline_of_selection
+#print axioms DerivedDecisionArchitecture.supplied_bundle_projection_of_selection
 
 end
 

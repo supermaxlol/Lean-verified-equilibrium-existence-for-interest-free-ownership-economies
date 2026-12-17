@@ -64,3 +64,10 @@ the failure boundary are proved as stated from the named base
 theorems. This is not a uniqueness theorem for one joint equilibrium
 tuple, because the base contains no identification of the three
 models, and none is invented here.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

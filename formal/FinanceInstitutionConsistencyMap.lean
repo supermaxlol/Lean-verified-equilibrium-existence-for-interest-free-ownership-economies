@@ -23,7 +23,7 @@ solvency, recognition, enforcement and governance consistency
 evaluated at one tuple: the same dated stocks, recognition fraction
 path, clearing-quantity path and date that Stage 1622's market
 residuals are evaluated at, together with the fixed governance rule
-under agreement. The headline proof actually uses the published ESC
+under agreement. The supplied_bundle_projection proof actually uses the published ESC
 book theorems -- Stage 1252
 `ESCBookBudgetDynamics.budget_lines_derived` and
 `ESCBookBudgetDynamics.solvency_preserved` -- and Stage 1241
@@ -32,7 +32,7 @@ settlement, budget, book or governance object is redefined; the
 residual vector below is a projection of differences of the existing
 derived budget lines.
 
-**What the headline proves.** The finance residual vector (receipts,
+**What the supplied_bundle_projection proves.** The finance residual vector (receipts,
 wages, retained cash and net flow, each measured against the clearing
 bill Stage 1252 derives it from) is zero; the successor stocks keep
 reserve a non-negative earmarking inside cash, cash and escrow
@@ -154,7 +154,7 @@ in the Stage 1241 sense. The proof composes
 `financeResidualVector_eq_zero`),
 `ESCBookBudgetDynamics.solvency_preserved` and
 `ContractGovernanceCorrespondence.fixed_rule_esc_determinate`. -/
-theorem finance_institution_consistency_map
+theorem finance_institution_consistency_map_supplied_bundle
     (s0 : ESCBookBudgetDynamics.DatedStocks J) (psi : ℕ → ℝ)
     (q : ℕ → ESCBookBudgetDynamics.ClearingQuantities J) (t : ℕ)
     (hres0 : 0 ≤ (ESCBookBudgetDynamics.stocksPath s0 psi q t).reserve)
@@ -256,7 +256,7 @@ def witnessStocks : ESCBookBudgetDynamics.DatedStocks (Fin 1) :=
 /-- Non-vacuity witness: at the concrete stocks and zero quantities
 with full recognition, the finance residual vector vanishes and the
 successor stocks are solvent in the Stage 1252 sense, reserve inside
-cash and escrow outside it. The headline's ESC hypotheses are
+cash and escrow outside it. The supplied_bundle_projection's ESC hypotheses are
 inhabited at stated numbers. -/
 theorem witness_concrete :
     financeResidualVector witnessStocks (fun _ => 1)
@@ -291,7 +291,7 @@ end FinanceInstitutionConsistencyMap
 #print axioms FinanceInstitutionConsistencyMap.financeResidualVector
 #print axioms FinanceInstitutionConsistencyMap.financeResidualVector_eq_zero
 #print axioms FinanceInstitutionConsistencyMap.recognition_residual_nonzero_NEGATIVE
-#print axioms FinanceInstitutionConsistencyMap.finance_institution_consistency_map
+#print axioms FinanceInstitutionConsistencyMap.finance_institution_consistency_map_supplied_bundle
 #print axioms FinanceInstitutionConsistencyMap.witnessQuantities
 #print axioms FinanceInstitutionConsistencyMap.witnessStocks
 #print axioms FinanceInstitutionConsistencyMap.witness_concrete

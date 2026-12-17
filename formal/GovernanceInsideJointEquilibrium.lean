@@ -23,7 +23,7 @@ not composed. No state, menu, game or equilibrium type is redefined.
 **Headline.** `governance_inside_joint_equilibrium` composes, inside
 its proof, `GovernanceProductionFeedback.governed_equilibrium_of_feedback_closure`
 (Stage 1339, itself Stage 1270
-`GovernedEconomyFinite.governed_equilibrium_exists` with the supplied
+`GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path` with the supplied
 compatibility hypothesis replaced by local feedback closure) and
 `GovernedEconomyFinite.governed_identification` (Stage 1270) applied
 to the very equilibrium so obtained, at one date `t` before the

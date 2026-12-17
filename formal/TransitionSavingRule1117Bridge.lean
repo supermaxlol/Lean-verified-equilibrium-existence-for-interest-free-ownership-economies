@@ -19,7 +19,7 @@ labour (Stages 1129--1130), and the partial-depreciation,
 compute-augmented reading already exists (Stage 1177). This file
 redefines no saving rule, policy path or household object. It only
 reads those existing results at shared parameters `A`, `α`, `β`,
-`δ`, `K0` in one headline: the Stage 1117 owner rule and its moving
+`δ`, `K0` in one supplied_bundle_projection: the Stage 1117 owner rule and its moving
 share, the Stage 1177 partial-depreciation policy and its moving
 share, and the Stage 1130 many-household equilibrium in which every
 household is optimal and capital, goods and incomes clear. The
@@ -28,7 +28,7 @@ rules along the transition, and returns derived from clearing
 prices at the joint tuple -- are Stages 1631 and 1641/1643/1646,
 not this bridge.
 
-**Results.** `transition_saving_rule_budget_and_aggregate`
+**Results.** `transition_saving_rule_budget_and_aggregate_supplied_bundle`
 composes, inside its proof, `OwnerSavingPath.owner_plan_optimal_at_generated_returns` and
 `OwnerSavingPath.saving_share` (Stage 1117),
 `PartialDepreciationHouseholdSaving.policy_optimal_partial` and
@@ -110,7 +110,7 @@ many-household economy at the same `A`, `α`, `β`, `K0` has
 marginal-product rent, clearing capital and goods, exhausting
 incomes and every household optimal. No coincidence of the three
 capital paths at one tuple is claimed. -/
-theorem transition_saving_rule_budget_and_aggregate
+theorem transition_saving_rule_budget_and_aggregate_supplied_bundle
     {I ι : Type*} [Fintype I] [Fintype ι] {μ m φ : I → ℝ}
     {A α γ β δ K0 a0 : ℝ} {i0 : I}
     (H : LabourCorners.Hyp μ m φ A α i0)
@@ -263,6 +263,6 @@ theorem witness_concrete :
 
 end TransitionSavingRule1117Bridge
 
-#print axioms TransitionSavingRule1117Bridge.transition_saving_rule_budget_and_aggregate
+#print axioms TransitionSavingRule1117Bridge.transition_saving_rule_budget_and_aggregate_supplied_bundle
 #print axioms TransitionSavingRule1117Bridge.constant_share_fails_at_second_state_NEGATIVE
 #print axioms TransitionSavingRule1117Bridge.witness_concrete

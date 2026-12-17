@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1469: `AssembledTransition`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -25,11 +25,11 @@ this stage proves only the stated scalar layer of that reading.
 * `state_error_le_total`
 * `total_error_nonneg`
 * `one_exact_layer_not_exact_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the three layer error magnitudes.
 **Derived:** the total one-step error bound, layerwise domination, and the NEGATIVE.
@@ -39,7 +39,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that any layer error is small in practice, or a multi-step error bound. Witness numbers are stated
@@ -78,7 +78,7 @@ theorem one_exact_layer_not_exact_NEGATIVE :
     0 < totalError ⟨0, 1 / 10, 1 / 5⟩ := by
   unfold totalError; norm_num
 
-theorem headline (e : LayerErrors)
+theorem supplied_bundle_projection (e : LayerErrors)
     (h1 : 0 ≤ e.stateError) (h2 : 0 ≤ e.regimeError)
     (h3 : 0 ≤ e.settlementError) {I : Type*} {κ : Type*} {J : Type*} {P : Type*}
     [Fintype I]
@@ -109,7 +109,7 @@ theorem witness_concrete :
 #print axioms AssembledTransition.state_error_le_total
 #print axioms AssembledTransition.total_error_nonneg
 #print axioms AssembledTransition.one_exact_layer_not_exact_NEGATIVE
-#print axioms AssembledTransition.headline
+#print axioms AssembledTransition.supplied_bundle_projection
 #print axioms AssembledTransition.witness_concrete
 
 end

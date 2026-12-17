@@ -23,7 +23,7 @@ investment/funding terms (Stage 1173). Financing that demand from
 derived household saving is Stage 1638; the common fixed point is
 Stage 1646.
 
-**Headline.** `endogenous_investment_demand_coordinates` composes,
+**Headline.** `endogenous_investment_demand_coordinates_supplied_bundle` composes,
 inside its proof, `FirmOptimalComputeDemand.demand_derived` and
 `cstar_pos` (Stage 1169), `OperatorCapacityInvestment.best_response_iff`
 (Stage 1161, applied to the supplied best-response hypothesis at
@@ -58,7 +58,7 @@ not thereby financed.
 **Non-vacuity.** `witness_concrete`: at `A = Kf = Lf = p = 1`,
 `α = γ = 1 / 2` there is a positive derived compute demand whose
 expenditure is the compute share of output, by Stage 1169 itself.
-The capacity best-response and funding hypotheses of the headline
+The capacity best-response and funding hypotheses of the supplied_bundle_projection
 remain supplied data and are not witnessed here.
 
 **Status: PARTIAL (BRIDGE).** The coordinate reading is proved as
@@ -76,7 +76,7 @@ with expenditure equal to the compute share of output, the operator
 capacity best-response dichotomy at `j`, and the Stage 1173 named
 investment terms with the funding identity at those values. The
 three capital objects and three prices are not identified. -/
-theorem endogenous_investment_demand_coordinates
+theorem endogenous_investment_demand_coordinates_supplied_bundle
     {J ι : Type*} [Fintype J] [DecidableEq J] [Fintype ι]
     {A α β K0 : ℝ}
     (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hK0 : 0 < K0)
@@ -155,6 +155,6 @@ theorem witness_concrete :
 
 end EndogenousInvestmentDemand
 
-#print axioms EndogenousInvestmentDemand.endogenous_investment_demand_coordinates
+#print axioms EndogenousInvestmentDemand.endogenous_investment_demand_coordinates_supplied_bundle
 #print axioms EndogenousInvestmentDemand.unfunded_investment_demand_NEGATIVE
 #print axioms EndogenousInvestmentDemand.witness_concrete

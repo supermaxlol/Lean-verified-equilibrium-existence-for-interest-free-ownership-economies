@@ -10,7 +10,7 @@ import EconomicEventRecognition
 
 TEER roadmap 1517--1616, Stage 1547: `ProductiveEventGeneration`. Integrated stage, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
-`OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
+`OVERLAP_AUDIT_1517_1616.md`: the supplied_bundle_projection content is already proved in
 the existing programme, so this file is reduced to a bridge/interface
 corollary of `EconomicEventRecognition.package_nothing_unrecognised` plus a NEGATIVE and a witness. No duplicate scalar
 layer is kept, and the canonical state, viability kernel, ESC
@@ -18,7 +18,7 @@ settlement, organs, and Gamma are not redefined.
 
 **Results.**
 
-* `headline` (bridge corollary; proof uses `EconomicEventRecognition.package_nothing_unrecognised`)
+* `supplied_bundle_projection` (bridge corollary; proof uses `EconomicEventRecognition.package_nothing_unrecognised`)
 * `recognised_trigger_NEGATIVE` (NEGATIVE)
 * `witness_concrete`
 
@@ -30,7 +30,7 @@ namespace ProductiveEventGeneration
 
 noncomputable section
 
-theorem headline {P J : Type*}
+theorem supplied_bundle_projection {P J : Type*}
     (pkg : EconomicEventRecognition.RecognitionPackage P J)
     (h : List (EscPrimitives.Event ComputeEventStateContracts.JobKind)) :
     (EscPrimitives.triggered
@@ -44,7 +44,7 @@ theorem headline {P J : Type*}
   simp
 
 
-/-- NEGATIVE: the empty recognised set in the headline is doing the
+/-- NEGATIVE: the empty recognised set in the supplied_bundle_projection is doing the
 work. Recognising the finished job triggers exactly one obligation
 of five from buyer zero to operator one. -/
 theorem recognised_trigger_NEGATIVE :
@@ -94,11 +94,11 @@ theorem witness_concrete :
   refine ⟨pkg,
     [⟨7, 0, ComputeEventStateContracts.JobKind.done⟩,
       ⟨8, 0, ComputeEventStateContracts.JobKind.outage⟩],
-    ?_, ?_, rfl, headline pkg _⟩
+    ?_, ?_, rfl, supplied_bundle_projection pkg _⟩
   · rw [hpkg]
   · rw [hpkg]; decide
 
-#print axioms ProductiveEventGeneration.headline
+#print axioms ProductiveEventGeneration.supplied_bundle_projection
 #print axioms ProductiveEventGeneration.recognised_trigger_NEGATIVE
 #print axioms ProductiveEventGeneration.witness_concrete
 

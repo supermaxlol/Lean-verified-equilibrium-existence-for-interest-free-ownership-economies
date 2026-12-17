@@ -99,3 +99,10 @@ Its statement proves adoption and median refusal.
 It does not prove clearing fails.
 Acceptance uses the renamed Stage 1264 theorem.
 The median leg is cited separately. Status remains PARTIAL.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

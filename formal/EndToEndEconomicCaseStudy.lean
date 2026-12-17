@@ -48,7 +48,7 @@ tuple and to holder-level plans remains the named gap.
   strictly below full concentration, the floor bounded by one
   half, and the saving rate pinned to replacement over output
   (`savingRate_eq`) and positive.
-* `end_to_end` (headline): all of the above simultaneously for
+* `ready_case_field_projection_bundle` (headline): all of the above simultaneously for
   one economy, including zero debt and zero interest payment.
 * NEGATIVE necessity legs: income not exhausted, goods not
   clearing, saving shortfall, reproduction failure, shares not
@@ -445,7 +445,7 @@ saving rate, distributes the whole dividend pool to two holders
 each above the floor and below full concentration, satisfies
 the aggregate household budget, and carries no debt and pays no
 interest. -/
-theorem end_to_end (e : CaseEconomy) (h : CaseReady e) :
+theorem ready_case_field_projection_bundle (e : CaseEconomy) (h : CaseReady e) :
     nextCapital e = e.capital ∧
       e.output = e.wageBill + e.dividendPool ∧
       e.output = e.consumption + e.investment ∧
@@ -461,7 +461,7 @@ theorem end_to_end (e : CaseEconomy) (h : CaseReady e) :
     shareTwo_le_one e h, household_budget e h, h.no_debt,
     h.no_interest⟩
 
-#print axioms EndToEndEconomicCaseStudy.end_to_end
+#print axioms EndToEndEconomicCaseStudy.ready_case_field_projection_bundle
 
 /-- NEGATIVE. Income not exhausted between wages and dividends: not ready. A residual claimant or a shortfall breaks the case. -/
 theorem income_not_exhausted_NEGATIVE (e : CaseEconomy) (hfail : e.output ≠ e.wageBill + e.dividendPool) :
@@ -772,7 +772,7 @@ theorem case_witness :
     ¬ CaseReady { witnessEconomy with
         output := witnessEconomy.output - 1 } ∧
     ¬ CaseReady { witnessEconomy with shareOne := 1, shareTwo := 0 } := by
-  have h := end_to_end witnessEconomy witness_ready
+  have h := ready_case_field_projection_bundle witnessEconomy witness_ready
   exact ⟨⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
       h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩,
     fun n => capital_iterate witnessEconomy witness_ready n,

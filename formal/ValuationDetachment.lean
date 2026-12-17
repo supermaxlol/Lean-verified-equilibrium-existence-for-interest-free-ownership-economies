@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1473: `ValuationDetachment`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -24,11 +24,11 @@ this stage proves only the stated scalar layer of that reading.
 * `detachment_pos_iff`
 * `detachment_mono_valuation`
 * `positive_valuation_negative_detachment_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the valuation and the reconciled value.
 **Derived:** detachment, its sign criteria, and the NEGATIVE.
@@ -38,7 +38,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that a positive valuation is a correct valuation, or any market price. Witness numbers are stated
@@ -72,7 +72,7 @@ theorem positive_valuation_negative_detachment_NEGATIVE :
     detachment 3 5 = -2 ∧ detachment 3 5 < 0 ∧ (0 : ℝ) < 3 := by
   unfold detachment; norm_num
 
-theorem headline (valuation : ℝ) (reconciled : ℝ)
+theorem supplied_bundle_projection (valuation : ℝ) (reconciled : ℝ)
     (h : reconciled < valuation)  :
     (0 < detachment valuation reconciled ∧
     detachment reconciled reconciled = 0) ∧
@@ -92,7 +92,7 @@ theorem witness_concrete : detachment 7 5 = 2 := by
 #print axioms ValuationDetachment.detachment_pos_iff
 #print axioms ValuationDetachment.detachment_mono_valuation
 #print axioms ValuationDetachment.positive_valuation_negative_detachment_NEGATIVE
-#print axioms ValuationDetachment.headline
+#print axioms ValuationDetachment.supplied_bundle_projection
 #print axioms ValuationDetachment.witness_concrete
 
 end

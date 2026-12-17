@@ -41,6 +41,6 @@ prices take supplied values, or that ownership income suffices for
 subsistence.
 **Reuse wiring (overlap audit).** Token cited-leg conjunctions are
 removed. `headline_bridge` below wires this stage to the existing
-`HouseholdOptimalityBinding.equilibrium_household_binding`, used as its proof; that theorem's
+`HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium`, used as its proof; that theorem's
 hypotheses are supplied, not re-derived here. Local content above
 is kept as the stage's own layer; status remains as stated above.

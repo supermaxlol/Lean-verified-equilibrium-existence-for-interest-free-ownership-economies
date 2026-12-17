@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1483: `WatcherAudit`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is bridge_headline as a bridge leg
-(`bridge_headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bridge_corollary as a bridge leg
+(`supplied_bridge_corollary`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
 
@@ -23,10 +23,10 @@ this file is a bridge/interface file only: duplicate scalar content is removed, 
 * `residualDetachment`
 * `zero_watcher_no_repair_NEGATIVE`
 * `witness_concrete`
-* `bridge_headline`
+* `supplied_bridge_corollary`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the detachment and the watcher audit rate.
 **Derived:** watcher repair, residual detachment, and the NEGATIVE.
@@ -65,8 +65,8 @@ theorem witness_concrete :
   · unfold watcherRepair; norm_num
   · unfold residualDetachment watcherRepair; norm_num
 
-/-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
-theorem bridge_headline (ys : ℝ) (Rs : ℝ) (Rm : ℝ) (am : ℝ) :
+/-- Bridge supplied_bundle_projection: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
+theorem supplied_bridge_corollary (ys : ℝ) (Rs : ℝ) (Rm : ℝ) (am : ℝ) :
     (1 - am) * (ys - Rm) ≤ ys - Rs ↔ Rs - Rm ≤ am * (ys - Rm) :=
   RandomAudit.ic_pair_iff ys Rs Rm am
 
@@ -74,7 +74,7 @@ theorem bridge_headline (ys : ℝ) (Rs : ℝ) (Rm : ℝ) (am : ℝ) :
 #print axioms WatcherAudit.residualDetachment
 #print axioms WatcherAudit.zero_watcher_no_repair_NEGATIVE
 #print axioms WatcherAudit.witness_concrete
-#print axioms WatcherAudit.bridge_headline
+#print axioms WatcherAudit.supplied_bridge_corollary
 
 end
 

@@ -58,7 +58,7 @@ horizon and an infinite path, the stock-flow balances, the
 spending share, and — under the named unit-labour restriction —
 identification with and uniqueness of the Stage 1184 aggregates.
 
-* `stationary_integrated_exists` (headline): a stationary regime
+* `stationary_path_from_supplied_regime_point` (headline): a stationary regime
   point gives a `StationaryIntegrated`, a constant finite
   equilibrium at every horizon, and a constant infinite path
   with per-date regime, consistency and clearing.
@@ -154,7 +154,7 @@ the defined context, clearing at unit cost and derived steps.
 The regime point is supplied as a named hypothesis and
 exhibited in `stationary_witness`; existence at general
 parameters is not claimed. -/
-theorem stationary_integrated_exists
+theorem stationary_path_from_supplied_regime_point
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
@@ -195,7 +195,7 @@ theorem stationary_integrated_exists
       derived_clearing par V menu b s sel hs hbK hbKc hr,
       hstep⟩⟩
 
-#print axioms StationaryIntegratedPath.stationary_integrated_exists
+#print axioms StationaryIntegratedPath.stationary_path_from_supplied_regime_point
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Stock-flow balances.** Allocation replaces depreciated
@@ -426,7 +426,7 @@ theorem stationary_regressions
 #print axioms StationaryIntegratedPath.stationary_regressions
 
 /-- **Non-vacuity witness.** Every hypothesis of
-`stationary_integrated_exists` holds at the Stage 1256
+`stationary_path_from_supplied_regime_point` holds at the Stage 1256
 stationary instance — validity, domain membership with
 adequacy `Cstar = 1 ≤ Kc = 1` at derived labour `1/4`, the full
 Stage 1255 regime, positive floors, and the self-step — so the
@@ -452,7 +452,7 @@ theorem stationary_witness :
   obtain ⟨par, V, menu, b, -, s0, sel, -, -, hbK, hbKc, hs, hr,
     hstep, -, hL, hCqty, hY, hK, hKc⟩ := equilibrium_witness
   obtain ⟨st, hst, hsel, hfin, -⟩ :=
-    stationary_integrated_exists par V menu b hbK hbKc s0 sel
+    stationary_path_from_supplied_regime_point par V menu b hbK hbKc s0 sel
       hs hr hstep
   refine ⟨par, V, menu, b, st, hbK, hbKc,
     fun T => by

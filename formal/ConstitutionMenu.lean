@@ -52,7 +52,7 @@ of a selection over the finite menu, and the value formula.
   rule successor is constantly the menu item, whatever the
   agenda proposes — Stage 1244's `rule_fixed` recovered as a
   derived special case of menu selection, not an assumption.
-* `menu_constitution_equilibrium_exists`: a domain state at
+* `fixed_rule_equilibrium_from_supplied_regime_point`: a domain state at
   constitution `c` and access regime `r`, satisfying the Stage
   1255 regime, is a fixed-rule equilibrium at the singleton menu,
   with literal `DateConsistency` and clearing at unit cost
@@ -147,7 +147,7 @@ state whose constitution and access regime are that item, in the
 Stage 1254 invariant domain at the singleton menu, with a Stage
 1255 derived selection satisfying the regime conditions.
 Clearing and literal `DateConsistency` are theorems about this
-object (`menu_constitution_equilibrium_exists`), not fields.
+object (`fixed_rule_equilibrium_from_supplied_regime_point`), not fields.
 Each field carries its own type on its own line. -/
 structure FixedRuleEquilibrium
     (par : ComputeEquilibriumParams I κ J)
@@ -257,7 +257,7 @@ singleton menu clause by clause: only the two membership clauses
 change, and they are exactly `s.constitution = c` and
 `s.access = r`. The hypotheses are the named Stage 1255
 conditions; no context path is supplied. -/
-theorem menu_constitution_equilibrium_exists
+theorem fixed_rule_equilibrium_from_supplied_regime_point
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
@@ -295,7 +295,7 @@ theorem menu_constitution_equilibrium_exists
       (singletonMenu menu c r) b s sel hs' hbK hbKc hr,
     rfl, rfl⟩
 
-#print axioms ConstitutionMenu.menu_constitution_equilibrium_exists
+#print axioms ConstitutionMenu.fixed_rule_equilibrium_from_supplied_regime_point
 
 omit [Nonempty I] [DecidableEq J] in
 /-- **The value correspondence is inhabited.** At every menu
@@ -320,7 +320,7 @@ theorem menu_values_nonempty
     (i : I) :
     (menuEquilibriumValues (P := P) par b menu β T c r i).Nonempty := by
   obtain ⟨eq, -, -, -, -⟩ :=
-    menu_constitution_equilibrium_exists par V menu b c r s sel hs
+    fixed_rule_equilibrium_from_supplied_regime_point par V menu b c r s sel hs
       hbK hbKc hconst haccess hr
   exact ⟨equilibriumValue menu β T c eq i, eq, rfl⟩
 
@@ -562,7 +562,7 @@ domain membership and the regime conditions transport field by
 field — both value sets at horizon two and discount one are
 inhabited, and the values are computed and distinct:
 `2 * version` against `2 * (version + 1)` at full ownership.
-Every hypothesis of `menu_constitution_equilibrium_exists` is
+Every hypothesis of `fixed_rule_equilibrium_from_supplied_regime_point` is
 discharged at a concrete economy, and menu choice between the
 two items is payoff-relevant through the channel. The Stage
 1244 vacuity audited in Stage 1247 is not repeated. -/
@@ -602,7 +602,7 @@ theorem constitution_menu_witness :
     ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10,
       Finset.mem_insert_self _ _, h12, h13, h14, h15⟩
   obtain ⟨eq, -, -, heqs, -⟩ :=
-    menu_constitution_equilibrium_exists par V menu b
+    fixed_rule_equilibrium_from_supplied_regime_point par V menu b
       s.constitution s.access s sel hs2 hbK hbKc rfl rfl hr
   set s' : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
       (Fin 1) :=
@@ -620,7 +620,7 @@ theorem constitution_menu_witness :
       hr.hallocBR, hr.hallocLe, hr.hret, hr.hinvCLe, hr.hγi,
       hr.hlam, hr.hxsum, hr.hxBR⟩
   obtain ⟨eq', -, -, heq's, -⟩ :=
-    menu_constitution_equilibrium_exists par V menu b c' s.access
+    fixed_rule_equilibrium_from_supplied_regime_point par V menu b c' s.access
       s' sel hs' hbK hbKc rfl rfl hr'
   have hv : equilibriumValue menu 1 2 s.constitution eq 0
       = 2 * s.constitution.version := by

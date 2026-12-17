@@ -33,3 +33,9 @@ illustrative stated numbers, not measurements.
 ## Priority 3 fix
 
 `gap_empty_of_subset` is the scalar headline. `practical_not_kernel_NEGATIVE` drops `h : Vp ⊆ Vstar` only and shows the gap is nonempty. `witness_concrete` applies the headline. `bridge_witness` applies `boundary_crisis_gap` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

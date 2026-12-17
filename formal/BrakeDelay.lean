@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1481: `BrakeDelay`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is bridge_headline as a bridge leg
-(`bridge_headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bridge_corollary as a bridge leg
+(`supplied_bridge_corollary`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this file is a bridge/interface file only: duplicate scalar content is removed, and only the bridge corollary, NEGATIVE and witness remain.
 
@@ -23,10 +23,10 @@ this file is a bridge/interface file only: duplicate scalar content is removed, 
 * `remainingMargin`
 * `long_delay_exhausts_margin_NEGATIVE`
 * `witness_concrete`
-* `bridge_headline`
+* `supplied_bridge_corollary`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the margin, the divergence rate and the brake delay.
 **Derived:** the delay cost, the remaining margin criterion, and the NEGATIVE.
@@ -65,8 +65,8 @@ theorem witness_concrete :
   · unfold brakeDelayCost; norm_num
   · unfold remainingMargin brakeDelayCost; norm_num
 
-/-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
-theorem bridge_headline {Hh : Type*} [Fintype Hh] {c : ℕ → ℝ}
+/-- Bridge supplied_bundle_projection: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
+theorem supplied_bridge_corollary {Hh : Type*} [Fintype Hh] {c : ℕ → ℝ}
     {L : ℕ → Hh → ℝ} {b0 : Hh → ℝ} {r0 : ℝ} (t : ℕ) :
     DelayedClaims.net c L b0 r0 t =
       (∑ h, b0 h - r0) + ∑ s ∈ Finset.range t, ((∑ h, L s h) - c s) :=
@@ -76,7 +76,7 @@ theorem bridge_headline {Hh : Type*} [Fintype Hh] {c : ℕ → ℝ}
 #print axioms BrakeDelay.remainingMargin
 #print axioms BrakeDelay.long_delay_exhausts_margin_NEGATIVE
 #print axioms BrakeDelay.witness_concrete
-#print axioms BrakeDelay.bridge_headline
+#print axioms BrakeDelay.supplied_bridge_corollary
 
 end
 

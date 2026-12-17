@@ -77,3 +77,10 @@ tuple is Stage 1656, not this stage.
 
 
 Correction: no joint fixed point is proved in this stage. The headline is a composition under supplied saving rates, shares and prices.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

@@ -12,19 +12,19 @@ TEER roadmap 1517--1616, Stage 1614: `IndependentFormalAndEmpiricalAudit`. Integ
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
-**Headline.** `independent_formal_and_empirical_audit` is wired directly to the audit-named existing
+**Headline.** `freeze_ready_manifest_projection` is wired directly to the audit-named existing
 theorem `FullFormalVerificationFreeze.freeze_ready_iff` (imported from `FullFormalVerificationFreeze`): it applies that theorem to
 the same objects and derives the first conjunct of the forward direction of the iff. There is no token cited leg
 and no unrelated scalar conjunction.
 
 **Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: a freeze evidence record whose manifest covers its frontier with all other legs satisfied, so it is freeze ready; the NEGATIVE drops manifest coverage, so the record cannot freeze.
 
-**Results.** `independent_formal_and_empirical_audit`, `witness_concrete`, `stale_manifest_NEGATIVE`.
+**Results.** `freeze_ready_manifest_projection`, `witness_concrete`, `stale_manifest_NEGATIVE`.
 
 **Supplied:** the hypotheses of `FullFormalVerificationFreeze.freeze_ready_iff` and the concrete objects in
 the witness and NEGATIVE. **Derived:** the headline corollary above.
 
-**Built on.** `FullFormalVerificationFreeze`: `FullFormalVerificationFreeze.freeze_ready_iff`, applied in `independent_formal_and_empirical_audit`.
+**Built on.** `FullFormalVerificationFreeze`: `FullFormalVerificationFreeze.freeze_ready_iff`, applied in `freeze_ready_manifest_projection`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
 stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
@@ -38,7 +38,7 @@ namespace IndependentFormalAndEmpiricalAudit
 
 /-- Headline bridge/interface corollary: applies `FullFormalVerificationFreeze.freeze_ready_iff` to the
 same objects and derives the statement instantiated whole (type inferred from the audit theorem). -/
-theorem independent_formal_and_empirical_audit (e : FullFormalVerificationFreeze.FreezeEvidence) :
+theorem freeze_ready_manifest_projection (e : FullFormalVerificationFreeze.FreezeEvidence) :
     FullFormalVerificationFreeze.FreezeReady e → e.frontier ⊆ e.manifest := by
   intro h
   exact ((FullFormalVerificationFreeze.freeze_ready_iff e).mp h).1
@@ -55,7 +55,7 @@ theorem witness_concrete :
       audit_exact := by decide
       axioms_standard := by simp
       toolchain_pinned := rfl }
-  exact ⟨hready, independent_formal_and_empirical_audit _ hready⟩
+  exact ⟨hready, freeze_ready_manifest_projection _ hready⟩
 /-- NEGATIVE: a frontier stage missing from the manifest
 cannot freeze, whatever the other legs say. -/
 theorem stale_manifest_NEGATIVE :
@@ -66,6 +66,6 @@ theorem stale_manifest_NEGATIVE :
 
 end IndependentFormalAndEmpiricalAudit
 
-#print axioms IndependentFormalAndEmpiricalAudit.independent_formal_and_empirical_audit
+#print axioms IndependentFormalAndEmpiricalAudit.freeze_ready_manifest_projection
 #print axioms IndependentFormalAndEmpiricalAudit.witness_concrete
 #print axioms IndependentFormalAndEmpiricalAudit.stale_manifest_NEGATIVE

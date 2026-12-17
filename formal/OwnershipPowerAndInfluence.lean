@@ -24,7 +24,7 @@ TEER roadmap 1517--1616, Stage 1582: `OwnershipPowerAndInfluence`. Integrated st
 
 **Supplied:** the hypotheses of `CaptureConcentration.herfindahl_ge` at the witness and NEGATIVE instances. **Derived:** the headline corollary, its concrete witness instance, and the NEGATIVE boundary.
 
-**Built on.** `CaptureConcentration`: `CaptureConcentration.herfindahl_ge`, applied in `headline`.
+**Built on.** `CaptureConcentration`: `CaptureConcentration.herfindahl_ge`, applied in `supplied_bundle_projection`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as stated. **OPEN:** deriving ownership shares and influence from the canonical economy.
 

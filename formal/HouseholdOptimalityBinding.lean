@@ -46,14 +46,14 @@ quantities, and the spending equation. `binding_of_regime`
 proves the package at any date in the Stage 1254 domain
 satisfying the Stage 1255 regime, citing Stages 1248, 1249,
 1240 and 1183 at the tuple's own quantities; nothing is
-restated. `equilibrium_household_binding` reads it off the
+restated. `binding_and_field_projections_at_supplied_equilibrium` reads it off the
 Stage 1256 equilibrium tuple at every date before the horizon,
 with the price and the successor-share equation of the same
 tuple. `canonical_lift_binding` transports the reading to a
 Stage 1317 canonical state projecting to the date's endogenous
 state.
 
-**Pinning `κ`.** `kappa_pinned`: under the named identification
+**Pinning `κ`.** `kappa_equality_from_supplied_identification`: under the named identification
 `par.κ = OwnershipShareMap.weightsOf par` (Stage 1257) and vote
 agreement, the successor shares of the equilibrium tuple are
 Stage 1257 `shareSuccessor` at patience weights, the Stage 1240
@@ -75,12 +75,12 @@ successor shares cannot identify it beyond scale.
   form; demand is the Stage 1240 singleton at unit cost;
   portfolio membership is the regime clause itself, identified
   with the context funds.
-* `equilibrium_household_binding`: at every date `t < T` of a
+* `binding_and_field_projections_at_supplied_equilibrium`: at every date `t < T` of a
   Stage 1256 equilibrium, the binding package at
   `(eq.state t, eq.sel t)`, price at unit cost, successor
   shares by `stepK` at `par.κ`, and stored hours at `t + 1`
   aggregating to `eq.sel (t + 1)` labour when `t + 1 < T`.
-* `kappa_pinned`: as above.
+* `kappa_equality_from_supplied_identification`: as above.
 * `canonical_lift_binding`: a Stage 1317 canonical state over
   the date's endogenous state has the same capital, ownership
   and chosen hours, and carries the same binding package.
@@ -95,7 +95,7 @@ successor shares cannot identify it beyond scale.
   of patience, give the same saving step at the tuple's shares
   (Stage 1249 `saving_weights_not_identified`). `par.κ` is
   pinned by household choices only up to positive scale; the
-  identification `par.κ = par.βi` in `kappa_pinned` is a named
+  identification `par.κ = par.βi` in `kappa_equality_from_supplied_identification` is a named
   modelling choice, not recovered from the successor.
 * `equal_patience_saveStep` (with `saveStep_const_weights`):
   at equal patience the saving step is the identity on simplex
@@ -139,7 +139,7 @@ spending equation, allocation optimality and the rest are
 regime hypotheses, discharged along a path only through the
 Stage 1256 good-set closure, whose whole-domain form is open);
 the identification `par.κ = weightsOf par` and vote agreement
-in `kappa_pinned`; stationary expected income in the saving
+in `kappa_equality_from_supplied_identification`; stationary expected income in the saving
 concept (Stage 1249: resources and expected future income both
 current income), so the KKT leg is a two-date condition at
 derived income, not optimality of a full intertemporal plan
@@ -548,7 +548,7 @@ a supplied context — the price is unit cost, successor shares
 are the `stepK` step at `par.κ` from the same tuple, and, when
 the next date is before the horizon, its stored hours
 aggregate to its selection labour. -/
-theorem equilibrium_household_binding
+theorem binding_and_field_projections_at_supplied_equilibrium
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) (T : ℕ)
@@ -569,7 +569,7 @@ theorem equilibrium_household_binding
     (eq.steps t ht).1.2.2.2.1,
     fun ht1 => (eq.regime (t + 1) ht1).hLeq.symm⟩
 
-#print axioms HouseholdOptimalityBinding.equilibrium_household_binding
+#print axioms HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium
 
 omit [DecidableEq J] in
 /-- **Pinning `κ` from household choices, under the named
@@ -583,7 +583,7 @@ patience singleton, and `par.κ = par.βi`. The identification
 and vote agreement are hypotheses; see
 `kappa_not_identified_on_path` for what the successor alone
 cannot pin. -/
-theorem kappa_pinned (par : ComputeEquilibriumParams I κ J)
+theorem kappa_equality_from_supplied_identification (par : ComputeEquilibriumParams I κ J)
     (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) (T : ℕ)
@@ -635,7 +635,7 @@ theorem kappa_pinned (par : ComputeEquilibriumParams I κ J)
     hκ rfl hlam rfl (eq.steps t ht).1
   exact ⟨rfl, hweights, hsucc, hκ⟩
 
-#print axioms HouseholdOptimalityBinding.kappa_pinned
+#print axioms HouseholdOptimalityBinding.kappa_equality_from_supplied_identification
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **NEGATIVE: `κ` is not identified by the successor.**
@@ -643,7 +643,7 @@ Positive weights different from patience, and every rescaling
 of patience, give the same saving step at the equilibrium
 tuple's shares (Stage 1249). Household choices pin `par.κ`
 only up to positive scale; `par.κ = par.βi` is the named
-identification of `kappa_pinned`, not a consequence of the
+identification of `kappa_equality_from_supplied_identification`, not a consequence of the
 path. -/
 theorem kappa_not_identified_on_path [DecidableEq J]
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
@@ -882,7 +882,7 @@ theorem binding_witness :
 #print axioms HouseholdOptimalityBinding.binding_witness
 
 /-- **Headline witness.** Applying
-`equilibrium_household_binding` at date `0` of the concrete
+`binding_and_field_projections_at_supplied_equilibrium` at date `0` of the concrete
 horizon one equilibrium gives the binding package and the unit
 cost price at that tuple. Labour is `1 / 4`. -/
 theorem equilibrium_household_binding_witness :
@@ -901,7 +901,7 @@ theorem equilibrium_household_binding_witness :
     _hregime, -, hfin, hL, -, -, -, -⟩ :=
     EndogenousFiniteHorizonExistence.equilibrium_witness
   obtain ⟨eq, -⟩ := hfin 1
-  have h := equilibrium_household_binding par V menu b 1 eq hbK
+  have h := binding_and_field_projections_at_supplied_equilibrium par V menu b 1 eq hbK
     hbKc 0 (by norm_num)
   exact ⟨par, menu, b, sel, eq, h.1, h.2.1, hL⟩
 

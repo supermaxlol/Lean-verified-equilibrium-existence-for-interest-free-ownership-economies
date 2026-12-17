@@ -34,7 +34,7 @@ That non-dominance, not a crowned winner, is the comparative result.
 * `concentrated_nonowner_below_average`: non-owner combined income is below the matched universal total for the same group exactly under the stated share condition.
 * `ranking_reversal`: at stated numbers the public regime beats the concentrated non-owner outcome while losing to universal, and with larger deductions loses to both.
 * `no_regime_dominates_NEGATIVE (NEGATIVE)`: at stated numbers universal has the higher floor outcome and concentrated has the higher maximum claim, so neither dominates on both criteria.
-* `institutional_distribution_comparison (headline)`: matched total and the two exact comparisons joined.
+* `matched_arithmetic_distribution_comparison (headline)`: matched total and the two exact comparisons joined.
 * `witness_concrete`: a concrete non-vacuity witness at stated numbers.
 
 **Supplied:** the matched surplus, household count, floor, owner share and public deductions. Matching production, technology and resources across regimes is a stated assumption of the comparison, not a derived fact; regimes that change production itself are outside this layer.
@@ -46,7 +46,7 @@ That non-dominance, not a crowned winner, is the comparative result.
 
 **Not claimed.** No claim that universal ownership is always optimal, that any regime is best for a real economy, or that matched production is achievable in practice. The comparison disciplines the arithmetic; it does not choose an institution.
 **Reuse wiring (overlap audit).** Token cited-leg conjunctions are
-removed. `headline_bridge` below wires this stage to the existing
+removed. `same_economy_shadow_rate_corollary` below wires this stage to the existing
 `RegimeComparisonFrame.same_economy_shadow_rate`, used as its proof; that theorem's
 hypotheses are supplied, not re-derived here. Local content above
 is kept as the stage's own layer; status remains as stated above.
@@ -97,7 +97,7 @@ theorem no_regime_dominates_NEGATIVE :
   unfold universalPay concentratedNonOwner
   norm_num
 
-theorem institutional_distribution_comparison (Y d n : ℝ)
+theorem matched_arithmetic_distribution_comparison (Y d n : ℝ)
     (hn : 0 < n) :
     n * universalPay Y n = Y ∧
     (publicPay Y d n < universalPay Y n ↔ 0 < d) ∧
@@ -121,7 +121,7 @@ theorem witness_concrete :
 #print axioms InstitutionalDistributionComparison.concentrated_nonowner_below_average
 #print axioms InstitutionalDistributionComparison.ranking_reversal
 #print axioms InstitutionalDistributionComparison.no_regime_dominates_NEGATIVE
-#print axioms InstitutionalDistributionComparison.institutional_distribution_comparison
+#print axioms InstitutionalDistributionComparison.matched_arithmetic_distribution_comparison
 #print axioms InstitutionalDistributionComparison.witness_concrete
 
 
@@ -131,7 +131,7 @@ end
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `RegimeComparisonFrame.same_economy_shadow_rate`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
-theorem headline_bridge :
+theorem same_economy_shadow_rate_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} [Fintype I]
   [DecidableEq I] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J)
   (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) (T : ℕ)
@@ -139,6 +139,6 @@ theorem headline_bridge :
   RegimeComparisonFrame.SameEconomy par menu b T terms0 terms1 →
     ∀ (debt : ℝ), DebtRegimeEquilibrium.interestOn terms0 debt = DebtRegimeEquilibrium.interestOn terms1 debt :=
   @RegimeComparisonFrame.same_economy_shadow_rate
-#print axioms InstitutionalDistributionComparison.headline_bridge
+#print axioms InstitutionalDistributionComparison.same_economy_shadow_rate_corollary
 
 end InstitutionalDistributionComparison

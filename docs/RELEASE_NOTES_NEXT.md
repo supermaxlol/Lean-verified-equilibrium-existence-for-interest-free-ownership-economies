@@ -821,3 +821,38 @@ Witness failure is the largest class. Most witnesses prove concrete instances wi
 NEGATIVE failure is mostly boundary or non-identification results rather than same model hypothesis drop. That upgrade is OPEN.
 Hollow legs named by audit: stages 1668, 1673, 1675, 1694, 1704, 1715 supplied or field conjuncts. Accounting and process stages 1731 to 1733, 1736, 1747 to 1759 and 1769 contain definitional legs. Excision or relabelling is OPEN.
 Headline witness theorems added at stages 1713, 1714, 1728, 1738, 1749, 1751, 1758 and 1769.
+## Priority 2 hollow headlines
+
+Labels remain PARTIAL for every stage in this pass.
+Hollow headlines were renamed to supplied, projection, consistency or bridge bundle forms.
+No supplied object is now claimed derived by the renamed headline.
+Derivation at one tuple remains OPEN where named in the stage note.
+Stages 1636 and 1630 assume the kappa identification. A kappa fixed point from household saving is OPEN.
+Stage 1638 assumes the saving identity. Stage 1646 assumes the settlement join. No fixed point is claimed.
+Stage 1451 is matched arithmetic. Stage 1514 projects supplied gate legs and accessor identities.
+Stage 1504 unfolds the crisis gap and cites kernel subset.
+Stage 1365 projects ready case fields. Stage 1318 projects supplied equilibrium fields.
+Stages 1323 and 1338 are supplied path and supplied weight forms.
+Stages 1270, 1256, 1264, 1273 and 1292 start from supplied compatibility, good set, regime point or parts.
+Stages 1614, 1615 and 1616 are release and audit projections.
+Stage 1366 projects release ready fields. Stage 1416 is release record gap arithmetic.
+Degenerate and trivial margin stages 1525, 1531, 1522, 1547, 1549, 1519, 1599 and 1611 are supplied bundles.
+Weakened margin stages 1582, 1603, 1604 and 1608 keep the margin form. The sharp form is OPEN.
+Glued stages 1467 to 1491, 1620, 1621, 1623, 1628, 1629, 1635, 1637, 1641, 1645, 1647, 1651, 1660 and 1661 are supplied bundles or bridge corollaries.
+Free Prop fields were removed from Stages 1331 and 1334.
+Stages 1441, 1446, 1456 and 1461 are bridge corollaries at supplied hypotheses.
+Stage 1326 now imports integrated Stage 1324.
+The Stage 1324 kernel is inside ViableForever. Successor closure on that kernel is proved.
+Closure at every ViableForever state remains OPEN.
+
+## Changed statements, Priority 2
+
+Stage 1331. The free Prop fields canonical1317, deterministic1321 and convergence1330 were removed.
+Old form: the structure carried those Props and proofs, and headlines concluded them.
+New form: the structure and headlines contain no free Prop conjunct. Those interfaces are OPEN.
+Stage 1334. The free Prop field canonical1317 was removed.
+Old form: the package carried that Prop and proof, and headlines concluded it.
+New form: the package and headlines contain no free Prop conjunct. That interface is OPEN.
+Stage 1326. Two theorems were added using integrated Stage 1324. No old statement was weakened.
+All other Priority 2 changes rename headlines to supplied, projection, consistency or bridge forms.
+Hypotheses and conclusions are otherwise unchanged.

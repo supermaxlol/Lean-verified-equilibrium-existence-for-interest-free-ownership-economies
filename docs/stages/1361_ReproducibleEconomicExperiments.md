@@ -121,3 +121,9 @@ specification is proved; truth of the specification is not.
 ## Priority 1 and 3 audit
 
 `recorded_run_replays_witness` now applies `recorded_run_replays` to the recorded witness run. `wrong_trace_not_replay_NEGATIVE` alters one recorded state in the same specification. The check then fails. The harness itself stays outside Lean. The stage stays PARTIAL.
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

@@ -15,7 +15,7 @@ bridge/interface to the existing result it restated.
 
 **Results.**
 
-* `headline_bridge`: corollary/instantiation of the existing
+* `supplied_constitutional_bridge_corollary`: corollary/instantiation of the existing
   `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
 * `single_condition_failures_NEGATIVE (NEGATIVE)`: the witness package share path at amendment
@@ -45,7 +45,7 @@ namespace PostWageConstitutionalEquilibrium
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
-theorem headline_bridge :
+theorem supplied_constitutional_bridge_corollary :
     ∀ {I : Type*} [Fintype I]
   [DecidableEq I] [Nonempty I] (pkg : ConstitutionalIntegrityAndSafeguards.IntegrityPackage I),
   ConstitutionalIntegrityAndSafeguards.IntegrityHypotheses pkg →
@@ -88,7 +88,7 @@ theorem headline_bridge :
                               pkg.weightValue * (pkg.sharePath 0 i - pkg.constitution.voteCap) / (↑n - 1) ≤
                                 pkg.identityCost) :=
   @ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline
-#print axioms PostWageConstitutionalEquilibrium.headline_bridge
+#print axioms PostWageConstitutionalEquilibrium.supplied_constitutional_bridge_corollary
 
 /-- NEGATIVE (same model, hypothesis dropped): the witness package
 share path, equal quarters, at amendment quota `1 / 2`. That quota is

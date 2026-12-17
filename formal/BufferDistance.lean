@@ -12,8 +12,8 @@ Full Formula roadmap 1467--1516, Stage 1471: `BufferDistance`. Separate
 draft, integrated into the formal library in the integrated library. It composes the
 existing base named under Built on; it does not redefine the state,
 the viability kernel, ESC settlement, or any organ. Where this layer
-overlaps a landed result, that result is headline as a bridge leg
-(`headline`), not re-derived. The formula reading is
+overlaps a landed result, that result is supplied_bundle_projection as a bridge leg
+(`supplied_bundle_projection`), not re-derived. The formula reading is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel;
 this stage proves only the stated scalar layer of that reading.
 
@@ -25,11 +25,11 @@ this stage proves only the stated scalar layer of that reading.
 * `persists_of_shock_le_distance`
 * `distance_mono_buffer`
 * `positive_buffer_below_threshold_NEGATIVE`
-* `headline`
+* `supplied_bundle_projection`
 * `witness_concrete`
 
 The NEGATIVE and the concrete witness are among the results above;
-`headline` joins the principal bound or criterion with its companion.
+`supplied_bundle_projection` joins the principal bound or criterion with its companion.
 
 **Supplied:** the buffer, the threshold and the shock size.
 **Derived:** buffer distance, the persistence margin, and the NEGATIVE.
@@ -39,7 +39,7 @@ The NEGATIVE and the concrete witness are among the results above;
 **Status: PARTIAL.** The stated-numbers layer above is complete as
 stated. Not yet joined: the full kernel dynamics over the imported
 state, the empirical measurement of the supplied quantities, and the
-neighbouring Full Formula stages, which are prose-headline only and not
+neighbouring Full Formula stages, which are prose-supplied_bundle_projection only and not
 imported here.
 
 **Not claimed.** No claim that a stated buffer will in fact persist in a real system, or an optimal buffer size. Witness numbers are stated
@@ -78,7 +78,7 @@ theorem positive_buffer_below_threshold_NEGATIVE :
     bufferDistance 1 2 = -1 ∧ bufferDistance 1 2 < 0 ∧ (0 : ℝ) < 1 := by
   unfold bufferDistance; norm_num
 
-theorem headline (buffer : ℝ) (shock : ℝ) (threshold : ℝ)
+theorem supplied_bundle_projection (buffer : ℝ) (shock : ℝ) (threshold : ℝ)
     (h : shock ≤ bufferDistance buffer threshold)  :
     (0 ≤ persistenceMargin buffer shock threshold ∧
     persistenceMargin buffer shock threshold =
@@ -101,7 +101,7 @@ theorem witness_concrete :
 #print axioms BufferDistance.persists_of_shock_le_distance
 #print axioms BufferDistance.distance_mono_buffer
 #print axioms BufferDistance.positive_buffer_below_threshold_NEGATIVE
-#print axioms BufferDistance.headline
+#print axioms BufferDistance.supplied_bundle_projection
 #print axioms BufferDistance.witness_concrete
 
 end

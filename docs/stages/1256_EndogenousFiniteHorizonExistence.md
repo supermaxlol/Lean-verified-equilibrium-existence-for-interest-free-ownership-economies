@@ -129,3 +129,10 @@ adapted from the Stage 1255 witness proof with `θ = 2/7`,
 ## Stricter audit fix
 
 `initial_outside_domain_no_equilibrium` starts below the goods capital floor. The good set is closed. No equilibrium or domain path starts there. Status remains PARTIAL.
+
+
+## Priority 2 hollow headline audit
+
+Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
+It is not a derivation of the supplied objects.
+Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.

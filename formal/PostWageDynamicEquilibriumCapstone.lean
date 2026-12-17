@@ -15,13 +15,13 @@ bridge/interface to the existing result it restated.
 
 **Results.**
 
-* `headline_bridge`: corollary/instantiation of the existing
-  `InfiniteReproducingEconomy.infinite_reproducing_economy`, used as the proof. No parallel scalar
+* `supplied_infinite_economy_bridge_corollary`: corollary/instantiation of the existing
+  `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
 * `replacement_shortfall_NEGATIVE (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the NEGATIVE is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
 * `headline_bridge_witness`: the source witness economy of `InfiniteReproducingEconomy.infinite_reproducing_witness` is a concrete economy object, and the proof applies `headline_bridge` to it, stating the full headline conclusion.
 
-**Supplied:** exactly the hypotheses of `InfiniteReproducingEconomy.infinite_reproducing_economy`
+**Supplied:** exactly the hypotheses of `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`
 (including any supplied prices, shares, packages or parameters in its
 statement). Nothing in this file derives those hypotheses.
 **Derived:** the bridge conclusion, its concrete witness
@@ -32,7 +32,7 @@ named above. integrated into the formal library, and no joint
 equilibrium, empirical or real-economy claim is made beyond that
 theorem's own statement.
 
-**Not claimed.** Any result beyond `InfiniteReproducingEconomy.infinite_reproducing_economy`, any
+**Not claimed.** Any result beyond `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, any
 number about a real economy, or that the supplied hypotheses hold in
 any particular application.
 -/
@@ -40,9 +40,9 @@ any particular application.
 namespace PostWageDynamicEquilibriumCapstone
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
-is wired to the existing `InfiniteReproducingEconomy.infinite_reproducing_economy`, used here as the proof;
+is wired to the existing `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used here as the proof;
 its hypotheses are supplied, not re-derived in this draft. -/
-theorem headline_bridge :
+theorem supplied_infinite_economy_bridge_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} {P : Type*}
   [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [Nonempty I]
   [Nonempty J] (E : InfiniteReproducingEconomy (I := I) (κ := κ) (J := J) (P := P)),
@@ -89,10 +89,9 @@ theorem headline_bridge :
                                       ∃ ss,
                                         VotedOwnership.Simplex ss ∧
                                           ss = E.A.st.sStar.x ∧
-                                            ∀ (i : I), (1 - lam) * γ / ↑(Fintype.card I) / (1 + γ) ≤ ss i ∧ 0 < ss i) ∧
-                        E.canonical1317 ∧ E.deterministic1321 ∧ E.convergence1330 :=
-  @InfiniteReproducingEconomy.infinite_reproducing_economy
-#print axioms PostWageDynamicEquilibriumCapstone.headline_bridge
+                                            ∀ (i : I), (1 - lam) * γ / ↑(Fintype.card I) / (1 + γ) ≤ ss i ∧ 0 < ss i) :=
+  @InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle
+#print axioms PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary
 
 /-- NEGATIVE (same-model boundary): the headline quantifies over
 every economy object with no further hypothesis, so there is no

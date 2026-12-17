@@ -9,7 +9,7 @@ BRIDGE by the overlap audit: the P9 reading -- productive,
 institutional and constitutional power are separate levels, and
 control over assets is not control over the system -- is transported
 to the joint equilibrium tuple as a reading over concentration
-measures. Draft 1486 `ClaimConversionPower.headline` is a scalar
+measures. Draft 1486 `ClaimConversionPower.supplied_bundle_projection` is a scalar
 interface over three supplied power levels (name and question only,
 not a proved leg, and not imported here); draft 1582 is likewise a
 name only. The proved base composed here is Stage 1083

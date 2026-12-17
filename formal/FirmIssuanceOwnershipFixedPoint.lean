@@ -62,7 +62,7 @@ case of the headline.
 | Stage 1024 economy `e` (including supplied `e.s`, `e.κ`, `e.m`), validity `Ve`, equilibrium paths, full sale `e.lam = 1` | Supplied; the grant regime `e.lam < 1` is excluded and its shortfall is the NEGATIVE |
 | Identification `hid`: Stage 1024 settled bids equal the tuple's settlement cash | Supplied hypothesis; this is the join, and it is not derived |
 | Retained earnings `sel.retained`, distribution `sel.D` inside type income, issuance rate `sel.γi` and used rule `sel.lamUsed` | Supplied selection coordinates; retention choice is Stage 1645, not re-derived at this tuple |
-| Household binding package at the tuple | Derived (Stage 1318 `equilibrium_household_binding`) |
+| Household binding package at the tuple | Derived (Stage 1318 `binding_and_field_projections_at_supplied_equilibrium`) |
 | Aggregate saving `savingsAt` as mass-weighted derived type saving, non-negative | Derived (Stage 1318 `Binding.income_saving`, aggregated here) |
 | Funding of allocation plus settlement from derived saving plus retained cash, no external term; settlement cash equals investment cash | Derived (Stage 1321 `same_tuple_legs`, citing the Stage 1173/1251 funding identity of dropped Stage 1639) |
 | Price equals unit cost; clearing selection at that price; spending identity at positive output | Derived (Stage 1321 `same_tuple_legs`); price formation beyond the unit-cost pin not claimed |
@@ -113,7 +113,7 @@ legs; and on the Stage 1024 side settled bids equal investment,
 the issue price times the issuance rate and `e.s` times output,
 are positive, reproduce next shares by the priced issue, and,
 under the identification, equal the tuple's investment cash. -/
-theorem firm_issuance_ownership_fixed_point {I κ J P : Type*}
+theorem firm_issuance_ownership_at_supplied_settlement_join {I κ J P : Type*}
     [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J]
     [Nonempty I] [Nonempty J]
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
@@ -205,7 +205,7 @@ theorem firm_issuance_ownership_fixed_point {I κ J P : Type*}
         = DeterministicEndogenousEquilibrium.investmentCash par
             (eq.eq.state t) (eq.eq.sel t) := by
   obtain ⟨hbind, -, -, -⟩ :=
-    HouseholdOptimalityBinding.equilibrium_household_binding par V menu
+    HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium par V menu
       b T eq.eq hbK hbKc t ht
   obtain ⟨-, hsettle, hfund, hprice, hspend, hYpos, hsimplex, -,
     -, -, -, -, hclear, -, -, hsuccK, hsuccKc, hsuccX⟩ :=
@@ -283,6 +283,6 @@ theorem witness_concrete :
 
 end FirmIssuanceOwnershipFixedPoint
 
-#print axioms FirmIssuanceOwnershipFixedPoint.firm_issuance_ownership_fixed_point
+#print axioms FirmIssuanceOwnershipFixedPoint.firm_issuance_ownership_at_supplied_settlement_join
 #print axioms FirmIssuanceOwnershipFixedPoint.grant_regime_settlement_shortfall_NEGATIVE
 #print axioms FirmIssuanceOwnershipFixedPoint.witness_concrete

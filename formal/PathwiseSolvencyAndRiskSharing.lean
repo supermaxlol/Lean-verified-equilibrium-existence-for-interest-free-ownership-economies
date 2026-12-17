@@ -82,10 +82,10 @@ be dropped. Everything else is citation in landed form.
 **Results.**
 
 * `SolvencyRiskSharingPackage`, `package_solvency_chain`,
-  `package_accounting`: the supplied binding data (each field
+  `supplied_package_accounting_bundle`: the supplied binding data (each field
   own line and type, Stage 1317 interface as supplied `Prop`
   field) and its solvency chain and accounting.
-* `pathwise_solvency_and_risk_sharing` (headline): pathwise
+* `supplied_package_solvency_and_accounting_bundle` (headline): pathwise
   solvency of the package cash path implies law and expected
   solvency with zero insolvent mass, aggregate conservation
   with the some-household form, statewise and expected
@@ -164,9 +164,8 @@ variable {S ι κ : Type*} [Fintype S] [Fintype ι] [Fintype κ]
 with its state-cash link, one income process with a balanced
 transfer, and one exhausting incidence, all on the same state,
 household and bearer types. Every field is supplied, not
-derived; `canonical1317` is the Stage 1317 canonical-state
-interface carried as a hypothesis, in the pattern of Stage
-1331. Each field carries its own type on its own line. -/
+derived. The Stage 1317 canonical-state interface is OPEN.
+No free Prop field carries it. Each field carries its own type on its own line. -/
 structure SolvencyRiskSharingPackage (S ι κ : Type*)
     [Fintype S] [Fintype ι] [Fintype κ] where
   law : S → ℝ
@@ -182,8 +181,6 @@ structure SolvencyRiskSharingPackage (S ι κ : Type*)
   incidence : ComputeLossIncidence.Incidence S κ
   incidence_exhausts_loss :
     ComputeLossIncidence.Exhausts loss incidence
-  canonical1317 : Prop
-  canonical1317_holds : canonical1317
 
 /-- **The solvency chain at one package.** Pathwise solvency of
 the package cash path (supplied hypothesis) implies law
@@ -217,7 +214,7 @@ incidence exhausts the package loss statewise and in
 expectation under the package law, in total and bearer by
 bearer (Stage 1201 `incidence_exhausts`); the supplied
 canonical interface is passed through. -/
-theorem package_accounting
+theorem supplied_package_accounting_bundle
     (pkg : SolvencyRiskSharingPackage S ι κ) :
     (∀ s : S, ∑ i, (pkg.income i s + pkg.transfer i s)
         = ∑ i, pkg.income i s)
@@ -230,7 +227,7 @@ theorem package_accounting
           = ∑ s, pkg.law s * pkg.loss s)
       ∧ (∑ k, ∑ s, pkg.law s * pkg.incidence k s
           = ∑ s, pkg.law s * pkg.loss s)
-      ∧ pkg.canonical1317 := by
+      := by
   obtain ⟨hconserve, hsome⟩ :=
     ComputeIncomeRiskSharing.aggregate_risk_unshareable
       (S := S) (ι := ι) pkg.income pkg.transfer
@@ -238,8 +235,7 @@ theorem package_accounting
   obtain ⟨hstate, hexpected, hbearer⟩ :=
     ComputeLossIncidence.incidence_exhausts (S := S) (κ := κ)
       pkg.loss pkg.incidence pkg.incidence_exhausts_loss pkg.law
-  exact ⟨hconserve, hsome, hstate, hexpected, hbearer,
-    pkg.canonical1317_holds⟩
+  exact ⟨hconserve, hsome, hstate, hexpected, hbearer⟩
 
 /-- **Headline: pathwise solvency and risk sharing, composed.**
 At one package, pathwise solvency of the cash path implies law
@@ -250,7 +246,7 @@ in expectation, and the supplied Stage 1317 interface is
 carried through. Pathwise solvency, the package data and the
 canonical interface are supplied; the implications and the
 accounting are the covering stages composed, not rebuilt. -/
-theorem pathwise_solvency_and_risk_sharing
+theorem supplied_package_solvency_and_accounting_bundle
     (pkg : SolvencyRiskSharingPackage S ι κ)
     (hpath : StochasticComputeSolvency.PathwiseSolvent
       pkg.cashPath) :
@@ -270,14 +266,13 @@ theorem pathwise_solvency_and_risk_sharing
           = ∑ s, pkg.law s * pkg.loss s)
       ∧ (∑ k, ∑ s, pkg.law s * pkg.incidence k s
           = ∑ s, pkg.law s * pkg.loss s)
-      ∧ pkg.canonical1317 := by
+      := by
   obtain ⟨hlaw, hexpected, hmass⟩ :=
     package_solvency_chain (S := S) (ι := ι) (κ := κ) pkg hpath
-  obtain ⟨hconserve, hsome, hstate, hexp_inc, hbearer,
-    hcanonical⟩ :=
-    package_accounting (S := S) (ι := ι) (κ := κ) pkg
+  obtain ⟨hconserve, hsome, hstate, hexp_inc, hbearer⟩ :=
+    supplied_package_accounting_bundle (S := S) (ι := ι) (κ := κ) pkg
   exact ⟨hlaw, hexpected, hmass, hconserve, hsome, hstate,
-    hexp_inc, hbearer, hcanonical⟩
+    hexp_inc, hbearer⟩
 
 omit [Fintype S] in
 /-- **Reserve sizing, cited at the common state type.** Stage
@@ -781,10 +776,6 @@ noncomputable def witnessPackage :
     rw [Fin.sum_univ_two]
     dsimp only
     ring
-  canonical1317 := ∀ s : Fin 2,
-    0 ≤ (if s = 0 then (3 : ℝ) else 1)
-  canonical1317_holds := fun s : Fin 2 => by
-    fin_cases s <;> norm_num
 
 /-- **The witness cash path is pathwise solvent.** Cash is `3`
 or `1` according to the realised state at date zero, hence
@@ -829,20 +820,20 @@ theorem pathwise_risk_sharing_witness :
       ∧ (∑ s, witnessPackage.law s
             * ∑ k, witnessPackage.incidence k s
           = ∑ s, witnessPackage.law s * witnessPackage.loss s)
-      ∧ witnessPackage.canonical1317 := by
+      := by
   obtain ⟨hlaw, hexpected, hmass, hconserve, -, hstate,
-    hexp_inc, -, hcanonical⟩ :=
-    pathwise_solvency_and_risk_sharing (S := Fin 2)
+    hexp_inc, -⟩ :=
+    supplied_package_solvency_and_accounting_bundle (S := Fin 2)
       (ι := Fin 2) (κ := Fin 2) witnessPackage witness_pathwise
   exact ⟨rfl, rfl, rfl, witness_pathwise, hlaw, hexpected,
-    hmass, hconserve, hstate, hexp_inc, hcanonical⟩
+    hmass, hconserve, hstate, hexp_inc⟩
 
 end PathwiseSolvencyAndRiskSharing
 
 #print axioms PathwiseSolvencyAndRiskSharing.SolvencyRiskSharingPackage
 #print axioms PathwiseSolvencyAndRiskSharing.package_solvency_chain
-#print axioms PathwiseSolvencyAndRiskSharing.package_accounting
-#print axioms PathwiseSolvencyAndRiskSharing.pathwise_solvency_and_risk_sharing
+#print axioms PathwiseSolvencyAndRiskSharing.supplied_package_accounting_bundle
+#print axioms PathwiseSolvencyAndRiskSharing.supplied_package_solvency_and_accounting_bundle
 #print axioms PathwiseSolvencyAndRiskSharing.reserve_sizing_binding
 #print axioms PathwiseSolvencyAndRiskSharing.floor_capacity_binding
 #print axioms PathwiseSolvencyAndRiskSharing.floor_shortfall_positive_mass

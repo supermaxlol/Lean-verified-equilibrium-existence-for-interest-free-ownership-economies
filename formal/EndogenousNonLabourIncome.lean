@@ -24,7 +24,7 @@ Endogenising the paths `ρ`, `x`, `Kpath` themselves at one joint
 tuple is Stage 1636; deriving dividends and wages jointly from one
 production/ownership state is Stage 1641.
 
-**Results.** `dated_nonlabour_income_is_dividend_plus_transfers`
+**Results.** `dated_nonlabour_income_is_dividend_plus_transfers_supplied_bundle`
 composes, inside its proof,
 `TransitionDividendLabour.hours_path` (Stage 1179, applied at
 non-labour income `dividend ρ x Kpath μ i t + tr t i`, with
@@ -35,7 +35,7 @@ income path), `EndogenousLabourAndHours.dividendIncome_aggregate`
 (Stage 1107). No identification is supplied or claimed between the
 dated paths `ρ`, `x`, `Kpath`, the Stage 1248 state `s` and
 parameters `par`, and the Stage 1107 stationary tuple: the three
-base models share no common state, so the headline is an
+base models share no common state, so the supplied_bundle_projection is an
 identification of what `m_{i,t}` is in each reading, not a proof
 that the three readings coincide at one tuple. That coincidence is
 exactly the joint fixed point of Stages 1636 and 1647.
@@ -101,7 +101,7 @@ exactly the rent bill, and a Stage 1107 stationary tuple exists at
 which non-labour income is stationary dividend income with hours
 optimal at it. No coincidence of the three readings at one tuple is
 claimed. -/
-theorem dated_nonlabour_income_is_dividend_plus_transfers
+theorem dated_nonlabour_income_is_dividend_plus_transfers_supplied_bundle
     {I κt J P : Type*} [Fintype I] [Nonempty I]
     (μ φ κ : I → ℝ) (w ρ Kpath : ℕ → ℝ) (x : ℕ → I → ℝ)
     (tr : ℕ → I → ℝ) (A α δ lam β : ℝ)
@@ -255,6 +255,6 @@ theorem witness_concrete :
 
 end EndogenousNonLabourIncome
 
-#print axioms EndogenousNonLabourIncome.dated_nonlabour_income_is_dividend_plus_transfers
+#print axioms EndogenousNonLabourIncome.dated_nonlabour_income_is_dividend_plus_transfers_supplied_bundle
 #print axioms EndogenousNonLabourIncome.high_dividend_type_not_positive_hours_NEGATIVE
 #print axioms EndogenousNonLabourIncome.witness_concrete

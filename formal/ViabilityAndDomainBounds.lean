@@ -68,7 +68,7 @@ the transitions force above and below them.
   cumulative inequalities on net flow and on earmarking less net
   flow against opening cash and free cash.
 * `ViableBounds`, `viableBounds_iff_viable`,
-  `viableBounds_iff_cumulative` (headline): viability read on the
+  `supplied_path_bounds_iff_cumulative` (headline): viability read on the
   canonical path -- clearing, capacity floor, solvency, reserve
   inside cash -- is Stage 1156 `Viable` at the path's own budget,
   capacity path, investment path and clearing predicate, and is
@@ -726,7 +726,7 @@ against capacity slack (Stage 1156, cited), cumulative net flow
 against opening cash, and cumulative earmarking less draws less
 net flow against opening free cash. No per-date simulation is
 needed, and each bound names the supplied path it prices. -/
-theorem viableBounds_iff_cumulative
+theorem supplied_path_bounds_iff_cumulative
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
       I κ J)
     (path : CanonicalPath par) (B : ℝ) (T : ℕ) :
@@ -780,7 +780,7 @@ theorem viableBounds_iff_cumulative
       ⟨hclear, hshortfall, hcashbudget, hreservebudget⟩
     exact ⟨hclear, hviable.2.1, hsolv.1, hsolv.2⟩
 
-#print axioms ViabilityAndDomainBounds.viableBounds_iff_cumulative
+#print axioms ViabilityAndDomainBounds.supplied_path_bounds_iff_cumulative
 
 omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Forever viability on the canonical path is a cumulative
@@ -823,13 +823,13 @@ theorem viableBoundsForever_iff_cumulative
                 - path.netFlow s))
             ≤ path.cash 0 - path.reserve 0 :=
       fun T : ℕ =>
-        (viableBounds_iff_cumulative par path B T).mp (h T)
+        (supplied_path_bounds_iff_cumulative par path B T).mp (h T)
     exact ⟨fun t : ℕ => (hc (t + 1)).1 t (by omega),
       fun t : ℕ => (hc t).2.1 t le_rfl,
       fun t : ℕ => (hc t).2.2.1 t le_rfl,
       fun t : ℕ => (hc t).2.2.2 t le_rfl⟩
   · rintro ⟨hclear, hshortfall, hcashcum, hgapcum⟩ T
-    exact (viableBounds_iff_cumulative par path B T).mpr
+    exact (supplied_path_bounds_iff_cumulative par path B T).mpr
       ⟨fun (t : ℕ) (_ : t < T) => hclear t,
         fun (t : ℕ) (_ : t ≤ T) => hshortfall t,
         fun (t : ℕ) (_ : t ≤ T) => hcashcum t,
