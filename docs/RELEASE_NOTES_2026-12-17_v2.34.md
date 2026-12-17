@@ -1,6 +1,6 @@
 # Release v2.34 -- 2026-12-17
 
-Stages up to 1781 integrated. 1,615 Lean modules, 14,358 audited
+Stages up to 1781 integrated. 1,615 Lean modules, 14,782 audited
 declarations. Fresh CI build of the whole library: 0 errors,
 0 warnings in formal modules, no sorryAx, standard axioms only.
 The OWRV dependency is repinned to 3551b64.
