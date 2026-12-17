@@ -329,7 +329,7 @@ theorem deterministic_restriction_targets
           CanonicalJointTuple.witnessPrimitives z ∧
         ∀ t, (z t).ballot = (z t).x ∧
           ∑ i, (z t).kappaS i
-            = CanonicalJointTuple.witnessPrimitives.kappaNorm) ∧
+            = (1 / 3 : ℝ)) ∧
     ∃ z : ℕ → DatedJointExistence.JointState I κ J,
       DatedJointExistence.JointEquilibrium par z ∧
         (∀ t, (z t).kappa = DatedJointExistence.focKappa par) ∧
@@ -344,7 +344,9 @@ theorem deterministic_restriction_targets
   obtain ⟨-, -, hb, -, -, hs⟩ :=
     CanonicalJointTuple.equilibrium_derived_coordinates
       (CanonicalJointTuple.witness_equilibrium one_pos) t
-  exact ⟨hb, hs⟩
+  refine ⟨hb, ?_⟩
+  rw [hs]
+  norm_num [CanonicalJointTuple.witnessPrimitives]
 
 #print axioms
   StochasticJointGeneral.deterministic_restriction_targets

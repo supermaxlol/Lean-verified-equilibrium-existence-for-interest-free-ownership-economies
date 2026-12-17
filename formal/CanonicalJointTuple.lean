@@ -19,7 +19,7 @@ new supplied *outcome* field, it is not closed.
 contains only supplied primitives: patience weights, endowments,
 technology, depreciation, institutional rule *parameters*
 (issuance mix `lam`, retained share, contestability floor rule),
-the `κ` normalisation level, the shock path, entry costs and
+the shock path, entry costs and
 sector technology. It contains no saving share, no saving
 fractions, no non-labour income, no price, wage, ownership-claim
 price, successor share, ballot weight, retained amount, floor
@@ -27,7 +27,7 @@ outcome, ESC balance, sector allocation or active set. All of
 those are coordinates of `JointState`, constrained -- not
 supplied -- by `JointEquilibrium`. The `PrimitiveField` /
 `OutcomeField` enumerations and `the field audit` record the
-audit: 13 primitive fields, 22 outcome fields, each list
+audit: 12 primitive fields, 22 outcome fields, each list
 exhaustive and duplicate-free, every primitive field classified
 supplied and every outcome field classified derived-constrained.
 That no outcome field occurs in `Primitives` is a property of the
@@ -36,8 +36,8 @@ enumeration; Lean has no theorem form for "this structure has no
 further fields", and none is pretended here.
 
 **What the predicate does and does not do.** `JointEquilibrium`
-imposes, at every date, simplex shares, `κ` proportional to
-patience at the supplied normalisation level, aggregate saving
+imposes, at every date, simplex shares, corrected heterogeneous
+`κ i = beta i / (1 + beta i)`, aggregate saving
 share and non-labour income as dated outputs, household budgets,
 production, cash-profit split into dividends and retained
 earnings at the rule share, goods clearing, ownership-claim
@@ -99,11 +99,10 @@ constant path at one scale of the witness primitives.
 **Results.** `field_audit`: the field classification counts,
 exhaustiveness and duplicate-freedom. `equilibrium_derived_coordinates`:
 at any joint equilibrium the dated saving share, non-labour
-income, ballot weights, floor, ESC balance and `κ` normalisation
+income, ballot weights, floor, ESC balance and derived `κ` sum
 are the constrained outputs stated above, at every date.
 `kappa_ratio_derived`: ratios of dated saving fractions equal
-ratios of patience weights -- ratios are derived, the level is
-the supplied normalisation. `witness_equilibrium`: a one-agent,
+FOC ratios. `witness_equilibrium`: a one-agent,
 one-good, one-sector constant path is a joint equilibrium for
 every positive scale, so the predicate is non-vacuous.
 `strong_to_base`: every strong joint equilibrium is a joint
@@ -130,7 +129,7 @@ audit context this definition answers, not dependencies.
 
 | Object | Status in this stage |
 | --- | --- |
-| Patience, endowments, technology, depreciation, rule parameters (`lam`, retained share, floor rule), `κ` normalisation level, shocks, entry costs, sector technology | Supplied (`Primitives`, 13 fields) |
+| Patience, endowments, technology, depreciation, rule parameters (`lam`, retained share, floor rule), shocks, entry costs, sector technology | Supplied (`Primitives`, 12 fields) |
 | Capital, shares, dated `s`/`κ`/`m`, prices, wage, `ph`, retained, floor outcome, ballot, ESC balances, sector allocations, active set, consumption, hours, output, investment, dividends | State coordinates (22 fields), constrained by `JointEquilibrium`; not supplied |
 | Ratios of `κ`; ballot = shares; ESC balance; dated `s`/`m` formulas | Derived from the predicate, every date |
 | Euler equation, saving-fraction FOC, labour Kuhn--Tucker, firm marginal cover; active/inactive sector complementary slackness, binding contestability cap, positive issuance/dividends/output, claim payoff cover | Imposed legs of `StrongJointEquilibrium`, every date; no new supplied field |
@@ -163,6 +162,11 @@ the witness saving share changes `1/3` to `1/4`. The original
 leg is retained only as the NEGATIVE
 `original_s_leg_fails_witness_NEGATIVE`.
 
+**Statement change (Stage 1791, adopted).** Old common-c
+proportionality and supplied `kappaNorm` dropped; corrected
+heterogeneous `kappaS i = beta i / (1 + beta i)`, derived sum,
+primitive fields 13 to 12. Old obstruction NEGATIVE Stage 1791.
+
 **Status: PARTIAL (definition stage, strengthened).** The
 canonical tuple and its field discipline are defined and
 audited, the base predicate is non-vacuous and non-universal,
@@ -181,8 +185,7 @@ namespace CanonicalJointTuple
 no saving share or fractions, income, price, wage, claim price,
 successor share, ballot, retained amount, floor outcome, ESC
 balance, sector allocation or active set. Rule *parameters*
-(`lam`, `retainedShare`, `floorRule`) and the `κ` normalisation
-level are primitives; their outcomes are state coordinates. -/
+(`lam`, `retainedShare`, `floorRule`) are primitives; their outcomes are state coordinates. -/
 structure Primitives (I J : Type*) where
   /-- Patience weights (preferences). -/
   beta : I → ℝ
@@ -204,10 +207,6 @@ structure Primitives (I J : Type*) where
   retainedShare : ℝ
   /-- Contestability floor rule parameter. -/
   floorRule : ℝ
-  /-- Normalisation level for dated saving fractions `κ`. The
-  level is supplied because successor shares determine `κ` only
-  up to scale (NEGATIVE below). -/
-  kappaNorm : ℝ
   /-- Dated exogenous productivity shock. -/
   shock : ℕ → ℝ
   /-- Firm entry costs, by sector. -/
@@ -225,7 +224,6 @@ def Primitives.Valid {I J : Type*} (par : Primitives I J) : Prop :=
     0 ≤ par.lam ∧ par.lam ≤ 1 ∧
     0 ≤ par.retainedShare ∧ par.retainedShare ≤ 1 ∧
     0 ≤ par.floorRule ∧ par.floorRule ≤ 1 ∧
-    0 < par.kappaNorm ∧ par.kappaNorm ≤ 1 ∧
     (∀ t, 0 < par.shock t) ∧
     (∀ j, 0 ≤ par.entryCost j) ∧ (∀ j, 0 ≤ par.sectorTech j)
 
@@ -289,11 +287,12 @@ structure DateEquilibrium {I G J : Type*} [Fintype I] [Fintype G]
   x_nonneg : ∀ i, 0 ≤ z.x i
   x_sum : ∑ i, z.x i = 1
   kappa_nonneg : ∀ i, 0 ≤ z.kappaS i
-  /-- Dated saving fractions are proportional to patience; the
-  proportionality level is fixed only by the normalisation. -/
-  kappa_proportional :
-    ∃ c : ℝ, 0 < c ∧ ∀ i, z.kappaS i = c * par.beta i
-  kappa_sum : ∑ i, z.kappaS i = par.kappaNorm
+  /-- Corrected heterogeneous kappa (Stage 1791 listed change):
+  common-c proportionality and supplied normalisation dropped;
+  saving fraction is FOC value at each agent. -/
+  kappa_foc : ∀ i, z.kappaS i = par.beta i / (1 + par.beta i)
+  kappa_sum : ∑ i, z.kappaS i
+    = ∑ i, par.beta i / (1 + par.beta i)
   /-- Corrected successor saving leg (statement change,
   Stage 1782-1784): surviving capital plus saving out of
   output equals aggregate patience times surviving capital
@@ -527,7 +526,6 @@ inductive PrimitiveField where
   | lam
   | retainedShare
   | floorRule
-  | kappaNorm
   | shock
   | entryCost
   | sectorTech
@@ -562,7 +560,7 @@ deriving DecidableEq, Repr
 /-- All primitive fields, in structure order. -/
 def allPrimitiveFields : List PrimitiveField :=
   [.beta, .endowment, .techA, .techAc, .delta, .deltaC, .lam,
-    .retainedShare, .floorRule, .kappaNorm, .shock, .entryCost,
+    .retainedShare, .floorRule, .shock, .entryCost,
     .sectorTech]
 
 /-- All outcome fields, in structure order. -/
@@ -579,14 +577,14 @@ def classifyPrimitive (_f : PrimitiveField) : FieldClass :=
 def classifyOutcome (_f : OutcomeField) : FieldClass :=
   .derivedConstrained
 
-/-- **Field audit.** 13 supplied primitive fields and 22 derived
+/-- **Field audit.** 12 supplied primitive fields and 22 derived
 outcome fields; both enumerations exhaustive and duplicate-free;
 no outcome field is classified supplied and no primitive field
 is classified derived. The absence of outcome fields from the
 `Primitives` structure itself is by its definition above,
 audited field-by-field in `the field audit`. -/
 theorem field_audit :
-    allPrimitiveFields.length = 13 ∧
+    allPrimitiveFields.length = 12 ∧
       allOutcomeFields.length = 22 ∧
       allPrimitiveFields.Nodup ∧ allOutcomeFields.Nodup ∧
       (∀ f : PrimitiveField, f ∈ allPrimitiveFields) ∧
@@ -608,7 +606,7 @@ theorem field_audit :
 date: dated `s` and `m` are the stated outputs, ballot weights
 equal ownership shares, the floor outcome is maintained at the
 rule level, ESC books balance against capital, and `κ` sits at
-the supplied normalisation level. -/
+the derived FOC sum. -/
 theorem equilibrium_derived_coordinates {I G J : Type*}
     [Fintype I] [Fintype G] [Fintype J] {par : Primitives I J}
     {z : ℕ → JointState I G J} (h : JointEquilibrium par z) :
@@ -620,24 +618,24 @@ theorem equilibrium_derived_coordinates {I G J : Type*}
       (z t).ballot = (z t).x ∧
       (z t).floor = par.floorRule ∧
       (z t).escLiabilities = (z t).K + (z t).Kc ∧
-      ∑ i, (z t).kappaS i = par.kappaNorm := by
+      ∑ i, (z t).kappaS i
+        = ∑ i, par.beta i / (1 + par.beta i) := by
   intro t
   have hd := h.date t
   exact ⟨hd.s_eq, hd.m_eq, hd.ballot_eq, hd.floor_eq,
     by rw [hd.esc_balanced, hd.esc_assets_eq], hd.kappa_sum⟩
 
-/-- **Ratios of `κ` are derived.** At any date of a joint
-equilibrium, the ratio of two dated saving fractions equals the
-ratio of patience weights. Only the common level is supplied,
-through `kappaNorm`. -/
+/-- **Ratios of `κ` are derived.** Corrected heterogeneous
+form: ratio is FOC ratio, not patience ratio. Old common-c
+proportionality forced homogeneous patience (Stage 1791). -/
 theorem kappa_ratio_derived {I G J : Type*} [Fintype I]
     [Fintype G] [Fintype J] {par : Primitives I J}
     {z : ℕ → JointState I G J} (h : JointEquilibrium par z)
-    (t : ℕ) {i j : I} (hj : par.beta j ≠ 0) :
-    (z t).kappaS i / (z t).kappaS j = par.beta i / par.beta j := by
-  obtain ⟨c, hc, hκ⟩ := (h.date t).kappa_proportional
-  rw [hκ i, hκ j]
-  field_simp
+    (t : ℕ) {i j : I} (_hj : par.beta j ≠ 0) :
+    (z t).kappaS i / (z t).kappaS j
+      = (par.beta i / (1 + par.beta i))
+        / (par.beta j / (1 + par.beta j)) := by
+  rw [(h.date t).kappa_foc i, (h.date t).kappa_foc j]
 
 /-! ## Witness: non-vacuity and multiplicity -/
 
@@ -655,7 +653,6 @@ noncomputable def witnessPrimitives : Primitives (Fin 1) (Fin 1) where
   lam := 1 / 2
   retainedShare := 1 / 3
   floorRule := 0
-  kappaNorm := 1 / 3
   shock := fun _ => 1
   entryCost := fun _ => 0
   sectorTech := fun _ => 1
@@ -690,15 +687,15 @@ noncomputable def witnessState (a : ℝ) : JointState (Fin 1) (Fin 1) (Fin 1) wh
 
 theorem witnessPrimitives_valid : witnessPrimitives.Valid := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_, ?_⟩ <;>
+    ?_, ?_, ?_⟩ <;>
     simp [witnessPrimitives] <;> norm_num
 
 theorem witness_date {a : ℝ} (ha : 0 < a) (t : ℕ) :
     DateEquilibrium witnessPrimitives t (witnessState a) := by
   refine ⟨by simp [witnessState, le_of_lt ha],
     by simp [witnessState, le_of_lt ha], ?_, ?_, ?_,
-    ⟨2 / 3, by norm_num, fun i => by
-      simp [witnessState, witnessPrimitives]; norm_num⟩, ?_, ?_,
+    fun i => by
+      simp [witnessState, witnessPrimitives]; norm_num, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [witnessState, witnessPrimitives] <;> norm_num <;>
@@ -912,12 +909,14 @@ and the two NEGATIVE boundaries, at the one canonical tuple.
 Existence for general primitives and optimality derivation are
 not part of this headline. -/
 theorem canonical_joint_tuple_PARTIAL :
-    (allPrimitiveFields.length = 13 ∧
+    (allPrimitiveFields.length = 12 ∧
       allOutcomeFields.length = 22) ∧
       (∀ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
         JointEquilibrium witnessPrimitives z →
           ∀ t, (z t).ballot = (z t).x ∧
-            ∑ i, (z t).kappaS i = witnessPrimitives.kappaNorm) ∧
+            ∑ i, (z t).kappaS i
+              = ∑ i, witnessPrimitives.beta i
+                  / (1 + witnessPrimitives.beta i)) ∧
       (∃ z : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),
         JointEquilibrium witnessPrimitives z) ∧
       (∃ z z' : ℕ → JointState (Fin 1) (Fin 1) (Fin 1),

@@ -887,8 +887,8 @@ theorem witness_concrete :
 canonical tuple.** At any Stage 1770 joint equilibrium, at
 every date the ownership-claim price is positive, ballot
 weights equal ownership shares, the floor outcome is the rule
-level, saving fractions sum to the normalisation level, and
-ratios of saving fractions equal ratios of patience weights.
+level, saving fractions sum to derived FOC sum, and
+ratios equal FOC ratios (Stage 1791 correction).
 This applies Stage 1770 `equilibrium_derived_coordinates` and
 `kappa_ratio_derived` at that tuple; it does not identify this
 file's tuple with the Stage 1770 tuple. -/
@@ -899,10 +899,12 @@ theorem canonical_tuple_price_kappa_ballot
     (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
     0 < (z t).ph ∧ (z t).ballot = (z t).x ∧
       (z t).floor = par.floorRule ∧
-      ∑ i, (z t).kappaS i = par.kappaNorm ∧
+      ∑ i, (z t).kappaS i
+        = ∑ i, par.beta i / (1 + par.beta i) ∧
       ∀ i j : I, par.beta j ≠ 0 →
         (z t).kappaS i / (z t).kappaS j
-          = par.beta i / par.beta j := by
+          = (par.beta i / (1 + par.beta i))
+            / (par.beta j / (1 + par.beta j)) := by
   obtain ⟨-, -, hballot, hfloor, -, hsum⟩ :=
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨(h.date t).ph_pos, hballot, hfloor, hsum,

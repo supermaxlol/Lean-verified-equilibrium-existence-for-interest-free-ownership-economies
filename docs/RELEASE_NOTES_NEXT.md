@@ -1300,3 +1300,14 @@ Removed or renamed declaration names against v2.33 main (330):
 - Stage 1771 StrongSavingLeg: beta leg explicit `sOf = sum beta*x`; FocSavingLeg separate. Original canonical leg iff FocSavingLeg (renamed original_s_leg_iff_foc).
 - Stage 1785 headline: kappa conflict resolved, sector obstruction remains.
 - Stages 1786-1790 PARTIAL one-path legs; closed-conditional not earned.
+
+## Stages 1791-1797 identification round
+
+- Stage 1791 PARTIAL kappa compatibility audit: old common-c proportionality plus supplied normalisation forces homogeneous patience under FOC kappa; corrected heterogeneous kappa adopted.
+- Changed statement Stage 1770: old `kappaS i = c * beta i` common c and `sum kappaS = kappaNorm` supplied; new `kappaS i = beta i / (1 + beta i)` and derived sum. `kappaNorm` primitive removed, primitive fields 13 to 12. Old obstruction retained NEGATIVE Stage 1791.
+- Stage 1792 PARTIAL: sector allocation derived from primitive capacities, sums to capital.
+- Stage 1793 PARTIAL: corrected 22-field translation legs; remaining canonical legs not claimed.
+- Stage 1794 PARTIAL: clearing price regime on same capital path; binding price not yet dated p coordinate.
+- Stage 1795 PARTIAL: governance retained-rate menu payoff from tuple incomes; zero rate selected under patience at most one, retained return derivation missing.
+- Stage 1796 PARTIAL: viability kernel invariant/maximal, endowment in kernel; TVC conditional on growth factor below one, unbounded NEGATIVE above.
+- Stage 1797 PARTIAL capstone; closed-conditional not earned; counts unchanged 0 / 2 / 10.

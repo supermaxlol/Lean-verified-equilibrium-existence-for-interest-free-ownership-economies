@@ -231,7 +231,7 @@ theorem canonical_tuple_bridge :
 /-- **Multiplicity at the Stage 1770 canonical tuple.** The
 witness primitives admit two distinct joint equilibria, and at
 both, at every date, ballot weights equal ownership shares and
-saving fractions sum to the normalisation level. This applies
+saving fractions sum to derived FOC sum 1/3. This applies
 Stage 1770 `equilibrium_not_unique_NEGATIVE` and
 `equilibrium_derived_coordinates`. Unconditional uniqueness on
 the canonical tuple is therefore false; conditional uniqueness
@@ -245,9 +245,9 @@ theorem canonical_tuple_multiplicity :
           CanonicalJointTuple.witnessPrimitives z' ∧ z ≠ z' ∧
         ∀ t, (z t).ballot = (z t).x ∧ (z' t).ballot = (z' t).x ∧
           ∑ i, (z t).kappaS i
-            = CanonicalJointTuple.witnessPrimitives.kappaNorm ∧
+            = (1 / 3 : ℝ) ∧
           ∑ i, (z' t).kappaS i
-            = CanonicalJointTuple.witnessPrimitives.kappaNorm := by
+            = (1 / 3 : ℝ) := by
   obtain ⟨z, z', hz, hz', hne⟩ :=
     CanonicalJointTuple.equilibrium_not_unique_NEGATIVE
   refine ⟨z, z', hz, hz', hne, fun t => ?_⟩
@@ -255,7 +255,9 @@ theorem canonical_tuple_multiplicity :
     CanonicalJointTuple.equilibrium_derived_coordinates hz t
   obtain ⟨-, -, hb', -, -, hs'⟩ :=
     CanonicalJointTuple.equilibrium_derived_coordinates hz' t
-  exact ⟨hb, hb', hs, hs'⟩
+  refine ⟨hb, hb', ?_, ?_⟩
+  · rw [hs]; norm_num [CanonicalJointTuple.witnessPrimitives]
+  · rw [hs']; norm_num [CanonicalJointTuple.witnessPrimitives]
 
 #print axioms
   UniquenessMultiplicityDichotomy.canonical_tuple_multiplicity
