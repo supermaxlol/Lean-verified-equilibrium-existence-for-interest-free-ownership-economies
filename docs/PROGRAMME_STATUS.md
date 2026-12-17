@@ -6,7 +6,7 @@ As of 17 December 2026. Release v2.35 (Stages up to 1784) has 1,618 Lean modules
 three standard axioms. The summary directly below was first written for v2.30 and is
 updated here for release status and totals; the stage table further down summarises
 Stages 388–1146 and is retained as that tranche's historical account, with Stages
-1147–1769 integrated and published in v2.34 after it. The rest of the file is the
+1147–1784 integrated and published in v2.35 after it. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
 ## Where we stand (v2.35, December 2026)
@@ -62,16 +62,17 @@ What has been proved, from the ground up:
    saving `αβ` beats every plan (1118), and for any concave utility the optimum is a market
    equilibrium when Euler conditions hold (1119). Around the core, v2.30 adds uncertainty, evidence,
    Event-State-Contract finance, productive networks and governance, and joins the ESC chain to
-   production and issuance (1040–1105). Later stages run through Stage 1769 in v2.34,
+   production and issuance (1040–1105). Later stages run through Stage 1784 in v2.35,
    including post-wage economies (1417–1466), the Full Formula (1467–1516), TEER
-   (1517–1616) and joint endogenous equilibrium (1617–1666); the Stage 1656 joint
+   (1517–1616) and joint endogenous equilibrium (1617–1666) and the closure programme
+   (1667–1784); the Stage 1656 joint
    capstone and Stage 1665 flagship are PARTIAL, with the supplied-versus-derived
    residuals stated in their module headers, so one unconditional dynamic equilibrium
    joining all of these is not claimed.
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.34 has 1,615 Lean modules and 14,782 audited results, each resting
+- **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -100,8 +101,8 @@ Shariah ruling.
 Every module listed is in `formal/`. Through Stage 983 each builds in a fresh CI `lake build` of the whole library
 with 0 errors and no `sorry`, and every audited declaration uses only `propext`, `Classical.choice` and
 `Quot.sound`. Stages 984–1039 (v2.29) and 1040–1119 (v2.30) pass the same check in the CI build of the release branch, with axiom logs
-in `evidence/axioms/`. Stages 1120–1146 and all later stages through 1781 are
-integrated and published in v2.34; the table below ends at Stage 1146 and is
+in `evidence/axioms/`. Stages 1120–1146 and all later stages through 1784 are
+integrated and published in v2.35; the table below ends at Stage 1146 and is
 retained as that tranche's historical account. Stage-by-stage
 statements and limits are in `docs/stages/`; the full status table is `docs/INTEGRATION_STATUS.md`.
 
