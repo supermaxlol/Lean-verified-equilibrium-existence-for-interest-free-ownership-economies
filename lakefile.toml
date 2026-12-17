@@ -538,5 +538,6 @@ roots = [
   "ConstructiveDatedEconomy1803", "CanonicalBridge1804",
   "FirmEntryContestability1805", "ViabilityTVCStrong1806",
   "RestatedStrongTarget1807", "FirmContestability1808",
-  "EulerGovernanceTVC1809",
+  "EulerGovernanceTVC1809", "JointMarketOwnershipBalance1810", "ProductionSavingDecision1811",
+  "GovernmentPolicyConditioned1812",
 ]
