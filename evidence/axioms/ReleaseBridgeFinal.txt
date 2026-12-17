@@ -1,0 +1,5 @@
+'ReleaseBridgeFinal.release_bridge_final_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridgeFinal.warning_blocks_NEGATIVE' depends on axioms: [propext]
+'ReleaseBridgeFinal.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridgeFinal.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridgeFinal.hgate_drop_NEGATIVE' depends on axioms: [propext]

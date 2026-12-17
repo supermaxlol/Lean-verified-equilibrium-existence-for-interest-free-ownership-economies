@@ -5,3 +5,5 @@
 'ImportedCapital.home_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ImportedCapital.nfx_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ImportedCapital.example_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImportedCapital.site_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImportedCapital.no_repaying_share_without_surplus_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

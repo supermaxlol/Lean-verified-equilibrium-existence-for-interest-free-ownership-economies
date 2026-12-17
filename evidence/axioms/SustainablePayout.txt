@@ -7,3 +7,5 @@
 'SustainablePayout.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SustainablePayout.best_payout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SustainablePayout.unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SustainablePayout.best_payout_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SustainablePayout.unattainable_target_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

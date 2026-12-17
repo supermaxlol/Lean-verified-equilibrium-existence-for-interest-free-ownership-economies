@@ -1,0 +1,3 @@
+'GovernanceBallotEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceBallotEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceBallotEquilibrium.discount_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

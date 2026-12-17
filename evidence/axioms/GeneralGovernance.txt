@@ -1,0 +1,7 @@
+'GeneralGovernance.general_governance_exists_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.general_governance_dichotomy_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.no_pure_ballot_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.equilibrium_not_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralGovernance.discount_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

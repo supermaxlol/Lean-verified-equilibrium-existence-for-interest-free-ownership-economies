@@ -5,8 +5,6 @@
 'PartialDepreciationHouseholdSaving.saving_share_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PartialDepreciationHouseholdSaving.policy_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PartialDepreciationHouseholdSaving.stationary_share' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PartialDepreciationHouseholdSaving.full_depreciation_recovers_1130' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PartialDepreciationHouseholdSaving.full_depreciation_recovers_1130' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PartialDepreciationHouseholdSaving.saving_funds_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PartialDepreciationHouseholdSaving.fixed_share_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'PartialDepreciationStochasticJoint.partial_depreciation_stochastic_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialDepreciationStochasticJoint.ownership_does_not_insure_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialDepreciationStochasticJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialDepreciationStochasticJoint.witnessE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialDepreciationStochasticJoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

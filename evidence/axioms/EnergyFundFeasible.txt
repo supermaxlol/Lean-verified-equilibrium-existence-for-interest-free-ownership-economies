@@ -1,1 +1,3 @@
 'EnergyFundFeasible.feasible_fund_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyFundFeasible.feasible_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyFundFeasible.share_above_one_without_receipt_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

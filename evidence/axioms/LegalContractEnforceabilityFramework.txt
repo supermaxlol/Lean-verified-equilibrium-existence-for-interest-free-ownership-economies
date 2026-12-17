@@ -28,6 +28,6 @@
 'LegalContractEnforceabilityFramework.collateral_and_priority_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.enforcement_costs_exceed_recovery_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.limitation_and_appeal_expired_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.cited_legal_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegalContractEnforceabilityFramework.cited_legal_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

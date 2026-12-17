@@ -1,4 +1,6 @@
 'IntelligenceCompression.compressionRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
-'IntelligenceCompression.compression_not_accuracy_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntelligenceCompression.compression_ratio_le_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntelligenceCompression.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntelligenceCompression.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntelligenceCompression.one_le_compressionRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntelligenceCompression.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

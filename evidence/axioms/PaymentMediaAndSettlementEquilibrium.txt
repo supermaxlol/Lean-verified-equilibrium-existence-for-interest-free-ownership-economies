@@ -30,7 +30,7 @@
 'PaymentMediaAndSettlementEquilibrium.par_not_guaranteed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.netting_does_not_create_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.issuance_dilutes_backing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PaymentMediaAndSettlementEquilibrium.cited_settlement_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaymentMediaAndSettlementEquilibrium.cited_settlement_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentMediaAndSettlementEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,3 +2,5 @@
 'PostWageFormulaBridge.small_dividend_below_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageFormulaBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageFormulaBridge.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFormulaBridge.postWageIncome_ge_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageFormulaBridge.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

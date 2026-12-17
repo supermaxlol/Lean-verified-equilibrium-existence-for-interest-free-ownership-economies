@@ -1,0 +1,7 @@
+'MeasurementErrorIdentification.bounded_error_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.observable_ranges_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.dataset_accounting_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.provenance_acceptance_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.provenance_rejection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementErrorIdentification.error_bound_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

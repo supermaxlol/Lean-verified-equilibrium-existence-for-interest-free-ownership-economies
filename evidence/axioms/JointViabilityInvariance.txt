@@ -1,5 +1,3 @@
-'JointViabilityInvariance.InvariancePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JointViabilityInvariance.preservedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JointViabilityInvariance.shock_exceeds_successor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointViabilityInvariance.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointViabilityInvariance.kernel_equals_domain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointViabilityInvariance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

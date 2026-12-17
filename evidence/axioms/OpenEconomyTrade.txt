@@ -1,0 +1,5 @@
+'OpenEconomyTrade.overall_balances_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyTrade.surplus_is_counterpart_deficit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyTrade.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyTrade.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyTrade.mirror_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

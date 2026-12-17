@@ -10,3 +10,4 @@
 'ComputeGovernanceCoalitions.blocking_minority_veto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceCoalitions.coalition_not_stable_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceCoalitions.coalition_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceCoalitions.retaken_vote_coalition_capture' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+'CRRAPrecaution.precautionary_needs_gamma_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.sstar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.sstar_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.moment_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

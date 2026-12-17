@@ -1,8 +1,6 @@
 'CanonicalFormulaState.MeasuredComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalFormulaState.measuredTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalFormulaState.cashReserveSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CanonicalFormulaState.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CanonicalFormulaState.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalFormulaState.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CanonicalFormulaState.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalFormulaState.supplied_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,3 +4,6 @@
 'ConstrainedWelfare.holder_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstrainedWelfare.grant_floor_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstrainedWelfare.no_grant_htm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.holder_gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.holder_gap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedWelfare.holder_value_stationary_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

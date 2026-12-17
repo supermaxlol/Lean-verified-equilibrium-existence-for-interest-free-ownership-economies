@@ -5,3 +5,5 @@
 'EndogenousStationaryGE.stationary_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousStationaryGE.matches_capstone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousStationaryGE.distribution_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousStationaryGE.distribution_free_equal_patience_share_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousStationaryGE.stationary_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

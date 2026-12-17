@@ -5,3 +5,5 @@
 'HoldoutDiscipline.unadjusted_pass_adjusted_fail_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoldoutDiscipline.holdout_discipline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoldoutDiscipline.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.pass_adjusted_pass_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoldoutDiscipline.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

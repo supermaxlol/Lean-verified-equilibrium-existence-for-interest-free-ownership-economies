@@ -1,10 +1,5 @@
-'EnforcementCapacityAndCompliance.CompliancePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EnforcementCapacityAndCompliance.deterrenceMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EnforcementCapacityAndCompliance.deterrenceMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EnforcementCapacityAndCompliance.sanction_gt_of_margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EnforcementCapacityAndCompliance.deterrenceMargin_le_sanction_gap' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EnforcementCapacityAndCompliance.violation_pays_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnforcementCapacityAndCompliance.witnessPowers' depends on axioms: [propext, Quot.sound]
+'EnforcementCapacityAndCompliance.badPowers' depends on axioms: [propext, Quot.sound]
 'EnforcementCapacityAndCompliance.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnforcementCapacityAndCompliance.separation_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnforcementCapacityAndCompliance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

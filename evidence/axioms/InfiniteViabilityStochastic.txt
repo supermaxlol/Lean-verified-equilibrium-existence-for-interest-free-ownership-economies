@@ -1,0 +1,6 @@
+'InfiniteViabilityStochastic.infinite_viability_stochastic_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteViabilityStochastic.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteViabilityStochastic.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteViabilityStochastic.witnessStochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteViabilityStochastic.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteViabilityStochastic.kernel_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

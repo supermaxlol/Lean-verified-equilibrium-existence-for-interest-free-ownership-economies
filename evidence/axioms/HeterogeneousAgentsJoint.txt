@@ -1,0 +1,3 @@
+'HeterogeneousAgentsJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousAgentsJoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousAgentsJoint.wealth_sum_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

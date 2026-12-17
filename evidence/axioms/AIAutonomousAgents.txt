@@ -1,0 +1,5 @@
+'AIAutonomousAgents.ai_agent_income_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAutonomousAgents.below_required_margin_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAutonomousAgents.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAutonomousAgents.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAutonomousAgents.floor_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

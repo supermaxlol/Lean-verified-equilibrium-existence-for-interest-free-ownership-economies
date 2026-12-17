@@ -1,2 +1,4 @@
+'SupplierFee.fee_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupplierFee.no_acceptable_fee_without_payoff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SupplierFee.fee_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SupplierFee.fee_needs' depends on axioms: [propext, Classical.choice, Quot.sound]

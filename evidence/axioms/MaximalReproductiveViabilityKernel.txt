@@ -1,7 +1,3 @@
-'MaximalReproductiveViabilityKernel.KernelGapPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MaximalReproductiveViabilityKernel.kernelGap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MaximalReproductiveViabilityKernel.candidate_beyond_kernel_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'MaximalReproductiveViabilityKernel.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximalReproductiveViabilityKernel.good_states_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaximalReproductiveViabilityKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

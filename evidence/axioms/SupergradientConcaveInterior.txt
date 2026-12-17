@@ -1,0 +1,3 @@
+'SupergradientConcaveInterior.crra_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupergradientConcaveInterior.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupergradientConcaveInterior.concavity_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,3 @@
-'EcologicalAndNaturalCapitalViability.ecologicalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EcologicalAndNaturalCapitalViability.ecologicalMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EcologicalAndNaturalCapitalViability.ecological_and_natural_capital_viability' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EcologicalAndNaturalCapitalViability.ecological_and_natural_capital_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EcologicalAndNaturalCapitalViability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EcologicalAndNaturalCapitalViability.extraction_exceeds_regeneration_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

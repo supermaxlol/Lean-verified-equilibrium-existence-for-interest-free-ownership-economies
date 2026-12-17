@@ -2,8 +2,6 @@
 'OwnershipTransitionFromEconomicEvents.shareAfterEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipTransitionFromEconomicEvents.share_after_event_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipTransitionFromEconomicEvents.increment_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipTransitionFromEconomicEvents.unrecognised_event_no_rights_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OwnershipTransitionFromEconomicEvents.unrecognised_event_no_rights_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipTransitionFromEconomicEvents.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipTransitionFromEconomicEvents.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'OwnershipPriceDividendYield.ownership_price_yield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipPriceDividendYield.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

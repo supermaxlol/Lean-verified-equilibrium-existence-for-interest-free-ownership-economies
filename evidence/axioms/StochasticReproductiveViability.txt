@@ -1,8 +1,3 @@
-'StochasticReproductiveViability.stochasticBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticReproductiveViability.stochasticBuffer_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticReproductiveViability.stochastic_reproductive_viability' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'StochasticReproductiveViability.stochastic_reproductive_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticReproductiveViability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticReproductiveViability.zero_returns_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

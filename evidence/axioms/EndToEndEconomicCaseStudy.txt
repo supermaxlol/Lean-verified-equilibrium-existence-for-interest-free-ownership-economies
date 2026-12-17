@@ -25,7 +25,7 @@
 'EndToEndEconomicCaseStudy.capital_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndEconomicCaseStudy.dividend_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndEconomicCaseStudy.investment_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndToEndEconomicCaseStudy.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndEconomicCaseStudy.ready_case_field_projection_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndEconomicCaseStudy.income_not_exhausted_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndEconomicCaseStudy.goods_not_clear_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndEconomicCaseStudy.saving_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

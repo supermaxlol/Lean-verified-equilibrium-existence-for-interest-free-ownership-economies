@@ -8,3 +8,5 @@
 'OwnershipDistribution.consumption_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDistribution.pure_capital_consumption' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDistribution.assetless_no_labour_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDistribution.witness_clearing_ownership_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDistribution.total_wealth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

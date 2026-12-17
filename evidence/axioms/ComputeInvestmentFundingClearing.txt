@@ -1,16 +1,10 @@
 'ComputeInvestmentFundingClearing.FundingClearing' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeInvestmentFundingClearing.funding_clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestmentFundingClearing.funding_split_of_supplied_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestmentFundingClearing.multi_issue_template' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeInvestmentFundingClearing.replacement_funded_at_clearing' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeInvestmentFundingClearing.replacement_funded_at_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestmentFundingClearing.frontier_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestmentFundingClearing.distribution_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeInvestmentFundingClearing.stationary_funding_regression' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeInvestmentFundingClearing.stationary_funding_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestmentFundingClearing.insolvency_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestmentFundingClearing.clearing_not_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeInvestmentFundingClearing.cheap_equity_not_cheap_capacity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeInvestmentFundingClearing.cheap_equity_not_cheap_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]

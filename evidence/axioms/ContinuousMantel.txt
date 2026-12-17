@@ -9,4 +9,6 @@
 'ContinuousMantel.no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousMantel.rationalised' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousMantel.positive_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ContinuousMantel.continuous_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousMantel.continuous_decomposition_of_uniform_interior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousMantel.uniform_interior_bound_vacuous_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousMantel.witness_decomp_budget_rationalised' depends on axioms: [propext, Classical.choice, Quot.sound]

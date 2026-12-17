@@ -2,3 +2,5 @@
 'TEERFormulaBridge.output_below_upkeep_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TEERFormulaBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TEERFormulaBridge.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEERFormulaBridge.surplus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEERFormulaBridge.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

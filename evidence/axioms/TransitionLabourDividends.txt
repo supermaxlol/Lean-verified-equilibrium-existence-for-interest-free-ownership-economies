@@ -1,0 +1,6 @@
+'TransitionLabourDividends.derivedM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionLabourDividends.transition_labour_dividends_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionLabourDividends.idle_corner_on_transition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionLabourDividends.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionLabourDividends.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionLabourDividends.share_sum_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

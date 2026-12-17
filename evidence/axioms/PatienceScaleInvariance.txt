@@ -1,0 +1,6 @@
+'PatienceScaleInvariance.saveStep_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceScaleInvariance.saveStep_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceScaleInvariance.level_not_identified_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceScaleInvariance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceScaleInvariance.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceScaleInvariance.scale_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

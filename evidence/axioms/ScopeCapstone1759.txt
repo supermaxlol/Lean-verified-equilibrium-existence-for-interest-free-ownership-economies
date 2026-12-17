@@ -1,0 +1,5 @@
+'ScopeCapstone1759.scope_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeCapstone1759.not_scopeComplete_NEGATIVE' does not depend on any axioms
+'ScopeCapstone1759.not_all_derived_NEGATIVE' does not depend on any axioms
+'ScopeCapstone1759.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeCapstone1759.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

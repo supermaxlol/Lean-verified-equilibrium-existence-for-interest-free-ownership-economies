@@ -1,0 +1,6 @@
+'DemographicsGenerational.replacement_threshold_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographicsGenerational.below_replacement_shrinks_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographicsGenerational.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographicsGenerational.witnessDemography' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographicsGenerational.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemographicsGenerational.fertility_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

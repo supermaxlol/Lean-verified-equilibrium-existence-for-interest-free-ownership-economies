@@ -4,7 +4,5 @@
 'CommonModeComputeFailures.failure_pricing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonModeComputeFailures.attester_common_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonModeComputeFailures.more_operators_not_more_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CommonModeComputeFailures.independence_assumption_understates_reserve' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CommonModeComputeFailures.independence_assumption_understates_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonModeComputeFailures.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]

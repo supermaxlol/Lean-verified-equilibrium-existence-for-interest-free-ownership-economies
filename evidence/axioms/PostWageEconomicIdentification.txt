@@ -2,14 +2,8 @@
 'PostWageEconomicIdentification.share_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageEconomicIdentification.share_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageEconomicIdentification.surplus_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageEconomicIdentification.partial_identification_bounds' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'PostWageEconomicIdentification.income_total_not_identified_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'PostWageEconomicIdentification.post_wage_economic_identification' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PostWageEconomicIdentification.partial_identification_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageEconomicIdentification.income_total_not_identified_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageEconomicIdentification.post_wage_economic_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageEconomicIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageEconomicIdentification.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

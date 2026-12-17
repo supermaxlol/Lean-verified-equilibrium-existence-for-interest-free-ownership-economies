@@ -1,8 +1,6 @@
-'GoodsComputeResourceConstraint.resourceCostOf_eq_inputDiversion' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'GoodsComputeResourceConstraint.resourceCostOf_eq_inputDiversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsComputeResourceConstraint.resource_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoodsComputeResourceConstraint.cost_deducted_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodsComputeResourceConstraint.resource_cost_identity_of_supplied_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsComputeResourceConstraint.net_le_gross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsComputeResourceConstraint.gamma_zero_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsComputeResourceConstraint.resourceCost_1147_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'RetainedEarningsDerivedRule.retained_earnings_derived_rule_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsDerivedRule.distribution_above_surplus_no_split_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsDerivedRule.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsDerivedRule.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsDerivedRule.bound_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,6 +30,6 @@
 'MacroeconomicViabilityAndResilience.hysteresis_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MacroeconomicViabilityAndResilience.repeated_shocks_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MacroeconomicViabilityAndResilience.zero_margin_viability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MacroeconomicViabilityAndResilience.cited_resilience_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MacroeconomicViabilityAndResilience.cited_resilience_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MacroeconomicViabilityAndResilience.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MacroeconomicViabilityAndResilience.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

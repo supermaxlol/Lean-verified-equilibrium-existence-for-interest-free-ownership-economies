@@ -1,15 +1,7 @@
 'EulerSupergradientExistence.crra_supergradient_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EulerSupergradientExistence.log_supergradient_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EulerSupergradientExistence.log_candidate_fails_at_zero_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EulerSupergradientExistence.crra_planner_is_equilibrium_derived' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EulerSupergradientExistence.crra_equilibrium_is_planner_derived' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EulerSupergradientExistence.no_supergradient_at_corner_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EulerSupergradientExistence.log_candidate_fails_at_zero_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSupergradientExistence.crra_planner_is_equilibrium_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSupergradientExistence.crra_equilibrium_is_planner_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSupergradientExistence.no_supergradient_at_corner_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EulerSupergradientExistence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

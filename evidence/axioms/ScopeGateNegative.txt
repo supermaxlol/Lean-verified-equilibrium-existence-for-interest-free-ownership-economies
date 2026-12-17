@@ -1,0 +1,3 @@
+'ScopeGateNegative.scope_gate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeGateNegative.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeGateNegative.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

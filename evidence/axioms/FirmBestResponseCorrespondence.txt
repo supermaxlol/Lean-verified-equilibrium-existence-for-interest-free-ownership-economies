@@ -1,7 +1,3 @@
-'FirmBestResponseCorrespondence.firm_best_response_coordinates' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'FirmBestResponseCorrespondence.below_price_shutdown_not_best_response_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'FirmBestResponseCorrespondence.firm_best_response_coordinates_supplied_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmBestResponseCorrespondence.below_price_shutdown_not_best_response_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmBestResponseCorrespondence.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

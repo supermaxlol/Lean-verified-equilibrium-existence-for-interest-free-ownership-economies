@@ -28,6 +28,6 @@
 'OpenEconomyProductiveEquilibrium.goods_gap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.reserve_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.entitlement_beyond_profit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OpenEconomyProductiveEquilibrium.cited_open_economy_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenEconomyProductiveEquilibrium.cited_open_economy_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenEconomyProductiveEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

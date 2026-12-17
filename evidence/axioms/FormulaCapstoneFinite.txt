@@ -1,3 +1,6 @@
-'FormulaCapstoneFinite.member_negative_buffer_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneFinite.finite_assembly_buffer_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaCapstoneFinite.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaCapstoneFinite.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneFinite.finiteFormulaLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneFinite.finite_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneFinite.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

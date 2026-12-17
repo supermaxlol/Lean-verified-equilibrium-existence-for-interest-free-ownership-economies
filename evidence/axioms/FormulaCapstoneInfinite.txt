@@ -1,3 +1,6 @@
 'FormulaCapstoneInfinite.finite_checks_not_infinite_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaCapstoneInfinite.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaCapstoneInfinite.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneInfinite.allHorizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneInfinite.all_horizons_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaCapstoneInfinite.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

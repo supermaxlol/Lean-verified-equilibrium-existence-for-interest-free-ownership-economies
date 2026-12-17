@@ -5,3 +5,4 @@
 'StochasticOptimal.val_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOptimal.limit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOptimal.policy_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOptimal.undiscounted_no_state_part_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

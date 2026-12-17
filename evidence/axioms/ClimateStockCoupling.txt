@@ -1,0 +1,8 @@
+'ClimateStockCoupling.carbon_path_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.damage_coupled_to_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.return_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.breach_not_self_correcting_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.positive_net_emissions_breach_eventually_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimateStockCoupling.levy_rate_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

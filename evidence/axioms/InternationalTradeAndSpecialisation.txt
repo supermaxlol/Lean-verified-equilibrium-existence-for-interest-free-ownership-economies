@@ -28,6 +28,6 @@
 'InternationalTradeAndSpecialisation.transport_erases_gains_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.trade_deficit_reserve_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.terms_collapse_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InternationalTradeAndSpecialisation.cited_trade_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternationalTradeAndSpecialisation.cited_trade_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InternationalTradeAndSpecialisation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

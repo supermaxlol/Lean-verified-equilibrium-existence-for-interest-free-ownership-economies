@@ -1,19 +1,11 @@
 'ComputeParticipationAccessGovernance.AccessRegime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.AdmitsVote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.applyAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeParticipationAccessGovernance.admission_decision_form' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeParticipationAccessGovernance.admission_decision_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.exclusion_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.access_trap_governed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeParticipationAccessGovernance.rationing_rule_governed' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeParticipationAccessGovernance.rationing_rule_governed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.participation_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeParticipationAccessGovernance.exit_rights_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeParticipationAccessGovernance.access_control_is_control' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ComputeParticipationAccessGovernance.exclusion_without_expropriation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeParticipationAccessGovernance.access_control_is_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeParticipationAccessGovernance.exclusion_without_expropriation' depends on axioms: [propext, Classical.choice, Quot.sound]

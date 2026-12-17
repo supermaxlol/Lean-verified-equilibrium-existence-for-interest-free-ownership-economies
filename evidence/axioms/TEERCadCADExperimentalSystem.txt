@@ -1,10 +1,3 @@
-'TEERCadCADExperimentalSystem.experimentMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TEERCadCADExperimentalSystem.experimentMargin_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TEERCadCADExperimentalSystem.experimentMargin_mono_available' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'TEERCadCADExperimentalSystem.experimentMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'TEERCadCADExperimentalSystem.teer_cadcad_experimental_system' does not depend on any axioms
-'TEERCadCADExperimentalSystem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEERCadCADExperimentalSystem.teer_cadcad_experimental_system_margin_projection' does not depend on any axioms
+'TEERCadCADExperimentalSystem.witness_concrete' does not depend on any axioms
+'TEERCadCADExperimentalSystem.zero_horizon_NEGATIVE' depends on axioms: [propext]

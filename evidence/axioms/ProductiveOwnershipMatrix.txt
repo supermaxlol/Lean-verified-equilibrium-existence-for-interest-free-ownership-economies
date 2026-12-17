@@ -4,8 +4,6 @@
 'ProductiveOwnershipMatrix.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipMatrix.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipMatrix.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ProductiveOwnershipMatrix.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ProductiveOwnershipMatrix.hx_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipMatrix.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipMatrix.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

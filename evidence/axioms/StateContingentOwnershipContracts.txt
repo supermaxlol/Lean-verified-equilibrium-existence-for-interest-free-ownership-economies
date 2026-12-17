@@ -27,7 +27,7 @@
 'StateContingentOwnershipContracts.ownership_no_principal_guarantee_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentOwnershipContracts.overissuance_and_labels_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentOwnershipContracts.state_contingent_ownership_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentOwnershipContracts.cited_contract_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentOwnershipContracts.cited_contract_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentOwnershipContracts.witnessContract' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentOwnershipContracts.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentOwnershipContracts.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

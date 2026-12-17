@@ -6,9 +6,7 @@
 'OverlapResource.resource_marginal_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapResource.resource_allocation_limit_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapResource.resource_prices_tendsto_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OverlapResource.resource_all_actual_equilibria_near_reference' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OverlapResource.resource_all_actual_equilibria_near_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapResource.resource_global_actual_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapResource.resource_current_consumption_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapResource.resource_global_actual_ball' depends on axioms: [propext, Classical.choice, Quot.sound]

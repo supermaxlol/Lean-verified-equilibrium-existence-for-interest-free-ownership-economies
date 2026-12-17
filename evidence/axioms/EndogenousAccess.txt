@@ -22,3 +22,4 @@
 'EndogenousAccess.witnessShares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousAccess.witnessRegimeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousAccess.endogenous_access_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAccess.backward_induction_access_path' depends on axioms: [propext, Classical.choice, Quot.sound]

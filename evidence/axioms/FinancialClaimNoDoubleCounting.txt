@@ -1,7 +1,5 @@
-'FinancialClaimNoDoubleCounting.ClaimStack' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialClaimNoDoubleCounting.residualCashFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialClaimNoDoubleCounting.double_counted_claims_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'FinancialClaimNoDoubleCounting.witnessRegister' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialClaimNoDoubleCounting.badRegister' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialClaimNoDoubleCounting.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialClaimNoDoubleCounting.register_validity_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialClaimNoDoubleCounting.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -28,6 +28,6 @@
 'ComparativeConstitutionalEconomics.amendment_quota_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.floor_weight_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.output_gain_broad_loss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.cited_constitutional_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeConstitutionalEconomics.cited_constitutional_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,5 +3,5 @@
 'SkinBoundary.slack_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SkinBoundary.net_influx_le_inflow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SkinBoundary.inflow_above_capacity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SkinBoundary.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkinBoundary.supplied_bundle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SkinBoundary.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

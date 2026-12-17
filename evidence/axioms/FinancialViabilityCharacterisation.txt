@@ -1,10 +1,5 @@
-'FinancialViabilityCharacterisation.ViabilityMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialViabilityCharacterisation.weakestViabilityMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialViabilityCharacterisation.weakest_le_financial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialViabilityCharacterisation.weakest_le_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialViabilityCharacterisation.weakest_pos_of_both' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialViabilityCharacterisation.finance_without_physical_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'FinancialViabilityCharacterisation.witnessStocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialViabilityCharacterisation.witnessQuantities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialViabilityCharacterisation.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialViabilityCharacterisation.reserve_draw_bound_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialViabilityCharacterisation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

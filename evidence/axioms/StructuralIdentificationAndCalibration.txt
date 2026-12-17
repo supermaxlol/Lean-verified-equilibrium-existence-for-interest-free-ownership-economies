@@ -30,6 +30,6 @@
 'StructuralIdentificationAndCalibration.one_moment_two_parameters_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.zero_scale_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.calibration_miss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StructuralIdentificationAndCalibration.cited_identification_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuralIdentificationAndCalibration.cited_identification_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StructuralIdentificationAndCalibration.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,4 +2,4 @@
 'FormulaIdentification.observableOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaIdentification.observable_not_identify_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormulaIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FormulaIdentification.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormulaIdentification.supplied_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'DocsAboutSync.docs_about_sync_PARTIAL' depends on axioms: [propext, Quot.sound]
+'DocsAboutSync.about_unsynced_NEGATIVE' does not depend on any axioms
+'DocsAboutSync.witness_concrete' does not depend on any axioms
+'DocsAboutSync.headline_witness' depends on axioms: [propext, Quot.sound]
+'DocsAboutSync.hpass_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]

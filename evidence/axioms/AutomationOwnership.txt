@@ -9,3 +9,5 @@
 'AutomationOwnership.rate_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AutomationOwnership.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AutomationOwnership.universal_issuance_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutomationOwnership.witness_universal_issuance_and_income_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutomationOwnership.universal_issuance_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

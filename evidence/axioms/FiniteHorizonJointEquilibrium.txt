@@ -1,7 +1,4 @@
-'FiniteHorizonJointEquilibrium.finite_horizon_joint_equilibrium' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'FiniteHorizonJointEquilibrium.governed_product_empty_menu_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'FiniteHorizonJointEquilibrium.finite_horizon_joint_equilibrium_supplied_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonJointEquilibrium.full_taste_no_kakutani_choice_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonJointEquilibrium.governed_product_empty_menu_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonJointEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

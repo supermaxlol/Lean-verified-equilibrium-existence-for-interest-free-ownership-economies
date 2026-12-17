@@ -1,0 +1,4 @@
+'ExternalReviewPackage.external_review_package_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalReviewPackage.missing_residuals_NEGATIVE' does not depend on any axioms
+'ExternalReviewPackage.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalReviewPackage.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
+'VaryingIssueConvergence.varying_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingIssueConvergence.gap_persists_at_lam_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VaryingIssueConvergence.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VaryingIssueConvergence.prod_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VaryingIssueConvergence.prod_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound]

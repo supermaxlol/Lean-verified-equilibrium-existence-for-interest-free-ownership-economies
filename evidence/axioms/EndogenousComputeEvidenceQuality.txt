@@ -8,3 +8,4 @@
 'EndogenousComputeEvidenceQuality.degenerate_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeEvidenceQuality.quality_not_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeEvidenceQuality.perfect_evidence_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousComputeEvidenceQuality.ledger_evidence_cost_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

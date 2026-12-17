@@ -1,8 +1,3 @@
-'MultiSectorReproductiveEconomy.sectorMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MultiSectorReproductiveEconomy.sectorMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'MultiSectorReproductiveEconomy.multi_sector_reproductive_economy' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'MultiSectorReproductiveEconomy.multi_sector_reproductive_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiSectorReproductiveEconomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiSectorReproductiveEconomy.nonproductive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

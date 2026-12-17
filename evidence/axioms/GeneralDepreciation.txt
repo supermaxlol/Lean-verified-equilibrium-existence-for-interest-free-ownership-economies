@@ -1,0 +1,6 @@
+'GeneralDepreciation.general_depreciation_golden_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralDepreciation.general_depreciation_share_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralDepreciation.fixed_share_suboptimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralDepreciation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralDepreciation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralDepreciation.hdelta_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,14 +2,10 @@
 'LongRunComputeIndustryEquilibrium.long_run_exists_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunComputeIndustryEquilibrium.nash_gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunComputeIndustryEquilibrium.long_run_aggregate_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LongRunComputeIndustryEquilibrium.replacement_funded_in_long_run' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LongRunComputeIndustryEquilibrium.bottleneck_rent_survives_long_run' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LongRunComputeIndustryEquilibrium.fixed_entry_cost_breaks_exact_zero_profit' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'LongRunComputeIndustryEquilibrium.replacement_funded_in_long_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunComputeIndustryEquilibrium.bottleneck_rent_survives_long_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunComputeIndustryEquilibrium.fixed_entry_cost_breaks_exact_zero_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunComputeIndustryEquilibrium.cycles_around_long_run' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunComputeIndustryEquilibrium.recover_1133_1137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunComputeIndustryEquilibrium.binding_shared_input_no_long_run_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunComputeIndustryEquilibrium.composition_entry_and_zero_profits' depends on axioms: [propext, Classical.choice, Quot.sound]

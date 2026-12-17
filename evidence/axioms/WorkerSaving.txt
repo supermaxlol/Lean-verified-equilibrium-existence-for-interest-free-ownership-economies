@@ -5,3 +5,4 @@
 'WorkerSaving.constant_saves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerSaving.no_borrowing_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerSaving.borrowing_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSaving.consume_beyond_total_wealth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

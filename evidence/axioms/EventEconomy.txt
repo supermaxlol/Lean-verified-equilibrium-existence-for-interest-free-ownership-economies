@@ -1,4 +1,5 @@
+'EventEconomy.paid_without_reach_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventEconomy.total_append' depends on axioms: [propext]
 'EventEconomy.payable_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventEconomy.institutional_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EventEconomy.unified_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EventEconomy.institutional_and_network_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]

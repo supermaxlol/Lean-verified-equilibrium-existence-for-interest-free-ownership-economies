@@ -1,0 +1,5 @@
+'Markov1118Joint.markov1118_joint_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov1118Joint.constant_share_not_owner_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov1118Joint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov1118Joint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov1118Joint.fixed_point_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

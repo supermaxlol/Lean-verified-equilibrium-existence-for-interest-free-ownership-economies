@@ -1,8 +1,3 @@
-'AutonomousAndAIProductiveCapital.autonomousMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AutonomousAndAIProductiveCapital.autonomousMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'AutonomousAndAIProductiveCapital.autonomous_and_ai_productive_capital' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'AutonomousAndAIProductiveCapital.autonomous_and_ai_productive_capital_margin_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AutonomousAndAIProductiveCapital.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousAndAIProductiveCapital.floor_share_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

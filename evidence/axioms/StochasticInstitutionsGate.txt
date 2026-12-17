@@ -1,0 +1,5 @@
+'StochasticInstitutionsGate.stochastic_institutions_gate_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInstitutionsGate.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInstitutionsGate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInstitutionsGate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInstitutionsGate.good_states_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

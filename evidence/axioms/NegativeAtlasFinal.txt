@@ -1,0 +1,5 @@
+'NegativeAtlasFinal.negative_atlas_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlasFinal.cycle_no_rank_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'NegativeAtlasFinal.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlasFinal.headlineWitnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlasFinal.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

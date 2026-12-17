@@ -1,0 +1,6 @@
+'RegimeComparisonAtlas.crs_vs_leontief_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonAtlas.slack_vs_binding_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonAtlas.discontinuous_supply_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonAtlas.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonAtlas.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonAtlas.hcap_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

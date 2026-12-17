@@ -1,0 +1,6 @@
+'LogLimit.crra_tendsto_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogLimit.supergradient_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogLimit.log_supergradient_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogLimit.log_limit_not_on_closed_domain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogLimit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogLimit.x_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

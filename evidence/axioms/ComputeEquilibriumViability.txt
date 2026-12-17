@@ -1,18 +1,12 @@
 'ComputeEquilibriumViability.viabilitySlack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.ViableEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.equilibrium_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumViability.viable_equilibrium_exists_iff_cumulative' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeEquilibriumViability.viable_iff_cumulative_of_supplied_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.governanceBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumViability.governance_decision_preserves_viability' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeEquilibriumViability.governance_decision_preserves_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.recovery_reenters_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.owrv_constant_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumViability.worked_example_viable_equilibrium' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeEquilibriumViability.worked_example_viable_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.viability_not_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.acceptance_tests_wave10' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumViability.boundaries_wave10' depends on axioms: [propext, Classical.choice, Quot.sound]

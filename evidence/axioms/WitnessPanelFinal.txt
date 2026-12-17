@@ -1,0 +1,4 @@
+'WitnessPanelFinal.witness_panel_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanelFinal.panel_does_not_pin_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanelFinal.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanelFinal.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'WitnessPanel.witness_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanel.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanel.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPanel.quota_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

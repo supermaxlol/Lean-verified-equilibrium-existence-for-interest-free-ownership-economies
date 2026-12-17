@@ -1,0 +1,6 @@
+'SlackBindingDisjunction.slack_xor_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackBindingDisjunction.rent_sign_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackBindingDisjunction.binding_not_slack_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackBindingDisjunction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackBindingDisjunction.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackBindingDisjunction.price_below_cost_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

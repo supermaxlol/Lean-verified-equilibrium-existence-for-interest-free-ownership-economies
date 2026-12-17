@@ -1,14 +1,3 @@
-'FinancialSolvencyAndEnterpriseResolution.SolvencySheet' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialSolvencyAndEnterpriseResolution.solvencyMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialSolvencyAndEnterpriseResolution.solvencyMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialSolvencyAndEnterpriseResolution.assets_gt_of_margin_pos' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'FinancialSolvencyAndEnterpriseResolution.solvencyMargin_le_netWorth' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'FinancialSolvencyAndEnterpriseResolution.insolvent_before_resolution_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'FinancialSolvencyAndEnterpriseResolution.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialSolvencyAndEnterpriseResolution.positive_claim_scale_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialSolvencyAndEnterpriseResolution.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

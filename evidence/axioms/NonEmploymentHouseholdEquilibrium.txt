@@ -1,12 +1,6 @@
 'NonEmploymentHouseholdEquilibrium.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NonEmploymentHouseholdEquilibrium.budget_exhausted_without_wages' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'NonEmploymentHouseholdEquilibrium.demand_proportional_to_share' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'NonEmploymentHouseholdEquilibrium.budget_exhausted_without_wages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonEmploymentHouseholdEquilibrium.demand_proportional_to_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonEmploymentHouseholdEquilibrium.expenditure_saving_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NonEmploymentHouseholdEquilibrium.assetless_consumes_nothing_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'NonEmploymentHouseholdEquilibrium.assetless_consumes_nothing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonEmploymentHouseholdEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

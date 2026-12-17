@@ -1,0 +1,5 @@
+'Compute1656Strengthened.compute1656_strengthened_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compute1656Strengthened.version_mismatch_no_governed_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compute1656Strengthened.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compute1656Strengthened.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compute1656Strengthened.kernel_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

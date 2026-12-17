@@ -34,7 +34,7 @@
 'CompetitiveOwnershipFinanceEquilibrium.competition_dissipates_reserve_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompetitiveOwnershipFinanceEquilibrium.entry_destroys_incumbent_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompetitiveOwnershipFinanceEquilibrium.competitive_ownership_finance_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompetitiveOwnershipFinanceEquilibrium.cited_competition_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompetitiveOwnershipFinanceEquilibrium.cited_competition_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompetitiveOwnershipFinanceEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompetitiveOwnershipFinanceEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompetitiveOwnershipFinanceEquilibrium.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

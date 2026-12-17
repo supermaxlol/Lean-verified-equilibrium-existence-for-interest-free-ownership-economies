@@ -1,0 +1,10 @@
+'ClosedConditionalCapstone.enumeration_complete' does not depend on any axioms
+'ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.partial_of_missing_residual' does not depend on any axioms
+'ClosedConditionalCapstone.kappa_level_saveStep_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.unconditional_closure_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.round2_counts' does not depend on any axioms
+'ClosedConditionalCapstone.round2_survivors' does not depend on any axioms
+'ClosedConditionalCapstone.round2_label_not_earned' does not depend on any axioms

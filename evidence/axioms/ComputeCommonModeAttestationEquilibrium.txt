@@ -1,18 +1,10 @@
 'ComputeCommonModeAttestationEquilibrium.AttestationRegime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCommonModeAttestationEquilibrium.jointError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCommonModeAttestationEquilibrium.attestation_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeCommonModeAttestationEquilibrium.quorum_truth_conditions' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ComputeCommonModeAttestationEquilibrium.attester_equilibrium' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeCommonModeAttestationEquilibrium.quorum_truth_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCommonModeAttestationEquilibrium.attester_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCommonModeAttestationEquilibrium.bribery_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCommonModeAttestationEquilibrium.reputation_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeCommonModeAttestationEquilibrium.floor_priced_into_receipts' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ComputeCommonModeAttestationEquilibrium.more_attesters_not_more_safety' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeCommonModeAttestationEquilibrium.floor_priced_into_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCommonModeAttestationEquilibrium.more_attesters_not_more_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCommonModeAttestationEquilibrium.quorum_not_truth' depends on axioms: [propext, Classical.choice, Quot.sound]

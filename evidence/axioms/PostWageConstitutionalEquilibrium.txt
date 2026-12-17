@@ -1,5 +1,3 @@
-'PostWageConstitutionalEquilibrium.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageConstitutionalEquilibrium.single_condition_failures_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'PostWageConstitutionalEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageConstitutionalEquilibrium.supplied_constitutional_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageConstitutionalEquilibrium.single_condition_failures_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageConstitutionalEquilibrium.headline_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

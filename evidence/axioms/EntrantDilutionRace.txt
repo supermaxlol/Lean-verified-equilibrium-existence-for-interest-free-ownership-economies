@@ -1,0 +1,7 @@
+'EntrantDilutionRace.issuance_race_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.issuance_matching_entrants_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.entrant_dependency_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.fixed_shares_dilute_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrantDilutionRace.hgh_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'GeneralOwnershipRights.general_ownership_rights_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipRights.general_issuance_rule_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipRights.pro_rata_no_rights_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipRights.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipRights.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipRights.hl1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

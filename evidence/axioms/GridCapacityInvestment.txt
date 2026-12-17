@@ -4,3 +4,5 @@
 'GridCapacityInvestment.unique_bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridCapacityInvestment.exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridCapacityInvestment.bottleneck_pays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.composition_bottleneck_markets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCapacityInvestment.slack_input_takes_rent_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

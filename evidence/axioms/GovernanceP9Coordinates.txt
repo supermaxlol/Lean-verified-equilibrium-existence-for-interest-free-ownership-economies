@@ -1,0 +1,5 @@
+'GovernanceP9Coordinates.governance_p9_coordinates_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceP9Coordinates.version_mismatch_no_governed_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceP9Coordinates.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceP9Coordinates.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceP9Coordinates.distribution_sum_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

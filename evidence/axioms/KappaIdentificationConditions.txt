@@ -1,0 +1,3 @@
+'KappaIdentificationConditions.kappa_eq_of_saveStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaIdentificationConditions.kappa_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaIdentificationConditions.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,8 +4,8 @@
 'EconomicActorOntology.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicActorOntology.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicActorOntology.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EconomicActorOntology.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EconomicActorOntology.hdue_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicActorOntology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicActorOntology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicActorOntology.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicActorOntology.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]

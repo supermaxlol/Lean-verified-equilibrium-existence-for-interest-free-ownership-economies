@@ -1,5 +1,4 @@
-'KernelEnlargementPrediction.no_new_state_no_enlargement_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'KernelEnlargementPrediction.no_new_state_no_enlargement_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KernelEnlargementPrediction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KernelEnlargementPrediction.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelEnlargementPrediction.strict_enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]

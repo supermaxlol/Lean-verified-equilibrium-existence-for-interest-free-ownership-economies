@@ -1,0 +1,5 @@
+'FactorPricesDerived.factor_prices_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPricesDerived.wage_not_constant_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPricesDerived.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPricesDerived.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPricesDerived.alpha_two_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

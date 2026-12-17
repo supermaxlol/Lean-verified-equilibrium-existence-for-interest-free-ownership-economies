@@ -1,4 +1,2 @@
-'ProducedCapitalPath.PFHorizonEconomy.produced_capital_equilibrium_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ProducedCapitalPath.PFHorizonEconomy.produced_capital_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProducedCapitalPath.diag_case' depends on axioms: [propext, Classical.choice, Quot.sound]

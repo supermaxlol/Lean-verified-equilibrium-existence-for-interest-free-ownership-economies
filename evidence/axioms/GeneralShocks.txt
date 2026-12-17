@@ -1,0 +1,5 @@
+'GeneralShocks.general_shocks_clearing_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralShocks.general_shocks_share_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralShocks.ownership_does_not_insure_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralShocks.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralShocks.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

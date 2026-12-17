@@ -4,7 +4,7 @@
 'HardwareObsolescenceShocks.loss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardwareObsolescenceShocks.used_buyer_earns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardwareObsolescenceShocks.keep_running_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HardwareObsolescenceShocks.scrapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardwareObsolescenceShocks.negative_running_value_at_zero_scrap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardwareObsolescenceShocks.loss_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardwareObsolescenceShocks.reserve_not_insurance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardwareObsolescenceShocks.demand_shock' depends on axioms: [propext, Classical.choice, Quot.sound]

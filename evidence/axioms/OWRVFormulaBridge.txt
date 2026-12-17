@@ -1,5 +1,5 @@
 'OWRVFormulaBridge.upkeep_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRVFormulaBridge.surplus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OWRVFormulaBridge.upkeep_exceeds_inflow_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVFormulaBridge.surplus_nonneg_rho_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRVFormulaBridge.owrv_formula_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRVFormulaBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

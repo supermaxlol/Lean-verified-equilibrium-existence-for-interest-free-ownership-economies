@@ -1,16 +1,5 @@
-'RetainedEarningsAndDistributionChoice.SurplusAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RetainedEarningsAndDistributionChoice.allocationResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RetainedEarningsAndDistributionChoice.allocationResidual_eq_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'RetainedEarningsAndDistributionChoice.allocationResidual_nonneg' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'RetainedEarningsAndDistributionChoice.allocations_le_of_residual_nonneg' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'RetainedEarningsAndDistributionChoice.over_distribution_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'RetainedEarningsAndDistributionChoice.witnessBook' depends on axioms: [propext, Quot.sound]
+'RetainedEarningsAndDistributionChoice.witnessLines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RetainedEarningsAndDistributionChoice.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsAndDistributionChoice.share_sum_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RetainedEarningsAndDistributionChoice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

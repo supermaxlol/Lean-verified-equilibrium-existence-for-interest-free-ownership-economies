@@ -1,0 +1,5 @@
+'NegativeAtlas.negative_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlas.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlas.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlas.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegativeAtlas.ratio_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

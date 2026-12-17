@@ -3,5 +3,5 @@
 'UpstreamRedesignKernel.margin_increases_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UpstreamRedesignKernel.redesigned_mono_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UpstreamRedesignKernel.gain_below_cost_shrinks_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UpstreamRedesignKernel.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamRedesignKernel.supplied_bundle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UpstreamRedesignKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -27,7 +27,7 @@
 'DebtIndependentMonetaryEquilibrium.money_does_not_create_real_resources_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMonetaryEquilibrium.fixed_claim_defaults_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMonetaryEquilibrium.ownership_finance_not_always_feasible_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DebtIndependentMonetaryEquilibrium.cited_debt_independence_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebtIndependentMonetaryEquilibrium.cited_debt_independence_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMonetaryEquilibrium.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMonetaryEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtIndependentMonetaryEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

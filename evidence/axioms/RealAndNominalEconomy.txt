@@ -35,7 +35,7 @@
 'RealAndNominalEconomy.nominal_profit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.positive_nominal_rate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.quantity_identity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RealAndNominalEconomy.cited_nominal_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAndNominalEconomy.cited_nominal_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RealAndNominalEconomy.nominal_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -31,6 +31,6 @@
 'IntergenerationalSocialWelfare.unfunded_handover_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalSocialWelfare.environmental_debt_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalSocialWelfare.floor_failure_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'IntergenerationalSocialWelfare.cited_intergenerational_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalSocialWelfare.cited_intergenerational_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalSocialWelfare.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalSocialWelfare.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

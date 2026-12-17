@@ -1,0 +1,5 @@
+'GeneralProduction.general_production_exhaustion_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProduction.factor_shares_not_pinned_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProduction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProduction.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProduction.hray_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

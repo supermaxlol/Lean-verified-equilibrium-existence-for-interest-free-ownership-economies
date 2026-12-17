@@ -3,5 +3,5 @@
 'NestedKernelGeometry.gap_neg_below_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NestedKernelGeometry.gap_zero_at_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NestedKernelGeometry.below_crossover_nested_loses_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NestedKernelGeometry.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NestedKernelGeometry.supplied_bundle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NestedKernelGeometry.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

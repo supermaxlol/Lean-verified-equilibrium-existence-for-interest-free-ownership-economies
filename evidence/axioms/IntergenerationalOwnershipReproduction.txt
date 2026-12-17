@@ -23,7 +23,7 @@
 'IntergenerationalOwnershipReproduction.division_alone_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.equal_transfers_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.persistence_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'IntergenerationalOwnershipReproduction.cited_inheritance_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalOwnershipReproduction.cited_inheritance_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalOwnershipReproduction.dynasty_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,7 +1,3 @@
-'IssuanceSupplyFromSaving.issuance_supply_from_derived_saving_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'IssuanceSupplyFromSaving.grant_regime_settlement_shortfall_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'IssuanceSupplyFromSaving.issuance_supply_at_supplied_saving_identity_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceSupplyFromSaving.grant_regime_settlement_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IssuanceSupplyFromSaving.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

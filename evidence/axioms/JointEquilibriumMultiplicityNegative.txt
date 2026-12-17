@@ -1,7 +1,3 @@
-'JointEquilibriumMultiplicityNegative.joint_multiplicity_negative' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JointEquilibriumMultiplicityNegative.uniqueness_and_canonical_selection_false_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'JointEquilibriumMultiplicityNegative.joint_multiplicity_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointEquilibriumMultiplicityNegative.uniqueness_and_canonical_selection_false_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointEquilibriumMultiplicityNegative.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

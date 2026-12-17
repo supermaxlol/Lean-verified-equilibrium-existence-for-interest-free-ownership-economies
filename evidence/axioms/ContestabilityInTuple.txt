@@ -1,0 +1,5 @@
+'ContestabilityInTuple.contestability_in_tuple_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityInTuple.capture_without_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityInTuple.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityInTuple.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityInTuple.floor_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

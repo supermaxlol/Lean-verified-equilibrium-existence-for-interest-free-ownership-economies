@@ -1,32 +1,13 @@
 'StochasticWorkerOwnerGEPartialDepreciation.StochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticWorkerOwnerGEPartialDepreciation.outPath' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.incomes_exhaust_every_history' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.owner_optimal_pathwise' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.worker_euler_statewise' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.worker_saving_feedback_stochastic' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.saving_share_state_contingent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.precautionary_leg' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.labour_state_contingent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.degenerate_and_independent_regression' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'StochasticWorkerOwnerGEPartialDepreciation.ownership_does_not_insure_wage_risk' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.incomes_exhaust_every_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.owner_optimal_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.worker_euler_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.worker_saving_feedback_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.saving_share_state_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.precautionary_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.labour_state_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.degenerate_and_independent_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.ownership_does_not_insure_wage_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticWorkerOwnerGEPartialDepreciation.taste_above_one_no_household_demand_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

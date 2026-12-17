@@ -33,7 +33,7 @@
 'EndogenousHumanCapital.depreciation_outruns_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.capture_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.ownership_unchanged_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousHumanCapital.cited_human_capital_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousHumanCapital.cited_human_capital_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.witnessCaptureEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousHumanCapital.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'OwnershipSuccessorDerivedKappa.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipSuccessorDerivedKappa.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipSuccessorDerivedKappa.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipSuccessorDerivedKappa.levy_rate_two_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

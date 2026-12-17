@@ -1,16 +1,10 @@
 'EscReplacementAndDistribution.topUp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.esc_net_operating' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.cumulative_net' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EscReplacementAndDistribution.replacement_funded_from_receipts' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EscReplacementAndDistribution.replacement_funded_from_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.sinking_fund_from_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.distributions_only_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.payout_before_reserve_unfunds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EscReplacementAndDistribution.obsolescence_not_covered_by_receipts_reserve' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EscReplacementAndDistribution.deterrence_condition_for_truth' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EscReplacementAndDistribution.obsolescence_not_covered_by_receipts_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscReplacementAndDistribution.deterrence_condition_for_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscReplacementAndDistribution.esc_project_milestone' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,12 +3,8 @@
 'JointDomainCompactConvex.stock_mem_earnedCap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointDomainCompactConvex.unboundedStock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointDomainCompactConvex.unitInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JointDomainCompactConvex.unbounded_investment_no_cap_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JointDomainCompactConvex.joint_domain_compact_convex_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'JointDomainCompactConvex.unbounded_investment_no_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointDomainCompactConvex.joint_domain_compact_convex_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointDomainCompactConvex.constantStock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointDomainCompactConvex.zeroInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointDomainCompactConvex.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

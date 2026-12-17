@@ -1,0 +1,3 @@
+'EquilibriumComputationComplexity.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumComputationComplexity.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumComputationComplexity.hε_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

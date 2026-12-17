@@ -1,0 +1,7 @@
+'GeneralUtilityClass.general_utility_household_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.general_utility_planner_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.crra_and_log_in_general_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.convex_utility_no_supergradient_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralUtilityClass.hsg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'StabilityConvergenceShareOwnershipPrice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.lam_one_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

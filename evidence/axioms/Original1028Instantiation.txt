@@ -1,0 +1,7 @@
+'Original1028Instantiation.original1028_instantiation_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.constant_share_not_owner_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.simplex_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original1028Instantiation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

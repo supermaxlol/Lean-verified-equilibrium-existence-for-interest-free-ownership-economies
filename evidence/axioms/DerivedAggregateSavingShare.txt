@@ -1,7 +1,3 @@
-'DerivedAggregateSavingShare.derived_aggregate_saving_share_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'DerivedAggregateSavingShare.aggregate_share_distribution_dependent_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'DerivedAggregateSavingShare.derived_aggregate_saving_share_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedAggregateSavingShare.aggregate_share_distribution_dependent_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DerivedAggregateSavingShare.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

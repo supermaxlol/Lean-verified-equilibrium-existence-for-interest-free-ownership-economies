@@ -17,13 +17,9 @@
 'OverlapPrimitive.primitive_marginal_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.primitive_allocation_limit_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.primitive_prices_tendsto_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OverlapPrimitive.primitive_all_actual_equilibria_near_reference' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OverlapPrimitive.primitive_all_actual_equilibria_near_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.primitive_global_actual_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.primitive_current_consumption_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.joint_all_primitive_global_actual_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapPrimitive.positive_payoffs_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OverlapPrimitive.positive_joint_all_primitive_global_actual_ball' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OverlapPrimitive.positive_joint_all_primitive_global_actual_ball' depends on axioms: [propext, Classical.choice, Quot.sound]

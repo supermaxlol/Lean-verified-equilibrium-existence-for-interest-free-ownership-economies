@@ -1,7 +1,3 @@
-'RetainedEarningsDistributionJoint.retained_distribution_joint' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'RetainedEarningsDistributionJoint.distribution_above_surplus_no_split_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'RetainedEarningsDistributionJoint.retained_distribution_joint_supplied_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedEarningsDistributionJoint.distribution_above_surplus_no_split_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RetainedEarningsDistributionJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

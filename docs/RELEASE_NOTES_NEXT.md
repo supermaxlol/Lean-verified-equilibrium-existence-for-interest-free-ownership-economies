@@ -888,3 +888,25 @@ All other Priority 4 changes add composition theorems, strengthen witnesses to a
 ## Integration fix round
 
 LabourChoice witness income changed from 0 to 1. The old form was false. AsymptoticStability witness equilibrium changed to zero. The old sphere uniqueness hypothesis was false. TwoHouseholdRate conjuncts gained real annotations. StochasticEconomy gained a DecidableEq instance argument. EmpiricalProtocolGate and ExternalReviewPackage define auditMargin locally. Stage 1614 no longer defines it.
+
+## Final audit and label table
+
+Full CI lake build run 49985339261 on the integrated branch completed
+successfully. Zero errors. Zero formal warnings. No sorryAx.
+Manifest harvested from that build: 1615 modules, 14782 audited
+declarations, latest stage 1781. verify_release PASS.
+check_build_log PASS against that build log.
+
+Stage note labels by top status line: PROVED 538, PARTIAL 670,
+NEGATIVE 33, no top status line 282, total 1523 notes. Labels are
+taken from the notes and Lean. No label was upgraded in integration.
+
+OPEN and PARTIAL stand. Capstones 1656, 1665, 1716, 1728, 1758,
+1769 and 1781 are PARTIAL. Closed-conditional is not earned.
+Kind-2 and kind-3 closure are not claimed. Residuals include dated
+path identification, kappa level beyond scale, binding price in the
+joint tuple, stochastic tuple identification, envelope and
+transversality in-tuple, uniqueness and selection, ballot and
+contestability maintenance, heterogeneity and entry, multi-sector
+stability, and the roughly 32 batch A overclaim rows whose review
+file was unavailable.

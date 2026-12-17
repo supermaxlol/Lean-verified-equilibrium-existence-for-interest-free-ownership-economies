@@ -1,3 +1,3 @@
 'PostWageOwnershipGovernance.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageOwnershipGovernance.majority_owner_decides_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageOwnershipGovernance.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageOwnershipGovernance.headline_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

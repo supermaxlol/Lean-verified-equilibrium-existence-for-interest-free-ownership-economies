@@ -52,7 +52,7 @@
 'OwnershipBasedFinancialIntermediation.common_shock_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipBasedFinancialIntermediation.par_and_liquidity_promise_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipBasedFinancialIntermediation.ownership_based_financial_intermediation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipBasedFinancialIntermediation.cited_intermediation_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipBasedFinancialIntermediation.cited_intermediation_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipBasedFinancialIntermediation.witnessFund' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipBasedFinancialIntermediation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipBasedFinancialIntermediation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

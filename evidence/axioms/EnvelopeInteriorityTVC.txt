@@ -1,0 +1,6 @@
+'EnvelopeInteriorityTVC.crra_marginal_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeInteriorityTVC.crra_euler_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeInteriorityTVC.tvc_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeInteriorityTVC.tvc_unbounded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeInteriorityTVC.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeInteriorityTVC.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

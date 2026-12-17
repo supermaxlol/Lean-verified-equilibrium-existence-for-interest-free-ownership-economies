@@ -30,7 +30,7 @@
 'EndogenousParticipationAndVoting.participantSetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousParticipationAndVoting.dated_participation_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousParticipationAndVoting.EndogenousRuleSteadyState' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousParticipationAndVoting.endogenous_rule_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousParticipationAndVoting.rule_fixed_point_at_supplied_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousParticipationAndVoting.smoothed_rule_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousParticipationAndVoting.pure_fixed_point_may_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousParticipationAndVoting.witnessStatusQuo' depends on axioms: [propext, Classical.choice, Quot.sound]

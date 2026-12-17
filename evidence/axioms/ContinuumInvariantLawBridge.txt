@@ -1,0 +1,4 @@
+'ContinuumInvariantLawBridge.invariant_law_refinement_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumInvariantLawBridge.escaping_no_tightness_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumInvariantLawBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumInvariantLawBridge.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

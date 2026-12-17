@@ -1,7 +1,3 @@
-'PaymentInstrumentAndSettlementEquilibrium.SettlementAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PaymentInstrumentAndSettlementEquilibrium.settlementGap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PaymentInstrumentAndSettlementEquilibrium.unaccounted_issuance_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'PaymentInstrumentAndSettlementEquilibrium.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaymentInstrumentAndSettlementEquilibrium.benefit_below_cost_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaymentInstrumentAndSettlementEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

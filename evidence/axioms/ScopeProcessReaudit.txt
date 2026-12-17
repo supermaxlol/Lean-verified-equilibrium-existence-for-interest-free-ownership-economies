@@ -1,0 +1,7 @@
+'ScopeProcessReaudit.enumeration_complete' does not depend on any axioms
+'ScopeProcessReaudit.scope_process_gate_PARTIAL' does not depend on any axioms
+'ScopeProcessReaudit.partial_of_missing_evidence' does not depend on any axioms
+'ScopeProcessReaudit.silent_drop_NEGATIVE' depends on axioms: [propext]
+'ScopeProcessReaudit.pro_rata_scope_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeProcessReaudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopeProcessReaudit.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

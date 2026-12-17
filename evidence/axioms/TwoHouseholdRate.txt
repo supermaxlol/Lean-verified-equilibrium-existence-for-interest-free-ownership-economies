@@ -1,3 +1,5 @@
+'TwoHouseholdRate.rate_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoHouseholdRate.rate_not_below_one_without_lam_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoHouseholdRate.D_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoHouseholdRate.g_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoHouseholdRate.g_lip' depends on axioms: [propext, Classical.choice, Quot.sound]

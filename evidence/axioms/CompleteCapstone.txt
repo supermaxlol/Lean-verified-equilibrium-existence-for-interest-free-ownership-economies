@@ -1,0 +1,4 @@
+'CompleteCapstone.complete_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteCapstone.not_completeProved_NEGATIVE' does not depend on any axioms
+'CompleteCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteCapstone.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

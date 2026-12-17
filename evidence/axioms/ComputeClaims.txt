@@ -2,5 +2,5 @@
 'ComputeClaims.owner_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeClaims.claims_conserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeClaims.claim_bears_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeClaims.credit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaims.credit_fixed_by_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeClaims.capped_unit_drifts' depends on axioms: [propext, Classical.choice, Quot.sound]

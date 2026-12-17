@@ -1,0 +1,3 @@
+'IssuanceFedByDerivedSaving.issuance_fed_by_derived_saving_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFedByDerivedSaving.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceFedByDerivedSaving.identification_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,8 +4,8 @@
 'ProductiveAssetOntology.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveAssetOntology.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveAssetOntology.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ProductiveAssetOntology.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ProductiveAssetOntology.hdue_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveAssetOntology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveAssetOntology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveAssetOntology.witnessRegister' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveAssetOntology.witnessRegister_valid' depends on axioms: [propext, Classical.choice, Quot.sound]

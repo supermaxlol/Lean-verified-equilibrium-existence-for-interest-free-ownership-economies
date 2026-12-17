@@ -4,9 +4,7 @@
 'ComputeConstitutionalAmendments.applyAmendment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeConstitutionalAmendments.amendment_validity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeConstitutionalAmendments.entrenchment_binds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeConstitutionalAmendments.amendment_under_concentration' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeConstitutionalAmendments.amendment_under_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeConstitutionalAmendments.amendment_cost_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeConstitutionalAmendments.delay_protects_minority' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeConstitutionalAmendments.median_amendment_regression' depends on axioms: [propext, Classical.choice, Quot.sound]

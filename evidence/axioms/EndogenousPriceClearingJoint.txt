@@ -1,7 +1,3 @@
-'EndogenousPriceClearingJoint.endogenous_price_clearing_joint' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'EndogenousPriceClearingJoint.binding_price_not_slack_pin_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EndogenousPriceClearingJoint.endogenous_price_clearing_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousPriceClearingJoint.binding_price_not_slack_pin_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousPriceClearingJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

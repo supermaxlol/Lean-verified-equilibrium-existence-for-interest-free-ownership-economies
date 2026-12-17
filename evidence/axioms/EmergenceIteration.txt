@@ -2,3 +2,6 @@
 'EmergenceIteration.constant_iteration_no_emergence_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EmergenceIteration.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EmergenceIteration.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceIteration.emergenceGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceIteration.emergenceGain_pos_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceIteration.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

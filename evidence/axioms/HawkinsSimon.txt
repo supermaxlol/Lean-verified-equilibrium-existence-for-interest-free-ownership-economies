@@ -1,3 +1,5 @@
+'HawkinsSimon.productive_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HawkinsSimon.unit_coefficient_not_productive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HawkinsSimon.nonneg_of_net_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HawkinsSimon.hawkins_simon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HawkinsSimon.leontief_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

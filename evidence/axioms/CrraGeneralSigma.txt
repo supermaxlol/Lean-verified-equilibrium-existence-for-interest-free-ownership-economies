@@ -1,0 +1,5 @@
+'CrraGeneralSigma.crra_supergradient_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraGeneralSigma.crra_supergradient_nonneg_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraGeneralSigma.sigma_gt_one_fails_at_zero_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraGeneralSigma.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraGeneralSigma.sigma_negative_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

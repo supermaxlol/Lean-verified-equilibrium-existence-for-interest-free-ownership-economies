@@ -1,19 +1,11 @@
 'SuppliedPrimitiveAudit1028.TenComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.tenComponents_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SuppliedPrimitiveAudit1028.supplied_primitives_not_pinned_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SuppliedPrimitiveAudit1028.stationary_intensity_uses_supplied_s' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SuppliedPrimitiveAudit1028.stationary_shares_ordered_by_supplied_kappa' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'SuppliedPrimitiveAudit1028.supplied_primitives_not_pinned_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedPrimitiveAudit1028.stationary_intensity_uses_supplied_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedPrimitiveAudit1028.stationary_shares_ordered_by_supplied_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.share_floor_pos_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.lambda_one_boundary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SuppliedPrimitiveAudit1028.supplied_consistency_can_be_vacuous_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'SuppliedPrimitiveAudit1028.supplied_consistency_can_be_vacuous_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuppliedPrimitiveAudit1028.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

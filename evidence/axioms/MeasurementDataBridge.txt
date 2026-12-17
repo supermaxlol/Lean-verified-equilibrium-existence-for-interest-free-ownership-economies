@@ -1,0 +1,4 @@
+'MeasurementDataBridge.coverage_and_reproduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementDataBridge.gap_positive_iff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementDataBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasurementDataBridge.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

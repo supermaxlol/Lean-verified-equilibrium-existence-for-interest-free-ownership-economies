@@ -1,7 +1,3 @@
-'ContestabilityEquilibriumBoundary.contestability_equilibrium_boundary' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ContestabilityEquilibriumBoundary.capture_without_floor_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ContestabilityEquilibriumBoundary.contestability_equilibrium_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContestabilityEquilibriumBoundary.capture_without_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContestabilityEquilibriumBoundary.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

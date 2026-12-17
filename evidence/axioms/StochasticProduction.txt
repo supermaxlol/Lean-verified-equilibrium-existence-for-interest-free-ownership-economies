@@ -1,3 +1,4 @@
+'StochasticProduction.euler_without_kernel_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProduction.next_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProduction.euler_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProduction.euler_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

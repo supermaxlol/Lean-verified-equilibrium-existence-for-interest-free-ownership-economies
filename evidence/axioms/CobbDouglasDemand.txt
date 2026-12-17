@@ -3,3 +3,5 @@
 'CobbDouglasDemand.demand_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CobbDouglasDemand.demand_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CobbDouglasDemand.demand_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CobbDouglasDemand.witness_demand_budget_and_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CobbDouglasDemand.demand_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

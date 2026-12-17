@@ -28,6 +28,6 @@
 'OperationalIntegrityAndAdversarialResilience.audit_budget_short_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.deterrence_fails_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.all_backups_compromised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OperationalIntegrityAndAdversarialResilience.cited_operational_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalIntegrityAndAdversarialResilience.cited_operational_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperationalIntegrityAndAdversarialResilience.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

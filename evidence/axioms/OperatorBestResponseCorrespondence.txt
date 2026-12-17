@@ -2,18 +2,11 @@
 'OperatorBestResponseCorrespondence.supplyBR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorBestResponseCorrespondence.firmDemandBR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorBestResponseCorrespondence.dispatchBR_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OperatorBestResponseCorrespondence.dispatchBR_identification' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OperatorBestResponseCorrespondence.supplyBR_characterisation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OperatorBestResponseCorrespondence.dispatchBR_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorBestResponseCorrespondence.supplyBR_characterisation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorBestResponseCorrespondence.supplyBR_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OperatorBestResponseCorrespondence.firmDemandBR_singleton_continuous' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OperatorBestResponseCorrespondence.firmDemandBR_singleton_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorBestResponseCorrespondence.firmDemandBR_on_priceBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorBestResponseCorrespondence.strategic_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorBestResponseCorrespondence.supply_not_function' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OperatorBestResponseCorrespondence.demand_no_zero_price_extension' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OperatorBestResponseCorrespondence.demand_no_zero_price_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

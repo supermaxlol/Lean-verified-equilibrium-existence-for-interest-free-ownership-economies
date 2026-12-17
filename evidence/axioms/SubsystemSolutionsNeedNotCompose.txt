@@ -11,10 +11,6 @@
 'SubsystemSolutionsNeedNotCompose.zeroProject' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SubsystemSolutionsNeedNotCompose.zeroBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SubsystemSolutionsNeedNotCompose.zeroSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SubsystemSolutionsNeedNotCompose.subsystem_solutions_need_not_compose_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SubsystemSolutionsNeedNotCompose.stationary_share_obstruction_concrete' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SubsystemSolutionsNeedNotCompose.witness_concrete' does not depend on any axioms
+'SubsystemSolutionsNeedNotCompose.subsystem_solutions_need_not_compose_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubsystemSolutionsNeedNotCompose.stationary_share_obstruction_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubsystemSolutionsNeedNotCompose.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

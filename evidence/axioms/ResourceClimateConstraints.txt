@@ -1,0 +1,5 @@
+'ResourceClimateConstraints.critical_and_carbon_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResourceClimateConstraints.breach_iff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResourceClimateConstraints.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResourceClimateConstraints.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResourceClimateConstraints.extraction_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

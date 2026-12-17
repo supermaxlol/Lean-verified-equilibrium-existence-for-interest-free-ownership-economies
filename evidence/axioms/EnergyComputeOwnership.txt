@@ -11,9 +11,7 @@
 'EnergyComputeOwnership.marketData_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyComputeOwnership.actual_compute_household_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyComputeOwnership.actual_compute_settlement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EnergyComputeOwnership.actual_compute_certificate_market_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'EnergyComputeOwnership.actual_compute_certificate_market_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyComputeOwnership.senior_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyComputeOwnership.junior_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyComputeOwnership.waterfall_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]

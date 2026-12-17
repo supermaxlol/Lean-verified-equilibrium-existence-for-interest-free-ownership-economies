@@ -31,6 +31,6 @@
 'ObservableImplicationsOfOwnershipEconomies.shares_above_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableImplicationsOfOwnershipEconomies.prediction_outside_tolerance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableImplicationsOfOwnershipEconomies.claims_beyond_cover_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ObservableImplicationsOfOwnershipEconomies.cited_observable_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservableImplicationsOfOwnershipEconomies.cited_observable_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableImplicationsOfOwnershipEconomies.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableImplicationsOfOwnershipEconomies.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

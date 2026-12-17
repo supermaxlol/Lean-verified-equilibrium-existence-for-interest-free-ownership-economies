@@ -1,0 +1,6 @@
+'GeneralPriceSystem.general_price_exists_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPriceSystem.general_price_unique_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPriceSystem.no_clearing_below_cost_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPriceSystem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPriceSystem.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPriceSystem.hcapPos_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

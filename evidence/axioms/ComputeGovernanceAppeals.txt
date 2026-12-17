@@ -9,3 +9,4 @@
 'ComputeGovernanceAppeals.recognition_appeal_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceAppeals.appeal_theatre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceAppeals.finality_locks_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceAppeals.amendment_access_appeal_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

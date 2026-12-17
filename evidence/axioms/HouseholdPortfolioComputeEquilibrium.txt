@@ -3,17 +3,9 @@
 'HouseholdPortfolioComputeEquilibrium.compute_return_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPortfolioComputeEquilibrium.portfolio_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPortfolioComputeEquilibrium.euler_portfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HouseholdPortfolioComputeEquilibrium.corner_characterisation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'HouseholdPortfolioComputeEquilibrium.corner_characterisation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPortfolioComputeEquilibrium.allocation_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HouseholdPortfolioComputeEquilibrium.payout_shrinks_compute_allocation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'HouseholdPortfolioComputeEquilibrium.claims_reconcile_portfolio' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'HouseholdPortfolioComputeEquilibrium.payout_shrinks_compute_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdPortfolioComputeEquilibrium.claims_reconcile_portfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPortfolioComputeEquilibrium.stationary_portfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HouseholdPortfolioComputeEquilibrium.supplied_allocation_suboptimal' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'HouseholdPortfolioComputeEquilibrium.supplied_allocation_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]

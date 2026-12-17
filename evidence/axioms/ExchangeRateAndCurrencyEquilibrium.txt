@@ -25,6 +25,6 @@
 'ExchangeRateAndCurrencyEquilibrium.parity_deviation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExchangeRateAndCurrencyEquilibrium.depreciation_deficit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExchangeRateAndCurrencyEquilibrium.band_breach_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ExchangeRateAndCurrencyEquilibrium.cited_currency_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeRateAndCurrencyEquilibrium.cited_currency_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExchangeRateAndCurrencyEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExchangeRateAndCurrencyEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

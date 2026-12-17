@@ -1,3 +1,4 @@
+'FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmEntryExitAndCapacity.FirmCapacityEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmEntryExitAndCapacity.firm_capacity_eq_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmEntryExitAndCapacity.firm_capacity_eq_to_long_run' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,4 +25,3 @@
 'FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmEntryExitAndCapacity.witness_1349' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmEntryExitAndCapacity.witness_1349_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FirmEntryExitAndCapacity.firm_entry_exit_capacity_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

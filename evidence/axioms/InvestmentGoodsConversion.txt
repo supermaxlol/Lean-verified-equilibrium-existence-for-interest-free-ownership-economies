@@ -4,8 +4,6 @@
 'InvestmentGoodsConversion.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGoodsConversion.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGoodsConversion.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InvestmentGoodsConversion.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InvestmentGoodsConversion.hm_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGoodsConversion.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGoodsConversion.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

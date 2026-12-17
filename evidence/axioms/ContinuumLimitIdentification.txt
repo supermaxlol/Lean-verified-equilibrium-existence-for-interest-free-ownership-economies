@@ -1,0 +1,8 @@
+'ContinuumLimitIdentification.continuum_price_afriat_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.continuum_price_unique_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.finite_grid_refinement_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.stationary_selection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.escaping_no_tightness_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumLimitIdentification.hpos_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'ReleaseBridge1665.release_bridge1665_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridge1665.release_bridge_boundary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridge1665.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridge1665.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseBridge1665.gamma_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

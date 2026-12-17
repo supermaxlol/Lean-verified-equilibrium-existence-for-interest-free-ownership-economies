@@ -1,0 +1,6 @@
+'MoneyBankingSettlement.money_price_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyBankingSettlement.settlement_waterfall_total' depends on axioms: [propext, Quot.sound]
+'MoneyBankingSettlement.money_growth_dilutes_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyBankingSettlement.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyBankingSettlement.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyBankingSettlement.balance_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

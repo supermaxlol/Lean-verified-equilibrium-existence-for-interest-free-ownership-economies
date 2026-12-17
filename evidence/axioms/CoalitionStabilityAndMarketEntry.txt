@@ -24,7 +24,7 @@
 'CoalitionStabilityAndMarketEntry.formation_not_stable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoalitionStabilityAndMarketEntry.profitable_entry_dilutes_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoalitionStabilityAndMarketEntry.coalition_stability_and_market_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CoalitionStabilityAndMarketEntry.cited_coalition_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionStabilityAndMarketEntry.cited_coalition_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoalitionStabilityAndMarketEntry.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoalitionStabilityAndMarketEntry.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoalitionStabilityAndMarketEntry.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

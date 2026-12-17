@@ -1,0 +1,5 @@
+'ESCCanonicalJoin.esc_canonical_join_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCCanonicalJoin.escrow_not_reserve_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCCanonicalJoin.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCCanonicalJoin.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCCanonicalJoin.reserve_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'GeneralityGate.generality_gate_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralityGate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralityGate.unconditional_generality_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralityGate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

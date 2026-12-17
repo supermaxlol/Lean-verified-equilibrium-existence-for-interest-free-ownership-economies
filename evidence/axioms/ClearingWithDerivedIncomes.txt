@@ -1,0 +1,8 @@
+'ClearingWithDerivedIncomes.clearing_with_derived_incomes_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.binding_price_not_slack_pin_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.witnessPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.witnessPar_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearingWithDerivedIncomes.claim_qty_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

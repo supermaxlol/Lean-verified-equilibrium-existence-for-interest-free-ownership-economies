@@ -31,6 +31,6 @@
 'InstitutionalEconomicEvidenceDataset.complete_incomplete_above_included_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalEconomicEvidenceDataset.duplicate_double_count_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalEconomicEvidenceDataset.reproduction_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalEconomicEvidenceDataset.cited_dataset_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalEconomicEvidenceDataset.cited_dataset_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalEconomicEvidenceDataset.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalEconomicEvidenceDataset.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

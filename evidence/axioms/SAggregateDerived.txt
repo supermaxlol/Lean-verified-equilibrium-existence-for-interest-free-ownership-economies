@@ -1,0 +1,6 @@
+'SAggregateDerived.derivedS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAggregateDerived.s_aggregate_derived_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAggregateDerived.derivedS_distribution_dependent_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAggregateDerived.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAggregateDerived.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAggregateDerived.simplex_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

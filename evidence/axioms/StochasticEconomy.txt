@@ -11,3 +11,6 @@
 'StochasticEconomy.markov_history_744' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticEconomy.bellman_contraction_739' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticEconomy.pro_rata_rule_436' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.stochastic_kernel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.expect_const_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticEconomy.two_step_expect_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

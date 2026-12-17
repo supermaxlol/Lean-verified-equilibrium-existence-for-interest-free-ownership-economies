@@ -1,3 +1,5 @@
+'NoArbitrageIssue.no_arbitrage_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoArbitrageIssue.below_price_not_profitable_without_lam_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoArbitrageIssue.unitValue_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoArbitrageIssue.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoArbitrageIssue.noArb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

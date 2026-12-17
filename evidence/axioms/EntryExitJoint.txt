@@ -1,0 +1,5 @@
+'EntryExitJoint.entry_exit_joint_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryExitJoint.active_set_not_pinned_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryExitJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryExitJoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntryExitJoint.salvage_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

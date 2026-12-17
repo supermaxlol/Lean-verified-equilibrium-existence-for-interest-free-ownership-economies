@@ -4,8 +4,6 @@
 'ProductiveCapacityConstraints.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveCapacityConstraints.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveCapacityConstraints.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ProductiveCapacityConstraints.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ProductiveCapacityConstraints.hK0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveCapacityConstraints.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveCapacityConstraints.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

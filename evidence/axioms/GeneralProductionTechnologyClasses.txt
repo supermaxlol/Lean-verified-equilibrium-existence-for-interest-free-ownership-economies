@@ -1,8 +1,3 @@
-'GeneralProductionTechnologyClasses.technologyMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GeneralProductionTechnologyClasses.technologyMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GeneralProductionTechnologyClasses.general_production_technology_classes' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'GeneralProductionTechnologyClasses.general_production_technology_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralProductionTechnologyClasses.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProductionTechnologyClasses.wrong_marginal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

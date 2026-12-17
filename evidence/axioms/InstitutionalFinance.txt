@@ -1,3 +1,6 @@
 'InstitutionalFinance.institutional_finance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalFinance.settlement_finances_issuance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalFinance.recognition_not_truth_1069' depends on axioms: [propext, Quot.sound]
+'InstitutionalFinance.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalFinance.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalFinance.settlement_finances_issuance_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalFinance.settlement_identity_needed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

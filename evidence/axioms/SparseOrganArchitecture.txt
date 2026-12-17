@@ -2,8 +2,6 @@
 'SparseOrganArchitecture.sparseScore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SparseOrganArchitecture.sparse_score_memory_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SparseOrganArchitecture.sparse_score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SparseOrganArchitecture.memory_weight_no_contribution_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SparseOrganArchitecture.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseOrganArchitecture.memory_weight_no_contribution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseOrganArchitecture.supplied_bundle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SparseOrganArchitecture.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

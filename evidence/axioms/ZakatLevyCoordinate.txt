@@ -1,0 +1,7 @@
+'ZakatLevyCoordinate.zakat_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.zakat_share_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.zakat_funds_grant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.zakat_does_not_equalise_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZakatLevyCoordinate.simplex_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

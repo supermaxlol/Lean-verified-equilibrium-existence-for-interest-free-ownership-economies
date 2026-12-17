@@ -1,0 +1,5 @@
+'ForeignInterestArbitrage.inflow_offset_by_repatriation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeignInterestArbitrage.inflow_without_offset_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeignInterestArbitrage.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeignInterestArbitrage.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeignInterestArbitrage.offset_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

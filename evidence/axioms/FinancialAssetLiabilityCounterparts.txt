@@ -1,7 +1,3 @@
-'FinancialAssetLiabilityCounterparts.CounterpartSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialAssetLiabilityCounterparts.netWorth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialAssetLiabilityCounterparts.liabilities_exceed_assets_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'FinancialAssetLiabilityCounterparts.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialAssetLiabilityCounterparts.value_equation_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialAssetLiabilityCounterparts.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

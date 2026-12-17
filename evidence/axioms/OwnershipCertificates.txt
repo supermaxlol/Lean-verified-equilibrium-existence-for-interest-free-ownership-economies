@@ -25,7 +25,5 @@
 'OwnershipCertificates.quote_market_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipCertificates.scaled_response_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipCertificates.certificate_unique_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipCertificates.nearby_certificate_boundary_exists_unique' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OwnershipCertificates.nearby_certificate_boundary_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipCertificates.actual_certificate_boundary_response' depends on axioms: [propext, Classical.choice, Quot.sound]

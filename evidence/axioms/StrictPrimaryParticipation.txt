@@ -4,9 +4,7 @@
 'StrictPrimaryParticipation.subscriber_strict_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPrimaryParticipation.some_subscriber_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPrimaryParticipation.strict_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrictPrimaryParticipation.original_fixture_issuer_indifferent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'StrictPrimaryParticipation.original_fixture_issuer_indifferent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashflowStressReserve.safe_iff_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashflowStressReserve.stress_preserves_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashflowStressReserve.buffer_stress_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

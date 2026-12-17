@@ -2,15 +2,11 @@
 'UnequalPatienceComputeVoting.toRepeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.patientSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.patience_path' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UnequalPatienceComputeVoting.concentration_under_retaken_vote' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'UnequalPatienceComputeVoting.concentration_under_retaken_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.eventual_rule_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.grant_floor_protects_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.feedback_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.equal_patience_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.captured_rule_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeVoting.patience_captures_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UnequalPatienceComputeVoting.no_interior_governance_steady_state' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'UnequalPatienceComputeVoting.no_interior_governance_steady_state' depends on axioms: [propext, Classical.choice, Quot.sound]

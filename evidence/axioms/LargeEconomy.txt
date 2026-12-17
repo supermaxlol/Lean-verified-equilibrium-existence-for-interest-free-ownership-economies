@@ -2,3 +2,6 @@
 'LargeEconomy.holder_share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeEconomy.saver_share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeEconomy.floor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeEconomy.holder_share_falls_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeEconomy.holder_share_falls_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeEconomy.holder_share_falls_factor_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

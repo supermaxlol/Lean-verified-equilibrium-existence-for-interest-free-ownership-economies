@@ -3,3 +3,6 @@
 'LabourChoice.foc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourChoice.cons_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourChoice.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.labour_choice_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.lstar_mem_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourChoice.optimal_foc_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

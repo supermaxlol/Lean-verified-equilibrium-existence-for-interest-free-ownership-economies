@@ -1,0 +1,3 @@
+'UniquenessConditionsJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessConditionsJoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessConditionsJoint.euler_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

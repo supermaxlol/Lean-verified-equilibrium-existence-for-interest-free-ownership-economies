@@ -5,7 +5,7 @@ We proved that it can, and a computer checked every step.**
 
 ## Where we stand (v2.34, Stages up to 1781)
 
-Release v2.34 (Stages up to 1781) has 1,615 Lean modules and 14,358 audited declarations,
+Release v2.34 (Stages up to 1781) has 1,615 Lean modules and 14,782 audited declarations,
 verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
 modules.
 
@@ -91,7 +91,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.34 has 1,615 Lean modules and 14,358 audited results, each resting only on
+- **Scale.** Release v2.34 has 1,615 Lean modules and 14,782 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -148,7 +148,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.34 has 1,615 Lean modules and 14,358 audited
+- **Every step is machine-checked.** Release v2.34 has 1,615 Lean modules and 14,782 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

@@ -1,6 +1,3 @@
-'TEERFailureAndBoundaryAtlas.atlasMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TEERFailureAndBoundaryAtlas.atlasMargin_below_required_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'TEERFailureAndBoundaryAtlas.teer_failure_and_boundary_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TEERFailureAndBoundaryAtlas.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEERFailureAndBoundaryAtlas.all_legs_hold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

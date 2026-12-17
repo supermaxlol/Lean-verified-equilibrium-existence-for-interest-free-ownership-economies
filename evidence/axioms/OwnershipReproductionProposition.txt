@@ -1,8 +1,6 @@
 'OwnershipReproductionProposition.shareNext' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipReproductionProposition.equal_share_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipReproductionProposition.gap_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipReproductionProposition.zero_rate_persists_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OwnershipReproductionProposition.zero_rate_persists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipReproductionProposition.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipReproductionProposition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

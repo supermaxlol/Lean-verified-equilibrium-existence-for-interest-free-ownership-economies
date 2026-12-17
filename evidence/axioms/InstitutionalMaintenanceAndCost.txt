@@ -1,10 +1,3 @@
-'InstitutionalMaintenanceAndCost.InstitutionalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalMaintenanceAndCost.budgetResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalMaintenanceAndCost.budgetResidual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalMaintenanceAndCost.costs_le_of_residual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalMaintenanceAndCost.budgetResidual_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalMaintenanceAndCost.maintenance_unfunded_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'InstitutionalMaintenanceAndCost.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalMaintenanceAndCost.audit_budget_threshold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalMaintenanceAndCost.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'ReturnsGeneratedNotSupplied.returns_generated_not_supplied_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.wage_rent_bills_do_not_exhaust_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.witnessPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.witnessPar_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnsGeneratedNotSupplied.compute_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

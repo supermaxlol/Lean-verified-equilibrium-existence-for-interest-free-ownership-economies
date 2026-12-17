@@ -1,8 +1,9 @@
 'LedgerContestability.doorTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedgerContestability.contest_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedgerContestability.door_total_mono_contest' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LedgerContestability.five_doors_no_contest_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedgerContestability.contest_le_total_recognise_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedgerContestability.ledger_contestability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedgerContestability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedgerContestability.contestDoorOfSettlement' does not depend on any axioms
 'LedgerContestability.contest_door_eq_obligation' does not depend on any axioms
+'LedgerContestability.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

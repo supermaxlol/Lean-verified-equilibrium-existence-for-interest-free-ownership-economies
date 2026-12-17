@@ -1,7 +1,3 @@
-'HeterogeneousPatienceHouseholdClosure.heterogeneous_patience_household_bridge' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'HeterogeneousPatienceHouseholdClosure.no_interior_stationary_representative_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'HeterogeneousPatienceHouseholdClosure.heterogeneous_patience_household_bridge_supplied_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousPatienceHouseholdClosure.no_interior_stationary_representative_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousPatienceHouseholdClosure.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

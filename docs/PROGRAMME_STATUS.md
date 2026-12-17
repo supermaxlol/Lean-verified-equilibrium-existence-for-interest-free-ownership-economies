@@ -1,7 +1,7 @@
 # What has been constructed, proved and tested
 
 As of 17 December 2026. Release v2.34 (Stages up to 1781) has 1,615 Lean modules and
-14,358 audited declarations, verified by a fresh CI build of the whole library with
+14,782 audited declarations, verified by a fresh CI build of the whole library with
 0 errors and 0 warnings in formal modules. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
 updated here for release status and totals; the stage table further down summarises
@@ -71,7 +71,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.34 has 1,615 Lean modules and 14,358 audited results, each resting
+- **Scale.** Release v2.34 has 1,615 Lean modules and 14,782 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

@@ -1,0 +1,8 @@
+'ClosureCapstone.closure_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.witnessStochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCapstone.simplex_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

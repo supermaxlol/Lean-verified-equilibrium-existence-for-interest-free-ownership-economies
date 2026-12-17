@@ -28,6 +28,6 @@
 'SystemicCrisisAndContagion.local_solvency_not_system_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.solvent_but_illiquid_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.reserve_pool_aggregate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SystemicCrisisAndContagion.cited_contagion_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SystemicCrisisAndContagion.cited_contagion_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

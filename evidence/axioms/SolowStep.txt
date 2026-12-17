@@ -4,3 +4,6 @@
 'SolowStep.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowStep.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowStep.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.solow_step_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.grow_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowStep.fixed_grow_shrink_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

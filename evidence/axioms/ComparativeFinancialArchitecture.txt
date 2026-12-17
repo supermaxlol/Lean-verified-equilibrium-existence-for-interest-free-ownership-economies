@@ -30,6 +30,6 @@
 'ComparativeFinancialArchitecture.mixed_weight_outside_unit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.claims_beyond_cover_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.output_gain_with_loss_tradeoff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeFinancialArchitecture.cited_architecture_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeFinancialArchitecture.cited_architecture_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeFinancialArchitecture.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

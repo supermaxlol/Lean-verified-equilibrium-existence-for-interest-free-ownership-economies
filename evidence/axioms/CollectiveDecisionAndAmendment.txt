@@ -1,5 +1,5 @@
-'CollectiveDecisionAndAmendment.AmendmentVote' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollectiveDecisionAndAmendment.amendmentMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollectiveDecisionAndAmendment.support_below_quota_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollectiveDecisionAndAmendment.witnessMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollectiveDecisionAndAmendment.badMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollectiveDecisionAndAmendment.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollectiveDecisionAndAmendment.menu_membership_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollectiveDecisionAndAmendment.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

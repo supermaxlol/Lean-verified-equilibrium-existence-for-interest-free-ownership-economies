@@ -4,8 +4,6 @@
 'TwoSectorProductionTechnology.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSectorProductionTechnology.slack_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSectorProductionTechnology.slack_nonneg_of_due_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoSectorProductionTechnology.positive_total_negative_slack_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'TwoSectorProductionTechnology.hlink_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSectorProductionTechnology.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSectorProductionTechnology.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

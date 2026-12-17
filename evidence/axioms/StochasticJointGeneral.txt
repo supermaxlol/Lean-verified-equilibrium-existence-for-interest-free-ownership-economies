@@ -1,0 +1,3 @@
+'StochasticJointGeneral.stochastic_joint_general_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticJointGeneral.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticJointGeneral.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

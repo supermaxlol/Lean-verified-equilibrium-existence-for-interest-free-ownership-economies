@@ -1,0 +1,4 @@
+'ClosureGateObstruction.TenComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureGateObstruction.closure_gate_obstruction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureGateObstruction.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureGateObstruction.second_type_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

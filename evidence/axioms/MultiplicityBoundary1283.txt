@@ -1,0 +1,5 @@
+'MultiplicityBoundary1283.multiplicity_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicityBoundary1283.curvature_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicityBoundary1283.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicityBoundary1283.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicityBoundary1283.sigma_one_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

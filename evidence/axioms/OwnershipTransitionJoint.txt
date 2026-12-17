@@ -1,5 +1,3 @@
 'OwnershipTransitionJoint.next_distribution_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipTransitionJoint.zero_issuance_no_equal_part_floor_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'OwnershipTransitionJoint.levy_above_one_floor_fails_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipTransitionJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

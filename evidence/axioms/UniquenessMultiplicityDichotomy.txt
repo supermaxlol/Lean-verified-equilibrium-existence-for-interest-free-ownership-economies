@@ -1,0 +1,2 @@
+'UniquenessMultiplicityDichotomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessMultiplicityDichotomy.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,7 +30,7 @@
 'PriceLevelAndInflationDynamics.anchor_conflict_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.fixed_money_is_not_fixed_price_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.adjustment_overshoot_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PriceLevelAndInflationDynamics.cited_price_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceLevelAndInflationDynamics.cited_price_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceLevelAndInflationDynamics.price_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'BallotRetainedContestability.grant_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotRetainedContestability.no_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotRetainedContestability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotRetainedContestability.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'TransversalityDerived.transversality_derived_on_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalityDerived.bubble_without_tvc_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalityDerived.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

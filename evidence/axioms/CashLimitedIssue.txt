@@ -1,3 +1,5 @@
+'CashLimitedIssue.cash_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CashLimitedIssue.no_buyer_gain_without_sold_fraction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashLimitedIssue.unitValue_sub_unitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashLimitedIssue.buyerGain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CashLimitedIssue.cash_enough' depends on axioms: [propext, Classical.choice, Quot.sound]

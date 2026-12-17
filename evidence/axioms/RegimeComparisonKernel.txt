@@ -1,8 +1,6 @@
 'RegimeComparisonKernel.RegimeMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonKernel.weakestRegimeMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonKernel.ownershipAdvantage' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RegimeComparisonKernel.ownership_positive_weakest_negative_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'RegimeComparisonKernel.ownership_positive_weakest_negative_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RegimeComparisonKernel.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonKernel.supplied_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]

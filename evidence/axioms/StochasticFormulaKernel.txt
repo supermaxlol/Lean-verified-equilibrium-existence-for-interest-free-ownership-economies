@@ -1,3 +1,7 @@
-'StochasticFormulaKernel.survival_decays_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.stochastic_scalar_phalf_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticFormulaKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticFormulaKernel.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.survivalProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.expectedBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.stochastic_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFormulaKernel.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

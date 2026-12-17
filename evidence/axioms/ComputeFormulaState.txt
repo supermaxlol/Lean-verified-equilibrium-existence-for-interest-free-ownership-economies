@@ -2,3 +2,5 @@
 'ComputeFormulaState.compute_minority_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFormulaState.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFormulaState.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFormulaState.half_le_computeShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFormulaState.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

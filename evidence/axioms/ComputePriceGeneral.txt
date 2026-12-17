@@ -1,0 +1,6 @@
+'ComputePriceGeneral.compute_price_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputePriceGeneral.scarcity_price_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputePriceGeneral.pin_not_general_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputePriceGeneral.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputePriceGeneral.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputePriceGeneral.capacity_one_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'ComplexityImplementation.certified_bounds_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityImplementation.bisection_width_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityImplementation.width_positive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityImplementation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityImplementation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityImplementation.hup_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

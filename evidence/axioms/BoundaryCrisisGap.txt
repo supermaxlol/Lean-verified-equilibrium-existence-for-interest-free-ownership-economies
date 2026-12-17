@@ -3,7 +3,8 @@
 'BoundaryCrisisGap.gap_disjoint_kernel' does not depend on any axioms
 'BoundaryCrisisGap.gap_empty_of_subset' depends on axioms: [propext, Quot.sound]
 'BoundaryCrisisGap.practical_not_kernel_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BoundaryCrisisGap.boundary_crisis_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCrisisGap.crisis_gap_unfolding_and_kernel_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryCrisisGap.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryCrisisGap.crisisGapOfKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryCrisisGap.crisis_gap_disjoint_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCrisisGap.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

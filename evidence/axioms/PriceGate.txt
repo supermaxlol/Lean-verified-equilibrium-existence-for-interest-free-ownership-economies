@@ -1,0 +1,5 @@
+'PriceGate.m48_gate_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceGate.gate_residuals_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceGate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceGate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceGate.speed_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

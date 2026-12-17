@@ -1,0 +1,5 @@
+'JointExistenceKernel.joint_existence_kernel_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExistenceKernel.feasible_not_selected_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExistenceKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExistenceKernel.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointExistenceKernel.kernel_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

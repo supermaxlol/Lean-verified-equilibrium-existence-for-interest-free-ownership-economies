@@ -1,0 +1,5 @@
+'Scarcity1320Compose.scarcity_clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scarcity1320Compose.no_clearing_below_cost_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scarcity1320Compose.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scarcity1320Compose.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scarcity1320Compose.capacity_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

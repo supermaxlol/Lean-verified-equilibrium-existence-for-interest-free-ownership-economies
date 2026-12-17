@@ -1,7 +1,3 @@
-'InstitutionalCaptureAndEntrenchment.CapturePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalCaptureAndEntrenchment.captureMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalCaptureAndEntrenchment.contestability_blocks_capture_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'InstitutionalCaptureAndEntrenchment.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalCaptureAndEntrenchment.share_floor_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalCaptureAndEntrenchment.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

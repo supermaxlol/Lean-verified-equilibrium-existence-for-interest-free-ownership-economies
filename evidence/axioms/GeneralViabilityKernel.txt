@@ -1,0 +1,5 @@
+'GeneralViabilityKernel.general_viability_kernel_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralViabilityKernel.feasible_not_viable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralViabilityKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralViabilityKernel.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralViabilityKernel.hS_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

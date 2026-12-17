@@ -1,0 +1,7 @@
+'EstimatorConsistencyBridge.exact_recovery_at_nonzero_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.weak_identification_rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.tolerance_widens_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.falsifier_leg_1664' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EstimatorConsistencyBridge.hfactor_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

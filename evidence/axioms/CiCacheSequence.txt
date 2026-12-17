@@ -1,0 +1,5 @@
+'CiCacheSequence.ci_cache_sequence_PARTIAL' depends on axioms: [propext]
+'CiCacheSequence.lakefile_only_NEGATIVE' does not depend on any axioms
+'CiCacheSequence.witness_concrete' does not depend on any axioms
+'CiCacheSequence.headline_witness' depends on axioms: [propext]
+'CiCacheSequence.hgate_drop_NEGATIVE' depends on axioms: [propext]

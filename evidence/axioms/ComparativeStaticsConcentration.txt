@@ -9,11 +9,7 @@
 'ComparativeStaticsConcentration.lenderSharePath_zero_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.lenderSharePath_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.floor_caps_static' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsConcentration.observable_topShare_mono_gap' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComparativeStaticsConcentration.observable_topShare_mono_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.concentration_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsConcentration.concentration_not_debt_signature' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComparativeStaticsConcentration.concentration_not_debt_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.concentration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

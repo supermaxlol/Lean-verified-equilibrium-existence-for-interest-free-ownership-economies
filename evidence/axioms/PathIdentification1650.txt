@@ -1,0 +1,8 @@
+'PathIdentification1650.path_identification1650_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.constant_share_not_owner_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.witnessEconomy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.witnessEconomy_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentification1650.initial_capital_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

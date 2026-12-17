@@ -2,8 +2,6 @@
 'ValuationDetachment.detachment_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ValuationDetachment.detachment_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ValuationDetachment.detachment_mono_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ValuationDetachment.positive_valuation_negative_detachment_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ValuationDetachment.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuationDetachment.positive_valuation_negative_detachment_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuationDetachment.supplied_bundle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ValuationDetachment.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

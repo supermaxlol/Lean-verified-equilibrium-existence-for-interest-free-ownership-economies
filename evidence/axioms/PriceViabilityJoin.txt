@@ -1,0 +1,5 @@
+'PriceViabilityJoin.price_viability_join_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceViabilityJoin.feasible_not_viable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceViabilityJoin.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceViabilityJoin.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceViabilityJoin.capacity_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'IdentificationSupergradientGate.m47_gate_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentificationSupergradientGate.gate_residuals_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentificationSupergradientGate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentificationSupergradientGate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

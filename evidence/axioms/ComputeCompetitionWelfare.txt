@@ -9,3 +9,4 @@
 'ComputeCompetitionWelfare.competition_funds_replacement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCompetitionWelfare.scarcity_rent_survives_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCompetitionWelfare.competition_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCompetitionWelfare.reversed_class_values_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

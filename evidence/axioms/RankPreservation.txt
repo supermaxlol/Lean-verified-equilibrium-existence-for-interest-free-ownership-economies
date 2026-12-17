@@ -1,3 +1,5 @@
+'RankPreservation.rank_witness_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPreservation.patience_order_without_simplex_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RankPreservation.issue_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RankPreservation.patience_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RankPreservation.jointStep_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

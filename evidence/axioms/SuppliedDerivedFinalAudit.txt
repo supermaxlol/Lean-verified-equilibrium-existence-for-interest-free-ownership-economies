@@ -1,0 +1,5 @@
+'SuppliedDerivedFinalAudit.supplied_derived_final_audit_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedFinalAudit.constant_share_not_owner_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedFinalAudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedFinalAudit.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedFinalAudit.ratio_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

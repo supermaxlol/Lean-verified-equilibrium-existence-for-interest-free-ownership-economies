@@ -1,3 +1,4 @@
-'GovernanceFormulaKernel.enlarged_menu_still_missing_NEGATIVE' depends on axioms: [propext]
+'GovernanceFormulaKernel.menu_transport_subset_necessary_NEGATIVE' depends on axioms: [propext]
 'GovernanceFormulaKernel.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceFormulaKernel.bridge_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceFormulaKernel.feasible_transport' does not depend on any axioms

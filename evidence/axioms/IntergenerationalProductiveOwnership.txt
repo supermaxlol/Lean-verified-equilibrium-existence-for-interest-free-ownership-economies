@@ -1,15 +1,7 @@
 'IntergenerationalProductiveOwnership.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'IntergenerationalProductiveOwnership.inheritance_preserves_total' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'IntergenerationalProductiveOwnership.inheritance_preserves_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalProductiveOwnership.heir_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
-'IntergenerationalProductiveOwnership.dilution_over_generations' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'IntergenerationalProductiveOwnership.more_heirs_smaller_share' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'IntergenerationalProductiveOwnership.no_inheritance_no_share_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'IntergenerationalProductiveOwnership.dilution_over_generations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalProductiveOwnership.more_heirs_smaller_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntergenerationalProductiveOwnership.no_inheritance_no_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntergenerationalProductiveOwnership.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

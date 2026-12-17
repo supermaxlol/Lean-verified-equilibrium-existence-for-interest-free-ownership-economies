@@ -20,7 +20,7 @@
 'LifecycleHouseholdEconomy.consumption_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.labour_lifecycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.dividend_sustains_retirement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LifecycleHouseholdEconomy.cited_household_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifecycleHouseholdEconomy.cited_household_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.dilution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.borrowing_constraint_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LifecycleHouseholdEconomy.retirement_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

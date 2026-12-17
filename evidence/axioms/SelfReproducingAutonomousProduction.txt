@@ -1,7 +1,5 @@
 'SelfReproducingAutonomousProduction.headline_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfReproducingAutonomousProduction.steady_state_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SelfReproducingAutonomousProduction.steady_state_requires_threshold' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'SelfReproducingAutonomousProduction.steady_state_requires_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfReproducingAutonomousProduction.threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfReproducingAutonomousProduction.witness_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

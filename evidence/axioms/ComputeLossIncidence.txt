@@ -10,6 +10,4 @@
 'ComputeLossIncidence.rationing_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeLossIncidence.reserve_incidence_intertemporal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeLossIncidence.incidence_not_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeLossIncidence.equal_expected_incidence_not_equal_risk' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ComputeLossIncidence.equal_expected_incidence_not_equal_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

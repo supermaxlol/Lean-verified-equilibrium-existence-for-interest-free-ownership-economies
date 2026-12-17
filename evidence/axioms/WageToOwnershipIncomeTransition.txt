@@ -6,12 +6,8 @@
 'WageToOwnershipIncomeTransition.income_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WageToOwnershipIncomeTransition.income_tendsto_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WageToOwnershipIncomeTransition.full_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WageToOwnershipIncomeTransition.wage_to_ownership_income_transition' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'WageToOwnershipIncomeTransition.partial_replacement_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'WageToOwnershipIncomeTransition.wage_to_ownership_income_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WageToOwnershipIncomeTransition.partial_replacement_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WageToOwnershipIncomeTransition.assetless_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WageToOwnershipIncomeTransition.witnessSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WageToOwnershipIncomeTransition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

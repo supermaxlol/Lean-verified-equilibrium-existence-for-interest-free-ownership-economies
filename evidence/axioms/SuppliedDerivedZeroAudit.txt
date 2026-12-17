@@ -1,0 +1,4 @@
+'SuppliedDerivedZeroAudit.supplied_derived_zero_audit_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedZeroAudit.not_all_derived_NEGATIVE' does not depend on any axioms
+'SuppliedDerivedZeroAudit.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedDerivedZeroAudit.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

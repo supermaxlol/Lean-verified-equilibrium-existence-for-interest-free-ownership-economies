@@ -1,6 +1,7 @@
 'MeaningValuation.meaningValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeaningValuation.meaning_zero_of_no_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeaningValuation.meaning_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MeaningValuation.info_without_receiver_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeaningValuation.meaning_nonneg_receiver_necessary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeaningValuation.meaning_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeaningValuation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeaningValuation.bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

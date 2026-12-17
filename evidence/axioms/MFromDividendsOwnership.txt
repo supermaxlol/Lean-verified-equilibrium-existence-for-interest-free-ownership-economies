@@ -1,0 +1,7 @@
+'MFromDividendsOwnership.derivedM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.m_from_dividends_ownership_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.witnessPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFromDividendsOwnership.share_sum_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

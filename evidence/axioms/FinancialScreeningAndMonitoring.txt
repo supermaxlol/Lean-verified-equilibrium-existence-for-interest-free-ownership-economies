@@ -37,7 +37,7 @@
 'FinancialScreeningAndMonitoring.screening_errors_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.costly_screening_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.monitoring_limits_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FinancialScreeningAndMonitoring.cited_screening_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancialScreeningAndMonitoring.cited_screening_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.witnessScreening' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancialScreeningAndMonitoring.exclusion_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
