@@ -22,3 +22,7 @@ is the equal grant (Stage 887).
 ## Not claimed
 
 Borrowing to bid; bidders who differ in cash or in value estimates.
+
+## Batch H 600 to 899
+
+cash_witness_composition applies cash_short_buyers_gain, cash_short_holders_lose and cash_enough at cash 1 / 2 and cash 2. no_buyer_gain_without_sold_fraction_NEGATIVE drops positive sold fraction in the same model.

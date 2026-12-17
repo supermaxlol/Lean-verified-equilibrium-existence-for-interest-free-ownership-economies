@@ -23,3 +23,7 @@ The equivalence follows the statement in Trinh, Le-Phan and Ahn, *The networked 
 ## Not claimed
 
 - The other items of the cited equivalence list (spectral radius, leading principal minors).
+
+## Batch H 600 to 899
+
+productive_witness_composition applies leontief_unique and price_unique at the one-good coefficient 1 / 2 matrix. unit_coefficient_not_productive_NEGATIVE drops productivity at coefficient 1 in the same model.

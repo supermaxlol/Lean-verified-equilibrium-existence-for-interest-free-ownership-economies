@@ -1,5 +1,7 @@
 # Stage 770 — CRRAContinuous: CRRA saver with a continuous shock distribution
 
+Status: PROVED
+
 File: [`formal/CRRAContinuous.lean`](../../formal/CRRAContinuous.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `CRRAContinuous` (imports `CRRAValueIteration`). Partly closes the "continuous shock

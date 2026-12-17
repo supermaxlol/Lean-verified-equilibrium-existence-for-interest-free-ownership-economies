@@ -1,5 +1,7 @@
 # Stage 777 — ScrapIdle: scrapping idle units
 
+Status: PROVED
+
 File: [`formal/ScrapIdle.lean`](../../formal/ScrapIdle.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `OperatingCost`.

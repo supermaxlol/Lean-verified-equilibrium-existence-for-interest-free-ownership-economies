@@ -17,3 +17,7 @@ the speeds of the two fixed rules `λ_lo` and `λ̄`.
 ## Not claimed
 
 Convergence when `λ_k → 1`; the path then may or may not converge, depending on how fast.
+
+## Batch H 600 to 899
+
+varying_witness_composition applies varying_converges and gap_upper for two households at sold fraction 1 / 2. gap_persists_at_lam_one_NEGATIVE drops hi < 1 in the same varying-rule model.

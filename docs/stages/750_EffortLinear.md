@@ -32,3 +32,7 @@ So the within-period consistent m of 704/714 is not an informative object in the
 monotone in `m` and payoffs are nondecreasing in the voted profile, the valuation is monotone, and a least and a
 greatest consistent value exist (`vote_effort_select`). If instead the vote cuts owner payoff as `m` rises,
 monotonicity fails (`vote_not_mono`, NEGATIVE: valuation `m(1 − m)`).
+
+## Batch H 600 to 899
+
+knife_edge_witness_composition applies val_fixed_iff, val_eq and val_mono on the knife edge. nonzero_value_not_fixed_off_knife_edge_NEGATIVE drops the knife-edge equality in the same model.

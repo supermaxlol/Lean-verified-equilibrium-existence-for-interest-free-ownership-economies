@@ -24,3 +24,7 @@ The 817 statement takes an allocation `x` that is at least as good as every feas
 
 - 817 is unchanged; this stage restates it with the feasibility conditions explicit.
 - The energy project is not yet connected to the 818–823 fund constitution (contributions, claims, reserve).
+
+## Batch H 600 to 899
+
+feasible_witness_composition applies feasible_fund_equilibrium at one use and one member and exports the feasible optimal allocation and share legs. share_above_one_without_receipt_bound_NEGATIVE drops Q <= M in the same parameters.

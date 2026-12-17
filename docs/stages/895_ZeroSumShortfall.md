@@ -19,3 +19,7 @@ grant. At any price `p`:
 ## Not claimed
 
 Any welfare ranking of transfers. The model has no output, so a transfer is all a price can do here.
+
+## Batch H 600 to 899
+
+transfer_witness_composition applies holders_loss_eq_buyer_gain, buyerGain_zero_iff and overpay_loss. gain_nonzero_off_no_arbitrage_price_NEGATIVE drops the price equality in the same model.

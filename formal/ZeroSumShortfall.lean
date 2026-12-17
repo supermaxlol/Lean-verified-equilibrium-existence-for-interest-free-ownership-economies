@@ -71,6 +71,42 @@ theorem overpay_loss (V0 γ lam p : ℝ) (hγ : 0 < γ) (hl : 0 < lam) (hl1 : la
   apply div_neg_of_neg_of_pos _ (by linarith)
   exact mul_neg_of_pos_of_neg (mul_pos hd (mul_pos hl hγ)) (by linarith)
 
+
+/-- Batch H witness and composition: firm value `3`, issue size `1`
+and sold fraction `1 / 2`. At price `1`, `holders_loss_eq_buyer_gain`
+and `buyerGain_closed` apply. At the no-arbitrage price the gain is
+zero by `buyerGain_zero_iff`, and above it `overpay_loss` applies. -/
+theorem transfer_witness_composition :
+    (1 + (1 - 1 / 2) * 1) * (pstar 3 1 (1 / 2) -
+        unitValue 3 1 (1 / 2) 1) = buyerGain 3 1 (1 / 2) 1 ∧
+      buyerGain 3 1 (1 / 2) (pstar 3 1 (1 / 2)) = 0 ∧
+      buyerGain 3 1 (1 / 2) 3 < 0 := by
+  have hpstar : pstar 3 1 (1 / 2) = 2 := by
+    unfold pstar
+    norm_num
+  refine ⟨holders_loss_eq_buyer_gain 3 1 (1 / 2) 1 (by norm_num)
+    (by norm_num), ?_, ?_⟩
+  · exact (buyerGain_zero_iff 3 1 (1 / 2) (pstar 3 1 (1 / 2)) one_pos
+      (by norm_num) (by norm_num)).2 rfl
+  · exact overpay_loss 3 1 (1 / 2) 3 one_pos (by norm_num)
+      (by norm_num) (by rw [hpstar]; norm_num)
+
+/-- Batch H NEGATIVE: dropping the price equality `p = pstar` in the
+same transfer model, at price `1` the buyer gain is not zero. -/
+theorem gain_nonzero_off_no_arbitrage_price_NEGATIVE :
+    buyerGain 3 1 (1 / 2) 1 ≠ 0 := by
+  intro hzero
+  have hpstar : pstar 3 1 (1 / 2) = 2 := by
+    unfold pstar
+    norm_num
+  have h := (buyerGain_zero_iff 3 1 (1 / 2) 1 one_pos (by norm_num)
+    (by norm_num)).1 hzero
+  rw [hpstar] at h
+  norm_num at h
+
+#print axioms ZeroSumShortfall.transfer_witness_composition
+#print axioms ZeroSumShortfall.gain_nonzero_off_no_arbitrage_price_NEGATIVE
+
 end ZeroSumShortfall
 
 end

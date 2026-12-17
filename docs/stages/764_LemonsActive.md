@@ -1,5 +1,7 @@
 # Stage 764 — LemonsActive: Active lemons resale (`g(1 − f) > 1`)
 
+Status: PROVED
+
 File: [`formal/LemonsActive.lean`](../../formal/LemonsActive.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 2 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `LemonsActive` (imports `Lemons`). Closes the open item of Stage 760.

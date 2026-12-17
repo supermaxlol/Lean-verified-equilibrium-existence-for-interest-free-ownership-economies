@@ -1,5 +1,7 @@
 # Stage 773 — HalfWeightTie: the half-weight knife edge of 658 (NEGATIVE)
 
+Status: NEGATIVE
+
 File: [`formal/HalfWeightTie.lean`](../../formal/HalfWeightTie.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `UndefeatedUnique`.

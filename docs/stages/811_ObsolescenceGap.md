@@ -26,3 +26,7 @@ period: `D t = D0 (1 − m)^t`. A collateral gap is a date with `V t < D t`.
 - A gap is not yet a realised loss. The creditor may hold other collateral, guarantees or revenue. Realised shortfall is
   treated in 807.
 - Obsolescence is deterministic here. Stage 812 adds a sudden one-off loss.
+
+## Batch H 600 to 899
+
+gap_witness_composition ties the numerical example to gap_opens, gap_persists and gap_never. gap_without_rate_order_NEGATIVE drops the rate order in the same debt model.

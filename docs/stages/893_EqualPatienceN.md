@@ -17,3 +17,7 @@ with equal patience, with the exact rate.
 ## Not claimed
 
 Unequal patience with three or more households.
+
+## Batch H 600 to 899
+
+equal_patience_witness_composition applies jointPath_converges and uniform_stationary for two households. unequal_stationary_without_lam_bound_NEGATIVE drops lam < 1 and gives an unequal stationary distribution in the same model.

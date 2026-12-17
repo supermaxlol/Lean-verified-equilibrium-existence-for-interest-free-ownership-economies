@@ -1,5 +1,7 @@
 # Stage 779 — DisputeCost: the cost of disputes in the claims pool
 
+Status: PROVED
+
 File: [`formal/DisputeCost.lean`](../../formal/DisputeCost.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `PooledLoop`.

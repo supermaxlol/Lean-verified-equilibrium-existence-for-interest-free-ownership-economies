@@ -29,3 +29,7 @@ no-arbitrage price is lower.
 ## Not claimed
 
 Bidders with market power, borrowing limits on bidders, and uncertainty about the firm's value.
+
+## Batch H 600 to 899
+
+no_arbitrage_witness_composition applies noArb_iff, below_profitable, above_unprofitable and dilution_equals_grant at value 3, issue size 1 and sold fraction 1 / 2. below_price_not_profitable_without_lam_bound_NEGATIVE drops lam <= 1 in the same model.

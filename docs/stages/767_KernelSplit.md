@@ -1,5 +1,7 @@
 # Stage 767 — KernelSplit: Incomplete markets: no common pricing kernel (NEGATIVE)
 
+Status: NEGATIVE
+
 File: [`formal/KernelSplit.lean`](../../formal/KernelSplit.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `KernelSplit`. This addresses the part of "incomplete markets with different beliefs and different risk

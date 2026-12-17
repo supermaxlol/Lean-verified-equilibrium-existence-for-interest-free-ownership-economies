@@ -1,5 +1,7 @@
 # Stage 766 — LogShockR: The 746 theorem on `(0, R]` for `1 ≤ R < 2`
 
+Status: PROVED
+
 File: [`formal/LogShockR.lean`](../../formal/LogShockR.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 3 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `LogShockR` (imports `ShockRange`, `StochasticInfinite`).

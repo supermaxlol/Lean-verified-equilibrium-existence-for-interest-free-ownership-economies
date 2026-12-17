@@ -17,3 +17,7 @@ size as a function of the bidders' cash `C`. Write `D = 1 + (1 - λ)γ`.
 ## Not claimed
 
 Any account of where the cash comes from.
+
+## Batch H 600 to 899
+
+transfer_witness_composition applies transfer_linear, transfer_antitone, max_eq and Stage 895 holders_loss_eq_buyer_gain. transfer_formula_without_shortness_NEGATIVE drops cash shortness in the same model and composes Stage 894 cash_enough.

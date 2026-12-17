@@ -27,3 +27,7 @@ member `h` receives `w h ρ V` when the allocation is worth `V`.
 
 - (i)–(ii) treat members as risk-neutral over the fund's value. For members who dislike risk, agreement is proved only
   when one allocation is better in every state (iii).
+
+## Batch H 600 to 899
+
+unanimous_witness_composition applies unanimous_opt in a one-use Stage 815 allocation model and same_ranking at positive weight. zero_weight_ranking_NEGATIVE drops positive member weight in the same ranking model.

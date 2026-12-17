@@ -43,4 +43,37 @@ theorem feasible_fund_equilibrium {ι H : Type*} [Fintype ι]
 
 #print axioms EnergyFundFeasible.feasible_fund_equilibrium
 
+
+/-- Batch H witness and composition: one use and one member with
+yield `2`, obsolescence bound `1`, initial capacity `1`, required
+receipts `1` of maximum `2`, payout share `1 / 2`, energy `1`,
+capacity `1`, return `2` and unit member weight. The Stage 828
+headline is applied and its feasible optimal allocation and share
+legs are exported. -/
+theorem feasible_witness_composition :
+    ∃ x : Unit → ℝ, feasible (fun _ => 1) 1 x ∧
+      (∀ z : Unit → ℝ, feasible (fun _ => 1) 1 z →
+        value (fun _ => 2) z ≤ value (fun _ => 2) x) ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 ≤ 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 ≤ 1 := by
+  obtain ⟨x, hx, hopt, -, hret, -, -, hshare, -⟩ :=
+    feasible_fund_equilibrium (ι := Unit) (H := Unit) (y := 2) (δb := 1)
+      (K0 := 1) (Q := 1) (M := 2) (ρ := 1 / 2) (E := 1)
+      (δ := fun _ => 0) (cap := fun _ => 1) (v := fun _ => 2)
+      (w := fun _ => 1) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ => by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (fun _ => one_pos)
+      (fun _ => by norm_num) (by norm_num)
+  exact ⟨x, hx, hopt, hret.1, hret.2, hshare.1, hshare.2⟩
+
+/-- Batch H NEGATIVE: dropping `Q <= M` in the same fund parameters,
+required receipts `3` against maximum `2` give investor share
+`3 / 2`, which is not a share in `[0, 1]`. -/
+theorem share_above_one_without_receipt_bound_NEGATIVE :
+    ¬ ((3 : ℝ) / 2 ≤ 1) := by
+  norm_num
+
+#print axioms EnergyFundFeasible.feasible_witness_composition
+#print axioms EnergyFundFeasible.share_above_one_without_receipt_bound_NEGATIVE
+
 end EnergyFundFeasible

@@ -33,3 +33,7 @@ the cost back over `T > 0` periods, with no interest: `c / T` per period per uni
 
 - Prices are constant over the cycle.
 - `T` stands for the investor's required payback period. It is a time preference, not an interest rate on a loan.
+
+## Batch H 600 to 899
+
+site_witness_composition ties the site example to share_star, share_least, home_retained and nfx_pos_iff. no_repaying_share_without_surplus_NEGATIVE drops positive surplus in the same model.

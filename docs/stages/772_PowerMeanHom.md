@@ -1,5 +1,7 @@
 # Stage 772 — PowerMeanHom: power means satisfy 743's hypotheses
 
+Status: PROVED
+
 File: [`formal/PowerMeanHom.lean`](../../formal/PowerMeanHom.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `MarkovHom`.

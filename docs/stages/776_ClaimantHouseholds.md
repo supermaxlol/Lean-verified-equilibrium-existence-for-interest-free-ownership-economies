@@ -1,5 +1,7 @@
 # Stage 776 — ClaimantHouseholds: outside claimants as households inside the loop
 
+Status: PROVED
+
 File: [`formal/ClaimantHouseholds.lean`](../../formal/ClaimantHouseholds.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `OutsideClaims`.

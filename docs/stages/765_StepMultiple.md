@@ -1,5 +1,7 @@
 # Stage 765 — StepMultiple: Without the monotone ratio, the step need not be unique (NEGATIVE)
 
+Status: NEGATIVE
+
 File: [`formal/StepMultiple.lean`](../../formal/StepMultiple.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `StepMultiple` (imports `SurplusUnique`). Addresses the open item of Stage 656

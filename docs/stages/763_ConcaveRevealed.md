@@ -1,5 +1,7 @@
 # Stage 763 — ConcaveRevealed: Concave utilities for equilibrium data (Gap D, concave variant)
 
+Status: PROVED
+
 File: [`formal/ConcaveRevealed.lean`](../../formal/ConcaveRevealed.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `ConcaveRevealed` (imports `ContinuousRevealed`). Closes the concave variant for

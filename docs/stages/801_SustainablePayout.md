@@ -27,3 +27,7 @@ Stages 787–800 run the fund on a supplied payout share `ρ`. Here the members 
 - `T` is supplied. It is the claims coverage the members require, and it is not derived from a loss distribution.
 - The inflow `I` is held fixed. 802 and 806 split it into contributions and dividend.
 - The criterion is the largest steady payout subject to the target. It is not a welfare optimum.
+
+## Batch H 600 to 899
+
+best_payout_witness_composition applies best_payout and unanimous at kappa = 1 / 4, inflow 3 and target 4. unattainable_target_NEGATIVE drops target attainability in the same fund model. Kappa remains supplied. Kappa level is OPEN.

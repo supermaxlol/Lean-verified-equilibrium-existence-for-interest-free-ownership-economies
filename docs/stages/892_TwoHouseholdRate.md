@@ -23,3 +23,7 @@ large patience gap the bound says nothing, though Stage 888 still gives converge
 ## Not claimed
 
 A sharp rate; rates for three or more households with unequal patience.
+
+## Batch H 600 to 899
+
+rate_witness_composition applies F_lip, equal_patience_q and equal_patience_q_lt_one at equal patience. rate_not_below_one_without_lam_bound_NEGATIVE drops lam < 1 in the same rate formula.

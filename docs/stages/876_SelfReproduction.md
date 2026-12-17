@@ -20,3 +20,7 @@ Asks when an economy can reproduce itself. The only things given are the technol
 - Household optimisation along the reproduction path, balanced growth at a positive rate, or uniqueness of the stationary state.
 
 Update (Stage 1109): household optimisation along the reproduction path and uniqueness of the stationary state are now PROVED for the one-good produced-capital economy at the patient saving share. Balanced growth at a positive rate stays OPEN.
+
+## Batch H 600 to 899
+
+reproduction_witness_composition applies leontief_solution and ownership_prices at one good with coefficient 1 / 2. unit_coefficient_no_reproduction_NEGATIVE names the coefficient 1 boundary in the same model.

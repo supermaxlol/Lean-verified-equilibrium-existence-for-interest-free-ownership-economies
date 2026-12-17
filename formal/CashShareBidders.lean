@@ -70,6 +70,63 @@ theorem bidder_gain_pos (V0 γ lam : ℝ) (c : J → ℝ) (hγ : 0 < γ) (hl : 0
   rw [bidder_share V0 γ lam c hγ hl hC0 hC j]
   exact mul_pos (div_pos hj hC0) (cash_short_buyers_gain V0 γ lam _ hγ hl hl1 hC)
 
+
+/-- Batch H witness and composition: two bidders with cash `1 / 4`
+and `1 / 2`, firm value `3`, issue size `1` and sold fraction
+`1 / 2`. Total cash is short, so `total_short`, `bidder_share` and
+`bidder_gain_pos` are applied to the first bidder. -/
+theorem bidder_witness_composition :
+    (∑ j : Bool, bidderGain 3 1 (1 / 2)
+        (cashPrice 3 1 (1 / 2)
+          (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j))
+        ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j)) =
+      buyerGain 3 1 (1 / 2)
+        (cashPrice 3 1 (1 / 2)
+          (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j)) ∧
+    bidderGain 3 1 (1 / 2)
+        (cashPrice 3 1 (1 / 2)
+          (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j))
+        ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) false) =
+      (1 / 4) / (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j) *
+        buyerGain 3 1 (1 / 2)
+          (cashPrice 3 1 (1 / 2)
+            (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j)) ∧
+    (0 : ℝ) < bidderGain 3 1 (1 / 2)
+        (cashPrice 3 1 (1 / 2)
+          (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j))
+        ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) false) := by
+  have hsum : (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j) = 3 / 4 := by
+    simp [Finset.sum_bool]
+    norm_num
+  have hpstar : pstar 3 1 (1 / 2) = 2 := by
+    unfold pstar
+    norm_num
+  have hC0 : (0 : ℝ) < ∑ j : Bool,
+      (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j := by
+    rw [hsum]
+    norm_num
+  have hC : (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j) <
+      1 / 2 * 1 * pstar 3 1 (1 / 2) := by
+    rw [hsum, hpstar]
+    norm_num
+  refine ⟨total_short 3 1 (1 / 2) _ one_pos (by norm_num) hC0 hC, ?_,
+    bidder_gain_pos 3 1 (1 / 2) _ one_pos (by norm_num) (by norm_num)
+      hC0 hC false (by norm_num)⟩
+  have hshare := bidder_share 3 1 (1 / 2)
+    (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) one_pos
+    (by norm_num) hC0 hC false
+  simpa using hshare
+
+/-- Batch H NEGATIVE: dropping positive cash for a bidder in the
+same bidder model, a bidder with zero cash gains exactly zero. -/
+theorem zero_cash_bidder_gain_NEGATIVE :
+    bidderGain 3 1 (1 / 2) 1 0 = 0 := by
+  unfold bidderGain
+  norm_num
+
+#print axioms CashShareBidders.bidder_witness_composition
+#print axioms CashShareBidders.zero_cash_bidder_gain_NEGATIVE
+
 end CashShareBidders
 
 end

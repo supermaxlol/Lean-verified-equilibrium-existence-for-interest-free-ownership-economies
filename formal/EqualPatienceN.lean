@@ -103,6 +103,48 @@ theorem jointPath_converges [Nonempty I] (γ lam c : ℝ) (s0 : I → ℝ) (hγ 
   have := jointPath_dev γ lam c s0 hγ.le hl0 hl1.le hc hs0 i t
   linarith
 
+
+/-- Batch H witness and composition: two households with equal
+patience, issue size `1`, sold fraction `1 / 2` and starting shares
+`1 / 4` and `3 / 4`. `jointPath_converges` and `uniform_stationary`
+are applied, and `stationary_unique` is applied to equal shares. -/
+theorem equal_patience_witness_composition :
+    Filter.Tendsto
+        (fun t => jointPath 1 (1 / 2) (fun _ : Bool => 1)
+          (fun b : Bool => if b then 3 / 4 else 1 / 4) t false)
+        Filter.atTop (nhds (1 / (Fintype.card Bool : ℝ))) ∧
+      jointStep 1 (1 / 2) (fun _ : Bool => 1)
+          (fun _ : Bool => 1 / (Fintype.card Bool : ℝ)) =
+        (fun _ : Bool => 1 / (Fintype.card Bool : ℝ)) := by
+  have hs0 : VotedOwnership.Simplex
+      (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) := by
+    constructor
+    · intro b
+      cases b <;> norm_num
+    · simp [Finset.sum_bool]
+      norm_num
+  exact ⟨jointPath_converges 1 (1 / 2) 1 _ one_pos (by norm_num)
+    (by norm_num) one_pos hs0 false,
+    uniform_stationary 1 (1 / 2) 1 (by norm_num) one_pos⟩
+
+/-- Batch H NEGATIVE: dropping `lam < 1` in the same equal-patience
+model, at `lam = 1` the unequal distribution `(1, 0)` is stationary.
+Uniqueness of equal shares fails. -/
+theorem unequal_stationary_without_lam_bound_NEGATIVE :
+    jointStep 1 1 (fun _ : Bool => 1)
+        (fun b : Bool => if b then (0 : ℝ) else 1) =
+      (fun b : Bool => if b then (0 : ℝ) else 1) ∧
+    (fun b : Bool => if b then (0 : ℝ) else 1) false ≠
+      1 / (Fintype.card Bool : ℝ) := by
+  constructor
+  · rw [joint_equal 1 1 1 one_pos (by simp [Finset.sum_bool])]
+    exact VotedOwnership.issue_one 1 _ (by norm_num)
+  · simp only [Fintype.card_bool]
+    norm_num
+
+#print axioms EqualPatienceN.equal_patience_witness_composition
+#print axioms EqualPatienceN.unequal_stationary_without_lam_bound_NEGATIVE
+
 end EqualPatienceN
 
 end

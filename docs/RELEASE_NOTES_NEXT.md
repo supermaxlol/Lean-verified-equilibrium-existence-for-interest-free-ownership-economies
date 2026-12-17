@@ -280,3 +280,145 @@ Stage 259. `tatonnement_converges_warp` is now `tatonnement_converges_of_zero_ex
 Stage 372. `continuous_decomposition` is now `continuous_decomposition_of_uniform_interior_bound`. Same statement. The old name claimed a continuous decomposition on the whole positive unit sphere, where its uniform interior hypothesis cannot hold for two or more goods. The one comment reference in `formal/RevealedUtility.lean` was updated to the new name.
 Stage 433. Label only. PROVED changed to PARTIAL in the note. No Lean statement changed.
 All other Batch H Lean changes add witness, NEGATIVE, composition or hollow-test theorems. No existing statement was changed.
+## Batch H 600 to 899
+
+Audit scope: stages 600 to 899 inclusive, 300 stage numbers.
+Stage notes present: 297. Missing notes: 774, 789 and 871.
+Stage 774 needed no new module. Stage 789 is inside Stage 788.
+Stage 871 is unused. No note was invented for those three numbers.
+
+Status counts before this batch: PROVED 194, PARTIAL 78,
+NEGATIVE 8, no top Status line 17. Total 297.
+The 17 notes without a top Status line were stages 763 to 780
+except 774. Their labels were taken from their own note bodies:
+PROVED 763, 764, 766, 768, 769, 770, 772, 775, 776, 777, 779, 780;
+NEGATIVE 765, 767, 773; PARTIAL 771, 778.
+Status counts after this batch: PROVED 206, PARTIAL 80,
+NEGATIVE 11, no top Status line 0. Total 297.
+
+Witness audit before this batch, by named witness or example
+declaration in the Lean file: 11 stages.
+Real model witnesses: 7 stages, namely 846, 852, 854, 857, 864,
+866 and 867.
+Arithmetic examples not applying a headline: 4 stages, namely
+603, 811, 814 and 816.
+No named witness or example declaration: 286 stages.
+This batch adds a real witness and composition theorem at
+19 stages: 717, 720, 750, 801, 811, 814, 816, 828, 875, 876,
+887, 892, 893, 894, 895, 896, 897, 898 and 899.
+Stages 811, 814 and 816 move from arithmetic example to real
+witness. The other 16 had no named witness before.
+Witness counts after this batch: real 26, arithmetic 1 (Stage 603),
+none named 270. Total 297. The 270 remain OPEN for a named
+non-vacuity witness. No witness is claimed for them here.
+
+NEGATIVE audit before this batch, by explicit NEGATIVE marker in
+the stage note: 24 stages. Of those, 22 are own-stage same-model
+boundary results and 2 are references to another stage, namely
+784 referring to 767 and 891 in an update note.
+No explicit NEGATIVE marker: 273 stages.
+This batch adds a same-model NEGATIVE theorem at the same
+19 stages listed for witnesses. Each drops one named hypothesis
+or boundary condition in the same model. Stage 750 already had an
+explicit NEGATIVE marker, so the explicit same-model count rises
+by 18, from 22 to 40. Stages with no explicit same-model
+NEGATIVE after this batch: 257. Those remain OPEN for a
+same-model NEGATIVE. No NEGATIVE is claimed for them here.
+
+Composition audit before this batch: 261 stages import at least
+one formal module. Of those, 200 open or qualify an imported
+formal namespace in the file, and 61 import a formal module with
+neither marker. Mathlib-only or no formal import: 36 stages.
+Import alone was not counted as composition.
+This batch adds composition theorems at 19 stages. Each applies
+an earlier headline in the same file or an imported earlier stage
+at concrete parameters, as named in the touched table below.
+The remaining composition links are not upgraded by this batch.
+
+Hollow audit signals before this batch: conclusion True stages 0;
+stages with an rfl proof step 42; stages defining a structure 38;
+notes using the word supplied 26; notes using the word identity 10.
+These are signals, not verdicts. A structure or an rfl step is
+not by itself hollow, and absence of those signals is not proof
+of substance.
+Overclaim rows reconstructed from Priority 0 in this range: 15.
+Downgraded from PROVED to PARTIAL: 673, 712, 844, 848, 852,
+856 and 857. That is 7 rows.
+PROVED only with restrictions at the top of the note: 788, 837,
+878, 880, 884, 894, 896 and 899. That is 8 rows.
+Kappa OPEN rows preserved: Stage 673 and Stage 788. In both,
+kappa is defined or supplied as a rule parameter and its level
+is not pinned. Kappa level is OPEN. Stage 801 also keeps kappa
+as a supplied claims share. No kappa level is claimed here.
+
+Four tests for touched stages. Witness: the new theorem applies
+the headline at concrete parameters. NEGATIVE: the new theorem
+drops one named hypothesis in the same model. Composition: the
+proof applies an earlier theorem, named in the table. Hollow:
+the exported conclusion is not a supplied hypothesis, a structure
+field or an unfolded definition alone. Stage 652 is the exception
+handled by renaming: its equilibrium graph is supplied, so the
+headline was renamed and the graph construction remains OPEN.
+No concrete witness or NEGATIVE for that supplied graph is
+claimed in this batch.
+
+Touched table, Batch H 600 to 899.
+Stage 652. Hollow rename only. Witness OPEN. NEGATIVE OPEN.
+Composition unchanged.
+Stage 717. Witness and composition: clearing_exists,
+clearing_unique, law_one_price. NEGATIVE: boundary sign dropped.
+Stage 720. Witness and composition: fee_exists, fee_needs.
+NEGATIVE: positive payoff dropped.
+Stage 750. Witness and composition: val_fixed_iff, val_eq,
+val_mono. NEGATIVE: knife-edge equality dropped.
+Stage 801. Witness and composition: best_payout, unanimous.
+NEGATIVE: target attainability dropped. Kappa OPEN.
+Stage 811. Witness and composition: gap_opens, gap_persists,
+gap_never. NEGATIVE: rate order dropped.
+Stage 814. Witness and composition: share_star, share_least,
+home_retained, nfx_pos_iff. NEGATIVE: positive surplus dropped.
+Stage 816. Witness and composition: unanimous_opt, same_ranking.
+NEGATIVE: positive member weight dropped.
+Stage 828. Witness and composition: feasible_fund_equilibrium.
+NEGATIVE: Q <= M dropped.
+Stage 875. Witness and composition: leontief_unique,
+price_unique. NEGATIVE: productivity dropped.
+Stage 876. Witness and composition: leontief_solution,
+ownership_prices. NEGATIVE: productivity dropped.
+Stage 887. Witness and composition: noArb_iff,
+below_profitable, above_unprofitable, dilution_equals_grant.
+NEGATIVE: lam <= 1 dropped.
+Stage 892. Witness and composition: F_lip, equal_patience_q,
+equal_patience_q_lt_one. NEGATIVE: lam < 1 dropped.
+Stage 893. Witness and composition: jointPath_converges,
+uniform_stationary. NEGATIVE: lam < 1 dropped.
+Stage 894. Witness and composition: cash_short_buyers_gain,
+cash_short_holders_lose, cash_enough. NEGATIVE: positive sold
+fraction dropped.
+Stage 895. Witness and composition:
+holders_loss_eq_buyer_gain, buyerGain_zero_iff, overpay_loss.
+NEGATIVE: price equality dropped.
+Stage 896. Witness and composition: total_short, bidder_share,
+bidder_gain_pos. NEGATIVE: positive bidder cash dropped.
+Stage 897. Witness and composition: jointPath_rank,
+jointPath_tie. NEGATIVE: simplex hypothesis dropped.
+Stage 898. Witness and composition: varying_converges,
+gap_upper. NEGATIVE: hi < 1 dropped.
+Stage 899. Witness and composition: transfer_linear,
+transfer_antitone, max_eq, Stage 895
+holders_loss_eq_buyer_gain. NEGATIVE: cash shortness dropped,
+composing Stage 894 cash_enough.
+Stages 763 to 780 except 774. Top Status line added only.
+Stages 673 and 788. Kappa level OPEN made plain only.
+
+## Changed statements, Batch H 600 to 899
+
+Stage 652. `foreseen_pool` is now
+`foreseen_pool_of_supplied_equilibrium_graph`.
+No hypothesis or conclusion was changed. The new name states
+that the unique equilibrium graph, closed graph and compact
+range are supplied. Constructing that graph remains OPEN.
+All other Batch H Lean changes add witness, composition or
+NEGATIVE theorems. No existing hypothesis or conclusion was
+weakened. Labels were not upgraded. Stages 763 to 780 except
+774 gained a top Status line from their own note bodies.

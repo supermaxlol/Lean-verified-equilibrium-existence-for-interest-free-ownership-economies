@@ -17,3 +17,7 @@ So the transfer from holders is split among bidders in proportion to cash.
 ## Not claimed
 
 Bidders who differ in value estimates; strategic bidding (bidders here take the price as given).
+
+## Batch H 600 to 899
+
+bidder_witness_composition applies total_short, bidder_share and bidder_gain_pos for two bidders with cash 1 / 4 and 1 / 2. zero_cash_bidder_gain_NEGATIVE drops positive bidder cash in the same model.

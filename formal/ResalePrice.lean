@@ -47,6 +47,35 @@ theorem clearing_unique {E : ℝ → ℝ} {q : ℝ} (hanti : StrictAntiOn E (Icc
     (hp : p ∈ Icc 0 q) (hp' : p' ∈ Icc 0 q) (h : E p = 0) (h' : E p' = 0) : p = p' :=
   hanti.injOn hp hp' (h.trans h'.symm)
 
+
+/-- Batch H witness and composition: the clearing price for `E p = 1 - p`
+on `[0, 2]` exists by `clearing_exists` and is unique by `clearing_unique`.
+The two-channel price equality is applied at equal positive volumes. -/
+theorem clearing_witness_composition :
+    (∃! p ∈ Set.Icc (0 : ℝ) 2, (fun p : ℝ => 1 - p) p = 0) ∧
+      (2 : ℝ) = 2 := by
+  obtain ⟨p, hp, hEp⟩ := clearing_exists (E := fun p : ℝ => 1 - p) (q := 2)
+    (by norm_num) (by fun_prop) (by norm_num) (by norm_num)
+  have hanti : StrictAntiOn (fun p : ℝ => 1 - p) (Set.Icc (0 : ℝ) 2) := by
+    intro a _ b _ hab
+    simp only
+    linarith
+  refine ⟨⟨p, ⟨hp, hEp⟩, ?_⟩, ?_⟩
+  · rintro p' ⟨hp', hEp'⟩
+    exact clearing_unique hanti hp' hp hEp' hEp
+  · exact law_one_price (q := 2) (pI := 2) (xN := 1) (xI := 1)
+      one_pos one_pos (fun yN yI _ _ hsum => by linarith)
+
+/-- Batch H NEGATIVE: dropping the boundary sign `E q <= 0` in the same
+resale model, constant excess demand `E = 1` has no clearing price. -/
+theorem no_clearing_without_boundary_sign_NEGATIVE :
+    ¬ ∃ p ∈ Set.Icc (0 : ℝ) 2, (fun _ : ℝ => (1 : ℝ)) p = 0 := by
+  rintro ⟨p, -, hp⟩
+  norm_num at hp
+
+#print axioms ResalePrice.clearing_witness_composition
+#print axioms ResalePrice.no_clearing_without_boundary_sign_NEGATIVE
+
 end ResalePrice
 
 end

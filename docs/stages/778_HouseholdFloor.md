@@ -1,5 +1,7 @@
 # Stage 778 — HouseholdFloor: a savings floor for each household under pooling
 
+Status: PARTIAL
+
 File: [`formal/HouseholdFloor.lean`](../../formal/HouseholdFloor.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 3 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `IncomeFloor`.

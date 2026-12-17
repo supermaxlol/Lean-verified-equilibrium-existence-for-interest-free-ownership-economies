@@ -17,3 +17,7 @@ patience weights.
 ## Not claimed
 
 Any statement when the richer household is less patient; uniqueness of the resting point with unequal patience.
+
+## Batch H 600 to 899
+
+rank_witness_composition applies jointPath_rank and jointPath_tie for two households. patience_order_without_simplex_NEGATIVE drops the simplex hypothesis in the same patience-step model.

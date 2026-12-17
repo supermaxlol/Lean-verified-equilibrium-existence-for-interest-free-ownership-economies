@@ -1,5 +1,7 @@
 # Stage 771 — UndominatedRates: Shocks up to R ≥ 2 by removing dominated rates
 
+Status: PARTIAL
+
 File: [`formal/UndominatedRates.lean`](../../formal/UndominatedRates.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `UndominatedRates` (imports `LogInfinite`). Partly closes "the 746 theorem for R ≥ 2".

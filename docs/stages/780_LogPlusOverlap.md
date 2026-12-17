@@ -1,5 +1,7 @@
 # Stage 780 — LogPlusOverlap: overlapping payoffs with utilities outside the CRRA class
 
+Status: PROVED
+
 File: [`formal/LogPlusOverlap.lean`](../../formal/LogPlusOverlap.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Imports `NegishiContinuity`, `NegishiIncome`.

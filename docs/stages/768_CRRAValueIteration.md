@@ -1,5 +1,7 @@
 # Stage 768 — CRRAValueIteration: Value iteration for CRRA `γ ≠ 1` on a continuum
 
+Status: PROVED
+
 File: [`formal/CRRAValueIteration.lean`](../../formal/CRRAValueIteration.lean). Status: **compiled** (fresh build of the release in CI: 0 errors, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
 Lean module: `CRRAValueIteration` (Mathlib only). Closes the open item of Stage 757.

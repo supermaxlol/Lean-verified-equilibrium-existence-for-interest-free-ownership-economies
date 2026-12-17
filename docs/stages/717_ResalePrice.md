@@ -20,3 +20,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 727, 734: continuity of excess demand; boundary signs.
 - Nothing in this note stays OPEN.
+
+## Batch H 600 to 899
+
+clearing_witness_composition applies clearing_exists, clearing_unique and law_one_price at E p = 1 - p on [0, 2]. no_clearing_without_boundary_sign_NEGATIVE drops the boundary sign in the same resale model.
