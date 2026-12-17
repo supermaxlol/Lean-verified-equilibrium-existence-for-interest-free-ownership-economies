@@ -63,3 +63,19 @@ Goods-price formation, labour or capital market clearing,
 Euler payoff pricing, derived uniform issuance intensity,
 governance choice, general Strong existence, or any
 residual-count upgrade.
+
+## ROIE boundary and translation loss
+
+Recognition does not establish material existence or
+material condition. Successor shares, claim price and
+bridge coordinates are institutional representations of
+the Stage 1803 state, not proof of the underlying
+productive condition. Translation from Stage 1803 types
+to canonical bridge coordinates is partial: legacy
+`s_eq`, contestability, active capacity, esc timing and
+entry cover remain exact obstruction conditions, so
+meaning is not automatically preserved across the two
+representations. Internal consistency of the path and
+accounting identities does not establish representational
+adequacy for price formation, labour or capital clearing,
+or governance choice.

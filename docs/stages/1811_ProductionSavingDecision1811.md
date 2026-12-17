@@ -34,3 +34,20 @@ Not claimed: Cobb-Douglas integration into the Stage 1803
 successor, firm quantity or entry optimisation,
 infinite-horizon household optimisation, general Strong
 existence.
+
+## Juxtaposition label and ROIE boundary
+
+Juxtaposition, not integration: Cobb-Douglas factor
+prices and Stage 1803 successor, income, saving, price
+and ownership legs sit in one headline package without
+an identification theorem between their output, wage,
+income or successor coordinates. Translation between
+the linear and Cobb-Douglas production ontologies is
+partial and lossy; essential compute, labour marginal
+product and factor exhaustion have no Stage 1803
+counterpart, and Stage 1803 successor and ownership
+coordinates have no Cobb-Douglas counterpart here.
+Recognition of a production representation does not
+establish material productive condition, and internal
+consistency of either representation does not establish
+representational adequacy for the other.

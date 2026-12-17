@@ -34,3 +34,28 @@ Not claimed: endogenous policy choice, firm response to
 policy, ESC recognition dynamics, policy feedback into
 production, prices, entry or ownership, or general
 equilibrium existence.
+
+## Disclosure, inert floor and fiscal loss audit
+
+Disclosure: `Policy.floorRule` is a declared field only.
+`floorRule_inert_NEGATIVE` proves replacing it by any
+value changes no disposable income, saving, consumption,
+tax revenue, public balance or public successor. It is
+not an operational contestability control, ownership cap
+or successor invariant in this stage. Recognition of a
+policy parameter does not establish its institutional
+effect.
+
+Fiscal loss audit: the Stage 1398 bridge is a partial,
+lossy translation, not an equivalence of fiscal systems.
+It fixes compliance at one and collection cost, upkeep,
+exemption, surcharge, shock and base erosion at zero,
+and carries only aggregate transfers.
+`fiscal_aggregate_loss_NEGATIVE` proves concentrating
+both witness transfers on holder `0` leaves public
+balance at `0` while holder `0` disposable income rises
+by `1 / 10`: aggregate balance does not identify the
+distributional state. Evidence and accounting integrity
+do not establish factual or representational adequacy
+for compliance, collection, upkeep, exemption,
+surcharge, shock, erosion or distribution.
