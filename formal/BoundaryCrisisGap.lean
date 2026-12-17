@@ -36,7 +36,7 @@ it, is not done in this file and is not claimed.
 **Not claimed.** No claim that the gap incubates crisis in a measured system; the set geometry is proved, the dynamics is not claimed. The witness numbers are
 illustrative stated numbers, not measurements.
 
-**Priority 3 fix.** `gap_empty_of_subset` is the scalar headline. `practical_not_kernel_NEGATIVE` drops `h : Vp ⊆ Vstar` only and shows the gap is nonempty. `witness_concrete` applies the headline. `bridge_witness` applies `boundary_crisis_gap` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
+**Priority 3 fix.** `gap_empty_of_subset` is the scalar headline. `practical_not_kernel_NEGATIVE` drops `h : Vp ⊆ Vstar` only and shows the gap is nonempty. `witness_concrete` applies the headline. `bridge_witness` applies `crisis_gap_unfolding_and_kernel_subset` at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 -/
 
 
@@ -104,7 +104,7 @@ theorem crisis_gap_disjoint_kernel {I κ J P : Type*} [Fintype I] [DecidableEq I
   intro s hs
   exact hs.2
 
-/-- Bridge witness: `boundary_crisis_gap` at stated sets and the landed
+/-- Bridge witness: `crisis_gap_unfolding_and_kernel_subset` at stated sets and the landed
 stationary witness economy. Kernel membership is OPEN. -/
 theorem bridge_witness :
     ((0 : ℕ) ∈ ({0, 1} : Set ℕ) ∧ (0 : ℕ) ∉ ({1} : Set ℕ)) ∧
@@ -112,7 +112,7 @@ theorem bridge_witness :
         EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds ⊆
       InvariantDomainAndTruncation.InvariantStates (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams
         EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds) :=
-  boundary_crisis_gap {0, 1} {1} (by simp [crisisGap]) (P := Unit)
+  crisis_gap_unfolding_and_kernel_subset {0, 1} {1} (by simp [crisisGap]) (P := Unit)
     EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
 
 #print axioms BoundaryCrisisGap.crisisGap

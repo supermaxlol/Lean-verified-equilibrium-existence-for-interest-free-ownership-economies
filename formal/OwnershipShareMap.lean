@@ -301,7 +301,9 @@ theorem weights_derived_log (par : ComputeEquilibriumParams I κ J)
     fun i w hw =>
       OwnerWeights.owner_saving_shares par.βi
         (VotedOwnership.shareOf W) hw i, ?_, fun V0 s =>
-      ComputeOwnershipDistribution.fair_issue hγi⟩
+      ⟨(ComputeOwnershipDistribution.fair_issue hγi).1,
+        (ComputeOwnershipDistribution.fair_issue hγi).2.1,
+        (ComputeOwnershipDistribution.fair_issue hγi).2.2.1⟩⟩
   · unfold HouseholdBestResponseCorrespondence.savingBR
       CRRAComputeHouseholds.savingShare
     rw [hσ]
@@ -788,7 +790,7 @@ theorem pro_rata_unfinanceable :
       (by norm_num)).1,
     (ComputeOwnershipDistribution.fair_issue
       (γ := (1 / 4 : ℝ)) (s := (1 / 2 : ℝ)) (V0 := (1 : ℝ))
-      (by norm_num)).2.2⟩,
+      (by norm_num)).2.2.1⟩,
     fun m hm =>
       (EndogenousComputeSubscriptions.subscription_clearing_exists m hm).1⟩
 

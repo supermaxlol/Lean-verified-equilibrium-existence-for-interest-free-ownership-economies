@@ -23,7 +23,7 @@ bridge/interface to the existing result it restated.
   funding identity itself fails.
 * `headline_bridge_witness`: `ESCIntegratedSettlementEquilibrium.witnessPackage` at date `0`, with
   `ESCIntegratedSettlementEquilibrium.witness` discharging `SettlementHypotheses`, applying
-  `headline_bridge`.
+  `supplied_esc_bridge_corollary`.
 
 **Supplied:** exactly the hypotheses of `ESCIntegratedSettlementEquilibrium.package_funding_identity`
 (including any supplied prices, shares, packages or parameters in its
@@ -112,7 +112,7 @@ theorem single_leg_failures_NEGATIVE :
           (fun _i : ℕ => True) := by
   constructor
   · intro hbad
-    have hid := headline_bridge
+    have hid := supplied_esc_bridge_corollary
       ESCIntegratedSettlementEquilibrium.witnessPackage 0
       ESCIntegratedSettlementEquilibrium.witness.1
     have hdist :
@@ -144,7 +144,7 @@ theorem single_leg_failures_NEGATIVE :
 
 /-- Non-vacuity witness: the source witness package at date `0`
 satisfies every `SettlementHypotheses` field (by
-`ESCIntegratedSettlementEquilibrium.witness`), and `headline_bridge`
+`ESCIntegratedSettlementEquilibrium.witness`), and `supplied_esc_bridge_corollary`
 applied to it gives the funding identity conclusion. -/
 theorem headline_bridge_witness :
     ESCIntegratedSettlementEquilibrium.SettlementHypotheses
@@ -163,7 +163,7 @@ theorem headline_bridge_witness :
             ESCIntegratedSettlementEquilibrium.witnessPackage.ledger 0 +
           ESCIntegratedSettlementEquilibrium.witnessPackage.quantities.financeIn :=
   ⟨ESCIntegratedSettlementEquilibrium.witness.1,
-    headline_bridge ESCIntegratedSettlementEquilibrium.witnessPackage 0
+    supplied_esc_bridge_corollary ESCIntegratedSettlementEquilibrium.witnessPackage 0
       ESCIntegratedSettlementEquilibrium.witness.1⟩
 #print axioms PostWageESCSettlementEquilibrium.headline_bridge_witness
 

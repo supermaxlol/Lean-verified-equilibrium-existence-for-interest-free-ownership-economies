@@ -714,7 +714,7 @@ theorem menu_value_from_finite_horizon_existence
           eq.s.toDynamicState
           (JointComputeFactorChoice.unitCost par.q par.a) := by
   obtain ⟨hfin, -⟩ :=
-    EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+    EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
       par V (singletonMenu menu c r) b Good hGood s0 hs0 hbK hbKc
   obtain ⟨eq1, hstate0⟩ := hfin 1
   have hs' : s0 ∈ InvariantDomainAndTruncation.InvariantStates

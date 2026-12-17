@@ -23,7 +23,7 @@ bridge/interface to the existing result it restated.
   fails and the coalition missing holder `3` is decisive, so unanimity fails.
 * `headline_bridge_witness`: `ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage` with
   `constitutional_integrity_witness` discharging `IntegrityHypotheses`, constant constitution
-  path, holder `2` splitting over `2` identities, applying `headline_bridge`.
+  path, holder `2` splitting over `2` identities, applying `supplied_constitutional_bridge_corollary`.
 
 **Supplied:** exactly the hypotheses of `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`
 (including any supplied prices, shares, packages or parameters in its
@@ -119,7 +119,7 @@ theorem single_condition_failures_NEGATIVE :
 with the witness regime values, discount `1`, lookahead `2`, zero
 payoffs, the constant witness constitution path, holder `2` above
 the vote cap `1 / 8` splitting over `2` identities. Every headline
-hypothesis holds and `headline_bridge` gives the full conclusion. -/
+hypothesis holds and `supplied_constitutional_bridge_corollary` gives the full conclusion. -/
 theorem headline_bridge_witness :
     ConstitutionalIntegrityAndSafeguards.IntegrityHypotheses
         ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage ∧
@@ -271,7 +271,7 @@ theorem headline_bridge_witness :
     show (1 / 4 : ℝ) ≤ 2 * (1 / 8)
     norm_num
   exact ⟨hyps, hstep, hcfin, hcap, habove, hn, hrec,
-    headline_bridge
+    supplied_constitutional_bridge_corollary
       ConstitutionalIntegrityAndSafeguards.integrityWitnessPackage hyps
       ConstitutionalSafeguards.witnessRegimeValue 1 2
       (fun _c _i => (0 : ℝ))

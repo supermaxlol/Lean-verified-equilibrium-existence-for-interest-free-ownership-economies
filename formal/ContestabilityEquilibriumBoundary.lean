@@ -136,7 +136,7 @@ theorem witness_concrete :
     Entrenchment.Absorbing (fun _ : ℕ => AmendmentCycles.cycleA) := by
   obtain ⟨hfloor, hsum, -, hnonpar, -, habs, -⟩ :=
     Entrenchment.entrenchment_witness
-  exact ⟨hfloor, hsum, hnonpar, habs⟩
+  exact ⟨hfloor, hsum, hnonpar, habs.1⟩
 
 end ContestabilityEquilibriumBoundary
 
