@@ -143,3 +143,5 @@ Two finish lines: engineering verification is separate from the research target,
 
 
 Audit repair: `headline_witness` applies the joint headline at the Stage 1805 witness and constant path. `negative_wage_NEGATIVE` drops positive wage: alpha 2 gives wage -3 and reverses the interior-hours inequality. Constant path is not claimed successor iteration.
+
+Audit repair: `firmProfitAtLabour_card_eq_profit` bridges the counterfactual objective to Stage 1803 profit at full labour; `marginalProductLabour_eq_quotient` identifies MPL with the zero increment quotient; echoed return-gap conclusions removed from `split_positive_in_lower_return_K` and `headline_PARTIAL`.

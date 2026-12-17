@@ -97,3 +97,5 @@ no em dash character, header copyright and author Shehzad Ahmed.
 
 
 Two finish lines: engineering verification is separate from the research target, one minimal heterogeneous productive and compute economy on a single recursively reproducing endogenous path with household and firm optimisation, production, distribution, saving, investment, ownership, prices, clearing, successor, viability and TVC derived. This stage is PARTIAL against that target.
+
+Audit repair: `escBase_eq_legacyBase` identifies the successor base with Stage 1805 `legacyBase`; `zero_investment_NEGATIVE` drops the nonzero-investment hypothesis and claim clearing fails at investment 0, saving 3/2. Domain remains the algebraic nonzero regime.

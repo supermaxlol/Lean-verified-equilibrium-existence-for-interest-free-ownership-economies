@@ -1,0 +1,5 @@
+'RestatedStrongTarget1807.restated_target_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedStrongTarget1807.seq_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedStrongTarget1807.witness_restated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedStrongTarget1807.legacy_not_restated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestatedStrongTarget1807.legacy_base_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
