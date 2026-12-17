@@ -30,6 +30,7 @@ now state the corrected leg, sides 1/4 and 1/3 at the witness.
 
 Stage 1774 canonical_tuple_interior_coordinates final leg
 changed from the original saving equation to the corrected leg.
+Stage 1778 canonical_tuple_sector_income final leg likewise.
 
 ## Priority 1 and 3 fixes, stages 1247 to 1316
 

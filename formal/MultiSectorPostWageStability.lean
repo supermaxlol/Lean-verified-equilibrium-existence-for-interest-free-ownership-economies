@@ -317,7 +317,7 @@ Stage 1770 canonical tuple.** At any Stage 1770 joint
 equilibrium, at every date sector allocations are
 non-negative and sum to productive capital, non-labour income
 is dividends by ownership share plus endowment, and the dated
-saving share is the share-weighted sum of saving fractions.
+corrected successor saving leg holds.
 This applies Stage 1770 `equilibrium_derived_coordinates`;
 convergence of these coordinates is not claimed. -/
 theorem canonical_tuple_sector_income
@@ -328,7 +328,10 @@ theorem canonical_tuple_sector_income
     (∀ j, 0 ≤ (z t).sector j) ∧
     ∑ j, (z t).sector j = (z t).K ∧
     (∀ i, (z t).m i = (z t).div * (z t).x i + par.endowment i) ∧
-    (z t).s = ∑ i, (z t).kappaS i * (z t).x i := by
+    (1 - par.delta) * (z t).K + (z t).s * (z t).Y
+      = (∑ i, par.beta i * (z t).x i)
+        * ((1 - par.delta) * (z t).K + (z t).div
+          + (z t).retained) := by
   obtain ⟨hs, hm, -, -, -, -⟩ :=
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨(h.date t).sector_nonneg, (h.date t).sector_sum, hm, hs⟩

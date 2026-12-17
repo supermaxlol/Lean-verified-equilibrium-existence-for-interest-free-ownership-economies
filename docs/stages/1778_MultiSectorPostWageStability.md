@@ -95,3 +95,5 @@ Identification of the local network, post-wage and stability
 legs with that tuple, and convergence of canonical coordinates,
 remain OPEN for the mismatches stated in the header. Label
 remains PARTIAL.
+
+Update stages 1782 to 1784: canonical sector income leg carries corrected successor saving leg. Label PARTIAL.
