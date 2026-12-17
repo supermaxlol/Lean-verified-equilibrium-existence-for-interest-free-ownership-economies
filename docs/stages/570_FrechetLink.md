@@ -1,5 +1,7 @@
 # Stage 570: FrechetLink
 
+
+Batch H status line: Status: PROVED for the stated conditional result only. Any warning count in the original note is a historical compile record, not a current verdict.
 File: [`formal/FrechetLink.lean`](../../formal/FrechetLink.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.

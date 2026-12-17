@@ -1,5 +1,7 @@
 # Stage 428: evidence gating, persistent record and audit replay
 
+
+Restriction: evidence, authorization and settlement flags are supplied external facts. Truth of certified figures is not proved here.
 Status: PROVED
 
 File: [`formal/EvidenceGate.lean`](../../formal/EvidenceGate.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).

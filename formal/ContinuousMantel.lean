@@ -281,7 +281,7 @@ on the unit prices with every coordinate at least `ε`, continuous and bounded b
 With `A = M / ε + 1`, `z` is the sum of `n` continuous trades; each trade exhausts its budget,
 satisfies the weak and strong axioms of revealed preference, and is the unique best affordable
 bundle for some complete, transitive preference. -/
-theorem continuous_decomposition (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (hε : 0 < ε) (hM : 0 ≤ M)
+theorem continuous_decomposition_of_uniform_interior_bound (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (hε : 0 < ε) (hM : 0 ≤ M)
     (hW : ∀ p ∈ (Cap : Set (S → ℝ)), dot p (z p) = 0)
     (hz : ∀ k, ∀ q ∈ (Cap : Set (S → ℝ)), |z q k| ≤ M)
     (hpk : ∀ k, ∀ q ∈ (Cap : Set (S → ℝ)), ε ≤ q k) :
@@ -304,6 +304,75 @@ theorem continuous_decomposition (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (h
     fun k p hp q hq hne h => warp _ k p q hp hq (hw k p hp) (hw k q hq) hne h,
     fun k a => no_cycle _ k (hw k) a, fun k => rationalised _ k (hw k)⟩
 
+
+/-- Batch H NEGATIVE, vacuity of the headline hypothesis. For two goods
+and any `ε > 0`, the uniform interior bound in
+`continuous_decomposition_of_uniform_interior_bound` cannot hold on the
+whole positive unit sphere `Cap`: the unit price
+`![a, Real.sqrt (1 - a ^ 2)]` with `a = min (ε / 2) (1 / 2)` lies in
+`Cap` and its first coordinate is below `ε`. The supporting lemmas are
+real. The interior decomposition on a restricted price set is Stage 606.
+Preference regularity remains OPEN here. -/
+theorem uniform_interior_bound_vacuous_NEGATIVE (ε : ℝ) (hε : 0 < ε) :
+    ¬ ∀ k, ∀ q ∈ (Cap : Set (Fin 2 → ℝ)), ε ≤ q k := by
+  intro hpk
+  set a := min (ε / 2) (1 / 2) with ha
+  have ha0 : 0 < a := lt_min (by linarith) (by norm_num)
+  have ha1 : a ≤ 1 / 2 := min_le_right _ _
+  have haε : a ≤ ε / 2 := min_le_left _ _
+  have hsqrt : 0 < Real.sqrt (1 - a ^ 2) := by
+    apply Real.sqrt_pos.2
+    nlinarith
+  have hmem : (![a, Real.sqrt (1 - a ^ 2)] : Fin 2 → ℝ) ∈ Cap := by
+    refine ⟨?_, fun s => ?_⟩
+    · unfold dot
+      rw [Fin.sum_univ_two]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      rw [Real.mul_self_sqrt (by nlinarith)]
+      ring
+    · fin_cases s
+      · simpa using ha0
+      · simpa using hsqrt
+  have hle := hpk 0 _ hmem
+  simp only [Matrix.cons_val_zero] at hle
+  linarith
+
+/-- Batch H witness and composition for the supporting lemmas, at a
+nonzero excess demand. Rotation `z p = ![p 1, -p 0]` at the unit price
+`![3 / 5, 4 / 5]` with `A = 2`: `decomp` writes `z p` as the sum of the
+two trades, `budget` exhausts each budget, and `rationalised` gives a
+complete transitive preference for consumer 0, whose weight
+`2 * p 0 + p 1` is positive on all of `Cap`. -/
+theorem witness_decomp_budget_rationalised :
+    (∀ s, (fun p : Fin 2 → ℝ => ![p 1, -p 0]) ![3 / 5, 4 / 5] s
+      = ∑ k, trade (fun q => 2 * q k
+          + (fun p : Fin 2 → ℝ => ![p 1, -p 0]) q k) k ![3 / 5, 4 / 5] s) ∧
+    (∀ k, dot ![3 / 5, 4 / 5]
+      (trade (fun q => 2 * q k
+        + (fun p : Fin 2 → ℝ => ![p 1, -p 0]) q k) k ![3 / 5, 4 / 5]) = 0) ∧
+    (∃ R : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop, IsLinearOrder (Fin 2 → ℝ) R ∧
+      ∀ p ∈ (Cap : Set (Fin 2 → ℝ)), ∀ y, dot p y ≤ 0 →
+        R (trade (fun q => 2 * q 0
+            + (fun r : Fin 2 → ℝ => ![r 1, -r 0]) q 0) 0 p) y ∧
+          (y ≠ trade (fun q => 2 * q 0
+            + (fun r : Fin 2 → ℝ => ![r 1, -r 0]) q 0) 0 p
+            → ¬ R y (trade (fun q => 2 * q 0
+              + (fun r : Fin 2 → ℝ => ![r 1, -r 0]) q 0) 0 p))) := by
+  have hunit : dot (![3 / 5, 4 / 5] : Fin 2 → ℝ) ![3 / 5, 4 / 5] = 1 := by
+    unfold dot
+    norm_num [Fin.sum_univ_two]
+  have hwal : dot (![3 / 5, 4 / 5] : Fin 2 → ℝ)
+      ((fun p : Fin 2 → ℝ => ![p 1, -p 0]) ![3 / 5, 4 / 5]) = 0 := by
+    unfold dot
+    norm_num [Fin.sum_univ_two]
+  refine ⟨fun s => decomp 2 _ _ hunit hwal s,
+    fun k => budget _ k _ hunit, ?_⟩
+  exact rationalised _ 0 (fun p hp => by
+    have h0 := hp.2 0
+    have h1 := hp.2 1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    linarith)
+
 end ContinuousMantel
 
 end
@@ -319,4 +388,6 @@ end
 #print axioms ContinuousMantel.no_cycle
 #print axioms ContinuousMantel.rationalised
 #print axioms ContinuousMantel.positive_weight
-#print axioms ContinuousMantel.continuous_decomposition
+#print axioms ContinuousMantel.continuous_decomposition_of_uniform_interior_bound
+#print axioms ContinuousMantel.uniform_interior_bound_vacuous_NEGATIVE
+#print axioms ContinuousMantel.witness_decomp_budget_rationalised

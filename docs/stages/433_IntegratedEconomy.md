@@ -1,6 +1,6 @@
 # Stage 433: the integrated economy in one environment
 
-Status: PROVED
+Status: **PARTIAL**. Bundle of supplied parts. Formation equilibrium is supplied, shock path, governance rule and evidence pattern are supplied. No new equilibrium existence is proved here. Witness, same-model NEGATIVE and cross-stage composition beyond the imported bundle remain OPEN for this stage.
 
 File: [`formal/IntegratedEconomy.lean`](../../formal/IntegratedEconomy.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 1 clean audit).
 

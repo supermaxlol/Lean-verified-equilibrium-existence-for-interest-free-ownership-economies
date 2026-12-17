@@ -16,3 +16,5 @@ Reading: the demand rule that stage 250 assumed is the unique utility-maximising
 the ownership-neutrality results of stage 250 now rest on preferences, not on a posited rule.
 Limits: strictly positive bundles only (log utility); identical weights across households
 are still an assumption of stage 250.
+
+Batch H: `witness_demand_budget_and_unique` applies budget exhaustion and strict uniqueness at weights 1/3 and 2/3, prices 1 and 2, wealth 6. `demand_optimal_NEGATIVE` drops the budget hypothesis in the same one-good model.

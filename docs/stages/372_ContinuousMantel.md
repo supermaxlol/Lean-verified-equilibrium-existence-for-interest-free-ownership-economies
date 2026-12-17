@@ -30,7 +30,7 @@ The supporting lemmas are real. The decomposition headline is vacuous as stated.
   order is extended by the Szpilrajn theorem (Mathlib's `extend_partialOrder`).
 * `positive_weight`: if `|z_k| ≤ M` and `p_k ≥ ε > 0`, then `A = M / ε + 1` makes every weight
   `A p_k + z_k` positive.
-* **`continuous_decomposition`**: so a continuous (or merely bounded) Walras `z` on the
+* **`continuous_decomposition_of_uniform_interior_bound`**: so a continuous (or merely bounded) Walras `z` on the
   `ε`-interior unit price set is the sum of `n` continuous trades, each exhausting its budget,
   satisfying the weak and strong axioms, and each the unique best choice for a complete,
   transitive preference.
@@ -48,10 +48,12 @@ required to be non-negative (as in stage 353).
 
 ## Erratum (v2.8, 2026-12-02)
 
-`continuous_decomposition` assumes `ε ≤ q k` for every `q ∈ Cap`, over the whole positive unit sphere. With two or
+`continuous_decomposition_of_uniform_interior_bound` assumes `ε ≤ q k` for every `q ∈ Cap`, over the whole positive unit sphere. With two or
 more goods no `ε > 0` satisfies this, because points of `Cap` have arbitrarily small coordinates, so the theorem as
 stated holds only vacuously. It is not the ε-interior statement described above. The supporting lemmas (`step_lt`,
 `warp`, `trade_injOn`, `no_cycle`, `rationalised`, `positive_weight`) are not affected; `positive_weight` already
 takes an arbitrary price set. The intended ε-interior statement is proved in Stage 606 (`RevealedUtility`), in a
 stronger form: a monotone, quasi-concave utility in place of a linear order. Stages 637, 647 and 648 extend it to
 strictly quasi-concave utilities. The Lean source of this stage is unchanged.
+
+Batch H: the headline was renamed `continuous_decomposition_of_uniform_interior_bound`. `uniform_interior_bound_vacuous_NEGATIVE` proves its uniform interior hypothesis cannot hold on the whole positive unit sphere for two goods. `witness_decomp_budget_rationalised` applies decomposition, budget exhaustion and rationalisation at nonzero rotation excess demand and price 3/5, 4/5. Status remains PARTIAL. Preference regularity is OPEN here. The interior decomposition on a restricted price set is Stage 606.

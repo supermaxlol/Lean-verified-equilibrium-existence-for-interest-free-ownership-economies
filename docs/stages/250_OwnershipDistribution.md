@@ -18,3 +18,5 @@ demand taken in identical Cobb–Douglas form (assumed demand rule, not derived 
 Reading: the market mechanism passes the initial ownership distribution through unchanged.
 Limits: static, one firm, identical homothetic demand. Neutrality of prices fails for
 non-homothetic or heterogeneous preferences.
+
+Batch H: `witness_clearing_ownership_neutral` applies clearing neutrality at two households, two goods, profit 20, equal versus concentrated ownership. `total_wealth_NEGATIVE` drops the shares-sum-to-one hypothesis in the same model. Status remains PARTIAL: demand form is taken as given here, Stage 252 derives it, and no cross-stage import composition is claimed.

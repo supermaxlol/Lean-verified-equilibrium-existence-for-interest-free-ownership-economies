@@ -1,5 +1,7 @@
 # Stage 399: formation hands off to the next ownership market
 
+
+Restriction: formation equilibrium and realised state are supplied. This stage proves the handoff conditional on them, not formation existence.
 Status: PROVED
 
 Lean 4.35 + Mathlib. Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleHandoff.lean`](../../formal/CycleHandoff.lean).

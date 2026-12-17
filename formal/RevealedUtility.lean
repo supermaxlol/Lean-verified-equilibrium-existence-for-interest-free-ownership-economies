@@ -17,7 +17,7 @@ Here, for any price set `P` of positive unit vectors on which consumer `k`'s wei
       bounded by `M` on `P` (continuity not even needed) is the sum of `n` trades, each exhausting its budget and
       each the choice of a consumer with a real-valued, monotone, quasi-concave utility.
 
-This needs no Lipschitz bound. It also restates stage 372's `continuous_decomposition` on the `ε`-interior `P`:
+This needs no Lipschitz bound. It also restates stage 372's `continuous_decomposition_of_uniform_interior_bound` on the `ε`-interior `P`:
 372 assumes `ε ≤ q_k` for every `q` in the WHOLE positive unit sphere, which no `ε > 0` satisfies when there are two
 or more goods, so 372's final theorem is vacuous as stated (its lemmas `step_lt`, `warp`, `rationalised` are not
 affected). Stage 606 (v) is the non-vacuous version.

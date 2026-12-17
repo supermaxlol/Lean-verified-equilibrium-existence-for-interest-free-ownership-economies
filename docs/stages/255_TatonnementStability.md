@@ -16,3 +16,5 @@ Setting: excess demand `z` with Walras' law and the weak axiom (the form used by
 
 Limits: monotone (Lyapunov) stability only; convergence is stage 259. Conditional on the
 weak axiom: stability without such a condition is false.
+
+Batch H: `distance_deriv_neg_NEGATIVE` drops the weak axiom and keeps Walras law: rotation excess demand gives Lyapunov derivative expression 2 at the stated price, not negative. `witness_distance_antitone_trivial` is the zero excess demand witness and is trivial. Status remains OPEN. Convergence for nonzero excess demand is not proved.

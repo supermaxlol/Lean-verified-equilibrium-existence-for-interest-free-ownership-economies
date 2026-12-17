@@ -246,3 +246,37 @@ Stage 1144. `fair_issue` gained a fourth conjunct.
 Old form: three conjuncts at the fair issue price.
 New form: the same three conjuncts and `unitValue V0 γ 1 (pstar V0 γ 1) = V0`, proved by Stage 887 `unitValue_pstar`.
 All other Batch G changes add composition theorems or correct Built on prose.
+
+## Batch H audit, stages 250 to 599
+
+Slots 250 to 599 are 350. Stage notes present are 346.
+Missing notes are 333, 448, 506 and 572.
+Stage 333 is embedded in Stage 332 `MantelExplicitBound`. It has no own note.
+Stages 448, 506 and 572 have no note and no Lean stage reference found. They are gaps. No content was invented for them.
+Status before Batch H, from the top status or label line of each note: PROVED 252, PARTIAL 80, NEGATIVE 13, OPEN 1. The OPEN stage is 255.
+Witness audit: 26 stages have a named witness or example declaration. Of those, 10 apply a headline structure at concrete data: 376, 385, 390, 405, 413, 414, 415, 422, 459 and 480. The other 16 are arithmetic or definition evaluations only: 314, 358, 384, 411, 412, 416, 417, 418, 419, 420, 442, 450, 454, 456, 460 and 461. The remaining 320 stages have no named witness or example declaration.
+NEGATIVE audit: 0 stages had a theorem named with the NEGATIVE suffix. Status NEGATIVE stages are 13: 262, 292, 324, 325, 328, 340, 355, 485, 521, 532, 567, 590 and 591. A further count of 59 stages have a negative-sounding theorem name, many of which are ordinary lemmas, not same-model hypothesis drops.
+Composition audit, by declaration-name use in proof bodies with comments stripped: 161 stages import a formal module and use a declaration name from it. 30 stages import a formal module with no such declaration-name use. 155 stages have no formal import and are Mathlib-only or inlined.
+Hollow and overclaim rows reconstructed from Lean and notes: PARTIAL 80 and OPEN 1 are already labelled. PROVED stages whose note says supplied are 7: 399, 401, 407, 410, 428, 433 and 444. Stage 407 already carried its restriction at the top. Stages 399, 401, 428 and 444 now carry a restriction line at the top and remain PROVED for the stated conditional result. Stage 410 is a finite-menu voting result with supplied private benefit named in its model section. Stage 433 changed from PROVED to PARTIAL. It is a bundle of supplied parts.
+Capstone or equilibrium-exists names under a PROVED label are at stages 261, 278, 366, 375, 386, 388, 575, 576, 577 and 579. They were not downgraded in this batch. Their witness and NEGATIVE status follows the counts above and remains OPEN where no named witness or NEGATIVE exists.
+Stage 255 remains OPEN. Kappa level identification remains OPEN. No kappa level is claimed derived in this range.
+Stages 542, 570 and 585 now carry a plain top status line. Historical warning counts in their original notes are not a current verdict.
+After Batch H the status count is PROVED 251, PARTIAL 81, NEGATIVE 13, OPEN 1, over 346 notes.
+
+## Batch H fixes, stages 250 to 599
+
+Stage 250. Witness applies clearing neutrality at concrete data. NEGATIVE drops shares summing to one. Composition is clearing neutrality composed with aggregate demand. Hollow test: demand form is supplied here and Stage 252 derives it. Status remains PARTIAL.
+Stage 251. Witness applies universal issuance convergence and income total at concrete data. NEGATIVE drops positive equal issuance. At sigma zero a zero share stays zero.
+Stage 252. Witness applies budget exhaustion and strict uniqueness at concrete data. NEGATIVE drops the budget hypothesis in the same one-good model.
+Stage 255. NEGATIVE drops the weak axiom and keeps Walras law. Rotation excess demand gives a positive Lyapunov derivative expression. Witness is zero excess demand and is trivial. Status remains OPEN.
+Stage 259. The hollow test is now proved in Lean. Walras law plus the global weak axiom force excess demand to zero at every price. NEGATIVE drops the positive-value hypothesis. Composition joins convergence with monotone distance at the same supplied path. Witness is trivial by necessity. Status remains PARTIAL.
+Stage 372. The vacuity of the headline hypothesis is now proved in Lean for two goods. Witness applies decomposition, budget exhaustion and rationalisation at nonzero rotation excess demand. Status remains PARTIAL. Preference regularity is OPEN here.
+Stage 433. Relabelled PARTIAL bundle of supplied parts. Witness, same-model NEGATIVE and composition beyond the imported bundle remain OPEN for this stage.
+
+## Changed statements, Batch H 250-599
+
+No headline hypothesis was weakened and no headline conclusion was weakened.
+Stage 259. `tatonnement_converges_warp` is now `tatonnement_converges_of_zero_excess_demand`. Same statement. The old name claimed weak-axiom convergence for a theorem whose hypotheses force zero excess demand.
+Stage 372. `continuous_decomposition` is now `continuous_decomposition_of_uniform_interior_bound`. Same statement. The old name claimed a continuous decomposition on the whole positive unit sphere, where its uniform interior hypothesis cannot hold for two or more goods. The one comment reference in `formal/RevealedUtility.lean` was updated to the new name.
+Stage 433. Label only. PROVED changed to PARTIAL in the note. No Lean statement changed.
+All other Batch H Lean changes add witness, NEGATIVE, composition or hollow-test theorems. No existing statement was changed.
