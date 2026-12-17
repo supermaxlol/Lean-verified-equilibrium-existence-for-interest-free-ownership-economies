@@ -16,8 +16,8 @@ exactly what must be recorded so that a second run is the same
 experiment, and exactly what a successful replay does and does
 not establish. This stage states that specification inside Lean
 and proves the determinism half of it. The experiment harness
-itself — runner, file format, revision checking against a real
-repository — stays outside the theorem library, as the closure
+itself -- runner, file format, revision checking against a real
+repository -- stays outside the theorem library, as the closure
 map records; nothing here runs an experiment on real data.
 
 An experiment is a pure transition applied to a recorded
@@ -35,7 +35,7 @@ one pure transition agree state by state, with no tolerance.
   `ModelVersion`, `Parameters`, `ShockSpec` and `SeedInterface`
   as separate structures, each field on its own line.
   `spec_ext`: two specifications with every field equal are the
-  same specification — the field list is complete, so recording
+  same specification -- the field list is complete, so recording
   the fields records the experiment.
 * `runExperiment` / `runFrom`: the trace of a pure transition
   `step : ExperimentSpec → Nat → EconState → EconState` over the
@@ -53,7 +53,7 @@ one pure transition agree state by state, with no tolerance.
   `recorded_run_replay_projection`: a recorded trace equal to the
   recomputed trace passes the check, and replaying the recorded
   specification reproduces the recorded trace.
-* `economyStep`: a concrete transition — capital grows and
+* `economyStep`: a concrete transition -- capital grows and
   depreciates in basis points, a shock subtracts while active,
   reserves accumulate a basis-point share of capital plus the
   seed draw `seed % 100`, so the seed interface is consumed,
@@ -61,12 +61,12 @@ one pure transition agree state by state, with no tolerance.
 * `replay_not_truth` (NEGATIVE): replay is not truth, in three
   legs. (i) A second transition agrees with `economyStep` on
   the whole witness trace yet differs off the visited path, so
-  trace equality does not identify the transition — a replay
+  trace equality does not identify the transition -- a replay
   certifies the visited states, nothing off-path. (ii) Capital
   stays at or above `10000` on the whole recorded trace of the
   crash variant and falls to `0` one step past the horizon, so
   a property of a finite trace is not a property of the economy
-  — simulation is not proof. (iii) The seed alone does not
+  -- simulation is not proof. (iii) The seed alone does not
   determine the trace (same seed, different shock, different
   trace), the seed does matter where the transition consumes
   it (seed `43` against `42`, different trace), and the model
@@ -94,9 +94,9 @@ on that stage.
 
 **Status: PARTIAL.** The specification, determinism, replay
 check and NEGATIVE boundaries are proved here. The harness
-that would use them — an experiment runner, a serialised
+that would use them -- an experiment runner, a serialised
 specification format, checking the revision string against a
-real repository, floating-point or external simulation code —
+real repository, floating-point or external simulation code --
 is outside the theorem library and is not built or claimed
 here. Exact integer arithmetic is a modelling choice of this
 stage: a transition using rounding or floating point would
@@ -332,7 +332,7 @@ def replayCheck
 
 /-- **The replay check means recomputation.** It passes
 exactly when the recorded trace is the trace recomputed from
-the recorded specification — no tolerance, no partial match. -/
+the recorded specification -- no tolerance, no partial match. -/
 theorem replayCheck_eq_true_iff
     (step : ExperimentSpec → Nat → EconState → EconState)
     (recorded : RecordedRun) :
@@ -497,7 +497,7 @@ theorem replay_not_truth :
 
 /-- **Non-vacuity witness.** The witness experiment at its
 recorded numbers: trace capital `10000, 11000, 11000, 12100`
-with reserves `1000, 2042, 3184, 4326` — growth net of
+with reserves `1000, 2042, 3184, 4326` -- growth net of
 depreciation adds `1000` in period `0`, the shock of `1100`
 exactly offsets the net gain in period `1`, and the seed draw
 adds `42` to reserves each period beside the reserve share.
@@ -528,7 +528,7 @@ theorem recorded_run_replays_witness :
     replayCheck economyStep
         ⟨witnessSpec, runExperiment economyStep witnessSpec⟩
         = true :=
-  (recorded_run_replays economyStep
+  (recorded_run_replay_projection economyStep
     ⟨witnessSpec, runExperiment economyStep witnessSpec⟩ rfl).1
 
 #print axioms ReproducibleEconomicExperiments.recorded_run_replays_witness

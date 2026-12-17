@@ -86,21 +86,20 @@ theorem rank_witness_composition :
     constructor
     · intro b
       cases b <;> norm_num
-    · simp [Finset.sum_bool]
-      norm_num
+    · norm_num [Fintype.sum_bool]
   have hs1 : VotedOwnership.Simplex (fun _ : Bool => (1 / 2 : ℝ)) := by
     constructor
     · intro b
       norm_num
-    · simp [Finset.sum_bool]
-      norm_num
+    · norm_num [Fintype.sum_bool]
   constructor
   · intro t
     exact jointPath_rank 1 (1 / 2) _ _ (by norm_num) (by norm_num)
       (by norm_num) (fun b => by cases b <;> norm_num) hs0
       (by norm_num) (by norm_num) t
   · intro t
-    exact jointPath_tie 1 (1 / 2) _ _ (by norm_num) (by norm_num)
+    exact jointPath_tie 1 (1 / 2) (fun _ : Bool => (1 : ℝ))
+      (fun _ : Bool => (1 / 2 : ℝ)) (by norm_num) (by norm_num)
       (by norm_num) (fun b => by norm_num) hs1 rfl rfl t
 
 /-- Batch H NEGATIVE: dropping the simplex hypothesis in the same
@@ -112,8 +111,7 @@ theorem patience_order_without_simplex_NEGATIVE :
       GrantSaving.patienceStep (fun b : Bool => if b then (2 : ℝ) else 1)
         (fun b : Bool => if b then (0 : ℝ) else -10) true := by
   unfold GrantSaving.patienceStep
-  simp only [Finset.sum_bool]
-  norm_num
+  norm_num [Fintype.sum_bool]
 
 #print axioms RankPreservation.rank_witness_composition
 #print axioms RankPreservation.patience_order_without_simplex_NEGATIVE

@@ -884,3 +884,7 @@ Stage 1516 `bridge_headline` gained validity, kernel-selected state and bound hy
 Stage 1446 `clearing_without_ownership_NEGATIVE` is removed and replaced by `feasible_not_viable_NEGATIVE`. Stage 1516 arithmetic NEGATIVE and witness are replaced by same-model forms.
 Stages 1368 and 1371 to 1415, except 1391: cited-legs theorem names gained the `_beside_headline` suffix. Statements unchanged.
 All other Priority 4 changes add composition theorems, strengthen witnesses to apply headlines, or correct labels and prose.
+
+## Integration fix round
+
+LabourChoice witness income changed from 0 to 1. The old form was false. AsymptoticStability witness equilibrium changed to zero. The old sphere uniqueness hypothesis was false. TwoHouseholdRate conjuncts gained real annotations. StochasticEconomy gained a DecidableEq instance argument. EmpiricalProtocolGate and ExternalReviewPackage define auditMargin locally. Stage 1614 no longer defines it.

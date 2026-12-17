@@ -140,9 +140,9 @@ between shares `1` and `0`, and `equal_patience_q` with
 theorem rate_witness_composition :
     |F 1 (1 / 2) 1 1 1 - F 1 (1 / 2) 1 1 0| ≤
         (1 + 1 / 2 * 1) / (1 + 1) * (1 * 1 / 1 ^ 2) * |(1 : ℝ) - 0| ∧
-      (1 + 1 / 2 * 1) / (1 + 1) * (1 * 1 / 1 ^ 2) =
-        (1 + 1 / 2 * 1) / (1 + 1) ∧
-      (1 + 1 / 2 * 1) / (1 + 1) < 1 := by
+      ((1 : ℝ) + 1 / 2 * 1) / (1 + 1) * (1 * 1 / 1 ^ 2) =
+        ((1 : ℝ) + 1 / 2 * 1) / (1 + 1) ∧
+      ((1 : ℝ) + 1 / 2 * 1) / (1 + 1) < 1 := by
   refine ⟨F_lip (by norm_num) (by norm_num) one_pos one_pos one_pos
     le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num),
     equal_patience_q 1 (1 / 2) 1 one_pos,

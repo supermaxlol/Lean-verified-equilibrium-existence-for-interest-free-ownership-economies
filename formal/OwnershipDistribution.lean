@@ -114,9 +114,13 @@ theorem witness_clearing_ownership_neutral :
     norm_num [Fin.sum_univ_two]
   have hθ' : ∑ h, (![1, 0] : Fin 2 → ℝ) h = 1 := by
     norm_num [Fin.sum_univ_two]
+  have hclear : ∀ s, ∑ h, cdDemand ![1 / 2, 1 / 2] ![1, 2]
+        (wealth ![10, 0] ![1 / 2, 1 / 2] (20 : ℝ) h) s = ![15, 15 / 2] s := by
+    intro s
+    fin_cases s <;> norm_num [Fin.sum_univ_two, cdDemand, wealth]
   refine ⟨fun s => ?_, ?_⟩
-  · exact clearing_ownership_neutral ![1 / 2, 1 / 2] ![1, 2] ![10, 0]
-      ![1 / 2, 1 / 2] ![1, 0] 20 hθ hθ' (fun _ => rfl) s
+  · exact (clearing_ownership_neutral ![1 / 2, 1 / 2] ![1, 2] ![15, 15 / 2]
+      ![10, 0] ![1 / 2, 1 / 2] ![1, 0] 20 hθ hθ' hclear s).trans (hclear s).symm
   · norm_num [Fin.sum_univ_two, cdDemand, wealth]
 
 /-- Batch H NEGATIVE. Dropping the named hypothesis that ownership shares

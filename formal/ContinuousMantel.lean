@@ -365,12 +365,13 @@ theorem witness_decomp_budget_rationalised :
       ((fun p : Fin 2 → ℝ => ![p 1, -p 0]) ![3 / 5, 4 / 5]) = 0 := by
     unfold dot
     norm_num [Fin.sum_univ_two]
-  refine ⟨fun s => decomp 2 _ _ hunit hwal s,
+  refine ⟨fun s => decomp 2 (fun p : Fin 2 → ℝ => ![p 1, -p 0]) ![3 / 5, 4 / 5]
+      hunit hwal s,
     fun k => budget _ k _ hunit, ?_⟩
   exact rationalised _ 0 (fun p hp => by
     have h0 := hp.2 0
     have h1 := hp.2 1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_zero]
     linarith)
 
 end ContinuousMantel

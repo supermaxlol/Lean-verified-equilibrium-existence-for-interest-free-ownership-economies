@@ -36,7 +36,7 @@ and a holdout -- specified here as checklist items only.
 | Object | Status in this stage |
 | --- | --- |
 | Gate checklist booleans, with `resumed = false` in the stopped state | Supplied (scope/process inputs) |
-| Stopped state implies gate does not pass; margin sign equivalence | Derived in-proof / from named base theorem |
+| Stopped state implies gate does not pass; margin sign | Derived in-proof from the local margin definition |
 | Any empirical result, prediction or validation claim | Not claimed; stopped scope |
 
 **NEGATIVE.** `stopped_gate_NEGATIVE`: unresumed scope fails the
@@ -52,6 +52,15 @@ explicitly not an empirical claim.
 -/
 
 namespace EmpiricalProtocolGate
+
+/-- auditMargin: available audit capacity less required audit
+capacity, defined locally in this module. Stage 1614
+(`IndependentFormalAndEmpiricalAudit`) no longer defines this
+scalar, so no base theorem is cited for it and no audit
+capacity is derived here; the margin leg below is process
+bookkeeping about supplied numbers only. -/
+def auditMargin (available required : ℝ) : ℝ :=
+  available - required
 
 /-- gatePass: every named item must hold; no item can be dropped
 silently while keeping the pass. This is a process checklist
@@ -80,9 +89,9 @@ theorem empirical_protocol_gate_PARTIAL :
           namedFalsifiers simplerModelComparison holdout →
         resumed = true) ∧
     ¬ gatePass false true true true true true ∧
-    IndependentFormalAndEmpiricalAudit.auditMargin 3 10 < 0 :=
+    auditMargin 3 10 < 0 :=
   ⟨fun _ _ _ _ _ _ h => gatePass_resumed h, stopped_gate_NEGATIVE,
-    IndependentFormalAndEmpiricalAudit.auditMargin_below_required_NEGATIVE.2.1⟩
+    by norm_num [auditMargin]⟩
 
 theorem witness_concrete :
     gatePass true true true true true true :=
@@ -98,7 +107,7 @@ theorem headline_witness :
           namedFalsifiers simplerModelComparison holdout →
         resumed = true) ∧
     ¬ gatePass false true true true true true ∧
-    IndependentFormalAndEmpiricalAudit.auditMargin 3 10 < 0 :=
+    auditMargin 3 10 < 0 :=
   empirical_protocol_gate_PARTIAL
 
 end EmpiricalProtocolGate

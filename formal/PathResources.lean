@@ -87,7 +87,8 @@ theorem income_total_witness :
     ∑ i : Fin 1, income 0 2 (1 / 2) (fun _ => 1) (fun _ => 4) i = 4 := by
   have h := income_total (I := Fin 1) 0 2 (1 / 2) (fun _ => 1) (fun _ => 4)
     (by simp) (by simp)
-  simpa using h
+  norm_num at h ⊢
+  exact h
 
 /-- NEGATIVE. Drop the hypothesis that labour weights sum to one. With
 labour weight zero at the same numbers, total income is two, not four, so

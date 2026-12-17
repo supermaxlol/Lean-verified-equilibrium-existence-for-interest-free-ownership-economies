@@ -121,8 +121,7 @@ theorem equal_patience_witness_composition :
     constructor
     · intro b
       cases b <;> norm_num
-    · simp [Finset.sum_bool]
-      norm_num
+    · norm_num [Fintype.sum_bool]
   exact ⟨jointPath_converges 1 (1 / 2) 1 _ one_pos (by norm_num)
     (by norm_num) one_pos hs0 false,
     uniform_stationary 1 (1 / 2) 1 (by norm_num) one_pos⟩
@@ -137,7 +136,8 @@ theorem unequal_stationary_without_lam_bound_NEGATIVE :
     (fun b : Bool => if b then (0 : ℝ) else 1) false ≠
       1 / (Fintype.card Bool : ℝ) := by
   constructor
-  · rw [joint_equal 1 1 1 one_pos (by simp [Finset.sum_bool])]
+  · rw [joint_equal 1 1 1 one_pos (fun b : Bool => if b then (0 : ℝ) else 1)
+      (by norm_num [Fintype.sum_bool])]
     exact VotedOwnership.issue_one 1 _ (by norm_num)
   · simp only [Fintype.card_bool]
     norm_num

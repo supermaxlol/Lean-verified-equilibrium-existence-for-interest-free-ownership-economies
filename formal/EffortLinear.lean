@@ -86,7 +86,6 @@ theorem knife_edge_witness_composition :
     simp
   · rw [val_eq]
     simp
-    norm_num
   · exact val_mono (fun _ => one_pos) (fun _ => zero_le_one)
       (fun _ _ => by norm_num) (fun _ => by norm_num)
 

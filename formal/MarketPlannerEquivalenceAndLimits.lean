@@ -955,8 +955,11 @@ is one unit. Price is one. Every welfare hypothesis in
 allocation is Pareto efficient. Supported bundles are
 optimal in budget. Transfers sum to zero. In `pigouMarket`
 the wedge equals the externality. Market and planner
-quantities agree. Welfare loss is zero. Composition with
-imported supporting prices is in `cited_welfare_legs`.
+quantities agree. Welfare loss is zero. The separation set
+supplied to the headline is the bundles below one unit: convex,
+open and nonempty, and it does not contain the aggregate bundle
+of two units. Composition with imported supporting prices is
+in `cited_welfare_legs`.
 PARTIAL. OPEN derivation: supporting prices from convexity
 and local nonsatiation inside this module. -/
 theorem headline_witness :
@@ -991,12 +994,33 @@ theorem headline_witness :
     (by intro i z hz; simp [value] at hz ⊢; exact hz)
     (by intro i z hz; simp [value] at hz ⊢; exact hz)
     (by intro s; simp)
-  refine ⟨h.1, ?_, h.2.2.2.2.1.mpr (by norm_num [pigouMarket]),
+    {g : Unit → ℝ | g () < 1}
+    (by
+      intro x hx y hy a b ha hb hab
+      simp only [Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul] at hx hy ⊢
+      rcases ha.eq_or_lt with rfl | ha'
+      · simp at hab ⊢
+        rw [hab]
+        simpa using hy
+      · have h1 : a * x () < a * 1 :=
+          mul_lt_mul_of_pos_left hx ha'
+        have h2 : b * y () ≤ b * 1 :=
+          mul_le_mul_of_nonneg_left (le_of_lt hy) hb
+        linarith)
+    (by
+      simpa using
+        isOpen_lt (continuous_apply ()) continuous_const)
+    ⟨0, by simp⟩
+    (by
+      simp only [Set.mem_ofPred_eq, Fin.sum_univ_two]
+      norm_num)
+  refine ⟨h.1, ?_, h.2.2.2.2.2.1.mpr (by norm_num [pigouMarket]),
     ?_⟩
   · intro i z hz
-    have hsupp := h.2.2.1 i z hz
+    have hsupp := h.2.2.2.1 i z hz
     exact hsupp
-  · rw [h.2.2.2.2.2.1]
+  · rw [h.2.2.2.2.2.2.1]
     norm_num [pigouMarket]
 
 #print axioms MarketPlannerEquivalenceAndLimits.headline_witness

@@ -23,9 +23,11 @@ specification. A package is complete only with the residual list
 (Stage 1749), supplied-vs-derived tables, NEGATIVE atlas
 (Stage 1752), witness panel (Stage 1751), overlap/duplicate audit
 (Stage 1750), build/axiom evidence and falsifiers/identification
-conditions; the audit-margin leg is the base
-`IndependentFormalAndEmpiricalAudit.auditMargin_nonneg_iff`
-(required capacity met iff margin nonnegative). The accompanying
+conditions; the audit-margin leg uses `auditMargin`, defined
+locally in this module as available less required capacity
+(Stage 1614 no longer defines this scalar, so no base theorem
+is cited for it): required capacity met iff margin
+nonnegative, by arithmetic on supplied numbers. The accompanying
 note `EXTERNAL_REVIEW_PACKAGE_1749_1758.md` assembles the package
 contents and the questions a reviewer must answer. No external
 review has happened in this draft, and none is claimed: reviewer
@@ -38,7 +40,7 @@ recorded in the roadmap, not discharged here.
 | Object | Status in this stage |
 | --- | --- |
 | Package checklist booleans; audit capacity available/required | Supplied (process inputs) |
-| Completeness implications; margin sign equivalence | Derived in-proof / from named base theorem |
+| Completeness implications; margin sign equivalence | Derived in-proof from the local margin definition |
 | Independent reviewer verdict; legal/Shariah operational validation | Not claimed; PARTIAL process residual |
 
 **NEGATIVE.** Below required audit capacity the margin is negative;
@@ -46,13 +48,22 @@ a package missing the residual list is not complete.
 
 **Non-vacuity.** All-true package; margin witness `12 - 5 = 7`.
 
-**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at available `12` and required `5`. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop and its conclusion holds at every pair of capacities, so no same-model drop counterexample exists. Hollow legs: the `packageComplete` conjuncts are projections of the checklist definition, and `auditMargin` is available less required by definition, so those legs are PARTIAL process bookkeeping.
+**Strict witness/NEGATIVE (fix pass).** `headline_witness` applies the headline at available `12` and required `5`. Strict NEGATIVE is OPEN in the hypothesis-drop sense: the headline has no hypothesis to drop and its conclusion holds at every pair of capacities, so no same-model drop counterexample exists. Hollow legs: the `packageComplete` conjuncts are projections of the checklist definition, and the locally defined `auditMargin` is available less required by definition, so those legs are PARTIAL process bookkeeping.
 
 **Status: PARTIAL (process bridge). Package specified and assembled
 as a note; external verdict unearned.**
 -/
 
 namespace ExternalReviewPackage
+
+/-- auditMargin: available audit capacity less required audit
+capacity, defined locally in this module. Stage 1614
+(`IndependentFormalAndEmpiricalAudit`) no longer defines this
+scalar, so no base theorem is cited for it and no audit
+capacity is derived here; the margin legs below are process
+bookkeeping about supplied numbers only. -/
+def auditMargin (available required : ℝ) : ℝ :=
+  available - required
 
 /-- packageComplete: every named item must hold; no item can be dropped
 silently while keeping the pass. This is a process checklist
@@ -81,19 +92,20 @@ theorem external_review_package_PARTIAL
       packageComplete residualList suppliedDerivedTables negativeAtlas
           witnessPanel overlapAudit buildAxiomEvidence falsifiers →
         residualList = true) ∧
-    (0 ≤ IndependentFormalAndEmpiricalAudit.auditMargin
-        available required ↔ required ≤ available) ∧
+    (0 ≤ auditMargin available required
+        ↔ required ≤ available) ∧
     ¬ packageComplete false true true true true true true :=
   ⟨fun _ _ _ _ _ _ _ h => packageComplete_residuals h,
-    IndependentFormalAndEmpiricalAudit.auditMargin_nonneg_iff
-      available required,
+    by
+      unfold auditMargin
+      constructor <;> intro h <;> linarith,
     missing_residuals_NEGATIVE⟩
 
 theorem witness_concrete :
     packageComplete true true true true true true true ∧
-      IndependentFormalAndEmpiricalAudit.auditMargin 12 5 = 7 :=
+      auditMargin 12 5 = 7 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,
-    IndependentFormalAndEmpiricalAudit.witness_concrete.1⟩
+    by norm_num [auditMargin]⟩
 
 
 /-- **Strict headline witness.** Headline applied at available
@@ -104,7 +116,7 @@ theorem headline_witness :
       packageComplete residualList suppliedDerivedTables negativeAtlas
           witnessPanel overlapAudit buildAxiomEvidence falsifiers →
         residualList = true) ∧
-    (0 ≤ IndependentFormalAndEmpiricalAudit.auditMargin 12 5
+    (0 ≤ auditMargin 12 5
       ↔ (5 : ℝ) ≤ 12) ∧
     ¬ packageComplete false true true true true true true :=
   external_review_package_PARTIAL 12 5

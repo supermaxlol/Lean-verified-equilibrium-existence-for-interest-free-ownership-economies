@@ -183,7 +183,7 @@ theorem productive_witness_composition :
       p = p ᵥ* (fun _ _ : Unit => (1 / 2 : ℝ)) + (fun _ => 1)) := by
   have hprod : Productive (fun _ _ : Unit => (1 / 2 : ℝ)) := by
     refine ⟨fun _ _ => by norm_num, fun _ => 1, fun _ => one_pos, fun i => ?_⟩
-    simp only [Matrix.mulVec, Matrix.dotProduct, Finset.sum_const,
+    simp only [mulVec, dotProduct, Finset.sum_const,
       Finset.card_univ, Fintype.card_unit, nsmul_eq_mul, Nat.cast_one, one_mul]
     norm_num
   exact ⟨hprod, leontief_unique hprod (fun _ => zero_le_one),
@@ -196,7 +196,7 @@ theorem unit_coefficient_not_productive_NEGATIVE :
     ¬ Productive (fun _ _ : Unit => (1 : ℝ)) := by
   rintro ⟨-, r, hr, hlt⟩
   have h := hlt ()
-  simp [Matrix.mulVec, Matrix.dotProduct] at h
+  simp [mulVec, dotProduct] at h
 
 #print axioms HawkinsSimon.productive_witness_composition
 #print axioms HawkinsSimon.unit_coefficient_not_productive_NEGATIVE

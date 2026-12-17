@@ -85,12 +85,12 @@ theorem optimal (hw : 0 < w) (hm : 0 ≤ m) (hφ : 0 < φ) (hint : φ * m ≤ w)
   unfold util
   linarith
 
-/-- Concrete witness. Wage two, non-labour income zero and leisure weight
-one. The chosen hours are one half, they are feasible, and working zero
+/-- Concrete witness. Wage two, non-labour income one and leisure weight
+one. The chosen hours are one quarter, they are feasible, and working zero
 hours is no better, by `optimal`. -/
 theorem labour_choice_witness :
-    lstar 2 0 1 = 1 / 2 ∧ (0 ≤ lstar 2 0 1 ∧ lstar 2 0 1 < 1) ∧
-      util 2 0 1 0 ≤ util 2 0 1 (lstar 2 0 1) := by
+    lstar 2 1 1 = 1 / 4 ∧ (0 ≤ lstar 2 1 1 ∧ lstar 2 1 1 < 1) ∧
+      util 2 1 1 0 ≤ util 2 1 1 (lstar 2 1 1) := by
   refine ⟨by unfold lstar; norm_num,
     lstar_mem (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_⟩
   exact optimal (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0

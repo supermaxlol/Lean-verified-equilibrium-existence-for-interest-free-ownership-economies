@@ -96,8 +96,7 @@ theorem bidder_witness_composition :
           (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j))
         ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) false) := by
   have hsum : (∑ j : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) j) = 3 / 4 := by
-    simp [Finset.sum_bool]
-    norm_num
+    norm_num [Fintype.sum_bool]
   have hpstar : pstar 3 1 (1 / 2) = 2 := by
     unfold pstar
     norm_num
