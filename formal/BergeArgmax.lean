@@ -1,7 +1,7 @@
 import GEOverlap
 
 /-!
-Stage 243: general Berge maximum theorem — argmax existence over an abstract
+Stage 243: general Berge maximum theorem -- argmax existence over an abstract
 continuous compact-valued constraint correspondence (upstream ②).
 
 `berge_argmax` upgrades `continuous_of_unique_maximizer_subset` (which takes the maximizer
@@ -9,7 +9,7 @@ continuous compact-valued constraint correspondence (upstream ②).
 fixed compact `C`, nonempty, closed graph, lower hemicontinuous) and a jointly continuous,
 per-slice strictly-concave objective `f`, and obtain a CONTINUOUS demand selection `g` that
 maximizes `f p` over `D p`. This is the single engine behind production-set firms, GEI
-portfolio choice, bargaining, and expenditure minimization — "maximize a continuous
+portfolio choice, bargaining, and expenditure minimization -- "maximize a continuous
 objective over a continuously-moving constraint."
 -/
 

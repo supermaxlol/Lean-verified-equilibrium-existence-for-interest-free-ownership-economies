@@ -108,7 +108,7 @@ rankings of limit distributions; date-varying-regime limits.
 
 ## Risks
 
-Not compiled; CI compiles the integrated library. Main fix-forward spots:
+Compiled in CI full build. Historical fix-forward spots were:
 defeq of `witnessAssumptions` projections against Stage
 1257/1258 witness terms in `worked_example_ownership`
 (`exact hsuccval`, `norm_num [witnessAssumptions]` on
@@ -119,8 +119,7 @@ arithmetic in grant-interior and grant-exit legs (Stage 1259
 witness precedent); `[Nonempty I]` section variable inclusion
 for Stage 1260/1261 citations; unused-import lint if any of
 the six imports resolves only transitively (all used by
-qualified name). Manifest/lakefile/axiom-log entries follow
-CI confirmation.
+qualified name). Manifest, lakefile and axiom-log entries are integrated.
 
 ## Stricter audit fix
 

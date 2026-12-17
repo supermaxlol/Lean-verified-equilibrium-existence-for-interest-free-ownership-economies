@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-Stage 237: Second Welfare Theorem — separating-hyperplane core.
+Stage 237: Second Welfare Theorem -- separating-hyperplane core.
 
 The novel step of the SWT: given the aggregate strictly-preferred set `B` (convex, open,
-nonempty — from convex preferences and continuity) and the efficient aggregate `Ω ∉ B`
+nonempty -- from convex preferences and continuity) and the efficient aggregate `Ω ∉ B`
 (from Pareto efficiency), a nonzero supporting price vector `p` exists under which `Ω` is
 cost-minimal over `B` (`∑ p·Ω ≤ ∑ p·g` for every preferred aggregate `g`). Proof: convex
 separation gives a continuous functional; represent it as a price vector on the finite good

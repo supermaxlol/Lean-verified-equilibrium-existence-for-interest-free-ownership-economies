@@ -1677,7 +1677,7 @@
     "SecondWelfare": {
       "stage": 237,
       "source": "formal/SecondWelfare.lean",
-      "source_sha256": "45e1981971cc9d2245f5303ed08900ac6e8c98b1f5a996018d3574975530f40c",
+      "source_sha256": "188bda79c01bf78c41ebec684a4253961b8b3d4493cfcb3572514f86c5639e20",
       "audit_log": "evidence/axioms/SecondWelfare.txt",
       "audit_log_sha256": "87fe706d68df343d7ad386f5cc40a5bf13ad930c6c3aba35b74137de00c39b62",
       "audited_declarations": [
@@ -1723,7 +1723,7 @@
     "BergeArgmax": {
       "stage": 243,
       "source": "formal/BergeArgmax.lean",
-      "source_sha256": "91b88027060173bd308f76ce8dfc2f48654313b86c0fcc7bb96622fe94ba6e6e",
+      "source_sha256": "688e88dd4da74e58f77c148de16fac32406127f43473b296045d2d56644794b8",
       "audit_log": "evidence/axioms/BergeArgmax.txt",
       "audit_log_sha256": "6ad0e4aab3982364c94b0cbb8c2a63769945778bda2ecf4549f39c3f838accc8",
       "audited_declarations": [
@@ -5326,7 +5326,7 @@
       "stage": 410,
       "title": "CONTROLLED_PRODUCTION",
       "source": "formal/ControlledProduction.lean",
-      "source_sha256": "c49652de11cebd56c79d626047c84333d0ea05ab2e11114d2a5829775d2b5985",
+      "source_sha256": "b7230770f2da8814ac0a4bd9c92b58e70e065af17b3c429df183ccee77c415af",
       "audit_log": "evidence/axioms/ControlledProduction.txt",
       "audit_log_sha256": "3ea22da896d80cf92eb5fd7544ec12924aad7ee6dc154b56cc9b57433af84227",
       "audited_declarations": [
@@ -9194,7 +9194,7 @@
       "stage": 636,
       "title": "KNIFE_ATKINSON",
       "source": "formal/KnifeAtkinson.lean",
-      "source_sha256": "3a7965aa9f630379fccbc560dbf12c141294786b9a4566019f9b0118b42231cc",
+      "source_sha256": "ff9c45e6a64f5c19728b00e0dea99c1e4a744c8719ae7e34330688d61856207e",
       "audit_log": "evidence/axioms/KnifeAtkinson.txt",
       "audit_log_sha256": "6398fa64fcf0c7468d206a5204ca67b4bf8568f5f71cd5893195d8aa60d66170",
       "audited_declarations": [

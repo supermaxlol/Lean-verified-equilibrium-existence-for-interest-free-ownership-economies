@@ -897,8 +897,8 @@ Manifest harvested from that build: 1615 modules, 14782 audited
 declarations, latest stage 1781. verify_release PASS.
 check_build_log PASS against that build log.
 
-Stage note labels by top status line: PROVED 538, PARTIAL 670,
-NEGATIVE 33, no top status line 282, total 1523 notes. Labels are
+Stage note labels: PARTIAL 827, PROVED 660, NEGATIVE 34, OPEN 1,
+DOC 1, none 0, total 1523 notes. Labels are
 taken from the notes and Lean. No label was upgraded in integration.
 
 OPEN and PARTIAL stand. Capstones 1656, 1665, 1716, 1728, 1758,
