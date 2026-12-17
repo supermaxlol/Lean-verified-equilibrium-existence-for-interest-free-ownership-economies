@@ -335,7 +335,7 @@ theorem witness_concrete :
       ∀ (T t : ℕ), (E.finite T).state t = E.inf.state t ∧
         (E.finite T).sel t = E.inf.sel t ∧
         (E.finite T).price t = E.inf.price t := by
-  obtain ⟨E, hL, hK, hKc, hCqty, hY, hfinite, -, -, -, -, -⟩ :=
+  obtain ⟨E, hL, hK, hKc, hCqty, hY, hfinite, -, -⟩ :=
     InfiniteReproducingEconomy.infinite_reproducing_witness
   exact ⟨E, hL, hK, hKc, hCqty, hY, hfinite⟩
 

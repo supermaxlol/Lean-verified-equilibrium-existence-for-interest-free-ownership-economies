@@ -192,7 +192,7 @@ theorem headline_bridge_witness :
     _hInv, _hRegime, _hStep, _hfin, _hL, _hCqty, _hY, hK, hKc⟩ :=
     EndogenousFiniteHorizonExistence.equilibrium_witness
   exact ⟨par, menu, b, Good, s0, V, hGood, hs0, hbK, hbKc, hK, hKc,
-    headline_bridge par V menu b Good hGood s0 hs0 hbK hbKc⟩
+    supplied_good_set_bridge_corollary par V menu b Good hGood s0 hs0 hbK hbKc⟩
 #print axioms PostWageGeneralEquilibrium.headline_bridge_witness
 
 end PostWageGeneralEquilibrium

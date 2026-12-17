@@ -429,7 +429,7 @@ theorem witness_concrete :
   have hκ' : par'.κ = OwnershipShareMap.weightsOf par' := by
     funext i
     rfl
-  have hhead := household_closure_fixed_point par' hV' menu b 1 eq'
+  have hhead := household_closure_at_supplied_kappa par' hV' menu b 1 eq'
     hbK hbKc 0 (by norm_num) hr.hμ rfl hκ' rfl
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hκβ, -, hprice,
     hsettle, -, -, hsimplex', -⟩ := hhead
