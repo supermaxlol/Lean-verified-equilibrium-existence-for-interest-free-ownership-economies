@@ -1349,3 +1349,7 @@ Removed or renamed declaration names against v2.33 main (330):
 - Stage 1795 PARTIAL: governance retained-rate menu payoff from tuple incomes; zero rate selected under patience at most one, retained return derivation missing.
 - Stage 1796 PARTIAL: viability kernel invariant/maximal, endowment in kernel; TVC conditional on growth factor below one, unbounded NEGATIVE above.
 - Stage 1797 PARTIAL capstone; closed-conditional not earned; counts unchanged 0 / 2 / 10.
+
+## Stage 1802 restated canonical semantics
+
+- PARTIAL Option 1 vocabulary saveRate, household log regime, productive compute labour, income ledger, goods ph regimes, successor Vminus+R, capacity entry contestability uniform, viability TVC separate, Strong rebuild. Counts unchanged 0 / 2 / 10.
