@@ -242,4 +242,7 @@ No headline hypothesis or conclusion was weakened.
 Stage 1116. `borrowing_gain_NEGATIVE` wealth path changed.
 Old form: wealth was `1 - t`, which does not meet the stated budget law after date zero.
 New form: wealth is one at date zero and `-t` after that, which meets the budget law.
+Stage 1144. `fair_issue` gained a fourth conjunct.
+Old form: three conjuncts at the fair issue price.
+New form: the same three conjuncts and `unitValue V0 γ 1 (pstar V0 γ 1) = V0`, proved by Stage 887 `unitValue_pstar`.
 All other Batch G changes add composition theorems or correct Built on prose.
