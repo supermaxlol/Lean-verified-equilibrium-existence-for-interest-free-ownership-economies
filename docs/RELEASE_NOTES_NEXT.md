@@ -1,5 +1,26 @@
 # Next release notes
 
+## Stages 1799 to 1801, canonical survivors dependency order
+
+Stage 1799 primitive map dated to canonical, Valid, free bundle.
+Production iff techAc Kc = 0 at shock 1. Compute productive
+remains obstructed, not zeroed silently.
+Profit split iff (1 - alpha) (1 - card I / Lbar) = 0.
+Profit and retained legs proved under Lbar = card I.
+Kc successor iff deltaC sum cap = 0.
+Stage 1800 goods and issuance accounting identity derived:
+invK + invC = S + retained, ph (S + retained) = S,
+exact ph = S / (S + retained) when S and retained positive.
+Dated witness translation fails goods and issuance clearing.
+m endowment two-date obstruction retained.
+Stage 1801 entry capacity NEGATIVE pair, contestability
+witness NEGATIVE, lam mixing bound below 1, successor
+V lam amounts triple mismatch, transversal unbounded
+growth NEGATIVE with sufficient restriction labelled,
+Strong binds Euler issuance quantity obstructions.
+All PARTIAL. Counts remain 0 closed-conditional,
+2 NEGATIVE-bounded, 10 PARTIAL survivors.
+
 ## Stages 1785 to 1797, residual identification
 
 Capstones remain PARTIAL. Closed-conditional is not earned.

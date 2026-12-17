@@ -533,4 +533,6 @@ roots = [
   "BindingPriceSamePath1794", "GovernanceMenuDerived1795",
   "ViabilityKernelTVC1796", "OnePathIdentification1797",
   "CanonicalObstructionAtlas1798",
+  "PrimitiveMap1799", "GoodsIssuanceAccounting1800",
+  "EntryContestabilityStrong1801",
 ]
