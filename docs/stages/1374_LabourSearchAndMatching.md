@@ -70,7 +70,7 @@ q(θ) = A/(1+θ), f = θq.
   regardless of bargain, σ=0 gives exactly the wage;
   larger σ raises income iff firm surplus positive;
   wage pass-through scaled by 1−σ.
-- `cited_labour_legs`: `LabourEquilibrium.
+- `cited_labour_legs_beside_headline`: `LabourEquilibrium.
   exists_unique_equilibrium` (with `LabourAggregate.Lsup`,
   `FactorPrices.wage` fully qualified), `LabourChoice.
   lstar_mem`/`optimal` (named implicits w/m/φ),
@@ -151,3 +151,4 @@ and `LabourChoice` section implicits); witness `norm_num`
 over structure updates.
 
 Fix note. New `matching_headline` joins matching, steady unemployment and Nash wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive separation. Status stays PARTIAL. OPEN: tightness from free entry.
+Composition OPEN: `cited_labour_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

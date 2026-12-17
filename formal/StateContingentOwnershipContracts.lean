@@ -116,7 +116,7 @@ not asserted around them.
   positive-revenue state at or below cost while a revenue
   share pays strictly positively -- the base a share is
   taken of, not its label, decides the payoff.
-* `cited_contract_legs`: landed legs cited whole --
+* `cited_contract_legs_beside_headline`: landed legs cited whole --
   `ContingentOwnership.shares_feasible`,
   `FinancingClaims.par_trilemma` / `nav_total`,
   `RiskSharingContracts.no_unbacked_safe_payoff_above_min`
@@ -153,6 +153,12 @@ NEGATIVEs.
 `reserve_floor_capacity_boundary`), cited as proved there,
 not re-derived. Neighbouring Milestone 14 stages are
 drafted in parallel, prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_contract_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-state family is complete as
 stated: one project, two revenue states, one contract of
@@ -871,7 +877,7 @@ while net-asset-value payment exhausts assets; no
 default-free contract guarantees above a state's revenue,
 and a floor above revenue plus reserve falls strictly
 short even with the reserve. -/
-theorem cited_contract_legs {I ι D : Type*} [Fintype I]
+theorem cited_contract_legs_beside_headline {I ι D : Type*} [Fintype I]
     {w : I → ℝ} {Y A : ℝ}
     (hL : 0 < ∑ j, w j)
     (s : Finset ι) (Dc pay : ι → ℝ)
@@ -903,7 +909,7 @@ theorem cited_contract_legs {I ι D : Type*} [Fintype I]
       (s := t) (X := Xr) (B := B) (F := F) (d₀ := d₀)
       hd₀ hshortR
 
-#print axioms StateContingentOwnershipContracts.cited_contract_legs
+#print axioms StateContingentOwnershipContracts.cited_contract_legs_beside_headline
 
 /-- Concrete witness contract: revenues `60` and `180`,
 low probability `1 / 3`, capital `35`, ownership share

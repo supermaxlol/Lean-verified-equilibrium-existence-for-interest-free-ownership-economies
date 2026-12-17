@@ -123,7 +123,7 @@ natural stock.
   `300`, depreciation rate `1 / 10`, transition investment `10` give
   next clean capital `280`, below `300` by `20`. Investment below
   replacement shrinks the clean stock.
-* `cited_natural_capital_legs`: landed legs cited whole --
+* `cited_natural_capital_legs_beside_headline`: landed legs cited whole --
   reproduction of a productive technology and its one-good steady
   stock (Stages 872--877), bottleneck bound and non-binding input
   (Stage 815), levy-funded infrastructure budget (Stage 1087).
@@ -153,6 +153,12 @@ two-period stock, and all four NEGATIVEs.
 `EnergyAllocation` (815), `TaxRedistribution` (1087), cited as proved
 there, not re-derived. Neighbouring Milestone 17 stages 1397--1399
 and 1401 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_natural_capital_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The natural-capital and transition arithmetic is
 complete as stated for one natural stock, one carbon stock and two
@@ -835,7 +841,7 @@ serves any non-negative final demand, and the one-good steady stock
 reproduces itself. Stage 815: a bottleneck quantity is at most each
 input, and more of a non-binding input leaves it unchanged. Stage
 1087: transfers plus infrastructure spend exactly the levy. -/
-theorem cited_natural_capital_legs {G : Type} [Fintype G] :
+theorem cited_natural_capital_legs_beside_headline {G : Type} [Fintype G] :
     (∀ A : G → G → ℝ,
       (∀ g : G, ∀ j : G, 0 ≤ A g j) →
       SelfReproduction.Productive A →
@@ -871,7 +877,7 @@ theorem cited_natural_capital_legs {G : Type} [Fintype G] :
   · intro σ τ Y
     exact TaxRedistribution.infrastructure_budget σ τ Y
 
-#print axioms NaturalCapitalAndClimateTransition.cited_natural_capital_legs
+#print axioms NaturalCapitalAndClimateTransition.cited_natural_capital_legs_beside_headline
 
 /-- **Concrete witness.** Natural stock `1000`, net change `20`, next
 stock `1020`, critical margin `200`; carbon next `530`, headroom

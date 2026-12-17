@@ -10,7 +10,7 @@ shock, shortfall positive exactly in default, ownership
 never defaults (`ShockIncidence`, Stage 807); aggregate
 labour supply monotone in wage, bounded
 (`LabourAggregate`, Stage 1004) — all grep-verified in
-`formal/`, cited whole in `cited_fluctuation_legs`.
+`formal/`, cited whole in `cited_fluctuation_legs_beside_headline`.
 stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1390–1391 and 1393–1396
 prose-cited only, not imported.
@@ -131,7 +131,7 @@ data (1407–1411); no real business-cycle numbers.
 CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check with
 landed imports. Local Mathlib-only stripped-copy check
-(landed imports and `cited_fluctuation_legs` removed for
+(landed imports and `cited_fluctuation_legs_beside_headline` removed for
 that check only) was not completed: shared-host CPU
 contention from parallel stage compiles starved local
 checks (a Mathlib-only test file timed out at 300s with
@@ -152,3 +152,4 @@ Audit: 972 lines, 28 declarations, 28 qualified
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `aggregate_economic_fluctuations` at the witness macro economy. `headline_NEGATIVE` drops persistence below one. Status stays PARTIAL. OPEN: shocks from optimisation.
+Composition OPEN: `cited_fluctuation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

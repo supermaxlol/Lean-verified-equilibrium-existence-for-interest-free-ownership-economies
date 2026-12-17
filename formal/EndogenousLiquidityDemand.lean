@@ -87,7 +87,7 @@ claim is made that it is the empirically correct shortage cost.
 * `fee_does_not_move_demand_NEGATIVE` (NEGATIVE): demand at any transaction fee is
   identical in this model; cheaper services alone release no balances, only more
   efficient services do. A proved limit of the model.
-* `cited_liquidity_legs`: landed legs cited whole -- `EndogenousMoney.balances_anti`,
+* `cited_liquidity_legs_beside_headline`: landed legs cited whole -- `EndogenousMoney.balances_anti`,
   `young_balances`, `own_money`, `ReserveChoice.covers_iff`, `best_worst_case`,
   `CRRAPrecaution.precautionary`.
 * `witness_concrete`: non-vacuity at numbers (household transactions `40`, firm payments
@@ -112,6 +112,12 @@ raises saving above unit risk aversion), `ReserveChoice` (`covers_iff`, `best_wo
 worst-case coverage needs capacity, not reserves). Every cited statement is used as proved
 there, not re-derived. Neighbouring stages are being drafted in parallel and are
 prose-cited only; nothing is imported from them.
+
+
+**Composition OPEN.** The imported legs in `cited_liquidity_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar two-sector liquidity economy is complete as stated: one
 need decomposition, one quadratic shortage cost, one opportunity cost, exact optimum and
@@ -954,7 +960,7 @@ worth its return when old. `ReserveChoice.covers_iff` and `best_worst_case`: cov
 needs capacity at least the largest claim, whatever the reserve -- worst-case coverage is not what
 expected-shock provisioning buys. And `CRRAPrecaution.precautionary`: above unit risk aversion, risk weakly
 raises saving, the landed precautionary motive behind the precautionary need here. -/
-theorem cited_liquidity_legs : (∀ (γ : ℝ) (β : ℝ) (G : ℝ) (μ : ℝ) (μ' : ℝ)
+theorem cited_liquidity_legs_beside_headline : (∀ (γ : ℝ) (β : ℝ) (G : ℝ) (μ : ℝ) (μ' : ℝ)
         (e1 : ℝ) (e2 : ℝ) (m : ℝ) (m' : ℝ) (u : ℝ → ℝ),
       (∀ c : ℝ, 0 < c → HasDerivAt u (c ^ (-γ)) c) →
       0 < γ → 0 < β → 0 < G → -1 < μ → μ < μ' → 0 < e2 → EndogenousMoney.IsEq u β G μ e1 e2 m →
@@ -986,7 +992,7 @@ theorem cited_liquidity_legs : (∀ (γ : ℝ) (β : ℝ) (G : ℝ) (μ : ℝ) (
   · intro J _inst γ β R p ρ H Hs hγ
     exact CRRAPrecaution.precautionary (γ := γ) (β := β) (R := R) (p := p) (ρ := ρ) H Hs hγ
 
-#print axioms EndogenousLiquidityDemand.cited_liquidity_legs
+#print axioms EndogenousLiquidityDemand.cited_liquidity_legs_beside_headline
 
 /-- The witness economy: household transactions `40`, firm payments `60`, household income `80`, firm revenue
 `120`, settlement lag `1 / 2`, service efficiency `1`, shock probability `1 / 5`, shock exposure `50`,

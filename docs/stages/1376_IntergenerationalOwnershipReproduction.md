@@ -7,7 +7,7 @@ isolation — `Inheritance.division_vanishes`,
 `Inheritance.levy_converges`/`levy_total`/`no_levy_persists`,
 `ControlInheritance.estate_split`/`dynasty_converges`/
 `majority_dissolves` (all grep-verified in `formal/`, cited
-whole with named arguments in `cited_inheritance_legs`).
+whole with named arguments in `cited_inheritance_legs_beside_headline`).
 This stage joins them to the wealth reproduction map itself.
 stage integrated in v2.32 only; integrated in v2.32. Neighbouring Milestone
 12 stages prose-cited only, not imported.
@@ -59,7 +59,7 @@ inherited advantage dies, persists or compounds.
   shares sum to one; closed form geometric; convergence to
   equality for 0 < τ+δ ≤ 1. Levy and dilution perfect
   substitutes in share map.
-- `cited_inheritance_legs`: landed division/levy/control
+- `cited_inheritance_legs_beside_headline`: landed division/levy/control
   legs cited whole.
 
 ## NEGATIVE
@@ -130,3 +130,4 @@ cited-bundle restatements matching sources exactly
 statement); witness `norm_num` over structure updates.
 
 Fix note. New `dynasty_headline` joins affine, persistence, steady wealth and share legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive heir count. Status stays PARTIAL. OPEN: dynastic saving choice.
+Composition OPEN: `cited_inheritance_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -95,7 +95,7 @@ measured.
   income, below one exactly when the pension is below
   peak labour income. The landed optimal-hours rule that
   would choose the hours is cited whole in
-  `cited_household_legs`.
+  `cited_household_legs_beside_headline`.
 * `dividend_sustains_retirement`: ownership income can
   carry retirement. Retirement income reaches the
   consumption floor exactly when the dividend covers the
@@ -105,7 +105,7 @@ measured.
   `(consumptionFloor - pension) /
   ((1 - wageShare) * revenue)` suffices and is necessary.
   A wage-only household has no such channel.
-* `cited_household_legs`: the landed legs, whole.
+* `cited_household_legs_beside_headline`: the landed legs, whole.
   Workers' saving: a worker holding only the wage saves
   exactly when `β * w > (1 - β) * H`, borrows when the
   inequality reverses, and at constant wage and return
@@ -186,6 +186,12 @@ optimal hours in `[0, 1)`), `AutomationOwnership`
 (`income`, `income_total`, `assetless_income`,
 `income_floor`: the wage/ownership income split). Every
 cited statement is used as proved there, not re-derived.
+
+
+**Composition OPEN.** The imported legs in `cited_household_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The three-age lifecycle accounting is
 complete as stated: one household, supplied wage/hours/
@@ -717,7 +723,7 @@ incomes sum to revenue at every wage share, an assetless
 household receives only its wage channel, and an ownership
 floor guarantees an income floor. These are cited as proved
 in their stages. -/
-theorem cited_household_legs :
+theorem cited_household_legs_beside_headline :
     (∀ β : ℝ, ∀ w : ℝ, ∀ H : ℝ,
       (0 < w - (1 - β) * (w + H) ↔ (1 - β) * H < β * w) ∧
       (β * w < (1 - β) * H →
@@ -802,7 +808,7 @@ theorem cited_household_legs :
     exact AutomationOwnership.income_floor wsh θ R lam m
       h hlam0 hlam1 hw hR hfloor
 
-#print axioms LifecycleHouseholdEconomy.cited_household_legs
+#print axioms LifecycleHouseholdEconomy.cited_household_legs_beside_headline
 
 /-- **NEGATIVE: positive saving need not accumulate
 ownership.** If capital value grows by `growth` while the

@@ -159,7 +159,7 @@ and the NEGATIVEs mark where a single-criterion reading breaks.
   exceeds `950` by `50` while broad income at profit `300` falls
   from `180` to `60`, a gap of `-120`. Higher output with lower
   broad income is a trade-off, not dominance.
-* `cited_constitutional_legs`: landed legs cited whole -- neither
+* `cited_constitutional_legs_beside_headline`: landed legs cited whole -- neither
   mixed payout rule beating the other on both floor and reward
   (Stage 1094); a mixed rule paying out exactly the total,
   respecting its floor, and separating holders by the share gap
@@ -204,6 +204,12 @@ criteria; and all four NEGATIVEs.
 (Stage 1083), `VotingPower` (Stage 1081), cited as proved there,
 not re-derived. Neighbouring stages 1410, 1411 and 1413--1416 are
 prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_constitutional_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-constitution, one-population
 comparison arithmetic is complete as stated and opens Milestone
@@ -889,7 +895,7 @@ separating holders by the share gap; a majority holder forcing concentration abo
 one quarter and the index never exceeding one; disjoint coalitions not both decisive
 at quota at least one half, the single-holder decisive condition, and the complement
 weight bound. -/
-theorem cited_constitutional_legs :
+theorem cited_constitutional_legs_beside_headline :
     (∀ {μ1 : ℝ}, ∀ {μ2 : ℝ}, ∀ {T : ℝ}, μ1 < μ2 → 0 < T →
       ∀ {N : ℝ}, 0 < N → μ1 * T / N < μ2 * T / N ∧
         (1 - μ2) * T < (1 - μ1) * T) ∧
@@ -938,7 +944,7 @@ theorem cited_constitutional_legs :
   · intro ι _inst _dec w S hS
     exact @VotingPower.complement_blocks ι _inst _dec w S hS
 
-#print axioms ComparativeConstitutionalEconomics.cited_constitutional_legs
+#print axioms ComparativeConstitutionalEconomics.cited_constitutional_legs_beside_headline
 
 /-- **Concrete witness.** Population `50`, payout `1000`, profit `300`; floors per
 holder `4` and `12`, pools `800` and `400`; broad share gap `2 / 5`, top share

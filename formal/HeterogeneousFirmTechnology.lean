@@ -85,7 +85,7 @@ Aggregate productivity at output shares `s` is the share-weighted mean
   productivity by exactly `δ * (θ j - θ i)`. Reallocation gains are
   quantified, not asserted: they are proportional to both the share
   moved and the productivity gap crossed.
-* `cited_heterogeneous_base`: the landed legs cited whole — Stage
+* `cited_heterogeneous_base_beside_headline`: the landed legs cited whole: Stage
   1153 `proportional_productivity` (scalar productivity is the
   proportional-requirements special case, unit cost inversely
   proportional to `θ j`), Stage 1154 `dispatch_cost_is_input_bill`
@@ -137,6 +137,12 @@ allocation rule whose shares this stage aggregates), Stage 1157
 as the threshold primitives). Every cited statement is used as proved
 there, not re-derived. Draft stages 1347-1350 (network and entry
 drafts) are not imported and nothing here depends on them.
+
+
+**Composition OPEN.** The imported legs in `cited_heterogeneous_base_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The population layer is exact for the stated
 slice: scalar productivity with unit cost `w / θ j` (Stage 1153's
@@ -492,7 +498,7 @@ equals the input bill, so who produces matters for input use. Stage
 1157 `hysteresis_band`: salvage below entry cost leaves a nonempty
 band of per-date rents consistent with either activity status. None
 of these is re-derived here. -/
-theorem cited_heterogeneous_base :
+theorem cited_heterogeneous_base_beside_headline :
     (∀ (J ι : Type*) [Fintype J] [Fintype ι] (a : J → ι → ℝ)
         (q : ι → ℝ) (a₀ : ι → ℝ) (θ : J → ℝ) (j : J),
       (∀ k : ι, a j k = a₀ k / θ j) →
@@ -520,7 +526,7 @@ theorem cited_heterogeneous_base :
     exact ComputeOperatorEntryExit.hysteresis_band
       (F := F) (S := S) (T := T) (j := j) hSF hT
 
-#print axioms HeterogeneousFirmTechnology.cited_heterogeneous_base
+#print axioms HeterogeneousFirmTechnology.cited_heterogeneous_base_beside_headline
 
 /-- **NEGATIVE: mean productivity does not pin aggregate
 productivity.** One productivity distribution, productivities `1` and
@@ -662,7 +668,7 @@ theorem witness_two_firm :
       r < witnessPopulation.entryCost 0 / (1 : ℝ) ∧
       ¬ witnessPopulation.entryCost 0 / (1 : ℝ) < r ∧
       ¬ r < witnessPopulation.salvage 0 / (1 : ℝ) := by
-    have h := cited_heterogeneous_base.{0, 0, 0, 0, 0}.2.2 (Fin 2) witnessPopulation.entryCost
+    have h := cited_heterogeneous_base_beside_headline.{0, 0, 0, 0, 0}.2.2 (Fin 2) witnessPopulation.entryCost
       witnessPopulation.salvage 1 0
       (by norm_num [witnessPopulation]) (by norm_num)
     simpa using h

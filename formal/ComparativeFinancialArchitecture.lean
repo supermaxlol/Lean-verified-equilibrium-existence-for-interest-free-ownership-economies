@@ -129,7 +129,7 @@ asserted to occur under any real financial architecture.
   `1000` exceeds debt output `950` by `50`, while ownership downside loss
   `150` exceeds debt downside loss `120` by `30`. Higher output with a
   larger downside loss is a trade-off, not dominance.
-* `cited_architecture_legs`: landed legs cited whole -- neither mixed
+* `cited_architecture_legs_beside_headline`: landed legs cited whole -- neither mixed
   payout rule beating the other on both floor and reward (Stage 1094); a
   mixed rule paying out exactly the total, respecting its floor, and
   separating holders by the share gap (Stage 1088); equity shares summing
@@ -162,6 +162,12 @@ four NEGATIVEs.
 `GovernanceComparison` (Stage 1088), `EquityDebt` (Stage 285),
 `FinancingClaims`, cited as proved there, not re-derived. Neighbouring
 Milestone 19 stages 1407--1409 and 1411 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_architecture_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The four-architecture, one-baseline comparison
 arithmetic is complete as stated. Not yet joined: any dataset or matched
@@ -924,7 +930,7 @@ reward; a mixed rule paying out exactly the total, respecting its floor, and sep
 holders by the share gap; equity shares summing to one clearing with no bond outstanding;
 par claims above assets leaving a holder short and net-asset-value payment paying exactly
 the assets. -/
-theorem cited_architecture_legs :
+theorem cited_architecture_legs_beside_headline :
     (∀ {μ1 : ℝ}, ∀ {μ2 : ℝ}, ∀ {T : ℝ}, μ1 < μ2 → 0 < T →
       ∀ {N : ℝ}, 0 < N → μ1 * T / N < μ2 * T / N ∧
         (1 - μ2) * T < (1 - μ1) * T) ∧
@@ -961,7 +967,7 @@ theorem cited_architecture_legs :
   · intro ι s D A hD
     exact FinancingClaims.nav_total (ι := ι) s D A hD
 
-#print axioms ComparativeFinancialArchitecture.cited_architecture_legs
+#print axioms ComparativeFinancialArchitecture.cited_architecture_legs_beside_headline
 
 /-- **Concrete witness.** Baselines `2000`, population `50`; outputs `950`, `980`, `1000`,
 `980`; investments `200`, `230`, `250`, `230`; losses `120`, `90`, `60`, `84`; claims

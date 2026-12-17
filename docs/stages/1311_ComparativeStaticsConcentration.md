@@ -69,3 +69,16 @@ claim is made for this draft.
 That any observed concentration trend was caused by debt; that
 the lender is the patient type in any real economy; any
 many-holder or issuance-feedback static; any data statement.
+
+## Composition update: Stage 1297 imported and used
+
+Stage 1297 `OwnershipDynamicsRegimes` is now imported.
+`lenderShare_eq_transferStep` proves that at two holders with
+equal patience weights, the Stage 1297 `transferStep` lender
+share at interest transfer `a * g / Rg` is exactly
+`lenderShare a Rg g`. `lenderShare_strict_gap_of_transferStep`
+derives the strict gap static there from Stage 1297
+`lender_transferStep_strictMono`. Unequal patience, more than
+two holders, the issuance step in `regimeSuccessor`, and
+derivation of the interest transfer from a debt stock and rate
+are not identified. Label remains PARTIAL.

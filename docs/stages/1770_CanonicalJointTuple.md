@@ -107,3 +107,14 @@ optimality derivation, and identification with the 1028/1038/
 
 
 Fix batch 1667 to 1781: StrongJointEquilibrium integrated. Label PARTIAL. Strong existence for general primitives is OPEN.
+## Downstream composition update
+
+Stages 1772 to 1779 now import this stage or Stage 1771 where
+they previously imported neither, and state the conclusions
+that hold at this tuple directly, applying
+`equilibrium_derived_coordinates`, `kappa_ratio_derived`,
+`equilibrium_not_unique_NEGATIVE` or `witness_equilibrium` as
+named in each file. Where a downstream stage carries its own
+tuple or base predicates, identification with this tuple
+remains OPEN for the exact field or coordinate mismatch stated
+in that stage. No statement in this stage changed.

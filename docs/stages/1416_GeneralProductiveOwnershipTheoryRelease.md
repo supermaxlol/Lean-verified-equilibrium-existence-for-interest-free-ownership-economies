@@ -181,3 +181,12 @@ tool mentions).
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+## Priority 4 composition update
+
+`cited_release_legs` sits beside the headline and is not used
+in its proof. `general_productive_ownership_theory_release_composed`
+joins the conditional headline gap arithmetic to the cited
+legs in one headline-level statement. The legs do not feed the
+gap arithmetic and the record does not certify the legs.
+Deriving record counts from the cited results is OPEN. Label
+remains PARTIAL.

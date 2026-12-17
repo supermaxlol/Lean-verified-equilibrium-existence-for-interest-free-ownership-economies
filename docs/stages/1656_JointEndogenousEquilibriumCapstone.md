@@ -80,6 +80,17 @@ with the zero-hours NEGATIVE at the explicit stationary coordinates.
 Earlier form dropped `V` and the bound floors; they are now in the
 statement. The PARTIAL label below is unchanged: inhabiting the
 hypotheses does not discharge the residuals in the table.
+**Non-vacuity.** `witness_concrete` applies the headline itself.
+It takes the Stage 1256 `equilibrium_witness` economy, which supplies
+parameter validity `V`, a good set, the domain bounds with
+`0 < b.Kmin` and `0 ≤ b.Kcmin`, and a unit-stock initial state, puts
+that state in the kernel by Stage 1324 `kernel_maximal`, and then
+applies `joint_endogenous_equilibrium_capstone_PARTIAL` at those
+objects. The witness therefore exports the headline conclusion at a
+concrete economy: the kernel is good and maximal, a deterministic
+equilibrium tuple starts at the witness state at every finite
+horizon, and the infinite reproducing path starts there. No
+hypothesis of the headline is dropped in the witness.
 
 **Status: PARTIAL (COMPOSE, Gate D conditional).** A common tuple
 with household, firm, issuance, price, finance and infinite-viability

@@ -97,3 +97,13 @@ without a floor, or full financing in the grant regime.
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.
+## Composition update: Stage 1770 imported
+
+`canonical_tuple_ballot_retained_floor` states ballot equal to
+shares, floor at the rule level, retained earnings at the rule
+share of cash profit, and ESC balance at the Stage 1770 tuple,
+applying `equilibrium_derived_coordinates`. Identification of
+the base ballot equilibrium with that tuple is OPEN: quotas,
+proposals and payoffs over a governance index have no canonical
+counterpart, and ballot and floor are constraints there, not
+derived from a voting equilibrium. Label remains PARTIAL.

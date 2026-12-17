@@ -156,3 +156,4 @@ mentions).
   record. Evaluating a definition at numbers does not
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
+Composition OPEN: `cited_ownership_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

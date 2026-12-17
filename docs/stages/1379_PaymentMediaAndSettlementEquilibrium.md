@@ -66,7 +66,7 @@ volume `a·M·v` for stock M; net obligations `(1−q)T`.
   required stock + backing ≥ stock + fee ≥ break-even ⇒
   equilibrium, settled = T exactly, net ≤ T, no shortfall,
   ratio ≥1, positive payoff, issuer does not lose.
-- `cited_settlement_legs`: `DynamicSettlement.
+- `cited_settlement_legs_beside_headline`: `DynamicSettlement.
   distribution_total` (μ/T/x named), `waterfall_total`
   (Pool/cs named), `EndogenousMoney.young_balances`/
   `own_money` (M0/N0/G/μ/m named, `Mstock`/`Npop`/`price`/
@@ -145,3 +145,4 @@ over the equilibrium disjunctions. 35 declarations, 35
 qualified `#print axioms`, count-matched.
 
 Fix note. `headline_witness` applies `settlement_equilibrium_bundle` at the witness economy. `headline_NEGATIVE` drops the acceptance benefit hypothesis. Status stays PARTIAL. OPEN: acceptance benefit from network formation.
+Composition OPEN: `cited_settlement_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

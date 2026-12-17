@@ -12,7 +12,7 @@ Stage 864); weighted-median vote strategy-proofness
 (`MedianStrategyProof.rmed_strategyproof`, Stage 755);
 profit sharing not selecting on risk among equal-mean types
 (`Screening.ps_no_selection`, Stage 314) — all cited whole
-in `cited_mechanism_legs`. Neighbours 1387, 1388, 1390,
+in `cited_mechanism_legs_beside_headline`. Neighbours 1387, 1388, 1390,
 1391 and 1383/1384 prose-cited only, not imported.
 stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits.
@@ -136,3 +136,4 @@ Audit: 689 lines, 32 declarations, 32 qualified
 `#print axioms`, fields one per line, clean token audit.
 
 Fix note. `headline_witness` applies `incentive_compatible_allocation` at the witness problem. `headline_NEGATIVE` drops truthful reports. Status stays PARTIAL. OPEN: collusion and multi unit demand.
+Composition OPEN: `cited_mechanism_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

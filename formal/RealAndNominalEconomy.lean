@@ -107,7 +107,7 @@ amount is the price level times a real value.
   some velocity, and doubled money is consistent with an
   unchanged price level at half velocity. The identity pins
   no magnitude by itself.
-* `cited_nominal_legs`: landed legs cited whole --
+* `cited_nominal_legs_beside_headline`: landed legs cited whole --
   `EndogenousMoney.price_return`/`cons_id`,
   `FinancingClaims.units_value`/`par_trilemma`,
   `FactorPrices.euler`/`homogeneous`.
@@ -137,6 +137,12 @@ as dilution, and all five NEGATIVEs.
 `FactorPrices` (`euler`, `homogeneous`), cited as proved
 there, not re-derived. Neighbouring Milestone 13 stages are
 drafted in parallel, prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_nominal_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar dictionary is complete as
 stated: one price level, one nominal and one indexed claim,
@@ -784,7 +790,7 @@ theorem quantity_identity_NEGATIVE {e : NominalEconomy}
 /-- **The cited legs, whole.** Landed money return and real
 wealth identity, units at value and the par trilemma, real
 factor-price exhaustion and homogeneity, as proved there. -/
-theorem cited_nominal_legs :
+theorem cited_nominal_legs_beside_headline :
     (∀ (M0 : ℝ) (N0 : ℝ) (G : ℝ) (μ : ℝ) (m : ℝ),
       0 < M0 → 0 < N0 → 0 < G → -1 < μ → 0 < m →
       ∀ t : ℕ,
@@ -830,7 +836,7 @@ theorem cited_nominal_legs :
     exact FactorPrices.homogeneous (A := A) (α := α)
       (K := K) (L := L) (c := c) hc hK hL
 
-#print axioms RealAndNominalEconomy.cited_nominal_legs
+#print axioms RealAndNominalEconomy.cited_nominal_legs_beside_headline
 
 /-- The witness economy: output `100`, labour `50`, price
 level `2`, money `400`, nominal wage `3`, claim `60`,

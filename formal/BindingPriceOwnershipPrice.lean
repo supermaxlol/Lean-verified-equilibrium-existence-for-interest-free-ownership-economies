@@ -7,6 +7,7 @@ import CanonicalJointTuple
 import ConstrainedShares
 import EndogenousFactorPriceClearing
 import TransversalityNoBubble
+import DatedJointExistence
 
 /-!
 # Binding price and ownership price in the tuple (Stage 1773)
@@ -15,21 +16,24 @@ Integrated in v2.34. This stage attacks
 residual 3 (binding price in
 tuple plus ownership-price level, class A with a class C
 sub-boundary), with residual 2's `κ` wording folded in as the
-roadmap directs. Stage 1770 has landed its canonical 22-field
-`JointState`; this file still carries its own 14-field sketch
-tuple in its own namespace (`Primitives` supplied only, including
-the `κ` normalisation level, a named primitive; every outcome
-`s`, `kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained,
-floor, per-agent `esc`, sector a sketch coordinate constrained
-by `JointEquilibrium`, never a primitive field; in particular
-`ph` is not a parameter field anywhere in this file), and now
-imports Stage 1770 and adds `toCanonical` into its exact
-22-field `JointState`, plus the dated-path binding
-price theorem. The translation is field-shape exact, not an
-identification of predicates: this file's `Primitives` and
-`JointEquilibrium` are not Stage 1770's, and no claim is made
-that a translated state satisfies Stage 1770's
-`DateEquilibrium`.
+roadmap directs. Stages 1770 and 1771 are imported, and
+`canonical_tuple_price_kappa_ballot` states the ownership
+price, saving fraction, ballot and floor conclusions at the
+Stage 1770 canonical tuple itself, applying Stage 1770
+`equilibrium_derived_coordinates` and `kappa_ratio_derived`.
+This file also carries its own 14-field sketch tuple in its
+own namespace: `Primitives` supplied only (including the `κ`
+normalisation level, a named primitive), every outcome (`s`,
+`kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained, floor,
+per-agent `esc`, sector) a sketch coordinate constrained by
+`JointEquilibrium`, never a primitive field. In particular `ph`
+is not a parameter field anywhere in this file. It also adds
+`toCanonical` into Stage 1770's exact 22-field `JointState`,
+plus the dated-path binding price theorem. The translation is
+field-shape exact, not an identification of predicates: this
+file's `Primitives` and `JointEquilibrium` are not Stage
+1770's, and no claim is made that a translated state satisfies
+Stage 1770's `DateEquilibrium`.
 
 **Results.** `binding_price_in_tuple_PARTIAL`: at any sketch
 state with positive capital, the price/wage/compute/sector
@@ -71,8 +75,9 @@ holds; the sketch legs alone do not imply it (NEGATIVE below).
 
 **Built on.** Stage 1770's landed canonical field list (22
 fields, `s_eq`, `escAssets = K + Kc = escLiabilities`,
-`ballot = x`) as the translation target. field names and legs
-only, not imported and not identified with this file's sketch
+`ballot = x`) as the translation target and as the tuple at
+which `canonical_tuple_price_kappa_ballot` is stated.
+Importing it does not identify it with this file's sketch
 predicate. Stage 1320 `EndogenousFactorPriceClearing`:
 `endogenous_clearing_exists`, `clearing_price_floor`,
 `clearing_regimes`, `clearing_price_unique`, `witness_clearing`,
@@ -96,7 +101,10 @@ normalisation discipline for the `kappa` leg.
 | `kappa` level from successor shares alone; `ph` from dividends alone | Not derived; NEGATIVE boundaries below |
 | `CanonicalJointTuple.JointState` 22 fields: 13 sketch coordinates carried across (`kappa` renamed `kappaS`; per-agent `esc` not carried); the 9 canonical-only fields defined. `escAssets`/`escLiabilities` as `K + Kc`, `active`, `c`, `hours`, `Y`, `invK`, `invC`, `div` by named translation definitions | Field-shape translation only; the defined fields are definitions, not derived optimality, and Stage 1770's `DateEquilibrium` is not claimed for the translation |
 | Stage 1770 `s_eq` for the translation | Holds iff the named `SEqOptimalityEquality` condition holds; not implied by the sketch legs (NEGATIVE) |
-| Identification with Stage 1770/1771 primitives and predicates | Not claimed; integration |
+| Identification with Stage 1770/1771 primitives and predicates | OPEN; the translation is field-shape only and does not identify the predicates |
+| Price, kappa ratio, ballot and floor conclusions at the Stage 1770 tuple | Derived there, composing Stage 1770 in `canonical_tuple_price_kappa_ballot` |
+| Identification of this file's tuple with the Stage 1770 or 1771 tuple | OPEN: this tuple adds `kappaNorm` to the Stage 1771 primitives and replaces its slack price, wage, compute and sector legs with the binding `PriceLeg`, and it lacks the Stage 1770 consumption, hours, output, investment, dividend, active-set and ESC asset and liability coordinates; the `toCanonical` translation above is field-shape only and does not identify the predicates |
+| Existence of a price path along a full equilibrium path from primitives | Not claimed; the dated theorem derives the price leg along an assumed path |
 
 **NEGATIVE.** `kappa_level_not_identified_NEGATIVE`: patience
 profiles `(1, 2)` and `(2, 4)` give the identical saving step, so
@@ -129,6 +137,17 @@ exactly under the named `SEqOptimalityEquality` condition, with
 a NEGATIVE showing the condition cannot be dropped.
 `ph`/`kappa` have exactly the derived-or-normalised status the
 audit requires.
+The price, kappa ratio, ballot and floor conclusions that hold
+at the Stage 1770 tuple are stated there directly in
+`canonical_tuple_price_kappa_ballot`. What remains open is
+carrying the binding price leg along a whole dated equilibrium
+path from primitives (existence is Stage 1771 with the slack
+leg; replacing that leg pathwise is integration work),
+deriving the fundamental `ph` leg from a pricing recursion
+with transversality on this tuple rather than stating it at
+total claims normalised to one, and identifying this
+specification with Stage 1770's module, for the field mismatch
+in the table above.
 
 Survivors, stated plainly. (1) **Existence of a path with the
 binding price at all dates is not proved.** The dated theorem
@@ -850,6 +869,35 @@ theorem witness_concrete :
     by rw [EndogenousFactorPriceClearing.witness_unit_cost]
        norm_num,
     EndogenousFactorPriceClearing.witness_clearing.2.2.1⟩
+
+/-- **Price, kappa, ballot and floor at the Stage 1770
+canonical tuple.** At any Stage 1770 joint equilibrium, at
+every date the ownership-claim price is positive, ballot
+weights equal ownership shares, the floor outcome is the rule
+level, saving fractions sum to the normalisation level, and
+ratios of saving fractions equal ratios of patience weights.
+This applies Stage 1770 `equilibrium_derived_coordinates` and
+`kappa_ratio_derived` at that tuple; it does not identify this
+file's tuple with the Stage 1770 tuple. -/
+theorem canonical_tuple_price_kappa_ballot
+    {I G J : Type*} [Fintype I] [Fintype G] [Fintype J]
+    {par : CanonicalJointTuple.Primitives I J}
+    {z : ℕ → CanonicalJointTuple.JointState I G J}
+    (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
+    0 < (z t).ph ∧ (z t).ballot = (z t).x ∧
+      (z t).floor = par.floorRule ∧
+      ∑ i, (z t).kappaS i = par.kappaNorm ∧
+      ∀ i j : I, par.beta j ≠ 0 →
+        (z t).kappaS i / (z t).kappaS j
+          = par.beta i / par.beta j := by
+  obtain ⟨-, -, hballot, hfloor, -, hsum⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates h t
+  exact ⟨(h.date t).ph_pos, hballot, hfloor, hsum,
+    fun i j hj =>
+      CanonicalJointTuple.kappa_ratio_derived h t hj⟩
+
+#print axioms
+  BindingPriceOwnershipPrice.canonical_tuple_price_kappa_ballot
 
 end BindingPriceOwnershipPrice
 

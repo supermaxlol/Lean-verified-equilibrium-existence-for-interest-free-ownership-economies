@@ -85,3 +85,15 @@ criterion-free welfare ranking.
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.
+## Composition update: Stage 1770 imported
+
+`canonical_tuple_multiplicity` states two distinct joint
+equilibria at the Stage 1770 witness primitives, with derived
+ballot and saving fraction coordinates at both, applying Stage
+1770 `equilibrium_not_unique_NEGATIVE` and
+`equilibrium_derived_coordinates`. Conditional uniqueness on
+the canonical tuple, and identification of the base uniqueness
+predicates with it, remain OPEN: the base predicates lack the
+canonical institutional coordinates, and the multiplicity
+exhibit differs in capital scale, not institutionally. Label
+remains PARTIAL.

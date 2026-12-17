@@ -84,3 +84,14 @@ corners do not arise in any particular optimum.
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.
+## Composition update: Stage 1770 imported
+
+`canonical_tuple_interior_coordinates` states positive capital,
+compute capital and claim price, and the dated saving share
+equation, at the Stage 1770 tuple, applying
+`equilibrium_derived_coordinates`. Identification of the Ramsey
+state and Euler leg with that tuple is OPEN: the canonical
+tuple has no marginal utility or gross return coordinate and
+imposes no Euler equation, and the Ramsey state has no
+ownership, price, ballot, retained, floor, ESC, sector or
+active-set coordinates. Label remains PARTIAL.

@@ -175,3 +175,4 @@ lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: all four NEGATIVEs. Old arithmetic legs. New same record forms. One named criterion fails in each. The matching conclusion leg fails.
+Composition OPEN: `cited_operational_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -111,7 +111,7 @@ against productive backing and priced by fee, risk and acceptance.
   backing strictly lowers the backing ratio and raises the shortfall by exactly
   the new issue, without moving media value or the acceptance threshold.
   Expanding the stock is not expanding its backing.
-* `cited_settlement_legs`: landed legs cited whole --
+* `cited_settlement_legs_beside_headline`: landed legs cited whole --
   `DynamicSettlement.distribution_total`, `waterfall_total`,
   `EndogenousMoney.young_balances`, `own_money`, `ReserveChoice.covers_iff`.
 * `witness_concrete`: non-vacuity at numbers (volume `120`, netting share `1 /
@@ -140,6 +140,12 @@ every claims path needs capacity at least the largest claim). Every cited
 statement is used as proved there, not re-derived. Neighbouring stages are
 being drafted in parallel and are prose-cited only; nothing is imported from
 them.
+
+
+**Composition OPEN.** The imported legs in `cited_settlement_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar payment economy is complete as stated: one
 medium, one acceptance share, one netting share, exact value, threshold, stock,
@@ -901,7 +907,7 @@ was settled. `EndogenousMoney.young_balances` and `own_money`: balances held are
 person and are worth their return -- the circulating stock this stage sizes. `ReserveChoice.covers_iff`:
 covering every claims path needs capacity at least the largest claim, whatever the reserve -- the landed
 form of the backing condition. -/
-theorem cited_settlement_legs :
+theorem cited_settlement_legs_beside_headline :
     (∀ {ι : Type*} [Fintype ι] [Nonempty ι] {x : ι → ℝ},
       (∑ i, x i = 1) → ∀ (μ : ℝ) (T : ℝ),
         ∑ i, GovernanceComparison.mix μ T x i = T) ∧
@@ -929,7 +935,7 @@ theorem cited_settlement_legs :
   · intro Lmax C T hT hL
     exact ReserveChoice.covers_iff (Lmax := Lmax) (C := C) (T := T) hT hL
 
-#print axioms PaymentMediaAndSettlementEquilibrium.cited_settlement_legs
+#print axioms PaymentMediaAndSettlementEquilibrium.cited_settlement_legs_beside_headline
 
 /-- The witness economy: payment volume `120`, netting share `1 / 4`, turnover rate `3`, acceptance benefit
 `1 / 2`, acceptance cost `1 / 10`, issuer risk `1 / 10`, recovery rate `1 / 2`, reserve backing `50`,

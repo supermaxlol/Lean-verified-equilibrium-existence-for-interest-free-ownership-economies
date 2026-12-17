@@ -17,7 +17,7 @@ theorem `EndogenousReproducingEconomy.endogenous_reproduction` (imported from `E
 the same objects and derives the full imported conclusion, with no conjunct dropped. There is no token cited leg
 and no unrelated scalar conjunction.
 
-**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: the worked-example parameters (two household types, `A = 4`, `α = 1 / 2`, `γ = 1 / 4`, `β = 2 / 3`) run through the headline, giving stocks `K = 8`, `C = 4`, `Kc = 4`; the NEGATIVE drops KKT complementarity (wealth and wedge both one), so no reproducing economy can carry that wealth and wedge pair.
+**Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: the worked-example parameters (two household types, `A = 4`, `α = 1 / 2`, `γ = 1 / 4`, `β = 2 / 3`) run through the headline, giving stocks `K = 8`, `C = 4`, `Kc = 4` and exporting the full headline legs at that concrete economy, funding, resource, factor-income, shortfall and portfolio legs included, with wealth and wedge identified as functions. The NEGATIVE drops KKT complementarity (wealth and wedge both one), so no reproducing economy can carry that wealth and wedge pair. The scalar margin layer and the capital projection are removed: no scalar conjunction and no projection theorem is kept beside the full conclusion.
 
 **Results.** `general_reproductive_viability_capstone`, `witness_concrete`, `kkt_complementarity_dropped_NEGATIVE`.
 
@@ -26,9 +26,11 @@ the witness and NEGATIVE. **Derived:** the headline corollary above.
 
 **Built on.** `EndogenousReproducingEconomy`: `EndogenousReproducingEconomy.endogenous_reproduction`, applied in `general_reproductive_viability_capstone`.
 
-**Status: PARTIAL.** The bridge/interface layer above is complete as
-stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
-measurement.
+**Status: PARTIAL, with OPEN items.** The full-conclusion bridge,
+the worked-example witness and the KKT NEGATIVE are complete as
+stated. OPEN: derivation of the stage quantities from the canonical
+economy, the full roadmap dynamics, and empirical measurement. No
+viability predicate beyond Stage 1186 is proved.
 
 **Not claimed.** No new proof of `EndogenousReproducingEconomy.endogenous_reproduction`, no measured-economy claim,
 and no claim that the witness objects are measurements.
@@ -68,6 +70,15 @@ theorem general_reproductive_viability_capstone {I : Type*} {κ : Type*} [inst :
               (HouseholdPortfolioComputeEquilibrium.computeReturn δc p ph)
               (econ.eq.savings + econ.eq.retained) x0 :=
   @EndogenousReproducingEconomy.endogenous_reproduction I κ inst inst_1 inst2 A α γ uc β δ δc lam ph p σ θ μ φ βi x ℓ m q a wealth wedge h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
+/-- Non-vacuity witness: `general_reproductive_viability_capstone` applied at
+the Stage 1186 worked-example parameters (two household types,
+`A = 4`, `α = 1 / 2`, `γ = 1 / 4`, `β = 2 / 3`, `uc = 1`,
+`δ = δc = 1 / 2`, `lam = 1 / 2`, `ph = p = 1`, `σ = 2`, `θ = 1 / 4`).
+The hypothesis proofs are those of the worked example; the stationary
+values `K = 8`, `C = 4`, `Kc = 4` are read off
+`EndogenousReproducingEconomy.worked_example_wave4`. The full headline
+legs are exported at that concrete economy: funding, resource,
+factor-income, shortfall and portfolio legs included. -/
 theorem witness_concrete :
     ∃ econ : EndogenousReproducingEconomy.ReproducingEconomy
         4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) (1 / 2) (1 / 2) 1 1 2
@@ -76,11 +87,70 @@ theorem witness_concrete :
         (fun _ => 1 / 2) (fun _ => 0)
         (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1),
       econ.eq.K = 8 ∧ econ.eq.C = 4 ∧ econ.eq.Kc = 4 ∧
-        econ.wealth false = 0 ∧ econ.wedge false = 1 / 4 ∧
-        econ.wealth true = 1 ∧ econ.wedge true = 0 := by
-  obtain ⟨hk, -, hKstar, hCstar, -, hKcstar, -⟩ :=
+      econ.wealth = (fun b : Bool => if b then 1 else 0) ∧
+      econ.wedge = (fun b : Bool => if b then 0 else 1 / 4) ∧
+      (1 / 2 : ℝ) * econ.eq.K + 1 * (1 / 2) * econ.eq.Kc
+        = econ.eq.savings + econ.eq.retained ∧
+      econ.eq.cons + (1 / 2 : ℝ) * econ.eq.K + 1 * econ.eq.C
+        = ComputeAugmentedProduction.Y 4 (1 / 2) (1 / 4) econ.eq.K 1
+            econ.eq.C ∧
+      econ.eq.w * 1 + econ.eq.r * econ.eq.K
+        = (1 - (1 / 4 : ℝ))
+          * ComputeAugmentedProduction.Y 4 (1 / 2) (1 / 4) econ.eq.K 1
+              econ.eq.C ∧
+      ComputeReplacementPolicy.shortfall (fun _ => econ.eq.Kc)
+        (fun _ => (1 / 2 : ℝ)
+          * ((1 / 4) * ComputeAugmentedProduction.Y 4 (1 / 2) (1 / 4)
+              econ.eq.K 1 econ.eq.C) / 1)
+        (fun _ => (1 / 2 : ℝ)) (fun _ => 0) (fun _ => 0) 0 = 0 ∧
+      ∃ x0 : ℝ, 0 < x0 ∧ x0 < econ.eq.savings + econ.eq.retained ∧
+        ∀ y, 0 ≤ y → y ≤ econ.eq.savings + econ.eq.retained →
+          HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 4 (1 / 2)
+                (1 / 4) (1 / 2) econ.eq.K 1 econ.eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn
+                (1 / 2) 1 1)
+              (econ.eq.savings + econ.eq.retained) y
+            ≤ HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 4 (1 / 2)
+                (1 / 4) (1 / 2) econ.eq.K 1 econ.eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn
+                (1 / 2) 1 1)
+              (econ.eq.savings + econ.eq.retained) x0 := by
+  have hk : StationaryPartialDepreciationComputeGE.kappa (1 / 2)
+      (2 / 3) (1 / 2) = 1 / 2 := by
+    unfold StationaryPartialDepreciationComputeGE.kappa
+      LabourConverge.sstar
+    norm_num
+  obtain ⟨-, -, hKstar, hCstar, -, hKcstar, -⟩ :=
     EndogenousReproducingEconomy.worked_example_wave4
-  obtain ⟨econ, hK, hC, hKc, hwealth, hwedge, -⟩ :=
+  have hprod : (8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4)
+      = 4 := by
+    have h8 : (8 : ℝ) ^ ((1 : ℝ) / 2) = (2 : ℝ) ^ ((3 : ℝ) / 2) := by
+      rw [show (8 : ℝ) = 2 ^ (3 : ℕ) by norm_num, ← Real.rpow_natCast,
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
+    have h4 : (4 : ℝ) ^ ((1 : ℝ) / 4) = (2 : ℝ) ^ ((1 : ℝ) / 2) := by
+      rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
+    rw [h8, h4, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+      show ((3 : ℝ) / 2 + 1 / 2) = 2 by norm_num,
+      show ((2 : ℝ) : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_natCast]
+    norm_num
+  have hwage : ComputeAugmentedProduction.wageC 4 (1 / 2) (1 / 4) 8 1 4
+      = 4 := by
+    unfold ComputeAugmentedProduction.wageC
+    rw [Real.one_rpow,
+      show (1 - 1 / 2 - 1 / 4 : ℝ) * 4 * (8 : ℝ) ^ ((1 : ℝ) / 2) * 1
+          * (4 : ℝ) ^ ((1 : ℝ) / 4)
+        = (8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4) by ring]
+    exact hprod
+  obtain ⟨econ, hK, hC, hKc, hwealth, hwedge, hfund, hres, hfactor,
+    hshort, hport⟩ :=
     general_reproductive_viability_capstone (I := Bool) (κ := Fin 1)
       4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) (1 / 2) (1 / 2) 1 1 2
       (1 / 4) (fun _ => 1) (fun _ => 1)
@@ -98,24 +168,9 @@ theorem witness_concrete :
       (fun _ => by norm_num) (fun _ => by norm_num)
       (fun _ => by norm_num)
       (fun i => by
-        rw [hKstar, hCstar]
-        show (1 / 2 : ℝ) = LabourAllTypes.lopt
-          (ComputeAugmentedProduction.wageC 4 (1 / 2) (1 / 4) 8 1 4)
-          0 1
-        have hw : ComputeAugmentedProduction.wageC
-            4 (1 / 2) (1 / 4) 8 1 4 ≠ 0 := by
-          unfold ComputeAugmentedProduction.wageC
-          positivity
-        have hdiv : ComputeAugmentedProduction.wageC
-              4 (1 / 2) (1 / 4) 8 1 4 /
-            ((1 + 1) * ComputeAugmentedProduction.wageC
-              4 (1 / 2) (1 / 4) 8 1 4) = 1 / 2 := by
-          rw [show (1 + (1 : ℝ)) = 2 by norm_num,
-            mul_comm (2 : ℝ), ← div_div, div_self hw]
-        unfold LabourAllTypes.lopt LabourChoice.lstar
-        simp only [mul_zero, sub_zero]
-        rw [hdiv]
-        norm_num)
+        rw [hKstar, hCstar, hwage]
+        show (1 / 2 : ℝ) = LabourAllTypes.lopt 4 0 1
+        norm_num [LabourAllTypes.lopt, LabourChoice.lstar])
       (by rw [Fintype.sum_bool]; norm_num)
       ⟨fun _ => by norm_num, by rw [Fintype.sum_bool]; norm_num⟩
       (by
@@ -132,7 +187,9 @@ theorem witness_concrete :
   rw [hKstar] at hK
   rw [hCstar] at hC
   rw [hKcstar] at hKc
-  refine ⟨econ, hK, hC, hKc, ?_, ?_, ?_, ?_⟩ <;> simp [hwealth, hwedge]
+  exact ⟨econ, hK, hC, hKc, hwealth, hwedge, hfund, hres, hfactor,
+    hshort, hport⟩
+
 /-- NEGATIVE: dropping KKT complementarity, wealth and wedge
 both identically one cannot be carried by any reproducing
 economy at the witness parameters, so the wealth and wedge

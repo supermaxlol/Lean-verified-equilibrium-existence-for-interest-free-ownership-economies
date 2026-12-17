@@ -60,7 +60,7 @@ capital value.
   the floor iff dividend covers the floor–pension gap, i.e.
   exactly an ownership-share threshold
   `(floor - pension) / ((1 - wageShare) * revenue)`.
-- `cited_household_legs`: `WorkerSaving.saves_iff /
+- `cited_household_legs_beside_headline`: `WorkerSaving.saves_iff /
   borrowing_needed / constant_saves_iff`,
   `CRRAOverlapSaving.saving_closed / srate_log /
   srate_strictMono / srate_strictAnti`,
@@ -139,7 +139,7 @@ first full compiler check. Main risks: definitional
 unfolding of the recursive `wealthPath` / `sharePath`
 (`rfl` and `show` steps, witness `norm_num` over the
 recursions), the cited-bundle restatements in
-`cited_household_legs` matching their sources exactly
+`cited_household_legs_beside_headline` matching their sources exactly
 (especially `HouseholdPlan.Intra` with
 `LabourAllTypes.lopt`, and section-implicit parameters
 supplied by named argument), `nonneg_of_mul_nonneg_left`
@@ -147,3 +147,4 @@ and `div_lt_iff₀` / `le_div_iff₀` spellings, and
 `Finset.sum_range_succ` in the share telescoping.
 
 Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice.
+Composition OPEN: `cited_household_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

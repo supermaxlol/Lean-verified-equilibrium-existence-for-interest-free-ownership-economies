@@ -84,7 +84,7 @@ every price below is derived from the schedules, the quotes or the revision rule
   clearing price `20` with clearing quantities `80` and `40`. The discovered price
   alone does not pin down quantity, scale or gains; a price signal is not a complete
   description of the allocation it coordinates.
-* `cited_price_discovery_legs`: landed legs cited whole --
+* `cited_price_discovery_legs_beside_headline`: landed legs cited whole --
   `ComputeOperatorEntryExit.entry_lowers_price`,
   `ComputeOperatorEntryExit.entry_can_cause_exit` (1157).
 * `witness_concrete`: demand intercept `120`, slopes `2` and `3`, supply base `20`,
@@ -109,6 +109,12 @@ entry destroying incumbent viability), cited as proved there, not re-derived.
 `DynamicOperatorMarketClearing` (1155: price cannot create capacity) and
 `TatonnementStability` (continuous adjustment stability under Walras' law) are
 prose-cited only, not imported; neighbouring Milestone 15 stages likewise.
+
+
+**Composition OPEN.** The imported legs in `cited_price_discovery_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar linear market is complete as stated: one good, linear
 schedules, one revision rule, quotes, a cap and a wedge. Not yet joined: many goods
@@ -959,7 +965,7 @@ theorem price_alone_not_quantity_NEGATIVE :
 destroying incumbent viability (Stage 1157), cited whole as proved there.
 The supply-base comparative static above is the scalar counterpart of the
 first leg; nothing here re-derives either. -/
-theorem cited_price_discovery_legs :
+theorem cited_price_discovery_legs_beside_headline :
     (∀ (M s capj : ℝ), 0 < M → 0 < s → 0 < capj →
       M / (s + capj) < M / s) ∧
     (∃ M s capj ci capi thresh : ℝ,
@@ -970,7 +976,7 @@ theorem cited_price_discovery_legs :
   intro M s capj hM hs hcap
   exact ComputeOperatorEntryExit.entry_lowers_price (M := M) hM hs hcap
 
-#print axioms EndogenousPriceDiscovery.cited_price_discovery_legs
+#print axioms EndogenousPriceDiscovery.cited_price_discovery_legs_beside_headline
 
 /-- **Non-vacuity witness.** Every headline quantity at explicit numbers:
 clearing price `20` and quantity `80`, shortage `50` at price `10` revised

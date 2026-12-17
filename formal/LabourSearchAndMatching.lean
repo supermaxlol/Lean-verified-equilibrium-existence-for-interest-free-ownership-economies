@@ -102,7 +102,7 @@ correct matching function.
   through saved vacancy costs), with productivity and with
   the outside value. The landed abstract Nash solution
   (unique maximiser of a strictly concave bargaining
-  objective) is cited whole in `cited_labour_legs`; the
+  objective) is cited whole in `cited_labour_legs_beside_headline`; the
   closed-form split here is the scalar share form of that
   bargain, stated as such.
 * `job_creation`: a filled job is worth
@@ -217,6 +217,12 @@ mirrors). Every cited statement is used as proved there, not
 re-derived. Neighbouring Milestone 12 stages are being
 drafted in parallel and are prose-cited only; nothing is
 imported from them.
+
+
+**Composition OPEN.** The imported legs in `cited_labour_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar matching economy is complete
 as stated: one matching function, one tightness, Nash wage
@@ -1129,7 +1135,7 @@ revenue at every labour share, and an assetless household
 receives only its wage channel -- the aggregate counterpart
 of the match-level ownership identity above. These are
 cited as proved in their stages. -/
-theorem cited_labour_legs :
+theorem cited_labour_legs_beside_headline :
     (∀ {I : Type*} [Fintype I] (μ : I → ℝ) (m : I → ℝ)
         (φ : I → ℝ) (A : ℝ) (α : ℝ) (K : ℝ),
       (∀ i : I, 0 ≤ μ i) → (∀ i : I, 0 ≤ m i) →
@@ -1182,7 +1188,7 @@ theorem cited_labour_legs :
         AutomationOwnership.assetless_income wsh θ R lam h
           h0⟩
 
-#print axioms LabourSearchAndMatching.cited_labour_legs
+#print axioms LabourSearchAndMatching.cited_labour_legs_beside_headline
 
 /-- The witness economy: matching efficiency `1 / 2`,
 separation `1 / 20`, bargaining power `1 / 2`, productivity

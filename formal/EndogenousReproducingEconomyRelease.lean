@@ -53,8 +53,13 @@ The supplied position is the v2.34 candidate record. Required milestones are cov
   release-ready covered set equals the required set.
   `release_all_milestones_covered` and
   `release_primary_covered`: readiness covers every required
-  milestone, 1331 in particular. `release_ready_field_projection`: the
-  headline consequences in one statement.
+  milestone, 1331 in particular. `release_synthesis`, also
+  stated as `release_ready_field_projection`: a bookkeeping
+  projection of `ReleaseReady` fields in one statement; it
+  applies no imported theorem and is not by itself a synthesis
+  of the milestone results. The headline-level composition is
+  `release_synthesis_composed`, which joins that projection to
+  the two imported exemplars applied by name in its proof.
 * Necessity of every leg, as NEGATIVE results: a missing
   milestone cannot release (`missing_milestone_not_release`, and
   the primary target specifically,
@@ -92,7 +97,8 @@ The supplied position is the v2.34 candidate record. Required milestones are cov
   (`release_not_at_released_version`, NEGATIVE). A release is a
   property of a versioned head, not of a programme.
 * Two landed exemplars of what the synthesis release would
-  publish, cited at numbers, not re-derived: Stage 1186
+  publish, cited at numbers, not re-derived, and joined to the
+  release projection in `release_synthesis_composed`: Stage 1186
   `EndogenousReproducingEconomy.worked_example_wave4` giving the
   stationary tuple `Kstar = 8`, `Cstar = 4`, `Ystar = 16`
   (`exemplar_reproducing`), and Stage 1276
@@ -290,12 +296,16 @@ theorem release_primary_covered {e : ReleaseEvidence}
 
 #print axioms EndogenousReproducingEconomyRelease.release_primary_covered
 
-/-- **Synthesis consequences.** A release-ready record against
-the required milestone list covers the primary target, advances
-the version, has the DOI decision recorded, claims no complete
-economy and mislabels no PARTIAL stage: the headline content of
-the capstone release in one statement. -/
-theorem release_ready_field_projection {e : ReleaseEvidence}
+/-- **Bookkeeping projection of release readiness.** A
+release-ready record against the required milestone list covers
+the primary target, advances the version, has the DOI decision
+recorded, claims no complete economy and mislabels no PARTIAL
+stage. This is a projection of `ReleaseReady` fields: it applies
+no imported theorem, proves nothing about the milestone results
+themselves, and must not be read as a synthesis of them. The
+composition with imported results is
+`release_synthesis_composed` below. -/
+theorem release_synthesis {e : ReleaseEvidence}
     (h : ReleaseReady e)
     (hr : e.required = requiredMilestones) :
     1331 ∈ e.covered ∧ e.prevMinor < e.minor ∧
@@ -305,7 +315,60 @@ theorem release_ready_field_projection {e : ReleaseEvidence}
   ⟨release_primary_covered h hr, h.version_advances,
     h.doi_recorded, h.no_complete_claim, h.labels_honest⟩
 
+/-- The same bookkeeping projection under its earlier name
+`release_ready_field_projection`. This is `release_synthesis`
+restated, not a separate synthesis. -/
+theorem release_ready_field_projection {e : ReleaseEvidence}
+    (h : ReleaseReady e)
+    (hr : e.required = requiredMilestones) :
+    1331 ∈ e.covered ∧ e.prevMinor < e.minor ∧
+      e.doiDecisionRecorded = true ∧
+      e.completeEconomyClaimed = false ∧
+      e.mislabelledPartial = 0 :=
+  release_synthesis h hr
+
+#print axioms EndogenousReproducingEconomyRelease.release_synthesis
 #print axioms EndogenousReproducingEconomyRelease.release_ready_field_projection
+
+/-- **Headline composition: release projection with imported
+exemplars.** A release-ready record against the required
+milestone list satisfies the bookkeeping projection, and the
+two landed results such a release would publish hold at their
+numbers, applied here by name: Stage 1186
+`EndogenousReproducingEconomy.worked_example_wave4` (stationary
+tuple `Kstar = 8`, `Cstar = 4`, `Ystar = 16`) and Stage 1276
+`InfiniteCapstone.infinite_capstone_witness` (an infinite
+assumptions package with stationary stocks `K = 1`, `Kc = 1`).
+The exemplars do not feed the release predicate and the
+predicate does not certify the exemplars: joining milestone
+coverage in the record to the actual milestone theorems, so
+that readiness is checked against proved content rather than
+supplied counts, is OPEN. -/
+theorem release_synthesis_composed {e : ReleaseEvidence}
+    (h : ReleaseReady e)
+    (hr : e.required = requiredMilestones) :
+    (1331 ∈ e.covered ∧ e.prevMinor < e.minor ∧
+      e.doiDecisionRecorded = true ∧
+      e.completeEconomyClaimed = false ∧
+      e.mislabelledPartial = 0) ∧
+    (StationaryPartialDepreciationComputeGE.Kstar
+        4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) = 8 ∧
+      StationaryPartialDepreciationComputeGE.Cstar
+        4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) = 4 ∧
+      StationaryPartialDepreciationComputeGE.Ystar
+        4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) = 16) ∧
+    (∃ A : InfiniteCapstone.InfiniteAssumptions (I := Fin 1)
+        (κ := Fin 1) (J := Fin 1) (P := Unit),
+      A.st.sStar.K = 1 ∧ A.st.sStar.Kc = 1) := by
+  obtain ⟨A, -, hK, hKc, -⟩ :=
+    InfiniteCapstone.infinite_capstone_witness
+  exact ⟨release_synthesis h hr,
+    ⟨EndogenousReproducingEconomy.worked_example_wave4.2.2.1,
+      EndogenousReproducingEconomy.worked_example_wave4.2.2.2.1,
+      EndogenousReproducingEconomy.worked_example_wave4.2.2.2.2.1⟩,
+    ⟨A, hK, hKc⟩⟩
+
+#print axioms EndogenousReproducingEconomyRelease.release_synthesis_composed
 
 /-- **NEGATIVE: a missing milestone cannot release.** If some
 required stage is not covered, no other leg can compensate:

@@ -22,10 +22,22 @@ rule data, retention target/inflow, surplus path bounds) are
 supplied; ballot weights, successor shares, the dated floor
 coordinate and the retained coordinate are constrained state
 coordinates derived by the named successor/split rules, never
-free outcome fields. Stated on the base predicates because the
-Stage 1770 canonical tuple is imported for the bridge
-theorem at the end; identification of this headline with
-that tuple is OPEN.
+free outcome fields. The ballot equilibrium, floor successor
+and retained accumulation legs are stated on the base
+predicates. Stage 1770 is imported, and
+`canonical_tuple_ballot_retained_floor` states ballot, floor,
+retained and ESC conclusions at the canonical tuple itself,
+applying Stage 1770 `equilibrium_derived_coordinates`.
+Identification of the base ballot equilibrium with the
+canonical tuple is OPEN: the base ballot data carries quotas,
+proposals and payoffs over a governance index with no
+canonical-tuple counterpart, and the canonical tuple imposes
+ballot equal to shares and floor equal to the rule level as
+constraints, with no voting equilibrium, proposal or payoff
+coordinate from which those constraints are derived.
+`canonical_tuple_bridge` additionally records Stage 1770's
+strong joint equilibrium witness as non-vacuity only; it does
+not identify the local headline with that tuple.
 
 **Results.** `ballot_at_derived_shares`: a mixed stationary
 voting equilibrium with invariant law, value bound and adoption
@@ -76,7 +88,8 @@ composed).
 | Retention target/inflow/surplus bounds | Supplied primitives |
 | Retained split, accumulation lower bound, optimal policy | Derived |
 | Grant-regime full financing at `lam < 1` | False; NEGATIVE below |
-| Identification with the Stage 1770 canonical tuple; menu/payoff generated from tuple incomes | Not claimed; PARTIAL residual |
+| Ballot, floor, retained and ESC conclusions at the Stage 1770 tuple | Derived there, composing Stage 1770 |
+| Identification of the base ballot equilibrium with the Stage 1770 tuple; menu/payoff generated from tuple incomes | OPEN, for the coordinate mismatch stated above |
 
 **NEGATIVE.** `grant_shortfall_NEGATIVE`: with `0 < lam < 1`
 clearing bids settle only `lam` times investment, strictly below
@@ -96,9 +109,10 @@ equilibrium at them; the dated floor is maintained by the
 successor map (uniform positivity conditional on the ballot not
 choosing full pro rata, exactly as tabled); retained earnings
 accumulate under the split rule; the grant boundary is proved.
-Remaining: menu/payoff derived from tuple incomes, uniform
-floor inside the joint tuple, and Stage 1770 tuple
-identification.
+Remaining: menu/payoff derived from tuple incomes, a uniform
+positive floor derived inside the joint tuple rather than
+imposed at the rule level, and identification of the base
+ballot equilibrium with the Stage 1770 tuple, OPEN above.
 
 **Kill criterion.** If the floor has to be re-assumed each
 period, or ballot data fields are supplied as outcomes rather
@@ -326,6 +340,31 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Ballot, retained, floor and ESC at the Stage 1770
+canonical tuple.** At any Stage 1770 joint equilibrium, at
+every date ballot weights equal ownership shares, the floor
+outcome is the rule level, retained earnings are the rule
+share of cash profit, and ESC liabilities equal productive
+plus compute capital. This applies Stage 1770
+`equilibrium_derived_coordinates`; no voting equilibrium on
+that tuple is claimed. -/
+theorem canonical_tuple_ballot_retained_floor
+    {I G J : Type*} [Fintype I] [Fintype G] [Fintype J]
+    {par : CanonicalJointTuple.Primitives I J}
+    {z : ℕ → CanonicalJointTuple.JointState I G J}
+    (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
+    (z t).ballot = (z t).x ∧ (z t).floor = par.floorRule ∧
+      (z t).retained
+        = par.retainedShare
+          * ((z t).Y - (z t).w * ∑ i, (z t).hours i) ∧
+      (z t).escLiabilities = (z t).K + (z t).Kc := by
+  obtain ⟨-, -, hballot, hfloor, hesc, -⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates h t
+  exact ⟨hballot, hfloor, (h.date t).retained_eq, hesc⟩
+
+#print axioms
+  BallotRetainedContestability.canonical_tuple_ballot_retained_floor
 
 end BallotRetainedContestability
 

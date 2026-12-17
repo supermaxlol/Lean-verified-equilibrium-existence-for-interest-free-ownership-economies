@@ -18,7 +18,7 @@ when short (`ReserveExit.honoured_iff`,
 `ReserveExit.guarantee`, `ReserveExit.sharp`,
 `ReserveExit.run_incentive`, `ReserveExit.full_run_fails`) —
 all grep-verified in `formal/`, cited whole with named
-arguments in `cited_intermediation_legs`. No landed stage
+arguments in `cited_intermediation_legs_beside_headline`. No landed stage
 states the intermediary as one object; this stage builds
 it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring Milestone 14 stages prose-cited only,
@@ -162,7 +162,7 @@ CI risk: stage integrated, integrated in v2.32; integration
 build + axiom harvest are first full compiler check
 against landed imports (no local oleans for them).
 A Mathlib-only stripped-copy check (landed imports and
-`cited_intermediation_legs` removed for that check only)
+`cited_intermediation_legs_beside_headline` removed for that check only)
 timed out at 280s in Mathlib loading with no verdict and
 no errors emitted — no compile claim. Main risks: cited signatures
 matching sources exactly (section implicits in `Pooling`,
@@ -175,3 +175,4 @@ per line, clean token audit (no sorry/admit, no lambda
 variable or standalone fun, no tool mentions).
 
 Fix note. `headline_witness` applies `ownership_based_financial_intermediation` at the witness fund. `headline_NEGATIVE` drops assets below the fixed claim. Status stays PARTIAL. OPEN: fund size and fees under competition.
+Composition OPEN: `cited_intermediation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

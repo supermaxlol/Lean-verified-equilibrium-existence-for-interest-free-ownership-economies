@@ -143,7 +143,7 @@ breaks.
   with elapsed `7` leaves remaining `-1`, and appeal window `30` with elapsed
   `45` leaves `-15`. Elapsed time beyond a stated window closes that route as
   arithmetic.
-* `cited_legal_legs`: landed legs cited whole -- formed contracts carrying
+* `cited_legal_legs_beside_headline`: landed legs cited whole -- formed contracts carrying
   both consents, no self-acceptance, no third-party or mismatched formation,
   and enforceable terms (Stage 1065); total duties equal to total rights and
   no recognition, no duty (Stage 1064); priority totals, class-by-class
@@ -180,6 +180,12 @@ conjunction; and all four NEGATIVEs.
 1064), `PriorityWaterfall` (Stage 419), `DisputeFinality` (Stage 1068), cited
 as proved there, not re-derived. Neighbouring stages 1410, 1411, 1412 and 1414
 --1416 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_legal_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-claim, one-route enforceability arithmetic is
 complete as stated. Not yet joined: operational integrity and adversarial
@@ -876,7 +882,7 @@ total duties equal to total rights and no recognition, no duty; priority totals,
 class-by-class bounds, equal priority and pro-rata totals, and the two worked
 examples; paid items admissible, final and unreversed, and reversed items
 unpaid. -/
-theorem cited_legal_legs :
+theorem cited_legal_legs_beside_headline :
     (∀ {P : Type*} {K : Type*} [DecidableEq P]
       {o : ContractFormation.Offer P K}
       {a : ContractFormation.Acceptance P K},
@@ -961,7 +967,7 @@ theorem cited_legal_legs :
     exact @DisputeFinality.reversed_unpaid adm upholds closed s
       hreach i hrev
 
-#print axioms LegalContractEnforceabilityFramework.cited_legal_legs
+#print axioms LegalContractEnforceabilityFramework.cited_legal_legs_beside_headline
 
 /-- **Concrete witness.** Formal claim `1000`, recognised `800`, documented `900`,
 secured `600`, collateral `750`, debtor assets `900`, senior claims `200`;

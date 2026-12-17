@@ -172,3 +172,16 @@ It remains Stage 1253 content. Status remains PARTIAL.
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+## Composition update: Stage 1256 imported and used
+
+The deviation section above is superseded. Stage 1256
+`EndogenousFiniteHorizonExistence` is now imported, and
+`menu_value_from_finite_horizon_existence` applies its
+`endogenous_equilibrium_exists` at the singleton menu for one
+menu item, under a closed good set there as a named hypothesis.
+It gives a path equilibrium at every finite horizon from the
+initial state, a `FixedRuleEquilibrium` from the date-zero state
+and selection of the horizon-one path, literal `DateConsistency`,
+clearing at unit cost, and an inhabited value correspondence.
+Whole-domain goodness remains open in Stage 1256, and voting at
+the ambient menu is not switched on. Label remains PARTIAL.

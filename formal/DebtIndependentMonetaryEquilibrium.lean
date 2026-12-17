@@ -98,7 +98,7 @@ exactly under those conditions, and its price and share are unique.
   leaves real balances, velocity, settlement capacity, the ownership share and
   fundability unchanged, and scales nominal spending by that factor. The nominal
   side is a veil over the real allocation in this model.
-* `cited_debt_independence_legs`: landed legs cited whole --
+* `cited_debt_independence_legs_beside_headline`: landed legs cited whole --
   `InterestFreeImpl.debt_redundant`, `debt_adds_nothing`, `budget_eq`,
   `EndogenousMoney.price_return`, `young_balances`, `cons_id`,
   `CreditClosesGap.min_credit_suffices`, `less_credit_fails`.
@@ -130,6 +130,12 @@ nothing to budget sets), `EndogenousMoney` (`price_return`, `young_balances`,
 closes a cash gap, less fails). Every cited statement is used as proved there, not
 re-derived. Neighbouring stages are being drafted in parallel and are prose-cited
 only; nothing is imported from them.
+
+
+**Composition OPEN.** The imported legs in `cited_debt_independence_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar three-object monetary economy is complete as
 stated: one clearing price, one settlement capacity, one ownership share, exact
@@ -778,7 +784,7 @@ is held in equilibrium and its return is the growth-adjusted rate, with no debt 
 `CreditClosesGap.min_credit_suffices` and `less_credit_fails`: face-value credit of exactly the
 shortfall closes a cash gap and any less fails -- settlement liquidity, not interest, is the binding
 object. -/
-theorem cited_debt_independence_legs :
+theorem cited_debt_independence_legs_beside_headline :
     (∀ {J : Type*} [Fintype J] {S : Type*} [Fintype S] (q : S → ℝ) (D : J → S → ℝ),
       InterestFreeImpl.Spans D → ∀ d : ℝ, ∃ θ, InterestFreeImpl.pay D θ = (fun _ => d) ∧
         InterestFreeImpl.pcost q D θ = d * ∑ s, q s) ∧
@@ -823,7 +829,7 @@ theorem cited_debt_independence_legs :
     exact CreditClosesGap.less_credit_fails (V0 := V0) (γ := γ) (lam := lam) (C := C)
       (B := B) hγ hl hB
 
-#print axioms DebtIndependentMonetaryEquilibrium.cited_debt_independence_legs
+#print axioms DebtIndependentMonetaryEquilibrium.cited_debt_independence_legs_beside_headline
 
 /-- The witness economy: real output `200`, transaction volume `100`, price level `2`, money supply
 `60`, liquidity need `30`, settlement efficiency `4`, savings pool `50`, investment need `40`, expected

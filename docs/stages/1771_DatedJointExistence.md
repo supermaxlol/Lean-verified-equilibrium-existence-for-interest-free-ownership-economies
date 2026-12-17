@@ -88,3 +88,13 @@ this stage stays PARTIAL and the residual is restated, not closed.
 
 
 Fix batch 1667 to 1781: Imports Stage 1770. Translation lands in canonical JointState. StrongSavingLeg obstruction proved. Label PARTIAL.
+## Downstream composition update
+
+Stage 1772 now imports this stage, proves its tuple identifies
+with this tuple by field-by-field translation
+(`jointEquilibrium_iff_dated`), and applies
+`dated_joint_existence_PARTIAL` for existence on its tuple.
+Stage 1779 applies `dated_joint_existence_PARTIAL` as one of
+its deterministic restriction targets. Identification of this
+tuple with the Stage 1770 tuple is not proved here or
+downstream. No statement in this stage changed.

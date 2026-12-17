@@ -95,7 +95,7 @@ price plus quadratic cost.
   plus ownership channel `(1 - wageShare) * θ h * ΔR`
   (landed `AutomationOwnership.income`); wage-only
   households get only the first.
-- `cited_human_capital_legs`: `BalancedGrowthPath.tech_succ
+- `cited_human_capital_legs_beside_headline`: `BalancedGrowthPath.tech_succ
   / tech_pos / tech_zero`, `AutomationOwnership.income_total
   / assetless_income / income_tendsto`,
   `LabourCapitalCRS.scale / exhaust` (skill as effective
@@ -183,7 +183,7 @@ any empirical number.
 CI risk: stage is integrated, integrated in v2.32; no local
 toolchain/oleans, so the integration build and axiom
 harvest are the first full compiler check. Main risks: the
-cited-bundle restatements in `cited_human_capital_legs`
+cited-bundle restatements in `cited_human_capital_legs_beside_headline`
 matching sources exactly (especially
 `LabourCapitalCRS.exhaust` with `ModifiedGoldenRule.mpk` /
 `WageGrant.wage` qualification, and the `nhds` restatement
@@ -197,3 +197,4 @@ maintenance-path constancy after unfolding
 `credit_constraint` and `ownership_unchanged_NEGATIVE`.
 
 Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour.
+Composition OPEN: `cited_human_capital_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -71,7 +71,7 @@ is in the formulas, not asserted around them.
 * `incentive_compatible_allocation` (headline): efficiency, dominant-strategy truth,
   individual rationality, the rent identity and the surplus identity in one tuple,
   joining the revelation principle above with the landed general Clarke mechanism, the
-  median-vote strategy-proofness and the no-selection leg in `cited_mechanism_legs`.
+  median-vote strategy-proofness and the no-selection leg in `cited_mechanism_legs_beside_headline`.
 * `zero_payment_manipulation_NEGATIVE` (NEGATIVE): with the same efficient allocation
   rule but no payments, a lower-value applicant who overstates past the opponent's
   value takes the unit and gains their whole value over truthful reporting. Efficient
@@ -94,7 +94,7 @@ is in the formulas, not asserted around them.
   In this class, efficiency with truth-telling leaves a surplus that must be assigned,
   rebated by a rule that does not depend on the recipient's own report, or held as
   reserve -- it cannot simply be wished away.
-* `cited_mechanism_legs`: landed legs cited whole --
+* `cited_mechanism_legs_beside_headline`: landed legs cited whole --
   `StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir`,
   `StrategyProofAllocationVCG.QuasilinearCore.not_isDSIC_zero_of_maximizesWelfare`,
   `MedianStrategyProof.rmed_strategyproof`, `Screening.ps_no_selection`.
@@ -120,6 +120,12 @@ identities, reserve funding, the audit deterrence threshold, and all five NEGATI
 (Stage 755: `rmed_strategyproof`), `Screening` (Stage 314: `ps_no_selection`), cited
 as proved there, not re-derived. Neighbouring Milestone 15 stages 1387, 1388, 1390,
 1391 and Milestone 14 stages 1383, 1384 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_mechanism_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-applicant, one-unit, quasilinear problem is complete as
 stated, and the revelation lemma is exact for two agents with dominant strategies.
@@ -580,7 +586,7 @@ efficient, dominant-strategy truthful and ex-post individually rational;
 zero payments destroy truth with at least two agents and outcomes; the
 weighted-median vote is strategy-proof under single-peaked preferences;
 profit sharing does not select on risk among equal-mean types. -/
-theorem cited_mechanism_legs
+theorem cited_mechanism_legs_beside_headline
     {I : Type*} {Ω : Type*} [Fintype I] [DecidableEq I] [Fintype Ω]
     [Nonempty Ω]
     {ι : Type*} {α : Type*} [Fintype ι] [Fintype α]
@@ -624,7 +630,7 @@ theorem cited_mechanism_legs
     by_cases hk : k = voter <;> simp [hk]
   · exact @Screening.ps_no_selection S _ π π' y θ μ u0 hμ hμ'
 
-#print axioms IncentiveCompatibleAllocation.cited_mechanism_legs
+#print axioms IncentiveCompatibleAllocation.cited_mechanism_legs_beside_headline
 
 /-- Concrete witness problem: values `90` and `60`, truthful reports,
 audit probability `1 / 4`, penalty `240`, reserve need `50`. -/

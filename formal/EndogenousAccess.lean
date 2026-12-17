@@ -6,6 +6,7 @@ Authors: Shehzad Ahmed
 import VotingRulesOnMenu
 import ComputeParticipationAccessGovernance
 import GovernanceFeedbackAndAmendment
+import AmendmentBackwardInduction
 
 /-!
 # Endogenous access (Stage 1268)
@@ -23,13 +24,27 @@ exactly when it is in the menu and a coalition decisive at
 auth-gated weights strictly prefers its continuation payoff;
 otherwise the status quo stands (the tie rule, named).
 
-**Deviation recorded.** The design imports Stage 1266
-`AmendmentBackwardInduction`; that module has not landed, so the
-continuation-value recursion for the access margin is defined
-here (`accessValue`, recursion on remaining dates, discount
-supplied, `β = 1` allowed because the horizon is finite). When
-Stage 1266 lands its value function and this one must be
-identified, not left as rivals. Shares are a fixed interface
+**Stage 1266 composition, with the identification stated
+exactly.** Stage 1266 `AmendmentBackwardInduction` is imported
+and used in `access_successor_is_backward_induction_component`
+and `backward_induction_access_path`. The first theorem proves
+that the access component of Stage 1266 `govSuccessor` equals
+this stage's `accessSuccessor` under three named identification
+hypotheses: the Stage 1266 rule weights at the current shares
+are the auth-gated weights, the rule quota is the regime quota,
+and the Stage 1266 continuation payoff at the fixed constitution
+is the payoff function this successor tests. The second applies
+Stage 1266 `backward_induction_exists` to the governance game
+built from the menu, rule, share path, discount and horizon.
+What is not identified is the value recursion: `accessValue`
+here counts the current regime value at zero remaining dates
+and recurses on the successor regime at fixed shares, while
+Stage 1266 `govValue` is zero at zero remaining dates, is dated,
+moves constitution and access together, and pays the Stage 1253
+constitution channel. No equality of `accessValue` and
+`govValue` is claimed; that identification is OPEN for the
+reasons just stated, and the successor identification above is
+the part that does join. Shares are a fixed interface
 `x : I → ℝ` at this stage (Milestone 2's share map generates the
 path in Stage 1270); the agenda is Stage 1253's
 `menu.agendaAccess`, supplied agenda power, named.
@@ -96,12 +111,18 @@ they lose here is the vote that could reopen access.
 `GovernanceMenu`, `ruleSuccessor`, `access_gates_activity`;
 Stage 1265 `VotingRule` family (the rule notion this successor's
 decisiveness instantiates at regime quota); Stage 1081
-`VotingPower.Decisive`, `weight`. Stage 1266 is designed, not
-landed; see the deviation above.
+`VotingPower.Decisive`, `weight`; Stage 1266
+`AmendmentBackwardInduction` (`govSuccessor`,
+`continuationPayoff`, `backward_induction_exists`, composed in
+proof under the identification hypotheses stated above).
 
 **Status: PARTIAL.** Menu, agenda, regime values, shares and
 discount are supplied; the successor, absorption and incidence
-are derived. Regime value is a supplied channel (the
+are derived. The successor is identified with the access
+component of Stage 1266 backward induction under named weight,
+quota and continuation-payoff hypotheses; identification of
+`accessValue` with Stage 1266 `govValue` is OPEN, for the
+timing, dating and payoff-channel reasons stated above. Regime value is a supplied channel (the
 regime-indexed companion of Stage 1253's constitution-indexed
 `accessValue`, flagged as an extension). No claim that a
 decisive coalition forms, that closure is welfare-reducing in
@@ -812,5 +833,109 @@ theorem endogenous_access_witness :
     habsorb⟩
 
 #print axioms EndogenousAccess.endogenous_access_witness
+
+/-- **The access successor is the access component of Stage
+1266 backward induction, under named identification.** If the
+Stage 1266 rule weights at shares `x` are the auth-gated
+weights at regime `r`, the rule quota is the regime quota, and
+the Stage 1266 continuation payoff at constitution `c` is the
+payoff function `pay` this successor tests, then the access
+component of `govSuccessor` is `accessSuccessor menu pay x r`.
+The hypotheses are the identification; without them the two
+successors test different weights, quotas or payoffs and no
+equality is claimed. -/
+theorem access_successor_is_backward_induction_component
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (rule : VotingRulesOnMenu.VotingRule I)
+    (shares : ℕ → I → ℝ) (discount : ℝ) (horizon t k : ℕ)
+    (c : ComputeConstitutionalAmendments.Constitution)
+    (r : ComputeParticipationAccessGovernance.AccessRegime I)
+    (pay :
+      ComputeParticipationAccessGovernance.AccessRegime I → I → ℝ)
+    (hweights : rule.weights (shares t) = gatedWeights r (shares t))
+    (hquota : rule.quota = r.quota)
+    (hpay : ∀ r' i,
+      AmendmentBackwardInduction.continuationPayoff
+          ⟨menu, rule, shares, discount, horizon⟩ t k c r' i
+        = pay r' i) :
+    (AmendmentBackwardInduction.govSuccessor
+        ⟨menu, rule, shares, discount, horizon⟩ t k c r).2
+      = accessSuccessor menu pay (shares t) r := by
+  have hbeats :
+      AmendmentBackwardInduction.AccessBeats rule
+          (fun r' i =>
+            AmendmentBackwardInduction.continuationPayoff
+              ⟨menu, rule, shares, discount, horizon⟩ t k c r' i)
+          (shares t) (menu.agendaAccess r) r ↔
+        ∃ S : Finset I,
+          VotingPower.Decisive (gatedWeights r (shares t)) r.quota S
+            ∧ ∀ i ∈ S, pay r i < pay (menu.agendaAccess r) i := by
+    unfold AmendmentBackwardInduction.AccessBeats
+    rw [hweights, hquota]
+    constructor
+    · rintro ⟨S, hdec, hlt⟩
+      exact ⟨S, hdec, fun i hi => by
+        rw [← hpay r i, ← hpay (menu.agendaAccess r) i]
+        exact hlt i hi⟩
+    · rintro ⟨S, hdec, hlt⟩
+      exact ⟨S, hdec, fun i hi => by
+        dsimp only
+        rw [hpay r i, hpay (menu.agendaAccess r) i]
+        exact hlt i hi⟩
+  unfold AmendmentBackwardInduction.govSuccessor
+    AmendmentBackwardInduction.adoptStep accessSuccessor
+  dsimp only
+  by_cases h : menu.agendaAccess r ∈ menu.accessRegimes ∧
+      AmendmentBackwardInduction.AccessBeats rule
+        (fun r' i =>
+          AmendmentBackwardInduction.continuationPayoff
+            ⟨menu, rule, shares, discount, horizon⟩ t k c r' i)
+        (shares t) (menu.agendaAccess r) r
+  · rw [ite_eq_left h, ite_eq_left ⟨h.1, hbeats.mp h.2⟩]
+  · rw [ite_eq_right h,
+      ite_eq_right (fun h' => h ⟨h'.1, hbeats.mpr h'.2⟩)]
+
+#print axioms
+  EndogenousAccess.access_successor_is_backward_induction_component
+
+/-- **Backward induction access path from Stage 1266.** For the
+governance game built from this menu, a voting rule, a dated
+share path, a discount factor and a horizon, Stage 1266
+`backward_induction_exists` gives a path staying in the menu at
+every date, agenda-bound subgame perfection, and the discounted
+payoff sum identity at the horizon. In particular the access
+component of the path stays in the menu access regimes at every
+date. This is the Stage 1266 path, whose access step is
+identified with `accessSuccessor` only under the hypotheses of
+the previous theorem. -/
+theorem backward_induction_access_path
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (rule : VotingRulesOnMenu.VotingRule I)
+    (shares : ℕ → I → ℝ) (discount : ℝ) (horizon : ℕ)
+    (c0 : ComputeConstitutionalAmendments.Constitution)
+    (r0 : ComputeParticipationAccessGovernance.AccessRegime I)
+    (hc0 : c0 ∈ menu.constitutions)
+    (hr0 : r0 ∈ menu.accessRegimes) :
+    (∀ t, (AmendmentBackwardInduction.govPath
+        ⟨menu, rule, shares, discount, horizon⟩ c0 r0 t).2
+      ∈ menu.accessRegimes) ∧
+    AmendmentBackwardInduction.SubgamePerfect
+      ⟨menu, rule, shares, discount, horizon⟩
+      (AmendmentBackwardInduction.govPath
+        ⟨menu, rule, shares, discount, horizon⟩ c0 r0) ∧
+    ∀ i, AmendmentBackwardInduction.govValue
+        ⟨menu, rule, shares, discount, horizon⟩ horizon 0 c0 r0 i
+      = ∑ s ∈ Finset.range horizon, discount ^ s *
+          GovernanceFeedbackAndAmendment.amendmentPayoff menu
+            (shares s)
+            (AmendmentBackwardInduction.govPath
+              ⟨menu, rule, shares, discount, horizon⟩ c0 r0
+              (s + 1)).1 i := by
+  obtain ⟨hmenu, hspe, hvalue⟩ :=
+    AmendmentBackwardInduction.backward_induction_exists
+      ⟨menu, rule, shares, discount, horizon⟩ c0 r0 hc0 hr0
+  exact ⟨fun t => (hmenu t).2, hspe, hvalue⟩
+
+#print axioms EndogenousAccess.backward_induction_access_path
 
 end EndogenousAccess

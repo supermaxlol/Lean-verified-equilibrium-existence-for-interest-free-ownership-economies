@@ -86,3 +86,12 @@ identification not claimed.**
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.
+## Composition update: Stage 1770 imported
+
+`canonical_tuple_sector_income` states sector allocation,
+non-labour income and saving share conclusions at the Stage
+1770 tuple, applying `equilibrium_derived_coordinates`.
+Identification of the local network, post-wage and stability
+legs with that tuple, and convergence of canonical coordinates,
+remain OPEN for the mismatches stated in the header. Label
+remains PARTIAL.

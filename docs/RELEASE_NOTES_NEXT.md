@@ -856,3 +856,31 @@ New form: the package and headlines contain no free Prop conjunct. That interfac
 Stage 1326. Two theorems were added using integrated Stage 1324. No old statement was weakened.
 All other Priority 2 changes rename headlines to supplied, projection, consistency or bridge forms.
 Hypotheses and conclusions are otherwise unchanged.
+## Priority 4 composition and capstones
+
+Stage 1656 witness now applies the capstone headline at the Stage 1256 witness economy. Validity and both bound facts are exported. Nothing is dropped.
+Stage 1665 now imports Stage 1656. New `joint_equilibrium_flagship_with_capstone_PARTIAL` conjoins the full Stage 1290 flagship conclusion with the full Stage 1656 capstone conclusion at independent objects. Identifying the two tuples remains OPEN. The flagship alone remains a restatement of Stage 1290.
+Stage 1446 `headline_bridge` remains an exact restatement of Stage 1331. Its witness now applies the bridge at the Stage 1331 witness economy. The arithmetic NEGATIVE is replaced by a same-model kernel NEGATIVE. A post-wage theorem beyond the restatement remains OPEN.
+Stage 1516 `bridge_headline` now composes kernel subset, goodness, maximality and finite and infinite existence from a kernel-selected state. It is no longer subset only. Buffer, architecture, drift, valuation and reconciliation legs and the ultimate test remain OPEN.
+Stage 1596 new `endogenous_reproduction_full` exports the full Stage 1186 conclusion with no leg dropped. The capital projection is derived from it. Its witness applies the full headline at the worked example. The scalar margin remains disconnected arithmetic and a headline hypothesis-drop NEGATIVE remains OPEN.
+Stage 1331 new `composition_1317_1321_1330` applies Stage 1317 domain and projection, Stage 1321 same-tuple legs transported to the infinite tuple, and Stage 1330 convergence for a derived basin on these paths. The three free Prop interface fields remain OPEN supplied interfaces.
+Stage 1366 `release_synthesis` is retitled a bookkeeping projection. New `release_synthesis_composed` joins it to Stage 1186 and Stage 1276 witness results. Joining record coverage to milestone theorems remains OPEN.
+Stage 1416 new composed release theorem joins the headline gap arithmetic to the cited legs. The legs do not feed the arithmetic and deriving record counts from them remains OPEN.
+Stages 1368 and 1371 to 1415, except 1391: each `cited_*_legs` theorem is renamed `cited_*_legs_beside_headline` (Stage 1368 `cited_heterogeneous_base_beside_headline`). Statements are unchanged. Composition is OPEN: the imported legs are beside the headline and are not used in its proof.
+Stage 1391 headline now derives a nonzero aggregate supporting price by applying Stage 237 separation result `SecondWelfare.supporting_prices_of_separation` to a supplied convex open nonempty better set. Per-household support at non-negative prices remains supplied and deriving it from the aggregate price remains OPEN. The trivial leg `value p (x i) <= value p (x i)` is removed from `second_welfare_decentralisation`.
+Stage 1264 now applies Stage 1256 existence at the singleton menu under a closed good set there.
+Stage 1268 now applies Stage 1266 backward induction. Identifying access value with governance value remains OPEN.
+Stage 1275 now applies Stage 1271 canonical path domain floors. Deriving its interface hypotheses from the equilibrium step remains OPEN.
+Stage 1311 lender share is identified with Stage 1297 transfer step at two holders and equal patience, and its strict gap is derived from Stage 1297.
+Stage 1314 now identifies its three channels with Stages 1310, 1311 and 1312 under stated restrictions and applies their named results.
+Stages 1772 to 1779 now import Stage 1770 and or Stage 1771 and state composition results at the canonical tuple or dated tuple. Exact identification mismatches remain OPEN in each module.
+Stage 1781 `ClosedConditionalLabel` is a checklist definition. `closed_conditional_gate_iff` is an `Iff.rfl` unfolding and discharges no evidence. Closed-conditional remains OPEN and not earned. `unconditional_closure_NEGATIVE` is narrowed to saving-step scale invariance only.
+Labels remain PARTIAL where they were PARTIAL. No unconditional joint fixed point is claimed.
+
+## Changed statements, Priority 4
+
+Stage 1391 headline gained a supplied better set hypothesis and a derived aggregate supporting price conclusion. Old form assumed supporting prices only. New form derives the aggregate price and still supplies per-household support.
+Stage 1516 `bridge_headline` gained validity, kernel-selected state and bound hypotheses, and its conclusion gained kernel goodness, maximality, domain membership, finite-horizon existence and the infinite path.
+Stage 1446 `clearing_without_ownership_NEGATIVE` is removed and replaced by `feasible_not_viable_NEGATIVE`. Stage 1516 arithmetic NEGATIVE and witness are replaced by same-model forms.
+Stages 1368 and 1371 to 1415, except 1391: cited-legs theorem names gained the `_beside_headline` suffix. Statements unchanged.
+All other Priority 4 changes add composition theorems, strengthen witnesses to apply headlines, or correct labels and prose.

@@ -87,3 +87,21 @@ That a decisive coalition forms, closure is aggregate-welfare-reducing,
 safeguards work (1269), auth-gating describes any real system, agenda
 legitimacy, or anything about a real economy. Manifest/lakefile/
 axiom-log entries follow CI confirmation.
+
+## Composition update: Stage 1266 imported and used
+
+The deviation section above is superseded in part. Stage 1266
+`AmendmentBackwardInduction` is now imported.
+`access_successor_is_backward_induction_component` proves the
+access component of Stage 1266 `govSuccessor` equals
+`accessSuccessor` under named identification hypotheses: rule
+weights at current shares equal auth-gated weights, rule quota
+equals regime quota, and Stage 1266 continuation payoff at the
+fixed constitution equals the payoff function tested here.
+`backward_induction_access_path` applies Stage 1266
+`backward_induction_exists`. Identification of `accessValue`
+with Stage 1266 `govValue` is OPEN: `accessValue` counts current
+regime value at zero remaining dates and recurses at fixed
+shares, while `govValue` is zero at zero remaining dates, is
+dated, moves constitution and access together, and pays the
+Stage 1253 constitution channel. Label remains PARTIAL.

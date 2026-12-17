@@ -127,3 +127,11 @@ enumeration counts are the concrete `10/7/27`.
 
 
 Fix batch 1667 to 1781: Checklist gate. Enumeration of 44 stages substantive. Label PARTIAL.
+## Downstream note
+
+No statement in this stage changed in the composition pass.
+Stage 1781 now labels its gate explicitly as a checklist
+definition whose iff is `Iff.rfl`, with closed-conditional
+OPEN and not earned. Scope and process evidence from this
+stage is therefore still an undischarged checklist item there,
+not evidence supplied by Stage 1781.

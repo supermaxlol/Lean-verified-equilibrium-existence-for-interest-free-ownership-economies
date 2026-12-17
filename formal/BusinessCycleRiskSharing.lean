@@ -107,7 +107,7 @@ idiosyncratic against aggregate cyclical risk.
   with no default anywhere. Risk sharing is about incidence, not about
   guaranteeing a level; selling more of the cycle lowers the bust level
   that remains.
-* `cited_risk_sharing_legs`: landed legs cited whole -- ownership and debt
+* `cited_risk_sharing_legs_beside_headline`: landed legs cited whole -- ownership and debt
   conserve a loss, ownership incidence is proportional, debt shifts the
   loss to the entrepreneur, small losses fall entirely on the entrepreneur,
   debt wipes the entrepreneur out at the stake while ownership survives
@@ -134,6 +134,12 @@ and all three NEGATIVEs.
 **Built on.** `ShockSharing` (361), `SolvencyByConstruction` (272), cited
 as proved there, not re-derived. Neighbouring Milestone 16 stages 1392 and
 1394--1396 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_risk_sharing_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The comparison is complete as stated for one enterprise
 over two states under the four named structures. Not yet joined: many
@@ -782,7 +788,7 @@ keeps the entrepreneur positive while value remains. Stage 272: share
 claims pay a positive amount in every state and keep the output ratio,
 fixed claims default exactly below their threshold, and leverage amplifies
 dispersion. -/
-theorem cited_risk_sharing_legs (c : CycleEconomy)
+theorem cited_risk_sharing_legs_beside_headline (c : CycleEconomy)
     (hE : 0 < c.entrepreneurStake) (hF : 0 < c.outsiderStake)
     (hbust : 0 < c.bustOutput) (hcycle : c.bustOutput < c.boomOutput)
     (hDpos : 0 < c.fixedClaim) (hcovered : c.fixedClaim < c.bustOutput)
@@ -826,7 +832,7 @@ theorem cited_risk_sharing_legs (c : CycleEconomy)
   · exact SolvencyByConstruction.share_ratio (y := c.boomOutput)
       (y' := c.bustOutput) (w := outsiderShare c) hsharepos hbust
 
-#print axioms BusinessCycleRiskSharing.cited_risk_sharing_legs
+#print axioms BusinessCycleRiskSharing.cited_risk_sharing_legs_beside_headline
 
 /-- **Concrete witness.** Boom `120`, bust `60`, stakes `30` and `70`, face
 claim `50`, wage `40`, reserve `10`, floor `25`, hybrid weight `1 / 2`, with

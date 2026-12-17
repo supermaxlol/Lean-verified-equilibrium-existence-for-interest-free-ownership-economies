@@ -124,3 +124,18 @@ confirmation.
 - `shiftBudget`/`viable_shift` added as the transport mechanism for
   shock and recovery; declaration count 24 against design 10–12
   (definitions, buffer lemmas and witness budgets included).
+
+## Composition update: Stage 1271 imported and used
+
+Stage 1271 `FiniteToInfinite` is now imported.
+`viable_forever_on_infinite_equilibrium_path` applies its
+`canonical_path` for the infinite equilibrium path and invariant
+domain floors at every date, then the headline cumulative
+criterion for forever-viability of the initial budget along the
+equilibrium compute-capital path. The compute-stock dynamics,
+clearing, cumulative shortfall, cumulative cash and reserve
+integrity legs are named interface hypotheses. Deriving them
+from the equilibrium step is OPEN: Stage 1271 does not identify
+budget cash and reserve with dated stocks, and does not
+decompose compute-capital motion into wear, replacement and
+obsolescence. Label remains PARTIAL.

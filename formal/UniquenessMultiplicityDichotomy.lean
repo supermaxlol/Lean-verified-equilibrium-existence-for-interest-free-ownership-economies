@@ -9,6 +9,7 @@ import JointUnique
 import IntegratedStability
 import CoordinationLockIn
 import WelfareComparison
+import CanonicalJointTuple
 
 /-!
 # Uniqueness / multiplicity dichotomy (Stage 1775)
@@ -19,10 +20,23 @@ boundary is the closure). Integrated in v2.34. Canonical discipline: primitives 
 validity, `lam`, coordination payoffs, welfare criterion) are
 supplied; equilibrium paths, stationary coordinates and ballot /
 adoption coordinates are constrained state coordinates of the
-named equilibrium predicates, never free outcome fields. Stated
-on the base equilibrium predicates because the Stage 1770
-canonical tuple is imported for the bridge theorem at the end;
-identification of this headline with that tuple is OPEN.
+named equilibrium predicates, never free outcome fields. The
+uniqueness and coordination multiplicity legs are stated on the
+base equilibrium predicates. Stage 1770 is imported, and
+`canonical_tuple_multiplicity` states multiplicity at the
+canonical tuple itself: two distinct joint equilibria at the
+same witness primitives, both with ballot equal to shares and
+saving fractions at the normalisation level, applying Stage
+1770 `equilibrium_not_unique_NEGATIVE` and
+`equilibrium_derived_coordinates`. Identification of the base
+uniqueness predicates with the canonical tuple is OPEN: the
+base predicates have no ballot, floor, retained, ESC, sector
+or active-set coordinates, so their uniqueness conclusion does
+not transport to the full canonical coordinates, and the
+canonical multiplicity exhibit differs in capital scale, not
+in an institutional coordinate.
+`canonical_tuple_bridge` records the Stage 1770 strong joint
+equilibrium witness as non-vacuity only.
 
 **Results.** The dichotomy, both sides at full equilibrium level
 (not scalar zeros):
@@ -60,7 +74,8 @@ no equilibrium predicate is redefined.
 | Two distinct equilibria, Pareto ranking, sum ranking | Derived |
 | Unconditional uniqueness across regimes / institutions | False; NEGATIVE below |
 | Criterion-free welfare ranking of regimes | False; NEGATIVE below |
-| Identification with the Stage 1770 canonical tuple; uniqueness of its full joint coordinates incl. institutional ones | Not claimed; PARTIAL residual |
+| Multiplicity at the Stage 1770 tuple, with derived ballot and kappa coordinates | Derived there, composing Stage 1770 |
+| Identification of base uniqueness with the Stage 1770 tuple; uniqueness of its full joint coordinates incl. institutional ones | OPEN, for the coordinate mismatch stated above |
 
 **NEGATIVE.** `full_sale_continuum_NEGATIVE`: at `lam = 1` with
 equal saving fractions every simplex split is stationary
@@ -79,12 +94,11 @@ all-leave, both equilibria).
 **Status: PARTIAL.** The dichotomy is proved at base-predicate
 level: conditional economic uniqueness, true two-equilibrium
 multiplicity with ranking under a named criterion, and NEGATIVE
-boundaries where the conditions fail. Remaining: restatement on
-the Stage 1770 canonical tuple once it exists (the multiplicity
-exhibit must then be two full joint equilibria differing
-institutionally, which no base predicate yet states), and any
-uniqueness claim for institutional coordinates, which the
-NEGATIVEs bound permanently.
+boundaries where the conditions fail. Remaining: uniqueness on the Stage 1770 canonical tuple under
+named conditions (multiplicity there is now stated directly,
+but the exhibit differs in capital scale, not institutionally),
+and any uniqueness claim for institutional coordinates, which
+the NEGATIVEs bound permanently.
 
 **Kill criterion.** A capstone claiming uniqueness without its
 conditions, or a multiplicity exhibit that is scalar zeros rather
@@ -213,6 +227,38 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Multiplicity at the Stage 1770 canonical tuple.** The
+witness primitives admit two distinct joint equilibria, and at
+both, at every date, ballot weights equal ownership shares and
+saving fractions sum to the normalisation level. This applies
+Stage 1770 `equilibrium_not_unique_NEGATIVE` and
+`equilibrium_derived_coordinates`. Unconditional uniqueness on
+the canonical tuple is therefore false; conditional uniqueness
+there is not proved by this stage. -/
+theorem canonical_tuple_multiplicity :
+    ∃ z z' : ℕ → CanonicalJointTuple.JointState (Fin 1) (Fin 1)
+        (Fin 1),
+      CanonicalJointTuple.JointEquilibrium
+          CanonicalJointTuple.witnessPrimitives z ∧
+        CanonicalJointTuple.JointEquilibrium
+          CanonicalJointTuple.witnessPrimitives z' ∧ z ≠ z' ∧
+        ∀ t, (z t).ballot = (z t).x ∧ (z' t).ballot = (z' t).x ∧
+          ∑ i, (z t).kappaS i
+            = CanonicalJointTuple.witnessPrimitives.kappaNorm ∧
+          ∑ i, (z' t).kappaS i
+            = CanonicalJointTuple.witnessPrimitives.kappaNorm := by
+  obtain ⟨z, z', hz, hz', hne⟩ :=
+    CanonicalJointTuple.equilibrium_not_unique_NEGATIVE
+  refine ⟨z, z', hz, hz', hne, fun t => ?_⟩
+  obtain ⟨-, -, hb, -, -, hs⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates hz t
+  obtain ⟨-, -, hb', -, -, hs'⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates hz' t
+  exact ⟨hb, hb', hs, hs'⟩
+
+#print axioms
+  UniquenessMultiplicityDichotomy.canonical_tuple_multiplicity
 
 end UniquenessMultiplicityDichotomy
 

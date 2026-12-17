@@ -9,7 +9,7 @@ concentrates on the entrepreneur (`ShockSharing`,
 Stage 361); share claims solvent in every state, fixed
 claims default below a threshold and amplify dispersion
 (`SolvencyByConstruction`, Stage 272) — grep-verified in
-`formal/`, cited whole in `cited_risk_sharing_legs`.
+`formal/`, cited whole in `cited_risk_sharing_legs_beside_headline`.
 stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1392, 1394–1396
 prose-cited only, not imported.
@@ -144,3 +144,4 @@ audit (no sorry/admit, no lambda, no tool mentions).
   record. Evaluating a definition at numbers does not
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
+Composition OPEN: `cited_risk_sharing_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

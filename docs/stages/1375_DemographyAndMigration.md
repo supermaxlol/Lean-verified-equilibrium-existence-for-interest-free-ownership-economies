@@ -79,7 +79,7 @@ for exact algebra; no empirical claim.
   fixed capital/shares lowers both per person; constancy
   iff stock grows in exact population proportion; factor
   growth cuts per-person capital by that factor.
-- `cited_demography_legs`: `CohortBox.T_pos`/`T_anti`
+- `cited_demography_legs_beside_headline`: `CohortBox.T_pos`/`T_anti`
   (named N/b/ρ), `HouseholdState` mass_pos (via Valid)/
   `wealth_sum`/`savingMass_pos`, `LabourAggregate.
   Lsup_bounds`/`Lsup_lt_total`, `SelfReproduction.
@@ -167,3 +167,4 @@ projections, `LabourAggregate.Lsup` implicit w);
 witness `norm_num` over structure updates.
 
 Fix note. New `demography_headline` joins accounting, replacement and dependency legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive fertility. Status stays PARTIAL. OPEN: fertility and migration choice.
+Composition OPEN: `cited_demography_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -134,7 +134,7 @@ to upkeep.
   the contributor's net benefit falls by exactly the contribution.
   Where provision is already assured, voluntary contribution is a pure
   private cost in this layer.
-* `cited_collective_legs`: landed legs cited whole -- levy-funded
+* `cited_collective_legs_beside_headline`: landed legs cited whole -- levy-funded
   transfers and infrastructure (Stage 1087), pro-rata and equal payout
   totals with their incentive contrast (Stage 432), productive
   technology serving non-negative demand and the one-good steady stock
@@ -167,6 +167,12 @@ per-capita cost and stock, capacity headroom, and all four NEGATIVEs.
 (432), `SelfReproduction` (872--877), cited as proved there, not
 re-derived. Neighbouring Milestone 17 stages 1398--1401 and the
 Milestone 16 capstone 1396 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_collective_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The collective-investment arithmetic is complete
 as stated for two contributors, one project and one public stock. Not
@@ -918,7 +924,7 @@ and shrinks gaps. Stage 432: pro-rata and equal rules pay exactly the
 total, pro-rata rewards a larger stake, equal split does not. Stages
 872--877: productive technology serves non-negative demand; the
 one-good steady stock. -/
-theorem cited_collective_legs {G : Type} {ι : Type} {H : Type}
+theorem cited_collective_legs_beside_headline {G : Type} {ι : Type} {H : Type}
     [Fintype G] [Fintype ι] [Nonempty ι] [Fintype H] [Nonempty H] :
     (∀ σ : ℝ, ∀ τ : ℝ, ∀ Y : ℝ,
       (1 - σ) * τ * Y + σ * τ * Y = τ * Y) ∧
@@ -959,7 +965,7 @@ theorem cited_collective_legs {G : Type} {ι : Type} {H : Type}
   · intro a c ha
     exact SelfReproduction.one_good_stock (a := a) (c := c) ha
 
-#print axioms PublicGoodsAndCollectiveInvestment.cited_collective_legs
+#print axioms PublicGoodsAndCollectiveInvestment.cited_collective_legs_beside_headline
 
 /-- **Concrete witness.** Contributions `60` and `50` total `110`
 against cost `100`, gap `0`; benefits `80` and `70` total `150`,

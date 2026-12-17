@@ -61,7 +61,7 @@ not approximated.
   money/nextP = `μM/nextP`, positive if μ>0, equals
   `μ/(1+μ)` × next real balances; existing holders diluted
   by exactly the inflation factor.
-- `cited_price_legs`: `EndogenousMoney.price_return`/
+- `cited_price_legs_beside_headline`: `EndogenousMoney.price_return`/
   `young_balances` (M0/N0/G/μ/m named, `price`/`ret`/
   `Mstock`/`Npop` qualified), `OLGMoney.price_clears`/
   `price_return` (M/N0/G/m named, `price` qualified),
@@ -144,3 +144,4 @@ anchor dynamics/overshoot NEGATIVE. 1,032 lines, 35
 declarations, 35 qualified `#print axioms`, count-matched.
 
 Fix note. New `price_headline` joins price formation, inflation and anchor legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive money stock. Status stays PARTIAL. OPEN: endogenous velocity and expectations.
+Composition OPEN: `cited_price_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

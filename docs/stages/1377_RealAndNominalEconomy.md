@@ -10,7 +10,7 @@ real wealth identity (`EndogenousMoney.price_return`,
 pool (`FinancingClaims.par_trilemma`,
 `FinancingClaims.units_value`) — all grep-verified in
 `formal/`, cited whole with named arguments in
-`cited_nominal_legs`. No landed stage states the real/nominal
+`cited_nominal_legs_beside_headline`. No landed stage states the real/nominal
 dictionary itself; this stage builds it. stage integrated in v2.32 only;
 integrated in v2.32, not compiled locally (no local Lean
 toolchain/oleans), no compile claim. Neighbouring Milestone
@@ -56,7 +56,7 @@ touches nothing real.
 - `seigniorage_and_dilution`: at μ = π, new money πM worth
   πM/(P(1+π)) real at new prices; aggregate real balances
   maintained; holder dilution = seigniorage exactly.
-- `cited_nominal_legs`: the six landed legs above, whole.
+- `cited_nominal_legs_beside_headline`: the six landed legs above, whole.
 
 ## NEGATIVE
 
@@ -136,3 +136,4 @@ declarations, 40 qualified `#print axioms`, fields one per
 line, clean token audit.
 
 Fix note. New `nominal_headline` joins dictionary, homogeneity and quantity legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive price level. Status stays PARTIAL. OPEN: price level formation.
+Composition OPEN: `cited_nominal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -93,3 +93,21 @@ any real parameters lie in any region, regime identification
 ## Priority 1 and 3 fix
 
 NEGATIVE replaced. `strict_sign_needs_binding_NEGATIVE` stays inside the elasticity region. It drops binding or interior share only. `sign_region_not_point` is now an off-region formula remark. It is not counted as the in-model NEGATIVE. Reduced-form equivalence remains OPEN. Status remains PARTIAL.
+
+## Composition update: Stages 1310, 1311 and 1312 imported and used
+
+Stages 1310, 1311 and 1312 are now imported and composed.
+`collateralInvestment_eq_stage1310` and
+`collateral_antitone_of_stage1310` identify the collateral form
+with Stage 1310 at own funds zero, amount sought equal to
+desired investment, and non-negative desired investment and
+land, and apply Stage 1310 `investment_antitone_requirement`.
+`lenderShare_eq_stage1311` and
+`lenderShare_strict_gap_of_stage1311` identify the lender share
+with Stage 1311 at lender return `Rg + g` and apply its
+`lenderShare_strict_gap`. `revaluationInvestment_eq_stage1312`
+and `revaluation_strict_of_stage1312` identify the revaluation
+form with the Stage 1312 investment form at own funds zero and
+non-negative capacity, and apply Stage 1312 `binding_response`.
+Outside those restrictions no identification is claimed. Label
+remains PARTIAL.

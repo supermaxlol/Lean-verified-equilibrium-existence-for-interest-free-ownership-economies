@@ -81,7 +81,7 @@ next period's formed price level to this period's, not an approximation.
 * `adjustment_overshoot_NEGATIVE` (NEGATIVE): adjustment speed `2` flips the gap's
   sign at unchanged magnitude and never reaches the anchor from off it; any speed
   above `2` strictly enlarges the gap. Faster adjustment is not always stabilising.
-* `cited_price_legs`: landed legs cited whole -- `EndogenousMoney.price_return`,
+* `cited_price_legs_beside_headline`: landed legs cited whole -- `EndogenousMoney.price_return`,
   `EndogenousMoney.young_balances`, `OLGMoney.price_clears`, `OLGMoney.price_return`,
   `MoneyDynamics.infl_path`, `MoneyDynamics.infl_limit_gt`.
 * `witness_concrete`: non-vacuity at numbers (money `400`, output `100`, velocity
@@ -111,6 +111,12 @@ price path and money-market clearing under money growth), `OLGMoney` (`price_cle
 (`infl_path`, `infl_limit_gt`: inflation along equilibrium balance paths and its
 limit above stationary inflation). Every cited statement is used as proved there,
 not re-derived.
+
+
+**Composition OPEN.** The imported legs in `cited_price_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar price-level economy is complete as stated: one
 clearing equation, exact growth decomposition, three anchors, linear anchor
@@ -923,7 +929,7 @@ with a fixed stock the price level clears the money market and returns the growt
 `MoneyDynamics.infl_limit_gt`: limiting inflation on a collapsing path exceeds stationary
 inflation `(1 + μ) / G` whenever a stationary point exists. The scalar decomposition here
 is the accounting frame those equilibrium paths live in, cited, not re-derived. -/
-theorem cited_price_legs :
+theorem cited_price_legs_beside_headline :
     (∀ (M0 : ℝ) (N0 : ℝ) (G : ℝ) (μ : ℝ) (m : ℝ), 0 < M0 → 0 < N0 → 0 < G →
       -1 < μ → 0 < m → ∀ t : ℕ,
       EndogenousMoney.price M0 N0 G μ m t
@@ -956,7 +962,7 @@ theorem cited_price_legs :
     exact MoneyDynamics.infl_limit_gt (γ := γ) (β := β) (G := G) (μ := μ) (e1 := e1)
       (e2 := e2) (ms := ms) hγ hβ hG he1 he2 hμ hs
 
-#print axioms PriceLevelAndInflationDynamics.cited_price_legs
+#print axioms PriceLevelAndInflationDynamics.cited_price_legs_beside_headline
 
 /-- The witness economy: money stock `400`, real output `100`, velocity `1 / 2`, money growth
 `1 / 2`, output growth `1 / 4`, velocity growth `0`, target inflation `1 / 10`, anchor price

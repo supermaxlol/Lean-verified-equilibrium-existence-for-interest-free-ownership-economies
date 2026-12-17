@@ -205,3 +205,14 @@ prints).
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+## Priority 4 composition update
+
+`release_synthesis` is a bookkeeping projection of
+`ReleaseReady` fields and applies no imported theorem.
+`release_synthesis_composed` is the headline-level composition:
+the projection joined to Stage 1186 `worked_example_wave4` and
+Stage 1276 `infinite_capstone_witness`, applied by name in its
+proof at their numbers. The exemplars do not feed the release
+predicate and the predicate does not certify the exemplars.
+Joining milestone coverage in the record to the actual
+milestone theorems is OPEN. Label remains PARTIAL.

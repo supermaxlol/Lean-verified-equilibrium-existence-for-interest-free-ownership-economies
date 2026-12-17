@@ -182,7 +182,7 @@ mark where a single-criterion reading breaks.
   subsidy `-50`, and comparison output `950` leaves comparison gap
   `-50`. Output above baseline is not an unsubsidised gain or a gain
   over the comparison.
-* `cited_pilot_legs`: landed legs cited whole -- units at stated value
+* `cited_pilot_legs_beside_headline`: landed legs cited whole -- units at stated value
   recovering the amount raised, the waterfall paying the smaller of pool
   and claims, par claims above assets leaving a holder short, net-asset-
   value payment paying exactly the assets, and reserves covering par
@@ -226,6 +226,12 @@ conjunction; and all four NEGATIVEs.
 (Stage 250), `DynamicSettlement` (Stage 1104), cited as proved there,
 not re-derived. Neighbouring stages 1410, 1411, 1412, 1413, 1414 and
 1416 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_pilot_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-design, stated-numbers pilot arithmetic is
 complete as stated. Not yet joined: any actual pilot, site, participant
@@ -964,7 +970,7 @@ leaving a holder short, net-asset-value payment paying exactly the assets, and
 reserves covering par claims making par payment feasible; capital income in
 proportion to ownership and total wealth at shares summing to one; settled-total
 distribution returning the total and the settlement waterfall bound. -/
-theorem cited_pilot_legs :
+theorem cited_pilot_legs_beside_headline :
     (∀ {m : ℝ}, ∀ {v : ℝ}, 0 < v → (m / v) * v = m) ∧
     (∀ (P : ℕ) (cs : List ℕ),
       (FinancingClaims.waterfall P cs).sum = min P cs.sum) ∧
@@ -1011,7 +1017,7 @@ theorem cited_pilot_legs :
       hx
   · intro Pool cs
     exact DynamicSettlement.waterfall_total Pool cs
-#print axioms ProductiveFinanceTransitionPilots.cited_pilot_legs
+#print axioms ProductiveFinanceTransitionPilots.cited_pilot_legs_beside_headline
 
 /-- **Concrete witness.** Eligible `120`, enrolled `80`, completed `64`,
 dropped `16`, minimum viable `50`, target `100`, asset cost `1000`,

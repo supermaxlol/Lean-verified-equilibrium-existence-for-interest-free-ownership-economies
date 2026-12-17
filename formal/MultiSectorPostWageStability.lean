@@ -12,12 +12,25 @@ import ShareConvergence
 /-!
 # Multi-sector, post-wage and stability (Stage 1778)
 
-Integrated in v2.34. Residual 10, stage 1778. This file
-imports Stage 1770 for the bridge theorem at the end.
-The projection discipline below is stated locally;
-re-stating it as a projection of that tuple is OPEN.
+Integrated in v2.34. Residual 10 of
+`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1778. Stage 1770
+is imported, and `canonical_tuple_sector_income` states the
+sector allocation, non-labour income and saving share
+conclusions at the canonical tuple itself, applying Stage
+1770 `equilibrium_derived_coordinates`. The sector network,
+post-wage and stability legs below are still stated locally.
+Identification of those legs with the canonical tuple is
+OPEN: the local network carries an input-output structure and
+final demand with no canonical counterpart, canonical sector
+allocations sum to productive capital rather than serving
+final demand, canonical non-labour income includes endowment
+income on top of dividends by share, and no convergence
+statement for canonical coordinates is proved here.
 Legs from Stages 1723--1725 are recomposed here from the
 published base, not imported.
+`canonical_tuple_bridge` additionally records Stage 1770's
+strong joint equilibrium witness as non-vacuity only; it does
+not identify the local headline with that tuple.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
 sector network `N` with admissibility, household ownership shares
@@ -72,7 +85,8 @@ likewise not claimed.
 | Sector allocation and uniqueness/domination | Derived (`sectorAllocation`, Stage 1347) |
 | Post-wage income `= θ h * R`, total `= R` | Derived in-proof (Stage 251) |
 | Joint convergence of (share, ownership, rent) | Derived conditional on `hratio` and `lam < 1` |
-| Discharging `hratio`; sector prices; derived final demand; deriving labour share `0`; tuple identification | Not claimed; PARTIAL residual (kill criterion) |
+| Sector allocation, income and saving share conclusions at the Stage 1770 tuple | Derived there, composing Stage 1770 |
+| Discharging `hratio`; sector prices; derived final demand; deriving labour share `0`; identification of the local legs with the tuple; convergence of canonical coordinates | Not claimed; PARTIAL residual, OPEN for the mismatch stated above |
 
 **NEGATIVE.** Pure pro-rata issuance (`lam = 1`) freezes ownership
 shares (Stage 435 `pro_rata_fixed`), so from `x0 ≠ 1 / n` there is
@@ -89,8 +103,10 @@ revenue `8` give incomes `3` and `5`.
 
 **Status: PARTIAL (conditional). Sector and post-wage legs as
 derived projections and joint convergence under named stability
-hypotheses proved; discharging ratio convergence and tuple
-identification not claimed.**
+hypotheses proved, with sector, income and saving conclusions
+stated at the Stage 1770 tuple; discharging ratio convergence
+and identification of the local legs with that tuple not
+claimed, OPEN above.**
 -/
 
 namespace MultiSectorPostWageStability
@@ -295,6 +311,30 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Sector allocation, income and saving share at the
+Stage 1770 canonical tuple.** At any Stage 1770 joint
+equilibrium, at every date sector allocations are
+non-negative and sum to productive capital, non-labour income
+is dividends by ownership share plus endowment, and the dated
+saving share is the share-weighted sum of saving fractions.
+This applies Stage 1770 `equilibrium_derived_coordinates`;
+convergence of these coordinates is not claimed. -/
+theorem canonical_tuple_sector_income
+    {I G J : Type*} [Fintype I] [Fintype G] [Fintype J]
+    {par : CanonicalJointTuple.Primitives I J}
+    {z : ℕ → CanonicalJointTuple.JointState I G J}
+    (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
+    (∀ j, 0 ≤ (z t).sector j) ∧
+    ∑ j, (z t).sector j = (z t).K ∧
+    (∀ i, (z t).m i = (z t).div * (z t).x i + par.endowment i) ∧
+    (z t).s = ∑ i, (z t).kappaS i * (z t).x i := by
+  obtain ⟨hs, hm, -, -, -, -⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates h t
+  exact ⟨(h.date t).sector_nonneg, (h.date t).sector_sum, hm, hs⟩
+
+#print axioms
+  MultiSectorPostWageStability.canonical_tuple_sector_income
 
 end MultiSectorPostWageStability
 

@@ -90,3 +90,13 @@ closure.
 
 
 Fix batch 1667 to 1781: Imports Stages 1770 and 1771. Canonical identification OPEN. Label PARTIAL.
+## Composition update: Stages 1770 and 1771 imported
+
+Identification with Stage 1771 is now proved by field-by-field
+translation: `toDatedPrimitives`, `toDatedState`,
+`jointEquilibrium_iff_dated`, and
+`dated_existence_on_this_tuple` applying Stage 1771
+`dated_joint_existence_PARTIAL`. Identification with the Stage
+1770 tuple is OPEN: its primitives and state fields do not
+match this tuple field by field, as stated exactly in the file
+header. Label remains PARTIAL.

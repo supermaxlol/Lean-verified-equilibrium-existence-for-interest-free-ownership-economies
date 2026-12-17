@@ -89,3 +89,14 @@ claimed.**
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline gained degenerate restriction conjunct. Label PARTIAL.
+## Composition update: Stages 1770 and 1771 imported
+
+`deterministic_restriction_targets` states a Stage 1770
+canonical joint equilibrium with derived coordinates, from
+`witness_equilibrium` and `equilibrium_derived_coordinates`,
+and a Stage 1771 dated joint equilibrium, from
+`dated_joint_existence_PARTIAL`. Identification of the
+stochastic economy with either deterministic tuple is OPEN:
+the stochastic state is history-indexed, neither deterministic
+tuple is, and its capital, labour and consumption paths are
+supplied base fields. Label remains PARTIAL.

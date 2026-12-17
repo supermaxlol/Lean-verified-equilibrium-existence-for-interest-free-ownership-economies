@@ -118,3 +118,23 @@ not the programme's current evidence.
 
 
 Fix batch 1667 to 1781: Checklist gate. Round 2 counts 0 closed conditional, 2 NEGATIVE bounded, 10 partial survivors. Label not earned. Label PARTIAL.
+## Relabelling update: checklist definition, closed-conditional OPEN
+
+`ClosedConditionalLabel` is a checklist definition: the
+conjunction of twelve residual evidence propositions, a scope
+gate proposition and a process gate proposition, all supplied
+as hypotheses. `closed_conditional_gate_iff` is `Iff.rfl`, an
+unfolding of that definition. It discharges no residual, scope
+or process evidence and is not a gate theorem with
+mathematical content. Closed-conditional is OPEN and not
+earned on the evidence in this file, which is none.
+
+`unconditional_closure_NEGATIVE` is narrowed to what it
+proves: `ConstrainedShares.saveStep` is invariant under
+rescaling its weight profile, exhibited by `(1, 2)` and
+`(2, 4)` at equal shares, so that step alone does not determine
+the weight level. It does not prove unconditional closure in
+general is impossible and covers no other residual. The name
+is retained because downstream references are only in this
+note and the file itself; the wording everywhere now states
+the narrow content. Label remains PARTIAL.

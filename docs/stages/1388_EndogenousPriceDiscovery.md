@@ -7,7 +7,7 @@ lowering the full-regime price and possibly destroying
 incumbent viability
 (`ComputeOperatorEntryExit.entry_lowers_price`,
 `entry_can_cause_exit`, Stage 1157) — grep-verified in
-`formal/`, cited whole in `cited_price_discovery_legs`.
+`formal/`, cited whole in `cited_price_discovery_legs_beside_headline`.
 Stage 1155 (price cannot create capacity) and
 `TatonnementStability` (continuous adjustment stability)
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
@@ -133,3 +133,4 @@ Audit: 1023 lines, 37 declarations, 37 qualified
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `endogenous_price_discovery` at the witness market. `headline_NEGATIVE` drops adjustment stability. Status stays PARTIAL. OPEN: strategic quote formation.
+Composition OPEN: `cited_price_discovery_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

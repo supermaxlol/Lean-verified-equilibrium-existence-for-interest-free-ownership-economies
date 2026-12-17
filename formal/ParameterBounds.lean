@@ -7,6 +7,9 @@ import IntervalParameters
 import FirmOptimalComputeDemand
 import HouseholdComputeDemand
 import ConcentrationBounds
+import ComparativeStaticsCollateral
+import ComparativeStaticsConcentration
+import ComparativeStaticsRevaluation
 
 /-!
 # Parameter bounds: sign regions for the bridge predictions (Stage 1314)
@@ -89,28 +92,27 @@ The predictions covered, listed explicitly:
 **Built on.** Stage 1092 (`IntervalParameters.mul_mem_nonneg`), Stage 1169 (`FirmOptimalComputeDemand.demand_scaling`,
 `demand_strictAntiOn_price`, `cstar_pos`), Stage 1172
 (`HouseholdComputeDemand.theta_endogenous_share`), Stage 1262
-(`ConcentrationBounds.floor_bounds_top`). Stages 1310–1312 and
-1300 are the intended owners of the collateral, concentration,
-revaluation and dominance predictions; their drafts are complete
-and integrate before this stage in stage order, but no name from
-them is cited here and the regions are stated on the primitives
-those stages use — desired investment, pledgeable land, required
-collateral ratio, pledgeability, initial share, lender and
-borrower returns. Equivalence of the reduced forms below to the
-Stage 1295/1310/1312 forms is unproved and holds only under the
-`own = 0` restriction (with `sought = desired`; no own-funds
-floor and no `max 0` here), and to Stage 1311's `lenderShare`
-only at `Rd = Rg + g`: a named interface remainder. The sign
-regions therefore formally apply to these reduced forms, not, as stated,
-to the 1310–1312 predictions they are named for. The Stage 1300 sufficient conditions enter the
-same way: binding collateral and low pledgeability are the
-binding region below; no constant from Stage 1300 is asserted.
+(`ConcentrationBounds.floor_bounds_top`), and Stages 1310, 1311
+and 1312, imported and composed in
+`collateralInvestment_eq_stage1310`,
+`lenderShare_eq_stage1311`, `revaluationInvestment_eq_stage1312`
+and the sign theorems that apply their named results. The
+identifications are exact only under the stated restrictions:
+collateral and revaluation at own funds zero and amount sought
+equal to desired investment, with non-negative desired
+investment and capacity so that the Stage 1310 and 1312
+`max 0` floor does not bind, and concentration at lender return
+`Rd = Rg + g`. Outside those restrictions the reduced forms
+below are not identified with the Stage 1310 to 1312 forms, and
+the sign regions apply to the reduced forms as stated. Stage
+1300 is not imported; no constant from Stage 1300 is asserted.
 
 **Status: PARTIAL.** Sign regions, boundaries and interval
 propagation for the listed predictions. The capped-investment and
-one-step share forms are the restricted model's reduced forms as
-designed for Stages 1295/1297/1310–1312; equilibrium-level
-comparative statics belong to those stages.
+one-step share forms are identified with the Stage 1310, 1311
+and 1312 forms under the restrictions stated above, and their
+sign results are composed there; equilibrium-level comparative
+statics beyond those restrictions belong to those stages.
 
 **Not claimed.** That any real economy's parameters lie in any
 region here; that a sign observed in data selects a regime
@@ -458,6 +460,126 @@ theorem strict_sign_needs_binding_NEGATIVE :
     by norm_num [lenderShare]⟩
 
 #print axioms ParameterBounds.strict_sign_needs_binding_NEGATIVE
+
+/-- **Collateral identification with Stage 1310.** At own funds
+zero, amount sought equal to desired investment, non-negative
+desired investment and land, and positive required ratio, the
+reduced collateral form is Stage 1310
+`investmentAtRequirement` at requirement `1 - 1 / rho`. The
+`max 0` floor in the Stage 1310 form does not bind under the
+non-negativity hypotheses. -/
+theorem collateralInvestment_eq_stage1310
+    {desired land rho : ℝ} (hdesired : 0 ≤ desired)
+    (hland : 0 ≤ land) (hrho : 0 < rho) :
+    collateralInvestment desired land rho
+      = ComparativeStaticsCollateral.investmentAtRequirement 0
+          (1 - 1 / rho) land desired := by
+  unfold collateralInvestment cappedInvestment
+    ComparativeStaticsCollateral.investmentAtRequirement
+    CollateralConstraint.investmentR1At
+    CollateralConstraint.borrowingBoundAt
+  have hcap : (1 - (1 - 1 / rho)) * land = land / rho := by
+    field_simp
+    ring
+  rw [show (0 : ℝ) + (1 - (1 - 1 / rho)) * land = land / rho by
+    rw [hcap]; ring]
+  exact (max_eq_right (le_min hdesired
+    (div_nonneg hland hrho.le))).symm
+
+#print axioms ParameterBounds.collateralInvestment_eq_stage1310
+
+/-- **Collateral sign region through Stage 1310.** Under the
+identification hypotheses at both ratios, investment is weakly
+decreasing in the required collateral ratio, by Stage 1310
+`investment_antitone_requirement` at requirements
+`1 - 1 / rho`. -/
+theorem collateral_antitone_of_stage1310
+    {desired land rho₁ rho₂ : ℝ} (hdesired : 0 ≤ desired)
+    (hland : 0 ≤ land) (hrho₁ : 0 < rho₁) (h : rho₁ ≤ rho₂) :
+    collateralInvestment desired land rho₂
+      ≤ collateralInvestment desired land rho₁ := by
+  have hrho₂ : 0 < rho₂ := lt_of_lt_of_le hrho₁ h
+  rw [collateralInvestment_eq_stage1310 hdesired hland hrho₂,
+    collateralInvestment_eq_stage1310 hdesired hland hrho₁]
+  apply ComparativeStaticsCollateral.investment_antitone_requirement
+    _ 0 land desired hland
+  have hfrac : 1 / rho₂ ≤ 1 / rho₁ :=
+    one_div_le_one_div_of_le hrho₁ h
+  linarith
+
+#print axioms ParameterBounds.collateral_antitone_of_stage1310
+
+/-- **Concentration identification with Stage 1311.** At lender
+return `Rg + g`, the reduced lender share here is Stage 1311
+`lenderShare` at gap `g`. The denominators agree by
+`a * (Rg + g) + (1 - a) * Rg = Rg + a * g`. -/
+theorem lenderShare_eq_stage1311 (a Rg g : ℝ) :
+    lenderShare a (Rg + g) Rg
+      = ComparativeStaticsConcentration.lenderShare a Rg g := by
+  unfold lenderShare
+    ComparativeStaticsConcentration.lenderShare
+  congr 1
+  ring
+
+#print axioms ParameterBounds.lenderShare_eq_stage1311
+
+/-- **Concentration sign region through Stage 1311.** At
+interior initial share and positive borrower return, the
+reduced lender share is strictly increasing in the gap, by
+Stage 1311 `lenderShare_strict_gap` transported through the
+identification. -/
+theorem lenderShare_strict_gap_of_stage1311
+    {a Rg g₁ g₂ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hRg : 0 < Rg) (hg₁ : 0 ≤ g₁) (hgg : g₁ < g₂) :
+    lenderShare a (Rg + g₁) Rg < lenderShare a (Rg + g₂) Rg := by
+  rw [lenderShare_eq_stage1311, lenderShare_eq_stage1311]
+  exact ComparativeStaticsConcentration.lenderShare_strict_gap
+    ha0 ha1 hRg hg₁ hgg
+
+#print axioms ParameterBounds.lenderShare_strict_gap_of_stage1311
+
+/-- **Revaluation identification with Stage 1312.** At own
+funds zero, amount sought equal to desired investment, and
+non-negative desired investment and capacity, the reduced
+revaluation form is the Stage 1312 investment form
+`investmentR1At 0 chi land desired`. The `max 0` floor does not
+bind under the non-negativity hypotheses. -/
+theorem revaluationInvestment_eq_stage1312
+    {desired chi land : ℝ} (hdesired : 0 ≤ desired)
+    (hcap : 0 ≤ chi * land) :
+    revaluationInvestment desired chi land
+      = CollateralConstraint.investmentR1At 0 chi land desired := by
+  unfold revaluationInvestment cappedInvestment
+    CollateralConstraint.investmentR1At
+    CollateralConstraint.borrowingBoundAt
+  rw [zero_add]
+  exact (max_eq_right (le_min hdesired hcap)).symm
+
+#print axioms ParameterBounds.revaluationInvestment_eq_stage1312
+
+/-- **Revaluation sign region through Stage 1312.** On the
+binding region at both land values, with positive pledgeability
+and a genuine revaluation, the reduced revaluation form
+strictly rises, by Stage 1312 `binding_response` transported
+through the identification. -/
+theorem revaluation_strict_of_stage1312
+    {desired chi land₁ land₂ : ℝ} (hdesired : 0 ≤ desired)
+    (hchi : 0 < chi) (hland : land₁ < land₂)
+    (hbind : chi * land₂ ≤ desired)
+    (hpos : 0 ≤ chi * land₁) :
+    revaluationInvestment desired chi land₁
+      < revaluationInvestment desired chi land₂ := by
+  have hcap₂ : 0 ≤ chi * land₂ :=
+    le_trans hpos (mul_le_mul_of_nonneg_left hland.le hchi.le)
+  rw [revaluationInvestment_eq_stage1312 hdesired hpos,
+    revaluationInvestment_eq_stage1312 hdesired hcap₂]
+  have hresp := (ComparativeStaticsRevaluation.binding_response
+    0 chi land₁ land₂ desired (by simpa using hbind)
+    (by simpa using hpos) hchi hland).2
+  unfold ComparativeStaticsRevaluation.response at hresp
+  linarith
+
+#print axioms ParameterBounds.revaluation_strict_of_stage1312
 
 end ParameterBounds
 

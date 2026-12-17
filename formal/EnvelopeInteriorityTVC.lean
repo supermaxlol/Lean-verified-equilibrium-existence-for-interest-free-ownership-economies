@@ -16,9 +16,22 @@ Class B interiority). Integrated in v2.34. Canonical discipline: primitives (tec
 patience `β`, curvature `σ`, utility `u`, Inada behaviour) are
 supplied; consumption, marginal utility and gross return are
 constrained state coordinates (`Constrained` below), never free
-outcome fields. This stage is stated on its own constrained state.
-Stage 1770 is imported for the bridge theorem at the end;
-identification of this headline with that tuple is OPEN.
+outcome fields. Stage 1770 is imported, and
+`canonical_tuple_interior_coordinates` states interiority of
+capital, compute capital and the claim price, and the dated
+saving share equation, at the Stage 1770 canonical tuple,
+applying Stage 1770 `equilibrium_derived_coordinates`.
+Identification of this stage's Ramsey state with that tuple is
+OPEN: the Ramsey state has one capital, one consumption, one
+marginal utility and one gross return, with no ownership
+shares, prices, ballot, retained, floor, ESC, sector or active
+set coordinates, and the canonical tuple has no marginal
+utility or gross return coordinate and imposes no Euler
+equation. The Euler, envelope and TVC legs therefore do not
+yet live on the canonical tuple.
+`canonical_tuple_bridge` additionally records Stage 1770's
+strong joint equilibrium witness as non-vacuity only; it does
+not identify the local headline with that tuple.
 
 **Results.** `envelope_euler_finite_optimum`: at an interior date
 of a finite-horizon optimum the Euler equation
@@ -60,7 +73,8 @@ Mathlib `ConcaveOn.le_slope_of_hasDerivAt` /
 | Absence of a corner supergradient under Inada | Derived |
 | Ramsey TVC | Derived only under bounded `d T * k (T + 1)`; unbounded case is the NEGATIVE |
 | Interiority of the infinite-horizon Class B optimum itself | Not claimed; Inada excludes a supergradient-carrying corner, it does not construct the optimum |
-| Identification with the Stage 1770 canonical tuple / Stage 1656 tuple | OPEN |
+| Interior capital, compute capital and claim price, and the saving share equation, at the Stage 1770 tuple | Derived there, composing Stage 1770 |
+| Identification of the Ramsey state and its Euler leg with the Stage 1770 tuple | OPEN, for the coordinate mismatch stated above |
 
 **NEGATIVE.** `corner_supergradient_NEGATIVE`: square-root
 utility at zero consumption has no finite non-negative
@@ -78,8 +92,8 @@ dates of a finite optimum, CRRA growth and interior
 supergradients are derived, Inada excludes the corner
 supergradient, and Ramsey TVC is derived under bounded holdings.
 Remaining: interiority/existence for the infinite-horizon joint
-tuple, TVC identification at that tuple, and Stage 1770 tuple
-identification. Quoting this as unconditional Class B
+tuple, TVC identification at that tuple, and identification of
+the Ramsey Euler leg with the Stage 1770 tuple, OPEN above. Quoting this as unconditional Class B
 decentralisation overclaims by those legs.
 
 **Kill criterion.** If Euler growth or TVC has to re-enter as a
@@ -341,6 +355,28 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Interior coordinates at the Stage 1770 canonical
+tuple.** At any Stage 1770 joint equilibrium, at every date
+productive and compute capital and the ownership-claim price
+are positive, and the dated saving share is the
+share-weighted sum of saving fractions. This applies Stage
+1770 `equilibrium_derived_coordinates`; the Euler equation of
+this stage is not thereby stated on that tuple, which has no
+marginal utility coordinate. -/
+theorem canonical_tuple_interior_coordinates
+    {I G J : Type*} [Fintype I] [Fintype G] [Fintype J]
+    {par : CanonicalJointTuple.Primitives I J}
+    {z : ℕ → CanonicalJointTuple.JointState I G J}
+    (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
+    0 < (z t).K ∧ 0 < (z t).Kc ∧ 0 < (z t).ph ∧
+      (z t).s = ∑ i, (z t).kappaS i * (z t).x i := by
+  obtain ⟨hs, -, -, -, -, -⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates h t
+  exact ⟨(h.viable t).1, (h.viable t).2, (h.date t).ph_pos, hs⟩
+
+#print axioms
+  EnvelopeInteriorityTVC.canonical_tuple_interior_coordinates
 
 end EnvelopeInteriorityTVC
 

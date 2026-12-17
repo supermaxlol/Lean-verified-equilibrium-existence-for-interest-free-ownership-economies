@@ -121,7 +121,7 @@ defined, and no parameter value is asserted for any real economy.
   against a target of `40` leaves a residual of `15`, outside a tolerance
   of `5` by `10`, with squared loss `225`. A calibration stated with a
   tolerance misses, in this layer, exactly by landing outside it.
-* `cited_identification_legs`: landed legs cited whole -- reserve cover
+* `cited_identification_legs_beside_headline`: landed legs cited whole -- reserve cover
   exactly at capacity reaching the largest claim, with the largest-payout
   covering capacity unique (Stage 829); units at a stated value recovering
   the amount raised and net-asset-value payment paying exactly the assets
@@ -152,6 +152,12 @@ NEGATIVEs.
 **Built on.** `ReserveChoice` (Stage 829), `FinancingClaims`,
 `EndogenousMoney`, cited as proved there, not re-derived. Neighbouring
 Milestone 19 stages 1407 and 1409--1411 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_identification_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-parameter, stated-moment identification and
 calibration arithmetic is complete as stated. Not yet joined: any dataset
@@ -921,7 +927,7 @@ theorem calibration_miss_NEGATIVE : (residualOf 55 40 = 15) ∧
 largest claim, with the largest-payout covering capacity unique; units at
 a stated value recovering the amount raised and net-asset-value payment
 paying exactly the assets; money's price return and real wealth identity. -/
-theorem cited_identification_legs :
+theorem cited_identification_legs_beside_headline :
     (∀ (Lmax : ℝ), ∀ (C : ℝ), ∀ (T : ℝ), 0 ≤ T → 0 ≤ Lmax →
       (ReserveChoice.covers Lmax C T ↔ Lmax ≤ C)) ∧
     (∀ (Lmax : ℝ), ∀ (I : ℝ), 0 ≤ Lmax →
@@ -954,7 +960,7 @@ theorem cited_identification_legs :
   · intro G μ y m hμ
     exact EndogenousMoney.cons_id (G := G) (μ := μ) (y := y) (m := m) hμ
 
-#print axioms StructuralIdentificationAndCalibration.cited_identification_legs
+#print axioms StructuralIdentificationAndCalibration.cited_identification_legs_beside_headline
 
 /-- **Concrete witness.** Parameters and candidates `2 / 5` and `1 / 5`,
 scale `100`, moments `40`, residual and loss `0`; sum and difference

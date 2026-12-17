@@ -118,7 +118,7 @@ settlement amounts and reserves.
   foreign and `40` home, even though a share of `2 / 5` of profit `400`
   entitles exactly `160`. Entitlement and permission to transfer are different
   constraints in this layer.
-* `cited_ownership_legs`: landed legs cited whole -- a distribution rule
+* `cited_ownership_legs_beside_headline`: landed legs cited whole -- a distribution rule
   paying exactly its total and a waterfall paying the smaller of pool and
   claims (`DynamicSettlement`), units at a stated value recovering the amount
   raised and par claims above assets leaving a holder short
@@ -150,6 +150,12 @@ in both currencies, and all four NEGATIVEs.
 **Built on.** `DynamicSettlement`, `FinancingClaims`, `ImportedCapital` (Stage
 814), cited as proved there, not re-derived. Neighbouring Milestone 18 stages
 1402, 1403 and 1405--1406 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_ownership_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-asset, one-period ownership and settlement
 arithmetic is complete as stated. Not yet joined: many assets, owners and
@@ -895,7 +901,7 @@ waterfall pays the smaller of pool and claims; units at a stated value
 recover the amount raised; par claims above assets leave a holder short; the
 least foreign share, home-retained surplus and net foreign-exchange
 condition for imported hardware. -/
-theorem cited_ownership_legs :
+theorem cited_ownership_legs_beside_headline :
     (∀ {ι : Type*} [Fintype ι] [Nonempty ι] {x : ι → ℝ},
       (∑ i, x i = 1) → ∀ (μ : ℝ), ∀ (T : ℝ),
         ∑ i, GovernanceComparison.mix μ T x i = T) ∧
@@ -945,7 +951,7 @@ theorem cited_ownership_legs :
   · intro p o δ c T f
     exact ImportedCapital.nfx_pos_iff p o δ c T f
 
-#print axioms CrossBorderOwnershipAndSettlement.cited_ownership_legs
+#print axioms CrossBorderOwnershipAndSettlement.cited_ownership_legs_beside_headline
 
 /-- **Concrete witness.** Foreign-owned value `400`, domestic-owned `600`;
 entitlement and repatriation `80` home, `20` foreign, retained profit `120`;

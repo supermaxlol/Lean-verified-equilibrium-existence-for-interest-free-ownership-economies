@@ -148,3 +148,16 @@ Audit: 920 lines, 34 declarations, 34 qualified
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `market_planner_equivalence_and_limits` to two households, one good, unit price and `pigouMarket`. `headline_NEGATIVE` drops supporting prices. Changed statement: `second_welfare_decentralisation` loses its trivial value at most itself leg. Status stays PARTIAL. OPEN: supporting prices from convexity and nonsatiation in this module.
+## Priority 4 composition update
+
+The headline now derives a nonzero aggregate supporting price
+in its proof by applying Stage 237
+`SecondWelfare.supporting_prices_of_separation` to a convex
+open aggregate better set not containing the aggregate
+allocation. The trivial leg `value p (x i) <= value p (x i)`
+was removed from `second_welfare_decentralisation`.
+Per-household support at non-negative prices remains supplied;
+deriving it from the aggregate separation price is OPEN.
+`cited_welfare_legs` remains beside the headline, and joining
+its ownership-division leg to the headline allocation is OPEN.
+Label remains PARTIAL.

@@ -127,7 +127,7 @@ hysteresis threshold, and a replenishment flow.
   reproduce the economy today, yet every positive shock drives the
   reserve negative and capital below the minimum. Viability without
   margin is survival with no resilience at all.
-* `cited_resilience_legs`: landed legs cited whole -- productive
+* `cited_resilience_legs_beside_headline`: landed legs cited whole -- productive
   technology serving non-negative demand (Stages 872--877), the one-good
   steady stock and one-good failure boundary, demand falls keeping output
   non-negative and never rising, and unproductive technology serving no
@@ -158,6 +158,12 @@ conditions, resilience margin, and all three NEGATIVEs.
 (1078), cited as proved there, not re-derived. `ViabilityForever` (1275)
 and neighbouring Milestone 16 stages 1392--1395 are prose-cited only, not
 imported.
+
+
+**Composition OPEN.** The imported legs in `cited_resilience_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The viability and resilience arithmetic is complete
 as stated for one capital stock, two sectors and the buffers above. Not
@@ -904,7 +910,7 @@ one-good steady stock; a one-good economy with unit input coefficient
 reproduces no positive consumption. Stage 1078: after a demand fall
 output stays non-negative and never rises; an unproductive technology
 serves no demand. -/
-theorem cited_resilience_legs {G : Type} [Fintype G] :
+theorem cited_resilience_legs_beside_headline {G : Type} [Fintype G] :
     (∀ A : G → G → ℝ, (∀ g : G, ∀ j : G, 0 ≤ A g j) →
         SelfReproduction.Productive A →
         ∀ c : G → ℝ, (∀ g : G, 0 ≤ c g) →
@@ -941,7 +947,7 @@ theorem cited_resilience_legs {G : Type} [Fintype G] :
     exact NetworkResilience.unproductive_fails (A := A) (q := q) (c := c)
       hqA hqc
 
-#print axioms MacroeconomicViabilityAndResilience.cited_resilience_legs
+#print axioms MacroeconomicViabilityAndResilience.cited_resilience_legs_beside_headline
 
 /-- **Concrete witness.** Capital `200`, depreciation `1 / 10`, need `20`,
 investment `25`, next capital `205`, gap `0`; output `300`, consumption

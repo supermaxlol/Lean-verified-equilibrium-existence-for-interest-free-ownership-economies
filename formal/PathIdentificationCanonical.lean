@@ -9,6 +9,8 @@ import DatedJointExistence
 import EndogenousFactorPriceClearing
 import OwnerSavingPath
 import TransitionDividendLabour
+import DatedJointExistence
+import CanonicalJointTuple
 
 /-!
 # Path identification on the canonical tuple (Stage 1772)
@@ -18,13 +20,32 @@ second half of residual 1 of `RESIDUAL_FEASIBILITY_AUDIT.md`:
 identifying the Stage 1038 non-stationary path, the Stage 1117
 owner-saving path and the Stage 1179 transition-labour path with
 one dated canonical path. Stages 1770 and 1771 are imported.
-This file still carries a sketch specification itself, in
+This file still carries its own copy of the specification in
 its own namespace: `Primitives` supplied only, every outcome
 (`s`, `kappa`, `m`, `p`, `w`, `ph`, shares, ballot, retained,
 floor, ESC, sector) a `JointState` coordinate constrained by
-`JointEquilibrium`, never a primitive field. Identification with the Stage 1770 tuple is not claimed.
-Stage 1771 proves the obstruction: its sketch equilibrium
-violates the canonical s_eq leg without StrongSavingLeg.
+`JointEquilibrium`, never a primitive field. Identification
+with Stage 1771 is now proved, not assumed:
+`toDatedPrimitives` and `toDatedState` translate field by
+field, `jointEquilibrium_iff_dated` proves the two equilibrium
+predicates agree under that translation, and
+`dated_existence_on_this_tuple` applies Stage 1771
+`dated_joint_existence_PARTIAL` to give existence on this
+file's tuple. Identification with the Stage 1770 tuple is
+OPEN, for an exact reason: Stage 1770 `Primitives` has no
+`A, alpha, gamma, Lbar, K0, x0, q, a, cap` fields and instead
+carries endowments, two technology coefficients, two
+depreciation rates, a shock path, entry costs and sector
+technology, while its `JointState` has consumption, hours,
+output, two investment coordinates, dividends, an active set
+and ESC assets and liabilities where this tuple has a per-agent
+ESC coordinate and no consumption, hours, output, investment,
+dividend or active-set coordinate. No field-by-field
+translation exists between those records, and none is faked.
+`canonical_identification_obstruction_NEGATIVE` also records
+that a Stage 1771 sketch equilibrium can violate the canonical
+`StrongSavingLeg` equation, so identification with the
+canonical tuple does not extend without that equation.
 
 **Results.** `canonical_coordinates_dated`: on any canonical
 equilibrium path the dated coordinates are explicit functions of
@@ -90,8 +111,9 @@ by the constant-share NEGATIVE rather than identified. That is
 residual 1's remaining content, stated plainly instead of bridged.
 
 **Not claimed.** Unconditional identification of the three paths;
-`s_t → s*` convergence; identification with Stage 1770/1771
-modules before integration.
+`s_t → s*` convergence; identification with the Stage 1770
+tuple, OPEN for the field mismatch stated above. Identification
+with Stage 1771 is proved by translation, as stated above.
 
 **Kill criterion.** If discharging the identification hypotheses
 needs a supplied dated `s_t` sequence, a supplied aggregate
@@ -397,6 +419,124 @@ theorem canonical_identification_obstruction_NEGATIVE :
   obtain ⟨z, hz, hneg, -⟩ :=
     DatedJointExistence.sketch_equilibrium_not_canonical_strong_NEGATIVE
   exact ⟨z, hz, hneg⟩
+
+/-- Field-by-field translation of this file's primitives to
+Stage 1771 primitives. The two records have the same fields;
+the translation is proved to carry equilibrium in
+`jointEquilibrium_iff_dated`, not assumed to. -/
+def toDatedPrimitives (par : Primitives I κ J) :
+    DatedJointExistence.Primitives I κ J where
+  β := par.β
+  A := par.A
+  α := par.α
+  γ := par.γ
+  δ := par.δ
+  lam := par.lam
+  Lbar := par.Lbar
+  K0 := par.K0
+  x0 := par.x0
+  q := par.q
+  a := par.a
+  cap := par.cap
+  retainedRate := par.retainedRate
+  floorRate := par.floorRate
+
+#print axioms PathIdentificationCanonical.toDatedPrimitives
+
+/-- Field-by-field translation of this file's joint state to
+Stage 1771 joint state. -/
+def toDatedState (z : JointState I κ J) :
+    DatedJointExistence.JointState I κ J where
+  K := z.K
+  Kc := z.Kc
+  x := z.x
+  s := z.s
+  kappa := z.kappa
+  m := z.m
+  p := z.p
+  w := z.w
+  ph := z.ph
+  retained := z.retained
+  floor := z.floor
+  ballot := z.ballot
+  esc := z.esc
+  sector := z.sector
+
+#print axioms PathIdentificationCanonical.toDatedState
+
+omit [Nonempty I] in
+/-- **Identification with Stage 1771, proved.** This file's
+equilibrium predicate at `par` and path `z` holds exactly when
+Stage 1771 `JointEquilibrium` holds at the translated
+primitives and translated path. Every leg is the same equation
+in the same coordinates, which the proof checks leg by leg. -/
+theorem jointEquilibrium_iff_dated (par : Primitives I κ J)
+    (z : ℕ → JointState I κ J) :
+    JointEquilibrium par z ↔
+      DatedJointExistence.JointEquilibrium (toDatedPrimitives par)
+        (fun t => toDatedState (z t)) := by
+  constructor
+  · rintro ⟨hlegs, hK, hx, hK0, hx0⟩
+    refine ⟨fun t => ?_, hK, hx, hK0, hx0⟩
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
+      h13, h14, h15⟩ := hlegs t
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
+      h13, h14, h15⟩
+  · rintro ⟨hlegs, hK, hx, hK0, hx0⟩
+    refine ⟨fun t => ?_, hK, hx, hK0, hx0⟩
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
+      h13, h14, h15⟩ := hlegs t
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
+      h13, h14, h15⟩
+
+#print axioms PathIdentificationCanonical.jointEquilibrium_iff_dated
+
+/-- Inverse translation of a Stage 1771 state to this file's
+state, field by field. -/
+def ofDatedState (z : DatedJointExistence.JointState I κ J) :
+    JointState I κ J where
+  K := z.K
+  Kc := z.Kc
+  x := z.x
+  s := z.s
+  kappa := z.kappa
+  m := z.m
+  p := z.p
+  w := z.w
+  ph := z.ph
+  retained := z.retained
+  floor := z.floor
+  ballot := z.ballot
+  esc := z.esc
+  sector := z.sector
+
+#print axioms PathIdentificationCanonical.ofDatedState
+
+/-- **Dated existence on this tuple, from Stage 1771.** Stage
+1771 `dated_joint_existence_PARTIAL` at the translated
+primitives gives a Stage 1771 equilibrium path; translating it
+back field by field and applying `jointEquilibrium_iff_dated`
+gives an equilibrium path on this file's tuple, with the dated
+share, saving fractions, ballot and non-labour income legs
+Stage 1771 derives. -/
+theorem dated_existence_on_this_tuple (par : Primitives I κ J)
+    (hβ : ∀ i, 0 < par.β i) (hA : 0 < par.A) (hα : 0 < par.α)
+    (hδ : par.δ ≤ 1) (hK0 : 0 < par.K0)
+    (hx0 : ∀ i, 0 < par.x0 i) (hx0sum : (∑ i, par.x0 i) = 1) :
+    ∃ z : ℕ → JointState I κ J, JointEquilibrium par z ∧
+      (∀ t, (z t).kappa = par.β) ∧
+      (∀ t, (z t).ballot = (z t).x) ∧
+      (∀ t, 0 < (z t).K) := by
+  obtain ⟨z, hz, -, hkappa, hballot, -, hKpos⟩ :=
+    DatedJointExistence.dated_joint_existence_PARTIAL
+      (toDatedPrimitives par) hβ hA hα hδ hK0 hx0 hx0sum
+  refine ⟨fun t => ofDatedState (z t), ?_, hkappa, hballot,
+    hKpos⟩
+  rw [jointEquilibrium_iff_dated]
+  exact hz
+
+#print axioms
+  PathIdentificationCanonical.dated_existence_on_this_tuple
 
 end PathIdentificationCanonical
 

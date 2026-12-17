@@ -72,7 +72,7 @@ condition own line, no debt claim in any of them.
 - `nominal_neutrality`: scaling M and P by κ > 0 leaves
   real balances, velocity, capacity, share unchanged;
   nominal spending scales by κ.
-- `cited_debt_independence_legs`:
+- `cited_debt_independence_legs_beside_headline`:
   `InterestFreeImpl.debt_redundant`/`debt_adds_nothing`/
   `budget_eq` (q/D/ω named, `Spans`/`pay`/`pcost`/
   `Abudget`/`ADbudget` qualified, Fintype J/S),
@@ -165,3 +165,4 @@ unfolding to a conjunction. 903 lines, 32 declarations,
 32 qualified `#print axioms`, count-matched.
 
 Fix note. `headline_witness` applies `equilibrium_characterisation` and `money_market_clearing`. `headline_NEGATIVE` drops the savings condition. Status stays PARTIAL. OPEN: endogenous savings and investment need.
+Composition OPEN: `cited_debt_independence_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

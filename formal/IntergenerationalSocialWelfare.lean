@@ -110,7 +110,7 @@ between the generations. Populations turn totals into per-capita amounts.
   factor `4 / 5` give weighted welfare `164`, above a plain-sum benchmark of `150`, yet future
   welfare is below the minimum `70` with a floor gap of `15`. A healthy weighted sum coexists with a
   failed future floor.
-* `cited_intergenerational_legs`: landed legs cited whole -- estate division, levy convergence
+* `cited_intergenerational_legs_beside_headline`: landed legs cited whole -- estate division, levy convergence
   arithmetic, levy total and no-levy persistence (Stage 1086), levy-funded transfers and
   infrastructure (Stage 1087), pro-rata and equal payout totals with the concave welfare bound and
   its attainment (Stage 432).
@@ -134,6 +134,12 @@ over assets, total welfares, and all four NEGATIVEs.
 **Built on.** `Inheritance` (Stage 1086), `TaxRedistribution` (1087), `GovernanceWelfare` (432),
 cited as proved there, not re-derived. Neighbouring Milestone 17 stages 1397--1400 and the Milestone
 18 opener 1402 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_intergenerational_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The intergenerational arithmetic is complete as stated for two generations,
 three handed-over stocks and one bequest. Not yet joined: many overlapping generations and the
@@ -923,7 +929,7 @@ theorem floor_failure_NEGATIVE :
 arithmetic, levy total, no-levy persistence. Stage 1087: transfers plus
 infrastructure spend exactly the levy, total kept, gaps shrunk. Stage
 432: pro-rata and equal totals, concave welfare bound and attainment. -/
-theorem cited_intergenerational_legs {ι : Type} {H : Type}
+theorem cited_intergenerational_legs_beside_headline {ι : Type} {H : Type}
     [Fintype ι] [Nonempty ι] [Fintype H] [Nonempty H] :
     (∀ k : ℝ, ∀ x : ℝ, ∀ n : ℕ,
       Inheritance.divide k x n = x / k ^ n) ∧
@@ -975,7 +981,7 @@ theorem cited_intergenerational_legs {ι : Type} {H : Type}
     exact GovernanceWelfare.equalizing_attains (H := H) u b d (T := T)
       hd m heq
 
-#print axioms IntergenerationalSocialWelfare.cited_intergenerational_legs
+#print axioms IntergenerationalSocialWelfare.cited_intergenerational_legs_beside_headline
 
 /-- **Concrete witness.** Weighted welfare `140`, plain sum `155`,
 smaller welfare `75`, floor gap `0`; saving residual `0`, per-capita

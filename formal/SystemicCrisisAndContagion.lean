@@ -111,7 +111,7 @@ output), and a propagation rate for repeated feedback rounds.
   `40` each single loss is covered and the pair is short by `30`. Mutual
   insurance sized for idiosyncratic distress is not sized for systemic
   distress.
-* `cited_contagion_legs`: landed legs cited whole -- the one-link contagion
+* `cited_contagion_legs_beside_headline`: landed legs cited whole -- the one-link contagion
   condition and ownership payments never defaulting (Stage 809), debt
   cut-off and ownership reaching downstream (Stage 1076), fixed claims
   above output not all payable (Stage 272).
@@ -140,6 +140,12 @@ reserve-pool arithmetic, the feedback bound, and all three NEGATIVEs.
 `SolvencyByConstruction` (272), cited as proved there, not re-derived.
 Neighbouring Milestone 16 stages 1392, 1393 and 1395--1396 are prose-cited
 only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_contagion_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The cascade arithmetic is complete as stated for a
 three-node chain with capped exposures, one liquidity block and two supply
@@ -884,7 +890,7 @@ slack -- and ownership payments never defaulting. Stage 1076: a debt
 shortfall passed to the next creditor, and ownership payments reaching
 every downstream enterprise. Stage 272: fixed claims totalling more than
 output cannot all be paid. -/
-theorem cited_contagion_legs :
+theorem cited_contagion_legs_beside_headline :
     (∀ P : ℝ, ∀ R1 : ℝ, ∀ Y2 : ℝ, ∀ D2 : ℝ,
       Y2 + min P R1 < D2 ↔ Y2 + P - D2 < max (P - R1) 0) ∧
     (∀ Y : ℕ → ℝ, ∀ a : ℕ → ℝ,
@@ -912,7 +918,7 @@ theorem cited_contagion_legs :
     exact SolvencyByConstruction.fixed_claims_exceed (Y := Y) (b := b)
       (s := s) hB pay hfeas
 
-#print axioms SystemicCrisisAndContagion.cited_contagion_legs
+#print axioms SystemicCrisisAndContagion.cited_contagion_legs_beside_headline
 
 /-- **Concrete witness.** Initial loss `50`, buffers `20`, `15`, `10`,
 exposures `100` and `100`; liquid reserve `10`, withdrawals `60`, illiquid

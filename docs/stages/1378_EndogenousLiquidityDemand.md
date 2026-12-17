@@ -70,7 +70,7 @@ empirical claim).
   exact amount; liquidity ratios in (0,1) when demand
   positive and below income/revenue. Working capital is the
   same demand at larger volume.
-- `cited_liquidity_legs`: `EndogenousMoney.balances_anti`
+- `cited_liquidity_legs_beside_headline`: `EndogenousMoney.balances_anti`
   (named args γ/β/G/μ/μ′/e1/e2/m/m′), `young_balances`,
   `own_money` (M0/N0/G/μ/m named, `Mstock`/`Npop`/`price`/
   `ret` qualified), `ReserveChoice.covers_iff`/
@@ -152,3 +152,4 @@ slightly over the ~700–1,000 target, mostly statement
 width; no content padding.
 
 Fix note. New `liquidity_headline` joins need, optimal balance and demand gap legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive opportunity cost. Status stays PARTIAL. OPEN: endogenous shock exposure and lag.
+Composition OPEN: `cited_liquidity_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

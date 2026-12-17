@@ -5,6 +5,7 @@ Authors: Shehzad Ahmed
 -/
 import ObservableMap
 import ConcentrationBounds
+import OwnershipDynamicsRegimes
 
 /-!
 # Comparative statics: concentration (Stage 1311)
@@ -21,11 +22,18 @@ against the return-weighted successor form that Stage 1282
 returns, specialised to two holders: a lender with initial
 share `a` earning the gross debt return `Rd = Rg + g` and a
 borrower with share `1 - a` earning the gross productive return
-`Rg`. Stage 1297's draft is complete and integrates before this
-stage in stage order, but no name from it is cited here, and the
-identification of its first-step successor (`transferStep` /
-`regimeSuccessor`) with `lenderShare` below is unproved: it is a
-named interface remainder, not a result of this stage.
+`Rg`. Stage 1297 (`OwnershipDynamicsRegimes`) is imported and
+used in `lenderShare_eq_transferStep` and
+`lenderShare_strict_gap_of_transferStep`: at two holders with
+equal patience weights, the Stage 1297 `transferStep` lender
+share at interest transfer `a * g / Rg` is exactly
+`lenderShare a Rg g`, and the strict gap static follows there
+from Stage 1297 `lender_transferStep_strictMono`. The
+identification is conditional in exactly that way: unequal
+patience, more than two holders, the issuance step in
+`regimeSuccessor`, and any derivation of the interest transfer
+from a debt stock and rate are not identified with
+`lenderShare` here.
 
 **Results.**
 
@@ -82,18 +90,23 @@ the gap-`1 / 2` path tends to one; the gap-zero path is
 constant at `1 / 2`. Every hypothesis of the headline static
 holds with numbers.
 
-**Built on.** Stage 1309 (`ObservableMap.topShare`,
+**Built on.** Stage 1297 (`OwnershipDynamicsRegimes.transferStep`,
+`lender_transferStep_strictMono`, composed in proof under the
+equal-patience two-holder identification above), Stage 1309
+(`ObservableMap.topShare`,
 `le_topShare`, `topShare_le`, `observableMap`), Stage 1262
 (`ConcentrationBounds.floor_bounds_top`, `herf_tendsto_one`),
 Stage 1259 (`UnequalPatienceLimit.limit_no_grant_unique_max`),
 the return-weighted renormalisation form of Stage 1282 in
-prose. Stage 1297 supplies the path this static summarises;
-no name from it is cited.
+prose.
 
 **Status: PARTIAL.** The sign is proved as stated for the
-two-holder return-weighted successor; the many-holder path,
-the issuance-rate feedback of Stage 1257, and the cleared
-debt rate are Stage 1297's content and are not claimed here.
+two-holder return-weighted successor, and that successor is
+identified with the Stage 1297 transfer step at equal patience
+and interest transfer `a * g / Rg`; the many-holder path,
+unequal patience, the issuance step, the issuance-rate
+feedback of Stage 1257, and the cleared debt rate are not
+claimed here.
 The gap is a supplied parameter: no rate-formation result is
 asserted. No parameter region (Stage 1314), no data checklist
 (Stage 1315, documentation), no identification claim
@@ -412,5 +425,85 @@ theorem concentration_witness :
     exact lenderSharePath_zero_gap (by norm_num) t
 
 #print axioms ComparativeStaticsConcentration.concentration_witness
+
+/-- **Identification with the Stage 1297 transfer step.** At
+two holders, lender `0` with share `a` and borrower `1` with
+share `1 - a`, with equal patience weights `β ≠ 0` and `Rg + a * g ≠ 0`, the Stage
+1297 `transferStep` lender share at interest transfer
+`a * g / Rg` is `lenderShare a Rg g`. Equal patience and the
+stated interest transfer are the identification hypotheses;
+unequal patience or a different transfer give a different
+successor and no equality is claimed there. -/
+theorem lenderShare_eq_transferStep {κ J : Type*}
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 2) κ J)
+    {a Rg g β : ℝ} (hβ : β ≠ 0) (hRg : Rg ≠ 0)
+    (hden : Rg + a * g ≠ 0) (hpar : ∀ i, par.βi i = β) :
+    OwnershipDynamicsRegimes.transferStep par (a * g / Rg) 0
+        ![a, 1 - a] 0
+      = lenderShare a Rg g := by
+  unfold OwnershipDynamicsRegimes.transferStep
+    OwnershipDynamicsRegimes.carried lenderShare
+  rw [Fin.sum_univ_two]
+  simp only [hpar, Matrix.cons_val_zero, Matrix.cons_val_one,
+    ite_eq_right (by decide : (1 : Fin 2) ≠ 0), ite_true]
+  have hden₁ : β * a + β * (a * g / Rg)
+      + (β * (1 - a) + 0) ≠ 0 := by
+    have hform : β * a + β * (a * g / Rg)
+        + (β * (1 - a) + 0) = β * (Rg + a * g) / Rg := by
+      field_simp
+      ring
+    rw [hform]
+    exact div_ne_zero (mul_ne_zero hβ hden) hRg
+  rw [div_eq_div_iff hden₁ hden]
+  field_simp
+  ring
+
+#print axioms
+  ComparativeStaticsConcentration.lenderShare_eq_transferStep
+
+/-- **Strict gap static through Stage 1297.** Under the
+identification hypotheses of `lenderShare_eq_transferStep`,
+with interior initial share and positive productive return,
+the strict increase of `lenderShare` in the gap is Stage 1297
+`lender_transferStep_strictMono` applied at interest transfers
+`a * g₁ / Rg` and `a * g₂ / Rg`, transported through the
+identification. -/
+theorem lenderShare_strict_gap_of_transferStep {κ J : Type*}
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 2) κ J)
+    {a Rg g₁ g₂ β : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hRg : 0 < Rg) (hg₁ : 0 ≤ g₁) (hgg : g₁ < g₂)
+    (hβ : 0 < β) (hpar : ∀ i, par.βi i = β) :
+    lenderShare a Rg g₁ < lenderShare a Rg g₂ := by
+  have hden₁ : Rg + a * g₁ ≠ 0 :=
+    ne_of_gt (by
+      have : 0 ≤ a * g₁ := mul_nonneg ha0.le hg₁
+      linarith)
+  have hden₂ : Rg + a * g₂ ≠ 0 :=
+    ne_of_gt (by
+      have : 0 ≤ a * g₂ :=
+        mul_nonneg ha0.le (le_trans hg₁ hgg.le)
+      linarith)
+  rw [← lenderShare_eq_transferStep par hβ.ne' hRg.ne' hden₁ hpar,
+    ← lenderShare_eq_transferStep par hβ.ne' hRg.ne' hden₂ hpar]
+  apply OwnershipDynamicsRegimes.lender_transferStep_strictMono
+    par 0
+  · exact div_nonneg (mul_nonneg ha0.le hg₁) hRg.le
+  · exact div_lt_div_of_pos_right
+      (mul_lt_mul_of_pos_left hgg ha0) hRg
+  · rw [hpar 0]; exact hβ
+  · rw [hpar 0]
+    simp only [Matrix.cons_val_zero]
+    exact mul_nonneg hβ.le ha0.le
+  · rw [Finset.sum_erase_eq_sub (Finset.mem_univ 0),
+      Fin.sum_univ_two, hpar 0, hpar 1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    have h : β * (1 - a) > 0 :=
+      mul_pos hβ (sub_pos.mpr ha1)
+    linarith
+
+#print axioms
+  ComparativeStaticsConcentration.lenderShare_strict_gap_of_transferStep
 
 end ComparativeStaticsConcentration

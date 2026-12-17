@@ -71,7 +71,7 @@ population; the point is which conclusions follow from accounting and thresholds
   the stock at `inflow / (1 - R)`, offsets it.
 * `longevity_dependency_NEGATIVE` (NEGATIVE): higher old-age survival raises stationary old per adult
   and dependency and lowers support at fixed fertility and adults.
-* `cited_demography_legs`: landed cohort tails, household mass/wealth, labour supply bounded by mass,
+* `cited_demography_legs_beside_headline`: landed cohort tails, household mass/wealth, labour supply bounded by mass,
   and the produced-stock reproduction threshold, cited whole.
 * `witness_concrete`: exact replacement at fertility `2`, child survival `1 / 2`, adult survival
   `4 / 5`, old survival `1 / 2`, stocks `200 / 100 / 160`: births = deaths = `200`, next stocks fixed
@@ -94,6 +94,12 @@ ownership dilution, and all three NEGATIVEs.
 produced stock, of which the net reproduction rate here is the demographic counterpart). Every cited
 statement is used as proved there, not re-derived. Neighbouring Milestone 12 stages are being drafted
 in parallel and are prose-cited only; nothing is imported from them.
+
+
+**Composition OPEN.** The imported legs in `cited_demography_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar demographic transition is complete as stated: three age stocks,
 constant vital rates, household formation as a stock-flow identity, migration as a threshold decision
@@ -913,7 +919,7 @@ total population mass and, with a positive-mass type, strictly below it: the mas
 motion is the same mass that bounds labour supply there. Landed reproduction of a produced stock is
 a threshold property, of which the net reproduction rate is the demographic counterpart. Cited as
 proved in their stages. -/
-theorem cited_demography_legs :
+theorem cited_demography_legs_beside_headline :
     (∀ {N : ℕ} {b : ℝ} {ρ : ℕ → ℝ}, 0 < b → (∀ k ≤ N, 0 < ρ k) →
       (∀ t : ℕ, t ≤ N → 0 < CohortBox.T N b ρ t) ∧
       (∀ j : ℕ, ∀ t : ℕ, j ≤ t → CohortBox.T N b ρ t ≤ CohortBox.T N b ρ j)) ∧
@@ -948,7 +954,7 @@ theorem cited_demography_legs :
     exact SelfReproduction.no_reproduction_one_good (c := c) hc
   · intro a c ha
     exact SelfReproduction.one_good_stock (a := a) (c := c) ha
-#print axioms DemographyAndMigration.cited_demography_legs
+#print axioms DemographyAndMigration.cited_demography_legs_beside_headline
 
 /-- The witness economy, at exact replacement: fertility `2`, child survival `1 / 2`, adult survival
 `4 / 5`, old survival `1 / 2`, household formation `1 / 10`, dissolution `1 / 20`, net migration

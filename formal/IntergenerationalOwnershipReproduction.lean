@@ -110,7 +110,7 @@ compounds is exactly whether `a` is below, at or above one.
   and for `a > 1`, `b > 0` the only fixed point is negative
   wealth. Time repairs nothing in that region; the
   parameters must move.
-* `cited_inheritance_legs`: the landed legs cited whole --
+* `cited_inheritance_legs_beside_headline`: the landed legs cited whole --
   division vanishing, levy convergence and total
   preservation, no levy no movement, estate splitting
   preserving the dynasty total, dynasty share tracking
@@ -142,6 +142,12 @@ result, the share map and its convergence, all NEGATIVEs.
 re-derived. Neighbouring Milestone 12 stages are drafted in
 parallel and prose-cited only; nothing is imported from
 them.
+
+
+**Composition OPEN.** The imported legs in `cited_inheritance_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar affine economy is complete
 as stated. Not yet joined: heterogeneous returns or saving
@@ -891,7 +897,7 @@ theorem persistence_NEGATIVE {e : DynastyEconomy}
 
 /-- **The cited legs, whole**: landed division, levy and
 control-inheritance results, cited as proved there. -/
-theorem cited_inheritance_legs :
+theorem cited_inheritance_legs_beside_headline :
     (∀ k : ℝ, 2 ≤ k → ∀ x : ℝ,
       Tendsto (Inheritance.divide k x) atTop (𝓝 0)) ∧
     (∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ N : ℝ, ∀ x : ℝ,
@@ -931,7 +937,7 @@ theorem cited_inheritance_legs :
     exact ControlInheritance.majority_dissolves g σ cS s0
       hg hσ hσ1 hcS
 
-#print axioms IntergenerationalOwnershipReproduction.cited_inheritance_legs
+#print axioms IntergenerationalOwnershipReproduction.cited_inheritance_legs_beside_headline
 
 /-- Witness economy: return `2`, saving `5 / 6`, tax `1 / 4`,
 two heirs, wage `4`, transfer `1`, dilution `1 / 5`, four

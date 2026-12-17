@@ -71,7 +71,7 @@ supply regimes, compared on equal terms.
   while leaving the price unchanged: under constant returns
   demand determines scale and technology determines price.
   Factor-payment exhaustion at these prices is the landed
-  `FactorPrices.euler`, cited in `cited_existence_legs`.
+  `FactorPrices.euler`, cited in `cited_existence_legs_beside_headline`.
 * `drs_equilibrium`: decreasing returns (quadratic cost,
   supply `p / curvature`). Closed form: price
   `a * curvature / (1 + b * curvature)`, quantity
@@ -175,6 +175,12 @@ returns, positive factor prices, scale-invariant prices).
 Every cited statement is used as proved there, not
 re-derived. Stages 1367--1370 are prose-cited only; importing
 integrated stages would break standalone compilation.
+
+
+**Composition OPEN.** The imported legs in `cited_existence_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The scalar characterisation is complete
 as stated: one good, linear demand, five supply regimes in
@@ -809,7 +815,7 @@ positive, and invariant to scale. These are the multi-good
 existence and exhaustion statements this scalar
 characterisation sits inside, cited as proved in their
 stages. -/
-theorem cited_existence_legs :
+theorem cited_existence_legs_beside_headline :
     (∀ {S : Type*} [Fintype S] [Nonempty S]
         (E : ProductionEconomy S),
       ∃ p : GEOverlap.priceSimplex S,
@@ -901,7 +907,7 @@ theorem cited_existence_legs :
   · intro A α K L c hc hK hL
     exact FactorPrices.homogeneous A α K L c hc hK hL
 
-#print axioms GeneralProductionEquilibrium.cited_existence_legs
+#print axioms GeneralProductionEquilibrium.cited_existence_legs_beside_headline
 
 /-- The witness economy: intercept `10`, slope `1`, unit cost
 `2`, curvature `1 / 2`, capacity `4`, wage `6`,

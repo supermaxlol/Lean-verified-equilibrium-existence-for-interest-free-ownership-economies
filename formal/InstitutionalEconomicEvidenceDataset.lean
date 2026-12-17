@@ -117,7 +117,7 @@ of records.
   included records `180` leave a reproduction gap of `30` and a reproduction rate of `5
   / 6`, below one. A reproduction short of the included count does not return the stated
   dataset.
-* `cited_dataset_legs`: landed legs cited whole -- an evidence rule reading reports
+* `cited_dataset_legs_beside_headline`: landed legs cited whole -- an evidence rule reading reports
   alone, enough yes reports accepted, and too few false reports rejected (Stage 532);
   capital income distributed in proportion to ownership and total wealth as labour
   income plus profit (Stage 250); units at a stated value recovering the amount raised,
@@ -149,6 +149,12 @@ position against tolerance; and all four NEGATIVEs.
 **Built on.** `EvidenceInterface` (Stage 532), `OwnershipDistribution` (Stage 250),
 `FinancingClaims`, cited as proved there, not re-derived. Neighbouring Milestone 19
 stages 1407, 1408, 1410 and 1411 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_dataset_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-dataset-description count arithmetic is complete as stated.
 Not yet joined: any actual dataset, record, field definition, sampling frame, source, or
@@ -903,7 +909,7 @@ open Classical in
   to ownership and total wealth as labour income plus profit; units at a stated value
   recovering the amount raised, net-asset-value payment paying exactly the assets, and par
   claims above assets leaving a holder short. -/
-theorem cited_dataset_legs :
+theorem cited_dataset_legs_beside_headline :
     (∀ {A : Type*} [Fintype A] {W : Type*} (report : W → A → Bool)
       (k : ℕ) {w₁ : W} {w₂ : W}, report w₁ = report w₂ →
       EvidenceInterface.accept k (report w₁) = EvidenceInterface.accept k (report w₂)) ∧
@@ -941,7 +947,7 @@ theorem cited_dataset_legs :
   · intro ι s D pay A hpay hshort
     exact FinancingClaims.par_trilemma (ι := ι) s D pay A hpay hshort
 
-#print axioms InstitutionalEconomicEvidenceDataset.cited_dataset_legs
+#print axioms InstitutionalEconomicEvidenceDataset.cited_dataset_legs_beside_headline
 
 /-- **Concrete witness.** Eligible `200`, included `180`, excluded `20`, coverage `9 / 10`;
   complete `160`, incomplete `20`; missing total `20`; expected field cells `720`,

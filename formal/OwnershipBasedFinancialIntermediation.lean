@@ -95,7 +95,7 @@ is in the formulas, not asserted around them.
   cash, and the fixed claim in a state below par pays the state's assets, not par, with
   strictly positive shortfall. Promises above resources are state-contingent whether or not
   they are written that way.
-* `cited_intermediation_legs`: landed legs cited whole -- `FinancingClaims.waterfall_sum` /
+* `cited_intermediation_legs_beside_headline`: landed legs cited whole -- `FinancingClaims.waterfall_sum` /
   `loss_conservation` / `par_trilemma` / `nav_total` / `reserved_par`, `Pooling.mean_floor`
   / `var_floor` / `cov_sum_equi`, `PriorityWaterfall.total_priority` / `same_total`,
   `ReserveExit.honoured_iff` / `guarantee` / `sharp` / `run_incentive` / `full_run_fails`.
@@ -124,6 +124,12 @@ state-contingent versus fixed payoff, and all three NEGATIVEs.
 `guarantee`, `sharp`, `run_incentive`, `full_run_fails`), cited as proved there, not
 re-derived. Neighbouring Milestone 14 stages are drafted in parallel, prose-cited only, not
 imported.
+
+**Composition OPEN.** The imported legs in `cited_intermediation_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
+
 **Status: PARTIAL.** The scalar fund is complete as stated: one pool, equicorrelated
 projects, one holder, two asset states, three resolution tiers. Not yet joined: project
 selection, screening and monitoring inside the pool, manager incentives and fee competition,
@@ -943,7 +949,7 @@ theorem ownership_based_financial_intermediation
 /-- **Landed legs, cited whole.** Pool waterfall, loss conservation, par trilemma, NAV total and reserved par; pooling mean floor, variance floor and equicorrelated covariance sum; priority and pro-rata totals; reserve honouring, least reserve, sharpness, run incentive and full-run failure.
 -/
 
-theorem cited_intermediation_legs {ι Ω : Type*}
+theorem cited_intermediation_legs_beside_headline {ι Ω : Type*}
     [Fintype ι] [Fintype Ω] [DecidableEq ι]
     (P : ℕ) (cs caps : List ℕ) (Lnat : ℕ)
     (s : Finset ι) (D pay : ι → ℝ) (A : ℝ)
@@ -988,7 +994,7 @@ theorem cited_intermediation_legs {ι Ω : Type*}
       heb0 hlb1 hsharp, ReserveExit.run_incentive (ρ := rhoR) (ℓ := l) (e := e)
       (φ := phi) hrun hphi0 hphi1 he1, ReserveExit.full_run_fails (ρ := rhoR) (ℓ := l) (φ := phi)
       hrhoR hphi1⟩
-#print axioms OwnershipBasedFinancialIntermediation.cited_intermediation_legs
+#print axioms OwnershipBasedFinancialIntermediation.cited_intermediation_legs_beside_headline
 /-- Concrete witness fund: reserve `120`, illiquid `480`, units `300`, holder `30`, contribution `100`, `25` projects, variance `100`, correlation `1 / 4`, common loss `8`, buffer `90`, demand `60`, fire-sale price `1 / 2`, fee `18`, cost `12`, senior `200`, junior `150`, unit claim `400`, par `750`, states `320`/`900`, low probability `1 / 3`.
 -/
 noncomputable def witnessFund : OwnershipFund where

@@ -98,7 +98,7 @@ allocation variable is the common quantity, so this is the symmetric interior cl
   positive transaction wedge with a positive perception error moves the chosen
   allocation strictly below target by the exact friction gap; uncompensated
   frictions break implementation even at the right posted price.
-* `cited_implementation_legs`: landed legs cited whole --
+* `cited_implementation_legs_beside_headline`: landed legs cited whole --
   `InterestFreeImpl.budget_eq`, `InterestFreeImpl.implement` (Stage 320),
   `EquityImplementsAD.shares_sum`, `EquityImplementsAD.equity_equilibrium`
   (Stage 266).
@@ -125,6 +125,12 @@ friction gaps and the compensating price, and all three NEGATIVEs.
 (Stage 266), cited as proved there, not re-derived. `RamseyDecentral` (Stage 1002),
 `ConcaveDecentral` (Stage 1119), `DecentralWelfare` (Stage 1026) and neighbouring
 Milestone 15 stages 1388--1391 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_implementation_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The restricted class is complete as stated: identical agents,
 quadratic payoff, one quantity, constant externality and marginal cost, interior
@@ -945,7 +951,7 @@ theorem decentralised_equilibrium_implementation
 the contract budget set equal the Arrow--Debreu budget set and implement
 every Arrow--Debreu equilibrium (Stage 320); ownership shares sum to one
 and the complete-markets log equilibrium is pure ownership (Stage 266). -/
-theorem cited_implementation_legs {J S I : Type*} [Fintype J] [Fintype S]
+theorem cited_implementation_legs_beside_headline {J S I : Type*} [Fintype J] [Fintype S]
     [Fintype I] [Nonempty S] (q : S → ℝ) (D : J → S → ℝ)
     (endow x : I → S → ℝ) (U : I → (S → ℝ) → ℝ)
     (hopt : ∀ i, ∀ x' ∈ InterestFreeImpl.ADbudget q (endow i),
@@ -976,7 +982,7 @@ theorem cited_implementation_legs {J S I : Type*} [Fintype J] [Fintype S]
     EquityImplementsAD.shares_sum π Y endow hY hπ1 hω,
     EquityImplementsAD.equity_equilibrium π Y endow hπ hπ1 hY hωpos hω⟩
 
-#print axioms DecentralisedEquilibriumImplementation.cited_implementation_legs
+#print axioms DecentralisedEquilibriumImplementation.cited_implementation_legs_beside_headline
 
 /-- **Non-vacuity witness.** Every headline quantity at the witness
 numbers, headline hypotheses discharged in the statement: implementation

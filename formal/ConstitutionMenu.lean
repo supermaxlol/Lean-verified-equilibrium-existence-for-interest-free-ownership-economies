@@ -8,6 +8,7 @@ import GovernanceFeedbackAndAmendment
 import InvariantDomainAndTruncation
 import ComputeEquilibriumMultiplicityBoundaries
 import ContractGovernanceCorrespondence
+import EndogenousFiniteHorizonExistence
 
 /-!
 # Constitution menu (Stage 1264)
@@ -21,22 +22,24 @@ menu, held fixed, a Wave A equilibrium and its discounted payoff
 value — set-valued, because equilibrium multiplicity (Stage 1245
 fibres) is not suppressed by a definite article.
 
-**Deviation recorded: Stage 1256 is not landed.** The design
-sketch applied a finite-horizon existence theorem
-(`EndogenousEquilibrium`, `endogenous_equilibrium_exists`) that
-does not exist in `formal/` at drafting time. This stage
-therefore builds on what is landed: Stage 1255's per-date derived
-selection, literal `DateConsistency` discharge and clearing at a
-domain state, with the constitution and access regime held fixed
-at the menu item. `FixedRuleEquilibrium` is that per-date object;
-the value is the discounted sum of the Stage 1253 payoff channel
+**Stage 1256 composition.** Stage 1256
+(`EndogenousFiniteHorizonExistence`) is imported and used in
+`menu_value_from_finite_horizon_existence`: its
+`endogenous_equilibrium_exists`, applied at the singleton menu
+for one menu item under a closed good set there, gives a path
+equilibrium at every finite horizon from the initial state, and
+the date-zero state and selection of the horizon-one path are a
+`FixedRuleEquilibrium` at that item, with literal
+`DateConsistency`, clearing at unit cost, and an inhabited value
+correspondence. The per-date object below is also built from
+Stage 1255's derived selection at a domain state, with the
+constitution and access regime held fixed at the menu item; the
+value is the discounted sum of the Stage 1253 payoff channel
 over `T` dates at the fixed rule, which is exactly the quantity
-backward induction will later compare across menu items. When
-Stage 1256 lands, its path equilibrium restricts to this object
-date by date and the value definition is unchanged; the
-existence theorem here is conditional on a domain state and the
-Stage 1255 regime conditions, named, not on a supplied context
-path. No Stage 1256 name is cited.
+backward induction will later compare across menu items. The
+closed good set at the singleton menu is a named hypothesis of
+the composition theorem: Stage 1256 does not prove that the
+whole invariant domain is good, and neither does this stage.
 
 **Supplied:** the menu and its payoff channels (Stage 1253:
 distribution, audit incidence, access value as functions of the
@@ -95,15 +98,24 @@ of a selection over the finite menu, and the value formula.
   existence theorem is discharged at a concrete economy; the
   Stage 1244 vacuity audited in Stage 1247 is not repeated.
 
-**Built on.** Stage 1253 (menu, payoff channels, rule successor,
+* `menu_value_from_finite_horizon_existence`: the Stage 1256
+  composition described above. The path equilibria are at the
+  singleton menu, so voting is switched off inside the item;
+  nothing here says the fixed-rule value survives voting at the
+  ambient menu.
+
+**Built on.** Stage 1256 (`endogenous_equilibrium_exists`,
+`EndogenousEquilibrium`, `GoodStates`, composed in proof),
+Stage 1253 (menu, payoff channels, rule successor,
 `median_blocks_clearing`), Stage 1254 (invariant domain), Stage
 1255 (derived selection, regime, consistency, clearing,
 witness), Stage 1245 (fibres, multiplicity boundaries), Stage
 1241 (`no_fake_convexity`), Stage 1244 (`DateConsistency` form),
 Stage 1238 (governance ranges inside the domain).
 
-**Status: PARTIAL.** Fixed-rule, per-date equilibrium object
-pending Stage 1256's path existence; selection-dependent
+**Status: PARTIAL.** Fixed-rule equilibrium and value composed
+with Stage 1256 path existence at the singleton menu, under a
+closed good set there as a named hypothesis; selection-dependent
 values; payoff channels supplied. Integrated in the integrated library, compiled in the library; CI is
 the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
@@ -655,6 +667,76 @@ theorem constitution_menu_witness :
   omega
 
 #print axioms ConstitutionMenu.constitution_menu_witness
+
+omit [Nonempty I] [DecidableEq J] in
+/-- **Menu value from Stage 1256 finite-horizon existence.**
+Under a closed good set at the singleton menu for menu item
+`(c, r)` and an initial good state sitting at that item, Stage
+1256 `endogenous_equilibrium_exists` gives a path equilibrium
+at the singleton menu at every finite horizon from that state.
+The date-zero state and selection of the horizon-one path form
+a `FixedRuleEquilibrium` at the item, literal `DateConsistency`
+and clearing at unit cost hold there by Stage 1255, and the
+discounted value of that fixed-rule equilibrium lies in the
+value correspondence. The closed good set is a named
+hypothesis, not derived: whole-domain goodness is open in
+Stage 1256. Voting at the ambient menu is not switched on by
+this theorem. -/
+theorem menu_value_from_finite_horizon_existence
+    (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds)
+    (c : ComputeConstitutionalAmendments.Constitution)
+    (r : ComputeParticipationAccessGovernance.AccessRegime I)
+    (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J))
+    (hGood : EndogenousFiniteHorizonExistence.GoodStates par
+      (singletonMenu menu c r) b Good)
+    (s0 : ESCBookBudgetDynamics.EndogenousState I P J)
+    (hs0 : s0 ∈ Good) (hconst : s0.constitution = c)
+    (haccess : s0.access = r)
+    (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
+    (β : ℝ) (T : ℕ) (i : I) :
+    ∃ eqpath : ∀ H : ℕ,
+        EndogenousFiniteHorizonExistence.EndogenousEquilibrium
+          (P := P) par (singletonMenu menu c r) b H,
+      (∀ H : ℕ, (eqpath H).state 0 = s0) ∧
+      ∃ eq : FixedRuleEquilibrium (P := P) par b menu c r,
+        eq.s = s0 ∧
+        equilibriumValue menu β T c eq i
+          ∈ menuEquilibriumValues (P := P) par b menu β T c r i ∧
+        FiniteHorizonComputeEquilibriumExistence.DateConsistency
+          par (InvariantDomainAndTruncation.truncationOf par b)
+          (EndogenousDateConsistency.ctxOf par eq.s eq.sel)
+          eq.s.toDynamicState ∧
+        ComputeMarketClearingMap.ClearingSelection par
+          (InvariantDomainAndTruncation.truncationOf par b)
+          (EndogenousDateConsistency.ctxOf par eq.s eq.sel)
+          eq.s.toDynamicState
+          (JointComputeFactorChoice.unitCost par.q par.a) := by
+  obtain ⟨hfin, -⟩ :=
+    EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+      par V (singletonMenu menu c r) b Good hGood s0 hs0 hbK hbKc
+  obtain ⟨eq1, hstate0⟩ := hfin 1
+  have hs' : s0 ∈ InvariantDomainAndTruncation.InvariantStates
+      par (singletonMenu menu c r) b := by
+    rw [← hstate0]
+    exact eq1.inDomain 0 (by norm_num)
+  have hr : EndogenousDateConsistency.DerivedRegime par b s0
+      (eq1.sel 0) := by
+    rw [← hstate0]
+    exact eq1.regime 0 (by norm_num)
+  let eq : FixedRuleEquilibrium (P := P) par b menu c r :=
+    ⟨s0, eq1.sel 0, hs', hconst, haccess, hr⟩
+  refine ⟨fun H => Classical.choose (hfin H),
+    fun H => Classical.choose_spec (hfin H), eq, rfl,
+    ⟨eq, rfl⟩, ?_, ?_⟩
+  · exact EndogenousDateConsistency.ctxOf_consistency par V
+      (singletonMenu menu c r) b s0 (eq1.sel 0) hs' hbK hbKc hr
+  · exact EndogenousDateConsistency.derived_clearing par V
+      (singletonMenu menu c r) b s0 (eq1.sel 0) hs' hbK hbKc hr
+
+#print axioms
+  ConstitutionMenu.menu_value_from_finite_horizon_existence
 
 end ConstitutionMenu
 

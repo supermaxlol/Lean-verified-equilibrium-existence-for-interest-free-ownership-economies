@@ -14,7 +14,7 @@ subscriptions bounded by backing saving
 Stage 1207), corner portfolio allocation
 (`HouseholdPortfolioComputeEquilibrium.corner_characterisation`)
 — all grep-verified in `formal/`, cited whole with named
-arguments in `cited_competition_legs`. Stages 1158–1163,
+arguments in `cited_competition_legs_beside_headline`. Stages 1158–1163,
 1208–1216, 1166 and the 1351 draft prose-cited only.
 stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1382–1385 prose-cited only,
@@ -159,3 +159,4 @@ Audit: 1098 lines, 38 declarations, 38 qualified
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `competitive_ownership_finance_equilibrium` at the witness market. `headline_NEGATIVE` drops positive reserve rate. Status stays PARTIAL. OPEN: entry with endogenous project supply.
+Composition OPEN: `cited_competition_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

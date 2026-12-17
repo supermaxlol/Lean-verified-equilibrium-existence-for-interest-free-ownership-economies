@@ -171,3 +171,4 @@ sorry/admit, no lambda, no tool mentions).
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: `in_sample_perfection_NEGATIVE` old arithmetic legs with a zero denominator ratio. New same record form. In-sample error is zero. Degradation is `400`. Zero degradation fails.
 - Changed: headline witness record sets within tolerance count to `80`. It equals test count `80`.
+Composition OPEN: `cited_validation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

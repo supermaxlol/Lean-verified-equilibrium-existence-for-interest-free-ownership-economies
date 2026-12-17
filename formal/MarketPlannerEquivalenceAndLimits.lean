@@ -52,12 +52,14 @@ example where the planner optimum exists and no linear price supports it.
   aggregate feasibility of any rival allocation, imply no rival Pareto
   dominates the market allocation. Markets reproduce an efficient
   allocation exactly under these stated conditions, no more.
-* `second_welfare_decentralisation`: price support decentralises the
-  allocation at incomes equal to its value: each household's allocation is
-  budget-exact and optimal in its budget, and the transfers against
-  endowment values sum to zero when aggregate consumption equals aggregate
-  endowment good by good. Efficiency is implementable by prices plus
-  transfers, and the transfer is named, not assumed away.
+* `second_welfare_decentralisation`: supplied price support
+  decentralises the allocation at incomes equal to its value: each
+  household's allocation is optimal in its budget at that income, and
+  the transfers against endowment values sum to zero under exact
+  feasibility. The support hypothesis is supplied here; deriving
+  per-household support and price non-negativity from separation is
+  OPEN. The headline separately derives an aggregate supporting
+  price from separation by applying Stage 237 in its proof.
 * `planner_market_equivalence`: in the quadratic market the buyer price
   minus the seller price is exactly the wedge, demand and supply equations
   hold at the market quantity, market and planner quantities agree exactly
@@ -85,7 +87,11 @@ example where the planner optimum exists and no linear price supports it.
   the undistorted price `(a + c) / 2`; a binding cap creates a shortage of
   exactly that size and the traded quantity is the supply side.
 * `market_planner_equivalence_and_limits` (headline): the general first
-  and second welfare directions, quantity equivalence exactly at
+  and second welfare directions, with the aggregate supporting price
+  derived in the headline proof by applying
+  `SecondWelfare.supporting_prices_of_separation` (Stage 237) to a
+  convex open aggregate better set not containing the aggregate
+  allocation, quantity equivalence exactly at
   `tau = e` with the quadratic loss, transfer implementation exactly
   inside the cap, and shortage exactly under a binding price cap --
   joining decentralised implementation (1387), price discovery (1388),
@@ -106,10 +112,12 @@ example where the planner optimum exists and no linear price supports it.
   shutdown, yet no price both induces demand `2` and leaves the firm
   non-negative profit: demand `2` forces price `2`, where profit is `-1`.
   Non-convexity breaks linear price support itself, not only its size.
-* `cited_welfare_legs`: landed legs cited whole -- supporting prices from
-  separation of the aggregate better set (Stage 237), and efficient
-  allocations as ownership divisions under homothetic utility
-  (Stage 268).
+* `cited_welfare_legs`: landed legs cited beside the headline, not
+  used in its proof -- supporting prices from separation of the
+  aggregate better set (Stage 237, also applied directly in the
+  headline), and efficient allocations as ownership divisions under
+  homothetic utility (Stage 268). Joining the ownership-division leg
+  to the headline allocation is OPEN.
 * `witness_concrete`: benefit intercept `10`, cost intercept `2`,
   externality `2`, wedge `0`, price cap `5`, total output `12`, incomes
   `4` and `8`, planner consumption `7` and `5`, transfer cap `1`:
@@ -145,8 +153,11 @@ missing contingent claims as a wedge; asymmetric information and moral
 hazard wedges (1389); market power and markup wedges from strategic firms;
 public goods and free-riding (1397); dynamic planner--market equivalence
 along paths rather than at one allocation; the supporting-price
-non-negativity and transfer construction from separation inside this
-module rather than cited; join to landed GE existence.
+non-negativity and per-household support construction from the
+aggregate separation price the headline now derives (OPEN: the
+separation price is aggregate and sign-unrestricted, and no theorem
+here turns it into the supplied per-household support at
+non-negative prices); join to landed GE existence.
 
 **Not claimed.** Market allocations are not claimed efficient without the
 stated conditions -- the NEGATIVEs prove they need not be; planner
@@ -424,7 +435,8 @@ theorem first_welfare {ι S : Type*} [Fintype ι] [Fintype S]
 /-- **Second welfare direction: support decentralises.** If every
 strictly preferred bundle costs strictly more than the allocation
 itself, then incomes equal to the value of the allocation make each
-household's allocation budget-exact and optimal in its budget; and
+household's allocation optimal in its budget at income equal to
+its value; and
 under exact aggregate feasibility the transfers against endowment
 values sum to zero. Efficiency is implementable by prices plus
 exactly these transfers. -/
@@ -762,6 +774,12 @@ Positive-weight planner optima are Pareto efficient; market
 allocations satisfying the budget and preferred-bundle cost
 conditions are not Pareto dominated; price-supported allocations
 decentralise at their own value with budget-balanced transfers;
+a nonzero aggregate supporting price exists at the aggregate
+allocation, derived here by applying Stage 237
+`SecondWelfare.supporting_prices_of_separation` to the convex
+open aggregate better set, not supplied (per-household support
+at non-negative prices remains supplied, and deriving it from
+the aggregate separation price is OPEN);
 in the quadratic market equivalence holds exactly at wedge equal
 to externality with quadratic loss `(e - tau) ^ 2 / 4`; transfer
 implementation holds exactly inside the cap; and a price cap below
@@ -785,8 +803,14 @@ theorem market_planner_equivalence_and_limits
       value p (ω i) < value p z)
     (hsupport : ∀ (i : ι) (z : S → ℝ), u i (x i) < u i z →
       value p (x i) < value p z)
-    (hfeasEq : ∀ s : S, ∑ i, x i s = ∑ i, ω i s) :
+    (hfeasEq : ∀ s : S, ∑ i, x i s = ∑ i, ω i s)
+    (B : Set (S → ℝ)) (hBconv : Convex ℝ B) (hBopen : IsOpen B)
+    (hBne : B.Nonempty)
+    (hBnot : (fun s : S => ∑ i, x i s) ∉ B) :
     ParetoEfficient u F x ∧
+    (∃ q : S → ℝ, (∃ s : S, q s ≠ 0) ∧
+      ∀ g : S → ℝ, g ∈ B →
+        value q (fun s : S => ∑ i, x i s) ≤ value q g) ∧
     (∀ y : ι → S → ℝ,
       (∀ s : S, ∑ i, y i s ≤ ∑ i, ω i s) →
       ¬ ParetoDominates u x y) ∧
@@ -811,7 +835,11 @@ theorem market_planner_equivalence_and_limits
   have heq := planner_market_equivalence (m := m)
   have htransfer := transfer_implementation (m := m)
   have hcap := price_cap_limit (m := m)
-  refine ⟨hplanner, fun y hy => (first_welfare (u := u) (p := p)
+  obtain ⟨q, hqne, hqsupp⟩ :=
+    SecondWelfare.supporting_prices_of_separation B hBconv hBopen
+      hBne (fun s : S => ∑ i, x i s) hBnot
+  refine ⟨hplanner, ⟨q, hqne, fun g hg => hqsupp g hg⟩,
+    fun y hy => (first_welfare (u := u) (p := p)
       hp ω x hbudget hweak hstrict y hy).1,
     hsecond.1, hsecond.2.1, heq.2.2.2.2.1,
     heq.2.2.2.2.2.2.2.1, heq.2.2.2.2.2.2.2.2.2.1,

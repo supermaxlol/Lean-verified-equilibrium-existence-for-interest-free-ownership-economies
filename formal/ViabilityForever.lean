@@ -8,6 +8,7 @@ import ComputeSystemViability
 import ComputeEquilibriumViability
 import OWRVUpkeepBridge
 import PostShockComputeRecovery
+import FiniteToInfinite
 
 /-!
 # Viability forever (Stage 1275)
@@ -80,14 +81,26 @@ sufficient form, the shock permanence bound, and the infinite kernel.
   at the criterion, and its shocked variant failing at a finite
   date. Numbers computed in the statement.
 
-**Supplied:** the budget and dated paths (or their instantiation on
-an equilibrium path, which is an interface here, not an import: the
-Stage 1271 path is not landed at drafting time), the floor, the
-shock form, clearing. **Derived:** the forever criterion, reserve
+**Supplied:** the budget and dated paths, the floor, the shock
+form, clearing. Stage 1271 (`FiniteToInfinite`) is imported and
+used in `viable_forever_on_infinite_equilibrium_path`: its
+`canonical_path` gives the infinite equilibrium path and the
+invariant-domain floors at every date, and forever-viability of
+the initial budget along that path's compute-capital path then
+follows from the headline criterion under named interface
+hypotheses for the compute-stock dynamics, clearing, cumulative
+shortfall, cumulative cash and reserve integrity. Deriving
+those interface hypotheses from the Stage 1256 step and the
+dated stocks update is OPEN: Stage 1271 does not identify the
+state budget's cash and reserve paths with the dated stocks, and
+it does not state a wear, replacement and obsolescence
+decomposition of compute-capital motion. **Derived:** the forever criterion, reserve
 exactness, the dated rent-versus-upkeep form, the failure bound,
 the infinite kernel.
 
-**Built on:** 1156 cumulative viability and finite-reserve NEGATIVE,
+**Built on:** Stage 1271 `FiniteToInfinite.canonical_path`
+(composed in proof, with the interface hypotheses above),
+1156 cumulative viability and finite-reserve NEGATIVE,
 1204 system viability and kernel, 1246 slack and governance cost
 form, 1139 OWRV upkeep bridge (the only OWRV route; the library is
 never imported directly), 1205 recovery boundary, 1140
@@ -96,7 +109,9 @@ never imported directly), 1205 recovery boundary, 1140
 **Status: PARTIAL.** The dated forever criterion is exact for the
 stated system, but budget, paths, floor and clearing are supplied;
 investment is not chosen here; governance enters only as a dated
-cost line; the equilibrium-path instantiation awaits Stage 1271.
+cost line. The equilibrium-path instantiation is composed with
+Stage 1271 under the named interface hypotheses above; deriving
+those hypotheses from the equilibrium step is OPEN.
 
 **Not claimed:** stochastic or almost-sure survival, an invariant
 law (Milestone 6; `expected_viability_not_viability` retained),
@@ -1007,5 +1022,89 @@ theorem viability_forever_witness :
         norm_num)
 
 #print axioms ViabilityForever.viability_forever_witness
+
+/-- **Forever-viability on the Stage 1271 infinite equilibrium
+path, under named interface hypotheses.** Stage 1271
+`canonical_path` gives, at every date, goodness, invariant
+domain membership with its floors, the derived regime, literal
+`DateConsistency`, clearing at unit cost and derived steps
+along the canonical path from `s0`. If in addition the
+compute-capital path of that equilibrium satisfies the dated
+stock dynamics at investment `inv` and wear, replacement and
+obsolescence rates `δw, δr, δo`, clearing holds at every date,
+cumulative shortfall stays within the initial slack above the
+floor `B`, and the initial budget satisfies the cumulative
+cash and reserve integrity legs, then that budget is viable
+forever along the equilibrium compute-capital path, by the
+headline criterion. The interface hypotheses are not derived
+here: Stage 1271 does not identify budget cash and reserve
+with dated stocks, and does not decompose compute-capital
+motion into wear, replacement and obsolescence. That
+derivation is OPEN. -/
+theorem viable_forever_on_infinite_equilibrium_path
+    {ι κ J P : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [Fintype J] [DecidableEq J] [Nonempty ι] [Nonempty J]
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      ι κ J)
+    (V : DynamicComputeEquilibriumState.ParamsValid par)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu ι)
+    (bnd : InvariantDomainAndTruncation.DomainBounds)
+    (Good : Set (ESCBookBudgetDynamics.EndogenousState ι P J))
+    (hGood : EndogenousFiniteHorizonExistence.GoodStates par menu
+      bnd Good)
+    (rule : FiniteToInfinite.SelectionRule par bnd Good)
+    (s0 : ESCBookBudgetDynamics.EndogenousState ι P J)
+    (hs0 : s0 ∈ Good) (hbK : 0 < bnd.Kmin)
+    (hbKc : 0 ≤ bnd.Kcmin)
+    (inv δw δr δo : ℕ → ℝ) (Clearing : ℕ → Prop) (B : ℝ)
+    (hKc : ∀ t,
+      (FiniteToInfinite.canonicalState par bnd Good rule s0
+          (t + 1)).Kc
+        = (1 - (δw t + δr t + δo t)) *
+            (FiniteToInfinite.canonicalState par bnd Good rule s0
+              t).Kc
+          + inv t)
+    (hclear : ∀ t, Clearing t)
+    (hshort : ∀ t, ∑ s ∈ Finset.range t,
+        ComputeReplacementPolicy.shortfall
+          (fun u => (FiniteToInfinite.canonicalState par bnd Good
+            rule s0 u).Kc) inv δw δr δo s
+      ≤ (FiniteToInfinite.canonicalState par bnd Good rule s0
+          0).Kc - B)
+    (hcash : ∀ t, 0 ≤ s0.budget.cash0
+      + ∑ s ∈ Finset.range t, s0.budget.net s)
+    (hreserve : ∀ t, s0.budget.reserve t ≤ s0.budget.cash t) :
+    ViableForever s0.budget
+        (fun u => (FiniteToInfinite.canonicalState par bnd Good
+          rule s0 u).Kc) inv δw δr δo Clearing B ∧
+    ∀ t, bnd.Kcmin
+        ≤ (FiniteToInfinite.canonicalState par bnd Good rule s0
+            t).Kc ∧
+      bnd.cashMin
+        ≤ (FiniteToInfinite.canonicalState par bnd Good rule s0
+            t).stocks.cash ∧
+      bnd.reserveMin
+        ≤ (FiniteToInfinite.canonicalState par bnd Good rule s0
+            t).stocks.reserve ∧
+      (FiniteToInfinite.canonicalState par bnd Good rule s0
+          t).stocks.reserve
+        ≤ (FiniteToInfinite.canonicalState par bnd Good rule s0
+            t).stocks.cash := by
+  have hpath := FiniteToInfinite.canonical_path par V menu bnd
+    Good hGood rule s0 hs0 hbK hbKc
+  refine ⟨?_, fun t => ?_⟩
+  · exact (viable_forever_iff_cumulative
+      (b := s0.budget)
+      (Kc := fun u => (FiniteToInfinite.canonicalState par bnd
+        Good rule s0 u).Kc)
+      (I := inv) (δw := δw) (δr := δr) (δo := δo)
+      (Clearing := Clearing) (B := B) hKc).mpr
+      ⟨hclear, hshort, hcash, hreserve⟩
+  · obtain ⟨-, -, hKcmin, -, -, -, hcashfloor, hresfloor,
+      hresle, -, -, -, -, -, -⟩ := (hpath t).2.1
+    exact ⟨hKcmin, hcashfloor, hresfloor, hresle⟩
+
+#print axioms
+  ViabilityForever.viable_forever_on_infinite_equilibrium_path
 
 end ViabilityForever

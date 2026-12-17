@@ -124,7 +124,7 @@ a fine per unit of violation.
   with fine rate `4` on violation `10` risks a fine of `40`, below
   the gain by `10`. A fine below the gain does not deter in the
   stated sense.
-* `cited_externality_legs`: landed legs cited whole -- levy-funded
+* `cited_externality_legs_beside_headline`: landed legs cited whole -- levy-funded
   transfers, gap shrinkage and infrastructure budget (Stage 1087),
   pro-rata and equal payout totals and pro-rata incentive (Stage 432),
   bottleneck bound and non-binding input (Stage 815).
@@ -154,6 +154,12 @@ four NEGATIVEs.
 (432), `EnergyAllocation` (815), cited as proved there, not
 re-derived. Neighbouring Milestone 17 stages 1397, 1398, 1400 and
 1401 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_externality_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The externality and common-resource arithmetic is
 complete as stated for two emitters, one stock and one facility. Not
@@ -851,7 +857,7 @@ exactly the levy. Stage 432: pro-rata and equal payout rules each pay
 exactly the total, and pro-rata rewards a larger stake. Stage 815: a
 bottleneck quantity is at most each input, and more of a non-binding
 input leaves it unchanged. -/
-theorem cited_externality_legs {ι : Type} [Fintype ι] [Nonempty ι]
+theorem cited_externality_legs_beside_headline {ι : Type} [Fintype ι] [Nonempty ι]
     {H : Type} [Fintype H] [Nonempty H] :
     (∀ τ : ℝ, ∀ y : ι → ℝ,
       ∑ i : ι, TaxRedistribution.post τ y i = ∑ i : ι, y i) ∧
@@ -899,7 +905,7 @@ theorem cited_externality_legs {ι : Type} [Fintype ι] [Nonempty ι]
     exact EnergyAllocation.more_energy_useless (H := Hq) (Eg := Eg)
       (Eg' := Eg') (e := e) (C := C) (N := N) (Dm := Dm) he hb hle
 
-#print axioms ExternalitiesAndCommonResources.cited_externality_legs
+#print axioms ExternalitiesAndCommonResources.cited_externality_legs_beside_headline
 
 /-- **Concrete witness.** Emissions `80` and `60`, total `140`, gross
 damage `280`; abatement `30` and `20`, net `50` and `40`, total net

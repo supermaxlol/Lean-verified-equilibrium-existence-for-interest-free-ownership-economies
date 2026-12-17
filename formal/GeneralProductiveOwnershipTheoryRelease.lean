@@ -191,7 +191,13 @@ drafted before the evidence exists.
   defects `18` with fixed `11` leave defect gap `7`, and pilots `4` with
   completed `1` leave pilot gap `3`. A drafted programme is not a
   released theory.
-* `cited_release_legs`: landed legs cited whole -- productive technology
+* `general_productive_ownership_theory_release_composed`:
+  headline-level composition joining the conditional gap
+  arithmetic to `cited_release_legs` in one statement. The cited
+  legs do not feed the gap arithmetic; joining them to the
+  record counts is OPEN.
+* `cited_release_legs`: landed legs cited beside the headline,
+  not used in its proof -- productive technology
   reproducing non-negative consumption, the one-good productive stock,
   and the unit-coefficient reproduction boundary; par claims above
   assets leaving a holder short, net-asset-value payment paying exactly
@@ -923,7 +929,12 @@ theorem partial_and_defects_NEGATIVE :
     norm_num [defectGap, pilotGap, differenceOf, witnessSystem]
 #print axioms GeneralProductiveOwnershipTheoryRelease.partial_and_defects_NEGATIVE
 
-/-- **Cited landed legs.** Productive technology reproducing non-negative
+/-- **Cited landed legs, beside the headline.** These legs are
+not used in the headline proof and do not feed the release
+record arithmetic; they are joined to the headline only in
+`general_productive_ownership_theory_release_composed`, and
+deriving record counts from them is OPEN. Productive technology
+reproducing non-negative
 consumption, the one-good productive stock, and the unit-coefficient reproduction
 boundary; par claims above assets leaving a holder short, net-asset-value payment
 paying exactly the assets, and units at stated value recovering the amount
@@ -974,6 +985,68 @@ theorem cited_release_legs :
   · intro H _inst L θ π hθ
     exact OwnershipDistribution.total_wealth L θ π hθ
 #print axioms GeneralProductiveOwnershipTheoryRelease.cited_release_legs
+
+/-- **Headline composition with the cited landed legs.** Under
+the stated completeness conditions the headline gaps are zero
+with result and pilot gaps in stated form, and the cited landed
+legs hold in the same statement: productive technology
+reproducing non-negative consumption, the one-good stock and
+its unit-coefficient boundary (`SelfReproduction`), the par
+trilemma, net-asset-value total and units value
+(`FinancingClaims`, Stage 1067), and capital income share with
+total wealth (`OwnershipDistribution`, Stage 250), applied
+through `cited_release_legs`. The legs do not feed the gap
+arithmetic and the record does not certify the legs: deriving
+any record count from these results, or joining them into one
+proved theory, is OPEN. -/
+theorem general_productive_ownership_theory_release_composed
+    (s : ReleaseRecord)
+    (hmodules : s.modulesAudited = s.modulesTotal)
+    (hcriteria : s.releaseCriteriaMet = s.releaseCriteriaTotal)
+    (hreplication : s.replicationSuccesses =
+      s.replicationAttempts)
+    (hempirical : s.empiricalPasses = s.empiricalTests)
+    (hdefects : s.defectsFixed = s.knownDefects) :
+    ((moduleGap s = 0) ∧
+      (criteriaGap s = 0) ∧
+      (replicationGap s = 0) ∧
+      (empiricalGap s = 0) ∧
+      (defectGap s = 0) ∧
+      (resultGap s = s.resultsTotal - s.resultsAudited) ∧
+      (pilotGap s = s.pilotCount - s.pilotsCompleted) ∧
+      (netReadinessOf s.reviewerApprovals
+          s.independentReviewers =
+        s.reviewerApprovals - s.independentReviewers)) ∧
+    ((∀ {G : Type*} [Fintype G] {A : G → G → ℝ},
+        (∀ g j, 0 ≤ A g j) → SelfReproduction.Productive A →
+        ∀ {c : G → ℝ}, (∀ g, 0 ≤ c g) →
+        ∃ x : G → ℝ, (∀ g, 0 ≤ x g) ∧
+          ∀ g, x g = SelfReproduction.mulVec A x g + c g) ∧
+      (∀ {a : ℝ} {c : ℝ}, a < 1 →
+        c / (1 - a) = a * (c / (1 - a)) + c) ∧
+      (∀ {c : ℝ}, 0 < c →
+        ¬ ∃ x : Unit → ℝ, (∀ g, 0 ≤ x g) ∧
+          ∀ g, x g =
+            SelfReproduction.mulVec (fun _ _ => (1 : ℝ)) x g
+              + c) ∧
+      (∀ {ι : Type*} (s : Finset ι) (D : ι → ℝ) (pay : ι → ℝ)
+        (A : ℝ), (∑ i ∈ s, pay i) ≤ A → A < (∑ i ∈ s, D i) →
+        ∃ i ∈ s, pay i < D i) ∧
+      (∀ {ι : Type*} (s : Finset ι) (D : ι → ℝ) (A : ℝ),
+        0 < ∑ i ∈ s, D i → ∑ i ∈ s, A * D i / ∑ j ∈ s, D j = A) ∧
+      (∀ {m : ℝ}, ∀ {v : ℝ}, 0 < v → (m / v) * v = m) ∧
+      (∀ {H : Type*} [Fintype H] (θ : H → ℝ) (π : ℝ), π ≠ 0 →
+        (∑ h, θ h = 1) → ∀ (h : H),
+        θ h * π / ∑ k, θ k * π = θ h) ∧
+      (∀ {H : Type*} [Fintype H] (L : H → ℝ) (θ : H → ℝ)
+        (π : ℝ), (∑ h, θ h = 1) →
+        ∑ h, OwnershipDistribution.wealth L θ π h =
+          (∑ h, L h) + π)) :=
+  ⟨general_productive_ownership_theory_release s hmodules
+      hcriteria hreplication hempirical hdefects,
+    cited_release_legs⟩
+
+#print axioms GeneralProductiveOwnershipTheoryRelease.general_productive_ownership_theory_release_composed
 
 /-- **Concrete witness.** Modules `100`, audited `92`, results `500`,
 audited `460`, proved stages `60`, PARTIAL stages `40`, open gaps `12`,

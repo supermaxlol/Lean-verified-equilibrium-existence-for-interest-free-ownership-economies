@@ -87,3 +87,13 @@ stage is not closed and stays PARTIAL.
 
 
 Fix batch 1667 to 1781: Imports Stage 1770. Translation differs from Stage 1771 in active and div. Label PARTIAL.
+## Composition update: Stages 1770 and 1771 imported
+
+`canonical_tuple_price_kappa_ballot` states ownership price
+positivity, ballot equal to shares, floor at the rule level,
+saving fractions at the normalisation level, and saving
+fraction ratios at the Stage 1770 tuple, applying Stage 1770
+`equilibrium_derived_coordinates` and `kappa_ratio_derived`.
+Identification of this file's tuple with Stage 1770 or 1771 is
+OPEN for the field and leg mismatches stated in the header
+table. Label remains PARTIAL.

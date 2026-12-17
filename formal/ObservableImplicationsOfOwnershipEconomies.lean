@@ -123,7 +123,7 @@ observable is asserted to occur in any real economy.
 * `claims_beyond_cover_NEGATIVE` (NEGATIVE): claims of `900` against assets
   of `800` and reserves of `50` leave a cover surplus of `-50`. Claims
   beyond assets plus reserves cannot all be paid from that cover.
-* `cited_observable_legs`: landed legs cited whole -- capital income as the
+* `cited_observable_legs_beside_headline`: landed legs cited whole -- capital income as the
   fraction `α` of output (Stage 928), capital income distributed in
   proportion to ownership and total wealth as labour income plus profit
   (Stage 250), and par claims above assets leaving a holder short with net-
@@ -157,6 +157,12 @@ four NEGATIVEs.
 (Stage 250), `FinancingClaims`, cited as proved there, not re-derived.
 Neighbouring Milestone 19 stages 1408--1411 are prose-cited only, not
 imported.
+
+
+**Composition OPEN.** The imported legs in `cited_observable_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-economy, one-period observable arithmetic is
 complete as stated, and it opens Milestone 19 as a checked set of
@@ -897,7 +903,7 @@ capital income distributed in proportion to ownership, and total wealth as
 labour income plus profit at shares summing to one; par claims above
 assets leaving a holder short, net-asset-value payment paying exactly the
 assets, and units at a stated value recovering the amount raised. -/
-theorem cited_observable_legs :
+theorem cited_observable_legs_beside_headline :
     (∀ (α : ℝ), ∀ (A : ℝ), ∀ (K : ℝ), 0 < K →
       ModifiedGoldenRule.mpk α A K * K = α * (A * K ^ α)) ∧
     (∀ {H : Type*} [Fintype H] (θ : H → ℝ) (π : ℝ), π ≠ 0 →
@@ -924,7 +930,7 @@ theorem cited_observable_legs :
   · intro m v hv
     exact FinancingClaims.units_value (m := m) (v := v) hv
 
-#print axioms ObservableImplicationsOfOwnershipEconomies.cited_observable_legs
+#print axioms ObservableImplicationsOfOwnershipEconomies.cited_observable_legs_beside_headline
 
 /-- **Concrete witness.** Output `1000` equals absorption `600 + 250 + 150`
 and income `550 + 300 + 150`; broad income `180`, top income `120`;

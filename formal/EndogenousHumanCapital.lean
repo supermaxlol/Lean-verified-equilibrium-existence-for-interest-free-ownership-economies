@@ -188,6 +188,12 @@ skill enters production as effective labour), `WageGrant`
 share of output, exhausting it with capital income). Every
 cited statement is used as proved there, not re-derived.
 
+
+**Composition OPEN.** The imported legs in `cited_human_capital_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
+
 **Status: PARTIAL.** The scalar derivation is complete as
 stated: one skill stock, linear accumulation, quadratic
 investment cost, capture as a fixed appropriated fraction.
@@ -1027,7 +1033,7 @@ wage leg of that exhaustion. Landed wage exhaustion:
 capital income plus the wage is all of output, and the
 wage is positive. These are cited as proved in their
 stages. -/
-theorem cited_human_capital_legs :
+theorem cited_human_capital_legs_beside_headline :
     (∀ g : ℝ, ∀ t : ℕ, 0 < 1 + g →
       BalancedGrowthPath.tech g (t + 1)
           = BalancedGrowthPath.tech g t * (1 + g) ∧
@@ -1077,7 +1083,7 @@ theorem cited_human_capital_legs :
       fun hα : α < 1 => fun hA : 0 < A =>
         WageGrant.wage_pos α A K hα hA hK⟩
 
-#print axioms EndogenousHumanCapital.cited_human_capital_legs
+#print axioms EndogenousHumanCapital.cited_human_capital_legs_beside_headline
 
 /-- The witness economy: skill `4`, learning rate `1 / 2`,
 depreciation `1 / 10`, wage per skill `3`, discount

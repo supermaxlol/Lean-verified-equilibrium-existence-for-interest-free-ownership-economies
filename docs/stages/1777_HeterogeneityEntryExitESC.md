@@ -73,3 +73,13 @@ salvage feedback and tuple identification not claimed.**
 
 
 Fix batch 1667 to 1781: Imports Stage 1770 for witness bridge. Headline identification with canonical tuple OPEN. Label PARTIAL.
+## Composition update: Stage 1770 imported
+
+`canonical_tuple_active_sector_esc` states the active-set
+criterion, sector allocation non-negativity and sum, and ESC
+balance at the Stage 1770 tuple, applying
+`equilibrium_derived_coordinates`. Identification of the local
+firm population and free-entry set with that tuple is OPEN:
+Stage 1770 primitives carry entry cost and sector technology
+only, with no productivity, fixed cost, capacity or salvage
+fields. Label remains PARTIAL.

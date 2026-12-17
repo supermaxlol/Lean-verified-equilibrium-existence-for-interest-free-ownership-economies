@@ -114,7 +114,7 @@ reserve.
   of `40` once and leaves `20`, so the second identical draw is short by
   `20`. A reserve without replenishment is a one-crisis instrument,
   however adequate it looks for the first crisis.
-* `cited_stabilisation_legs`: landed legs cited whole -- reserve payout
+* `cited_stabilisation_legs_beside_headline`: landed legs cited whole -- reserve payout
   keeping wealth positive in every state (Stage 713), debt adding nothing
   to a spanning interest-free budget set (Stage 320), share claims
   solvent in every state and fixed claims short exactly below threshold
@@ -145,6 +145,12 @@ prefunding-versus-borrowing cost difference, and all three NEGATIVEs.
 `SolvencyByConstruction` (272), cited as proved there, not re-derived.
 Neighbouring Milestone 16 stages 1392--1394 and 1396 are prose-cited
 only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_stabilisation_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The stabilisation arithmetic is complete as stated
 for one shocked economy, one target and the five instruments above. Not
@@ -855,7 +861,7 @@ with spanning interest-free contracts, adding a fixed debt claim does not
 enlarge the budget set. Stage 272: a positive share claim pays a positive
 amount in every state, and a fixed claim leaves its issuer short exactly
 below the threshold. -/
-theorem cited_stabilisation_legs {Sx J S : Type} [Fintype Sx] [Fintype J]
+theorem cited_stabilisation_legs_beside_headline {Sx J S : Type} [Fintype Sx] [Fintype J]
     [Fintype S] :
     (∀ R : Sx → J → ℝ, ∀ y : ℝ, ∀ u : J → ℝ,
         (∀ s : Sx, ∀ j : J, 0 ≤ R s j) → 0 < y →
@@ -881,7 +887,7 @@ theorem cited_stabilisation_legs {Sx J S : Type} [Fintype Sx] [Fintype J]
   · intro Y a b ha s
     exact SolvencyByConstruction.default_iff (Y := Y) (a := a) (b := b) ha s
 
-#print axioms DebtIndependentMacroeconomicStabilisation.cited_stabilisation_legs
+#print axioms DebtIndependentMacroeconomicStabilisation.cited_stabilisation_legs_beside_headline
 
 /-- **Concrete witness.** Baseline `200`, shocked `140`, target `180`, gap
 `40`; reserve stock `90`, draw `15`, after `75`, replenishment `15`; levy

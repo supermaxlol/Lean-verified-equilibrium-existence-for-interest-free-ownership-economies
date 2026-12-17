@@ -126,7 +126,7 @@ shares, limits, reserves and conversion at stated rates.
   `40`, a gap of `20`; export receipts `30`, import payments `50` and debt
   service `30` give an external balance of `-50` and next reserve `-10`.
   Rollover hoped for is not reserve held.
-* `cited_risk_legs`: landed legs cited whole -- par claims above assets
+* `cited_risk_legs_beside_headline`: landed legs cited whole -- par claims above assets
   leaving a holder short, units at a stated value recovering the amount
   raised, and a waterfall paying the smaller of pool and claims
   (`FinancingClaims`); reserve cover exactly at capacity reaching the
@@ -160,6 +160,12 @@ and uncalled guarantee amounts, and all four NEGATIVEs.
 **Built on.** `FinancingClaims`, `ReserveChoice` (Stage 829),
 `ImportedCapital` (Stage 814), cited as proved there, not re-derived.
 Neighbouring Milestone 18 stages 1402--1404 and 1406 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_risk_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-sovereign, one-period risk arithmetic is
 complete as stated. Not yet joined: default, recovery and rollover shares
@@ -843,7 +849,7 @@ units at a stated value recover the amount raised; a waterfall pays the
 smaller of pool and claims; reserve cover holds exactly at capacity
 reaching the largest claim; the least foreign share, home-retained surplus
 and net foreign-exchange condition for imported hardware. -/
-theorem cited_risk_legs :
+theorem cited_risk_legs_beside_headline :
     (∀ {ι : Type*} (s : Finset ι) (D : ι → ℝ) (pay : ι → ℝ) (A : ℝ),
       (∑ i ∈ s, pay i) ≤ A → A < (∑ i ∈ s, D i) → ∃ i ∈ s, pay i < D i) ∧
     (∀ {m : ℝ}, ∀ {v : ℝ}, 0 < v → (m / v) * v = m) ∧ (∀ (Pool : ℕ), ∀ (cs : List ℕ),
@@ -876,7 +882,7 @@ theorem cited_risk_legs :
   · intro p o δ c T f
     exact ImportedCapital.nfx_pos_iff p o δ c T f
 
-#print axioms SovereignAndCurrencyRisk.cited_risk_legs
+#print axioms SovereignAndCurrencyRisk.cited_risk_legs_beside_headline
 
 /-- **Concrete witness.** Paid `120`, shortfall `80`, asset gap `50`; allowed
 transfer `50`, blocked `30`, net transfer `50`; net position `-120`, home

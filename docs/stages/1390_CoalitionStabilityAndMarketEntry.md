@@ -11,7 +11,7 @@ coalition paid at least its worth
 entry lowering price, possibly causing exit, hysteresis
 band (`ComputeOperatorEntryExit`, Stage 1157) — all
 grep-verified in `formal/`, cited whole in
-`cited_coalition_legs`, including stability here =
+`cited_coalition_legs_beside_headline`, including stability here =
 core membership via `isInCore_iff_forall_finset`.
 stage integrated in v2.32 only; integrated in v2.32, no repo edits or
 commits. Neighbouring stages 1387–1389 and 1391
@@ -149,3 +149,4 @@ Audit: 753 lines, 28 declarations, 28 qualified
 audit (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `coalition_stability_and_market_entry` at the witness market. `headline_NEGATIVE` drops positive entrant capacity. Status stays PARTIAL. OPEN: coalition formation dynamics.
+Composition OPEN: `cited_coalition_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

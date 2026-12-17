@@ -46,7 +46,7 @@ productivity.
 - `reallocation_gain`: shifting share `δ > 0` from firm `i` to a
   strictly more productive firm `j` preserves total shares and raises
   aggregate productivity by exactly `δ * (θ j - θ i)`.
-- `cited_heterogeneous_base`: landed legs cited whole with named
+- `cited_heterogeneous_base_beside_headline`: landed legs cited whole with named
   arguments — 1153 `proportional_productivity`, 1154
   `dispatch_cost_is_input_bill`, 1157 `hysteresis_band`.
 
@@ -111,7 +111,7 @@ firm terms; surplus is evaluated at capacity; shares are supplied.
 stage is integrated, integrated in v2.32; **not compiled** — no local
 oleans, so the integration build and axiom harvest are the first full
 compiler check. Main risks: (1) cited-bundle restatements in
-`cited_heterogeneous_base` matching 1153/1154/1157 signatures exactly
+`cited_heterogeneous_base_beside_headline` matching 1153/1154/1157 signatures exactly
 (named arguments used; `hysteresis_band` cast `(T : ℝ)` restated);
 (2) Mathlib lemma names `div_le_iff₀`, `inv_le_inv_of_le₀`,
 `mul_div_mul_right`, `mul_one_div_cancel`, `div_mul_cancel₀`,
@@ -126,3 +126,4 @@ occurrence order).
 ## Priority 1 and 3 audit
 
 `witness_two_firm` already applies the cutoff and aggregate decomposition results at the two firm population. The existing NEGATIVE results use the same firm population model. No Lean change was needed.
+Composition OPEN: `cited_heterogeneous_base_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

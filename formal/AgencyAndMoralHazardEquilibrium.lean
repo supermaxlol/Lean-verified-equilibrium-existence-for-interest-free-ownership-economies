@@ -89,7 +89,7 @@ asymmetry is in the formulas, not asserted around them.
   participation and deliver the principal a required profit above first-best surplus minus
   monitoring minus the outside option; incentive compatibility, if also imposed, cannot rescue
   it. First best net of monitoring is a hard budget ceiling, not a bargaining outcome.
-* `cited_agency_legs`: landed legs cited whole -- `MoralHazard.ps_ic_iff` / `ps_gap_strict`,
+* `cited_agency_legs_beside_headline`: landed legs cited whole -- `MoralHazard.ps_ic_iff` / `ps_gap_strict`,
   `MoralHazardLL.tt_ic_iff` / `tt_min_rent` / `pledgeable_bound`,
   `EffortContract.effort_optimal` / `manager_gets` / `owner_payoff_le` / `first_best_gap`,
   `ArbiterIncentives.honest_iff` / `minAudit_deters` / `stake_audit_tradeoff`.
@@ -116,6 +116,12 @@ NEGATIVEs.
 `owner_payoff_le`, `first_best_gap`), `ArbiterIncentives` (`honest_iff`, `minAudit_deters`,
 `stake_audit_tradeoff`), cited as proved there, not re-derived. Neighbouring Milestone 14 stages
 are drafted in parallel, prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_agency_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The binary-effort, two-output, risk-neutral problem is complete as stated:
 one principal, one agent, one hidden action, the linear share / bonus / audit class. Not yet
@@ -889,7 +895,7 @@ theorem agency_moral_hazard_equilibrium
 rent and the pledgeable bound under limited liability, continuous effort optimality and the
 first-best gap under a share, and audit deterrence against a stake -- as proved in the landed
 modules, not re-derived. -/
-theorem cited_agency_legs
+theorem cited_agency_legs_beside_headline
     {πH : Fin 2 → ℝ} {πL : Fin 2 → ℝ} {y : Fin 2 → ℝ}
     {R : Fin 2 → ℝ} {θ : ℝ} {κ : ℝ} {I : ℝ}
     {pH : ℝ} {pL : ℝ} {Y : ℝ} {Rt : ℝ} {κc : ℝ} {m : ℝ}
@@ -959,7 +965,7 @@ theorem cited_agency_legs
     ArbiterIncentives.stake_audit_tradeoff (B := B)
       (S₁ := S) (S₂ := S2) hB hS hSS2⟩
 
-#print axioms AgencyAndMoralHazardEquilibrium.cited_agency_legs
+#print axioms AgencyAndMoralHazardEquilibrium.cited_agency_legs_beside_headline
 
 /-- Concrete witness problem: every constraint binds. -/
 noncomputable def witnessProblem : AgencyProblem where

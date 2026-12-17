@@ -170,7 +170,7 @@ does not claim.
   error `0` with out-of-sample mean squared error `400` gives
   degradation `400`. A perfect fit where the parameters were chosen
   says nothing, by itself, about held-out records.
-* `cited_validation_legs`: landed legs cited whole -- settlement
+* `cited_validation_legs_beside_headline`: landed legs cited whole -- settlement
   reading reports alone and enough yes reports being accepted
   (Stage 532); capital income in proportion to ownership and total
   wealth as labour income plus profit (Stage 250); par claims above
@@ -210,6 +210,12 @@ worst-case margin; gap error; and all four NEGATIVEs.
 `OwnershipDistribution` (Stage 250), `FinancingClaims`, cited as
 proved there, not re-derived. Neighbouring Milestone 19 stages
 1407--1410 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_validation_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-split, stated-prediction validation
 arithmetic is complete as stated and closes Milestone 19 as a
@@ -893,7 +899,7 @@ being accepted; capital income in proportion to ownership and total wealth as la
 income plus profit; par claims above assets leaving a holder short, net-asset-value
 payment paying exactly the assets, and units at a stated value recovering the amount
 raised. -/
-theorem cited_validation_legs :
+theorem cited_validation_legs_beside_headline :
     (∀ {A : Type*} [Fintype A] {W : Type*} (report : W → A → Bool)
       (k : ℕ) {w₁ : W} {w₂ : W}, report w₁ = report w₂ →
       EvidenceInterface.accept k (report w₁) =
@@ -928,7 +934,7 @@ theorem cited_validation_legs :
   · intro m v hv
     exact FinancingClaims.units_value (m := m) (v := v) hv
 
-#print axioms OutOfSampleEconomicValidation.cited_validation_legs
+#print axioms OutOfSampleEconomicValidation.cited_validation_legs_beside_headline
 
 /-- **Concrete witness.** Calibration `120`, test `80`, overlap `0`, unique `200`;
 output error `20`, benchmark error `60`; investment error `10`; broad share error

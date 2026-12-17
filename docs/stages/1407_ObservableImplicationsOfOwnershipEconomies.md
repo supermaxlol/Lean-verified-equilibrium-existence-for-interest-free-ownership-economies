@@ -152,3 +152,4 @@ mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: `scale_and_units_implication` old zero output ratio leg. New leg needs output nonzero. Ratio times output returns investment.
+Composition OPEN: `cited_observable_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

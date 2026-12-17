@@ -141,3 +141,21 @@ OPEN remainder. OPEN. The witness has one household type. A multi-agent witness 
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+## Priority 4 composition update
+
+Stages 1317, 1321 and 1330 are now imported.
+`composition_1317_1321_1330` applies named theorems of those
+stages at this economy: Stage 1317 `inDomain_ofEndogenous` and
+`projections_roundtrip` at the infinite path conditional on
+coherence of the canonical lift, Stage 1321 `same_tuple_legs`
+at the finite restriction transported to the infinite tuple
+(settlement cash equals investment cash, funding at the
+settlement leg), and Stage 1330
+`endogenous_stationary_converges` for a `DerivedBasin` whose
+paths are this economy's paths. The three structure fields
+`canonical1317`, `deterministic1321` and `convergence1330`
+remain free supplied `Prop` fields and OPEN supplied
+interfaces: the composition does not discharge them, coherence
+of a canonical lift for this path is not derived, and existence
+of a `DerivedBasin` for a general basin path is not derived.
+Label remains PARTIAL.

@@ -133,7 +133,7 @@ and a foreign-exchange reserve absorbs a trade deficit.
   `1` cuts export value from `120` to `40` and turns balance into a
   deficit of `80`, while specialised consumption quantities are
   unchanged. Concentration leaves the balance exposed to one price.
-* `cited_trade_legs`: landed legs cited whole -- imported-hardware
+* `cited_trade_legs_beside_headline`: landed legs cited whole -- imported-hardware
   surplus, least foreign share, home-retained surplus and net
   foreign-exchange condition (Stage 814), productive technology serving
   non-negative demand and the one-good steady stock (Stages 872--877),
@@ -165,6 +165,12 @@ NEGATIVEs.
 (872--877), `EnergyAllocation` (815), cited as proved there, not
 re-derived. Neighbouring Milestone 17 capstone 1401 and Milestone 18
 stages 1403--1406 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_trade_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-economy, two-good trade arithmetic is
 complete as stated. Not yet joined: many goods, economies and factors,
@@ -885,7 +891,7 @@ theorem terms_collapse_NEGATIVE :
 obsolescence and price, least foreign share, home-retained surplus, net
 foreign-exchange condition. Stages 872--877: productive technology and
 one-good stock. Stage 815: bottleneck bounds, non-binding input. -/
-theorem cited_trade_legs {G : Type} [Fintype G] :
+theorem cited_trade_legs_beside_headline {G : Type} [Fintype G] :
     (∀ p : ℝ, ∀ o : ℝ, ∀ δ : ℝ, ∀ δ' : ℝ, ∀ c : ℝ, ∀ c' : ℝ,
       0 ≤ c → 0 ≤ δ' → δ ≤ δ' → c ≤ c' →
       ImportedCapital.m p o δ' c' ≤ ImportedCapital.m p o δ c) ∧
@@ -942,7 +948,7 @@ theorem cited_trade_legs {G : Type} [Fintype G] :
     exact EnergyAllocation.more_energy_useless (H := H) (Eg := Eg)
       (Eg' := Eg') (e := e) (C := C) (N := N) (Dm := Dm) he hb h
 
-#print axioms InternationalTradeAndSpecialisation.cited_trade_legs
+#print axioms InternationalTradeAndSpecialisation.cited_trade_legs_beside_headline
 
 /-- **Concrete witness.** Opportunity costs `1 / 2` and `2`; specialised
 outputs use all labour; home consumption `60`, `30` and foreign `40`,

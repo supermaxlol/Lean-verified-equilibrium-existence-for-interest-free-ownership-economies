@@ -92,7 +92,7 @@ intermediaries.
 * `entry_destroys_incumbent_NEGATIVE` (NEGATIVE): entry past the zero-profit count turns
   excess strictly negative, incumbents viable before entry unviable after it; and at tied
   net returns every allocation is saver-optimal -- the mix is not pinned.
-* `cited_competition_legs`: landed legs cited whole --
+* `cited_competition_legs_beside_headline`: landed legs cited whole --
   `ComputeOperatorEntryExit.entry_lowers_price`, `entry_can_cause_exit`, `hysteresis_band`
   (1157), `EndogenousComputeSubscriptions.subscriptions_cannot_exceed_saving` (1207),
   `HouseholdPortfolioComputeEquilibrium.corner_characterisation`.
@@ -118,6 +118,12 @@ and shortfall, reserve funding and dissipation, and all three NEGATIVEs.
 `HouseholdPortfolioComputeEquilibrium`, cited as proved there, not re-derived. Stages 1158--
 1163, 1208--1216, Stage 1166 and the Stage 1351 draft are prose-cited only, not imported;
 neighbouring Milestone 14 stages 1382--1385 likewise.
+
+
+**Composition OPEN.** The imported legs in `cited_competition_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The restricted class is complete as stated: one finite pool, two
 instruments, homogeneous intermediaries, linear returns, real-valued entry count. Not yet
@@ -987,7 +993,7 @@ can push an incumbent below its exit threshold, with a hysteresis band
 between salvage and entry cost (Stage 1157); subscriptions cannot exceed
 the saving backing them (Stage 1207); corner portfolio allocation under a
 dominant return (`corner_characterisation`). -/
-theorem cited_competition_legs {J ι : Type*} [Fintype J] [Fintype ι]
+theorem cited_competition_legs_beside_headline {J ι : Type*} [Fintype J] [Fintype ι]
     [DecidableEq J] {F S : J → ℝ} {T : ℕ} {j : J}
     (hSF : S j < F j) (hT : 0 < T) {M : ℝ} (hM : 0 < M)
     {s capj : ℝ} (hs : 0 < s) (hcap : 0 < capj)
@@ -1042,7 +1048,7 @@ theorem cited_competition_legs {J ι : Type*} [Fintype J] [Fintype ι]
   · exact HouseholdPortfolioComputeEquilibrium.corner_characterisation
       (Rg := Rg) (Rc := Rc) (F := Fp) (repG := repG) (repC := repC)
 
-#print axioms CompetitiveOwnershipFinanceEquilibrium.cited_competition_legs
+#print axioms CompetitiveOwnershipFinanceEquilibrium.cited_competition_legs_beside_headline
 
 /-- **Non-vacuity witness.** Every headline quantity at the witness
 numbers, headline hypotheses discharged in the statement: ownership

@@ -115,7 +115,7 @@ output with falling labour input, and full hand-to-mouth consumption.
   transitory shocks are always smoothed in aggregate is false, and
   investment under the accelerator can fall while output is still
   above trend, so procyclical levels do not imply procyclical changes.
-* `cited_fluctuation_legs`: landed legs cited whole -- the Solow steady
+* `cited_fluctuation_legs_beside_headline`: landed legs cited whole -- the Solow steady
   state is a fixed point approached from below and above (Stage 951);
   debt shortfall is positive exactly in default states and ownership
   claims do not default (Stage 807); aggregate labour supply is
@@ -147,6 +147,12 @@ smoothing bounds in the hand-to-mouth share, and all three NEGATIVEs.
 `LabourAggregate` (1004), cited as proved there, not re-derived.
 Neighbouring stages 1390--1391 and Milestone 16 stages 1393--1396 are
 prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_fluctuation_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The accounting layer is complete as stated; the
 restricted layer is complete for the linear one-shock model with supplied
@@ -852,7 +858,7 @@ the debt split exhausts revenue, and ownership claims do not
 default (Stage 807); aggregate labour supply is monotone in the
 wage and bounded between zero and total population weight
 (Stage 1004). -/
-theorem cited_fluctuation_legs {ι S : Type*} [Fintype ι]
+theorem cited_fluctuation_legs_beside_headline {ι S : Type*} [Fintype ι]
     [Fintype S]
     {α A δ s : ℝ} (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hs : 0 < s)
@@ -893,7 +899,7 @@ theorem cited_fluctuation_legs {ι S : Type*} [Fintype ι]
     LabourAggregate.Lsup_bounds (μ := μ) (m := m) (φ := φ)
       hμ hm hφ hw⟩
 
-#print axioms AggregateEconomicFluctuations.cited_fluctuation_legs
+#print axioms AggregateEconomicFluctuations.cited_fluctuation_legs_beside_headline
 
 /-- **Non-vacuity witness.** Every headline quantity at the witness
 numbers, headline hypotheses discharged in the statement:

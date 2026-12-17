@@ -10,10 +10,24 @@ import ESCBookBudgetDynamics
 /-!
 # Heterogeneity, entry/exit and ESC match (Stage 1777)
 
-Integrated in v2.34. Residual 9, stage 1777. This file
-imports Stage 1770 for the bridge theorem at the end.
-The discipline below is stated locally; re-stating it on
-that tuple is OPEN.
+Integrated in v2.34. Residual 9 of
+`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1777. Stage 1770
+is imported, and `canonical_tuple_active_sector_esc` states
+the active set, sector allocation and ESC conclusions at the
+canonical tuple itself, applying Stage 1770
+`equilibrium_derived_coordinates`. The entry, exit and ESC
+quantity legs below are still stated locally.
+Identification of the local firm population with the canonical
+tuple is OPEN: the local population carries productivity,
+fixed cost, capacity, entry cost and salvage per firm, while
+Stage 1770 primitives carry only entry cost and sector
+technology per sector, with no productivity, fixed cost,
+capacity or salvage field, and its active set is a boolean
+coordinate constrained by entry cost against claim-price-valued
+sector technology, not the free-entry finset derived here.
+`canonical_tuple_bridge` additionally records Stage 1770's
+strong joint equilibrium witness as non-vacuity only; it does
+not identify the local headline with that tuple.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
 firm population `P` of Stage 1368 (productivity, fixed cost,
@@ -60,7 +74,8 @@ exclusion) is not decided by this draft.
 | `activeSet`, `entrySet`, `staySet` and their uniqueness | Derived by definition from primitives and prices |
 | Free-entry sign conditions, entry ⊆ active ⊆ stay hysteresis inclusions, price monotonicity of the entry set | Derived in-proof |
 | `activeCapacity`, `inputRequirement`, `escQuantities` and the ESC budget-line match | Derived by construction; receipts/wages via Stage 1252 `budget_lines_derived` |
-| Clearing-price existence; market clearing at the entry set; salvage/exit feeding ownership/issuance; ESC solvency policy; canonical-tuple identification | Not claimed; PARTIAL residual (kill criterion) |
+| Active set, sector allocation and ESC conclusions at the Stage 1770 tuple | Derived there, composing Stage 1770 |
+| Clearing-price existence; market clearing at the entry set; salvage/exit feeding ownership/issuance; ESC solvency policy; identification of the local population with the canonical tuple | Not claimed; PARTIAL residual, OPEN for the field mismatch stated above |
 
 **NEGATIVE.** Productivity alone does not select: two firms of
 equal productivity and capacity with different fixed costs are
@@ -367,6 +382,33 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Active set, sector allocation and ESC at the Stage
+1770 canonical tuple.** At any Stage 1770 joint equilibrium,
+at every date a sector is active exactly when its entry cost
+is covered by claim-price-valued sector technology, sector
+allocations are non-negative and sum to productive capital,
+and ESC liabilities equal productive plus compute capital.
+This applies Stage 1770 `equilibrium_derived_coordinates` for
+the ESC leg; the free-entry set of this stage is not thereby
+identified with the canonical active coordinate. -/
+theorem canonical_tuple_active_sector_esc
+    {I G J : Type*} [Fintype I] [Fintype G] [Fintype J]
+    {par : CanonicalJointTuple.Primitives I J}
+    {z : ℕ → CanonicalJointTuple.JointState I G J}
+    (h : CanonicalJointTuple.JointEquilibrium par z) (t : ℕ) :
+    (∀ j, (z t).active j = true
+      ↔ par.entryCost j ≤ (z t).ph * par.sectorTech j) ∧
+    (∀ j, 0 ≤ (z t).sector j) ∧
+    ∑ j, (z t).sector j = (z t).K ∧
+    (z t).escLiabilities = (z t).K + (z t).Kc := by
+  obtain ⟨-, -, -, -, hesc, -⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates h t
+  exact ⟨(h.date t).active_iff, (h.date t).sector_nonneg,
+    (h.date t).sector_sum, hesc⟩
+
+#print axioms
+  HeterogeneityEntryExitESC.canonical_tuple_active_sector_esc
 
 end HeterogeneityEntryExitESC
 

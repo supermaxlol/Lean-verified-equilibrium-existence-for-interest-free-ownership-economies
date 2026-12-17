@@ -93,7 +93,7 @@ quality is in the formulas, not asserted around them.
   funding value from `4` to `6` but funds only half the pool and rejects
   good projects with probability `1 / 8`, where pooling funds everyone.
   Precision buys value with access.
-* `cited_screening_legs`: landed legs cited whole --
+* `cited_screening_legs_beside_headline`: landed legs cited whole --
   `Screening.ps_no_selection`, `Screening.safe_exits_first`,
   `EvidenceCost.least_audit`, `OptimalAudit.budget_short`,
   `CostlyVerification.lnet_mono`.
@@ -123,6 +123,12 @@ NEGATIVEs.
 `CostlyVerification` (`lnet_mono`), cited as proved there, not re-derived.
 Neighbouring Milestone 14 stages are drafted in parallel, prose-cited only,
 not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_screening_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-type symmetric-signal pool and one diversion
 margin are complete as stated. Not yet joined: many types and asymmetric or
@@ -973,7 +979,7 @@ theorem monitoring_limits_NEGATIVE {m : ScreeningProblem}
 safe type exits first; the least deterring audit rate is gain over penalty;
 a short audit budget leaves some claim under-checked; lender net receipts
 rise with payments and a smaller verification set. -/
-theorem cited_screening_legs {Ω ι S : Type*} [Fintype Ω] [Fintype S]
+theorem cited_screening_legs_beside_headline {Ω ι S : Type*} [Fintype Ω] [Fintype S]
     (π π' : Ω → ℝ) (y : Ω → ℝ) (θ μ u0 Rr : ℝ)
     (hπ : ∀ ω : Ω, 0 ≤ π ω) (h1 : ∑ ω, π ω = 1) (hμ : Screening.Ex π y = μ)
     (hμ' : Screening.Ex π' y = μ) (hsafe : u0 ≤ max (μ - Rr) 0)
@@ -1001,7 +1007,7 @@ theorem cited_screening_legs {Ω ι S : Type*} [Fintype Ω] [Fintype S]
   · exact CostlyVerification.lnet_mono (S := S) πS hπS
       cVer hcVer r r' V V' hr hV
 
-#print axioms FinancialScreeningAndMonitoring.cited_screening_legs
+#print axioms FinancialScreeningAndMonitoring.cited_screening_legs_beside_headline
 
 /-- Concrete witness: prior `1 / 2`, good value `20`, bad value `-12`, precision
 `3 / 4`, screening cost `1`, diversion gain `6`, penalty `12`, diversion

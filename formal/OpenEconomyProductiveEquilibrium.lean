@@ -127,7 +127,7 @@ not solved for.
   `120` home exceeds it by `40` and leaves retained profit `80` against a
   domestic share of `120`. Cross-ownership entitles a share of profit, not
   a fixed payment beyond it.
-* `cited_open_economy_legs`: landed legs cited whole -- the least foreign
+* `cited_open_economy_legs_beside_headline`: landed legs cited whole -- the least foreign
   share, home-retained surplus and net foreign-exchange condition for
   imported hardware (Stage 814), money's price return and real wealth
   identity (`EndogenousMoney`), and units at a stated value recovering the
@@ -157,6 +157,12 @@ retained profit in each economy, and all four NEGATIVEs.
 **Built on.** `ImportedCapital` (Stage 814), `EndogenousMoney`,
 `FinancingClaims`, cited as proved there, not re-derived. Neighbouring
 Milestone 18 stages 1402--1405 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_open_economy_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-economy, one-period joint arithmetic is
 complete as stated, and it closes Milestone 18 as a checked set of joint
@@ -865,7 +871,7 @@ theorem entitlement_beyond_profit_NEGATIVE : (shareValueOf (2 / 5) 200 = 80) ∧
 and net foreign-exchange condition for imported hardware; money's price
 return and real wealth identity; units at a stated value recovering the
 amount raised, and par claims above assets leaving a holder short. -/
-theorem cited_open_economy_legs : (∀ (p : ℝ), ∀ (o : ℝ), ∀ (δ : ℝ), ∀ (c : ℝ),
+theorem cited_open_economy_legs_beside_headline : (∀ (p : ℝ), ∀ (o : ℝ), ∀ (δ : ℝ), ∀ (c : ℝ),
       ∀ (T : ℝ), 0 < ImportedCapital.m p o δ c → c / T / ImportedCapital.m p o δ c *
             ImportedCapital.m p o δ c = c / T ∧ (c / T / ImportedCapital.m p o δ c ≤ 1 ↔
           c / T ≤ ImportedCapital.m p o δ c)) ∧
@@ -902,7 +908,7 @@ theorem cited_open_economy_legs : (∀ (p : ℝ), ∀ (o : ℝ), ∀ (δ : ℝ),
     exact FinancingClaims.par_trilemma (ι := ι) s D pay A
       hpay hshort
 
-#print axioms OpenEconomyProductiveEquilibrium.cited_open_economy_legs
+#print axioms OpenEconomyProductiveEquilibrium.cited_open_economy_legs_beside_headline
 
 /-- **Concrete witness.** Parity and nominal rate `4`, real rate `1`; home
 trade balance `25`, foreign `-25`, both goods gaps `0`; capital balance

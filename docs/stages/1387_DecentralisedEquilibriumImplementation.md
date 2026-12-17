@@ -16,7 +16,7 @@ Stage 320); complete-markets log equilibrium is pure
 ownership (`EquityImplementsAD.shares_sum`,
 `equity_equilibrium`, Stage 266) — the last two modules
 grep-verified in `formal/`, cited whole in
-`cited_implementation_legs`; Stages 1002/1119/1026
+`cited_implementation_legs_beside_headline`; Stages 1002/1119/1026
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
 no repo edits or commits. Neighbouring stages 1388–1391
 prose-cited only, not imported.
@@ -145,3 +145,4 @@ clean token audit (no sorry/admit, no lambda variable,
 no tool mentions). Line count recorded in handoff.
 
 Fix note. `headline_witness` applies `decentralised_equilibrium_implementation` and proves implementation at the witness economy. `headline_NEGATIVE` drops the Pigouvian price. Status stays PARTIAL. OPEN: decentralised price formation.
+Composition OPEN: `cited_implementation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

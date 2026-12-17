@@ -93,7 +93,7 @@ grand worth.
   profitable for the entrant -- symmetric payoff above standalone value plus entry
   cost -- while strictly lowering each incumbent's payoff below the pair payoff.
   Private entry gain does not preserve incumbent payoff or stability.
-* `cited_coalition_legs`: landed legs cited whole -- the Nash split is best,
+* `cited_coalition_legs_beside_headline`: landed legs cited whole -- the Nash split is best,
   individually rational and outside-option responsive (Stage 1082); core
   allocations are efficient with every coalition paid at least its worth, and
   stability here is core membership; entry lowers price, can cause exit, and
@@ -118,6 +118,12 @@ sign, the price fall and incumbent revenue loss, and all three NEGATIVEs.
 `ComputeOperatorEntryExit` (1157), cited as proved there, not re-derived.
 Neighbouring Milestone 15 stages 1387--1389 and Stage 1391 are prose-cited only,
 not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_coalition_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The general blocking layer is complete as stated for finite
 coalition games with transferable payoff; the restricted layer is complete for
@@ -661,7 +667,7 @@ least its worth, and stability here is exactly core membership; entry
 lowers the full-regime price, can push an incumbent below its exit
 threshold, and sunk entry cost against salvage opens the hysteresis
 band (Stage 1157). -/
-theorem cited_coalition_legs {ι J : Type*} [Fintype ι] [DecidableEq ι]
+theorem cited_coalition_legs_beside_headline {ι J : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype J] [DecidableEq J] {F S : J → ℝ} {T : ℕ} {j : J}
     (hSF : S j < F j) (hT : 0 < T) {M : ℝ} (hM : 0 < M)
     {s capj : ℝ} (hs : 0 < s) (hcap : 0 < capj)
@@ -694,7 +700,7 @@ theorem cited_coalition_legs {ι J : Type*} [Fintype ι] [DecidableEq ι]
   rw [OwnershipFundCore.isInCore_iff_forall_finset]
   exact (stable_iff_no_blocking v x).1
 
-#print axioms CoalitionStabilityAndMarketEntry.cited_coalition_legs
+#print axioms CoalitionStabilityAndMarketEntry.cited_coalition_legs_beside_headline
 
 /-- **Non-vacuity witness.** Every headline quantity at the witness
 numbers, headline hypotheses discharged in the statement: the witness

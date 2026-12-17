@@ -177,7 +177,7 @@ NEGATIVEs mark where a single-criterion reading breaks.
   and downtime equal to total hours leaves uptime share `0`.
   Redundancy at stated numbers is not survival under common
   compromise.
-* `cited_operational_legs`: landed legs cited whole --
+* `cited_operational_legs_beside_headline`: landed legs cited whole --
   recognition needing its quorum, recognition without truth,
   late reports inadmissible, and honest-quorum truth (Stage
   1062); independent all-wrong probability and the
@@ -226,6 +226,12 @@ and all four NEGATIVEs.
 1053), `HonestClaims` (Stage 513), cited as proved there, not
 re-derived. Neighbouring stages 1410, 1411, 1412, 1413, 1415
 and 1416 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_operational_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The one-operation, one-adversarial-load
 integrity arithmetic is complete as stated. Not yet joined:
@@ -870,7 +876,7 @@ truth, late reports inadmissible, and honest-quorum truth; independent all-wrong
 probability and the common-error floor; least-cost deterrence and the
 short-budget boundary; exaggeration gaining at most the exaggerated amount and
 truthful filing optimal. -/
-theorem cited_operational_legs :
+theorem cited_operational_legs_beside_headline :
     (∀ {A : Type*} {K : Type*} {auth : Finset A} {k : ℕ}
       {w : ℕ} {t : ℕ} {r : A → Bool}
       {e : EscPrimitives.Event K},
@@ -947,7 +953,7 @@ theorem cited_operational_legs :
     exact @HonestClaims.truthful a F P O m N l d ha0 ha1 hF hP hN
       hl hd hx hpos
 
-#print axioms OperationalIntegrityAndAdversarialResilience.cited_operational_legs
+#print axioms OperationalIntegrityAndAdversarialResilience.cited_operational_legs_beside_headline
 
 /-- **Concrete witness.** Attesters `9`, quorum `5`, dishonest `2`, audit budget
 `400`, cost per check `10`, claims `40`, checked `30`, fraud gain `200`, penalty

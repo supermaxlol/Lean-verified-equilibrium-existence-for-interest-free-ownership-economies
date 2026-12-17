@@ -64,7 +64,7 @@ unit cost (Stage 1370).
   into scarcity rent (1369 × 1370 join).
 - `equilibrium_package`: all of the above under one
   hypothesis set for the same demand curve.
-- `cited_existence_legs`:
+- `cited_existence_legs_beside_headline`:
   `ProductionEconomy.equilibrium_exists`,
   `CorrProductionEconomy.equilibrium_exists`,
   `ArrowDebreu.Economy.competitive_equilibrium /
@@ -129,7 +129,7 @@ empirical number.
 CI risk: stage is integrated, integrated in v2.32; no local
 oleans, so the integration build and axiom harvest are the
 first full compiler check. Main risks: the cited-bundle
-restatements in `cited_existence_legs` matching sources
+restatements in `cited_existence_legs_beside_headline` matching sources
 exactly (especially `competitive_equilibrium` with qualified
 `GEOverlap.priceSimplex` / `MaximumTheorem.val` /
 `ArrowDebreu.budgetU (S := S)`), `intermediate_value_Icc'`
@@ -142,3 +142,4 @@ projection reductions stated as `rfl` haves, and the witness
 `norm_num` over `max`/`min` in the Leontief definitions.
 
 Fix note. `headline_witness` applies `equilibrium_package` at the witness economy. `headline_NEGATIVE` drops the productivity gap. Status stays PARTIAL. OPEN: equilibrium selection across technology classes.
+Composition OPEN: `cited_existence_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

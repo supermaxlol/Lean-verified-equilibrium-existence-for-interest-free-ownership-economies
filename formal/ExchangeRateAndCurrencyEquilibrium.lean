@@ -112,7 +112,7 @@ a band around it are stated rates, not outcomes.
   `3` does not contain a market rate of `7 / 2`; the breach above the upper
   bound is `3 / 10` and the deviation from the peg is `1 / 2`. An announced
   band is not a market outcome.
-* `cited_currency_legs`: landed legs cited whole -- the imported-hardware
+* `cited_currency_legs_beside_headline`: landed legs cited whole -- the imported-hardware
   surplus, least foreign share, home-retained surplus and net foreign-exchange
   condition (Stage 814), money's price return and real wealth identity
   (`EndogenousMoney`), and reserve cover exactly at capacity reaching the
@@ -139,6 +139,12 @@ cover, and all four NEGATIVEs.
 **Built on.** `ImportedCapital` (Stage 814), `EndogenousMoney`,
 `ReserveChoice`, cited as proved there, not re-derived. Neighbouring Milestone
 18 stages 1402 and 1404--1406 are prose-cited only, not imported.
+
+
+**Composition OPEN.** The imported legs in `cited_currency_legs_beside_headline` are stated beside
+the headline and are not used in its proof. Joining those legs into
+the headline at shared objects is OPEN. The headline stands as a
+PARTIAL result on its own stated objects only.
 
 **Status: PARTIAL.** The two-currency arithmetic is complete as stated. Not
 yet joined: currency demand derived from households, firms and portfolios
@@ -893,7 +899,7 @@ theorem band_breach_NEGATIVE :
 obsolescence and price, least foreign share, home-retained surplus, net
 foreign-exchange condition. Money's price return and real wealth identity.
 Reserve cover exactly at capacity reaching the largest claim. -/
-theorem cited_currency_legs :
+theorem cited_currency_legs_beside_headline :
     (∀ (p : ℝ), ∀ (o : ℝ), ∀ (δ : ℝ), ∀ (δ' : ℝ),
       ∀ (c : ℝ), ∀ (c' : ℝ),
       0 ≤ c → 0 ≤ δ' → δ ≤ δ' → c ≤ c' →
@@ -952,7 +958,7 @@ theorem cited_currency_legs :
     exact ReserveChoice.covers_iff (Lmax := Lmax)
       (C := C) (T := T) hT hL
 
-#print axioms ExchangeRateAndCurrencyEquilibrium.cited_currency_legs
+#print axioms ExchangeRateAndCurrencyEquilibrium.cited_currency_legs_beside_headline
 
 /-- **Concrete witness.** Parity `3` at price levels `120` and `40`, nominal and
 real rates `3` and `1`; home excess demand `0`, foreign `20`; balance `22`

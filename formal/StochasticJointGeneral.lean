@@ -7,15 +7,30 @@ import CanonicalJointTuple
 import StochasticWorkerOwnerGEPartialDepreciation
 import UnequalPatienceComputeGE
 import LucasTransversality
+import CanonicalJointTuple
+import DatedJointExistence
 
 /-!
 # Stochastic joint, general parameters (Stage 1779)
 
-Integrated in v2.34. Residual 4, stage 1779. This file
-imports Stage 1770 for the bridge theorem at the end.
-The degenerate restriction below is proved for the derived
-objects themselves; restriction to that tuple is OPEN.
-Legs from Stages 1697--1699, 1705, 1720 are recomposed
+Integrated in v2.34. Residual 4 of
+`RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1779. Stages
+1770 and 1771 are imported, and
+`deterministic_restriction_targets` states the two
+deterministic objects a degenerate restriction would have to
+land on: a Stage 1770 canonical joint equilibrium, from
+`witness_equilibrium`, with its derived ballot and saving
+coordinates, and a Stage 1771 dated joint equilibrium at
+given primitives, from `dated_joint_existence_PARTIAL`. The
+degenerate restriction below is still proved for the derived
+stochastic objects themselves. Identification of the
+stochastic economy with either deterministic tuple is OPEN:
+the stochastic state is indexed by histories, which neither
+deterministic tuple has, its capital, labour and consumption
+paths are supplied fields of the base structure, and no
+measurable selection or history-contingent fixed point in the
+base derives them.
+Legs from Stages 1697--1699, 1705 and 1720 are recomposed
 here from the published base, not imported.
 
 **Canonical discipline.** Primitives (supplied, legitimately): the
@@ -74,7 +89,8 @@ draft; the audit recommendation is deterministic core first.
 | Degenerate restriction of `shareAt` and output | Derived in-proof |
 | Aggregate patience between type bounds | Derived (Stage 1181) |
 | CRRA supergradient `c ^ (-σ)` support, all `σ ≠ 1` | Derived (Stage 297) |
-| Joint fixed point deriving paths/successors/prices; tuple identification; `σ = 1` log case in-equilibrium | Not claimed; PARTIAL residual (kill criterion) |
+| Deterministic restriction targets at Stages 1770 and 1771 | Derived there, composing both stages |
+| Joint fixed point deriving paths/successors/prices; identification of the stochastic economy with either deterministic tuple; `σ = 1` log case in-equilibrium | Not claimed; PARTIAL residual, OPEN for the history-index mismatch stated above |
 
 **NEGATIVE.** The constant share `α * β` is false at general
 partial depreciation: `shareAt ≠ α * β` whenever `β < 1` and
@@ -89,9 +105,10 @@ is `5 / 8`; at `σ = 2, c = 1` the supergradient is `1`.
 
 **Status: PARTIAL. General-`δ` history-contingent legs,
 degenerate restriction, heterogeneous-patience aggregation and
-general-`σ` supergradient proved on their named objects; the
-stochastic joint fixed point and tuple identification not
-claimed.**
+general-`σ` supergradient proved on their named objects, with
+the deterministic restriction targets stated at Stages 1770
+and 1771; the stochastic joint fixed point and identification
+with either deterministic tuple not claimed, OPEN above.**
 -/
 
 namespace StochasticJointGeneral
@@ -285,6 +302,52 @@ theorem canonical_tuple_bridge :
       CanonicalJointTuple.witnessPrimitives
       (fun _ => CanonicalJointTuple.witnessState (1 / 2)) :=
   CanonicalJointTuple.witness_strong_equilibrium
+
+/-- **Deterministic restriction targets, Stages 1770 and
+1771.** There is a Stage 1770 canonical joint equilibrium at
+the witness primitives, with ballot equal to shares and saving
+fractions at the normalisation level at every date, by Stage
+1770 `witness_equilibrium` and
+`equilibrium_derived_coordinates`; and at any Stage 1771
+primitives satisfying the named sign and endowment conditions
+there is a Stage 1771 dated joint equilibrium with derived
+saving fractions, ballot and positive capital, by Stage 1771
+`dated_joint_existence_PARTIAL`. These are the deterministic
+objects a degenerate restriction would land on. No
+identification of the stochastic economy with either object
+is claimed. -/
+theorem deterministic_restriction_targets
+    {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+    [Nonempty I]
+    (par : DatedJointExistence.Primitives I κ J)
+    (hβ : ∀ i, 0 < par.β i) (hA : 0 < par.A) (hα : 0 < par.α)
+    (hδ : par.δ ≤ 1) (hK0 : 0 < par.K0)
+    (hx0 : ∀ i, 0 < par.x0 i) (hx0sum : (∑ i, par.x0 i) = 1) :
+    (∃ z : ℕ → CanonicalJointTuple.JointState (Fin 1) (Fin 1)
+        (Fin 1),
+      CanonicalJointTuple.JointEquilibrium
+          CanonicalJointTuple.witnessPrimitives z ∧
+        ∀ t, (z t).ballot = (z t).x ∧
+          ∑ i, (z t).kappaS i
+            = CanonicalJointTuple.witnessPrimitives.kappaNorm) ∧
+    ∃ z : ℕ → DatedJointExistence.JointState I κ J,
+      DatedJointExistence.JointEquilibrium par z ∧
+        (∀ t, (z t).kappa = par.β) ∧
+        (∀ t, (z t).ballot = (z t).x) ∧
+        (∀ t, 0 < (z t).K) := by
+  obtain ⟨z, hz, -, hkappa, hballot, -, hKpos⟩ :=
+    DatedJointExistence.dated_joint_existence_PARTIAL par hβ hA
+      hα hδ hK0 hx0 hx0sum
+  refine ⟨⟨fun _ => CanonicalJointTuple.witnessState 1,
+    CanonicalJointTuple.witness_equilibrium one_pos, fun t => ?_⟩,
+    z, hz, hkappa, hballot, hKpos⟩
+  obtain ⟨-, -, hb, -, -, hs⟩ :=
+    CanonicalJointTuple.equilibrium_derived_coordinates
+      (CanonicalJointTuple.witness_equilibrium one_pos) t
+  exact ⟨hb, hs⟩
+
+#print axioms
+  StochasticJointGeneral.deterministic_restriction_targets
 
 end StochasticJointGeneral
 
