@@ -1360,4 +1360,10 @@ Removed or renamed declaration names against v2.33 main (330):
 - Stage 1804 PARTIAL canonical bridge on explicit simplex, zero-omega and positive-capacity domains; s_eq, contestability, entry-capacity, esc legacy and successor-base obstructions iff-characterised.
 - Stage 1805 PARTIAL firm entry contestability; sector CS exact condition, earned floor and uniform floor under named issuance intensity. General firm optimisation OPEN.
 - Stage 1806 PARTIAL viability, boundedness/TVC separation, restricted Strong legs and residual recount. Counts unchanged 0 / 2 / 10; no closed-conditional upgrade.
-- Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI verdict still required before any release claim.
+- Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axioms only, no errors, no sorryAx.
+
+## Stages 1807-1809 survivor dependency round
+
+- Stage 1807 PARTIAL restated Strong target on Stage 1803 economy: esc stock-flow base, successor claim accounting, s_eq gap iff, homogeneous condition. Legacy s_eq and escAssets identification fail at witness; general Strong existence OPEN.
+- Stage 1808 PARTIAL firm and contestability: labour absent production makes interior hours non-optimal, wage equals MPL only restricted cases, investment split not return-equalising, uniform floor from derived bounds under named intensity. General firm optimisation OPEN.
+- Stage 1809 PARTIAL Euler, governance and TVC on Stage 1803 successor path: FOC identities, Euler iff income-growth condition and NEGATIVE at witness, ballot-weighted income, governance feedback NEGATIVE, TVC from named bounds and beta-one NEGATIVE. Counts unchanged 0 / 2 / 10; no closed-conditional upgrade.
