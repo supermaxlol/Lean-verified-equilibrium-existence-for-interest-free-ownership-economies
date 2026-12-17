@@ -15,6 +15,7 @@ postIssuanceShares ph 1 (kappa_i * m_i) x.
 Saving rate no longer doubles as ownership weight.
 Omega allocates new issuance only. Lam mixing remains survivor.
 Stage 1793 adds production, invK and successor legs.
+Stage 1798 obstruction atlas. Dated floor changed level to rate.
 
 ## Stages 1782 to 1784, corrected saving leg adopted
 
