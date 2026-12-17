@@ -332,7 +332,7 @@ theorem deterministic_restriction_targets
             = CanonicalJointTuple.witnessPrimitives.kappaNorm) ∧
     ∃ z : ℕ → DatedJointExistence.JointState I κ J,
       DatedJointExistence.JointEquilibrium par z ∧
-        (∀ t, (z t).kappa = par.β) ∧
+        (∀ t, (z t).kappa = DatedJointExistence.focKappa par) ∧
         (∀ t, (z t).ballot = (z t).x) ∧
         (∀ t, 0 < (z t).K) := by
   obtain ⟨z, hz, -, hkappa, hballot, -, hKpos⟩ :=

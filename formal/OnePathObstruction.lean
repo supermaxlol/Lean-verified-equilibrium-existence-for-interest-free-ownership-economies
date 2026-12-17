@@ -18,12 +18,10 @@ with no supplied outcomes. This stage proves the first exact
 obstruction to identifying the existing objects, instead of
 conjoining legs about unidentified tuples.
 
-**Kappa conflict.** The Stage 1771 dated leg sets the saving
-fraction `kappa = beta`. The Stage 1770 strong optimality leg
-sets `kappaS = beta / (1 + beta)`, the log-utility first-order
-value. For patience in `(0, 1)` no coordinate satisfies both.
-Identification therefore needs a listed statement change in one
-leg (Stage 1786 decision), not a bridge theorem.
+**Kappa conflict, resolved Stage 1786.** Former dated leg
+`kappa = beta` conflicted with optimality
+`kappaS = beta / (1 + beta)`. Shehzad adopted FOC kappa;
+dated leg now agrees. Conflict NEGATIVE retained as numbers.
 
 **Sector obstruction.** On the Stage 1771 witness path the
 translated sector allocations sum to capacity `1 / 4`, not to
@@ -64,8 +62,8 @@ theorem kappa_boundary_agree :
 /-- **Headline PARTIAL.** The dated witness path exists with the
 corrected successor leg at every date, a strong canonical path
 exists at its witness primitives, yet the dated path translation
-fails the canonical sector-sum leg at date `0` and its kappa
-coordinate cannot satisfy the strong optimality first-order leg.
+fails the canonical sector-sum leg at date `0`; kappa now
+satisfies FOC leg after Stage 1786 adoption.
 One-path identification is therefore not yet proved; it is
 obstructed exactly as stated. -/
 theorem one_path_obstruction_PARTIAL :
@@ -81,7 +79,7 @@ theorem one_path_obstruction_PARTIAL :
           = (DatedJointExistence.toCanonical
             DatedJointExistence.witnessPar (fun _ => 0)
             (fun _ => 1) (z 0)).K) ∧
-      (z 0).kappa 0 ≠ (1 / 2 : ℝ) / (1 + 1 / 2)) ∧
+      (z 0).kappa 0 = (1 / 2 : ℝ) / (1 + 1 / 2)) ∧
     (∃ z : ℕ → CanonicalJointTuple.JointState (Fin 1) (Fin 1)
         (Fin 1),
       CanonicalJointTuple.StrongJointEquilibrium
@@ -92,7 +90,8 @@ theorem one_path_obstruction_PARTIAL :
   have hK : (z 0).K = 1 := hz.2.2.2.1
   have hsector : (z 0).sector = DatedJointExistence.witnessPar.cap :=
     hlegs.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-  have hkappa : (z 0).kappa = DatedJointExistence.witnessPar.β :=
+  have hkappa : (z 0).kappa
+      = DatedJointExistence.focKappa DatedJointExistence.witnessPar :=
     hlegs.2.2.2.2.1
   refine ⟨⟨z, hz, hcorr, ?_, ?_⟩,
     ⟨fun _ => CanonicalJointTuple.witnessState (1 / 2),
@@ -100,10 +99,9 @@ theorem one_path_obstruction_PARTIAL :
   · show ¬ (∑ j, (z 0).sector j = (z 0).K)
     rw [hsector, hK]
     norm_num [DatedJointExistence.witnessPar]
-  · have hbeta : (z 0).kappa 0 = 1 / 2 := by
-      rw [hkappa]; rfl
-    rw [hbeta]
-    exact kappa_conflict_NEGATIVE (by norm_num) (by norm_num)
+  · rw [hkappa]
+    norm_num [DatedJointExistence.focKappa,
+      DatedJointExistence.witnessPar]
 
 /-- **Witness.** Headline applied: both existences and both
 obstructions at the concrete witness primitives. -/
@@ -112,7 +110,7 @@ theorem one_path_obstruction_witness :
         (Fin 1),
       DatedJointExistence.JointEquilibrium
         DatedJointExistence.witnessPar z ∧
-      (z 0).kappa 0 ≠ (1 / 2 : ℝ) / (1 + 1 / 2)) :=
+      (z 0).kappa 0 = (1 / 2 : ℝ) / (1 + 1 / 2)) :=
   ⟨one_path_obstruction_PARTIAL.1.choose,
     one_path_obstruction_PARTIAL.1.choose_spec.1,
     one_path_obstruction_PARTIAL.1.choose_spec.2.2.2⟩

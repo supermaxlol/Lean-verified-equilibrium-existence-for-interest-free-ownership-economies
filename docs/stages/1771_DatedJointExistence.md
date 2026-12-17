@@ -23,7 +23,7 @@ iterating the successor map the predicate itself imposes: capital
 accumulates at the dated derived saving share `sOf` (the Stage
 1117/1177 share form at distribution-weighted aggregate patience),
 ownership shares move by the Stage 909 saving step at the derived
-fractions `kappa = β`, and every other coordinate (`s`, `kappa`,
+fractions `kappa = β / (1 + β)`, and every other coordinate (`s`, `kappa`,
 `m`, `p`, `w`, `ph`, `retained`, `floor`, `ballot`, `esc`,
 `sector`, `Kc`) is read off the state legs at each date. No dated
 sequence `s_t` is supplied, and the initial state is the primitive
@@ -48,7 +48,7 @@ criterion excludes from closure.
 | Object | Status in this stage |
 | --- | --- |
 | `Primitives`: patience `β`, technology `A α γ`, depreciation `δ`, issuance rule `lam`, labour endowment `Lbar`, initial `K0 x0`, compute technology `q a`, capacity `cap`, retained/floor rule rates | Supplied; primitives only, no outcome fields |
-| Path `z`, dated `s_t = sOf`, `kappa_t = β`, `m_t`, `w_t`, `ph_t`, `retained_t`, `floor_t`, `ballot_t = x_t`, `esc_t`, `sector_t`, `Kc_t`, successor shares and capital | Derived in-proof by construction from primitives |
+| Path `z`, dated `s_t = sOf`, `kappa_t = β / (1 + β)`, `m_t`, `w_t`, `ph_t`, `retained_t`, `floor_t`, `ballot_t = x_t`, `esc_t`, `sector_t`, `Kc_t`, successor shares and capital | Derived in-proof by construction from primitives |
 | Slack price leg `p_t = unitCost q a` | Derived as stated; binding scarcity price is Stage 1773, not claimed here |
 | Household Euler/envelope optimality, firm compute demand, governance ballot equilibrium, viability-kernel membership, transversality | Not in this predicate; not claimed |
 | Identification with Stage 1770 module, with Stage 1038/1117/1179 paths, with compute-augmented output | Not claimed; Stage 1772 and integration |

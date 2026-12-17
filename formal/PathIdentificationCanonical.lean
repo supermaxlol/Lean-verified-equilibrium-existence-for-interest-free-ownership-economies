@@ -50,7 +50,7 @@ canonical tuple does not extend without that equation.
 **Results.** `canonical_coordinates_dated`: on any canonical
 equilibrium path the dated coordinates are explicit functions of
 the current distribution. `s_t` is the Stage 1117/1177 share form
-at aggregate patience `aggPatience par (z t).x`, `kappa_t = β`,
+at aggregate patience `aggPatience par (z t).x`, `kappa_t = β / (1 + β)`,
 `m_t` is ownership share times the dividend pool, `ballot_t = x_t`,
 and capital accumulation expands to
 `K_{t+1} = α * βbar_t * (A * K_t) + βbar_t * (1 - δ) * K_t`.
@@ -171,6 +171,10 @@ structure JointState (I κ J : Type*) where
 def aggPatience (par : Primitives I κ J) (x : I → ℝ) : ℝ :=
   ∑ i, x i * par.β i
 
+/-- Adopted FOC saving fraction (Stage 1786). -/
+noncomputable def focKappa (par : Primitives I κ J) : I → ℝ :=
+  fun i => par.β i / (1 + par.β i)
+
 /-- The dated derived aggregate saving share: the Stage 1117/1177
 share form at aggregate patience. A function of the current
 distribution and capital, not a supplied constant. -/
@@ -192,7 +196,7 @@ def StateLegs (par : Primitives I κ J) (z : JointState I κ J) :
   (∀ i, 0 < z.x i) ∧
   (∑ i, z.x i) = 1 ∧
   z.ballot = z.x ∧
-  z.kappa = par.β ∧
+  z.kappa = focKappa par ∧
   z.s = sOf par z.K z.x ∧
   (∀ i, z.m i = z.x i * dividendPool par z.K) ∧
   z.w = (1 - par.α) * (par.A * z.K) / par.Lbar ∧
@@ -226,7 +230,7 @@ noncomputable def stateOf (par : Primitives I κ J) (u : ℝ × (I → ℝ)) :
   Kc := ∑ j, par.cap j
   x := u.2
   s := sOf par u.1 u.2
-  kappa := par.β
+  kappa := focKappa par
   m := fun i => u.2 i * dividendPool par u.1
   p := fun _ => JointComputeFactorChoice.unitCost par.q par.a
   w := (1 - par.α) * (par.A * u.1) / par.Lbar
@@ -260,7 +264,7 @@ theorem canonical_coordinates_dated (par : Primitives I κ J)
     (∀ t, (z t).s = par.α * aggPatience par (z t).x
       - (1 - aggPatience par (z t).x) * (1 - par.δ) * (z t).K
         / (par.A * (z t).K)) ∧
-    (∀ t, (z t).kappa = par.β) ∧
+    (∀ t, (z t).kappa = focKappa par) ∧
     (∀ t i, (z t).m i = (z t).x i * dividendPool par (z t).K) ∧
     (∀ t, (z t).ballot = (z t).x) ∧
     (∀ t, (z (t + 1)).K
@@ -524,7 +528,7 @@ theorem dated_existence_on_this_tuple (par : Primitives I κ J)
     (hδ : par.δ ≤ 1) (hK0 : 0 < par.K0)
     (hx0 : ∀ i, 0 < par.x0 i) (hx0sum : (∑ i, par.x0 i) = 1) :
     ∃ z : ℕ → JointState I κ J, JointEquilibrium par z ∧
-      (∀ t, (z t).kappa = par.β) ∧
+      (∀ t, (z t).kappa = focKappa par) ∧
       (∀ t, (z t).ballot = (z t).x) ∧
       (∀ t, 0 < (z t).K) := by
   obtain ⟨z, hz, -, hkappa, hballot, -, hKpos⟩ :=

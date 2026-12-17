@@ -25,7 +25,7 @@ is NOT that tuple: its `Primitives` (β A α γ δ lam Lbar K0 x0
 q a cap retainedRate floorRate) and 14-field `JointState` with
 per-agent `esc : I → ℝ`, `s = sOf` (the optimal share form
 `α * aggPatience - (1 - aggPatience) * (1 - δ) * K / (A * K)`)
-and `kappa = β` are a different, weaker specification. The final section imports Stage 1770
+and `kappa = β / (1 + β)` are a different, weaker specification. The final section imports Stage 1770
 and adds `toCanonical`, the explicit translation to
 `CanonicalJointTuple.JointState` filling
 `c`/`hours`/`Y`/`invK`/`invC`/`div`/`active`/
@@ -55,7 +55,7 @@ iterating the successor map the predicate itself imposes: capital
 accumulates at the dated derived saving share `sOf` (the Stage
 1117/1177 share form at distribution-weighted aggregate patience),
 ownership shares move by the Stage 909 saving step at the derived
-fractions `kappa = β`, and every other coordinate (`s`, `kappa`,
+fractions `kappa = β / (1 + β)`, and every other coordinate (`s`, `kappa`,
 `m`, `p`, `w`, `ph`, `retained`, `floor`, `ballot`, `esc`,
 `sector`, `Kc`) is read off the state legs at each date. No dated
 sequence `s_t` is supplied, and the initial state is the primitive
@@ -80,7 +80,7 @@ criterion excludes from closure.
 | Object | Status in this stage |
 | --- | --- |
 | `Primitives`: patience `β`, technology `A α γ`, depreciation `δ`, issuance rule `lam`, labour endowment `Lbar`, initial `K0 x0`, compute technology `q a`, capacity `cap`, retained/floor rule rates | Supplied; primitives only, no outcome fields |
-| Path `z`, dated `s_t = sOf`, `kappa_t = β`, `m_t`, `w_t`, `ph_t`, `retained_t`, `floor_t`, `ballot_t = x_t`, `esc_t`, `sector_t`, `Kc_t`, successor shares and capital | Derived in-proof by construction from primitives |
+| Path `z`, dated `s_t = sOf`, `kappa_t = β / (1 + β)`, `m_t`, `w_t`, `ph_t`, `retained_t`, `floor_t`, `ballot_t = x_t`, `esc_t`, `sector_t`, `Kc_t`, successor shares and capital | Derived in-proof by construction from primitives |
 | Slack price leg `p_t = unitCost q a` | Derived as stated; binding scarcity price is Stage 1773, not claimed here |
 | Household Euler/envelope optimality, firm compute demand, governance ballot equilibrium, viability-kernel membership, transversality | Not in this predicate; not claimed |
 | Translation `toCanonical` to the exact 1770 22 fields; ballot/ESC/active/consumption legs | Proved; ESC/consumption by construction, ballot inherited, active at supplied comparison `entryCost`/`sectorTech` |
@@ -176,6 +176,11 @@ structure JointState (I κ J : Type*) where
 def aggPatience (par : Primitives I κ J) (x : I → ℝ) : ℝ :=
   ∑ i, x i * par.β i
 
+/-- Adopted FOC saving fraction (Stage 1786 statement change:
+formerly `kappa = β`). Log-utility first-order value. -/
+noncomputable def focKappa (par : Primitives I κ J) : I → ℝ :=
+  fun i => par.β i / (1 + par.β i)
+
 /-- The dated derived aggregate saving share: the Stage 1117/1177
 share form at aggregate patience. A function of the current
 distribution and capital, not a supplied constant. -/
@@ -197,7 +202,7 @@ def StateLegs (par : Primitives I κ J) (z : JointState I κ J) :
   (∀ i, 0 < z.x i) ∧
   (∑ i, z.x i) = 1 ∧
   z.ballot = z.x ∧
-  z.kappa = par.β ∧
+  z.kappa = focKappa par ∧
   z.s = sOf par z.K z.x ∧
   (∀ i, z.m i = z.x i * dividendPool par z.K) ∧
   z.w = (1 - par.α) * (par.A * z.K) / par.Lbar ∧
@@ -231,7 +236,7 @@ noncomputable def stateOf (par : Primitives I κ J) (u : ℝ × (I → ℝ)) :
   Kc := ∑ j, par.cap j
   x := u.2
   s := sOf par u.1 u.2
-  kappa := par.β
+  kappa := focKappa par
   m := fun i => u.2 i * dividendPool par u.1
   p := fun _ => JointComputeFactorChoice.unitCost par.q par.a
   w := (1 - par.α) * (par.A * u.1) / par.Lbar
@@ -247,7 +252,7 @@ noncomputable def stateOf (par : Primitives I κ J) (u : ℝ × (I → ℝ)) :
 noncomputable def stepPair (par : Primitives I κ J) (u : ℝ × (I → ℝ)) :
     ℝ × (I → ℝ) :=
   ((1 - par.δ) * u.1 + sOf par u.1 u.2 * (par.A * u.1),
-    ConstrainedShares.saveStep par.β u.2)
+    ConstrainedShares.saveStep (focKappa par) u.2)
 
 /-- The constructed dated `(K, x)` path from the endowment. -/
 noncomputable def pairPath (par : Primitives I κ J) : ℕ → ℝ × (I → ℝ)
@@ -288,8 +293,9 @@ theorem pairPath_spec (par : Primitives I κ J)
     obtain ⟨hK, hx, -⟩ := ih
     have hβbar : 0 < aggPatience par (pairPath par t).2 :=
       aggPatience_pos par hβ hx
-    have hden : 0 < ∑ j, par.β j * (pairPath par t).2 j :=
-      Finset.sum_pos (fun j _ => mul_pos (hβ j) (hx j))
+    have hden : 0 < ∑ j, focKappa par j * (pairPath par t).2 j :=
+      Finset.sum_pos (fun j _ => mul_pos
+        (div_pos (hβ j) (by linarith [hβ j])) (hx j))
         Finset.univ_nonempty
     refine ⟨?_, ?_, ?_⟩
     · have hstep : (pairPath par (t + 1)).1
@@ -310,11 +316,11 @@ theorem pairPath_spec (par : Primitives I κ J)
         mul_nonneg (mul_nonneg hβbar.le (by linarith)) hK.le
       linarith
     · intro i
-      show 0 < ConstrainedShares.saveStep par.β
+      show 0 < ConstrainedShares.saveStep (focKappa par)
         (pairPath par t).2 i
       unfold ConstrainedShares.saveStep
-      exact div_pos (mul_pos (hβ i) (hx i)) hden
-    · show (∑ i, ConstrainedShares.saveStep par.β
+      exact div_pos (mul_pos (div_pos (hβ i) (by linarith [hβ i])) (hx i)) hden
+    · show (∑ i, ConstrainedShares.saveStep (focKappa par)
         (pairPath par t).2 i) = 1
       unfold ConstrainedShares.saveStep
       rw [← Finset.sum_div]
@@ -329,7 +335,7 @@ theorem dated_joint_existence_PARTIAL (par : Primitives I κ J)
     (hx0 : ∀ i, 0 < par.x0 i) (hx0sum : (∑ i, par.x0 i) = 1) :
     ∃ z : ℕ → JointState I κ J, JointEquilibrium par z ∧
       (∀ t, (z t).s = sOf par (z t).K (z t).x) ∧
-      (∀ t, (z t).kappa = par.β) ∧
+      (∀ t, (z t).kappa = focKappa par) ∧
       (∀ t, (z t).ballot = (z t).x) ∧
       (∀ t i, (z t).m i = (z t).x i * dividendPool par (z t).K) ∧
       (∀ t, 0 < (z t).K) := by
@@ -527,19 +533,25 @@ an extra equation, not a consequence of the sketch legs;
 see the NEGATIVE below. -/
 def StrongSavingLeg (par : Primitives I κ J)
     (z : JointState I κ J) : Prop :=
+  sOf par z.K z.x = ∑ i, par.β i * z.x i
+
+/-- Original leg at adopted FOC kappa (Stage 1786). Distinct
+from beta-leg StrongSavingLeg; not claimed to hold. -/
+def FocSavingLeg (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
   sOf par z.K z.x = ∑ i, z.kappa i * z.x i
 
 omit [Nonempty I] in
 /-- Under the sketch state legs, the canonical `s_eq` leg for
 the translation is exactly `StrongSavingLeg`. -/
-theorem original_s_leg_iff_strong (par : Primitives I κ J)
+theorem original_s_leg_iff_foc (par : Primitives I κ J)
     (entryCost sectorTech : J → ℝ) {z : JointState I κ J}
     (hz : StateLegs par z) :
     ((toCanonical par entryCost sectorTech z).s
       = ∑ i, (toCanonical par entryCost sectorTech z).kappaS i
           * (toCanonical par entryCost sectorTech z).x i)
-      ↔ StrongSavingLeg par z := by
-  unfold StrongSavingLeg
+      ↔ FocSavingLeg par z := by
+  unfold FocSavingLeg
   show (z.s = ∑ i, z.kappa i * z.x i) ↔ _
   rw [hz.2.2.2.2.2.1]
 
@@ -647,7 +659,7 @@ theorem canonical_sector_sum_NEGATIVE :
 
 /-- **NEGATIVE: the strong saving leg fails in general.** At
 the witness primitives, unit capital and sole ownership,
-`sOf = 1 / 8` while `∑ i, κ i * x i = 1 / 2`. -/
+`sOf = 1 / 8` while beta-leg sum `= 1 / 2`, FOC sum `= 1 / 3`. -/
 theorem strong_saving_leg_NEGATIVE :
     ¬ StrongSavingLeg witnessPar
       (stateOf witnessPar (1, fun _ => 1)) := by
@@ -681,9 +693,12 @@ theorem sketch_equilibrium_not_canonical_strong_NEGATIVE :
   have hs : (z 0).s = 1 / 8 := by
     rw [hlegs.2.2.2.2.2.1, hz.2.2.2.1, hz.2.2.2.2]
     norm_num [sOf, aggPatience, witnessPar]
-  have hsum : (∑ i, (z 0).kappa i * (z 0).x i) = 1 / 2 := by
-    rw [hlegs.2.2.2.2.1, hz.2.2.2.2]
+  have hsum : (∑ i, witnessPar.β i * (z 0).x i) = 1 / 2 := by
+    rw [hz.2.2.2.2]
     norm_num [witnessPar]
+  have hsumF : (∑ i, (z 0).kappa i * (z 0).x i) = 1 / 3 := by
+    rw [hlegs.2.2.2.2.1, hz.2.2.2.2]
+    norm_num [focKappa, witnessPar]
   refine ⟨z, hz, ?_, ?_⟩
   · intro hstrong
     unfold StrongSavingLeg at hstrong
@@ -692,7 +707,7 @@ theorem sketch_equilibrium_not_canonical_strong_NEGATIVE :
   · intro hcanon
     have hcanon' : (z 0).s
         = ∑ i, (z 0).kappa i * (z 0).x i := hcanon
-    rw [hs, hsum] at hcanon'
+    rw [hs, hsumF] at hcanon'
     norm_num at hcanon'
 
 
@@ -784,7 +799,7 @@ end DatedJointExistence
 #print axioms DatedJointExistence.constant_share_NEGATIVE
 #print axioms DatedJointExistence.witness_concrete
 #print axioms DatedJointExistence.toCanonical_fields
-#print axioms DatedJointExistence.original_s_leg_iff_strong
+#print axioms DatedJointExistence.original_s_leg_iff_foc
 #print axioms DatedJointExistence.canonical_surviving_legs
 #print axioms DatedJointExistence.canonical_m_leg_iff
 #print axioms DatedJointExistence.canonical_sector_sum_iff

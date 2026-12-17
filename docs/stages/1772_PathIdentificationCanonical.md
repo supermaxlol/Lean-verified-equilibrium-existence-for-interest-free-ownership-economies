@@ -18,7 +18,7 @@ the Stage 1770/1771 modules is an integration step, not claimed.
 **Results.** `canonical_coordinates_dated`: on any canonical
 equilibrium path the dated coordinates are explicit functions of
 the current distribution. `s_t` is the Stage 1117/1177 share form
-at aggregate patience `aggPatience par (z t).x`, `kappa_t = β`,
+at aggregate patience `aggPatience par (z t).x`, `kappa_t = β / (1 + β)`,
 `m_t` is ownership share times the dividend pool, `ballot_t = x_t`,
 and capital accumulation expands to
 `K_{t+1} = α * βbar_t * (A * K_t) + βbar_t * (1 - δ) * K_t`.

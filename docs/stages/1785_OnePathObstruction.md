@@ -21,3 +21,5 @@ false as stated; Stage 1786 must first decide one kappa leg
 (listed statement change), then household optimality on same path
 per plan 1785-1790. Kill criterion: new supplied outcome field
 needed = PARTIAL, stop.
+
+Update Stage 1786: FOC kappa adopted, kappa obstruction resolved; sector obstruction remains.
