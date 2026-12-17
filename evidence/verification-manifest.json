@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1643,
-  "audited_endpoints": 14964,
+  "audited_endpoints": 14968,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -33978,15 +33978,17 @@
       "stage": 1807,
       "title": "RESTATED_STRONG_TARGET1807",
       "source": "formal/RestatedStrongTarget1807.lean",
-      "source_sha256": "8d1ac293c36b41d2a4dba44f8f769225ffa5ca14e3a0df6813431727ca6e090b",
+      "source_sha256": "01b2dd73b5162fc2ef2d5f3a445ab459e26f83b6d95c2a91fecead5be9d3aecf",
       "audit_log": "evidence/axioms/RestatedStrongTarget1807.txt",
-      "audit_log_sha256": "cf406667931a9ec00c7bfb95a6ba45402c6d72e97cb0fe14755f88f23e89e767",
+      "audit_log_sha256": "f8409aba033305279cc6bb6d7d7c9a39fb349af21a05715acb2f8c556568949d",
       "audited_declarations": [
         "RestatedStrongTarget1807.restated_target_PARTIAL",
         "RestatedStrongTarget1807.seq_iff_gap",
         "RestatedStrongTarget1807.witness_restated",
         "RestatedStrongTarget1807.legacy_not_restated",
-        "RestatedStrongTarget1807.legacy_base_NEGATIVE"
+        "RestatedStrongTarget1807.legacy_base_NEGATIVE",
+        "RestatedStrongTarget1807.escBase_eq_legacyBase",
+        "RestatedStrongTarget1807.zero_investment_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -33994,9 +33996,9 @@
       "stage": 1808,
       "title": "FIRM_CONTESTABILITY1808",
       "source": "formal/FirmContestability1808.lean",
-      "source_sha256": "bf05b7ce8abde46f96d94b78d00af17e00717a9368f0fd3b0a3e147807deaba8",
+      "source_sha256": "e4043ec63d9eaba43c95782041d284fe21bbba6733acff7f904abddcc0f8a396",
       "audit_log": "evidence/axioms/FirmContestability1808.txt",
-      "audit_log_sha256": "f617219614b107b1dacbc072f5c1b070d15c875969191689d7dfc1c753999118",
+      "audit_log_sha256": "c2e20f992936d6bc317046398bb8d3f98694a882af132127b0a49d08611d25aa",
       "audited_declarations": [
         "FirmContestability1808.headline_PARTIAL",
         "FirmContestability1808.uniform_floor_of_bounds",
@@ -34006,7 +34008,9 @@
         "FirmContestability1808.floor_and_firm_NEGATIVE",
         "FirmContestability1808.investment_split_NEGATIVE",
         "FirmContestability1808.headline_witness",
-        "FirmContestability1808.negative_wage_NEGATIVE"
+        "FirmContestability1808.negative_wage_NEGATIVE",
+        "FirmContestability1808.firmProfitAtLabour_card_eq_profit",
+        "FirmContestability1808.marginalProductLabour_eq_quotient"
       ],
       "lint_warnings": 0
     },

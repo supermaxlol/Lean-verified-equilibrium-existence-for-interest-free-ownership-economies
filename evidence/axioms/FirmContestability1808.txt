@@ -7,3 +7,5 @@
 'FirmContestability1808.investment_split_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmContestability1808.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmContestability1808.negative_wage_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmContestability1808.firmProfitAtLabour_card_eq_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmContestability1808.marginalProductLabour_eq_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
