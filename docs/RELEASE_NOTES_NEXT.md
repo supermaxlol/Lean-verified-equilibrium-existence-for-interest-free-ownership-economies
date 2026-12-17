@@ -1,5 +1,21 @@
 # Next release notes
 
+## Stages 1785 to 1797, residual identification
+
+Capstones remain PARTIAL. Closed-conditional is not earned.
+Residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
+10 PARTIAL survivors.
+
+## Changed statements, stages 1771 to 1772
+
+Dated ownership successor changed.
+Old form: x' = saveStep kappa x.
+New form: x' = successorShares par K x, explicit stock-flow
+postIssuanceShares ph 1 (kappa_i * m_i) x.
+Saving rate no longer doubles as ownership weight.
+Omega allocates new issuance only. Lam mixing remains survivor.
+Stage 1793 adds production, invK and successor legs.
+
 ## Stages 1782 to 1784, corrected saving leg adopted
 
 Stage 1782 proves the original StrongSavingLeg interior-impossible.
