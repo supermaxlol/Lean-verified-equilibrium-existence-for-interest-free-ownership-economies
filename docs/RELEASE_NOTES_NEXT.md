@@ -1,5 +1,26 @@
 # Next release notes
 
+## Merge record, stages 1785 to 1812, PARTIAL with debt register
+
+Stages 1785 to 1812 merge to main labelled exactly as they stand.
+Residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
+10 PARTIAL survivors. Stage 1810 is PARTIAL. Stage 1811 is
+PARTIAL juxtaposition, not one integrated production economy.
+Stage 1812 is PARTIAL. Its floorRule field is proved inert.
+Its fiscal bridge loses distributional state, proved in stage.
+Merge certifies statements as stated under honest labels.
+Merge does not claim an unconditional joint equilibrium.
+Merge does not claim one ontology across stages.
+Merge is not publish. No tag or release follows from merge.
+Stages 1813 and 1814 remain frozen drafts outside this merge.
+The semantic debt register travels with the code in docs/roie:
+ontology registry, translation and loss ledger, semantic spec
+pilot for stages 1810 to 1812, ROIE specification, six
+invariants, and the merge decision brief. Six registry entries
+are untranslated coexistence debt. One entry, saving, is
+partially translated migration debt. Green CI does not
+establish material validity or representational adequacy.
+
 ## Stages 1799 to 1801, canonical survivors dependency order
 
 Stage 1799 primitive map dated to canonical, Valid, free bundle.
