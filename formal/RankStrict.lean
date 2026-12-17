@@ -68,8 +68,8 @@ theorem jointPath_strict_witness :
   have hs : Simplex (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 4 else 3 / 4) := by
     refine ⟨fun i => ?_, by simp [Fin.sum_univ_two]; norm_num⟩
     fin_cases i <;> norm_num
-  refine ⟨patience_strict _ _ (fun _ => by norm_num) hs le_rfl (by norm_num),
-    jointPath_strict 1 (1 / 2) _ _ (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨patience_strict (fun _ : Fin 2 => (1 : ℝ) / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 4 else 3 / 4) (fun _ => by norm_num) hs le_rfl (by norm_num),
+    jointPath_strict 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 4 else 3 / 4) (by norm_num) (by norm_num) (by norm_num)
       (fun _ => by norm_num) hs le_rfl (by norm_num) 2⟩
 
 /-- NEGATIVE. Drop the hypothesis that the richer household is at least as

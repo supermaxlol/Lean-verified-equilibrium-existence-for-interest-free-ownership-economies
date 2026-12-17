@@ -74,6 +74,7 @@ theorem fee_exists (hc0 : 0 < c) (h1 : ∑ s, π s = 1)
   exact ⟨f, hf, hgf⟩
 
 
+omit hπ hn hc in
 /-- Batch H witness and composition: one state, certain payoff `2`,
 wealth `2` and committed cost `1`. `fee_exists` gives a break-even fee,
 and `fee_needs` gives the necessary full pass-through bound for every
@@ -95,6 +96,7 @@ theorem fee_witness_composition :
       (W0 := 2) (c := 1) (fun _ => zero_le_one) (fun _ => by norm_num)
       (by norm_num) hf hacc
 
+omit hπ hn hc in
 /-- Batch H NEGATIVE: dropping positive payoff in the same supplier
 model, with `n = 0` no nonnegative fee is acceptable. The fee cannot
 repair a committed cost when there is no payoff to pass through. -/

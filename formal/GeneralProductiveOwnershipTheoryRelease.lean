@@ -1042,7 +1042,7 @@ theorem general_productive_ownership_theory_release_composed
         (π : ℝ), (∑ h, θ h = 1) →
         ∑ h, OwnershipDistribution.wealth L θ π h =
           (∑ h, L h) + π)) :=
-  ⟨general_productive_ownership_theory_release s hmodules
+  ⟨release_record_gap_arithmetic s hmodules
       hcriteria hreplication hempirical hdefects,
     cited_release_legs⟩
 
@@ -1126,7 +1126,7 @@ theorem headline_witness :
   · norm_num [headlineWitnessRecord, witnessSystem]
   · norm_num [headlineWitnessRecord, witnessSystem]
   · norm_num [headlineWitnessRecord, witnessSystem]
-  · exact (general_productive_ownership_theory_release headlineWitnessRecord (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem])).1
+  · exact (release_record_gap_arithmetic headlineWitnessRecord (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem]) (by norm_num [headlineWitnessRecord, witnessSystem])).1
 #print axioms GeneralProductiveOwnershipTheoryRelease.headline_witness
 
 end

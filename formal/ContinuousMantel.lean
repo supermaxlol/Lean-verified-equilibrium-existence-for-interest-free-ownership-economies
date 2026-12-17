@@ -327,7 +327,7 @@ theorem uniform_interior_bound_vacuous_NEGATIVE (ε : ℝ) (hε : 0 < ε) :
     refine ⟨?_, fun s => ?_⟩
     · unfold dot
       rw [Fin.sum_univ_two]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
       rw [Real.mul_self_sqrt (by nlinarith)]
       ring
     · fin_cases s
