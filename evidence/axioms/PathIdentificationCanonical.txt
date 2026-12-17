@@ -7,3 +7,4 @@
 'PathIdentificationCanonical.constant_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathIdentificationCanonical.canonical_identification_obstruction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathIdentificationCanonical.canonical_corrected_leg_on_path' depends on axioms: [propext, Classical.choice, Quot.sound]

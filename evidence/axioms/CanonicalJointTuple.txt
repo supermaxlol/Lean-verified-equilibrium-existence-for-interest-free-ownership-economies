@@ -13,3 +13,4 @@
 'CanonicalJointTuple.witness_strong_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalJointTuple.base_witness_not_strong_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalJointTuple.canonical_strong_joint_tuple_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalJointTuple.original_s_leg_fails_witness_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

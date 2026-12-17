@@ -1,7 +1,7 @@
 # What has been constructed, proved and tested
 
-As of 17 December 2026. Release v2.34 (Stages up to 1781) has 1,615 Lean modules and
-14,782 audited declarations, verified by a fresh CI build of the whole library with
+As of 17 December 2026. Release v2.35 (Stages up to 1784) has 1,618 Lean modules and
+14,799 audited declarations, verified by a fresh CI build of the whole library with
 0 errors and 0 warnings in formal modules. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
 updated here for release status and totals; the stage table further down summarises
@@ -9,7 +9,7 @@ Stages 388–1146 and is retained as that tranche's historical account, with Sta
 1147–1769 integrated and published in v2.34 after it. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.34, December 2026)
+## Where we stand (v2.35, December 2026)
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its

@@ -3,9 +3,9 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.34, Stages up to 1781)
+## Where we stand (v2.35, Stages up to 1784)
 
-Release v2.34 (Stages up to 1781) has 1,615 Lean modules and 14,782 audited declarations,
+Release v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations,
 verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
 modules.
 
