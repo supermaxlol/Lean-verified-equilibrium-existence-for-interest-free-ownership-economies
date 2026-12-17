@@ -2,3 +2,6 @@
 'GovernmentPolicyConditioned1812.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernmentPolicyConditioned1812.unfunded_policy_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernmentPolicyConditioned1812.fiscal_balance_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.floorRule_inert_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.publicBalance_aggregate_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernmentPolicyConditioned1812.fiscal_aggregate_loss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
