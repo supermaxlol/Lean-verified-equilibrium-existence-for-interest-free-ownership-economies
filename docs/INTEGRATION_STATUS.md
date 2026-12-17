@@ -1,5 +1,7 @@
 # Integrated productive-ownership economy: status and boundaries (2026-12-13, v2.30)
 
+Historical v2.30 account, superseded by `docs/PROGRAMME_STATUS.md`.
+
 Release v2.30 (13 December 2026): 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
 Stages 396–489 are published in v2.6–v2.7, Stages 490–762 in v2.8 and Stages 763–794 in v2.9, 795–800 in v2.10, 801–806 in v2.11, 807–817 in v2.12, 818–828 in v2.13, 829–831 in v2.14, 832 in v2.15, 833–840 in v2.16, 841–845 in v2.17, 846–851 in v2.18, 852–857 in v2.19, 858–870 in v2.20, 872–877 in v2.21, 878–881 in v2.22, 882 in v2.23, 883–906 in v2.24, 907–918 in v2.25, 919–942 in v2.26, 943–962 in v2.27, 963–983 in v2.28, 984–1039 in v2.29 and 1040–1119 in v2.30, under `formal/`. Each row is marked **proved** only after its log
 shows 0 errors, clean axioms and no `sorryAx`; since v2.11 every module builds with 0 linter warnings (counted per module in

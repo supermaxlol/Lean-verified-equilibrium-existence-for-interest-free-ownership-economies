@@ -8,3 +8,4 @@
 'ViabilityTVCStrong1806.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityTVCStrong1806.euler_candidate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityTVCStrong1806.residual_recount_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityTVCStrong1806.successor_eq_1803' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -63,7 +63,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** 961 Lean modules and 6,918 audited results, each resting only on the three standard
+- **Scale (historical v2.30).** 961 Lean modules and 6,918 audited results, each resting only on the three standard
   axioms of mathematics. To our knowledge this is one of the largest machine-checked bodies of
   economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

@@ -1360,4 +1360,4 @@ Removed or renamed declaration names against v2.33 main (330):
 - Stage 1804 PARTIAL canonical bridge on explicit simplex, zero-omega and positive-capacity domains; s_eq, contestability, entry-capacity, esc legacy and successor-base obstructions iff-characterised.
 - Stage 1805 PARTIAL firm entry contestability; sector CS exact condition, earned floor and uniform floor under named issuance intensity. General firm optimisation OPEN.
 - Stage 1806 PARTIAL viability, boundedness/TVC separation, restricted Strong legs and residual recount. Counts unchanged 0 / 2 / 10; no closed-conditional upgrade.
-- Evidence manifest stale: regenerate from full build axiom log after CI, not hash patch.
+- Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI verdict still required before any release claim.

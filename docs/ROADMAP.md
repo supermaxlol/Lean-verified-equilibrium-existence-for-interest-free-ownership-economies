@@ -1,5 +1,7 @@
 # Remaining gaps and the claims they would enable
 
+Historical roadmap head (v2.30 era), superseded for current status by `docs/PROGRAMME_STATUS.md`.
+
 ## Current position (14 December 2026; v2.30 released, Stages 1120–1146 unreleased)
 
 Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.

@@ -7,7 +7,8 @@ We proved that it can, and a computer checked every step.**
 
 Release v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations,
 verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
-modules.
+modules. Unreleased branch work through Stage 1806 has 1,640 modules and 14,940 audited
+declarations in the retained manifest; it is PARTIAL and is not a published release.
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its
@@ -1435,9 +1436,9 @@ and no `sorryAx`. A cold build can run longer than one job's six-hour limit; the
 saves its progress, and re-running it continues where it stopped.
 
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
-- `AXIOM_AUDIT.txt` — the axiom audit (every theorem: `[propext, Classical.choice, Quot.sound]`).
+- `AXIOM_AUDIT.txt` — the GEOverlap axiom audit (its theorems: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` -- accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784).
+- `formal/` -- accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784 published, 1785–1806 unreleased).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.

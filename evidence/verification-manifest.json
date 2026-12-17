@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1640,
-  "audited_endpoints": 14939,
+  "audited_endpoints": 14940,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -33956,9 +33956,9 @@
       "stage": 1806,
       "title": "VIABILITY_TVC_STRONG1806",
       "source": "formal/ViabilityTVCStrong1806.lean",
-      "source_sha256": "2390e22aed73fe5f2efbe9fc91b3babb66fdb49402555bd92e608831cbcfd2fa",
+      "source_sha256": "84ded19ba310e7579dc322a5254eae7be11055e653bab74f5fe1d76b6bc30c3d",
       "audit_log": "evidence/axioms/ViabilityTVCStrong1806.txt",
-      "audit_log_sha256": "258c5dd04a7223fec26c3cb4153cd1fc54259c9791893117f2274ce18c2c2363",
+      "audit_log_sha256": "f999cb7be5688a01cd128a3d4ad1553b700022642971265b7ba59afddb201492",
       "audited_declarations": [
         "ViabilityTVCStrong1806.successor_viable",
         "ViabilityTVCStrong1806.path_viable",
@@ -33969,7 +33969,8 @@
         "ViabilityTVCStrong1806.restricted_strong_PARTIAL",
         "ViabilityTVCStrong1806.witness_concrete",
         "ViabilityTVCStrong1806.euler_candidate_NEGATIVE",
-        "ViabilityTVCStrong1806.residual_recount_PARTIAL"
+        "ViabilityTVCStrong1806.residual_recount_PARTIAL",
+        "ViabilityTVCStrong1806.successor_eq_1803"
       ],
       "lint_warnings": 0
     }
