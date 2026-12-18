@@ -5,3 +5,5 @@
 'DepreciationGolden.kstar_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepreciationGolden.kstar_d_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepreciationGolden.others_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepreciationGolden.witness_golden_rule_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepreciationGolden.D_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

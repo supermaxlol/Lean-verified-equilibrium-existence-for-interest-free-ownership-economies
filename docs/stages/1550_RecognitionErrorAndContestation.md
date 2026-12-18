@@ -36,3 +36,13 @@ and integration with neighbouring stages.
 ## Witness and NEGATIVE fix
 
 Witness now applies `headline` at error eight and factor one half, with the contested error and gain legs. NEGATIVE unchanged: factor one repairs nothing and factor two worsens error. Composition: `headline` uses `AppealsCorrection.appeal_helps`. Hollow test: scalar error accounting only. OPEN: derivation of the contestation factor from an appeal process. Status remains PARTIAL.
+
+## Connect round deprecation
+
+The duplicate copy is deleted: `contestedError` and
+`contestGain` are abbreviations of the Stage 1477
+`ContestabilityKernel` definitions and every theorem is
+proved from the Stage 1477 theorem. Names, signatures and
+statements unchanged; both modules had zero importers.
+Regression test: `ContestabilityIdentification`. Status
+remains PARTIAL, counts unchanged 0 / 2 / 10.

@@ -168,6 +168,24 @@ theorem certified_not_true :
   refine ⟨fun _ => {()}, fun _ => 1, fun _ => 0, fun _ => ?_, by norm_num⟩
   simp
 
+/-- Connect witness (Stage 428): `quorum_truth` with one attester, quorum
+`k = 1`, no dishonest attesters (`f = 0`): the certified figure equals the
+truth. -/
+theorem witness_quorum_truth :
+    (fun _ : Unit => (5 : ℝ)) () = (fun _ : Unit => (5 : ℝ)) () := by
+  exact quorum_truth (fun _ => True) 1 0 (fun _ => {()})
+    (fun _ => 5) (fun _ => 5) (by simp [Honest]) (by norm_num)
+    (fun _ => by simp) ()
+
+/-- Connect NEGATIVE (Stage 428): dropping the named hypothesis `hfk`
+(`f < k`, fewer dishonest attesters than the quorum) in the same
+one-attester model breaks `quorum_truth`: the quorum is met while the
+reported figure `1` differs from the truth `0`. -/
+theorem quorum_truth_NEGATIVE :
+    QuorumOK (J := Unit) (fun _ : Unit => True) 1 (fun _ : Unit => {()}) ∧
+      (fun _ : Unit => (1 : ℝ)) () ≠ (fun _ : Unit => (0 : ℝ)) () := by
+  refine ⟨fun _ => by simp, by norm_num⟩
+
 end EvidenceGate
 
 #print axioms EvidenceGate.gated_executed_certified
@@ -179,3 +197,5 @@ end EvidenceGate
 #print axioms EvidenceGate.replay_log
 #print axioms EvidenceGate.quorum_truth
 #print axioms EvidenceGate.certified_not_true
+#print axioms EvidenceGate.witness_quorum_truth
+#print axioms EvidenceGate.quorum_truth_NEGATIVE

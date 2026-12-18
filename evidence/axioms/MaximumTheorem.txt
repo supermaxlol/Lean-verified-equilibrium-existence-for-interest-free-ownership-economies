@@ -10,3 +10,5 @@
 'MaximumTheorem.demand_closedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaximumTheorem.demand_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaximumTheorem.demand_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximumTheorem.witness_argmax_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximumTheorem.argmax_nonempty_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

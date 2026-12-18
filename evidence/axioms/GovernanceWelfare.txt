@@ -7,3 +7,5 @@
 'GovernanceWelfare.pro_rata_not_utilitarian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceWelfare.equal_violates_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceWelfare.pro_rata_incentive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceWelfare.witness_proRata_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceWelfare.proRata_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

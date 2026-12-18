@@ -2,3 +2,5 @@
 'LabourCapitalCRS.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourCapitalCRS.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourCapitalCRS.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourCapitalCRS.witness_exhaust_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourCapitalCRS.stationary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

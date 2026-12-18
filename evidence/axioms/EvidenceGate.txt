@@ -7,3 +7,5 @@
 'EvidenceGate.replay_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceGate.quorum_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceGate.certified_not_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceGate.witness_quorum_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceGate.quorum_truth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

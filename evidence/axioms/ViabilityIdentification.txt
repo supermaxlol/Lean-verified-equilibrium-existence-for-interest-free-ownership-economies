@@ -1,0 +1,5 @@
+'ConnectDuplicates.Viability.kernel1806_eq_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Viability.strict_imp_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Viability.weak_not_strict_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Viability.kernel_subset_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Viability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

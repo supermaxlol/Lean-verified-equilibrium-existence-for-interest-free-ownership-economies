@@ -540,4 +540,8 @@ roots = [
   "RestatedStrongTarget1807", "FirmContestability1808",
   "EulerGovernanceTVC1809", "JointMarketOwnershipBalance1810", "ProductionSavingDecision1811",
   "GovernmentPolicyConditioned1812",
+  "Connect1811_1812", "Join1806To1810Path", "Join1812PolicyOwnership",
+  "SuppliedOutcomeObstructions", "ContestabilityIdentification",
+  "EligibilityIdentification", "ViabilityIdentification",
+  "RecognitionIdentification", "EscIdentification",
 ]

@@ -1,0 +1,3 @@
+'SuppliedOutcomeObstructions.stochastic_paths_not_pinned_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuppliedOutcomeObstructions.label_not_earned_on_round2_evidence_NEGATIVE' does not depend on any axioms
+'SuppliedOutcomeObstructions.price_semantics_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

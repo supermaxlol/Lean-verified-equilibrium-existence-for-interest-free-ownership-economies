@@ -1,0 +1,7 @@
+'ConnectDuplicates.Eligibility.claimPrice_eq_1803' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.sector_eq_1803' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.active_eq_1803' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.active_iff_1806' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.zero_capacity_inactive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.no_cover_inactive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Eligibility.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

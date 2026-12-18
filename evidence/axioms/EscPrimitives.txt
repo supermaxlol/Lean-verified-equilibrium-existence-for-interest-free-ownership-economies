@@ -7,3 +7,5 @@
 'EscPrimitives.span_basis_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscPrimitives.price_not_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscPrimitives.state_prices_371' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.witness_triggered_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscPrimitives.triggered_recognition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

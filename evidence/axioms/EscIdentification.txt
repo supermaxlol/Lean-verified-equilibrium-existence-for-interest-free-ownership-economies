@@ -1,0 +1,8 @@
+'ConnectDuplicates.Esc.settleEquiv' does not depend on any axioms
+'ConnectDuplicates.Esc.settleEquiv_apply' depends on axioms: [Quot.sound]
+'ConnectDuplicates.Esc.total_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Esc.book_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Esc.no_recognition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Esc.claim_ne_obligation_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'ConnectDuplicates.Esc.recognised_creates_obligation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Esc.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

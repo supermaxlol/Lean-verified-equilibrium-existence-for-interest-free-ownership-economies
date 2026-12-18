@@ -67,6 +67,32 @@ structure State (I : Type*) where
   Kc : ℝ
   x : I → ℝ
 
+/-- Explicit identification with Stage 1803 primitives. -/
+def to1803Prim {I J : Type*} (par : Prim I J) :
+    ConstructiveDatedEconomy1803.DatedPrimitives I J where
+  beta := par.beta
+  endowment := par.endowment
+  techA := par.techA
+  techAc := par.techAc
+  delta := par.delta
+  deltaC := par.deltaC
+  lam := par.lam
+  retainedShare := par.retainedShare
+  floorRule := par.floorRule
+  shock := par.shock
+  entryCost := par.entryCost
+  sectorTech := par.sectorTech
+  capacity := par.capacity
+  alpha := par.alpha
+  invShareK := par.invShareK
+
+/-- Explicit identification with Stage 1803 state. -/
+def to1803State {I : Type*} (z : State I) :
+    ConstructiveDatedEconomy1803.DatedState I where
+  K := z.K
+  Kc := z.Kc
+  x := z.x
+
 noncomputable def output {I J : Type*} (par : Prim I J) (t : ℕ)
     (z : State I) : ℝ :=
   par.shock t * (par.techA * z.K + par.techAc * z.Kc)
@@ -103,18 +129,27 @@ noncomputable def invK {I J : Type*} [Fintype I] (par : Prim I J) (t : ℕ)
 noncomputable def invC {I J : Type*} [Fintype I] (par : Prim I J) (t : ℕ)
     (z : State I) : ℝ :=
   (1 - par.invShareK) * investment par t z
-/-- Claim price; positive regime only, zero regimes separate. -/
-noncomputable def claimPrice {I J : Type*} [Fintype I]
+/-- Claim price; positive regime only, zero regimes separate.
+Deprecation (connect round): alias of the canonical Stage 1803
+definition under `to1803Prim`/`to1803State`; the former restated
+copy is deleted. Identification proved in
+`ConnectDuplicates.Eligibility.claimPrice_eq_1803`. -/
+noncomputable abbrev claimPrice {I J : Type*} [Fintype I]
     (par : Prim I J) (t : ℕ) (z : State I) : ℝ :=
-  aggregateSaving par t z / investment par t z
-noncomputable def sector {I J : Type*} [Fintype J] (par : Prim I J)
+  ConstructiveDatedEconomy1803.claimPrice
+    (to1803Prim par) t (to1803State z)
+/-- Sector allocation; alias of the canonical Stage 1803
+definition under the identification (connect round). -/
+noncomputable abbrev sector {I J : Type*} [Fintype J] (par : Prim I J)
     (z : State I) (j : J) : ℝ :=
-  if ∑ k, par.capacity k = 0 then 0
-  else z.K * par.capacity j / ∑ k, par.capacity k
-noncomputable def active {I J : Type*} [Fintype I] (par : Prim I J)
+  ConstructiveDatedEconomy1803.sector
+    (to1803Prim par) (to1803State z) j
+/-- Entry activity; alias of the canonical Stage 1803 definition
+under the identification (connect round). -/
+noncomputable abbrev active {I J : Type*} [Fintype I] (par : Prim I J)
     (t : ℕ) (z : State I) (j : J) : Bool :=
-  decide (0 < par.capacity j ∧
-    par.entryCost j ≤ claimPrice par t z * par.sectorTech j)
+  ConstructiveDatedEconomy1803.active
+    (to1803Prim par) t (to1803State z) j
 /-- Depreciated legacy value, unit valuation restricted regime. -/
 def legacyValue {I J : Type*} (par : Prim I J) (z : State I) : ℝ :=
   (1 - par.delta) * z.K + (1 - par.deltaC) * z.Kc
@@ -519,7 +554,8 @@ theorem goods_accounting {I J : Type*} [Fintype I] [Nonempty I]
 theorem sector_sum {I J : Type*} [Fintype J] (par : Prim I J)
     {z : State I} (hcap : ∑ j, par.capacity j ≠ 0) :
     ∑ j, sector par z j = z.K := by
-  unfold sector
+  show ∑ j, (if ∑ k, par.capacity k = 0 then 0
+    else z.K * par.capacity j / ∑ k, par.capacity k) = z.K
   split_ifs with hc
   · exact absurd hc hcap
   · rw [← Finset.sum_div, ← Finset.mul_sum]
@@ -577,7 +613,10 @@ theorem restricted_strong_PARTIAL {I J : Type*} [Fintype I]
   refine ⟨hviable, fun t i => by simp [consumption],
     fun t => goods_accounting par t (hviable t).2.2.2, ?_,
     fun t => sector_sum par hcap,
-    fun t j => by simp [active], ?_,
+    fun t j => by
+      simp only [active, ConstructiveDatedEconomy1803.active,
+        to1803Prim, claimPrice]
+      exact decide_eq_true_iff, ?_,
     fun t i R c a hR hc ha hbud =>
       household_optimum h i (hy t i) hR hc ha hbud⟩
   · intro t
@@ -586,7 +625,9 @@ theorem restricted_strong_PARTIAL {I J : Type*} [Fintype I]
     refine ⟨rfl, ?_, by
       simp only [claimPrice]
       exact div_mul_cancel₀ _ hI.ne'⟩
-    rw [claimPrice, div_lt_one hI]
+    show aggregateSaving par t (path par z0 t)
+        / investment par t (path par z0 t) < 1
+    rw [div_lt_one hI]
     simp only [investment]; linarith [hR t]
   · intro t i
     obtain ⟨-, -, -, hret, -, -, hsave, -, -, -, -, hlegacy⟩ :=
@@ -654,7 +695,20 @@ theorem witness_concrete :
       (successor witnessPar 0 witnessState).K = 5 / 4 := by
     norm_num [output, aggregateSaving, savingAmount, saveRate,
       income, wage, dividend, retained, profit, claimPrice,
-      investment, invK, successor, witnessPar, witnessState]
+      investment, invK, successor, witnessPar, witnessState,
+      ConstructiveDatedEconomy1803.claimPrice,
+      ConstructiveDatedEconomy1803.aggregateSaving,
+      ConstructiveDatedEconomy1803.investment,
+      ConstructiveDatedEconomy1803.savingAmount,
+      ConstructiveDatedEconomy1803.saveRate,
+      ConstructiveDatedEconomy1803.income,
+      ConstructiveDatedEconomy1803.nonLabourIncome,
+      ConstructiveDatedEconomy1803.wage,
+      ConstructiveDatedEconomy1803.labour,
+      ConstructiveDatedEconomy1803.dividend,
+      ConstructiveDatedEconomy1803.retained,
+      ConstructiveDatedEconomy1803.profit,
+      ConstructiveDatedEconomy1803.output, to1803Prim, to1803State, ]
   have hviable : Viable (successor witnessPar 0 witnessState) := by
     apply successor_viable witness_restrictions
     · exact ⟨by norm_num [witnessState], by norm_num [witnessState],
@@ -686,7 +740,19 @@ theorem euler_candidate_NEGATIVE :
     income, wage, dividend, retained, profit, output, claimPrice,
     aggregateSaving, investment, invK, invC, legacyValue,
     CanonicalJointTuple.postIssuanceShares, witnessPar,
-    witnessState] at h0
+    witnessState, ConstructiveDatedEconomy1803.claimPrice,
+      ConstructiveDatedEconomy1803.aggregateSaving,
+      ConstructiveDatedEconomy1803.investment,
+      ConstructiveDatedEconomy1803.savingAmount,
+      ConstructiveDatedEconomy1803.saveRate,
+      ConstructiveDatedEconomy1803.income,
+      ConstructiveDatedEconomy1803.nonLabourIncome,
+      ConstructiveDatedEconomy1803.wage,
+      ConstructiveDatedEconomy1803.labour,
+      ConstructiveDatedEconomy1803.dividend,
+      ConstructiveDatedEconomy1803.retained,
+      ConstructiveDatedEconomy1803.profit,
+      ConstructiveDatedEconomy1803.output, to1803Prim, to1803State, ] at h0
 
 /-- **NEGATIVE firm MPL.** The alpha share rule wage at the
 witness is `3/4`, not the productive marginal product
@@ -723,31 +789,6 @@ theorem residual_recount_PARTIAL :
     zero_base_NEGATIVE,
     EntryContestabilityStrong1801.contestability_binds_NEGATIVE⟩
 
-/-- Explicit identification with Stage 1803 primitives. -/
-def to1803Prim {I J : Type*} (par : Prim I J) :
-    ConstructiveDatedEconomy1803.DatedPrimitives I J where
-  beta := par.beta
-  endowment := par.endowment
-  techA := par.techA
-  techAc := par.techAc
-  delta := par.delta
-  deltaC := par.deltaC
-  lam := par.lam
-  retainedShare := par.retainedShare
-  floorRule := par.floorRule
-  shock := par.shock
-  entryCost := par.entryCost
-  sectorTech := par.sectorTech
-  capacity := par.capacity
-  alpha := par.alpha
-  invShareK := par.invShareK
-
-/-- Explicit identification with Stage 1803 state. -/
-def to1803State {I : Type*} (z : State I) :
-    ConstructiveDatedEconomy1803.DatedState I where
-  K := z.K
-  Kc := z.Kc
-  x := z.x
 
 /-- Stage 1806 successor is the Stage 1803 successor under the
 explicit primitive and state identification. -/

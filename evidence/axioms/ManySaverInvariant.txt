@@ -8,3 +8,5 @@
 'ManySaverInvariant.fixed_iff_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverInvariant.exists_unique_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverInvariant.fixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverInvariant.witness_exists_unique_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverInvariant.exists_unique_fixed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

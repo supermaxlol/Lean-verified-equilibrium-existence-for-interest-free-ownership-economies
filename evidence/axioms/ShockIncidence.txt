@@ -7,3 +7,5 @@
 'ShockIncidence.shock_cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockIncidence.own_no_default' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockIncidence.public_cost_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockIncidence.witness_equal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockIncidence.own_shortfall_zero_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

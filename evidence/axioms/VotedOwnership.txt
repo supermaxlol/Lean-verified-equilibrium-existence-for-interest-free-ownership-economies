@@ -11,3 +11,5 @@
 'VotedOwnership.voted_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VotedOwnership.per_head_mixes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VotedOwnership.share_weighted_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VotedOwnership.witness_issue_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VotedOwnership.issue_simplex_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

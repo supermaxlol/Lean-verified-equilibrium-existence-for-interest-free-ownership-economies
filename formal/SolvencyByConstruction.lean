@@ -59,6 +59,24 @@ theorem share_ratio (y y' w : ℝ) (hw : 0 < w) (hy' : 0 < y') :
   have := hy'.ne'
   field_simp
 
+/-- Connect witness (Stage 272): `shares_exhaust` and `share_solvent` at
+output `![10, 20]`, shares `![1 / 4, 3 / 4]`, state `1`: share claims are
+positive and exhaust the output `20`. -/
+theorem witness_shares_exhaust :
+    (∑ i : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) i * (![10, 20] : Fin 2 → ℝ) 1) = 20 ∧
+      0 < (1 / 4 : ℝ) * (![10, 20] : Fin 2 → ℝ) 1 := by
+  refine ⟨shares_exhaust ![10, 20] ![1 / 4, 3 / 4]
+      (by norm_num [Fin.sum_univ_two]) 1,
+    share_solvent ![10, 20] (1 / 4)
+      (fun s => by fin_cases s <;> norm_num) (by norm_num) 1⟩
+
+/-- Connect NEGATIVE (Stage 272): dropping the named hypothesis `hw1`
+(shares sum to one) in the same model breaks `shares_exhaust`: shares
+`![1, 1]` claim `40` against output `20`. -/
+theorem shares_exhaust_NEGATIVE :
+    ¬ (∑ i, ![1, 1] i * ![10, 20] 1) = 20 := by
+  norm_num [Fin.sum_univ_two]
+
 end SolvencyByConstruction
 
 end
@@ -69,3 +87,5 @@ end
 #print axioms SolvencyByConstruction.fixed_claims_exceed
 #print axioms SolvencyByConstruction.leverage_amplifies
 #print axioms SolvencyByConstruction.share_ratio
+#print axioms SolvencyByConstruction.witness_shares_exhaust
+#print axioms SolvencyByConstruction.shares_exhaust_NEGATIVE

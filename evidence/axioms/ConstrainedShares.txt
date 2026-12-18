@@ -12,3 +12,5 @@
 'ConstrainedShares.single_saver_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstrainedShares.saver_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstrainedShares.other_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedShares.witness_floor_any_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedShares.floor_any_saving_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

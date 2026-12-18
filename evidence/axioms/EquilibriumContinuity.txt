@@ -1,3 +1,5 @@
 'EquilibriumContinuity.closed_graph_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumContinuity.cont_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumContinuity.foreseen_vote_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumContinuity.witness_cont_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumContinuity.closed_graph_cont_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

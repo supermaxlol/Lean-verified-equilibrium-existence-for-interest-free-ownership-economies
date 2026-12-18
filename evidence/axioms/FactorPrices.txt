@@ -6,3 +6,5 @@
 'FactorPrices.wage_strictAntiOn_L' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FactorPrices.wage_strictMonoOn_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FactorPrices.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPrices.witness_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorPrices.prices_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

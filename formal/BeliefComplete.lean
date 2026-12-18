@@ -108,6 +108,23 @@ theorem representative {θ : I → ℝ} {π : I → S → ℝ} {Y : S → ℝ} [
   unfold xstar
   field_simp
 
+/-- Connect witness (Stage 597): `clears` at two households with equal
+wealth shares and equal beliefs `![1 / 2, 1 / 2]`, endowment `![2, 2]`:
+aggregate demand in state `0` equals the endowment `2`. -/
+theorem witness_clears :
+    (∑ i, xstar ((fun _ => ![1 / 2, 1 / 2]) i) (![1 / 2, 1 / 2] i)
+      (fun t => pibar ![1 / 2, 1 / 2] (fun _ => ![1 / 2, 1 / 2]) t / ![2, 2] t) 0) = 2 := by
+  exact clears (fun i => by fin_cases i <;> norm_num)
+    (fun i s => by fin_cases s <;> norm_num)
+    (fun s => by fin_cases s <;> norm_num) 0
+
+/-- Connect NEGATIVE (Stage 597): dropping the named hypothesis `hθ1`
+(wealth shares sum to one) in the same model breaks `pibar_sum`: shares
+`![1, 1]` make the average belief sum to `2`, not `1`. -/
+theorem pibar_sum_NEGATIVE :
+    ¬ (∑ s, pibar ![1, 1] (fun _ => ![1 / 2, 1 / 2]) s) = 1 := by
+  norm_num [pibar, Fin.sum_univ_two]
+
 end BeliefComplete
 
 end
@@ -118,3 +135,5 @@ end
 #print axioms BeliefComplete.value_one
 #print axioms BeliefComplete.clears
 #print axioms BeliefComplete.representative
+#print axioms BeliefComplete.witness_clears
+#print axioms BeliefComplete.pibar_sum_NEGATIVE

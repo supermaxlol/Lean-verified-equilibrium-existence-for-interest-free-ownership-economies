@@ -141,6 +141,28 @@ theorem price_not_probability (π : ℝ) (hπ : 0 < π) :
 /-- Stage 371: optimal portfolios price assets by state prices, not by probabilities alone. -/
 alias state_prices_371 := MultiAssetGEI.state_prices
 
+/-- Connect witness (Stage 1060): `triggered_length` (and the triggered list
+itself) for one contract paying 7 from party 0 to party 1 on recognised
+`true` events 1 and 3 in a three-event history. -/
+theorem witness_triggered_length :
+    triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
+        [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {1, 3}
+      = [⟨0, 1, 7, 1⟩, ⟨0, 1, 7, 3⟩] ∧
+    (triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
+        [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {1, 3}).length = 2 := by
+  refine ⟨by decide, ?_⟩
+  rw [triggered_length]
+  decide
+
+/-- Connect NEGATIVE (Stage 1060): dropping the named hypothesis
+`e.id ∈ R` (recognition) in the same model: with only event 3 recognised,
+the obligation sourced at event 1 is not triggered. -/
+theorem triggered_recognition_NEGATIVE :
+    (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)) ∉
+      triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
+        [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {3} := by
+  decide
+
 end EscPrimitives
 
 #print axioms EscPrimitives.triggered_nil
@@ -152,3 +174,5 @@ end EscPrimitives
 #print axioms EscPrimitives.span_basis_invariant
 #print axioms EscPrimitives.price_not_probability
 #print axioms EscPrimitives.state_prices_371
+#print axioms EscPrimitives.witness_triggered_length
+#print axioms EscPrimitives.triggered_recognition_NEGATIVE

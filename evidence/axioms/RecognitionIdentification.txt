@@ -1,0 +1,8 @@
+'ConnectDuplicates.Recognition.admittedId' depends on axioms: [propext, Quot.sound]
+'ConnectDuplicates.Recognition.admits_step' depends on axioms: [propext, Quot.sound]
+'ConnectDuplicates.Recognition.reach_admitted_1062' depends on axioms: [propext, Quot.sound]
+'ConnectDuplicates.Recognition.fires_of_recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Recognition.admits_not_truth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Recognition.step_not_admits_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Recognition.admits_not_recorded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectDuplicates.Recognition.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

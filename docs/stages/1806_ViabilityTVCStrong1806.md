@@ -7,3 +7,11 @@ Boundedness separate from discounted-shadow TVC: neither implies the other (boun
 Restricted Strong legs derived on the constructive path: viability, budget, household log optimum (Stage 1786 composed), goods accounting, ph = S/(S+R) < 1 and clearing in positive regime, sector sum (capacity total nonzero), restricted entry rule iff, successor share < 1 (Stage 1801 postIssuance_bound composed; lam < 1, at least two holders, S > 0). Witness: output 3, S = 3/4, retained 3/4, ph = 1/2, successor K = 5/4, successor and date-one path viable.
 
 Not claimed / OPEN: Euler leg (candidate c' = beta*(1/ph)*c fails at witness, 15/8 vs 3/2), firm MPL optimisation (alpha share-rule wage 3/4, not shock*techA = 2), governance menu/ballot derivation, uniform contestability floor, general Strong existence, derivation of boundedness/TVC or of the nondegeneracy/contraction/shadow bound from primitives. Residual recount unchanged: 0 closed-conditional, 2 NEGATIVE-bounded, 10 PARTIAL (12 survivors). No upgrade.
+
+Connect round deprecation: `claimPrice`, `sector` and
+`active` are abbreviations of the Stage 1803 definitions
+under `to1803Prim`/`to1803State`; the restated copies are
+deleted. Theorem names and statements unchanged. The
+`Prim`/`DatedPrimitives` types are not merged. Regression
+tests: `EligibilityIdentification`, `Join1806To1810Path`.
+Status remains PARTIAL, counts unchanged 0 / 2 / 10.
