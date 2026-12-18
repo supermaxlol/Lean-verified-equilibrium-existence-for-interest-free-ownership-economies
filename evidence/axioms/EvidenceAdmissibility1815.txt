@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.admissibleBool_iff' depends on axioms: [propext]
+'InstitutionalAccessControl.admissibility_rule_dependent' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1815' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.integrity_leg_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.window_leg_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.authYes_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.quorum_rule_instance' depends on axioms: [propext, Classical.choice, Quot.sound]

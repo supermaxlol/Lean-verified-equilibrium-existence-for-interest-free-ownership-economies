@@ -1,0 +1,8 @@
+'InstitutionalAccessControl.reality_is_not_recognition' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.faithful_record_event_exists' does not depend on any axioms
+'InstitutionalAccessControl.faithful_record_quantity' does not depend on any axioms
+'InstitutionalAccessControl.witness_1813' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.fabricated_record_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.record_error_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.toEscEvent_preserves' does not depend on any axioms
+'InstitutionalAccessControl.unrecorded_no_obligation' depends on axioms: [propext, Classical.choice, Quot.sound]

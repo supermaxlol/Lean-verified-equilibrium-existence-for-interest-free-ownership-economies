@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.valid_recognition_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.valid_rejection_case' depends on axioms: [propext]
+'InstitutionalAccessControl.insufficient_evidence_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.incorrect_rejection_record_error_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.recognition_gate_foundation_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1820' depends on axioms: [propext]
+'InstitutionalAccessControl.admissibility_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

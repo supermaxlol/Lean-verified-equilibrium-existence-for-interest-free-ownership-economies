@@ -21,7 +21,7 @@ defined recursively — domain membership at horizon `0`, and at
 horizon `T + 1` domain membership together with a derived
 selection satisfying the Stage 1255 regime, one derived step
 (Stage 1256 `Step'`), and a successor in `KernelAt T`.
-`ViableForever` is the intersection over all finite horizons. No
+`KernelViableForever` is the intersection over all finite horizons. No
 set is supplied, and there is no free consistency field anywhere:
 per-date `DateConsistency` remains a conclusion for the defined
 context `ctxOf` (Stage 1255), exactly as Stage 1244's vacuity
@@ -35,7 +35,7 @@ identifies `KernelAt T` with exactly the initial states of Stage
 starts an equilibrium at every finite horizon
 (`finite_existence_from_kernel`), with the path allowed to depend
 on the horizon. Every supplied Stage 1256 good set is contained
-in `ViableForever` (`good_subset_viableForever`): the kernel is
+in `KernelViableForever` (`good_subset_viableForever`): the kernel is
 the largest candidate good set, not one choice among many.
 
 **The one remaining hypothesis, named as the Stage 1324
@@ -46,19 +46,19 @@ That is `SuccessorClosure1324`, stated here as a named hypothesis
 structure — the interface Stage 1324 (whole-domain successor
 closure, viability-kernel characterisation) is to discharge; this
 stage does not import any draft and does not claim the closure.
-Under it, `ViableForever` itself is a Stage 1256 good set, indeed
+Under it, `KernelViableForever` itself is a Stage 1256 good set, indeed
 the greatest one (`viableForever_greatest_good_of_closure`), and
 Stage 1256's principal theorem applied to the characterised
 kernel — not to a supplied set — gives equilibria at every
 horizon from one infinite path with derived consistency and
 clearing (`endogenous_existence_from_kernel`). The equivalence
 `successorClosure1324_iff` records that the hypothesis is exactly
-"`ViableForever` is good": nothing stronger is being assumed, and
+"`KernelViableForever` is good": nothing stronger is being assumed, and
 nothing weaker suffices for the Stage 1256 route.
 
 **Results.**
 
-* `KernelAt`, `ViableForever`: the characterised finite-horizon
+* `KernelAt`, `KernelViableForever`: the characterised finite-horizon
   kernel and its intersection, defined from Stage 1254 domain,
   Stage 1255 regime and Stage 1256 step only.
 * `SuccessorClosure1324`: the named Stage 1324 interface
@@ -183,13 +183,13 @@ largest candidate for a Stage 1256 good set
 (`good_subset_viableForever`); whether it is itself good is
 exactly the Stage 1324 successor-closure question
 (`successorClosure1324_iff`). -/
-def ViableForever (par : ComputeEquilibriumParams I κ J)
+def KernelViableForever (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) :
     Set (ESCBookBudgetDynamics.EndogenousState I P J) :=
   {s | ∀ T : ℕ, s ∈ KernelAt par menu b T}
 
-#print axioms FiniteHorizonEndogenousExistence.ViableForever
+#print axioms FiniteHorizonEndogenousExistence.KernelViableForever
 
 /-- **The named Stage 1324 interface hypothesis.** Successor
 closure of the characterised kernel: every viable-forever state
@@ -205,11 +205,11 @@ own type on its own line. -/
 structure SuccessorClosure1324 (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds) : Prop where
-  successor : ∀ s ∈ ViableForever par menu b,
+  successor : ∀ s ∈ KernelViableForever par menu b,
     ∃ (sel : DerivedSelection J)
       (s' : ESCBookBudgetDynamics.EndogenousState I P J),
       DerivedRegime par b s sel ∧ Step' par sel s s' ∧
-      s' ∈ ViableForever par menu b
+      s' ∈ KernelViableForever par menu b
 
 #print axioms FiniteHorizonEndogenousExistence.SuccessorClosure1324
 
@@ -398,13 +398,13 @@ theorem finite_existence_from_kernel
     (s0 : ESCBookBudgetDynamics.EndogenousState I P J) :
     (∀ T : ℕ, s0 ∈ KernelAt par menu b T →
       ∃ eq : EndogenousEquilibrium par menu b T, eq.state 0 = s0) ∧
-    (s0 ∈ ViableForever par menu b →
+    (s0 ∈ KernelViableForever par menu b →
       ∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
         eq.state 0 = s0) :=
   ⟨fun (T : ℕ) (hs : s0 ∈ KernelAt par menu b T) =>
       (kernelAt_iff_exists_equilibrium (par := par) (V := V)
         (menu := menu) (b := b) hbK hbKc T s0).mp hs,
-    fun (hs : s0 ∈ ViableForever par menu b) (T : ℕ) =>
+    fun (hs : s0 ∈ KernelViableForever par menu b) (T : ℕ) =>
       (kernelAt_iff_exists_equilibrium (par := par) (V := V)
         (menu := menu) (b := b) hbK hbKc T s0).mp (hs T)⟩
 
@@ -424,7 +424,7 @@ theorem good_subset_viableForever
     (b : InvariantDomainAndTruncation.DomainBounds)
     (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J))
     (hGood : GoodStates par menu b Good) :
-    Good ⊆ ViableForever par menu b := by
+    Good ⊆ KernelViableForever par menu b := by
   intro (s : ESCBookBudgetDynamics.EndogenousState I P J)
     (hs : s ∈ Good) (T : ℕ)
   induction T generalizing s with
@@ -439,7 +439,7 @@ omit [DecidableEq J] [Nonempty I] in
 /-- **Stage 1324 kernel inside the finite-horizon intersection.**
 The integrated Stage 1324 kernel is a good set by
 `WholeDomainSuccessorClosure.kernel_good`, so maximality above
-puts it inside `ViableForever`. The reverse inclusion is OPEN:
+puts it inside `KernelViableForever`. The reverse inclusion is OPEN:
 finite-horizon membership at every horizon does not by itself
 give one coherent successor choice. -/
 theorem stage1324_kernel_subset_viableForever
@@ -448,7 +448,7 @@ theorem stage1324_kernel_subset_viableForever
     (b : InvariantDomainAndTruncation.DomainBounds) :
     WholeDomainSuccessorClosure.SuccessorViabilityKernel
         (P := P) par menu b ⊆
-      ViableForever (P := P) par menu b :=
+      KernelViableForever (P := P) par menu b :=
   good_subset_viableForever par menu b _
     (WholeDomainSuccessorClosure.kernel_good par menu b)
 
@@ -457,8 +457,8 @@ theorem stage1324_kernel_subset_viableForever
 omit [DecidableEq J] [Nonempty I] in
 /-- **Successor closure on the Stage 1324 kernel.** Every Stage
 1324 kernel state has a derived regime selection and step to a
-successor in `ViableForever`, by Stage 1324 `kernel_good` and
-the inclusion above. Closure at every `ViableForever` state
+successor in `KernelViableForever`, by Stage 1324 `kernel_good` and
+the inclusion above. Closure at every `KernelViableForever` state
 remains OPEN. -/
 theorem successor_closure_on_stage1324_kernel
     (par : ComputeEquilibriumParams I κ J)
@@ -470,7 +470,7 @@ theorem successor_closure_on_stage1324_kernel
     ∃ (sel : DerivedSelection J)
       (s' : ESCBookBudgetDynamics.EndogenousState I P J),
       DerivedRegime par b s sel ∧ Step' par sel s s' ∧
-      s' ∈ ViableForever (P := P) par menu b := by
+      s' ∈ KernelViableForever (P := P) par menu b := by
   obtain ⟨-, sel, s', hr, hstep, hs'⟩ :=
     WholeDomainSuccessorClosure.kernel_good par menu b s hs
   exact ⟨sel, s', hr, hstep,
@@ -480,7 +480,7 @@ theorem successor_closure_on_stage1324_kernel
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **The Stage 1324 hypothesis, exactly.** Successor closure of
-the characterised kernel is equivalent to `ViableForever` being a
+the characterised kernel is equivalent to `KernelViableForever` being a
 Stage 1256 good set: closure gives the good-set clauses directly
 (domain membership from `kernelAt_subset_domain`), and a good
 kernel gives closure by definition. Nothing stronger than the
@@ -492,17 +492,17 @@ theorem successorClosure1324_iff
     (b : InvariantDomainAndTruncation.DomainBounds) :
     SuccessorClosure1324 (P := P) par menu b ↔
       GoodStates (P := P) par menu b
-        (ViableForever (P := P) par menu b) := by
+        (KernelViableForever (P := P) par menu b) := by
   constructor
   · intro (h1324 : SuccessorClosure1324 par menu b)
       (s : ESCBookBudgetDynamics.EndogenousState I P J)
-      (hs : s ∈ ViableForever par menu b)
+      (hs : s ∈ KernelViableForever par menu b)
     obtain ⟨sel, s', hr, hstep, hs'⟩ := h1324.successor s hs
     exact ⟨kernelAt_subset_domain (par := par) (menu := menu)
         (b := b) 0 (hs 0), sel, s', hr, hstep, hs'⟩
-  · intro (hGood : GoodStates par menu b (ViableForever par menu b))
+  · intro (hGood : GoodStates par menu b (KernelViableForever par menu b))
     refine ⟨fun (s : ESCBookBudgetDynamics.EndogenousState I P J)
-      (hs : s ∈ ViableForever par menu b) => ?_⟩
+      (hs : s ∈ KernelViableForever par menu b) => ?_⟩
     obtain ⟨-, sel, s', hr, hstep, hs'⟩ := hGood s hs
     exact ⟨sel, s', hr, hstep, hs'⟩
 
@@ -518,10 +518,10 @@ theorem viableForever_greatest_good_of_closure
     (b : InvariantDomainAndTruncation.DomainBounds)
     (h1324 : SuccessorClosure1324 (P := P) par menu b) :
     GoodStates (P := P) par menu b
-        (ViableForever (P := P) par menu b) ∧
+        (KernelViableForever (P := P) par menu b) ∧
     ∀ Good : Set (ESCBookBudgetDynamics.EndogenousState I P J),
       GoodStates par menu b Good →
-        Good ⊆ ViableForever (P := P) par menu b :=
+        Good ⊆ KernelViableForever (P := P) par menu b :=
   ⟨(successorClosure1324_iff (par := par) (menu := menu)
       (b := b)).mp h1324,
     fun (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J))
@@ -541,7 +541,7 @@ domain membership, derived regime, literal Stage 1244
 `DateConsistency` for the defined context `ctxOf`, clearing at
 unit cost and derived steps. This is Stage 1256's conclusion with
 its supplied good set replaced by the characterised kernel
-`ViableForever`, which `viableForever_greatest_good_of_closure`
+`KernelViableForever`, which `viableForever_greatest_good_of_closure`
 shows is the greatest good set under the closure hypothesis. No
 context path, consistency package, terminal predicate or good set
 is supplied; consistency is a conclusion at every date. -/
@@ -551,7 +551,7 @@ theorem endogenous_existence_from_kernel
     (b : InvariantDomainAndTruncation.DomainBounds)
     (h1324 : SuccessorClosure1324 (P := P) par menu b)
     (s0 : ESCBookBudgetDynamics.EndogenousState I P J)
-    (hs0 : s0 ∈ ViableForever par menu b)
+    (hs0 : s0 ∈ KernelViableForever par menu b)
     (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin) :
     (∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
       eq.state 0 = s0) ∧
@@ -573,7 +573,7 @@ theorem endogenous_existence_from_kernel
           (JointComputeFactorChoice.unitCost par.q par.a) ∧
         Step' par (sel t) (state t) (state (t + 1)) :=
   equilibrium_from_supplied_good_set (par := par) (V := V) (menu := menu)
-    (b := b) (Good := ViableForever (P := P) par menu b)
+    (b := b) (Good := KernelViableForever (P := P) par menu b)
     ((successorClosure1324_iff (par := par) (menu := menu)
       (b := b)).mp h1324)
     s0 hs0 hbK hbKc
@@ -593,7 +593,7 @@ theorem governed_existence_from_kernel
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : AmendmentBackwardInduction.GovernanceGame I)
     (s0 : ESCBookBudgetDynamics.EndogenousState I P J)
-    (hs0 : s0 ∈ ViableForever par game.menu b)
+    (hs0 : s0 ∈ KernelViableForever par game.menu b)
     (hbK : 0 < b.Kmin) (hbKc : 0 ≤ b.Kcmin)
     (hcomp : GovernedEconomyFinite.GovernedCompatibility par b game
       s0) :
@@ -604,7 +604,7 @@ theorem governed_existence_from_kernel
         (AmendmentBackwardInduction.govPath
           (GovernedEconomyFinite.realisedGame game ge.eq.state)
           (ge.eq.state 0).constitution (ge.eq.state 0).access) ∧
-      s0 ∈ ViableForever par game.menu b := by
+      s0 ∈ KernelViableForever par game.menu b := by
   obtain ⟨ge, h0, hsp, -⟩ :=
     GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path (par := par)
       (V := V) (b := b) (game := game) (s0 := s0) hbK hbKc hcomp
@@ -640,11 +640,11 @@ theorem domain_not_viable :
         stationaryParams witnessMenu witnessBounds ∧
     idleState ∉ KernelAt stationaryParams witnessMenu witnessBounds
         1 ∧
-    idleState ∉ ViableForever stationaryParams witnessMenu
+    idleState ∉ KernelViableForever stationaryParams witnessMenu
         witnessBounds ∧
     ¬ (∀ s ∈ InvariantDomainAndTruncation.InvariantStates (P := Unit)
         stationaryParams witnessMenu witnessBounds,
-      s ∈ ViableForever (P := Unit) stationaryParams witnessMenu
+      s ∈ KernelViableForever (P := Unit) stationaryParams witnessMenu
         witnessBounds) ∧
     GovernedEconomyFinite.govC1 ≠ GovernedEconomyFinite.govC0 := by
   have hsimplex : VotedOwnership.Simplex idleState.x :=
@@ -700,11 +700,11 @@ theorem domain_not_viable :
       rw [hr.hLeq]
       simp [idleState]
     linarith [hr.hLpos]
-  refine ⟨hdom, hnot1, fun (h : idleState ∈ ViableForever
+  refine ⟨hdom, hnot1, fun (h : idleState ∈ KernelViableForever
       stationaryParams witnessMenu witnessBounds) => hnot1 (h 1),
     fun (h : ∀ s ∈ InvariantDomainAndTruncation.InvariantStates
         (P := Unit) stationaryParams witnessMenu witnessBounds,
-        s ∈ ViableForever (P := Unit) stationaryParams witnessMenu
+        s ∈ KernelViableForever (P := Unit) stationaryParams witnessMenu
           witnessBounds) => hnot1 (h idleState hdom 1),
     GovernedEconomyFinite.governed_clearing_can_fail.2.1⟩
 
@@ -733,7 +733,7 @@ theorem kernel_witness :
       (sel : DerivedSelection (Fin 1)),
       0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
       (∀ T : ℕ, s0 ∈ KernelAt par menu b T) ∧
-      s0 ∈ ViableForever par menu b ∧
+      s0 ∈ KernelViableForever par menu b ∧
       DerivedRegime par b s0 sel ∧ Step' par sel s0 s0 ∧
       (∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
         eq.state 0 = s0) ∧
@@ -741,7 +741,7 @@ theorem kernel_witness :
       outputAt par s0 sel = 4 ∧ s0.K = 1 ∧ s0.Kc = 1 := by
   obtain ⟨par, V, menu, b, Good, s0, sel, hGood, hs0, hbK, hbKc, -,
     hr, hstep, heq, hL, hC, hY, hK, hKc⟩ := equilibrium_witness
-  have hviable : s0 ∈ ViableForever par menu b :=
+  have hviable : s0 ∈ KernelViableForever par menu b :=
     good_subset_viableForever (par := par) (menu := menu) (b := b)
       Good hGood hs0
   exact ⟨par, V, menu, b, s0, sel, hbK, hbKc, hviable, hviable, hr,
@@ -770,16 +770,16 @@ theorem acceptance_tests :
         (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
         (b : InvariantDomainAndTruncation.DomainBounds)
         (Good : Set (ESCBookBudgetDynamics.EndogenousState I P J)),
-      GoodStates par menu b Good → Good ⊆ ViableForever par menu b) ∧
+      GoodStates par menu b Good → Good ⊆ KernelViableForever par menu b) ∧
     (∀ (par : ComputeEquilibriumParams I κ J)
         (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
         (b : InvariantDomainAndTruncation.DomainBounds),
       SuccessorClosure1324 (P := P) par menu b ↔
         GoodStates (P := P) par menu b
-          (ViableForever (P := P) par menu b)) ∧
+          (KernelViableForever (P := P) par menu b)) ∧
     (idleState ∈ InvariantDomainAndTruncation.InvariantStates
         stationaryParams witnessMenu witnessBounds ∧
-      idleState ∉ ViableForever stationaryParams witnessMenu
+      idleState ∉ KernelViableForever stationaryParams witnessMenu
         witnessBounds) ∧
     (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
         (_V : ParamsValid par)
@@ -788,7 +788,7 @@ theorem acceptance_tests :
         (b : InvariantDomainAndTruncation.DomainBounds)
         (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
           (Fin 1)),
-      s0 ∈ ViableForever par menu b ∧
+      s0 ∈ KernelViableForever par menu b ∧
       ∀ T : ℕ, ∃ eq : EndogenousEquilibrium par menu b T,
         eq.state 0 = s0) := by
   obtain ⟨par, V, menu, b, s0, -, -, -, -, hviable, -, -, heq, -,
@@ -830,7 +830,7 @@ theorem finite_existence_from_kernel_witness :
       (b : InvariantDomainAndTruncation.DomainBounds)
       (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
         (Fin 1)),
-      s0 ∈ ViableForever par menu b ∧
+      s0 ∈ KernelViableForever par menu b ∧
       (∃ eq : EndogenousEquilibrium par menu b 2,
         eq.state 0 = s0) ∧
       (∃ eq : EndogenousEquilibrium par menu b 3,

@@ -4,7 +4,7 @@
 'ESCIntegratedSettlementEquilibrium.linesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCIntegratedSettlementEquilibrium.successorOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCIntegratedSettlementEquilibrium.distributionOf' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ESCIntegratedSettlementEquilibrium.claimOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCIntegratedSettlementEquilibrium.claimValueOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCIntegratedSettlementEquilibrium.SettlementHypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCIntegratedSettlementEquilibrium.package_psi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCIntegratedSettlementEquilibrium.package_receipts_split' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1405,3 +1405,29 @@ Removed or renamed declaration names against v2.33 main (330):
 - Witness/NEGATIVE gap batch, Stages 250-1099: 28 stages (257, 272, 428, 432, 597, 651, 807, 815, 829, 882, 909, 921, 922, 966, 979, 985, 1005, 1060, 1062, 1064, 1067, 1068, 1073, 1080, 1081, 1083, 1087, 1088) each gain a witness applying the headline and a NEGATIVE dropping one named hypothesis. Mapped stages with both rise 34 to 62 of 840; neither falls 758 to 730. No label changed.
 - Deprecations executed, zero-cone verified: Stage 1550 duplicate deleted as alias re-export of Stage 1477; Stage 1806 `claimPrice`, `sector`, `active` aliased to Stage 1803 under `to1803Prim`/`to1803State`. Statements unchanged. Renames, recognition call-site instantiation and the `Settlement` alias held with reasons in `docs/connect-bridges/DEPRECATION.md`.
 - Evidence harvested: 1,655 modules, 15,107 audited declarations, latest stage 1812, verify_release PASS. Bridges and deprecation modules compiled whole-module locally, 0 errors, 0 warnings, standard axioms only; gap-patch audit logs combine retained lines with import-based snippet compiles. Fresh CI lake build is the verdict; no merge, tag or publish.
+
+## Phase A, capstone witnesses, deprecations 3-5 (feature branch)
+
+- Stages 1813-1820 PARTIAL on one common path (`InstitutionalAccessControlCommon`
+  plus eight stage modules, notes in `docs/stages/`): reality/observation/record,
+  evidence provenance and admissibility, recognition state machine, recognised
+  claims and rights, institutional gate core, decision correctness, recognition
+  gate foundation. Stage 1819 normative legitimacy is deliberately OPEN and is
+  not defined. No canonical adoption; counts unchanged 0 / 2 / 10.
+- Capstone witness/NEGATIVE pairs for Stages 260, 703, 711, 754, 832, 1028 as
+  standalone PARTIAL modules (`Witness260`, `Witness703_711_754`, `Witness832`,
+  `Witness1028`); honest limits in `docs/connect-bridges/CAPSTONE_WITNESSES.md`
+  (singleton menu for 703/711/754, box bound retained for 260, supplied
+  parameters for 1028) are not discharged. No label upgraded.
+- Deprecations 3-5 executed after full mentioning-file re-scan, hard renames:
+  `PhysicalViabilityCharacterisation.viabilitySlack` to `bufferSlack`,
+  `ESCIntegratedSettlementEquilibrium.claimOf` to `claimValueOf`,
+  `ForwardFormation.Admits` to `FormationAdmits`,
+  `FiniteHorizonEndogenousExistence.ViableForever` to `KernelViableForever`;
+  additive `Step1062`/`Reach1062`/`Run1062` in `RecognitionIdentification`;
+  `EscPrimitives.Settlement` is now an abbrev alias of `Obligation` with
+  `settle` the identity. Held: the `ComputeEquilibriumViability.viabilitySlack`
+  and `ViabilityForever.ViableForever` symmetric renames, and all `Claim`/`settle`
+  renames (qualify, do not rename).
+- Feature branch only: no merge to main, no tag, release or publish in this
+  round. Evidence harvest and CI verdict recorded at the branch checkpoint.

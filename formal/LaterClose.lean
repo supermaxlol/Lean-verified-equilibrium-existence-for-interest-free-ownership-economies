@@ -89,7 +89,7 @@ theorem unit_forward [Nonempty Sx] [Nonempty Hh] {I S : Type*} [Fintype I] [Fint
     (c : Ξ → Sx → Prop)
     (φ : (I → ℝ) → S → FSt Hh J) (hφ : ∀ s, Continuous fun a => φ a s) (hφok : ∀ a s, FOk (φ a s))
     (ξ : S → ℕ → Ξ) (σ : S → ℕ → Sx) (i : A) (hRb : 0 ≤ Rb)
-    (hAd : ForwardFormation.Admits Pl E (gb * Rb / (1 - β))) :
+    (hAd : ForwardFormation.FormationAdmits Pl E (gb * Rb / (1 - β))) :
     ∃ V q a, ForwardFormation.Forward Pl E (gb * Rb / (1 - β))
       (ForwardFormation.pv β (fun t a s =>
         udiv P g (GatedPath.gpath (RStep (fun _ => A) P r g) (fun _ a b => c a b) (φ a s) (ξ s) (σ s) t)

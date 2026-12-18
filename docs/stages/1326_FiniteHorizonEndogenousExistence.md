@@ -16,7 +16,7 @@ Integrated in v2.32, compiled in the library; CI compiles the integrated library
   a derived selection satisfying the Stage 1255 `DerivedRegime`,
   one Stage 1256 derived step `Step'`, and a successor in
   `KernelAt T`. No set is supplied.
-- `ViableForever par menu b`: in `KernelAt T` for every finite
+- `KernelViableForever par menu b`: in `KernelAt T` for every finite
   `T` (the intersection of the finite kernels).
 - `SuccessorClosure1324 par menu b`: named hypothesis structure,
   one field `successor` (own line, own type): every
@@ -45,7 +45,7 @@ Integrated in v2.32, compiled in the library; CI compiles the integrated library
   largest candidate, not a choice.
 - `successorClosure1324_iff`,
   `viableForever_greatest_good_of_closure`: the Stage 1324
-  hypothesis is equivalent to `ViableForever` being a Stage 1256
+  hypothesis is equivalent to `KernelViableForever` being a Stage 1256
   good set, and then it is the greatest good set. Nothing stronger
   is assumed; nothing weaker suffices for the Stage 1256 route.
 - `endogenous_existence_from_kernel` (principal, coherent): under
@@ -92,7 +92,7 @@ remains the Stage 1324 obligation, stated as such.
 
 | Requirement | Where | Status |
 |---|---|---|
-| Existence from characterised domain/kernel, not supplied `Good` set | `KernelAt`, `ViableForever`, `kernelAt_iff_exists_equilibrium`, `finite_existence_from_kernel` | proved (finite horizons, unconditional in regime) |
+| Existence from characterised domain/kernel, not supplied `Good` set | `KernelAt`, `KernelViableForever`, `kernelAt_iff_exists_equilibrium`, `finite_existence_from_kernel` | proved (finite horizons, unconditional in regime) |
 | Coherent infinite path from kernel | `endogenous_existence_from_kernel` | proved under named `SuccessorClosure1324` |
 | 1324 interface as named hypothesis, no draft import | `SuccessorClosure1324`, `successorClosure1324_iff` | stated; discharge is Stage 1324, open |
 | No free consistency field (1244 lesson) | no such field; `DateConsistency` only as conclusion via Stage 1255 `ctxOf` | by construction |

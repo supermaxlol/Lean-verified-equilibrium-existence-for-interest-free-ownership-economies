@@ -26,16 +26,26 @@ upgraded.
    are the regression tests. The types `Prim` and
    `DatedPrimitives` are not merged.
 
-## Held, with reason
+## Executed in the Phase A round, after full re-scan
 
-Renames of different same-name objects (`ViableForever`,
-`viabilitySlack`, `ForwardFormation.Admits`, `Claim`,
-`claimOf`), recognition call-site instantiation, and the
-`Settlement` alias inside `EscPrimitives` (16 direct / 527
-transitive importers) are not executed in this round: each
-needs its own cone-checked step and re-harvest, and none
-is zero-cone. Viability-notion and ESC-appearance
-translation debt remains named, not merged.
+Hard renames of different same-name objects:
+`PhysicalViabilityCharacterisation.viabilitySlack` to
+`bufferSlack`, `ESCIntegratedSettlementEquilibrium.claimOf`
+to `claimValueOf`, `ForwardFormation.Admits` to
+`FormationAdmits`, and
+`FiniteHorizonEndogenousExistence.ViableForever` to
+`KernelViableForever`, with every mentioning file from the
+full re-scan updated in the same patch. Additive
+`Step1062`/`Reach1062`/`Run1062` in
+`RecognitionIdentification` instantiate recognition with
+Stage 1062's rule; the free-parameter `Step`/`Reach`/`Run`
+are not deprecated. `EscPrimitives.Settlement` is now an
+abbrev alias of `Obligation` and `settle` is the identity.
+Held: the symmetric `ComputeEquilibriumViability`
+`viabilitySlack` and `ViabilityForever.ViableForever`
+renames, and all `Claim`/`settle` renames (qualify, do not
+rename). Viability-notion and ESC-appearance translation
+debt remains named, not merged.
 
 ## Supplied vs derived
 

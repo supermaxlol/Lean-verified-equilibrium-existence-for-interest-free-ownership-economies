@@ -166,7 +166,7 @@ theorem later_joint [Nonempty Sx] [Nonempty Hh] {I S : Type*} [Fintype I] [Finty
     (c : Ξ → Sx → Prop)
     (φ : (I → ℝ) → S → FSt Hh J) (hφ : ∀ s, Continuous fun a => φ a s) (hφok : ∀ a s, FOk (φ a s))
     (hφB : ∀ a s, (φ a s).2 ≤ B0) (ξ : S → ℕ → Ξ) (σ : S → ℕ → Sx)
-    (hAd : ForwardFormation.Admits Pl E
+    (hAd : ForwardFormation.FormationAdmits Pl E
       (r.ρ * max B0 (LaterClaims.Bbar r Ib gb Rb Kb) / supply Pl / (1 - β))) :
     ∃ V q a, ForwardFormation.Forward Pl E
       (r.ρ * max B0 (LaterClaims.Bbar r Ib gb Rb Kb) / supply Pl / (1 - β))

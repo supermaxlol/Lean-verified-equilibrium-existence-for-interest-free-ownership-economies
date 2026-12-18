@@ -544,4 +544,10 @@ roots = [
   "SuppliedOutcomeObstructions", "ContestabilityIdentification",
   "EligibilityIdentification", "ViabilityIdentification",
   "RecognitionIdentification", "EscIdentification",
+  "InstitutionalAccessControlCommon", "RealityObservationRecord1813",
+  "EvidenceProvenance1814", "EvidenceAdmissibility1815",
+  "RecognitionStateMachine1816", "RecognizedClaimsRights1817",
+  "InstitutionalGateCore1818", "DecisionCorrectness1819",
+  "RecognitionGateFoundation1820",
+  "Witness260", "Witness703_711_754", "Witness832", "Witness1028",
 ]

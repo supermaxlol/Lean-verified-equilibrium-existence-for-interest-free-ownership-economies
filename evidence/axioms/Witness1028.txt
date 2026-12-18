@@ -1,0 +1,2 @@
+'CapstoneWitness1028.witness_productive_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness1028.productive_ownership_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

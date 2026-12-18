@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.evaluate_trace_complete' depends on axioms: [propext]
+'InstitutionalAccessControl.evaluate_approved_requires' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1818' depends on axioms: [propext]
+'InstitutionalAccessControl.non_denial_outcomes_distinct' does not depend on any axioms
+'InstitutionalAccessControl.boolean_collapse_NEGATIVE' depends on axioms: [propext]

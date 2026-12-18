@@ -22,7 +22,7 @@ A forward-looking equilibrium (`Forward`) is `(V, q, a)` such that:
   `price_cont`: the clearing price is continuous in the continuation value. `hold_cont`: every buyer's holdings
   are continuous in the continuation value.
 - **(ii) Existence.** `forward_exists`: a forward-looking equilibrium exists when three conditions hold.
-  - Every continuation value in the box `[0, M]^S` admits formation (399's cost-demand condition, `Admits`).
+  - Every continuation value in the box `[0, M]^S` admits formation (399's cost-demand condition, `FormationAdmits`).
   - `C` is continuous.
   - `C` maps nonnegative holdings into the box.
 

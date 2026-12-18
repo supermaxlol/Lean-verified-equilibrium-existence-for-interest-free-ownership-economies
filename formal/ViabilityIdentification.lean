@@ -31,7 +31,7 @@ implies weak viability under the natural projection, while the
 converse fails at the boundary (NEGATIVE). `VIA-1` (OWRV
 kernel), `VIA-3` (Full Formula `V∞`), the WholeDomain
 greatest-fixed-point kernel (36 direct / 48 transitive
-importers) and the two `ViableForever` definitions are
+importers) and the `KernelViableForever` and `ViableForever` definitions are
 inventoried in `DUPLICATE_INVENTORY_AND_DEPRECATION.md`; none
 is identified with these two here, and no such identification
 is claimed.

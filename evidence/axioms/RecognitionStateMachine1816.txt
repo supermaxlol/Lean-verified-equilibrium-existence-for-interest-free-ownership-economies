@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.recognized_requires_pipeline' does not depend on any axioms
+'InstitutionalAccessControl.evidenced_requires_admissible' does not depend on any axioms
+'InstitutionalAccessControl.rejected_requires_inadmissible' does not depend on any axioms
+'InstitutionalAccessControl.witness_1816' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1816_rejected_under_v2' depends on axioms: [propext]
+'InstitutionalAccessControl.evidenced_guard_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.record_identifiers_recognized' depends on axioms: [propext, Quot.sound]

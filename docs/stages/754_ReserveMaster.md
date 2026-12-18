@@ -39,3 +39,5 @@ household's savings. Both are unique.
 - Individual installed holdings (not unique with redundant issues, 666; a fact, not a gap).
 - The retention rate here is the constant `β`; state-dependent retention and net-income rules are 754b.
 - The savings rule from an intertemporal problem (stage 759).
+
+Capstone witness/NEGATIVE pair: `formal/Witness703_711_754.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

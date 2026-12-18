@@ -1,0 +1,6 @@
+'CapstoneWitness703.witness703' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness703.witness703_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness703.witness711' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness703.witness711_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness703.witness754' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness703.witness754_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -172,7 +172,7 @@ theorem later_forward [Nonempty Hh] {I S : Type*} [Fintype I] [Fintype S]
     (hT : ∀ a b, ContinuousOn (fun p => GatedPath.gnext (RStep Av P r g) p a b) {p | FOk p})
     (φ : (I → ℝ) → S → FSt Hh J) (hφ : ∀ s, Continuous fun a => φ a s) (hφok : ∀ a s, FOk (φ a s))
     (hφB : ∀ a s, (φ a s).2 ≤ B0) (ξ : S → ℕ → Ξ) (σ : S → ℕ → Sx)
-    (hA : ForwardFormation.Admits Pl E
+    (hA : ForwardFormation.FormationAdmits Pl E
       (r.ρ * max B0 (Bbar r Ib gb Rb Kb) / supply Pl / (1 - β))) :
     ∃ V q a, ForwardFormation.Forward Pl E
       (r.ρ * max B0 (Bbar r Ib gb Rb Kb) / supply Pl / (1 - β))

@@ -1,8 +1,8 @@
 {
   "release": "2026-12-17",
-  "latest_stage": 1812,
+  "latest_stage": 1820,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round.",
   "dependency_revisions": {
     "OpenWorldRecursiveViabilityLib": "3551b64b93f1af7ba505acd063fc555ca793055b",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c",
@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1655,
-  "audited_endpoints": 15107,
+  "module_count": 1668,
+  "audited_endpoints": 15179,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -11645,7 +11645,7 @@
       "stage": 795,
       "title": "FORWARD_FORMATION",
       "source": "formal/ForwardFormation.lean",
-      "source_sha256": "4b74e4d676d023cbe5ddeaee6ed8e1fd96f2f2ce55092c972ce605f13c7af1de",
+      "source_sha256": "9dbc96dafc3591361f71b8e76906108e35debcb734a531f46cd624df14091d8f",
       "audit_log": "evidence/axioms/ForwardFormation.txt",
       "audit_log_sha256": "1bc7cebdaf1021f57cf7fa4e53b0e4b3dfa24875240474e7293371786d697fb5",
       "audited_declarations": [
@@ -11719,7 +11719,7 @@
       "stage": 799,
       "title": "LATER_CLAIMS",
       "source": "formal/LaterClaims.lean",
-      "source_sha256": "0a3d0f4b3dff660141a05bf0d8b027d89b7dc9664de8b62a6da661270fa529cc",
+      "source_sha256": "14d7ba73026176c0f98499bb086b1a0aa3961915614e691af5fdd783d93631dc",
       "audit_log": "evidence/axioms/LaterClaims.txt",
       "audit_log_sha256": "014fa12e2b0fefed8d678cfe0ee52e0daeae0593e4918bcd946e5ae4975c960f",
       "audited_declarations": [
@@ -11790,7 +11790,7 @@
       "stage": 800,
       "title": "LATER_ASSEMBLY",
       "source": "formal/LaterAssembly.lean",
-      "source_sha256": "08d23f463dac98753de350f6047bdfb5f4bac43fc8ee83e7f8db1b413d862ac3",
+      "source_sha256": "605c622a7468de158f48fe870b949537ca0b9717a029ec44f333dca8d6f00d43",
       "audit_log": "evidence/axioms/LaterAssembly.txt",
       "audit_log_sha256": "6b6366a73ede5c3d0c3656d20ca921749c91b506977da017848f9a678871ee5e",
       "audited_declarations": [
@@ -11824,7 +11824,7 @@
       "stage": 800,
       "title": "LATER_JOINT",
       "source": "formal/LaterJoint.lean",
-      "source_sha256": "fd3597ad8f994bfab6e202a12ff51245a51813175f5f47c746788fca10410ff1",
+      "source_sha256": "011635bea0b0ebce9a5115ae5a02b7225af5d4f650af0a4c47de21eee7ef9118",
       "audit_log": "evidence/axioms/LaterJoint.txt",
       "audit_log_sha256": "a29681f7363168c1aa7b2fa91f523c5637eff4bf9c0976390ae8757adb11da06",
       "audited_declarations": [
@@ -11840,7 +11840,7 @@
       "stage": 800,
       "title": "LATER_CLOSE",
       "source": "formal/LaterClose.lean",
-      "source_sha256": "c100306b04ef9f9c2abe95fa2522353c95d3ad2509d20db22ed78a15f98b706e",
+      "source_sha256": "0d397f0f40ea3518f5bd8c2b3a96ed628cf0178b414dd9eb51184d2146ce3d3a",
       "audit_log": "evidence/axioms/LaterClose.txt",
       "audit_log_sha256": "220262c62f920503efc8a77f712811d369de2bcc0e2cc51410966cef1af4adb7",
       "audited_declarations": [
@@ -16739,7 +16739,7 @@
       "stage": 1060,
       "title": "ESC_PRIMITIVES",
       "source": "formal/EscPrimitives.lean",
-      "source_sha256": "5696eca33561a21f81900e19f8117108c1545aff33f00dbb87ce585dd5256162",
+      "source_sha256": "a20ff0bc0f51392ddf337b221ef5683878b13a12e85449cd28f01ca4547e1760",
       "audit_log": "evidence/axioms/EscPrimitives.txt",
       "audit_log_sha256": "789481db419e198bdcce856aff26ac5b9ee512eb4debfa7a243283fcb82c9240",
       "audited_declarations": [
@@ -24225,9 +24225,9 @@
       "stage": 1346,
       "title": "ESC_INTEGRATED_SETTLEMENT_EQUILIBRIUM",
       "source": "formal/ESCIntegratedSettlementEquilibrium.lean",
-      "source_sha256": "de7e676361b4c7f9008c0c459f2d7c1db6e96d95890957529545dd31a54dcf2b",
+      "source_sha256": "dea6e4247a9b49ef28e048a89f0a5b06fdfc5203820a8e4de599b5d1cd7ff2d7",
       "audit_log": "evidence/axioms/ESCIntegratedSettlementEquilibrium.txt",
-      "audit_log_sha256": "d479d5156308c86d5ba18708d27a2bf0c8072e1dd8fbb7cab66d4285eda2c2c0",
+      "audit_log_sha256": "4717b367c713a93f2fd5ca4d4ea7725f9aceeac49d88190b6b3136aec15711bc",
       "audited_declarations": [
         "ESCIntegratedSettlementEquilibrium.SettlementPackage",
         "ESCIntegratedSettlementEquilibrium.psiOf",
@@ -24235,7 +24235,7 @@
         "ESCIntegratedSettlementEquilibrium.linesOf",
         "ESCIntegratedSettlementEquilibrium.successorOf",
         "ESCIntegratedSettlementEquilibrium.distributionOf",
-        "ESCIntegratedSettlementEquilibrium.claimOf",
+        "ESCIntegratedSettlementEquilibrium.claimValueOf",
         "ESCIntegratedSettlementEquilibrium.SettlementHypotheses",
         "ESCIntegratedSettlementEquilibrium.package_psi_bounds",
         "ESCIntegratedSettlementEquilibrium.package_receipts_split",
@@ -25154,12 +25154,12 @@
       "stage": 1326,
       "title": "FINITE_HORIZON_ENDOGENOUS_EXISTENCE",
       "source": "formal/FiniteHorizonEndogenousExistence.lean",
-      "source_sha256": "46dc111834a8f3348aed69949d773ef6677f11bf57df6c4b56c3d1cbf795bc83",
+      "source_sha256": "434b003b782f1479b40ede058bd72ccdd0ef1b477243be5ed2f75e346b2280e6",
       "audit_log": "evidence/axioms/FiniteHorizonEndogenousExistence.txt",
-      "audit_log_sha256": "bd177e794011cbc45010d0863a4ef6c33baa1a941dd32f41737d9a928d9ccb2a",
+      "audit_log_sha256": "8864add39b8874208d8fa96d579115d66a7b759ebec67ab00bc1125325645694",
       "audited_declarations": [
         "FiniteHorizonEndogenousExistence.KernelAt",
-        "FiniteHorizonEndogenousExistence.ViableForever",
+        "FiniteHorizonEndogenousExistence.KernelViableForever",
         "FiniteHorizonEndogenousExistence.SuccessorClosure1324",
         "FiniteHorizonEndogenousExistence.prependState",
         "FiniteHorizonEndogenousExistence.prependSel",
@@ -28916,7 +28916,7 @@
       "stage": 1647,
       "title": "FINITE_HORIZON_JOINT_EQUILIBRIUM",
       "source": "formal/FiniteHorizonJointEquilibrium.lean",
-      "source_sha256": "3dc9d6fbee8644ebb210aae93e70582b0e29a40888b854dd442fea8b24aabaa3",
+      "source_sha256": "dc238b73120c0030bc9a9e9409d3cacda7018e1756a7ca12ac32fdef0da3ed46",
       "audit_log": "evidence/axioms/FiniteHorizonJointEquilibrium.txt",
       "audit_log_sha256": "40e8480d426994571ead8b6d57eaf98db3e52b6e536c92772b298ecee10e7063",
       "audited_declarations": [
@@ -29189,7 +29189,7 @@
       "stage": 1501,
       "title": "GOVERNANCE_FORMULA_KERNEL",
       "source": "formal/GovernanceFormulaKernel.lean",
-      "source_sha256": "98398c435bc0658457855e4105993cebc4344d21dcc4a9fe88f5aeb258e0eb83",
+      "source_sha256": "4c1af0a9015b24fc56e742f11e2115e63f29313d405786ff0db4686ee865104b",
       "audit_log": "evidence/axioms/GovernanceFormulaKernel.txt",
       "audit_log_sha256": "840edec4468999cccc070b5781db9dae8159117df2f126938860cb708caff8b6",
       "audited_declarations": [
@@ -30578,13 +30578,13 @@
       "stage": 1536,
       "title": "PHYSICAL_VIABILITY_CHARACTERISATION",
       "source": "formal/PhysicalViabilityCharacterisation.lean",
-      "source_sha256": "45ed1590760f8a922eb6fb9dd3ad837deaa3b059e2cf51e02f339ae2f6385015",
+      "source_sha256": "624a4368189d58faa588be0c6a68d64a5efacce5b6f584869c11a7c356cb4f87",
       "audit_log": "evidence/axioms/PhysicalViabilityCharacterisation.txt",
-      "audit_log_sha256": "9a7547efe7636e792573e7e969aed66b0496a810dcf9a382393cec10158d874a",
+      "audit_log_sha256": "ba3092412b501e25be212d9ca21638938e706c6be1d2a4da371525a4cdc3d399",
       "audited_declarations": [
         "PhysicalViabilityCharacterisation.ViabilityLedger",
         "PhysicalViabilityCharacterisation.viabilityTotal",
-        "PhysicalViabilityCharacterisation.viabilitySlack",
+        "PhysicalViabilityCharacterisation.bufferSlack",
         "PhysicalViabilityCharacterisation.total_eq",
         "PhysicalViabilityCharacterisation.slack_pos_iff",
         "PhysicalViabilityCharacterisation.slack_nonneg_of_due_le_total",
@@ -34260,7 +34260,7 @@
       "stage": "bridge",
       "title": "VIABILITY_IDENTIFICATION",
       "source": "formal/ViabilityIdentification.lean",
-      "source_sha256": "b8dc3d481f7c3b2b9fbd9fc96a62702fb369a043b6e7f8fe153dfa257cdab1c1",
+      "source_sha256": "3a49933877a67aeaf1bc6d56abbbebe6679269fd96293c500bf76dcc2e1a45e5",
       "audit_log": "evidence/axioms/ViabilityIdentification.txt",
       "audit_log_sha256": "da876f9e634ae1f8de203d695e7d589843b2c0ff5457daf110ad6416e8820405",
       "audited_declarations": [
@@ -34276,9 +34276,9 @@
       "stage": "bridge",
       "title": "RECOGNITION_IDENTIFICATION",
       "source": "formal/RecognitionIdentification.lean",
-      "source_sha256": "16e059b497be558640f5ef95ce244c1314e1dc963d4ef8ef982394599771c409",
+      "source_sha256": "9eb9e82472d8df0ba3a564915c44a4837ca00500adb08490047c9eba90aa954d",
       "audit_log": "evidence/axioms/RecognitionIdentification.txt",
-      "audit_log_sha256": "03e9450c86b5b16e29246cc75cbe4b921783f1c3de76877a80523adeb4acde9f",
+      "audit_log_sha256": "6d7e6c53bf2a2464804b4abf38eaabb5fae6eb5f0f4ed2d3a487b6810e9c9336",
       "audited_declarations": [
         "ConnectDuplicates.Recognition.admittedId",
         "ConnectDuplicates.Recognition.admits_step",
@@ -34287,7 +34287,13 @@
         "ConnectDuplicates.Recognition.admits_not_truth_NEGATIVE",
         "ConnectDuplicates.Recognition.step_not_admits_NEGATIVE",
         "ConnectDuplicates.Recognition.admits_not_recorded_NEGATIVE",
-        "ConnectDuplicates.Recognition.witness_concrete"
+        "ConnectDuplicates.Recognition.witness_concrete",
+        "ConnectDuplicates.Recognition.Step1062",
+        "ConnectDuplicates.Recognition.Reach1062",
+        "ConnectDuplicates.Recognition.Run1062",
+        "ConnectDuplicates.Recognition.reach1062_admitted",
+        "ConnectDuplicates.Recognition.reach1062_nodup",
+        "ConnectDuplicates.Recognition.witness_step1062"
       ],
       "lint_warnings": 0
     },
@@ -34295,7 +34301,7 @@
       "stage": "bridge",
       "title": "ESC_IDENTIFICATION",
       "source": "formal/EscIdentification.lean",
-      "source_sha256": "0e7c082a76251882ce1cc43e215882347971a53f0a643446251984e89701ca84",
+      "source_sha256": "ca10e26cedaaa2844f468c3c8953a597d6403291956828c20ac82153cd283a99",
       "audit_log": "evidence/axioms/EscIdentification.txt",
       "audit_log_sha256": "6a4d027a6637d12e71c0c90a3d86fa412f174c4fff547028e9d8466f4a13ee85",
       "audited_declarations": [
@@ -34307,6 +34313,215 @@
         "ConnectDuplicates.Esc.claim_ne_obligation_NEGATIVE",
         "ConnectDuplicates.Esc.recognised_creates_obligation",
         "ConnectDuplicates.Esc.witness_concrete"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalAccessControlCommon": {
+      "stage": "common",
+      "title": "INSTITUTIONAL_ACCESS_CONTROL_COMMON",
+      "source": "formal/InstitutionalAccessControlCommon.lean",
+      "source_sha256": "2748d240425a25e3a0d19c75e7d1a9a087bcb242c59a6dedff9dc307c3e78e56",
+      "audit_log": "evidence/axioms/InstitutionalAccessControlCommon.txt",
+      "audit_log_sha256": "35a48c613693292d2ff8881847908d74c0f59384a530cf3b8873bf327ec4873b",
+      "audited_declarations": [
+        "InstitutionalAccessControl.canonical_institutions_distinct",
+        "InstitutionalAccessControl.canonical_claim_grounded"
+      ],
+      "lint_warnings": 0
+    },
+    "RealityObservationRecord1813": {
+      "stage": 1813,
+      "title": "REALITY_OBSERVATION_RECORD1813",
+      "source": "formal/RealityObservationRecord1813.lean",
+      "source_sha256": "3af7ac1bc36a5fc0dbc5af5b43b0352f1e7ba24b4393d0a36464d5817d8dae32",
+      "audit_log": "evidence/axioms/RealityObservationRecord1813.txt",
+      "audit_log_sha256": "534d678e0e4a3f6457948227f0885d2ca7003835cc27bd6ba3cc20b19f33aa27",
+      "audited_declarations": [
+        "InstitutionalAccessControl.reality_is_not_recognition",
+        "InstitutionalAccessControl.faithful_record_event_exists",
+        "InstitutionalAccessControl.faithful_record_quantity",
+        "InstitutionalAccessControl.witness_1813",
+        "InstitutionalAccessControl.fabricated_record_NEGATIVE",
+        "InstitutionalAccessControl.record_error_NEGATIVE",
+        "InstitutionalAccessControl.toEscEvent_preserves",
+        "InstitutionalAccessControl.unrecorded_no_obligation"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceProvenance1814": {
+      "stage": 1814,
+      "title": "EVIDENCE_PROVENANCE1814",
+      "source": "formal/EvidenceProvenance1814.lean",
+      "source_sha256": "271b8279c57d0b06ac5ceafc3273b1cdf5dcaf9edfd65e04a0f82e23c837ac16",
+      "audit_log": "evidence/axioms/EvidenceProvenance1814.txt",
+      "audit_log_sha256": "c025ea52770155ea0209989d060cb215658f9b84021ea073adccd35e17e9e9cf",
+      "audited_declarations": [
+        "InstitutionalAccessControl.evidenceFromRecord_preserves",
+        "InstitutionalAccessControl.witness_1814",
+        "InstitutionalAccessControl.verified_intact_not_truth",
+        "InstitutionalAccessControl.integrity_drop_NEGATIVE",
+        "InstitutionalAccessControl.verification_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceAdmissibility1815": {
+      "stage": 1815,
+      "title": "EVIDENCE_ADMISSIBILITY1815",
+      "source": "formal/EvidenceAdmissibility1815.lean",
+      "source_sha256": "11dd7ee3c40bdd3bfa3a9530479c0e3d097f8467fbf2a609388c1fbe40681ece",
+      "audit_log": "evidence/axioms/EvidenceAdmissibility1815.txt",
+      "audit_log_sha256": "6f8d8a0de56a9a53b38c7d1d9b26ea7d56487e68bd494a1db4a610b0387df7ea",
+      "audited_declarations": [
+        "InstitutionalAccessControl.admissibleBool_iff",
+        "InstitutionalAccessControl.admissibility_rule_dependent",
+        "InstitutionalAccessControl.witness_1815",
+        "InstitutionalAccessControl.integrity_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.window_leg_NEGATIVE",
+        "InstitutionalAccessControl.authYes_mono",
+        "InstitutionalAccessControl.quorum_rule_instance"
+      ],
+      "lint_warnings": 0
+    },
+    "RecognitionStateMachine1816": {
+      "stage": 1816,
+      "title": "RECOGNITION_STATE_MACHINE1816",
+      "source": "formal/RecognitionStateMachine1816.lean",
+      "source_sha256": "ab8cc4ce761a8e49193f84570ff4f80e02ba45c0eb2ff41d57151f1b5145472c",
+      "audit_log": "evidence/axioms/RecognitionStateMachine1816.txt",
+      "audit_log_sha256": "cac43a3bdc71c4f11129507f2e676a44b26bc5b5c1e3b217127c7eb3bcf698ce",
+      "audited_declarations": [
+        "InstitutionalAccessControl.recognized_requires_pipeline",
+        "InstitutionalAccessControl.evidenced_requires_admissible",
+        "InstitutionalAccessControl.rejected_requires_inadmissible",
+        "InstitutionalAccessControl.witness_1816",
+        "InstitutionalAccessControl.witness_1816_rejected_under_v2",
+        "InstitutionalAccessControl.evidenced_guard_drop_NEGATIVE",
+        "InstitutionalAccessControl.record_identifiers_recognized"
+      ],
+      "lint_warnings": 0
+    },
+    "RecognizedClaimsRights1817": {
+      "stage": 1817,
+      "title": "RECOGNIZED_CLAIMS_RIGHTS1817",
+      "source": "formal/RecognizedClaimsRights1817.lean",
+      "source_sha256": "1742d125fb39a5b917f9537930e05360ee091c05b6d5fabb77839cc10951686a",
+      "audit_log": "evidence/axioms/RecognizedClaimsRights1817.txt",
+      "audit_log_sha256": "a67960b2f16a2d31fcbf38d8bfe02a39cce643757c9c47e7822834c655470951",
+      "audited_declarations": [
+        "InstitutionalAccessControl.recognized_attaches_rights",
+        "InstitutionalAccessControl.recognition_not_financing",
+        "InstitutionalAccessControl.witness_1817",
+        "InstitutionalAccessControl.financing_authorized_by_facility",
+        "InstitutionalAccessControl.recognized_triggers_duty",
+        "InstitutionalAccessControl.recognition_drop_NEGATIVE",
+        "InstitutionalAccessControl.facility_specificity_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalGateCore1818": {
+      "stage": 1818,
+      "title": "INSTITUTIONAL_GATE_CORE1818",
+      "source": "formal/InstitutionalGateCore1818.lean",
+      "source_sha256": "9dc7b94c59c1584dcc6943fa03cba5c67ff83343fda4a760b25ceab1d602acf6",
+      "audit_log": "evidence/axioms/InstitutionalGateCore1818.txt",
+      "audit_log_sha256": "77e5bdec624f9ddc8351fbb553cfa13673eb7773d3a9e1c8b0fab743be8967e3",
+      "audited_declarations": [
+        "InstitutionalAccessControl.evaluate_trace_complete",
+        "InstitutionalAccessControl.evaluate_approved_requires",
+        "InstitutionalAccessControl.witness_1818",
+        "InstitutionalAccessControl.non_denial_outcomes_distinct",
+        "InstitutionalAccessControl.boolean_collapse_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "DecisionCorrectness1819": {
+      "stage": 1819,
+      "title": "DECISION_CORRECTNESS1819",
+      "source": "formal/DecisionCorrectness1819.lean",
+      "source_sha256": "b5de1e119ad574fa6f8c4159eb1b8f7f11bc0701e80397b4fc0bf4a37ab2b3c9",
+      "audit_log": "evidence/axioms/DecisionCorrectness1819.txt",
+      "audit_log_sha256": "cb5c08961e7f7ffe85f7425b21975a50c6df75160fab644e18b277b8a95da920",
+      "audited_declarations": [
+        "InstitutionalAccessControl.evaluate_correctness_profile",
+        "InstitutionalAccessControl.correct_but_factually_wrong",
+        "InstitutionalAccessControl.factually_right_procedurally_invalid",
+        "InstitutionalAccessControl.factually_right_evidentiary_wrong",
+        "InstitutionalAccessControl.witness_1819",
+        "InstitutionalAccessControl.factual_leg_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "RecognitionGateFoundation1820": {
+      "stage": 1820,
+      "title": "RECOGNITION_GATE_FOUNDATION1820",
+      "source": "formal/RecognitionGateFoundation1820.lean",
+      "source_sha256": "52fa287febb38ebfb930b76591a1bb94f02d26722c1fc0d83bc3ec354ac7e1cf",
+      "audit_log": "evidence/axioms/RecognitionGateFoundation1820.txt",
+      "audit_log_sha256": "0db3ddad4016700802dd27c8a862ad1e3a7ba99e969ddbab98099410c3756425",
+      "audited_declarations": [
+        "InstitutionalAccessControl.valid_recognition_case",
+        "InstitutionalAccessControl.valid_rejection_case",
+        "InstitutionalAccessControl.insufficient_evidence_case",
+        "InstitutionalAccessControl.incorrect_rejection_record_error_case",
+        "InstitutionalAccessControl.recognition_gate_foundation_PARTIAL",
+        "InstitutionalAccessControl.witness_1820",
+        "InstitutionalAccessControl.admissibility_leg_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "Witness260": {
+      "stage": "witness",
+      "title": "WITNESS260",
+      "source": "formal/Witness260.lean",
+      "source_sha256": "a83971495a9429530ba4cd4e7f44f5444272f8d2979f4ca0cf1a2a569701ae4a",
+      "audit_log": "evidence/axioms/Witness260.txt",
+      "audit_log_sha256": "34cfec1c120087a94ab5f5c11134d794374561eacc4056f919e7cbbb5726f536",
+      "audited_declarations": [
+        "CapstoneWitness260.witness_equilibrium_exists",
+        "CapstoneWitness260.equilibrium_exists_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "Witness703_711_754": {
+      "stage": "witness",
+      "title": "WITNESS703_711_754",
+      "source": "formal/Witness703_711_754.lean",
+      "source_sha256": "4b861bcfc64e335a70bbfff7a95167f257c37828201fdb19ebffed1c9d8e3b5f",
+      "audit_log": "evidence/axioms/Witness703_711_754.txt",
+      "audit_log_sha256": "2930071aefb19185c1a9e878f65162bfc78f3af4883f9d8abf3e4ce614f6dad0",
+      "audited_declarations": [
+        "CapstoneWitness703.witness703",
+        "CapstoneWitness703.witness703_NEGATIVE",
+        "CapstoneWitness703.witness711",
+        "CapstoneWitness703.witness711_NEGATIVE",
+        "CapstoneWitness703.witness754",
+        "CapstoneWitness703.witness754_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "Witness832": {
+      "stage": "witness",
+      "title": "WITNESS832",
+      "source": "formal/Witness832.lean",
+      "source_sha256": "a9204fc2971d44b2fb0366d9e632e8ee47e5895b1f7453e0be1e3a478e26ff3b",
+      "audit_log": "evidence/axioms/Witness832.txt",
+      "audit_log_sha256": "afe709ab6af6ef2996b4089284948a93d4765c76e106953371210fbcb9cd809c",
+      "audited_declarations": [
+        "CapstoneWitness832.witness_unified_constitution",
+        "CapstoneWitness832.unified_constitution_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "Witness1028": {
+      "stage": "witness",
+      "title": "WITNESS1028",
+      "source": "formal/Witness1028.lean",
+      "source_sha256": "dde9c25cfdc445c9b105164110e411e48421d20df2221a3bc26d97bef3e5eeb6",
+      "audit_log": "evidence/axioms/Witness1028.txt",
+      "audit_log_sha256": "7868d6d80081c04b6bc57486fe3fd243c73181f8f8f756d4e031a53f87f627a6",
+      "audited_declarations": [
+        "CapstoneWitness1028.witness_productive_ownership",
+        "CapstoneWitness1028.productive_ownership_NEGATIVE"
       ],
       "lint_warnings": 0
     }

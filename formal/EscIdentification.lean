@@ -21,15 +21,15 @@ them), `RightsObligations.book`/`total`/`duty`/`right`
 (Stage 1064) vs `EscPrimitives.triggered` (Stage 1060), and
 `FinancingClaims.Claim` (Stage 1067: obligation plus holder).
 This file proves: obligation and settlement are the same data
-(`settle` is an equivalence, so `Settlement` is a deprecable
-alias, not a second schema object); the book's total is the sum
+(`settle` is an equivalence; `Settlement` is now an abbrev
+alias of `Obligation` in `EscPrimitives`, not a second schema object); the book's total is the sum
 of per-contract triggered totals, and duty-equals-right and
 claims-total transport to the book by composing Stages
 1064/1067; a claim is *not* its obligation (assignment changes
 the holder, not the obligation — claim identity is strictly
 finer, which is exactly the identity that must persist across
 schema versions, Appendix A.1). The scalar
-`ESCIntegratedSettlementEquilibrium.claimOf` (share × successor
+`ESCIntegratedSettlementEquilibrium.claimValueOf` (share × successor
 stock, a real number) and the other `Claim` structures
 (`DisputeAudit.Claim`, `DisputedFund.Claim`,
 `StateContingentComputeClaims.Claim`) are different objects
@@ -40,9 +40,8 @@ nothing here versions the schema.
 
 Downstream cone at `3eb47ed`: `EscPrimitives` 16 direct / 527
 transitive importers, `RightsObligations` 9 / 518,
-`FinancingClaims` 19 / 514. Alias-style deprecation inside
-`EscPrimitives` is therefore the only cheap direction; renaming
-across the cone is not proposed.
+`FinancingClaims` 19 / 514. The alias was landed inside `EscPrimitives`
+(deprecation item 5); renaming across the cone is not proposed.
 
 Four tests: (1) witness at a stated obligation/contract/event;
 (2) NEGATIVEs: no recognition ⇒ empty book and zero duty
@@ -66,8 +65,8 @@ namespace ConnectDuplicates.Esc
 variable {P K : Type*} [DecidableEq K]
 
 /-- **Identification.** Obligation and settlement carry
-identical data; `settle` is an equivalence. `Settlement` can
-be deprecated to an alias of `Obligation` without loss. -/
+identical data; `settle` is an equivalence. `Settlement` is
+now an abbrev alias of `Obligation` (deprecation item 5). -/
 def settleEquiv : EscPrimitives.Obligation P ≃
     EscPrimitives.Settlement P where
   toFun := EscPrimitives.settle

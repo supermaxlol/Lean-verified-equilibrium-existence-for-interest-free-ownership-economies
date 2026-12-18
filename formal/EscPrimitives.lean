@@ -64,13 +64,10 @@ structure Obligation (P : Type*) where
   source : ℕ
   deriving DecidableEq
 
-/-- A settlement: a transfer that discharges an obligation. -/
-structure Settlement (P : Type*) where
-  payer : P
-  payee : P
-  amount : ℕ
-  source : ℕ
-  deriving DecidableEq
+/-- A settlement: a transfer that discharges an obligation.
+Alias of `Obligation`: identical fields, one schema object
+(deprecation item 5; `EscIdentification.settleEquiv`). -/
+abbrev Settlement (P : Type*) := Obligation P
 
 variable {P K : Type*} [DecidableEq K]
 
@@ -88,7 +85,7 @@ def triggered (c : Contract P K) (h : List (Event K)) (R : Finset ℕ) : List (O
   (h.filter fun e => decide (Fires c R e)).map (oblig c)
 
 /-- The settlement that discharges an obligation. -/
-def settle (o : Obligation P) : Settlement P := ⟨o.payer, o.payee, o.amount, o.source⟩
+def settle (o : Obligation P) : Settlement P := o
 
 theorem triggered_nil (c : Contract P K) (R : Finset ℕ) : triggered c [] R = [] := rfl
 

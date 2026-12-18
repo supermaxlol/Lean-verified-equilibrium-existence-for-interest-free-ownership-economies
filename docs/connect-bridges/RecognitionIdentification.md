@@ -36,6 +36,6 @@ alone does not record).
 
 ## Not claimed
 
-That `ForwardFormation.Admits` is this predicate (different
+That `ForwardFormation.FormationAdmits` is this predicate (different
 object, same name; rename proposed, not executed), or any
 liveness, truth or material-validity claim.

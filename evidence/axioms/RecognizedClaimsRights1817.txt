@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.recognized_attaches_rights' does not depend on any axioms
+'InstitutionalAccessControl.recognition_not_financing' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1817' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.financing_authorized_by_facility' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.recognized_triggers_duty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.recognition_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.facility_specificity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

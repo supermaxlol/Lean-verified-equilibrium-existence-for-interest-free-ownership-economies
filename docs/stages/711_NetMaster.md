@@ -29,3 +29,5 @@ Strategic voting on the retention rate is settled by 755 `MedianStrategyProof` (
 reward, affine transitions). The limit of value iteration from a concave start is concave. So inside the loop the value of
 the retention rate is concave, and the median vote is strategy-proof and undefeated (`loop_vote`). Still open:
 convergence of value iteration for CRRA γ ≠ 1 on a continuum of states.
+
+Capstone witness/NEGATIVE pair: `formal/Witness703_711_754.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

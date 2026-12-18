@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.evaluate_correctness_profile' depends on axioms: [propext]
+'InstitutionalAccessControl.correct_but_factually_wrong' depends on axioms: [propext]
+'InstitutionalAccessControl.factually_right_procedurally_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.factually_right_evidentiary_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1819' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.factual_leg_drop_NEGATIVE' depends on axioms: [propext]

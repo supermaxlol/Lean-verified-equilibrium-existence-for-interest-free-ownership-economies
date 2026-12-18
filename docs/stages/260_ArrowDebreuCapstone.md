@@ -29,3 +29,5 @@ theorem.
 Limits: consumption is bounded by the box `[0, M]^S` and the bound is not removed; one
 aggregate production set rather than one per firm; market clearing is with free disposal
 (`≤`); finite goods.
+
+Capstone witness/NEGATIVE pair: `formal/Witness260.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

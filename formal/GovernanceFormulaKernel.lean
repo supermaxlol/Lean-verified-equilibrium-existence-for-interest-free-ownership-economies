@@ -70,7 +70,7 @@ theorem witness_concrete :
 
 /-- Bridge headline: corollary/instantiation of the existing theorem named in the audit; duplicate scalar content removed. PARTIAL interface only. -/
 theorem bridge_headline {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J) (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I) (b : InvariantDomainAndTruncation.DomainBounds) (h1324 : FiniteHorizonEndogenousExistence.SuccessorClosure1324 (P := P) par menu b) :
-    ∀ Good : Set (ESCBookBudgetDynamics.EndogenousState I P J), EndogenousFiniteHorizonExistence.GoodStates par menu b Good → Good ⊆ FiniteHorizonEndogenousExistence.ViableForever (P := P) par menu b :=
+    ∀ Good : Set (ESCBookBudgetDynamics.EndogenousState I P J), EndogenousFiniteHorizonExistence.GoodStates par menu b Good → Good ⊆ FiniteHorizonEndogenousExistence.KernelViableForever (P := P) par menu b :=
   (FiniteHorizonEndogenousExistence.viableForever_greatest_good_of_closure par menu b h1324).2
 
 #print axioms GovernanceFormulaKernel.menu_transport_subset_necessary_NEGATIVE

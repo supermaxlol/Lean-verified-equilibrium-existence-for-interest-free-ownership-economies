@@ -1,5 +1,5 @@
 'FiniteHorizonEndogenousExistence.KernelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.ViableForever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonEndogenousExistence.KernelViableForever' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.SuccessorClosure1324' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.prependState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.prependSel' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,7 +16,7 @@ ESC settlement, organs, or Gamma.
 
 **Results.**
 
-* `ViabilityLedger` and `viabilityTotal` / `viabilitySlack`
+* `ViabilityLedger` and `viabilityTotal` / `bufferSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
 * `hall_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ViabilityForever.reserve_criterion`)
@@ -58,20 +58,20 @@ def viabilityTotal (a : ViabilityLedger) : ℝ :=
   a.physicalBuffer + a.replacementBuffer + a.inputBuffer + a.energyBuffer + a.maintenanceBuffer
 
 /-- Aggregate minus the final due quantity. -/
-def viabilitySlack (a : ViabilityLedger) : ℝ :=
+def bufferSlack (a : ViabilityLedger) : ℝ :=
   viabilityTotal a - a.shockDue
 
 theorem total_eq (a : ViabilityLedger) :
     viabilityTotal a = a.physicalBuffer + a.replacementBuffer + a.inputBuffer + a.energyBuffer + a.maintenanceBuffer := rfl
 
 theorem slack_pos_iff (a : ViabilityLedger) :
-    0 < viabilitySlack a ↔ a.shockDue < viabilityTotal a := by
-  unfold viabilitySlack
+    0 < bufferSlack a ↔ a.shockDue < viabilityTotal a := by
+  unfold bufferSlack
   constructor <;> intro h <;> linarith
 
 theorem slack_nonneg_of_due_le_total (a : ViabilityLedger)
-    (h : a.shockDue ≤ viabilityTotal a) : 0 ≤ viabilitySlack a := by
-  unfold viabilitySlack; linarith
+    (h : a.shockDue ≤ viabilityTotal a) : 0 ≤ bufferSlack a := by
+  unfold bufferSlack; linarith
 
 /-- NEGATIVE: same ledger, with `hall` dropped. The constant flow
 `-100` breaks the cumulative reserve condition at date `1`, and
@@ -121,7 +121,7 @@ end PhysicalViabilityCharacterisation
 
 #print axioms PhysicalViabilityCharacterisation.ViabilityLedger
 #print axioms PhysicalViabilityCharacterisation.viabilityTotal
-#print axioms PhysicalViabilityCharacterisation.viabilitySlack
+#print axioms PhysicalViabilityCharacterisation.bufferSlack
 #print axioms PhysicalViabilityCharacterisation.total_eq
 #print axioms PhysicalViabilityCharacterisation.slack_pos_iff
 #print axioms PhysicalViabilityCharacterisation.slack_nonneg_of_due_le_total

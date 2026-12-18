@@ -156,10 +156,10 @@ def distributionOf (pkg : SettlementPackage P J H) (i : H) : ℝ :=
 #print axioms ESCIntegratedSettlementEquilibrium.distributionOf
 
 /-- One holder's claim on the successor serviceable stock. -/
-def claimOf (pkg : SettlementPackage P J H) (i : H) : ℝ :=
+def claimValueOf (pkg : SettlementPackage P J H) (i : H) : ℝ :=
   pkg.shares i * pkg.successorStock
 
-#print axioms ESCIntegratedSettlementEquilibrium.claimOf
+#print axioms ESCIntegratedSettlementEquilibrium.claimValueOf
 
 /-- Hypotheses joining the five legs at one date. Every field is
 supplied, none derived; interfaces are the named remainders. The
@@ -476,14 +476,14 @@ theorem package_ownership_exhaustion (pkg : SettlementPackage P J H)
     (t : ℕ) {adm : ℕ → Prop} {upholds : ℕ → Prop} {closed : ℕ → Prop}
     (h : SettlementHypotheses pkg t adm upholds closed) :
     (∑ i : H, distributionOf pkg i) = pkg.equilibrium.distribution ∧
-    (∑ i : H, claimOf pkg i) = pkg.successorStock ∧
+    (∑ i : H, claimValueOf pkg i) = pkg.successorStock ∧
     ∀ i : H, 0 ≤ distributionOf pkg i := by
   have hdist0 : 0 ≤ pkg.equilibrium.distribution :=
     h.equilibrium_is.2.2.2.2.2.2
   refine ⟨?_, ?_, fun i : H => mul_nonneg (h.shares_nonneg i) hdist0⟩
   · unfold distributionOf
     rw [← Finset.sum_mul, h.shares_sum, one_mul]
-  · unfold claimOf
+  · unfold claimValueOf
     rw [← Finset.sum_mul, h.shares_sum, one_mul]
 
 #print axioms ESCIntegratedSettlementEquilibrium.package_ownership_exhaustion
@@ -697,7 +697,7 @@ theorem esc_integrated_settlement_equilibrium
     (successorOf pkg).reserve ≤ (successorOf pkg).cash ∧
     0 ≤ (successorOf pkg).cash ∧ 0 ≤ (successorOf pkg).escrow ∧
     (∑ i : H, distributionOf pkg i) = pkg.equilibrium.distribution ∧
-    (∑ i : H, claimOf pkg i) = pkg.successorStock ∧
+    (∑ i : H, claimValueOf pkg i) = pkg.successorStock ∧
     (successorOf pkg).hist
       = pkg.ledger.hist t ++ pkg.quantities.newEvents ∧
     (∑ j : J, (successorOf pkg).serviceable j) = pkg.successorStock ∧
@@ -891,7 +891,7 @@ theorem witness :
     (successorOf witnessPackage).cash = 14 ∧
     (successorOf witnessPackage).receivables = 12 ∧
     (∑ i : Fin 2, distributionOf witnessPackage i) = 1 ∧
-    (∑ i : Fin 2, claimOf witnessPackage i) = 4 ∧
+    (∑ i : Fin 2, claimValueOf witnessPackage i) = 4 ∧
     ledgerReceipts witnessPackage.ledger 0 < salesOf witnessPackage := by
   have hpsi : psiOf witnessPackage = 1 / 2 := by
     norm_num [psiOf, recognitionFraction, witnessPackage]

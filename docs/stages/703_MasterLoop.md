@@ -27,3 +27,5 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 ## Update 2026-12-02 (stage 754)
 Storage is not needed when households have reserve income: 754 `ReserveMaster` (compiled) runs this loop (menu, failure, learned contract values, netted costs) on 749's reserve equilibrium, with a unique path for any number of issues (753). 754b adds state-dependent retention and net-income rules.
+
+Capstone witness/NEGATIVE pair: `formal/Witness703_711_754.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

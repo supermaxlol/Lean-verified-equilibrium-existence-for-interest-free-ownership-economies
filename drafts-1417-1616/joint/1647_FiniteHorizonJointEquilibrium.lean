@@ -47,7 +47,7 @@ settlement cash equals investment cash, the price is the unit-cost
 pin with a clearing selection at that price, shares are on the
 simplex and reproduce by the saving-then-issuance step alongside
 both capital legs (Stage 1321). The initial state lies in the
-characterised `ViableForever` kernel and finite equilibria exist
+characterised `KernelViableForever` kernel and finite equilibria exist
 from kernel membership alone (Stage 1326). The Kakutani choice is
 a best response to its own identified signal (Stage 1325). What
 remains supplied is exactly the boundary the audit names: the good
@@ -75,7 +75,7 @@ however regular the economic factor is.
 | Kakutani data `cpar`, `trunc`, `hreg`, container `K` with convexity, compactness, nonemptiness, identification `signalOf` with continuity, domain landing and value containment | Supplied, exactly as Stage 1325 names them |
 | Retained earnings, distribution, issuance rate and used rule coordinates of each selection | Supplied selection coordinates; retention choice is Stage 1645 |
 | Equilibrium family at every finite horizon from `s0`, per-date binding package, derived aggregate saving and its non-negativity, funding, settlement equals investment, unit-cost price with clearing selection, spending identity at positive output, simplex, successor shares, both accumulations | Derived (Stages 1321, 1318) |
-| `s0 ∈ ViableForever`; finite equilibria at every horizon from kernel membership | Derived (Stage 1326 `good_subset_viableForever`, `finite_existence_from_kernel`) |
+| `s0 ∈ KernelViableForever`; finite equilibria at every horizon from kernel membership | Derived (Stage 1326 `good_subset_viableForever`, `finite_existence_from_kernel`) |
 | Infinite path from `s0` with per-date domain, regime, consistency, clearing at unit cost and derived steps | Derived (Stage 1256 `endogenous_equilibrium_exists`); limit preservation is Stage 1648 |
 | Kakutani choice `x ∈ K` with `x.1 ∈ economicBR cpar (signalOf x.1)` | Derived (Stage 1325 `kakutani_ready_of_supplied_identification`, folded Stage 1625) |
 | Settled bids equal Stage 1024 investment, issue price times issuance rate, and `e.s` times output, positive; priced issue gives next shares; settled bids equal tuple investment cash at every date | Derived (Stage 1121, conditional on `hid` for the last); `e.s` inside it remains supplied |
@@ -254,7 +254,7 @@ theorem finite_horizon_joint_equilibrium {I κ J P ι : Type*}
           IssuanceSettlement.settled e Kpath xsh t
             = DeterministicEndogenousEquilibrium.investmentCash par
                 ((eqFam T).eq.state t) ((eqFam T).eq.sel t)) ∧
-    (s0 ∈ FiniteHorizonEndogenousExistence.ViableForever par menu b ∧
+    (s0 ∈ FiniteHorizonEndogenousExistence.KernelViableForever par menu b ∧
       ∀ T : ℕ, ∃ eq :
             EndogenousFiniteHorizonExistence.EndogenousEquilibrium
               (P := P) par menu b T,
@@ -289,7 +289,7 @@ theorem finite_horizon_joint_equilibrium {I κ J P ι : Type*}
     EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
       par V menu b Good hGood s0 hs0 hbK hbKc
   have hviable : s0
-      ∈ FiniteHorizonEndogenousExistence.ViableForever par menu b :=
+      ∈ FiniteHorizonEndogenousExistence.KernelViableForever par menu b :=
     FiniteHorizonEndogenousExistence.good_subset_viableForever par
       menu b Good hGood hs0
   have hkernel :=

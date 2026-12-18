@@ -189,10 +189,10 @@ theorem agg_jcont (E : Economy I S) (M : ℝ) {V0 : S → ℝ} {q0 : ℝ} (hq : 
   tendsto_finsetSum _ fun i _ => demand_jcont E M i hq
 
 /-- Formation is admitted at every continuation value in the box (399's cost-demand condition). -/
-def Admits (Pl : Plan) (E : Economy I S) (M : ℝ) : Prop :=
+def FormationAdmits (Pl : Plan) (E : Economy I S) (M : ℝ) : Prop :=
   ∀ V ∈ box M, supply Pl ≤ aggregate (lift E M V) (floorPrice Pl)
 
-theorem admits_all {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : Admits Pl E M)
+theorem admits_all {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : FormationAdmits Pl E M)
     (V : S → ℝ) : ∃ q a, Equilibrium Pl (lift E M V) q a := by
   have h := hA _ (vclip_mem hM V)
   rw [lift_clip E hM V] at h
@@ -223,7 +223,7 @@ theorem agg_price {Pl : Plan} {E : Economy I S} {M : ℝ} {V : S → ℝ}
   (hold_eq h).clearing
 
 /-- (i) The formation price is continuous in the continuation value. -/
-theorem price_cont {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : Admits Pl E M)
+theorem price_cont {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : FormationAdmits Pl E M)
     (V0 : S → ℝ) : ContinuousAt (price Pl E M) V0 := by
   have hex := admits_all hM hA
   set q0 := price Pl E M V0
@@ -263,7 +263,7 @@ theorem price_cont {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : 
     linarith
 
 /-- (i) Every buyer's formation holdings are continuous in the continuation value. -/
-theorem hold_cont {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : Admits Pl E M) :
+theorem hold_cont {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : FormationAdmits Pl E M) :
     Continuous (hold Pl E M) := by
   apply continuous_pi; intro i
   apply continuous_iff_continuousAt.2; intro V0
@@ -281,7 +281,7 @@ structure Forward (Pl : Plan) (E : Economy I S) (M : ℝ) (C : (I → ℝ) → S
   consistent : C a = V
 
 /-- (ii) Existence of a forward-looking equilibrium (Brouwer). -/
-theorem forward_exists {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : Admits Pl E M)
+theorem forward_exists {Pl : Plan} {E : Economy I S} {M : ℝ} (hM : 0 ≤ M) (hA : FormationAdmits Pl E M)
     {C : (I → ℝ) → S → ℝ} (hC : Continuous C) (hCM : ∀ a : I → ℝ, (∀ i, 0 ≤ a i) → C a ∈ box M) :
     ∃ V q a, Forward Pl E M C V q a := by
   have hle : (0 : S → ℝ) ≤ fun _ => M := fun _ => hM
@@ -328,7 +328,7 @@ theorem pv_continuous {β D : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β < 1) {d : ℕ �
 
 /-- (iii) Infinite-horizon forward-looking formation exists: buyers price the whole discounted per-unit stream. -/
 theorem forward_exists_stream {Pl : Plan} {E : Economy I S} {β D : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β < 1)
-    (hD : 0 ≤ D) (hA : Admits Pl E (D / (1 - β))) {d : ℕ → (I → ℝ) → S → ℝ}
+    (hD : 0 ≤ D) (hA : FormationAdmits Pl E (D / (1 - β))) {d : ℕ → (I → ℝ) → S → ℝ}
     (hd : ∀ t a s, 0 ≤ d t a s ∧ d t a s ≤ D) (hdc : ∀ t s, Continuous fun a => d t a s) :
     ∃ V q a, Forward Pl E (D / (1 - β)) (pv β d) V q a :=
   forward_exists (div_nonneg hD (by linarith)) hA (pv_continuous hβ0 hβ1 hd hdc)

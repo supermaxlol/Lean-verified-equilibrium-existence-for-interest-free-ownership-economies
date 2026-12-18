@@ -102,3 +102,5 @@ Update (Stages 1106-1107): at the stationary state, `s` is derived from househol
 
 That saving, the fractions `κ_i` or the incomes `m_i` are endogenous.
 That growth is endogenous. Any result for `λ = 1` beyond the failure cases.
+
+Capstone witness/NEGATIVE pair: `formal/Witness1028.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

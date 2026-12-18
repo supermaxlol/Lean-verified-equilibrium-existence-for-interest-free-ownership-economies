@@ -1,0 +1,2 @@
+'CapstoneWitness832.witness_unified_constitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness832.unified_constitution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

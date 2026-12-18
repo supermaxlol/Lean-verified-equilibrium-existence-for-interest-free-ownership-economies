@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.evidenceFromRecord_preserves' does not depend on any axioms
+'InstitutionalAccessControl.witness_1814' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.verified_intact_not_truth' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.integrity_drop_NEGATIVE' does not depend on any axioms
+'InstitutionalAccessControl.verification_drop_NEGATIVE' does not depend on any axioms

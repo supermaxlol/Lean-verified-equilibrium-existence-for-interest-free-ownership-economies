@@ -34,10 +34,10 @@ as here. Downstream cone at `3eb47ed`: `EvidenceAdmission`
 2 direct / 237 transitive, `EscPrimitives` 16 direct / 527
 transitive — the bridge is additive; changing either module's
 signature would be the expensive direction and is not proposed.
-Same-name warning: `ForwardFormation.Admits` (formation admitted
-at every continuation value) is a different predicate sharing
-the name `Admits`; it is inventoried for renaming, not
-identified with 1062.
+Same-name warning: `ForwardFormation.FormationAdmits` (formation admitted
+at every continuation value) is a different predicate; it was
+renamed from `Admits` to remove the same-name collision and is
+not identified with 1062.
 
 Four tests: (1) witness at stated numbers (one authorised
 attester, quorum 1, on-time event recognised in one step);
@@ -164,6 +164,53 @@ theorem witness_concrete :
     RecognitionTransitions.Reach.step
       RecognitionTransitions.Reach.nil hstep⟩
 
+/-- Stage 1063 step with `adm` instantiated by Stage 1062's rule.
+New recognition stages cite this (or state why a different `adm`
+is intended) instead of the free-parameter `Step`. -/
+abbrev Step1062 {K : Type*} (auth : Finset A) (k w : ℕ)
+    (r : A → Bool) (t : ℕ) : List ℕ → List ℕ → Prop :=
+  RecognitionTransitions.Step (admittedId (K := K) auth k w r t)
+
+/-- Stage 1063 reachability with `adm` instantiated by Stage
+1062's rule. -/
+abbrev Reach1062 {K : Type*} (auth : Finset A) (k w : ℕ)
+    (r : A → Bool) (t : ℕ) : List ℕ → Prop :=
+  RecognitionTransitions.Reach (admittedId (K := K) auth k w r t)
+
+/-- Stage 1063 run with `adm` instantiated by Stage 1062's rule. -/
+abbrev Run1062 {K : Type*} (auth : Finset A) (k w : ℕ)
+    (r : A → Bool) (t : ℕ) : List ℕ → List ℕ → Prop :=
+  RecognitionTransitions.Run (admittedId (K := K) auth k w r t)
+
+/-- Transported provenance: every id in a `Reach1062` record was
+admitted under Stage 1062's rule. -/
+theorem reach1062_admitted {K : Type*} {auth : Finset A} {k w t : ℕ}
+    {r : A → Bool} {s : List ℕ}
+    (h : Reach1062 (K := K) auth k w r t s) :
+    ∀ i ∈ s, ∃ e : EscPrimitives.Event K, e.id = i ∧
+      EvidenceAdmission.Admits auth k w r t e :=
+  reach_admitted_1062 h
+
+/-- Transported no-duplicate-recognition for `Reach1062`. -/
+theorem reach1062_nodup {K : Type*} {auth : Finset A} {k w t : ℕ}
+    {r : A → Bool} {s : List ℕ}
+    (h : Reach1062 (K := K) auth k w r t s) : s.Nodup :=
+  RecognitionTransitions.reach_nodup h
+
+/-- Witness restated through the instantiated names: the stated
+admitted event is recognised in one `Step1062` step from the
+empty record, reaching a `Reach1062` record by a `Run1062` run. -/
+theorem witness_step1062 :
+    Step1062 (K := Unit) ({()} : Finset Unit) 1 0 (fun _ => true) 0
+        [] [0] ∧
+    Reach1062 (K := Unit) ({()} : Finset Unit) 1 0 (fun _ => true) 0
+        [0] ∧
+    Run1062 (K := Unit) ({()} : Finset Unit) 1 0 (fun _ => true) 0
+        [] [0] := by
+  refine ⟨witness_concrete.1, witness_concrete.2, ?_⟩
+  exact RecognitionTransitions.Run.tail
+    (RecognitionTransitions.Run.refl []) witness_concrete.1
+
 #print axioms ConnectDuplicates.Recognition.admittedId
 #print axioms ConnectDuplicates.Recognition.admits_step
 #print axioms ConnectDuplicates.Recognition.reach_admitted_1062
@@ -172,5 +219,11 @@ theorem witness_concrete :
 #print axioms ConnectDuplicates.Recognition.step_not_admits_NEGATIVE
 #print axioms ConnectDuplicates.Recognition.admits_not_recorded_NEGATIVE
 #print axioms ConnectDuplicates.Recognition.witness_concrete
+#print axioms ConnectDuplicates.Recognition.Step1062
+#print axioms ConnectDuplicates.Recognition.Reach1062
+#print axioms ConnectDuplicates.Recognition.Run1062
+#print axioms ConnectDuplicates.Recognition.reach1062_admitted
+#print axioms ConnectDuplicates.Recognition.reach1062_nodup
+#print axioms ConnectDuplicates.Recognition.witness_step1062
 
 end ConnectDuplicates.Recognition

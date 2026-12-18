@@ -16,7 +16,7 @@ ESC settlement, organs, or Gamma.
 
 **Results.**
 
-* `ViabilityLedger` and `viabilityTotal` / `viabilitySlack`
+* `ViabilityLedger` and `viabilityTotal` / `bufferSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
 * `positive_total_negative_slack_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ViabilityForever.reserve_criterion`)
@@ -57,25 +57,25 @@ def viabilityTotal (a : ViabilityLedger) : ℝ :=
   a.physicalBuffer + a.replacementBuffer + a.inputBuffer + a.energyBuffer + a.maintenanceBuffer
 
 /-- Aggregate minus the final due quantity. -/
-def viabilitySlack (a : ViabilityLedger) : ℝ :=
+def bufferSlack (a : ViabilityLedger) : ℝ :=
   viabilityTotal a - a.shockDue
 
 theorem total_eq (a : ViabilityLedger) :
     viabilityTotal a = a.physicalBuffer + a.replacementBuffer + a.inputBuffer + a.energyBuffer + a.maintenanceBuffer := rfl
 
 theorem slack_pos_iff (a : ViabilityLedger) :
-    0 < viabilitySlack a ↔ a.shockDue < viabilityTotal a := by
-  unfold viabilitySlack
+    0 < bufferSlack a ↔ a.shockDue < viabilityTotal a := by
+  unfold bufferSlack
   constructor <;> intro h <;> linarith
 
 theorem slack_nonneg_of_due_le_total (a : ViabilityLedger)
-    (h : a.shockDue ≤ viabilityTotal a) : 0 ≤ viabilitySlack a := by
-  unfold viabilitySlack; linarith
+    (h : a.shockDue ≤ viabilityTotal a) : 0 ≤ bufferSlack a := by
+  unfold bufferSlack; linarith
 
 /-- NEGATIVE: positive aggregate does not give positive slack. -/
 theorem positive_total_negative_slack_NEGATIVE :
-    0 < viabilityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ viabilitySlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
-  simp only [viabilityTotal, viabilitySlack]; norm_num
+    0 < viabilityTotal ⟨10, 10, 10, 10, 10, 60⟩ ∧ bufferSlack ⟨10, 10, 10, 10, 10, 60⟩ < 0 := by
+  simp only [viabilityTotal, bufferSlack]; norm_num
 
 theorem headline (a : ViabilityLedger) (f : ℕ → ℝ)
     (hall : ∀ t, 0 ≤ viabilityTotal a + ∑ s ∈ Finset.range t, f s) :
@@ -84,8 +84,8 @@ theorem headline (a : ViabilityLedger) (f : ℕ → ℝ)
   exact h.2
 
 theorem witness_concrete :
-    0 < viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ viabilitySlack ⟨10, 10, 10, 10, 10, 40⟩ := by
-  simp only [viabilityTotal, viabilitySlack]; norm_num
+    0 < bufferSlack ⟨10, 10, 10, 10, 10, 40⟩ ∧ 0 ≤ bufferSlack ⟨10, 10, 10, 10, 10, 40⟩ := by
+  simp only [viabilityTotal, bufferSlack]; norm_num
 
 end
 
@@ -93,7 +93,7 @@ end PhysicalViabilityCharacterisation
 
 #print axioms PhysicalViabilityCharacterisation.ViabilityLedger
 #print axioms PhysicalViabilityCharacterisation.viabilityTotal
-#print axioms PhysicalViabilityCharacterisation.viabilitySlack
+#print axioms PhysicalViabilityCharacterisation.bufferSlack
 #print axioms PhysicalViabilityCharacterisation.total_eq
 #print axioms PhysicalViabilityCharacterisation.slack_pos_iff
 #print axioms PhysicalViabilityCharacterisation.slack_nonneg_of_due_le_total

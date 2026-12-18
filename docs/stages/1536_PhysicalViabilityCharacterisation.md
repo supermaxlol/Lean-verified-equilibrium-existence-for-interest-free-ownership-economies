@@ -10,7 +10,7 @@ ESC settlement, organs, or Gamma.
 
 **Results.**
 
-* `ViabilityLedger` and `viabilityTotal` / `viabilitySlack`
+* `ViabilityLedger` and `viabilityTotal` / `bufferSlack`
 * `total_eq`, `slack_pos_iff`, `slack_nonneg_of_due_le_total`
 * `hall_drop_NEGATIVE` (NEGATIVE)
 * `headline` (proof uses `ViabilityForever.reserve_criterion`)

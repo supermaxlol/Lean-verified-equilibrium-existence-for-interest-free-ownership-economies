@@ -41,3 +41,5 @@ a reserve `T > 0`, the every-path payment criterion (829).
 - Per-unit values of energy uses are given (no price formation); no market clearing across funds; no transition
   between steady states.
 - No model derives its primitives; nothing here shows that the arrangement works as a real institution.
+
+Capstone witness/NEGATIVE pair: `formal/Witness832.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.

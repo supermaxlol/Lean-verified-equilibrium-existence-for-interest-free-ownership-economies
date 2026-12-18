@@ -1,0 +1,2 @@
+'CapstoneWitness260.witness_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapstoneWitness260.equilibrium_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
