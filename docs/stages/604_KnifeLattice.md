@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Headline states exact return for every lattice knife edge, but step (c) is not formalised in this file. The claims below are limited to what the Lean states.
+
+
 File: [`formal/KnifeLattice.lean`](../../formal/KnifeLattice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Exact return for every lattice knife edge (moves k·h, k ∈ ℤ, mean zero, some move nonzero), including moves that

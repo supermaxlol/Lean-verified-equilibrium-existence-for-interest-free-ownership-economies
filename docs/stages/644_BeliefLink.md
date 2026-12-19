@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Says 528's market is no longer an assumption, yet equilibrium optima and clearing are assumed. The claims below are limited to what the Lean states.
+
+
 File: [`formal/BeliefLink.lean`](../../formal/BeliefLink.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 **Closes:** two items, under spanning.

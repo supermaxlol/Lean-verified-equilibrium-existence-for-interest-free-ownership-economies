@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Note labels itself proved for any period model, but the needed continuity or monotonicity is supplied, not derived. The claims below are limited to what the Lean states.
+
+
 File: [`formal/ForeseenRate.lean`](../../formal/ForeseenRate.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.

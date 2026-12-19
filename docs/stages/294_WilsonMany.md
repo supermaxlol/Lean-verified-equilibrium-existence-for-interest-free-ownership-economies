@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: Reading says linear sharing implies HARA, but Lean gives only a common cautiousness function; HARA is assumed in wilson_hara_all. The claims below are limited to what the Lean states.
+
+
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting

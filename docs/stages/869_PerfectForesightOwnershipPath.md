@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: Infinite-horizon part is only one good with log utility, and optimality is shown only for paths whose utility sum converges. The claims below are limited to what the Lean states.
+
+
 File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (6 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## Why this stage

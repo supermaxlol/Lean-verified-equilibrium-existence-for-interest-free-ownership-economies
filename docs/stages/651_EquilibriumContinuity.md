@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Answers yes, assumption removed, but replaces it with uniqueness, closed graph and compact range hypotheses. The claims below are limited to what the Lean states.
+
+
 File: [`formal/EquilibriumContinuity.lean`](../../formal/EquilibriumContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 **Question:** Stage 645 (BeliefVote) assumes that incomes and voting weights move continuously with the anticipated design τ. Can that assumption be removed?

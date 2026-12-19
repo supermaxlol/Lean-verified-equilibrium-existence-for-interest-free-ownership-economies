@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Title says shares forget their start, but forgetting and the stationary law are paper only in this stage. The claims below are limited to what the Lean states.
+
+
 File: [`formal/ContribContraction.lean`](../../formal/ContribContraction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 It imports stage 531

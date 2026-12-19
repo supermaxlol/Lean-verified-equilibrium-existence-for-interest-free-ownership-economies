@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Says it closes 681's effort item, but uniqueness, closed graph and compact range are only argued on paper. The claims below are limited to what the Lean states.
+
+
 File: [`formal/EffortFixedPoint.lean`](../../formal/EffortFixedPoint.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Closes 681's within-period effort item: a contract value `m` consistent with the effort and equilibrium it induces.

@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Label line says proved, but the key monotone favourites condition is supplied and known to fail in the model. The claims below are limited to what the Lean states.
+
+
 File: [`formal/ForeseenMedian.lean`](../../formal/ForeseenMedian.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.

@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: The note says no second stationary state with chosen labour, but the Lean uses the interior hours formula, not the true corner choice. The claims below are limited to what the Lean states.
+
+
 File: [`formal/JointUnique.lean`](../../formal/JointUnique.lean) (1 audited declarations; imports Mathlib, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Stage 966 built one joint stationary state: capital per unit of labour `k* = K*_δ`, and total
