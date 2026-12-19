@@ -1487,3 +1487,21 @@ Removed or renamed declaration names against v2.33 main (330):
   0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; no label
   upgraded. No merge to main, tag, release, publish or Zenodo in
   this round; merge and publish remain separate decisions.
+
+## Fix brief continuation, reconciled onto main through Stage 2040
+
+- The first fix batch (labels, notes, README counts and docstrings,
+  188 files) was reconciled onto main through Stage 2040. README
+  counts now state main at 1,888 modules and 16,265 audited
+  declarations. The last tagged release remains v2.35. No merge to
+  main, tag, release, publish or Zenodo in this round.
+
+## Changed statements, fix brief continuation
+
+- Stage 239, `BudgetLHCGeneral.endogenous_scale_firm_equilibrium`.
+  Old conclusion: prices and consumption in the box `[0, M]`, with
+  weak clearing. New conclusion: the same box and weak clearing,
+  plus each household budget and utility maximisation among
+  budget-feasible bundles in the box. This restores conclusions the
+  proof already obtained. It strengthens the statement. It does not
+  weaken it.

@@ -3,10 +3,10 @@
 **Can an economy run on ownership instead of interest?
 We have machine-checked a large part of the answer, and we say plainly which parts are still open.**
 
-## Where we stand (main, stages up to 1880)
+## Where we stand (main, stages up to 2040)
 
 The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
-declarations). Main now holds stages up to 1880 with 1,728 Lean modules and 15,502 audited
+declarations). Main now holds stages up to 2040 with 1,888 Lean modules and 16,265 audited
 declarations, all on the standard axioms only. Main after v2.35 is not a tagged release.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
@@ -97,7 +97,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 1,728 Lean modules and 15,502 audited results (release v2.35: 1,618 and 14,799), each resting only on
+- **Scale.** Main has 1,888 Lean modules and 16,265 audited results (release v2.35: 1,618 and 14,799), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -154,7 +154,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 1,728 Lean modules and 15,502 audited
+- **Every step is machine-checked.** Main has 1,888 Lean modules and 16,265 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

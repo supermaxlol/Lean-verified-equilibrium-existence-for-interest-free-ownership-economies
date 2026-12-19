@@ -1662,7 +1662,7 @@
     "BudgetLHCGeneral": {
       "stage": 239,
       "source": "formal/BudgetLHCGeneral.lean",
-      "source_sha256": "b6cc330387ba24a68dbeb466f22aff87a0f01aa17aef853f3c0c87fcb70d16fe",
+      "source_sha256": "28012dea776df644a8b3debe04f74aeed82439cc5ae55aca2acdf7df7919fde6",
       "audit_log": "evidence/axioms/BudgetLHCGeneral.txt",
       "audit_log_sha256": "f5f565350175e78e6662cfaf3ab5258f679483da7434830cb09b39232d70b41e",
       "audited_declarations": [
