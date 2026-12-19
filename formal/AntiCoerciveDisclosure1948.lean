@@ -27,7 +27,7 @@ the coercion classification and referral remedy are new.
 **Status: PARTIAL (conditional).** Coercive demands are
 classified and referred in-model; real sanctions, burden of
 proof and remedy enforcement are OPEN. Counts 0/2/10
-unchanged. No repo edit or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

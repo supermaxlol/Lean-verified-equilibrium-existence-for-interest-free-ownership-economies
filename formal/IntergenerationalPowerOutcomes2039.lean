@@ -42,8 +42,7 @@ Empirical boundary unchanged.
 
 **Status: PARTIAL.** Pathway requirements and decomposition
 proved in-model; every link's real magnitude is OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or
-publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical

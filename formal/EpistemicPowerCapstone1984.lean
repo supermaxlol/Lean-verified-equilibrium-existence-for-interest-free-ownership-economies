@@ -37,7 +37,7 @@ the 1970/1974 ownership/control types.
 **Status: PARTIAL (conditional).** Integration proved in-model;
 material magnitude, normative legitimacy and empirical adequacy
 are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

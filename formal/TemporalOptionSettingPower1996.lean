@@ -32,8 +32,7 @@ imply the practical capacity to refuse.
 **Status: PARTIAL (conditional).** Waiting arithmetic
 proved in-model over supplied reserves, expenses and price;
 price formation, uncertainty and bargaining outcomes are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

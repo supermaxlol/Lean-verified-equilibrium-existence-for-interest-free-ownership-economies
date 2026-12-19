@@ -27,7 +27,7 @@ visible set per (institution, purpose) did not exist.
 **Status: PARTIAL (conditional).** Policy is the stipulated 1827
 list; enforcement, inference/proxy leakage, retention and consent
 are OPEN (privacy constitution 1945–1952 composed at 1983).
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

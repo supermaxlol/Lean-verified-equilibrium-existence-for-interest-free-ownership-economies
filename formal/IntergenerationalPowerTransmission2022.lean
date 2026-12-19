@@ -33,7 +33,7 @@ are stipulated arithmetic; empirical transmission rates,
 household formation and the Wave V population pathways
 are OPEN, link by link, with no direct inequality-to-
 biology claim (plan Wave V). Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

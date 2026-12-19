@@ -17,7 +17,7 @@ and pro-rata same total, worked examples
 admissible/final/unreversed, reversed unpaid
 (`DisputeFinality.paid_final`, `reversed_unpaid`, 1068) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1410–1412,
+integrated. Neighbours 1410–1412,
 1414–1416 prose-cited only, not imported. **No legal system in
 hand and none claimed; legal enforceability and Shariah
 compliance are not validated by Lean** — they need independent

@@ -12,7 +12,7 @@ labour income + profit at shares summing to one
 short, NAV payment pays exactly the assets, units recover
 amount raised (`FinancingClaims.par_trilemma`, `nav_total`,
 `units_value`) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1408–1411 prose-cited only, not imported. **No data in hand
 and none claimed**; implications are conditional arithmetic
 stated before data are consulted.

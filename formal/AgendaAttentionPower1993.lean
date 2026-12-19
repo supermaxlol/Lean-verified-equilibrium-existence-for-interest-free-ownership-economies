@@ -42,8 +42,7 @@ and 1985 module remain imported directly.
 in-model over a supplied agenda and slot bound; who sets real
 agendas, attention magnitude and normative legitimacy of the
 selection are OPEN. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit,
-push, merge, CI or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

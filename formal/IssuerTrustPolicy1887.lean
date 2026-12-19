@@ -29,7 +29,7 @@ and cross-institution correlation are Waves IV-V, not trust policy.
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied policy). Whether the policy or its purposes are legitimate
 is OPEN (Wave IX); trust here is acceptance, not justification.
-Counts 0/2/10 unchanged. Merged to main; not published.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

@@ -30,7 +30,7 @@ as the funded conjunction of the 1990 predicate.
 **Status: PARTIAL (conditional).** Independence/funding
 arithmetic in-model over supplied channels; measuring real
 funding/appointment/information dependence OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

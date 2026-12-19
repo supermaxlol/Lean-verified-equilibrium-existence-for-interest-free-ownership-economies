@@ -28,7 +28,7 @@ of Stages 1861-1864 and option sets of Wave VIII (2017-2024).
 **Status: PARTIAL.** Counterfactual bookkeeping and
 non-transitivity proved in-model; identifying a real baseline
 and real causal effect is OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

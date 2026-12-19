@@ -31,7 +31,7 @@ requirement and where the requirement alone would still link.
 in-model; correlation through metadata, timing and collusion
 in deployed systems is OPEN (the Wave V mechanisms are
 composed in-model; deployed correlation is not established).
-Counts 0/2/10 unchanged. No repo edit or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

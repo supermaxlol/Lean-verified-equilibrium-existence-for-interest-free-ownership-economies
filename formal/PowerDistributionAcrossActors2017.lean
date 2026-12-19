@@ -65,7 +65,7 @@ indices are measured, derived from the economy, or
 aggregated across the 16 domains is OPEN. No total-power
 scalar is defined (plan Part III.5). Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

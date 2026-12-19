@@ -43,8 +43,7 @@ conjunct; no interface proposition stands in for it, and no
 in-model; material magnitude, normative legitimacy,
 empirical adequacy (including every biopolitical pathway
 link, Stage 1995) are OPEN. Counts 0 closed-conditional
-/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit,
-push, merge, CI or publish.
+/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

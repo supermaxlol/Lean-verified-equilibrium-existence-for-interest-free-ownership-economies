@@ -2,7 +2,7 @@
 
 Status: PARTIAL (relabelled from PROVED: the CES demand rule is supplied, not derived from household choice)
 
-File: [`formal/CESExistence.lean`](../../formal/CESExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 2 clean audits).
+File: [`formal/CESExistence.lean`](../../formal/CESExistence.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## Results
 - `ces_exists`: a stage-414 joint equilibrium exists for CES demand across issues,

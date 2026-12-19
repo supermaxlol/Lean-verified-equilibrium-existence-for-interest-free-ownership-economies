@@ -24,8 +24,7 @@ the secret is already available to the prover.
 
 **Status: PARTIAL (conditional).** Device security, biometric
 unlock, backup encryption and malware resistance are OPEN
-implementation questions. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+implementation questions. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

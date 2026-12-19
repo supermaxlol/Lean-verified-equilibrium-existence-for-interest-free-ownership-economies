@@ -3,8 +3,8 @@
 Module: `FinancialPower1971.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge, CI or publish. Governing plan read full verbatim
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
+not a tagged release. Governing plan read full verbatim
 (`FULL_PLAN_1961_2040_RECOVERED.md`, 987 lines: Parts I-X, Wave II
 table, key theorem target, Part V shared-path rule, Part VII
 closure protocol) and ROIE specification v1.1 (1150 lines,
@@ -26,7 +26,7 @@ against plan and task steer in README item-by-item table.
 - NEGATIVE (Test B, same model, named hypothesis dropped): ownership_not_credit_access_NEGATIVE: majority residual owner refused beyond limit though bank wealth covers need
 - Composition (Test C, exact module/theorem): 1865 bankResources/convertWealthToInfra; 1867 canonicalFinancingGateEconomics/accessRent/witness_1867; 1970 bankMachineryClaim. Linear chain
   1969->1976; Wave I 1968 source present in rebuild1961-1968 but
-  uncompiled at drafting (only 1961 olean), so not imported:
+  not-yet-built at drafting (only 1961 olean), so not imported:
   plan-named `Stage 1968 capstone headline (interface deleted)` interface at 1969, rewire
   recorded. ESC 1953-1960 undrafted: contract/claim terms
   stipulated, not ESC-derived.
@@ -111,7 +111,7 @@ against plan and task steer in README item-by-item table.
     programme owner under ROIE Sections 7.2/9.7/11 with downstream
     re-audit and four tests re-run; decision record: Wave II
     rebuild follows recovered governing plan, interface for 1968
-    chosen because Wave I was uncompiled at drafting; reversal
+    chosen because Wave I was not-yet-built at drafting; reversal
     criterion is governing-plan change by shehzad or Wave I/ESC
     landing, triggering the recorded rewires.
 16. Empirical claim made: none — no empirical claim made.
@@ -129,4 +129,4 @@ against plan and task steer in README item-by-item table.
 
 ## Rewire correction (2026-12-19, 7.1 II→I)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ProductivePower1969` imports `PowerTaxonomyCapstone1968`; `TaxonomyInterface1968`/`canonicalTaxonomyInterface1968` and the parallel `MaterialDomain` type are deleted; taxonomy legs are stated against Wave I `PowerDomain`/`allDomains`/`domainFamily` (`materialDomains` derived as the material-economic family) and `power_taxonomy_capstone1968_PARTIAL` is composed in the 1969/1976 headlines, with bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1969. ESC 1953–1960 are drafted but carry no residual/income/control shares and no credit-limit/risk-share fields, so deriving 1970/1971 terms would require new supplied outcome fields; that derivation stays OPEN named (kill criterion met, no parameter-fitting), stipulated terms and PARTIAL labels unchanged. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ProductivePower1969` imports `PowerTaxonomyCapstone1968`; `TaxonomyInterface1968`/`canonicalTaxonomyInterface1968` and the parallel `MaterialDomain` type are deleted; taxonomy legs are stated against Wave I `PowerDomain`/`allDomains`/`domainFamily` (`materialDomains` derived as the material-economic family) and `power_taxonomy_capstone1968_PARTIAL` is composed in the 1969/1976 headlines, with bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1969. ESC 1953–1960 are drafted but carry no residual/income/control shares and no credit-limit/risk-share fields, so deriving 1970/1971 terms would require new supplied outcome fields; that derivation stays OPEN named (kill criterion met, no parameter-fitting), stipulated terms and PARTIAL labels unchanged. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

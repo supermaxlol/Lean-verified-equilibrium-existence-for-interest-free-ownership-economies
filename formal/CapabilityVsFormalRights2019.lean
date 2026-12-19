@@ -22,8 +22,7 @@ the formal option to sell, but cannot refuse terms.
 proved in-model; where rights, capability and access
 thresholds come from, and their measurement, are OPEN.
 Normative legitimacy of any right is not established
-(ROIE Section 3). Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+(ROIE Section 3). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

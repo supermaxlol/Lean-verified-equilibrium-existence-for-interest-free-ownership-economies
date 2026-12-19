@@ -37,8 +37,7 @@ states what may be asked. No superseded index draft kept.
 **Status: PARTIAL (conditional).** Request shape only; authority
 to demand a proof, holder consent and concrete proof system are
 OPEN (Waves V/IX). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate

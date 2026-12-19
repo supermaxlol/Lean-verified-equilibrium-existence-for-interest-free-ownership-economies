@@ -31,8 +31,7 @@ below is the plan's Theorem B exclusion made concrete.
 **Status: PARTIAL (conditional crypto).** Tag arithmetic is an
 abstract interface, not a PRF; unlinkability against a real adversary
 with auxiliary data is OPEN. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

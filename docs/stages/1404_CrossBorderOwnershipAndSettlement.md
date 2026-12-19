@@ -12,7 +12,7 @@ above assets leave a holder short
 foreign share, home-retained surplus, net foreign-exchange
 condition (`ImportedCapital.share_star`, `home_retained`,
 `nfx_pos_iff`, 814) — grep-verified in `formal/`. Separate
-draft only; integrated in v2.32, no repo edits or commits.
+draft only; integrated in v2.32.
 Neighbours 1402, 1403, 1405–1406 prose-cited only, not
 imported.
 

@@ -36,8 +36,7 @@ not establish preference or legitimacy.
 logic proved in-model over a supplied ranking; how
 preferences form, adapt or are manipulated is OPEN -- this
 stage separates the concepts, it does not explain formation.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or
-publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

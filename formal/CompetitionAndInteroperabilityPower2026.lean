@@ -30,7 +30,7 @@ Part V: gates, standard and institutions are the shared objects.
 **Status: PARTIAL (conditional).** Provider-count/interoperability
 arithmetic in-model; entry costs, switching costs, network
 effects and real market structure OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

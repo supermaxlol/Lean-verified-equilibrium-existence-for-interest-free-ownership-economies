@@ -58,7 +58,7 @@ claim is made for this draft.
 |---|---|---|
 | Initial lender share `a`, productive return `Rg`, return gap `g = Rd - Rg` | Supplied parameters | The gap is supplied; no cleared-rate or rate-formation claim |
 | `lenderShare` formula, `successorShares`, closed-form `lenderSharePath` | Defined here | Two-holder return-weighted successor form following Stage 1282, stated in prose there; not cited from Stage 1297 |
-| Observable map and top share | Supplied, cited | Stage 1309 `ObservableMap` (draft) |
+| Observable map and top share | Supplied, cited | Stage 1309 `ObservableMap` |
 | Floor bound `floor_bounds_top`, Herfindahl limit `herf_tendsto_one`; unequal-patience limit `limit_no_grant_unique_max` | Supplied, cited | Stages 1262 and 1259 |
 | `lenderShare_mono_gap`, `lenderShare_strict_gap`, `lenderShare_zero_gap`, `topShare_mono_gap`, `lenderSharePath_tendsto_one`, zero-gap constant path, `floor_caps_static`, `observable_topShare_mono_gap`, `concentration_prediction` | Derived here | Sign, strictness, limit leg, floor truncation and bundled statement proved as stated for the two-holder successor |
 | `concentration_not_debt_signature` (NEGATIVE), witness values | Derived here | R0 unequal-patience concentration transported from Stages 1259/1262; numeric witness computed |

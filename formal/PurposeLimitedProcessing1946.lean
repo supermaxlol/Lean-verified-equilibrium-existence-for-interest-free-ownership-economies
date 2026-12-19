@@ -27,7 +27,7 @@ stage does.
 **Status: PARTIAL (conditional).** Purpose limitation is
 proved in-model; which purposes are legitimate for which
 institution in reality, and retention/reuse enforcement, are
-OPEN. Counts 0/2/10 unchanged. No repo edit or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

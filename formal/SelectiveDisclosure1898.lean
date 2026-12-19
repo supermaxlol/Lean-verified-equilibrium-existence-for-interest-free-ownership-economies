@@ -26,7 +26,7 @@ Superseded index draft `ThresholdEligibility1898`: 0 keep as-is.
 **Status: PARTIAL (conditional crypto).** The projection is
 proved; that a real presentation cryptographically hides the
 undisclosed attributes is conditional on the proof system.
-Counts 0/2/10 unchanged. No repo edit, push, merge or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility

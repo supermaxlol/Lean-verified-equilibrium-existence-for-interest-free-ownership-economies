@@ -37,7 +37,7 @@ concentration composition stays transitive through 2024
 in-model; whether any real institution set satisfies the
 conditions, and empirical adequacy, OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

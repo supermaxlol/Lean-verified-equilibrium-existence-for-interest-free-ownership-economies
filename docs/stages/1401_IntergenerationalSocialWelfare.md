@@ -16,7 +16,7 @@ totals, concave welfare bound and equalising attainment
 (`GovernanceWelfare.proRata_sum`, `equalRule_sum`,
 `utilitarian_bound`, `equalizing_attains`, 432) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours
+integrated. Neighbours
 1397–1400 and 1402 prose-cited only, not imported.
 
 ## Model

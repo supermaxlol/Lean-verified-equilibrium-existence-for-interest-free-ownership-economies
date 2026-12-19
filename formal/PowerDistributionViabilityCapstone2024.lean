@@ -39,8 +39,7 @@ output from production, determinants from the economy,
 and any normative viability threshold are OPEN. No
 unconditional joint equilibrium and no legitimacy claim.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10
-PARTIAL unchanged. No repo edit, push, merge, CI or
-publish.
+PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

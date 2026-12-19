@@ -11,8 +11,7 @@ never defaults (`ShockIncidence`, Stage 807); aggregate
 labour supply monotone in wage, bounded
 (`LabourAggregate`, Stage 1004) — all grep-verified in
 `formal/`, cited whole in `cited_fluctuation_legs_beside_headline`.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring stages 1390–1391 and 1393–1396
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1390–1391 and 1393–1396
 prose-cited only, not imported.
 
 ## Model

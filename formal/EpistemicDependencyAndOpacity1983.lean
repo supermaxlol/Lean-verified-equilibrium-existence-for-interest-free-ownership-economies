@@ -35,8 +35,7 @@ is new: 1827 states who may access, not uniqueness of provider.
 **Status: PARTIAL (conditional).** Sole-provider and opacity
 statuses proved in-model; real substitutability, provider
 switching costs and process inspectability in deployed systems
-are OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

@@ -13,8 +13,7 @@ band (`ComputeOperatorEntryExit`, Stage 1157) — all
 grep-verified in `formal/`, cited whole in
 `cited_coalition_legs_beside_headline`, including stability here =
 core membership via `isInCore_iff_forall_finset`.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring stages 1387–1389 and 1391
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1387–1389 and 1391
 prose-cited only, not imported.
 
 ## Model

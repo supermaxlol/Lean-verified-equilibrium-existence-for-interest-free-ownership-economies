@@ -33,7 +33,7 @@ terms remain stipulated, not ESC contract states.
 **Status: PARTIAL (conditional).** Terms are stipulated;
 credit assessment, interest-free contract structure,
 default and real capital allocation are OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

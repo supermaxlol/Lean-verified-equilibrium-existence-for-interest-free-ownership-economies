@@ -14,7 +14,7 @@ holder short, NAV payment pays exactly assets, units at a
 stated value recover the amount raised
 (`FinancingClaims.par_trilemma`, `nav_total`,
 `units_value`) — grep-verified in `formal/`. Separate
-draft only; integrated in v2.32, no repo edits or commits.
+draft only; integrated in v2.32.
 Neighbours 1407–1410 prose-cited only, not imported.
 **No data in hand and none claimed**; counts, predictions
 and actual values are supplied numbers at one stated

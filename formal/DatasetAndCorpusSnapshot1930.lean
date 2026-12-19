@@ -16,8 +16,8 @@ member. Inclusion is not authentication and not truth: an
 unauthenticated item can be a snapshot member (NEGATIVE). Corpus
 curation, completeness and real inclusion-proof succinctness OPEN.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

@@ -41,7 +41,7 @@ material magnitude, normative legitimacy (including amendment
 legitimacy, OPEN since 1849) and empirical adequacy are OPEN.
 Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalPower

@@ -23,7 +23,7 @@ assets, units at stated value recover amount raised
 wealth at shares summing to one
 (`OwnershipDistribution.capital_income_share`, `total_wealth`,
 250) -- grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1407–1415
+integrated. Neighbours 1407–1415
 prose-cited only, not imported. **Release readiness, empirical
 validity, legal enforceability, Shariah compliance,
 operational safety and independent replication are not

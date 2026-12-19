@@ -13,7 +13,7 @@ no bond outstanding (`EquityDebt.equity_debt_clears`, 285);
 par claims above assets leave a holder short, NAV payment
 pays exactly assets (`FinancingClaims.par_trilemma`,
 `nav_total`) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1407–1409, 1411 prose-cited only, not imported. **No data
 in hand and none claimed**; outcomes are supplied numbers
 at a stated matched baseline.

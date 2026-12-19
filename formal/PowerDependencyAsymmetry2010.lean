@@ -35,7 +35,7 @@ objects, which no earlier stage defines.
 in-model from stipulated option counts grounded in route
 structure; real outside options, switching costs and
 bargaining outcomes are OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

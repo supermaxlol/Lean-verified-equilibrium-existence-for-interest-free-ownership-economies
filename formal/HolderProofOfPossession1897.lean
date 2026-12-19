@@ -46,7 +46,7 @@ nothing, composed in the bridge witness below.
 
 **Status: PARTIAL (conditional crypto).** Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No repo edit, push, merge or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility

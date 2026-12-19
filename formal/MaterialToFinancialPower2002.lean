@@ -31,8 +31,7 @@ composed; no new asset, claim or financing type is defined.
 **Status: PARTIAL (conditional).** Financing influence proved
 in-model over stipulated terms and channel; collateral
 valuation, credit assessment in the world and legitimacy of
-the terms are OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+the terms are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerConversion

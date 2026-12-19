@@ -41,7 +41,7 @@ be captured or outscaled.
 the Stage 1871 composition proved in-model over supplied
 membership and threshold; real organising costs, free-riding
 and bargaining outcomes are OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

@@ -40,7 +40,7 @@ through funding/appointment/information rather than control.
 **Status: PARTIAL (conditional).** Separation and its failure
 modes proved in-model over supplied dependence channels; measuring
 real funding/appointment/information dependence is OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalPower

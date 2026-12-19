@@ -22,8 +22,7 @@ the canonical execution 5 against correct answer 6. Benchmark
 validity and label truth are OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI

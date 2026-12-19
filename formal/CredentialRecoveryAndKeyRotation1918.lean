@@ -25,7 +25,7 @@ Stage 1903 revocation is status, not key change.
 
 **Status: PARTIAL (conditional crypto).** Share distribution,
 guardian honesty and issuer reissuance policy are OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

@@ -16,7 +16,7 @@ condition, short budget leaves claim under-checked
 exaggeration gains at most exaggerated amount, truthful filing
 optimal under stated conditions (`HonestClaims.exaggerate_le`,
 `truthful`, 513) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1410–1413, 1415–1416 prose-cited only, not imported. **No
 system in hand and none claimed; operational integrity, fraud
 resistance, identity assurance, cyber security and Shariah

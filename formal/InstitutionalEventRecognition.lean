@@ -8,8 +8,7 @@ import RecognisedReceipts
 /-!
 # InstitutionalEventRecognition (Stage 1549)
 
-TEER roadmap 1517--1616, Stage 1549: `InstitutionalEventRecognition`. Integrated stage, not
-integrated into the formal library. Overlap class DUPLICATE-bridge in
+TEER roadmap 1517--1616, Stage 1549: `InstitutionalEventRecognition`. Integrated into the formal library in v2.33. Degenerate hypothesis: nothing is recognised at any date (recog = empty); general-recognition form is OPEN. Overlap class DUPLICATE-bridge in
 `OVERLAP_AUDIT_1517_1616.md`: the supplied_bundle_projection content is already proved in
 the existing programme, so this file is reduced to a bridge/interface
 corollary of `RecognisedReceipts.unrecognised_unpaid` plus a NEGATIVE and a witness. No duplicate scalar

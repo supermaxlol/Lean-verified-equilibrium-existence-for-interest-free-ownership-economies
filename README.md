@@ -93,7 +93,7 @@ What has been proved, from the ground up:
    (1667–1784); the Stage 1656 joint capstone, Stage 1665 flagship and the closure
    capstones (1716, 1728, 1758, 1769) are PARTIAL, with 12 named residuals in the
    Stage 1749 audit, so one unconditional dynamic equilibrium joining all of these
-   is not claimed.
+   is not claimed. Main additionally holds Stages 1785–2040 (PARTIAL, not a tagged release).
 
 **Why this is not nothing.**
 
@@ -307,10 +307,10 @@ Interest-free finance is one instance. The result is secular and general.
   Profit income sits inside household budgets.
   Multi-issue interacting formation.
   Decreasing returns and a money object.
-  **Welfare.** First and second welfare theorems.
+  **Welfare.** First welfare theorem; second welfare only as a nonzero separating price, no sign, no decentralisation.
   A separating-hyperplane score and its wrapper from preferences.
   Core, uniqueness, money premium.
-  **Demand.** Both SMD directions. Micro-founded multi-household equilibrium.
+  **Demand.** Both SMD directions. Multi-household equilibrium in a consumption box (optimality inside the cap, clearing ≤, prices may be zero).
   Nash bargaining. Expenditure minimization.
   **Engines.** Set-valued Gale–Nikaido–Debreu. General Berge maximum theorem.
   Price extraction / separating price. Production-economy structure.

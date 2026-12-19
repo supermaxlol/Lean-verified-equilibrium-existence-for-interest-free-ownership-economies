@@ -13,7 +13,7 @@ revenue contracts state by state
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_contract_legs_beside_headline`. No landed stage states
 the family as one object; this stage builds it. Separate
-draft only; integrated in v2.32, no repo edits or commits.
+draft only; integrated in v2.32.
 Neighbouring Milestone 14 stages prose-cited only, not
 imported.
 

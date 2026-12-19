@@ -17,8 +17,8 @@ is detectable. Multi-token autoregressive transcripts, streaming
 and partial-output semantics are OPEN; one greedy token with a step
 count is the in-model case.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

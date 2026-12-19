@@ -14,7 +14,7 @@ income distributed in proportion to ownership, total wealth
 payment pays exactly assets, par claims above assets leave
 a holder short (`FinancingClaims.units_value`, `nav_total`,
 `par_trilemma`) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1407, 1408, 1410, 1411 prose-cited only, not imported.
 **No data in hand and none claimed**; counts are supplied
 numbers in a stated dataset description.

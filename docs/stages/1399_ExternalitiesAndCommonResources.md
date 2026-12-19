@@ -13,7 +13,7 @@ each pay total, pro-rata rewards larger stake
 input, more of non-binding input leaves it unchanged
 (`EnergyAllocation.q_le`, `more_energy_useless`, 815) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1397,
+integrated. Neighbours 1397,
 1398, 1400, 1401 prose-cited only, not imported.
 
 ## Model

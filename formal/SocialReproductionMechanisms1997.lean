@@ -34,7 +34,7 @@ opportunity; aggregate stability can hide lineage decline.
 arithmetic proved in-model over supplied access and barrier;
 real inheritance channels (wealth, education, networks) and
 their magnitudes are OPEN and empirical. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

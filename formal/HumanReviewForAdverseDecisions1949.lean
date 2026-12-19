@@ -28,7 +28,7 @@ is new.
 **Status: PARTIAL (conditional).** Review trigger and route
 are proved in-model; reviewer competence, timelines in
 practice and rule-legitimacy judgment are OPEN. Counts
-0/2/10 unchanged. No repo edit or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

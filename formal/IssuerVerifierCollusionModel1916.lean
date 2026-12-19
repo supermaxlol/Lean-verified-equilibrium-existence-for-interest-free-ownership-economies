@@ -26,7 +26,7 @@ this view discipline (timing, issuance tagging) is Stage 1917 and
 OPEN.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

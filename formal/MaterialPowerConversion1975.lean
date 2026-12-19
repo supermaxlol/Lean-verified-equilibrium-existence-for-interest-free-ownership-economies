@@ -33,7 +33,7 @@ material conditions.
 **Status: PARTIAL (conditional).** Conditions are
 stipulated booleans on the canonical path; bargaining,
 reputation and repeated interaction are OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

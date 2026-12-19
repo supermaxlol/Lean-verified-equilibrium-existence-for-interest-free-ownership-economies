@@ -26,8 +26,8 @@ proof-gate decisions as a constitutional requirement is new.
 
 **Status: PARTIAL (conditional).** Separation is proved
 in-model; auditor appointment, funding and capture resistance
-in practice are OPEN. Counts 0/2/10 unchanged. No repo edit
-or publish.
+in practice are OPEN. Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace PrivacyConstitution

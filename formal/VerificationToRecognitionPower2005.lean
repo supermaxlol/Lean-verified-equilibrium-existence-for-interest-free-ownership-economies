@@ -34,7 +34,7 @@ second credential, issuer registry or trust policy.
 proved in-model over supplied signature-check outcomes;
 concrete cryptography, issuer legitimacy, material truth of
 claims and revocation enforcement are OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerConversion

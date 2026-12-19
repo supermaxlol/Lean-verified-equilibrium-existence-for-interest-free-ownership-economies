@@ -20,8 +20,8 @@ equality, inside or between groups.
 **Status: PARTIAL (conditional).** Group arithmetic proved
 in-model over supplied membership and determinant indices;
 group formation, membership endogeneity and measurement
-are OPEN. Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+are OPEN. Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace PowerDistribution

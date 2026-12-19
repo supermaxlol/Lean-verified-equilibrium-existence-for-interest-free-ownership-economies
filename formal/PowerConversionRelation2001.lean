@@ -60,7 +60,7 @@ blocking conditions are proved in-model over stipulated
 channels; which real channels exist, their magnitudes and
 their normative legitimacy are OPEN. Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerConversion

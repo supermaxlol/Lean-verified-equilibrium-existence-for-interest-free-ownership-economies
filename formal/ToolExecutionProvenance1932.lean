@@ -18,8 +18,8 @@ under a fresh nonce fails the opening. Recording a tool output does
 not establish the tool computed correctly (NEGATIVE); tool identity
 governance and side-effect auditing are OPEN.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

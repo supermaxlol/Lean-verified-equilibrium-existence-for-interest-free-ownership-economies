@@ -65,7 +65,7 @@ institutional functions does not guarantee effective independence
     channels; no strategic behaviour, bargaining, informal power,
     or measurement error; excluded parties bear no modelled cost.
 13. Translation and loss audit: no translation — untranslated
-    coexistence, debt, for the uncompiled 1961-1984 power waves;
+    coexistence, debt, for the not-yet-built 1961-1984 power waves;
     bridge to 1845/1846/1839 predicates is definitional
     projection, preserved, loss: none in-model, invented: channel
     distinctness at 1990. Theorem preservation: preserved.
@@ -90,8 +90,8 @@ institutional functions does not guarantee effective independence
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.3 IV→III)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ContractualLegalPower1985` imports `EpistemicPowerCapstone1984`; `PriorInstitutionalInterface` is deleted and the 1984 headline composed as Stage 1992's final conjunct (`EpistemicCapstone1984Headline`, proof the real 1984 theorem), 1992 leg restated. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 1985/1992. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ContractualLegalPower1985` imports `EpistemicPowerCapstone1984`; `PriorInstitutionalInterface` is deleted and the 1984 headline composed as Stage 1992's final conjunct (`EpistemicCapstone1984Headline`, proof the real 1984 theorem), 1992 leg restated. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 1985/1992. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

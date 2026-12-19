@@ -17,8 +17,8 @@ load-bearing. Who is authorised to declare a version, and registry
 governance of model identities, are OPEN (Wave I issuer authority is
 the credential analogue; no bridge is claimed here).
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

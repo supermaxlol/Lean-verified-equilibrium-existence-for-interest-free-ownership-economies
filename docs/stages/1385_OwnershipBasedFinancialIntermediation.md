@@ -20,8 +20,7 @@ when short (`ReserveExit.honoured_iff`,
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_intermediation_legs_beside_headline`. No landed stage
 states the intermediary as one object; this stage builds
-it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring Milestone 14 stages prose-cited only,
+it. stage integrated in v2.32 only; integrated in v2.32. Neighbouring Milestone 14 stages prose-cited only,
 not imported.
 
 ## Model

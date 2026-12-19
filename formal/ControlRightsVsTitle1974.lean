@@ -30,8 +30,7 @@ theorem here identifies the two.
 
 **Status: PARTIAL (conditional).** The arrangement is
 stipulated; how title is registered, contested or enforced
-in law is OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+in law is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

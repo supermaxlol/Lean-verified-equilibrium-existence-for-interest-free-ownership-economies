@@ -33,8 +33,7 @@ gate. No superseded index draft kept.
 **Status: PARTIAL (conditional).** Receipt integrity against
 tampering, delivery to the claimant and retention limits are
 OPEN (Wave V/IX). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate

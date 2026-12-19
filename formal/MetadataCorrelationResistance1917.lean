@@ -23,7 +23,7 @@ not observed metadata.
 
 **Status: PARTIAL (conditional).** Real network anonymity, traffic
 analysis and implementation side channels are OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

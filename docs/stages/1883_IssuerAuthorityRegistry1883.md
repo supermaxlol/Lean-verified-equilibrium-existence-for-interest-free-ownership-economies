@@ -3,8 +3,7 @@
 Module: `IssuerAuthorityRegistry1883.lean` (rebuild1881-1888, Wave I). Label: **PARTIAL**
 (in-model legs proved; PROVED-CONDITIONAL on supplied objects named in
 field 8; gaps in fields 5/8/12). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge
-or publish. Superseded index drafts untouched; salvage 0 keep as-is
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release. Superseded index drafts untouched; salvage 0 keep as-is
 (audited in OVERLAP_AUDIT_1881_1888.md).
 Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
 1881-1888 plus Sections 1-2, 6-7): item confirmed against task steer.

@@ -14,8 +14,7 @@ profit sharing not selecting on risk among equal-mean types
 (`Screening.ps_no_selection`, Stage 314) — all cited whole
 in `cited_mechanism_legs_beside_headline`. Neighbours 1387, 1388, 1390,
 1391 and 1383/1384 prose-cited only, not imported.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits.
+stage integrated in v2.32 only; integrated in v2.32.
 
 ## Model
 

@@ -24,7 +24,7 @@ Composition (exact): Stage 1891 `ProofRelation`, `checkRelation_iff`,
 **Status: PARTIAL.** Completeness interface and its consequence
 PROVED in-model / PROVED-CONDITIONAL on a system satisfying the
 stated bound; a concrete complete-and-private scheme is OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

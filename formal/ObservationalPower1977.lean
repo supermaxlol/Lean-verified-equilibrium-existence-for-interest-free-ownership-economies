@@ -35,7 +35,7 @@ family. Stage 1984 imports the Wave II capstone 1976.
 in-model over supplied observation lists; who funds, mandates or
 can compel observation, sensor truth and measurement error are
 OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

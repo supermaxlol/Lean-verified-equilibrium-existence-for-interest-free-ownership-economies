@@ -10,7 +10,7 @@ efficient allocations as ownership divisions under
 homothetic utility (`EfficientIsOwnership`, Stage 268) —
 both grep-verified in `formal/`, cited whole in
 `cited_welfare_legs`. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbouring stages 1387–1390
+Neighbouring stages 1387–1390
 prose-cited only, not imported.
 
 ## Model

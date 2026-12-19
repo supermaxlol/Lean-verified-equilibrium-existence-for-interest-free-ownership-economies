@@ -86,7 +86,7 @@ exactly that the three solution conditions have no common point.
 | Stationary share `1 / 6` versus replacement share `1 / 2` | Derived arithmetic from `LabourConverge.sstar` |
 | Saving share, fractions, incomes in a joint equilibrium | Not derived; the point is that no joint object exists here to derive them at |
 
-**Status: NEGATIVE, proved as stated.** The claim proved is the
+**Status: NEGATIVE (TOY), proved as stated for the Bool model. Concrete-economy form OPEN.** The claim proved is the
 negative one: subsystem solvability, even with uniqueness and
 pairwise compatibility, does not imply a common fixed point, so
 composition is a fixed-point theorem and not a conjunction of

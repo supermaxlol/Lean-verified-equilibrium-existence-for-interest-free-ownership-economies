@@ -1,5 +1,7 @@
 # Stage 1018: DerivedOutput (output derived from technology and labour)
 
+Status: PARTIAL (supplied inputs; see scope below).
+
 File: [`formal/DerivedOutput.lean`](../../formal/DerivedOutput.lean) (24 audited declarations; imports Mathlib, `ClosedProducedPath`, `IntegratedFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 ## The Stage 874 gap

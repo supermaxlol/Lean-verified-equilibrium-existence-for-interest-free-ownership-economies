@@ -29,8 +29,7 @@ procedure is not a legitimate amendment (ROIE non-collapse).
 
 **Status: PARTIAL (conditional).** Conjunction proved in-model;
 constitutional legitimacy, entrenchment and real veto politics
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge, CI
-or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

@@ -13,7 +13,7 @@ non-negative and never rising, unproductive technology
 serves no demand (`NetworkResilience`, Stage 1078) —
 grep-verified in `formal/`. `ViabilityForever` (1275)
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbours 1392–1395
+Neighbours 1392–1395
 prose-cited only, not imported.
 
 ## Model

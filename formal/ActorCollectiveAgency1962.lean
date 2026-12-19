@@ -26,7 +26,7 @@ embedded canonical objects.
 
 **Status: PARTIAL.** Kind separation proved in-model; how real
 collectives form, decide and bind members is OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

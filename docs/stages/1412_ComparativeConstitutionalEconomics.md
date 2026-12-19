@@ -18,7 +18,7 @@ decisive at quota ≥ 1/2, single-holder decisive condition,
 complement weight bound (`VotingPower.quota_proper`,
 `single_decisive_iff`, `complement_blocks`, 1081) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1410,
+integrated. Neighbours 1410,
 1411, 1413–1416 prose-cited only, not imported. **No
 institution in hand and none claimed**; parameters and
 outcomes are supplied numbers for two stated designs.

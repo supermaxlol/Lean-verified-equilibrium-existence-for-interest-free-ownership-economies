@@ -59,11 +59,11 @@ this draft.
 
 | Item | Supplied / derived | Source / status |
 |---|---|---|
-| The observable list (`ModelQuantities`, `ObservableVector`, `observableMap`) | Supplied, cited | Stage 1309 `ObservableMap` (draft) |
+| The observable list (`ModelQuantities`, `ObservableVector`, `observableMap`) | Supplied, cited | Stage 1309 `ObservableMap` |
 | Both economies' quantities and separator values (the explicit R0/R1 pair) | Supplied, constructed here | Values stated in `r0Quantities` / `r1Quantities` and the economy fields; not derived from equilibrium |
 | Regime validity conditions in `RegimeValid` (R0 no interest / no contractual default events; R1 `debt = chi * landValue`) | Supplied named fields | Remainder: the fields are not tied to Stage 1295's binding condition or Stage 1301's derived `auditBound`; no name from 1295/1301/1310–1312 is cited, although those drafts are complete and integrate earlier in stage order |
 | The `1/2` benchmark against which `1/10` counts as a low audit rate | Supplied benchmark | The derived audit bound is Stage 1301's; it is not used or reproduced here |
-| `IdentifiedSet`, `ParameterIdentified`; `premium`, `witnessContract` | Supplied, cited | Stage 1245 (landed) and Stage 1291 `DebtContractPrimitive` (draft) |
+| `IdentifiedSet`, `ParameterIdentified`; `premium`, `witnessContract` | Supplied, cited | Stage 1245 (landed) and Stage 1291 `DebtContractPrimitive` |
 | Observable equality, identified-set membership both ways, `regime_not_identified_from_observables`, `binding_share_one` | Derived here | Non-identification at the explicit valid pair, proved as stated |
 | Separator differences (`separators_differ`), `more_of_same_data_no_help`, `identification_not_estimation`, witness values | Derived here | Separators break this fibre; no estimator on the observable list returns both regimes. That separators exist, are measurable, or identify the regime in general is not derived |
 

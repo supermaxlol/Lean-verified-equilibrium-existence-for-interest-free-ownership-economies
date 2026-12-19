@@ -33,8 +33,7 @@ ESC-recognised statuses, and the stage is PARTIAL for it.
 
 **Status: PARTIAL (conditional).** Rights shares are
 stipulated; how claims are issued, transferred, recognised
-or enforced is OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+or enforced is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

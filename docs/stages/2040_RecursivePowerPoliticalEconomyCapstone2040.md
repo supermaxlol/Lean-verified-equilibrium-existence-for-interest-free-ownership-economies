@@ -25,7 +25,7 @@ and every canonical value is a stipulated placeholder.
 - Composition (Test C, exact module/theorem): 2033-2039 headlines composed leg by leg, and through them 1968/1982/1929/2004/2005/1944/1976; 2032 interface leg carried from 2033.
 - Hollow audit (Test D): recursive_not_supplied_hollow; no conclusion is merely a supplied
   hypothesis, structure field or unfolded definition.
-- Remaining gaps: empirical adequacy, normative legitimacy, real concentration dynamics and uncompiled 2009-2032 waves OPEN; no society claimed just/free/efficient.
+- Remaining gaps: empirical adequacy, normative legitimacy, real concentration dynamics and not-yet-built 2009-2032 waves OPEN; no society claimed just/free/efficient.
 
 ## Semantic specification
 
@@ -56,7 +56,7 @@ and every canonical value is a stipulated placeholder.
    (leg separation) vs by absence (no real parties) disclosed per module header.
 8. Assumptions: canonical specifications, values and bias/pathway
    coordinates supplied as stipulated model objects, never presented as
-   derived or measured; stage stays PARTIAL. Missing derivation: empirical adequacy, normative legitimacy, real concentration dynamics and uncompiled 2009-2032 waves OPEN; no society claimed just/free/efficient.
+   derived or measured; stage stays PARTIAL. Missing derivation: empirical adequacy, normative legitimacy, real concentration dynamics and not-yet-built 2009-2032 waves OPEN; no society claimed just/free/efficient.
 9. Witness: witness_2040 on the single canonical path, applying the headline;
    heterogeneity beyond canonical actors/cohorts not claimed, and the
    aggregate-ontology clause is noted where aggregation is the NEGATIVE.
@@ -68,7 +68,7 @@ and every canonical value is a stipulated placeholder.
     compile logs), qualified `#print axioms` only
     propext/Classical.choice/Quot.sound (or none). Imported-but-unused:
     none claimed; every import's headline or types are used in proof.
-12. Representational limitations: empirical adequacy, normative legitimacy, real concentration dynamics and uncompiled 2009-2032 waves OPEN; no society claimed just/free/efficient. Excluded attributes are borne by
+12. Representational limitations: empirical adequacy, normative legitimacy, real concentration dynamics and not-yet-built 2009-2032 waves OPEN; no society claimed just/free/efficient. Excluded attributes are borne by
     affected parties in any real adoption; this abstract model represents
     none of them. Indicators/pathways are provisional specifications.
 13. Translation and loss audit: ids and model units have no exchange rate
@@ -98,4 +98,4 @@ and every canonical value is a stipulated placeholder.
 
 ## Rewire correction (2026-12-19, 7.9 X→IX)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerMeasurementOntology2033` imports `CountervailingPowerCapstone2032`; `PriorCountervailingInterface2032` is deleted and the 2032 headline composed as the 2033 headline's final conjunct and restated at Stage 2040. Stage 2039 imports `PopulationCohortPowerOutcomes2023` (2022 cone) and composes the 2022/2023 headlines with an aggregate-to-cohort translation-loss audit (equal aggregates, different vectors, member without invest). Empirical boundary unchanged: formal requirements and conditional implications only, no data or simulation number presented as proved. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerMeasurementOntology2033` imports `CountervailingPowerCapstone2032`; `PriorCountervailingInterface2032` is deleted and the 2032 headline composed as the 2033 headline's final conjunct and restated at Stage 2040. Stage 2039 imports `PopulationCohortPowerOutcomes2023` (2022 cone) and composes the 2022/2023 headlines with an aggregate-to-cohort translation-loss audit (equal aggregates, different vectors, member without invest). Empirical boundary unchanged: formal requirements and conditional implications only, no data or simulation number presented as proved. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

@@ -29,7 +29,7 @@ canonical holders, not new institutions.
 **Status: PARTIAL (conditional).** Access lists are
 stipulated; how access is priced, contested or made
 interoperable is OPEN (Waves VII and IX). Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

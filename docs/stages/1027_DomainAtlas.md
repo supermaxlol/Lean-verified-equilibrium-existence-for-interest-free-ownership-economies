@@ -1,5 +1,7 @@
 # Stage 1027: DomainAtlas (uniqueness, stability and comparative statics on a stated domain)
 
+Status: PARTIAL (supplied inputs; see scope below).
+
 File: [`formal/DomainAtlas.lean`](../../formal/DomainAtlas.lean) (32 audited declarations; imports Mathlib, `DecentralWelfare`, `InfiniteBoundary`, `RamseySpeed`, `TiedSavers`, `ManySaverBoundary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Setting: the economy `e` of Stage 1024. Write `n` for the number of household types,

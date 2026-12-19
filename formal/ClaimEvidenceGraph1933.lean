@@ -18,8 +18,8 @@ stated value equals the claim's value. The canonical output claim
 claim (value 9) linked to the same passage is not. Semantic support
 beyond stated-value equality is Stage 1934 / human review, OPEN here.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

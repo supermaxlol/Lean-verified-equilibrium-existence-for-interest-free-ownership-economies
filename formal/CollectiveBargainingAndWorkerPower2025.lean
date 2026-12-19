@@ -59,7 +59,7 @@ coordination is institutional coverage, bridged not identified.
 proved in-model over supplied membership; real organising costs,
 free-riding, employer response and bargaining outcomes OPEN.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

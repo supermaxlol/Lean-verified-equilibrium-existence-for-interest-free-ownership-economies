@@ -29,8 +29,7 @@ identified with Omega.
 **Status: PARTIAL (conditional).** Option thresholds are
 stipulated indices; deriving them from prices, contracts,
 health and institutions, and any welfare reading of Omega
-size, are OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+size, are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

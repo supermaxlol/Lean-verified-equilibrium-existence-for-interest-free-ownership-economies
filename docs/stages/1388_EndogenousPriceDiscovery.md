@@ -11,7 +11,7 @@ incumbent viability
 Stage 1155 (price cannot create capacity) and
 `TatonnementStability` (continuous adjustment stability)
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbouring Milestone 15
+Neighbouring Milestone 15
 stages prose-cited only, not imported.
 
 ## Model

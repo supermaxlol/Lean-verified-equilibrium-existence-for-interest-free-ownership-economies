@@ -38,7 +38,7 @@ discharge nothing.
 No superseded index draft for 1902: 0 keep as-is.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility

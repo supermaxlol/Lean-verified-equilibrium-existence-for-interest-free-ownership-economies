@@ -47,7 +47,7 @@ metadata, timing and collusion (the Wave V mechanisms are
 composed in-model above), concrete cryptographic
 instantiation, and every material/normative validity question. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

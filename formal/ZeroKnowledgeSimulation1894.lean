@@ -24,8 +24,7 @@ projection invariance via `data_boundary_no_cross_purpose`.
 
 **Status: PARTIAL.** Simulator interface and boundary results PROVED
 in-model; zero knowledge of any concrete scheme PROVED-CONDITIONAL
-at best and OPEN here. Counts 0/2/10 unchanged. No repo edit, push,
-merge or publish.
+at best and OPEN here. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

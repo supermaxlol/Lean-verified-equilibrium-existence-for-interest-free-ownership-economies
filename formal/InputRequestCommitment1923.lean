@@ -20,8 +20,8 @@ Hiding of a private input is OPEN: the identity commitment leaks
 the encoding (Stage 1921 NEGATIVE), so privacy needs a concrete
 hiding scheme under registered assumptions.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

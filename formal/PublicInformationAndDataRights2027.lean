@@ -28,7 +28,7 @@ new: a claimed field set checked against the 1827 policy.
 
 **Status: PARTIAL (conditional).** Policy arithmetic in-model;
 real disclosure regimes, data quality and enforcement OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI, publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

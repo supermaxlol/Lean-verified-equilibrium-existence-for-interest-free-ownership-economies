@@ -40,7 +40,7 @@ into the constitution capstone.
 is proved in-model; real default settings in deployed wallets
 and gates, and retention defaults, are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution

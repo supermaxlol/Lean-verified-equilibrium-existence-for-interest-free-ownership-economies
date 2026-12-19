@@ -44,7 +44,7 @@ centrality measure existed in the base to duplicate.
 proved in-model for degree centrality on the canonical
 typed network; other centrality notions, realised
 influence and causal effects are OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

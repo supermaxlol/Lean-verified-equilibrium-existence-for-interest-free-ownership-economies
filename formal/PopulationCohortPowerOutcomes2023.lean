@@ -21,8 +21,7 @@ Stage 2022 children as cohort members in the witness.
 **Status: PARTIAL (conditional).** Cohort arithmetic
 proved in-model over supplied membership; demographic
 measurement, cohort formation and empirical outcomes are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

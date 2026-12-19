@@ -22,8 +22,7 @@ Omega and `omega_mono`, 2019 exercise legs.
 profile transformations; who decides, under what authority
 and contestability (Waves IV/VII, Stages 1837-1852), and
 whether a real decision moves these determinants, are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution

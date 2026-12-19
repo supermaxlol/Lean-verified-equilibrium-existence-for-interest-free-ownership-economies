@@ -34,8 +34,7 @@ not a second ownership, infrastructure or dependency system
 
 **Status: PARTIAL.** Conditional case implications proved
 in-model; real dependency structure and substitutability are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge, CI
-or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical

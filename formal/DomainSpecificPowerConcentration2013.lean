@@ -35,8 +35,7 @@ measure over domains existed to duplicate.
 proved in-model from stipulated holdings; what the
 holdings measure in any real domain, and effective (as
 opposed to nominal) concentration under capture, are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

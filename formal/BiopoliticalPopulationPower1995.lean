@@ -37,8 +37,7 @@ single-condition improvement does not guarantee capability.
 **Status: PARTIAL (conditional).** The arrangement ->
 conditions mapping and every empirical link are supplied /
 OPEN; material and normative validity are not established.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or
-publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower

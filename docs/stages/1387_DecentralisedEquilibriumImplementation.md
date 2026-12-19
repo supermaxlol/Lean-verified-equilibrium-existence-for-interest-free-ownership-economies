@@ -18,7 +18,7 @@ ownership (`EquityImplementsAD.shares_sum`,
 grep-verified in `formal/`, cited whole in
 `cited_implementation_legs_beside_headline`; Stages 1002/1119/1026
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbouring stages 1388–1391
+Neighbouring stages 1388–1391
 prose-cited only, not imported.
 
 ## Model

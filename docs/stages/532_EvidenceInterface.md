@@ -1,10 +1,10 @@
 # Stage 532: EvidenceInterface
 
-Status: NEGATIVE
+Status: PARTIAL (definitional interface; NEGATIVE scope only)
 
 File: [`formal/EvidenceInterface.lean`](../../formal/EvidenceInterface.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
-Label: **NEGATIVE**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below. No theorem here shows a threshold must err under a stated attester model; that is OPEN.
 
 Where outside facts enter.
 

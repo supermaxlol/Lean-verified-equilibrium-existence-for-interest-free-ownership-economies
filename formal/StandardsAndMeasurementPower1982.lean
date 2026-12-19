@@ -29,7 +29,7 @@ or schema type is defined.
 **Status: PARTIAL (conditional).** Standard-dependence proved
 in-model; who may adopt a standard, transition legitimacy and
 Goodhart effects on measured behaviour are OPEN (ROIE §10.2).
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

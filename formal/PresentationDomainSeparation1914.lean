@@ -33,7 +33,7 @@ presentation payload are not carried into the 1895 context, and the
 1895 domain tag is supplied (1914), not derived from the domain.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

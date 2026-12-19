@@ -15,8 +15,7 @@ grep-verified in `formal/` with signatures checked, cited
 whole with named arguments for section-implicit parameters
 in `cited_screening_legs_beside_headline`. No landed stage states the
 assessment technology as one object; this stage builds
-it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring Milestone 14 stages prose-cited
+it. stage integrated in v2.32 only; integrated in v2.32. Neighbouring Milestone 14 stages prose-cited
 only, not imported. The 1301 audit-bound draft is not
 imported or cited as landed.
 

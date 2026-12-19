@@ -23,8 +23,7 @@ models duplicate-use prevention.
 
 **Status: PARTIAL (conditional crypto).** Registry honesty,
 availability and who may write the spent set are OPEN governance
-questions. Counts 0/2/10 unchanged. No repo edit, push, merge, CI
-or publish.
+questions. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

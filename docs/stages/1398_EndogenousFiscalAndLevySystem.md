@@ -12,7 +12,7 @@ rate, total one, zero levy persists (`Inheritance`, 1086);
 mixed pro-rata/equal payout pays total with floor
 (`GovernanceComparison.mix_total`, `mix_floor`, 1088) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1397,
+integrated. Neighbours 1397,
 1399–1401 prose-cited only, not imported.
 
 ## Model

@@ -47,7 +47,7 @@ ownership/control distribution over the machinery.
 **Status: PARTIAL (conditional).** Operative-gate condition and
 recursion are proved in-model; real gate wiring, transition
 magnitudes and legitimacy of criteria are OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

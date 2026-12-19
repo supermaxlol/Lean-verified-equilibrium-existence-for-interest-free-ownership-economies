@@ -49,8 +49,7 @@ audit.
 in-model; empirical adequacy, normative legitimacy, real
 concentration dynamics are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded
-/ 10 PARTIAL unchanged. No repo edit, push, merge, CI or
-publish.
+/ 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical

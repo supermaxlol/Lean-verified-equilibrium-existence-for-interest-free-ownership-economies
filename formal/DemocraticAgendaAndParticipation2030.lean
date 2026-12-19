@@ -31,8 +31,7 @@ not legitimacy (ROIE non-collapse).
 
 **Status: PARTIAL (conditional).** Quorum/agenda/aggregation
 arithmetic in-model; real representation, turnout and agenda
-capture dynamics OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+capture dynamics OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower

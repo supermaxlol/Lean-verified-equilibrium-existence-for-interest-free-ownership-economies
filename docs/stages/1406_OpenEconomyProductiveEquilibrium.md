@@ -11,7 +11,7 @@ identity (`EndogenousMoney.price_return`, `cons_id`); units
 at stated value recover amount raised, par claims above
 assets leave a holder short (`FinancingClaims.units_value`,
 `par_trilemma`) — grep-verified in `formal/`. Separate
-draft only; integrated in v2.32, no repo edits or commits.
+draft only; integrated in v2.32.
 Neighbours 1402–1405 prose-cited only, not imported.
 
 ## Model

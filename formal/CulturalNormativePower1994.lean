@@ -34,8 +34,8 @@ normative acceptance does not imply practical capacity.
 in-model over a supplied profile; how norms form, whose
 values they are, and whether they are legitimate are OPEN
 (normative validity established by no programme, ROIE
-Section 13). Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+Section 13). Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace SocialTemporalPower

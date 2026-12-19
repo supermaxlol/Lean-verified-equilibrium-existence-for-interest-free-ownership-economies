@@ -32,8 +32,8 @@ of meaningful appeal with a reversing outcome.
 
 **Status: PARTIAL (conditional).** Mechanism proved in-model on
 the canonical appeal; real appeal costs, access and remedy
-enforcement OPEN. Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+enforcement OPEN. Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace CountervailingPower

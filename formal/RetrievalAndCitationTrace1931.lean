@@ -17,8 +17,8 @@ committed snapshot is rejected even though the trace record itself
 is well-formed (NEGATIVE). Retrieval relevance/ranking quality and
 whether retrieval actually ran as recorded are OPEN.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

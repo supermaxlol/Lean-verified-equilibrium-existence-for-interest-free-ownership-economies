@@ -31,7 +31,7 @@ financing gate, not identified with gate criticality.
 **Status: PARTIAL (conditional).** Needs and alternative
 counts are stipulated; how alternatives are created,
 priced or made interoperable is OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower

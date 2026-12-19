@@ -58,7 +58,7 @@ conditional implications only.
 in-model; indicator validity, coverage of real power, and any
 real actor's measured profile are OPEN. Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical

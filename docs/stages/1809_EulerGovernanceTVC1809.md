@@ -2,7 +2,7 @@
 
 Author: Shehzad Ahmed
 Status: PARTIAL. Counts unchanged 0 / 2 / 10, no upgrade.
-Integrated on the feature branch; engineering compile does not upgrade the research label.
+Integrated on main; engineering compile does not upgrade the research label; engineering compile does not upgrade the research label.
 
 File: `EulerGovernanceTVC1809.lean`
 Imports: `ConstructiveDatedEconomy1803`, `CanonicalBridge1804`.
