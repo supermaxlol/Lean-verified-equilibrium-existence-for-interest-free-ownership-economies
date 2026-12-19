@@ -41,7 +41,7 @@ criticality (Stage 1851).
 the supplied topology. Separation is a route fact: it identifies
 where institutional power can concentrate, but establishes neither
 realised control, rents, nor illegitimacy (Stages 1851, 1866-1867).
-Counts 0/2/10 unchanged. No publish, merge or push.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

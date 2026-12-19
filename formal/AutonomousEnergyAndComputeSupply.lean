@@ -41,7 +41,7 @@ namespace AutonomousEnergyAndComputeSupply
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `EnergyAllocation.more_H_useless`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {H H' Eg e C N Dm : ℝ},
   EnergyAllocation.Q H Eg e C N Dm < H → H ≤ H' → EnergyAllocation.Q H' Eg e C N Dm = EnergyAllocation.Q H Eg e C N Dm :=

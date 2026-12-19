@@ -41,7 +41,7 @@ provenance-tagged admissibility plus the counterfactual test.
 **Status: PARTIAL.** Safeguards proved in-model on the common
 path; whether a real institution's evidence is in fact independent
 of its own exclusions is an empirical/governance question not
-established here. Counts 0/2/10 unchanged. No publish/merge/push.
+established here. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

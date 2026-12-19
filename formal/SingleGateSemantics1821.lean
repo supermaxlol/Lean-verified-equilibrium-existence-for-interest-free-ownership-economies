@@ -33,7 +33,7 @@ trace this stage reuses.
 **Status: PARTIAL.** One evidence item per application, one gate, supplied
 facilities; multi-evidence aggregation and gate networks are Phase C.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

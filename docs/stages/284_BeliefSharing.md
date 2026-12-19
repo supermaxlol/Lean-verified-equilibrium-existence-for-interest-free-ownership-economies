@@ -1,6 +1,6 @@
 # Stage 284 — Heterogeneous beliefs under log utility
 
-Status: **PROVED**. Log utility only. Beliefs, market belief and output are positive. Cost equals wealth only when beliefs sum to one. Clearing needs the market belief to be the wealth weighted belief. Those normalisations are not hypotheses of every headline.
+Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Log utility only. Beliefs, market belief and output are positive. Cost equals wealth only when beliefs sum to one. Clearing needs the market belief to be the wealth weighted belief. Those normalisations are not hypotheses of every headline.
 
 Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 

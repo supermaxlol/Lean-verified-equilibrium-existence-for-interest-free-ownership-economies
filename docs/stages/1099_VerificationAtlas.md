@@ -12,7 +12,7 @@ File: [`formal/VerificationAtlas.lean`](../../formal/VerificationAtlas.lean) (26
 
 **Built on.** Every module from 1040 to 1097 listed in the file. Stages 1090 and 1093 are not re-exported: they import the Bellman module, which clashes with the saver module used elsewhere.
 
-Status: **atlas**.
+This is an index module. The PARTIAL line at the top is its only status.
 
 ## Not claimed
 

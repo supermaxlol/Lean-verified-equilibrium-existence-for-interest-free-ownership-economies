@@ -30,7 +30,7 @@ Stage 1840 outcome availability is unaffected by timeliness legs.
 **Status: PARTIAL.** Timeliness predicates and bounds proved in-model;
 the bound values are stipulated model parameters, and consequences of
 reviewer delay beyond untimeliness are not modelled. Counts 0/2/10
-unchanged. No publish/merge/push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

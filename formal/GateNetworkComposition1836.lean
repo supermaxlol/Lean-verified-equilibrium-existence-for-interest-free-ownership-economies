@@ -19,8 +19,9 @@ sequential conjunction on the spine; alternative disjunction at the
 verifier layer; conditional branch at financing; pathway existence
 without eligibility when the facility is absent; financing
 registration identified as the critical gate while no verifier is;
-participation resilient to verifier removal exactly when an
-approving alternative exists; and, with the facility granted, an
+participation resilient to verifier removal when an approving
+alternative exists and not when none does, checked at the two
+canonical instances (a general iff is not proved); and, with the facility granted, an
 eligible route entry → market access whose gate decisions carry
 complete Stage 1818 traces, recognition still not financing.
 
@@ -46,7 +47,7 @@ epistemic or normative validity of the supplied topology and rules.
 Phase B gate semantics (Stages 1821-1828) compose by supplying the
 outcome assignment; here outcomes are computed by Stage 1818
 `evaluate`. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish, merge or push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

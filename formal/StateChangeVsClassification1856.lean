@@ -37,7 +37,7 @@ separation.
 
 **Status: PARTIAL.** Four sources separated in-model on one actor;
 real attribution from observational data, and interactions between
-sources, are open. Counts 0/2/10 unchanged. No publish/merge/push.
+sources, are open. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

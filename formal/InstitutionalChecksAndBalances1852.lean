@@ -40,7 +40,7 @@ Composition (exact): Stage 1845 `canonical_no_unchecked_holder`,
 **Status: PARTIAL.** Composition proved in-model; governance,
 assignment and standard remain supplied, amendment legitimacy OPEN
 (1849), viability over time is Phase G. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish/merge/push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

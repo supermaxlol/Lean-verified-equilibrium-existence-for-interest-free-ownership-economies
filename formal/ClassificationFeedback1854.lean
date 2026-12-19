@@ -34,7 +34,7 @@ as an explicit outcome-dependent transition.
 repayment capacity under approval, 0 otherwise) are supplied
 modelling parameters, not derived from a production function;
 deriving them from the dated economic path is open. Counts
-0/2/10 unchanged. No publish/merge/push.
+0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

@@ -31,7 +31,7 @@ end-to-end in-model. Authority separation (Phase E), feedback
 (Phase F) and institutional viability (Phase G) remain open; no
 claim that any real institution operates this mechanism.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish/merge/push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

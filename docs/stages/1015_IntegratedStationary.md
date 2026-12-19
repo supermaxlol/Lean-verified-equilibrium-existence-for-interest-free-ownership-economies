@@ -36,7 +36,7 @@ price, and the shares are a fixed point of the many-saver map, `stepK γ λ κ x
 * `shares_manySaver`: the stationary shares are the stationary split of the many-saver map at
   `γ*`, so every result of Stages 961-973 and 985 about that split applies.
 
-Status: **PROVED** for the claims above (stationary states of the economy of Stage 1014, with
+Status: **PARTIAL** (relabelled from PROVED) for the claims above (stationary states of the economy of Stage 1014, with
 the constant saving share and given `κ_i` and `m_i`).
 
 ## Not claimed

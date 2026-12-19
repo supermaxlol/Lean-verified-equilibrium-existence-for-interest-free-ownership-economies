@@ -2,7 +2,7 @@
 
 Module: `formal/ComputeAugmentedProduction.lean`
 Namespace: `ComputeAugmentedProduction`
-Status: **PROVED**. Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
+Status: **PARTIAL** (relabelled from PROVED). Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
 Integrated in v2.31 and compiled in the library. Equilibrium not claimed.
 
 ## Question
@@ -83,4 +83,4 @@ economy.
 
 ## Batch F hollow audit
 
-PROVED for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.
+PARTIAL: proved for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.

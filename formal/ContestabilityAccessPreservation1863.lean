@@ -61,7 +61,7 @@ connection OPEN); amendment adoption into the archive and
 endogenous rule formation are Phase I; amendment legitimacy,
 material and epistemic validity remain OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish, merge or push.
+
 -/
 
 namespace InstitutionalAccessControl

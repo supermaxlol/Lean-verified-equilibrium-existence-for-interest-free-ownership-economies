@@ -45,7 +45,7 @@ namespace AutonomousEconomyCrisisRecovery
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ViabilityForever.recovery_then_forever`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {b : ComputeFirmBudgetPath.Budget} {Kc I δw δr δo : ℕ → ℝ}
   {Clearing : ℕ → Prop} {B : ℝ} {t₀ : ℕ},

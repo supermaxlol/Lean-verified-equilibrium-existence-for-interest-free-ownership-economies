@@ -62,7 +62,7 @@ canonical common path in-model. Preservation over time is Stage
 1862, the main theorem Stage 1863. Material, epistemic and
 normative validity of the supplied rules, topology and costs are
 not established. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish, merge or push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

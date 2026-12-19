@@ -46,7 +46,7 @@ on the common path. Superseded index draft for 1876:
 **Status: PARTIAL.** One composed step proved in-model;
 feedback, firm response and price formation OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

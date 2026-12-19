@@ -41,7 +41,7 @@ between them is claimed. Superseded index draft for 1875:
 capacity comes from (taxation effort, staffing markets,
 state-building) and its material adequacy OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

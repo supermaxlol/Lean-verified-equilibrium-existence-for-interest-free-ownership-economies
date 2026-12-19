@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Stage 397a (draft): Laguerre's rule of signs for real exponential sums
+# Stage 397a: Laguerre's rule of signs for real exponential sums
 
 `Ex m β l τ = Σ_{j<m} β_j exp(l_j τ)` with strictly increasing exponents `l`.
 

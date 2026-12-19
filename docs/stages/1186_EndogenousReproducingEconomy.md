@@ -2,10 +2,12 @@
 
 **Label: PARTIAL** as a model (Cobb-Douglas, deterministic, conditional
 parameter region, unit-labour normalisation, supplied consistency rows
-below), complete against the acceptance table subject to the supplied
-and deferred rows scored explicitly. In that order. This is the target
-stopping point: the first complete endogenous reproducing economy.
-Stages 1187–1246 are extensions, not prerequisites.
+below), scored against the acceptance table below, where several rows are
+supplied. The headline takes the no-borrowing wealth and wedge vectors
+and the complementary-slackness condition as inputs and returns them
+by `rfl`. Only the aggregates are derived. It is not a complete
+endogenous reproducing economy: labour aggregate, claim price and the
+ownership distribution are supplied.
 
 ## What is proved
 
@@ -53,8 +55,8 @@ wedge, complementary slackness).
 | Capital reproduction, both stocks, partial δ | proved | 1184 `reproduction_exact_wave4`; zero shortfall (1150) |
 | Endogenous households: saving | proved | 1177 Euler/policy, in `Wave4Eq.euler` |
 | Endogenous households: compute demand | proved | 1178 CRRA optimality, `Wave4Eq.crra` |
-| Endogenous households: labour | proved, aggregate supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
-| Endogenous households: portfolio allocation | proved | 1182 return equalisation + interior optimum |
+| Endogenous households: labour | PARTIAL: hours chosen in 1179, but the aggregate `L = 1` is supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
+| Endogenous households: portfolio allocation | PARTIAL: proved at predecessor level only | 1182 return equalisation + interior optimum; the headline returns `wealth` and `wedge` as supplied (by `rfl`), so no portfolio is derived inside the tuple |
 | Endogenous households: worker saving feedback | proved (dated), not bound into stationary tuple | 1180 `saving_feedback`, `worker_policy` |
 | No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_of_supplied_clearing` (integrated), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
 | Endogenous firms: compute input demand | proved | 1169 firm-optimal demand in clearing |

@@ -47,7 +47,7 @@ technology `A K^α L^(1-α)` and equilibrium labour), and the survival hypothesi
 Remain: the preference conditions `U_cont`, `U_qc` and `hss`; founding stakes `θ₀ > 0` summing
 to one; the float `μ ∈ (0, 1)`; non-negative endowments `ω`; the input-output matrix `A ≥ 0`.
 
-Status: **PROVED** (for the claims above).
+Status: **PARTIAL** (relabelled from PROVED: capacity comes from a supplied capital path, and the fixed point is not built).
 
 ## Not claimed
 

@@ -45,7 +45,7 @@ imported or identified. Superseded index draft
 **Status: PARTIAL.** Fee, cost and user count stipulated;
 demand response, fee-setting behaviour and welfare effects not
 modelled; essentiality proved in-model only for the canonical
-financing gate. Counts 0/2/10 unchanged. No publish/merge/push.
+financing gate. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

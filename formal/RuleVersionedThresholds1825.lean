@@ -31,7 +31,7 @@ on versioned criteria per remap; no code kept as-is.
 
 **Status: PARTIAL.** Two versions, one threshold criterion each; who may
 adopt a version and transition legitimacy are Phases E/I. Counts 0/2/10
-unchanged. No publish/merge/push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

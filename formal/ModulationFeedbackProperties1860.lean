@@ -43,7 +43,7 @@ over the plan's Phase F objects.
 **Status: PARTIAL.** Properties proved in-model under A1-A5;
 institutional viability (Phase G, Stages 1861-1864) is not claimed
 and no residual count changes. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish/merge/push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

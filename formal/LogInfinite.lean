@@ -21,7 +21,7 @@ which is bounded above. Then:
       converges to `V(W₀)`. So an optimal stationary policy exists without truncation.
 Needs `0 < β < 1` (at `β = 0` the optimum `κ = 1` is not attained in `(0, 1)`). Only 708's model; general unbounded
 rewards are not covered.
-Status: draft, not yet REPL-checked. -/
+Status: compiled in the library build (see the stage note for the label). -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology Finset

@@ -37,7 +37,7 @@ Composition (exact): Stage 1844 `witness_1844`, Stage 1828
 assignment is stipulated, not derived from appointment, ownership or
 law, and nominal holding is not yet effective control (Stages
 1846/1851). Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish/merge/push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

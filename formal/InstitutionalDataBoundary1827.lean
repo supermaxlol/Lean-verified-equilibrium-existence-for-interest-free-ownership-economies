@@ -33,7 +33,7 @@ file (finance access) renames to 1817 support per remap.
 
 **Status: PARTIAL.** Policy is a stipulated list; who sets it, consent,
 inference/proxy leakage and enforcement are not established. Counts
-0/2/10 unchanged. No publish/merge/push.
+0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

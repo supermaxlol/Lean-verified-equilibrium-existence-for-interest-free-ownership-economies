@@ -36,7 +36,7 @@ Composition (exact): Stage 1837 `canonicalAppeal` /
 **Status: PARTIAL.** Independence defined and separated from nominal
 separation in-model; the governance relation is supplied, not derived
 from ownership or appointment data (Phase E). Counts 0/2/10 unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

@@ -25,7 +25,7 @@ for this stage -- the old 1814 was gate/financing material belonging to
 **Status: PARTIAL.** Provenance structure and its limits are proved
 in-model. How integrity is checked, who may verify, and whether a
 verifier is independent are not established here (Phases D-E).
-Counts 0/2/10 unchanged. No publish/merge.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

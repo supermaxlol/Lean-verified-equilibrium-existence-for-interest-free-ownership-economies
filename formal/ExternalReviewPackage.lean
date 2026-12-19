@@ -30,7 +30,7 @@ is cited for it): required capacity met iff margin
 nonnegative, by arithmetic on supplied numbers. The accompanying
 note `EXTERNAL_REVIEW_PACKAGE_1749_1758.md` assembles the package
 contents and the questions a reviewer must answer. No external
-review has happened in this draft, and none is claimed: reviewer
+review has happened in this module, and none is claimed: reviewer
 identity, independence and verdict are process facts still owed.
 Legal/Shariah operational validation is likewise a non-Lean gate,
 recorded in the roadmap, not discharged here.

@@ -50,7 +50,7 @@ conversion leg only; enforcement cost, evasion, substitution into
 other influence channels and any real L8 design are not modelled.
 Disclosure's null effect is a statement about this system, not
 about disclosure in general. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish/merge/push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

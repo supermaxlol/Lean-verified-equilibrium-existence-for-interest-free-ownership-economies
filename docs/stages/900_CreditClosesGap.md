@@ -1,6 +1,6 @@
 # Stage 900 — CreditClosesGap (interest-free credit closes the gap)
 
-Status: **PROVED**. Credit enters only as added cash. Repayment at face value is assumed. Supplier, risk and interest bearing credit are not modelled.
+Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Credit enters only as added cash. Repayment at face value is assumed. Supplier, risk and interest bearing credit are not modelled.
 
 File: [`formal/CreditClosesGap.lean`](../../formal/CreditClosesGap.lean) (5 audited declarations; imports Mathlib, `CashTransferFormula`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

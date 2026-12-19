@@ -37,7 +37,7 @@ Composition (exact): Stage 1845 `canonicalMatrix` /
 **Status: PARTIAL.** Incompatibility set stipulated for this model;
 which pairs a real constitution must separate, and the governance
 relation itself, are supplied, not derived. Counts 0/2/10 unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

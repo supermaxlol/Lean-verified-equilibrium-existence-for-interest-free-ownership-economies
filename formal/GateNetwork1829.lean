@@ -54,7 +54,7 @@ supplied primitives specifying routes and rules, not outcomes; no
 real institution, jurisdiction or adopting authority is represented,
 and no material, epistemic or normative validity is claimed.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

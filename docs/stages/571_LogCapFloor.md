@@ -28,6 +28,8 @@ stage-390 mechanism runs with `ũ` in place of `u γ`:
   `c n ≥ δ n = min (Ē n) (exp ((∑_k π_k log e_k − ∑_{k≠n} π_k Λ_k)/π_n))`;
 * `ut_deriv`: below the cap `ũ` has derivative `1/c`, and with the floor `1/c ≤ 1/δ` (the analogue of `marg_le`).
 
+Correction (Stage 574): the cap used in this file, `log c − (max (c − E) 0)²`, is not monotone above `E`. Its derivative goes negative there, so the argument in the next paragraph does not go through with it. Stage 574 replaces it with `logCap`, which is increasing and strictly concave.
+
 Why the cap is harmless (to be assembled in the next modules, not proved here): in `clear_at_cap` the descent down
 the tree gives `∑_i c_i m ≤ E m < Ē m` at each node before the price bound is used. So every household is strictly
 below the cap at `m`, where `ũ = log` locally and the first-order condition `foc_sell` is the log one; the resulting

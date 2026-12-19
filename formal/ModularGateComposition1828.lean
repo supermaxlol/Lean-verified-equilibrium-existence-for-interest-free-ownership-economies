@@ -34,7 +34,7 @@ data/rules per remap; rights/finance juxtaposition legs dropped.
 
 **Status: PARTIAL.** Two gates and two classifiers composed on one path;
 gate networks, sequential/alternative pathways and bottlenecks are
-Phase C (1829-1836). Counts 0/2/10 unchanged. No publish/merge/push.
+Phase C (1829-1836). Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

@@ -24,7 +24,7 @@ and quantity; that loss is stated, not hidden.
 **Status: PARTIAL.** The separation is proved inside the model. What is
 not established: any link from `World` to a real material state, how
 observations are produced, or record-keeping practice of any institution.
-Counts 0/2/10 unchanged. No publish/merge.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

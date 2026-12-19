@@ -137,7 +137,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `DistributionalIncidenceAndLossAllocation.package_exhaustion`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {S : Type*} {κ : Type*} [Fintype S]
   [Fintype κ] (P : DistributionalIncidenceAndLossAllocation.IncidencePackage S κ) (π : S → ℝ),

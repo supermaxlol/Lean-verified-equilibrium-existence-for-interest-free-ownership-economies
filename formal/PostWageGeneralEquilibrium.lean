@@ -41,7 +41,7 @@ namespace PostWageGeneralEquilibrium
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `DeterministicEndogenousEquilibrium.deterministic_exists`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem supplied_good_set_bridge_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} {P : Type*}
   [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J]
