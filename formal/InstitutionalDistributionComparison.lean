@@ -31,7 +31,7 @@ That non-dominance, not a crowned winner, is the comparative result.
 
 * `matched_total`: every regime in the matched layer distributes the same total `Y` in the stated forms.
 * `public_below_universal_iff`: the public transfer is below the universal dividend exactly when total deductions are positive, at positive `n`.
-* `concentrated_nonowner_below_average`: non-owner combined income is below the matched universal total for the same group exactly under the stated share condition.
+* `concentrated_nonowner_below_average_unfolding`: non-owner combined income is below the matched universal total for the same group exactly under the stated share condition.
 * `ranking_reversal`: at stated numbers the public regime beats the concentrated non-owner outcome while losing to universal, and with larger deductions loses to both.
 * `no_regime_dominates_NEGATIVE (NEGATIVE)`: at stated numbers universal has the higher floor outcome and concentrated has the higher maximum claim, so neither dominates on both criteria.
 * `matched_arithmetic_distribution_comparison (headline)`: matched total and the two exact comparisons joined.
@@ -78,7 +78,7 @@ theorem public_below_universal_iff (Y d n : ℝ) (hn : 0 < n) :
   rw [div_lt_div_iff_of_pos_right hn]
   constructor <;> intro h <;> linarith
 
-theorem concentrated_nonowner_below_average {c Y t : ℝ}
+theorem concentrated_nonowner_below_average_unfolding {c Y t : ℝ}
     (h : (1 - c) * Y < t) : concentratedNonOwner c Y < t := h
 
 theorem ranking_reversal :
@@ -118,7 +118,7 @@ theorem witness_concrete :
 #print axioms InstitutionalDistributionComparison.concentratedNonOwner
 #print axioms InstitutionalDistributionComparison.matched_total
 #print axioms InstitutionalDistributionComparison.public_below_universal_iff
-#print axioms InstitutionalDistributionComparison.concentrated_nonowner_below_average
+#print axioms InstitutionalDistributionComparison.concentrated_nonowner_below_average_unfolding
 #print axioms InstitutionalDistributionComparison.ranking_reversal
 #print axioms InstitutionalDistributionComparison.no_regime_dominates_NEGATIVE
 #print axioms InstitutionalDistributionComparison.matched_arithmetic_distribution_comparison

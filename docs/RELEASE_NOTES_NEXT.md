@@ -1505,3 +1505,11 @@ Removed or renamed declaration names against v2.33 main (330):
   budget-feasible bundles in the box. This restores conclusions the
   proof already obtained. It strengthens the statement. It does not
   weaken it.
+- Stage 1608 headline strengthened from `0 ≤ solowStock` to
+  `0 < solowStock` under the same positive hypotheses, and renamed
+  `comparative_theory_solow_stock_pos_bridge`. Stage 1451 and
+  Stage 1514 definitional unfoldings renamed as unfoldings. No
+  statement weakened.
+- Stage 1516 scalar assembly renamed as a definitional unfolding.
+  Stage 1665 boundary result renamed as a corollary, not a
+  dropped-hypothesis NEGATIVE. No statement weakened.

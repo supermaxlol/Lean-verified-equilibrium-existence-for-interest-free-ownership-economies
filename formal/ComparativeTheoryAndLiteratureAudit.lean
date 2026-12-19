@@ -12,19 +12,19 @@ TEER roadmap 1517--1616, Stage 1608: `ComparativeTheoryAndLiteratureAudit`. Inte
 BRIDGE (EXTENDS/NEW in audit). It does not redefine the canonical state, the viability
 kernel, ESC settlement, ownership rights, organs, or Gamma.
 
-**Headline.** `comparative_theory_and_literature_audit_margin_projection` is wired directly to the audit-named existing
+**Headline.** `comparative_theory_solow_stock_pos_bridge` is wired directly to the audit-named existing
 theorem `BenchmarkEconomicModels.solow_stock_pos` (imported from `BenchmarkEconomicModels`): it applies that theorem to
-the same objects and derives the strict bound weakened to non-strict. There is no token cited leg
+the same objects and derives the strict bound. There is no token cited leg
 and no unrelated scalar conjunction.
 Note: audit named the module only, no theorem; wired to BenchmarkEconomicModels.solow_stock_pos.
 **Witness and NEGATIVE.** `witness_concrete` is a real same-model headline witness: Solow parameters with positive productivity, depreciation and saving, giving stationary stock four; the NEGATIVE drops positive saving, so the stationary stock is zero.
 
-**Results.** `comparative_theory_and_literature_audit_margin_projection`, `witness_concrete`, `zero_saving_NEGATIVE`.
+**Results.** `comparative_theory_solow_stock_pos_bridge`, `witness_concrete`, `zero_saving_NEGATIVE`.
 
 **Supplied:** the hypotheses of `BenchmarkEconomicModels.solow_stock_pos` and the concrete objects in
 the witness and NEGATIVE. **Derived:** the headline corollary above.
 
-**Built on.** `BenchmarkEconomicModels`: `BenchmarkEconomicModels.solow_stock_pos`, applied in `comparative_theory_and_literature_audit_margin_projection`.
+**Built on.** `BenchmarkEconomicModels`: `BenchmarkEconomicModels.solow_stock_pos`, applied in `comparative_theory_solow_stock_pos_bridge`.
 
 **Status: PARTIAL.** The bridge/interface layer above is complete as
 stated. Not yet joined: derivation of the stage quantities from the canonical economy, the full roadmap dynamics, and empirical
@@ -37,17 +37,17 @@ and no claim that the witness objects are measurements.
 namespace ComparativeTheoryAndLiteratureAudit
 
 /-- Headline bridge/interface corollary: applies `BenchmarkEconomicModels.solow_stock_pos` to the
-same objects and derives the strict bound weakened to non-strict. -/
-theorem comparative_theory_and_literature_audit_margin_projection (alpha prodA delta s : ℝ) (h1 : 0 < prodA) (h2 : 0 < delta) (h3 : 0 < s) :
-    0 ≤ BenchmarkEconomicModels.solowStock alpha prodA delta s :=
-  ((@BenchmarkEconomicModels.solow_stock_pos alpha prodA delta s h1 h2 h3)).le
+same objects and derives the strict bound. -/
+theorem comparative_theory_solow_stock_pos_bridge (alpha prodA delta s : ℝ) (h1 : 0 < prodA) (h2 : 0 < delta) (h3 : 0 < s) :
+    0 < BenchmarkEconomicModels.solowStock alpha prodA delta s :=
+  @BenchmarkEconomicModels.solow_stock_pos alpha prodA delta s h1 h2 h3
 theorem witness_concrete :
-    0 ≤ BenchmarkEconomicModels.solowStock (1 / 2) 2 (1 / 2)
+    0 < BenchmarkEconomicModels.solowStock (1 / 2) 2 (1 / 2)
         (1 / 2) ∧
       BenchmarkEconomicModels.solowStock (1 / 2) 2 (1 / 2)
         (1 / 2) = 4 := by
   constructor
-  · exact comparative_theory_and_literature_audit_margin_projection (1 / 2) 2 (1 / 2)
+  · exact comparative_theory_solow_stock_pos_bridge (1 / 2) 2 (1 / 2)
       (1 / 2) (by norm_num) (by norm_num) (by norm_num)
   · norm_num [BenchmarkEconomicModels.solowStock, SolowStep.kss]
 /-- NEGATIVE: with the saving share dropped to zero, the
@@ -58,6 +58,6 @@ theorem zero_saving_NEGATIVE :
 
 end ComparativeTheoryAndLiteratureAudit
 
-#print axioms ComparativeTheoryAndLiteratureAudit.comparative_theory_and_literature_audit_margin_projection
+#print axioms ComparativeTheoryAndLiteratureAudit.comparative_theory_solow_stock_pos_bridge
 #print axioms ComparativeTheoryAndLiteratureAudit.witness_concrete
 #print axioms ComparativeTheoryAndLiteratureAudit.zero_saving_NEGATIVE

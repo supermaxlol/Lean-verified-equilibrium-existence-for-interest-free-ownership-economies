@@ -60,10 +60,10 @@ above.
 `FiniteHorizonEndogenousExistence`, `WholeDomainSuccessorClosure`, and
 through them `EndogenousFiniteHorizonExistence`.
 
-**Scalar legs.** `fullFormulaLegs` and `full_assembly` are the
+**Scalar legs.** `fullFormulaLegs` and `fullFormulaLegs_unfolding` are the
 stated scalar definition and assembly; they are not the kernel
-composition. `one_leg_fails_NEGATIVE` drops `hb : 0 ≤ buffer`
-only. `full_assembly_witness` applies the scalar assembly at
+composition. `fullFormulaLegs_buffer_NEGATIVE` drops `hb : 0 ≤ buffer`
+only. `fullFormulaLegs_witness` applies the scalar assembly at
 stated numbers. `bridge_headline_kernel_subset` is the kernel
 inclusion alone, and `bridge_witness` instantiates it at the
 landed stationary witness economy; kernel membership there is
@@ -92,25 +92,25 @@ def fullFormulaLegs (buffer enlargement detachment bound : ℝ) : Prop :=
 
 /-- Scalar headline: the full formula legs assemble from their
 hypotheses. -/
-theorem full_assembly {buffer enlargement detachment bound : ℝ}
+theorem fullFormulaLegs_unfolding {buffer enlargement detachment bound : ℝ}
     (hb : 0 ≤ buffer) (he : 0 < enlargement)
     (hd : detachment ≤ bound) :
     fullFormulaLegs buffer enlargement detachment bound :=
   ⟨hb, he, hd⟩
 
-/-- NEGATIVE: `hb : 0 ≤ buffer` is dropped from `full_assembly`.
+/-- NEGATIVE: `hb : 0 ≤ buffer` is dropped from `fullFormulaLegs_unfolding`.
 Enlargement and detachment hypotheses hold; the assembly fails. -/
-theorem one_leg_fails_NEGATIVE :
+theorem fullFormulaLegs_buffer_NEGATIVE :
     (0:ℝ) < 1 ∧ (2:ℝ) ≤ 3 ∧ ¬ (0:ℝ) ≤ -5 ∧
     ¬ fullFormulaLegs (-5) 1 2 3 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
   intro h
   norm_num [fullFormulaLegs] at h
 
-/-- Witness: `full_assembly` at stated numbers. The bridge
+/-- Witness: `fullFormulaLegs_unfolding` at stated numbers. The bridge
 headline witness is `witness_concrete` below. -/
-theorem full_assembly_witness : fullFormulaLegs 7 1 2 3 :=
-  full_assembly (by norm_num) (by norm_num) (by norm_num)
+theorem fullFormulaLegs_witness : fullFormulaLegs 7 1 2 3 :=
+  fullFormulaLegs_unfolding (by norm_num) (by norm_num) (by norm_num)
 
 /-- Kernel inclusion alone: the subset leg of `bridge_headline`
 below, stated without its validity, initial state and bound
@@ -129,8 +129,8 @@ theorem bridge_witness :
         EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds :=
   bridge_headline_kernel_subset (P := Unit) EndogenousFiniteHorizonExistence.stationaryParams EndogenousDateConsistency.witnessMenu EndogenousDateConsistency.witnessBounds
 
-#print axioms FullFormulaCapstone.one_leg_fails_NEGATIVE
-#print axioms FullFormulaCapstone.full_assembly_witness
+#print axioms FullFormulaCapstone.fullFormulaLegs_buffer_NEGATIVE
+#print axioms FullFormulaCapstone.fullFormulaLegs_witness
 
 /-- Bridge headline (PARTIAL composition): from a kernel-selected
 initial state, the kernel is contained in the domain, is good, and is
@@ -307,7 +307,7 @@ theorem witness_concrete :
 #print axioms FullFormulaCapstone.witness_concrete
 
 #print axioms FullFormulaCapstone.fullFormulaLegs
-#print axioms FullFormulaCapstone.full_assembly
+#print axioms FullFormulaCapstone.fullFormulaLegs_unfolding
 #print axioms FullFormulaCapstone.bridge_witness
 #print axioms FullFormulaCapstone.bridge_headline_kernel_subset
 

@@ -71,7 +71,7 @@ residuals.
 | Release (dropped Stage 1666, Gate E) | DROP-DUPLICATE as a theorem stage per the overlap audit; scalar release gates already exist at Stages 1366 and 1416. Gate E is a process checklist and is not discharged by this file: green full build, zero warnings, axiom audit, manifest and documentation sync, identity verification and DOI all remain to be earned at release time, after Gate D closes with its label earned |
 | Unconditional joint endogenous equilibrium with saving share, household fractions, non-labour incomes, returns and supergradients all derived | Not claimed; quoting this flagship without the regime facts and the Stage 1656 residuals overclaims by exactly those items |
 
-**NEGATIVE (same model).** `flagship_boundary_NEGATIVE` is the
+**Boundary corollary, not a dropped-hypothesis NEGATIVE.** `flagship_boundary_corollary` is the
 negative atlas in miniature at the same package `A` as the
 headline, whose ownership-simplex and floor legs are composed
 into the NEGATIVE statement itself: at that same package the
@@ -417,7 +417,7 @@ flagship headline gives the ownership successor on the simplex
 above its floor, the regime excludes the concentration boundary
 and the amendment cycle never settles: no constant constitution
 date exists in this regime. -/
-theorem flagship_boundary_NEGATIVE
+theorem flagship_boundary_corollary
     {S I κ J P SG G : Type*} [Fintype S] [Nonempty S]
     [Fintype I] [DecidableEq I] [Nonempty I] [Fintype κ]
     [Fintype J] [DecidableEq J] [Nonempty J] [Fintype SG]
@@ -479,5 +479,5 @@ end JointEquilibriumFlagshipTheorem
 
 #print axioms JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL
 #print axioms JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_with_capstone_PARTIAL
-#print axioms JointEquilibriumFlagshipTheorem.flagship_boundary_NEGATIVE
+#print axioms JointEquilibriumFlagshipTheorem.flagship_boundary_corollary
 #print axioms JointEquilibriumFlagshipTheorem.witness_concrete

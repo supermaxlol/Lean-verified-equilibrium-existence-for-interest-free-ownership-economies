@@ -1,4 +1,4 @@
 'JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_with_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JointEquilibriumFlagshipTheorem.flagship_boundary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointEquilibriumFlagshipTheorem.flagship_boundary_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointEquilibriumFlagshipTheorem.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

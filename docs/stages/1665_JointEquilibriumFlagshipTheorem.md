@@ -64,7 +64,7 @@ residuals.
 | Release (dropped Stage 1666, Gate E) | DROP-DUPLICATE as a theorem stage per the overlap audit; scalar release gates already exist at Stages 1366 and 1416. Gate E is a process checklist and is not discharged by this file: green full build, zero warnings, axiom audit, manifest and documentation sync, identity verification and DOI all remain to be earned at release time, after Gate D closes with its label earned |
 | Unconditional joint endogenous equilibrium with saving share, household fractions, non-labour incomes, returns and supergradients all derived | Not claimed; quoting this flagship without the regime facts and the Stage 1656 residuals overclaims by exactly those items |
 
-**NEGATIVE.** `flagship_boundary_NEGATIVE` is the negative atlas
+**Boundary corollary.** `flagship_boundary_corollary` is the boundary atlas; a same-package dropped-hypothesis NEGATIVE is OPEN because the package itself excludes the boundary
 in miniature, from the same package: the grant/floor regime
 excludes the concentration boundary `A.lam = 1`, and the
 amendment cycle does not settle, so no date exists after which

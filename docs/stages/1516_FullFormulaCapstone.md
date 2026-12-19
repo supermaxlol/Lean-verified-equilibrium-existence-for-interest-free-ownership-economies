@@ -53,7 +53,7 @@ illustrative stated numbers, not measurements.
 
 ## Priority 3 fix
 
-`fullFormulaLegs` and `full_assembly` are the scalar definition and headline; the kernel leg remains the bridge headline. `one_leg_fails_NEGATIVE` drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
+`fullFormulaLegs` and `fullFormulaLegs_unfolding` are the scalar definition and headline; the kernel leg remains the bridge headline. `fullFormulaLegs_buffer_NEGATIVE` drops `hb : 0 ≤ buffer` only. `witness_concrete` applies the headline. `bridge_witness` instantiates the kernel inclusion at the landed stationary witness economy; kernel membership is OPEN. Status remains PARTIAL.
 **Built on.** `CanonicalEconomicState`,
 `FiniteHorizonEndogenousExistence`, `WholeDomainSuccessorClosure`, and
 through them `EndogenousFiniteHorizonExistence`.
