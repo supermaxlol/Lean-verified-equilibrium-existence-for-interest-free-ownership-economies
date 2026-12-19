@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.outcome_semantics_partition' depends on axioms: [propext]
+'InstitutionalAccessControl.evaluate_branch_semantics' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1822' depends on axioms: [propext]
+'InstitutionalAccessControl.outcome_collapse_NEGATIVE' depends on axioms: [propext]

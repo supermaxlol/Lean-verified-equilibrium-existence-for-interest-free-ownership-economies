@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.incompatible_symm' depends on axioms: [propext]
+'InstitutionalAccessControl.not_incompatible_self' depends on axioms: [propext]
+'InstitutionalAccessControl.effective_imp_nominal' depends on axioms: [propext]
+'InstitutionalAccessControl.canonical_separation' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1846' depends on axioms: [propext]
+'InstitutionalAccessControl.nominal_not_effective_NEGATIVE' depends on axioms: [propext]

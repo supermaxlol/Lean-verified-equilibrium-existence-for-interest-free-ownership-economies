@@ -1,0 +1,9 @@
+'InstitutionalAccessControl.provenanceSound_renew' does not depend on any axioms
+'InstitutionalAccessControl.admissible_renew' does not depend on any axioms
+'InstitutionalAccessControl.independentVerification_renew' does not depend on any axioms
+'InstitutionalAccessControl.interoperable_realign' does not depend on any axioms
+'InstitutionalAccessControl.successor_preserves_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1862' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.boundary_state_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.idle_action_breaks_viability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.preservation_not_transition_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

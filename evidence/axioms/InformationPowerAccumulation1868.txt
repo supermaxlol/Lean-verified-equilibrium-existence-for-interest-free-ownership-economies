@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.accumulate_info_closed_form' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.capability_grows' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.informationPowerAccumulation1868_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1868' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.accumulation_not_rule_power_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.capability_not_info_field_hollow' does not depend on any axioms

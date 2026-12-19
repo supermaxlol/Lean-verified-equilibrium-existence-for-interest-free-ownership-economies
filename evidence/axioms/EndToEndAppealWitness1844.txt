@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.end_to_end_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.end_to_end_justified_upheld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.end_to_end_procedural_remand' depends on axioms: [propext]
+'InstitutionalAccessControl.appeal_mechanism_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1844' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.mechanism_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

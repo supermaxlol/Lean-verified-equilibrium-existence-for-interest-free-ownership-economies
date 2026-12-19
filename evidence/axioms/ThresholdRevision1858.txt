@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.revision_before_effective' depends on axioms: [propext]
+'InstitutionalAccessControl.revision_after_effective' depends on axioms: [propext]
+'InstitutionalAccessControl.canonical_revision_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1858' does not depend on any axioms
+'InstitutionalAccessControl.grandfathering_drop_NEGATIVE' does not depend on any axioms

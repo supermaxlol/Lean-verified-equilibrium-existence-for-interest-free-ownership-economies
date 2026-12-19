@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.gamma_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.gamma_concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.canonical_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1851' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.gamma_misses_capture_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

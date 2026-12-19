@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.restricted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.endogenous_loop_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1855' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.restriction_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

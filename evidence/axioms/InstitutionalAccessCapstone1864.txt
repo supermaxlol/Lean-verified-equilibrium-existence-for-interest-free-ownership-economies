@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.institutional_access_capstone_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.capstone_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.capstone_not_component_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

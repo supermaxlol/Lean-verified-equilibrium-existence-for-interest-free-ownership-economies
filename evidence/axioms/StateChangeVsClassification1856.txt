@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.classification_change_attribution' does not depend on any axioms
+'InstitutionalAccessControl.four_sources_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1856' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.classification_only_attribution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

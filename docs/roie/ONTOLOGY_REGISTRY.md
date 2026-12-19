@@ -1,5 +1,15 @@
 # Ontology Registry - ROIE Workstream 1
 
+> Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+> (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+> audited declarations / latest_stage 1820; counts 0 closed-conditional /
+> 2 NEGATIVE-bounded / 10 PARTIAL; no tag, release or publish). Stages
+> 1785-1820 are merged to main; the branch-state and frozen-1813/1814
+> statements below are the historical record at preparation time and are
+> superseded by this sync. Stages 1821-1872 (Phases B-I, all PARTIAL)
+> are integrated on the `closure-phases-b-j` feature branch only, with
+> overlap audits in this directory; no merge to main and no publish.
+
 Status: registry v0.1, 2026-12-18 (Asia/Dhaka). Documentation/audit machinery
 only. No new Lean stages, no merge, no publish. Stages 1813/1814 remain frozen
 untracked drafts and are cited here only as planned/frozen, never as results.
@@ -256,7 +266,7 @@ conjunct of it.
 | `VIA-1` OWRV kernel | Viability kernel of a system under changing conditions; upkeep sustainability (`sustainable_iff`, `obsolete_unsustainable`) | Stipulative formal; descriptive claim about real systems untested | OWRV library (pinned dependency; audit exact, consolidation stopped); reached from econ programme only via `OWRVUpkeepBridge` (1139) - "the library is never imported directly" (1275 note). Upstream ports inside OWRV must not be claimed as original OWRV contributions |
 | `VIA-2` Lean viability / TVC | Dated-economy viable state (nonnegative K, Kc, ownership simplex) with viable successor under named restrictions; path viability by induction given nondegeneracy at every date; kernel invariant/maximal under time-homogeneous primitives; boundedness and discounted-shadow TVC are *separate* - neither implies the other (1806 NEGATIVE pair), each recovered only under named extra restriction (contraction q, or β<1 plus supplied shadow-ratio bound) | Stipulative; TVC is an optimality boundary condition, not a survival predicate | `ViabilityTVCStrong1806` (PARTIAL), `ViabilityForever` (1275, PARTIAL: cumulative criterion, reserve = supremum prefix deficit, `InfiniteKernel`; budget/paths/floor/clearing supplied), `WholeDomainSuccessorClosure` (1324: `SuccessorViabilityKernel` as greatest fixed point / union of good sets, maximal, `mem_kernel_iff_path`; whole-domain closure false), compute viability 1156/1204/1246 |
 | `VIA-3` Full Formula kernel/buffer | `S0 ∈ V∞ = ⋂n Vn`, `Vn+1 = Vn ∩ Pre(Vn)` for `S_{t+1} = T(S_t, Γ(S_t))`; kernel margins / weakest margin; buffer distance to boundary | Stipulative skeleton; PARTIAL as science (ultimate predictive test not passed) | `ViabilityKernelNonempty` (1470, PARTIAL bridge over 1324 kernel - note it *imports* `VIA-2`'s kernel, so 1470 is not independent evidence for `VIA-3`), `UnifiedReproductiveViabilitySet` (1587, PARTIAL bridge over `FiniteHorizonEndogenousExistence.kernelAt_mono`), TEER reproductive viability 1589/1590/1596/1601/1602 |
-| `VIA-4` access-gate viability *(planned, index-sourced)* | Institutional viability theorem for gate systems: legitimate functions continue while decisions remain contestable/correctable | Constitutive intent | Planned stages 1861–1864 (viability theorem) and 1820 (institutional viability) per condensed indexes; 1813/1814 frozen. **No module exists.** |
+| `VIA-4` access-gate viability *(Phase G, PARTIAL)* | Institutional viability theorem for gate systems: legitimate functions continue while decisions remain contestable/correctable | Constitutive intent | Stages 1861-1864 (`InstitutionalViabilitySet1861`, `InstitutionalViabilityPreservation1862`, `ContestabilityAccessPreservation1863`, `InstitutionalAccessCapstone1864`, all PARTIAL, feature branch `closure-phases-b-j`) over Stage 1820 on main. K_I preservation is proved in-model under named conditions; material/epistemic validity and amendment legitimacy remain OPEN, so this is not a realised institutional viability claim. |
 | `VIA-5` P9 viability difference *(named, not located)* | Named in specification Appendix A.3 as a fifth notion; no module defining a "viability difference" was located in `repo-feature/docs/stages/` during this registry's inspection. Nearest located objects: claim-conversion power gaps (1486: `institutionalGap`, `constitutionalGap`) and contestability cap preservation under enforcement (Entry 5) - neither is stated as a viability difference | Unknown until located | **OPEN - registry defect to resolve:** either cite the defining module/stage or withdraw the fifth notion from the appendix list under specification Section 9.7 revision |
 
 **Validity.** Establishes: epistemic-formal kernel characterisations inside
@@ -411,7 +421,7 @@ named risk for `ESC-6`.
 
 **Name:** eligibility, appeal, correction. **Context:** evidence/appeals
 layer (1050–1059), ESC recognition (1062–1063), entry rule in dated
-economy (1805), planned access gates 1813–1880 and ZK eligibility
+economy (1805), access gates 1813-1872 (Phases A-I) and planned ZK eligibility
 1881–1960. **The core defect:** appeal exists as error arithmetic,
 eligibility exists as scattered threshold rules, and the decision-trace
 object the specification requires (invariant 4: outcome, reasons, evidence
@@ -422,7 +432,7 @@ used, rule version, procedural requirements, appeal route) exists nowhere.
 | `ELI-1` appeal error correction | First decision wrong w.p. e₁; appeal corrects except w.p. e₂; k rounds leave e₁e₂ᵏ → 0. Boundary stated in note: does not show witnesses truthful; appeal costs/delays and whether appeals are brought not claimed | Operational probabilistic model; parameters supplied | `AppealsCorrection` (1056, PROVED as stated; built on dispute stages 413/793/1068), reused by `CON-2` (1477/1550) |
 | `ELI-2` recognition admission | Evidence admission + recognition transitions: only admitted ids recognised, recognition only grows, no liveness (admitted ⇏ eventually recognised) | Constitutive inside rule system | `EvidenceAdmission` (1062), `RecognitionTransitions` (1063), evidence economy 1050–1059 (audit, attestation, reputation) |
 | `ELI-3` entry cover eligibility | `active j ↔ 0 < capacity j ∧ entryCost j ≤ claimPrice · sectorTech j`, exact; complementary slackness conditional, fails both directions in NEGATIVEs (positive allocation to inactive sector; active sector with zero allocation) | Operational threshold rule; allocation is capacity-proportional independently of activity | `FirmEntryContestability1805`; entry NEGATIVE pair in 1801 (capacity-positive sector active although entry cost exceeds cover; zero-capacity sector inactive although cost 0 satisfies rule) |
-| `ELI-4` access gates *(planned, index-sourced; 1813/1814 frozen)* | Recognition evidence, modular gates, classification, multiple gates, appeal, separation of authority, feedback, institutional viability; reuse ESC governance/P9 | Constitutive intent | Planned 1813–1880 per condensed indexes. `RecognitionEvidence1813.lean` and `InstitutionalGates1814.lean` are frozen untracked drafts (1813 compiles clean standalone, 1814 compile failing, per programme record) - **not results, not to be cited as stages** |
+| `ELI-4` access gates *(Phases A-I, PARTIAL)* | Recognition evidence, modular gates, classification, multiple gates, appeal, separation of authority, feedback, institutional viability; reuse ESC governance/P9 | Constitutive intent | Stages 1813-1820 on main (`a707b8a`); Stages 1821-1872 (modular gates, gate networks, appeal, authority separation, feedback, institutional viability, control resources, endogenous rule-making) on feature branch `closure-phases-b-j`, all PARTIAL with overlap audits `OVERLAP_AUDIT_1821_1828.md` to `OVERLAP_AUDIT_1869_1872.md` in this directory. The superseded index-based drafts are not results and are not cited as stages. |
 | `ELI-5` ZK eligibility *(planned, index-sourced)* | Credential-based eligibility with selective disclosure, revocation, privacy gates; appeal capstone | Operational/constitutive intent | Planned 1881–1960 (credentials 1881–1888, eligibility 1897–1904, gates 1905–1912). Appendix A.3 duplication risk: "ZK eligibility/appeal duplicates access-gate structure. Specify ZK as Layer II evidence under Layer IV gates, once." That specification decision is Workstream 4, not yet recorded |
 
 **Validity.** Establishes: epistemic-formal error shrinkage given supplied
@@ -443,15 +453,13 @@ definitions beyond the table.
 
 **Translation status.** **UNTRANSLATED COEXISTENCE - DEBT.** No map between
 appeal-as-error-shrinkage (`ELI-1`), admission (`ELI-2`), entry cover
-(`ELI-3`), and the two planned systems (`ELI-4`, `ELI-5`), which currently
-duplicate each other's structure on paper. Recognition-rule and
-classification versions do not travel with any status (Appendix A.1
-requirement), because statuses carry no version field. Upgrade path, in
-order: (1) Workstream 4 decision specifying ZK as Layer II evidence under
-Layer IV gates; (2) decision-trace type implementing invariant 4;
-(3) grandfathering semantics when eligibility rules revise; (4) only then
-unfreeze gate stages - under ROIE, expansion depending on this entry is
-blocked until (1)–(2) exist (specification Section 13).
+(`ELI-3`), the access-gate system (`ELI-4`, Stages 1813-1872 PARTIAL),
+and the planned ZK system (`ELI-5`). The Stage 1818 six-component
+decision trace now exists in-model; recognition-rule and classification
+versions travel as rule-version fields in Phases B/F, but no translation
+map between `ELI-1`-`ELI-3` and `ELI-4` is proved, and `ELI-5` must still
+be specified as Layer II evidence under Layer IV gates before it is
+built. The debt label therefore stands until those maps exist.
 
 **Revision authority / contestation.** Baseline, plus: `ELI-1` models
 correcting a wrong decision under fixed rules; nothing models contesting
@@ -487,9 +495,11 @@ be read as effective independence.
    TEER / governance (Appendix A.3), evidence is counted once and the view
    labelled. Duplicate appearances (`CON-2` twice, ESC bridges) do not
    multiply support.
-5. **Planned/frozen material** (1813/1814, access gates, ZK, power) is
-   registered as planned with its evidence caveat, never as results.
-   Stage-number expansion remains paused; this registry creates no stages.
+5. **Planned/frozen material** (ZK, power, and any stage beyond the
+   integrated frontier) is registered as planned with its evidence
+   caveat, never as results. Access gates 1813-1820 are on main and
+   1821-1872 are PARTIAL on the feature branch (status sync above);
+   this registry creates no stages.
 6. **Known registry defects at v0.1:** `VIA-5` (P9 viability difference)
    named in the specification appendix but not located in modules;
    planned appearances sourced from one-line condensed indexes whose

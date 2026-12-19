@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.feedback_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.modulation_feedback_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.assumption_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

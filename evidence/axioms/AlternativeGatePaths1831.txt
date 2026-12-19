@@ -1,0 +1,8 @@
+'InstitutionalAccessControl.alternative_two_iff' depends on axioms: [propext]
+'InstitutionalAccessControl.alternative_survives_failure' does not depend on any axioms
+'InstitutionalAccessControl.alternativeAccess_mono' does not depend on any axioms
+'InstitutionalAccessControl.alternative_all_fail' does not depend on any axioms
+'InstitutionalAccessControl.alternativeGatePaths1831_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1831' depends on axioms: [propext]
+'InstitutionalAccessControl.approving_alternative_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.alternative_not_list_field_hollow' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.gate_concentration_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.gateControlConcentration1866_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1866' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.gate_concentration_misses_capture_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.gate_concentration_not_gamma_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

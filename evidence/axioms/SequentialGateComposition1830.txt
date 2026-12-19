@@ -1,0 +1,8 @@
+'InstitutionalAccessControl.sequential_three_iff' depends on axioms: [propext]
+'InstitutionalAccessControl.sequential_failure_blocks' does not depend on any axioms
+'InstitutionalAccessControl.sequentialAccess_mono' does not depend on any axioms
+'InstitutionalAccessControl.sequentialGateComposition1830_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1830' depends on axioms: [propext]
+'InstitutionalAccessControl.conditional_blocks_sequential_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.pending_blocks_not_denial_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.sequential_not_list_field_hollow' depends on axioms: [propext, Quot.sound]

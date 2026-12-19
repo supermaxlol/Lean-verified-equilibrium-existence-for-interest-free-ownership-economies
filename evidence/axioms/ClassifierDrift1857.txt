@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.classifier_drift_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.drift_tightening_mono' depends on axioms: [propext]
+'InstitutionalAccessControl.no_drift_same_classification' does not depend on any axioms
+'InstitutionalAccessControl.witness_1857' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.fixed_classifier_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

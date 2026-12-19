@@ -3,7 +3,8 @@
 Module: `RecognizedClaimsRights1817.lean` (`formal/`, Phase A). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-Feature branch only; no merge to main and no publish in this round.
+Merged to main at `a707b8a` (main CI run 50444603887 SUCCESS);
+no tag, release or publish.
 Old index-based drafts untouched; salvage only where documented below.
 
 ## Plan spec vs built

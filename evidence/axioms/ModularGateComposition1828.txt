@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.series_approved_iff' depends on axioms: [propext]
+'InstitutionalAccessControl.parallel_approved_iff' depends on axioms: [propext]
+'InstitutionalAccessControl.compose_components_independent' depends on axioms: [propext]
+'InstitutionalAccessControl.modular_composition_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1828' depends on axioms: [propext]
+'InstitutionalAccessControl.separation_drop_NEGATIVE' depends on axioms: [propext]

@@ -1,0 +1,10 @@
+'InstitutionalAccessControl.approvedReach_target_approved' does not depend on any axioms
+'InstitutionalAccessControl.pathEligible_imp_pathway' does not depend on any axioms
+'InstitutionalAccessControl.approvedReach_avoids_unapproved' does not depend on any axioms
+'InstitutionalAccessControl.approvedReach_preserves' does not depend on any axioms
+'InstitutionalAccessControl.canonical_no_route_avoiding_seven' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.pathEligibility1833_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1833' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.pathway_not_eligibility_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.eligibility_without_pathway_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.eligibility_not_pathway_field_hollow' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,9 @@
+'InstitutionalAccessControl.netReach_trans' does not depend on any axioms
+'InstitutionalAccessControl.netReach_mono' does not depend on any axioms
+'InstitutionalAccessControl.netReach_preserves' does not depend on any axioms
+'InstitutionalAccessControl.bypass_not_separates' does not depend on any axioms
+'InstitutionalAccessControl.canonical_outcome_profile' depends on axioms: [propext]
+'InstitutionalAccessControl.gateNetwork1829_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1829' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.untyped_collapse_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.network_not_outcome_hollow' depends on axioms: [propext, Quot.sound]

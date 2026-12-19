@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.lending_projection_invariant' depends on axioms: [propext]
+'InstitutionalAccessControl.lending_classification_health_invariant' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1824' depends on axioms: [propext]
+'InstitutionalAccessControl.projection_drop_NEGATIVE' depends on axioms: [propext]

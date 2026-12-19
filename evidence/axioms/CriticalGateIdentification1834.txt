@@ -1,0 +1,8 @@
+'InstitutionalAccessControl.critical_failure_blocks_eligibility' does not depend on any axioms
+'InstitutionalAccessControl.approvedReach_of_reach_avoiding' does not depend on any axioms
+'InstitutionalAccessControl.separates_iff_eligible_requires' depends on axioms: [propext]
+'InstitutionalAccessControl.criticalGateIdentification1834_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1834' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.verifier_not_critical' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.bypass_destroys_criticality_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.criticality_not_node_field_hollow' depends on axioms: [propext, Quot.sound]

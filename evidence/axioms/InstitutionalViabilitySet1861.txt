@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.canonical_path_eligible_verifiedA' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.canonical_institutional_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1861' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.viability_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.viability_not_state_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

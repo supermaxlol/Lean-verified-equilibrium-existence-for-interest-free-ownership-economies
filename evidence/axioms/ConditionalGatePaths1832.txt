@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.branch_requirement_cases' does not depend on any axioms
+'InstitutionalAccessControl.denied_pending_no_branch' does not depend on any axioms
+'InstitutionalAccessControl.conditional_unmet_stuck' does not depend on any axioms
+'InstitutionalAccessControl.conditionalGatePaths1832_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1832' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.conditional_as_denial_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.branch_not_outcome_field_hollow' depends on axioms: [propext, Quot.sound]

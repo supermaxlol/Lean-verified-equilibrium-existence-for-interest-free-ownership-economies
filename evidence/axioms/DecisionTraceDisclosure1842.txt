@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.evaluate_disclosure_sufficient' depends on axioms: [propext]
+'InstitutionalAccessControl.disclosure_imp_traceComplete' depends on axioms: [propext]
+'InstitutionalAccessControl.canonical_disclosure' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1842' depends on axioms: [propext]
+'InstitutionalAccessControl.stripped_trace_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.wrong_evidence_disclosure_NEGATIVE' depends on axioms: [propext]

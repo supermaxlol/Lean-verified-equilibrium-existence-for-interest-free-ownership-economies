@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.canonicalAppeal_wellFormed' depends on axioms: [propext]
+'InstitutionalAccessControl.canonicalAppeal_challenges_incorrect_denial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.grounds_distinct' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1837' depends on axioms: [propext]
+'InstitutionalAccessControl.standing_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.grounds_drop_NEGATIVE' depends on axioms: [propext]

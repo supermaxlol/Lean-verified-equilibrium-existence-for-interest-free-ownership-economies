@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.canonical_self_confirming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.safeguard_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.not_all_adverse_self_confirming' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1859' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.safeguard_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

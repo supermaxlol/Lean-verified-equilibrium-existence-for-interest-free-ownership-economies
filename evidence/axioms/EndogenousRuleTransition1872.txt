@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.transition_wealth_invariant' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.endogenousRuleTransition1872_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1872' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.wealth_cannot_force_transition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.transition_not_proposal_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.modular_classification_differs' depends on axioms: [propext]
+'InstitutionalAccessControl.no_universal_classification' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1823' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.universal_criterion_drop_NEGATIVE' does not depend on any axioms

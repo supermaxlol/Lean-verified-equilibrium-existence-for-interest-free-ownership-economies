@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.gateNetworkComposition1836_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1836' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.facility_drop_blocks_network_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.composition_not_topology_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

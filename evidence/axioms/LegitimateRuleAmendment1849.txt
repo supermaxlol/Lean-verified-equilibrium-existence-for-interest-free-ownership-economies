@@ -1,0 +1,3 @@
+'InstitutionalAccessControl.canonical_amendment_procedure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1849' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.unauthorized_amendment_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

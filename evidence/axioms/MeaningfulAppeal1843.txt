@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.canonical_meaningful_appeal' depends on axioms: [propext]
+'InstitutionalAccessControl.meaningful_appeal_can_reverse' depends on axioms: [propext]
+'InstitutionalAccessControl.justified_denial_upheld' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1843' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.captured_review_not_meaningful_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.late_review_not_meaningful_NEGATIVE' depends on axioms: [propext]

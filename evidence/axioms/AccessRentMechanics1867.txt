@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.accessRentMechanics1867_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1867' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.restriction_not_always_rent_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.rent_not_margin_hollow' depends on axioms: [propext, Quot.sound]

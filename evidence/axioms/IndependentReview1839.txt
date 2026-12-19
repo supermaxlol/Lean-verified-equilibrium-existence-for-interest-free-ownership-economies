@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.independent_imp_nominal' does not depend on any axioms
+'InstitutionalAccessControl.canonical_reviewer_independent' does not depend on any axioms
+'InstitutionalAccessControl.canonical_valid_review' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1839' depends on axioms: [propext]
+'InstitutionalAccessControl.nominal_not_independent_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.self_review_NEGATIVE' does not depend on any axioms

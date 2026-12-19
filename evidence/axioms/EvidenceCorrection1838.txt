@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.correction_preserves_identity' does not depend on any axioms
+'InstitutionalAccessControl.correction_recovers_faithful_record' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.correction_resubmission_approves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.resubmit_approved_of_legs' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1838' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.uncorrected_resubmission_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.inadmissible_correction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,15 @@
 # Semantic-specification pilot - Stages 1810–1812 (Workstream 2)
 
+> Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+> (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+> audited declarations / latest_stage 1820; counts 0 closed-conditional /
+> 2 NEGATIVE-bounded / 10 PARTIAL; no tag, release or publish). Stages
+> 1785-1820 are merged to main; the branch-state and frozen-1813/1814
+> statements below are the historical record at preparation time and are
+> superseded by this sync. Stages 1821-1872 (Phases B-I, all PARTIAL)
+> are integrated on the `closure-phases-b-j` feature branch only, with
+> overlap audits in this directory; no merge to main and no publish.
+
 Prepared 2026-12-18 Dhaka, under `workspace/proactivity/ROIE_NEXT_WORK_PLAN.md`
 Workstream 2 and the mandatory template in
 `workspace/residual-1785/ROIE_SPECIFICATION.md` §12 (specification v1,

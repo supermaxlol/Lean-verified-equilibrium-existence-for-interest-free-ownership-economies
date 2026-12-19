@@ -1,6 +1,16 @@
 # Reflexive Ontology and Institutional Evolution (ROIE)
 ## Research Specification
 
+> Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+> (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+> audited declarations / latest_stage 1820; counts 0 closed-conditional /
+> 2 NEGATIVE-bounded / 10 PARTIAL; no tag, release or publish). Stages
+> 1785-1820 are merged to main; the branch-state and frozen-1813/1814
+> statements below are the historical record at preparation time and are
+> superseded by this sync. Stages 1821-1872 (Phases B-I, all PARTIAL)
+> are integrated on the `closure-phases-b-j` feature branch only, with
+> overlap audits in this directory; no merge to main and no publish.
+
 Status: foundational specification, version 1.1, 2026-12-18 (Asia/Dhaka).
 Version 1 was adopted earlier the same day; see the v1.1 revision note
 immediately below for the old/new statements and the downstream re-audit

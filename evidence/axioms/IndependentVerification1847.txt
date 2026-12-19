@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.canonical_independent_verification' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.independent_verification_not_self' does not depend on any axioms
+'InstitutionalAccessControl.witness_1847' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.nominal_verification_not_independent_NEGATIVE' depends on axioms: [propext]

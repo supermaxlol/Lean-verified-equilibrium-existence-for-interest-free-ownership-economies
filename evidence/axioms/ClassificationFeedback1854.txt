@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.stepState_coherent' depends on axioms: [propext]
+'InstitutionalAccessControl.feedback_outcome_dependence' depends on axioms: [propext]
+'InstitutionalAccessControl.classification_feedback_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1854' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.access_blind_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

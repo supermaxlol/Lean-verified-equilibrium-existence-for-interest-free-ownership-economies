@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.convert_total_preserved' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.convert_raises_infra' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.institutionalControlResources1865_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1865' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.unaffordable_conversion_NEGATIVE' does not depend on any axioms
+'InstitutionalAccessControl.total_not_power_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

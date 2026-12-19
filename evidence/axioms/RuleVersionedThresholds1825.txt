@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.versioned_classification_differs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.threshold_mono' depends on axioms: [propext]
+'InstitutionalAccessControl.grandfathered_preserves_old' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1825' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.version_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

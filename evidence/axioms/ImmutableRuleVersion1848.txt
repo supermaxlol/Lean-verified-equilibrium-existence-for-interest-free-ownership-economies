@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.appendOnly_preserves' does not depend on any axioms
+'InstitutionalAccessControl.canonical_archive_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1848' depends on axioms: [propext]
+'InstitutionalAccessControl.rewrite_breaks_provenance_NEGATIVE' depends on axioms: [propext]

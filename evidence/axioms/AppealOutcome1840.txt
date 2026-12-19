@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.upheld_preserves' does not depend on any axioms
+'InstitutionalAccessControl.reversal_changes_incorrect_denial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.remand_reopens' depends on axioms: [propext]
+'InstitutionalAccessControl.outcomes_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.affirm_only_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'InstitutionalAccessControl.canonical_network_finite' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.maintenance_trajectory_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.contestability_access_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1863' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.preservation_hypothesis_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.policy_existence_not_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

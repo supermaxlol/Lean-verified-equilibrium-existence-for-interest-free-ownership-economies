@@ -1406,7 +1406,7 @@ Removed or renamed declaration names against v2.33 main (330):
 - Deprecations executed, zero-cone verified: Stage 1550 duplicate deleted as alias re-export of Stage 1477; Stage 1806 `claimPrice`, `sector`, `active` aliased to Stage 1803 under `to1803Prim`/`to1803State`. Statements unchanged. Renames, recognition call-site instantiation and the `Settlement` alias held with reasons in `docs/connect-bridges/DEPRECATION.md`.
 - Evidence harvested: 1,655 modules, 15,107 audited declarations, latest stage 1812, verify_release PASS. Bridges and deprecation modules compiled whole-module locally, 0 errors, 0 warnings, standard axioms only; gap-patch audit logs combine retained lines with import-based snippet compiles. Fresh CI lake build is the verdict; no merge, tag or publish.
 
-## Phase A, capstone witnesses, deprecations 3-5 (feature branch)
+## Phase A, capstone witnesses, deprecations 3-5 (merged to main, unpublished)
 
 - Stages 1813-1820 PARTIAL on one common path (`InstitutionalAccessControlCommon`
   plus eight stage modules, notes in `docs/stages/`): reality/observation/record,
@@ -1429,5 +1429,30 @@ Removed or renamed declaration names against v2.33 main (330):
   `settle` the identity. Held: the `ComputeEquilibriumViability.viabilitySlack`
   and `ViabilityForever.ViableForever` symmetric renames, and all `Claim`/`settle`
   renames (qualify, do not rename).
-- Feature branch only: no merge to main, no tag, release or publish in this
-  round. Evidence harvest and CI verdict recorded at the branch checkpoint.
+- Merged to main at `a707b8a`; main CI run 50444603887 SUCCESS both jobs;
+  manifest 1,668 modules / 15,179 audited declarations / latest stage 1820.
+  No tag, release or publish; publish remains a separate decision.
+
+## Phases B-I: modular gates to endogenous rule-making (feature branch)
+
+- Stages 1821-1872 PARTIAL on the Phase A common path, notes in
+  `docs/stages/`, overlap audits in `docs/roie/`: modular access gate
+  (1821-1828), networks of gates and access pathways (1829-1836), appeals
+  and contestability (1837-1844), separation of institutional authority
+  (1845-1852), cybernetic feedback and modular modulation (1853-1860),
+  institutional viability and the contestability/access preservation
+  theorem (1861-1864), wealth and control-infrastructure accumulation
+  (1865-1868), endogenous rule-making and countervailing institutions
+  (1869-1872). Every stage carries a witness, a same-model NEGATIVE
+  dropping one named hypothesis, composition on exact earlier theorems
+  and a hollow audit; legitimacy remains OPEN where stated (1826, 1849,
+  1869-1872) and is not defined. No canonical adoption; counts unchanged
+  0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; no label
+  upgraded and no unconditional joint equilibrium claimed.
+- Phase J (1873-1880) is not in this bundle: its scoped local compile
+  chain had reached 4/8 clean (1873-1876) at integration time, with
+  1877-1880 still compiling, so it remains pending rather than claimed.
+- Feature branch `closure-phases-b-j` only: no merge to main, no tag,
+  release or publish in this round. Evidence harvest and the draft-check
+  CI verdict are recorded at the branch checkpoint; fresh CI lake build
+  is the verdict for the whole cone.
