@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/RegimeChange.lean`](../../formal/RegimeChange.lean) (4 theorems; imports UnifiedConstitution, ConstitutionTransition). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/RegimeChange.lean`](../../formal/RegimeChange.lean) (6 theorems; imports UnifiedConstitution, ConstitutionTransition, Witness832). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting
 
@@ -38,3 +38,21 @@ regime is any set of primitives satisfying the hypotheses of 832, with a larger 
 - Convergence of any adjustment process to the new constitution.
 - Welfare comparisons between the regimes.
 - Prices between regimes. Stage 839 derives prices inside each regime.
+
+## Witness and NEGATIVE
+
+- `regime_change_witness` gives concrete primitives.
+  The new regime uses the stage 832 witness primitives.
+  The old claims bound is `1 / 2` and the new bound is `1`.
+  The switch date and phase-in length are both `1`.
+  Income is `2` and revenue is `1` at every date.
+  The old ownership share is `1 / 2`.
+  Every headline hypothesis is discharged jointly.
+  The headline is applied by name.
+- `regime_change_NEGATIVE` keeps the same primitives.
+  It changes only the required receipt to `Q = 100`.
+  This drops the named hypothesis `hQz`.
+  The optimal energy value is `3`.
+  The return equation would then need a negative left side.
+  Its left side is non-negative.
+  So the full headline conclusion is false.

@@ -121,8 +121,57 @@ theorem log_equilibrium_exists [Nonempty I] (par : Nd → Option Nd) (rank : Nd 
     nlinarith [mul_lt_mul_of_pos_left hcon ht0]
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `log_equilibrium_exists`
+
+The economy is the stage 575 witness economy.
+It has two nodes, one asset traded at the root, and two households.
+Each household has weight `1` and endowment `2` at both nodes. -/
+
+/-- Non-vacuity witness. Every hypothesis of `log_equilibrium_exists`
+holds for the concrete economy. The conclusion is the headline
+conclusion for that economy. -/
+theorem log_equilibrium_exists_witness :
+    ∃ q : Fin 2 → Fin 1 → ℝ, (∀ n j, UtilTree.witnessTr n j = true → 0 < q n j) ∧
+      ∃ θ : Fin 2 → Fin 2 → Fin 1 → ℝ,
+        (∀ i n j, UtilTree.witnessTr n j = false → θ i n j = 0) ∧
+        (∀ i n, 0 < cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i) n) ∧
+        (∀ i (θ' : Fin 2 → Fin 1 → ℝ), (∀ n j, UtilTree.witnessTr n j = false → θ' n j = 0) →
+          (∀ n, 0 < cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 2) θ' n) →
+          Ulog (fun _ => 1) (cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 2) θ') ≤
+            Ulog (fun _ => 1) (cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i))) ∧
+        ∀ n, (∀ j, Zθ θ n j = 0) ∧
+          ∑ i, cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i) n = ∑ _i : Fin 2, (2 : ℝ) :=
+  log_equilibrium_exists (I := Fin 2) UtilTree.witnessPar UtilTree.witnessRank UtilTree.witnessPar_rank 2
+    UtilTree.witnessRank_lt (fun _ _ => 1) (fun _ _ => zero_le_one) UtilTree.witnessTr 1 zero_le_one
+    UtilTree.witness_hinvM (fun _ _ => 1) (fun _ _ => 2) (fun _ _ => one_pos)
+    (fun _ _ => by norm_num)
+
+/-- NEGATIVE. The same economy, with the endowment positivity
+hypothesis `he` dropped and endowment `0` everywhere.
+Positive consumption at the root cannot sum to zero endowment.
+So the headline conclusion fails. -/
+theorem log_equilibrium_exists_NEGATIVE :
+    ¬ ∃ q : Fin 2 → Fin 1 → ℝ, (∀ n j, UtilTree.witnessTr n j = true → 0 < q n j) ∧
+      ∃ θ : Fin 2 → Fin 2 → Fin 1 → ℝ,
+        (∀ i n j, UtilTree.witnessTr n j = false → θ i n j = 0) ∧
+        (∀ i n, 0 < cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) n) ∧
+        (∀ i (θ' : Fin 2 → Fin 1 → ℝ), (∀ n j, UtilTree.witnessTr n j = false → θ' n j = 0) →
+          (∀ n, 0 < cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) θ' n) →
+          Ulog (fun _ => 1) (cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) θ') ≤
+            Ulog (fun _ => 1) (cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i))) ∧
+        ∀ n, (∀ j, Zθ θ n j = 0) ∧
+          ∑ i, cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) n = ∑ _i : Fin 2, (0 : ℝ) := by
+  rintro ⟨q, -, θ, -, hpos, -, hclr⟩
+  have hsum := (hclr 0).2
+  have hpossum : 0 < ∑ i, cons UtilTree.witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) 0 :=
+    Finset.sum_pos (fun i _ => hpos i 0) ⟨0, Finset.mem_univ 0⟩
+  simp [Fin.sum_univ_two] at hsum hpossum
+  linarith [hpos 0 0, hpos 1 0]
+
 end LogEquilibrium
 
 end
 
 #print axioms LogEquilibrium.log_equilibrium_exists
+#print axioms LogEquilibrium.log_equilibrium_exists_witness
+#print axioms LogEquilibrium.log_equilibrium_exists_NEGATIVE

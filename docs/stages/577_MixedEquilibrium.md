@@ -18,3 +18,16 @@ household's `Util` on `(0, E]`. If the equilibrium plan stays below `E` and is o
 `Util`, it is also optimal for `w`. Suppose a rival plan were strictly `w`-better. A small step
 toward it keeps consumption below `E`, where the two objectives agree. Concavity of `w` makes
 that step strictly better, which contradicts optimality for the `Util`.
+
+## Witness and NEGATIVE
+
+Witness: `mixed_equilibrium_exists_witness`.
+It uses the stage 575 witness economy.
+Risk aversion is `1` for household `0` and `2` for household `1`.
+Every headline hypothesis is checked. The headline is then applied.
+
+NEGATIVE: `mixed_equilibrium_exists_NEGATIVE`.
+The same economy has endowment `0` everywhere.
+This drops the endowment positivity hypothesis `he`.
+Positive consumption cannot sum to zero endowment.
+So the headline conclusion fails.

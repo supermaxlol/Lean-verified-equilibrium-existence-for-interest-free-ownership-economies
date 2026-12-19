@@ -1,12 +1,11 @@
 # Milestone A1 — StationaryDividendEquilibrium
 
-File: `formal/StationaryDividendEquilibrium.lean` (6 audited declarations;
+File: `formal/StationaryDividendEquilibrium.lean` (8 audited declarations;
 imports `DividendHours`, `HouseholdSaving`, `ManySaverInvariant`).
 
-Status: **PROVED (stationary state)** as the target label — the objective is
-closed for the stationary economy. Draft compiled in the library; first compile is
-the integration/CI build, and the label stands only once that passes with
-0 errors, 0 warnings, standard axioms only, no sorryAx.
+Status: **PROVED (stationary state)**. The objective is closed for the
+stationary economy. The witness batch below awaits the coordinator compile.
+No new compile verdict is claimed here.
 
 ## What it proves
 
@@ -50,6 +49,15 @@ identity.
 - `saving_share_unique` — no saving share other than `s*` is consistent with
   household choice at a stationary state: a stationary state at share `s > 0`
   satisfying the Euler condition has `s = s*` (Stage 1106 `saving_pinned`).
+
+- `equilibrium_exists_unique_witness` is a concrete two-type instance.
+  Masses are `![1, 1]`. Leisure and issuance weights are `![1, 2]`.
+  Also `A = 2`, `alpha = 1 / 2`, `delta = 1 / 4`, `lam = 1 / 2`, `beta = 1 / 2`.
+  Every hypothesis holds. The full existence and uniqueness conclusion holds.
+- `equilibrium_exists_unique_NEGATIVE_hβ1` keeps the same primitives.
+  It sets `beta = 2`. Every other hypothesis holds. No stationary tuple meets
+  the Euler condition. That condition forces a negative rent. A stationary
+  rent is positive.
 
 ## Supplied versus derived
 

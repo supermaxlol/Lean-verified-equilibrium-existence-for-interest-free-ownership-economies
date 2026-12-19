@@ -1127,8 +1127,102 @@ theorem equilibrium_exists [Nonempty I] (par : Nd → Option Nd) (rank : Nd → 
 
 
 
+/-! ## Concrete witness and NEGATIVE for `equilibrium_exists`
+
+The witness economy has two nodes and one asset.
+Node `0` is the root. Node `1` is its child.
+The asset is traded at the root only. It pays `1` at both nodes.
+There are two households. Each has CRRA utility with coefficient `2`.
+Each has weight `1` and endowment `2` at both nodes.
+Stages 576, 577 and 579 reuse this tree, payoff and mask. -/
+
+/-- The witness tree. Node `1` has parent node `0`. -/
+def witnessPar : Fin 2 → Option (Fin 2) := fun n => if n = 0 then none else some 0
+
+/-- The witness rank. It is the node index. -/
+def witnessRank : Fin 2 → ℕ := fun n => n.val
+
+/-- The witness mask. The one asset is traded at the root only. -/
+def witnessTr : Fin 2 → Fin 1 → Bool := fun n _ => if n = 0 then true else false
+
+theorem witnessPar_rank :
+    ∀ n m, witnessPar n = some m → witnessRank m < witnessRank n := by
+  intro n m h
+  by_cases hn : n = 0
+  · subst hn
+    simp [witnessPar] at h
+  · have hm : m = 0 := by
+      rw [witnessPar, ite_eq_right hn] at h
+      exact (Option.some.inj h).symm
+    subst hm
+    simp only [witnessRank, Fin.val_zero]
+    exact Fin.pos_iff_ne_zero.2 hn
+
+theorem witnessRank_lt : ∀ n, witnessRank n < 2 := fun n => n.isLt
+
+theorem witness_hinvM : ∀ m (v : Fin 1 → ℝ) (b : ℝ), 0 ≤ b →
+    (∀ j, witnessTr m j = false → v j = 0) →
+    (∀ n, witnessPar n = some m → |∑ j, v j * (fun _ _ => (1 : ℝ)) j n| ≤ b) →
+    ∀ j, |v j| ≤ 1 * b := by
+  intro m v b hb hmask hchild j
+  by_cases hm : m = 0
+  · subst hm
+    have h := hchild 1 (by simp [witnessPar])
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    simpa using h
+  · have hv : v j = 0 := hmask j (by simp [witnessTr, hm])
+    simp [hv, hb]
+
+/-- Non-vacuity witness. Every hypothesis of `equilibrium_exists` holds
+for the concrete economy above. The conclusion is the headline conclusion
+for that economy. -/
+theorem equilibrium_exists_witness :
+    ∃ q : Fin 2 → Fin 1 → ℝ, (∀ n j, witnessTr n j = true → 0 < q n j) ∧
+      ∃ θ : Fin 2 → Fin 2 → Fin 1 → ℝ,
+        (∀ i n j, witnessTr n j = false → θ i n j = 0) ∧
+        (∀ i n, 0 < cons witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i) n) ∧
+        (∀ i (θ' : Fin 2 → Fin 1 → ℝ), (∀ n j, witnessTr n j = false → θ' n j = 0) →
+          (∀ n, 0 < cons witnessPar (fun _ _ => 1) q (fun _ => 2) θ' n) →
+          U (crra 2 (by norm_num)) (fun _ => 1)
+              (cons witnessPar (fun _ _ => 1) q (fun _ => 2) θ') ≤
+            U (crra 2 (by norm_num)) (fun _ => 1)
+              (cons witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i))) ∧
+        ∀ n, (∀ j, Zθ θ n j = 0) ∧
+          ∑ i, cons witnessPar (fun _ _ => 1) q (fun _ => 2) (θ i) n = ∑ _i : Fin 2, (2 : ℝ) :=
+  equilibrium_exists (I := Fin 2) witnessPar witnessRank witnessPar_rank 2 witnessRank_lt
+    (fun _ _ => 1) (fun _ _ => zero_le_one) witnessTr 1 zero_le_one witness_hinvM
+    (fun _ => crra 2 (by norm_num)) (fun _ _ => 1) (fun _ _ => 2)
+    (fun _ _ => one_pos) (fun _ _ => by norm_num)
+
+/-- NEGATIVE. The same tree, payoff and mask, with the endowment
+positivity hypothesis `he` dropped and endowment `0` everywhere.
+Positive consumption at the root cannot sum to zero endowment.
+So the headline conclusion fails. -/
+theorem equilibrium_exists_NEGATIVE :
+    ¬ ∃ q : Fin 2 → Fin 1 → ℝ, (∀ n j, witnessTr n j = true → 0 < q n j) ∧
+      ∃ θ : Fin 2 → Fin 2 → Fin 1 → ℝ,
+        (∀ i n j, witnessTr n j = false → θ i n j = 0) ∧
+        (∀ i n, 0 < cons witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) n) ∧
+        (∀ i (θ' : Fin 2 → Fin 1 → ℝ), (∀ n j, witnessTr n j = false → θ' n j = 0) →
+          (∀ n, 0 < cons witnessPar (fun _ _ => 1) q (fun _ => 0) θ' n) →
+          U (crra 2 (by norm_num)) (fun _ => 1)
+              (cons witnessPar (fun _ _ => 1) q (fun _ => 0) θ') ≤
+            U (crra 2 (by norm_num)) (fun _ => 1)
+              (cons witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i))) ∧
+        ∀ n, (∀ j, Zθ θ n j = 0) ∧
+          ∑ i, cons witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) n = ∑ _i : Fin 2, (0 : ℝ) := by
+  rintro ⟨q, -, θ, -, hpos, -, hclr⟩
+  have hsum := (hclr 0).2
+  have hpossum : 0 < ∑ i, cons witnessPar (fun _ _ => 1) q (fun _ => 0) (θ i) 0 :=
+    Finset.sum_pos (fun i _ => hpos i 0) ⟨0, Finset.mem_univ 0⟩
+  simp [Fin.sum_univ_two] at hsum hpossum
+  linarith [hpos 0 0, hpos 1 0]
+
 end UtilTree
 
 end
 
 #print axioms UtilTree.equilibrium_exists
+#print axioms UtilTree.equilibrium_exists_witness
+#print axioms UtilTree.equilibrium_exists_NEGATIVE

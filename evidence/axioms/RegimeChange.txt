@@ -2,3 +2,5 @@
 'RegimeChange.fixed_short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeChange.old_share_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeChange.regime_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeChange.regime_change_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeChange.regime_change_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

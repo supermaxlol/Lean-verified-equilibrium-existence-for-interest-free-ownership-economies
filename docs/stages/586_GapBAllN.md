@@ -50,3 +50,18 @@ Order of work:
    - a numerical script: N = 2, 3, 5, 8, 12, 20; 1,500 draws each; up to 4 classes; `p − 1` from 1e-5 to 10; issuance weights over ±3 log-decades. Max off-diagonal of `Q` = 0, min column sum > 0, `|log det R − log det Q|` ≤ 2e-11.
    - The `Lin → R` reduction itself was checked to 1e-12 on 400 equilibria.
 2. Only then was it written in Lean (this stage).
+
+## Witness and NEGATIVE
+
+Witness: `unique_all_N_witness`.
+The horizon is `2`. Two classes have patience `1` and `2`.
+Weights and multiplicities are `1`. Here `p = 2`.
+The issuance bound is `1`.
+Every headline hypothesis is checked. The headline is then applied.
+
+NEGATIVE: `unique_all_N_NEGATIVE`.
+This drops the hypothesis `hp : 1 < p` and sets `p = 1 / 2`.
+One class has patience `1`, weight `5 / 2` and multiplicity `1`.
+The horizon is `1` and issuance is `0`.
+Positive zeros with date `1` values `4` and `1 / 4` both occur.
+So uniqueness fails.

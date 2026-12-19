@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ClosedProducedPath.lean`](../../formal/ClosedProducedPath.lean) (6 audited declarations; imports ProducedCapitalPath). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+File: [`formal/ClosedProducedPath.lean`](../../formal/ClosedProducedPath.lean) (8 audited declarations and two concrete economy definitions; imports ProducedCapitalPath). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
 
 ## Why this stage
 
@@ -18,3 +18,21 @@ Stage 872 assumed strictly positive outside endowments of every good at every da
 ## Not claimed
 
 - The economy does not start from nothing: enterprise capacity `Y` is a primitive. The horizon is finite. Uniqueness is not claimed.
+
+## Witness and NEGATIVE
+
+- `closed_equilibrium_exists_witness` gives a concrete economy.
+  It is `closedWitnessEconomy`.
+  There is one household, one enterprise and one good.
+  The horizon has two dates.
+  Utility is linear in consumption at the two dates.
+  Endowments are zero everywhere.
+  Enterprise output lies between `0` and `1`.
+  Strict quasi-concavity and survival both hold.
+  The headline is applied by name.
+- `closed_equilibrium_exists_NEGATIVE` uses `closedZeroEconomy`.
+  It differs only by zero enterprise output.
+  This drops the named survival hypothesis `hsurv`.
+  Terminal share price, output and endowments are zero.
+  So terminal wealth is zero, not positive.
+  The full headline conclusion is false.

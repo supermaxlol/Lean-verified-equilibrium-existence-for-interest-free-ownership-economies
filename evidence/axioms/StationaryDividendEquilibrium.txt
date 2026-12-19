@@ -4,3 +4,5 @@
 'StationaryDividendEquilibrium.household_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryDividendEquilibrium.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryDividendEquilibrium.saving_share_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryDividendEquilibrium.equilibrium_exists_unique_witness' depends on axioms: [propext,
+'StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_hβ1' depends on axioms: [propext,

@@ -1,1 +1,3 @@
 'MixedEquilibrium.mixed_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedEquilibrium.mixed_equilibrium_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedEquilibrium.mixed_equilibrium_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

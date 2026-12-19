@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/JointConstitution.lean`](../../formal/JointConstitution.lean) (1 theorem; imports UnanimousTranche, GeneralEvidence, IncomeFixedPoint, ReserveChoice, LossReserve). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/JointConstitution.lean`](../../formal/JointConstitution.lean) (5 theorems; imports UnanimousTranche, GeneralEvidence, IncomeFixedPoint, ReserveChoice, LossReserve). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
 
 ## Setting
 
@@ -34,3 +34,19 @@ shock. 824–827 and 829 each relax one of these. Here they hold together for on
 - Uniqueness of `σ*` or `R*`; a transition between steady states.
 - The every-path criterion is stated, not derived (829).
 - The energy-to-compute fund is in Stage 831, not in this theorem.
+
+## Witness and NEGATIVE
+
+- `joint_constitution_witness` gives concrete primitives.
+  Two households have patiences `1 / 2` and `3 / 4`.
+  Wealth is `4` and other income is `1 / 4` for each household.
+  The evidence functions are `σ / 4` and `σ / 2`.
+  Every headline hypothesis is discharged jointly.
+  The headline is applied by name.
+- `joint_constitution_NEGATIVE` keeps the same primitives.
+  It changes only the tranche share to `g = 100`.
+  This drops the named hypothesis `hcap`.
+  The seller valuation is `200 / 3`.
+  Total contributions stay below `8`.
+  So the tranche price leg cannot hold.
+  The full headline conclusion is false.
