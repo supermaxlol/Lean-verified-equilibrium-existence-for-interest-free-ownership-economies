@@ -15,3 +15,5 @@ deleted. Theorem names and statements unchanged. The
 `Prim`/`DatedPrimitives` types are not merged. Regression
 tests: `EligibilityIdentification`, `Join1806To1810Path`.
 Status remains PARTIAL, counts unchanged 0 / 2 / 10.
+
+Correction (fix brief): Residual recount is a bookkeeping count bundled with obstruction legs, not the restricted headline. Witness one holder, does not apply restricted headline. Two-holder witness OPEN.

@@ -87,3 +87,5 @@ parallel, not yet available; no B/C types used.
     index-based stage 1844 topic replaced by recovered-plan Phase D
     objective for stage 1844 (governing plan + REMAP_1837_1852.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Headline subset contains no meaningful-appeal leg. Procedural case not shown meaningful. Witness does not apply headline.

@@ -7,7 +7,7 @@ File: [`formal/ConstitutionComparison.lean`](../../formal/ConstitutionComparison
 * `no_dominance` (NEGATIVE for a single best rule): raising the pooled share raises every holder's floor and lowers the proportional part. No payout rule wins on both.
 * `ownership_vs_debt`: on the same supply chain, ownership payouts never exceed revenue and reach every link, while a debt shortfall pays the next creditor less than promised.
 
-**Built on.** Stage 1089 (`mix_tradeoff`), Stage 1076 (`own_total_le`, `own_reaches`, `debt_cut_off`), Stage 817 (`debt_contrast_817`), Stage 811 (`no_gap_811`, `gap_opens_811`).
+**Built on.** Stage 1076 (`own_total_le`, `own_reaches`, `debt_cut_off`), used in `ownership_vs_debt`. Stage 1088's `mix_tradeoff` is imported (via `GovernanceComparison`) but not used; `no_dominance` is proved directly. Stage 817 (`debt_contrast_817`) and Stage 811 (`no_gap_811`, `gap_opens_811`) enter only as aliases.
 
 Status: **PROVED**.
 

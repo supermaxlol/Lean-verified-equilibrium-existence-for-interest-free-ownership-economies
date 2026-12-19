@@ -21,3 +21,5 @@ Status: PARTIAL. Audit sections 5, 7, 8, 9, 10 at head 379a001, floor restated a
 ## Honest limits
 
 The geometric transversal example proves the factor recursion can be unbounded; it does not by itself exhibit a full dated path realising that factor at every date. The Euler example evaluates the claim return at the corrected witness state repeated, not at the successor state of the witness path. Entry, successor and Strong legs remain open as canonical statements until the primitive map and the ph, amounts and lam decisions are made.
+
+Correction (fix brief): Headline is an assembly conjunction. The entry pair and contestability pair are not conjuncts; one contestability-binds failure leg is. Witness does not apply the headline.

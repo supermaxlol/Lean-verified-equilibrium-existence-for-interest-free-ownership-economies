@@ -28,3 +28,5 @@ and expectation results at the same kernel. The earlier-stage aliases are
 re-exports and are not counted as new composition. Hollow test: the kernel
 and expectation headlines are proved in the file. Label unchanged: PROVED
 for finite states only.
+
+Correction (fix brief): Finite Markov kernel lemmas only. Earlier results re-exported by alias, not used.

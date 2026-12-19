@@ -47,3 +47,5 @@ problems: the fixed point that makes the saving rule consistent with equilibrium
 built (Stages 1011, 1014, 1021). The hours decision with dividend income. Growth set by saving:
 the long-run rate is the given `g` (Stage 1022, NEGATIVE for this technology). For `λ = 1` the
 stationary split is not unique and no floor holds (Stages 1016, 1023, NEGATIVE).
+
+Correction (fix brief): 1106/1107 do not derive saving along transition here. Saving/dividends transition OPEN, kappa not pinned.

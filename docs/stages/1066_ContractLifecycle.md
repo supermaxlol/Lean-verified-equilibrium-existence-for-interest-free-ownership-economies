@@ -8,8 +8,8 @@ A live contract is amended, transferred, expires, is terminated or is settled.
 
 * `step_from_active`: only an active contract changes.
 * `terminal_absorbing`, `run_terminal`: expired, terminated and settled contracts stay so.
-* `step_payer`, `terms_change_consent`: the payer changes only by consent, and terms change only by amendment.
-* `transfer_amount`, `step_version`: transfer keeps the amount; every step raises the version.
+* `step_payer`, `terms_change_consent`: the payer never changes; terms change only with the payee's consent, by amendment or by transfer of the payee.
+* `transfer_amount`, `step_version`: transfer keeps amount and trigger; the version never falls, and only amendment raises it (by one).
 
 **Built on.** The escrow dispatcher (`escrow_guarded_step`).
 

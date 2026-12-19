@@ -1,6 +1,6 @@
 # Stage 865 — AlphaFairOwnershipDistribution (α-fair social welfare and indivisible share-lot fair division)
 
-Status: PROVED
+Status: PARTIAL as an ownership-economy result (standalone α-fairness / fair-division mathematics PROVED)
 
 File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (7 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
@@ -17,3 +17,5 @@ Formalises distributional welfare criteria for both divisible ownership shares (
 ## Not claimed
 
 - Universal coexistence of EF1 and MMS across arbitrary additive valuations.
+
+Correction (fix brief): the equal-ownership uniqueness bridge is proved only for two households on `budgetSimplexTwo` (the general α-fair maximiser-uniqueness theorem is for arbitrary finite index sets); this is a standalone port importing only Mathlib, not joined to the ownership economy.

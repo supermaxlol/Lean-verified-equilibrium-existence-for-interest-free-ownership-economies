@@ -76,3 +76,5 @@ Old index-based drafts untouched; salvage only where documented below.
     index-based stage 1820 topic replaced by recovered-plan Phase A
     objective for stage 1820 (governing plan + REMAP_1813_1820.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-18.
+
+Correction (fix brief): Headline is selected subset of case theorems. Witness does not apply headline. NEGATIVE uses new lax function.

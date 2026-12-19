@@ -5,7 +5,7 @@ File: [`formal/GovernanceWelfareTheorem.lean`](../../formal/GovernanceWelfareThe
 **Results.**
 
 * `governance_welfare`: aligned control without private benefit, no unilateral control under a cap, convergence of shares under an estate levy, a payout floor, and a levy that keeps total income and shrinks gaps, in one statement.
-* `capture_without_rules` (NEGATIVE): without a cap, a holder above the quota controls alone, and a large private benefit destroys value.
+* `capture_without_rules` (NEGATIVE): without a cap, a holder above the quota controls alone, and when `s * (-dV) < b` the controller's gain is positive (no `dV < 0` assumed; value destruction is not concluded).
 
 **Built on.** Stages 1080-1088.
 

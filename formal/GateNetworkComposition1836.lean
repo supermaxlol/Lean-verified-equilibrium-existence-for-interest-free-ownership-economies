@@ -18,12 +18,12 @@ network, not by restating their proofs: typed network and route;
 sequential conjunction on the spine; alternative disjunction at the
 verifier layer; conditional branch at financing; pathway existence
 without eligibility when the facility is absent; financing
-registration identified as the critical gate while no verifier is;
+registration identified as the critical gate while verifier B is not;
 participation resilient to verifier removal when an approving
 alternative exists and not when none does, checked at the two
 canonical instances (a general iff is not proved); and, with the facility granted, an
-eligible route entry → market access whose gate decisions carry
-complete Stage 1818 traces, recognition still not financing.
+eligible route entry → market access whose financing gate decision
+carries a complete Stage 1818 trace, recognition still not financing.
 
 Composition (exact): Stage 1829 `gateNetwork1829_PARTIAL`; Stage 1830
 `sequentialGateComposition1830_PARTIAL`; Stage 1831
@@ -55,23 +55,27 @@ namespace InstitutionalAccessControl
 /-- Headline (PARTIAL as a stage, proved in-model): the complete
 canonical pathway network, all Phase C legs on one system.
 
-1. Typed network: entry reaches market access; alternative,
-   sequential and appeal edges are distinct typed relationships.
+1. Typed network: entry reaches market access; one alternative
+   edge and one sequential edge are exhibited. No appeal-edge
+   leg is in this headline.
 2. Sequential ∧: registration, recognition and financing
    registration all approve with the facility granted.
 3. Alternative ∨: verifier A pending and C denied do not terminate
    the verifier layer, which passes through B; read as a sequence
    the same layer fails.
-4. Conditional branch: without a facility financing is conditional,
-   its branch requirement unmet; with the facility granted the
-   requirement is met and re-evaluation approves.
+4. Conditional branch: without a facility financing is conditional;
+   the branch requirement is met once the facility is granted.
+   Unmet-without-facility and approval-on-re-evaluation are
+   Stage 1832 legs, not conjuncts here.
 5. Pathway ≠ eligibility: without the facility the pathway exists
    and the actor is not eligible; with it, an eligible route exists.
 6. Bottleneck: financing registration is critical for
-   entry → market access; no verifier is.
-7. Resilience: removing verifier B preserves participation exactly
-   when verifier A is verified; otherwise the pathway survives and
-   participation does not.
+   entry → market access; verifier B is not. Verifiers A and C
+   are not checked here.
+7. Resilience at two instances: with verifier A verified and the
+   facility granted, removing verifier B preserves participation;
+   under the canonical assignment it does not. No general iff
+   over assignments is proved.
 8. Traces and separation: the financing decision carries a complete
    trace, and recognition is not financing authorization. -/
 theorem gateNetworkComposition1836_PARTIAL :
@@ -118,10 +122,9 @@ theorem gateNetworkComposition1836_PARTIAL :
     recognition_not_financing.1,
     recognition_not_financing.2⟩
 
-/-- Witness (Test A): headline applied -- the eligible route and the
-critical gate together, the milestone configuration of the plan:
-alternatives at one layer, a single bottleneck at the next, access
-actually eligible when every sequential requirement is met. -/
+/-- Witness: three legs re-projected from the closed headline.
+The headline has no hypotheses, so this is not a
+hypothesis-inhabiting witness. -/
 theorem witness_1836 :
     PathEligible canonicalNetwork (canonicalOutcome [canonicalFacility])
         0 8 ∧

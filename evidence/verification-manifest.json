@@ -33690,7 +33690,7 @@
       "stage": 1786,
       "title": "HOUSEHOLD_OPTIMALITY_DERIVED",
       "source": "formal/HouseholdOptimalityDerived.lean",
-      "source_sha256": "29ec504848b3520f930ce4a10a196ed8010e42252334bef2a047d9dc0a57eb98",
+      "source_sha256": "eea2f38c973a7280818047465d681ae0cd57e28531264679e08b788b425b019b",
       "audit_log": "evidence/axioms/HouseholdOptimalityDerived.txt",
       "audit_log_sha256": "756e87b47658b3e473b4fc2b32a4cd3be3234a0dd7bff027ac3ac2c92eda5099",
       "audited_declarations": [
@@ -33705,7 +33705,7 @@
       "stage": 1787,
       "title": "FIRM_PRICE_SAME_PATH",
       "source": "formal/FirmPriceSamePath.lean",
-      "source_sha256": "9004290f7fcfe318757c6cc3f3d9de3e1eddd691dbc30a5078ad27c9e81823ce",
+      "source_sha256": "0703b2afa0c300a5841027fa17cc63ac666f821e21e3d9a92db36b10e0d8fb8e",
       "audit_log": "evidence/axioms/FirmPriceSamePath.txt",
       "audit_log_sha256": "8f3596703bf576d6f2f3ca05dbd5a5f818a169ab93e72e82d4490d4cdb5f3cd3",
       "audited_declarations": [
@@ -33720,7 +33720,7 @@
       "stage": 1788,
       "title": "GOVERNANCE_SAME_PATH",
       "source": "formal/GovernanceSamePath.lean",
-      "source_sha256": "c6a41213972610a2c21d3ab048cd5df58a8c31b9da06c06a53408af3b6fb78cc",
+      "source_sha256": "61d8f15d5cdd74742d45100575d83a8eeb0d8111f0235c9a3ea60db203b85635",
       "audit_log": "evidence/axioms/GovernanceSamePath.txt",
       "audit_log_sha256": "923132b55a44592d41baa1c6a21b3e11dfed58bcf6009e3d993b8a792bed32ef",
       "audited_declarations": [
@@ -33735,7 +33735,7 @@
       "stage": 1789,
       "title": "VIABILITY_SAME_PATH",
       "source": "formal/ViabilitySamePath.lean",
-      "source_sha256": "8e36f0095fa945906731418e155abe8bc1805e5513202f31d4fc6a67ea7e1929",
+      "source_sha256": "704248e643cbfcc2f77c95bc4070663708e9027b3debe0889cbac15d33d7ce02",
       "audit_log": "evidence/axioms/ViabilitySamePath.txt",
       "audit_log_sha256": "5fb3f4527fe6954abf6e97dedc7d55dcab765533c34c1088d893800dfdd2c8c9",
       "audited_declarations": [
@@ -34743,7 +34743,7 @@
       "stage": 1836,
       "title": "GATE_NETWORK_COMPOSITION1836",
       "source": "formal/GateNetworkComposition1836.lean",
-      "source_sha256": "5fe510cd2ce4e3326d25eddb613c9e9e4a42ce0889ddd6fa9eb51ab7430bb86c",
+      "source_sha256": "2996d9a579563036d14c6d68ef0ce703434aa5779227cba9ad42a07f4e5da220",
       "audit_log": "evidence/axioms/GateNetworkComposition1836.txt",
       "audit_log_sha256": "de99ac255b467f1fe7cb6bf617827749715db4986003fa18b509e86bfe9d07c7",
       "audited_declarations": [

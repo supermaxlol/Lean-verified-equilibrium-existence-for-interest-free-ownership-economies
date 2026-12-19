@@ -1,12 +1,12 @@
 # Stage 801 — SustainablePayout (the payout share chosen by the members)
 
-Status: PROVED
+Status: PARTIAL as a fund result (the payout-share mathematics below is PROVED for supplied κ, I, T)
 
 File: [`formal/SustainablePayout.lean`](../../formal/SustainablePayout.lean) (9; imports Mathlib). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx).
 
-## What it closes
+## What it proves
 
-Stages 787–800 run the fund on a supplied payout share `ρ`. Here the members choose `ρ` themselves. Each date the fund keeps
+Stages 787–800 run the fund on a supplied payout share `ρ`. This module imports only Mathlib and does not import or join that fund; κ, the inflow I and the reserve target T are supplied. It proves `ρ*` is the unique payout-maximising target-meeting share and that members with positive shares unanimously rank it first; it does not prove an institutional choice mechanism or that members of the 787–800 fund choose ρ. Each date the fund keeps
 `(1 − ρ)(1 − κ)` of its balance and receives the inflow `I > 0`. Write `q(ρ) = κ + ρ(1 − κ)`.
 
 ## Proved
