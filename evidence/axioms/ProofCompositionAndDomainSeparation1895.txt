@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.proofComposition1895_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.composition_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1895' depends on axioms: [propext]
+'InstitutionalAccessControl.domain_separation_drop_NEGATIVE' depends on axioms: [propext]

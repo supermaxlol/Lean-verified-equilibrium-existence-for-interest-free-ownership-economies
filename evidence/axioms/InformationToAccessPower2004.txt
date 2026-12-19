@@ -1,0 +1,4 @@
+'PowerConversion.informationToAccessPower2004_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.witness_2004' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.information_not_access_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.access_not_data_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

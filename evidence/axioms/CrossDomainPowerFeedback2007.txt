@@ -1,0 +1,10 @@
+'PowerConversion.phi_productive' does not depend on any axioms
+'PowerConversion.profileLe_refl' does not depend on any axioms
+'PowerConversion.profileLe_support_dominates' depends on axioms: [propext, Quot.sound]
+'PowerConversion.bankProfile_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.profile_support_loss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.profile_bridge_not_supplied_hollow' depends on axioms: [propext]
+'PowerConversion.crossDomainPowerFeedback2007_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.witness_2007' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.feedback_input_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.profile_not_total_score_hollow' does not depend on any axioms

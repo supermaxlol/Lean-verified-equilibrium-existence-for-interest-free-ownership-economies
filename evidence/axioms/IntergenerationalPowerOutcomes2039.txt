@@ -1,0 +1,9 @@
+'PowerEmpirical.intergenerationalPowerOutcomes2039_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.pathway_leg_drop_NEGATIVE' does not depend on any axioms
+'PowerEmpirical.witness_2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.cohortOutcome_exposure_step' depends on axioms: [propext, Quot.sound]
+'PowerEmpirical.transmission2022_composed' depends on axioms: [propext]
+'PowerEmpirical.cohort2023_composed' depends on axioms: [propext]
+'PowerEmpirical.transmission_cohort_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.aggregate_to_cohort_loss_NEGATIVE' depends on axioms: [propext]
+'PowerEmpirical.transmission_cohort_bridge_hollow' depends on axioms: [propext]

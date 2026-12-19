@@ -1,0 +1,11 @@
+'PrivateEligibility.privateEligibility_bridge_composition_1904' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrivateEligibility.witness_1904_waveI_II_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.privateEligibility_bridge_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PrivateEligibility.privateEligibility_bridge_not_supplied_hollow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrivateEligibility.privateEligibilityCapstone1904_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PrivateEligibility.eligibility_soundness_legs_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PrivateEligibility.witness_1904' depends on axioms: [propext, Quot.sound]

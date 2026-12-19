@@ -1,0 +1,4 @@
+'PowerEmpirical.powerCausalIdentification2035_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.identification_leg_drop_NEGATIVE' does not depend on any axioms
+'PowerEmpirical.witness_2035' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.gap_eq_effect_of_no_bias' depends on axioms: [propext]

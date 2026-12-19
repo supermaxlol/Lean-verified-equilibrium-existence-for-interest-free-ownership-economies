@@ -1,0 +1,7 @@
+'PrivacyConstitution.scope_pairwise_bridge1947' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.witness_bridge1947' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.scope_pairwise_drop_NEGATIVE' depends on axioms: [propext]
+'PrivacyConstitution.scope_pairwise_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.noUniversalPersonalProfile1947_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PrivacyConstitution.universal_profile_NEGATIVE' depends on axioms: [propext]
+'PrivacyConstitution.witness_1947' depends on axioms: [propext]

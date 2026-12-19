@@ -1,0 +1,5 @@
+'InstitutionalPower.substantive_imp_nominal' does not depend on any axioms
+'InstitutionalPower.authoritySeparation1990_PARTIAL' depends on axioms: [propext]
+'InstitutionalPower.witness_1990' depends on axioms: [propext]
+'InstitutionalPower.formal_not_substantive_NEGATIVE' depends on axioms: [propext]
+'InstitutionalPower.separation_not_supplied_hollow' depends on axioms: [propext]

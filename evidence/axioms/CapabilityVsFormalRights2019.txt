@@ -1,0 +1,5 @@
+'PowerDistribution.canExercise_mono' does not depend on any axioms
+'PowerDistribution.capabilityVsFormalRights2019_PARTIAL' does not depend on any axioms
+'PowerDistribution.witness_2019' depends on axioms: [propext, Quot.sound]
+'PowerDistribution.capability_leg_drop_NEGATIVE' does not depend on any axioms
+'PowerDistribution.capability_not_supplied_hollow' does not depend on any axioms

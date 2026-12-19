@@ -1,0 +1,3 @@
+'PrivacyGate.ruleVersionBoundVerification1908_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyGate.rule_version_mismatch_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyGate.witness_1908' depends on axioms: [propext, Classical.choice, Quot.sound]

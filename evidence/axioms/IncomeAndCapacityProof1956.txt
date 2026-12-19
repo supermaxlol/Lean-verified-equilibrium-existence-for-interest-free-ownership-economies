@@ -1,0 +1,8 @@
+'Stage1956.capacity_spec' depends on axioms: [propext]
+'Stage1956.view_income_independent' depends on axioms: [propext]
+'Stage1956.witness_headline' depends on axioms: [propext]
+'Stage1956.obligations_NEGATIVE' does not depend on any axioms
+'Stage1956.capacity_range_bridge' depends on axioms: [propext]
+'Stage1956.bridge_witness_1956' depends on axioms: [propext]
+'Stage1956.bridge_obligations_NEGATIVE' does not depend on any axioms
+'Stage1956.bridge_not_supplied_hollow' depends on axioms: [propext]

@@ -1,0 +1,5 @@
+'InstitutionalPower.decisionPasses_mono' does not depend on any axioms
+'InstitutionalPower.institutionalDependenceAndVeto1991_PARTIAL' depends on axioms: [propext]
+'InstitutionalPower.witness_1991' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.veto_leg_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalPower.veto_not_supplied_hollow' depends on axioms: [propext]

@@ -1,0 +1,8 @@
+'Stage1958.payment_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.esc_triggered_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.witness_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.unverified_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.payment_exact_version_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.bridge_witness_1958' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.bridge_unverified_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1958.bridge_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

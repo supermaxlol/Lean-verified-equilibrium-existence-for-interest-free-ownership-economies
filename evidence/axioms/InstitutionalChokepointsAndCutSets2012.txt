@@ -1,0 +1,6 @@
+'PowerNetwork.cutSet_singleton_iff_separates' does not depend on any axioms
+'PowerNetwork.financing_minimal_cut_verifier_not_cut' depends on axioms: [propext, Quot.sound]
+'PowerNetwork.institutionalChokepointsAndCutSets2012_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.witness_2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.bypass_destroys_cut_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.cut_not_node_field_hollow' depends on axioms: [propext, Quot.sound]

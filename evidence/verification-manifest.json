@@ -1,8 +1,8 @@
 {
   "release": "2026-12-17",
-  "latest_stage": 1880,
+  "latest_stage": 2040,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phase J round (2026-12-19, merged to main, not a release): Stages 1873-1880 added as PARTIAL (endogenous government and constitutional equilibrium on the Phase A-I common path), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined, no canonical adoption. Axiom lines harvested from the scoped local compile logs of Phase J (8/8 modules, 0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch and on main remains the verdict for the whole cone. No tag, release, publish or Zenodo in this round.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phase J round (2026-12-19, merged to main, not a release): Stages 1873-1880 added as PARTIAL (endogenous government and constitutional equilibrium on the Phase A-I common path), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined, no canonical adoption. Axiom lines harvested from the scoped local compile logs of Phase J (8/8 modules, 0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch and on main remains the verdict for the whole cone. No tag, release, publish or Zenodo in this round. Combined 1881-2040 round (2026-12-19, local integration, not a release): Stages 1881-1960 privacy-preserving verification and verifiable AI and 1961-2040 power architecture added as PARTIAL after all fifteen cross-wave rewires (1881-1960 sections 7.1-7.6, 1961-2040 sections 7.1-7.9), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, material/normative validity, legitimacy and empirical adequacy OPEN. Axiom lines harvested from scoped local compile logs of the rewired cones (0 errors, 0 formal warnings, standard axioms only, no sorryAx); fresh CI lake build remains the verdict for the whole cone. No merge to main and no publish in this round.",
   "dependency_revisions": {
     "OpenWorldRecursiveViabilityLib": "3551b64b93f1af7ba505acd063fc555ca793055b",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c",
@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1728,
-  "audited_endpoints": 15502,
+  "module_count": 1888,
+  "audited_endpoints": 16265,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -35505,6 +35505,2529 @@
         "InstitutionalAccessControl.witness_1880",
         "InstitutionalAccessControl.recursion_unguarded_NEGATIVE",
         "InstitutionalAccessControl.capstone_supplied_not_derived_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "VerifiableClaimSemantics1881": {
+      "stage": 1881,
+      "title": "VERIFIABLE_CLAIM_SEMANTICS1881",
+      "source": "formal/VerifiableClaimSemantics1881.lean",
+      "source_sha256": "27733ef93980ba40cabc8a7cdfd494888599975b7f6511a9e1d8219b6791fb2e",
+      "audit_log": "evidence/axioms/VerifiableClaimSemantics1881.txt",
+      "audit_log_sha256": "e376f0e21f215df348dc7cddbc6930c27a79aac35b6bff8ce4b2f8203f435187",
+      "audited_declarations": [
+        "InstitutionalAccessControl.verifiableClaimSemantics1881_PARTIAL",
+        "InstitutionalAccessControl.witness_1881",
+        "InstitutionalAccessControl.claim_object_not_truth_NEGATIVE",
+        "InstitutionalAccessControl.claim_truth_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialSchemaVersioning1882": {
+      "stage": 1882,
+      "title": "CREDENTIAL_SCHEMA_VERSIONING1882",
+      "source": "formal/CredentialSchemaVersioning1882.lean",
+      "source_sha256": "ee9e1285ddd09d662a78e3afc2ea3b8f7ebbc0f8129abbeacc1f95aaea63057a",
+      "audit_log": "evidence/axioms/CredentialSchemaVersioning1882.txt",
+      "audit_log_sha256": "93fc19b94e0804eb3a557a902a8452f18bc34a086e97ecfe699d8272f526b061",
+      "audited_declarations": [
+        "InstitutionalAccessControl.credentialSchemaVersioning1882_PARTIAL",
+        "InstitutionalAccessControl.witness_1882",
+        "InstitutionalAccessControl.unit_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.schema_acceptance_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IssuerAuthorityRegistry1883": {
+      "stage": 1883,
+      "title": "ISSUER_AUTHORITY_REGISTRY1883",
+      "source": "formal/IssuerAuthorityRegistry1883.lean",
+      "source_sha256": "9cc116b38f2261fa8e9eb4bcda15cce634167d2a1c52fcd510b6a865908efae4",
+      "audit_log": "evidence/axioms/IssuerAuthorityRegistry1883.txt",
+      "audit_log_sha256": "70a5dce07b90a5cc2e4d003eddd2ee0b9ca4eb08350fd2f509eed757eec172b5",
+      "audited_declarations": [
+        "InstitutionalAccessControl.issuerAuthorityRegistry1883_PARTIAL",
+        "InstitutionalAccessControl.witness_1883",
+        "InstitutionalAccessControl.authority_scope_leak_NEGATIVE",
+        "InstitutionalAccessControl.authority_not_identity_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialIssuance1884": {
+      "stage": 1884,
+      "title": "CREDENTIAL_ISSUANCE1884",
+      "source": "formal/CredentialIssuance1884.lean",
+      "source_sha256": "3b799ceeeb78434861814fc9538573e98b15498f931290a2f4b51567be7cdde6",
+      "audit_log": "evidence/axioms/CredentialIssuance1884.txt",
+      "audit_log_sha256": "893dae334ff07c4d9524b170d062008afc61d2fa1d2cc3dc35fd47e1a01dc8d8",
+      "audited_declarations": [
+        "InstitutionalAccessControl.credentialIssuance1884_PARTIAL",
+        "InstitutionalAccessControl.witness_1884",
+        "InstitutionalAccessControl.unauthorised_issuer_NEGATIVE",
+        "InstitutionalAccessControl.authenticity_not_authority_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ClaimProvenanceBinding1885": {
+      "stage": 1885,
+      "title": "CLAIM_PROVENANCE_BINDING1885",
+      "source": "formal/ClaimProvenanceBinding1885.lean",
+      "source_sha256": "9a5620327e7da8f2cf1fa7e4ab56df734309bb51a7a025f38c6faf4cfbbe80ec",
+      "audit_log": "evidence/axioms/ClaimProvenanceBinding1885.txt",
+      "audit_log_sha256": "625a5084c60e22231abbd4fa2d6761c2808a0f38fa85e13559dee4579349be24",
+      "audited_declarations": [
+        "InstitutionalAccessControl.claimProvenanceBinding1885_PARTIAL",
+        "InstitutionalAccessControl.witness_1885",
+        "InstitutionalAccessControl.unauthenticated_source_NEGATIVE",
+        "InstitutionalAccessControl.provenance_not_truth_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialValidity1886": {
+      "stage": 1886,
+      "title": "CREDENTIAL_VALIDITY1886",
+      "source": "formal/CredentialValidity1886.lean",
+      "source_sha256": "8cddc808537b114c37c35374a7f676371147fd9946d4eee765fdfa0e59078bc9",
+      "audit_log": "evidence/axioms/CredentialValidity1886.txt",
+      "audit_log_sha256": "568e35797ac0aa1134b4522d0b5e433fdfe3efb3389cce4340f256f00c139d21",
+      "audited_declarations": [
+        "InstitutionalAccessControl.credentialValidity1886_PARTIAL",
+        "InstitutionalAccessControl.witness_1886",
+        "InstitutionalAccessControl.expired_credential_NEGATIVE",
+        "InstitutionalAccessControl.validity_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IssuerTrustPolicy1887": {
+      "stage": 1887,
+      "title": "ISSUER_TRUST_POLICY1887",
+      "source": "formal/IssuerTrustPolicy1887.lean",
+      "source_sha256": "07a95a6474182951ae12b9091a46eaeb5a1f65e89c3630e621f8668a972e4e2a",
+      "audit_log": "evidence/axioms/IssuerTrustPolicy1887.txt",
+      "audit_log_sha256": "54aa672840e9cc5c4b1a38ca992605a72c853d375dc39aa762b2b7ed436bf17a",
+      "audited_declarations": [
+        "InstitutionalAccessControl.issuerTrustPolicy1887_PARTIAL",
+        "InstitutionalAccessControl.witness_1887",
+        "InstitutionalAccessControl.purpose_leak_NEGATIVE",
+        "InstitutionalAccessControl.acceptance_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialFoundationCapstone1888": {
+      "stage": 1888,
+      "title": "CREDENTIAL_FOUNDATION_CAPSTONE1888",
+      "source": "formal/CredentialFoundationCapstone1888.lean",
+      "source_sha256": "10c9a1c138a87341dd0a8701f533a6f05e912d9b27a40b24e7233646bb9ffcfc",
+      "audit_log": "evidence/axioms/CredentialFoundationCapstone1888.txt",
+      "audit_log_sha256": "0457b6af05d389e8aaa467060ee867920e3385eed6a5a67d45edcc8410667cb3",
+      "audited_declarations": [
+        "InstitutionalAccessControl.credentialFoundationCapstone1888_PARTIAL",
+        "InstitutionalAccessControl.witness_1888",
+        "InstitutionalAccessControl.credential_foundation_negatives_NEGATIVE",
+        "InstitutionalAccessControl.capstone_no_single_leg_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PublicPrivateStatementSplit1889": {
+      "stage": 1889,
+      "title": "PUBLIC_PRIVATE_STATEMENT_SPLIT1889",
+      "source": "formal/PublicPrivateStatementSplit1889.lean",
+      "source_sha256": "c04b0b7e2d39e31a53b879044c2a2bd01b55ad30e4da76744b9a265d4ae47cc8",
+      "audit_log": "evidence/axioms/PublicPrivateStatementSplit1889.txt",
+      "audit_log_sha256": "bd13312c6558a00cab7bf24061328f27e96f7a7d697f7b2c6e698b1e1143cfcc",
+      "audited_declarations": [
+        "InstitutionalAccessControl.probEvent_le_one",
+        "InstitutionalAccessControl.probEvent_or_le",
+        "InstitutionalAccessControl.publicPrivateStatementSplit1889_PARTIAL",
+        "InstitutionalAccessControl.witness_1889",
+        "InstitutionalAccessControl.split_drop_NEGATIVE",
+        "InstitutionalAccessControl.statement_verifiableClaim_bridge_1889",
+        "InstitutionalAccessControl.witness_1889_waveI_bridge",
+        "InstitutionalAccessControl.statement_bridge_drop_NEGATIVE",
+        "InstitutionalAccessControl.statement_bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CommitmentSchemeAbstraction1890": {
+      "stage": 1890,
+      "title": "COMMITMENT_SCHEME_ABSTRACTION1890",
+      "source": "formal/CommitmentSchemeAbstraction1890.lean",
+      "source_sha256": "dc0f8850f049631193ef78378585df97af08dee6cdce613a81ee95ef5066a890",
+      "audit_log": "evidence/axioms/CommitmentSchemeAbstraction1890.txt",
+      "audit_log_sha256": "e9ff83404113717076243bd7b7fe90e605b7444ac7ccba9cd9426940c06beaef",
+      "audited_declarations": [
+        "InstitutionalAccessControl.commitmentSchemeAbstraction1890_PARTIAL",
+        "InstitutionalAccessControl.witness_1890",
+        "InstitutionalAccessControl.binding_hiding_drop_NEGATIVE",
+        "InstitutionalAccessControl.binding_not_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofRelation1891": {
+      "stage": 1891,
+      "title": "PROOF_RELATION1891",
+      "source": "formal/ProofRelation1891.lean",
+      "source_sha256": "5f797a89ec7b0f813cfaf1fd3c6b16f07adde85a456eda0a6f87a8ec73879bd3",
+      "audit_log": "evidence/axioms/ProofRelation1891.txt",
+      "audit_log_sha256": "2078fe2c56243f235531ff938f2e5bb4d19a192816799928797854e6ad45a7de",
+      "audited_declarations": [
+        "InstitutionalAccessControl.checkRelation_iff",
+        "InstitutionalAccessControl.proofRelation1891_PARTIAL",
+        "InstitutionalAccessControl.witness_1891",
+        "InstitutionalAccessControl.relation_leg_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofCompleteness1892": {
+      "stage": 1892,
+      "title": "PROOF_COMPLETENESS1892",
+      "source": "formal/ProofCompleteness1892.lean",
+      "source_sha256": "6bf28c59e793510174ffafd3946723fe553756d5b618d4a6d39695833de7d483",
+      "audit_log": "evidence/axioms/ProofCompleteness1892.txt",
+      "audit_log_sha256": "dcb9f9f634de052a8b987e58d340c6ad0cd16df83dceee4720bae0cfb6d06309",
+      "audited_declarations": [
+        "InstitutionalAccessControl.completeness_exists_accepting",
+        "InstitutionalAccessControl.witnessRevealing_complete",
+        "InstitutionalAccessControl.witness_1892",
+        "InstitutionalAccessControl.completeness_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofSoundness1893": {
+      "stage": 1893,
+      "title": "PROOF_SOUNDNESS1893",
+      "source": "formal/ProofSoundness1893.lean",
+      "source_sha256": "e9bf902781b6bb4d30828e1aaa8072e3a7168ce59dd726269a1ccc88b18344f1",
+      "audit_log": "evidence/axioms/ProofSoundness1893.txt",
+      "audit_log_sha256": "264a63ccd1e80ff1f27b469ca54ee06bf4a497a9aa3529fcf32f5ce08b287f2e",
+      "audited_declarations": [
+        "InstitutionalAccessControl.soundness_exists_rejecting",
+        "InstitutionalAccessControl.soundness_acceptance_forces_valid",
+        "InstitutionalAccessControl.witnessRevealing_sound",
+        "InstitutionalAccessControl.witness_1893",
+        "InstitutionalAccessControl.soundness_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ZeroKnowledgeSimulation1894": {
+      "stage": 1894,
+      "title": "ZERO_KNOWLEDGE_SIMULATION1894",
+      "source": "formal/ZeroKnowledgeSimulation1894.lean",
+      "source_sha256": "7c2c7a173f5db958c944b7dfee84e08c0b7f11a1c232deced2d837ecb5bca7b9",
+      "audit_log": "evidence/axioms/ZeroKnowledgeSimulation1894.txt",
+      "audit_log_sha256": "4379ed6f46fcb02a7424f49af159b45f014bab32824c013cfe2820a6bc39095b",
+      "audited_declarations": [
+        "InstitutionalAccessControl.zeroKnowledge_zero_advantage",
+        "InstitutionalAccessControl.constantToken_zeroKnowledge",
+        "InstitutionalAccessControl.witness_1894",
+        "InstitutionalAccessControl.simulation_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofCompositionAndDomainSeparation1895": {
+      "stage": 1895,
+      "title": "PROOF_COMPOSITION_AND_DOMAIN_SEPARATION1895",
+      "source": "formal/ProofCompositionAndDomainSeparation1895.lean",
+      "source_sha256": "7890ec6883b6148fb675e89ba52ae51e1fe6927d492c440d64ab1d787eb9b738",
+      "audit_log": "evidence/axioms/ProofCompositionAndDomainSeparation1895.txt",
+      "audit_log_sha256": "902b9ee5d4f34f022b34a239e752827164439c808e7300f3026cdf29205ffe97",
+      "audited_declarations": [
+        "InstitutionalAccessControl.proofComposition1895_PARTIAL",
+        "InstitutionalAccessControl.composition_error_bound",
+        "InstitutionalAccessControl.witness_1895",
+        "InstitutionalAccessControl.domain_separation_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CryptographicAssumptionRegistry1896": {
+      "stage": 1896,
+      "title": "CRYPTOGRAPHIC_ASSUMPTION_REGISTRY1896",
+      "source": "formal/CryptographicAssumptionRegistry1896.lean",
+      "source_sha256": "1a3e5ffe7603474242a08fe6f27c1573c806c75af5b216d735acdd4fa8bdf1b3",
+      "audit_log": "evidence/axioms/CryptographicAssumptionRegistry1896.txt",
+      "audit_log_sha256": "f442a764796db659f94abe1221307d61f06d8aa40c6962cf672743aa97a4f46c",
+      "audited_declarations": [
+        "InstitutionalAccessControl.cryptographicAssumptionRegistry1896_PARTIAL",
+        "InstitutionalAccessControl.combined_conditional_error",
+        "InstitutionalAccessControl.witness_1896",
+        "InstitutionalAccessControl.registry_leg_drop_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "HolderProofOfPossession1897": {
+      "stage": 1897,
+      "title": "HOLDER_PROOF_OF_POSSESSION1897",
+      "source": "formal/HolderProofOfPossession1897.lean",
+      "source_sha256": "95a8c508888ac8b0c324200cfc2f07529c84950c3ea52a4f3467ea9235d2709b",
+      "audit_log": "evidence/axioms/HolderProofOfPossession1897.txt",
+      "audit_log_sha256": "faeb012e5b9199b7195440c2a021f78022580d1e892fdad2c4d067aa5d761d4d",
+      "audited_declarations": [
+        "PrivateEligibility.credential_bridge_1897",
+        "PrivateEligibility.witness_1897_waveI_bridge",
+        "PrivateEligibility.credential_bridge_drop_NEGATIVE",
+        "PrivateEligibility.credential_bridge_not_supplied_hollow",
+        "PrivateEligibility.holderProofOfPossession1897_PARTIAL",
+        "PrivateEligibility.possession_drop_NEGATIVE",
+        "PrivateEligibility.witness_1897"
+      ],
+      "lint_warnings": 0
+    },
+    "SelectiveDisclosure1898": {
+      "stage": 1898,
+      "title": "SELECTIVE_DISCLOSURE1898",
+      "source": "formal/SelectiveDisclosure1898.lean",
+      "source_sha256": "9e8a3f96b462e1bb6d16cb5f83df049cc0abdd8738fd4f48e732dbf64f67def2",
+      "audit_log": "evidence/axioms/SelectiveDisclosure1898.txt",
+      "audit_log_sha256": "d198c3a0dcbeb3cf414bbd60d97d9b548ad70298a75c69fde9b2227688c735cf",
+      "audited_declarations": [
+        "PrivateEligibility.selectiveDisclosure1898_PARTIAL",
+        "PrivateEligibility.disclosure_permission_drop_NEGATIVE",
+        "PrivateEligibility.witness_1898"
+      ],
+      "lint_warnings": 0
+    },
+    "PredicateEligibilityProof1899": {
+      "stage": 1899,
+      "title": "PREDICATE_ELIGIBILITY_PROOF1899",
+      "source": "formal/PredicateEligibilityProof1899.lean",
+      "source_sha256": "c4676cd5ba84e0a95a039fc82a1751aba38864cbae957d92214b21128b0328df",
+      "audit_log": "evidence/axioms/PredicateEligibilityProof1899.txt",
+      "audit_log_sha256": "5551fc8ca82260f6fef840e05cbf968369ce7fd92e351028b623cd6035ceba82",
+      "audited_declarations": [
+        "PrivateEligibility.predicateEligibilityProof1899_PARTIAL",
+        "PrivateEligibility.predicate_drop_NEGATIVE",
+        "PrivateEligibility.witness_1899"
+      ],
+      "lint_warnings": 0
+    },
+    "RangeAndThresholdProof1900": {
+      "stage": 1900,
+      "title": "RANGE_AND_THRESHOLD_PROOF1900",
+      "source": "formal/RangeAndThresholdProof1900.lean",
+      "source_sha256": "1d3dba11f4d69070424445c50847fc0872b0cdd4c36a59314a517a4ef41b9f0c",
+      "audit_log": "evidence/axioms/RangeAndThresholdProof1900.txt",
+      "audit_log_sha256": "8a9983d78e6fcbb6039de2de5c60730ec98d63605b7e965ad642c7985293bbae",
+      "audited_declarations": [
+        "PrivateEligibility.rangeAndThresholdProof1900_PARTIAL",
+        "PrivateEligibility.range_bounds_drop_NEGATIVE",
+        "PrivateEligibility.witness_1900"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialSignatureProof1901": {
+      "stage": 1901,
+      "title": "CREDENTIAL_SIGNATURE_PROOF1901",
+      "source": "formal/CredentialSignatureProof1901.lean",
+      "source_sha256": "9546d35f004c66760fa67810d14f9e33d157d23d3230a40dab5a5996e1bff24c",
+      "audit_log": "evidence/axioms/CredentialSignatureProof1901.txt",
+      "audit_log_sha256": "ed2400511265fdb127eee91432dffde93c041e5fdc532fb97fbb5749b5a72a6e",
+      "audited_declarations": [
+        "PrivateEligibility.issuer_entry_bridge_1901",
+        "PrivateEligibility.witness_1901_waveI_bridge",
+        "PrivateEligibility.issuer_entry_bridge_drop_NEGATIVE",
+        "PrivateEligibility.issuer_entry_bridge_not_supplied_hollow",
+        "PrivateEligibility.credentialSignatureProof1901_PARTIAL",
+        "PrivateEligibility.signature_authority_drop_NEGATIVE",
+        "PrivateEligibility.witness_1901"
+      ],
+      "lint_warnings": 0
+    },
+    "ContextBindingAndAntiReplay1902": {
+      "stage": 1902,
+      "title": "CONTEXT_BINDING_AND_ANTI_REPLAY1902",
+      "source": "formal/ContextBindingAndAntiReplay1902.lean",
+      "source_sha256": "cd42229adebeacbf7bc9fe33f0e27ecbf8572db7ba3b2236fbafa736738124ca",
+      "audit_log": "evidence/axioms/ContextBindingAndAntiReplay1902.txt",
+      "audit_log_sha256": "9e1bcd0b81b1144adcc1e3bc01d5b2ea598d0d715c3146c0f40fa29d36c45ac6",
+      "audited_declarations": [
+        "PrivateEligibility.proof_context_bridge_1902",
+        "PrivateEligibility.witness_1902_waveII_bridge",
+        "PrivateEligibility.proof_context_bridge_drop_NEGATIVE",
+        "PrivateEligibility.proof_context_bridge_not_supplied_hollow",
+        "PrivateEligibility.tag_registry_bridge_1902",
+        "PrivateEligibility.witness_1902_registry_bridge",
+        "PrivateEligibility.tag_registry_bridge_drop_NEGATIVE",
+        "PrivateEligibility.tag_registry_bridge_not_supplied_hollow",
+        "PrivateEligibility.contextBindingAndAntiReplay1902_PARTIAL",
+        "PrivateEligibility.context_replay_NEGATIVE",
+        "PrivateEligibility.witness_1902"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivacyPreservingRevocation1903": {
+      "stage": 1903,
+      "title": "PRIVACY_PRESERVING_REVOCATION1903",
+      "source": "formal/PrivacyPreservingRevocation1903.lean",
+      "source_sha256": "a09a688ab9ae522c2d8c22edcff2f5fa838a979b9eb413e5141bc5633ea0e43d",
+      "audit_log": "evidence/axioms/PrivacyPreservingRevocation1903.txt",
+      "audit_log_sha256": "7874948457ad18ecd0d01d63246bfe08f1d665ec9717d861f8d9527619af196a",
+      "audited_declarations": [
+        "PrivateEligibility.status_validity_bridge_1903",
+        "PrivateEligibility.witness_1903_waveI_bridge",
+        "PrivateEligibility.status_validity_bridge_drop_NEGATIVE",
+        "PrivateEligibility.status_validity_bridge_not_supplied_hollow",
+        "PrivateEligibility.privacyPreservingRevocation1903_PARTIAL",
+        "PrivateEligibility.revocation_drop_NEGATIVE",
+        "PrivateEligibility.witness_1903"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivateEligibilityCapstone1904": {
+      "stage": 1904,
+      "title": "PRIVATE_ELIGIBILITY_CAPSTONE1904",
+      "source": "formal/PrivateEligibilityCapstone1904.lean",
+      "source_sha256": "c251ea3f42b4edae4cc942d19c812c51def79274aa6c558fa1f71ef22adea942",
+      "audit_log": "evidence/axioms/PrivateEligibilityCapstone1904.txt",
+      "audit_log_sha256": "cd1aeaa935de5b7bd439b6c49d04bc598b217d8e958a6ea85d6f053027d809d2",
+      "audited_declarations": [
+        "PrivateEligibility.privateEligibility_bridge_composition_1904",
+        "PrivateEligibility.witness_1904_waveI_II_bridge",
+        "PrivateEligibility.privateEligibility_bridge_drop_NEGATIVE",
+        "PrivateEligibility.privateEligibility_bridge_not_supplied_hollow",
+        "PrivateEligibility.privateEligibilityCapstone1904_PARTIAL",
+        "PrivateEligibility.eligibility_soundness_legs_NEGATIVE",
+        "PrivateEligibility.witness_1904"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofRequestSemantics1905": {
+      "stage": 1905,
+      "title": "PROOF_REQUEST_SEMANTICS1905",
+      "source": "formal/ProofRequestSemantics1905.lean",
+      "source_sha256": "1c1b4345baeb86caccb8f33c885457a49a2403c00c5162becc98a7b6fa87dd02",
+      "audit_log": "evidence/axioms/ProofRequestSemantics1905.txt",
+      "audit_log_sha256": "ce9cc8caaeff1583bccc787d8bea6c7cb693a1c428d28cda3e07f51da45a940d",
+      "audited_declarations": [
+        "PrivacyGate.proofRequestSemantics1905_PARTIAL",
+        "PrivacyGate.request_identity_NEGATIVE",
+        "PrivacyGate.witness_1905"
+      ],
+      "lint_warnings": 0
+    },
+    "PurposeBoundProofRequest1906": {
+      "stage": 1906,
+      "title": "PURPOSE_BOUND_PROOF_REQUEST1906",
+      "source": "formal/PurposeBoundProofRequest1906.lean",
+      "source_sha256": "5abb135404b6a0b3dec1930c3cb9f9b47662872093c8dafecb8d951db79da666",
+      "audit_log": "evidence/axioms/PurposeBoundProofRequest1906.txt",
+      "audit_log_sha256": "1dae076a12121908948b53414772df39da8102b599470bac35ae192aad96237e",
+      "audited_declarations": [
+        "PrivacyGate.purposeBoundProofRequest1906_PARTIAL",
+        "PrivacyGate.purpose_replay_NEGATIVE",
+        "PrivacyGate.witness_1906"
+      ],
+      "lint_warnings": 0
+    },
+    "MinimumDisclosurePolicy1907": {
+      "stage": 1907,
+      "title": "MINIMUM_DISCLOSURE_POLICY1907",
+      "source": "formal/MinimumDisclosurePolicy1907.lean",
+      "source_sha256": "d933b857a72674847ae17629bcc3e224094b2725cef8212b715101d472805731",
+      "audit_log": "evidence/axioms/MinimumDisclosurePolicy1907.txt",
+      "audit_log_sha256": "2c2394359ba02adc15f6cc9c94aaf01a6c3af35ca5ef41d613528116c08dba32",
+      "audited_declarations": [
+        "PrivacyGate.minimumDisclosurePolicy1907_PARTIAL",
+        "PrivacyGate.unnecessary_disclosure_NEGATIVE",
+        "PrivacyGate.witness_1907"
+      ],
+      "lint_warnings": 0
+    },
+    "RuleVersionBoundVerification1908": {
+      "stage": 1908,
+      "title": "RULE_VERSION_BOUND_VERIFICATION1908",
+      "source": "formal/RuleVersionBoundVerification1908.lean",
+      "source_sha256": "3a049071aac9b46ce98a9379999b70f2215271c6234e0e4a03e700280e02635d",
+      "audit_log": "evidence/axioms/RuleVersionBoundVerification1908.txt",
+      "audit_log_sha256": "4ab732632fbe6341b41485d9dfe0a9b5ae7a3ce530c8646a8d87f42628b43039",
+      "audited_declarations": [
+        "PrivacyGate.ruleVersionBoundVerification1908_PARTIAL",
+        "PrivacyGate.rule_version_mismatch_NEGATIVE",
+        "PrivacyGate.witness_1908"
+      ],
+      "lint_warnings": 0
+    },
+    "GateDecisionFromProof1909": {
+      "stage": 1909,
+      "title": "GATE_DECISION_FROM_PROOF1909",
+      "source": "formal/GateDecisionFromProof1909.lean",
+      "source_sha256": "c148f380e6bd1eb7ef118278f7f8dacf62b7aa2c541b86cd215583e49863b7cf",
+      "audit_log": "evidence/axioms/GateDecisionFromProof1909.txt",
+      "audit_log_sha256": "d83dbfbf3281fde4892a098ac1b49bfc8fd5470fdde3abf4a0728ee657ffc235",
+      "audited_declarations": [
+        "PrivacyGate.gateDecisionFromProof1909_PARTIAL",
+        "PrivacyGate.valid_proof_not_must_approve_NEGATIVE",
+        "PrivacyGate.witness_1909"
+      ],
+      "lint_warnings": 0
+    },
+    "ReasonedDecisionReceipt1910": {
+      "stage": 1910,
+      "title": "REASONED_DECISION_RECEIPT1910",
+      "source": "formal/ReasonedDecisionReceipt1910.lean",
+      "source_sha256": "e1a27ea04ce6afd6746d0e24b4a36356b1aa85c34655d2d0d2b089548f845481",
+      "audit_log": "evidence/axioms/ReasonedDecisionReceipt1910.txt",
+      "audit_log_sha256": "f522947adf6a9eefc83e74ca0244793a027c7a613f096c648610df6a21bd80b5",
+      "audited_declarations": [
+        "PrivacyGate.reasonedDecisionReceipt1910_PARTIAL",
+        "PrivacyGate.receipt_stripped_NEGATIVE",
+        "PrivacyGate.witness_1910"
+      ],
+      "lint_warnings": 0
+    },
+    "ProofDecisionAppeal1911": {
+      "stage": 1911,
+      "title": "PROOF_DECISION_APPEAL1911",
+      "source": "formal/ProofDecisionAppeal1911.lean",
+      "source_sha256": "9e97e5a70d9a5b7672f91888228c2b40303a91c4768cfa0ad047bad1bff0eb03",
+      "audit_log": "evidence/axioms/ProofDecisionAppeal1911.txt",
+      "audit_log_sha256": "69cf4ee14bc7264d48ea787e83894a83522529f107d979a686998b555397b093",
+      "audited_declarations": [
+        "PrivacyGate.proofDecisionAppeal1911_PARTIAL",
+        "PrivacyGate.appeal_independence_drop_NEGATIVE",
+        "PrivacyGate.witness_1911"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivacyPreservingGateCapstone1912": {
+      "stage": 1912,
+      "title": "PRIVACY_PRESERVING_GATE_CAPSTONE1912",
+      "source": "formal/PrivacyPreservingGateCapstone1912.lean",
+      "source_sha256": "7169fdedc4c0fcb464da88749571eaa3f4372517aab9313fab6015015e89f2cc",
+      "audit_log": "evidence/axioms/PrivacyPreservingGateCapstone1912.txt",
+      "audit_log_sha256": "c72be705580231644f0928ff566e9a3c31fe8424db6ae4c55b87f655821b668a",
+      "audited_declarations": [
+        "PrivacyGate.privacyPreservingGateCapstone1912_PARTIAL",
+        "PrivacyGate.gate_capstone_leg_drop_NEGATIVE",
+        "PrivacyGate.witness_1912"
+      ],
+      "lint_warnings": 0
+    },
+    "PairwisePseudonymousIdentifiers1913": {
+      "stage": 1913,
+      "title": "PAIRWISE_PSEUDONYMOUS_IDENTIFIERS1913",
+      "source": "formal/PairwisePseudonymousIdentifiers1913.lean",
+      "source_sha256": "92797bdc7d9b6393dbb04a23ac13fda52ebde858e7565d51358e20a18b88c371",
+      "audit_log": "evidence/axioms/PairwisePseudonymousIdentifiers1913.txt",
+      "audit_log_sha256": "a8ab128d4e88acbfc2ffd05dcf0b7e748908d47383829ecfbf68569c847cd5d9",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.pairwisePseudonymousIdentifiers1913_PARTIAL",
+        "CrossInstitutionPrivacy.global_id_correlation_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1913"
+      ],
+      "lint_warnings": 0
+    },
+    "PresentationDomainSeparation1914": {
+      "stage": 1914,
+      "title": "PRESENTATION_DOMAIN_SEPARATION1914",
+      "source": "formal/PresentationDomainSeparation1914.lean",
+      "source_sha256": "852b1ed640d957a84a9c6958a85dee27605beb35df56a96af169c361c8f44fd8",
+      "audit_log": "evidence/axioms/PresentationDomainSeparation1914.txt",
+      "audit_log_sha256": "86c7a2c9c023767814ec71564b6b8aab321d288d68ab2028bda6cdcabfc74de5",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.presentation_domain_1895_bridge1914",
+        "CrossInstitutionPrivacy.witness_bridge1914",
+        "CrossInstitutionPrivacy.domain_bridge_tag_drop_NEGATIVE",
+        "CrossInstitutionPrivacy.domain_bridge_not_supplied_hollow",
+        "CrossInstitutionPrivacy.presentationDomainSeparation1914_PARTIAL",
+        "CrossInstitutionPrivacy.cross_domain_reuse_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1914"
+      ],
+      "lint_warnings": 0
+    },
+    "ScopedNullifiers1915": {
+      "stage": 1915,
+      "title": "SCOPED_NULLIFIERS1915",
+      "source": "formal/ScopedNullifiers1915.lean",
+      "source_sha256": "9fce665a20db19c6148bb27e00585e81e4fecbce6d4482d86448abba05b207c2",
+      "audit_log": "evidence/axioms/ScopedNullifiers1915.txt",
+      "audit_log_sha256": "a28bfcfb816b3d6f99853325638711bb0f08f65f5227262cdb679d93468a618a",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.scopedNullifiers1915_PARTIAL",
+        "CrossInstitutionPrivacy.nullifier_scope_drop_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1915"
+      ],
+      "lint_warnings": 0
+    },
+    "IssuerVerifierCollusionModel1916": {
+      "stage": 1916,
+      "title": "ISSUER_VERIFIER_COLLUSION_MODEL1916",
+      "source": "formal/IssuerVerifierCollusionModel1916.lean",
+      "source_sha256": "f709c32a6afa2dd9e00277e971cfe46bd0aa535429782f7153ce6a9f75e66158",
+      "audit_log": "evidence/axioms/IssuerVerifierCollusionModel1916.txt",
+      "audit_log_sha256": "fb99d92ad349590e5ec46d6d653963f7769188242ed0a6cd941aa839375a170e",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_PARTIAL",
+        "CrossInstitutionPrivacy.collusion_channel_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1916"
+      ],
+      "lint_warnings": 0
+    },
+    "MetadataCorrelationResistance1917": {
+      "stage": 1917,
+      "title": "METADATA_CORRELATION_RESISTANCE1917",
+      "source": "formal/MetadataCorrelationResistance1917.lean",
+      "source_sha256": "9988368442799009b8a3a19a2cd9d610b6780f68d0201d9163b2b924009c0826",
+      "audit_log": "evidence/axioms/MetadataCorrelationResistance1917.txt",
+      "audit_log_sha256": "1519cee6dffe4e0e7b1096074302795d6c20ffda0a45f170eaef0c61c01ee691",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.metadataCorrelationResistance1917_PARTIAL",
+        "CrossInstitutionPrivacy.metadata_channel_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1917"
+      ],
+      "lint_warnings": 0
+    },
+    "CredentialRecoveryAndKeyRotation1918": {
+      "stage": 1918,
+      "title": "CREDENTIAL_RECOVERY_AND_KEY_ROTATION1918",
+      "source": "formal/CredentialRecoveryAndKeyRotation1918.lean",
+      "source_sha256": "9b2538d9b9d5469b8865a0e49552ded36653f6df14414a604aaa68c7068e6af5",
+      "audit_log": "evidence/axioms/CredentialRecoveryAndKeyRotation1918.txt",
+      "audit_log_sha256": "53fb1b037cd3b53c1eab25b9006ee8a28c05d05125d4fe077a5afe75014c4008",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.credentialRecoveryAndKeyRotation1918_PARTIAL",
+        "CrossInstitutionPrivacy.recovery_rotation_drop_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1918"
+      ],
+      "lint_warnings": 0
+    },
+    "HolderWalletSecurity1919": {
+      "stage": 1919,
+      "title": "HOLDER_WALLET_SECURITY1919",
+      "source": "formal/HolderWalletSecurity1919.lean",
+      "source_sha256": "baedf0a651b3ed16ee6e555648a01b18346ac4c921e9d7e80f028c7f0e6886eb",
+      "audit_log": "evidence/axioms/HolderWalletSecurity1919.txt",
+      "audit_log_sha256": "dcc7a17799d555e57fb57f7c4cf4b2c270e63cbc21c3c4b2c42186dc99b90ade",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.holderWalletSecurity1919_PARTIAL",
+        "CrossInstitutionPrivacy.wallet_consent_drop_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1919"
+      ],
+      "lint_warnings": 0
+    },
+    "CrossInstitutionalPrivacyCapstone1920": {
+      "stage": 1920,
+      "title": "CROSS_INSTITUTIONAL_PRIVACY_CAPSTONE1920",
+      "source": "formal/CrossInstitutionalPrivacyCapstone1920.lean",
+      "source_sha256": "555e20bd3527eb7836f3426b6dd9678c7a5bfe5b66f3bb3b33cd615c7437185c",
+      "audit_log": "evidence/axioms/CrossInstitutionalPrivacyCapstone1920.txt",
+      "audit_log_sha256": "2cb923b76bd575bbfec74fd71731a26dfe0e0f6718ea8db08cd59213770ba7bf",
+      "audited_declarations": [
+        "CrossInstitutionPrivacy.crossInstitutionalPrivacyCapstone1920_PARTIAL",
+        "CrossInstitutionPrivacy.cross_institutional_leg_drop_NEGATIVE",
+        "CrossInstitutionPrivacy.witness_1920"
+      ],
+      "lint_warnings": 0
+    },
+    "ModelManifestCommitment1921": {
+      "stage": 1921,
+      "title": "MODEL_MANIFEST_COMMITMENT1921",
+      "source": "formal/ModelManifestCommitment1921.lean",
+      "source_sha256": "d678109ebb158bcb5f1b6ff7f17ad6fbc925df0e11bcb0d8f8073588b736be84",
+      "audit_log": "evidence/axioms/ModelManifestCommitment1921.txt",
+      "audit_log_sha256": "2c0ded194a052660fa1d5ad110fd847998b79e9d452580d15ebe0de0dedc1615",
+      "audited_declarations": [
+        "VerifiableAI.modelManifestCommitment1921_PARTIAL",
+        "VerifiableAI.manifest_binding_hiding_drop_NEGATIVE",
+        "VerifiableAI.witness_1921"
+      ],
+      "lint_warnings": 0
+    },
+    "ModelIdentityAndVersion1922": {
+      "stage": 1922,
+      "title": "MODEL_IDENTITY_AND_VERSION1922",
+      "source": "formal/ModelIdentityAndVersion1922.lean",
+      "source_sha256": "2f7537f1f31b83942b44a5a65090838a79cf2e7c051ecf63502f48533aec798c",
+      "audit_log": "evidence/axioms/ModelIdentityAndVersion1922.txt",
+      "audit_log_sha256": "b746f4fabb8c3b38eb912dbc466e81272cbf23bb4f8eed2c7b89b78312d02fa3",
+      "audited_declarations": [
+        "VerifiableAI.modelIdentityAndVersion1922_PARTIAL",
+        "VerifiableAI.version_leg_drop_NEGATIVE",
+        "VerifiableAI.witness_1922"
+      ],
+      "lint_warnings": 0
+    },
+    "InputRequestCommitment1923": {
+      "stage": 1923,
+      "title": "INPUT_REQUEST_COMMITMENT1923",
+      "source": "formal/InputRequestCommitment1923.lean",
+      "source_sha256": "9734102839405e240361a6400b96ec5c7be25c50bfeca5cd5a17f88b0f40a59f",
+      "audit_log": "evidence/axioms/InputRequestCommitment1923.txt",
+      "audit_log_sha256": "d0cf7cab104159a1234cda994e475b712319967b515ddbaa3769487f085ee937",
+      "audited_declarations": [
+        "VerifiableAI.input_request_context_bridge1923",
+        "VerifiableAI.witness_bridge1923",
+        "VerifiableAI.request_context_verifier_drop_NEGATIVE",
+        "VerifiableAI.request_context_not_supplied_hollow",
+        "VerifiableAI.inputRequestCommitment1923_PARTIAL",
+        "VerifiableAI.request_nonce_hiding_drop_NEGATIVE",
+        "VerifiableAI.witness_1923"
+      ],
+      "lint_warnings": 0
+    },
+    "InferenceArithmeticSemantics1924": {
+      "stage": 1924,
+      "title": "INFERENCE_ARITHMETIC_SEMANTICS1924",
+      "source": "formal/InferenceArithmeticSemantics1924.lean",
+      "source_sha256": "d5db2c57c75d95fc356be21c25523c513d86e0d5f4f4e844831e580acdf3099b",
+      "audit_log": "evidence/axioms/InferenceArithmeticSemantics1924.txt",
+      "audit_log_sha256": "1eb0501db5d29867d04aa515b7cd0964f71f18a26dbcf97b171b4c56d99a9250",
+      "audited_declarations": [
+        "VerifiableAI.inferenceArithmeticSemantics1924_PARTIAL",
+        "VerifiableAI.semantics_leg_drop_NEGATIVE",
+        "VerifiableAI.witness_1924"
+      ],
+      "lint_warnings": 0
+    },
+    "ModelInferenceRelation1925": {
+      "stage": 1925,
+      "title": "MODEL_INFERENCE_RELATION1925",
+      "source": "formal/ModelInferenceRelation1925.lean",
+      "source_sha256": "24c1e58e7bd2d17e0fa58da3cb0da2e53a873a0b8ccc910c7b6e56a775f5d8f3",
+      "audit_log": "evidence/axioms/ModelInferenceRelation1925.txt",
+      "audit_log_sha256": "a0b718bf3146fe9f9c1c8d41a116c8fd48703366f152e605e2abcd454a3f0cc1",
+      "audited_declarations": [
+        "VerifiableAI.inference_proofSystem_bridge1925",
+        "VerifiableAI.witness_bridge1925",
+        "VerifiableAI.inference_bridge_check_drop_NEGATIVE",
+        "VerifiableAI.inference_bridge_not_supplied_hollow",
+        "VerifiableAI.modelInferenceRelation1925_PARTIAL",
+        "VerifiableAI.inference_leg_drop_NEGATIVE",
+        "VerifiableAI.witness_1925"
+      ],
+      "lint_warnings": 0
+    },
+    "OutputTranscriptBinding1926": {
+      "stage": 1926,
+      "title": "OUTPUT_TRANSCRIPT_BINDING1926",
+      "source": "formal/OutputTranscriptBinding1926.lean",
+      "source_sha256": "1dfaec728a8175391cfac31fa66e4f4d448cdf33088a6d6a9f5bf17280809e4c",
+      "audit_log": "evidence/axioms/OutputTranscriptBinding1926.txt",
+      "audit_log_sha256": "ee2703e6a155a44b9a9fc05588ab12c3fb96a9c9996360f05899e6c5c3b49b88",
+      "audited_declarations": [
+        "VerifiableAI.outputTranscriptBinding1926_PARTIAL",
+        "VerifiableAI.transcript_binding_drop_NEGATIVE",
+        "VerifiableAI.witness_1926"
+      ],
+      "lint_warnings": 0
+    },
+    "VerifiableInferenceProtocol1927": {
+      "stage": 1927,
+      "title": "VERIFIABLE_INFERENCE_PROTOCOL1927",
+      "source": "formal/VerifiableInferenceProtocol1927.lean",
+      "source_sha256": "3bb8831162ce711c65b0c30e2511a0b75f8418fea28b36e29a1b2acefc2cc143",
+      "audit_log": "evidence/axioms/VerifiableInferenceProtocol1927.txt",
+      "audit_log_sha256": "806417e42ff611747a2b20190933a254de4159cdab739be1a5769891b3d8e426",
+      "audited_declarations": [
+        "VerifiableAI.verifiableInferenceProtocol1927_PARTIAL",
+        "VerifiableAI.protocol_check_privacy_drop_NEGATIVE",
+        "VerifiableAI.witness_1927"
+      ],
+      "lint_warnings": 0
+    },
+    "VerifiableInferenceCapstone1928": {
+      "stage": 1928,
+      "title": "VERIFIABLE_INFERENCE_CAPSTONE1928",
+      "source": "formal/VerifiableInferenceCapstone1928.lean",
+      "source_sha256": "d7c35463882b1f28d9831dfffc5730795b1aaed4d5cef8b9f3a486ad4b643a1d",
+      "audit_log": "evidence/axioms/VerifiableInferenceCapstone1928.txt",
+      "audit_log_sha256": "a897d689c1905c12e28e5053cd8607b29366d2037ae4b78a44f061a851d5d98f",
+      "audited_declarations": [
+        "VerifiableAI.inference_registry_separation_bridge1928",
+        "VerifiableAI.witness_bridge1928",
+        "VerifiableAI.inference_registry_separation_drop_NEGATIVE",
+        "VerifiableAI.inference_registry_not_supplied_hollow",
+        "VerifiableAI.verifiableInferenceCapstone1928_PARTIAL",
+        "VerifiableAI.execution_not_truth_NEGATIVE",
+        "VerifiableAI.witness_1928"
+      ],
+      "lint_warnings": 0
+    },
+    "AIDataSourceProvenance1929": {
+      "stage": 1929,
+      "title": "AI_DATA_SOURCE_PROVENANCE1929",
+      "source": "formal/AIDataSourceProvenance1929.lean",
+      "source_sha256": "4fc17b48f2cdb856fba3da176ceae1760973c61de94790a49e1926c9fe41221d",
+      "audit_log": "evidence/axioms/AIDataSourceProvenance1929.txt",
+      "audit_log_sha256": "ff6e64eeeb5a7bd5c3e0f81268778f1e76f30492d1bbae15dac7436ca5b6de6d",
+      "audited_declarations": [
+        "VerifiableAI.aiDataSourceProvenance1929_PARTIAL",
+        "VerifiableAI.source_authentication_drop_NEGATIVE",
+        "VerifiableAI.witness_1929"
+      ],
+      "lint_warnings": 0
+    },
+    "DatasetAndCorpusSnapshot1930": {
+      "stage": 1930,
+      "title": "DATASET_AND_CORPUS_SNAPSHOT1930",
+      "source": "formal/DatasetAndCorpusSnapshot1930.lean",
+      "source_sha256": "5d97a56412153b4f610f99e1702db07f573cd32ece2172c5719559c85bacfef8",
+      "audit_log": "evidence/axioms/DatasetAndCorpusSnapshot1930.txt",
+      "audit_log_sha256": "96ea0704e8f0e017574d11eb273cf181194c7155348fc41a38dad808f9ad41d6",
+      "audited_declarations": [
+        "VerifiableAI.datasetAndCorpusSnapshot1930_PARTIAL",
+        "VerifiableAI.snapshot_inclusion_not_authentication_NEGATIVE",
+        "VerifiableAI.witness_1930"
+      ],
+      "lint_warnings": 0
+    },
+    "RetrievalAndCitationTrace1931": {
+      "stage": 1931,
+      "title": "RETRIEVAL_AND_CITATION_TRACE1931",
+      "source": "formal/RetrievalAndCitationTrace1931.lean",
+      "source_sha256": "6a376a75cf45ec4194662bd314100e6c5cb68ce01339a603f61551000a6fcbca",
+      "audit_log": "evidence/axioms/RetrievalAndCitationTrace1931.txt",
+      "audit_log_sha256": "ad626c9bab97598cf760d08bb06a7e398dbfdb81c69b05f15af3302c73dd52d3",
+      "audited_declarations": [
+        "VerifiableAI.retrievalAndCitationTrace1931_PARTIAL",
+        "VerifiableAI.trace_without_snapshot_NEGATIVE",
+        "VerifiableAI.witness_1931"
+      ],
+      "lint_warnings": 0
+    },
+    "ToolExecutionProvenance1932": {
+      "stage": 1932,
+      "title": "TOOL_EXECUTION_PROVENANCE1932",
+      "source": "formal/ToolExecutionProvenance1932.lean",
+      "source_sha256": "14a4699c0e5b070e435b3c776e3842e71cf51c0a4a338534ea1a6b1e6fb0582e",
+      "audit_log": "evidence/axioms/ToolExecutionProvenance1932.txt",
+      "audit_log_sha256": "e31e2bca4f663eb6302f7c9fd914aa3b8bcfb392f65e4911a0eea11fe8f1f5bf",
+      "audited_declarations": [
+        "VerifiableAI.toolExecutionProvenance1932_PARTIAL",
+        "VerifiableAI.tool_record_not_correctness_NEGATIVE",
+        "VerifiableAI.witness_1932"
+      ],
+      "lint_warnings": 0
+    },
+    "ClaimEvidenceGraph1933": {
+      "stage": 1933,
+      "title": "CLAIM_EVIDENCE_GRAPH1933",
+      "source": "formal/ClaimEvidenceGraph1933.lean",
+      "source_sha256": "b54671e41bd72036922df4cab30b822f2898105f4bd8c783e9d28ab346f137f4",
+      "audit_log": "evidence/axioms/ClaimEvidenceGraph1933.txt",
+      "audit_log_sha256": "e5b634699a0a1d5c44e21bfdf5a9ae0416d101851682de2184ac025587b2f31c",
+      "audited_declarations": [
+        "VerifiableAI.claimEvidenceGraph1933_PARTIAL",
+        "VerifiableAI.link_existence_not_support_NEGATIVE",
+        "VerifiableAI.witness_1933"
+      ],
+      "lint_warnings": 0
+    },
+    "CitationIntegrityVsSupport1934": {
+      "stage": 1934,
+      "title": "CITATION_INTEGRITY_VS_SUPPORT1934",
+      "source": "formal/CitationIntegrityVsSupport1934.lean",
+      "source_sha256": "00ff2a05548320c91ac3a94bf641b1fbb93328fb1be33da525a2a0c20b55477c",
+      "audit_log": "evidence/axioms/CitationIntegrityVsSupport1934.txt",
+      "audit_log_sha256": "7307bd25c2e9e298e9c333f4dc0a0f998ccaf8ec1fe9d421f8a6fd4fe40be90a",
+      "audited_declarations": [
+        "VerifiableAI.citationIntegrityVsSupport1934_PARTIAL",
+        "VerifiableAI.integrity_not_support_NEGATIVE",
+        "VerifiableAI.witness_1934"
+      ],
+      "lint_warnings": 0
+    },
+    "ContradictionUncertaintyAndAbstention1935": {
+      "stage": 1935,
+      "title": "CONTRADICTION_UNCERTAINTY_AND_ABSTENTION1935",
+      "source": "formal/ContradictionUncertaintyAndAbstention1935.lean",
+      "source_sha256": "ade05662b13908855cad1fb1fb6af60a05515d3b2e01a7d57a108c025b4b9bce",
+      "audit_log": "evidence/axioms/ContradictionUncertaintyAndAbstention1935.txt",
+      "audit_log_sha256": "5093539a18d2bc2c0c65b93d82ff017f2bc646b360b567f27bae6f9c376ece30",
+      "audited_declarations": [
+        "VerifiableAI.contradictionUncertaintyAndAbstention1935_PARTIAL",
+        "VerifiableAI.contradiction_leg_drop_NEGATIVE",
+        "VerifiableAI.witness_1935"
+      ],
+      "lint_warnings": 0
+    },
+    "EvidenceGroundedOutputCapstone1936": {
+      "stage": 1936,
+      "title": "EVIDENCE_GROUNDED_OUTPUT_CAPSTONE1936",
+      "source": "formal/EvidenceGroundedOutputCapstone1936.lean",
+      "source_sha256": "8ba452a9f1255bb8105c98962aa7f2f75370fb0d5a7959bc191aa9fd2c3caaaf",
+      "audit_log": "evidence/axioms/EvidenceGroundedOutputCapstone1936.txt",
+      "audit_log_sha256": "ca374a720feb6e2d3334e9b77a5ca3a99cdeae8a3c2b9105a1fc0c9ce0f6d852",
+      "audited_declarations": [
+        "VerifiableAI.evidence_gate_join1936_PARTIAL",
+        "VerifiableAI.witness_join1936",
+        "VerifiableAI.evidence_gate_join_drop_NEGATIVE",
+        "VerifiableAI.evidence_gate_join_not_supplied_hollow",
+        "VerifiableAI.evidenceGroundedOutputCapstone1936_PARTIAL",
+        "VerifiableAI.evidence_trail_not_truth_NEGATIVE",
+        "VerifiableAI.witness_1936"
+      ],
+      "lint_warnings": 0
+    },
+    "TrainingDataLineage1937": {
+      "stage": 1937,
+      "title": "TRAINING_DATA_LINEAGE1937",
+      "source": "formal/TrainingDataLineage1937.lean",
+      "source_sha256": "9204c7635b20ac3f8db5329bbeb4f3079a3e9a417d344bdcd074728a159367f1",
+      "audit_log": "evidence/axioms/TrainingDataLineage1937.txt",
+      "audit_log_sha256": "ca9f52bd9517bc43998af28e05528a60d26534eb2070f0e012c36df204c1ccf2",
+      "audited_declarations": [
+        "VerifiableAI.trainingDataLineage1937_PARTIAL",
+        "VerifiableAI.lineage_declaration_not_verification_NEGATIVE",
+        "VerifiableAI.witness_1937"
+      ],
+      "lint_warnings": 0
+    },
+    "TrainingProcessAttestation1938": {
+      "stage": 1938,
+      "title": "TRAINING_PROCESS_ATTESTATION1938",
+      "source": "formal/TrainingProcessAttestation1938.lean",
+      "source_sha256": "b278faf92f73444a1ce2b30a3d1dd37033d7b16c7bd8ac422e1fb46ddc5f54a8",
+      "audit_log": "evidence/axioms/TrainingProcessAttestation1938.txt",
+      "audit_log_sha256": "63f8b8349c8a75f4b71643ec6182c44f4679dcb3b88e27dbc19b3c1f762aaf41",
+      "audited_declarations": [
+        "VerifiableAI.trainingProcessAttestation1938_PARTIAL",
+        "VerifiableAI.training_attestation_not_correctness_NEGATIVE",
+        "VerifiableAI.witness_1938"
+      ],
+      "lint_warnings": 0
+    },
+    "EvaluationIntegrity1939": {
+      "stage": 1939,
+      "title": "EVALUATION_INTEGRITY1939",
+      "source": "formal/EvaluationIntegrity1939.lean",
+      "source_sha256": "ba3f1a030514cdd974ee2b4cc6558f3bd4708944a0729002d4c1043f3e5d85fb",
+      "audit_log": "evidence/axioms/EvaluationIntegrity1939.txt",
+      "audit_log_sha256": "606d41a902c9448805f8f297dde6255015c9a83defeec4dc7e5a0ef95ae8d7c7",
+      "audited_declarations": [
+        "VerifiableAI.evaluationIntegrity1939_PARTIAL",
+        "VerifiableAI.declared_metric_not_integrity_NEGATIVE",
+        "VerifiableAI.witness_1939"
+      ],
+      "lint_warnings": 0
+    },
+    "ModelRoutingAndSelectionProof1940": {
+      "stage": 1940,
+      "title": "MODEL_ROUTING_AND_SELECTION_PROOF1940",
+      "source": "formal/ModelRoutingAndSelectionProof1940.lean",
+      "source_sha256": "2c7144e0e19d7ba07476aa3c1b003564a5f446c2f86e4ee928317d1741b9f8cc",
+      "audit_log": "evidence/axioms/ModelRoutingAndSelectionProof1940.txt",
+      "audit_log_sha256": "d86a36969ad965569fbc5f9257969f1bc41722dade4ea292cef2045b647520a7",
+      "audited_declarations": [
+        "VerifiableAI.modelRoutingAndSelectionProof1940_PARTIAL",
+        "VerifiableAI.family_only_routing_NEGATIVE",
+        "VerifiableAI.witness_1940"
+      ],
+      "lint_warnings": 0
+    },
+    "StochasticExecutionSemantics1941": {
+      "stage": 1941,
+      "title": "STOCHASTIC_EXECUTION_SEMANTICS1941",
+      "source": "formal/StochasticExecutionSemantics1941.lean",
+      "source_sha256": "1db0b5e00e6e09fa4a54f57a79cb9fd007d15edebf61d2590d603f7583307095",
+      "audit_log": "evidence/axioms/StochasticExecutionSemantics1941.txt",
+      "audit_log_sha256": "28e3c71f1c1de68b937cf686b9caa40af6d178509f044d7671247a7b8f42be91",
+      "audited_declarations": [
+        "VerifiableAI.stochasticExecutionSemantics1941_PARTIAL",
+        "VerifiableAI.seed_leg_drop_NEGATIVE",
+        "VerifiableAI.witness_1941"
+      ],
+      "lint_warnings": 0
+    },
+    "RuntimeAndCompilerAssurance1942": {
+      "stage": 1942,
+      "title": "RUNTIME_AND_COMPILER_ASSURANCE1942",
+      "source": "formal/RuntimeAndCompilerAssurance1942.lean",
+      "source_sha256": "55d4126da557bb2d4ecd4db2287e8bc7d7446c9206c2ea693379b494889d2b6f",
+      "audit_log": "evidence/axioms/RuntimeAndCompilerAssurance1942.txt",
+      "audit_log_sha256": "934bd9a4656c55d7ab7e6955426c27404dd58d7b7cc2089d13d0bcaed0361aec",
+      "audited_declarations": [
+        "VerifiableAI.runtimeAndCompilerAssurance1942_PARTIAL",
+        "VerifiableAI.specification_not_implementation_NEGATIVE",
+        "VerifiableAI.witness_1942"
+      ],
+      "lint_warnings": 0
+    },
+    "PostHocAndOnlineProofSemantics1943": {
+      "stage": 1943,
+      "title": "POST_HOC_AND_ONLINE_PROOF_SEMANTICS1943",
+      "source": "formal/PostHocAndOnlineProofSemantics1943.lean",
+      "source_sha256": "61670e01cccdc81935dd0b2fa0bcd1a37f502e8f8f1f78d4dd82cc805a67e84f",
+      "audit_log": "evidence/axioms/PostHocAndOnlineProofSemantics1943.txt",
+      "audit_log_sha256": "0fd95e1c89f87ee9868661f9a0f7697890828c4b2eafc1bc5e2784fb8c971304",
+      "audited_declarations": [
+        "VerifiableAI.postHocAndOnlineProofSemantics1943_PARTIAL",
+        "VerifiableAI.posthoc_not_online_NEGATIVE",
+        "VerifiableAI.witness_1943"
+      ],
+      "lint_warnings": 0
+    },
+    "AIExecutionCertificateCapstone1944": {
+      "stage": 1944,
+      "title": "AI_EXECUTION_CERTIFICATE_CAPSTONE1944",
+      "source": "formal/AIExecutionCertificateCapstone1944.lean",
+      "source_sha256": "5722f7e94cfe74add6e90e267d17f9c652b04765e58b92ae0ecdf82fcf892c89",
+      "audit_log": "evidence/axioms/AIExecutionCertificateCapstone1944.txt",
+      "audit_log_sha256": "3b642450861ac50ef48d3036bbfb90c725c042c424892f9b53badd80898a2dd0",
+      "audited_declarations": [
+        "VerifiableAI.aiExecutionCertificateCapstone1944_PARTIAL",
+        "VerifiableAI.certificate_not_assurance_not_truth_NEGATIVE",
+        "VerifiableAI.witness_1944"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivacyByDefault1945": {
+      "stage": 1945,
+      "title": "PRIVACY_BY_DEFAULT1945",
+      "source": "formal/PrivacyByDefault1945.lean",
+      "source_sha256": "522a31c641d91e858c027e29d2dc4f6ef921c5f224062fda4b62c3a46125073c",
+      "audit_log": "evidence/axioms/PrivacyByDefault1945.txt",
+      "audit_log_sha256": "392228ae4cf06056050ace9e896a9963a3fd73dcf7ef5cff99802345519a4992",
+      "audited_declarations": [
+        "PrivacyConstitution.privacyByDefault1945_PARTIAL",
+        "PrivacyConstitution.nondefault_disclosure_NEGATIVE",
+        "PrivacyConstitution.witness_1945"
+      ],
+      "lint_warnings": 0
+    },
+    "PurposeLimitedProcessing1946": {
+      "stage": 1946,
+      "title": "PURPOSE_LIMITED_PROCESSING1946",
+      "source": "formal/PurposeLimitedProcessing1946.lean",
+      "source_sha256": "ee6834249d938617b473cdca68539359d22ab816577eb1adaf8111c93ff68c1a",
+      "audit_log": "evidence/axioms/PurposeLimitedProcessing1946.txt",
+      "audit_log_sha256": "0ce82d3651f723b1a539447a37c536b88378188a063d907315a894d8777a7a4a",
+      "audited_declarations": [
+        "PrivacyConstitution.purposeLimitedProcessing1946_PARTIAL",
+        "PrivacyConstitution.cross_purpose_processing_NEGATIVE",
+        "PrivacyConstitution.witness_1946"
+      ],
+      "lint_warnings": 0
+    },
+    "NoUniversalPersonalProfile1947": {
+      "stage": 1947,
+      "title": "NO_UNIVERSAL_PERSONAL_PROFILE1947",
+      "source": "formal/NoUniversalPersonalProfile1947.lean",
+      "source_sha256": "37db824253cd90c2e91f40433159367615467c82b634aee06fa49379d0567098",
+      "audit_log": "evidence/axioms/NoUniversalPersonalProfile1947.txt",
+      "audit_log_sha256": "5a7f14d8454f92f4dbe3ab279f44fc1010892ad1202141f1980be3f4916063b8",
+      "audited_declarations": [
+        "PrivacyConstitution.scope_pairwise_bridge1947",
+        "PrivacyConstitution.witness_bridge1947",
+        "PrivacyConstitution.scope_pairwise_drop_NEGATIVE",
+        "PrivacyConstitution.scope_pairwise_not_supplied_hollow",
+        "PrivacyConstitution.noUniversalPersonalProfile1947_PARTIAL",
+        "PrivacyConstitution.universal_profile_NEGATIVE",
+        "PrivacyConstitution.witness_1947"
+      ],
+      "lint_warnings": 0
+    },
+    "AntiCoerciveDisclosure1948": {
+      "stage": 1948,
+      "title": "ANTI_COERCIVE_DISCLOSURE1948",
+      "source": "formal/AntiCoerciveDisclosure1948.lean",
+      "source_sha256": "36e4633f194e6bfc06ae7ae862f256edb516a896c662611164c81fa8311fb885",
+      "audit_log": "evidence/axioms/AntiCoerciveDisclosure1948.txt",
+      "audit_log_sha256": "047abdff7fe1317e3869446f5747c679232c261f62e873870750b752e65a2f82",
+      "audited_declarations": [
+        "PrivacyConstitution.antiCoerciveDisclosure1948_PARTIAL",
+        "PrivacyConstitution.coercive_demand_NEGATIVE",
+        "PrivacyConstitution.witness_1948"
+      ],
+      "lint_warnings": 0
+    },
+    "HumanReviewForAdverseDecisions1949": {
+      "stage": 1949,
+      "title": "HUMAN_REVIEW_FOR_ADVERSE_DECISIONS1949",
+      "source": "formal/HumanReviewForAdverseDecisions1949.lean",
+      "source_sha256": "12479dad4ab72ba15839bb78f355f8532cc683cd503aec6b4c808b22e078f33b",
+      "audit_log": "evidence/axioms/HumanReviewForAdverseDecisions1949.txt",
+      "audit_log_sha256": "75b410fb2ba8d665765381f05471c3e0cf1d96c9714154e2d571c167fb82b47b",
+      "audited_declarations": [
+        "PrivacyConstitution.humanReviewForAdverseDecisions1949_PARTIAL",
+        "PrivacyConstitution.nominal_review_NEGATIVE",
+        "PrivacyConstitution.witness_1949"
+      ],
+      "lint_warnings": 0
+    },
+    "IndependentVerificationAndAudit1950": {
+      "stage": 1950,
+      "title": "INDEPENDENT_VERIFICATION_AND_AUDIT1950",
+      "source": "formal/IndependentVerificationAndAudit1950.lean",
+      "source_sha256": "7d2acbef5b31d61eb03e7c8bdcb2fac1065b73fd703e26ee99ec6821f2c6bb31",
+      "audit_log": "evidence/axioms/IndependentVerificationAndAudit1950.txt",
+      "audit_log_sha256": "5ef912c6a037da9c818828417ad0db15b414c759a2e64c79d47487c6176e0457",
+      "audited_declarations": [
+        "PrivacyConstitution.independentVerificationAndAudit1950_PARTIAL",
+        "PrivacyConstitution.self_audit_NEGATIVE",
+        "PrivacyConstitution.witness_1950"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalPrivacyViability1951": {
+      "stage": 1951,
+      "title": "INSTITUTIONAL_PRIVACY_VIABILITY1951",
+      "source": "formal/InstitutionalPrivacyViability1951.lean",
+      "source_sha256": "11c2b23505db2a6f6c61104815762211bb2c9122da3dbe2ede03faf9cb053f3a",
+      "audit_log": "evidence/axioms/InstitutionalPrivacyViability1951.txt",
+      "audit_log_sha256": "3fa3e4369ce91cacdfaa9d49cd92c321f190fc83db622ac8bf03bc1a0c02b2e0",
+      "audited_declarations": [
+        "PrivacyConstitution.institutionalPrivacyViability1951_PARTIAL",
+        "PrivacyConstitution.idle_breaks_privacy_viability_NEGATIVE",
+        "PrivacyConstitution.witness_1951"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivacyConstitutionCapstone1952": {
+      "stage": 1952,
+      "title": "PRIVACY_CONSTITUTION_CAPSTONE1952",
+      "source": "formal/PrivacyConstitutionCapstone1952.lean",
+      "source_sha256": "a1bef7300357001f50ed868c671d4e916c2e75f59f6225aaad90a6cafe984acc",
+      "audit_log": "evidence/axioms/PrivacyConstitutionCapstone1952.txt",
+      "audit_log_sha256": "c4ec0608a6cc04f11633512db861e40cfbc39b520ef3405ac8ad8f9e979e999a",
+      "audited_declarations": [
+        "PrivacyConstitution.witness_waveV_bridge1952",
+        "PrivacyConstitution.constitution_waveV_drop_NEGATIVE",
+        "PrivacyConstitution.constitution_waveV_not_supplied_hollow",
+        "PrivacyConstitution.privacyConstitutionCapstone1952_PARTIAL",
+        "PrivacyConstitution.constitution_leg_drop_NEGATIVE",
+        "PrivacyConstitution.witness_1952"
+      ],
+      "lint_warnings": 0
+    },
+    "AssetProvenanceCredential1953": {
+      "stage": 1953,
+      "title": "ASSET_PROVENANCE_CREDENTIAL1953",
+      "source": "formal/AssetProvenanceCredential1953.lean",
+      "source_sha256": "93f81dc9434878d93aafb101fc088d929281f4608453b182ed5894a53b05ea0e",
+      "audit_log": "evidence/axioms/AssetProvenanceCredential1953.txt",
+      "audit_log_sha256": "2c613d98b2119cc145448e405fcbeb0384bd5b47da4a4fbee613c70ae514d4bb",
+      "audited_declarations": [
+        "Stage1953.accepted_spec",
+        "Stage1953.witness_headline",
+        "Stage1953.unauthorised_NEGATIVE",
+        "Stage1953.truth_gap_NEGATIVE",
+        "Stage1953.accepted_bridge",
+        "Stage1953.bridge_witness_1953",
+        "Stage1953.bridge_revoked_NEGATIVE",
+        "Stage1953.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivateOwnershipProof1954": {
+      "stage": 1954,
+      "title": "PRIVATE_OWNERSHIP_PROOF1954",
+      "source": "formal/PrivateOwnershipProof1954.lean",
+      "source_sha256": "b394c16b0818d495c26d60b0507a895c2bca14255ac7d697ca78261911a16a96",
+      "audit_log": "evidence/axioms/PrivateOwnershipProof1954.txt",
+      "audit_log_sha256": "9cf31f0c46c46ee74ac43ae0cb40669c4debaa6bada5876e4a5db7eb434e8ad4",
+      "audited_declarations": [
+        "Stage1954.proof_spec",
+        "Stage1954.view_portfolio_independent",
+        "Stage1954.witness_headline",
+        "Stage1954.below_threshold_NEGATIVE",
+        "Stage1954.valid_range_bridge",
+        "Stage1954.bridge_witness_1954",
+        "Stage1954.bridge_below_threshold_NEGATIVE",
+        "Stage1954.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CollateralEligibilityProof1955": {
+      "stage": 1955,
+      "title": "COLLATERAL_ELIGIBILITY_PROOF1955",
+      "source": "formal/CollateralEligibilityProof1955.lean",
+      "source_sha256": "c6d28fe0d5438c55e1a28c9cdb3ef0cc53460dece2d6ba924d0004dfc93a1f96",
+      "audit_log": "evidence/axioms/CollateralEligibilityProof1955.txt",
+      "audit_log_sha256": "71c30d860fada727253e5d81f4379fc315e8e5c185c6a09fdb36a5e0f840c2fa",
+      "audited_declarations": [
+        "Stage1955.eligible_spec",
+        "Stage1955.witness_headline",
+        "Stage1955.encumbered_NEGATIVE",
+        "Stage1955.eligible_predicate_bridge",
+        "Stage1955.bridge_witness_1955",
+        "Stage1955.bridge_encumbered_NEGATIVE",
+        "Stage1955.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IncomeAndCapacityProof1956": {
+      "stage": 1956,
+      "title": "INCOME_AND_CAPACITY_PROOF1956",
+      "source": "formal/IncomeAndCapacityProof1956.lean",
+      "source_sha256": "358da86417fe5762ac88ea64ce8c04095283327d9f48c10318a15089dfd42473",
+      "audit_log": "evidence/axioms/IncomeAndCapacityProof1956.txt",
+      "audit_log_sha256": "fb14551b9465341909ed3b1ad09c603b104ebe033a0c0c08f448c6058d3a41ce",
+      "audited_declarations": [
+        "Stage1956.capacity_spec",
+        "Stage1956.view_income_independent",
+        "Stage1956.witness_headline",
+        "Stage1956.obligations_NEGATIVE",
+        "Stage1956.capacity_range_bridge",
+        "Stage1956.bridge_witness_1956",
+        "Stage1956.bridge_obligations_NEGATIVE",
+        "Stage1956.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "VersionedContractComplianceProof1957": {
+      "stage": 1957,
+      "title": "VERSIONED_CONTRACT_COMPLIANCE_PROOF1957",
+      "source": "formal/VersionedContractComplianceProof1957.lean",
+      "source_sha256": "53d7381312296223b1430bb3739793aea15a382c66540a7692ca1308fede7118",
+      "audit_log": "evidence/axioms/VersionedContractComplianceProof1957.txt",
+      "audit_log_sha256": "a4b503b64ac67376da8a3a4b0105728b36f13f841ea17a73c0ad37e20f8790d1",
+      "audited_declarations": [
+        "Stage1957.compliant_spec",
+        "Stage1957.witness_headline",
+        "Stage1957.universal_acceptance_NEGATIVE",
+        "Stage1957.compliant_exact_version_bridge",
+        "Stage1957.bridge_witness_1957",
+        "Stage1957.bridge_version_mismatch_NEGATIVE",
+        "Stage1957.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "MilestoneEvidenceAndPayment1958": {
+      "stage": 1958,
+      "title": "MILESTONE_EVIDENCE_AND_PAYMENT1958",
+      "source": "formal/MilestoneEvidenceAndPayment1958.lean",
+      "source_sha256": "2c3b29df9e7c198f63ae2ad927946d665ea4c7c23b8d0da745a471e9d1739a7a",
+      "audit_log": "evidence/axioms/MilestoneEvidenceAndPayment1958.txt",
+      "audit_log_sha256": "38c4358ed6a185d25078362b8340878b8b53c8e66fc569c9bd3964c6628d9204",
+      "audited_declarations": [
+        "Stage1958.payment_spec",
+        "Stage1958.esc_triggered_payment",
+        "Stage1958.witness_headline",
+        "Stage1958.unverified_NEGATIVE",
+        "Stage1958.payment_exact_version_bridge",
+        "Stage1958.bridge_witness_1958",
+        "Stage1958.bridge_unverified_NEGATIVE",
+        "Stage1958.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ESCPrivacyPreservingTransaction1959": {
+      "stage": 1959,
+      "title": "ESC_PRIVACY_PRESERVING_TRANSACTION1959",
+      "source": "formal/ESCPrivacyPreservingTransaction1959.lean",
+      "source_sha256": "9234650170feb44e50b73bb8f4bd7e9de07df0c84f41e7318d6dd5e225801541",
+      "audit_log": "evidence/axioms/ESCPrivacyPreservingTransaction1959.txt",
+      "audit_log_sha256": "7b0b0864e14b489b6e631839a1603818be0983e4a248abc5b78dbde780490834",
+      "audited_declarations": [
+        "Stage1959.executed_spec",
+        "Stage1959.settlement_bridge",
+        "Stage1959.witness_headline",
+        "Stage1959.unrecognised_NEGATIVE",
+        "Stage1959.executed_gate_bridge",
+        "Stage1959.bridge_witness_1959",
+        "Stage1959.bridge_unrecognised_NEGATIVE",
+        "Stage1959.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PrivacyPreservingProductiveFinanceCapstone1960": {
+      "stage": 1960,
+      "title": "PRIVACY_PRESERVING_PRODUCTIVE_FINANCE_CAPSTONE1960",
+      "source": "formal/PrivacyPreservingProductiveFinanceCapstone1960.lean",
+      "source_sha256": "efe76e30eca8d81a9f420318d08357ea536be66c106772a2927ab6218429a31a",
+      "audit_log": "evidence/axioms/PrivacyPreservingProductiveFinanceCapstone1960.txt",
+      "audit_log_sha256": "b88b079e49f77eeb75fde0d3b75f9036309ce23dcc91d83d915f44c836f6fe93",
+      "audited_declarations": [
+        "Stage1960.capstone_spec",
+        "Stage1960.capstone_privacy_views",
+        "Stage1960.witness_headline",
+        "Stage1960.replay_context_NEGATIVE",
+        "Stage1960.capstone_constitution_bridge",
+        "Stage1960.bridge_witness_1960",
+        "Stage1960.bridge_replay_NEGATIVE",
+        "Stage1960.bridge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerObjectOntology1961": {
+      "stage": 1961,
+      "title": "POWER_OBJECT_ONTOLOGY1961",
+      "source": "formal/PowerObjectOntology1961.lean",
+      "source_sha256": "f2225f3fb1e092feee8a1daa6e9cd3cb08bc311cd05d58f04ebeeea428f11f5d",
+      "audit_log": "evidence/axioms/PowerObjectOntology1961.txt",
+      "audit_log_sha256": "94c90ff99a06fe4ff659abb591364bf78b17e8362dbcebcc782dbde06cd871af",
+      "audited_declarations": [
+        "PowerArchitecture.power_object_ontology1961_PARTIAL",
+        "PowerArchitecture.kind_separation_drop_NEGATIVE",
+        "PowerArchitecture.witness_1961"
+      ],
+      "lint_warnings": 0
+    },
+    "ActorCollectiveAgency1962": {
+      "stage": 1962,
+      "title": "ACTOR_COLLECTIVE_AGENCY1962",
+      "source": "formal/ActorCollectiveAgency1962.lean",
+      "source_sha256": "7eba3cb3610a30ca49e331646f83563750958d02ce51539a90830b5d53384393",
+      "audit_log": "evidence/axioms/ActorCollectiveAgency1962.txt",
+      "audit_log_sha256": "50d264e64d06cd063ecfdddee4d55acef36be2457547530b73c75da828685b5e",
+      "audited_declarations": [
+        "PowerArchitecture.actor_collective_agency1962_PARTIAL",
+        "PowerArchitecture.kind_drop_NEGATIVE",
+        "PowerArchitecture.witness_1962"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerTargetAndDomain1963": {
+      "stage": 1963,
+      "title": "POWER_TARGET_AND_DOMAIN1963",
+      "source": "formal/PowerTargetAndDomain1963.lean",
+      "source_sha256": "ad0cd648e2337f38bb0883427dab758ad4506b4e55d7a408669368d3b96c795e",
+      "audit_log": "evidence/axioms/PowerTargetAndDomain1963.txt",
+      "audit_log_sha256": "22cdf6b6e13b4803dfd257fc795b3039897f79b54ae5deb478d3b501a7089df4",
+      "audited_declarations": [
+        "PowerArchitecture.power_target_domain1963_PARTIAL",
+        "PowerArchitecture.domain_drop_NEGATIVE",
+        "PowerArchitecture.witness_1963"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerResourceAuthorityCapability1964": {
+      "stage": 1964,
+      "title": "POWER_RESOURCE_AUTHORITY_CAPABILITY1964",
+      "source": "formal/PowerResourceAuthorityCapability1964.lean",
+      "source_sha256": "9f263187b38e2f3bb4be6fcfa22799b502e9e7e22e257e55f76de7f4e5d97dc3",
+      "audit_log": "evidence/axioms/PowerResourceAuthorityCapability1964.txt",
+      "audit_log_sha256": "c82e08543144f185afb7c14db416116b682ca3107318400f84b9bd826bd387cf",
+      "audited_declarations": [
+        "PowerArchitecture.resource_authority_capability1964_PARTIAL",
+        "PowerArchitecture.resource_not_authority_NEGATIVE",
+        "PowerArchitecture.witness_1964"
+      ],
+      "lint_warnings": 0
+    },
+    "LatentPowerAndExercise1965": {
+      "stage": 1965,
+      "title": "LATENT_POWER_AND_EXERCISE1965",
+      "source": "formal/LatentPowerAndExercise1965.lean",
+      "source_sha256": "1a7a3a9baccc322cc86e1d4257c28680f61098688d2dc48daabd0ea939d5a0d2",
+      "audit_log": "evidence/axioms/LatentPowerAndExercise1965.txt",
+      "audit_log_sha256": "6c94eb3826b6c247975454bf57acd6bcd1836840434eebaf2d3c9e371992086d",
+      "audited_declarations": [
+        "PowerArchitecture.latent_exercise1965_PARTIAL",
+        "PowerArchitecture.latent_not_exercise_NEGATIVE",
+        "PowerArchitecture.witness_1965"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerEffectCounterfactual1966": {
+      "stage": 1966,
+      "title": "POWER_EFFECT_COUNTERFACTUAL1966",
+      "source": "formal/PowerEffectCounterfactual1966.lean",
+      "source_sha256": "eadeae94a30e9e5509d815fe9a0c2d370d9ec9e3559248afeca00fe558ca0205",
+      "audit_log": "evidence/axioms/PowerEffectCounterfactual1966.txt",
+      "audit_log_sha256": "8c811902cfe89e52d1c889ff1aaa2c2c13d954378efa8892f591c01e18457c50",
+      "audited_declarations": [
+        "PowerArchitecture.power_effect_counterfactual1966_PARTIAL",
+        "PowerArchitecture.influence_not_transitive",
+        "PowerArchitecture.baseline_drop_NEGATIVE",
+        "PowerArchitecture.witness_1966"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerModeSemantics1967": {
+      "stage": 1967,
+      "title": "POWER_MODE_SEMANTICS1967",
+      "source": "formal/PowerModeSemantics1967.lean",
+      "source_sha256": "5fdef7318207056c9c41f6f0e1baa86525e9df6e9165e35179673f704078b553",
+      "audit_log": "evidence/axioms/PowerModeSemantics1967.txt",
+      "audit_log_sha256": "53c6ceb18bc082c409ca0feb13789c029b47ca6814843192c6cac38f8fe0c950",
+      "audited_declarations": [
+        "PowerArchitecture.power_mode_semantics1967_PARTIAL",
+        "PowerArchitecture.mode_implication_NEGATIVE",
+        "PowerArchitecture.witness_1967"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerTaxonomyCapstone1968": {
+      "stage": 1968,
+      "title": "POWER_TAXONOMY_CAPSTONE1968",
+      "source": "formal/PowerTaxonomyCapstone1968.lean",
+      "source_sha256": "bf9341ebee5528cda488e4aee254f55f284cbb7b89409989579d985c3c26171a",
+      "audit_log": "evidence/axioms/PowerTaxonomyCapstone1968.txt",
+      "audit_log_sha256": "47b00c86f2880f25190b801c1c3c2ffb239e0590321a17e024dd248ceaf1ebb8",
+      "audited_declarations": [
+        "PowerArchitecture.power_taxonomy_capstone1968_PARTIAL",
+        "PowerArchitecture.taxonomy_partition_NEGATIVE",
+        "PowerArchitecture.witness_1968"
+      ],
+      "lint_warnings": 0
+    },
+    "ProductivePower1969": {
+      "stage": 1969,
+      "title": "PRODUCTIVE_POWER1969",
+      "source": "formal/ProductivePower1969.lean",
+      "source_sha256": "3d4c169d774b009a9e1729bed2c9e80a63688bdcc28c8fbe6d34be9daf91c3ab",
+      "audit_log": "evidence/axioms/ProductivePower1969.txt",
+      "audit_log_sha256": "a71f0766e34329dde14461be1748dfe942823bd73a8555979228084d8f48ac50",
+      "audited_declarations": [
+        "MaterialPower.taxonomy1968_bridge_witness",
+        "MaterialPower.taxonomy1968_bridge_leg_drop_NEGATIVE",
+        "MaterialPower.taxonomy1968_bridge_not_supplied_hollow",
+        "MaterialPower.productivePower1969_PARTIAL",
+        "MaterialPower.essential_input_removed_NEGATIVE",
+        "MaterialPower.witness_1969"
+      ],
+      "lint_warnings": 0
+    },
+    "OwnershipPower1970": {
+      "stage": 1970,
+      "title": "OWNERSHIP_POWER1970",
+      "source": "formal/OwnershipPower1970.lean",
+      "source_sha256": "52f6aadbb67106c5f99f6b7f7665c471de200fbc3840f482067854e710420507",
+      "audit_log": "evidence/axioms/OwnershipPower1970.txt",
+      "audit_log_sha256": "ae3edb9ec5b140dd699b083a3658144d4d4e69c55f15c9c12a8ed95f1a7e0b3a",
+      "audited_declarations": [
+        "MaterialPower.ownershipPower1970_PARTIAL",
+        "MaterialPower.income_without_control_NEGATIVE",
+        "MaterialPower.witness_1970"
+      ],
+      "lint_warnings": 0
+    },
+    "FinancialPower1971": {
+      "stage": 1971,
+      "title": "FINANCIAL_POWER1971",
+      "source": "formal/FinancialPower1971.lean",
+      "source_sha256": "2e3018f85ab6add995928cdb240200589d7121a24b3136e17c7a8dfb0e39c55d",
+      "audit_log": "evidence/axioms/FinancialPower1971.txt",
+      "audit_log_sha256": "7c2c72c70c9c6b4dfe669baecd0dd8375c76017bfd2732d32b851652ee716d25",
+      "audited_declarations": [
+        "MaterialPower.financialPower1971_PARTIAL",
+        "MaterialPower.ownership_not_credit_access_NEGATIVE",
+        "MaterialPower.witness_1971"
+      ],
+      "lint_warnings": 0
+    },
+    "InfrastructuralPower1972": {
+      "stage": 1972,
+      "title": "INFRASTRUCTURAL_POWER1972",
+      "source": "formal/InfrastructuralPower1972.lean",
+      "source_sha256": "9e15fd639b99c67913beb99173d2cd395f86200146a9aade89067aca8c7bada5",
+      "audit_log": "evidence/axioms/InfrastructuralPower1972.txt",
+      "audit_log_sha256": "2c85be8a02a53c52c96596be88420e5b6678d5e405151fb0010c00cf82577958",
+      "audited_declarations": [
+        "MaterialPower.infrastructuralPower1972_PARTIAL",
+        "MaterialPower.access_removed_NEGATIVE",
+        "MaterialPower.witness_1972"
+      ],
+      "lint_warnings": 0
+    },
+    "MaterialDependency1973": {
+      "stage": 1973,
+      "title": "MATERIAL_DEPENDENCY1973",
+      "source": "formal/MaterialDependency1973.lean",
+      "source_sha256": "92d05eeb41de4b5af94094adb18d9da355260c8ee313dcd11eb671a70e7012f0",
+      "audit_log": "evidence/axioms/MaterialDependency1973.txt",
+      "audit_log_sha256": "3ff08b8c40785fa157b21f50d8f4bf6393e8766afa395d5ce27e00bdb89b0998",
+      "audited_declarations": [
+        "MaterialPower.materialDependency1973_PARTIAL",
+        "MaterialPower.alternative_breaks_criticality_NEGATIVE",
+        "MaterialPower.witness_1973"
+      ],
+      "lint_warnings": 0
+    },
+    "ControlRightsVsTitle1974": {
+      "stage": 1974,
+      "title": "CONTROL_RIGHTS_VS_TITLE1974",
+      "source": "formal/ControlRightsVsTitle1974.lean",
+      "source_sha256": "9bfd5234e3d8ee9a6b9879a36a7c7175ad650d1157f584bddb66b1fa8810f996",
+      "audit_log": "evidence/axioms/ControlRightsVsTitle1974.txt",
+      "audit_log_sha256": "259583f8da8c89d24e82257ed6b420fa34ca1f34dea4806486256e163ca845c0",
+      "audited_declarations": [
+        "MaterialPower.ownership_not_equivalent_effective_control1974_PARTIAL",
+        "MaterialPower.title_operation_veto_NEGATIVE",
+        "MaterialPower.witness_1974"
+      ],
+      "lint_warnings": 0
+    },
+    "MaterialPowerConversion1975": {
+      "stage": 1975,
+      "title": "MATERIAL_POWER_CONVERSION1975",
+      "source": "formal/MaterialPowerConversion1975.lean",
+      "source_sha256": "ca7a3f4d41e0d563b679d29f25390b78a0a0f30846cd8806f2e68aa4f065856d",
+      "audit_log": "evidence/axioms/MaterialPowerConversion1975.txt",
+      "audit_log_sha256": "c2fae0409ac3997b236bc84bcfe633796130fde45abde77ad6584ec92b6d4367",
+      "audited_declarations": [
+        "MaterialPower.materialPowerConversion1975_PARTIAL",
+        "MaterialPower.conversion_condition_dropped_NEGATIVE",
+        "MaterialPower.witness_1975"
+      ],
+      "lint_warnings": 0
+    },
+    "MaterialPowerCapstone1976": {
+      "stage": 1976,
+      "title": "MATERIAL_POWER_CAPSTONE1976",
+      "source": "formal/MaterialPowerCapstone1976.lean",
+      "source_sha256": "94e2df9a97fb7155fc17be75ef5f0c76522dd448d6df71dfc64de072e9cfd5cc",
+      "audit_log": "evidence/axioms/MaterialPowerCapstone1976.txt",
+      "audit_log_sha256": "fd972c3073fdfc282748cd06eb4a23455150506060a5afb48bbec09165263a4f",
+      "audited_declarations": [
+        "MaterialPower.materialPowerCapstone1976_PARTIAL",
+        "MaterialPower.capstone_alternative_leg_drop_NEGATIVE",
+        "MaterialPower.witness_1976"
+      ],
+      "lint_warnings": 0
+    },
+    "ObservationalPower1977": {
+      "stage": 1977,
+      "title": "OBSERVATIONAL_POWER1977",
+      "source": "formal/ObservationalPower1977.lean",
+      "source_sha256": "31e0e5a4ab9de8c6968c6de5582ce1e6f7090b02f0d8d4e75f963aced7fe4bc5",
+      "audit_log": "evidence/axioms/ObservationalPower1977.txt",
+      "audit_log_sha256": "550d0020baad3ef4b4c3cc0b67a548d05c37fd9b8665b3cbed15f125936ce69f",
+      "audited_declarations": [
+        "EpistemicPower.taxonomy1968_observational_bridge_witness",
+        "EpistemicPower.taxonomy1968_observational_bridge_NEGATIVE",
+        "EpistemicPower.taxonomy1968_observational_bridge_hollow",
+        "EpistemicPower.observationalPower1977_PARTIAL",
+        "EpistemicPower.witness_1977",
+        "EpistemicPower.no_observation_infrastructure_NEGATIVE",
+        "EpistemicPower.observation_not_existence_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "DataAccessAndSurveillance1978": {
+      "stage": 1978,
+      "title": "DATA_ACCESS_AND_SURVEILLANCE1978",
+      "source": "formal/DataAccessAndSurveillance1978.lean",
+      "source_sha256": "f78d36d86a745ea7e15aed2e881d7f90c41ce5ae5fb0dbe9c59ffc1d78b178da",
+      "audit_log": "evidence/axioms/DataAccessAndSurveillance1978.txt",
+      "audit_log_sha256": "2e282dbf967ae07e752a79a1e8dd349c1ce174d8e2eadb39097aa70b88acc476",
+      "audited_declarations": [
+        "EpistemicPower.dataAccessAndSurveillance1978_PARTIAL",
+        "EpistemicPower.witness_1978",
+        "EpistemicPower.surveillance_boundary_drop_NEGATIVE",
+        "EpistemicPower.visibility_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "EpistemicAuthority1979": {
+      "stage": 1979,
+      "title": "EPISTEMIC_AUTHORITY1979",
+      "source": "formal/EpistemicAuthority1979.lean",
+      "source_sha256": "404de4057aba0289e02341507db5f5f204dbc043885058d9e29f245a3d2f3c59",
+      "audit_log": "evidence/axioms/EpistemicAuthority1979.txt",
+      "audit_log_sha256": "f57e0d8b82165e163d887daa8ca50b79a22769cdca6ba35a4c72194eb8e9d40e",
+      "audited_declarations": [
+        "EpistemicPower.epistemicAuthority1979_PARTIAL",
+        "EpistemicPower.witness_1979",
+        "EpistemicPower.rulebook_drop_NEGATIVE",
+        "EpistemicPower.credibility_not_truth_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ClassificationPower1980": {
+      "stage": 1980,
+      "title": "CLASSIFICATION_POWER1980",
+      "source": "formal/ClassificationPower1980.lean",
+      "source_sha256": "4a3e1f9db7e2f7e61f913d0838d10eb57eb7adbb1fc6b539dfacc482a11852bb",
+      "audit_log": "evidence/axioms/ClassificationPower1980.txt",
+      "audit_log_sha256": "f9b9caf8c68a32276dcc2fad429a85e4c130c6a1955a8e09256e2f5dbab2846d",
+      "audited_declarations": [
+        "EpistemicPower.classification_asset_inert_vs_ownership_control",
+        "EpistemicPower.material1976_classification_bridge_witness",
+        "EpistemicPower.material1976_classification_bridge_NEGATIVE",
+        "EpistemicPower.material1976_classification_bridge_hollow",
+        "EpistemicPower.classificationPower1980_PARTIAL",
+        "EpistemicPower.credit_recursion_exclusion_fixed_point",
+        "EpistemicPower.witness_1980",
+        "EpistemicPower.operative_gate_drop_NEGATIVE",
+        "EpistemicPower.access_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "VerificationAndCredentialPower1981": {
+      "stage": 1981,
+      "title": "VERIFICATION_AND_CREDENTIAL_POWER1981",
+      "source": "formal/VerificationAndCredentialPower1981.lean",
+      "source_sha256": "64891bf9dedc28696208b911a19ed1d686d6b59ed5b50ec9a42e53cb200a0918",
+      "audit_log": "evidence/axioms/VerificationAndCredentialPower1981.txt",
+      "audit_log_sha256": "7a175a95bfe56525e758087a5a464b56eb8966a4472f7134ba949287fb79c5e4",
+      "audited_declarations": [
+        "EpistemicPower.verificationAndCredentialPower1981_PARTIAL",
+        "EpistemicPower.witness_1981",
+        "EpistemicPower.credential_purpose_drop_NEGATIVE",
+        "EpistemicPower.credential_not_truth_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "StandardsAndMeasurementPower1982": {
+      "stage": 1982,
+      "title": "STANDARDS_AND_MEASUREMENT_POWER1982",
+      "source": "formal/StandardsAndMeasurementPower1982.lean",
+      "source_sha256": "6406370852ad2766fffae390c114174fa07dfed5abb4a35218729a6b5bf39050",
+      "audit_log": "evidence/axioms/StandardsAndMeasurementPower1982.txt",
+      "audit_log_sha256": "5449e6515b25c41cd2391eb185f12041db8f7055a0157b3236a7e0cde8d6db96",
+      "audited_declarations": [
+        "EpistemicPower.standardsAndMeasurementPower1982_PARTIAL",
+        "EpistemicPower.witness_1982",
+        "EpistemicPower.standard_discipline_drop_NEGATIVE",
+        "EpistemicPower.measurement_not_a_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "EpistemicDependencyAndOpacity1983": {
+      "stage": 1983,
+      "title": "EPISTEMIC_DEPENDENCY_AND_OPACITY1983",
+      "source": "formal/EpistemicDependencyAndOpacity1983.lean",
+      "source_sha256": "bc93c1b5d544496336a15ad7a51f063349cdcfe97b795bbb573d6e88816abe84",
+      "audit_log": "evidence/axioms/EpistemicDependencyAndOpacity1983.txt",
+      "audit_log_sha256": "f4ab38980d0a006facce0fb7aa33153e19a5a862a313438f1bcccbfb286b7f54",
+      "audited_declarations": [
+        "EpistemicPower.epistemicDependencyAndOpacity1983_PARTIAL",
+        "EpistemicPower.witness_1983",
+        "EpistemicPower.dependency_opacity_NEGATIVE",
+        "EpistemicPower.dependency_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "EpistemicPowerCapstone1984": {
+      "stage": 1984,
+      "title": "EPISTEMIC_POWER_CAPSTONE1984",
+      "source": "formal/EpistemicPowerCapstone1984.lean",
+      "source_sha256": "b0f9b1e530bcc97513e179044d407150b86cad40c6536297c6ad3966b03eacc8",
+      "audit_log": "evidence/axioms/EpistemicPowerCapstone1984.txt",
+      "audit_log_sha256": "e3ed3ead576c8863560dada22bb0896a2874da0efd08c8743f10cbbb8ee8a3bf",
+      "audited_declarations": [
+        "EpistemicPower.material_capstone1976_composed",
+        "EpistemicPower.material_capstone1976_bridge_witness",
+        "EpistemicPower.material_capstone1976_bridge_NEGATIVE",
+        "EpistemicPower.material_capstone1976_bridge_hollow",
+        "EpistemicPower.epistemicPowerCapstone1984_PARTIAL",
+        "EpistemicPower.witness_1984",
+        "EpistemicPower.epistemic_leg_drop_NEGATIVE",
+        "EpistemicPower.epistemic_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ContractualLegalPower1985": {
+      "stage": 1985,
+      "title": "CONTRACTUAL_LEGAL_POWER1985",
+      "source": "formal/ContractualLegalPower1985.lean",
+      "source_sha256": "ad5151d67bca319d1ad6b7442dc023fc2122f317a92b2eee6c740d3c52e11053",
+      "audit_log": "evidence/axioms/ContractualLegalPower1985.txt",
+      "audit_log_sha256": "7f6c55ac3eadb860885adff63d39875bc442d35fdb1f8610f5080716e90381c2",
+      "audited_declarations": [
+        "InstitutionalPower.enforceable_imp_recognized_authorized",
+        "InstitutionalPower.epistemic1984_contract_bridge_witness",
+        "InstitutionalPower.epistemic1984_contract_bridge_NEGATIVE",
+        "InstitutionalPower.epistemic1984_contract_bridge_hollow",
+        "InstitutionalPower.contractualLegalPower1985_PARTIAL",
+        "InstitutionalPower.witness_1985",
+        "InstitutionalPower.contract_leg_drop_NEGATIVE",
+        "InstitutionalPower.contract_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ConstitutionalRulemakingPower1986": {
+      "stage": 1986,
+      "title": "CONSTITUTIONAL_RULEMAKING_POWER1986",
+      "source": "formal/ConstitutionalRulemakingPower1986.lean",
+      "source_sha256": "2719429ace3317aab54623b6c0b17a6448d75429bb060527a8710dca621d48f5",
+      "audit_log": "evidence/axioms/ConstitutionalRulemakingPower1986.txt",
+      "audit_log_sha256": "254383a178c0670f53e4a3d3db60b0683ab6b89b0070460311a1d43acb258bdd",
+      "audited_declarations": [
+        "InstitutionalPower.rulemaker_not_operator",
+        "InstitutionalPower.constitutionalRulemakingPower1986_PARTIAL",
+        "InstitutionalPower.witness_1986",
+        "InstitutionalPower.rulemaking_leg_drop_NEGATIVE",
+        "InstitutionalPower.rulemaking_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "EnforcementCoercivePower1987": {
+      "stage": 1987,
+      "title": "ENFORCEMENT_COERCIVE_POWER1987",
+      "source": "formal/EnforcementCoercivePower1987.lean",
+      "source_sha256": "dc050e630f99061815d66d16c118fc5a5eae60b8efdadfe02ae7bdc981a35e8d",
+      "audit_log": "evidence/axioms/EnforcementCoercivePower1987.txt",
+      "audit_log_sha256": "f43ca4eda097f1f7b1a47a43d80a84faedc426b55c28cb9397f72cfe4be8608d",
+      "audited_declarations": [
+        "InstitutionalPower.enforcementCoercivePower1987_PARTIAL",
+        "InstitutionalPower.witness_1987",
+        "InstitutionalPower.enforcement_leg_drop_NEGATIVE",
+        "InstitutionalPower.enforcement_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "OrganisationalCoordinationPower1988": {
+      "stage": 1988,
+      "title": "ORGANISATIONAL_COORDINATION_POWER1988",
+      "source": "formal/OrganisationalCoordinationPower1988.lean",
+      "source_sha256": "4e97cf7c28e8dcba4940ea585651fd41cca870cdf0b7305c380c4f84c5b10842",
+      "audit_log": "evidence/axioms/OrganisationalCoordinationPower1988.txt",
+      "audit_log_sha256": "53adba3a150dc283443c4533016ad2b8b2105b54dca87b10f70ed82d48bf682e",
+      "audited_declarations": [
+        "InstitutionalPower.organisationalCoordinationPower1988_PARTIAL",
+        "InstitutionalPower.witness_1988",
+        "InstitutionalPower.coordination_leg_drop_NEGATIVE",
+        "InstitutionalPower.coordination_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "DelegatedAndJurisdictionalAuthority1989": {
+      "stage": 1989,
+      "title": "DELEGATED_AND_JURISDICTIONAL_AUTHORITY1989",
+      "source": "formal/DelegatedAndJurisdictionalAuthority1989.lean",
+      "source_sha256": "4ec2afb0e71dd9b726ecec0ae8d882d2403e9cd9d82176f36cc8423e00485801",
+      "audit_log": "evidence/axioms/DelegatedAndJurisdictionalAuthority1989.txt",
+      "audit_log_sha256": "b290fb137b569914c04ec1c30cc27242912bd1189068207718f88e8d64602dd4",
+      "audited_declarations": [
+        "InstitutionalPower.delegatedAndJurisdictionalAuthority1989_PARTIAL",
+        "InstitutionalPower.witness_1989",
+        "InstitutionalPower.delegation_leg_drop_NEGATIVE",
+        "InstitutionalPower.delegation_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "AuthoritySeparation1990": {
+      "stage": 1990,
+      "title": "AUTHORITY_SEPARATION1990",
+      "source": "formal/AuthoritySeparation1990.lean",
+      "source_sha256": "c7e3682bbb89fac29abfc7570e47c71de24462d1f81ae1ba66e3332b5e7c60aa",
+      "audit_log": "evidence/axioms/AuthoritySeparation1990.txt",
+      "audit_log_sha256": "4403a69bbf23e4b7065e0a66f36eafe9ee43edd8dd99fda78dd7d360c96c3295",
+      "audited_declarations": [
+        "InstitutionalPower.substantive_imp_nominal",
+        "InstitutionalPower.authoritySeparation1990_PARTIAL",
+        "InstitutionalPower.witness_1990",
+        "InstitutionalPower.formal_not_substantive_NEGATIVE",
+        "InstitutionalPower.separation_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalDependenceAndVeto1991": {
+      "stage": 1991,
+      "title": "INSTITUTIONAL_DEPENDENCE_AND_VETO1991",
+      "source": "formal/InstitutionalDependenceAndVeto1991.lean",
+      "source_sha256": "f24eb144db6b1d19324bf004ce461282c48074c5a729c7d1aed559ddf17660be",
+      "audit_log": "evidence/axioms/InstitutionalDependenceAndVeto1991.txt",
+      "audit_log_sha256": "328d2f561d2b4a2a833ad4fbb4372227cc80229b8c5775c476a49bf059310fe4",
+      "audited_declarations": [
+        "InstitutionalPower.decisionPasses_mono",
+        "InstitutionalPower.institutionalDependenceAndVeto1991_PARTIAL",
+        "InstitutionalPower.witness_1991",
+        "InstitutionalPower.veto_leg_drop_NEGATIVE",
+        "InstitutionalPower.veto_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalPowerCapstone1992": {
+      "stage": 1992,
+      "title": "INSTITUTIONAL_POWER_CAPSTONE1992",
+      "source": "formal/InstitutionalPowerCapstone1992.lean",
+      "source_sha256": "0b6193950dc8b307078cc22766a444b7334bd485795d63f68542dfa6cc956673",
+      "audit_log": "evidence/axioms/InstitutionalPowerCapstone1992.txt",
+      "audit_log_sha256": "6dd9bce89d20ad00a96450beb077169071242a2feec6e9e0039a6dd4b307c9c1",
+      "audited_declarations": [
+        "InstitutionalPower.epistemic_capstone1984_composed",
+        "InstitutionalPower.epistemic_capstone1984_bridge_witness",
+        "InstitutionalPower.epistemic_capstone1984_bridge_NEGATIVE",
+        "InstitutionalPower.epistemic_capstone1984_bridge_hollow",
+        "InstitutionalPower.institutionalPowerCapstone1992_PARTIAL",
+        "InstitutionalPower.witness_1992",
+        "InstitutionalPower.institutional_leg_drop_NEGATIVE",
+        "InstitutionalPower.institutional_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "AgendaAttentionPower1993": {
+      "stage": 1993,
+      "title": "AGENDA_ATTENTION_POWER1993",
+      "source": "formal/AgendaAttentionPower1993.lean",
+      "source_sha256": "6898efe886d6ad9fec22d45d54a33419311c8db617ba6186e479435bacb13b17",
+      "audit_log": "evidence/axioms/AgendaAttentionPower1993.txt",
+      "audit_log_sha256": "ecd4eb40547d68e4f11db9d83131239332c5e807c3b3b16705e73c5f95669879",
+      "audited_declarations": [
+        "SocialTemporalPower.agenda_scarcity",
+        "SocialTemporalPower.institutional1992_agenda_bridge_witness",
+        "SocialTemporalPower.institutional1992_agenda_bridge_NEGATIVE",
+        "SocialTemporalPower.institutional1992_agenda_bridge_hollow",
+        "SocialTemporalPower.agendaAttentionPower1993_PARTIAL",
+        "SocialTemporalPower.witness_1993",
+        "SocialTemporalPower.agenda_leg_drop_NEGATIVE",
+        "SocialTemporalPower.agenda_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CulturalNormativePower1994": {
+      "stage": 1994,
+      "title": "CULTURAL_NORMATIVE_POWER1994",
+      "source": "formal/CulturalNormativePower1994.lean",
+      "source_sha256": "b69d43c5b2182f54a3396c81fd4fd359c21cfe765cc9a083c6392b3c10a11aa6",
+      "audit_log": "evidence/axioms/CulturalNormativePower1994.txt",
+      "audit_log_sha256": "43a6a13b08d2c3deee1eb101abf9f98065efcfbea3154b51f9cdb5be1fb0d8a7",
+      "audited_declarations": [
+        "SocialTemporalPower.coherent_not_both",
+        "SocialTemporalPower.canonicalNorms_coherent",
+        "SocialTemporalPower.culturalNormativePower1994_PARTIAL",
+        "SocialTemporalPower.witness_1994",
+        "SocialTemporalPower.norm_leg_drop_NEGATIVE",
+        "SocialTemporalPower.norm_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "BiopoliticalPopulationPower1995": {
+      "stage": 1995,
+      "title": "BIOPOLITICAL_POPULATION_POWER1995",
+      "source": "formal/BiopoliticalPopulationPower1995.lean",
+      "source_sha256": "55b905cd40371d1f141f17536934f151fe21570d2e96a36571bbe8b514feb2a4",
+      "audit_log": "evidence/axioms/BiopoliticalPopulationPower1995.txt",
+      "audit_log_sha256": "0639f6b6fb0b980610f0e4c609e5ca7f6eeebab776db2ce5ebd13c8b9d0e896c",
+      "audited_declarations": [
+        "SocialTemporalPower.capability_mono",
+        "SocialTemporalPower.biopoliticalPopulationPower1995_PARTIAL",
+        "SocialTemporalPower.witness_1995",
+        "SocialTemporalPower.biopolitical_leg_drop_NEGATIVE",
+        "SocialTemporalPower.biopolitical_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "TemporalOptionSettingPower1996": {
+      "stage": 1996,
+      "title": "TEMPORAL_OPTION_SETTING_POWER1996",
+      "source": "formal/TemporalOptionSettingPower1996.lean",
+      "source_sha256": "74f615ce18714eadd96b614817fe99917441b7a85bec9d5305c7fb96a93002c8",
+      "audit_log": "evidence/axioms/TemporalOptionSettingPower1996.txt",
+      "audit_log_sha256": "045232ea046f3aca8070fbdabb91ad214837c36b7989f8c60abb1ff3f9dd267d",
+      "audited_declarations": [
+        "SocialTemporalPower.canWait_mono_reserves",
+        "SocialTemporalPower.temporalOptionSettingPower1996_PARTIAL",
+        "SocialTemporalPower.witness_1996",
+        "SocialTemporalPower.temporal_leg_drop_NEGATIVE",
+        "SocialTemporalPower.temporal_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "SocialReproductionMechanisms1997": {
+      "stage": 1997,
+      "title": "SOCIAL_REPRODUCTION_MECHANISMS1997",
+      "source": "formal/SocialReproductionMechanisms1997.lean",
+      "source_sha256": "d289c68de9aba5e946f2be19e720c5825a7ab91d20308085a2c65639be0e5ad7",
+      "audit_log": "evidence/axioms/SocialReproductionMechanisms1997.txt",
+      "audit_log_sha256": "f6f6b3b32f44279f017d9875694b26d938fd587ad624ba6dc9aaefc5c2cf7112",
+      "audited_declarations": [
+        "SocialTemporalPower.reproduction_persistence",
+        "SocialTemporalPower.next_opportunity_mono_access",
+        "SocialTemporalPower.socialReproductionMechanisms1997_PARTIAL",
+        "SocialTemporalPower.witness_1997",
+        "SocialTemporalPower.reproduction_leg_drop_NEGATIVE",
+        "SocialTemporalPower.reproduction_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CollectiveActionAndCounterpower1998": {
+      "stage": 1998,
+      "title": "COLLECTIVE_ACTION_AND_COUNTERPOWER1998",
+      "source": "formal/CollectiveActionAndCounterpower1998.lean",
+      "source_sha256": "207537f0636f66c642289be074cfb3b2fd2cba4781c9a7c492cf5b6ce0633d10",
+      "audit_log": "evidence/axioms/CollectiveActionAndCounterpower1998.txt",
+      "audit_log_sha256": "e6aac366a316c29e601e80d983a7bd90818bbefadabb6500e234b4bf058cb3a4",
+      "audited_declarations": [
+        "SocialTemporalPower.counterpower_mono_member",
+        "SocialTemporalPower.coalition1988_bridge_witness",
+        "SocialTemporalPower.coalition1988_bridge_NEGATIVE",
+        "SocialTemporalPower.coalition1988_bridge_hollow",
+        "SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL",
+        "SocialTemporalPower.witness_1998",
+        "SocialTemporalPower.counterpower_leg_drop_NEGATIVE",
+        "SocialTemporalPower.counterpower_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "AgencyAndPreferenceFormation1999": {
+      "stage": 1999,
+      "title": "AGENCY_AND_PREFERENCE_FORMATION1999",
+      "source": "formal/AgencyAndPreferenceFormation1999.lean",
+      "source_sha256": "b767e0f8aec09bae289f6a5ef15e221fa37cd6b858697e047d33de7c10734c37",
+      "audit_log": "evidence/axioms/AgencyAndPreferenceFormation1999.txt",
+      "audit_log_sha256": "1641767d4ac996c42d09c9fe1b437b0716f734058369f737d5977c7d6f32eae1",
+      "audited_declarations": [
+        "SocialTemporalPower.voluntary_imp_feasible_preferred",
+        "SocialTemporalPower.agencyAndPreferenceFormation1999_PARTIAL",
+        "SocialTemporalPower.witness_1999",
+        "SocialTemporalPower.agency_leg_drop_NEGATIVE",
+        "SocialTemporalPower.agency_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "SocialTemporalPowerCapstone2000": {
+      "stage": 2000,
+      "title": "SOCIAL_TEMPORAL_POWER_CAPSTONE2000",
+      "source": "formal/SocialTemporalPowerCapstone2000.lean",
+      "source_sha256": "248f29d1680fc481efe762a01ea740ecbfd5e2508274cd9129b63cebabefaaa0",
+      "audit_log": "evidence/axioms/SocialTemporalPowerCapstone2000.txt",
+      "audit_log_sha256": "7bbbef4d19dd7e535325cf2b36ca4b41585a297a2d4609c4c75a0a54d5c87aa5",
+      "audited_declarations": [
+        "SocialTemporalPower.institutional_capstone1992_composed",
+        "SocialTemporalPower.institutional_capstone1992_bridge_witness",
+        "SocialTemporalPower.institutional_capstone1992_bridge_NEGATIVE",
+        "SocialTemporalPower.institutional_capstone1992_bridge_hollow",
+        "SocialTemporalPower.socialTemporalPowerCapstone2000_PARTIAL",
+        "SocialTemporalPower.witness_2000",
+        "SocialTemporalPower.social_temporal_leg_drop_NEGATIVE",
+        "SocialTemporalPower.social_temporal_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerConversionRelation2001": {
+      "stage": 2001,
+      "title": "POWER_CONVERSION_RELATION2001",
+      "source": "formal/PowerConversionRelation2001.lean",
+      "source_sha256": "40c4bdf06ce076beb46b4435ef7ccaa8de0dec792900cf5c7632463425fa418c",
+      "audit_log": "evidence/axioms/PowerConversionRelation2001.txt",
+      "audit_log_sha256": "ac99f8406fbbbb52517aac6d2ca999951649b21cf030105785ef90a685c5ced1",
+      "audited_declarations": [
+        "PowerConversion.social2000_conversion_bridge_witness",
+        "PowerConversion.social2000_conversion_bridge_NEGATIVE",
+        "PowerConversion.social2000_conversion_bridge_hollow",
+        "PowerConversion.gain_of_converts",
+        "PowerConversion.gain_zero_of_blocked",
+        "PowerConversion.powerConversionRelation2001_PARTIAL",
+        "PowerConversion.witness_2001",
+        "PowerConversion.conversion_not_automatic_NEGATIVE",
+        "PowerConversion.gain_not_amount_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "MaterialToFinancialPower2002": {
+      "stage": 2002,
+      "title": "MATERIAL_TO_FINANCIAL_POWER2002",
+      "source": "formal/MaterialToFinancialPower2002.lean",
+      "source_sha256": "f5ce7f9bb08f51a428fd069332f959e2c11b1476319cfe5a1cd3173e1a129130",
+      "audit_log": "evidence/axioms/MaterialToFinancialPower2002.txt",
+      "audit_log_sha256": "4878993552742745b1a5006dd84fdedd6455d41779ef148abda541a1cca3672b",
+      "audited_declarations": [
+        "PowerConversion.financing_of_converts",
+        "PowerConversion.materialToFinancialPower2002_PARTIAL",
+        "PowerConversion.witness_2002",
+        "PowerConversion.material_financial_drop_NEGATIVE",
+        "PowerConversion.financing_not_asset_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "WealthToInstitutionalInfluence2003": {
+      "stage": 2003,
+      "title": "WEALTH_TO_INSTITUTIONAL_INFLUENCE2003",
+      "source": "formal/WealthToInstitutionalInfluence2003.lean",
+      "source_sha256": "f8b41e39abb00e12f58b2edb752911f1a08eaf55067a4ea28cb9ac2a1709ee79",
+      "audit_log": "evidence/axioms/WealthToInstitutionalInfluence2003.txt",
+      "audit_log_sha256": "f96aeaef7f307a6933f404cedc05dfdd8b8c97715409376582065b79b98eb764",
+      "audited_declarations": [
+        "PowerConversion.gain_capped",
+        "PowerConversion.wealthToInstitutionalInfluence2003_PARTIAL",
+        "PowerConversion.witness_2003",
+        "PowerConversion.wealth_not_influence_NEGATIVE",
+        "PowerConversion.influence_not_wealth_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InformationToAccessPower2004": {
+      "stage": 2004,
+      "title": "INFORMATION_TO_ACCESS_POWER2004",
+      "source": "formal/InformationToAccessPower2004.lean",
+      "source_sha256": "17ccc027bf7d577a517a7d3d6b2bcd63fafa19653b08c2f5fb010c1ee76e94ce",
+      "audit_log": "evidence/axioms/InformationToAccessPower2004.txt",
+      "audit_log_sha256": "f0b1294b49e139d1544f971f5064d86f8b97f56eb75aee37351d73a3134a1dc7",
+      "audited_declarations": [
+        "PowerConversion.informationToAccessPower2004_PARTIAL",
+        "PowerConversion.witness_2004",
+        "PowerConversion.information_not_access_NEGATIVE",
+        "PowerConversion.access_not_data_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "VerificationToRecognitionPower2005": {
+      "stage": 2005,
+      "title": "VERIFICATION_TO_RECOGNITION_POWER2005",
+      "source": "formal/VerificationToRecognitionPower2005.lean",
+      "source_sha256": "1aa782dddfabc3d1a7dfdc47a764482b5f24d708ed4b5bd402af020368e31c74",
+      "audit_log": "evidence/axioms/VerificationToRecognitionPower2005.txt",
+      "audit_log_sha256": "29fea8731855448d4b49522e81f9e041376e8f8051fd228286edd63dc3bcb27e",
+      "audited_declarations": [
+        "PowerConversion.verificationToRecognitionPower2005_PARTIAL",
+        "PowerConversion.witness_2005",
+        "PowerConversion.verification_not_recognition_NEGATIVE",
+        "PowerConversion.recognition_not_credential_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalToEconomicPower2006": {
+      "stage": 2006,
+      "title": "INSTITUTIONAL_TO_ECONOMIC_POWER2006",
+      "source": "formal/InstitutionalToEconomicPower2006.lean",
+      "source_sha256": "6edd2c0c980103e0065e78e965ad18b0f72ef6cefe6670a0c28905f23fade364",
+      "audit_log": "evidence/axioms/InstitutionalToEconomicPower2006.txt",
+      "audit_log_sha256": "bee70d7c0eb7bd79173a84d0fb70a840b2b278fcf714bf3a6e78531ab36b1a09",
+      "audited_declarations": [
+        "PowerConversion.institutionalToEconomicPower2006_PARTIAL",
+        "PowerConversion.witness_2006",
+        "PowerConversion.institutional_not_economic_NEGATIVE",
+        "PowerConversion.advantage_not_data_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CrossDomainPowerFeedback2007": {
+      "stage": 2007,
+      "title": "CROSS_DOMAIN_POWER_FEEDBACK2007",
+      "source": "formal/CrossDomainPowerFeedback2007.lean",
+      "source_sha256": "a73d21607e80c9425833b447d1e9e3ffa2bf73972cd768fa55328fe868db3ca1",
+      "audit_log": "evidence/axioms/CrossDomainPowerFeedback2007.txt",
+      "audit_log_sha256": "0a5469f3c62d2210515b30a473ebde68248203a5e4fd253ef09ee27002403c96",
+      "audited_declarations": [
+        "PowerConversion.phi_productive",
+        "PowerConversion.profileLe_refl",
+        "PowerConversion.profileLe_support_dominates",
+        "PowerConversion.bankProfile_bridge_witness",
+        "PowerConversion.profile_support_loss_NEGATIVE",
+        "PowerConversion.profile_bridge_not_supplied_hollow",
+        "PowerConversion.crossDomainPowerFeedback2007_PARTIAL",
+        "PowerConversion.witness_2007",
+        "PowerConversion.feedback_input_drop_NEGATIVE",
+        "PowerConversion.profile_not_total_score_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerConversionCapstone2008": {
+      "stage": 2008,
+      "title": "POWER_CONVERSION_CAPSTONE2008",
+      "source": "formal/PowerConversionCapstone2008.lean",
+      "source_sha256": "c4e0c2b2b94e320229c4ae445ff7e6973f54a9cc1c9375e60f365bab248568a3",
+      "audit_log": "evidence/axioms/PowerConversionCapstone2008.txt",
+      "audit_log_sha256": "26400e2a361b7e197aa12c2b58a53f0508631ef09bb0b34e2ea630e0ed7686a1",
+      "audited_declarations": [
+        "PowerConversion.social_temporal_capstone2000_composed",
+        "PowerConversion.social_temporal_capstone2000_bridge_witness",
+        "PowerConversion.social_temporal_capstone2000_bridge_NEGATIVE",
+        "PowerConversion.social_temporal_capstone2000_bridge_hollow",
+        "PowerConversion.powerConversionCapstone2008_PARTIAL",
+        "PowerConversion.witness_2008",
+        "PowerConversion.conversion_leg_drop_NEGATIVE",
+        "PowerConversion.conversion_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "MultilayerPowerNetwork2009": {
+      "stage": 2009,
+      "title": "MULTILAYER_POWER_NETWORK2009",
+      "source": "formal/MultilayerPowerNetwork2009.lean",
+      "source_sha256": "6f62abdc09806f19dbf3281f8c690817ce7c650d8ff01f7372bca5c131582597",
+      "audit_log": "evidence/axioms/MultilayerPowerNetwork2009.txt",
+      "audit_log_sha256": "563a8b378a2bc9ef6fd20d4fb00f90ca6bb89521e2cc3e3755b559f70b25fec9",
+      "audited_declarations": [
+        "PowerNetwork.conversion2008_network_bridge_witness",
+        "PowerNetwork.conversion2008_network_bridge_NEGATIVE",
+        "PowerNetwork.conversion2008_network_bridge_hollow",
+        "PowerNetwork.multilayerPowerNetwork2009_PARTIAL",
+        "PowerNetwork.witness_2009",
+        "PowerNetwork.untyped_power_collapse_NEGATIVE",
+        "PowerNetwork.typed_edge_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerDependencyAsymmetry2010": {
+      "stage": 2010,
+      "title": "POWER_DEPENDENCY_ASYMMETRY2010",
+      "source": "formal/PowerDependencyAsymmetry2010.lean",
+      "source_sha256": "5ec1a873543eb8c143c291c4859c1baeaa668c8a173a9aabef4f8b2aadafc554",
+      "audit_log": "evidence/axioms/PowerDependencyAsymmetry2010.txt",
+      "audit_log_sha256": "445060c913b82ee1a1c56eda142b0ca593ecdb2840f121728d3413f11d98252b",
+      "audited_declarations": [
+        "PowerNetwork.powerDependencyAsymmetry2010_PARTIAL",
+        "PowerNetwork.witness_2010",
+        "PowerNetwork.equal_options_no_asymmetry_NEGATIVE",
+        "PowerNetwork.asymmetry_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InfluenceCentralityVsControl2011": {
+      "stage": 2011,
+      "title": "INFLUENCE_CENTRALITY_VS_CONTROL2011",
+      "source": "formal/InfluenceCentralityVsControl2011.lean",
+      "source_sha256": "992bd03fb9857b22148b6907faec30606e0003461a5acf9b48c893f866bc70f5",
+      "audit_log": "evidence/axioms/InfluenceCentralityVsControl2011.txt",
+      "audit_log_sha256": "45a327c82079c0cab9cd67bdc0abd44ed7374f164821ed3b42ed76f81125c682",
+      "audited_declarations": [
+        "PowerNetwork.influenceCentralityVsControl2011_PARTIAL",
+        "PowerNetwork.witness_2011",
+        "PowerNetwork.centrality_not_control_NEGATIVE",
+        "PowerNetwork.control_not_centrality_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalChokepointsAndCutSets2012": {
+      "stage": 2012,
+      "title": "INSTITUTIONAL_CHOKEPOINTS_AND_CUT_SETS2012",
+      "source": "formal/InstitutionalChokepointsAndCutSets2012.lean",
+      "source_sha256": "5b9ff2c6e82c2841910303cfc7c3e4555e11003b3770a882328cd00b06e30500",
+      "audit_log": "evidence/axioms/InstitutionalChokepointsAndCutSets2012.txt",
+      "audit_log_sha256": "fdb68d8e8aa97f52bd1fce63578fbb5b3230c753ce9a1553ce870bdcfbf5087b",
+      "audited_declarations": [
+        "PowerNetwork.cutSet_singleton_iff_separates",
+        "PowerNetwork.financing_minimal_cut_verifier_not_cut",
+        "PowerNetwork.institutionalChokepointsAndCutSets2012_PARTIAL",
+        "PowerNetwork.witness_2012",
+        "PowerNetwork.bypass_destroys_cut_NEGATIVE",
+        "PowerNetwork.cut_not_node_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "DomainSpecificPowerConcentration2013": {
+      "stage": 2013,
+      "title": "DOMAIN_SPECIFIC_POWER_CONCENTRATION2013",
+      "source": "formal/DomainSpecificPowerConcentration2013.lean",
+      "source_sha256": "d383d758cce67cd4df0594a1d6cbc034eacdbc0a4452cd9ad22e82933aaf471c",
+      "audit_log": "evidence/axioms/DomainSpecificPowerConcentration2013.txt",
+      "audit_log_sha256": "2fc510642f5ecdde13f028247f881be2e1711031ac13876d21d2db71302e0081",
+      "audited_declarations": [
+        "PowerNetwork.domainSpecificPowerConcentration2013_PARTIAL",
+        "PowerNetwork.witness_2013",
+        "PowerNetwork.aggregate_and_nominal_share_NEGATIVE",
+        "PowerNetwork.share_not_holder_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CrossDomainPowerConcentration2014": {
+      "stage": 2014,
+      "title": "CROSS_DOMAIN_POWER_CONCENTRATION2014",
+      "source": "formal/CrossDomainPowerConcentration2014.lean",
+      "source_sha256": "e472fbe41a73b86ed3b0c41d10e1faecda43d082dec0bdd4bcecda535a4d75ad",
+      "audit_log": "evidence/axioms/CrossDomainPowerConcentration2014.txt",
+      "audit_log_sha256": "da81ecf72c430b760c5f5136f23cd0188178efa95ba3f79d2e534fcaed589131",
+      "audited_declarations": [
+        "PowerNetwork.crossDomainPowerConcentration2014_PARTIAL",
+        "PowerNetwork.witness_2014",
+        "PowerNetwork.total_score_weighting_NEGATIVE",
+        "PowerNetwork.dominance_not_label_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalCaptureAndRentExtraction2015": {
+      "stage": 2015,
+      "title": "INSTITUTIONAL_CAPTURE_AND_RENT_EXTRACTION2015",
+      "source": "formal/InstitutionalCaptureAndRentExtraction2015.lean",
+      "source_sha256": "09450520da5d4d81b2005aea1d0a420846097f7c1ce54d6f25808a43a0146ed2",
+      "audit_log": "evidence/axioms/InstitutionalCaptureAndRentExtraction2015.txt",
+      "audit_log_sha256": "2b3e68b87aa9cd4098395714582cdc480aea6ead1e930e2b5b2d846d659bdaf8",
+      "audited_declarations": [
+        "PowerNetwork.institutionalCaptureAndRentExtraction2015_PARTIAL",
+        "PowerNetwork.witness_2015",
+        "PowerNetwork.capture_rent_separation_NEGATIVE",
+        "PowerNetwork.capture_not_supplied_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerNetworkCapstone2016": {
+      "stage": 2016,
+      "title": "POWER_NETWORK_CAPSTONE2016",
+      "source": "formal/PowerNetworkCapstone2016.lean",
+      "source_sha256": "0f30fb34ffa8da36b2725cf2d7062e685bf3caa64fb2ce4522090ec808966353",
+      "audit_log": "evidence/axioms/PowerNetworkCapstone2016.txt",
+      "audit_log_sha256": "333427b9e7d2396f81e8e2df19a0e32e22fa97f6348d974f134aa409d0f285e7",
+      "audited_declarations": [
+        "PowerNetwork.power_conversion_capstone2008_composed",
+        "PowerNetwork.power_conversion_capstone2008_bridge_witness",
+        "PowerNetwork.power_conversion_capstone2008_bridge_NEGATIVE",
+        "PowerNetwork.power_conversion_capstone2008_bridge_hollow",
+        "PowerNetwork.powerNetworkCapstone2016_PARTIAL",
+        "PowerNetwork.witness_2016",
+        "PowerNetwork.power_network_leg_drop_NEGATIVE",
+        "PowerNetwork.power_network_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerDistributionAcrossActors2017": {
+      "stage": 2017,
+      "title": "POWER_DISTRIBUTION_ACROSS_ACTORS2017",
+      "source": "formal/PowerDistributionAcrossActors2017.lean",
+      "source_sha256": "89338786efa18e302e725ef6f6d3bee2fe341cac5f43ac7694423dfcb7f1d2fc",
+      "audit_log": "evidence/axioms/PowerDistributionAcrossActors2017.txt",
+      "audit_log_sha256": "5cc67f302c4ad2986f7bd00f1cdcac9f07338d76f481747c9f63ff929eab6f3c",
+      "audited_declarations": [
+        "PowerDistribution.determinantDominates_trans",
+        "PowerDistribution.power_conversion_capstone2008_composed",
+        "PowerDistribution.power_network_capstone2016_composed",
+        "PowerDistribution.conversion_network_bridge_witness",
+        "PowerDistribution.conversion_network_bridge_NEGATIVE",
+        "PowerDistribution.conversion_network_bridge_hollow",
+        "PowerDistribution.powerDistributionAcrossActors2017_PARTIAL",
+        "PowerDistribution.witness_2017",
+        "PowerDistribution.distribution_leg_drop_NEGATIVE",
+        "PowerDistribution.distribution_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "WithinGroupAndBetweenGroupPower2018": {
+      "stage": 2018,
+      "title": "WITHIN_GROUP_AND_BETWEEN_GROUP_POWER2018",
+      "source": "formal/WithinGroupAndBetweenGroupPower2018.lean",
+      "source_sha256": "60c4eb8026127b22c3471e9eac1c66ddea974136dab6c7ac71fea7e28218f8a4",
+      "audit_log": "evidence/axioms/WithinGroupAndBetweenGroupPower2018.txt",
+      "audit_log_sha256": "f87828b68428736c90db146a7eba43361ade30e528924080782649df9a42b7ba",
+      "audited_declarations": [
+        "PowerDistribution.totalWealth_append",
+        "PowerDistribution.withinGroupAndBetweenGroupPower2018_PARTIAL",
+        "PowerDistribution.witness_2018",
+        "PowerDistribution.group_leg_drop_NEGATIVE",
+        "PowerDistribution.group_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CapabilityVsFormalRights2019": {
+      "stage": 2019,
+      "title": "CAPABILITY_VS_FORMAL_RIGHTS2019",
+      "source": "formal/CapabilityVsFormalRights2019.lean",
+      "source_sha256": "35c583324ad9a564390e0198597c5de28e6f4658bc7bdceb64ff7fd023b32734",
+      "audit_log": "evidence/axioms/CapabilityVsFormalRights2019.txt",
+      "audit_log_sha256": "13c92248ec8c3391e3d78a9abe8248189d38e9ffb774eaa49c8736d81d720957",
+      "audited_declarations": [
+        "PowerDistribution.canExercise_mono",
+        "PowerDistribution.capabilityVsFormalRights2019_PARTIAL",
+        "PowerDistribution.witness_2019",
+        "PowerDistribution.capability_leg_drop_NEGATIVE",
+        "PowerDistribution.capability_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IndividualFeasibleOptionSet2020": {
+      "stage": 2020,
+      "title": "INDIVIDUAL_FEASIBLE_OPTION_SET2020",
+      "source": "formal/IndividualFeasibleOptionSet2020.lean",
+      "source_sha256": "6bac256696099b8a5528cc764879b91278f5dc290cf3d15dded577a2d9d7b163",
+      "audit_log": "evidence/axioms/IndividualFeasibleOptionSet2020.txt",
+      "audit_log_sha256": "f8597c739683cf22b88a7f3cd2ffb312d04600cefb004406e356c99ee4e93f22",
+      "audited_declarations": [
+        "PowerDistribution.availableBool_mono",
+        "PowerDistribution.omega_mono",
+        "PowerDistribution.omega_wait_iff_canWait",
+        "PowerDistribution.individualFeasibleOptionSet2020_PARTIAL",
+        "PowerDistribution.witness_2020",
+        "PowerDistribution.omega_determinant_drop_NEGATIVE",
+        "PowerDistribution.omega_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "OptionExpansionAndForeclosure2021": {
+      "stage": 2021,
+      "title": "OPTION_EXPANSION_AND_FORECLOSURE2021",
+      "source": "formal/OptionExpansionAndForeclosure2021.lean",
+      "source_sha256": "2d1af55bb14015bd88e48be67357dc24d6efeace3040b7733f10dd122c31c5fa",
+      "audit_log": "evidence/axioms/OptionExpansionAndForeclosure2021.txt",
+      "audit_log_sha256": "690f2fd0ce42f1fb34d0cc08c764e8b8b1497911f6789043e836f63f38861156",
+      "audited_declarations": [
+        "PowerDistribution.omega_expandAccess",
+        "PowerDistribution.omega_forecloseAccess",
+        "PowerDistribution.optionExpansionAndForeclosure2021_PARTIAL",
+        "PowerDistribution.witness_2021",
+        "PowerDistribution.foreclosure_leg_drop_NEGATIVE",
+        "PowerDistribution.foreclosure_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IntergenerationalPowerTransmission2022": {
+      "stage": 2022,
+      "title": "INTERGENERATIONAL_POWER_TRANSMISSION2022",
+      "source": "formal/IntergenerationalPowerTransmission2022.lean",
+      "source_sha256": "728cf1d82f44fe25c51a49260ae74606fc765d9059ed2baaef11a96b4ea29e23",
+      "audit_log": "evidence/axioms/IntergenerationalPowerTransmission2022.txt",
+      "audit_log_sha256": "45754f9d8558425955362e3c133f4f73a2505959ddb8ed3412dcca6941191300",
+      "audited_declarations": [
+        "PowerDistribution.childDeterminants_mono",
+        "PowerDistribution.social_reproduction1997_composed",
+        "PowerDistribution.social_temporal_capstone2000_composed",
+        "PowerDistribution.reproduction_bridge_witness",
+        "PowerDistribution.reproduction_bridge_NEGATIVE",
+        "PowerDistribution.reproduction_bridge_hollow",
+        "PowerDistribution.intergenerationalPowerTransmission2022_PARTIAL",
+        "PowerDistribution.witness_2022",
+        "PowerDistribution.transmission_leg_drop_NEGATIVE",
+        "PowerDistribution.transmission_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PopulationCohortPowerOutcomes2023": {
+      "stage": 2023,
+      "title": "POPULATION_COHORT_POWER_OUTCOMES2023",
+      "source": "formal/PopulationCohortPowerOutcomes2023.lean",
+      "source_sha256": "c34e2c8acd48beb8ce7efde08c3024fb3d91c9fb4c06b69e87f1a39357f6c7d9",
+      "audit_log": "evidence/axioms/PopulationCohortPowerOutcomes2023.txt",
+      "audit_log_sha256": "15bc4bec99134b5c6e371d4093818f9a7c622c553069a1ca1b0d08069f017607",
+      "audited_declarations": [
+        "PowerDistribution.populationCohortPowerOutcomes2023_PARTIAL",
+        "PowerDistribution.witness_2023",
+        "PowerDistribution.cohort_leg_drop_NEGATIVE",
+        "PowerDistribution.cohort_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerDistributionViabilityCapstone2024": {
+      "stage": 2024,
+      "title": "POWER_DISTRIBUTION_VIABILITY_CAPSTONE2024",
+      "source": "formal/PowerDistributionViabilityCapstone2024.lean",
+      "source_sha256": "3377b3f1b42ba309b93b4a1d8f80c34bfd75dd3ab102c60a89faa617feadb763",
+      "audit_log": "evidence/axioms/PowerDistributionViabilityCapstone2024.txt",
+      "audit_log_sha256": "6a3ac1178e144b81e5dfce056f2dcdadb363e99db5c2ef391329ed6ed7293fe6",
+      "audited_declarations": [
+        "PowerDistribution.aggregateOutput_transfer",
+        "PowerDistribution.powerDistributionViabilityCapstone2024_PARTIAL",
+        "PowerDistribution.witness_2024",
+        "PowerDistribution.capstone_leg_drop_NEGATIVE",
+        "PowerDistribution.capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CollectiveBargainingAndWorkerPower2025": {
+      "stage": 2025,
+      "title": "COLLECTIVE_BARGAINING_AND_WORKER_POWER2025",
+      "source": "formal/CollectiveBargainingAndWorkerPower2025.lean",
+      "source_sha256": "4fcae54357e99ebdd8bb307e91ae83f9d3b38c60ee505fe479b419255bb7372a",
+      "audit_log": "evidence/axioms/CollectiveBargainingAndWorkerPower2025.txt",
+      "audit_log_sha256": "75d8c7ddf7c5e8afd8ecb891b703810ac658cfc8b67cedcdf42b5de4f8e34e9e",
+      "audited_declarations": [
+        "CountervailingPower.effectiveBargaining_mono_member",
+        "CountervailingPower.power_distribution_capstone2024_composed",
+        "CountervailingPower.distribution2024_bargaining_bridge_witness",
+        "CountervailingPower.distribution2024_bargaining_bridge_NEGATIVE",
+        "CountervailingPower.distribution2024_bargaining_bridge_hollow",
+        "CountervailingPower.collectiveBargainingAndWorkerPower2025_PARTIAL",
+        "CountervailingPower.witness_2025",
+        "CountervailingPower.bargaining_leg_drop_NEGATIVE",
+        "CountervailingPower.bargaining_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CompetitionAndInteroperabilityPower2026": {
+      "stage": 2026,
+      "title": "COMPETITION_AND_INTEROPERABILITY_POWER2026",
+      "source": "formal/CompetitionAndInteroperabilityPower2026.lean",
+      "source_sha256": "bf9fc5a9e23369668e3549508772d1ab92ed13dbf2fb0e05d7ef946e6862f6c1",
+      "audit_log": "evidence/axioms/CompetitionAndInteroperabilityPower2026.txt",
+      "audit_log_sha256": "8f656b5d0507ee4d58dd81da48f371150b00b8299a52b9ccb598716195073818",
+      "audited_declarations": [
+        "CountervailingPower.effectiveCompetition_mono_provider",
+        "CountervailingPower.competitionAndInteroperabilityPower2026_PARTIAL",
+        "CountervailingPower.witness_2026",
+        "CountervailingPower.competition_leg_drop_NEGATIVE",
+        "CountervailingPower.competition_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PublicInformationAndDataRights2027": {
+      "stage": 2027,
+      "title": "PUBLIC_INFORMATION_AND_DATA_RIGHTS2027",
+      "source": "formal/PublicInformationAndDataRights2027.lean",
+      "source_sha256": "016822aab88353d8f6fab02e70d6f18eeefd5deaaeb4774d00585ed0fd155a4e",
+      "audit_log": "evidence/axioms/PublicInformationAndDataRights2027.txt",
+      "audit_log_sha256": "9473a1866bff9b83055a110fb99b14e8cb1553f8ad0acb073a7f85cb51985d68",
+      "audited_declarations": [
+        "CountervailingPower.respected_fields_visible",
+        "CountervailingPower.publicInformationAndDataRights2027_PARTIAL",
+        "CountervailingPower.witness_2027",
+        "CountervailingPower.data_rights_leg_drop_NEGATIVE",
+        "CountervailingPower.data_rights_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "IndependentAuditAndVerificationCapacity2028": {
+      "stage": 2028,
+      "title": "INDEPENDENT_AUDIT_AND_VERIFICATION_CAPACITY2028",
+      "source": "formal/IndependentAuditAndVerificationCapacity2028.lean",
+      "source_sha256": "f63bafe0ca464cb1dec2de765ea7cbf76a89bb09220d4bd90d32088ef6478c92",
+      "audit_log": "evidence/axioms/IndependentAuditAndVerificationCapacity2028.txt",
+      "audit_log_sha256": "535db52f869e011eaa28b77c0cbfc7476703a9637b7b7751fc8746f3fc91c755",
+      "audited_declarations": [
+        "CountervailingPower.effectiveAudit_nominal",
+        "CountervailingPower.independentAuditAndVerificationCapacity2028_PARTIAL",
+        "CountervailingPower.witness_2028",
+        "CountervailingPower.audit_leg_drop_NEGATIVE",
+        "CountervailingPower.audit_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ConstitutionalDivisionOfPower2029": {
+      "stage": 2029,
+      "title": "CONSTITUTIONAL_DIVISION_OF_POWER2029",
+      "source": "formal/ConstitutionalDivisionOfPower2029.lean",
+      "source_sha256": "30bec1566bb0a0a4df2fe77fb96dbeda73d39bbee0a58d9a6959f6de03830c1b",
+      "audit_log": "evidence/axioms/ConstitutionalDivisionOfPower2029.txt",
+      "audit_log_sha256": "cb66252818e14a274bb44ffe32ad67aded76d2ad131f57e864bb257d3650fd00",
+      "audited_declarations": [
+        "CountervailingPower.division_imp_formal",
+        "CountervailingPower.constitutionalDivisionOfPower2029_PARTIAL",
+        "CountervailingPower.witness_2029",
+        "CountervailingPower.division_leg_drop_NEGATIVE",
+        "CountervailingPower.division_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "DemocraticAgendaAndParticipation2030": {
+      "stage": 2030,
+      "title": "DEMOCRATIC_AGENDA_AND_PARTICIPATION2030",
+      "source": "formal/DemocraticAgendaAndParticipation2030.lean",
+      "source_sha256": "c7cabe6da7382ed75609a805d10aa81a9bb6480fff2337b8c63081ab72b5e3e5",
+      "audit_log": "evidence/axioms/DemocraticAgendaAndParticipation2030.txt",
+      "audit_log_sha256": "9f9217d82150e3e285737a6f9c90f3337532d89558086413a6b6785a4a12fd93",
+      "audited_declarations": [
+        "CountervailingPower.democraticAgenda_mono_participant",
+        "CountervailingPower.democraticAgendaAndParticipation2030_PARTIAL",
+        "CountervailingPower.witness_2030",
+        "CountervailingPower.agenda_leg_drop_NEGATIVE",
+        "CountervailingPower.agenda_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "AppealCorrectionAndRemedy2031": {
+      "stage": 2031,
+      "title": "APPEAL_CORRECTION_AND_REMEDY2031",
+      "source": "formal/AppealCorrectionAndRemedy2031.lean",
+      "source_sha256": "3d4b11c0e8fa8563a2a72a7e7d61e9d0a7398bb8b2f90e217df3cdf4e808622d",
+      "audit_log": "evidence/axioms/AppealCorrectionAndRemedy2031.txt",
+      "audit_log_sha256": "159174e6ac64e8eea68903fe739c10f573135a91b8ceaafd4e3abfac1d328219",
+      "audited_declarations": [
+        "CountervailingPower.remedy_reverses",
+        "CountervailingPower.appealCorrectionAndRemedy2031_PARTIAL",
+        "CountervailingPower.witness_2031",
+        "CountervailingPower.appeal_leg_drop_NEGATIVE",
+        "CountervailingPower.appeal_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "CountervailingPowerCapstone2032": {
+      "stage": 2032,
+      "title": "COUNTERVAILING_POWER_CAPSTONE2032",
+      "source": "formal/CountervailingPowerCapstone2032.lean",
+      "source_sha256": "fcbf936aa72a4e1ec15bb103ebe2cda711c4dc88db81e68e71ae830237e79657",
+      "audit_log": "evidence/axioms/CountervailingPowerCapstone2032.txt",
+      "audit_log_sha256": "939efd27d223454dbf669becc34d0270835f85bf9176adaa4077d718f9e87df9",
+      "audited_declarations": [
+        "CountervailingPower.countervailing_reduces_concentration_preserving_coordination",
+        "CountervailingPower.countervailingPowerCapstone2032_PARTIAL",
+        "CountervailingPower.witness_2032",
+        "CountervailingPower.countervailing_captured_NEGATIVE",
+        "CountervailingPower.countervailing_capstone_not_supplied_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerMeasurementOntology2033": {
+      "stage": 2033,
+      "title": "POWER_MEASUREMENT_ONTOLOGY2033",
+      "source": "formal/PowerMeasurementOntology2033.lean",
+      "source_sha256": "ad569d698c1f50113934e375e7a79a8db6d126ea8f3fbe2af2d85520bc326357",
+      "audit_log": "evidence/axioms/PowerMeasurementOntology2033.txt",
+      "audit_log_sha256": "5e53c2556018241533fdd27343a07655cd91e59b04940a2b35c9b718c347ba33",
+      "audited_declarations": [
+        "PowerEmpirical.countervailing_capstone2032_composed",
+        "PowerEmpirical.countervailing2032_measurement_bridge_witness",
+        "PowerEmpirical.countervailing2032_measurement_bridge_NEGATIVE",
+        "PowerEmpirical.countervailing2032_measurement_bridge_hollow",
+        "PowerEmpirical.powerMeasurementOntology2033_PARTIAL",
+        "PowerEmpirical.indicator_without_standard_NEGATIVE",
+        "PowerEmpirical.witness_2033"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerEvidenceAndDataProvenance2034": {
+      "stage": 2034,
+      "title": "POWER_EVIDENCE_AND_DATA_PROVENANCE2034",
+      "source": "formal/PowerEvidenceAndDataProvenance2034.lean",
+      "source_sha256": "7a5b58bacdb535e54155aa737203883cee899475348272b15191a003122086fd",
+      "audit_log": "evidence/axioms/PowerEvidenceAndDataProvenance2034.txt",
+      "audit_log_sha256": "1bc6991b9e9eb76e2b87dabccad01c4325710bb9516df5d1d6f2bbbd2ade31a9",
+      "audited_declarations": [
+        "PowerEmpirical.powerEvidenceAndDataProvenance2034_PARTIAL",
+        "PowerEmpirical.provenance_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2034"
+      ],
+      "lint_warnings": 0
+    },
+    "PowerCausalIdentification2035": {
+      "stage": 2035,
+      "title": "POWER_CAUSAL_IDENTIFICATION2035",
+      "source": "formal/PowerCausalIdentification2035.lean",
+      "source_sha256": "92c572eb8031942dc10a518152b9cafacd7b934d1c82e94a94fb080c4957f8a8",
+      "audit_log": "evidence/axioms/PowerCausalIdentification2035.txt",
+      "audit_log_sha256": "1b0338d98c7fe828f85567214af83e78142c659424c6088e39f912bea07dc47a",
+      "audited_declarations": [
+        "PowerEmpirical.powerCausalIdentification2035_PARTIAL",
+        "PowerEmpirical.identification_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2035",
+        "PowerEmpirical.gap_eq_effect_of_no_bias"
+      ],
+      "lint_warnings": 0
+    },
+    "FinancialGatePowerCaseStudy2036": {
+      "stage": 2036,
+      "title": "FINANCIAL_GATE_POWER_CASE_STUDY2036",
+      "source": "formal/FinancialGatePowerCaseStudy2036.lean",
+      "source_sha256": "23052092ad6f12f8ff8a090fb08b8371633b20c3e3c2ce986001566a64cb4000",
+      "audit_log": "evidence/axioms/FinancialGatePowerCaseStudy2036.txt",
+      "audit_log_sha256": "324edf2c4a928e02c3fa0c12342b338621363df0e78aac44d730bc26f6e9a574",
+      "audited_declarations": [
+        "PowerEmpirical.financialGatePowerCaseStudy2036_PARTIAL",
+        "PowerEmpirical.financial_gate_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2036"
+      ],
+      "lint_warnings": 0
+    },
+    "AIPlatformAndVerificationPowerCaseStudy2037": {
+      "stage": 2037,
+      "title": "AI_PLATFORM_AND_VERIFICATION_POWER_CASE_STUDY2037",
+      "source": "formal/AIPlatformAndVerificationPowerCaseStudy2037.lean",
+      "source_sha256": "8a5f4cc46d7de61e6e9d2f5682b13d53daaf39818ab56753c21498c1b56dec9c",
+      "audit_log": "evidence/axioms/AIPlatformAndVerificationPowerCaseStudy2037.txt",
+      "audit_log_sha256": "f1203f69824463e86466ebed24d3f939498896839acfd21f3b9a5998a5162021",
+      "audited_declarations": [
+        "PowerEmpirical.aiPlatformAndVerificationPowerCaseStudy2037_PARTIAL",
+        "PowerEmpirical.ai_case_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2037"
+      ],
+      "lint_warnings": 0
+    },
+    "ProductiveInfrastructurePowerCaseStudy2038": {
+      "stage": 2038,
+      "title": "PRODUCTIVE_INFRASTRUCTURE_POWER_CASE_STUDY2038",
+      "source": "formal/ProductiveInfrastructurePowerCaseStudy2038.lean",
+      "source_sha256": "d037be00b8588a8b315abc77702d9d2f73db5d696e204761a66aa1f4b896d38e",
+      "audit_log": "evidence/axioms/ProductiveInfrastructurePowerCaseStudy2038.txt",
+      "audit_log_sha256": "a95ca1b482566deeb766c22cb8cc0cbaa3005bddf3476ad7b29818d6d975e8e3",
+      "audited_declarations": [
+        "PowerEmpirical.productiveInfrastructurePowerCaseStudy2038_PARTIAL",
+        "PowerEmpirical.infrastructure_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2038"
+      ],
+      "lint_warnings": 0
+    },
+    "IntergenerationalPowerOutcomes2039": {
+      "stage": 2039,
+      "title": "INTERGENERATIONAL_POWER_OUTCOMES2039",
+      "source": "formal/IntergenerationalPowerOutcomes2039.lean",
+      "source_sha256": "82c3fc9e6ed1693058616cf18519c949369a7d354bb77596cc541c8cc72ca38c",
+      "audit_log": "evidence/axioms/IntergenerationalPowerOutcomes2039.txt",
+      "audit_log_sha256": "8f7bec698fd490bfbf01aca646f24eaafaaed140c62f4af3094a1190da2cab4d",
+      "audited_declarations": [
+        "PowerEmpirical.intergenerationalPowerOutcomes2039_PARTIAL",
+        "PowerEmpirical.pathway_leg_drop_NEGATIVE",
+        "PowerEmpirical.witness_2039",
+        "PowerEmpirical.cohortOutcome_exposure_step",
+        "PowerEmpirical.transmission2022_composed",
+        "PowerEmpirical.cohort2023_composed",
+        "PowerEmpirical.transmission_cohort_bridge_witness",
+        "PowerEmpirical.aggregate_to_cohort_loss_NEGATIVE",
+        "PowerEmpirical.transmission_cohort_bridge_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "RecursivePowerPoliticalEconomyCapstone2040": {
+      "stage": 2040,
+      "title": "RECURSIVE_POWER_POLITICAL_ECONOMY_CAPSTONE2040",
+      "source": "formal/RecursivePowerPoliticalEconomyCapstone2040.lean",
+      "source_sha256": "f2c22bb6e5dd6ffa1bf2fe92234acd382266f6cf166e2f6e71c09b779f333dbe",
+      "audit_log": "evidence/axioms/RecursivePowerPoliticalEconomyCapstone2040.txt",
+      "audit_log_sha256": "932f8706a1b4e8fab975e2befa976399d5d9fbc84f2fe957f43e855fb1d4b358",
+      "audited_declarations": [
+        "PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_PARTIAL",
+        "PowerEmpirical.governance_drop_NEGATIVE",
+        "PowerEmpirical.witness_2040",
+        "PowerEmpirical.viable_nextState2040"
       ],
       "lint_warnings": 0
     }

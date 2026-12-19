@@ -1,0 +1,4 @@
+'PowerNetwork.domainSpecificPowerConcentration2013_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.witness_2013' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.aggregate_and_nominal_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.share_not_holder_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

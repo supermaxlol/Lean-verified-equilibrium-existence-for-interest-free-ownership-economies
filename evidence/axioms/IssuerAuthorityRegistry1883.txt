@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.issuerAuthorityRegistry1883_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1883' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.authority_scope_leak_NEGATIVE' depends on axioms: [propext]
+'InstitutionalAccessControl.authority_not_identity_hollow' depends on axioms: [propext]

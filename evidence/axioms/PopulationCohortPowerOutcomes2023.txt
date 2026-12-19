@@ -1,0 +1,4 @@
+'PowerDistribution.populationCohortPowerOutcomes2023_PARTIAL' depends on axioms: [propext]
+'PowerDistribution.witness_2023' depends on axioms: [propext]
+'PowerDistribution.cohort_leg_drop_NEGATIVE' depends on axioms: [propext]
+'PowerDistribution.cohort_not_supplied_hollow' depends on axioms: [propext]

@@ -1,0 +1,7 @@
+'VerifiableAI.inference_proofSystem_bridge1925' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.witness_bridge1925' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.inference_bridge_check_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.inference_bridge_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.modelInferenceRelation1925_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.inference_leg_drop_NEGATIVE' does not depend on any axioms
+'VerifiableAI.witness_1925' does not depend on any axioms

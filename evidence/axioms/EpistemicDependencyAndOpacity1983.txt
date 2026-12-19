@@ -1,0 +1,4 @@
+'EpistemicPower.epistemicDependencyAndOpacity1983_PARTIAL' depends on axioms: [propext, Quot.sound]
+'EpistemicPower.witness_1983' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.dependency_opacity_NEGATIVE' depends on axioms: [propext]
+'EpistemicPower.dependency_not_supplied_hollow' depends on axioms: [propext]

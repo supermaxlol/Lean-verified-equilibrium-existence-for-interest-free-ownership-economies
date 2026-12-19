@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.soundness_exists_rejecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.soundness_acceptance_forces_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalAccessControl.witnessRevealing_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.witness_1893' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.soundness_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

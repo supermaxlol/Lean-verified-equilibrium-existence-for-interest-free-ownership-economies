@@ -1,0 +1,3 @@
+'PowerArchitecture.power_object_ontology1961_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerArchitecture.kind_separation_drop_NEGATIVE' does not depend on any axioms
+'PowerArchitecture.witness_1961' depends on axioms: [propext, Classical.choice, Quot.sound]

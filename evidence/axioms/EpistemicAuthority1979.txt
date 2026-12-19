@@ -1,0 +1,4 @@
+'EpistemicPower.epistemicAuthority1979_PARTIAL' depends on axioms: [propext]
+'EpistemicPower.witness_1979' depends on axioms: [propext, Quot.sound]
+'EpistemicPower.rulebook_drop_NEGATIVE' depends on axioms: [propext]
+'EpistemicPower.credibility_not_truth_hollow' depends on axioms: [propext]

@@ -1,0 +1,3 @@
+'PrivacyGate.gateDecisionFromProof1909_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PrivacyGate.valid_proof_not_must_approve_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PrivacyGate.witness_1909' depends on axioms: [propext, Quot.sound]

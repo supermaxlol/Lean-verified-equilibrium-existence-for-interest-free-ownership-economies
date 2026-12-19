@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.claimProvenanceBinding1885_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1885' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.unauthenticated_source_NEGATIVE' does not depend on any axioms
+'InstitutionalAccessControl.provenance_not_truth_hollow' depends on axioms: [propext, Quot.sound]

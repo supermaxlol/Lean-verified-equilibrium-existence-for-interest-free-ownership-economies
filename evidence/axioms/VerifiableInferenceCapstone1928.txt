@@ -1,0 +1,7 @@
+'VerifiableAI.inference_registry_separation_bridge1928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.witness_bridge1928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.inference_registry_separation_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.inference_registry_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.verifiableInferenceCapstone1928_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.execution_not_truth_NEGATIVE' does not depend on any axioms
+'VerifiableAI.witness_1928' does not depend on any axioms

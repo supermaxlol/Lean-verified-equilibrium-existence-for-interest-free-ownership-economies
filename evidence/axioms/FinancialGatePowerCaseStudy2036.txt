@@ -1,0 +1,3 @@
+'PowerEmpirical.financialGatePowerCaseStudy2036_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.financial_gate_leg_drop_NEGATIVE' does not depend on any axioms
+'PowerEmpirical.witness_2036' depends on axioms: [propext, Classical.choice, Quot.sound]

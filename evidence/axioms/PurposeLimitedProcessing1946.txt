@@ -1,0 +1,3 @@
+'PrivacyConstitution.purposeLimitedProcessing1946_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PrivacyConstitution.cross_purpose_processing_NEGATIVE' depends on axioms: [propext]
+'PrivacyConstitution.witness_1946' depends on axioms: [propext, Quot.sound]

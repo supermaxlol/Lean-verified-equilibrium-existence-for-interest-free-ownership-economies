@@ -1,0 +1,7 @@
+'VerifiableAI.evidence_gate_join1936_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.witness_join1936' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.evidence_gate_join_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.evidence_gate_join_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.evidenceGroundedOutputCapstone1936_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.evidence_trail_not_truth_NEGATIVE' does not depend on any axioms
+'VerifiableAI.witness_1936' does not depend on any axioms

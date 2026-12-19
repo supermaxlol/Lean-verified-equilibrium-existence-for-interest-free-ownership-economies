@@ -1,0 +1,6 @@
+'SocialTemporalPower.reproduction_persistence' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.next_opportunity_mono_access' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.socialReproductionMechanisms1997_PARTIAL' does not depend on any axioms
+'SocialTemporalPower.witness_1997' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.reproduction_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.reproduction_not_supplied_hollow' does not depend on any axioms

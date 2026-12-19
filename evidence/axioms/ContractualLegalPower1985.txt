@@ -1,0 +1,8 @@
+'InstitutionalPower.enforceable_imp_recognized_authorized' does not depend on any axioms
+'InstitutionalPower.epistemic1984_contract_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.epistemic1984_contract_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.epistemic1984_contract_bridge_hollow' depends on axioms: [propext, Quot.sound]
+'InstitutionalPower.contractualLegalPower1985_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalPower.witness_1985' depends on axioms: [propext, Quot.sound]
+'InstitutionalPower.contract_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalPower.contract_not_supplied_hollow' depends on axioms: [propext, Quot.sound]

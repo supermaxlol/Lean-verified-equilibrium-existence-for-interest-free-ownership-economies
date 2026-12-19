@@ -1,0 +1,4 @@
+'InstitutionalPower.delegatedAndJurisdictionalAuthority1989_PARTIAL' depends on axioms: [propext]
+'InstitutionalPower.witness_1989' depends on axioms: [propext]
+'InstitutionalPower.delegation_leg_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalPower.delegation_not_supplied_hollow' depends on axioms: [propext]

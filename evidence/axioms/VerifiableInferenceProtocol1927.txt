@@ -1,0 +1,3 @@
+'VerifiableAI.verifiableInferenceProtocol1927_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.protocol_check_privacy_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.witness_1927' does not depend on any axioms

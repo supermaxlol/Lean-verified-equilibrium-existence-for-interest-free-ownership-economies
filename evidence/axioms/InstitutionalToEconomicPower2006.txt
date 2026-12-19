@@ -1,0 +1,4 @@
+'PowerConversion.institutionalToEconomicPower2006_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.witness_2006' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.institutional_not_economic_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.advantage_not_data_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'Stage1960.capstone_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.capstone_privacy_views' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.witness_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.replay_context_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.capstone_constitution_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.bridge_witness_1960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.bridge_replay_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1960.bridge_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

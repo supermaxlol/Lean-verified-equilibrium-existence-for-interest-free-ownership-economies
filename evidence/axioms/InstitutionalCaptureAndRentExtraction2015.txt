@@ -1,0 +1,6 @@
+'PowerNetwork.institutionalCaptureAndRentExtraction2015_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PowerNetwork.witness_2015' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.capture_rent_separation_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PowerNetwork.capture_not_supplied_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

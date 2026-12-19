@@ -1,0 +1,3 @@
+'VerifiableAI.aiDataSourceProvenance1929_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.source_authentication_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.witness_1929' does not depend on any axioms

@@ -1,0 +1,3 @@
+'VerifiableAI.modelManifestCommitment1921_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiableAI.manifest_binding_hiding_drop_NEGATIVE' does not depend on any axioms
+'VerifiableAI.witness_1921' does not depend on any axioms

@@ -1,0 +1,4 @@
+'PowerConversion.verificationToRecognitionPower2005_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.witness_2005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.verification_not_recognition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.recognition_not_credential_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

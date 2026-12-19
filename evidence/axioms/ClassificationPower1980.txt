@@ -1,0 +1,9 @@
+'EpistemicPower.classification_asset_inert_vs_ownership_control' depends on axioms: [propext]
+'EpistemicPower.material1976_classification_bridge_witness' depends on axioms: [propext]
+'EpistemicPower.material1976_classification_bridge_NEGATIVE' depends on axioms: [propext]
+'EpistemicPower.material1976_classification_bridge_hollow' depends on axioms: [propext]
+'EpistemicPower.classificationPower1980_PARTIAL' depends on axioms: [propext]
+'EpistemicPower.credit_recursion_exclusion_fixed_point' does not depend on any axioms
+'EpistemicPower.witness_1980' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.operative_gate_drop_NEGATIVE' does not depend on any axioms
+'EpistemicPower.access_not_supplied_hollow' does not depend on any axioms

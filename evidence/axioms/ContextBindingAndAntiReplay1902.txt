@@ -1,0 +1,11 @@
+'PrivateEligibility.proof_context_bridge_1902' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.witness_1902_waveII_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.proof_context_bridge_drop_NEGATIVE' does not depend on any axioms
+'PrivateEligibility.proof_context_bridge_not_supplied_hollow' does not depend on any axioms
+'PrivateEligibility.tag_registry_bridge_1902' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.witness_1902_registry_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.tag_registry_bridge_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.tag_registry_bridge_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.contextBindingAndAntiReplay1902_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateEligibility.context_replay_NEGATIVE' does not depend on any axioms
+'PrivateEligibility.witness_1902' does not depend on any axioms

@@ -1,0 +1,4 @@
+'PowerNetwork.influenceCentralityVsControl2011_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PowerNetwork.witness_2011' depends on axioms: [propext, Quot.sound]
+'PowerNetwork.centrality_not_control_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PowerNetwork.control_not_centrality_field_hollow' does not depend on any axioms

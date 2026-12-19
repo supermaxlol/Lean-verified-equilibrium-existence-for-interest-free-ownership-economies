@@ -1,0 +1,4 @@
+'InstitutionalPower.organisationalCoordinationPower1988_PARTIAL' depends on axioms: [propext]
+'InstitutionalPower.witness_1988' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.coordination_leg_drop_NEGATIVE' depends on axioms: [propext]
+'InstitutionalPower.coordination_not_supplied_hollow' depends on axioms: [propext]

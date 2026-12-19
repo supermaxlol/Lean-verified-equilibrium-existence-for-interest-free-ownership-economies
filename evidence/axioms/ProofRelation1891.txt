@@ -1,0 +1,4 @@
+'InstitutionalAccessControl.checkRelation_iff' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.proofRelation1891_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1891' depends on axioms: [propext]
+'InstitutionalAccessControl.relation_leg_drop_NEGATIVE' depends on axioms: [propext]

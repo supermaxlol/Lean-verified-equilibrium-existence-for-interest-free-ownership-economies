@@ -1,0 +1,11 @@
+'InstitutionalAccessControl.probEvent_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.probEvent_or_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.publicPrivateStatementSplit1889_PARTIAL' depends on axioms: [propext]
+'InstitutionalAccessControl.witness_1889' depends on axioms: [propext]
+'InstitutionalAccessControl.split_drop_NEGATIVE' does not depend on any axioms
+'InstitutionalAccessControl.statement_verifiableClaim_bridge_1889' does not depend on any axioms
+'InstitutionalAccessControl.witness_1889_waveI_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.statement_bridge_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.statement_bridge_not_supplied_hollow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

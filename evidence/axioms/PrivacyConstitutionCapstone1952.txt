@@ -1,0 +1,6 @@
+'PrivacyConstitution.witness_waveV_bridge1952' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.constitution_waveV_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.constitution_waveV_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.privacyConstitutionCapstone1952_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.constitution_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.witness_1952' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'PowerArchitecture.power_effect_counterfactual1966_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerArchitecture.influence_not_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerArchitecture.baseline_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'PowerArchitecture.witness_1966' depends on axioms: [propext, Classical.choice, Quot.sound]

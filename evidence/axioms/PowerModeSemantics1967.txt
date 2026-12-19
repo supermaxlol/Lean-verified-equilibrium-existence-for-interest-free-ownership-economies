@@ -1,0 +1,3 @@
+'PowerArchitecture.power_mode_semantics1967_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerArchitecture.mode_implication_NEGATIVE' depends on axioms: [propext]
+'PowerArchitecture.witness_1967' depends on axioms: [propext, Classical.choice, Quot.sound]

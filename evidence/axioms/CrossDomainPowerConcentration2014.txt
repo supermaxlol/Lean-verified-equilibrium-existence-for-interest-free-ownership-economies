@@ -1,0 +1,4 @@
+'PowerNetwork.crossDomainPowerConcentration2014_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.witness_2014' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.total_score_weighting_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.dominance_not_label_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

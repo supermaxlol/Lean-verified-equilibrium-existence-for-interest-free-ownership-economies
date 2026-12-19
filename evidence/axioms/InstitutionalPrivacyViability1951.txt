@@ -1,0 +1,5 @@
+'PrivacyConstitution.institutionalPrivacyViability1951_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrivacyConstitution.idle_breaks_privacy_viability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyConstitution.witness_1951' depends on axioms: [propext, Classical.choice, Quot.sound]

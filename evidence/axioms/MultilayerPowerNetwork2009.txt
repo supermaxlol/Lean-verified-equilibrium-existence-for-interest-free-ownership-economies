@@ -1,0 +1,7 @@
+'PowerNetwork.conversion2008_network_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.conversion2008_network_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.conversion2008_network_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.multilayerPowerNetwork2009_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.witness_2009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNetwork.untyped_power_collapse_NEGATIVE' does not depend on any axioms
+'PowerNetwork.typed_edge_not_supplied_hollow' depends on axioms: [propext]

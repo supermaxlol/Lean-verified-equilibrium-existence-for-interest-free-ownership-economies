@@ -1,0 +1,3 @@
+'PowerArchitecture.latent_exercise1965_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerArchitecture.latent_not_exercise_NEGATIVE' depends on axioms: [propext]
+'PowerArchitecture.witness_1965' depends on axioms: [propext, Classical.choice, Quot.sound]

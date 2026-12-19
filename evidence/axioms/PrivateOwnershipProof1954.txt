@@ -1,0 +1,8 @@
+'Stage1954.proof_spec' depends on axioms: [propext]
+'Stage1954.view_portfolio_independent' depends on axioms: [propext]
+'Stage1954.witness_headline' depends on axioms: [propext]
+'Stage1954.below_threshold_NEGATIVE' does not depend on any axioms
+'Stage1954.valid_range_bridge' depends on axioms: [propext]
+'Stage1954.bridge_witness_1954' depends on axioms: [propext]
+'Stage1954.bridge_below_threshold_NEGATIVE' does not depend on any axioms
+'Stage1954.bridge_not_supplied_hollow' depends on axioms: [propext]

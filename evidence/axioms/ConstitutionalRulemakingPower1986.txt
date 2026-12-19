@@ -1,0 +1,7 @@
+'InstitutionalPower.rulemaker_not_operator' depends on axioms: [propext]
+'InstitutionalPower.constitutionalRulemakingPower1986_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalPower.witness_1986' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.rulemaking_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalPower.rulemaking_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

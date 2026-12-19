@@ -1,0 +1,8 @@
+'EpistemicPower.material_capstone1976_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.material_capstone1976_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.material_capstone1976_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.material_capstone1976_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.epistemicPowerCapstone1984_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.witness_1984' depends on axioms: [propext]
+'EpistemicPower.epistemic_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpistemicPower.epistemic_capstone_not_supplied_hollow' depends on axioms: [propext, Quot.sound]

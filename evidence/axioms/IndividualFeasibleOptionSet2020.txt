@@ -1,0 +1,7 @@
+'PowerDistribution.availableBool_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerDistribution.omega_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerDistribution.omega_wait_iff_canWait' depends on axioms: [propext]
+'PowerDistribution.individualFeasibleOptionSet2020_PARTIAL' depends on axioms: [propext]
+'PowerDistribution.witness_2020' depends on axioms: [propext]
+'PowerDistribution.omega_determinant_drop_NEGATIVE' depends on axioms: [propext]
+'PowerDistribution.omega_not_supplied_hollow' depends on axioms: [propext]

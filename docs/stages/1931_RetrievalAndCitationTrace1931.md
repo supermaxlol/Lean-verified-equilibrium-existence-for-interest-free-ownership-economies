@@ -1,0 +1,98 @@
+# Stage 1931 — RetrievalAndCitationTrace1931
+
+Module: `RetrievalAndCitationTrace1931.lean` (rebuild1929-1936, Wave VII). Label: **PARTIAL**
+(conditional; in-model legs proved, gaps in fields 5/8/12). Counts
+0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo
+edit, push, merge, CI or publish. Plan read full verbatim
+(FULL_PLAN_1881_1960_RECOVERED.md Wave VII table, critical decomposition
+table, Theorem D, tests table, failure mode 5, milestone E): item
+confirmed against task steer (provenance/snapshot/retrieval/tool/claim
+graph/citation support/contradiction abstention/capstone Theorem D).
+
+## Plan spec vs built
+
+- Plan: Record which documents and passages were retrieved.
+- Cross-cutting: four tests; one canonical path across 1929-1936
+  (source A states executed output 5, source B states correct answer 6,
+  snapshot v1, trace query 42, tool 3/57->5/nonce 77, claim 1 states 5);
+  honest PARTIAL conditional (identity commitment interface, stated-value
+  support in-model); computation/integrity verification never presented
+  as truth verification.
+- Built: RetrievalTrace (snapshot version, query, retrieved pairs) valid iff version matches and every pair in 1930 snapshot; fabricated/wrong passage/version rejected.
+- Headline: retrievalAndCitationTrace1931_PARTIAL
+- Witness (Test A): witness_1931: retrieved pairs = pairs of snapshot members A/B.
+- NEGATIVE (Test B, same model, named leg dropped): trace_without_snapshot_NEGATIVE: well-formed trace cites 999 passage never in committed snapshot.
+- Composition (Test C, exact module/theorem): 1930 canonicalSnapshot membership, 1929 pairOfSource sources.
+- Hollow audit (Test D): trace_not_supplied_hollow: pair/version flip flips validity. No conclusion is a supplied
+  hypothesis, structure field or unfolded definition alone.
+- Remaining gaps: retrieval relevance/ranking, proof retrieval ran as recorded OPEN.
+
+## Semantic specification
+
+1. Phenomenon: Record which documents and passages were retrieved. Title checked against content: module contains
+   exactly the objects/results above.
+2. Ontologies and relation: VerifiableAI Wave VII ontology joining
+   Wave VI execution (1921-1928) and Wave I provenance (1885) by import,
+   `UNVERSIONED — registry debt` (no registry identifier invented).
+   Relation: composition on one canonical path (field 11); ontologies
+   bridged by named theorems, not identified.
+3. Context: none specified — abstract small model. No claim about any
+   real AI system, corpus, tool or deployed proof system may be drawn.
+4. Definitions: load-bearing definitions in Built above;
+   operational-in-model, stipulative as a model of real evidence
+   grounding. Identity commitment is an abstract interface, explicitly
+   not a cryptographic construction; stated-value equality is in-model
+   support only, not semantic entailment. New Wave VII names in
+   namespace VerifiableAI; imported names none redefined.
+5. Results inventory: (a) headline PROVED-in-model, conditional on the
+   commitment interface and supplied sources/snapshot/trace/tool/claim;
+   (b) witness; (c) NEGATIVE boundary; (d) hollow theorem. Stage PARTIAL.
+6. Validity domain: Epistemic: trail establishes provenance, inclusion,
+   retrieval record, integrity and in-model support as separate
+   statuses, not factual truth. Material: not established (values are
+   model values). Institutional: who may authenticate sources, curate
+   corpus or review contradictions OPEN. Normative: legitimacy of
+   relying on the output OPEN (Waves VIII/IX). Non-collapse per entry;
+   integrity != support != truth formalised at 1934/1936.
+7. ROIE layers: epistemic leg; material/institutional/normative
+   explicitly separate and not covered.
+8. Assumptions: identity commitment stands for a real binding scheme;
+   sources, snapshot, trace, tool call, claim and correct answer
+   supplied as named inputs, never presented as derived; stage stays
+   PARTIAL. Missing derivations: retrieval relevance/ranking, proof retrieval ran as recorded OPEN.
+9. Witness: witness_1931: retrieved pairs = pairs of snapshot members A/B. Single canonical path by design (common-path
+   requirement); heterogeneity not claimed.
+10. NEGATIVEs: (a) dropped-leg — trace_without_snapshot_NEGATIVE: well-formed trace cites 999 passage never in committed snapshot. No declared field silently
+    inert; every load-bearing field is shown or its residue stated.
+11. Composition and imports: 1930 canonicalSnapshot membership, 1929 pairOfSource sources. Method: manual proof-term reading
+    plus scoped compile under shared lock queued behind Wave VI,
+    qualified `#print axioms` only propext/Classical.choice/Quot.sound
+    (or none); linear Wave VII chain 1929->1936 importing 1928 capstone
+    and 1885 provenance at 1929 (hence 1890-1893, 1881-1884).
+12. Representational limitations: retrieval relevance/ranking, proof retrieval ran as recorded OPEN. Excluded attributes borne by
+    affected parties in any real adoption; this abstract model
+    represents none of them.
+13. Translation and loss audit: doc/passage/value/origin/query/tool
+    codes are Nat model units with no exchange rate to real documents,
+    text or tools; encodings carry no security parameter. No ledger
+    entry claimed.
+14. Revision procedure (in-model): version bump changes snapshot
+    commitment (1930); trace version mismatch rejects (1931); nonce
+    change rejects tool replay (1932); source removal flips assessment
+    (1935).
+15. Revision procedure (research): definitions revisable by programme
+    owner under ROIE Sections 7.2/9.7/11 with downstream re-audit and
+    four tests re-run; decision record: Wave VII rebuild follows
+    recovered governing plan; reversal criterion is governing-plan
+    change by shehzad.
+16. Empirical claim made: none — no empirical claim made. No
+    hallucination rate, retrieval quality or source reliability measured.
+17. Representational-adequacy requirements: adequacy would require
+    authenticated real corpora, semantic-support evaluation against
+    human judgment, contradiction/abstention calibration and
+    fabricated-citation tests showing the named distinctions; revision
+    trigger is evidence a stage distinction cannot represent a real
+    evidence-grounding state. No falsifier invented for in-model results.
+18. Changed statements: programme-level restatement — Wave VII follows
+    the recovered-plan objectives; label PARTIAL, no upgrade.
+    Baseline 2026-12-19.

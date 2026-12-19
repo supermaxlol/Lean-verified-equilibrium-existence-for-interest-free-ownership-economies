@@ -1,0 +1,7 @@
+'Stage1957.compliant_spec' depends on axioms: [propext]
+'Stage1957.witness_headline' depends on axioms: [propext]
+'Stage1957.universal_acceptance_NEGATIVE' does not depend on any axioms
+'Stage1957.compliant_exact_version_bridge' depends on axioms: [propext]
+'Stage1957.bridge_witness_1957' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1957.bridge_version_mismatch_NEGATIVE' does not depend on any axioms
+'Stage1957.bridge_not_supplied_hollow' does not depend on any axioms

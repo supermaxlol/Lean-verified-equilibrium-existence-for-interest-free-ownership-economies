@@ -1473,3 +1473,17 @@ Removed or renamed declaration names against v2.33 main (330):
   the branch and main CI on the merged head are the verdicts for the
   whole cone, recorded at the merge checkpoint. No tag, release,
   publish or Zenodo; publish remains a separate decision.
+- Stages 1881-2040 combined integration (feature branch, not a
+  release): Stages 1881-1960 privacy-preserving verification and
+  verifiable AI and 1961-2040 power architecture added as PARTIAL
+  after all fifteen cross-wave rewires (1881-1960 sections 7.1-7.6,
+  1961-2040 sections 7.1-7.9; interface propositions deleted, bridges
+  with witness, same-model NEGATIVE, composition and hollow audit).
+  Manifest 1,888 modules / 16,265 audited declarations / latest
+  stage 2040. Scoped local compiles of rewired cones clean, 0 errors,
+  0 formal warnings, standard axioms only, no sorryAx; branch CI is
+  the verdict for the whole cone. Material/normative validity,
+  legitimacy and empirical adequacy remain OPEN; counts unchanged
+  0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; no label
+  upgraded. No merge to main, tag, release, publish or Zenodo in
+  this round; merge and publish remain separate decisions.

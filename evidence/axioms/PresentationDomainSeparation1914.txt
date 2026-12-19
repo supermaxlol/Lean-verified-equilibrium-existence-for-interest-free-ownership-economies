@@ -1,0 +1,9 @@
+'CrossInstitutionPrivacy.presentation_domain_1895_bridge1914' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossInstitutionPrivacy.witness_bridge1914' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossInstitutionPrivacy.domain_bridge_tag_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossInstitutionPrivacy.domain_bridge_not_supplied_hollow' depends on axioms: [propext]
+'CrossInstitutionPrivacy.presentationDomainSeparation1914_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CrossInstitutionPrivacy.cross_domain_reuse_NEGATIVE' does not depend on any axioms
+'CrossInstitutionPrivacy.witness_1914' depends on axioms: [propext, Classical.choice, Quot.sound]

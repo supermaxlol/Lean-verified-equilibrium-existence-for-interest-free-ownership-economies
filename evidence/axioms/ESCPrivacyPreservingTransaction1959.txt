@@ -1,0 +1,8 @@
+'Stage1959.executed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.settlement_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.witness_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.unrecognised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.executed_gate_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.bridge_witness_1959' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.bridge_unrecognised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage1959.bridge_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

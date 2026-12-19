@@ -1,0 +1,5 @@
+'PowerConversion.financing_of_converts' depends on axioms: [propext]
+'PowerConversion.materialToFinancialPower2002_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.witness_2002' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.material_financial_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.financing_not_asset_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
