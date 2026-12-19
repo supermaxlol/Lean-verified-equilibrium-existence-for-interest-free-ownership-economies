@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Says it removes 517's limit, but the step exists only given assumed continuity of savings in A. The claims below are limited to what the Lean states.
+
+
 File: [`formal/ForeseenTransfers.lean`](../../formal/ForeseenTransfers.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 9 linter warnings, not errors).
 
 Stage 517 gets the closed form c = y/(1+γ) because the log certainty equivalent `Val` is log-homogeneous in wealth. A foreseen lump-sum transfer τ_s > 0 next period breaks this: wealth becomes R z + τ, which is no longer proportional to saving. This stage removes 517's limit "later transfers are not foreseen".

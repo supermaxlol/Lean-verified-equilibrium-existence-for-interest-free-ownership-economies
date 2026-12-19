@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Title says dynamics composed with the integrated run, but only initial shares are taken from it. The claims below are limited to what the Lean states.
+
+
 File: [`formal/OwnershipComposition.lean`](../../formal/OwnershipComposition.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 2 clean audits).
 
 ## What it composes

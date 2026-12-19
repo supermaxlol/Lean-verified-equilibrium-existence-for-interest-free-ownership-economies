@@ -2,6 +2,9 @@
 
 Status: NEGATIVE
 
+Scope check: The note says ownership would spread during the transition, which the Lean does not show. The claims below are limited to what the Lean states.
+
+
 File: [`formal/TransitionWorkersSave.lean`](../../formal/TransitionWorkersSave.lean) (3 audited declarations; imports Mathlib, `TransitionPath`, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 In the stationary state a less patient household is right to consume its wage, because

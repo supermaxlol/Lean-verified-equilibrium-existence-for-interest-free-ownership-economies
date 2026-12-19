@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Note labels itself proved, but the demand rule and clearing price are assumed by definition; limits admit the link is open. The claims below are limited to what the Lean states.
+
+
 File: [`formal/BeliefGrowth.lean`](../../formal/BeliefGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.

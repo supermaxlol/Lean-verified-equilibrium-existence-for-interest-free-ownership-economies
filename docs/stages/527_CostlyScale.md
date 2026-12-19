@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: no_investment only shows scale never rises; bounded totals are not stated in this file. The claims below are limited to what the Lean states.
+
+
 File: [`formal/CostlyScale.lean`](../../formal/CostlyScale.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.

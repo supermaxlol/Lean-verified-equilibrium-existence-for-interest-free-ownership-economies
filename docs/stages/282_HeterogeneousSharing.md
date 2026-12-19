@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Reading calls the shifted arrangement efficient, but no efficiency theorem is proved and shares are not derived from budgets. The claims below are limited to what the Lean states.
+
+
 Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finite states, common beliefs, aggregate output `Y s > 0`. Households differ in a shift `a` of a common-slope (HARA-type) felicity whose marginal utility depends on `y + a`.

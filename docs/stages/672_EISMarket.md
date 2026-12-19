@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Says the market step exists for every EIS, though existence, uniqueness and box condition are hypotheses. The claims below are limited to what the Lean states.
+
+
 File: [`formal/EISMarket.lean`](../../formal/EISMarket.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 When the elasticity of intertemporal substitution is not one (stage 669), each household's saving depends on its equilibrium certainty equivalent per unit spent, m_k = M_k(x_k)/B_k, and so on prices. The question is whether a market step exists in which the budgets households bring to the issue market equal what they choose to save at that market's prices.

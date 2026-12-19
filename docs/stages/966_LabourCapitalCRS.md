@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: The joint theorem uses the interior hours formula without requiring phi rho Lw at most w, so corner cases are not covered. The claims below are limited to what the Lean states.
+
+
 File: [`formal/LabourCapitalCRS.lean`](../../formal/LabourCapitalCRS.lean) (4 audited declarations; imports Mathlib, `HolderFixedPoint`, `HolderLabour`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Output is `Y = A K^α L^(1-α)`. Write `k = K / L` for capital per unit of labour.

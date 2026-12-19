@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Title says optimality against all plans, but plan_optimal assumes the competing plan's continuation term tends to zero. The claims below are limited to what the Lean states.
+
+
 Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: finitely many Markov states, transition weights `π s s'` (non-negative, rows sum to one), output `Y s > 0`, discount `0 ≤ β < 1`, felicity `c ^ p / p` with `p < 1`, `p ≠ 0` (any constant relative risk aversion `1 - p > 0` other than log, which is stage 286).

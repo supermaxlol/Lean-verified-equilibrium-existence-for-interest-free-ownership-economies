@@ -2,6 +2,9 @@
 
 Status: PROVED
 
+Scope check: Contributions e are a fixed sequence not depending on the return path, narrower than any contributions. The claims below are limited to what the Lean states.
+
+
 File: [`formal/ErgodicShares.lean`](../../formal/ErgodicShares.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 13 linter warnings, not errors).
 
 **Claim.** Stages 605/607 for DEPENDENT returns: the state sequence has any shift-ergodic law ν (Markov regimes, persistent booms/busts, long memory). With ℓ h = ∫ log g h (y 0) dν:

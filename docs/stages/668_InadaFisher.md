@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Claims to close the CRRA risk-aversion-below-one item, but the CRRA instance of CEI is paper only. The claims below are limited to what the Lean states.
+
+
 File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 22 linter warnings, not errors).
 
 **The gap.** 661 assumed supergradients and directional derivatives at every holding of positive value. With CRRA risk aversion below one, this fails. A holding can have positive value but pay nothing in a state the household thinks possible, and there the marginal value is infinite.

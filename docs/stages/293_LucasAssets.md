@@ -2,6 +2,9 @@
 
 Status: PARTIAL
 
+Scope check: Reading says no plan beats holding the tree, but Lean needs the competing plan's terminal term to vanish. The claims below are limited to what the Lean states.
+
+
 Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
