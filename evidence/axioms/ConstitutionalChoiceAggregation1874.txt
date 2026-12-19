@@ -1,0 +1,5 @@
+'InstitutionalAccessControl.aggregateChoice_eligible' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.constitutionalChoiceAggregation1874_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1874' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.majority_cycle_NEGATIVE' does not depend on any axioms
+'InstitutionalAccessControl.aggregation_not_first_place_hollow' depends on axioms: [propext, Quot.sound]

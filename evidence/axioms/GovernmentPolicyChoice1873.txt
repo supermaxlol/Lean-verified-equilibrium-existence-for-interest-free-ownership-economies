@@ -1,0 +1,10 @@
+'InstitutionalAccessControl.chooseProposal_eligible' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.chooseProposal_score_max' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.governmentPolicyChoice1873_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalAccessControl.witness_1873' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.gov_mechanism_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.choice_not_supplied_policy_hollow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

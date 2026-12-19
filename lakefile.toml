@@ -567,5 +567,13 @@ roots = [
   "GateControlConcentration1866", "AccessRentMechanics1867", "InformationPowerAccumulation1868",
   "RuleWritingInfluence1869", "L8InstitutionalInterventions1870", "CountervailingCapacity1871",
   "EndogenousRuleTransition1872",
+  "GovernmentPolicyChoice1873",
+  "ConstitutionalChoiceAggregation1874",
+  "PublicGovernanceCapacity1875",
+  "GovernmentPrivateInstitutionInteraction1876",
+  "InstitutionalConfigurationDynamics1877",
+  "PoliticalEconomicFixedPoint1878",
+  "InstitutionalStabilityAndBasins1879",
+  "RecursivePoliticalEconomyCapstone1880",
   "Witness260", "Witness703_711_754", "Witness832", "Witness1028",
 ]

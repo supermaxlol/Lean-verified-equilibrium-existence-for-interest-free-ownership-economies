@@ -1,0 +1,7 @@
+'InstitutionalAccessControl.configPolicy_veto_active' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.captured_boost_rises' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.contestable_boost_falls' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.institutionalConfigurationDynamics1877_PARTIAL' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.witness_1877' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.config_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.config_not_gamma_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

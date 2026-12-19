@@ -3,7 +3,7 @@
 Module: `SequentialGateComposition1830.lean` (`formal/`, Phase C). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-Feature branch only; no merge to main and no publish in this round. Superseded index-based batch1829-1836
+Merged to main with Phases B-J (1821-1880); no tag, release, publish or Zenodo. Superseded index-based batch1829-1836
 untouched; salvage only where documented below (remap verdict 0 keep
 as-is). Governing plan read verbatim:
 `~/workspace/proactivity/FULL_PLAN_1813_1880_RECOVERED.md`, Phase C.

@@ -1433,7 +1433,7 @@ Removed or renamed declaration names against v2.33 main (330):
   manifest 1,668 modules / 15,179 audited declarations / latest stage 1820.
   No tag, release or publish; publish remains a separate decision.
 
-## Phases B-I: modular gates to endogenous rule-making (feature branch)
+## Phases B-J: modular gates to endogenous government (merged to main, unpublished)
 
 - Stages 1821-1872 PARTIAL on the Phase A common path, notes in
   `docs/stages/`, overlap audits in `docs/roie/`: modular access gate
@@ -1449,10 +1449,27 @@ Removed or renamed declaration names against v2.33 main (330):
   1869-1872) and is not defined. No canonical adoption; counts unchanged
   0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; no label
   upgraded and no unconditional joint equilibrium claimed.
-- Phase J (1873-1880) is not in this bundle: its scoped local compile
-  chain had reached 4/8 clean (1873-1876) at integration time, with
-  1877-1880 still compiling, so it remains pending rather than claimed.
-- Feature branch `closure-phases-b-j` only: no merge to main, no tag,
-  release or publish in this round. Evidence harvest and the draft-check
-  CI verdict are recorded at the branch checkpoint; fresh CI lake build
-  is the verdict for the whole cone.
+- Phase J (1873-1880) PARTIAL, integrated in this bundle: endogenous
+  government policy choice (1873), constitutional choice aggregation
+  (1874), public governance capacity (1875), government/private
+  institution interaction (1876), institutional configuration dynamics
+  (1877), political-economic fixed point under explicit assumptions
+  (1878), institutional stability and basins with derived margin
+  threshold (1879), recursive political economy capstone (1880).
+  Notes in `docs/stages/`, overlap audit
+  `docs/roie/OVERLAP_AUDIT_1873_1880.md`. Every stage carries a
+  witness, a same-model NEGATIVE dropping one named hypothesis,
+  composition on exact earlier theorems (Phase A-I common path plus
+  Stage 1812 dated path) and a hollow audit. Scoped local compile
+  8/8 clean, 0 errors, 0 warnings, standard axioms only, no sorryAx.
+  Legitimacy remains OPEN and is not defined; no canonical adoption
+  (no successor, floor, price target or fixed-point route adopted as
+  canonical); counts unchanged 0 closed-conditional /
+  2 NEGATIVE-bounded / 10 PARTIAL; no label upgraded and no
+  unconditional joint equilibrium claimed.
+- Stages 1821-1880 merged to main by fast-forward from
+  `closure-phases-b-j` in this round; manifest 1,728 modules /
+  15,502 audited declarations / latest stage 1880. Draft-check CI on
+  the branch and main CI on the merged head are the verdicts for the
+  whole cone, recorded at the merge checkpoint. No tag, release,
+  publish or Zenodo; publish remains a separate decision.

@@ -7,9 +7,9 @@
 > 2 NEGATIVE-bounded / 10 PARTIAL; no tag, release or publish). Stages
 > 1785-1820 are merged to main; the branch-state and frozen-1813/1814
 > statements below are the historical record at preparation time and are
-> superseded by this sync. Stages 1821-1872 (Phases B-I, all PARTIAL)
-> are integrated on the `closure-phases-b-j` feature branch only, with
-> overlap audits in this directory; no merge to main and no publish.
+> superseded by this sync. Stages 1821-1880 (Phases B-J, all PARTIAL)
+> are merged to main by fast-forward from `closure-phases-b-j`, with
+> overlap audits in this directory; no tag, release, publish or Zenodo.
 
 Status: foundational specification, version 1.1, 2026-12-18 (Asia/Dhaka).
 Version 1 was adopted earlier the same day; see the v1.1 revision note

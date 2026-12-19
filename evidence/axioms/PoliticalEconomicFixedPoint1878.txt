@@ -1,0 +1,9 @@
+'InstitutionalAccessControl.iterate_below_margin' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.iterate_above_margin' depends on axioms: [propext, Quot.sound]
+'InstitutionalAccessControl.fixed_iff_zero_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.politicalEconomicFixedPoint1878_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InstitutionalAccessControl.witness_1878' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.fixed_point_assumptions_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalAccessControl.fixed_point_not_field_hollow' depends on axioms: [propext, Quot.sound]

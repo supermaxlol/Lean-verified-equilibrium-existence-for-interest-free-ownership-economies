@@ -2,7 +2,7 @@
 
 Module: `AuthorityCapabilityMatrix1845.lean` (`formal/`, Phase E). Label: **PARTIAL**
 (in-model legs proved; gaps in fields 5/8/12). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. Feature branch only; no merge to main and no publish in this round.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main with Phases B-J (1821-1880); no tag, release, publish or Zenodo.
 Superseded batch1845-1852 drafts untouched; salvage only as documented
 (remap KEEP 0/8 for this phase; existing drafts 0 keep as-is).
 

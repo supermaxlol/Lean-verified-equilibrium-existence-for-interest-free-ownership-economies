@@ -3,7 +3,7 @@
 Module: `CountervailingCapacity1871.lean` (`formal/`, Phase I). Label: **PARTIAL**
 (in-model legs proved; gaps in fields 5/8/12; legitimacy OPEN).
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-Feature branch only; no merge to main and no publish in this round. Author: Shehzad Ahmed.
+Merged to main with Phases B-J (1821-1880); no tag, release, publish or Zenodo. Author: Shehzad Ahmed.
 
 ## Plan spec vs built
 

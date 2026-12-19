@@ -3,7 +3,7 @@
 Module: `AppealOutcome1840.lean` (`formal/`, Phase D). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-Feature branch only; no merge to main and no publish in this round. Existing drafts1837-1844 untouched, 0 keep
+Merged to main with Phases B-J (1821-1880); no tag, release, publish or Zenodo. Existing drafts1837-1844 untouched, 0 keep
 as-is; salvage only where documented below. Governing plan read in
 full verbatim (`FULL_PLAN_1813_1880_RECOVERED.md`, Phase D table and
 contestability text, Part VI four tests/five outcomes/one common path).

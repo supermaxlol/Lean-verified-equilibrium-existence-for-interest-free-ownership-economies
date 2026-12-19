@@ -1,8 +1,8 @@
 {
   "release": "2026-12-17",
-  "latest_stage": 1872,
+  "latest_stage": 1880,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phase J round (2026-12-19, merged to main, not a release): Stages 1873-1880 added as PARTIAL (endogenous government and constitutional equilibrium on the Phase A-I common path), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined, no canonical adoption. Axiom lines harvested from the scoped local compile logs of Phase J (8/8 modules, 0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch and on main remains the verdict for the whole cone. No tag, release, publish or Zenodo in this round.",
   "dependency_revisions": {
     "OpenWorldRecursiveViabilityLib": "3551b64b93f1af7ba505acd063fc555ca793055b",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c",
@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1720,
-  "audited_endpoints": 15457,
+  "module_count": 1728,
+  "audited_endpoints": 15502,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -35372,6 +35372,139 @@
         "InstitutionalAccessControl.witness_1869",
         "InstitutionalAccessControl.wealth_without_conversion_NEGATIVE",
         "InstitutionalAccessControl.weight_not_wealth_or_amendment_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernmentPolicyChoice1873": {
+      "stage": 1873,
+      "title": "GOVERNMENT_POLICY_CHOICE1873",
+      "source": "formal/GovernmentPolicyChoice1873.lean",
+      "source_sha256": "a7d932563a5ed7a695ae0947524fb39f5f2b80507223c8aef16d7c5f53beb36e",
+      "audit_log": "evidence/axioms/GovernmentPolicyChoice1873.txt",
+      "audit_log_sha256": "20882af1aa474172419ce2522f4b848279ce30de60218ff49465aa328f624c39",
+      "audited_declarations": [
+        "InstitutionalAccessControl.chooseProposal_eligible",
+        "InstitutionalAccessControl.chooseProposal_score_max",
+        "InstitutionalAccessControl.governmentPolicyChoice1873_PARTIAL",
+        "InstitutionalAccessControl.witness_1873",
+        "InstitutionalAccessControl.gov_mechanism_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.choice_not_supplied_policy_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "ConstitutionalChoiceAggregation1874": {
+      "stage": 1874,
+      "title": "CONSTITUTIONAL_CHOICE_AGGREGATION1874",
+      "source": "formal/ConstitutionalChoiceAggregation1874.lean",
+      "source_sha256": "bda3213697d83d0038af306fc2c6d08d92ebd6b557d1e5a4e8c25cac686e4fe6",
+      "audit_log": "evidence/axioms/ConstitutionalChoiceAggregation1874.txt",
+      "audit_log_sha256": "b2f273c4117f03e25b3dcbe8048d0219e1d08e911234311345abeaa946c0f099",
+      "audited_declarations": [
+        "InstitutionalAccessControl.aggregateChoice_eligible",
+        "InstitutionalAccessControl.constitutionalChoiceAggregation1874_PARTIAL",
+        "InstitutionalAccessControl.witness_1874",
+        "InstitutionalAccessControl.majority_cycle_NEGATIVE",
+        "InstitutionalAccessControl.aggregation_not_first_place_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PublicGovernanceCapacity1875": {
+      "stage": 1875,
+      "title": "PUBLIC_GOVERNANCE_CAPACITY1875",
+      "source": "formal/PublicGovernanceCapacity1875.lean",
+      "source_sha256": "069796aef2335165de210e43a5a0625e6e619fe7c840d244831e199fb509d247",
+      "audit_log": "evidence/axioms/PublicGovernanceCapacity1875.txt",
+      "audit_log_sha256": "dd62e32f1191faa0daa15f92e2322fd08f38e85e590c127517fba7f7d88551c5",
+      "audited_declarations": [
+        "InstitutionalAccessControl.governanceFeasible_mono",
+        "InstitutionalAccessControl.governanceFeasible_legs",
+        "InstitutionalAccessControl.publicGovernanceCapacity1875_PARTIAL",
+        "InstitutionalAccessControl.witness_1875",
+        "InstitutionalAccessControl.capacity_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.capacity_not_budget_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "GovernmentPrivateInstitutionInteraction1876": {
+      "stage": 1876,
+      "title": "GOVERNMENT_PRIVATE_INSTITUTION_INTERACTION1876",
+      "source": "formal/GovernmentPrivateInstitutionInteraction1876.lean",
+      "source_sha256": "4a8bb529c19302ea1eeec58fd1e789296e2a3fef651fff5d955f348a1fcecd0d",
+      "audit_log": "evidence/axioms/GovernmentPrivateInstitutionInteraction1876.txt",
+      "audit_log_sha256": "4f5716a12df65e122a1260390fc7c11c69bd3efd710624bf1ebd9d371f1a25f5",
+      "audited_declarations": [
+        "InstitutionalAccessControl.governmentPrivateInteraction1876_PARTIAL",
+        "InstitutionalAccessControl.witness_1876",
+        "InstitutionalAccessControl.coupled_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.coupled_not_policy_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalConfigurationDynamics1877": {
+      "stage": 1877,
+      "title": "INSTITUTIONAL_CONFIGURATION_DYNAMICS1877",
+      "source": "formal/InstitutionalConfigurationDynamics1877.lean",
+      "source_sha256": "e8472b87068ad84fe6217d4d09e4cfa1957644c9276ba0ed62eddfa03eba2202",
+      "audit_log": "evidence/axioms/InstitutionalConfigurationDynamics1877.txt",
+      "audit_log_sha256": "8dbeee6e298373152d179aa1272295cd1a46545f14d1fbca921ee348e1de981d",
+      "audited_declarations": [
+        "InstitutionalAccessControl.configPolicy_veto_active",
+        "InstitutionalAccessControl.captured_boost_rises",
+        "InstitutionalAccessControl.contestable_boost_falls",
+        "InstitutionalAccessControl.institutionalConfigurationDynamics1877_PARTIAL",
+        "InstitutionalAccessControl.witness_1877",
+        "InstitutionalAccessControl.config_leg_drop_NEGATIVE",
+        "InstitutionalAccessControl.config_not_gamma_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "PoliticalEconomicFixedPoint1878": {
+      "stage": 1878,
+      "title": "POLITICAL_ECONOMIC_FIXED_POINT1878",
+      "source": "formal/PoliticalEconomicFixedPoint1878.lean",
+      "source_sha256": "4ab356196ed86cd9445fb127cffdafe4e67e5ddd9fdf72ae3d4320d3036504a3",
+      "audit_log": "evidence/axioms/PoliticalEconomicFixedPoint1878.txt",
+      "audit_log_sha256": "9d153a13fa8d08d14804cbecb85ef6d2971042f23b3bc0392bd0315748a97c34",
+      "audited_declarations": [
+        "InstitutionalAccessControl.iterate_below_margin",
+        "InstitutionalAccessControl.iterate_above_margin",
+        "InstitutionalAccessControl.fixed_iff_zero_boost",
+        "InstitutionalAccessControl.politicalEconomicFixedPoint1878_PARTIAL",
+        "InstitutionalAccessControl.witness_1878",
+        "InstitutionalAccessControl.fixed_point_assumptions_NEGATIVE",
+        "InstitutionalAccessControl.fixed_point_not_field_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "InstitutionalStabilityAndBasins1879": {
+      "stage": 1879,
+      "title": "INSTITUTIONAL_STABILITY_AND_BASINS1879",
+      "source": "formal/InstitutionalStabilityAndBasins1879.lean",
+      "source_sha256": "07f12f81c96d44a95641e6c6a94f662e44557a2831ce28fd36a82c7baf185f7e",
+      "audit_log": "evidence/axioms/InstitutionalStabilityAndBasins1879.txt",
+      "audit_log_sha256": "d08256035d0bd267c40e45d462fbf2778935283d9a57a64cb652668031a387a9",
+      "audited_declarations": [
+        "InstitutionalAccessControl.captureMargin_eq",
+        "InstitutionalAccessControl.basin_threshold_sharp",
+        "InstitutionalAccessControl.institutionalStabilityAndBasins1879_PARTIAL",
+        "InstitutionalAccessControl.witness_1879",
+        "InstitutionalAccessControl.basin_boundary_NEGATIVE",
+        "InstitutionalAccessControl.basin_not_concentration_hollow"
+      ],
+      "lint_warnings": 0
+    },
+    "RecursivePoliticalEconomyCapstone1880": {
+      "stage": 1880,
+      "title": "RECURSIVE_POLITICAL_ECONOMY_CAPSTONE1880",
+      "source": "formal/RecursivePoliticalEconomyCapstone1880.lean",
+      "source_sha256": "579fb6ad973461a22f46bf58a14f04b8f14cfaef2ca37876a81ba5bc7df80072",
+      "audit_log": "evidence/axioms/RecursivePoliticalEconomyCapstone1880.txt",
+      "audit_log_sha256": "c2302e06c90aa40eb9e74dce9034fc6e7b0761471918fb7acf53b4f4e42f27d0",
+      "audited_declarations": [
+        "InstitutionalAccessControl.recursivePoliticalEconomyCapstone1880_PARTIAL",
+        "InstitutionalAccessControl.witness_1880",
+        "InstitutionalAccessControl.recursion_unguarded_NEGATIVE",
+        "InstitutionalAccessControl.capstone_supplied_not_derived_hollow"
       ],
       "lint_warnings": 0
     }

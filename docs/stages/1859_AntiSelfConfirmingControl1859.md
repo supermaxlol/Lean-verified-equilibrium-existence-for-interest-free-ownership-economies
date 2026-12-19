@@ -2,7 +2,7 @@
 
 Module: `AntiSelfConfirmingControl1859.lean` (`formal/`, Phase F). Label: **PARTIAL**
 (in-model legs proved; gaps in fields 5/8/12). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. Feature branch only; no merge to main and no publish in this round.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main with Phases B-J (1821-1880); no tag, release, publish or Zenodo.
 Superseded batch1853-1860 drafts untouched, 0 keep as-is; salvage audited
 only (see OVERLAP_AUDIT_1853_1860.md). Governing plan read in full verbatim
 (`FULL_PLAN_1813_1880_RECOVERED.md`, Phase F table, core loop
