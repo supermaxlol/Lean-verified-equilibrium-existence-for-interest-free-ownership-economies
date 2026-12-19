@@ -87,7 +87,7 @@ structure DecisionReceipt where
 derived from the outcome, proof reference from the context
 tag, appeal deadline thirty periods after decision, matching
 the Stage 1818 appeal-route discipline. -/
-def makeReceipt (req : ProofRequest) (ctx : ProofContext)
+def makeReceipt (req : ProofRequest) (ctx : PrivateEligibility.ProofContext)
     (outcome : GateOutcome) (disclosed : List (Attr × Nat))
     (decidedAt : Nat) : DecisionReceipt where
   gate := req.gate

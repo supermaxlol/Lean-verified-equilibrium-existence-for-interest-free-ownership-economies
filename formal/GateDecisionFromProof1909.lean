@@ -33,7 +33,7 @@ kept.
 verification completion, human-review trigger) are supplied
 named inputs, not derived; legitimacy of the underlying rule
 is Wave IX. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge or publish.
+10 PARTIAL unchanged.
 -/
 
 namespace PrivacyGate
@@ -57,7 +57,7 @@ def canonicalPolicy : PolicyConditions :=
 
 /-- The proof-validity leg for a credential in the canonical
 gate context, computed by Stage 1904's relation. -/
-def proofValidFor (cred : Credential) : Bool :=
+def proofValidFor (cred : PrivateEligibility.Credential) : Bool :=
   privateEligibilityAccepted witnessIssuerEntry cred
     canonicalGateContext witnessSnapshot 10 witnessPossession
     witnessSigTag canonicalBound

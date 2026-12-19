@@ -31,7 +31,7 @@ No superseded index draft kept.
 abstract tag interface; metadata correlation and issuer-verifier
 collusion are Wave V, concrete proof system OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged.
 -/
 
 namespace PrivacyGate
@@ -50,7 +50,7 @@ def purposeCode : Purpose → Nat
 declared purpose code, exact rule version, challenge nonce.
 Nothing about the holder or credential enters it. -/
 def contextOfRequest (req : ProofRequest) (verifier : Nat) :
-    ProofContext where
+    PrivateEligibility.ProofContext where
   verifier := verifier
   purpose := purposeCode req.purpose
   ruleVersion := req.ruleVersion
@@ -58,7 +58,7 @@ def contextOfRequest (req : ProofRequest) (verifier : Nat) :
 
 /-- A context is purpose-bound to a request when its purpose,
 rule version and nonce are exactly the request's. -/
-def PurposeBound (req : ProofRequest) (ctx : ProofContext) :
+def PurposeBound (req : ProofRequest) (ctx : PrivateEligibility.ProofContext) :
     Prop :=
   ctx.purpose = purposeCode req.purpose ∧
     ctx.ruleVersion = req.ruleVersion ∧ ctx.nonce = req.nonce
@@ -67,7 +67,7 @@ def PurposeBound (req : ProofRequest) (ctx : ProofContext) :
 verifier 21. It differs from the Wave III witness context only
 in rule version (1, the recognition gate's, against 3), which
 is exactly the Stage 1908 exact-version join. -/
-def canonicalGateContext : ProofContext :=
+def canonicalGateContext : PrivateEligibility.ProofContext :=
   contextOfRequest canonicalProofRequest 21
 
 /-- The canonical presentation sealed to the canonical gate

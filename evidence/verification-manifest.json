@@ -35908,7 +35908,7 @@
       "stage": 1906,
       "title": "PURPOSE_BOUND_PROOF_REQUEST1906",
       "source": "formal/PurposeBoundProofRequest1906.lean",
-      "source_sha256": "5abb135404b6a0b3dec1930c3cb9f9b47662872093c8dafecb8d951db79da666",
+      "source_sha256": "b36cd6ec0a46d6d58742367da3b08c8355d3575ef4e61c699219926da43d4cc4",
       "audit_log": "evidence/axioms/PurposeBoundProofRequest1906.txt",
       "audit_log_sha256": "1dae076a12121908948b53414772df39da8102b599470bac35ae192aad96237e",
       "audited_declarations": [
@@ -35936,7 +35936,7 @@
       "stage": 1908,
       "title": "RULE_VERSION_BOUND_VERIFICATION1908",
       "source": "formal/RuleVersionBoundVerification1908.lean",
-      "source_sha256": "3a049071aac9b46ce98a9379999b70f2215271c6234e0e4a03e700280e02635d",
+      "source_sha256": "c6576ded9eeac3cbf4771e3e02d5feb7862436f947a33d7378132686cd034895",
       "audit_log": "evidence/axioms/RuleVersionBoundVerification1908.txt",
       "audit_log_sha256": "4ab732632fbe6341b41485d9dfe0a9b5ae7a3ce530c8646a8d87f42628b43039",
       "audited_declarations": [
@@ -35950,7 +35950,7 @@
       "stage": 1909,
       "title": "GATE_DECISION_FROM_PROOF1909",
       "source": "formal/GateDecisionFromProof1909.lean",
-      "source_sha256": "c148f380e6bd1eb7ef118278f7f8dacf62b7aa2c541b86cd215583e49863b7cf",
+      "source_sha256": "87056ecbd893306318781573227d46c51ac34512dffc8396275ce4e9eba344de",
       "audit_log": "evidence/axioms/GateDecisionFromProof1909.txt",
       "audit_log_sha256": "d83dbfbf3281fde4892a098ac1b49bfc8fd5470fdde3abf4a0728ee657ffc235",
       "audited_declarations": [
@@ -35964,7 +35964,7 @@
       "stage": 1910,
       "title": "REASONED_DECISION_RECEIPT1910",
       "source": "formal/ReasonedDecisionReceipt1910.lean",
-      "source_sha256": "e1a27ea04ce6afd6746d0e24b4a36356b1aa85c34655d2d0d2b089548f845481",
+      "source_sha256": "e659ee1511b54f27fdb7165e32b9a9817a999484c87db0909721320e546ffc51",
       "audit_log": "evidence/axioms/ReasonedDecisionReceipt1910.txt",
       "audit_log_sha256": "f522947adf6a9eefc83e74ca0244793a027c7a613f096c648610df6a21bd80b5",
       "audited_declarations": [

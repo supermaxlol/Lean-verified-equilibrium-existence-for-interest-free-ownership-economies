@@ -36,7 +36,7 @@ No superseded index draft kept.
 in-model; which version is legitimately applicable, and
 transition policy adoption, are governance questions (Phase
 E/J). Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge or publish.
+10 PARTIAL unchanged.
 -/
 
 namespace PrivacyGate
@@ -47,7 +47,7 @@ open InstitutionalAccessControl PrivateEligibility
 gate rulebook version are all the same number. No ordering,
 no grandfathering, no default version. -/
 def exactVersionCheck (spec : GateSpec) (req : ProofRequest)
-    (ctx : ProofContext) : Bool :=
+    (ctx : PrivateEligibility.ProofContext) : Bool :=
   decide (req.ruleVersion = spec.rulebook.version.version) &&
     decide (ctx.ruleVersion = req.ruleVersion)
 
