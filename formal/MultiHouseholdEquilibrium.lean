@@ -1,14 +1,17 @@
 import GEOverlap
 
 /-!
-Stage 234: fully micro-founded multi-household competitive equilibrium.
+Stage 234: multi-household competitive equilibrium with demand from utility maximisation in a box.
 
 `general_preferences_equilibrium` is single representative agent. This generalizes to
 finitely many heterogeneous households, each with its own continuous strictly-concave
 utility and positive endowment: every household's demand is DERIVED by utility
 maximization (the accepted Berge demand-continuity engine), and a clearing price exists
 at which all households simultaneously optimize within budget. Demand is constructed from
-preferences, not assumed — the complete micro-foundation of competitive equilibrium.
+preferences, not assumed.
+
+Limits: consumption is capped by `M` (with `M = 0` every household consumes zero), optimality is
+only among bundles in the box `[0, M]`, clearing is `≤`, and prices may be zero in some goods.
 -/
 
 noncomputable section
@@ -123,11 +126,13 @@ theorem utility_demand (M : ℝ) (hM : 0 ≤ M) (ω : S → ℝ) (hω : ∀ s, 0
       exact budget_lower_hemicontinuous M ω (fun s => (hω s).le) p pn hpn (hwpos p) y hy.1 hy.2
   exact ⟨dem, hdcont, hdmem, fun p y hy hby => hdmax p y ⟨hy, hby⟩⟩
 
-/-- **Fully micro-founded multi-household competitive equilibrium.** For finitely many
+/-- **Multi-household competitive equilibrium in a consumption box.** For finitely many
 households, each with a continuous strictly-concave utility and a strictly positive
 endowment, there is a clearing price at which every household's choice is its own
 utility-maximizing, budget-feasible demand, and aggregate demand does not exceed aggregate
-endowment in any good. Demand is derived from preferences via the Berge engine. -/
+endowment in any good. Demand is derived from preferences via the Berge engine. Limits:
+consumption is capped by `M`, optimality is only inside that cap, clearing is `≤`, and prices may
+be zero. -/
 theorem multi_household_equilibrium {H : Type*} [Fintype H]
     (M : ℝ) (hM : 0 ≤ M) (ω : H → S → ℝ) (hω : ∀ h s, 0 < ω h s)
     (U : H → (S → ℝ) → ℝ) (hUcont : ∀ h, Continuous (U h))
@@ -166,13 +171,14 @@ theorem multi_household_equilibrium {H : Type*} [Fintype H]
   simp only [hz_def] at hps
   linarith
 
-/-- **Capstone: micro-founded competitive equilibrium WITH production/ownership.** A
+/-- **Capstone: competitive equilibrium in a consumption box WITH production/ownership.** A
 production activity `y ≥ 0` (net output) is distributed to households by ownership shares
 `θ` summing to one. With utility-maximizing demand (the Berge engine), a clearing price
 exists at which every household optimizes over its **dividend-augmented** budget
 `p·c_h ≤ p·(ω_h + θ_h·y)`, and aggregate demand does not exceed aggregate endowment **plus
-production** in any good (`∑ c_h ≤ ∑ ω_h + y`). Fully from primitives: preferences,
-endowments, a production activity, and ownership shares — demand derived, nothing assumed.
+production** in any good (`∑ c_h ≤ ∑ ω_h + y`). Demand is derived from preferences, endowments, a given production activity and ownership
+shares. Consumption is capped by `M`, optimality is only inside the cap, clearing is `≤`, and
+prices may be zero.
 Boundary: `y` is a given owned activity; endogenizing it as a profit-maximizing choice
 inside this fixed point (vs. the separate GND-level profit fixed point, stage 230) needs
 budget l.h.c. at profit-augmented wealth — the next step. -/

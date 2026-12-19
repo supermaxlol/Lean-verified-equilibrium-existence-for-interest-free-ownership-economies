@@ -31,7 +31,7 @@ deadline.
 **Status: PARTIAL.** Disclosure sufficiency proved in-model for
 `evaluate` decisions; disclosure to parties other than the claimant,
 redaction and data-boundary questions are Phase B/E material, not
-claimed here. Counts 0/2/10 unchanged. No publish/merge/push.
+claimed here. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

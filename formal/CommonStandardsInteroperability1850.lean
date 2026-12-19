@@ -35,7 +35,7 @@ Stage 1847 `canonical_independent_verification`, Stage 1848 archive.
 
 **Status: PARTIAL.** One standard, two gates, in-model; standard
 setting authority and semantic equivalence across real institutions
-are supplied/open. Counts 0/2/10 unchanged. No publish/merge/push.
+are supplied/open. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

@@ -63,7 +63,7 @@ economy `e` in one primitive, all other hypotheses kept).
 * `ramsey_alpha_reversal`: the patient Ramsey intensity `K*_δ` can fall when `α` rises
   (Stage 1000's `kstar_alpha_not_mono`, at `δ = 1`, which is outside `Valid`).
 
-Status: **PROVED** for the claims above. The domain results are those of Stages 1015-1026 for
+Status: **PARTIAL** (relabelled from PROVED: it restates the PARTIAL headlines of Stage 1025). The domain results are those of Stages 1015-1026 for
 the economy of Stage 1024 (constant saving share `s`, given `κ_i` and `m_i`); the boundary
 results are **NEGATIVE**.
 

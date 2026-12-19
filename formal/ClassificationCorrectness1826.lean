@@ -33,7 +33,7 @@ file (rights consequence, renames to 1817 support per remap).
 **Status: PARTIAL, legitimacy OPEN.** Target-relative correctness proved
 in-model; whether targets/rules are legitimate, and factual correctness
 where evidence misstates the world, are not established. Counts 0/2/10
-unchanged. No publish/merge/push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

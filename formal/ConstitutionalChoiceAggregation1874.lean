@@ -42,7 +42,7 @@ imported or identified. Superseded index draft for 1874:
 preference formation, strategic voting, agenda setting and
 legitimacy of the aggregation rule OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

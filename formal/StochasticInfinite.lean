@@ -14,7 +14,7 @@ probabilities `p s ≥ 0`, `Σ p = 1`, each `f · · s` continuous.
       converge to `v*(x0)`. So `v*` is the optimal value and a stationary policy attains it.
 Not claimed: history-dependent policies (Markov policies only); shocks with infinitely many values (needs
 measurable selection); unbounded rewards.
-Status: draft, not yet REPL-checked. 
+Status: compiled in the library build (see the stage note for the label). 
 Update 2026-12-02: partly closed by later stages: history-dependent policies (744); log rewards with finitely many shocks (746) (744, 746). The rest stays OPEN.
 -/
 noncomputable section

@@ -3,9 +3,8 @@
 # Subsystem solutions need not compose (Stage 1626)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1626: `SubsystemSolutionsNeedNotCompose`. This is a separate
-draft in `drafts-1617-1666/`; it is integrated in v2.33 into the formal
-library and integrated in v2.33. It is the NEGATIVE capstone of Gate A:
+Stage 1626: `SubsystemSolutionsNeedNotCompose`, integrated into the
+formal library in v2.33. It is the NEGATIVE capstone of Gate A:
 household, firm and issuance solutions can each exist, uniquely, for
 every supplied input, and pairwise, with no common fixed point.
 Stage 1625 is dropped as a duplicate and is not created here.

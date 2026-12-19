@@ -202,7 +202,7 @@ theorem witness_nonvacuous :
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `CapacityReplacement.replacement_holds`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ (δ K0 : ℝ) (t : ℕ), CapacityReplacement.K δ (δ * K0) K0 t = K0 :=
   @CapacityReplacement.replacement_holds

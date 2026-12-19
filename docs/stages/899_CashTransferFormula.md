@@ -1,6 +1,6 @@
 # Stage 899 — CashTransferFormula (the size of the cash-shortfall transfer)
 
-Status: **PROVED**. Exact transfer formula at supplied cash. The source of cash is not modelled.
+Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Exact transfer formula at supplied cash. The source of cash is not modelled.
 
 File: [`formal/CashTransferFormula.lean`](../../formal/CashTransferFormula.lean) (4 audited declarations; imports Mathlib, `ZeroSumShortfall`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 

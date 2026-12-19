@@ -37,7 +37,7 @@ Phase G); preservation-by-induction shape not used here.
 **Status: PARTIAL.** The foundation composition is proved in-model on
 the canonical path. Material/epistemic validity of the canonical
 objects, normative legitimacy of the rulebooks, and every later phase
-remain open. Counts 0/2/10 unchanged. No publish/merge.
+remain open. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

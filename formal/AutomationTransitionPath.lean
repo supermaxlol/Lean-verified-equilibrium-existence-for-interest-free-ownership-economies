@@ -41,7 +41,7 @@ namespace AutomationTransitionPath
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `TransitionDividendLabour.labour_transition_exists`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {I : Type*} [Fintype I] [Nonempty I] {μ φ : I → ℝ}
   {w : ℕ → ℝ} {θ : ℕ → I → ℝ},

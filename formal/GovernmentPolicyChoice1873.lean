@@ -52,7 +52,7 @@ and capture boost are stipulated mechanism inputs; how
 preferences and representation form, whether the limits are
 legitimate, and Phase I composition are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

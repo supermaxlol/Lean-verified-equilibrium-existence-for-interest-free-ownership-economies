@@ -34,7 +34,7 @@ Phase C material and is not imported here.
 **Status: PARTIAL.** The state machine and guards are proved in-model.
 Who may drive transitions, finality/reversal (Stage 1068 territory) and
 appeal of a rejection (Phase D) are not established.
-Counts 0/2/10 unchanged. No publish/merge.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

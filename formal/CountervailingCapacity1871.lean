@@ -57,7 +57,7 @@ whether oversight weight actually deters or reverses influence
 attempts, civil-society organization outside the appeal route,
 and the funding source behind the viability budget are not
 modelled. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish/merge/push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

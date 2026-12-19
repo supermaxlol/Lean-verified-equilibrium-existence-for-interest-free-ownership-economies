@@ -39,4 +39,4 @@ closed-graph argument) and the fixed point over prices (which must handle state 
 approaching zero) are not in this file. One date, common beliefs, CRRA marginal utility only.
 
 
-Update (Stage 1113): continuity of the optimal payoff in the state prices is now PROVED, through a positive consumption floor that holds uniformly near any positive state prices. With non-redundant assets the optimal portfolio is continuous too. The fixed point over prices stays OPEN.
+Update (Stage 1113): continuity of the optimal payoff in the state prices is now PROVED, through a positive consumption floor that holds uniformly near any positive state prices. With non-redundant assets the optimal portfolio is continuous too. Existence of equilibrium in this setting is proved by Stage 386 (`exists_equilibrium_incomplete`) through the Negishi method on the marketed span, not through a fixed point over asset prices.

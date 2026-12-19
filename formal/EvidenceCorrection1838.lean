@@ -33,7 +33,7 @@ Composition (exact): Stage 1820 `erroneousEvidence` /
 **Status: PARTIAL.** Correction and resubmission proved in-model for
 quantity error on the common path. Who may correct, correction of
 other fields, and provenance of the correction itself are not
-established. Counts 0/2/10 unchanged. No publish/merge/push.
+established. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

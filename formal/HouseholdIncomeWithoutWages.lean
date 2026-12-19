@@ -41,7 +41,7 @@ namespace HouseholdIncomeWithoutWages
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `AutomationOwnership.income_floor`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {H : Type*} [Fintype H] (wsh θ : H → ℝ) (R m : ℝ) (h : H),
     0 ≤ wsh h → 0 ≤ R → m ≤ θ h →

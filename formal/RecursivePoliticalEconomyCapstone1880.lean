@@ -53,14 +53,16 @@ agenda control, firm and price feedback from derived policy
 of the supplied rules, and any calibrated basin boundary.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged; no unconditional joint equilibrium is
-claimed. No publish, merge or push.
+claimed.
 -/
 
 namespace InstitutionalAccessControl
 
 /-- Headline (PARTIAL as a stage, proved in-model): the
-recursive political economy on one path. Derived policy A
-balances the public budget; viability is preserved at every
+recursive political economy on one path. Policy A balances
+the public budget (proposal A is constructed in Stage 1873 to
+equal the supplied Stage 1812 witness policy, so this leg is
+not an independent derivation); viability is preserved at every
 date under rotating disturbances with legitimate denials
 possible; the converter raises gatekeeper wealth 10 to 18
 through rent without herd ownership; rule transition adopts

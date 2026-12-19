@@ -36,7 +36,7 @@ supplement `InfiniteOptimal`, `β > 0`).
   Stage 1014's path.
 * Only `A_t > 0` is used. Bounds `0 < a ≤ A_t ≤ b` are not needed for existence or uniqueness.
 
-Status: **PROVED** for Classes A and C. **PARTIAL** for Class B: the optimum is characterised, but
+Status: **PARTIAL** overall. Classes A and C are proved for the Stage 1014 economy with constant saving share and given `κ_i`, `m_i` (so they inherit Stage 1015's PARTIAL inputs). Class B: the optimum is characterised, but
 which starts are fixed points of `g` is not computed, and the optimum is not decentralised.
 
 ## Not claimed

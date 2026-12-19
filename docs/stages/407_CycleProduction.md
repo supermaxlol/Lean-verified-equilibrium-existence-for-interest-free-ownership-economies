@@ -1,6 +1,6 @@
 # Stage 407: production chosen at every date
 
-Status: **PROVED**. Capacity is optimal at the supplied price sequence. That price is not shown to equal the cycle equilibrium price. Price taking and sequential. No investment lags.
+Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Capacity is optimal at the supplied price sequence. That price is not shown to equal the cycle equilibrium price. Price taking and sequential. No investment lags.
 
 Lean 4.35 + Mathlib. Compiled (full compile: 0 errors, 0 warnings, 5 clean audits `[propext, Classical.choice, Quot.sound]`). Source: [`formal/CycleProduction.lean`](../../formal/CycleProduction.lean).
 

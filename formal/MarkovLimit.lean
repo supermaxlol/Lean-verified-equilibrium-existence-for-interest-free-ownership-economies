@@ -16,7 +16,7 @@ So the infinite-horizon coefficient is the unique solution of a finite system of
 state), computable by iteration, squeezed between the two deterministic closed forms.
 Still OPEN: a closed form for persistent reaction; the case where Blackwell discounting fails (power-mean exponent
 below 1; a Thompson-metric contraction would be the route).
-Status: draft, not yet REPL-checked. 
+Status: compiled in the library build (see the stage note for the label). 
 Update 2026-12-02: closed by later stages: Blackwell-failure case (743).
 -/
 noncomputable section

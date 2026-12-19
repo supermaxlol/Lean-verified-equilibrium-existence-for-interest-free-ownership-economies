@@ -40,7 +40,7 @@ horizon never enters the construction.
   `|K^T_{T+1} - K^∞_{T+1}| ≥ min K_0 K_lo > 0` for every `T`. With Stage 1014's own filling the
   family is constant and convergence is trivially uniform; nothing in between is claimed.
 
-Status: **PROVED** (constant saving share `s`, given `κ_i`, given `m_i`; the `t → ∞` limits need
+Status: **PARTIAL** (relabelled from PROVED; constant saving share `s`, given `κ_i`, given `m_i`; the `t → ∞` limits need
 `λ < 1`).
 
 ## Not claimed

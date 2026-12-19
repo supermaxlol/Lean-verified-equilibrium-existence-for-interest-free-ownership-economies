@@ -196,7 +196,7 @@ theorem witness_nonvacuous :
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ComputeCapitalTransition.spending_split`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {ι : Type*} [Fintype ι] {A α β K0 q : ℝ},
   q ≠ 0 →

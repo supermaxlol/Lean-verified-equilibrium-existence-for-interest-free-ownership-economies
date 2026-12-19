@@ -54,9 +54,8 @@ functions `x` each exhausting its budget *including* its distributed profit inco
 `θ_h·(p·η(p))` (household-level Walras' law), and ownership shares summing to one, the
 aggregate excess demand `z = ∑ₕ x − ∑ₕ ω` and firm net supply `η` satisfy budget balance;
 so `production_equilibrium_with_profit` delivers a clearing price at which aggregate
-excess demand is met by production. This closes the "where does `p·z = p·η` come from"
-gap for the profit-bearing fixed point: it comes from profit-maximizing firms whose
-profit is fully distributed to budget-exhausting owners. -/
+excess demand is met by production. Here the demand `x`, the net supply `η` and the budget identity `hbudget` are all supplied
+as hypotheses; nothing in this theorem derives them from household or firm choice. -/
 theorem micro_founded_production_equilibrium
     {H S : Type*} [Fintype H] [Fintype S] [Nonempty S]
     (ω : H → S → ℝ) (x : H → priceSimplex S → (S → ℝ)) (η : priceSimplex S → (S → ℝ))

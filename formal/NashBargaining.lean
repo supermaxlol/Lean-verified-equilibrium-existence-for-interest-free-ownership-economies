@@ -14,8 +14,9 @@ open GEOverlap
 
 namespace NashBargaining
 
-/-- **Nash bargaining solution (existence + uniqueness).** A strictly-concave continuous
-objective on a compact convex nonempty set has a unique maximizer. -/
+/-- **Unique maximiser lemma (used for bargaining).** A strictly-concave continuous objective on
+a compact convex nonempty set has a unique maximizer. No disagreement point or Nash product is
+modelled here, so this is not yet the Nash bargaining solution. -/
 theorem nash_bargaining_solution {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Set E) (hKcmp : IsCompact K) (hKne : K.Nonempty)
     (f : E → ℝ) (hfcont : ContinuousOn f K) (hfsc : StrictConcaveOn ℝ K f) :

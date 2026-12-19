@@ -36,4 +36,4 @@ arbitrage-free prices and continuity of portfolio demand in prices are not prove
 Uniqueness of the equilibrium is not proved.
 
 
-Update (Stage 1113): the second missing ingredient, continuity of CRRA demand in the state prices, is now PROVED. The fixed point over prices stays OPEN, so existence here is still OPEN.
+Update (Stage 1113): the second missing ingredient, continuity of CRRA demand in the state prices, is now PROVED. The incomplete-markets case is closed by Stage 386 (`exists_equilibrium_incomplete`, IncompleteNegishi.lean) for the one-period, one-good asset economy, by the Negishi method on the marketed span. Beyond that setting (many dates, production) it stays OPEN.

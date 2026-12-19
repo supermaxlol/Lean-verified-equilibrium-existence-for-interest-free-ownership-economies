@@ -9,7 +9,7 @@ The chain put together: every payment of a formed contract traces to one recorde
 * `esc_transition`: the theorem above.
 * `total_mono`, `paid_le_final`: payable totals grow with recognition, and paid is at most final, which is at most recognised.
 * `payment_claims`: payments become claims with the same total.
-* `recognition_not_truth` (NEGATIVE): a dishonest quorum can make the chain pay on a false event.
+* `recognition_not_truth` (NEGATIVE, scope): any recorded event that an on-time quorum of `k` authorised attesters approves is admitted. The theorem shows admission depends only on the record and the votes. It does not model a false event or a dishonest attester, so it says the chain is about recorded evidence, not truth.
 
 **Built on.** Stages 428 and 409 (`gated_interface_428`) and Stages 1060-1068.
 

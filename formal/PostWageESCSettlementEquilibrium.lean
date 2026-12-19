@@ -44,7 +44,7 @@ namespace PostWageESCSettlementEquilibrium
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ESCIntegratedSettlementEquilibrium.package_funding_identity`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem supplied_esc_bridge_corollary :
     ∀ {P : Type*} {J : Type*} {H : Type*}
   [Fintype J] [Fintype H] (pkg : ESCIntegratedSettlementEquilibrium.SettlementPackage P J H) (t : ℕ)

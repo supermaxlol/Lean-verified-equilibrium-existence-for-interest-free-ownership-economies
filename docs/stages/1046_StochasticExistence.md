@@ -12,7 +12,7 @@ Log households with shares `θ i` of output and a common belief; state claims co
 
 **Built on.** Stage 749 (`a3_hetero_749`), Stage 490 (`overlap_490`), Stages 597 and 1043.
 
-Status: **PARTIAL. PROVED for the exchange economy above; existence for the dynamic stochastic economy with production and saving is OPEN**.
+Status: **PARTIAL**. Proved: the candidate allocation `θ i Y s` meets each budget at claim prices `π s / Y s`, exhausts output, and is the `θ`-weighted risk-sharing optimum. Not proved here: that each household chooses this allocation at those prices, so no equilibrium is shown in this module. Existence for the dynamic stochastic economy with production and saving is OPEN.
 
 ## Not claimed
 

@@ -106,7 +106,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `SystemicCrisisAndContagion.cascade_containment_threshold`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ (c : SystemicCrisisAndContagion.CrisisSystem) (loss : ℝ),
   0 ≤ c.buffer2 →

@@ -24,7 +24,7 @@ spends only the share `phi < 1` of its savings, so the planner weight `S` must b
 
 Not claimed in Lean: continuity of `Φ_h` in the weight profile (maximum theorem plus uniqueness of the planner's
 wealth profile, on paper; 729's `cont_of_unique` route applies). It is a hypothesis of (iv).
-Status: draft, not yet REPL-checked. -/
+Status: compiled in the library build (see the stage note for the label). -/
 noncomputable section
 open scoped BigOperators
 open Set

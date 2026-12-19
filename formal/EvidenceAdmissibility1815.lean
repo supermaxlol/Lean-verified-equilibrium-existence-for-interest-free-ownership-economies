@@ -30,7 +30,7 @@ evidence under a rule version, not a material value under a threshold.
 
 **Status: PARTIAL.** Rule-dependence is proved in-model. Which rulebooks
 are legitimate, who may issue them, and how versions transition are not
-established (Phases E and I). Counts 0/2/10 unchanged. No publish/merge.
+established (Phases E and I). Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

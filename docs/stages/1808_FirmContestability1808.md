@@ -129,8 +129,7 @@ Imports: `FirmEntryContestability1805` (which brings in Stage
 
 ## Compile
 
-`~/workspace/lean-local-check/check.sh
-~/workspace/residual-1785/drafts1807/FirmContestability1808.lean`
+`lake env lean formal/FirmContestability1808.lean`
 exit 0, 0 warnings. Qualified `#print axioms` on
 `headline_PARTIAL`, `uniform_floor_of_bounds`,
 `interior_hours_not_optimum`, `witness_firm_concrete`,

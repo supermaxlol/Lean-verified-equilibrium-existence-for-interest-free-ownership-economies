@@ -52,7 +52,7 @@ namespace PostWageDynamicEquilibriumCapstone
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem supplied_infinite_economy_bridge_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} {P : Type*}
   [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [Nonempty I]

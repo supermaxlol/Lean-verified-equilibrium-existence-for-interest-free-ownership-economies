@@ -33,7 +33,7 @@ error-factor leg is dropped.
 in-model. Correlated failure, common ownership of alternatives and
 dynamic feedback are not established (Phases E-F); alternatives that
 share a controller are not independent merely because routes differ.
-Counts 0/2/10 unchanged. No publish, merge or push.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

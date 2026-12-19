@@ -21,7 +21,7 @@ optimum is continuous in the weight profile. Here that hypothesis is derived, fr
 With income `y_h > 0` the log term is finite at zero wealth, so no wealth floor is needed (unlike 490, 724).
 Not claimed here: that the weighted planner's first-order conditions are the households' first-order conditions
 at income-adjusted reservation prices (the planner VI with income; the y = 0 case is 490 `planner_vi`).
-Status: draft, not yet REPL-checked. 
+Status: compiled in the library build (see the stage note for the label). 
 Update 2026-12-02: closed by later stages: price step and full D1 (742, 747, 748, 749).
 -/
 noncomputable section

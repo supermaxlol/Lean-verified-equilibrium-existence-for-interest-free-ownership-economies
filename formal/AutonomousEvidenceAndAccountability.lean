@@ -43,7 +43,7 @@ namespace AutonomousEvidenceAndAccountability
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `AdversarialEvidenceAndTruth.audit_bound_iff`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {price a F : ℝ},
   0 < F → (price - a * F ≤ 0 ↔ AdversarialEvidenceAndTruth.auditBound price F ≤ a) :=

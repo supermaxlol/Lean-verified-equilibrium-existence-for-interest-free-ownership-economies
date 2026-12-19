@@ -30,7 +30,7 @@ file (gate versioning, renames to a 1825 fragment per remap).
 
 **Status: PARTIAL.** Two institutions, two criteria, supplied actor data;
 how data is projected per purpose is 1824, who may access it is 1827.
-Counts 0/2/10 unchanged. No publish/merge/push.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

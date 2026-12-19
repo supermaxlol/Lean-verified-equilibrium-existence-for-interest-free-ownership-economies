@@ -32,7 +32,7 @@ resilience and is rebuilt there.
 supplied alternative list and outcome assignment; independence of the
 alternatives in any real institution (common ownership, shared data)
 is not established here and belongs to Phases E-F. Counts 0/2/10
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

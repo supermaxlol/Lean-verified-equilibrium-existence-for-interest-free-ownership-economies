@@ -130,7 +130,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `RegimeComparisonFrame.same_economy_shadow_rate`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem same_economy_shadow_rate_corollary :
     ∀ {I : Type*} {κ : Type*} {J : Type*} [Fintype I]
   [DecidableEq I] (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams I κ J)
