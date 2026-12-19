@@ -35462,7 +35462,7 @@
       "stage": 1878,
       "title": "POLITICAL_ECONOMIC_FIXED_POINT1878",
       "source": "formal/PoliticalEconomicFixedPoint1878.lean",
-      "source_sha256": "4ab356196ed86cd9445fb127cffdafe4e67e5ddd9fdf72ae3d4320d3036504a3",
+      "source_sha256": "6b1d013ace2f8dbe37cdff582cc4ecb0ec4e8f0e747ab9e48b23422fbd9b77b6",
       "audit_log": "evidence/axioms/PoliticalEconomicFixedPoint1878.txt",
       "audit_log_sha256": "9d153a13fa8d08d14804cbecb85ef6d2971042f23b3bc0392bd0315748a97c34",
       "audited_declarations": [
@@ -35480,7 +35480,7 @@
       "stage": 1879,
       "title": "INSTITUTIONAL_STABILITY_AND_BASINS1879",
       "source": "formal/InstitutionalStabilityAndBasins1879.lean",
-      "source_sha256": "07f12f81c96d44a95641e6c6a94f662e44557a2831ce28fd36a82c7baf185f7e",
+      "source_sha256": "5fc4b60ee414e907544f13b98b12918f3fa476b1f60a07062651bfa57cdab069",
       "audit_log": "evidence/axioms/InstitutionalStabilityAndBasins1879.txt",
       "audit_log_sha256": "d08256035d0bd267c40e45d462fbf2778935283d9a57a64cb652668031a387a9",
       "audited_declarations": [
@@ -35527,7 +35527,7 @@
       "stage": 1882,
       "title": "CREDENTIAL_SCHEMA_VERSIONING1882",
       "source": "formal/CredentialSchemaVersioning1882.lean",
-      "source_sha256": "ee9e1285ddd09d662a78e3afc2ea3b8f7ebbc0f8129abbeacc1f95aaea63057a",
+      "source_sha256": "15b5174fd7b2f669358803b1de06ec09274d89e7d20b3b7f7c2c80316efef605",
       "audit_log": "evidence/axioms/CredentialSchemaVersioning1882.txt",
       "audit_log_sha256": "93fc19b94e0804eb3a557a902a8452f18bc34a086e97ecfe699d8272f526b061",
       "audited_declarations": [
@@ -35542,7 +35542,7 @@
       "stage": 1883,
       "title": "ISSUER_AUTHORITY_REGISTRY1883",
       "source": "formal/IssuerAuthorityRegistry1883.lean",
-      "source_sha256": "9cc116b38f2261fa8e9eb4bcda15cce634167d2a1c52fcd510b6a865908efae4",
+      "source_sha256": "ea09d3a572f59b2bd407b1c1de9aca1eaeecb361452371127162b8f05ff490a7",
       "audit_log": "evidence/axioms/IssuerAuthorityRegistry1883.txt",
       "audit_log_sha256": "70a5dce07b90a5cc2e4d003eddd2ee0b9ca4eb08350fd2f509eed757eec172b5",
       "audited_declarations": [
@@ -35557,7 +35557,7 @@
       "stage": 1884,
       "title": "CREDENTIAL_ISSUANCE1884",
       "source": "formal/CredentialIssuance1884.lean",
-      "source_sha256": "3b799ceeeb78434861814fc9538573e98b15498f931290a2f4b51567be7cdde6",
+      "source_sha256": "eb446182183cf3b10ed109ddb064e41e4f9626f1a9834fa4f6b727c7b953d73e",
       "audit_log": "evidence/axioms/CredentialIssuance1884.txt",
       "audit_log_sha256": "893dae334ff07c4d9524b170d062008afc61d2fa1d2cc3dc35fd47e1a01dc8d8",
       "audited_declarations": [
@@ -35572,7 +35572,7 @@
       "stage": 1885,
       "title": "CLAIM_PROVENANCE_BINDING1885",
       "source": "formal/ClaimProvenanceBinding1885.lean",
-      "source_sha256": "9a5620327e7da8f2cf1fa7e4ab56df734309bb51a7a025f38c6faf4cfbbe80ec",
+      "source_sha256": "c6ba18e4d19265742cca1e3efc7d512a3489f4ebcd31d954a2e650408336d4bb",
       "audit_log": "evidence/axioms/ClaimProvenanceBinding1885.txt",
       "audit_log_sha256": "625a5084c60e22231abbd4fa2d6761c2808a0f38fa85e13559dee4579349be24",
       "audited_declarations": [
@@ -35587,7 +35587,7 @@
       "stage": 1886,
       "title": "CREDENTIAL_VALIDITY1886",
       "source": "formal/CredentialValidity1886.lean",
-      "source_sha256": "8cddc808537b114c37c35374a7f676371147fd9946d4eee765fdfa0e59078bc9",
+      "source_sha256": "f580ef7b1ae342aa50546f18c86be8ce68e9231535cfea7b88924216ea2cc02f",
       "audit_log": "evidence/axioms/CredentialValidity1886.txt",
       "audit_log_sha256": "568e35797ac0aa1134b4522d0b5e433fdfe3efb3389cce4340f256f00c139d21",
       "audited_declarations": [
@@ -35602,7 +35602,7 @@
       "stage": 1887,
       "title": "ISSUER_TRUST_POLICY1887",
       "source": "formal/IssuerTrustPolicy1887.lean",
-      "source_sha256": "07a95a6474182951ae12b9091a46eaeb5a1f65e89c3630e621f8668a972e4e2a",
+      "source_sha256": "1083cddfe657c89e66a42a474901ce5c6666ca4a8730faec7e608f76c60c554b",
       "audit_log": "evidence/axioms/IssuerTrustPolicy1887.txt",
       "audit_log_sha256": "54aa672840e9cc5c4b1a38ca992605a72c853d375dc39aa762b2b7ed436bf17a",
       "audited_declarations": [
@@ -35617,7 +35617,7 @@
       "stage": 1888,
       "title": "CREDENTIAL_FOUNDATION_CAPSTONE1888",
       "source": "formal/CredentialFoundationCapstone1888.lean",
-      "source_sha256": "10c9a1c138a87341dd0a8701f533a6f05e912d9b27a40b24e7233646bb9ffcfc",
+      "source_sha256": "84b932a137f043141d1d6595c2af4b182e73e6c7711e7d192e85b7399c06eec5",
       "audit_log": "evidence/axioms/CredentialFoundationCapstone1888.txt",
       "audit_log_sha256": "0457b6af05d389e8aaa467060ee867920e3385eed6a5a67d45edcc8410667cb3",
       "audited_declarations": [

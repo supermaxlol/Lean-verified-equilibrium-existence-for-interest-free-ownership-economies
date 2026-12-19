@@ -40,8 +40,8 @@ Superseded index draft for 1879: 0 keep as-is.
 **Status: PARTIAL.** Basin characterized exactly in-model;
 basins for richer state spaces, stochastic disturbances and
 any calibrated boundary OPEN. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish,
-merge or push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
+not published.
 -/
 
 namespace InstitutionalAccessControl

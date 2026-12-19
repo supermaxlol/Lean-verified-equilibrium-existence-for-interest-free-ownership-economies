@@ -30,7 +30,7 @@ the superseded 1845 draft's, dropped there as a one-row matrix).
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied registry). Who may write the registry, and whether its
 assignments are legitimate, are OPEN (Phases E/I). Counts 0/2/10
-unchanged. No publish, merge or push.
+unchanged. Merged to main; not published.
 -/
 
 namespace InstitutionalAccessControl

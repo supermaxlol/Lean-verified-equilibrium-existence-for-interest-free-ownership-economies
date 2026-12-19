@@ -29,7 +29,7 @@ over Nat fields) and `batch1885-1892/*` audited, 0 keep as-is.
 supplied signature-check leg and registry). No cryptographic
 authenticity, key management or real issuer is established; that is
 Wave II territory and remains OPEN here. Counts 0/2/10 unchanged.
-No publish, merge or push.
+Merged to main; not published.
 -/
 
 namespace InstitutionalAccessControl

@@ -6,7 +6,7 @@ legs PROVED-CONDITIONAL; status vocabulary per governing plan section 6:
 PROVED / PROVED-CONDITIONAL / IMPLEMENTED-TESTED / FORMALLY-LINKED /
 PARTIAL / NEGATIVE / OPEN kept distinct, none collapsed). Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish, merge or push. No hollow security predicate defined.
+Merged to main; not published. No hollow security predicate defined.
 
 ## Plan spec vs built
 
