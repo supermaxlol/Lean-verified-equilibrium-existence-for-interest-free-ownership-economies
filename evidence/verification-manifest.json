@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16265,
+  "audited_endpoints": 16266,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -15664,9 +15664,9 @@
       "stage": 1012,
       "title": "ENTERPRISE_INVEST",
       "source": "formal/EnterpriseInvest.lean",
-      "source_sha256": "318ec55f05a626f992a537c820f3690cd47c8e9e9b69353eff2522da50494658",
+      "source_sha256": "cdc71d05d8ed43fcadbf5644380297f7dc6779bbf7264e50e08c6dc1cb207107",
       "audit_log": "evidence/axioms/EnterpriseInvest.txt",
-      "audit_log_sha256": "f7cb173c1ecc259620956e873797cbb8a8f6ca6821714dd0ee057c1915dc1b76",
+      "audit_log_sha256": "579b43ffa1c0a4f4708d818eb49e245268701bb9f46a3a88d19f9b903989587a",
       "audited_declarations": [
         "EnterpriseInvest.rent_mul",
         "EnterpriseInvest.wage_mul",
@@ -15692,7 +15692,8 @@
         "EnterpriseInvest.invest_step_sum",
         "EnterpriseInvest.advance_invest_valid",
         "EnterpriseInvest.resource_identity",
-        "EnterpriseInvest.resource_identity_one"
+        "EnterpriseInvest.resource_identity_one",
+        "EnterpriseInvest.full_depreciation_financing_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"

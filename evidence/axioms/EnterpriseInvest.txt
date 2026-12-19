@@ -23,3 +23,4 @@
 'EnterpriseInvest.advance_invest_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnterpriseInvest.resource_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnterpriseInvest.resource_identity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnterpriseInvest.full_depreciation_financing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
