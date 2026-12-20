@@ -130,8 +130,6 @@ theorem foreclosure_not_supplied_hollow :
         Omega (forecloseAccess farmerProfile.determinants) := by
   refine ⟨by decide, by decide, by decide⟩
 
-end PowerDistribution
-
 /-- General headline (Stage 2021, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `optionExpansionAndForeclosure2021_canonical_check_PARTIAL`;
@@ -146,6 +144,8 @@ theorem optionExpansionAndForeclosure2021_PARTIAL :
       (forecloseAccess d).wealth = d.wealth) :=
   ⟨fun d n o ho => omega_expandAccess d n o ho,
    fun d => omega_forecloseAccess d⟩
+
+end PowerDistribution
 
 #print axioms PowerDistribution.omega_expandAccess
 #print axioms PowerDistribution.omega_forecloseAccess

@@ -190,8 +190,6 @@ theorem omega_not_supplied_hollow :
         Omega ⟨30, 10, 10, 10, 10, 5⟩ := by
   refine ⟨by decide, by decide, by decide⟩
 
-end PowerDistribution
-
 /-- General headline (Stage 2020, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `individualFeasibleOptionSet2020_canonical_check_PARTIAL`;
@@ -201,6 +199,8 @@ theorem individualFeasibleOptionSet2020_PARTIAL {a b : OptionDeterminants}
     (h : DeterminantDominates b a) (o : FutureOption) (ho : o ∈ Omega a) :
     o ∈ Omega b :=
   omega_mono h o ho
+
+end PowerDistribution
 
 #print axioms PowerDistribution.availableBool_mono
 #print axioms PowerDistribution.omega_mono

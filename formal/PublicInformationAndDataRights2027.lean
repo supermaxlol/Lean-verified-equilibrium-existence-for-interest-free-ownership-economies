@@ -139,8 +139,6 @@ theorem data_rights_not_supplied_hollow :
   ⟨publicInformationAndDataRights2027_canonical_check_PARTIAL.1,
     data_rights_leg_drop_NEGATIVE.1, by decide⟩
 
-end CountervailingPower
-
 /-- General headline (Stage 2027, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `publicInformationAndDataRights2027_canonical_check_PARTIAL`;
@@ -150,6 +148,8 @@ theorem publicInformationAndDataRights2027_PARTIAL (r : DataRight)
     (h : DataRightRespected r) (f : DataField) (hf : f ∈ r.fields) :
     CanAccess r.holder f r.purpose :=
   respected_fields_visible r h f hf
+
+end CountervailingPower
 
 #print axioms CountervailingPower.respected_fields_visible
 #print axioms CountervailingPower.publicInformationAndDataRights2027_canonical_check_PARTIAL

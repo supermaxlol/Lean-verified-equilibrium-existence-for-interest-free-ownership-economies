@@ -134,8 +134,6 @@ theorem audit_not_supplied_hollow :
     by intro h; exact h.1.2.1 rfl,
     audit_leg_drop_NEGATIVE.2.2.1⟩
 
-end CountervailingPower
-
 /-- General headline (Stage 2028, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL`;
@@ -145,6 +143,8 @@ theorem independentAuditAndVerificationCapacity2028_PARTIAL
     (a : AuditCapacity) (h : EffectiveAudit a) :
     NominallySeparated a.auditor a.decider :=
   effectiveAudit_nominal a h
+
+end CountervailingPower
 
 #print axioms CountervailingPower.effectiveAudit_nominal
 #print axioms CountervailingPower.independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL

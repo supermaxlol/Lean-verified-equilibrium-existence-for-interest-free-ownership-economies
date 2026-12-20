@@ -134,8 +134,6 @@ theorem competition_not_supplied_hollow :
     competition_leg_drop_NEGATIVE.1,
     competition_leg_drop_NEGATIVE.2.1⟩
 
-end CountervailingPower
-
 /-- General headline (Stage 2026, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `competitionAndInteroperabilityPower2026_canonical_check_PARTIAL`;
@@ -145,6 +143,8 @@ theorem competitionAndInteroperabilityPower2026_PARTIAL
     (p : ProviderAccess) (i : Institution) (h : EffectiveCompetition p) :
     EffectiveCompetition ⟨i :: p.providers, p.interoperable⟩ :=
   effectiveCompetition_mono_provider p i h
+
+end CountervailingPower
 
 #print axioms CountervailingPower.effectiveCompetition_mono_provider
 #print axioms CountervailingPower.competitionAndInteroperabilityPower2026_canonical_check_PARTIAL

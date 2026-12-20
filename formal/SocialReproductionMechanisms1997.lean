@@ -140,8 +140,6 @@ theorem reproduction_not_supplied_hollow :
         (NextGeneration ⟨10, 30, 1, 4⟩).opportunity :=
   ⟨by decide, by decide, by decide⟩
 
-end SocialTemporalPower
-
 /-- General headline (Stage 1997, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `socialReproductionMechanisms1997_canonical_check_PARTIAL`;
@@ -155,6 +153,8 @@ theorem socialReproductionMechanisms1997_PARTIAL :
         (NextGeneration ⟨o, r, a', b⟩).opportunity) :=
   ⟨fun h => reproduction_persistence h,
    fun o r a a' b h => next_opportunity_mono_access o r a a' b h⟩
+
+end SocialTemporalPower
 
 #print axioms SocialTemporalPower.reproduction_persistence
 #print axioms SocialTemporalPower.next_opportunity_mono_access

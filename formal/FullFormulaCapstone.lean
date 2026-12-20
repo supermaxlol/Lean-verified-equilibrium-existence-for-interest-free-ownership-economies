@@ -382,7 +382,7 @@ theorem bridge_headline_same_tuple_PARTIAL {I κ J P : Type*} [Fintype I]
               (fun _ => par.a)
               (OperatorSupplyAttainability.capOf
                 (eq.eq.state t).toDynamicState)
-              (JointComputeFactorChoice.unitCost par.q par.a) ∧
+              (JointComputeFactorChoice.unitCost par.q par.a)) ∧
     ∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState I P J)
       (sel : ℕ → EndogenousDateConsistency.DerivedSelection J),
       state 0 = s0 ∧

@@ -144,8 +144,6 @@ theorem capability_not_supplied_hollow :
             ⟨30, 10, 0, 10, 10, 30⟩⟩ 10 10 10 := by
   refine ⟨by decide, by decide⟩
 
-end PowerDistribution
-
 /-- General headline (Stage 2019, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `capabilityVsFormalRights2019_canonical_check_PARTIAL`;
@@ -157,6 +155,8 @@ theorem capabilityVsFormalRights2019_PARTIAL {p q : ActorPowerProfile}
     (h : CanExercise q r c a) :
     CanExercise p r c a :=
   canExercise_mono hdom h
+
+end PowerDistribution
 
 #print axioms PowerDistribution.canExercise_mono
 #print axioms PowerDistribution.capabilityVsFormalRights2019_canonical_check_PARTIAL

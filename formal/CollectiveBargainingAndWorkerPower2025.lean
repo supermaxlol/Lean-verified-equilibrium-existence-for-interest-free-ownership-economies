@@ -255,8 +255,6 @@ theorem bargaining_not_supplied_hollow :
     bargaining_leg_drop_NEGATIVE.1,
     bargaining_leg_drop_NEGATIVE.2.1, by decide⟩
 
-end CountervailingPower
-
 /-- General headline (Stage 2025, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL`;
@@ -268,6 +266,8 @@ theorem collectiveBargainingAndWorkerPower2025_PARTIAL
       ⟨⟨a :: b.coalition.members, b.coalition.threshold⟩,
         b.employer, b.dutyHolders⟩ :=
   effectiveBargaining_mono_member b a h
+
+end CountervailingPower
 
 #print axioms CountervailingPower.effectiveBargaining_mono_member
 #print axioms CountervailingPower.power_distribution_capstone2024_composed

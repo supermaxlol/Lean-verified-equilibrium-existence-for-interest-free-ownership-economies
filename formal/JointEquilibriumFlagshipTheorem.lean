@@ -426,7 +426,7 @@ theorem joint_equilibrium_flagship_with_capstone_PARTIAL
         (eq.eq.state (t + 1)).x
           = ConstrainedShares.stepK (eq.eq.sel t).γi
               (eq.eq.sel t).lamUsed par.κ (eq.eq.state t).x ∧
-        (∃ (gc : ℝ × ℝ) (C : ℝ) (x : J → ℝ) (alloc : ℝ) (w : ℝ)
+        (∃ (gc : ℝ × ℝ) (C : ℝ) (x : J2 → ℝ) (alloc : ℝ) (w : ℝ)
             (r : ℝ),
           gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
             par.θ (JointComputeFactorChoice.unitCost par.q par.a)
@@ -522,7 +522,7 @@ theorem joint_equilibrium_flagship_with_capstone_PARTIAL
               = OwnershipShareMap.shareSuccessor par
                   (eq.eq.state t).constitution (eq.eq.sel t).γi
                   (eq.eq.state t).x) ∧
-        (∀ (e : ProductiveOwnershipEconomy I2) (Ve : e.Valid),
+        (∀ (e : ProductiveOwnershipEconomy I2) (_Ve : e.Valid),
           e.lam = 1 →
           ∀ {K L w r γpath : ℕ → ℝ} {ell xsh : ℕ → I2 → ℝ},
             e.Equilibrium K L w r γpath ell xsh →

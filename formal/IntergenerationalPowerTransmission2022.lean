@@ -246,8 +246,6 @@ theorem transmission_not_supplied_hollow :
           zeroTransmission) := by
   refine ⟨by decide, by decide⟩
 
-end PowerDistribution
-
 /-- General headline (Stage 2022, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `intergenerationalPowerTransmission2022_canonical_check_PARTIAL`;
@@ -259,6 +257,8 @@ theorem intergenerationalPowerTransmission2022_PARTIAL
     (ho : o ∈ Omega (childDeterminants b p)) :
     o ∈ Omega (childDeterminants a p) :=
   omega_mono (childDeterminants_mono p h) o ho
+
+end PowerDistribution
 
 #print axioms PowerDistribution.childDeterminants_mono
 #print axioms PowerDistribution.social_reproduction1997_composed

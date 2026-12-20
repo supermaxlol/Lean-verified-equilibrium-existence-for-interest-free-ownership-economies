@@ -132,8 +132,6 @@ theorem agenda_not_supplied_hollow :
   ⟨democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1,
     agenda_leg_drop_NEGATIVE.1, agenda_leg_drop_NEGATIVE.2.1⟩
 
-end CountervailingPower
-
 /-- General headline (Stage 2030, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `democraticAgendaAndParticipation2030_canonical_check_PARTIAL`;
@@ -143,6 +141,8 @@ theorem democraticAgendaAndParticipation2030_PARTIAL (p : Participation)
     (a : Actor) (h : DemocraticAgenda p) :
     DemocraticAgenda ⟨p.agenda, a :: p.participants, p.quorum⟩ :=
   democraticAgenda_mono_participant p a h
+
+end CountervailingPower
 
 #print axioms CountervailingPower.democraticAgenda_mono_participant
 #print axioms CountervailingPower.democraticAgendaAndParticipation2030_canonical_check_PARTIAL

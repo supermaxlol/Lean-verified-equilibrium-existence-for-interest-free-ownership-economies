@@ -360,11 +360,6 @@ theorem kappa_level_saveStep_NEGATIVE :
   have h0 := congrFun heq 0
   norm_num at h0
 
-  · exact (partial_of_missing_residual (scopeGate := True) (processGate := True)
-      (r := Residual.datedPathIdentification) (by simp)).1
-  · exact (partial_of_missing_residual (scopeGate := True) (processGate := True)
-      (r := Residual.datedPathIdentification) (by simp)).2
-
 /-- Round-2 evidence status of a residual, on current evidence.
 `closedConditional` would require a proved theorem deriving
 the coordinate inside the Stage 1770 canonical tuple under
@@ -470,7 +465,7 @@ theorem round2_label_not_earned
 numbers as Stage 1771 `DatedJointExistence.witnessPar`. The two
 `Primitives` structures are distinct types with no identification
 theorem between them, so each is supplied separately. -/
-def witnessPathPrimitives :
+noncomputable def witnessPathPrimitives :
     PathIdentificationCanonical.Primitives (Fin 1) (Fin 1)
       (Fin 1) where
   β := fun _ => 1 / 2
@@ -677,7 +672,7 @@ theorem closed_conditional_capstone_PARTIAL
      fun γ hγ n x0 t =>
        ScopeProcessReaudit.pro_rata_scope_NEGATIVE γ hγ n x0 t⟩,
    kappa_level_saveStep_NEGATIVE,
-   ⟨fun r hr => partial_of_missing_residual hr,
+   ⟨fun _r hr => partial_of_missing_residual hr,
      fun h => partial_of_missing_scope_or_process h⟩⟩
 #print axioms
   ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL

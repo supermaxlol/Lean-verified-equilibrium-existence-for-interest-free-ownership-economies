@@ -151,17 +151,32 @@ theorem temporal_not_supplied_hollow :
         FeasibleOptions ⟨farmer, 5, 10, 50⟩ :=
   ⟨by decide, by decide, by decide⟩
 
-end SocialTemporalPower
-
 /-- General headline (Stage 1996, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `temporalOptionSettingPower1996_canonical_check_PARTIAL`;
 canonical values and composition legs stay there. PARTIAL: the
 general statement is narrower than the canonical conjunction. -/
-theorem temporalOptionSettingPower1996_PARTIAL (a : Actor)
-    (r r' e p n : Nat) (h : CanWait ⟨a, r, e, p⟩ n) (hr : r ≤ r') :
-    CanWait ⟨a, r', e, p⟩ n :=
-  canWait_mono_reserves a r r' e p n h hr
+theorem temporalOptionSettingPower1996_PARTIAL
+    (h1 h2 : TemporalHousehold)
+    (hprice : h1.price = h2.price)
+    (hwait : CanWait h1 1) (hmust : MustSellNow h2) :
+    h1.price = h2.price ∧
+      TemporalOption.refuseTerms ∈ FeasibleOptions h1 ∧
+      TemporalOption.refuseTerms ∉ FeasibleOptions h2 ∧
+      FeasibleOptions h2 = [TemporalOption.sellNow] ∧
+      NormSanctioned canonicalNorms Conduct.distressSale := by
+  refine ⟨hprice, ?_, ?_, ?_,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
+  · unfold FeasibleOptions
+    rw [if_pos hwait]
+    simp
+  · unfold FeasibleOptions
+    rw [if_neg hmust]
+    simp
+  · unfold FeasibleOptions
+    rw [if_neg hmust]
+
+end SocialTemporalPower
 
 #print axioms SocialTemporalPower.canWait_mono_reserves
 #print axioms SocialTemporalPower.temporalOptionSettingPower1996_canonical_check_PARTIAL

@@ -138,8 +138,6 @@ theorem biopolitical_not_supplied_hollow :
       CapabilityIndex ⟨8, 6, 7⟩ ≠ CapabilityIndex ⟨8, 9, 7⟩ :=
   ⟨by decide, by decide, by decide⟩
 
-end SocialTemporalPower
-
 /-- General headline (Stage 1995, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `biopoliticalPopulationPower1995_canonical_check_PARTIAL`;
@@ -150,6 +148,8 @@ theorem biopoliticalPopulationPower1995_PARTIAL {s t : PopulationConditions}
     (hl : s.living ≤ t.living) :
     CapabilityIndex s ≤ CapabilityIndex t :=
   capability_mono hh he hl
+
+end SocialTemporalPower
 
 #print axioms SocialTemporalPower.capability_mono
 #print axioms SocialTemporalPower.biopoliticalPopulationPower1995_canonical_check_PARTIAL

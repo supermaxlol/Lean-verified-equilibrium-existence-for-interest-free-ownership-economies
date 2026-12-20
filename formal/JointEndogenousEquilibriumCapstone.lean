@@ -330,7 +330,7 @@ theorem joint_endogenous_equilibrium_capstone_PARTIAL
               = OwnershipShareMap.shareSuccessor par
                   (eq.eq.state t).constitution (eq.eq.sel t).γi
                   (eq.eq.state t).x) ∧
-        (∀ (e : ProductiveOwnershipEconomy I) (Ve : e.Valid),
+        (∀ (e : ProductiveOwnershipEconomy I) (_Ve : e.Valid),
           e.lam = 1 →
           ∀ {K L w r γpath : ℕ → ℝ} {ell xsh : ℕ → I → ℝ},
             e.Equilibrium K L w r γpath ell xsh →

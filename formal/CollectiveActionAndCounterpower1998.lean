@@ -169,8 +169,6 @@ theorem coalition1988_bridge_hollow :
     coordination_not_supplied_hollow.1,
     coordination_leg_drop_NEGATIVE.2.2⟩
 
-end SocialTemporalPower
-
 /-- General headline (Stage 1998, hollow-headline fix): quantified
 statement proved by applying the in-file general lemma. The closed
 canonical conjunction is retained as `collectiveActionAndCounterpower1998_canonical_check_PARTIAL`;
@@ -180,6 +178,8 @@ theorem collectiveActionAndCounterpower1998_PARTIAL {c : Coalition}
     (a : Actor) (h : Counterpower c) :
     Counterpower ⟨a :: c.members, c.threshold⟩ :=
   counterpower_mono_member a h
+
+end SocialTemporalPower
 
 #print axioms SocialTemporalPower.counterpower_mono_member
 #print axioms SocialTemporalPower.coalition1988_bridge_witness
