@@ -95,6 +95,29 @@ theorem cycle_total {σ : H → ℝ} (hσ : ∑ i, σ i = 1) (d : H → ℝ) (co
     (s : St H) : total (settle σ r (spend q (release cond (deposit d s)))) = total s + r := by
   rw [settle_total hσ, spend_conserves, release_conserves, deposit_conserves]
 
+/-- Witness: two households with cash `3, 4`, firm cash `6`, expenses `1`;
+deposits `1, 1`, condition true, spending `2`, revenue `5`, equal shares;
+`cycle_total` applies over the whole period. -/
+theorem cycle_total_witness :
+    ∃ (σ d : Fin 2 → ℝ) (cond : Bool) (q r : ℝ) (s : St (Fin 2)),
+      (∑ i, σ i = 1) ∧
+      total (settle σ r (spend q (release cond (deposit d s)))) = total s + r := by
+  exact ⟨![1 / 2, 1 / 2], ![1, 1], true, 2, 5,
+    { h := ![3, 4], e := ![0, 0], f := 6, x := 1 },
+    by simp [Fin.sum_univ_two]; norm_num,
+    cycle_total (by simp [Fin.sum_univ_two]; norm_num) ![1, 1] true 2 5 _⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hσ` (shares sum to one) by
+giving both households share `1` in the same period, the total rises by more
+than the revenue: `30 ≠ 19`. -/
+theorem cycle_total_NEGATIVE :
+    ∃ (σ d : Fin 2 → ℝ) (cond : Bool) (q r : ℝ) (s : St (Fin 2)),
+      ¬ (∑ i, σ i = 1) ∧
+      ¬ total (settle σ r (spend q (release cond (deposit d s)))) = total s + r := by
+  refine ⟨![1, 1], ![1, 1], true, 2, 5,
+    { h := ![3, 4], e := ![0, 0], f := 6, x := 1 }, ?_, ?_⟩ <;>
+    norm_num [total, settle, spend, release, deposit, Fin.sum_univ_two]
+
 end Lifecycle
 
 end
@@ -103,3 +126,5 @@ end
 #print axioms Lifecycle.refund_exact
 #print axioms Lifecycle.nonneg_release
 #print axioms Lifecycle.nonneg_settle
+#print axioms Lifecycle.cycle_total_witness
+#print axioms Lifecycle.cycle_total_NEGATIVE

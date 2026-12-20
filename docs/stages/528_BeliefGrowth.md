@@ -25,3 +25,5 @@ belief.
 
 Limits: the log-utility portfolio rule is taken as the model here, not derived from stage 522's economy, and
 linking the two is open.
+
+Four tests: `growth_between_witness` constructs two households saving `1` and `2` with beliefs `(1/2,1/2)` and `(1/4,3/4)`, returns `(2,3)` and saving fractions `(1/4,1/2)`, then applies `growth_between`. `growth_between_NEGATIVE` drops the named hypothesis `hlo` by taking `lo = 1` in the same economy: the lower bound would require `6 ≤ 9/4`. Composition: OPEN — this module imports only Mathlib, so no earlier stage theorem is used. Hollow: the bounds are on the derived next-period wealth `W`, not a supplied quantity.

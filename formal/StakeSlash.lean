@@ -86,6 +86,32 @@ theorem collusive_equilibrium {R S g : ℝ} (hRS : -S ≤ R) {k : ℕ} (hk2 : 2 
     ∀ (a : A) b, pay R S g k (Function.update (fun _ : A => !θ) a b) a ≤ pay R S g k (fun _ : A => !θ) a :=
   fun a b => unanimous_best hRS hk2 hkn (!θ) b a
 
+/-- Witness: three attesters, threshold `2`, reward `2`, stake `1`, private
+gain `5`, truth yes; `truthful_equilibrium` applies. -/
+theorem truthful_equilibrium_witness :
+    ∃ (R S g : ℝ) (k : ℕ) (θ : Bool),
+      -S ≤ R ∧ 2 ≤ k ∧ k + 1 ≤ Fintype.card (Fin 3) ∧
+      ∀ (a : Fin 3) b, pay R S g k (Function.update (fun _ : Fin 3 => θ) a b) a ≤
+        pay R S g k (fun _ : Fin 3 => θ) a :=
+  ⟨2, 1, 5, 2, true, by norm_num, by norm_num, by simp,
+    truthful_equilibrium (by norm_num) (by norm_num) (by simp) true⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hk2` (`2 ≤ k`) with threshold
+`1` in the same payment scheme and truth no, attester `0` gains by deviating
+to yes (`7 > 2`), so truthful reporting is not an equilibrium. -/
+theorem truthful_equilibrium_NEGATIVE :
+    ∃ (R S g : ℝ) (k : ℕ) (θ : Bool),
+      -S ≤ R ∧ ¬ 2 ≤ k ∧ k + 1 ≤ Fintype.card (Fin 3) ∧
+      ¬ ∀ (a : Fin 3) b, pay R S g k (Function.update (fun _ : Fin 3 => θ) a b) a ≤
+        pay R S g k (fun _ : Fin 3 => θ) a := by
+  refine ⟨2, 1, 5, 1, false, by norm_num, by norm_num, by simp, ?_⟩
+  intro h
+  have h0 := h 0 true
+  have hacc1 : acc 1 (Function.update (fun _ : Fin 3 => false) 0 true) = true := by decide
+  have hacc0 : acc 1 (fun _ : Fin 3 => false) = false := by decide
+  simp [pay, hacc1, hacc0] at h0
+  norm_num at h0
+
 end StakeSlash
 
 end
@@ -94,3 +120,5 @@ end
 #print axioms StakeSlash.unanimous_best
 #print axioms StakeSlash.truthful_equilibrium
 #print axioms StakeSlash.collusive_equilibrium
+#print axioms StakeSlash.truthful_equilibrium_witness
+#print axioms StakeSlash.truthful_equilibrium_NEGATIVE

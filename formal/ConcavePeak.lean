@@ -77,6 +77,58 @@ theorem uniform_grid {n : ℕ} (hn : 0 < n) :
   · rw [grid, div_le_one hn']
     exact_mod_cast Nat.lt_succ_iff.1 i.isLt
 
+/-- Witness: three grid designs at rates `0, 1/2, 1`, two voters of weight `1`
+with concave quadratic values peaked at `0` and `1`; `grid_condorcet` gives
+a grid rate beaten by no majority. -/
+theorem grid_condorcet_witness :
+    ∃ (F : Fin 2 → ℝ → ℝ) (g : Fin 3 → ℝ) (w : Fin 2 → ℝ),
+      (∀ k, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (F k)) ∧ Monotone g ∧
+      (∀ d, g d ∈ Set.Icc (0 : ℝ) 1) ∧ (∀ k, 0 ≤ w k) ∧
+      ∃ m : Fin 3, ∀ x : Fin 3,
+        ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => F k (g x) ≤ F k (g m)), w k := by
+  have hconc : ∀ c : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun t => -((t - c) ^ 2)) := by
+    intro c x _ y _ a b ha hb hab
+    simp only [smul_eq_mul]
+    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+  have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
+    intro a b hab
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    exact_mod_cast hab
+  have hgI : ∀ d : Fin 3, ((d : ℕ) / 2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
+    intro d
+    fin_cases d <;> norm_num
+  exact ⟨fun k t => -((t - ![0, 1] k) ^ 2), fun d => (d : ℕ) / 2, ![1, 1],
+    fun k => hconc _, hg, hgI, fun k => by fin_cases k <;> norm_num,
+    grid_condorcet (fun k => hconc _) hg hgI (fun k => by fin_cases k <;> norm_num)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hw` (nonnegative weights) with
+weights `(-1, 0)` in the same grid economy, no grid rate is undefeated:
+against itself the inequality would read `-1 ≤ -2`. -/
+theorem grid_condorcet_NEGATIVE :
+    ∃ (F : Fin 2 → ℝ → ℝ) (g : Fin 3 → ℝ) (w : Fin 2 → ℝ),
+      (∀ k, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (F k)) ∧ Monotone g ∧
+      (∀ d, g d ∈ Set.Icc (0 : ℝ) 1) ∧ ¬ (∀ k, 0 ≤ w k) ∧
+      ¬ ∃ m : Fin 3, ∀ x : Fin 3,
+        ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => F k (g x) ≤ F k (g m)), w k := by
+  have hconc : ∀ c : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun t => -((t - c) ^ 2)) := by
+    intro c x _ y _ a b ha hb hab
+    simp only [smul_eq_mul]
+    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+  have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
+    intro a b hab
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    exact_mod_cast hab
+  have hgI : ∀ d : Fin 3, ((d : ℕ) / 2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
+    intro d
+    fin_cases d <;> norm_num
+  refine ⟨fun k t => -((t - ![0, 1] k) ^ 2), fun d => (d : ℕ) / 2, ![-1, 0],
+    fun k => hconc _, hg, hgI, fun h => by have := h 0; norm_num at this, ?_⟩
+  rintro ⟨m, hm⟩
+  have h := hm m
+  rw [Finset.filter_true_of_mem (fun k _ => le_rfl)] at h
+  simp [Fin.sum_univ_two] at h
+  norm_num at h
+
 end ConcavePeak
 
 end
@@ -84,3 +136,5 @@ end
 #print axioms ConcavePeak.singlePeaked_of_concave
 #print axioms ConcavePeak.grid_condorcet
 #print axioms ConcavePeak.uniform_grid
+#print axioms ConcavePeak.grid_condorcet_witness
+#print axioms ConcavePeak.grid_condorcet_NEGATIVE

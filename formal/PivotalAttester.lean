@@ -63,6 +63,29 @@ theorem truth_fails {R S g : ℝ} (hg : g < 0) (a : A) :
   rw [e] at h
   linarith
 
+/-- Witness: three attesters under unanimity, reward `2`, stake `1`, private
+gain `-1`; `truth_fails` applies to attester `0`. -/
+theorem truth_fails_witness :
+    ∃ (R S g : ℝ) (a : Fin 3),
+      g < 0 ∧ pay R S g (Fintype.card (Fin 3)) (fun _ => true) a <
+        pay R S g (Fintype.card (Fin 3)) (Function.update (fun _ => true) a false) a :=
+  ⟨2, 1, -1, 0, by norm_num, truth_fails (by norm_num) 0⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hg` (`g < 0`) with private gain
+`1` in the same unanimity scheme, truthful reporting pays `3` against `2`
+for lying, so the conclusion of `truth_fails` fails. -/
+theorem truth_fails_NEGATIVE :
+    ∃ (R S g : ℝ) (a : Fin 3),
+      ¬ g < 0 ∧ ¬ pay R S g (Fintype.card (Fin 3)) (fun _ => true) a <
+        pay R S g (Fintype.card (Fin 3)) (Function.update (fun _ => true) a false) a := by
+  refine ⟨2, 1, 1, 0, by norm_num, ?_⟩
+  have hacc1 : StakeSlash.acc 3 (fun _ : Fin 3 => true) = true := by decide
+  have hacc0 : StakeSlash.acc 3 (Function.update (fun _ : Fin 3 => true) 0 false)
+      = false := by decide
+  simp only [Fintype.card_fin]
+  simp [StakeSlash.pay, hacc1, hacc0]
+  norm_num
+
 end PivotalAttester
 
 end
@@ -70,3 +93,5 @@ end
 #print axioms PivotalAttester.pivotal_diff
 #print axioms PivotalAttester.unanimity_pivotal
 #print axioms PivotalAttester.truth_fails
+#print axioms PivotalAttester.truth_fails_witness
+#print axioms PivotalAttester.truth_fails_NEGATIVE

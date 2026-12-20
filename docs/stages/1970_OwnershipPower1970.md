@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: OwnershipClaim (residual/income/control per-mille), incomeEntitlement, MajorityControl, registry/bank machinery claims
-- Headline: ownershipPower1970_canonical_check_PARTIAL
+- Headline: ownershipPower1970_PARTIAL (quantified; canonical conjunction is the witness check ownershipPower1970_canonical_check_PARTIAL)
 - Witness (Test A): witness_1970: income 6000/4000 on surplus 10, control majority bank
 - NEGATIVE (Test B, same model, named hypothesis dropped): income_without_control_NEGATIVE: full residual+income, zero control, same income, no control
 - Composition (Test C, exact module/theorem): 1969 machineryCapacity/MaterialAsset; 1865 canonical holders by identity. Linear chain
@@ -130,3 +130,28 @@ against plan and task steer in README item-by-item table.
 ## Rewire correction (2026-12-19, 7.1 II→I)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ProductivePower1969` imports `PowerTaxonomyCapstone1968`; `TaxonomyInterface1968`/`canonicalTaxonomyInterface1968` and the parallel `MaterialDomain` type are deleted; taxonomy legs are stated against Wave I `PowerDomain`/`allDomains`/`domainFamily` (`materialDomains` derived as the material-economic family) and `power_taxonomy_capstone1968_PARTIAL` is composed in the 1969/1976 headlines, with bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1969. ESC 1953–1960 are drafted but carry no residual/income/control shares and no credit-limit/risk-share fields, so deriving 1970/1971 terms would require new supplied outcome fields; that derivation stays OPEN named (kill criterion met, no parameter-fitting), stipulated terms and PARTIAL labels unchanged. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Relabel corrected to a fix, label unchanged PARTIAL. Old headline
+statement `ownershipPower1970_PARTIAL (c d) (surplus) (h : c.incomeShare
+= d.incomeShare) : incomeEntitlement c surplus = incomeEntitlement d
+surplus` (weaker lemma, retained as
+`income_depends_only_on_income_share`) is replaced, same name, by the
+quantified claim: for any two claims over the asset of any productive
+capacity, each rights coordinate conserved (sums 1000), residual and
+income majorities with `c`, control majority with `d`, positive
+surplus and a feasible output `q`, then `c` has no control majority,
+`d` is in the residual/income minorities, entitlements exhaust the
+surplus with `d` paid strictly less, and `q` is bounded by every
+essential input (Stage 1969 `feasible_bounded_by_each_input` composed
+in the proof). Witness `ownershipPower1970_PARTIAL_witness` applies it
+to the canonical registry/bank claims, surplus 10, machinery, output
+2. NEGATIVE `ownershipPower1970_general_NEGATIVE` drops
+control-coordinate conservation: a 600/600/600 claim keeps every other
+hypothesis and does hold control majority. The canonical conjunction
+is now only the witness check
+`ownershipPower1970_canonical_check_PARTIAL`, not the headline. No
+statement weakened; the new headline is strictly the stage claim
+generalised. OPEN unchanged: issuance/transfer/recognition/
+enforcement and derivation of stipulated shares. Counts unchanged.

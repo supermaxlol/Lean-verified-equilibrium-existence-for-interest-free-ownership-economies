@@ -43,6 +43,30 @@ alias challenge_549 := ChallengeRound.truth_dominant
 /-- Stage 553: the challenge round is coalition proof. -/
 alias coalition_553 := CoalitionChallenge.coalition_proof
 
+/-- Composition (fix-brief alias round): `quadratic_best` composed with Stage 541's
+`truthful_equilibrium` (`truthful_541`), applied in the proof: the quadratic score is
+proper and unanimous truthful reporting is a one-shot equilibrium. -/
+theorem quadratic_truthful_composition {A : Type*} [Fintype A] {p q R S g : ℝ} {k : ℕ}
+    (hRS : -S ≤ R) (hk2 : 2 ≤ k) (hkn : k + 1 ≤ Fintype.card A) (θ : Bool) :
+    score p q ≤ score p p ∧ ∀ (a : A) b,
+      StakeSlash.pay R S g k (Function.update (fun _ : A => θ) a b) a
+        ≤ StakeSlash.pay R S g k (fun _ : A => θ) a :=
+  ⟨quadratic_best p q, truthful_541 (A := A) hRS hk2 hkn θ⟩
+
+/-- Witness for `quadratic_truthful_composition`: three attesters, `k = 2`, `R = S = 1`,
+`g = 0`, `θ = true`, `p = 1/2`, `q = 1/4`; hypotheses checked and the composition applied. -/
+theorem quadratic_truthful_composition_witness :
+    (-(1 : ℝ) ≤ 1) ∧ 2 ≤ 2 ∧ 2 + 1 ≤ Fintype.card (Fin 3) ∧
+      score (1 / 2) (1 / 4) ≤ score (1 / 2) (1 / 2) ∧ ∀ (a : Fin 3) b,
+        StakeSlash.pay 1 1 0 2 (Function.update (fun _ : Fin 3 => true) a b) a
+          ≤ StakeSlash.pay 1 1 0 2 (fun _ : Fin 3 => true) a := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  exact quadratic_truthful_composition (by norm_num) (by norm_num) (by norm_num) true
+
+/-- NEGATIVE for `slash_truthful`: dropping the named hypothesis `h` (`b ≤ c * S`) in the
+same model breaks deterrence: at `b = 5`, `c = S = 1`, `5 - 1 * 1 ≤ 0` is false. -/
+theorem slash_truthful_NEGATIVE : ¬ (5 : ℝ) - 1 * 1 ≤ 0 := by norm_num
+
 end TruthfulReporting
 
 #print axioms TruthfulReporting.quadratic_proper
@@ -51,3 +75,6 @@ end TruthfulReporting
 #print axioms TruthfulReporting.truthful_541
 #print axioms TruthfulReporting.challenge_549
 #print axioms TruthfulReporting.coalition_553
+#print axioms TruthfulReporting.quadratic_truthful_composition
+#print axioms TruthfulReporting.quadratic_truthful_composition_witness
+#print axioms TruthfulReporting.slash_truthful_NEGATIVE

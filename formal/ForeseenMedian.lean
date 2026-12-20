@@ -61,6 +61,58 @@ theorem foreseen_undefeated [Fintype D] [Nonempty D] {w : V → ℝ} (hw : ∀ k
   exact ⟨r, hr, hfix, fun x => median_undefeated (U := fun k d => F r k (g d)) hw
     (fun k => singlePeaked_of_concave (hF r k) hg hgI (hfav r k)) hmed x⟩
 
+/-- Witness: three grid designs at rates `0, 1/2, 1`, two voters of weight `1`
+whose favourites are constantly designs `0` and `1` in the anticipated rate;
+`foreseen_median` gives a foreseen median rate. -/
+theorem foreseen_median_witness :
+    ∃ (w : Fin 2 → ℝ) (g : Fin 3 → ℝ) (p : ℝ → Fin 2 → Fin 3),
+      (∀ k, 0 ≤ w k) ∧ Monotone g ∧ (∀ d, g d ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ k, MonotoneOn (fun r => p r k) (Set.Icc 0 1)) ∧
+      ∃ r ∈ Set.Icc (0 : ℝ) 1, g (DesignRule.low w (p r)) = r ∧
+        DesignRule.Median w (p r) (DesignRule.low w (p r)) := by
+  have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
+    intro a b hab
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    exact_mod_cast hab
+  have hgI : ∀ d : Fin 3, ((d : ℕ) / 2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
+    intro d
+    fin_cases d <;> norm_num
+  exact ⟨![1, 1], fun d => (d : ℕ) / 2, fun _ k => Fin.castLT k (by omega),
+    fun k => by fin_cases k <;> norm_num, hg, hgI,
+    fun k a _ b _ _ => le_rfl,
+    foreseen_median (fun k => by fin_cases k <;> norm_num) hg hgI
+      (fun k a _ b _ _ => le_rfl)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hgI` (grid rates in `[0,1]`) by
+shifting the grid to `2, 5/2, 3` in the same economy, no anticipated rate in
+`[0,1]` can equal the median grid rate, so the conclusion fails. -/
+theorem foreseen_median_NEGATIVE :
+    ∃ (w : Fin 2 → ℝ) (g : Fin 3 → ℝ) (p : ℝ → Fin 2 → Fin 3),
+      (∀ k, 0 ≤ w k) ∧ Monotone g ∧ ¬ (∀ d, g d ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ k, MonotoneOn (fun r => p r k) (Set.Icc 0 1)) ∧
+      ¬ ∃ r ∈ Set.Icc (0 : ℝ) 1, g (DesignRule.low w (p r)) = r ∧
+        DesignRule.Median w (p r) (DesignRule.low w (p r)) := by
+  have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 + 2 : Fin 3 → ℝ) := by
+    intro a b hab
+    have h : ((a : ℕ) : ℝ) ≤ (b : ℕ) := by exact_mod_cast hab
+    linarith
+  refine ⟨![1, 1], fun d => (d : ℕ) / 2 + 2, fun _ k => Fin.castLT k (by omega),
+    fun k => by fin_cases k <;> norm_num, hg, ?_,
+    fun k a _ b _ _ => le_rfl, ?_⟩
+  · intro h
+    have := (h 0).2
+    norm_num at this
+  · rintro ⟨r, hr, hfix, -⟩
+    have hge : (2 : ℝ) ≤ r := by
+      rw [← hfix]
+      show (2 : ℝ) ≤ ((DesignRule.low ![1, 1]
+        ((fun _ k => Fin.castLT k (by omega) : ℝ → Fin 2 → Fin 3) r) : Fin 3) : ℕ) / 2 + 2
+      have hnn : (0 : ℝ) ≤ ((DesignRule.low ![1, 1]
+          ((fun _ k => Fin.castLT k (by omega) : ℝ → Fin 2 → Fin 3) r) : Fin 3) : ℕ) := by
+        positivity
+      linarith
+    linarith [hr.2]
+
 end ForeseenMedian
 
 end
@@ -68,3 +120,5 @@ end
 #print axioms ForeseenMedian.fav_mono
 #print axioms ForeseenMedian.foreseen_median
 #print axioms ForeseenMedian.foreseen_undefeated
+#print axioms ForeseenMedian.foreseen_median_witness
+#print axioms ForeseenMedian.foreseen_median_NEGATIVE
