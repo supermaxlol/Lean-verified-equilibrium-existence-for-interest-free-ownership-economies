@@ -249,6 +249,66 @@ theorem cpath_exists_unique [Nonempty Hh] (E : Economy Sx J Hh) {δ : Hh → ℝ
   path_of (Good := fun S : Hh → ℝ => ∀ h, 0 < S h) (fun _ hS s => cstep_exists E hδ hS s)
     (fun _ _ _ _ h => cstep_pos h) (fun _ _ _ _ hS h1 h2 => cstep_unique E hδ hS h1 h2) hS0 ω
 
+
+/-- Concrete economy for the witness/NEGATIVE pair below: one state, one
+project (`θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`), beliefs `![1]`,
+surplus share `1`, saving rate and bound `1 / 2`, pooling rate `0`. -/
+def crraWitnessEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
+  θ := ![1]
+  K := ![1]
+  c := ![0]
+  R := ![![2]]
+  π := fun _ => ![1]
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 0
+  b := 1 / 2
+  hθ := fun j => by fin_cases j <;> norm_num
+  hK := fun j => by fin_cases j <;> norm_num
+  hc := fun j => by fin_cases j <;> norm_num
+  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s <;> norm_num
+  hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
+  hς := fun _ => by norm_num
+  hς1 := by simp [Fin.sum_univ_one]
+  hβ := fun _ => by norm_num
+  hβb := fun _ => le_rfl
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `cstep_exists`: `crraWitnessEconomy`, risk-aversion
+shift `δ = fun _ => 1`, savings `![4]` and state `0`; both hypotheses
+are checked and `cstep_exists` is applied. -/
+theorem cstep_exists_witness :
+    (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ h, 0 < (![4] : Fin 1 → ℝ) h) ∧
+      ∃ S' : Fin 1 → ℝ,
+        CStep crraWitnessEconomy (fun _ : Fin 1 => (1 : ℝ)) (![4] : Fin 1 → ℝ) 0 S' := by
+  have hδ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hS : ∀ h, 0 < (![4] : Fin 1 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  exact ⟨hδ, hS, cstep_exists crraWitnessEconomy hδ hS 0⟩
+
+/-- NEGATIVE for `cstep_exists`: same economy, `δ` and state, with the
+named hypothesis `hS` (positive savings) dropped at savings `![-4]`.
+No CRRA step exists: its equilibrium budget would spend `-4` at
+positive prices on nonnegative holdings. -/
+theorem cstep_exists_NEGATIVE :
+    (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      ¬ (∀ h, 0 < (![-4] : Fin 1 → ℝ) h) ∧
+      ¬ ∃ S' : Fin 1 → ℝ,
+        CStep crraWitnessEconomy (fun _ : Fin 1 => (1 : ℝ)) (![-4] : Fin 1 → ℝ) 0 S' := by
+  refine ⟨fun _ => by norm_num, fun h => by have h0 := h 0; norm_num at h0,
+    fun h => ?_⟩
+  obtain ⟨S', q, u, e, -⟩ := h
+  have hbudget := (e.kkt 0).budget
+  simp only [Matrix.cons_val_zero] at hbudget
+  have hnn : 0 ≤ ∑ j, q j * u 0 j :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (e.price_pos j).le ((e.kkt 0).nonneg j)
+  linarith
+
 end CrraCycle
 
 end
@@ -262,3 +322,5 @@ end
 #print axioms CrraCycle.cpath_exists_unique
 #print axioms CrraCycle.caccounts
 #print axioms CrraCycle.ctotal_step
+#print axioms CrraCycle.cstep_exists_witness
+#print axioms CrraCycle.cstep_exists_NEGATIVE

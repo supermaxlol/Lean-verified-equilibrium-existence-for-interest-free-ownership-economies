@@ -63,7 +63,9 @@ def corrω (_i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x 0
 
 instance : IsProbabilityMeasure
     (MeasureTheory.Measure.uniformOfFinset (Finset.univ : Finset (Fin 2))) :=
-  ⟨by simp [MeasureTheory.Measure.uniformOfFinset_apply]; norm_num⟩
+  ⟨by
+    simp [MeasureTheory.Measure.uniformOfFinset_apply]
+    exact ENNReal.div_self (by norm_num) (by norm_num)⟩
 
 instance : IsProbabilityMeasure witnessμ := by
   unfold witnessμ

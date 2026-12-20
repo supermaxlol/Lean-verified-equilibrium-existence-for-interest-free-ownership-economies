@@ -95,7 +95,8 @@ theorem share_limit_witness :
   have h2 := rich_stay_ahead (u0 := ![3, 1]) (c := ![1, 1])
     (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
     (by norm_num [Fin.sum_univ_two]) 2
-  simpa [Fin.sum_univ_two] using h2
+  convert h2 using 1
+  norm_num [Fin.sum_univ_two]
 
 /-- NEGATIVE: same initial units `(3, 1)`, but dropping the named hypothesis
 `hC` (`0 < ∑ c`) with zero contributions: household `0`'s share stays at `3/4`

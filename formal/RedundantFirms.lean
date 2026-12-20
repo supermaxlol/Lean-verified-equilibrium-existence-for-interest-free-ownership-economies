@@ -69,8 +69,7 @@ theorem witness_no_arb {q : Fin 3 → ℝ} (hq0 : q 0 = 1 / 2) (hq1 : q 1 = 1 / 
   have hpay : ∀ s, pay (Rb witnessR ![0, 1]) v s = v s := by
     intro s
     fin_cases s <;> simp [pay, Rb, witnessR, Fin.sum_univ_two]
-  rw [hpay] at hnn
-  rw [hpay] at hs
+  simp only [hpay] at hnn hs
   simp only [Fin.sum_univ_two, Function.comp_apply]
   fin_cases s <;> simp at hq0 hq1 ⊢ <;> linarith [hnn 0, hnn 1]
 

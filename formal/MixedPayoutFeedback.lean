@@ -155,9 +155,12 @@ theorem shares_converge {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (h�
 theorem shares_converge_witness :
     Filter.Tendsto (fun t => x ((step 1 1 (1 / 2))^[t] ![3, 1]) 0)
         Filter.atTop (nhds (1 / 2)) ∧ A 1 1 (1 / 2) < D (Fin 2) 1 1 (1 / 2) := by
-  have h := shares_converge (u := ![3, 1]) (by norm_num [Fin.sum_univ_two])
+  have h := shares_converge (H := Fin 2) (θ := 1) (κ := 1) (lam := 1 / 2)
+    (u := ![3, 1]) (by norm_num [Fin.sum_univ_two])
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0
-  exact ⟨by simpa using h, lam_pos (by norm_num) (by norm_num) (by norm_num)⟩
+  exact ⟨by simpa using h,
+    lam_pos (H := Fin 2) (θ := 1) (κ := 1) (lam := 1 / 2)
+      (by norm_num) (by norm_num) (by norm_num)⟩
 
 /-- NEGATIVE: same `κ = 1`, `lam = 1/2` and holdings `(3, 1)`, but dropping
 the named hypothesis `hθ` (`0 < θ`) at `θ = 0`: contributions are zero,
@@ -170,18 +173,15 @@ theorem shares_converge_NEGATIVE :
   have hstep : step 0 1 (1 / 2) ![3, 1] = ![3, 1] := by
     funext i
     simp [step, contrib]
+  have hiter : ∀ t, (step 0 1 (1 / 2))^[t] ![3, 1] = ![3, 1] := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t iht => rw [Function.iterate_succ_apply', iht, hstep]
   have heq : (fun t => x ((step 0 1 (1 / 2))^[t] ![3, 1]) 0) = fun _ => (3 : ℝ) / 4 := by
     funext t
-    induction t with
-    | zero => norm_num [x, Fin.sum_univ_two]
-    | succ t _ih =>
-      rw [Function.iterate_succ_apply']
-      have : (step 0 1 (1 / 2))^[t] ![3, 1] = ![3, 1] := by
-        induction t with
-        | zero => rfl
-        | succ t iht => rw [Function.iterate_succ_apply', iht, hstep]
-      rw [this, hstep]
-      norm_num [x, Fin.sum_univ_two]
+    rw [hiter t]
+    norm_num [x, Fin.sum_univ_two]
   intro h
   rw [heq] at h
   have := tendsto_nhds_unique h tendsto_const_nhds

@@ -582,6 +582,100 @@ theorem low_unique {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j)
   unique_of_house hθ e1 e2 fun h =>
     house_low (hπ h) (hπ1 h) (h0 h) (h1 h) (hS h) (e1.kkt h) (e2.kkt h)
 
+/-- Witness for `low_optimal`: one state and one project, `π = ![1]`,
+payoff `R = ![![1]]`, `ε = 1 / 2` (risk aversion `1 / 2`), savings
+`S = 1`, price `q = ![1]` and portfolio `u = ![1]`, which satisfies
+the Kuhn–Tucker conditions with reservation price `mrs = 1`; the
+affordable alternative is `v = ![1 / 2]`. Every hypothesis is checked
+and `low_optimal` is applied. -/
+theorem low_optimal_witness :
+    (∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (1 : ℝ) ∧
+      Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ)) (![![1]] : Fin 1 → Fin 1 → ℝ)
+        1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      (∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j) ∧
+      (∀ s : Fin 1, 0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) s) ∧
+      (∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j) ≤ 1 ∧
+      (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+          * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ))
+        ≤ ∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+          * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ) := by
+  have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
+      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+    nonneg := fun j => by fin_cases j <;> norm_num
+    budget := by norm_num [Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    foc_le := fun j => by
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+    foc_eq := fun j _ => by
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+  have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hWv : ∀ s : Fin 1,
+      0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+  have hb : (∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j) ≤ 1 := by
+    norm_num [Fin.sum_univ_one]
+  exact ⟨hπ, hπ1, by norm_num, by norm_num, by norm_num, hk, hv, hWv, hb,
+    low_optimal hπ hπ1 (by norm_num) (by norm_num) (by norm_num) hk hv hWv hb⟩
+
+/-- NEGATIVE for `low_optimal`: same one-state, one-project data and
+the same Kuhn–Tucker portfolio `u = ![1]`, with the named hypothesis
+`hb` (the alternative is affordable) dropped at `v = ![4]`, which
+costs `4 > S = 1`. Every other hypothesis holds, and the optimality
+conclusion fails: `Σ π W v ^ (1 / 2) = 4 ^ (1 / 2) = 2 > 1 =
+Σ π W u ^ (1 / 2)`. -/
+theorem low_optimal_NEGATIVE :
+    (∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (1 : ℝ) ∧
+      Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ)) (![![1]] : Fin 1 → Fin 1 → ℝ)
+        1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      (∀ j : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) j) ∧
+      (∀ s : Fin 1, 0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s) ∧
+      ¬ (∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![4] : Fin 1 → ℝ) j) ≤ 1 ∧
+      ¬ (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+          * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ))
+        ≤ ∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+          * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ) := by
+  have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
+      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+    nonneg := fun j => by fin_cases j <;> norm_num
+    budget := by norm_num [Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    foc_le := fun j => by
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+    foc_eq := fun j _ => by
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+  have hv : ∀ j : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hWv : ∀ s : Fin 1,
+      0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+  have h4 : (4 : ℝ) ^ (1 / 2 : ℝ) = 2 := by
+    rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
+      ← Real.rpow_mul (by norm_num)]
+    norm_num
+  refine ⟨hπ, hπ1, by norm_num, by norm_num, by norm_num, hk, hv, hWv,
+    by norm_num [Fin.sum_univ_one], fun hcon => ?_⟩
+  have hL : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+        * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ)) = 2 := by
+    simp [Fin.sum_univ_one, W, h4]
+  have hR : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
+        * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ)) = 1 := by
+    simp [Fin.sum_univ_one, W]
+  rw [hL, hR] at hcon
+  norm_num at hcon
+
 end CrraLow
 
 end
@@ -594,3 +688,5 @@ end
 #print axioms CrraLow.low_exists
 #print axioms CrraLow.house_low
 #print axioms CrraLow.low_unique
+#print axioms CrraLow.low_optimal_witness
+#print axioms CrraLow.low_optimal_NEGATIVE

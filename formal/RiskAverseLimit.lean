@@ -290,10 +290,12 @@ theorem share_tendsto_witness :
     Filter.Tendsto (fun t => x ((rstep 1 1 (1 / 2))^[t] ![1, 3]) 0)
         Filter.atTop (nhds (1 / 2)) ∧
       rstep 1 1 (1 / 2) ![1, 3] 1 / rstep 1 1 (1 / 2) ![1, 3] 0 < 3 := by
-  have h := share_tendsto (u := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+  have h := share_tendsto (H := Fin 2) (θ := 1) (κ := 1) (v := 1 / 2)
+    (u := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0
   refine ⟨by simpa using h, ?_⟩
-  have hs := strict_ratio_step (w := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+  have hs := strict_ratio_step (H := Fin 2) (θ := 1) (κ := 1) (v := 1 / 2)
+    (w := ![1, 3]) (i := 0) (j := 1) (fun k => by fin_cases k <;> norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   norm_num at hs
   exact hs

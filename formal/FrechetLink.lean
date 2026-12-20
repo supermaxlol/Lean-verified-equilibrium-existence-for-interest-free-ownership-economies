@@ -292,7 +292,17 @@ theorem frechet_link_NEGATIVE :
     have heq1 : (fun s : ℝ => Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1] + s • ![0, 1], 0) 1)
         = fun s => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s) := by
       funext s
-      norm_num [Φ, ext, CohortNondegenerate.T, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+      have he0 : ext (![1, 1] + s • ![0, 1]) 0 = 1 := by
+        simp [ext]
+      have he1 : ext (![1, 1] + s • ![0, 1]) 1 = 1 + s := by
+        simp [ext]; ring
+      have hT1 : CohortNondegenerate.T 1 1 (ext (![1, 1] + s • ![0, 1])) 1 = 1 + s := by
+        simp [CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, he1]
+      have hT0 : CohortNondegenerate.T 1 1 (ext (![1, 1] + s • ![0, 1])) 0 = 2 + s := by
+        simp [CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, he0, he1]
+        ring
+      simp only [Φ, Finset.sum_range_one, oneSeq, twoSeq, he1, hT1, hT0]
+      norm_num
       ring
     rw [heq1] at h1d
     have ha : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ)) (1 / 2) 0 := by
@@ -301,13 +311,17 @@ theorem frechet_link_NEGATIVE :
       convert h using 1 <;> norm_num
     have hb : HasDerivAt (fun s : ℝ => 2 * (1 + s) / (2 + s)) (1 / 2) 0 := by
       have hnum : HasDerivAt (fun s : ℝ => 2 * (1 + s)) 2 0 := by
+        have e : (fun s : ℝ => 2 * (1 + s)) = fun s => 2 * (s + 1) :=
+          funext fun s => by ring
+        rw [e]
         simpa using ((hasDerivAt_id (0 : ℝ)).add_const 1).const_mul 2
       have hden : HasDerivAt (fun s : ℝ => 2 + s) 1 0 := by
         simpa [add_comm] using (hasDerivAt_id (0 : ℝ)).add_const 2
       have h := hnum.div hden (by norm_num)
       convert h using 1 <;> norm_num
     have hexp : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s)) 0 0 := by
-      simpa using ha.sub hb
+      refine (ha.sub hb).congr_deriv ?_
+      norm_num
     exact h1d.unique hexp
   have hv : Φ' (![0, 1], 0) = 0 := by
     funext i
