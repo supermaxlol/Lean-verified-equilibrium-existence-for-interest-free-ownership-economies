@@ -1551,18 +1551,20 @@ Changed statements are recorded in the stage notes.
 
 ## Hollow headlines 1881-2040, generalisation batch
 
-Stages 1969, 1970, 1971, 1972, 1973, 1975, 1995, 1996, 1997,
-1998, 2019, 2020, 2021, 2022, 2025, 2026, 2027, 2028 and 2030:
-the `_PARTIAL` headline is now a quantified statement proved by
-applying the general lemma already in the file. The former closed
-canonical conjunction is retained as `*_canonical_check_PARTIAL`.
-The general headline is narrower than the canonical conjunction;
-no label is upgraded and counts do not change.
+True generalisations (13): stages 1969, 1971, 1972, 1973, 1975,
+1995, 1996, 1997, 2019, 2020, 2021, 2022 and 2027. The
+`_PARTIAL` headline is a quantified statement of the stage's own
+claim over arbitrary actors/parameters under named conditions,
+with the canonical witness retained as
+`*_canonical_check_PARTIAL`. Stage 1996: same price, different
+feasible options, distress sale norm-sanctioned, for arbitrary
+households. No label is upgraded and counts do not change.
 
-Relabels, not fixes: stages 1974, 1993, 1994, 1999, 2017, 2018,
-2023, 2029 and 2031 have no honest in-file generalisation (the
-candidate lemma is a definitional projection, does not imply the
-stage claim, or does not exist); their closed headlines are
-renamed `*_canonical_check_PARTIAL`, statements unchanged. The
-earlier 36 canonical_check renames are likewise relabels, listed
-separately from fixes in the ledger.
+Relabels, not fixes (15): stages 1970, 1998, 2025, 2026, 2028
+and 2030 have only a weaker monotonicity/separation lemma, which
+does not state the stage's own claim; stages 1974, 1993, 1994,
+1999, 2017, 2018, 2023, 2029 and 2031 have no honest in-file
+generalisation. Their closed headlines are renamed
+`*_canonical_check_PARTIAL`, statements unchanged, and any weaker
+lemma is not counted as a fix. The earlier 36 canonical_check
+renames are likewise relabels, listed separately in the ledger.

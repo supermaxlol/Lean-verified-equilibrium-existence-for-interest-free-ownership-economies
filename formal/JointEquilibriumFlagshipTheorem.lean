@@ -648,9 +648,10 @@ theorem composed_witness_concrete :
       EndogenousFiniteHorizonExistence.GoodStates (P := Unit) par menu b
           (WholeDomainSuccessorClosure.SuccessorViabilityKernel
             (P := Unit) par menu b) ∧
-      (∃ eq : DeterministicEndogenousEquilibrium.DeterministicEquilibrium
-            (P := Unit) par menu b 1,
-          eq.eq.state 0 = s0) := by
+      (∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+            (Fin 1))
+          (sel : ℕ → EndogenousDateConsistency.DerivedSelection (Fin 1)),
+          state 0 = s0) := by
   obtain ⟨A, -, -, -, -, -, -, -⟩ :=
     FinalCapstone.final_capstone_witness
   obtain ⟨par, V, menu, b, s0, hbK, hbKc, hs0, -, -, -, -, -, -,
@@ -659,9 +660,9 @@ theorem composed_witness_concrete :
   obtain ⟨hflag, hcap⟩ :=
     joint_equilibrium_flagship_with_capstone_PARTIAL A par V menu b s0
       hs0 hbK hbKc
-  obtain ⟨eq, hstate0, -⟩ := hcap.2.2.2.2.2.2.1 1
+  obtain ⟨state, sel, hstate0, -⟩ := hcap.2.2.2.2.2.2
   exact ⟨A, par, menu, b, s0, ⟨hflag.1, hflag.2.1, hflag.2.2.1⟩,
-    hcap.1, eq, hstate0⟩
+    hcap.1, state, sel, hstate0⟩
 
 end JointEquilibriumFlagshipTheorem
 

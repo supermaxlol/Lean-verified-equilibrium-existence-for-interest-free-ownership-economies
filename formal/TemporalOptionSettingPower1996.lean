@@ -168,13 +168,17 @@ theorem temporalOptionSettingPower1996_PARTIAL
   refine ⟨hprice, ?_, ?_, ?_,
     culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
   · unfold FeasibleOptions
-    rw [if_pos hwait]
-    simp
+    split_ifs with h
+    · simp
+    · exact absurd hwait h
   · unfold FeasibleOptions
-    rw [if_neg hmust]
-    simp
+    split_ifs with h
+    · exact absurd h hmust
+    · simp
   · unfold FeasibleOptions
-    rw [if_neg hmust]
+    split_ifs with h
+    · exact absurd h hmust
+    · rfl
 
 end SocialTemporalPower
 
