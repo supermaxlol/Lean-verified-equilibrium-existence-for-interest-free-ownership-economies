@@ -117,6 +117,49 @@ theorem endow_ok (pr e E : Nd → ℝ) (heE : ∀ n, e n ≤ E n) :
     ∑ k, pr k * log (e k) ≤ ∑ k, pr k * ut (E k) (e k) :=
   le_of_eq (sum_congr rfl fun k _ => by rw [ut_eq (heE k)])
 
+/-- Witness for `floor_log` and `marg_le_log`: two nodes, weights `![1 / 2, 1 / 2]`,
+endowment `![1, 1]`, cap `![2, 2]`, consumption `![1, 1]`; the price-free floor
+bounds consumption at node `0` and marginal utility there. -/
+theorem floor_log_witness :
+    δ ![1 / 2, 1 / 2] ![1, 1] ![2, 2] 0 ≤ (![1, 1] : Fin 2 → ℝ) 0 ∧
+      ((![1, 1] : Fin 2 → ℝ) 0)⁻¹ ≤ (δ ![1 / 2, 1 / 2] ![1, 1] ![2, 2] 0)⁻¹ := by
+  have hpr : ∀ n, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) n := by
+    intro n
+    fin_cases n <;> norm_num
+  have hE : ∀ n, 0 < (![2, 2] : Fin 2 → ℝ) n := by
+    intro n
+    fin_cases n <;> norm_num
+  have hc : ∀ n, 0 < (![1, 1] : Fin 2 → ℝ) n := by
+    intro n
+    fin_cases n <;> norm_num
+  have hU : ∑ k, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k * log ((![1, 1] : Fin 2 → ℝ) k)
+      ≤ ∑ k, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k * ut ((![2, 2] : Fin 2 → ℝ) k) ((![1, 1] : Fin 2 → ℝ) k) :=
+    endow_ok _ _ _ (by intro n; fin_cases n <;> norm_num)
+  exact ⟨floor_log _ _ _ _ hpr hE hc hU 0, marg_le_log _ _ _ _ hpr hE hc hU 0⟩
+
+/-- NEGATIVE for `floor_log`, dropping the named hypothesis `hpr` (positive
+weights) in the same model with weights `![0, 1 / 2]` and consumption
+`![1 / 2, 1]`: participation still holds, but the floor at node `0` is `1`,
+above consumption `1 / 2` there. -/
+theorem floor_log_NEGATIVE :
+    ¬ (∀ n, 0 < (![0, 1 / 2] : Fin 2 → ℝ) n) ∧
+      (∑ k, (![0, 1 / 2] : Fin 2 → ℝ) k * log ((![1, 1] : Fin 2 → ℝ) k)
+        ≤ ∑ k, (![0, 1 / 2] : Fin 2 → ℝ) k * ut ((![2, 2] : Fin 2 → ℝ) k)
+          ((![1 / 2, 1] : Fin 2 → ℝ) k)) ∧
+      ¬ δ ![0, 1 / 2] ![1, 1] ![2, 2] 0 ≤ (![1 / 2, 1] : Fin 2 → ℝ) 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · norm_num [Fin.sum_univ_two, ut_eq (show (1 : ℝ) ≤ 2 by norm_num)]
+  · have herase : Finset.univ.erase (0 : Fin 2) = {1} := by decide
+    have hδ : δ ![0, 1 / 2] ![1, 1] ![2, 2] 0 = 1 := by
+      unfold δ
+      rw [herase]
+      norm_num [Fin.sum_univ_two]
+    rw [hδ]
+    norm_num
+
 end LogCapFloor
 
 end
@@ -126,3 +169,5 @@ end
 #print axioms LogCapFloor.ut_deriv
 #print axioms LogCapFloor.floor_log
 #print axioms LogCapFloor.marg_le_log
+#print axioms LogCapFloor.floor_log_witness
+#print axioms LogCapFloor.floor_log_NEGATIVE

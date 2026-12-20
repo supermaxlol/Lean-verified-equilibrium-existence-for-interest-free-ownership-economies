@@ -74,7 +74,8 @@ theorem totalWealth_append (a b : List ActorPowerProfile) :
     totalWealth (a ++ b) = totalWealth a + totalWealth b := by
   simp [totalWealth, List.map_append, List.sum_append]
 
-/-- Headline (PARTIAL as a stage, proved in-model):
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model):
 equal between-group totals (100 = 100) with unequal
 within-group distribution in one group and uniform in the
 other; and uniform within both groups with unequal
@@ -130,6 +131,138 @@ theorem group_not_supplied_hollow :
       groupWealth groupUniform = groupWealth groupUnequal := by
   refine ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 2018, true generalisation,
+PARTIAL): for ANY three group labels and ANY six actor
+profiles, read as three two-member groups, under the
+named conditions `hUnequalWithin` (the first group's two
+member wealths differ), `hUniformWithin` (the second
+group's member wealths are equal), `hUniformLowWithin`
+(the third group's member wealths are equal),
+`hEqualTotals` (the first two groups' member wealths sum
+equally) and `hUnequalTotals` (the third group's member
+wealths do not sum to the second group's): the first two
+groups have equal between-group totals while the first is
+not uniform within and the second is; the third group is
+uniform within while its between-group total differs
+from the second group's; the first two groups have equal
+member counts; and the joined distribution's aggregate
+wealth decomposes as the sum of the first two groups'
+aggregates (Stage 2017 `totalWealth_append` composed).
+Within-group and between-group distribution are
+independent legs: neither aggregate equality nor
+uniformity certifies the other. The closed canonical
+conjunction is retained only as the witness check
+`withinGroupAndBetweenGroupPower2018_canonical_check_PARTIAL`.
+PARTIAL: group formation, membership endogeneity and
+measurement remain OPEN; membership is supplied. -/
+theorem withinGroupAndBetweenGroupPower2018_PARTIAL
+    (labelUnequal labelUniform labelUniformLow : Nat)
+    (p1 p2 q1 q2 r1 r2 : ActorPowerProfile)
+    (hUnequalWithin :
+      p1.determinants.wealth ≠ p2.determinants.wealth)
+    (hUniformWithin :
+      q1.determinants.wealth = q2.determinants.wealth)
+    (hUniformLowWithin :
+      r1.determinants.wealth = r2.determinants.wealth)
+    (hEqualTotals :
+      p1.determinants.wealth + p2.determinants.wealth =
+        q1.determinants.wealth + q2.determinants.wealth)
+    (hUnequalTotals :
+      r1.determinants.wealth + r2.determinants.wealth ≠
+        q1.determinants.wealth + q2.determinants.wealth) :
+    groupWealth ⟨labelUnequal, [p1, p2]⟩ =
+        groupWealth ⟨labelUniform, [q1, q2]⟩ ∧
+      ¬ UniformWithin ⟨labelUnequal, [p1, p2]⟩ ∧
+      UniformWithin ⟨labelUniform, [q1, q2]⟩ ∧
+      UniformWithin ⟨labelUniformLow, [r1, r2]⟩ ∧
+      groupWealth ⟨labelUniformLow, [r1, r2]⟩ ≠
+        groupWealth ⟨labelUniform, [q1, q2]⟩ ∧
+      [p1, p2].length = [q1, q2].length ∧
+      totalWealth ([p1, p2] ++ [q1, q2]) =
+        totalWealth [p1, p2] + totalWealth [q1, q2] := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, rfl,
+    totalWealth_append [p1, p2] [q1, q2]⟩
+  · simp [groupWealth, totalWealth, profileWealth,
+      hEqualTotals]
+  · intro hUniform
+    apply hUnequalWithin
+    exact hUniform p1 (by simp) p2 (by simp)
+  · intro p hp q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+      at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;>
+      simp [hUniformWithin]
+  · intro p hp q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+      at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;>
+      simp [hUniformLowWithin]
+  · simp [groupWealth, totalWealth, profileWealth,
+      hUnequalTotals]
+
+/-- Witness (Test A): canonical unequal 60/40, uniform
+50/50 and uniform-low 20/20 groups; every headline
+hypothesis holds and the headline is applied. -/
+theorem withinGroupAndBetweenGroupPower2018_PARTIAL_witness :
+    ∃ (labelUnequal labelUniform labelUniformLow : Nat)
+      (p1 p2 q1 q2 r1 r2 : ActorPowerProfile),
+      p1.determinants.wealth ≠ p2.determinants.wealth ∧
+        q1.determinants.wealth = q2.determinants.wealth ∧
+        r1.determinants.wealth = r2.determinants.wealth ∧
+        p1.determinants.wealth + p2.determinants.wealth =
+          q1.determinants.wealth + q2.determinants.wealth ∧
+        r1.determinants.wealth + r2.determinants.wealth ≠
+          q1.determinants.wealth + q2.determinants.wealth ∧
+        (groupWealth ⟨labelUnequal, [p1, p2]⟩ =
+            groupWealth ⟨labelUniform, [q1, q2]⟩ ∧
+          ¬ UniformWithin ⟨labelUnequal, [p1, p2]⟩ ∧
+          UniformWithin ⟨labelUniform, [q1, q2]⟩ ∧
+          UniformWithin ⟨labelUniformLow, [r1, r2]⟩ ∧
+          groupWealth ⟨labelUniformLow, [r1, r2]⟩ ≠
+            groupWealth ⟨labelUniform, [q1, q2]⟩ ∧
+          [p1, p2].length = [q1, q2].length ∧
+          totalWealth ([p1, p2] ++ [q1, q2]) =
+            totalWealth [p1, p2] + totalWealth [q1, q2]) :=
+  ⟨1, 2, 3, wealthProfile farmer 60, wealthProfile ⟨2⟩ 40,
+    wealthProfile farmer 50, wealthProfile ⟨2⟩ 50,
+    wealthProfile farmer 20, wealthProfile ⟨2⟩ 20,
+    by decide, by decide, by decide, by decide, by decide,
+    withinGroupAndBetweenGroupPower2018_PARTIAL 1 2 3
+      (wealthProfile farmer 60) (wealthProfile ⟨2⟩ 40)
+      (wealthProfile farmer 50) (wealthProfile ⟨2⟩ 50)
+      (wealthProfile farmer 20) (wealthProfile ⟨2⟩ 20)
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide)⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: equal
+between-group totals, `hEqualTotals`). Same canonical
+model with the uniform group at 40/40 instead of 50/50:
+within-group inequality, both uniformities and unequal
+low totals still hold, but the totals no longer match
+and the headline's equal-totals leg fails -- uniformity
+within does not certify equality between. -/
+theorem withinGroupAndBetweenGroupPower2018_general_NEGATIVE :
+    (wealthProfile farmer 60).determinants.wealth ≠
+        (wealthProfile ⟨2⟩ 40).determinants.wealth ∧
+      (wealthProfile farmer 40).determinants.wealth =
+        (wealthProfile ⟨2⟩ 40).determinants.wealth ∧
+      (wealthProfile farmer 20).determinants.wealth =
+        (wealthProfile ⟨2⟩ 20).determinants.wealth ∧
+      ¬ (wealthProfile farmer 60).determinants.wealth +
+            (wealthProfile ⟨2⟩ 40).determinants.wealth =
+          (wealthProfile farmer 40).determinants.wealth +
+            (wealthProfile ⟨2⟩ 40).determinants.wealth ∧
+      (wealthProfile farmer 20).determinants.wealth +
+            (wealthProfile ⟨2⟩ 20).determinants.wealth ≠
+        (wealthProfile farmer 40).determinants.wealth +
+          (wealthProfile ⟨2⟩ 40).determinants.wealth ∧
+      groupWealth groupUnequal ≠
+        groupWealth
+          ⟨2, [wealthProfile farmer 40,
+            wealthProfile ⟨2⟩ 40]⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
+
 end PowerDistribution
 
 #print axioms PowerDistribution.totalWealth_append
@@ -137,3 +270,6 @@ end PowerDistribution
 #print axioms PowerDistribution.witness_2018
 #print axioms PowerDistribution.group_leg_drop_NEGATIVE
 #print axioms PowerDistribution.group_not_supplied_hollow
+#print axioms PowerDistribution.withinGroupAndBetweenGroupPower2018_PARTIAL
+#print axioms PowerDistribution.withinGroupAndBetweenGroupPower2018_PARTIAL_witness
+#print axioms PowerDistribution.withinGroupAndBetweenGroupPower2018_general_NEGATIVE

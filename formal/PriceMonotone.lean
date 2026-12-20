@@ -52,9 +52,51 @@ theorem price_rises {π π' W X q q' : ℝ} (hW : 0 < W) (hX : 0 < X) (hππ : �
     mul_nonneg (mul_nonneg h1.le (by linarith)) (by linarith)
   nlinarith [mul_neg_of_pos_of_neg h1 hneg]
 
+theorem gap_half : gap (1 / 2) 2 4 (3 - Real.sqrt 5) = 0 := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  unfold gap
+  linear_combination -h5
+
+theorem gap_three_quarter : gap (3 / 4) 2 4 (3 - Real.sqrt 3) = 0 := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  unfold gap
+  linear_combination -h3
+
+theorem sqrt5_bounds : 1 < Real.sqrt 5 ∧ Real.sqrt 5 < 3 :=
+  ⟨Real.one_lt_sqrt.2 (by norm_num), Real.sqrt_lt' (by norm_num) |>.2 (by norm_num)⟩
+
+theorem sqrt3_bounds : 0 < Real.sqrt 3 ∧ Real.sqrt 3 < 3 :=
+  ⟨Real.sqrt_pos.2 (by norm_num), Real.sqrt_lt' (by norm_num) |>.2 (by norm_num)⟩
+
+/-- Witness for `price_rises`: wealth `2`, payoff `4`, clearing prices
+`3 - √5` at success probability `1 / 2` and `3 - √3` at `3 / 4` (both gaps
+checked); the safer project sells for more. -/
+theorem price_rises_witness : 3 - Real.sqrt 5 < 3 - Real.sqrt 3 := by
+  refine price_rises (π := 1 / 2) (π' := 3 / 4) (W := 2) (X := 4)
+    (q := 3 - Real.sqrt 5) (q' := 3 - Real.sqrt 3)
+    (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ gap_half gap_three_quarter
+    (by norm_num)
+  · linarith [sqrt5_bounds.2]
+  · linarith [sqrt5_bounds.1]
+  · linarith [sqrt3_bounds.2]
+  · have h : Real.sqrt 3 < 3 := sqrt3_bounds.2
+    linarith
+
+/-- NEGATIVE for `price_rises`, dropping the named hypothesis `hππ` (`π < π'`)
+in the same model with the probabilities swapped: both prices still clear, but
+the price at the higher probability is not below the price at the lower. -/
+theorem price_rises_NEGATIVE :
+    ¬ (3 / 4 : ℝ) < 1 / 2 ∧ gap (3 / 4) 2 4 (3 - Real.sqrt 3) = 0 ∧
+      gap (1 / 2) 2 4 (3 - Real.sqrt 5) = 0 ∧ ¬ 3 - Real.sqrt 3 < 3 - Real.sqrt 5 := by
+  refine ⟨by norm_num, gap_three_quarter, gap_half, ?_⟩
+  have h : Real.sqrt 3 < Real.sqrt 5 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  linarith
+
 end PriceMonotone
 
 end
 
 #print axioms PriceMonotone.clear_iff
 #print axioms PriceMonotone.price_rises
+#print axioms PriceMonotone.price_rises_witness
+#print axioms PriceMonotone.price_rises_NEGATIVE

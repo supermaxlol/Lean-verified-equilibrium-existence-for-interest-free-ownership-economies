@@ -16,3 +16,5 @@ whatever the others do. Here groups are covered.
 
 Status: PROVED for this model, under stage 549's assumptions (the check sees the truth; someone challenges every wrong
 outcome). Side payments within a group are stage 560 (`SidePayments`).
+
+Witness/NEGATIVE backfill: `coalition_proof_witness` applies the headline to three attesters, reward `2`, stake `1`, gain `5`, reports `![false, true, true]`. `coalition_proof_NEGATIVE` drops `-S < R` (`hRS`) with reward `-2`: the deviator is paid `4` against `3` for truth. Label unchanged: PROVED under stage 549 assumptions; side payments are stage 560.

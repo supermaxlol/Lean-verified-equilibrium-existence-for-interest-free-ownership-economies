@@ -86,6 +86,33 @@ theorem witness_herfindahl :
 theorem herfindahl_le_one_NEGATIVE : ¬ herf ![2, 0] ≤ 1 := by
   norm_num [herf, Fin.sum_univ_two]
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `herfindahl_ge` composed
+with Stage 359's `pro_rata_majority_persists` (`pro_rata_persists_359`), applied in
+the proof, not merely cited. The Stage 481, 903, 956 and 359 `majority_dissolves_359`
+aliases remain not used in proofs. -/
+theorem herfindahl_persists_composition [Nonempty ι] {s : ι → ℝ}
+    (hs : ∑ i, s i = 1) (g cS s0 : ℝ) (hg : 1 + g ≠ 0) (n : ℕ) :
+    1 / (Fintype.card ι : ℝ) ≤ herf s ∧ ControlInheritance.iter g 0 cS s0 n = s0 :=
+  ⟨herfindahl_ge hs, pro_rata_persists_359 g cS s0 hg n⟩
+
+/-- Witness for `herfindahl_persists_composition` at shares `![3 / 4, 1 / 4]`,
+`g = 1`, `cS = 1 / 4`, `s0 = 3 / 4`, `n = 2`; hypotheses checked and the composition
+applied. -/
+theorem herfindahl_persists_composition_witness :
+    (∑ i : Fin 2, ![3 / 4, 1 / 4] i = 1) ∧ (1 : ℝ) + 1 ≠ 0 ∧
+      1 / (Fintype.card (Fin 2) : ℝ) ≤ herf ![3 / 4, 1 / 4] ∧
+      ControlInheritance.iter 1 0 (1 / 4) (3 / 4) 2 = 3 / 4 := by
+  refine ⟨by norm_num [Fin.sum_univ_two], by norm_num, ?_⟩
+  exact herfindahl_persists_composition (by norm_num [Fin.sum_univ_two]) 1 (1 / 4)
+    (3 / 4) (by norm_num) 2
+
+/-- NEGATIVE for `herfindahl_persists_composition`: dropping the named hypothesis
+`hg` (`1 + g ≠ 0`) breaks persistence: at `g = -1` one step sends the share `3 / 4`
+to `0`. -/
+theorem herfindahl_persists_composition_NEGATIVE :
+    ¬ ControlInheritance.iter (-1) 0 (1 / 4) (3 / 4) 1 = 3 / 4 := by
+  norm_num [ControlInheritance.iter, ControlInheritance.next]
+
 end CaptureConcentration
 
 #print axioms CaptureConcentration.herfindahl_ge
@@ -94,3 +121,6 @@ end CaptureConcentration
 #print axioms CaptureConcentration.majority_floor
 #print axioms CaptureConcentration.witness_herfindahl
 #print axioms CaptureConcentration.herfindahl_le_one_NEGATIVE
+#print axioms CaptureConcentration.herfindahl_persists_composition
+#print axioms CaptureConcentration.herfindahl_persists_composition_witness
+#print axioms CaptureConcentration.herfindahl_persists_composition_NEGATIVE

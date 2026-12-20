@@ -93,8 +93,16 @@ theorem truthful_equilibrium_witness :
       -S ≤ R ∧ 2 ≤ k ∧ k + 1 ≤ Fintype.card (Fin 3) ∧
       ∀ (a : Fin 3) b, pay R S g k (Function.update (fun _ : Fin 3 => θ) a b) a ≤
         pay R S g k (fun _ : Fin 3 => θ) a :=
-  ⟨2, 1, 5, 2, true, by norm_num, by norm_num, by simp,
-    truthful_equilibrium (by norm_num) (by norm_num) (by simp) true⟩
+  ⟨2, 1, 5, 2, true, by norm_num, by norm_num, by simp, fun a b => by
+    have h := truthful_equilibrium (A := Fin 3) (R := 2) (S := 1) (g := 5) (k := 2)
+      (by norm_num) (by norm_num) (by simp) true a b
+    have e : Function.update (fun _ : Fin 3 => true) a b =
+        @Function.update (Fin 3) (fun _ => Bool)
+          (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => true) a b := by
+      funext x
+      by_cases hx : x = a <;> simp [Function.update, hx]
+    rw [e]
+    exact h⟩
 
 /-- NEGATIVE: dropping the named hypothesis `hk2` (`2 ≤ k`) with threshold
 `1` in the same payment scheme and truth no, attester `0` gains by deviating

@@ -20,8 +20,8 @@ against plan and task steer in README item-by-item table.
   influence stated counterfactually, empirical boundary stated);
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
-- Built: capstone conjunction over 1969-1975 headlines on one canonical enterprise; no new objects
-- Headline: materialPowerCapstone1976_PARTIAL
+- Built: capstone conjunction over 1969-1975 on one canonical enterprise; no new objects. General-headline legs and remaining canonical components are listed in the canonical-composition ledger at the end of this note; the headline is renamed `materialPowerCapstone1976_canonical_check_PARTIAL` because canonical components remain, statement unchanged and not weakened
+- Headline: materialPowerCapstone1976_canonical_check_PARTIAL
 - Witness (Test A): witness_1976: supplied output 2 and income 6000; withheld 0, title unchanged; platform exclusion 0
 - NEGATIVE (Test B, same model, named hypothesis dropped): capstone_alternative_leg_drop_NEGATIVE: alternative financier breaks conversion leg, ownership/title/capacity legs unchanged
 - Composition (Test C, exact module/theorem): 1969-1975 headlines; through them 1811 witness and 1865-1867 concentration/rent. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline materialPowerCapstone1976_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline materialPowerCapstone1976_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.
@@ -130,3 +130,53 @@ against plan and task steer in README item-by-item table.
 ## Rewire correction (2026-12-19, 7.1 II→I)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ProductivePower1969` imports `PowerTaxonomyCapstone1968`; `TaxonomyInterface1968`/`canonicalTaxonomyInterface1968` and the parallel `MaterialDomain` type are deleted; taxonomy legs are stated against Wave I `PowerDomain`/`allDomains`/`domainFamily` (`materialDomains` derived as the material-economic family) and `power_taxonomy_capstone1968_PARTIAL` is composed in the 1969/1976 headlines, with bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1969. ESC 1953–1960 are drafted but carry no residual/income/control shares and no credit-limit/risk-share fields, so deriving 1970/1971 terms would require new supplied outcome fields; that derivation stays OPEN named (kill criterion met, no parameter-fitting), stipulated terms and PARTIAL labels unchanged. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Canonical-composition ledger (capstone rename round)
+
+Capstones compose only `canonical_check` PARTIAL until components
+are true general. Headline renamed
+`materialPowerCapstone1976_canonical_check_PARTIAL` ->
+`materialPowerCapstone1976_canonical_check_PARTIAL` (internal
+callers and `#print axioms` updated; statement unchanged, no leg
+weakened). Per component:
+
+- 1969 ProductivePower: **general** for feasible output 2
+  (`productivePower1969_PARTIAL` applied at `machineryCapacity`);
+  **canonical remaining** for taxonomy lengths 16/4 and
+  `maxFeasibleOutput machineryCapacity = 2` (general headline is
+  the feasibility iff only).
+- 1970 OwnershipPower: **general** for
+  `¬ MajorityControl registryMachineryClaim`
+  (`ownershipPower1970_PARTIAL` applied to the canonical claims,
+  surplus 10, feasible output from the 1969 general leg);
+  **canonical remaining** for residual-share sum 1000 and
+  `MajorityControl bankMachineryClaim` (both are hypotheses, not
+  conclusions, of the general headline).
+- 1971 FinancialPower: **general** for approval of need 5
+  (`financialPower1971_PARTIAL` within-limit leg); **canonical
+  remaining** for refusal of need 6 (witness leg; general headline
+  gives only approval ≤ limit and within-limit approval).
+- 1972 InfrastructuralPower: **canonical remaining** for compute
+  access and platform exclusion (general headline concludes
+  operable output from access / non-access, not access itself).
+- 1973 MaterialDependency: **canonical remaining** for critical
+  financing dependency and non-critical platform dependency
+  (general headline concludes withheld output from criticality /
+  alternatives, not criticality itself).
+- 1974 ControlRightsVsTitle: **general** for all three capstone
+  legs -- registry title, registry non-control, bank effective
+  control (`ownership_not_equivalent_effective_control1974_PARTIAL`
+  applied at `canonicalControlArrangement`).
+- 1975 MaterialPowerConversion: **general** for blocked output
+  under withholding (`materialPowerConversion1975_PARTIAL` fed the
+  canonical conversion leg); **canonical remaining** for
+  `ConvertsToInfluence bankFinancingConversion` and
+  `¬ ConvertsToInfluence registryOverBankConversion` (conversion
+  is a hypothesis, not a conclusion, of the general headline).
+
+Remaining canonical components in total: 1969 lengths/maximum,
+1970 residual sum/bank majority, 1971 above-limit refusal, 1972
+access/exclusion, 1973 criticality/non-criticality, 1975
+conversion/non-conversion. Until those components are true
+general with matching conclusions, this capstone stays
+`canonical_check` PARTIAL; no label upgrade.

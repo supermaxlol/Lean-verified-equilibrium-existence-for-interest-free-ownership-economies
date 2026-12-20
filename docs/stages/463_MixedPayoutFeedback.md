@@ -22,3 +22,5 @@ The share of output paid to contributors decides whether initial inequality is p
 - The welfare path when `lam > 0`.
 - Risk aversion.
 - Non-quadratic costs.
+
+Four tests: `shares_converge_witness` applies `shares_converge` and `lam_pos` at `θ=κ=1`, `lam=1/2`, holdings `(3,1)`: household 0's share tends to `1/2`. `shares_converge_NEGATIVE` keeps `κ, lam` and the holdings and drops the named hypothesis `hθ` (`0 < θ`) at `θ=0`: the share stays at `3/4`. Composition: `lam = 0` recovers stage 462's frozen shares via `lam_zero`. Hollow: the frozen share `3/4` is computed against the distinct equal share `1/2`.

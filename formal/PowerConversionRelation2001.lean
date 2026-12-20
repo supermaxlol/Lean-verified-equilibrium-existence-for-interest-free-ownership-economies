@@ -238,8 +238,8 @@ theorem social2000_conversion_bridge_witness :
     AgendaPower canonicalAgenda ∧
       Counterpower canonicalCoalition ∧
       Converts materialFinancialChannel :=
-  ⟨socialTemporalPowerCapstone2000_PARTIAL.1,
-    socialTemporalPowerCapstone2000_PARTIAL.2.2.2.2.2.2.2.2.2.2.1,
+  ⟨socialTemporalPowerCapstone2000_canonical_check_PARTIAL.1,
+    socialTemporalPowerCapstone2000_canonical_check_PARTIAL.2.2.2.2.2.2.2.2.2.2.1,
     powerConversionRelation2001_PARTIAL.1⟩
 
 /-- Bridge NEGATIVE (Test B, dropped hypotheses named: agenda

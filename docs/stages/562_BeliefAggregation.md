@@ -18,3 +18,5 @@ and their own success probabilities `π i ∈ (0, 1)` for the same project.
 Status: PROVED for log utility and one project. Individual holdings may be negative (short positions) when a
 household's belief is below the price; whether shorting is allowed is a design choice not modelled here. Several
 projects with correlated failures remain OPEN.
+
+Witness/NEGATIVE backfill: `clearing_hetero_witness` applies `clearing_hetero`/`demand_sum` to wealths `![1, 3]`, beliefs `![1 / 4, 3 / 4]`, payoff `4`. `clearing_hetero_NEGATIVE` drops beliefs below `1` (`hπ1`) with beliefs `![1 / 4, 2]`: average belief `25 / 16`, aggregate demand never equals one share, no clearing price. Label unchanged: PROVED for log utility, one project; correlated multi-project OPEN.

@@ -22,3 +22,5 @@ Risk aversion acts as an equalising force. Large holders bear more payout risk p
 - Strict decrease of the ratio, and its limit (does it reach equality?).
 - `v > κ`, where the ranking of holdings could reverse.
 - Risk aversion combined with `lam > 0` mixed payouts.
+
+Four tests: `ratio_antitone_witness` applies `ratio_antitone` and `order_iter` at `θ=κ=1`, `v=1/2`, holdings `(1,3)`: the ratio does not rise above its initial `3` and the ranking is kept. `ratio_antitone_NEGATIVE` keeps `κ, v` and the holdings and drops the named hypothesis `hθ` (`0 ≤ θ`) at `θ=-1`, where the ratio rises above `3`. Composition: `v = 0` recovers stage 462's frozen ratios via `ratio_eq_of_v_zero`. Hollow: the initial ratio `3` is computed and the negative instance exceeds it.

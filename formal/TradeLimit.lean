@@ -127,6 +127,41 @@ theorem grow_vanishing_trade (γ : ℕ → ℝ) (hγ : ∀ t, 0 ≤ γ t) (lam :
       simp only [add_sub_cancel]
       exact grow_share γ hγ lam hl0 hl1 x g0 t j i) he
 
+/-- Witness: issuance rate `γ = 1`, `lam = 0`, `n = 2`, no trade (`e = 0`),
+share path `y t = 1/2 + (1/2)^t / 4` starting at `3/4`. `vanishing_trade`
+sends it to the equal share `1/2`, and `exact_iff` records the equivalence. -/
+theorem vanishing_trade_witness :
+    Filter.Tendsto (fun t : ℕ => 1 / 2 + (1 / 2 : ℝ) ^ t / 4) Filter.atTop (nhds (1 / 2)) ∧
+      (Filter.Tendsto (fun t : ℕ => 1 / 2 + (1 / 2 : ℝ) ^ t / 4) Filter.atTop (nhds (1 / 2)) ↔
+        Filter.Tendsto (fun _ : ℕ => (0 : ℝ)) Filter.atTop (nhds 0)) := by
+  have hy : ∀ t, (1 / 2 + (1 / 2 : ℝ) ^ (t + 1) / 4)
+      = step 1 0 2 ((1 / 2 + (1 / 2 : ℝ) ^ t / 4) + 0) := by
+    intro t
+    have hs := step_dev (γ := 1) (lam := 0) (n := 2)
+      (x := 1 / 2 + (1 / 2 : ℝ) ^ t / 4 + 0) (by norm_num) (by norm_num)
+    norm_num [rho] at hs
+    rw [pow_succ]
+    linarith
+  exact ⟨vanishing_trade (fun _ => 1) (fun _ => 0)
+      (fun t => 1 / 2 + (1 / 2 : ℝ) ^ t / 4) (by norm_num) (fun _ => le_rfl)
+      (by norm_num) (by norm_num) (by norm_num) hy tendsto_const_nhds,
+    exact_iff 1 (fun _ => 0) (fun t => 1 / 2 + (1 / 2 : ℝ) ^ t / 4)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) hy⟩
+
+/-- NEGATIVE: same issuance rate, `lam` and `n`, but dropping the named
+hypothesis `he` (`Tendsto e atTop (𝓝 0)`) with constant trade `e = 1`: the
+share path is constant at `3/2` and does not tend to the equal share `1/2`
+(the stage-441 bound is attained, cf. `constant_trade_misses`). -/
+theorem vanishing_trade_NEGATIVE :
+    ¬ Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds 0) ∧
+    (∀ t, (3 : ℝ) / 2 = step 1 0 2 (3 / 2 + 1)) ∧
+    ¬ Filter.Tendsto (fun _ : ℕ => (3 : ℝ) / 2) Filter.atTop (nhds (1 / 2)) := by
+  refine ⟨fun h => by
+    have := tendsto_nhds_unique h tendsto_const_nhds
+    norm_num at this, fun _t => by norm_num [step], fun h => by
+    have := tendsto_nhds_unique h tendsto_const_nhds
+    norm_num at this⟩
+
 end TradeLimit
 
 end
@@ -136,3 +171,5 @@ end
 #print axioms TradeLimit.constant_trade_misses
 #print axioms TradeLimit.exact_iff
 #print axioms TradeLimit.grow_vanishing_trade
+#print axioms TradeLimit.vanishing_trade_witness
+#print axioms TradeLimit.vanishing_trade_NEGATIVE

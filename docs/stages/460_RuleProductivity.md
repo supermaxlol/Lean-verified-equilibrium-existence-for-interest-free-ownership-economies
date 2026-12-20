@@ -21,3 +21,5 @@ Together with 432, 434 and 450 (equal split can raise log welfare of a fixed pay
 ## Open
 - Risk-averse responses here (stage 454 shows the ranking can flip).
 - Infinite-horizon welfare combining both effects.
+
+Four tests: `surplus_strictMono_witness` applies `surplus_strictMono`, `pro_rata_efficient` and `equal_split_example` at `θ=κ=1`: surplus rises from `3/8` at `α=1/2` to the efficient `1/2` at `α=1`. `surplus_strictMono_NEGATIVE` keeps `θ, κ` and drops the named hypothesis `hb` (`b ≤ 1`) at `b=2`, where surplus falls to `0`. Composition: the contribution behind the surplus is stage 452's best response `θα/κ`. Hollow: `3/8`, `1/2` and `0` are computed surplus values.

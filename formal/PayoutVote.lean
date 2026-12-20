@@ -67,22 +67,30 @@ theorem payout_vote_witness :
         ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter
           (fun k => p k σ + g k σ ≤ p k m + g k m), w k := by
   have haffine : ∀ a b : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ => a * σ + b) := by
-    intro a b x _ y _ u v hu hv huv
+    intro a b
+    refine ⟨convex_Icc 0 1, ?_⟩
+    intro x _ y _ u v _ _ huv
     simp only [smul_eq_mul]
     have h : u * (a * x + b) + v * (a * y + b) = a * (u * x + v * y) + b := by
       linear_combination b * huv
-    rw [h]
+    exact h.le
   have hp : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
       ((fun _ σ => 1 - σ) k) := fun k => by
-    simpa using haffine (-1) 1
+    have e : (fun _ σ => 1 - σ) k = fun σ => (-1) * σ + 1 := by
+      funext σ; ring
+    rw [e]; exact haffine (-1) 1
   have hg : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
       ((fun _ σ => σ / 2) k) := fun k => by
-    simpa using haffine (1 / 2) 0
+    have e : (fun _ σ => σ / 2) k = fun σ => (1 / 2) * σ + 0 := by
+      funext σ; ring
+    rw [e]; exact haffine (1 / 2) 0
   exact ⟨![1, 1], fun _ σ => 1 - σ, fun _ σ => σ / 2,
     fun k => by fin_cases k <;> norm_num, hp, hg,
-    fun k => by continuity, fun k => by continuity,
+    fun _ => (continuous_const.sub continuous_id).continuousOn,
+    fun _ => (continuous_id.div_const 2).continuousOn,
     payout_vote ![1, 1] (fun k => by fin_cases k <;> norm_num) hp hg
-      (fun k => by continuity) (fun k => by continuity)⟩
+      (fun _ => (continuous_const.sub continuous_id).continuousOn)
+      (fun _ => (continuous_id.div_const 2).continuousOn)⟩
 
 /-- NEGATIVE: dropping the named hypothesis `hw` (nonnegative weights) with
 weights `(-1, 0)` and the same concave payout and growth parts, no share is
@@ -96,25 +104,31 @@ theorem payout_vote_NEGATIVE :
         ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter
           (fun k => p k σ + g k σ ≤ p k m + g k m), w k := by
   have haffine : ∀ a b : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ => a * σ + b) := by
-    intro a b x _ y _ u v hu hv huv
+    intro a b
+    refine ⟨convex_Icc 0 1, ?_⟩
+    intro x _ y _ u v _ _ huv
     simp only [smul_eq_mul]
     have h : u * (a * x + b) + v * (a * y + b) = a * (u * x + v * y) + b := by
       linear_combination b * huv
-    rw [h]
+    exact h.le
   have hp : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
       ((fun _ σ => 1 - σ) k) := fun k => by
-    simpa using haffine (-1) 1
+    have e : (fun _ σ => 1 - σ) k = fun σ => (-1) * σ + 1 := by
+      funext σ; ring
+    rw [e]; exact haffine (-1) 1
   have hg : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
       ((fun _ σ => σ / 2) k) := fun k => by
-    simpa using haffine (1 / 2) 0
+    have e : (fun _ σ => σ / 2) k = fun σ => (1 / 2) * σ + 0 := by
+      funext σ; ring
+    rw [e]; exact haffine (1 / 2) 0
   refine ⟨![-1, 0], fun _ σ => 1 - σ, fun _ σ => σ / 2,
     fun h => by have := h 0; norm_num at this, hp, hg,
-    fun k => by continuity, fun k => by continuity, ?_⟩
+    fun _ => (continuous_const.sub continuous_id).continuousOn,
+    fun _ => (continuous_id.div_const 2).continuousOn, ?_⟩
   rintro ⟨m, hm, hdef⟩
   have h := hdef m hm
   rw [Finset.filter_true_of_mem (fun k _ => le_rfl)] at h
   simp [Fin.sum_univ_two] at h
-  norm_num at h
 
 end PayoutVote
 

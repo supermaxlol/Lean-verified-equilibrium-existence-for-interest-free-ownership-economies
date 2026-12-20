@@ -22,3 +22,5 @@ the rate `τ`.
 Status: PROVED under continuity of favourites. Continuity holds when each household's value is continuous and has a
 unique maximiser: stage 554 (`FavouriteContinuity`) proves this (Berge, unique-maximiser case) for jointly
 continuous, strictly concave values; that stage 524's values have these properties is not proved. This replaces increasing differences (stage 534), which fails in stage 542's example.
+
+Witness/NEGATIVE backfill: `foreseen_fixed_witness` applies the headline to two weight-`1` households with favourites `τ / 2 + k / 4`. `foreseen_fixed_NEGATIVE` drops continuity (`hf`): step favourites (`1` below `1 / 2`, `0` above) lie in `[0, 1]` but no anticipated rate is their median. Label unchanged: PROVED under continuity; stage 524 values still OPEN as above.

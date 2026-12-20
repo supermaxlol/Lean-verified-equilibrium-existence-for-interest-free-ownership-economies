@@ -15,7 +15,7 @@ only, no second identity/gate/contract/authority system.
 Part VII: witness/NEGATIVE/composition/hollow per stage.
 
 ## Semantic specification (per ROIE Section 12, 18 fields)
-1. Phenomenon: conjunction of 1993-1999 headlines plus InstitutionalCapstone1992Headline, no leg identified with another, no total-power score. Title checked against content: the
+1. Phenomenon: conjunction of 1993-1999 legs (general-headline legs and remaining canonical components listed in the canonical-composition ledger at the end of this note; headline renamed `socialTemporalPowerCapstone2000_canonical_check_PARTIAL`, statement unchanged and not weakened) plus InstitutionalCapstone1992Headline, no leg identified with another, no total-power score. Title checked against content: the
    module contains exactly this mechanism in-model, no real
    population, institution or empirical pathway result.
 2. Ontologies and relation: institutional-access ontology of
@@ -36,7 +36,7 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
    collisions: none new; bridged subjects (1978 health data
    field, 1871 oversight, 1988 coordination) are not
    identified with this stage's objects.
-5. Results inventory: (a) headline `SocialTemporalPowerCapstone2000_PARTIAL`
+5. Results inventory: (a) headline `socialTemporalPowerCapstone2000_canonical_check_PARTIAL`
    PARTIAL as a stage, proved in-model; (b) auxiliary
    general/witness theorems named in the module, PROVED
    in-model; (c) boundary NEGATIVE and hollow theorems,
@@ -112,3 +112,59 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.4 V→IV)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Canonical-composition ledger (capstone rename round)
+
+Capstones compose only `canonical_check` PARTIAL until components
+are true general. Headline renamed
+`socialTemporalPowerCapstone2000_canonical_check_PARTIAL` ->
+`socialTemporalPowerCapstone2000_canonical_check_PARTIAL`
+(`#print axioms` updated; statement unchanged, no leg weakened).
+Internal callers switched in the same round: the 1992 bridge
+witness (1993 agenda power) and `witness_2000` (1993 attended
+financing, 1994 norm acceptance, 1999 voluntary keeping) now
+use the general applications below; its 1996 can-wait and 1998
+counterpower legs stay canonical. Per component:
+
+- 1993 AgendaAttentionPower: **general** for agenda power,
+  attended financing access and excluded herd health
+  (`AgendaAttentionPower1993_PARTIAL` applied at
+  `canonicalAgenda` with the two-slot attended list).
+- 1994 CulturalNormativePower: **general** for norm-accepted
+  cooperative ownership and norm-sanctioned distress sale
+  (`CulturalNormativePower1994_PARTIAL` applied at
+  `canonicalNorms` with `canonicalNorms_coherent`).
+- 1995 BiopoliticalPopulationPower: **canonical remaining** for
+  `CapabilityIndex canonicalConditions = 6` (general headline is
+  monotonicity of the index only, no exact value).
+- 1996 TemporalOptionSettingPower: **canonical remaining** for
+  can-wait 3, must-sell-now and price equality (general headline
+  assumes price equality, waiting and forced sale; it concludes
+  feasible-option legs the capstone does not state).
+- 1997 SocialReproductionMechanisms: **canonical remaining** for
+  next-generation opportunities 14 and 7 (general headline is
+  persistence / access monotonicity only, no exact values).
+- 1998 CollectiveActionAndCounterpower: **canonical remaining**
+  for `Counterpower canonicalCoalition`. The general headline
+  `collectiveActionAndCounterpower1998_PARTIAL` concludes
+  counterpower of an enlarged coalition `⟨x :: c.members,
+  c.threshold⟩` from `c.threshold ≤ c.members.length`; reaching
+  the three-member threshold-3 canonical coalition would require
+  a two-member sub-coalition already meeting threshold 3, which
+  that hypothesis forbids, and any larger `c` overshoots the
+  canonical membership. Conclusion does not match, so no switch.
+- 1999 AgencyAndPreferenceFormation: **general** for voluntary
+  keeping and imposed selling
+  (`agencyAndPreferenceFormation1999_PARTIAL` applied at
+  `canonicalPreferences` / `fullFeasible`).
+- 1992 InstitutionalPowerCapstone (final conjunct): **canonical
+  remaining** as a whole -- `institutionalPowerCapstone1992_PARTIAL`
+  is itself a canonical composition with no general headline, so
+  `institutional_capstone1992_composed` stays a canonical
+  component.
+
+Remaining canonical components in total: 1995 capability value,
+1996 waiting/forced-sale/price legs, 1997 next-generation values,
+1998 canonical counterpower, and the whole 1992 final conjunct. Until those components are
+true general with matching conclusions, this capstone stays
+`canonical_check` PARTIAL; no label upgrade.

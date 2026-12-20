@@ -22,3 +22,5 @@ Gap C asks for `γ ≤ 1`. This stage settles the utility side and pins down the
 Status: (i), (ii) PROVED. Gap C itself stays OPEN. A floor for `γ ≤ 1` must come from first-order
 conditions under equilibrium prices, which needs the stage-390 architecture redesigned (a simplex normalisation of
 spot and asset prices at each node), not a parameter change.
+
+Witness/NEGATIVE backfill: `level_floor_fails_witness` applies `u_strict`/`level_floor_fails` at `γ = 1 / 2`, state probability `1 / 2`, level `10`. `level_floor_fails_NEGATIVE` drops `γ < 1` (`h1`) with `γ = 2`: utility is nonpositive, so level `1` is not reached with zero consumption in the state. Label unchanged: NEGATIVE for the level floor at `γ < 1`; Gap C OPEN as above.

@@ -97,19 +97,86 @@ attends more issues than it has slots. -/
 theorem agenda_scarcity {a : Agenda} (h : AgendaPower a) :
     a.items.length ≤ a.slots := h.1
 
-/-- Headline (PARTIAL as a stage, proved in-model): the bank
-agenda is exercised within scarcity, attends financing
-access, excludes herd health, the alternative agenda attends
-herd health on the same bound, and the herd claim is
-recognised throughout -- recognition without attention. -/
+/-- General headline (Stage 1993, true generalisation,
+PARTIAL): for ANY agenda `a` (any setter, any slot bound),
+ANY duplicate-free list `attended` of issues all attended
+by `a` whose length fills every slot, and ANY issue `j`
+outside `attended`, scarcity excludes `j`: agenda power is
+exercised, every listed issue is attended, `j` is not
+attended, the agenda is exactly full, and adjoining `j`
+would break the slot bound. Named conditions: `hpower`
+(scarcity respected, nonempty), `hattended`, `hnodup`,
+`hfull`, `hj`. Exclusion of `j` is derived by counting
+(`j :: attended` would be a duplicate-free sublist longer
+than the slot bound), not supplied as a hypothesis.
+PARTIAL: the agenda, slot bound and attended list are
+supplied; who sets real agendas, attention magnitude and
+legitimacy of the selection remain OPEN, and recognition
+(composed in the canonical check) still does not put an
+issue on the agenda. -/
+theorem AgendaAttentionPower1993_PARTIAL
+    (a : Agenda) (attended : List Issue) (j : Issue)
+    (hpower : AgendaPower a)
+    (hattended : ∀ i : Issue, i ∈ attended → Attended a i)
+    (hnodup : attended.Nodup)
+    (hfull : attended.length = a.slots)
+    (hj : j ∉ attended) :
+    AgendaPower a ∧
+      (∀ i : Issue, i ∈ attended → Attended a i) ∧
+      ¬ Attended a j ∧
+      a.items.length = a.slots ∧
+      ¬ AgendaPower ⟨a.setter, j :: a.items, a.slots⟩ := by
+  have hsub : attended ⊆ a.items := hattended
+  have hlen : attended.length ≤ a.items.length :=
+    hnodup.length_le_of_subset hsub
+  have hitems : a.items.length = a.slots := by
+    have h1 := hpower.1
+    omega
+  have hexcl : ¬ Attended a j := by
+    intro hjA
+    have hsub' : j :: attended ⊆ a.items := by
+      intro i hi
+      cases List.mem_cons.mp hi with
+      | inl h => exact h.symm ▸ hjA
+      | inr h => exact hattended i h
+    have hnodup' : (j :: attended).Nodup :=
+      List.nodup_cons.mpr ⟨hj, hnodup⟩
+    have hlen' : (j :: attended).length ≤ a.items.length :=
+      hnodup'.length_le_of_subset hsub'
+    simp at hlen'
+    omega
+  refine ⟨hpower, hattended, hexcl, hitems, ?_⟩
+  intro hbig
+  have h1 := hbig.1
+  simp at h1
+  omega
+
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the general headline
+applied to the bank agenda with attended list
+[financingAccess, ruleAmendment] filling both slots --
+herd health is excluded by scarcity -- beside the
+alternative agenda attending herd health on the same bound
+and the herd claim recognised throughout: recognition
+without attention (Stage 1817 composed). -/
 theorem agendaAttentionPower1993_canonical_check_PARTIAL :
     AgendaPower canonicalAgenda ∧
       Attended canonicalAgenda Issue.financingAccess ∧
       ¬ Attended canonicalAgenda Issue.herdHealth ∧
       Attended alternativeAgenda Issue.herdHealth ∧
-      RecognizedClaim herdClaim rulebookV1 10 :=
-  ⟨⟨by decide, by decide⟩, by decide, by decide, by decide,
-    witness_1817.1⟩
+      RecognizedClaim herdClaim rulebookV1 10 := by
+  have h := AgendaAttentionPower1993_PARTIAL canonicalAgenda
+    [Issue.financingAccess, Issue.ruleAmendment]
+    Issue.herdHealth ⟨by decide, by decide⟩
+    (by
+      intro i hi
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
+      cases hi with
+      | inl h => exact h.symm ▸ (by decide)
+      | inr h => exact h.symm ▸ (by decide))
+    (by decide) rfl (by decide)
+  exact ⟨h.1, h.2.1 Issue.financingAccess (by decide),
+    h.2.2.1, by decide, witness_1817.1⟩
 
 /-- Witness (Test A): headline applied with the epistemic
 path explicit -- bank setter, financing attended, herd health
@@ -135,6 +202,32 @@ theorem agenda_leg_drop_NEGATIVE :
       ¬ Attended ⟨bank, [], 2⟩ Issue.financingAccess ∧
       RecognizedClaim herdClaim rulebookV1 10 :=
   ⟨by decide, by decide, witness_1817.1⟩
+
+/-- NEGATIVE (Test B, dropped headline hypotheses, same
+model: same setter bank, same issues). Drop `hfull` (three
+slots, attended list fills only two) and herd health is
+attended as well -- exclusion was scarcity, not the issue.
+Drop `hnodup` (attended list [financingAccess,
+financingAccess] nominally fills both slots) and herd
+health is attended beside financing access. Drop `hpower`
+scarcity (two items, one slot) and agenda power fails even
+though both issues are attended. Each named condition is
+load-bearing for the headline exclusion. -/
+theorem agendaAttentionPower1993_general_NEGATIVE :
+    AgendaPower ⟨bank, [Issue.financingAccess,
+        Issue.ruleAmendment, Issue.herdHealth], 3⟩ ∧
+      Attended ⟨bank, [Issue.financingAccess,
+        Issue.ruleAmendment, Issue.herdHealth], 3⟩
+        Issue.herdHealth ∧
+      [Issue.financingAccess, Issue.financingAccess].length =
+        2 ∧
+      ¬ [Issue.financingAccess,
+          Issue.financingAccess].Nodup ∧
+      Attended ⟨bank, [Issue.financingAccess,
+        Issue.herdHealth], 2⟩ Issue.herdHealth ∧
+      ¬ AgendaPower ⟨bank, [Issue.financingAccess,
+          Issue.ruleAmendment], 1⟩ :=
+  ⟨by decide, by decide, rfl, by decide, by decide, by decide⟩
 
 /-- Hollow audit (Test D): attention is not a field of the
 issue. The same issue, herd health, on the same slot bound
@@ -189,6 +282,8 @@ theorem institutional1992_agenda_bridge_hollow :
 
 end SocialTemporalPower
 
+#print axioms SocialTemporalPower.AgendaAttentionPower1993_PARTIAL
+#print axioms SocialTemporalPower.agendaAttentionPower1993_general_NEGATIVE
 #print axioms SocialTemporalPower.agenda_scarcity
 #print axioms SocialTemporalPower.institutional1992_agenda_bridge_witness
 #print axioms SocialTemporalPower.institutional1992_agenda_bridge_NEGATIVE

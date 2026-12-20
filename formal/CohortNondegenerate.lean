@@ -119,8 +119,74 @@ theorem nondegenerate {N m : ℕ} {B π : ℕ → ℝ} {ρ X : ℕ → ℝ} {p :
   have hQnn : ∀ j < m, 0 ≤ Q j := fun j hj => div_nonneg (hπ j hj) (sq_nonneg _)
   exact PathUniquenessGeneral.core_general hrs hX0 hB hBm hQnn (fun t => rfl)
 
+/-- Constant sequence `1` (patience). -/
+def oneSeq (j : ℕ) : ℝ := 1
+
+/-- Constant sequence `2` (initial weight). -/
+def twoSeq (j : ℕ) : ℝ := 2
+
+/-- Constant path `1`. -/
+def constOne (t : ℕ) : ℝ := 1
+
+/-- Direction jumping to `1` after date `0`, for the NEGATIVE. -/
+def stepOne (t : ℕ) : ℝ := if t = 0 then 0 else 1
+
+theorem constOne_fix :
+    ∀ t, 1 ≤ t → t ≤ 1 →
+      constOne t ^ (2 : ℝ) = ∑ j ∈ range 1, twoSeq j * (T 1 (oneSeq j) constOne t / T 1 (oneSeq j) constOne 0) := by
+  intro t h1 hN
+  interval_cases t
+  norm_num [T, constOne, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- Witness for `nondegenerate`: horizon `1`, one patience class with patience
+`1` and weight `2`, constant path `1`, `p = 2`; every direction solving the
+linearised system vanishes at date `1`. -/
+theorem nondegenerate_witness :
+    ∀ X : ℕ → ℝ, X 0 = 0 →
+      (∀ t, 1 ≤ t → t ≤ 1 →
+        2 * constOne t ^ (2 - 1 : ℝ) * X t = ∑ j ∈ range 1, twoSeq j *
+          (T 1 (oneSeq j) X t / T 1 (oneSeq j) constOne 0
+            - T 1 (oneSeq j) constOne t * T 1 (oneSeq j) X 0 / T 1 (oneSeq j) constOne 0 ^ 2)) →
+      X 1 = 0 := by
+  intro X hX0 hlin
+  refine nondegenerate (N := 1) (m := 1) (B := oneSeq) (π := twoSeq) (ρ := constOne)
+    (X := X) (p := 2) (by norm_num) ?_ ?_ ?_ ?_ constOne_fix hX0 hlin 1 (by norm_num)
+    (by norm_num)
+  · intro j _
+    norm_num [oneSeq]
+  · intro i j hij hj
+    omega
+  · intro j _
+    norm_num [twoSeq]
+  · intro k _
+    norm_num [constOne]
+
+/-- NEGATIVE for `nondegenerate`, dropping the named hypothesis `hp` (`1 < p`)
+in the same model with `p = 1 / 2`: the constant path still solves the system,
+the direction `stepOne` solves the linearised system, and it does not vanish. -/
+theorem nondegenerate_NEGATIVE :
+    ¬ (1 : ℝ) < 1 / 2 ∧
+      (∀ t, 1 ≤ t → t ≤ 1 →
+        constOne t ^ (1 / 2 : ℝ)
+          = ∑ j ∈ range 1, twoSeq j * (T 1 (oneSeq j) constOne t / T 1 (oneSeq j) constOne 0)) ∧
+      (∀ t, 1 ≤ t → t ≤ 1 →
+        1 / 2 * constOne t ^ (1 / 2 - 1 : ℝ) * stepOne t = ∑ j ∈ range 1, twoSeq j *
+          (T 1 (oneSeq j) stepOne t / T 1 (oneSeq j) constOne 0
+            - T 1 (oneSeq j) constOne t * T 1 (oneSeq j) stepOne 0
+              / T 1 (oneSeq j) constOne 0 ^ 2)) ∧
+      stepOne 1 ≠ 0 := by
+  refine ⟨by norm_num, ?_, ?_, by norm_num [stepOne]⟩
+  · intro t h1 hN
+    interval_cases t
+    norm_num [T, constOne, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+  · intro t h1 hN
+    interval_cases t
+    norm_num [T, constOne, stepOne, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
 end CohortNondegenerate
 
 end
 
 #print axioms CohortNondegenerate.nondegenerate
+#print axioms CohortNondegenerate.nondegenerate_witness
+#print axioms CohortNondegenerate.nondegenerate_NEGATIVE

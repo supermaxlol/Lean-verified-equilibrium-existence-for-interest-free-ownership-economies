@@ -130,6 +130,36 @@ alias markov_coeff_733 := MarkovCoeff.Bm_exact
 /-- Stage 732: the closed-form log value under Markov shocks. -/
 alias log_markov_732 := LogMarkov.Am_closed
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `stationary_mean` composed
+with Stage 449's `persistence_raises_growth` (`persistence_449`), applied in the proof,
+not merely cited. `markov_coeff_733` and `log_markov_732` remain aliases not used in
+proofs. -/
+theorem stationary_mean_persistence_composition {p q a b : ℝ} (h : 0 < p + q) :
+    mean p q a b = (q * a + p * b) / (p + q) ∧
+      (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 true +
+          (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 false = 99 / 32 ∧
+        MarkovGrowth.V (fun _ _ => (1 / 2 : ℝ)) MarkovGrowth.gr 2 true = 49 / 16 ∧
+        (49 / 16 : ℝ) < 99 / 32 :=
+  ⟨stationary_mean h, persistence_449⟩
+
+/-- Witness for `stationary_mean_persistence_composition` at `p = q = 1 / 2`, `a = 2`,
+`b = 0`; the hypothesis is checked and the composition applied. -/
+theorem stationary_mean_persistence_composition_witness :
+    (0 : ℝ) < 1 / 2 + 1 / 2 ∧ mean (1 / 2) (1 / 2) 2 0 = ((1 / 2) * 2 + (1 / 2) * 0) / (1 / 2 + 1 / 2) ∧
+      (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 true +
+          (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 false = 99 / 32 ∧
+        MarkovGrowth.V (fun _ _ => (1 / 2 : ℝ)) MarkovGrowth.gr 2 true = 49 / 16 ∧
+        (49 / 16 : ℝ) < 99 / 32 := by
+  refine ⟨by norm_num, ?_⟩
+  exact stationary_mean_persistence_composition (by norm_num)
+
+/-- NEGATIVE for `stationary_mean_persistence_composition`: dropping the named hypothesis
+`h` (`0 < p + q`) in the same kind of model breaks the stationary-mean formula: at
+`p = q = 0`, `a = 2`, `b = 1` the mean is `1` but the formula gives `0`. -/
+theorem stationary_mean_persistence_composition_NEGATIVE :
+    ¬ mean 0 0 2 1 = (0 * 2 + 0 * 1) / (0 + 0 : ℝ) := by
+  norm_num [mean, pstar]
+
 end MarkovShocks
 
 #print axioms MarkovShocks.two_state_stochastic
@@ -143,3 +173,6 @@ end MarkovShocks
 #print axioms MarkovShocks.persistence_449
 #print axioms MarkovShocks.markov_coeff_733
 #print axioms MarkovShocks.log_markov_732
+#print axioms MarkovShocks.stationary_mean_persistence_composition
+#print axioms MarkovShocks.stationary_mean_persistence_composition_witness
+#print axioms MarkovShocks.stationary_mean_persistence_composition_NEGATIVE

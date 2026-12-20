@@ -20,3 +20,5 @@ total, and multiplicities `n j ≥ 1` (so `w j = n j`).
 (stage 558–560, `unique_fix_general`).
 (iv) `unique_small_issuance_model`: given one positive zero `ρ` at `e = 0`, there is `ē > 0` such that for
 every `e ∈ [0, ē)` the system has at most one positive solution.
+
+Witness/NEGATIVE backfill: `unique_small_issuance_model_witness` applies the headline at horizon `1`, one class, patience `1`, weight `2`, one household, `p = 2`, positive zero `![1, 1]`. `zero_isFix_NEGATIVE` drops at least one household per class (`hn`): `![1, 1]` is still a positive zero of the cohort map, but the empty household system has right-hand side `0` and is not solved. Label unchanged: PROVED class form; household sorting/economy link stage 578.

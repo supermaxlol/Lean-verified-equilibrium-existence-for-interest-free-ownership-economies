@@ -214,6 +214,58 @@ theorem share_tendsto {u : H → ℝ} (hpos : ∀ k, 0 < u k) (hb : 0 < b) (hr0 
   unfold x
   rw [← Finset.sum_div, inv_div]
 
+/-- Witness: `b = 1`, exponent `r = 1/2` with `0 ≤ r < 1` (cost steeper than
+quadratic), holdings `(1, 3)`. `share_tendsto` sends household `0`'s share to
+the equal share `1/2`, and `strict_ratio_step` makes the ratio fall strictly
+at date `0`. -/
+theorem share_tendsto_witness :
+    Filter.Tendsto (fun t => x ((pstep 1 (1 / 2))^[t] ![1, 3]) 0)
+        Filter.atTop (nhds (1 / 2)) ∧
+      pstep 1 (1 / 2) ![1, 3] 1 / pstep 1 (1 / 2) ![1, 3] 0 < 3 := by
+  have h := share_tendsto (u := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+    (by norm_num) (by norm_num) (by norm_num) 0
+  refine ⟨by simpa using h, ?_⟩
+  have hs := strict_ratio_step (w := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  norm_num at hs
+  exact hs
+
+/-- NEGATIVE: same `b = 1` and holdings `(1, 3)`, but dropping the named
+hypothesis `hr1` (`r < 1`) at `r = 1` (quadratic cost, stage 462): holdings
+grow by a common factor, household `0`'s share stays at `1/4`, and does not
+tend to the equal share `1/2`. -/
+theorem share_tendsto_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧
+    ¬ Filter.Tendsto (fun t => x ((pstep 1 1)^[t] ![1, 3]) 0)
+        Filter.atTop (nhds (1 / 2)) := by
+  refine ⟨by norm_num, ?_⟩
+  have hsc : ∀ t, ∃ s : ℝ, 0 < s ∧ (pstep 1 1)^[t] ![1, 3]
+      = fun i => s * (![1, 3] : Fin 2 → ℝ) i := by
+    intro t
+    induction t with
+    | zero => exact ⟨1, one_pos, by funext i; simp⟩
+    | succ t iht =>
+      obtain ⟨s, hs, hih⟩ := iht
+      refine ⟨s + 1 / 4, by linarith, ?_⟩
+      rw [Function.iterate_succ_apply', hih]
+      have hs0 : s ≠ 0 := hs.ne'
+      funext i
+      fin_cases i <;>
+        simp [pstep, x, Fin.sum_univ_two, Real.rpow_one] <;>
+        field_simp [hs0] <;> ring
+  have heq : (fun t => x ((pstep 1 1)^[t] ![1, 3]) 0) = fun _ => (1 : ℝ) / 4 := by
+    funext t
+    obtain ⟨s, hs, hih⟩ := hsc t
+    rw [hih]
+    unfold x
+    simp only [Fin.sum_univ_two]
+    field_simp [hs.ne']
+    ring
+  intro h
+  rw [heq] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end PowerCostLimit
 
 end
@@ -227,3 +279,5 @@ end
 #print axioms PowerCostLimit.ratio_tendsto_one
 #print axioms PowerCostLimit.ratio_tendsto_one'
 #print axioms PowerCostLimit.share_tendsto
+#print axioms PowerCostLimit.share_tendsto_witness
+#print axioms PowerCostLimit.share_tendsto_NEGATIVE

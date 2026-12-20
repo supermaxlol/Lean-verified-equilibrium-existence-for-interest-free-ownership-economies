@@ -95,6 +95,48 @@ theorem state_prices {R : Matrix Sx Sx ℝ} (hR : IsUnit R.det) {q : Sx → ℝ}
     ∃ p : Sx → ℝ, (∀ s, 0 < p s) ∧ ∀ j, q j = ∑ s, p s * R s j :=
   ⟨sp R q, prices_pos hR (optimum_no_arb hU hv₀ hopt), prices_rep hR q⟩
 
+/-- Concrete utility for the witness: state prices `1 / 2` and `1 / 3` as weights. -/
+def witnessU (x : Fin 2 → ℝ) : ℝ := x 0 / 2 + x 1 / 3
+
+/-- Witness for `state_prices`: two states, identity payoffs, prices `![1 / 2, 1 / 3]`,
+utility `witnessU`, zero holding optimal at wealth `0`; the headline is applied. -/
+theorem state_prices_witness :
+    ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+      ∀ j, (![1 / 2, 1 / 3] : Fin 2 → ℝ) j = ∑ s, p s * (1 : Matrix (Fin 2) (Fin 2) ℝ) s j := by
+  refine state_prices (R := 1) (q := ![1 / 2, 1 / 3]) (U := witnessU) (W := 0) (v₀ := 0)
+    (by simp) ?_ ?_ ?_
+  · intro x y hxy hs
+    obtain ⟨s, hs⟩ := hs
+    fin_cases s <;> simp only [witnessU] <;> linarith [hxy 0, hxy 1]
+  · simp [Fin.sum_univ_two]
+  · intro v hv
+    have hpay : ∀ s, pay (1 : Matrix (Fin 2) (Fin 2) ℝ) v s = v s := by
+      intro s
+      rw [pay_eq]
+      simp
+    have hpay0 : ∀ s, pay (1 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Fin 2 → ℝ) s = 0 := by
+      intro s
+      rw [pay_eq]
+      simp
+    simp only [Fin.sum_univ_two] at hv
+    simp only [witnessU, hpay, hpay0]
+    norm_num at hv ⊢
+    linarith
+
+/-- NEGATIVE for `state_prices`, dropping the named hypothesis `hR` (invertible
+payoffs) in the same two-state model: with zero payoffs and prices `![1, 0]` the
+utility and optimum hypotheses still hold, but no state prices price the firms,
+since every payoff sum is `0` while the first price is `1`. -/
+theorem state_prices_NEGATIVE :
+    ¬ IsUnit (0 : Matrix (Fin 2) (Fin 2) ℝ).det ∧
+      ¬ ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+        ∀ j, (![1, 0] : Fin 2 → ℝ) j = ∑ s, p s * (0 : Matrix (Fin 2) (Fin 2) ℝ) s j := by
+  constructor
+  · simp
+  · rintro ⟨p, -, hj⟩
+    have h0 := hj 0
+    simp at h0
+
 end StatePrices
 
 end
@@ -104,3 +146,5 @@ end
 #print axioms StatePrices.prices_pos
 #print axioms StatePrices.optimum_no_arb
 #print axioms StatePrices.state_prices
+#print axioms StatePrices.state_prices_witness
+#print axioms StatePrices.state_prices_NEGATIVE

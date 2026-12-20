@@ -82,6 +82,28 @@ theorem pi_raises_demand {π π' W X q : ℝ} (hW : 0 < W) (hq : 0 < q) (hqX : q
   apply div_lt_div_of_pos_right _ (by positivity)
   nlinarith [mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_right hππ hX) hW]
 
+/-- Witness for `discount` and `demand_optimal`: success probability `1 / 2`, wealth
+`2`, payoff `4`; a clearing price below the expected payoff `2` exists, and at price
+`1` the holding `astar (1 / 2) 2 4 1` is optimal. -/
+theorem discount_witness :
+    (∃ q, 0 < q ∧ q < 1 / 2 * 4 ∧ astar (1 / 2) 2 4 q = 1) ∧
+      ∀ a : ℝ, 0 < 2 - 1 * a + a * 4 → 0 < 2 - 1 * a →
+        V (1 / 2) 2 4 1 a ≤ V (1 / 2) 2 4 1 (astar (1 / 2) 2 4 1) := by
+  refine ⟨discount (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_⟩
+  intro a hs hf
+  exact demand_optimal (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hs hf
+
+/-- NEGATIVE for `discount`, dropping the named hypothesis `hW` (positive wealth)
+in the same model with wealth `0`: demand is identically `0`, so no price clears
+the one share outstanding. -/
+theorem discount_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧ ¬ ∃ q, 0 < q ∧ q < 1 / 2 * 4 ∧ astar (1 / 2) 0 4 q = 1 := by
+  constructor
+  · norm_num
+  · rintro ⟨q, -, -, hq⟩
+    simp [astar] at hq
+
 end FailurePricing
 
 end
@@ -90,3 +112,5 @@ end
 #print axioms FailurePricing.clearing_exists
 #print axioms FailurePricing.discount
 #print axioms FailurePricing.pi_raises_demand
+#print axioms FailurePricing.discount_witness
+#print axioms FailurePricing.discount_NEGATIVE

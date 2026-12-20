@@ -23,3 +23,5 @@ This is the forward cohort form (`z = v`, `ρ^p = P`). Before this it was only c
 
 Status: PROVED. The remaining algebra (forward form → normal form, which is stage 565's `IsFix`) is stage
 569.
+
+Witness/NEGATIVE backfill: `eq_to_forward_witness` applies the headline to the concrete equilibrium of `witness_unique_noissuance` (`g = 0`, `σ = 2`, `c = 6 / 7`, `γ = 5 / 4`, patience `![1, 2]`, horizon `1`, return `32`). `T_step_NEGATIVE` drops positive patience (`hb`) with patience `![-2, 2]`: the annuity factor vanishes, savings rate is `0` by convention, and the tail identity fails (`-1 ≠ 0`). Label unchanged: PROVED reduction; normal form stage 569.

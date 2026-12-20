@@ -130,3 +130,26 @@ against plan and task steer in README item-by-item table.
 ## Rewire correction (2026-12-19, 7.1 II→I)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ProductivePower1969` imports `PowerTaxonomyCapstone1968`; `TaxonomyInterface1968`/`canonicalTaxonomyInterface1968` and the parallel `MaterialDomain` type are deleted; taxonomy legs are stated against Wave I `PowerDomain`/`allDomains`/`domainFamily` (`materialDomains` derived as the material-economic family) and `power_taxonomy_capstone1968_PARTIAL` is composed in the 1969/1976 headlines, with bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1969. ESC 1953–1960 are drafted but carry no residual/income/control shares and no credit-limit/risk-share fields, so deriving 1970/1971 terms would require new supplied outcome fields; that derivation stays OPEN named (kill criterion met, no parameter-fitting), stipulated terms and PARTIAL labels unchanged. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (2026-12-20, hollow-headline fix)
+
+Supersedes the headline/witness/NEGATIVE lines above. General headline
+`ownership_not_equivalent_effective_control1974_PARTIAL`: for any
+`ControlArrangement a`, any title holder `i` and any distinct operator
+`j` (`htitle`, `hoper`, `hdistinct : j ≠ i`, `hmaj : 500 <
+a.operationalShare`, `hveto` no active foreign veto), `i` holds title
+without effective control, `j` effectively controls without title, both
+verdicts are unchanged at every title share `s`, and both universal
+implications are refuted by that arrangement. The closed conjunction is
+retained only as witness check
+`ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL`,
+now proved by applying the headline to the canonical arrangement plus
+composition legs (1970 `MajorityControl`, 1973 `CriticalDependency`).
+NEGATIVE `ownership_not_equivalent_effective_control1974_general_NEGATIVE`
+(same machinery/share parameters): dropping `hdistinct` lets title
+convert to control; dropping `hmaj` (share 500) or `hveto` (active veto
+held by title holder) leaves the operator without effective control.
+Hollow: share-irrelevance is a headline leg for all `s`, beside
+`title_share_not_control_hollow`. PARTIAL unchanged: arrangement,
+majority and veto position supplied, not derived; title registration/
+contestation/enforcement and legitimacy OPEN. Counts 0/2/10 unchanged.

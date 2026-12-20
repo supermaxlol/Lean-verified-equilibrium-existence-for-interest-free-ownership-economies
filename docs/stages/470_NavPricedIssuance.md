@@ -24,3 +24,5 @@ Under value-per-unit pricing, the long-run weight of initial owners is decided b
 - The exact value of `L`.
 - Prices set by a market-clearing condition other than value per unit.
 - Strategic choice of contributions when households take the price into account.
+
+Four tests: `nav_persist_witness` applies `nav_persist` at `q=2` and `nav_wash_out` at `q=1` to initial units `(3,1)`, contributions `(1,1)`, `V0=4`. `nav_persist_NEGATIVE` keeps that model and drops the named hypothesis `hq` (`1 < q`) at `q=1`: no finite `L` gives the persistent formula, since the share tends to `1/2 ≠ (3+L)/(4+2L)`. Composition: both conclusions route through stage 459's `slow_prices_wash_out`/`fast_prices_persist` via `N_eq_S`. Hollow: the two limits are distinguished by the computed equation `(3+L)/(4+2L) ≠ 1/2`.

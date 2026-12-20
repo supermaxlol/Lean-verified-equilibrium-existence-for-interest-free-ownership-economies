@@ -120,6 +120,54 @@ theorem welfare_limit {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (hκ 
     ((tendsto_const_nhds (x := θ ^ 2 * (1 - lam) ^ 2 / (2 * κ))).mul
       ((hp.pow 2).mul (tendsto_const_nhds (x := gapsq u))))
 
+/-- Witness: `θ = κ = 1`, `lam = 1/2`, holdings `(3, 1)`. `welfare_limit`
+sends total surplus to the equal-holdings level `Seq = 15/16`, and
+`welfare_mono` makes it non-decreasing from date `0` to date `1`. -/
+theorem welfare_limit_witness :
+    Filter.Tendsto (fun t => msurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[t] ![3, 1]))
+        Filter.atTop (nhds (Seq (Fin 2) 1 1 (1 / 2))) ∧
+      Seq (Fin 2) 1 1 (1 / 2) = 15 / 16 ∧
+      msurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0] ![3, 1])
+        ≤ msurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0 + 1] ![3, 1]) := by
+  refine ⟨welfare_limit (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num), by norm_num [Seq, m, Fintype.card_fin],
+    welfare_mono (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) 0⟩
+
+/-- NEGATIVE: same `θ = κ = 1` and holdings `(3, 1)`, but dropping the named
+hypothesis `hl0` (`0 < lam`) at `lam = 0`: total surplus stays at `11/16`
+(stage 462) and does not tend to the equal-holdings level `Seq = 3/4`. -/
+theorem welfare_limit_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => msurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]))
+        Filter.atTop (nhds (Seq (Fin 2) 1 1 0)) := by
+  refine ⟨by norm_num, ?_⟩
+  have hP : ∀ t, P 1 1 0 ![3, 1] t = 1 := by
+    intro t
+    unfold P
+    apply Finset.prod_eq_one
+    intro s _
+    have hAD : A 1 1 0 = D (Fin 2) 1 1 0 := by norm_num [A, D]
+    rw [hAD]
+    apply div_self
+    apply ne_of_gt
+    have hD : D (Fin 2) 1 1 0 = 1 := by norm_num [D]
+    rw [hD]
+    simp only [Fin.sum_univ_two]
+    positivity
+  have heq : (fun t => msurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]))
+      = fun _ => (11 : ℝ) / 16 := by
+    funext t
+    rw [msurplus_iterate (by norm_num [Fin.sum_univ_two]) (by norm_num)
+      (by norm_num [D]), hP t]
+    norm_num [Seq, m, gapsq, x, Fin.sum_univ_two, Fintype.card_fin]
+  intro h
+  rw [heq] at h
+  have hSeq : Seq (Fin 2) 1 1 0 = 3 / 4 := by norm_num [Seq, m, Fintype.card_fin]
+  rw [hSeq] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end MixedWelfarePath
 
 #print axioms MixedWelfarePath.msurplus_formula
@@ -127,3 +175,5 @@ end MixedWelfarePath
 #print axioms MixedWelfarePath.msurplus_iterate
 #print axioms MixedWelfarePath.welfare_mono
 #print axioms MixedWelfarePath.welfare_limit
+#print axioms MixedWelfarePath.welfare_limit_witness
+#print axioms MixedWelfarePath.welfare_limit_NEGATIVE

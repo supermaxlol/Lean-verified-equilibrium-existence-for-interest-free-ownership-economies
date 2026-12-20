@@ -88,9 +88,52 @@ theorem vc_foreseen {Hh : Type*} [Fintype Hh] [Nonempty Hh] {w : Hh → ℝ} (hw
       (fun k τ _ => (hg k τ).1)
     exact ⟨τ, hτ, he⟩
 
+/-- Witness for `vc_foreseen`: two households, two states, weights `![1, 1]`, state
+weights `1 / 2`, own incomes `![![2, 1], ![1, 2]]`, pooled incomes `![![1, 1], ![1, 1]]`;
+each household has one favourite and a foreseen median rate exists. -/
+theorem vc_foreseen_witness :
+    ∃ f : Fin 2 → ℝ → ℝ, (∀ k τ, f k τ ∈ Icc (0 : ℝ) 1 ∧
+        ∀ x ∈ Icc (0 : ℝ) 1,
+          VC 0 (![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]] k) (![![2, 1], ![1, 2]] k) (![![1, 1], ![1, 1]] k) x
+            ≤ VC 0 (![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]] k) (![![2, 1], ![1, 2]] k)
+              (![![1, 1], ![1, 1]] k) (f k τ)) ∧
+      ∃ τ ∈ Icc (0 : ℝ) 1, ForeseenFixed.lmed ![1, 1] (fun k => f k τ) = τ := by
+  refine vc_foreseen (w := ![1, 1]) (π := ![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]])
+    (y := ![![2, 1], ![1, 2]]) (y' := ![![1, 1], ![1, 1]]) ?_ ?_ ?_ ?_ ?_ ?_
+  · intro k
+    fin_cases k <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · intro h s
+    fin_cases h <;> fin_cases s <;> norm_num
+  · intro h s
+    fin_cases h <;> fin_cases s <;> norm_num
+  · intro h s
+    fin_cases h <;> fin_cases s <;> norm_num
+  · intro h
+    fin_cases h
+    · exact ⟨0, by norm_num, by norm_num⟩
+    · exact ⟨1, by norm_num, by norm_num⟩
+
+/-- NEGATIVE for `vc_strict`, dropping the named hypothesis `hdiff` (some state
+where own and pooled income differ) in the same model with own income equal to
+pooled income `![1, 1]`: the pooling value is constant, not strictly concave. -/
+theorem vc_strict_NEGATIVE :
+    ¬ (∃ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s ∧
+        (![1, 1] : Fin 2 → ℝ) s ≠ (![1, 1] : Fin 2 → ℝ) s) ∧
+      ¬ StrictConcaveOn ℝ (Icc (0 : ℝ) 1) (VC 0 ![1 / 2, 1 / 2] ![1, 1] ![1, 1]) := by
+  constructor
+  · rintro ⟨s, -, hs⟩
+    exact hs rfl
+  · intro h
+    have hlt := h.2 (x := 0) (y := 1) (by constructor <;> norm_num)
+      (by constructor <;> norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    simp [VC, ut_zero, PoolVote.after, Fin.sum_univ_two] at hlt
+
 end StrictPoolValue
 
 end
 
 #print axioms StrictPoolValue.vc_strict
 #print axioms StrictPoolValue.vc_foreseen
+#print axioms StrictPoolValue.vc_foreseen_witness
+#print axioms StrictPoolValue.vc_strict_NEGATIVE

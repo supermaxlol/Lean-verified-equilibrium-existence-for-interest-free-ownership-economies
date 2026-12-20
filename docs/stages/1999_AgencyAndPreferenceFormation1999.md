@@ -112,3 +112,36 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.4 V→IV)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (fix-brief hollow-headline round)
+
+The headline is now the quantified
+`agencyAndPreferenceFormation1999_PARTIAL`: for any
+preference profile, any preferred option, any distinct
+imposed option and any wide feasible set containing the
+preferred option, under named conditions `hPreferred`,
+`hFeasible` and `hDistinct`, the preferred option is
+voluntary in the wide set, the imposed option is imposed
+and not voluntary and not preferred under the singleton
+feasible set, and the preferred option is not voluntary
+under the singleton although the ranking is unchanged.
+The closed canonical conjunction is retained only as the
+witness check
+`agencyAndPreferenceFormation1999_canonical_check_PARTIAL`.
+Canonical witness
+`agencyAndPreferenceFormation1999_PARTIAL_witness` applies
+the headline (canonical ranking, keep preferred, sell
+imposed, full feasible set). NEGATIVE
+`agencyAndPreferenceFormation1999_general_NEGATIVE` drops
+the named hypothesis `hDistinct`: with a sell-first
+ranking the singleton sale is voluntary and preferred, so
+the not-voluntary leg fails. PARTIAL unchanged: how
+preferences form, adapt or are manipulated remains OPEN;
+the ranking is supplied, not derived. Counts 0/2/10
+unchanged; no label upgrade. Fields 5/8/11/13/15/18 of
+the 18-field specification are updated by this
+correction: composition and translation loss are as
+stated here, and the changed statement is exactly the
+quantified headline replacing the closed canonical
+conjunction as headline. Merged to main; not a tagged
+release.

@@ -191,6 +191,66 @@ theorem unique_small_issuance_model {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : 
   exact huniq e he0 (lt_of_lt_of_le he (min_le_left _ _)) x (inK x e he0 he1 hx hzx)
     y (inK y e he0 he1 hy hzy) hzx hzy
 
+/-- Constant sequence `1` (patience). -/
+def oneSeq (j : ℕ) : ℝ := 1
+
+/-- Constant sequence `2` (initial weight). -/
+def twoSeq (j : ℕ) : ℝ := 2
+
+/-- One household per class. -/
+def oneNat (j : ℕ) : ℕ := 1
+
+/-- No households per class, for the NEGATIVE. -/
+def zeroNat (j : ℕ) : ℕ := 0
+
+theorem witness_zero {n : ℕ → ℕ} :
+    Φ 1 1 oneSeq twoSeq (fun j => (n j : ℝ)) 2 (![1, 1], 0) = 0 := by
+  funext i
+  fin_cases i <;> norm_num [Φ, ext, CohortNondegenerate.T, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- Witness for `unique_small_issuance_model`: horizon `1`, one patience class
+with patience `1`, weight `2`, one household, `p = 2`, positive zero `![1, 1]`
+at `e = 0`; the positive solution is unique for all small issuance levels. -/
+theorem unique_small_issuance_model_witness :
+    ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : Fin (1 + 1) → ℝ,
+      (∀ i, 0 < x i) → (∀ i, 0 < y i) →
+      Φ 1 1 oneSeq twoSeq (fun j => (oneNat j : ℝ)) 2 (x, e) = 0 →
+      Φ 1 1 oneSeq twoSeq (fun j => (oneNat j : ℝ)) 2 (y, e) = 0 → x = y := by
+  refine unique_small_issuance_model (N := 1) (m := 1) (B := oneSeq) (π := twoSeq)
+    (n := oneNat) (p := 2) (ρ := ![1, 1]) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
+    witness_zero
+  · intro j _
+    norm_num [oneSeq]
+  · intro i j hij hj
+    omega
+  · intro j _
+    norm_num [twoSeq]
+  · norm_num [twoSeq]
+  · intro j _
+    norm_num [oneNat]
+  · intro i
+    fin_cases i <;> norm_num
+
+/-- NEGATIVE for `zero_isFix`, dropping the named hypothesis `hn` (at least one
+household per class) in the same model with `zeroNat`: `![1, 1]` is still a
+positive zero of the cohort map, but the household system is empty, its
+right-hand side is `0`, and `![1, 1]` does not solve it. -/
+theorem zero_isFix_NEGATIVE :
+    ¬ (∀ j < 1, 0 < zeroNat j) ∧ (∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i) ∧
+      Φ 1 1 oneSeq twoSeq (fun j => (zeroNat j : ℝ)) 2 (![1, 1], 0) = 0 ∧
+      ¬ CohortBox.IsFix 1 (fun h : Hs 1 zeroNat => twoSeq h.1 / zeroNat h.1)
+        (fun h => oneSeq h.1) 2 0 (ext ![1, 1]) := by
+  refine ⟨?_, ?_, witness_zero, ?_⟩
+  · intro h
+    have h0 := h 0 (by norm_num)
+    norm_num [zeroNat] at h0
+  · intro i
+    fin_cases i <;> norm_num
+  · intro hf
+    have h := hf.2.2 1 (by norm_num) (by norm_num)
+    haveI : IsEmpty (Hs 1 zeroNat) := ⟨fun h => Fin.elim0 h.2⟩
+    simp [CohortBox.RHS, ext_lt] at h
+
 end SmallIssuanceModel
 
 end
@@ -198,3 +258,5 @@ end
 #print axioms SmallIssuanceModel.zero_isFix
 #print axioms SmallIssuanceModel.box_unif
 #print axioms SmallIssuanceModel.unique_small_issuance_model
+#print axioms SmallIssuanceModel.unique_small_issuance_model_witness
+#print axioms SmallIssuanceModel.zero_isFix_NEGATIVE

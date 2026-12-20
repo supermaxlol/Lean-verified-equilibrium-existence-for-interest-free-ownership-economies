@@ -24,3 +24,5 @@ The ranking of distribution rules by the contributions they bring in therefore d
 ## Open
 - Preferences beyond mean-variance.
 - Contributions that pay off at later dates.
+
+Four tests: `ra_best_unique_witness` applies `ra_best_unique` and `risk_lowers` at `θ=2`, `κ=1`, `v=3`, `α=1/2`, where the best contribution is `4/7`, below the risk-neutral `1`. `risk_lowers_NEGATIVE` keeps `θ, κ, α` and drops the named hypothesis `hv` (`0 ≤ v`) with `v=-3`: the best contribution `4` exceeds the risk-neutral level. Composition: the risk-neutral comparison is stage 452's contribution `θα/κ`. Hollow: `4/7` and `4` are computed values on opposite sides of `1`, not restated hypotheses.

@@ -82,6 +82,42 @@ alias contingent_crra_453 := StateContingentCRRA.crra_optimal
 /-- Stage 862: concave utility prefers the payoff smaller in convex order. -/
 alias convex_order_862 := ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `shares_feasible` composed
+with Stage 453's `contingent_optimal` (`contingent_log_453`), applied in the proof, not
+merely cited. `contingent_crra_453` and `convex_order_862` remain aliases not used in
+proofs. -/
+theorem shares_contingent_composition {J : Type*} [Fintype J] {w : I → ℝ}
+    (hL : 0 < ∑ j, w j) (Y : ℝ) (π x q y : J → ℝ) {T : ℝ}
+    (hπ0 : ∀ j, 0 < π j) (hπ : ∑ j, π j = 1) (hx : ∀ j, 0 < x j) (hq : ∀ j, 0 < q j)
+    (hT : 0 < T) (hy : ∀ j, 0 < y j) (hyT : ∑ j, y j = T) :
+    (∑ i, w i / (∑ j, w j) * Y = Y) ∧
+      StateContingentIssues.EU π x q y ≤
+        StateContingentIssues.EU π x q (fun j => π j * T) :=
+  ⟨shares_feasible hL Y, contingent_log_453 π x q y hπ0 hπ hx hq hT hy hyT⟩
+
+/-- Witness for `shares_contingent_composition` with one household and one outcome,
+all weights, beliefs and payoffs `1`, `Y = 2`, `T = 1`; hypotheses checked and the
+composition applied. -/
+theorem shares_contingent_composition_witness :
+    (0 : ℝ) < ∑ j : Fin 1, (fun _ => (1 : ℝ)) j ∧
+      (∑ j : Fin 1, (fun _ => (1 : ℝ)) j = 1) ∧
+      (∑ i : Fin 1, (fun _ => (1 : ℝ)) i / (∑ j : Fin 1, (fun _ => (1 : ℝ)) j) * 2 = 2) ∧
+      StateContingentIssues.EU (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 1) (fun _ => 1) ≤
+        StateContingentIssues.EU (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 1)
+          (fun j : Fin 1 => (fun _ => (1 : ℝ)) j * 1) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], by norm_num [Fin.sum_univ_one], ?_⟩
+  exact shares_contingent_composition (by norm_num [Fin.sum_univ_one]) 2 (fun _ => 1) (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => by norm_num) (by simp) (fun _ => by norm_num)
+    (fun _ => by norm_num) (by norm_num) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one])
+
+/-- NEGATIVE for `shares_contingent_composition`: dropping the named hypothesis `hL`
+(positive total weight) in the same model breaks `shares_feasible`: with `w = 0` the
+shares pay `0`, not `Y = 2`. -/
+theorem shares_contingent_composition_NEGATIVE :
+    ¬ (∑ i : Fin 1, (fun _ => (0 : ℝ)) i / (∑ j : Fin 1, (fun _ => (0 : ℝ)) j) * 2 = 2) := by
+  norm_num [Fin.sum_univ_one]
+
 end ContingentOwnership
 
 #print axioms ContingentOwnership.share_optimal
@@ -90,3 +126,6 @@ end ContingentOwnership
 #print axioms ContingentOwnership.contingent_log_453
 #print axioms ContingentOwnership.contingent_crra_453
 #print axioms ContingentOwnership.convex_order_862
+#print axioms ContingentOwnership.shares_contingent_composition
+#print axioms ContingentOwnership.shares_contingent_composition_witness
+#print axioms ContingentOwnership.shares_contingent_composition_NEGATIVE

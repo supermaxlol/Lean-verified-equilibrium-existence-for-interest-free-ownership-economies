@@ -229,6 +229,101 @@ theorem local_unique_model {B π w : ℕ → ℝ} {p : ℝ} (hp : 1 < p) (hB : �
   obtain ⟨Φ', hS, c, hc, hA⟩ := frechet_link hp hB hBm hπ hρ hz
   exact SmallIssuance.local_unique hS hc hA
 
+/-- Constant sequence `1` (patience and multiplicities). -/
+def oneSeq (j : ℕ) : ℝ := 1
+
+/-- Constant sequence `2` (initial weight). -/
+def twoSeq (j : ℕ) : ℝ := 2
+
+theorem witness_zero (p : ℝ) (hp : (1 : ℝ) ^ p = 1) :
+    Φ 1 1 oneSeq twoSeq oneSeq p (![1, 1], 0) = 0 := by
+  funext i
+  fin_cases i <;> norm_num [Φ, ext, CohortNondegenerate.T, oneSeq, twoSeq, hp, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- Witness for `frechet_link`: horizon `1`, one patience class with patience
+`1`, weight `2`, multiplicity `1`, `p = 2`, zero `![1, 1]` of the cohort map;
+the strict derivative at the zero is bounded below. -/
+theorem frechet_link_witness :
+    ∃ Φ' : ((Fin (1 + 1) → ℝ) × ℝ) →L[ℝ] (Fin (1 + 1) → ℝ),
+      HasStrictFDerivAt (Φ 1 1 oneSeq twoSeq oneSeq 2) Φ' (![1, 1], 0) ∧
+      ∃ c > 0, ∀ v, c * ‖v‖ ≤ ‖Φ' (v, 0)‖ := by
+  refine frechet_link (N := 1) (m := 1) (B := oneSeq) (π := twoSeq) (w := oneSeq)
+    (p := 2) (ρ := ![1, 1]) (by norm_num) ?_ ?_ ?_ ?_
+    (witness_zero 2 (by norm_num))
+  · intro j _
+    norm_num [oneSeq]
+  · intro i j hij hj
+    omega
+  · intro j _
+    norm_num [twoSeq]
+  · intro i
+    fin_cases i <;> norm_num
+
+/-- NEGATIVE for `frechet_link`, dropping the named hypothesis `hp` (`1 < p`)
+in the same model with `p = 1 / 2`: `![1, 1]` is still a zero, but the
+derivative in direction `![0, 1]` is `0` (the one-variable derivative of
+`√(1 + s) - 2 (1 + s) / (2 + s)` at `0` vanishes), so no lower bound holds. -/
+theorem frechet_link_NEGATIVE :
+    ¬ (1 : ℝ) < 1 / 2 ∧ Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1], 0) = 0 ∧
+      ¬ ∃ Φ' : ((Fin (1 + 1) → ℝ) × ℝ) →L[ℝ] (Fin (1 + 1) → ℝ),
+        HasStrictFDerivAt (Φ 1 1 oneSeq twoSeq oneSeq (1 / 2)) Φ' (![1, 1], 0) ∧
+        ∃ c > 0, ∀ v, c * ‖v‖ ≤ ‖Φ' (v, 0)‖ := by
+  refine ⟨by norm_num, witness_zero (1 / 2) (by norm_num), ?_⟩
+  rintro ⟨Φ', hS, c, hc, hA⟩
+  have hline : HasDerivAt
+      (fun s : ℝ => Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1] + s • ![0, 1], 0))
+      (Φ' (![0, 1], 0)) 0 := by
+    have hl : HasDerivAt (fun s : ℝ => ((![1, 1] + s • ![0, 1], (0 : ℝ)) : (Fin 2 → ℝ) × ℝ))
+        (![0, 1], 0) 0 := by
+      have h1 : HasDerivAt (fun s : ℝ => (![1, 1] : Fin 2 → ℝ) + s • ![0, 1]) ![0, 1] 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (![0, 1] : Fin 2 → ℝ)).const_add ![1, 1]
+      exact h1.prodMk (hasDerivAt_const 0 0)
+    exact hS.hasFDerivAt.comp_hasDerivAt_of_eq 0 hl (by simp)
+  have hv0 : Φ' (![0, 1], 0) 0 = 0 := by
+    have h0 := (hasDerivAt_pi.1 hline) 0
+    have heq0 : (fun s : ℝ => Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1] + s • ![0, 1], 0) 0)
+        = fun _ => 0 := by
+      funext s
+      norm_num [Φ, ext]
+    rw [heq0] at h0
+    exact h0.unique (hasDerivAt_const 0 0)
+  have hv1 : Φ' (![0, 1], 0) 1 = 0 := by
+    have h1d := (hasDerivAt_pi.1 hline) 1
+    have heq1 : (fun s : ℝ => Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1] + s • ![0, 1], 0) 1)
+        = fun s => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s) := by
+      funext s
+      norm_num [Φ, ext, CohortNondegenerate.T, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+      ring
+    rw [heq1] at h1d
+    have ha : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ)) (1 / 2) 0 := by
+      have h := ((hasDerivAt_id (0 : ℝ)).add_const 1).rpow_const
+        (Or.inl (by norm_num : (0 : ℝ) + 1 ≠ 0))
+      convert h using 1 <;> norm_num
+    have hb : HasDerivAt (fun s : ℝ => 2 * (1 + s) / (2 + s)) (1 / 2) 0 := by
+      have hnum : HasDerivAt (fun s : ℝ => 2 * (1 + s)) 2 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).add_const 1).const_mul 2
+      have hden : HasDerivAt (fun s : ℝ => 2 + s) 1 0 := by
+        simpa [add_comm] using (hasDerivAt_id (0 : ℝ)).add_const 2
+      have h := hnum.div hden (by norm_num)
+      convert h using 1 <;> norm_num
+    have hexp : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s)) 0 0 := by
+      simpa using ha.sub hb
+    exact h1d.unique hexp
+  have hv : Φ' (![0, 1], 0) = 0 := by
+    funext i
+    fin_cases i
+    · exact hv0
+    · exact hv1
+  have hle := hA ![0, 1]
+  rw [hv] at hle
+  simp only [norm_zero] at hle
+  have hpos : 0 < ‖(![0, 1] : Fin 2 → ℝ)‖ := by
+    rw [norm_pos_iff]
+    intro hcon
+    have h1 := congrFun hcon 1
+    simp at h1
+  nlinarith [mul_pos hc hpos]
+
 end FrechetLink
 
 end
@@ -236,3 +331,5 @@ end
 #print axioms FrechetLink.deriv_formula
 #print axioms FrechetLink.frechet_link
 #print axioms FrechetLink.local_unique_model
+#print axioms FrechetLink.frechet_link_witness
+#print axioms FrechetLink.frechet_link_NEGATIVE

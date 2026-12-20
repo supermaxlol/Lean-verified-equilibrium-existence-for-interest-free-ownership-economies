@@ -119,6 +119,59 @@ theorem prices_from_optimum (o : Opt R q W v₀ U) {b : Sx → J} (hR : IsUnit (
   rw [hcost]
   exact no_arb o (fun s => hpay s ▸ hnn s) (let ⟨s, hs⟩ := hpos; ⟨s, hpay s ▸ hs⟩)
 
+/-- Concrete payoffs: firm `0` pays in state `0`, firm `1` in state `1`, firm `2` in both. -/
+def witnessR (s : Fin 2) (j : Fin 3) : ℝ := ![![1, 0, 1], ![0, 1, 1]] s j
+
+/-- Concrete utility over payoffs and leftover cash, weights `1 / 2`, `1 / 3`, `1`. -/
+def witnessU (x : Fin 2 → ℝ) (m : ℝ) : ℝ := x 0 / 2 + x 1 / 3 + m
+
+theorem witnessU_mono : ∀ x y : Fin 2 → ℝ, ∀ m m' : ℝ, (∀ s, x s ≤ y s) → m ≤ m' →
+    ((∃ s, x s < y s) ∨ m < m') → witnessU x m < witnessU y m' := by
+  intro x y m m' hxy hm hlt
+  simp only [witnessU]
+  rcases hlt with ⟨s, hs⟩ | hs
+  · fin_cases s <;> linarith [hxy 0, hxy 1]
+  · linarith [hxy 0, hxy 1]
+
+theorem witness_opt : Opt witnessR ![1 / 2, 1 / 3, 5 / 6] 1 0 witnessU := by
+  refine ⟨?_, witnessU_mono, ?_⟩
+  · simp [cost, Fin.sum_univ_three]
+  · intro v hv
+    simp only [witnessU, cost, pay, witnessR, Fin.sum_univ_two, Fin.sum_univ_three] at hv ⊢
+    norm_num at hv ⊢
+    linarith
+
+/-- Witness for `prices_from_optimum`: payoffs `witnessR`, prices
+`![1 / 2, 1 / 3, 5 / 6]`, budget `1`, zero holding optimal for `witnessU`, basis
+firms `![0, 1]`; positive state prices price every firm. -/
+theorem prices_from_optimum_witness :
+    ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+      ∀ j, (![1 / 2, 1 / 3, 5 / 6] : Fin 3 → ℝ) j = ∑ s, p s * witnessR s j := by
+  refine prices_from_optimum witness_opt (b := ![0, 1]) ?_
+  norm_num [Rb, witnessR, Matrix.det_fin_two]
+
+/-- NEGATIVE for `prices_from_optimum`, dropping the named hypothesis `best`
+(the holding is optimal) in the same model with the redundant firm repriced at
+`2`: budget and monotonicity still hold, shorting the redundant firm beats the
+zero holding, and no positive state prices price all three firms. -/
+theorem prices_from_optimum_NEGATIVE :
+    cost ![1 / 2, 1 / 3, 2] (0 : Fin 3 → ℝ) ≤ 1 ∧
+      ¬ (∀ v, cost ![1 / 2, 1 / 3, 2] v ≤ 1 →
+        witnessU (pay witnessR v) (1 - cost ![1 / 2, 1 / 3, 2] v)
+          ≤ witnessU (pay witnessR 0) (1 - cost ![1 / 2, 1 / 3, 2] 0)) ∧
+      ¬ ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+        ∀ j, (![1 / 2, 1 / 3, 2] : Fin 3 → ℝ) j = ∑ s, p s * witnessR s j := by
+  refine ⟨by simp [cost, Fin.sum_univ_three], ?_, ?_⟩
+  · intro hbest
+    have h := hbest ![0, 0, -1] (by norm_num [cost, Fin.sum_univ_three])
+    norm_num [witnessU, cost, pay, witnessR, Fin.sum_univ_two, Fin.sum_univ_three] at h
+  · rintro ⟨p, -, hj⟩
+    have h0 := hj 0
+    have h1 := hj 1
+    have h2 := hj 2
+    simp [witnessR, Fin.sum_univ_two] at h0 h1 h2
+    linarith
+
 end LawOnePrice
 
 end
@@ -127,3 +180,5 @@ end
 #print axioms LawOnePrice.lop
 #print axioms LawOnePrice.no_arb
 #print axioms LawOnePrice.prices_from_optimum
+#print axioms LawOnePrice.prices_from_optimum_witness
+#print axioms LawOnePrice.prices_from_optimum_NEGATIVE

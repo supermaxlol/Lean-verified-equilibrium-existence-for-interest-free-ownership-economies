@@ -47,6 +47,42 @@ alias consistency_539 := QuorumConsistency.no_contradiction
 /-- Stage 1069: the ESC transition theorem. -/
 alias esc_1069 := EscTransition.esc_transition
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `invariant_reach` composed
+with Stage 539's `no_contradiction` (`consistency_539`), applied in the proof, not
+merely cited. `safety_1068`, `no_double_recognition_1063` and `esc_1069` remain aliases
+not used in proofs. -/
+theorem invariant_consistency_composition {σ : Type*} {init : σ} {step : σ → σ → Prop}
+    {I : σ → Prop} (h0 : I init) (hstep : ∀ s t, I s → step s t → I t) {s : σ}
+    (hs : Reach init step s) {A : Type*} [Fintype A] {k f : ℕ} {y no : A → Bool}
+    (heq : (QuorumConsistency.Y y ∩ QuorumConsistency.N no).card ≤ f)
+    (hk : Fintype.card A + f < 2 * k) :
+    I s ∧ ¬ (k ≤ (QuorumConsistency.Y y).card ∧ k ≤ (QuorumConsistency.N no).card) :=
+  ⟨invariant_reach h0 hstep hs, consistency_539 heq hk⟩
+
+/-- Witness for `invariant_consistency_composition`: the trivial invariant at the start
+state, and three attesters with threshold `2`, reports `![true, true, false]` against
+`![false, false, true]`; hypotheses checked and the composition applied. -/
+theorem invariant_consistency_composition_witness :
+    (QuorumConsistency.Y ![true, true, false] ∩
+        QuorumConsistency.N ![false, false, true]).card ≤ 0 ∧
+      Fintype.card (Fin 3) + 0 < 2 * 2 ∧ True ∧
+      ¬ (2 ≤ (QuorumConsistency.Y ![true, true, false]).card ∧
+        2 ≤ (QuorumConsistency.N ![false, false, true]).card) := by
+  refine ⟨by decide, by norm_num, ?_⟩
+  exact invariant_consistency_composition (I := fun _ : ℕ => True) trivial
+    (fun _ _ _ _ => trivial) Reach.start (by decide) (by norm_num)
+
+/-- NEGATIVE for `invariant_consistency_composition`: dropping the named hypothesis
+`hk` (`Fintype.card A + f < 2 * k`) breaks the consistency conclusion: with three
+attesters, threshold `1` and no equivocation, one yes and one no both reach the
+threshold. -/
+theorem invariant_consistency_composition_NEGATIVE :
+    (QuorumConsistency.Y ![true, false, false] ∩
+        QuorumConsistency.N ![false, true, false]).card ≤ 0 ∧
+      1 ≤ (QuorumConsistency.Y ![true, false, false]).card ∧
+      1 ≤ (QuorumConsistency.N ![false, true, false]).card := by
+  refine ⟨by decide, by decide, by decide⟩
+
 end EvidenceSafety
 
 #print axioms EvidenceSafety.invariant_reach
@@ -54,3 +90,6 @@ end EvidenceSafety
 #print axioms EvidenceSafety.no_double_recognition_1063
 #print axioms EvidenceSafety.consistency_539
 #print axioms EvidenceSafety.esc_1069
+#print axioms EvidenceSafety.invariant_consistency_composition
+#print axioms EvidenceSafety.invariant_consistency_composition_witness
+#print axioms EvidenceSafety.invariant_consistency_composition_NEGATIVE

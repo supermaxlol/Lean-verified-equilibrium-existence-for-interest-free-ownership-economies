@@ -20,3 +20,5 @@ both states). Final wealth is `W − q a + a X` on success and `W − q a` on fa
 
 Status: PROVED for one project, two outcomes, log utility, a representative household. Several projects and CRRA are not covered
 (disagreeing households: stage 562 `BeliefAggregation`; price rising with `π`: stage 558 `PriceMonotone`); embedding this into stage 524 remains OPEN.
+
+Witness/NEGATIVE backfill: `discount_witness` applies `discount`/`demand_optimal` at success probability `1 / 2`, wealth `2`, payoff `4`. `discount_NEGATIVE` drops positive wealth (`hW`): wealth `0` gives identically zero demand, so no clearing price. Label unchanged: PROVED for one project, log utility, representative household; embedding into stage 524 OPEN.

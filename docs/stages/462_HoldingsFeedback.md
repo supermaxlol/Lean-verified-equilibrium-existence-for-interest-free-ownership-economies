@@ -22,3 +22,5 @@ Under holdings-based payouts, initial inequality is permanent and lowers output 
 - Mixed rules, with payouts partly to contributions and partly to holdings.
 - Risk aversion in this dynamic.
 - Non-quadratic costs.
+
+Four tests: `equal_best_witness` applies `iterate` and `equal_best` at `θ=κ=1`, holdings `(3,1)`: shares are preserved to date 2 and surplus `11/16` is below the equal-holdings bound `3/4`. `equal_best_NEGATIVE` keeps `θ` and the holdings and drops the named hypothesis `hκ` (`0 < κ`) at `κ=-1`, where surplus `-11/16` exceeds the bound `-3/4`. Composition: the discounted total composes stage 461's `discounted_total`. Hollow: surplus and bound are computed on both sides of the inequality.

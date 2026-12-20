@@ -159,6 +159,30 @@ theorem pro_rata_best {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (hκ 
   exact le_trans (value_bounds hN hθ hκ hl0 hl1 hβ0 hβ1).2
     (div_le_div_of_nonneg_right (Seq_le_one hκ) (by linarith))
 
+/-- Witness: `θ = κ = 1`, `lam = 1/2`, discount `β = 1/2`, holdings
+`(3, 1)`. `pro_rata_best` bounds the discounted total by the pro-rata value,
+which `value_pro_rata` computes as `2`. -/
+theorem pro_rata_best_witness :
+    (∑' t, W 1 1 (1 / 2) (1 / 2) ![3, 1] t) ≤ ∑' t, W 1 1 1 (1 / 2) ![3, 1] t ∧
+      (∑' t, W 1 1 1 (1 / 2) ![3, 1] t) = 2 := by
+  refine ⟨pro_rata_best (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_⟩
+  rw [value_pro_rata (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)]
+  norm_num [Seq, m, Fintype.card_fin]
+
+/-- NEGATIVE: same `θ = κ = 1`, `lam = 1/2` and holdings `(3, 1)`, but
+dropping the named hypothesis `hβ` (`0 ≤ β`) of `W_bounds` at `β = -1`,
+date `1`: discounted surplus falls below the claimed lower bound. -/
+theorem W_bounds_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -1 ∧
+    ¬ (-1) ^ 1 * (Seq (Fin 2) 1 1 (1 / 2) - c 1 1 (1 / 2) * gapsq ![3, 1])
+        ≤ W 1 1 (1 / 2) (-1) ![3, 1] 1 := by
+  refine ⟨by norm_num, ?_⟩
+  rw [W_formula (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) 1]
+  norm_num [Seq, m, c, gapsq, x, P, D, A, Fin.sum_univ_two, Finset.prod_range_one, Fintype.card_fin]
+
 end DiscountedMixedWelfare
 
 end
@@ -173,3 +197,5 @@ end
 #print axioms DiscountedMixedWelfare.value_pro_rata
 #print axioms DiscountedMixedWelfare.Seq_le_one
 #print axioms DiscountedMixedWelfare.pro_rata_best
+#print axioms DiscountedMixedWelfare.pro_rata_best_witness
+#print axioms DiscountedMixedWelfare.W_bounds_NEGATIVE

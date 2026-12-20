@@ -19,3 +19,5 @@ Status: PROVED for log utility. CRRA with `δ ≠ 0` (every `δ > −1`) is stag
 (`StrictPoolCRRA`, PROVED, Lean-clean 2026-11-30). Because 524's values ignore the anticipated
 rate, the foreseen rate here is simply the median favourite; models where the anticipated rate enters values need
 stage 554 directly.
+
+Witness/NEGATIVE backfill: `vc_foreseen_witness` applies the headline to two households, own incomes `![![2, 1], ![1, 2]]`, pooled incomes `![![1, 1], ![1, 1]]`, state weights `1 / 2`. `vc_strict_NEGATIVE` drops the differing-income hypothesis (`hdiff`): own income equal to pooled income makes the pooling value constant, not strictly concave. Label unchanged: PROVED for log utility (CRRA stage 585).

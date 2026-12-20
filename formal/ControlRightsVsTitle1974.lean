@@ -96,15 +96,63 @@ theorem title_with_operation_and_no_veto_controls
     EffectiveControl a i :=
   ⟨hoper, hmaj, hveto⟩
 
-/-- Key theorem of Wave II, headline (PARTIAL as a stage,
-proved in-model): ownership is not equivalent to effective
-control, in both directions, on the canonical path. The
-registry holds full title and the majority residual and
-income claims yet does not effectively control the
-machinery; the bank effectively controls it without title.
-The separation is explained on the same path by the
-control-rights majority (1970), the financing terms (1971)
-and the critical financing dependency (1973). -/
+/-- General headline (Stage 1974, true generalisation,
+PARTIAL): for ANY control arrangement `a`, ANY title holder
+`i` and ANY distinct operator `j` holding an operational
+majority and facing no active foreign veto, ownership is
+not equivalent to effective control in either direction:
+`i` holds title without effective control, `j` effectively
+controls without title, the verdicts are unchanged at every
+title share `s`, and both universal implications (title
+always controls; control always carries title) are refuted
+by this one arrangement. Named conditions: `htitle`,
+`hoper`, `hdistinct`, `hmaj`, `hveto`. No conclusion is a
+supplied hypothesis: non-control of `i` and non-title of
+`j` are derived from `hdistinct`, and share-irrelevance is
+derived for all `s`. PARTIAL: the arrangement, majority and
+veto position are supplied, not derived from contracts or
+law; registration, contestation and enforcement of title
+remain OPEN. -/
+theorem ownership_not_equivalent_effective_control1974_PARTIAL
+    (a : ControlArrangement) (i j : Institution)
+    (htitle : HasTitle a i) (hoper : a.operator = j)
+    (hdistinct : j ≠ i) (hmaj : 500 < a.operationalShare)
+    (hveto : ¬ (a.vetoActive = true ∧ a.vetoHolder ≠ j)) :
+    HasTitle a i ∧ ¬ EffectiveControl a i ∧
+      EffectiveControl a j ∧ ¬ HasTitle a j ∧
+      (∀ s : Nat,
+        ¬ EffectiveControl { a with titleShare := s } i ∧
+          EffectiveControl { a with titleShare := s } j) ∧
+      ¬ (∀ (b : ControlArrangement) (k : Institution),
+          HasTitle b k → EffectiveControl b k) ∧
+      ¬ (∀ (b : ControlArrangement) (k : Institution),
+          EffectiveControl b k → HasTitle b k) := by
+  have hnoti : ¬ EffectiveControl a i := by
+    intro h
+    exact hdistinct (hoper.symm.trans h.1)
+  have hcontrolj : EffectiveControl a j := ⟨hoper, hmaj, hveto⟩
+  have hnotj : ¬ HasTitle a j := by
+    intro h
+    exact hdistinct (h.symm.trans htitle)
+  refine ⟨htitle, hnoti, hcontrolj, hnotj, ?_, ?_, ?_⟩
+  · intro s
+    constructor
+    · intro h
+      exact hdistinct (hoper.symm.trans h.1)
+    · exact ⟨hoper, hmaj, hveto⟩
+  · intro hall
+    exact hnoti (hall a i htitle)
+  · intro hall
+    exact hnotj (hall a j hcontrolj)
+
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the general headline
+applied to the canonical arrangement -- the registry holds
+full title and the majority residual and income claims yet
+does not effectively control the machinery; the bank
+effectively controls it without title. Composition on the
+same path: the control-rights majority (1970) and the
+critical financing dependency (1973). -/
 theorem ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL :
     HasTitle canonicalControlArrangement registry ∧
       canonicalControlArrangement.titleShare = 1000 ∧
@@ -118,25 +166,12 @@ theorem ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL :
           HasTitle a i → EffectiveControl a i) ∧
       ¬ (∀ (a : ControlArrangement) (i : Institution),
           EffectiveControl a i → HasTitle a i) := by
-  refine ⟨rfl, rfl, ?_, ⟨rfl, by decide, ?_⟩, ?_,
-    by decide, materialDependency1973_canonical_check_PARTIAL.1, ?_, ?_⟩
-  · intro h
-    have hoper := h.1
-    exact absurd hoper (by decide)
-  · intro hveto
-    exact hveto.2 rfl
-  · intro htitle
-    exact absurd htitle (by decide)
-  · intro hall
-    exact (by decide :
-      ¬ EffectiveControl canonicalControlArrangement
-        registry)
-      (hall canonicalControlArrangement registry rfl)
-  · intro hall
-    exact (by decide :
-      ¬ HasTitle canonicalControlArrangement bank)
-      (hall canonicalControlArrangement bank
-        ⟨rfl, by decide, by decide⟩)
+  have h := ownership_not_equivalent_effective_control1974_PARTIAL
+    canonicalControlArrangement registry bank rfl rfl
+    (by decide) (by decide) (by decide)
+  exact ⟨h.1, rfl, h.2.1, h.2.2.1, h.2.2.2.1, by decide,
+    materialDependency1973_canonical_check_PARTIAL.1,
+    h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- Witness (Test A): the headline applied -- full title
 with the bank operating, and the sufficient-conditions
@@ -172,6 +207,27 @@ theorem title_operation_veto_NEGATIVE :
   intro h
   exact h.2.2 ⟨rfl, by decide⟩
 
+/-- NEGATIVE (Test B, dropped headline hypotheses, same
+model: same machinery, title share 1000, operational share
+600 unless the dropped leg is the share). Drop `hdistinct`
+(operator is the title holder, veto aligned with the
+operator) and title does convert to effective control; drop
+`hmaj` (operational share 500, no majority) and the distinct
+operator does not effectively control; drop `hveto` (active
+veto held by the title holder) and the majority operator
+still does not effectively control. Each named condition is
+load-bearing for the headline separation. -/
+theorem ownership_not_equivalent_effective_control1974_general_NEGATIVE :
+    HasTitle ⟨MaterialAsset.machinery, registry, 1000,
+        registry, 600, registry, true⟩ registry ∧
+      EffectiveControl ⟨MaterialAsset.machinery, registry,
+        1000, registry, 600, registry, true⟩ registry ∧
+      ¬ EffectiveControl ⟨MaterialAsset.machinery, registry,
+          1000, bank, 500, bank, true⟩ bank ∧
+      ¬ EffectiveControl ⟨MaterialAsset.machinery, registry,
+          1000, bank, 600, registry, true⟩ bank :=
+  ⟨rfl, by decide, by decide, by decide⟩
+
 /-- Hollow audit (Test D): the title share is not the
 control verdict. Raising or lowering the registry's title
 share changes no effective-control outcome, and full title
@@ -187,6 +243,8 @@ theorem title_share_not_control_hollow :
       canonicalControlArrangement.titleShare = 1000 := by
   exact ⟨by decide, by decide, rfl⟩
 
+#print axioms MaterialPower.ownership_not_equivalent_effective_control1974_PARTIAL
+#print axioms MaterialPower.ownership_not_equivalent_effective_control1974_general_NEGATIVE
 #print axioms MaterialPower.ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL
 #print axioms MaterialPower.title_operation_veto_NEGATIVE
 #print axioms MaterialPower.witness_1974

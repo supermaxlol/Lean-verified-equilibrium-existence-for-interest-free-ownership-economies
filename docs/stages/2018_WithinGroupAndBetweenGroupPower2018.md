@@ -129,3 +129,37 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.7 VIII→VI/VII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (fix-brief hollow-headline round)
+
+The headline is now the quantified
+`withinGroupAndBetweenGroupPower2018_PARTIAL`: for any
+three group labels and any six actor profiles (three
+two-member groups), under named conditions
+`hUnequalWithin`, `hUniformWithin`,
+`hUniformLowWithin`, `hEqualTotals` and
+`hUnequalTotals`, equal between-group totals coexist with
+non-uniform within-group distribution in the first group
+and uniformity in the second, the third group is uniform
+within with a different between-group total, member
+counts match, and joined aggregate wealth decomposes
+(Stage 2017 `totalWealth_append` composed). The closed
+canonical conjunction is retained only as the witness
+check
+`withinGroupAndBetweenGroupPower2018_canonical_check_PARTIAL`.
+Canonical witness
+`withinGroupAndBetweenGroupPower2018_PARTIAL_witness`
+applies the headline at the canonical 60/40, 50/50 and
+20/20 groups. NEGATIVE
+`withinGroupAndBetweenGroupPower2018_general_NEGATIVE`
+drops the named hypothesis `hEqualTotals` (uniform group
+at 40/40): uniformities and within inequality hold but
+the equal-totals leg fails. PARTIAL unchanged: group
+formation, membership endogeneity and measurement remain
+OPEN; membership is supplied. Counts 0/2/10 unchanged; no
+label upgrade. Fields 5/8/11/13/15/18 of the 18-field
+specification are updated by this correction:
+composition and translation loss are as stated here, and
+the changed statement is exactly the quantified headline
+replacing the closed canonical conjunction as headline.
+Merged to main; not a tagged release.

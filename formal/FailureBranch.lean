@@ -66,6 +66,52 @@ theorem xperiod_branch [Nonempty Hh] {P : Setup Sx J Hh} {δ S : Hh → ℝ} {q 
   period_total (good s) hc
     (shares_sum (Finset.sum_pos (fun k _ => xfinal_pos e k s) Finset.univ_nonempty)) d cost r st hf
 
+/-- Concrete accounts for the witness: two households holding `4` each, firm cash `2`. -/
+def witnessSt : St (Fin 2) := ⟨![4, 4], ![0, 0], 2, 0⟩
+
+/-- Witness for `period_total` and `period_ok`: claims `![1]`, shares `![1 / 2, 1 / 2]`,
+deposits `![1, 1]`, spend `1`, revenue `3` on `witnessSt`; success adds the revenue,
+failure leaves the total unchanged and every balance nonnegative. -/
+theorem period_total_witness :
+    total (period true ![1] ![1 / 2, 1 / 2] ![1, 1] 1 3 witnessSt) = total witnessSt + 3 ∧
+      total (period false ![1] ![1 / 2, 1 / 2] ![1, 1] 1 3 witnessSt) = total witnessSt ∧
+      Ok (period false ![1] ![1 / 2, 1 / 2] ![1, 1] 1 3 witnessSt) := by
+  have hf : 0 ≤ (spend 1 (release true (deposit ![1, 1] witnessSt))).f := by
+    norm_num [spend, release, deposit, witnessSt, Fin.sum_univ_two]
+  have hσ : ∑ i, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_⟩
+  · have h := period_total true (c := ![1]) (σ := ![1 / 2, 1 / 2])
+      (fun i => by fin_cases i; norm_num) hσ ![1, 1] 1 3 witnessSt hf
+    simpa using h
+  · have h := period_total false (c := ![1]) (σ := ![1 / 2, 1 / 2])
+      (fun i => by fin_cases i; norm_num) hσ ![1, 1] 1 3 witnessSt hf
+    simpa using h
+  · refine period_ok (c := ![1]) (σ := ![1 / 2, 1 / 2]) ?_ ?_ ?_
+    · intro i
+      fin_cases i
+      norm_num
+    · intro i
+      fin_cases i <;> norm_num
+    · refine ⟨?_, ?_, ?_, ?_⟩
+      · intro i
+        fin_cases i <;> norm_num [spend, release, deposit, witnessSt]
+      · intro i
+        fin_cases i <;> norm_num [spend, release, deposit, witnessSt]
+      · norm_num [spend, release, deposit, witnessSt, Fin.sum_univ_two]
+      · norm_num [spend, release, deposit, witnessSt]
+
+/-- NEGATIVE for `period_total`, dropping the named hypothesis `hσ` (shares sum to
+`1`) in the same model: shares `![1, 1]` sum to `2`, and on success the total rises
+by `9`, not by the revenue `3`, since each household is credited the whole
+firm cash plus revenue. -/
+theorem period_total_NEGATIVE :
+    ¬ ∑ i, (![1, 1] : Fin 2 → ℝ) i = 1 ∧
+      total (period true ![1] ![1, 1] ![1, 1] 1 3 witnessSt) ≠ total witnessSt + 3 := by
+  constructor
+  · norm_num [Fin.sum_univ_two]
+  · norm_num [period, settle, spend, release, deposit, total, witnessSt, Fin.sum_univ_two]
+
 end FailureBranch
 
 end
@@ -74,3 +120,5 @@ end
 #print axioms FailureBranch.period_ok
 #print axioms FailureBranch.owners_absorb
 #print axioms FailureBranch.xperiod_branch
+#print axioms FailureBranch.period_total_witness
+#print axioms FailureBranch.period_total_NEGATIVE

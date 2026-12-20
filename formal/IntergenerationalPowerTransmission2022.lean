@@ -118,7 +118,7 @@ theorem social_reproduction1997_composed :
 itself, not a restated interface. -/
 theorem social_temporal_capstone2000_composed :
     SocialTemporalCapstone2000Headline :=
-  socialTemporalPowerCapstone2000_PARTIAL
+  socialTemporalPowerCapstone2000_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): 1997 divergence and 2000
 agenda/counterpower legs applied beside child Omega

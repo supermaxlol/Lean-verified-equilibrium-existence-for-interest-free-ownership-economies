@@ -15,3 +15,5 @@ try to fix that by side payments: members who gain pay those who lose. Here:
 
 Status: PROVED under stage 549's assumptions (the check sees the truth; every wrong outcome is challenged). Payments
 from outside the group (a briber) are NOT covered: a briber who pays more than `R + S` per liar can buy a lie.
+
+Witness/NEGATIVE backfill: `side_payments_witness` applies the headline to three attesters, reports `![false, true, true]`, zero-sum transfers `![1, -1 / 2, -1 / 2]`. `side_payments_NEGATIVE` drops zero-sum transfers (`ht`) with outside transfers `![10, 0, 0]`: no member ends strictly worse off. Label unchanged: PROVED under stage 549 assumptions; outside bribery not covered, as above.

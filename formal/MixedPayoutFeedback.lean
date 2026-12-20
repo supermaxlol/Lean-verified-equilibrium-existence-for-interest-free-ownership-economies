@@ -149,6 +149,44 @@ theorem shares_converge {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (h�
   simpa using (tendsto_const_nhds (x := 1 / (Fintype.card H : ℝ))).add
     ((tendsto_const_nhds (x := x u i - 1 / (Fintype.card H : ℝ))).mul hp)
 
+/-- Witness: `θ = κ = 1`, contributor share `lam = 1/2`, holdings `(3, 1)`.
+`shares_converge` sends household `0`'s share to the equal share `1/2`, and
+`lam_pos` records `A < D` in this model. -/
+theorem shares_converge_witness :
+    Filter.Tendsto (fun t => x ((step 1 1 (1 / 2))^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 / 2)) ∧ A 1 1 (1 / 2) < D (Fin 2) 1 1 (1 / 2) := by
+  have h := shares_converge (u := ![3, 1]) (by norm_num [Fin.sum_univ_two])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0
+  exact ⟨by simpa using h, lam_pos (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE: same `κ = 1`, `lam = 1/2` and holdings `(3, 1)`, but dropping
+the named hypothesis `hθ` (`0 < θ`) at `θ = 0`: contributions are zero,
+holdings never move, and household `0`'s share stays at `3/4`, not `1/2`. -/
+theorem shares_converge_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => x ((step 0 1 (1 / 2))^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 / 2)) := by
+  refine ⟨by norm_num, ?_⟩
+  have hstep : step 0 1 (1 / 2) ![3, 1] = ![3, 1] := by
+    funext i
+    simp [step, contrib]
+  have heq : (fun t => x ((step 0 1 (1 / 2))^[t] ![3, 1]) 0) = fun _ => (3 : ℝ) / 4 := by
+    funext t
+    induction t with
+    | zero => norm_num [x, Fin.sum_univ_two]
+    | succ t _ih =>
+      rw [Function.iterate_succ_apply']
+      have : (step 0 1 (1 / 2))^[t] ![3, 1] = ![3, 1] := by
+        induction t with
+        | zero => rfl
+        | succ t iht => rw [Function.iterate_succ_apply', iht, hstep]
+      rw [this, hstep]
+      norm_num [x, Fin.sum_univ_two]
+  intro h
+  rw [heq] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end MixedPayoutFeedback
 
 #print axioms MixedPayoutFeedback.total_step
@@ -158,3 +196,5 @@ end MixedPayoutFeedback
 #print axioms MixedPayoutFeedback.lam_pos
 #print axioms MixedPayoutFeedback.prod_tendsto_zero
 #print axioms MixedPayoutFeedback.shares_converge
+#print axioms MixedPayoutFeedback.shares_converge_witness
+#print axioms MixedPayoutFeedback.shares_converge_NEGATIVE

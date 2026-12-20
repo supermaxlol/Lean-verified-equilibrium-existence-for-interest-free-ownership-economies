@@ -61,7 +61,7 @@ theorem cap_quota_composition [DecidableEq ι] {w : ι → ℝ} {q κ : ℝ}
     (hκ : κ ≤ q * weight (capped w κ) Finset.univ) (hw : ∀ i, 0 ≤ capped w κ i)
     (hq : 1 / 2 ≤ q) {S T : Finset ι} (hST : Disjoint S T) (i : ι) :
     ¬ Decisive (capped w κ) q {i} ∧
-      ¬ (Decisive (capped w κ) q S ∧ Decisive (capped w κ) T) :=
+      ¬ (Decisive (capped w κ) q S ∧ Decisive (capped w κ) q T) :=
   ⟨cap_blocks hκ i, quota_proper_1081 hw hq hST⟩
 
 /-- Witness for `cap_quota_composition`: weights `![10, 1, 1]` capped at `κ = 2` (capped
@@ -79,7 +79,8 @@ theorem cap_quota_composition_witness :
   have hw : ∀ i, 0 ≤ capped ![10, 1, 1] 2 i := fun i => by
     fin_cases i <;> norm_num [capped]
   refine ⟨hκ, hw, by norm_num, by decide, ?_⟩
-  exact cap_quota_composition hκ hw (by norm_num) (by decide) 0
+  exact cap_quota_composition (S := ({0} : Finset (Fin 3))) (T := ({1} : Finset (Fin 3)))
+    hκ hw (by norm_num) (by decide) 0
 
 /-- NEGATIVE for `cap_quota_composition`: dropping the named hypothesis `hq`
 (`1 / 2 ≤ q`) in the same model breaks quota propriety: weights `![2, 2, 2, 2]` capped at

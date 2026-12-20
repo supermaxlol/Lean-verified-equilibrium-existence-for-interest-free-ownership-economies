@@ -73,13 +73,13 @@ theorem spanned_attains_witness :
       (∀ s, 0 < p s) ∧ (∑ s, π s = 1) ∧
       ∃ v, pay R v = LogPortfolio.opt S π p ∧ ∑ j, q j * v j = S := by
   refine ⟨fun s j => if s = j then 1 else 0, ![1, 2], ![1 / 2, 1 / 2], ![1, 2], 10,
-    fun j => by fin_cases j <;> simp [Fin.sum_univ_two] <;> norm_num,
-    fun x => ⟨x, by funext s; fin_cases s <;> simp [pay, Fin.sum_univ_two]⟩,
+    fun j => by fin_cases j <;> simp,
+    fun x => ⟨x, by funext s; fin_cases s <;> simp [pay]⟩,
     fun s => by fin_cases s <;> norm_num,
     by simp [Fin.sum_univ_two]; norm_num, ?_⟩
   exact spanned_attains
-    (fun j => by fin_cases j <;> simp [Fin.sum_univ_two] <;> norm_num)
-    (fun x => ⟨x, by funext s; fin_cases s <;> simp [pay, Fin.sum_univ_two]⟩)
+    (fun j => by fin_cases j <;> simp)
+    (fun x => ⟨x, by funext s; fin_cases s <;> simp [pay]⟩)
     (fun s => by fin_cases s <;> norm_num)
     (by simp [Fin.sum_univ_two]; norm_num)
 
@@ -92,17 +92,16 @@ theorem spanned_attains_NEGATIVE :
       (∀ s, 0 < p s) ∧ (∑ s, π s = 1) ∧
       ¬ ∃ v, pay R v = LogPortfolio.opt S π p ∧ ∑ j, q j * v j = S := by
   refine ⟨fun _ _ => 0, ![1, 2], ![1 / 2, 1 / 2], ![0, 0], 10,
-    fun j => by simp [Fin.sum_univ_two],
+    fun j => by fin_cases j <;> simp,
     fun h => by
       obtain ⟨v, hv⟩ := h ![1, 0]
       have := congrFun hv 0
-      simp [pay, Fin.sum_univ_two] at this,
+      simp [pay] at this,
     fun s => by fin_cases s <;> norm_num,
     by simp [Fin.sum_univ_two]; norm_num, ?_⟩
   rintro ⟨v, hv, -⟩
   have := congrFun hv 0
-  simp [pay, LogPortfolio.opt, Fin.sum_univ_two] at this
-  norm_num at this
+  simp [pay, LogPortfolio.opt] at this
 
 end SpannedPortfolio
 

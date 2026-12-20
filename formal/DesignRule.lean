@@ -148,7 +148,8 @@ theorem median_undefeated_witness :
     ∃ (w : Fin 2 → ℝ) (p : Fin 2 → ℝ) (U : Fin 2 → ℝ → ℝ) (m x : ℝ),
       (∀ k, 0 ≤ w k) ∧ (∀ k, SinglePeaked (U k) (p k)) ∧ Median w p m ∧
       ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => U k x ≤ U k m), w k := by
-  have hsp : ∀ k : Fin 2, SinglePeaked (fun d => -((d - ![0, 2] k) ^ 2)) (![0, 2] k) := by
+  have hsp : ∀ k : Fin 2, SinglePeaked (fun d => -((d - (![0, 2] : Fin 2 → ℝ) k) ^ 2))
+      ((![0, 2] : Fin 2 → ℝ) k) := by
     intro k
     constructor
     · intro a b hab hbp
@@ -161,14 +162,10 @@ theorem median_undefeated_witness :
       have h : (b - ![0, 2] k) ^ 2 ≤ (a - ![0, 2] k) ^ 2 := by
         nlinarith [mul_nonneg (sub_nonneg.2 hpb) (sub_nonneg.2 hba)]
       linarith
-  have hmed : Median ![1, 1] ![0, 2] 0 := by
+  have hmed : Median ![1, 1] (![0, 2] : Fin 2 → ℝ) (0 : ℝ) := by
     constructor
-    · have e : Finset.univ.filter (fun k => ![0, 2] k ≤ (0 : ℝ)) = {0} := by
-        ext k; fin_cases k <;> simp
-      rw [e]; simp [Fin.sum_univ_two]; norm_num
-    · have e : Finset.univ.filter (fun k => (0 : ℝ) ≤ ![0, 2] k) = Finset.univ := by
-        ext k; fin_cases k <;> simp
-      rw [e]; simp [Fin.sum_univ_two]; norm_num
+    · norm_num [Finset.sum_filter, Fin.sum_univ_two]
+    · norm_num [Finset.sum_filter, Fin.sum_univ_two]
   exact ⟨![1, 1], ![0, 2], fun k d => -((d - ![0, 2] k) ^ 2), 0, 1,
     fun k => by fin_cases k <;> norm_num, hsp, hmed,
     median_undefeated (fun k => by fin_cases k <;> norm_num) hsp hmed 1⟩
@@ -180,23 +177,16 @@ theorem median_undefeated_NEGATIVE :
     ∃ (w : Fin 2 → ℝ) (p : Fin 2 → ℝ) (U : Fin 2 → ℝ → ℝ) (m x : ℝ),
       (∀ k, 0 ≤ w k) ∧ ¬ (∀ k, SinglePeaked (U k) (p k)) ∧ Median w p m ∧
       ¬ ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => U k x ≤ U k m), w k := by
-  have hmed : Median ![1, 1] ![0, 2] 0 := by
+  have hmed : Median ![1, 1] (![0, 2] : Fin 2 → ℝ) (0 : ℝ) := by
     constructor
-    · have e : Finset.univ.filter (fun k => ![0, 2] k ≤ (0 : ℝ)) = {0} := by
-        ext k; fin_cases k <;> simp
-      rw [e]; simp [Fin.sum_univ_two]; norm_num
-    · have e : Finset.univ.filter (fun k => (0 : ℝ) ≤ ![0, 2] k) = Finset.univ := by
-        ext k; fin_cases k <;> simp
-      rw [e]; simp [Fin.sum_univ_two]; norm_num
+    · norm_num [Finset.sum_filter, Fin.sum_univ_two]
+    · norm_num [Finset.sum_filter, Fin.sum_univ_two]
   refine ⟨![1, 1], ![0, 2], fun _ d => d, 0, 10,
     fun k => by fin_cases k <;> norm_num, ?_, hmed, ?_⟩
   · intro h
     have h2 := (h 0).2 10 1 (by norm_num) (by norm_num)
     norm_num at h2
-  · have e : Finset.univ.filter (fun k => (fun _ d => d) k 10 ≤ (fun _ d => d) k 0)
-        = (∅ : Finset (Fin 2)) := by
-      ext k; fin_cases k <;> simp
-    rw [e]; simp [Fin.sum_univ_two]; norm_num
+  · norm_num [Finset.sum_filter, Fin.sum_univ_two]
 
 end DesignRule
 

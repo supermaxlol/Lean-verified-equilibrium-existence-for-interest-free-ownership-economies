@@ -30,6 +30,7 @@ knowledge of their posteriors cannot agree to disagree.
 namespace CorrelatedAttesters
 
 open Finset BigOperators
+open scoped Classical
 
 theorem independent_all_wrong (e : ℝ) (n : ℕ) : ∏ _i ∈ Finset.range n, e = e ^ n := by simp
 
@@ -73,8 +74,14 @@ theorem common_error_quorum_composition_witness :
       ¬ (2 ≤ (QuorumConsistency.Y ![true, true, false]).card ∧
         2 ≤ (QuorumConsistency.N ![false, false, true]).card) := by
   refine ⟨fun ω => by fin_cases ω <;> norm_num, by decide, by decide, by norm_num, ?_⟩
-  exact common_error_quorum_composition ![1, 1]
-    (fun ω => by fin_cases ω <;> norm_num) (by decide) (by decide) (by norm_num)
+  refine common_error_quorum_composition (Ω := Fin 2) (A := Fin 3)
+    (shock := ({0} : Finset (Fin 2))) (wrong := ({0, 1} : Finset (Fin 2)))
+    (k := 2) (f := 0) (y := ![true, true, false]) (no := ![false, false, true])
+    (![1, 1] : Fin 2 → ℝ)
+    (fun ω => by fin_cases ω <;> norm_num) (by decide) ?_ (by norm_num)
+  rw [Nat.le_zero, Finset.card_eq_zero]
+  ext x
+  fin_cases x <;> simp [QuorumConsistency.Y, QuorumConsistency.N]
 
 /-- NEGATIVE for `common_error_quorum_composition`: dropping the named hypothesis `hk`
 (`Fintype.card A + f < 2 * k`) in the same model breaks quorum consistency: four attesters,

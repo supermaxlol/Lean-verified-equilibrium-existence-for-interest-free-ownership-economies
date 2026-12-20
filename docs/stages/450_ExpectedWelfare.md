@@ -20,3 +20,5 @@ File: [`formal/ExpectedWelfare.lean`](../../formal/ExpectedWelfare.lean). Status
 ## Limits
 - Which social welfare function to use is a normative choice; the mathematics does not settle it.
 - Welfare over many dates with discounting along the stochastic run is open.
+
+Four tests: `expected_jensen_witness` applies `expected_jensen` to two equally likely states with resources 9 and 7 and utility `-(x-8)^2`, where expected welfare is `-1`, strictly below the `0` at the mean resource 8. `expected_jensen_NEGATIVE` keeps the same states and resources and drops the named hypothesis `hu` (concavity): with convex utility `(x-8)^2` the conclusion `1 ≤ 0` fails. Composition: `expected_jensen` itself is Jensen for the concave utility, and the module's rule bound composes stage 432's `rule_bound`. Hollow: the strict gap `-1 < 0` is computed, not a supplied hypothesis or an unfolded definition.

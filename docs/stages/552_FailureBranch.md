@@ -25,3 +25,5 @@ Update 2026-11-30 (reading of the 524 model, no new Lean): stage 524's economy (
 aversions; 524's equilibrium therefore already prices individual and correlated failure. The single exclusion is
 joint failure (`hcov`: in every state some project pays), required because 524 has no cash. Stages 595–599 price joint
 failure using no-interest cash, outside 524. Remaining OPEN item: add cash to 524 and drop `hcov`.
+
+Witness/NEGATIVE backfill: `period_total_witness` applies `period_total`/`period_ok` to two households holding `4` each, claims `![1]`, shares `![1 / 2, 1 / 2]`, deposits `![1, 1]`, spend `1`, revenue `3`. `period_total_NEGATIVE` drops shares summing to `1` (`hσ`): shares `![1, 1]` make the success total rise by `9`, not `3`. Label unchanged: PROVED as accounting; embedding failure pricing into stage 524 OPEN as above.

@@ -156,6 +156,55 @@ theorem individual_limit {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (h
   have hf : Continuous f := by unfold f; fun_prop
   exact tendsto_const_nhds.mul ((hf.tendsto _).comp hk)
 
+/-- Witness: `θ = κ = 1`, `lam = 1/2`, holdings `(3, 1)`. Household `0`
+starts above the equal share, so `above_falls` makes its own surplus fall
+from date `0` to date `1`, and `individual_limit` sends it to `15/32`. -/
+theorem individual_limit_witness :
+    Filter.Tendsto (fun t => isurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 ^ 2 / 1 * f (m (Fin 2) (1 / 2)))) ∧
+      1 ^ 2 / 1 * f (m (Fin 2) (1 / 2)) = 15 / 32 ∧
+      isurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0 + 1] ![3, 1]) 0
+        ≤ isurplus 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0] ![3, 1]) 0 := by
+  refine ⟨individual_limit (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) 0, by norm_num [f, m, Fintype.card_fin],
+    above_falls (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num [x, Fin.sum_univ_two])
+      (by norm_num [x, Fin.sum_univ_two]) 0⟩
+
+/-- NEGATIVE: same `θ = κ = 1` and holdings `(3, 1)`, but dropping the named
+hypothesis `hl0` (`0 < lam`) at `lam = 0`: household `0`'s surplus stays at
+`15/32` and does not tend to the equal-holdings level `f (1/2) = 3/8`. -/
+theorem individual_limit_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => isurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 ^ 2 / 1 * f (m (Fin 2) 0))) := by
+  refine ⟨by norm_num, ?_⟩
+  have hP : ∀ t, P 1 1 0 ![3, 1] t = 1 := by
+    intro t
+    unfold P
+    apply Finset.prod_eq_one
+    intro s _
+    have hAD : A 1 1 0 = D (Fin 2) 1 1 0 := by norm_num [A, D]
+    rw [hAD]
+    apply div_self
+    apply ne_of_gt
+    have hD : D (Fin 2) 1 1 0 = 1 := by norm_num [D]
+    rw [hD]
+    simp only [Fin.sum_univ_two]
+    positivity
+  have heq : (fun t => isurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]) 0)
+      = fun _ => (15 : ℝ) / 32 := by
+    funext t
+    rw [isurplus_eq (by norm_num), kval_iter (by norm_num [Fin.sum_univ_two])
+      (by norm_num) (by norm_num [D]) t 0, hP t]
+    norm_num [f, m, x, Fin.sum_univ_two, Fintype.card_fin]
+  intro h
+  rw [heq] at h
+  have hlim : (1 : ℝ) ^ 2 / 1 * f (m (Fin 2) 0) = 3 / 8 := by norm_num [f, m, Fintype.card_fin]
+  rw [hlim] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end IndividualWelfarePath
 
 #print axioms IndividualWelfarePath.isurplus_eq
@@ -167,3 +216,5 @@ end IndividualWelfarePath
 #print axioms IndividualWelfarePath.below_rises
 #print axioms IndividualWelfarePath.above_falls
 #print axioms IndividualWelfarePath.individual_limit
+#print axioms IndividualWelfarePath.individual_limit_witness
+#print axioms IndividualWelfarePath.individual_limit_NEGATIVE

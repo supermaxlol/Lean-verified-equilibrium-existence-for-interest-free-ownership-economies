@@ -83,16 +83,17 @@ theorem pooling_expected_composition_witness :
           u ((0 : Fin 1 → Fin 1 → ℝ) s i + (fun _ _ => (1 : ℝ)) s i)
         ≤ ∑ s : Fin 1, (1 : ℝ) * ((Fintype.card (Fin 1) : ℝ) *
             u (((∑ i, (0 : Fin 1 → Fin 1 → ℝ) s i) + 1) / Fintype.card (Fin 1))) := by
-  have hu : ConcaveOn ℝ Set.univ id := by
-    intro x _ y _ a b _ _ _
-    simp [smul_eq_mul]
+  have hu : ConcaveOn ℝ (Set.univ : Set ℝ) (id : ℝ → ℝ) :=
+    ⟨convex_univ, fun x _ y _ a b _ _ _ => by simp [smul_eq_mul]⟩
   have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s :=
     fun s => by fin_cases s <;> norm_num
   have h1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
     norm_num [Fin.sum_univ_two]
   refine ⟨id, ![1 / 2, 1 / 2], ![0, 2], hu, hπ, h1, ?_⟩
-  simpa using pooling_expected_composition id hu ![1 / 2, 1 / 2] ![0, 2] hπ h1
-    (fun _ => 1) (fun _ => by norm_num) 0 (fun _ _ => 1) (fun _ => 1) (fun s => by simp)
+  exact pooling_expected_composition (Ω := Fin 2) (Sh := Fin 1) (H := Fin 1)
+    id hu ![1 / 2, 1 / 2] ![0, 2] hπ h1
+    (fun _ => 1) (fun _ => by norm_num) 0 (fun _ _ => 1) (fun _ => 1)
+    (fun s => by simp)
 
 /-- NEGATIVE for `pooling_gain`: dropping the named hypothesis `hu` (concavity) in the same
 model breaks pooling: `u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` gives `2 ≤ 1`, false,

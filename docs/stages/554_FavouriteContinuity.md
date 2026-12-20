@@ -19,3 +19,5 @@ maximiser case; the argument is that of `ConsumptionFloor.argmax_continuousAt`, 
 Status: PROVED for values continuous on `ℝ × ℝ` and strictly concave on `[0, 1]` in the household's own rate. Stage
 524's `VC` is shown concave (not strictly) in the rate and continuous on `[0, 1]`; showing strict concavity and joint
 continuity in the anticipated rate there is OPEN, so this applies to stage 524 only once that is shown; stage 561 (`StrictPoolValue`) shows it for log utility.
+
+Witness/NEGATIVE backfill: `foreseen_median_witness` applies the headline to two weight-`1` households with quadratic values peaking at `τ / 2 + (k + 1) / 4`. `foreseen_median_NEGATIVE` drops joint continuity (`hV`): values whose peak jumps from `1` to `0` at `τ = 1 / 2` remain strictly concave in the own rate, but no anticipated rate is the median favourite. Label unchanged: PROVED for continuous strictly concave values; stage 524 application OPEN as above.

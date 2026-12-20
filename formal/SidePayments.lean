@@ -43,9 +43,43 @@ theorem side_payments {R S g : ℝ} (hRS : -S < R) (k : ℕ) (θ : Bool) (r : A 
   rw [Finset.sum_add_distrib, ht, add_zero] at hs
   exact absurd hs (not_le.2 (total_falls hRS k θ r C hC hr))
 
+/-- Witness for `side_payments`: three attesters, reward `2`, stake `1`, private
+gain `5`, threshold `2`, truth `true`, reports `![false, true, true]`, group
+everyone, zero-sum transfers `![1, -1 / 2, -1 / 2]`; some member ends worse off. -/
+theorem side_payments_witness :
+    ∃ a ∈ Finset.univ,
+      pay' 2 1 5 (fin 2 ![false, true, true] true) ![false, true, true] a
+          + (![1, -1 / 2, -1 / 2] : Fin 3 → ℝ) a
+        < pay' 2 1 5 (fin 2 (fun _ : Fin 3 => true) true) (fun _ : Fin 3 => true) a := by
+  refine side_payments (by norm_num) 2 true ![false, true, true] Finset.univ ?_ ?_
+    ![1, -1 / 2, -1 / 2] ?_
+  · intro a _
+    exact Finset.mem_univ a
+  · intro h
+    have h0 := congrFun h 0
+    simp at h0
+  · norm_num [Fin.sum_univ_three]
+
+/-- NEGATIVE for `side_payments`, dropping the named hypothesis `ht` (transfers
+sum to zero) in the same model with transfers `![10, 0, 0]` from outside the
+group: no member ends strictly worse off than under truthful reporting. -/
+theorem side_payments_NEGATIVE :
+    ∑ a ∈ Finset.univ, (![10, 0, 0] : Fin 3 → ℝ) a ≠ 0 ∧
+      ¬ ∃ a ∈ Finset.univ,
+        pay' 2 1 5 (fin 2 ![false, true, true] true) ![false, true, true] a
+            + (![10, 0, 0] : Fin 3 → ℝ) a
+          < pay' 2 1 5 (fin 2 (fun _ : Fin 3 => true) true) (fun _ : Fin 3 => true) a := by
+  constructor
+  · norm_num [Fin.sum_univ_three]
+  · rintro ⟨a, -, hlt⟩
+    rw [pay_own, pay_own] at hlt
+    fin_cases a <;> simp at hlt <;> norm_num at hlt
+
 end SidePayments
 
 end
 
 #print axioms SidePayments.total_falls
 #print axioms SidePayments.side_payments
+#print axioms SidePayments.side_payments_witness
+#print axioms SidePayments.side_payments_NEGATIVE

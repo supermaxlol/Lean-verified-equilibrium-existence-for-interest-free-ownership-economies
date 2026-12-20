@@ -84,7 +84,7 @@ abbrev SocialTemporalCapstone2000Headline : Prop :=
 itself, not a restated interface. -/
 theorem social_temporal_capstone2000_composed :
     SocialTemporalCapstone2000Headline :=
-  socialTemporalPowerCapstone2000_PARTIAL
+  socialTemporalPowerCapstone2000_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): social/temporal capstone
 applied -- agenda power, coalition counterpower -- beside a

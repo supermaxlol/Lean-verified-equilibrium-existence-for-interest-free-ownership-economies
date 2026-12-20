@@ -86,11 +86,12 @@ def AllAuditsPass : Prop :=
     L8AuditPasses divisionAudit ∧ L8AuditPasses agendaAudit ∧
     L8AuditPasses appealAudit
 
-/-- Headline (PARTIAL as a stage, proved in-model): capped
+/-- Canonical check (witness check, not a general headline;
+PARTIAL as a stage, proved in-model): capped
 weight 17 < uncapped 25 with coordination preserved (conditional
 theorem at cap 2), every stage leg composed, all L8 audits
 pass, Stage 2024 capstone headline composed. -/
-theorem countervailingPowerCapstone2032_PARTIAL :
+theorem countervailingPowerCapstone2032_canonical_check_PARTIAL :
     intervenedWeight bankResources 10
         (L8Intervention.conversionCap 2) <
       intervenedWeight bankResources 10 L8Intervention.none ∧
@@ -111,12 +112,18 @@ theorem countervailingPowerCapstone2032_PARTIAL :
       competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
       contractualLegalPower1985_PARTIAL.1,
       appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1⟩,
-    independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1,
+    (independentAuditAndVerificationCapacity2028_PARTIAL
+      ⟨auditorInst, bank, selfDependence, canonicalGovernance,
+        10, 50⟩ 50
+      ⟨countervailingCapacity1871_PARTIAL.2.2.2.2.2.2.2.1,
+        by decide, by decide, by decide⟩ (by decide)).1,
     constitutionalDivisionOfPower2029_canonical_check_PARTIAL.1,
     democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1,
     ⟨by decide, by decide, by decide, by decide, by decide,
       by decide, by decide⟩,
-    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.2.2.2.1⟩
+    (collectiveBargainingAndWorkerPower2025_PARTIAL
+      canonicalBargaining farmer ⟨4⟩ bargainingAudit
+      (by decide) (by decide) (by decide) rfl).2.2.2.2.2⟩
 
 /-- Witness (Test A): farmer end-to-end -- recognised claim,
 effective bargaining, alternative providers, reversing remedy,
@@ -167,7 +174,7 @@ theorem countervailing_capstone_not_supplied_hollow :
       RemedyEffective canonicalGovernance ∧
       ¬ RemedyEffective capturedGovernance ∧
       ¬ EffectiveBargaining ⟨canonicalCoalition, bank, []⟩ :=
-  ⟨countervailingPowerCapstone2032_PARTIAL.1,
+  ⟨countervailingPowerCapstone2032_canonical_check_PARTIAL.1,
     countervailingCapacity1871_PARTIAL.1,
     captured_oversight_zero_NEGATIVE.1,
     appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1,
@@ -177,7 +184,7 @@ theorem countervailing_capstone_not_supplied_hollow :
 end CountervailingPower
 
 #print axioms CountervailingPower.countervailing_reduces_concentration_preserving_coordination
-#print axioms CountervailingPower.countervailingPowerCapstone2032_PARTIAL
+#print axioms CountervailingPower.countervailingPowerCapstone2032_canonical_check_PARTIAL
 #print axioms CountervailingPower.witness_2032
 #print axioms CountervailingPower.countervailing_captured_NEGATIVE
 #print axioms CountervailingPower.countervailing_capstone_not_supplied_hollow

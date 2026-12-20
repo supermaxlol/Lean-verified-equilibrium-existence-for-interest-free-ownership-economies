@@ -140,6 +140,48 @@ theorem foreseen_fixed (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) {f : ι →
   · have := lmed_lower hw hW (fun k => f k τ); rwa [he] at this
   · have := lmed_upper hw hW (fun k => f k τ); rwa [he] at this
 
+/-- Concrete favourites for the witness: household `k` favours `τ / 2 + k / 4`. -/
+def witnessFav (k : Fin 2) (τ : ℝ) : ℝ := τ / 2 + k.val / 4
+
+/-- Discontinuous favourites for the NEGATIVE: favourite `1` below `1 / 2`, `0` above. -/
+def stepFav (k : Fin 2) (τ : ℝ) : ℝ := if τ < 1 / 2 then 1 else 0
+
+/-- Witness for `foreseen_fixed`: two households of weight `1` with favourites
+`witnessFav`; continuity and the range hypothesis are checked and the headline applied. -/
+theorem foreseen_fixed_witness :
+    ∃ τ ∈ Icc (0 : ℝ) 1, lmed ![1, 1] (fun k => witnessFav k τ) = τ ∧
+      ∑ k, (![1, 1] : Fin 2 → ℝ) k
+        ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => witnessFav k τ ≤ τ), (![1, 1] : Fin 2 → ℝ) k ∧
+      ∑ k, (![1, 1] : Fin 2 → ℝ) k
+        ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => τ ≤ witnessFav k τ), (![1, 1] : Fin 2 → ℝ) k := by
+  refine foreseen_fixed (w := ![1, 1]) (f := witnessFav) ?_ ?_ ?_ ?_
+  · intro k
+    fin_cases k <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · intro k
+    unfold witnessFav
+    fun_prop
+  · intro k τ hτ
+    fin_cases k <;> constructor <;> simp only [witnessFav] <;> linarith [hτ.1, hτ.2]
+
+/-- NEGATIVE for `foreseen_fixed`, dropping the named hypothesis `hf` (continuity of
+favourites) in the same two-household model: the step favourites `stepFav` lie in
+`[0, 1]`, but no anticipated rate is the median of the favourites it induces, since
+the median is `1` below `1 / 2` and `0` at or above `1 / 2`. -/
+theorem foreseen_fixed_NEGATIVE :
+    (∀ k : Fin 2, ∀ τ ∈ Icc (0 : ℝ) 1, stepFav k τ ∈ Icc (0 : ℝ) 1) ∧
+      ¬ ∃ τ ∈ Icc (0 : ℝ) 1, lmed ![1, 1] (fun k => stepFav k τ) = τ := by
+  constructor
+  · intro k τ _
+    unfold stepFav
+    split_ifs <;> constructor <;> norm_num
+  · rintro ⟨τ, hτ, he⟩
+    obtain ⟨i, hi⟩ := lmed_mem (w := ![1, 1]) (fun k => by fin_cases k <;> norm_num)
+      (by norm_num [Fin.sum_univ_two]) (fun k => stepFav k τ)
+    rw [hi] at he
+    unfold stepFav at he
+    split_ifs at he <;> linarith [hτ.1, hτ.2]
+
 end ForeseenFixed
 
 end
@@ -148,3 +190,5 @@ end
 #print axioms ForeseenFixed.lmed_upper
 #print axioms ForeseenFixed.lmed_cont
 #print axioms ForeseenFixed.foreseen_fixed
+#print axioms ForeseenFixed.foreseen_fixed_witness
+#print axioms ForeseenFixed.foreseen_fixed_NEGATIVE

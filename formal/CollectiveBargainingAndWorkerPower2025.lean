@@ -120,7 +120,7 @@ abbrev PowerDistributionViabilityCapstone2024Headline : Prop :=
 itself, not a restated interface. -/
 theorem power_distribution_capstone2024_composed :
     PowerDistributionViabilityCapstone2024Headline :=
-  powerDistributionViabilityCapstone2024_PARTIAL
+  powerDistributionViabilityCapstone2024_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): 2024 capstone applied --
 aggregate preserved, population viability failing after --

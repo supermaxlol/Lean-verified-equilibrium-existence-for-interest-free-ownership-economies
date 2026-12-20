@@ -13,3 +13,5 @@ Stage 556 finds a clearing price `q ∈ (0, π X)` for a project that fails with
      a safer project sells for more.
 
 Status: PROVED for stage 556's economy (one project, log utility, representative household).
+
+Witness/NEGATIVE backfill: `price_rises_witness` applies the headline at wealth `2`, payoff `4`, clearing prices `3 - √5` (probability `1 / 2`) and `3 - √3` (probability `3 / 4`), both gaps checked. `price_rises_NEGATIVE` drops `π < π'` (`hππ`) with probabilities swapped: both prices clear but the ordering conclusion fails. Label unchanged: PROVED for stage 556 economy.

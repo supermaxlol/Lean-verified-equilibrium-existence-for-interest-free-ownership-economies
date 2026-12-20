@@ -74,8 +74,11 @@ theorem fixed_of_continuous_witness :
     ∃ V : ℝ → ℝ, ContinuousOn V (Set.Icc 0 1) ∧
       (∀ x ∈ Set.Icc (0 : ℝ) 1, V x ∈ Set.Icc (0 : ℝ) 1) ∧
       ∃ r ∈ Set.Icc (0 : ℝ) 1, V r = r := by
-  refine ⟨fun x => (x + 1) / 2, by continuity, fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩, ?_⟩
-  exact fixed_of_continuous (by continuity) (fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩)
+  refine ⟨fun x => (x + 1) / 2,
+    ((continuous_id.add continuous_const).div_const 2).continuousOn,
+    fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩, ?_⟩
+  exact fixed_of_continuous ((continuous_id.add continuous_const).div_const 2).continuousOn
+    (fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩)
 
 /-- NEGATIVE: dropping the named hypothesis `hmap` (values in `[0,1]`), the
 continuous vote `V x = 2` has no foreseen rate in `[0,1]`. -/

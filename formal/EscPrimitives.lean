@@ -160,6 +160,38 @@ theorem triggered_recognition_NEGATIVE :
         [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {3} := by
   decide
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `triggered_length`
+composed with Stage 532's `reads_only_reports` (`reads_only_reports_532`), applied in
+the proof, not merely cited. `state_prices_371` remains an alias not used in proofs. -/
+theorem triggered_reads_composition (c : Contract P K) (h : List (Event K))
+    (R : Finset ℕ) {A : Type*} [Fintype A] {W : Type*} (report : W → A → Bool) (k : ℕ)
+    {w₁ w₂ : W} (hrep : report w₁ = report w₂) :
+    (triggered c h R).length = h.countP (fun e => decide (Fires c R e)) ∧
+      EvidenceInterface.accept k (report w₁) = EvidenceInterface.accept k (report w₂) :=
+  ⟨triggered_length c h R, reads_only_reports_532 report k hrep⟩
+
+/-- Witness for `triggered_reads_composition`: the contract and history of
+`witness_triggered_length` trigger twice, and one attester's report settles the same
+from either world; the composition is applied. -/
+theorem triggered_reads_composition_witness :
+    (triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
+        [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {1, 3}).length = 2 ∧
+      EvidenceInterface.accept 1 ((fun _ _ : Unit => true) ()) =
+        EvidenceInterface.accept 1 ((fun _ _ : Unit => true) ()) := by
+  refine ⟨?_, (triggered_reads_composition (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
+    [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {1, 3}
+    (fun _ _ : Unit => true) 1 rfl).2⟩
+  rw [triggered_length]
+  decide
+
+/-- NEGATIVE for `triggered_reads_composition`: dropping the named hypothesis `hrep`
+(the two worlds give the same reports) breaks the settlement equality: a report that
+follows the world is accepted in one world and not the other. -/
+theorem triggered_reads_composition_NEGATIVE :
+    EvidenceInterface.accept 1 ((fun b _ : Fin 1 => b) true) ≠
+      EvidenceInterface.accept 1 ((fun b _ : Fin 1 => b) false) := by
+  decide
+
 end EscPrimitives
 
 #print axioms EscPrimitives.triggered_nil
@@ -173,3 +205,6 @@ end EscPrimitives
 #print axioms EscPrimitives.state_prices_371
 #print axioms EscPrimitives.witness_triggered_length
 #print axioms EscPrimitives.triggered_recognition_NEGATIVE
+#print axioms EscPrimitives.triggered_reads_composition
+#print axioms EscPrimitives.triggered_reads_composition_witness
+#print axioms EscPrimitives.triggered_reads_composition_NEGATIVE

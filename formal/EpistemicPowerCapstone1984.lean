@@ -76,7 +76,7 @@ abbrev MaterialCapstone1976Headline : Prop :=
 itself, not a restated interface. -/
 theorem material_capstone1976_composed :
     MaterialCapstone1976Headline :=
-  materialPowerCapstone1976_PARTIAL
+  materialPowerCapstone1976_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): material capstone applied --
 feasible output 2, title without effective control -- beside

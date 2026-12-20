@@ -115,7 +115,37 @@ theorem leontief_two_equilibria :
   · refine ⟨fun j => by fin_cases j <;> norm_num, fun j => supply_optimal one_pos one_pos
       (by fin_cases j <;> norm_num), fun j => ?_, fun j => funded one_pos one_pos
       (by fin_cases j <;> norm_num)⟩
+    fin_cases j <;> norm_num [cesDemand, cesDen, supplyAt, Fin.sum_univ_two, Real.rpow_neg_one, Real.rpow_zero]
+
+/-- Witness: two issues, `θ = K = a = 1`, wealth `W = 3`, elasticity `σ = 1`.
+Prices `q = (3/2, 3/2)` are an equilibrium, and `ces_unique_pos` makes it the
+only one. -/
+theorem ces_unique_pos_witness :
+    MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ => 1) (cesDemand 3 1 (fun _ => 1))
+        ![3 / 2, 3 / 2] ∧
+      ∀ q', MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ => 1)
+          (cesDemand 3 1 (fun _ => 1)) q' → q' = ![3 / 2, 3 / 2] := by
+  have heq : MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ => 1)
+      (cesDemand 3 1 (fun _ => 1)) ![3 / 2, 3 / 2] := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun j => supply_optimal one_pos one_pos
+      (by fin_cases j <;> norm_num), fun j => ?_, fun j => funded one_pos one_pos
+      (by fin_cases j <;> norm_num)⟩
     fin_cases j <;> norm_num [cesDemand, cesDen, supplyAt, Fin.sum_univ_two]
+  exact ⟨heq, fun q' h' => ces_unique_pos _ _ (fun _ => one_pos) (fun _ => one_pos)
+    (by norm_num) (by norm_num) (fun _ => one_pos) h' heq⟩
+
+/-- NEGATIVE: same `θ = K = a = 1`, `W = 3`, but dropping the named hypothesis
+`hσ0` (`0 < σ`) at `σ = 0`: `leontief_two_equilibria` gives two distinct
+equilibria `(1, 2)` and `(2, 1)`, so uniqueness fails. -/
+theorem ces_unique_pos_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ ∀ q q', MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ => 1)
+        (cesDemand 3 0 (fun _ => 1)) q →
+        MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ => 1)
+          (cesDemand 3 0 (fun _ => 1)) q' → q = q' := by
+  refine ⟨by norm_num, fun h => ?_⟩
+  obtain ⟨h1, h2, hne⟩ := leontief_two_equilibria
+  exact hne (h _ _ h1 h2)
 
 end CESComplementsUnique
 
@@ -127,3 +157,5 @@ end
 #print axioms CESComplementsUnique.ces_unique_complements
 #print axioms CESComplementsUnique.ces_unique_pos
 #print axioms CESComplementsUnique.leontief_two_equilibria
+#print axioms CESComplementsUnique.ces_unique_pos_witness
+#print axioms CESComplementsUnique.ces_unique_pos_NEGATIVE

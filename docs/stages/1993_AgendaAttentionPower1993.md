@@ -112,3 +112,24 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.4 V→IV)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (2026-12-20, hollow-headline fix)
+
+Supersedes the headline/witness/NEGATIVE description in fields 5/9/10
+above. General headline `AgendaAttentionPower1993_PARTIAL`: for any
+agenda `a` (any setter/slot bound), any duplicate-free attended list
+filling every slot (`hpower`, `hattended`, `hnodup`, `hfull`) and any
+issue `j` outside that list (`hj`), scarcity excludes `j` — derived by
+counting, not supplied — the agenda is exactly full, and adjoining `j`
+breaks the slot bound. The closed conjunction is retained only as
+witness check `agendaAttentionPower1993_canonical_check_PARTIAL`, now
+proved by applying the headline to the canonical bank agenda plus the
+Stage 1817 recognition composition leg (recognition without attention).
+NEGATIVE `agendaAttentionPower1993_general_NEGATIVE` (same setter/issues):
+dropping `hfull` (three slots) admits herd health; dropping `hnodup`
+(duplicated financing access nominally filling both slots) admits herd
+health; dropping `hpower` scarcity (two items, one slot) fails agenda
+power. Hollow: `agenda_not_supplied_hollow` unchanged. PARTIAL unchanged:
+agenda, slots and attended list supplied; who sets real agendas,
+attention magnitude and selection legitimacy OPEN. Counts 0/2/10
+unchanged.
