@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LowRiskEquilibrium.lean`](../../formal/LowRiskEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 11 linter warnings, not errors).
+File: [`formal/LowRiskEquilibrium.lean`](../../formal/LowRiskEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 11 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -36,3 +36,7 @@ The same economy has endowment `0` everywhere.
 This drops the endowment positivity hypothesis `he`.
 Positive consumption cannot sum to zero endowment.
 So the headline conclusion fails.
+
+Limits: the witness applies the headline to that one economy; no explicit
+prices `q` or portfolios `θ` are exhibited. The NEGATIVE drops only the
+endowment positivity hypothesis `he` (endowment `0` everywhere).

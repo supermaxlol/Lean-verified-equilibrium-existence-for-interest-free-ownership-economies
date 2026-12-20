@@ -134,8 +134,166 @@ theorem unique_of_kernel {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : ℝ} (hp : 
   IssuanceContinuation.unique_all_model hp hN hB hπ hπp hn hē fun x e hx he0 he1 hz =>
     inj_of_kernel hB hx e (hker x e hx he0 he1 hz)
 
+/-! ## Concrete witness and NEGATIVE for `unique_of_kernel`
+
+One class, patience `1`, weight `5 / 2`, one household, horizon `1`,
+issuance interval `[0, 1]`. The witness has `p = 2`; the NEGATIVE has
+`p = 1 / 2`. At horizon `1` the transfer sum in `Φ` (and in `Lin`) is
+empty, so neither depends on `e`; this is what lets the kernel
+hypothesis `hker` be discharged here from stage 570
+(`FrechetLink.frechet_link`, which is at `e = 0`) together with
+`deriv_formula_e`. It does not discharge `hker` in general: for
+horizon at least `2`, where `e` enters `Φ`, `hker` stays the open
+content of the reduction and the stage label stays PARTIAL. -/
+
+/-- At horizon `1`, `Φ` does not depend on the issuance level. -/
+theorem phi_one_e (x : Fin (1 + 1) → ℝ) (e p : ℝ) :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) p (x, e) =
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) p (x, 0) := by
+  funext i
+  fin_cases i <;> simp [Φ]
+
+/-- Non-vacuity witness. Every hypothesis of `unique_of_kernel` holds
+for the concrete model, including `hker`, discharged from
+`FrechetLink.frechet_link` at `e = 0` together with `phi_one_e` and
+`deriv_formula_e`; the headline is then applied by name. -/
+theorem unique_of_kernel_witness :
+    ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin (1 + 1) → ℝ, (∀ i, 0 < x i) →
+      (∀ i, 0 < y i) →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) 2 (x, e) = 0 →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) 2 (y, e) = 0 →
+      x = y := by
+  have hker : ∀ x : Fin (1 + 1) → ℝ, ∀ e, (∀ i, 0 < x i) → 0 ≤ e → e ≤ 1 →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) 2 (x, e) = 0 →
+      ∀ v : Fin (1 + 1) → ℝ, v 0 = 0 →
+        (∀ t, 1 ≤ t → t ≤ 1 →
+          Lin 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) 2 e
+            (ext x) (ext v) t = 0) → v = 0 := by
+    intro x e hx _ _ hz v hv hl
+    have hz0 : Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) 2
+        (x, 0) = 0 := by
+      rw [← phi_one_e x e 2]; exact hz
+    obtain ⟨Φ', hS, c, hc, hA⟩ := FrechetLink.frechet_link (N := 1) (m := 1)
+      (B := fun _ => 1) (π := fun _ => 5 / 2) (w := fun _ => ((1 : ℕ) : ℝ))
+      (p := 2) (ρ := x)
+      (by norm_num) (fun j _ => one_pos) (fun i j hij hj => by omega)
+      (fun j _ => by norm_num) hx hz0
+    have hline : HasDerivAt
+        (fun s : ℝ => Φ 1 1 (fun _ => 1) (fun _ => 5 / 2)
+          (fun _ => ((1 : ℕ) : ℝ)) 2 (x + s • v, 0)) (Φ' (v, 0)) 0 := by
+      have h1 : HasDerivAt (fun s : ℝ => x + s • v) v 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+      have hl' : HasDerivAt
+          (fun s : ℝ => ((x + s • v, (0 : ℝ)) : (Fin (1 + 1) → ℝ) × ℝ))
+          (v, 0) 0 :=
+        h1.prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+      exact hS.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hl' (by simp)
+    have hΦ'v : Φ' (v, 0) = 0 := by
+      funext i
+      fin_cases i
+      · have hcomp := (hasDerivAt_pi.1 hline) 0
+        have h0' : HasDerivAt
+            (fun s : ℝ => Φ 1 1 (fun _ => 1) (fun _ => 5 / 2)
+              (fun _ => ((1 : ℕ) : ℝ)) 2 (x + s • v, 0) 0) (v 0) 0 := by
+          have heq : (fun s : ℝ => Φ 1 1 (fun _ => 1) (fun _ => 5 / 2)
+                (fun _ => ((1 : ℕ) : ℝ)) 2 (x + s • v, 0) 0) =
+              fun s => (x 0 - 1) + s * v 0 := by
+            funext s; simp [Φ]; ring
+          rw [heq]; exact hlin' _ _
+        have huniq := hcomp.unique h0'
+        rw [hv] at huniq
+        simpa using huniq
+      · have hcomp := (hasDerivAt_pi.1 hline) 1
+        have h2 := deriv_formula_e (m := 1) (B := fun _ => 1) (π := fun _ => 5 / 2)
+          (w := fun _ => ((1 : ℕ) : ℝ)) (p := 2)
+          (fun j _ => one_pos) hx v 0 1 (by decide)
+        have hLin : Lin 1 1 (fun _ => 1) (fun _ => 5 / 2)
+            (fun _ => ((1 : ℕ) : ℝ)) 2 0 (ext x) (ext v)
+            ((1 : Fin (1 + 1)) : ℕ) = 0 := by
+          have h := hl 1 le_rfl le_rfl
+          simp only [Lin, Fin.isValue, Finset.Ico_self, Finset.sum_empty,
+            mul_zero, add_zero] at h ⊢
+          exact h
+        have huniq := hcomp.unique h2
+        rw [hLin] at huniq
+        simpa using huniq
+    have hle := hA v
+    rw [hΦ'v] at hle
+    simp only [norm_zero] at hle
+    have hnorm : ‖v‖ = 0 := by
+      by_contra hn
+      have hpos : 0 < c * ‖v‖ :=
+        mul_pos hc (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn))
+      linarith
+    exact norm_eq_zero.1 hnorm
+  exact unique_of_kernel (N := 1) (m := 1) (B := fun _ => 1)
+    (π := fun _ => 5 / 2) (n := fun _ => 1) (p := 2) (ē := 1)
+    (by norm_num) (by norm_num) (fun j _ => one_pos) (fun j _ => by norm_num)
+    (by norm_num [Finset.sum_range_one]) (fun j _ => one_pos) (by norm_num)
+    hker
+
+/-- One zero in the NEGATIVE below: `x = ![1, 4]`. -/
+theorem phi_NEGATIVE_four :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) (1 / 2)
+      (![1, 4], 0) = 0 := by
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · unfold Φ; norm_num
+  · unfold Φ
+    simp only [ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ]
+    norm_num [CohortNondegenerate.T, ext, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, hsqrt]
+
+/-- A second zero in the NEGATIVE below: `x = ![1, 1 / 4]`. -/
+theorem phi_NEGATIVE_quarter :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) (1 / 2)
+      (![1, 1 / 4], 0) = 0 := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · unfold Φ; norm_num
+  · unfold Φ
+    simp only [ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ]
+    norm_num [CohortNondegenerate.T, ext, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, hsqrt]
+
+/-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`; the elementary hypotheses `hN`, `hB`, `hπ`,
+`hπp`, `hn` and `hē` are retained (`hker` is not asserted for this
+instance). At `e = 0` both `![1, 4]` and `![1, 1 / 4]` are positive
+zeros, so uniqueness fails. -/
+theorem unique_of_kernel_hp_drop_NEGATIVE :
+    1 ≤ 1 ∧ (∀ j < 1, (0 : ℝ) < 1) ∧ (∀ j < 1, (0 : ℝ) ≤ 5 / 2) ∧
+      0 < ∑ _j ∈ Finset.range 1, (5 / 2 : ℝ) ∧ (∀ j < 1, 0 < 1) ∧
+      (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin (1 + 1) → ℝ, (∀ i, 0 < x i) →
+        (∀ i, 0 < y i) →
+        Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) (1 / 2)
+          (x, e) = 0 →
+        Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => ((1 : ℕ) : ℝ)) (1 / 2)
+          (y, e) = 0 →
+        x = y := by
+  refine ⟨le_refl 1, fun j _ => one_pos, fun j _ => by norm_num,
+    by norm_num [Finset.sum_range_one], fun j _ => by norm_num, zero_le_one,
+    by norm_num, fun h => ?_⟩
+  have heq := h 0 le_rfl zero_le_one ![1, 4] ![1, 1 / 4]
+    (fun i => by fin_cases i <;> norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    phi_NEGATIVE_four phi_NEGATIVE_quarter
+  have h1 := congrFun heq 1
+  norm_num at h1
+
 end IssuanceDeriv
 
 end
 
 #print axioms IssuanceDeriv.unique_of_kernel
+#print axioms IssuanceDeriv.unique_of_kernel_witness
+#print axioms IssuanceDeriv.unique_of_kernel_hp_drop_NEGATIVE

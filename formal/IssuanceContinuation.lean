@@ -300,9 +300,142 @@ theorem unique_all_model {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : ℝ} (hp : 
 
 end Model
 
+/-! ## Concrete witness and NEGATIVE for `unique_all_model`
+
+One class, patience `1`, weight `5 / 2`, one household, horizon `1`,
+issuance interval `[0, 1]`. The witness has `p = 2`; the NEGATIVE has
+`p = 1 / 2`. At horizon `1` the transfer sum in `Φ` is empty, so `Φ`
+does not depend on `e`; this is what lets the nondegeneracy hypothesis
+`hnd` be discharged here from stage 570 (`FrechetLink.frechet_link`,
+which is at `e = 0`). It does not discharge `hnd` in general: for
+horizon at least `2`, where `e` enters `Φ`, `hnd` stays OPEN and the
+stage label stays PARTIAL. -/
+
+/-- At horizon `1`, `Φ` does not depend on the issuance level. -/
+theorem Φ_one_e (x : Fin (1 + 1) → ℝ) (e p : ℝ) :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) p (x, e) =
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) p (x, 0) := by
+  funext i
+  fin_cases i <;> simp [Φ]
+
+/-- Non-vacuity witness. Every hypothesis of `unique_all_model` holds
+for the concrete model, including `hnd`, discharged from
+`FrechetLink.frechet_link` at `e = 0` together with `Φ_one_e`; the
+headline is then applied by name. -/
+theorem unique_all_model_witness :
+    ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin (1 + 1) → ℝ, (∀ i, 0 < x i) →
+      (∀ i, 0 < y i) →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 (x, e) = 0 →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 (y, e) = 0 →
+      x = y := by
+  have hnd : ∀ x : Fin (1 + 1) → ℝ, ∀ e, (∀ i, 0 < x i) → 0 ≤ e → e ≤ 1 →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 (x, e) = 0 →
+      Function.Injective fun v =>
+        fderiv ℝ (Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2) (x, e) (v, 0) := by
+    intro x e hx _ _ hz
+    have hz0 : Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 (x, 0) = 0 := by
+      rw [← Φ_one_e x e 2]; exact hz
+    obtain ⟨Φ', hS, c, hc, hA⟩ := FrechetLink.frechet_link (N := 1) (m := 1)
+      (B := fun _ => 1) (π := fun _ => 5 / 2) (w := fun _ => 1) (p := 2) (ρ := x)
+      (by norm_num) (fun j _ => one_pos) (fun i j hij hj => by omega)
+      (fun j _ => by norm_num) hx hz0
+    have hcomp : ∀ v, fderiv ℝ (Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2)
+        (x, e) (v, 0) = Φ' (v, 0) := by
+      intro v
+      have hh : HasStrictFDerivAt
+          (fun q : (Fin (1 + 1) → ℝ) × ℝ => (q.1, (0 : ℝ)))
+          ((ContinuousLinearMap.fst ℝ (Fin (1 + 1) → ℝ) ℝ).prod 0) (x, e) :=
+        (ContinuousLinearMap.fst ℝ (Fin (1 + 1) → ℝ) ℝ).hasStrictFDerivAt.prodMk
+          (hasStrictFDerivAt_const 0 (x, e))
+      have hderiv := (HasStrictFDerivAt.comp (x, e) hS hh).hasFDerivAt.fderiv
+      have hfun : (fun q : (Fin (1 + 1) → ℝ) × ℝ =>
+            Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 (q.1, 0)) =
+          Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) 2 := by
+        funext q
+        obtain ⟨x', e'⟩ := q
+        exact (Φ_one_e x' e' 2).symm
+      rw [hfun] at hderiv
+      rw [hderiv]
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply]
+    intro a b hab
+    have hdiff : Φ' (a - b, 0) = 0 := by
+      have h1 : Φ' (a, 0) = Φ' (b, 0) := by
+        rw [← hcomp a, ← hcomp b]; exact hab
+      have h2 : (a - b, (0 : ℝ)) = (a, 0) - (b, 0) := by ext <;> simp
+      rw [h2, map_sub, h1, sub_self]
+    have hle := hA (a - b)
+    rw [hdiff] at hle
+    simp only [norm_zero] at hle
+    have hnorm : ‖a - b‖ = 0 := by
+      by_contra hn
+      have hpos : 0 < c * ‖a - b‖ :=
+        mul_pos hc (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn))
+      linarith
+    exact sub_eq_zero.1 (norm_eq_zero.1 hnorm)
+  have h := unique_all_model (N := 1) (m := 1) (B := fun _ => 1)
+    (π := fun _ => 5 / 2) (n := fun _ => 1) (p := 2) (ē := 1)
+    (by norm_num) (by norm_num) (fun j _ => one_pos) (fun j _ => by norm_num)
+    (by norm_num [Finset.sum_range_one]) (fun j _ => by norm_num) zero_le_one
+    (fun x e hx he0 he1 hz => by
+      simpa using hnd x e hx he0 he1 (by simpa using hz))
+  simpa using h
+
+/-- One zero in the NEGATIVE below: `x = ![1, 4]`. -/
+theorem Φ_NEGATIVE_four :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (![1, 4], 0) = 0 := by
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · norm_num [Φ]
+  · simp only [Φ, Finset.sum_range_one, Finset.Ico_self, Finset.sum_empty,
+      mul_zero, add_zero]
+    norm_num [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
+
+/-- A second zero in the NEGATIVE below: `x = ![1, 1 / 4]`. -/
+theorem Φ_NEGATIVE_quarter :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (![1, 1 / 4], 0) = 0 := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · norm_num [Φ]
+  · simp only [Φ, Finset.Ico_self, Finset.sum_empty,
+      mul_zero, add_zero, FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, Finset.sum_range_zero]
+    norm_num [hsqrt]
+
+/-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`; the elementary hypotheses `hN`, `hB`, `hπ`,
+`hπp`, `hn` and `hē` are retained (`hnd` is not asserted for this
+instance). At `e = 0` both `![1, 4]` and `![1, 1 / 4]` are positive
+zeros, so uniqueness fails. -/
+theorem unique_all_model_hp_drop_NEGATIVE :
+    1 ≤ 1 ∧ (∀ j < 1, (0 : ℝ) < 1) ∧ (∀ j < 1, (0 : ℝ) ≤ 5 / 2) ∧
+      0 < ∑ _j ∈ Finset.range 1, (5 / 2 : ℝ) ∧ (∀ j < 1, 0 < 1) ∧
+      (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin (1 + 1) → ℝ, (∀ i, 0 < x i) →
+        (∀ i, 0 < y i) →
+        Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (x, e) = 0 →
+        Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (y, e) = 0 →
+        x = y := by
+  refine ⟨le_refl 1, fun j _ => one_pos, fun j _ => by norm_num,
+    by norm_num [Finset.sum_range_one], fun j _ => by norm_num, zero_le_one,
+    by norm_num, fun h => ?_⟩
+  have heq := h 0 le_rfl zero_le_one ![1, 4] ![1, 1 / 4]
+    (fun i => by fin_cases i <;> norm_num)
+    (fun i => by fin_cases i <;> norm_num) Φ_NEGATIVE_four Φ_NEGATIVE_quarter
+  have h1 := congrFun heq 1
+  norm_num at h1
+
 end IssuanceContinuation
 
 end
 
 #print axioms IssuanceContinuation.unique_all
 #print axioms IssuanceContinuation.unique_all_model
+#print axioms IssuanceContinuation.unique_all_model_witness
+#print axioms IssuanceContinuation.unique_all_model_hp_drop_NEGATIVE

@@ -411,7 +411,112 @@ theorem unique_N3 {m : ℕ} {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : ℝ} (hp
   unique_of_kernel (N := 3) hp (by norm_num) hB hπ hπp hn hē
     fun _ _ hx he0 _ hz v hv hl => kernel3 hp he0 hB hπ hπp hx hz v hv hl
 
+/-! ## Concrete witness and NEGATIVE for `unique_N3`
+
+One class, patience `1`, weight `9 / 4 + √2`, one household, horizon
+`3` (fixed by the headline), issuance interval `[0, 1]`. The witness
+has `p = 2`; the NEGATIVE has `p = 1 / 2` and issuance `e = 1`, with
+the two positive zeros `![1, 6 + 4√2, 1, 1]` and
+`![1, 1 / 16, (3 - 2√2) / 32, (3 - 2√2) / 32]`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `unique_N3` holds for the
+concrete model, and the headline is applied by name. -/
+theorem unique_N3_witness :
+    ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin 4 → ℝ, (∀ i, 0 < x i) →
+      (∀ i, 0 < y i) →
+      Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+        (fun _ => ((1 : ℕ) : ℝ)) 2 (x, e) = 0 →
+      Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+        (fun _ => ((1 : ℕ) : ℝ)) 2 (y, e) = 0 →
+      x = y :=
+  unique_N3 (m := 1) (B := fun _ => 1) (π := fun _ => 9 / 4 + Real.sqrt 2)
+    (n := fun _ => 1) (p := 2) (ē := 1)
+    (by norm_num) (fun j _ => one_pos)
+    (fun j _ => by linarith [Real.sqrt_nonneg (2 : ℝ)])
+    (by simp only [Finset.sum_range_one];
+      linarith [Real.sqrt_nonneg (2 : ℝ)])
+    (fun j _ => one_pos) (by norm_num)
+
+/-- One zero in the NEGATIVE below: `x = ![1, 6 + 4√2, 1, 1]`, at
+`p = 1 / 2` and issuance `e = 1`. -/
+theorem phi_NEGATIVE_left :
+    Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+      (fun _ => ((1 : ℕ) : ℝ)) (1 / 2) (![1, 6 + 4 * Real.sqrt 2, 1, 1], 1) =
+      0 := by
+  have hs2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hsqrt : (6 + 4 * Real.sqrt 2) ^ ((1 : ℝ) / 2) = 2 + Real.sqrt 2 := by
+    rw [← Real.sqrt_eq_rpow,
+      show (6 + 4 * Real.sqrt 2) = (2 + Real.sqrt 2) ^ 2 by
+        linear_combination -hs2,
+      Real.sqrt_sq (by positivity)]
+  funext i
+  fin_cases i <;>
+    norm_num [Φ, ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, Finset.sum_range_one, hsqrt] <;>
+    field_simp <;> ring_nf <;> norm_num [hs2]
+
+/-- A second zero in the NEGATIVE below:
+`x = ![1, 1 / 16, (3 - 2√2) / 32, (3 - 2√2) / 32]`, at `p = 1 / 2` and
+issuance `e = 1`. -/
+theorem phi_NEGATIVE_right :
+    Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+      (fun _ => ((1 : ℕ) : ℝ)) (1 / 2)
+      (![1, 1 / 16, (3 - 2 * Real.sqrt 2) / 32, (3 - 2 * Real.sqrt 2) / 32],
+        1) = 0 := by
+  have hs2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hlt : Real.sqrt 2 < 3 / 2 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hsqrt1 : (1 / 16 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 4 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 16 : ℝ) = (1 / 4) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hsqrt2 : ((3 - 2 * Real.sqrt 2) / 32) ^ ((1 : ℝ) / 2) =
+      (2 - Real.sqrt 2) / 8 := by
+    rw [← Real.sqrt_eq_rpow,
+      show (3 - 2 * Real.sqrt 2) / 32 = ((2 - Real.sqrt 2) / 8) ^ 2 by
+        linear_combination (-(1 / 64 : ℝ)) * hs2,
+      Real.sqrt_sq (by linarith)]
+  funext i
+  fin_cases i <;>
+    norm_num [Φ, ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, Finset.sum_range_one, hsqrt1, hsqrt2] <;>
+    field_simp <;> ring_nf <;> norm_num [hs2]
+
+/-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`; `hB`, `hπ`, `hπp`, `hn` and `hē` are
+retained. At issuance `e = 1` both `![1, 6 + 4√2, 1, 1]` and
+`![1, 1 / 16, (3 - 2√2) / 32, (3 - 2√2) / 32]` are positive zeros, so
+uniqueness fails. -/
+theorem unique_N3_hp_drop_NEGATIVE :
+    (∀ j < 1, (0 : ℝ) < 1) ∧
+      (∀ j < 1, (0 : ℝ) ≤ 9 / 4 + Real.sqrt 2) ∧
+      0 < ∑ _j ∈ Finset.range 1, (9 / 4 + Real.sqrt 2 : ℝ) ∧
+      (∀ j < 1, 0 < 1) ∧ (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin 4 → ℝ, (∀ i, 0 < x i) →
+        (∀ i, 0 < y i) →
+        Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+          (fun _ => ((1 : ℕ) : ℝ)) (1 / 2) (x, e) = 0 →
+        Φ 3 1 (fun _ => 1) (fun _ => 9 / 4 + Real.sqrt 2)
+          (fun _ => ((1 : ℕ) : ℝ)) (1 / 2) (y, e) = 0 →
+        x = y := by
+  have hlt : Real.sqrt 2 < 3 / 2 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  refine ⟨fun j _ => one_pos,
+    fun j _ => by linarith [Real.sqrt_nonneg (2 : ℝ)],
+    by simp only [Finset.sum_range_one];
+      linarith [Real.sqrt_nonneg (2 : ℝ)],
+    fun j _ => one_pos, zero_le_one, by norm_num, fun h => ?_⟩
+  have heq := h 1 zero_le_one le_rfl ![1, 6 + 4 * Real.sqrt 2, 1, 1]
+    ![1, 1 / 16, (3 - 2 * Real.sqrt 2) / 32, (3 - 2 * Real.sqrt 2) / 32]
+    (fun i => by fin_cases i <;> norm_num <;> linarith [Real.sqrt_nonneg (2 : ℝ)])
+    (fun i => by fin_cases i <;> norm_num <;> linarith)
+    phi_NEGATIVE_left phi_NEGATIVE_right
+  have h1 := congrFun heq 1
+  simp only [Matrix.cons_val_one, Matrix.head_cons] at h1
+  linarith [Real.sqrt_nonneg (2 : ℝ)]
+
 end HorizonThree
 end
 
 #print axioms HorizonThree.unique_N3
+#print axioms HorizonThree.unique_N3_witness
+#print axioms HorizonThree.unique_N3_hp_drop_NEGATIVE

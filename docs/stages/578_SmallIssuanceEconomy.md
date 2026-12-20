@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/SmallIssuanceEconomy.lean`](../../formal/SmallIssuanceEconomy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 6 linter warnings, not errors).
+File: [`formal/SmallIssuanceEconomy.lean`](../../formal/SmallIssuanceEconomy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -42,3 +42,8 @@ One household has patience `1` and weight `5 / 2`.
 The horizon is `1` and issuance is `0`.
 Solutions with `ρ 1 = 4` and `ρ 1 = 1 / 4` both solve the system.
 So uniqueness fails.
+
+Limits: the witnesses are uniqueness statements only; no equilibrium or
+solution path is exhibited, and no explicit `ē`/`cmax` value is computed.
+The NEGATIVE drops `hp` at `p = 1 / 2` in a one-household, horizon-`1`
+system; it does not show `hp` is necessary at other parameters.

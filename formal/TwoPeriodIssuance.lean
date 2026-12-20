@@ -271,8 +271,67 @@ theorem unique_two (π b : H → ℝ) (hπ : ∀ h, 0 ≤ π h) (hb : ∀ h, 0 <
   · exact h12.1
   · exact h12.2
 
+/-! ## Concrete witness and NEGATIVE for `unique_two`
+
+One household, weight `3 / 2`, patience `1`, issuance `e = 1`, horizon
+`2` (fixed by the headline). The witness has `p = 2`; the NEGATIVE has
+`p = 1 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `unique_two` holds for the
+concrete model (`hπ`, `hb`, `hp`, `he` are checked in the proof), and
+the headline is applied by name. -/
+theorem unique_two_witness :
+    ∀ ρ ρ' : ℕ → ℝ,
+      CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) 2 1 ρ →
+      CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) 2 1 ρ' →
+      ∀ k ≤ 2, ρ k = ρ' k :=
+  fun ρ ρ' hf hf' =>
+    unique_two (fun _ : Fin 1 => 3 / 2) (fun _ => 1)
+      (fun _ => by norm_num) (fun _ => one_pos)
+      (p := 2) (e := 1) (by norm_num) zero_le_one ρ ρ' hf hf'
+
+/-- One solution in the NEGATIVE below: the constant path `ρ ≡ 1`. -/
+theorem isFix_NEGATIVE_one :
+    CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1
+      (fun _ => 1) := by
+  refine ⟨rfl, fun k _ => one_pos, fun t ht1 htN => ?_⟩
+  interval_cases t <;>
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ]
+
+/-- A second solution in the NEGATIVE below: `ρ 0 = 1`, `ρ 1 = ρ 2 = 1 / 4`. -/
+theorem isFix_NEGATIVE_quarter :
+    CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1
+      (fun k => if k = 0 then (1 : ℝ) else 1 / 4) := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  refine ⟨rfl, fun k hk => by interval_cases k <;> norm_num, fun t ht1 htN => ?_⟩
+  interval_cases t <;>
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, hsqrt]
+
+/-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`; `hπ`, `hb` and `he` are retained. The paths
+`ρ ≡ 1` and `ρ = (1, 1 / 4, 1 / 4)` both solve the system, so
+uniqueness fails. -/
+theorem unique_two_hp_drop_NEGATIVE :
+    (∀ h : Fin 1, 0 ≤ (fun _ : Fin 1 => (3 / 2 : ℝ)) h) ∧
+      (∀ h : Fin 1, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ ∀ ρ ρ' : ℕ → ℝ,
+        CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1 ρ →
+        CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1 ρ' →
+        ∀ k ≤ 2, ρ k = ρ' k := by
+  refine ⟨fun _ => by norm_num, fun _ => one_pos, zero_le_one, by norm_num,
+    fun h => ?_⟩
+  have h1 := h _ _ isFix_NEGATIVE_one isFix_NEGATIVE_quarter 1 (by norm_num)
+  norm_num at h1
+
 end TwoPeriodIssuance
 
 end
 
 #print axioms TwoPeriodIssuance.unique_two
+#print axioms TwoPeriodIssuance.unique_two_witness
+#print axioms TwoPeriodIssuance.unique_two_hp_drop_NEGATIVE

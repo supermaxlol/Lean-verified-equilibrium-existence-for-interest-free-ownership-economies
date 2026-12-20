@@ -120,11 +120,13 @@ theorem network_equilibrium_composition_witness :
         (fun _ => (2 : ℝ)) j = ∑ g : Fin 1, (fun _ => (1 : ℝ)) g) := by
   have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
   have hPπ : Productive
       (fun j g : Fin 1 => (1 + (0 : ℝ)) * (fun _ _ => (1 / 2 : ℝ)) g j) :=
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
   refine ⟨fun _ _ => by norm_num, hP, by norm_num, hPπ, by norm_num,
     fun _ => by norm_num, fun _ => by norm_num,
     fun g => by norm_num [mulVec, Fin.sum_univ_one], ?_⟩
@@ -157,7 +159,8 @@ theorem network_equilibrium_composition_NEGATIVE :
         1 * (fun _ => (1 : ℝ)) j := by
   refine ⟨fun _ _ => by norm_num,
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩,
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩,
     by norm_num, ?_, by norm_num, fun _ => by norm_num,
     fun _ => by norm_num, fun g => by norm_num [mulVec, Fin.sum_univ_one], ?_⟩
   · rintro ⟨xb, -, hlt⟩

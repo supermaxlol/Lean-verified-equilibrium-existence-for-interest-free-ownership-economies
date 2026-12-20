@@ -76,6 +76,12 @@ theorem withholds_pivotal_composition_witness :
         StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1))
           (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
   refine ⟨by norm_num, by norm_num, ?_⟩
+  have e : Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false =
+      @Function.update (Fin 1) (fun _ => Bool)
+        (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 1 => true) 0 false := by
+    funext x
+    by_cases hx : x = 0 <;> simp [Function.update, hx]
+  rw [e]
   exact withholds_pivotal_composition (A := Fin 1) (v := 1) (d := 3) (R := 1) (S := 1)
     (g := -1) (by norm_num) (by norm_num) (0 : Fin 1)
 

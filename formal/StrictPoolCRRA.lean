@@ -107,6 +107,87 @@ theorem vc_foreseen_crra {Hh : Type*} [Fintype Hh] [Nonempty Hh] {w : Hh → ℝ
       (fun k τ _ => (hg k τ).1)
     exact ⟨τ, hτ, he⟩
 
+/-! ## Concrete witness and NEGATIVE
+
+Two states with weights `1`, own income `1` in both states and pooled
+income `![1, 2]`, so the difference condition holds in state `1`.
+The witness has curvature `δ = 1` and one household of weight `1`;
+the NEGATIVE has `δ = -2`, dropping `hδ : -1 < δ`, where the pooling
+value is strictly convex instead of strictly concave. -/
+
+/-- Non-vacuity witness. Every hypothesis of `vc_strict_crra` and of
+`vc_foreseen_crra` holds for the concrete model, and both headlines
+are applied by name. -/
+theorem vc_foreseen_crra_witness :
+    StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
+        (VC 1 (fun _ => 1) (fun _ => 1) ![1, 2]) ∧
+      ∃ f : Fin 1 → ℝ → ℝ,
+        (∀ k τ, f k τ ∈ Icc (0 : ℝ) 1 ∧
+          ∀ x ∈ Icc (0 : ℝ) 1,
+            VC 1 (fun _ => 1) (fun _ => 1) ![1, 2] x ≤
+              VC 1 (fun _ => 1) (fun _ => 1) ![1, 2] (f k τ)) ∧
+        ∃ τ ∈ Icc (0 : ℝ) 1, ForeseenFixed.lmed (fun _ => 1) (fun k => f k τ) = τ :=
+  ⟨vc_strict_crra (Sx := Fin 2) (δ := 1) (p := fun _ => 1) (a := fun _ => 1)
+      (Y := ![1, 2]) (by norm_num) (fun s => zero_le_one) (fun s => one_pos)
+      (fun s => by fin_cases s <;> norm_num)
+      ⟨1, one_pos, by norm_num⟩,
+    vc_foreseen_crra (Sx := Fin 2) (Hh := Fin 1) (w := fun _ => 1)
+      (δ := fun _ => 1) (π := fun _ _ => 1) (y := fun _ _ => 1)
+      (y' := fun _ => ![1, 2])
+      (fun k => zero_le_one) (by simp) (fun k => by norm_num)
+      (fun h s => zero_le_one) (fun h s => one_pos)
+      (fun h s => by fin_cases s <;> norm_num)
+      (fun h => ⟨1, one_pos, by norm_num⟩)⟩
+
+/-- At `δ = -2` the utility is `w ^ 2 / 2` on positive incomes. -/
+theorem ut_neg_two {w : ℝ} (hw : 0 < w) : ut (-2) w = w ^ 2 / 2 := by
+  rw [ut_ne (by norm_num : (-2 : ℝ) ≠ 0), CrraOverlap.pw_rpow _ hw]
+  simp only [neg_neg, Real.rpow_two]
+  ring
+
+/-- At `δ = -2` the concrete pooling value is `1 / 2 + (1 + t) ^ 2 / 2`. -/
+theorem vc_neg_two (t : ℝ) (ht : 0 ≤ t) :
+    VC (-2) (fun _ => 1) (fun _ => 1) ![1, 2] t = 1 / 2 + (1 + t) ^ 2 / 2 := by
+  have h0 : PoolVote.after (fun _ => 1) ![1, 2] t 0 = 1 := by
+    unfold PoolVote.after
+    simp only [Matrix.cons_val_zero]
+    ring
+  have h1 : PoolVote.after (fun _ => 1) ![1, 2] t 1 = 1 + t := by
+    unfold PoolVote.after
+    simp only [Matrix.cons_val_one, Matrix.head_cons]
+    ring
+  unfold VC
+  rw [Fin.sum_univ_two, h0, h1, ut_neg_two one_pos,
+    ut_neg_two (by linarith : (0 : ℝ) < 1 + t)]
+  ring
+
+/-- NEGATIVE. The same states, weights and incomes with the named
+hypothesis `hδ : -1 < δ` dropped and `δ = -2`; the weight,
+own-income, pooled-income and difference hypotheses of
+`vc_strict_crra` are retained. The pooling value is
+`1 / 2 + (1 + t) ^ 2 / 2`, strictly convex, so strict concavity
+fails: at `t = 0, 1` the midpoint value `13 / 8` is below the average
+`7 / 4` of the endpoint values. -/
+theorem vc_strict_crra_hδ_drop_NEGATIVE :
+    (∀ s : Fin 2, (0 : ℝ) ≤ 1) ∧ (∀ s : Fin 2, (0 : ℝ) < 1) ∧
+      (∀ s : Fin 2, (0 : ℝ) < ![1, 2] s) ∧
+      (∃ s : Fin 2, (0 : ℝ) < 1 ∧ (1 : ℝ) ≠ ![1, 2] s) ∧
+      ¬ (-1 : ℝ) < -2 ∧
+      ¬ StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
+          (VC (-2) (fun _ => 1) (fun _ => 1) ![1, 2]) := by
+  refine ⟨fun s => zero_le_one, fun s => one_pos,
+    fun s => by fin_cases s <;> norm_num, ⟨1, one_pos, by norm_num⟩,
+    by norm_num, fun hsc => ?_⟩
+  have h := hsc.2 (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 by norm_num [mem_Icc])
+    (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 by norm_num [mem_Icc])
+    (by norm_num) (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num) (by norm_num)
+  simp only [smul_eq_mul] at h
+  norm_num only [mul_zero, mul_one, zero_add] at h
+  rw [vc_neg_two 0 le_rfl, vc_neg_two 1 zero_le_one,
+    vc_neg_two (1 / 2) (by norm_num)] at h
+  norm_num at h
+
 end StrictPoolCRRA
 
 end
@@ -114,3 +195,5 @@ end
 #print axioms StrictPoolCRRA.ut_strict
 #print axioms StrictPoolCRRA.vc_strict_crra
 #print axioms StrictPoolCRRA.vc_foreseen_crra
+#print axioms StrictPoolCRRA.vc_foreseen_crra_witness
+#print axioms StrictPoolCRRA.vc_strict_crra_hδ_drop_NEGATIVE

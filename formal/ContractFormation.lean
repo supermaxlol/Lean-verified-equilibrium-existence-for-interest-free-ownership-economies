@@ -133,7 +133,7 @@ theorem forms_escrow_composition_witness :
   · exact forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
       (by norm_num)
   · exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1)
-  · obtain ⟨hconsent, hstep⟩ := forms_escrow_composition
+  · obtain ⟨_hconsent, hstep⟩ := forms_escrow_composition
       (⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩ :
         IntegerEscrow.Terms (Fin 1))
       (fun _ _ _ => True) (fun _ _ _ => True)
@@ -145,7 +145,7 @@ theorem forms_escrow_composition_witness :
       (by exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1))
       (forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
         (by norm_num))
-    exact ⟨by simpa using hconsent, hstep⟩
+    exact ⟨by simp, hstep⟩
 
 /-- NEGATIVE for `forms_escrow_composition`: dropping the named hypothesis
 `hf` (`Forms o a`) breaks the consent conclusion in the same model: the payer

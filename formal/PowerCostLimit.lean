@@ -260,7 +260,7 @@ theorem share_tendsto_NEGATIVE :
     obtain ⟨s, hs, hih⟩ := hsc t
     rw [hih]
     unfold x
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
     field_simp [hs.ne']
     ring
   intro h

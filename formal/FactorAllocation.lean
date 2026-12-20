@@ -113,11 +113,11 @@ theorem factor_optimal_composition_witness :
         EnergyAllocation.value ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) y ≤
           EnergyAllocation.value ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) x) := by
   refine ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num,
-    by simp [Fin.sum_univ_one], by norm_num, fun _ => by norm_num, by norm_num, ?_⟩
+    by simp, by norm_num, fun _ => by norm_num, by norm_num, ?_⟩
   exact factor_optimal_composition (I := Fin 1) (α := fun _ => (1 : ℝ)) (p := fun _ => (1 : ℝ))
     (f := fun _ => (1 : ℝ)) (cap := fun _ => (1 : ℝ)) (v := fun _ => (1 : ℝ))
     (B := 1) (E := 1) (fun _ => by norm_num) (fun _ => by norm_num)
-    (fun _ => by norm_num) (by simp [Fin.sum_univ_one]) (by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num) (by simp) (by norm_num) (fun _ => by norm_num)
     (by norm_num)
 
 /-- NEGATIVE for `factor_optimal_composition`: dropping the named hypothesis

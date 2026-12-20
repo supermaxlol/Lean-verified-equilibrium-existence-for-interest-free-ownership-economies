@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/PairEqualisation.lean`](../../formal/PairEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 18 clean audits, no sorryAx; 5 linter warnings, not errors).
+File: [`formal/PairEqualisation.lean`](../../formal/PairEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 20 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -37,3 +37,21 @@ Between the two thresholds the dynamics are bistable: a near-uniform start conve
 with a lead converges to the leader share. Examples of the leader share: n = 3, lam = 0.4: 0.654;
 n = 4, lam = 0.4: 0.754; n = 6, lam = 0.2: 0.788; n = 10, lam = 0.1: 0.824; n = 3, lam = 0.8: 0.726.
 So for n ≥ 3 the global equalisation boundary is r_leader (OPEN in closed form).
+
+## Witness and NEGATIVE
+
+Witness: `power_share_tendsto_witness`.
+Mixed payout weight `lam = 1 / 2`, cost scale `b = 1`, cost exponent
+`r = 1` (below the boundary: `1 / 2 < 3 / 2`), start `![1, 2]`.
+Every hypothesis of `power_share_tendsto` is checked, and the headline
+is applied by name; both shares tend to `1 / 2`.
+
+NEGATIVE: `power_share_tendsto_hcond_drop_NEGATIVE`.
+The same `b = 1` and `lam = 1 / 2` with `r = 4`, dropping the named
+hypothesis `hcond : r * (1 - lam) < 1 + lam` (`2 > 3 / 2`); `hb`,
+`hr`, `hl0` and `hl1` are retained.
+By `power_not_equalise` some positive start has larger share not
+tending to `1 / 2`.
+
+Limits: the knife-edge `r (1 - lam) = 1 + lam` is not covered here
+(stage 588), and the `n ≥ 3` boundary above stays OPEN in closed form.

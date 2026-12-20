@@ -252,12 +252,12 @@ theorem leader_share_tendsto_one_NEGATIVE :
     fin_cases k <;> norm_num
   have hshare : ∀ t, x ((pstep 1 2)^[t] (![3, 3] : Fin 2 → ℝ)) 1 = 1 / 2 := by
     intro t
-    have heq := tie_stays hpos (by norm_num) (by norm_num)
+    have heq := tie_stays (b := (1 : ℝ)) (r := (2 : ℝ)) hpos (by norm_num) (by norm_num)
       (show (![3, 3] : Fin 2 → ℝ) 0 = (![3, 3] : Fin 2 → ℝ) 1 by norm_num) t
-    have hp := pos_iter hpos (by norm_num : (0 : ℝ) < 1) t 1
+    have hp := pos_iter (b := (1 : ℝ)) (r := (2 : ℝ)) hpos (by norm_num) t 1
     unfold x
-    rw [Fin.sum_univ_two, heq]
-    field_simp
+    rw [Fin.sum_univ_two, heq, div_eq_iff (add_pos hp hp).ne']
+    ring
   refine ⟨hpos, by norm_num, by norm_num, fun h => by
       have := h 0 (by norm_num); norm_num at this, fun hT => ?_⟩
   have hconst : Tendsto (fun _ : ℕ => (1 / 2 : ℝ)) atTop (𝓝 1) :=

@@ -130,14 +130,18 @@ theorem witnessU_mono : ∀ x y : Fin 2 → ℝ, ∀ m m' : ℝ, (∀ s, x s ≤
   intro x y m m' hxy hm hlt
   simp only [witnessU]
   rcases hlt with ⟨s, hs⟩ | hs
-  · fin_cases s <;> linarith [hxy 0, hxy 1]
+  · have hs01 : s = 0 ∨ s = 1 := by
+      fin_cases s
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    rcases hs01 with rfl | rfl <;> linarith [hxy 0, hxy 1]
   · linarith [hxy 0, hxy 1]
 
 theorem witness_opt : Opt witnessR ![1 / 2, 1 / 3, 5 / 6] 1 0 witnessU := by
   refine ⟨?_, witnessU_mono, ?_⟩
-  · simp [cost, Fin.sum_univ_three]
+  · simp [cost]
   · intro v hv
-    simp only [witnessU, cost, pay, witnessR, Fin.sum_univ_two, Fin.sum_univ_three] at hv ⊢
+    simp only [witnessU, cost, pay, witnessR, Fin.sum_univ_three] at hv ⊢
     norm_num at hv ⊢
     linarith
 
@@ -161,7 +165,7 @@ theorem prices_from_optimum_NEGATIVE :
           ≤ witnessU (pay witnessR 0) (1 - cost ![1 / 2, 1 / 3, 2] 0)) ∧
       ¬ ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
         ∀ j, (![1 / 2, 1 / 3, 2] : Fin 3 → ℝ) j = ∑ s, p s * witnessR s j := by
-  refine ⟨by simp [cost, Fin.sum_univ_three], ?_, ?_⟩
+  refine ⟨by simp [cost], ?_, ?_⟩
   · intro hbest
     have h := hbest ![0, 0, -1] (by norm_num [cost, Fin.sum_univ_three])
     norm_num [witnessU, cost, pay, witnessR, Fin.sum_univ_two, Fin.sum_univ_three] at h

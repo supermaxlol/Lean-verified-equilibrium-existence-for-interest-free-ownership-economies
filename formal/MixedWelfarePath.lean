@@ -153,9 +153,8 @@ theorem welfare_limit_NEGATIVE :
     apply ne_of_gt
     have hD : D (Fin 2) 1 1 0 = 1 := by norm_num [D]
     rw [hD]
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      mul_one]
-    linarith [Nat.cast_nonneg s]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, mul_one]
+    linarith [Nat.cast_nonneg (α := ℝ) s]
   have heq : (fun t => msurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]))
       = fun _ => (11 : ℝ) / 16 := by
     funext t

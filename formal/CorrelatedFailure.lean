@@ -220,6 +220,86 @@ theorem aggregate_discount {p : S → ℝ} {W m : ℝ} {X : J → S → ℝ} (hp
   rw [sum_price hp1 hW hc hr]
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `optimal`
+
+Two states with probabilities `![1 / 2, 1 / 2]`, two projects
+`![![0, 1], ![0, 2]]` failing together in state `0` (aggregate payoff
+`![0, 3]`), wealth `W = 8 / 5` and clearing cash `m = 1`, so the
+prices are `![1 / 5, 2 / 5]`. The NEGATIVE keeps the same model and
+prices and drops `ha`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `optimal` holds for the
+concrete model (`hp`, `hp1`, `hW`, `hc`, `hr : phi … 1 = 0` and
+`ha`, final wealth `![6 / 5, 16 / 5]` from holding `![2, 0]`, are
+checked in the proof), and the headline is applied by name: holding
+`![2, 0]` is no better than holding one share of every project. -/
+theorem optimal_witness :
+    U ![1 / 2, 1 / 2] (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+        ![![0, 1], ![0, 2]] ![2, 0]
+      ≤ U ![1 / 2, 1 / 2] (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+        ![![0, 1], ![0, 2]] (fun _ => 1) := by
+  apply optimal
+  · intro s
+    fin_cases s <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · norm_num
+  · intro s
+    fin_cases s <;> norm_num [D, Fin.sum_univ_two]
+  · norm_num [phi, D, Fin.sum_univ_two]
+  · intro s
+    fin_cases s <;> norm_num [wealth, price, D, Fin.sum_univ_two]
+
+/-- NEGATIVE. The same model and prices with the named hypothesis
+`ha : ∀ s, 0 < wealth W (price p W X m) X a s` dropped for the
+holding `![10, 10]`; `hp`, `hp1`, `hW`, `hc` and `hr` are retained.
+Final wealth is `![-22 / 5, 128 / 5]`, so `ha` indeed fails, and
+since `Real.log` of a negative number is the log of its absolute
+value, the formal utility of `![10, 10]` exceeds that of one share of
+every project: the optimality conclusion fails without `ha`. -/
+theorem optimal_ha_drop_NEGATIVE :
+    (∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) = 1 ∧
+      (0 : ℝ) < 8 / 5 ∧
+      (∀ s, 0 < 1 + D (![![0, 1], ![0, 2]] : Fin 2 → Fin 2 → ℝ) s) ∧
+      phi ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1 = 0 ∧
+      ¬ (∀ s, 0 < wealth (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10] s) ∧
+      ¬ U ![1 / 2, 1 / 2] (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10]
+        ≤ U ![1 / 2, 1 / 2] (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] (fun _ => 1) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two],
+    by norm_num, fun s => by fin_cases s <;> norm_num [D, Fin.sum_univ_two],
+    by norm_num [phi, D, Fin.sum_univ_two], fun ha => ?_, fun hle => ?_⟩
+  · have h := ha 0
+    norm_num [wealth, price, D, Fin.sum_univ_two] at h
+  · have hL : Real.log 2
+        < U ![1 / 2, 1 / 2] (8 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10] := by
+      have e : U ![1 / 2, 1 / 2] (8 / 5)
+            (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+            ![![0, 1], ![0, 2]] ![10, 10]
+          = (1 / 2) * Real.log (22 / 5) + (1 / 2) * Real.log (128 / 5) := by
+        norm_num [U, wealth, price, D, Fin.sum_univ_two, Real.log_neg_eq_log]
+      rw [e]
+      have h1 : Real.log 2 < Real.log (22 / 5) :=
+        Real.log_lt_log (by norm_num) (by norm_num)
+      have h2 : Real.log 2 < Real.log (128 / 5) :=
+        Real.log_lt_log (by norm_num) (by norm_num)
+      linarith
+    have hR : U ![1 / 2, 1 / 2] (8 / 5)
+          (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] (fun _ => 1) = Real.log 2 := by
+      have e : U ![1 / 2, 1 / 2] (8 / 5)
+            (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+            ![![0, 1], ![0, 2]] (fun _ => 1)
+          = (1 / 2) * Real.log 1 + (1 / 2) * Real.log 4 := by
+        norm_num [U, wealth, price, D, Fin.sum_univ_two]
+      rw [e, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+      norm_num
+    rw [hR] at hle
+    linarith
+
 end CorrelatedFailure
 
 end
@@ -229,3 +309,5 @@ end
 #print axioms CorrelatedFailure.optimal
 #print axioms CorrelatedFailure.price_cov
 #print axioms CorrelatedFailure.aggregate_discount
+#print axioms CorrelatedFailure.optimal_witness
+#print axioms CorrelatedFailure.optimal_ha_drop_NEGATIVE

@@ -523,7 +523,7 @@ theorem share_tendsto_NEGATIVE :
     intro t
     induction t with
     | zero => rfl
-    | succ t ih => rw [Function.iterate_succ_apply', hstep]; exact ih
+    | succ t ih => rw [Function.iterate_succ_apply', ih, hstep]
   have hshare : x (![1, 3] : Fin 2 → ℝ) 0 = 1 / 4 := by
     unfold x; norm_num [Fin.sum_univ_two]
   refine ⟨by norm_num, by norm_num, by norm_num, fun h => by

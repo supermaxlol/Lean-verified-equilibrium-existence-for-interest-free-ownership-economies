@@ -583,6 +583,50 @@ theorem power_not_equalise {b r : ℝ} (hb : 0 < b) (hr : 0 ≤ r) (hl0 : 0 < la
   rw [div_le_iff₀ (by linarith)] at this
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `power_share_tendsto`
+
+Mixed payout weight `lam = 1 / 2` and cost scale `b = 1`. The witness
+has cost exponent `r = 1`, below the boundary
+(`r * (1 - lam) = 1 / 2 < 3 / 2 = 1 + lam`), from the start
+`![1, 2]`. The NEGATIVE has `r = 4`, dropping the named hypothesis
+`hcond : r * (1 - lam) < 1 + lam` (`4 * (1 - 1 / 2) = 2 > 3 / 2`);
+above the boundary `power_not_equalise` gives a start whose larger
+share does not tend to `1 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_share_tendsto`
+holds for `b = 1`, `r = 1`, `lam = 1 / 2` and the start `![1, 2]`,
+and the headline is applied by name. -/
+theorem power_share_tendsto_witness :
+    Tendsto (fun t => x ((gstep (fun k => (1 * k) ^ (1 : ℝ)) (1 / 2))^[t]
+        ![1, 2]) 0) atTop (𝓝 (1 / 2)) ∧
+      Tendsto (fun t => x ((gstep (fun k => (1 * k) ^ (1 : ℝ)) (1 / 2))^[t]
+        ![1, 2]) 1) atTop (𝓝 (1 / 2)) :=
+  power_share_tendsto (b := 1) (r := 1) (lam := 1 / 2) (u := ![1, 2])
+    one_pos zero_le_one (by norm_num) (by norm_num) (by norm_num)
+    (fun k => by fin_cases k <;> norm_num)
+
+/-- NEGATIVE. The same `b = 1` and `lam = 1 / 2` with the named
+hypothesis `hcond : r * (1 - lam) < 1 + lam` dropped and `r = 4`;
+`hb`, `hr`, `hl0` and `hl1` are retained. Some positive start has
+larger share not tending to `1 / 2`, by `power_not_equalise`. -/
+theorem power_share_tendsto_hcond_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 4 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      ¬ (4 : ℝ) * (1 - 1 / 2) < 1 + 1 / 2 ∧
+      ∃ u : Fin 2 → ℝ, (∀ k, 0 < u k) ∧
+        ¬ Tendsto (fun t => x ((gstep (fun k => (1 * k) ^ (4 : ℝ)) (1 / 2))^[t]
+            u) 1) atTop (𝓝 (1 / 2)) := by
+  obtain ⟨ρ, hρ1, htrap⟩ := power_not_equalise (b := 1) (r := 4)
+    (lam := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+  have hpos : ∀ k, 0 < ![1, ρ] k := fun k => by
+    fin_cases k <;>
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons] <;> linarith
+  refine ⟨one_pos, by norm_num, by norm_num, by norm_num, by norm_num,
+    ![1, ρ], hpos, htrap ![1, ρ] hpos ?_⟩
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  linarith
+
 end PairEqualisation
 
 end
@@ -605,3 +649,5 @@ end
 #print axioms PairEqualisation.trap_invariant
 #print axioms PairEqualisation.power_trap_share
 #print axioms PairEqualisation.power_not_equalise
+#print axioms PairEqualisation.power_share_tendsto_witness
+#print axioms PairEqualisation.power_share_tendsto_hcond_drop_NEGATIVE

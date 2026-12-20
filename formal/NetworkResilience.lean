@@ -112,14 +112,15 @@ theorem output_mono_demand_composition_witness :
       mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (2 : ℝ)) g + (fun _ => (1 : ℝ)) g) ∧
     (∀ g : Fin 1, (fun _ => (4 : ℝ)) g =
       mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (4 : ℝ)) g + (fun _ => (2 : ℝ)) g) ∧
-    (∀ k, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
-    (∀ k, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
     0 < (fun _ => (1 : ℝ)) 0 ∧
     ((fun _ => (2 : ℝ)) 0 ≤ (fun _ => (4 : ℝ)) 0 ∧
-      ∀ k, 0 < DebtCascade.pO (fun _ => (1 : ℝ)) (fun _ => (1 / 2 : ℝ)) (k + 1)) := by
+      ∀ k : ℕ, 0 < DebtCascade.pO (fun _ => (1 : ℝ)) (fun _ => (1 / 2 : ℝ)) (k + 1)) := by
   have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
   refine ⟨fun _ _ => by norm_num, hP, fun _ => by norm_num,
     fun g => by norm_num [mulVec, Fin.sum_univ_one],
     fun g => by norm_num [mulVec, Fin.sum_univ_one],
@@ -145,13 +146,14 @@ theorem output_mono_demand_composition_NEGATIVE :
       mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (4 : ℝ)) g + (fun _ => (2 : ℝ)) g) ∧
     (∀ g : Fin 1, (fun _ => (2 : ℝ)) g =
       mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (2 : ℝ)) g + (fun _ => (1 : ℝ)) g) ∧
-    (∀ k, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
-    (∀ k, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
     0 < (fun _ => (1 : ℝ)) 0 ∧
     ¬ (fun _ => (4 : ℝ)) 0 ≤ (fun _ => (2 : ℝ)) 0 := by
   refine ⟨fun _ _ => by norm_num,
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩,
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩,
     fun h => by have h0 := h 0; norm_num at h0,
     fun g => by norm_num [mulVec, Fin.sum_univ_one],
     fun g => by norm_num [mulVec, Fin.sum_univ_one],

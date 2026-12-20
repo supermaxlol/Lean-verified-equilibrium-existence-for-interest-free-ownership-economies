@@ -141,7 +141,7 @@ theorem value_incomplete_composition_witness :
   have hγ : ∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i := fun _ => by norm_num
   have hu : ∀ i : Fin 1, ∀ c : ℝ, 0 < c →
       HasDerivAt ((fun _ => Real.log) i) (c ^ (-(fun _ => (1 : ℝ)) i)) c :=
-    fun _ c hc => by simpa using Real.hasDerivAt_log hc.ne'
+    fun _ c hc => by simpa [Real.rpow_neg_one] using Real.hasDerivAt_log hc.ne'
   have he : ∀ i s : Fin 1, 0 < IncompleteNegishi.pay
       ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ)
       (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) s :=

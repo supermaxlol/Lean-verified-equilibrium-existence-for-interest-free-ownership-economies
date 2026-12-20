@@ -182,8 +182,8 @@ theorem nav_persist_witness :
     (∃ L, 0 ≤ L ∧ ∀ i, Filter.Tendsto
         (fun t => share ![3, 1] ![1, 1] (S (p 2 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4
           (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) i)
-        Filter.atTop (nhds ((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
-          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j))) ∧
+        Filter.atTop (nhds (((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j)))) ∧
       Filter.Tendsto (fun t => share ![3, 1] ![1, 1]
           (S (p 1 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4 (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) 0)
         Filter.atTop (nhds (1 / 2)) := by
@@ -192,7 +192,9 @@ theorem nav_persist_witness :
     (by norm_num)
   have h2 := nav_wash_out (u0 := ![3, 1]) (c := ![1, 1]) (V0 := 4)
     (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) (by norm_num) 0
-  norm_num [Fin.sum_univ_two] at h2
+  have hlim : (![1, 1] : Fin 2 → ℝ) 0 / ∑ k, (![1, 1] : Fin 2 → ℝ) k = 1 / 2 := by
+    norm_num [Fin.sum_univ_two]
+  rw [hlim] at h2
   exact ⟨h1, h2⟩
 
 /-- NEGATIVE: same initial units, contributions and value, but dropping the
@@ -204,13 +206,12 @@ theorem nav_persist_NEGATIVE :
     ¬ ∃ L, 0 ≤ L ∧ ∀ i, Filter.Tendsto
         (fun t => share ![3, 1] ![1, 1] (S (p 1 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4
           (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) i)
-        Filter.atTop (nhds ((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
-          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j)) := by
+        Filter.atTop (nhds (((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j))) := by
   refine ⟨by norm_num, ?_⟩
   rintro ⟨L, hL, h⟩
   have hw := nav_wash_out (u0 := ![3, 1]) (c := ![1, 1]) (V0 := 4)
     (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) (by norm_num) 0
-  norm_num [Fin.sum_univ_two] at hw
   have heq := tendsto_nhds_unique (h 0) hw
   have hden : (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j) ≠ 0 := by
     norm_num [Fin.sum_univ_two]

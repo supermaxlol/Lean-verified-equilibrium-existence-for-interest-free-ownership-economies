@@ -303,7 +303,7 @@ theorem frechet_link_NEGATIVE :
       ring
     rw [heq1] at h1d
     have ha : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ)) (1 / 2) 0 := by
-      have h := ((hasDerivAt_id (0 : ℝ)).add_const 1).rpow_const
+      have h := ((hasDerivAt_id (0 : ℝ)).add_const 1).rpow_const (p := (1 / 2 : ℝ))
         (Or.inl (by norm_num : (0 : ℝ) + 1 ≠ 0))
       convert h using 1 <;> norm_num
     have hb : HasDerivAt (fun s : ℝ => 2 * (1 + s) / (2 + s)) (1 / 2) 0 := by

@@ -1,6 +1,6 @@
 # Stage 550: ForeseenFixed
 
-File: [`formal/ForeseenFixed.lean`](../../formal/ForeseenFixed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
+File: [`formal/ForeseenFixed.lean`](../../formal/ForeseenFixed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 5 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 

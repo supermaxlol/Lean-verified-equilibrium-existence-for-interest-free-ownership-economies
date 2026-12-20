@@ -164,6 +164,120 @@ theorem ae_unbounded {f : Sx → ℝ} {ω : ℕ → Ω → Sx} (hm : ∀ i, Meas
   obtain ⟨n, hn⟩ := hx k
   exact ⟨n, lt_trans hk hn⟩
 
+/-! ## Concrete witness and NEGATIVE for `ae_unbounded`
+
+The fair-coin model of stage 563 (`KnifeSpread.witnessμ` on paths
+`ℕ → Fin 2`), one-period log ratio `f = ![0, 1]`, state `s = 1`. The
+witness reads coordinate `i` at period `i`
+(`KnifeSpread.witnessω`); the NEGATIVE reads coordinate `0` at every
+period (`KnifeSpread.corrω`). -/
+
+/-- Non-vacuity witness. Every hypothesis of `ae_unbounded` holds for
+the concrete model (`hm`, `hind`, `hid`, `hfs : ![0, 1] 1 ≠ 0` and
+`hps : 0 < witnessμ (witnessω 0 ⁻¹' {1})`, the last since that
+probability is `1 / 2`, are checked in the proof), and the headline is
+applied by name: almost every fair-coin path leaves every bounded band. -/
+theorem ae_unbounded_witness :
+    ∀ᵐ x ∂KnifeSpread.witnessμ, ∀ B : ℝ,
+      ∃ n, B < |psum (![0, 1] : Fin 2 → ℝ) KnifeSpread.witnessω n x| := by
+  have hind : iIndepFun KnifeSpread.witnessω KnifeSpread.witnessμ := by
+    unfold KnifeSpread.witnessω KnifeSpread.witnessμ
+    exact ProbabilityTheory.iIndepFun_infinitePi (X := fun _ : ℕ => id)
+      (fun _ => measurable_id)
+  have hps : 0 < KnifeSpread.witnessμ (KnifeSpread.witnessω 0 ⁻¹' {1}) := by
+    have hprob : KnifeSpread.witnessμ (KnifeSpread.witnessω 0 ⁻¹' {1}) = 1 / 2 := by
+      rw [← MeasureTheory.Measure.map_apply (KnifeSpread.witnessω_measurable 0)
+        (measurableSet_singleton 1)]
+      show MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x 0)
+          KnifeSpread.witnessμ {1} = 1 / 2
+      unfold KnifeSpread.witnessμ
+      rw [MeasureTheory.Measure.infinitePi_map_eval,
+        MeasureTheory.Measure.uniformOfFinset_apply_singleton]
+      simp [one_div]
+    rw [hprob]
+    exact ENNReal.half_pos one_ne_zero
+  exact ae_unbounded (f := ![0, 1]) (ω := KnifeSpread.witnessω)
+    (μ := KnifeSpread.witnessμ) (s := 1) KnifeSpread.witnessω_measurable
+    hind KnifeSpread.witnessω_ident (by norm_num) hps
+
+/-- NEGATIVE. The same model with the named hypothesis
+`hind : iIndepFun ω μ` dropped and perfectly correlated periods
+`corrω`; `hm`, `hid`, `hfs` and `hps` are retained. Independence
+indeed fails: a block of two `1`s is just the event `x 0 = 1`, of
+probability `1 / 2`, not `(1 / 2) ^ 2` as `block_prob` would give.
+And the conclusion fails: on the paths with `x 0 = 0`, of probability
+`1 / 2`, every partial sum is `0`, so almost-everywhere unboundedness
+is false. -/
+theorem ae_unbounded_hind_drop_NEGATIVE :
+    (∀ i, Measurable (KnifeSpread.corrω i)) ∧
+      (∀ i, IdentDistrib (KnifeSpread.corrω i) (KnifeSpread.corrω 0)
+        KnifeSpread.witnessμ KnifeSpread.witnessμ) ∧
+      (![0, 1] : Fin 2 → ℝ) 1 ≠ 0 ∧
+      0 < KnifeSpread.witnessμ (KnifeSpread.corrω 0 ⁻¹' {1}) ∧
+      ¬ iIndepFun KnifeSpread.corrω KnifeSpread.witnessμ ∧
+      ¬ ∀ᵐ x ∂KnifeSpread.witnessμ, ∀ B : ℝ,
+        ∃ n, B < |psum (![0, 1] : Fin 2 → ℝ) KnifeSpread.corrω n x| := by
+  have hm : ∀ i, Measurable (KnifeSpread.corrω i) :=
+    fun _ => measurable_pi_apply 0
+  have hid : ∀ i, IdentDistrib (KnifeSpread.corrω i) (KnifeSpread.corrω 0)
+      KnifeSpread.witnessμ KnifeSpread.witnessμ :=
+    fun _ => IdentDistrib.refl (measurable_pi_apply 0).aemeasurable
+  have hprob : ∀ s : Fin 2,
+      KnifeSpread.witnessμ ((fun x : ℕ → Fin 2 => x 0) ⁻¹' {s}) = 1 / 2 := by
+    intro s
+    rw [← MeasureTheory.Measure.map_apply (measurable_pi_apply 0)
+      (measurableSet_singleton s)]
+    unfold KnifeSpread.witnessμ
+    rw [MeasureTheory.Measure.infinitePi_map_eval,
+      MeasureTheory.Measure.uniformOfFinset_apply_singleton]
+    simp [one_div]
+  have hprob1 : KnifeSpread.witnessμ (KnifeSpread.corrω 0 ⁻¹' {1}) = 1 / 2 :=
+    hprob 1
+  refine ⟨hm, hid, by norm_num,
+    by rw [hprob1]; exact ENNReal.half_pos one_ne_zero, fun hind => ?_,
+    fun hcon => ?_⟩
+  · have hblock := block_prob (ω := KnifeSpread.corrω)
+      (μ := KnifeSpread.witnessμ) hind hid 1 2 0
+    have hblockset : blockE KnifeSpread.corrω 1 2 0
+        = KnifeSpread.corrω 0 ⁻¹' {1} := by
+      ext x
+      simp only [blockE, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
+      constructor
+      · intro hx
+        exact hx 0 (by norm_num)
+      · intro hx r _
+        exact hx
+    rw [hblockset, hprob1] at hblock
+    have h2 := congrArg ENNReal.toReal hblock
+    simp only [ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_one,
+      ENNReal.toReal_ofNat] at h2
+    norm_num at h2
+  · have hnull : KnifeSpread.witnessμ
+        {x | ¬ ∀ B : ℝ, ∃ n, B < |psum (![0, 1] : Fin 2 → ℝ)
+          KnifeSpread.corrω n x|} = 0 :=
+      MeasureTheory.ae_iff.mp hcon
+    have hsub : {x : ℕ → Fin 2 | x 0 = 0} ⊆
+        {x | ¬ ∀ B : ℝ, ∃ n, B < |psum (![0, 1] : Fin 2 → ℝ)
+          KnifeSpread.corrω n x|} := by
+      intro x hx hB
+      obtain ⟨n, hn⟩ := hB 0
+      have hx0 : x 0 = 0 := hx
+      have hpsum : psum (![0, 1] : Fin 2 → ℝ) KnifeSpread.corrω n x = 0 := by
+        simp [psum, KnifeSpread.corrω, hx0]
+      rw [hpsum] at hn
+      norm_num at hn
+    have hle := measure_mono hsub
+    rw [hnull] at hle
+    have hprob0 : KnifeSpread.witnessμ {x : ℕ → Fin 2 | x 0 = 0} = 1 / 2 := by
+      have hset : {x : ℕ → Fin 2 | x 0 = 0}
+          = (fun x : ℕ → Fin 2 => x 0) ⁻¹' {0} := by
+        ext x
+        simp
+      rw [hset]
+      exact hprob 0
+    rw [hprob0] at hle
+    exact (not_le.mpr (ENNReal.half_pos one_ne_zero)) hle
+
 end KnifeWander
 
 end
@@ -175,3 +289,5 @@ end
 #print axioms KnifeWander.band_sub
 #print axioms KnifeWander.band_null
 #print axioms KnifeWander.ae_unbounded
+#print axioms KnifeWander.ae_unbounded_witness
+#print axioms KnifeWander.ae_unbounded_hind_drop_NEGATIVE

@@ -161,6 +161,61 @@ theorem power_bracket_sharp [Nonempty H] {b r : ℝ} (hb : 0 < b) (hr : 0 ≤ r)
     fun h L => power_not_equalise_rstar hb hl0 hl1 hn L h,
     rstar_lt hl0 hl1 (mm_gt_one hn)⟩
 
+/-! ## Concrete witness and NEGATIVE for `power_not_equalise_rstar`
+
+Four households, `b = 1`, `lam = 1 / 2`, leader `0`, so
+`mm (Fin 4) = 3` and `rstar (1 / 2) 3 = log 3 / log (9 / 7)`. The
+witness has `r = 9 / 2`: above that threshold since `9 ≤ (9 / 7) ^ 9`,
+and below the local value `r0 = (1 + 3 / 2) / (1 / 2) = 5`. The
+NEGATIVE has `r = 0`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_not_equalise_rstar`
+holds for the concrete model (`hb`, `hl0`, `hl1`, `hn` and
+`hr : rstar (1 / 2) (mm (Fin 4)) ≤ 9 / 2` are checked in the proof), and
+the headline is applied by name: some positive start keeps household
+`0`'s share away from `1 / 4` forever, at an `r` strictly below the
+local value `5`. -/
+theorem power_not_equalise_rstar_witness :
+    ∃ u : Fin 4 → ℝ, (∀ k, 0 < u k) ∧
+      ¬ Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (9 / 2 : ℝ)) (1 / 2))^[t] u) 0)
+        atTop (𝓝 (1 / Fintype.card (Fin 4))) := by
+  have hlog : Real.log 3 ≤ 9 / 2 * Real.log (9 / 7) := by
+    have h := Real.log_le_log (show (0 : ℝ) < 3 ^ 2 by norm_num)
+      (show (3 : ℝ) ^ 2 ≤ (9 / 7) ^ 9 by norm_num)
+    rw [Real.log_pow, Real.log_pow] at h
+    norm_num at h
+    linarith
+  have hr : rstar (1 / 2) (mm (Fin 4)) ≤ 9 / 2 := by
+    have hmm : mm (Fin 4) = 3 := by norm_num [mm, Fintype.card_fin]
+    have harg : (3 : ℝ) * (1 + 1 / 2) / (1 + (2 * 3 - 1) * (1 / 2)) = 9 / 7 := by
+      norm_num
+    unfold rstar
+    rw [hmm, harg, div_le_iff₀ (Real.log_pos (by norm_num))]
+    exact hlog
+  exact power_not_equalise_rstar (H := Fin 4) (b := 1) (r := 9 / 2) (lam := 1 / 2)
+    one_pos (by norm_num) (by norm_num) (by norm_num [Fintype.card_fin]) 0 hr
+
+/-- NEGATIVE. The same model with the named hypothesis
+`hr : rstar lam (mm H) ≤ r` dropped and `r = 0`; `hb`, `hl0`, `hl1` and
+`hn` are retained, and `rstar (1 / 2) (mm (Fin 4)) > 0` by `rstar_pos`,
+so `hr` indeed fails. At `r = 0` every share equalises (stage 589,
+`ManyEqualisation.power_share_tendsto`), so no positive start keeps
+household `0` away from `1 / 4`. -/
+theorem power_not_equalise_rstar_hr_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      2 < Fintype.card (Fin 4) ∧ ¬ rstar (1 / 2) (mm (Fin 4)) ≤ 0 ∧
+      ¬ ∃ u : Fin 4 → ℝ, (∀ k, 0 < u k) ∧
+        ¬ Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (0 : ℝ)) (1 / 2))^[t] u) 0)
+          atTop (𝓝 (1 / Fintype.card (Fin 4))) := by
+  have hn : 2 < Fintype.card (Fin 4) := by norm_num [Fintype.card_fin]
+  refine ⟨one_pos, by norm_num, by norm_num, hn, ?_,
+    fun ⟨u, hpos, hnot⟩ => hnot ?_⟩
+  · exact not_le.mpr (rstar_pos (lam := 1 / 2) (m := mm (Fin 4))
+      (by norm_num) (by norm_num) (mm_gt_one hn))
+  · exact ManyEqualisation.power_share_tendsto (H := Fin 4) (b := 1) (r := 0)
+      (lam := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) hpos 0
+
 end ManyThreshold
 
 end
@@ -177,3 +232,5 @@ end
 #print axioms ManyThreshold.mm_gt_one
 #print axioms ManyThreshold.power_not_equalise_rstar
 #print axioms ManyThreshold.power_bracket_sharp
+#print axioms ManyThreshold.power_not_equalise_rstar_witness
+#print axioms ManyThreshold.power_not_equalise_rstar_hr_drop_NEGATIVE

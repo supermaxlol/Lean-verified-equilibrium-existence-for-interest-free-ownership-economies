@@ -289,12 +289,11 @@ theorem crra_hetero_exists_unique_NEGATIVE :
   have hc := hq.clears 0
   have hp := hq.price_pos 0
   simp only [crraDemand, aggDemand, cesDemand, Fin.sum_univ_two,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     zero_mul, zero_div, add_zero] at hc
   have hsup : 0 < supplyAt ((fun _ : Fin 2 => (1 : ℝ)) 0)
       ((fun _ : Fin 2 => (1 : ℝ)) 0) (q 0) := by
     unfold supplyAt; simp only []; exact lt_min (by simpa using hp) one_pos
-  rw [hc] at hsup; exact lt_irrefl 0 hsup
+  rw [hc] at hsup; exact lt_irrefl _ hsup
 
 end ComplementUniqueness
 
