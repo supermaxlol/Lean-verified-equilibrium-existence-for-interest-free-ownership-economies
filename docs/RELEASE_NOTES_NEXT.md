@@ -1534,3 +1534,35 @@ closed canonical headlines renamed from `*_PARTIAL` to
 1665 and 1516 remain PARTIAL bridges/compositions; Gate D, tuple
 identification and Full Formula ultimate test remain OPEN. `issueRate`
 constraint replacement remains OPEN in this batch.
+
+## Capstone composition and issueRate replacement, 2026-12-20
+
+Capstones 1656, 1665, 1781, 1446, 1596 and 1516: headline theorems
+now import and apply their component stage theorems in the proof,
+rather than restating supplied conjuncts. Labels remain PARTIAL;
+Gate D joint fixed point, tuple identification, closed-conditional
+and the Full Formula ultimate test remain OPEN. Counts remain
+0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL.
+
+`issueRate`: the five financing structure fields are replaced by
+the constraint equation, with a bridge lemma to the old rate form
+and the delta-one case restated as a boundary/NEGATIVE result.
+Changed statements are recorded in the stage notes.
+
+## Hollow headlines 1881-2040, generalisation batch
+
+Stages 1969, 1970, 1971, 1972, 1973, 1975, 1995, 1996, 1997,
+1998, 2019, 2020, 2021, 2022, 2025, 2026, 2027, 2028 and 2030:
+the `_PARTIAL` headline is now a quantified statement proved by
+applying the general lemma already in the file. The former closed
+canonical conjunction is retained as `*_canonical_check_PARTIAL`.
+The general headline is narrower than the canonical conjunction;
+no label is upgraded and counts do not change.
+
+Relabels, not fixes: stages 1974, 1993, 1994, 1999, 2017, 2018,
+2023, 2029 and 2031 have no honest in-file generalisation (the
+candidate lemma is a definitional projection, does not imply the
+stage claim, or does not exist); their closed headlines are
+renamed `*_canonical_check_PARTIAL`, statements unchanged. The
+earlier 36 canonical_check renames are likewise relabels, listed
+separately from fixes in the ledger.

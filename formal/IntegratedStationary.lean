@@ -194,6 +194,7 @@ theorem path_constant (H : Hyp μ m φ A α i0) (S : IsStationary μ m φ κ A �
       mul_ne_zero (sub_ne_zero.mpr (fun h => hδ h.symm)) S.K_pos.ne'
     unfold Finances issueRate
     field_simp
+    exact mul_div_cancel_left₀ (invest δ K K) S.K_pos.ne'
   have hγ : ∀ t, γp μ m φ A α s δ K t = γ := fun t => by
     unfold γp
     rw [hK t, hK (t + 1)]

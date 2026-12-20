@@ -281,7 +281,7 @@ farmer determinant-dominates the pressed household; firm
 and institution are incomparable in both directions, so
 no total order and no total-power scalar ranks them;
 aggregate wealth is 165. -/
-theorem powerDistributionAcrossActors2017_PARTIAL :
+theorem powerDistributionAcrossActors2017_canonical_check_PARTIAL :
     farmerProfile.kind = ActorKind.individual ∧
       firmProfile.kind = ActorKind.firm ∧
       institutionProfile.kind = ActorKind.institution ∧
@@ -310,11 +310,11 @@ theorem witness_2017 :
       DeterminantDominates farmerProfile.determinants
         pressedProfile.determinants :=
   ⟨rfl, witness_1817.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
     witness_1864.1,
     ⟨power_conversion_capstone2008_composed,
       power_network_capstone2016_composed⟩,
-    powerDistributionAcrossActors2017_PARTIAL.2.2.2.1⟩
+    powerDistributionAcrossActors2017_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named: access).
 Drop the farmer's access to 0, keeping wealth, rights,
@@ -362,7 +362,7 @@ end PowerDistribution
 #print axioms PowerDistribution.conversion_network_bridge_witness
 #print axioms PowerDistribution.conversion_network_bridge_NEGATIVE
 #print axioms PowerDistribution.conversion_network_bridge_hollow
-#print axioms PowerDistribution.powerDistributionAcrossActors2017_PARTIAL
+#print axioms PowerDistribution.powerDistributionAcrossActors2017_canonical_check_PARTIAL
 #print axioms PowerDistribution.witness_2017
 #print axioms PowerDistribution.distribution_leg_drop_NEGATIVE
 #print axioms PowerDistribution.distribution_not_supplied_hollow

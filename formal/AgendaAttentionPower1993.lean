@@ -102,7 +102,7 @@ agenda is exercised within scarcity, attends financing
 access, excludes herd health, the alternative agenda attends
 herd health on the same bound, and the herd claim is
 recognised throughout -- recognition without attention. -/
-theorem agendaAttentionPower1993_PARTIAL :
+theorem agendaAttentionPower1993_canonical_check_PARTIAL :
     AgendaPower canonicalAgenda ∧
       Attended canonicalAgenda Issue.financingAccess ∧
       ¬ Attended canonicalAgenda Issue.herdHealth ∧
@@ -121,8 +121,8 @@ theorem witness_1993 :
       bankClassify farmerData = Classification.ineligible ∧
       EnforceableContract canonicalMatrix canonicalFacilities
         canonicalContract :=
-  ⟨rfl, agendaAttentionPower1993_PARTIAL.2.1,
-    agendaAttentionPower1993_PARTIAL.2.2.1, witness_1984.2.2.1,
+  ⟨rfl, agendaAttentionPower1993_canonical_check_PARTIAL.2.1,
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.2.1, witness_1984.2.2.1,
     contractualLegalPower1985_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop one
@@ -147,7 +147,7 @@ theorem agenda_not_supplied_hollow :
       AgendaPower alternativeAgenda ∧
       AgendaPower canonicalAgenda :=
   ⟨by decide, by decide, rfl, ⟨by decide, by decide⟩,
-    agendaAttentionPower1993_PARTIAL.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.1⟩
 
 /-- Bridge witness (Test A): Stage 1992 institutional
 headline applied -- enforceable contract, coalition coverage
@@ -160,8 +160,8 @@ theorem institutional1992_agenda_bridge_witness :
       ¬ Attended canonicalAgenda Issue.herdHealth :=
   ⟨institutionalPowerCapstone1992_PARTIAL.1,
     institutionalPowerCapstone1992_PARTIAL.2.2.2.1,
-    agendaAttentionPower1993_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.2.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.1,
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.2.1⟩
 
 /-- Bridge NEGATIVE (Test B, dropped hypotheses named: agenda
 slot, coalition members). Same model: one slot fewer and the
@@ -193,7 +193,7 @@ end SocialTemporalPower
 #print axioms SocialTemporalPower.institutional1992_agenda_bridge_witness
 #print axioms SocialTemporalPower.institutional1992_agenda_bridge_NEGATIVE
 #print axioms SocialTemporalPower.institutional1992_agenda_bridge_hollow
-#print axioms SocialTemporalPower.agendaAttentionPower1993_PARTIAL
+#print axioms SocialTemporalPower.agendaAttentionPower1993_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.witness_1993
 #print axioms SocialTemporalPower.agenda_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.agenda_not_supplied_hollow

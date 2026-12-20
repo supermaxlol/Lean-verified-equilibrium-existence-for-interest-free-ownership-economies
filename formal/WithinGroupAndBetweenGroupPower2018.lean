@@ -80,7 +80,7 @@ within-group distribution in one group and uniform in the
 other; and uniform within both groups with unequal
 between-group totals (100 against 40). Within and between
 are independent legs. -/
-theorem withinGroupAndBetweenGroupPower2018_PARTIAL :
+theorem withinGroupAndBetweenGroupPower2018_canonical_check_PARTIAL :
     groupWealth groupUnequal = groupWealth groupUniform ∧
       ¬ UniformWithin groupUnequal ∧
       UniformWithin groupUniform ∧
@@ -104,7 +104,7 @@ theorem witness_2018 :
       groupWealth groupUnequal = 100 :=
   ⟨totalWealth_append [farmerProfile, pressedProfile]
       [firmProfile, institutionProfile],
-    powerDistributionAcrossActors2017_PARTIAL.2.2.2.1,
+    powerDistributionAcrossActors2017_canonical_check_PARTIAL.2.2.2.1,
     by decide⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named:
@@ -133,7 +133,7 @@ theorem group_not_supplied_hollow :
 end PowerDistribution
 
 #print axioms PowerDistribution.totalWealth_append
-#print axioms PowerDistribution.withinGroupAndBetweenGroupPower2018_PARTIAL
+#print axioms PowerDistribution.withinGroupAndBetweenGroupPower2018_canonical_check_PARTIAL
 #print axioms PowerDistribution.witness_2018
 #print axioms PowerDistribution.group_leg_drop_NEGATIVE
 #print axioms PowerDistribution.group_not_supplied_hollow

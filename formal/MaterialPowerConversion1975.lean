@@ -117,7 +117,7 @@ influence over the bank; and the bank's Stage 1865 wealth
 conversion into infrastructure stock is a separate leg on
 the same path, raising its stock 5 to 9 without by itself
 creating the dependency. -/
-theorem materialPowerConversion1975_PARTIAL :
+theorem materialPowerConversion1975_canonical_check_PARTIAL :
     ConvertsToInfluence bankFinancingConversion ∧
       outputUnderConversion bankFinancingConversion
           machineryCapacity true = 0 ∧
@@ -133,8 +133,8 @@ theorem materialPowerConversion1975_PARTIAL :
   refine ⟨by decide,
     conversion_withholding_blocks _ _ (by decide),
     latent_conversion_no_effect _ _, ?_, rfl,
-    witness_1865.1, materialDependency1973_PARTIAL.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1⟩
+    witness_1865.1, materialDependency1973_canonical_check_PARTIAL.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1⟩
   intro h
   have hess := h.1
   exact absurd hess (by decide)
@@ -148,8 +148,8 @@ theorem witness_1975 :
       outputUnderConversion bankFinancingConversion
           machineryCapacity true = 0 ∧
       maxFeasibleOutput machineryCapacity = 2 := by
-  exact ⟨materialPowerConversion1975_PARTIAL.2.2.1,
-    materialPowerConversion1975_PARTIAL.2.1, rfl⟩
+  exact ⟨materialPowerConversion1975_canonical_check_PARTIAL.2.2.1,
+    materialPowerConversion1975_canonical_check_PARTIAL.2.1, rfl⟩
 
 /-- NEGATIVE (Test B, each named condition dropped in
 turn). Drop essentiality, the no-alternative condition,
@@ -175,7 +175,7 @@ theorem conversion_condition_dropped_NEGATIVE :
           machineryCapacity true = 2 ∧
       ¬ ConvertsToInfluence registryOverBankConversion := by
   exact ⟨rfl, rfl, rfl, rfl,
-    materialPowerConversion1975_PARTIAL.2.2.2.1⟩
+    materialPowerConversion1975_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- Hollow audit (Test D): resource totals are not
 influence. The bank's Stage 1865 total exceeds the
@@ -194,8 +194,20 @@ theorem resource_total_not_influence_hollow :
       outputUnderConversion bankFinancingConversion
           machineryCapacity true = 0 := by
   exact ⟨by decide, rfl,
-    materialPowerConversion1975_PARTIAL.2.1⟩
+    materialPowerConversion1975_canonical_check_PARTIAL.2.1⟩
 
+/-- General headline (Stage 1975, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `materialPowerConversion1975_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem materialPowerConversion1975_PARTIAL (c : ConversionConditions)
+    (cap : ProductiveCapacity) :
+    (ConvertsToInfluence c → outputUnderConversion c cap true = 0) ∧
+      outputUnderConversion c cap false = maxFeasibleOutput cap :=
+  ⟨conversion_withholding_blocks c cap, latent_conversion_no_effect c cap⟩
+
+#print axioms MaterialPower.materialPowerConversion1975_canonical_check_PARTIAL
 #print axioms MaterialPower.materialPowerConversion1975_PARTIAL
 #print axioms MaterialPower.conversion_condition_dropped_NEGATIVE
 #print axioms MaterialPower.witness_1975

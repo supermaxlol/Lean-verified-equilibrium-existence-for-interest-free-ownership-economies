@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: OwnershipClaim (residual/income/control per-mille), incomeEntitlement, MajorityControl, registry/bank machinery claims
-- Headline: ownershipPower1970_PARTIAL
+- Headline: ownershipPower1970_canonical_check_PARTIAL
 - Witness (Test A): witness_1970: income 6000/4000 on surplus 10, control majority bank
 - NEGATIVE (Test B, same model, named hypothesis dropped): income_without_control_NEGATIVE: full residual+income, zero control, same income, no control
 - Composition (Test C, exact module/theorem): 1969 machineryCapacity/MaterialAsset; 1865 canonical holders by identity. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline ownershipPower1970_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline ownershipPower1970_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

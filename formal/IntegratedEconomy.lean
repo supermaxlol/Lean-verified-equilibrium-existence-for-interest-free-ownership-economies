@@ -119,7 +119,7 @@ supplied. -/
 theorem stage433_witness_integrated :
     let run : ℕ → State (Fin 2) Unit
         (fun _ : Unit => VoluntaryPrimaryMarket.supply IntegratedExample.plan) :=
-      e2eRun (fun j : Unit => VoluntaryPrimaryMarket.supply_pos IntegratedExample.plan)
+      e2eRun (fun _j : Unit => VoluntaryPrimaryMarket.supply_pos IntegratedExample.plan)
         EvidenceGate.stage428Gate
         (fun (_ : State (Fin 2) Unit
             (fun _ : Unit => VoluntaryPrimaryMarket.supply IntegratedExample.plan))

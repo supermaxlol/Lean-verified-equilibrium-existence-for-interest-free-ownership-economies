@@ -47,7 +47,7 @@ proposition stands in for the 2024 capstone.
 Overlap audit (exact): reuses Stage 1998 `Coalition`,
 `Counterpower`, `BargainingWeight`, `canonicalCoalition`,
 `aloneCoalition`, `counterpower_mono_member`,
-`collectiveActionAndCounterpower1998_PARTIAL`; Stage 1871
+`collectiveActionAndCounterpower1998_canonical_check_PARTIAL`; Stage 1871
 `oversightCapacity`, `countervailingCapacity1871_PARTIAL`; Stage
 1963 `PowerDomain` (16 domains, not a new taxonomy); Stages
 1992/2000 capstone headlines. `BargainingInstitution` and
@@ -132,7 +132,7 @@ theorem distribution2024_bargaining_bridge_witness :
       Counterpower canonicalCoalition :=
   ⟨power_distribution_capstone2024_composed.1,
     power_distribution_capstone2024_composed.2.2.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1⟩
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1⟩
 
 /-- Bridge NEGATIVE (Test B, dropped hypotheses named:
 population viability floor, bargaining duty). Same model:
@@ -202,18 +202,18 @@ theorem effectiveBargaining_mono_member
 /-- Headline (PARTIAL as a stage, proved in-model): effective
 bargaining on the canonical path, L8 audit passes, oversight
 leg 21 > bank 15 (1871), Stage 2024 capstone headline composed. -/
-theorem collectiveBargainingAndWorkerPower2025_PARTIAL :
+theorem collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL :
     EffectiveBargaining canonicalBargaining ∧
       L8AuditPasses bargainingAudit ∧
       oversightCapacity canonicalGovernance >
         ruleWritingWeight bankResources ∧
       PowerDistributionViabilityCapstone2024Headline ∧
       BargainingWeight canonicalCoalition = 3 :=
-  ⟨⟨collectiveActionAndCounterpower1998_PARTIAL.1, by decide⟩,
+  ⟨⟨collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1, by decide⟩,
     by decide,
     countervailingCapacity1871_PARTIAL.2.2.1,
     power_distribution_capstone2024_composed,
-    collectiveActionAndCounterpower1998_PARTIAL.2.2.2.2⟩
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.2.2.2.2⟩
 
 /-- Witness (Test A): farmer a member, headline applied,
 recognised claim and enforceable contract on the same path
@@ -225,7 +225,7 @@ theorem witness_2025 :
       bargainingAudit.constrained =
         PowerDomain.organisationalCoordination :=
   ⟨by decide,
-    collectiveBargainingAndWorkerPower2025_PARTIAL.1,
+    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1,
     witness_1817.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the duty
@@ -251,17 +251,30 @@ theorem bargaining_not_supplied_hollow :
       ¬ EffectiveBargaining ⟨aloneCoalition, bank, [bank]⟩ ∧
       bargainingAudit ≠ ⟨PowerDomain.organisationalCoordination,
         bank, registry, true, some bank, false, true, true⟩ :=
-  ⟨collectiveBargainingAndWorkerPower2025_PARTIAL.1,
+  ⟨collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1,
     bargaining_leg_drop_NEGATIVE.1,
     bargaining_leg_drop_NEGATIVE.2.1, by decide⟩
 
 end CountervailingPower
+
+/-- General headline (Stage 2025, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem collectiveBargainingAndWorkerPower2025_PARTIAL
+    (b : BargainingInstitution) (a : Actor) (h : EffectiveBargaining b) :
+    EffectiveBargaining
+      ⟨⟨a :: b.coalition.members, b.coalition.threshold⟩,
+        b.employer, b.dutyHolders⟩ :=
+  effectiveBargaining_mono_member b a h
 
 #print axioms CountervailingPower.effectiveBargaining_mono_member
 #print axioms CountervailingPower.power_distribution_capstone2024_composed
 #print axioms CountervailingPower.distribution2024_bargaining_bridge_witness
 #print axioms CountervailingPower.distribution2024_bargaining_bridge_NEGATIVE
 #print axioms CountervailingPower.distribution2024_bargaining_bridge_hollow
+#print axioms CountervailingPower.collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL
 #print axioms CountervailingPower.collectiveBargainingAndWorkerPower2025_PARTIAL
 #print axioms CountervailingPower.witness_2025
 #print axioms CountervailingPower.bargaining_leg_drop_NEGATIVE

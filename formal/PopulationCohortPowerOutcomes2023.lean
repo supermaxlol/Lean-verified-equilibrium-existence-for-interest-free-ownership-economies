@@ -68,7 +68,7 @@ cohort aggregates (10 = 10), different outcome vectors
 without invest, every cohort B member holds invest.
 The aggregate preserves neither the vector nor who
 lacks the option. -/
-theorem populationCohortPowerOutcomes2023_PARTIAL :
+theorem populationCohortPowerOutcomes2023_canonical_check_PARTIAL :
     cohortAggregate cohortA = cohortAggregate cohortB ∧
       cohortOptionCounts cohortA = [6, 4] ∧
       cohortOptionCounts cohortB = [5, 5] ∧
@@ -92,7 +92,7 @@ theorem witness_2023 :
                   canonicalTransmission⟩]⟩ = [6, 5] ∧
       cohortAggregate cohortA = cohortAggregate cohortB := by
   refine ⟨by decide,
-    populationCohortPowerOutcomes2023_PARTIAL.1⟩
+    populationCohortPowerOutcomes2023_canonical_check_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named:
 disaggregation). Drop the outcome vector for the
@@ -117,7 +117,7 @@ theorem cohort_not_supplied_hollow :
 
 end PowerDistribution
 
-#print axioms PowerDistribution.populationCohortPowerOutcomes2023_PARTIAL
+#print axioms PowerDistribution.populationCohortPowerOutcomes2023_canonical_check_PARTIAL
 #print axioms PowerDistribution.witness_2023
 #print axioms PowerDistribution.cohort_leg_drop_NEGATIVE
 #print axioms PowerDistribution.cohort_not_supplied_hollow

@@ -112,7 +112,7 @@ abbrev SocialTemporalCapstone2000Headline : Prop :=
 itself, not a restated interface. -/
 theorem social_reproduction1997_composed :
     SocialReproduction1997Headline :=
-  socialReproductionMechanisms1997_PARTIAL
+  socialReproductionMechanisms1997_canonical_check_PARTIAL
 
 /-- Composition (Test C): the Stage 2000 headline theorem
 itself, not a restated interface. -/
@@ -188,7 +188,7 @@ all six options and the pressed household's child loses
 invest -- advantage persists through the channels; with
 equalising wealth transfer the pressed child regains
 invest, so persistence is conditional, not destiny. -/
-theorem intergenerationalPowerTransmission2022_PARTIAL :
+theorem intergenerationalPowerTransmission2022_canonical_check_PARTIAL :
     Omega (childDeterminants farmerProfile.determinants
         canonicalTransmission) = allOptions ∧
       FutureOption.invest ∉
@@ -248,12 +248,25 @@ theorem transmission_not_supplied_hollow :
 
 end PowerDistribution
 
+/-- General headline (Stage 2022, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `intergenerationalPowerTransmission2022_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem intergenerationalPowerTransmission2022_PARTIAL
+    {a b : OptionDeterminants} (p : TransmissionParams)
+    (h : DeterminantDominates a b) (o : FutureOption)
+    (ho : o ∈ Omega (childDeterminants b p)) :
+    o ∈ Omega (childDeterminants a p) :=
+  omega_mono (childDeterminants_mono p h) o ho
+
 #print axioms PowerDistribution.childDeterminants_mono
 #print axioms PowerDistribution.social_reproduction1997_composed
 #print axioms PowerDistribution.social_temporal_capstone2000_composed
 #print axioms PowerDistribution.reproduction_bridge_witness
 #print axioms PowerDistribution.reproduction_bridge_NEGATIVE
 #print axioms PowerDistribution.reproduction_bridge_hollow
+#print axioms PowerDistribution.intergenerationalPowerTransmission2022_canonical_check_PARTIAL
 #print axioms PowerDistribution.intergenerationalPowerTransmission2022_PARTIAL
 #print axioms PowerDistribution.witness_2022
 #print axioms PowerDistribution.transmission_leg_drop_NEGATIVE

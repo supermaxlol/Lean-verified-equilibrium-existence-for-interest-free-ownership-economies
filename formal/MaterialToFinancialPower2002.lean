@@ -76,9 +76,9 @@ theorem materialToFinancialPower2002_PARTIAL :
           machineryCapacity true = 0 ∧
       Converts materialFinancialChannel := by
   refine ⟨?_, ?_, rfl,
-    ownership_not_equivalent_effective_control1974_PARTIAL.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1,
     witness_1975.2.1,
     powerConversionRelation2001_PARTIAL.1⟩
   · rw [financing_of_converts _ _ (by decide)]

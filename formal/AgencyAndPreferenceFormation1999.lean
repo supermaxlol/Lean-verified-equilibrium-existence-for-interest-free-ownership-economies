@@ -109,7 +109,7 @@ is voluntary under the full feasible set; selling is
 imposed under the singleton feasible set and is not
 voluntary there, while keeping remains most preferred --
 imposed option distinguished from preference. -/
-theorem agencyAndPreferenceFormation1999_PARTIAL :
+theorem agencyAndPreferenceFormation1999_canonical_check_PARTIAL :
     VoluntaryChoice canonicalPreferences fullFeasible
         ChoiceOption.keepHerd ∧
       ImposedChoice [ChoiceOption.sellHerd]
@@ -120,7 +120,7 @@ theorem agencyAndPreferenceFormation1999_PARTIAL :
       FeasibleOptions pressedHousehold =
         [TemporalOption.sellNow] :=
   ⟨⟨by decide, by decide⟩, rfl, by decide, by decide,
-    temporalOptionSettingPower1996_PARTIAL.2.2.2.2.2⟩
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.2.2.2⟩
 
 /-- Witness (Test A): headline applied on the common path --
 voluntary keeping with reserves (1996), imposed selling
@@ -133,10 +133,10 @@ theorem witness_1999 :
       Counterpower canonicalCoalition ∧
       NormAccepted canonicalNorms
         Conduct.cooperativeOwnership :=
-  ⟨agencyAndPreferenceFormation1999_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1,
-    culturalNormativePower1994_PARTIAL.1⟩
+  ⟨agencyAndPreferenceFormation1999_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the
 preferred option from the feasible set and keeping is not
@@ -169,7 +169,7 @@ theorem agency_not_supplied_hollow :
 end SocialTemporalPower
 
 #print axioms SocialTemporalPower.voluntary_imp_feasible_preferred
-#print axioms SocialTemporalPower.agencyAndPreferenceFormation1999_PARTIAL
+#print axioms SocialTemporalPower.agencyAndPreferenceFormation1999_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.witness_1999
 #print axioms SocialTemporalPower.agency_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.agency_not_supplied_hollow

@@ -99,7 +99,7 @@ each sum to 1000 per mille), while the registry holds the
 residual and income majorities and the bank holds the
 control majority. Ownership rights are conserved per
 coordinate and distributed differently per coordinate. -/
-theorem ownershipPower1970_PARTIAL :
+theorem ownershipPower1970_canonical_check_PARTIAL :
     registryMachineryClaim.asset = machineryCapacity.asset ∧
       registryMachineryClaim.residualShare +
           bankMachineryClaim.residualShare = 1000 ∧
@@ -160,8 +160,19 @@ theorem residual_not_control_hollow :
       ¬ MajorityControl registryMachineryClaim ∧
       registryMachineryClaim.holder = machineryOperator := by
   refine ⟨by decide, by decide,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.2, rfl⟩
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.2, rfl⟩
 
+/-- General headline (Stage 1970, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `ownershipPower1970_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem ownershipPower1970_PARTIAL (c d : OwnershipClaim) (surplus : Nat)
+    (h : c.incomeShare = d.incomeShare) :
+    incomeEntitlement c surplus = incomeEntitlement d surplus :=
+  income_depends_only_on_income_share c d surplus h
+
+#print axioms MaterialPower.ownershipPower1970_canonical_check_PARTIAL
 #print axioms MaterialPower.ownershipPower1970_PARTIAL
 #print axioms MaterialPower.income_without_control_NEGATIVE
 #print axioms MaterialPower.witness_1970

@@ -173,7 +173,7 @@ theorem powerConversionRelation2001_PARTIAL :
     gain_of_converts _ (by decide), by decide,
     gain_of_converts _ (by decide), by decide,
     gain_zero_of_blocked _ (Or.inr (Or.inr rfl)), by decide,
-    by decide, materialPowerConversion1975_PARTIAL.1,
+    by decide, materialPowerConversion1975_canonical_check_PARTIAL.1,
     epistemicPowerCapstone1984_PARTIAL.2.2.2.2.2.1,
     ruleWritingInfluence1869_PARTIAL.2.2.1⟩
 

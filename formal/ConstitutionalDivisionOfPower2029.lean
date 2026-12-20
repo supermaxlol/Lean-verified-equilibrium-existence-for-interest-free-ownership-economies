@@ -64,7 +64,7 @@ theorem division_imp_formal {gov : Governance}
 /-- Headline (PARTIAL as a stage, proved in-model): division of
 power canonical, valid amendment procedure (1992 leg), L8 audit
 passes, effective-audit leg composed. -/
-theorem constitutionalDivisionOfPower2029_PARTIAL :
+theorem constitutionalDivisionOfPower2029_canonical_check_PARTIAL :
     DivisionOfPower canonicalGovernance canonicalMatrix
         selfDependence [auditorInst, ruleAuthority] ∧
       ValidAmendmentProcedure canonicalGovernance canonicalMatrix
@@ -76,7 +76,7 @@ theorem constitutionalDivisionOfPower2029_PARTIAL :
       institutionalPowerCapstone1992_PARTIAL.2.2.2.2.2.2.2.1,
       canonical_checks_and_balances.1⟩,
     institutionalPowerCapstone1992_PARTIAL.2.1, by decide,
-    independentAuditAndVerificationCapacity2028_PARTIAL.1⟩
+    independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): headline applied -- amendment valid,
 checks and balances stand, division domain named. -/
@@ -87,7 +87,7 @@ theorem witness_2029 :
         archiveV1 archiveV2 ∧
       divisionAudit.constrained =
         PowerDomain.constitutionalRulemaking :=
-  ⟨constitutionalDivisionOfPower2029_PARTIAL.1,
+  ⟨constitutionalDivisionOfPower2029_canonical_check_PARTIAL.1,
     canonical_checks_and_balances.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): withheld veto
@@ -118,14 +118,14 @@ theorem division_not_supplied_hollow :
           selfDependence [auditorInst] ∧
       ¬ DivisionOfPower canonicalGovernance canonicalMatrix
           commonDependence [auditorInst, ruleAuthority] :=
-  ⟨constitutionalDivisionOfPower2029_PARTIAL.1,
+  ⟨constitutionalDivisionOfPower2029_canonical_check_PARTIAL.1,
     division_leg_drop_NEGATIVE.1,
     division_leg_drop_NEGATIVE.2.1⟩
 
 end CountervailingPower
 
 #print axioms CountervailingPower.division_imp_formal
-#print axioms CountervailingPower.constitutionalDivisionOfPower2029_PARTIAL
+#print axioms CountervailingPower.constitutionalDivisionOfPower2029_canonical_check_PARTIAL
 #print axioms CountervailingPower.witness_2029
 #print axioms CountervailingPower.division_leg_drop_NEGATIVE
 #print axioms CountervailingPower.division_not_supplied_hollow

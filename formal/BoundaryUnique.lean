@@ -1027,8 +1027,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
     have hp_unit : ∀ n : ℕ, ∑ s, (p n s) ^ 2 = 1 := by
       intro n
       have hden : m n ^ 2 + 1 ≠ 0 := ne_of_gt (by positivity)
-      simp only [hpdef, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons]
+      simp only [hpdef, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
       field_simp
       ring
     have hdxp : ∀ n : ℕ, dx w 0 (p n) = ![1 - (p n 0) ^ 2, -(p n 0 * p n 1)] := by
@@ -1069,8 +1068,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
       rw [hdxq0]
       have hm := hm_bounds n
       have hform : dot (p n) ![32 / 25, -24 / 25] = (8 / 25) * (4 * p n 0 - 3 * p n 1) := by
-        simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.head_cons]
+        simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
         ring
       rw [hform]
       have hlt : 4 * p n 0 - 3 * p n 1 < 0 := by
@@ -1081,7 +1079,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
             (4 * m n ^ 2 - 6 * m n - 4) / (m n ^ 2 + 1) := by
           field_simp
           ring
-        simp only [hpdef, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+        simp only [hpdef, Matrix.cons_val_zero, Matrix.cons_val_one]
         rw [heq]
         apply div_neg_of_neg_of_pos _ hden
         nlinarith [mul_pos (sub_pos.mpr hm.2)
@@ -1091,7 +1089,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
       intro n hcon
       have h1 := congrFun hcon 1
       rw [hdxq0, hdxp n] at h1
-      simp only [Matrix.cons_val_one, Matrix.head_cons] at h1
+      simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h1
       have hsum : (p n 0) ^ 2 + (p n 1) ^ 2 = 1 := by
         simpa [Fin.sum_univ_two] using hp_unit n
       have hle : p n 0 * p n 1 ≤ 1 / 2 := by

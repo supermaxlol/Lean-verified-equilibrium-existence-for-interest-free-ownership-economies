@@ -21,7 +21,7 @@ are the negatives. L8 seven questions in `agendaAudit`.
 
 Overlap audit (exact): reuses Stage 1993 `Agenda`, `AgendaPower`,
 `Attended`, `canonicalAgenda`, `alternativeAgenda`,
-`agendaAttentionPower1993_PARTIAL`; Stage 1874 `aggregateChoice`,
+`agendaAttentionPower1993_canonical_check_PARTIAL`; Stage 1874 `aggregateChoice`,
 `canonicalMechanism`, `canonicalRankings`, `canonicalProposals`,
 `proposalA`, `constitutionalChoiceAggregation1874_PARTIAL`,
 `majority_cycle_NEGATIVE`; Stage 2025 coalition membership as
@@ -78,7 +78,7 @@ theorem democraticAgenda_mono_participant (p : Participation)
 agenda canonical, aggregate choice is proposal A under
 eligibility constraints (1874), herd health still excluded by
 scarce slots (1993), L8 audit passes, division leg composed. -/
-theorem democraticAgendaAndParticipation2030_PARTIAL :
+theorem democraticAgendaAndParticipation2030_canonical_check_PARTIAL :
     DemocraticAgenda canonicalParticipation ∧
       aggregateChoice canonicalMechanism canonicalRankings
           canonicalProposals = some proposalA ∧
@@ -86,11 +86,11 @@ theorem democraticAgendaAndParticipation2030_PARTIAL :
       L8AuditPasses agendaAudit ∧
       DivisionOfPower canonicalGovernance canonicalMatrix
         selfDependence [auditorInst, ruleAuthority] :=
-  ⟨⟨agendaAttentionPower1993_PARTIAL.1, by decide,
-      agendaAttentionPower1993_PARTIAL.2.1⟩,
+  ⟨⟨agendaAttentionPower1993_canonical_check_PARTIAL.1, by decide,
+      agendaAttentionPower1993_canonical_check_PARTIAL.2.1⟩,
     constitutionalChoiceAggregation1874_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.2.1, by decide,
-    constitutionalDivisionOfPower2029_PARTIAL.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.2.1, by decide,
+    constitutionalDivisionOfPower2029_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): farmer participates, financing attended,
 aggregate choice explicit, agenda domain named. -/
@@ -99,8 +99,8 @@ theorem witness_2030 :
       Attended canonicalAgenda Issue.financingAccess ∧
       DemocraticAgenda canonicalParticipation ∧
       agendaAudit.constrained = PowerDomain.agendaAttention :=
-  ⟨by decide, agendaAttentionPower1993_PARTIAL.2.1,
-    democraticAgendaAndParticipation2030_PARTIAL.1, rfl⟩
+  ⟨by decide, agendaAttentionPower1993_canonical_check_PARTIAL.2.1,
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): quorum unmet
 breaks it; an agenda where financing is not attended breaks it
@@ -129,12 +129,23 @@ theorem agenda_not_supplied_hollow :
           canonicalCoalition.members, 4⟩ ∧
       ¬ DemocraticAgenda ⟨⟨bank, [Issue.ruleAmendment], 2⟩,
           canonicalCoalition.members, 3⟩ :=
-  ⟨democraticAgendaAndParticipation2030_PARTIAL.1,
+  ⟨democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1,
     agenda_leg_drop_NEGATIVE.1, agenda_leg_drop_NEGATIVE.2.1⟩
 
 end CountervailingPower
 
+/-- General headline (Stage 2030, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `democraticAgendaAndParticipation2030_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem democraticAgendaAndParticipation2030_PARTIAL (p : Participation)
+    (a : Actor) (h : DemocraticAgenda p) :
+    DemocraticAgenda ⟨p.agenda, a :: p.participants, p.quorum⟩ :=
+  democraticAgenda_mono_participant p a h
+
 #print axioms CountervailingPower.democraticAgenda_mono_participant
+#print axioms CountervailingPower.democraticAgendaAndParticipation2030_canonical_check_PARTIAL
 #print axioms CountervailingPower.democraticAgendaAndParticipation2030_PARTIAL
 #print axioms CountervailingPower.witness_2030
 #print axioms CountervailingPower.agenda_leg_drop_NEGATIVE

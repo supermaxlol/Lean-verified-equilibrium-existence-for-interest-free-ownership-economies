@@ -47,7 +47,7 @@ own survival while population viability falls.
    specifications, not reclassified. Determinant indices,
    thresholds, transmission channels and the output proxy are
    supplied stipulations, disclosed in the module status.
-5. Results inventory: (a) headline `powerDistributionAcrossActors2017_PARTIAL` PARTIAL as a stage,
+5. Results inventory: (a) headline `powerDistributionAcrossActors2017_canonical_check_PARTIAL` PARTIAL as a stage,
    proved in-model; (b) auxiliary general/witness theorems named
    in the module, PROVED in-model; (c) boundary NEGATIVE and
    hollow theorems, NEGATIVE/PROVED in-model. OPEN: measurement
@@ -82,7 +82,7 @@ own survival while population viability falls.
     capacity, institutional survival without population
     viability). No inert declared field: every determinant and
     channel is proved load-bearing or disclosed.
-11. Composition and imports: Stage 1996 `CanWait`/`temporalOptionSettingPower1996_PARTIAL`, Stages 1861-1864 `InstitutionalViability`/`witness_1864`, compiled Stage 1992 capstone cone, Stage 1817 `witness_1817`. Checking method: manual
+11. Composition and imports: Stage 1996 `CanWait`/`temporalOptionSettingPower1996_canonical_check_PARTIAL`, Stages 1861-1864 `InstitutionalViability`/`witness_1864`, compiled Stage 1992 capstone cone, Stage 1817 `witness_1817`. Checking method: manual
     proof-term reading, 2026-12-19. Imported-but-unused: none
     claimed as composition; the wider import cone is dependence
     only through the named theorems. Stages 2008/2016 capstones

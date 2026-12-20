@@ -70,7 +70,7 @@ theorem remedy_reverses {gov : Governance}
 effective canonical, justified denial still upheld (1844 --
 remedy is not automatic approval), L8 audit passes, democratic
 agenda leg composed. -/
-theorem appealCorrectionAndRemedy2031_PARTIAL :
+theorem appealCorrectionAndRemedy2031_canonical_check_PARTIAL :
     RemedyEffective canonicalGovernance ∧
       (applyOutcome justifiedDenialAppeal AppealOutcome.upheld
           (resubmit recognitionGateSpec overstatedClaim
@@ -80,7 +80,7 @@ theorem appealCorrectionAndRemedy2031_PARTIAL :
       DemocraticAgenda canonicalParticipation :=
   ⟨⟨canonical_meaningful_appeal, appeal_mechanism_PARTIAL.1.2⟩,
     appeal_mechanism_PARTIAL.2.1.1, by decide,
-    democraticAgendaAndParticipation2030_PARTIAL.1⟩
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): headline applied -- challenged outcome was
 denied, reversal approves, appeal domain named. -/
@@ -91,8 +91,8 @@ theorem witness_2031 :
       RemedyEffective canonicalGovernance ∧
       appealAudit.constrained = PowerDomain.legalContractual :=
   ⟨appeal_mechanism_PARTIAL.1.1,
-    remedy_reverses appealCorrectionAndRemedy2031_PARTIAL.1,
-    appealCorrectionAndRemedy2031_PARTIAL.1, rfl⟩
+    remedy_reverses appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1,
+    appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): captured
 review is not meaningful appeal though disclosure and
@@ -118,13 +118,13 @@ with governance alone -- remedy is no supplied field. -/
 theorem appeal_not_supplied_hollow :
     RemedyEffective canonicalGovernance ∧
       ¬ RemedyEffective capturedGovernance :=
-  ⟨appealCorrectionAndRemedy2031_PARTIAL.1,
+  ⟨appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1,
     appeal_leg_drop_NEGATIVE.1⟩
 
 end CountervailingPower
 
 #print axioms CountervailingPower.remedy_reverses
-#print axioms CountervailingPower.appealCorrectionAndRemedy2031_PARTIAL
+#print axioms CountervailingPower.appealCorrectionAndRemedy2031_canonical_check_PARTIAL
 #print axioms CountervailingPower.witness_2031
 #print axioms CountervailingPower.appeal_leg_drop_NEGATIVE
 #print axioms CountervailingPower.appeal_not_supplied_hollow

@@ -81,7 +81,7 @@ theorem effectiveCompetition_mono_provider
 /-- Headline (PARTIAL as a stage, proved in-model): effective
 competition, gates interoperable under the shared standard
 (1850, symmetric), L8 audit passes, bargaining leg composed. -/
-theorem competitionAndInteroperabilityPower2026_PARTIAL :
+theorem competitionAndInteroperabilityPower2026_canonical_check_PARTIAL :
     EffectiveCompetition canonicalProviders ∧
       InteroperableUnder standardV1 recognitionGateSpec
         financingGateSpec ∧
@@ -93,7 +93,7 @@ theorem competitionAndInteroperabilityPower2026_PARTIAL :
     interoperable_symm standardV1 recognitionGateSpec
       financingGateSpec canonical_interoperability.1,
     by decide,
-    collectiveBargainingAndWorkerPower2025_PARTIAL.1⟩
+    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): headline applied -- two named providers,
 recognised claim still approved through the interoperable
@@ -105,7 +105,7 @@ theorem witness_2026 :
       RecognizedClaim herdClaim rulebookV1 10 ∧
       competitionAudit.constrained = PowerDomain.infrastructural :=
   ⟨by decide, by decide,
-    competitionAndInteroperabilityPower2026_PARTIAL.1,
+    competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
     witness_1817.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the second
@@ -130,13 +130,24 @@ theorem competition_not_supplied_hollow :
     EffectiveCompetition canonicalProviders ∧
       ¬ EffectiveCompetition ⟨[bank], [registry]⟩ ∧
       ¬ EffectiveCompetition ⟨[bank, registry], []⟩ :=
-  ⟨competitionAndInteroperabilityPower2026_PARTIAL.1,
+  ⟨competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
     competition_leg_drop_NEGATIVE.1,
     competition_leg_drop_NEGATIVE.2.1⟩
 
 end CountervailingPower
 
+/-- General headline (Stage 2026, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `competitionAndInteroperabilityPower2026_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem competitionAndInteroperabilityPower2026_PARTIAL
+    (p : ProviderAccess) (i : Institution) (h : EffectiveCompetition p) :
+    EffectiveCompetition ⟨i :: p.providers, p.interoperable⟩ :=
+  effectiveCompetition_mono_provider p i h
+
 #print axioms CountervailingPower.effectiveCompetition_mono_provider
+#print axioms CountervailingPower.competitionAndInteroperabilityPower2026_canonical_check_PARTIAL
 #print axioms CountervailingPower.competitionAndInteroperabilityPower2026_PARTIAL
 #print axioms CountervailingPower.witness_2026
 #print axioms CountervailingPower.competition_leg_drop_NEGATIVE

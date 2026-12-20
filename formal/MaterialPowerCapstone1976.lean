@@ -79,24 +79,24 @@ theorem materialPowerCapstone1976_PARTIAL :
       outputUnderConversion bankFinancingConversion
           machineryCapacity true = 0 ∧
       ¬ ConvertsToInfluence registryOverBankConversion := by
-  exact ⟨productivePower1969_PARTIAL.1,
-    productivePower1969_PARTIAL.2.1,
-    productivePower1969_PARTIAL.2.2.1,
+  exact ⟨productivePower1969_canonical_check_PARTIAL.1,
+    productivePower1969_canonical_check_PARTIAL.2.1,
+    productivePower1969_canonical_check_PARTIAL.2.2.1,
     witness_1969.1,
-    ownershipPower1970_PARTIAL.2.1,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.1,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.2,
+    ownershipPower1970_canonical_check_PARTIAL.2.1,
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.1,
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.2,
     witness_1971.1, witness_1971.2.1,
-    infrastructuralPower1972_PARTIAL.2.2.2.1,
-    infrastructuralPower1972_PARTIAL.2.2.2.2.2.1,
-    materialDependency1973_PARTIAL.1,
-    materialDependency1973_PARTIAL.2.2.2.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1,
-    materialPowerConversion1975_PARTIAL.1,
-    materialPowerConversion1975_PARTIAL.2.1,
-    materialPowerConversion1975_PARTIAL.2.2.2.1⟩
+    infrastructuralPower1972_canonical_check_PARTIAL.2.2.2.1,
+    infrastructuralPower1972_canonical_check_PARTIAL.2.2.2.2.2.1,
+    materialDependency1973_canonical_check_PARTIAL.1,
+    materialDependency1973_canonical_check_PARTIAL.2.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1,
+    materialPowerConversion1975_canonical_check_PARTIAL.1,
+    materialPowerConversion1975_canonical_check_PARTIAL.2.1,
+    materialPowerConversion1975_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- Witness (Test A): the capstone applied to the canonical
 enterprise as a counterfactual pair -- supplied, the
@@ -135,7 +135,7 @@ theorem capstone_alternative_leg_drop_NEGATIVE :
   exact ⟨conversion_condition_dropped_NEGATIVE.2.1,
     materialPowerCapstone1976_PARTIAL.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
     materialPowerCapstone1976_PARTIAL.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
-    productivePower1969_PARTIAL.2.2.1,
+    productivePower1969_canonical_check_PARTIAL.2.2.1,
     alternative_breaks_criticality_NEGATIVE.1⟩
 
 /-- Hollow audit (Test D): the capstone is not a supplied

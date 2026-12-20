@@ -22,7 +22,7 @@ and every canonical value is a stipulated placeholder.
 - Headline: intergenerationalPowerOutcomes2039_PARTIAL
 - Witness (Test A): witness_2039, applying the headline on the canonical path.
 - NEGATIVE (Test B, same model, named leg dropped): pathway_leg_drop_NEGATIVE.
-- Composition (Test C, exact module/theorem): 1995 biopoliticalPopulationPower1995_PARTIAL (capability bound by weakest condition) and 2035 non-identification composed; 2022/2023 drafts not-yet-built, not imported, rewire noted.
+- Composition (Test C, exact module/theorem): 1995 biopoliticalPopulationPower1995_canonical_check_PARTIAL (capability bound by weakest condition) and 2035 non-identification composed; 2022/2023 drafts not-yet-built, not imported, rewire noted.
 - Hollow audit (Test D): intergenerational_not_supplied_hollow; no conclusion is merely a supplied
   hypothesis, structure field or unfolded definition.
 - Remaining gaps: every link's real magnitude OPEN; no direct inequality-to-biology claim; withdrawn memory/reflexive claims stay withdrawn.
@@ -63,7 +63,7 @@ and every canonical value is a stipulated placeholder.
 10. NEGATIVEs: (a) dropped-hypothesis — pathway_leg_drop_NEGATIVE, named leg dropped in the
     same model; translation-loss/definitional-absence legs where stated in
     the module. No declared field silently inert; each leg shown to matter.
-11. Composition and imports: 1995 biopoliticalPopulationPower1995_PARTIAL (capability bound by weakest condition) and 2035 non-identification composed; 2022/2023 drafts not-yet-built, not imported, rewire noted. Method: manual proof-term reading
+11. Composition and imports: 1995 biopoliticalPopulationPower1995_canonical_check_PARTIAL (capability bound by weakest condition) and 2035 non-identification composed; 2022/2023 drafts not-yet-built, not imported, rewire noted. Method: manual proof-term reading
     plus scoped compile under shared lock (queue-compile.sh; verdict in
     compile logs), qualified `#print axioms` only
     propext/Classical.choice/Quot.sound (or none). Imported-but-unused:

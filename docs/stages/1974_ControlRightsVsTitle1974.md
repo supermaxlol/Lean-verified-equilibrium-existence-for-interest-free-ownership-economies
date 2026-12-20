@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: ControlArrangement, HasTitle, EffectiveControl, canonicalControlArrangement, title_with_operation_and_no_veto_controls
-- Headline: ownership_not_equivalent_effective_control1974_PARTIAL (both directions, universal forms refuted)
+- Headline: ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL (both directions, universal forms refuted)
 - Witness (Test A): witness_1974: full title registry, effective control bank; sufficient-conditions theorem applied
 - NEGATIVE (Test B, same model, named hypothesis dropped): title_operation_veto_NEGATIVE: operation moved to title holder, active foreign veto still blocks control; veto removed, control follows
 - Composition (Test C, exact module/theorem): 1970 claims/MajorityControl; 1971 terms; 1973 financingDependency/CriticalDependency. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline ownership_not_equivalent_effective_control1974_PARTIAL (both directions, universal forms refuted) PROVED-in-model,
+5. Results inventory: (a) headline ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL (both directions, universal forms refuted) PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

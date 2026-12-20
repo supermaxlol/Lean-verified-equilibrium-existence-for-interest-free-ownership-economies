@@ -103,7 +103,7 @@ cooperative ownership is norm-accepted, distress sale is
 norm-sanctioned and not norm-accepted, the profile is
 coherent, and the herd claim is recognised -- institutional
 validity without normative acceptance of distress sale. -/
-theorem culturalNormativePower1994_PARTIAL :
+theorem culturalNormativePower1994_canonical_check_PARTIAL :
     NormAccepted canonicalNorms Conduct.cooperativeOwnership ∧
       NormSanctioned canonicalNorms Conduct.distressSale ∧
       ¬ NormAccepted canonicalNorms Conduct.distressSale ∧
@@ -122,10 +122,10 @@ theorem witness_1994 :
         canonicalContract ∧
       Attended canonicalAgenda Issue.financingAccess ∧
       NormSanctioned canonicalNorms Conduct.distressSale :=
-  ⟨culturalNormativePower1994_PARTIAL.1,
+  ⟨culturalNormativePower1994_canonical_check_PARTIAL.1,
     contractualLegalPower1985_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.1,
-    culturalNormativePower1994_PARTIAL.2.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the
 accepted list and cooperative ownership is not norm-accepted;
@@ -156,7 +156,7 @@ end SocialTemporalPower
 
 #print axioms SocialTemporalPower.coherent_not_both
 #print axioms SocialTemporalPower.canonicalNorms_coherent
-#print axioms SocialTemporalPower.culturalNormativePower1994_PARTIAL
+#print axioms SocialTemporalPower.culturalNormativePower1994_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.witness_1994
 #print axioms SocialTemporalPower.norm_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.norm_not_supplied_hollow

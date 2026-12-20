@@ -47,7 +47,7 @@ own survival while population viability falls.
    specifications, not reclassified. Determinant indices,
    thresholds, transmission channels and the output proxy are
    supplied stipulations, disclosed in the module status.
-5. Results inventory: (a) headline `optionExpansionAndForeclosure2021_PARTIAL` PARTIAL as a stage,
+5. Results inventory: (a) headline `optionExpansionAndForeclosure2021_canonical_check_PARTIAL` PARTIAL as a stage,
    proved in-model; (b) auxiliary general/witness theorems named
    in the module, PROVED in-model; (c) boundary NEGATIVE and
    hollow theorems, NEGATIVE/PROVED in-model. OPEN: measurement

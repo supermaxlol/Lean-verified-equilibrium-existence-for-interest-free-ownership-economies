@@ -186,11 +186,11 @@ theorem classification_asset_inert_vs_ownership_control :
       ¬ EffectiveControl canonicalControlArrangement registry ∧
       EffectiveControl canonicalControlArrangement bank :=
   ⟨classificationPower1980_PARTIAL.2.2.2.2,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.1,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.2,
-    ownership_not_equivalent_effective_control1974_PARTIAL.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1⟩
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.1,
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.2,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- Bridge witness (Test A): operative classification decides
 access on the same path where title and effective control are

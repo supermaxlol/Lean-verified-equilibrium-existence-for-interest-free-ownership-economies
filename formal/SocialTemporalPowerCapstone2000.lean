@@ -87,7 +87,7 @@ theorem institutional_capstone1992_bridge_witness :
       AgendaPower canonicalAgenda :=
   ⟨institutional_capstone1992_composed.1,
     institutional_capstone1992_composed.2.2.2.1,
-    agendaAttentionPower1993_PARTIAL.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.1⟩
 
 /-- Bridge NEGATIVE (Test B, dropped hypotheses named:
 facility, agenda slot). Same model: no facility, no
@@ -136,19 +136,19 @@ theorem socialTemporalPowerCapstone2000_PARTIAL :
       ImposedChoice [ChoiceOption.sellHerd]
         ChoiceOption.sellHerd ∧
       InstitutionalCapstone1992Headline :=
-  ⟨agendaAttentionPower1993_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.2.1,
-    culturalNormativePower1994_PARTIAL.1,
-    culturalNormativePower1994_PARTIAL.2.1,
-    biopoliticalPopulationPower1995_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    temporalOptionSettingPower1996_PARTIAL.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.2.1,
+  ⟨agendaAttentionPower1993_canonical_check_PARTIAL.1,
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1,
+    biopoliticalPopulationPower1995_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    agencyAndPreferenceFormation1999_canonical_check_PARTIAL.1,
+    agencyAndPreferenceFormation1999_canonical_check_PARTIAL.2.1,
     institutional_capstone1992_composed⟩
 
 /-- Witness (Test A): the canonical farmer end-to-end --
@@ -167,11 +167,11 @@ theorem witness_2000 :
       VoluntaryChoice canonicalPreferences fullFeasible
         ChoiceOption.keepHerd :=
   ⟨witness_1817.1, contractualLegalPower1985_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.1,
-    culturalNormativePower1994_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    agencyAndPreferenceFormation1999_canonical_check_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named per leg):
 slot dropped, endorsement dropped, education improvement

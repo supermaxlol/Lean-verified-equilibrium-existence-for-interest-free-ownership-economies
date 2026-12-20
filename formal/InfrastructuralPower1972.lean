@@ -110,7 +110,7 @@ output 2 through them, is excluded from the bank's market
 platform, and gate concentration on the common path stands
 at 2/7 (Stage 1866). Infrastructural power is the access
 decision over essential facilities. -/
-theorem infrastructuralPower1972_PARTIAL :
+theorem infrastructuralPower1972_canonical_check_PARTIAL :
     computeControl.essential = true ∧
       platformControl.essential = true ∧
       energyControl.essential = true ∧
@@ -162,6 +162,18 @@ theorem infra_stock_not_access_hollow :
       HasAccess computeControl registry := by
   exact ⟨rfl, rfl, by decide, by decide⟩
 
+/-- General headline (Stage 1972, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `infrastructuralPower1972_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem infrastructuralPower1972_PARTIAL (c : InfrastructureControl)
+    (cap : ProductiveCapacity) (a : Institution) :
+    (HasAccess c a → operableOutput c cap a = maxFeasibleOutput cap) ∧
+      (¬ HasAccess c a → operableOutput c cap a = 0) :=
+  ⟨operable_of_access c cap a, operable_zero_without_access c cap a⟩
+
+#print axioms MaterialPower.infrastructuralPower1972_canonical_check_PARTIAL
 #print axioms MaterialPower.infrastructuralPower1972_PARTIAL
 #print axioms MaterialPower.access_removed_NEGATIVE
 #print axioms MaterialPower.witness_1972

@@ -103,20 +103,20 @@ theorem countervailingPowerCapstone2032_PARTIAL :
       PowerDistributionViabilityCapstone2024Headline :=
   ⟨(countervailing_reduces_concentration_preserving_coordination
       2 (by decide) (by decide)
-      ⟨collectiveBargainingAndWorkerPower2025_PARTIAL.1,
-        competitionAndInteroperabilityPower2026_PARTIAL.1,
+      ⟨collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1,
+        competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
         contractualLegalPower1985_PARTIAL.1,
-        appealCorrectionAndRemedy2031_PARTIAL.1⟩).1,
-    ⟨collectiveBargainingAndWorkerPower2025_PARTIAL.1,
-      competitionAndInteroperabilityPower2026_PARTIAL.1,
+        appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1⟩).1,
+    ⟨collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1,
+      competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
       contractualLegalPower1985_PARTIAL.1,
-      appealCorrectionAndRemedy2031_PARTIAL.1⟩,
-    independentAuditAndVerificationCapacity2028_PARTIAL.1,
-    constitutionalDivisionOfPower2029_PARTIAL.1,
-    democraticAgendaAndParticipation2030_PARTIAL.1,
+      appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1⟩,
+    independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1,
+    constitutionalDivisionOfPower2029_canonical_check_PARTIAL.1,
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1,
     ⟨by decide, by decide, by decide, by decide, by decide,
       by decide, by decide⟩,
-    collectiveBargainingAndWorkerPower2025_PARTIAL.2.2.2.1⟩
+    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- Witness (Test A): farmer end-to-end -- recognised claim,
 effective bargaining, alternative providers, reversing remedy,
@@ -129,9 +129,9 @@ theorem witness_2032 :
       intervenedWeight bankResources 10
           (L8Intervention.conversionCap 2) = 17 :=
   ⟨witness_1817.1,
-    collectiveBargainingAndWorkerPower2025_PARTIAL.1,
-    competitionAndInteroperabilityPower2026_PARTIAL.1,
-    appealCorrectionAndRemedy2031_PARTIAL.1,
+    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1,
+    competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
+    appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1,
     l8InstitutionalInterventions1870_PARTIAL.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named; Part VII):
@@ -170,7 +170,7 @@ theorem countervailing_capstone_not_supplied_hollow :
   ⟨countervailingPowerCapstone2032_PARTIAL.1,
     countervailingCapacity1871_PARTIAL.1,
     captured_oversight_zero_NEGATIVE.1,
-    appealCorrectionAndRemedy2031_PARTIAL.1,
+    appealCorrectionAndRemedy2031_canonical_check_PARTIAL.1,
     appeal_leg_drop_NEGATIVE.1,
     bargaining_leg_drop_NEGATIVE.1⟩
 

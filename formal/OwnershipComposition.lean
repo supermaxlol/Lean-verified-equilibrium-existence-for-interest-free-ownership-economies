@@ -71,7 +71,7 @@ theorem stage437_witness_formation_dynamics :
     let x0 : Fin 2 → ℝ := fun i : Fin 2 =>
       CycleGovernance.share (VoluntaryPrimaryMarket.supply IntegratedExample.plan)
         (fun i : Fin 2 =>
-          (e2eRun (fun j : Unit =>
+          (e2eRun (fun _j : Unit =>
               VoluntaryPrimaryMarket.supply_pos IntegratedExample.plan)
             EvidenceGate.stage428Gate
             (fun (_ : State (Fin 2) Unit

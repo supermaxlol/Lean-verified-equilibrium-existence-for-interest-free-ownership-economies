@@ -28,7 +28,7 @@ claims stay withdrawn and nothing here revives them.
 
 Overlap audit (exact): population conditions, capability
 index and the supplied arrangement-to-conditions step are
-Stage 1995 `biopoliticalPopulationPower1995_PARTIAL`,
+Stage 1995 `biopoliticalPopulationPower1995_canonical_check_PARTIAL`,
 imported compiled and composed; identification discipline
 is Stage 2035 (same gap, different effect). Cohort
 disaggregation and pathway-specification requirements are
@@ -115,7 +115,7 @@ theorem intergenerationalPowerOutcomes2039_PARTIAL :
         observedGap worldSelection2035 ∧
       worldEffect2035.effect ≠ worldSelection2035.effect :=
   ⟨rfl, rfl, cohortOutcome_exposure_step 10 3 2,
-    biopoliticalPopulationPower1995_PARTIAL.1,
+    biopoliticalPopulationPower1995_canonical_check_PARTIAL.1,
     powerCausalIdentification2035_PARTIAL.2.2.1,
     powerCausalIdentification2035_PARTIAL.2.2.2.1⟩
 
@@ -200,12 +200,12 @@ abbrev Cohort2023Headline : Prop :=
 /-- Composition (Test C): the Stage 2022 headline theorem
 itself. -/
 theorem transmission2022_composed : Transmission2022Headline :=
-  intergenerationalPowerTransmission2022_PARTIAL
+  intergenerationalPowerTransmission2022_canonical_check_PARTIAL
 
 /-- Composition (Test C): the Stage 2023 headline theorem
 itself. -/
 theorem cohort2023_composed : Cohort2023Headline :=
-  populationCohortPowerOutcomes2023_PARTIAL
+  populationCohortPowerOutcomes2023_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): transmission persistence and
 cohort vectors applied -- farmer's child keeps all options,

@@ -86,7 +86,7 @@ coalition has counterpower, the farmer alone does not, and
 institutional oversight capacity 21 exceeds the bank's
 weight 15 (Stage 1871) -- organised members and independent
 checkers as distinct counterpower legs on one path. -/
-theorem collectiveActionAndCounterpower1998_PARTIAL :
+theorem collectiveActionAndCounterpower1998_canonical_check_PARTIAL :
     Counterpower canonicalCoalition ∧
       ¬ Counterpower aloneCoalition ∧
       oversightCapacity canonicalGovernance = 21 ∧
@@ -104,9 +104,9 @@ theorem witness_1998 :
       Counterpower canonicalCoalition ∧
       (NextGeneration advantagedLineage).opportunity = 14 ∧
       oversightCapacity canonicalGovernance = 21 :=
-  ⟨by decide, collectiveActionAndCounterpower1998_PARTIAL.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.2.2.1⟩
+  ⟨by decide, collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.2.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop two
 members and counterpower fails; raise the threshold above
@@ -137,10 +137,10 @@ theorem coalition1988_bridge_witness :
       coordinationCapacity canonicalMatrix canonicalHolders =
         9 ∧
       BargainingWeight canonicalCoalition = 3 :=
-  ⟨collectiveActionAndCounterpower1998_PARTIAL.1,
+  ⟨collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
     organisationalCoordinationPower1988_PARTIAL.1,
     organisationalCoordinationPower1988_PARTIAL.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.2.2.2.2⟩
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.2.2.2.2⟩
 
 /-- Companion bridge NEGATIVE (Test B, dropped hypothesis:
 the other members). Same model: the farmer alone has no
@@ -171,10 +171,21 @@ theorem coalition1988_bridge_hollow :
 
 end SocialTemporalPower
 
+/-- General headline (Stage 1998, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `collectiveActionAndCounterpower1998_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem collectiveActionAndCounterpower1998_PARTIAL {c : Coalition}
+    (a : Actor) (h : Counterpower c) :
+    Counterpower ⟨a :: c.members, c.threshold⟩ :=
+  counterpower_mono_member a h
+
 #print axioms SocialTemporalPower.counterpower_mono_member
 #print axioms SocialTemporalPower.coalition1988_bridge_witness
 #print axioms SocialTemporalPower.coalition1988_bridge_NEGATIVE
 #print axioms SocialTemporalPower.coalition1988_bridge_hollow
+#print axioms SocialTemporalPower.collectiveActionAndCounterpower1998_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL
 #print axioms SocialTemporalPower.witness_1998
 #print axioms SocialTemporalPower.counterpower_leg_drop_NEGATIVE

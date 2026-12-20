@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: InfrastructureControl, HasAccess, operableOutput, compute/platform/energy control
-- Headline: infrastructuralPower1972_PARTIAL
+- Headline: infrastructuralPower1972_canonical_check_PARTIAL
 - Witness (Test A): witness_1972: compute access operates at 2, platform exclusion at 0, bank at 2
 - NEGATIVE (Test B, same model, named hypothesis dropped): access_removed_NEGATIVE: registry removed from compute list, majority-owned machinery operates at 0
 - Composition (Test C, exact module/theorem): 1865 canonicalResources infra stocks; 1866 gateConcentration/gate_concentration_canonical (2/7); 1969 maxFeasibleOutput. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline infrastructuralPower1972_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline infrastructuralPower1972_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: ProductiveCapacity/maxFeasibleOutput/FeasibleOutput, machineryCapacity, Stage 1968 capstone headline (interface deleted)
-- Headline: productivePower1969_PARTIAL
+- Headline: productivePower1969_canonical_check_PARTIAL
 - Witness (Test A): witness_1969: output 2 feasible, 3 not, labour 16
 - NEGATIVE (Test B, same model, named hypothesis dropped): essential_input_removed_NEGATIVE: energy or technology removed, output 0; 1811 zero-compute leg
 - Composition (Test C, exact module/theorem): 1811 ProductionSavingDecision1811.headline_witness/restatement_NEGATIVE; 1865 institutionalControlResources1865_PARTIAL, ControlResources/canonicalResources holders. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline productivePower1969_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline productivePower1969_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

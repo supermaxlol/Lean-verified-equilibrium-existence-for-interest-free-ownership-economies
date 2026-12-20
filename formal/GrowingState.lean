@@ -177,15 +177,22 @@ theorem stage439_witness_issue_share :
       sh stage439GState () 0 = 1 / 2 := by
   refine ⟨issue_share (by norm_num) (by norm_num) (by norm_num) stage439GState () 0,
     ?_⟩
-  norm_num [sh, stage439GState, UncertainRun.stage427State, CycleGovernance.share]
+  have hown : stage439GState.s.ownership 0 () = 3 := rfl
+  have hN : stage439GState.N () = 6 := rfl
+  simp only [sh, CycleGovernance.share]
+  rw [hown, hN]
+  norm_num
 
 /-- NEGATIVE (Stage 439): dropping the named hypothesis `hγ` (`0 ≤ γ`) of
 `alloc_nonneg` in the same model: with `γ = -2` and `lam = 1 / 2`
 household `0`'s allocation is `-6`, not nonnegative. -/
 theorem stage439_negative_drop_gamma_nonneg :
     ¬ (0 : ℝ) ≤ alloc (-2 : ℝ) ((1 : ℝ) / 2) stage439GState 0 () := by
-  norm_num [alloc, sh, stage439GState, UncertainRun.stage427State,
-    CycleGovernance.share]
+  have hown : stage439GState.s.ownership 0 () = 3 := rfl
+  have hN : stage439GState.N () = 6 := rfl
+  simp only [alloc, sh, CycleGovernance.share, Fintype.card_fin]
+  rw [hown, hN]
+  norm_num
 
 end GrowingState
 

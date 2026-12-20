@@ -191,7 +191,7 @@ the Stage 1811 witness output value at labour 16; and the
 operator's resource profile remains incomparable with the
 bank's (Stage 1865), so productive capacity is not ordered
 by institutional resources. -/
-theorem productivePower1969_PARTIAL :
+theorem productivePower1969_canonical_check_PARTIAL :
     allDomains.length = 16 ∧
       materialDomains.length = 4 ∧
       maxFeasibleOutput machineryCapacity = 2 ∧
@@ -254,9 +254,21 @@ theorem capacity_total_not_power_hollow :
       maxFeasibleOutput machineryCapacity = 2 := by
   exact ⟨rfl, rfl, rfl⟩
 
+/-- General headline (Stage 1969, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `productivePower1969_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem productivePower1969_PARTIAL (c : ProductiveCapacity) (q : Nat) :
+    FeasibleOutput c q ↔
+      q ≤ c.outputCap ∧ q ≤ c.labour ∧ q ≤ c.technology ∧ q ≤ c.energy :=
+  ⟨feasible_bounded_by_each_input c q,
+   fun h => feasible_of_within_bounds c q h.1 h.2.1 h.2.2.1 h.2.2.2⟩
+
 #print axioms MaterialPower.taxonomy1968_bridge_witness
 #print axioms MaterialPower.taxonomy1968_bridge_leg_drop_NEGATIVE
 #print axioms MaterialPower.taxonomy1968_bridge_not_supplied_hollow
+#print axioms MaterialPower.productivePower1969_canonical_check_PARTIAL
 #print axioms MaterialPower.productivePower1969_PARTIAL
 #print axioms MaterialPower.essential_input_removed_NEGATIVE
 #print axioms MaterialPower.witness_1969

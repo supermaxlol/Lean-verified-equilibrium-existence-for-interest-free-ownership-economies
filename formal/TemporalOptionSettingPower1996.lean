@@ -99,7 +99,7 @@ households face the same price 50; the reserve household
 can wait three periods and refuse terms; the pressed
 household must sell now and refusal is not feasible for it.
 Same price, different feasible decisions (plan Wave V). -/
-theorem temporalOptionSettingPower1996_PARTIAL :
+theorem temporalOptionSettingPower1996_canonical_check_PARTIAL :
     reserveHousehold.price = pressedHousehold.price ∧
       CanWait reserveHousehold 3 ∧
       MustSellNow pressedHousehold ∧
@@ -123,9 +123,9 @@ theorem witness_1996 :
       MustSellNow pressedHousehold ∧
       NormSanctioned canonicalNorms Conduct.distressSale :=
   ⟨rfl, witness_1817.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    culturalNormativePower1994_PARTIAL.2.1⟩
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named): drop the
 reserves, keeping actor, expenses and price identical, and
@@ -153,7 +153,18 @@ theorem temporal_not_supplied_hollow :
 
 end SocialTemporalPower
 
+/-- General headline (Stage 1996, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `temporalOptionSettingPower1996_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem temporalOptionSettingPower1996_PARTIAL (a : Actor)
+    (r r' e p n : Nat) (h : CanWait ⟨a, r, e, p⟩ n) (hr : r ≤ r') :
+    CanWait ⟨a, r', e, p⟩ n :=
+  canWait_mono_reserves a r r' e p n h hr
+
 #print axioms SocialTemporalPower.canWait_mono_reserves
+#print axioms SocialTemporalPower.temporalOptionSettingPower1996_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.temporalOptionSettingPower1996_PARTIAL
 #print axioms SocialTemporalPower.witness_1996
 #print axioms SocialTemporalPower.temporal_leg_drop_NEGATIVE

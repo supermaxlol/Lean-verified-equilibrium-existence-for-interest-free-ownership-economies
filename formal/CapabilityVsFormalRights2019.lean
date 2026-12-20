@@ -89,7 +89,7 @@ rights-rich profile holds the right at threshold 20 but
 cannot exercise it; the capability-rich profile meets the
 capability leg but holds no right and cannot exercise.
 Rights, capability and access do not collapse. -/
-theorem capabilityVsFormalRights2019_PARTIAL :
+theorem capabilityVsFormalRights2019_canonical_check_PARTIAL :
     CanExercise farmerProfile 10 10 10 ∧
       HasFormalRight rightsRichProfile 20 ∧
       ¬ CanExercise rightsRichProfile 10 10 10 ∧
@@ -112,10 +112,10 @@ theorem witness_2019 :
         FeasibleOptions reserveHousehold ∧
       TemporalOption.refuseTerms ∉
         FeasibleOptions pressedHousehold :=
-  ⟨capabilityVsFormalRights2019_PARTIAL.1, witness_1817.1,
-    temporalOptionSettingPower1996_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.2.2.1⟩
+  ⟨capabilityVsFormalRights2019_canonical_check_PARTIAL.1, witness_1817.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.2.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named per leg):
 drop capability and the right is unexercisable; drop the
@@ -146,7 +146,20 @@ theorem capability_not_supplied_hollow :
 
 end PowerDistribution
 
+/-- General headline (Stage 2019, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `capabilityVsFormalRights2019_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem capabilityVsFormalRights2019_PARTIAL {p q : ActorPowerProfile}
+    {r c a : Nat}
+    (hdom : DeterminantDominates p.determinants q.determinants)
+    (h : CanExercise q r c a) :
+    CanExercise p r c a :=
+  canExercise_mono hdom h
+
 #print axioms PowerDistribution.canExercise_mono
+#print axioms PowerDistribution.capabilityVsFormalRights2019_canonical_check_PARTIAL
 #print axioms PowerDistribution.capabilityVsFormalRights2019_PARTIAL
 #print axioms PowerDistribution.witness_2019
 #print axioms PowerDistribution.capability_leg_drop_NEGATIVE

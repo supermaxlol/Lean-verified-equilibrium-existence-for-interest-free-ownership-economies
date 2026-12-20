@@ -75,7 +75,7 @@ theorem effectiveAudit_nominal (a : AuditCapacity)
 /-- Headline (PARTIAL as a stage, proved in-model): effective
 audit canonical, formal separation holds (1990), oversight
 capacity 21 (1871), L8 audit passes, data-rights leg composed. -/
-theorem independentAuditAndVerificationCapacity2028_PARTIAL :
+theorem independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL :
     EffectiveAudit canonicalAudit ∧
       FormallySeparated canonicalMatrix ∧
       oversightCapacity canonicalGovernance = 21 ∧
@@ -85,7 +85,7 @@ theorem independentAuditAndVerificationCapacity2028_PARTIAL :
       by decide, by decide, by decide⟩, by decide⟩,
     authoritySeparation1990_PARTIAL.1,
     countervailingCapacity1871_PARTIAL.1, by decide,
-    publicInformationAndDataRights2027_PARTIAL.1⟩
+    publicInformationAndDataRights2027_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): headline applied -- auditor/bank nominally
 separated and substantively independent, budget leg explicit,
@@ -97,8 +97,8 @@ theorem witness_2028 :
       canonicalAudit.cost ≤ canonicalAudit.budget ∧
       auditAudit.constrained = PowerDomain.verification :=
   ⟨effectiveAudit_nominal canonicalAudit
-      independentAuditAndVerificationCapacity2028_PARTIAL.1,
-    independentAuditAndVerificationCapacity2028_PARTIAL.1.1,
+      independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1,
+    independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1.1,
     by decide, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): common
@@ -130,13 +130,24 @@ theorem audit_not_supplied_hollow :
           canonicalGovernance, 10, 100⟩ ∧
       ¬ EffectiveAudit ⟨auditorInst, bank, selfDependence,
           canonicalGovernance, 101, 100⟩ :=
-  ⟨independentAuditAndVerificationCapacity2028_PARTIAL.1,
+  ⟨independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1,
     by intro h; exact h.1.2.1 rfl,
     audit_leg_drop_NEGATIVE.2.2.1⟩
 
 end CountervailingPower
 
+/-- General headline (Stage 2028, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem independentAuditAndVerificationCapacity2028_PARTIAL
+    (a : AuditCapacity) (h : EffectiveAudit a) :
+    NominallySeparated a.auditor a.decider :=
+  effectiveAudit_nominal a h
+
 #print axioms CountervailingPower.effectiveAudit_nominal
+#print axioms CountervailingPower.independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL
 #print axioms CountervailingPower.independentAuditAndVerificationCapacity2028_PARTIAL
 #print axioms CountervailingPower.witness_2028
 #print axioms CountervailingPower.audit_leg_drop_NEGATIVE

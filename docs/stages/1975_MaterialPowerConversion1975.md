@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: ConversionConditions, ConvertsToInfluence, outputUnderConversion, bank/registry conversion values
-- Headline: materialPowerConversion1975_PARTIAL
+- Headline: materialPowerConversion1975_canonical_check_PARTIAL
 - Witness (Test A): witness_1975: counterfactual pair output 2 supplied / 0 withheld
 - NEGATIVE (Test B, same model, named hypothesis dropped): conversion_condition_dropped_NEGATIVE: each of essential/noAlternative/canWithhold/gateOperative dropped in turn, withholding blocks nothing
 - Composition (Test C, exact module/theorem): 1973 CriticalDependency/outputIfWithheld; 1972 essential facilities; 1974 EffectiveControl; 1865 convertWealthToInfra/witness_1865 (bridged, not identified). Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline materialPowerConversion1975_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline materialPowerConversion1975_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

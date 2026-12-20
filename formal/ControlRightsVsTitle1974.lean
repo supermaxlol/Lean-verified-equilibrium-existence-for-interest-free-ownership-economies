@@ -105,7 +105,7 @@ machinery; the bank effectively controls it without title.
 The separation is explained on the same path by the
 control-rights majority (1970), the financing terms (1971)
 and the critical financing dependency (1973). -/
-theorem ownership_not_equivalent_effective_control1974_PARTIAL :
+theorem ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL :
     HasTitle canonicalControlArrangement registry ∧
       canonicalControlArrangement.titleShare = 1000 ∧
       ¬ EffectiveControl canonicalControlArrangement
@@ -119,7 +119,7 @@ theorem ownership_not_equivalent_effective_control1974_PARTIAL :
       ¬ (∀ (a : ControlArrangement) (i : Institution),
           EffectiveControl a i → HasTitle a i) := by
   refine ⟨rfl, rfl, ?_, ⟨rfl, by decide, ?_⟩, ?_,
-    by decide, materialDependency1973_PARTIAL.1, ?_, ?_⟩
+    by decide, materialDependency1973_canonical_check_PARTIAL.1, ?_, ?_⟩
   · intro h
     have hoper := h.1
     exact absurd hoper (by decide)
@@ -149,7 +149,7 @@ theorem witness_1974 :
         { canonicalControlArrangement with
           titleHolder := bank } bank := by
   refine ⟨rfl,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1,
     title_with_operation_and_no_veto_controls _ bank rfl rfl
       (by decide) ?_⟩
   intro hveto
@@ -187,7 +187,7 @@ theorem title_share_not_control_hollow :
       canonicalControlArrangement.titleShare = 1000 := by
   exact ⟨by decide, by decide, rfl⟩
 
-#print axioms MaterialPower.ownership_not_equivalent_effective_control1974_PARTIAL
+#print axioms MaterialPower.ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL
 #print axioms MaterialPower.title_operation_veto_NEGATIVE
 #print axioms MaterialPower.witness_1974
 

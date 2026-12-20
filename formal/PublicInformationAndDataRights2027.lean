@@ -84,7 +84,7 @@ theorem respected_fields_visible (r : DataRight)
 right respected, health excluded from the bank's lending view
 (1978), surveillance reach 3, disclosure records spend 10
 without changing weight (1870), L8 audit passes. -/
-theorem publicInformationAndDataRights2027_PARTIAL :
+theorem publicInformationAndDataRights2027_canonical_check_PARTIAL :
     DataRightRespected canonicalDataRight ∧
       DataField.health ∉ visibleFields bank Purpose.lending ∧
       surveillanceReach bank Purpose.lending = 3 ∧
@@ -107,10 +107,10 @@ theorem witness_2027 :
       EffectiveCompetition canonicalProviders ∧
       dataRightsAudit.constrained = PowerDomain.observational :=
   ⟨respected_fields_visible canonicalDataRight
-      publicInformationAndDataRights2027_PARTIAL.1
+      publicInformationAndDataRights2027_canonical_check_PARTIAL.1
       DataField.herdOwnership (by decide),
     data_boundary_no_cross_purpose.1,
-    competitionAndInteroperabilityPower2026_PARTIAL.1, rfl⟩
+    competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis: purpose limitation).
 Claim health for lending and the right is not respected; the
@@ -136,12 +136,23 @@ theorem data_rights_not_supplied_hollow :
           Purpose.lending⟩ ∧
       ¬ DataRightRespected ⟨bank, [DataField.repayment],
           Purpose.healthCare⟩ :=
-  ⟨publicInformationAndDataRights2027_PARTIAL.1,
+  ⟨publicInformationAndDataRights2027_canonical_check_PARTIAL.1,
     data_rights_leg_drop_NEGATIVE.1, by decide⟩
 
 end CountervailingPower
 
+/-- General headline (Stage 2027, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `publicInformationAndDataRights2027_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem publicInformationAndDataRights2027_PARTIAL (r : DataRight)
+    (h : DataRightRespected r) (f : DataField) (hf : f ∈ r.fields) :
+    CanAccess r.holder f r.purpose :=
+  respected_fields_visible r h f hf
+
 #print axioms CountervailingPower.respected_fields_visible
+#print axioms CountervailingPower.publicInformationAndDataRights2027_canonical_check_PARTIAL
 #print axioms CountervailingPower.publicInformationAndDataRights2027_PARTIAL
 #print axioms CountervailingPower.witness_2027
 #print axioms CountervailingPower.data_rights_leg_drop_NEGATIVE

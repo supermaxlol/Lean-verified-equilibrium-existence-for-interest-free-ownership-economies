@@ -136,13 +136,13 @@ theorem witness_2024 :
       aggregateOutput populationAfter =
         aggregateOutput populationBefore ∧
       ¬ PopulationViable populationAfter :=
-  ⟨powerDistributionAcrossActors2017_PARTIAL.2.2.2.1,
-    withinGroupAndBetweenGroupPower2018_PARTIAL.1,
-    capabilityVsFormalRights2019_PARTIAL.1,
-    individualFeasibleOptionSet2020_PARTIAL.1,
-    optionExpansionAndForeclosure2021_PARTIAL.2.2.2.2.1,
-    intergenerationalPowerTransmission2022_PARTIAL.2.1,
-    populationCohortPowerOutcomes2023_PARTIAL.1,
+  ⟨powerDistributionAcrossActors2017_canonical_check_PARTIAL.2.2.2.1,
+    withinGroupAndBetweenGroupPower2018_canonical_check_PARTIAL.1,
+    capabilityVsFormalRights2019_canonical_check_PARTIAL.1,
+    individualFeasibleOptionSet2020_canonical_check_PARTIAL.1,
+    optionExpansionAndForeclosure2021_canonical_check_PARTIAL.2.2.2.2.1,
+    intergenerationalPowerTransmission2022_canonical_check_PARTIAL.2.1,
+    populationCohortPowerOutcomes2023_canonical_check_PARTIAL.1,
     powerDistributionViabilityCapstone2024_PARTIAL.1,
     powerDistributionViabilityCapstone2024_PARTIAL.2.2.2.1⟩
 
