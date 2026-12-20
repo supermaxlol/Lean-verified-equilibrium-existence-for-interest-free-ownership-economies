@@ -545,7 +545,7 @@ theorem witness_exists_equilibrium_complete :
       rw [neg_neg] at h
       convert h using 1
       · funext y; simp
-      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
+      · simp only []; exact h2
   exact ⟨hπ, hspan, hnr, hθ0, hγ, hu,
     exists_equilibrium_complete (![1 / 2, 1 / 2] : Fin 2 → ℝ) hπ
       (fun j s => if s = j then (1 : ℝ) else 0) hspan hnr
@@ -613,7 +613,7 @@ theorem exists_equilibrium_complete_NEGATIVE :
       rw [neg_neg] at h
       convert h using 1
       · funext y; simp
-      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
+      · simp only []; exact h2
   refine ⟨hπ, hspan, hnr, fun h => ?_, hγ, hu, ?_⟩
   · have h00 := h 0 0
     norm_num [pay, Fin.sum_univ_two] at h00

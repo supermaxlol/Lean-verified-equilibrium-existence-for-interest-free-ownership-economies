@@ -544,13 +544,13 @@ theorem feedback_exists_NEGATIVE :
       linarith
     have hclose := hδ' ⟨hxpos.le, by linarith⟩ hdist
     have hfx : (if x = 0 then (0 : ℝ) else 10) = 10 :=
-      if_neg hxpos.ne'
-    have hf0 : (if (0 : ℝ) = 0 then (0 : ℝ) else 10) = 0 := if_pos rfl
+      ite_eq_right hxpos.ne'
+    have hf0 : (if (0 : ℝ) = 0 then (0 : ℝ) else 10) = 0 := ite_eq_left rfl
     rw [hfx, hf0] at hclose
     norm_num at hclose
   · obtain ⟨m, hm⟩ := h
     have hfm : (fun m : ℝ => if m = 0 then (0 : ℝ) else 10) m = 10 :=
-      if_neg hm.1.ne'
+      ite_eq_right hm.1.ne'
     rw [hfm] at hm
     have hS' := (exists_iff 1 1 2 10 2 1 Real.log hu (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1 ⟨m, hm⟩

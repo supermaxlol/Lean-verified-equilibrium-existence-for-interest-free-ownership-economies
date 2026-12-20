@@ -463,7 +463,7 @@ theorem weight_pk_rationalised_witness :
     rw [Set.mem_singleton_iff] at hq
     subst hq
     rw [Fin.sum_univ_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [h2]
     norm_num
   have hpos : ∀ q ∈ ({![Real.sqrt 2 / 2, Real.sqrt 2 / 2]} : Set (Fin 2 → ℝ)),

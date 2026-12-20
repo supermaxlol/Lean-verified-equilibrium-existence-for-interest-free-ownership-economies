@@ -749,8 +749,8 @@ theorem debreu_piecewise_NEGATIVE :
     norm_num [Fin.sum_univ_two] at h1
   · rintro ⟨u, -, -, -, h⟩
     have h1 := (h ![8 / 5, 6 / 5] (by simp)).1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      show ¬ ((8 : ℝ) / 5 < 6 / 5) by norm_num, if_false] at h1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+      show ¬ ((8 : ℝ) / 5 < 6 / 5) by norm_num, ite_false] at h1
     norm_num [dot, dirk, Fin.sum_univ_two] at h1
 
 end PiecewiseWeights

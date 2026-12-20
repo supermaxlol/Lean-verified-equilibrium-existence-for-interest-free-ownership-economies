@@ -1041,9 +1041,17 @@ theorem debreu_closed_cap_unique_NEGATIVE :
       rw [heq, tendsto_pi_nhds]
       intro s
       fin_cases s
-      · simpa using tendsto_const_nhds.sub (hp0_lim.pow 2)
-      · have hlim := (hp0_lim.mul hp1_lim).neg
-        norm_num at hlim
+      · have hlim : Tendsto (fun n => (1 : ℝ) - (p n 0) ^ 2) atTop
+            (𝓝 (1 - (3 / 5 : ℝ) ^ 2)) :=
+          tendsto_const_nhds.sub (hp0_lim.pow 2)
+        have hval : (1 : ℝ) - (3 / 5) ^ 2 = 16 / 25 := by norm_num
+        rw [hval] at hlim
+        simpa using hlim
+      · have hlim : Tendsto (fun n => -((p n 0) * (p n 1))) atTop
+            (𝓝 (-((3 / 5 : ℝ) * (4 / 5)))) :=
+          (hp0_lim.mul hp1_lim).neg
+        have hval : -((3 / 5 : ℝ) * (4 / 5)) = -12 / 25 := by norm_num
+        rw [hval] at hlim
         simpa using hlim
     have hev_int : ∀ᶠ n in atTop, ∀ s, 1 / 2 < p n s := by
       have h0 := hp0_lim.eventually
@@ -1083,7 +1091,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
       intro n hcon
       have h1 := congrFun hcon 1
       rw [hdxq0, hdxp n] at h1
-      simp only [Matrix.cons_val_one] at h1
+      simp only [Matrix.cons_val_one, Matrix.head_cons] at h1
       have hsum : (p n 0) ^ 2 + (p n 1) ^ 2 = 1 := by
         simpa [Fin.sum_univ_two] using hp_unit n
       have hle : p n 0 * p n 1 ≤ 1 / 2 := by

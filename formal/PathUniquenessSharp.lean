@@ -461,7 +461,7 @@ theorem witness_unique_noissuance_sharp :
       rw [hsav]
       norm_num [B, Fin.sum_univ_two]
   have hQ : ∀ t : ℕ, t < 1 → 0 < (fun t : ℕ => if t = 0 then (8 : ℝ) else 1) t :=
-    fun t ht => by interval_cases t <;> norm_num
+    fun t ht => by interval_cases t; norm_num
   refine ⟨by norm_num, by norm_num, by norm_num,
     fun h => by fin_cases h <;> norm_num,
     fun h => by fin_cases h <;> norm_num, hspread, hE, hQ, fun x' Q' hE' hQ' => ?_⟩
@@ -561,8 +561,8 @@ theorem unique_noissuance_sharp_NEGATIVE :
   refine ⟨by norm_num, by norm_num, by norm_num,
     fun h => by fin_cases h <;> norm_num,
     fun h => by have h1 := h 1; norm_num at h1, hspread, hEB, hEA,
-    fun t ht => by interval_cases t <;> norm_num,
-    fun t ht => by interval_cases t <;> norm_num, fun h => ?_⟩
+    fun t ht => by interval_cases t; norm_num,
+    fun t ht => by interval_cases t; norm_num, fun h => ?_⟩
   have h0 := h.1 0 (by norm_num)
   norm_num at h0
 

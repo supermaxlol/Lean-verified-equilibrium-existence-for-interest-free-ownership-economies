@@ -583,7 +583,7 @@ theorem witness_exists_equilibrium :
       rw [neg_neg] at h
       convert h using 1
       · funext y; simp
-      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
+      · simp only []; exact h2
   refine ⟨fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,
@@ -636,7 +636,7 @@ theorem exists_equilibrium_NEGATIVE :
       rw [neg_neg] at h
       convert h using 1
       · funext y; simp
-      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
+      · simp only []; exact h2
   refine ⟨fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,

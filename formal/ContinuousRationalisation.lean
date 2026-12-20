@@ -618,8 +618,7 @@ theorem witness_continuous_mantel_utility :
       dot p ((fun p : Fin 2 → ℝ => ![p 1, -p 0]) p) = 0 := by
     intro p _
     show dot p ![p 1, -p 0] = 0
-    simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons]
+    simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hz : ∀ (k : Fin 2) (q : Fin 2 → ℝ), q ∈ Peps (1 / 2 : ℝ) →
       |(fun p : Fin 2 → ℝ => ![p 1, -p 0]) q k| ≤ 1 := by
