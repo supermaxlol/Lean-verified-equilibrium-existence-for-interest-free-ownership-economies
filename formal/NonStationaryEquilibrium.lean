@@ -108,7 +108,7 @@ theorem exists_nonstationary [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s)
   have E := path_infEq H hs hδ hδ1 hl0 hl1.le hκ h0 hx0
   refine ⟨E, fun hc => not_constant H hs hδ hδ1 hl0 hl1 hκ S E hne hc, ?_⟩
   intro K' L' w' r' γ' ℓ' x' E' hK hx
-  exact (unique H E' hK hx).1
+  exact (unique H hδ1 E' hK hx).1
 
 /-- **The equilibrium is constant exactly when it starts at the stationary state.** -/
 theorem stationary_iff_start [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 < δ)
@@ -123,8 +123,8 @@ theorem stationary_iff_start [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s)
       by_contra fun h => shares_not_constant H hs hδ hδ1 hl0 hl1 hκ S E h hx⟩
   · rintro ⟨hK, hx⟩
     have Es := stationary_infEq S
-    obtain ⟨a1, -, -, -, -, -, a7⟩ := unique (K0 := Ks) (x0 := xs) H E hK hx
-    obtain ⟨b1, -, -, -, -, -, b7⟩ := unique (K0 := Ks) (x0 := xs) H Es rfl rfl
+    obtain ⟨a1, -, -, -, -, -, a7⟩ := unique (K0 := Ks) (x0 := xs) H hδ1 E hK hx
+    obtain ⟨b1, -, -, -, -, -, b7⟩ := unique (K0 := Ks) (x0 := xs) H hδ1 Es rfl rfl
     have e1 := a1.trans b1.symm
     have e7 := a7.trans b7.symm
     refine ⟨fun t => ?_, fun t => ?_⟩
@@ -198,9 +198,16 @@ structure TechEq (μ m φ κ : I → ℝ) (A : ℕ → ℝ) (α s δ lam : ℝ) 
   wage_eq : ∀ t, w t = wage (A t) α (K t) (L t)
   rent_eq : ∀ t, r t = rent (A t) α (K t) (L t)
   accum : ∀ t, K (t + 1) = s * output (A t) α (K t) (L t) + (1 - δ) * K t
-  issue : ∀ t, γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1)))
+  issue : ∀ t, Finances δ (K t) (invest δ (K t) (K (t + 1))) (γ t)
   shares : ∀ t, x (t + 1) = stepK (γ t) lam κ (x t)
   simplex : ∀ t, Simplex (x t)
+
+/-- **Bridge:** for `δ < 1` the financing equation `Finances` pins the issuance rate to
+`issueRate`. -/
+theorem TechEq.issue_eq_issueRate {At : ℕ → ℝ} (hδ1 : δ < 1)
+    (E : TechEq μ m φ κ At α s δ lam K L w r γ ℓ x) (t : ℕ) :
+    γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1))) :=
+  (eq_issueRate_iff _ _ _ _ hδ1 (E.K_pos t)).2 (E.issue t)
 
 /-- **With constant technology, `TechEq` is Stage 1021's `InfEq`.** -/
 theorem const_iff :
@@ -288,7 +295,7 @@ theorem techPath [Nonempty I] (H : Hyp μ m φ A α i0) (hA : ∀ t, 0 < At t) (
   wage_eq _ := rfl
   rent_eq _ := rfl
   accum _ := rfl
-  issue _ := rfl
+  issue t := (eq_issueRate_iff _ _ _ _ hδ1 (capT_pos H hA hs hδ1.le h0 t)).1 rfl
   shares _ := rfl
   simplex t := sharePath_simplex _ lam κ x0 (fun t => (γT_pos H hA hs hδ1 h0 t).le) hl0 hl1 hκ
     hx0 t
@@ -310,7 +317,7 @@ theorem L_eq (H : Hyp μ m φ A α i0) (hA : ∀ t, 0 < At t)
   exact sum_congr rfl (fun i _ => by rw [hℓ i])
 
 /-- **Uniqueness with time-varying technology.** -/
-theorem techUnique (H : Hyp μ m φ A α i0) (hA : ∀ t, 0 < At t) {x0 : I → ℝ}
+theorem techUnique (H : Hyp μ m φ A α i0) (hA : ∀ t, 0 < At t) (hδ1 : δ < 1) {x0 : I → ℝ}
     (E : TechEq μ m φ κ At α s δ lam K L w r γ ℓ x) (hK0 : K 0 = K0) (hx0 : x 0 = x0) :
     K = capT μ m φ At α s δ K0 ∧ L = labT μ m φ At α s δ K0 ∧ w = wT μ m φ At α s δ K0 ∧
       r = rT μ m φ At α s δ K0 ∧ γ = γT μ m φ At α s δ K0 ∧ ℓ = ℓT μ m φ At α s δ K0 ∧
@@ -327,7 +334,7 @@ theorem techUnique (H : Hyp μ m φ A α i0) (hA : ∀ t, 0 < At t) {x0 : I → 
   have hw : ∀ t, w t = wT μ m φ At α s δ K0 t := fun t => by
     rw [E.wage_eq t, hK t, hL t]; rfl
   have hγ : ∀ t, γ t = γT μ m φ At α s δ K0 t := fun t => by
-    rw [E.issue t, hK t, hK (t + 1)]; rfl
+    rw [E.issue_eq_issueRate hδ1 t, hK t, hK (t + 1)]; rfl
   have hx : ∀ t, x t = xT μ m φ κ At α s δ lam K0 x0 t := by
     intro t
     induction t with
@@ -347,7 +354,7 @@ theorem const_path [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ1 : �
     (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1) (hκ : ∀ i, 0 < κ i) (h0 : 0 < K0) {x0 : I → ℝ}
     (hx0 : Simplex x0) :
     capT μ m φ (fun _ => A) α s δ K0 = Kp μ m φ A α s δ K0 :=
-  (unique H (const_iff.1 (techPath H (fun _ => H.hA) hs hδ1 hl0 hl1 hκ h0 hx0)) rfl rfl).1
+  (unique H hδ1 (const_iff.1 (techPath H (fun _ => H.hA) hs hδ1 hl0 hl1 hκ h0 hx0)) rfl rfl).1
 
 end ClassC
 
@@ -361,6 +368,7 @@ end
 #print axioms NonStationaryEquilibrium.stationary_iff_start
 #print axioms NonStationaryEquilibrium.optimal_stationary_iff
 #print axioms NonStationaryEquilibrium.optimal_nonstationary
+#print axioms NonStationaryEquilibrium.TechEq.issue_eq_issueRate
 #print axioms NonStationaryEquilibrium.const_iff
 #print axioms NonStationaryEquilibrium.hypAt
 #print axioms NonStationaryEquilibrium.capT_pos
