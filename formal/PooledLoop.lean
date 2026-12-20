@@ -237,7 +237,7 @@ theorem ppath_exists_unique_witness :
   ppath_exists_unique (P := fun _ => unitSetup) (d := fun _ => 1 / 2)
     (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1)) (ω := fun _ => 0)
     (fun _ => by norm_num)
-    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩
 
 /-- NEGATIVE: the same unit setup, initial state and shocks with
 depreciation `d = fun _ => 2`. `hp0` is retained, the named
@@ -255,7 +255,7 @@ theorem ppath_exists_unique_hd1_drop_NEGATIVE :
           ∀ t, PStep (fun _ => unitSetup) (fun _ => 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => (by norm_num : ¬ (2 : ℝ) ≤ 1) (hd1 0), fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
   have hm0 := hm 0 0

@@ -37,3 +37,22 @@ Lean module: `CRRAValueIteration` (Mathlib only). Closes the open item of Stage 
 
 ## Status
 PROVED. `CRRAValueIteration.lean` compiles clean on 2026-12-03 (laptop and GitHub CI agree): 0 errors, 0 warnings, 6 audited declarations, standard axioms only, no `sorryAx`. Fixes that day: `scale` proved by an explicit calc, the `T_hom` upper bound closed by `trans` + `ring`, a no-op `simp` removed.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in
+`formal/CRRAValueIteration.lean`; added
+`CRRAValueIteration.coef_tendsto_witness` (`γ = 2`, `k = 1/2`,
+`A0 = 1`; `coef_tendsto` applied by name) and
+`CRRAValueIteration.coef_without_k_lt_one_NEGATIVE` (same `γ = 2`,
+`A0 = 1` with `k = 2`, dropping the named hypothesis `hk1 : k < 1`,
+`hγ`/`hk`/`hA0` retained; `2^n ≤ coef 2 2 1 n`, so no convergence to
+the finite `Astar 2 2`), each with a qualified `#print axioms`.
+**Label mismatch flagged:** this note said PROVED while the module
+header said `Status: draft.`; the header has been aligned to
+`Status: PROVED.` so header and note agree (the note's
+compiled/audit evidence above is for the pre-existing declarations;
+verification, starts outside the band and infinitely many shocks
+remain as stated in Limits above). Honest status of this round: the
+additions are **not compiled** (no local compile run) and the new
+axiom audits are **not in evidence** until a compile/CI verdict
+covers them.

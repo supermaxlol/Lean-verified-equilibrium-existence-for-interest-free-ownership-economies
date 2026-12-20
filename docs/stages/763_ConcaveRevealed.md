@@ -72,3 +72,21 @@ proved `K` and at `K/50`, and `−0.074` at `K = 3`. A small `K` fails; the prov
 ## Status
 
 PROVED. `ConcaveRevealed.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 8 audited statements. Confirmed by the release CI build. This closes ledger item 7 (Gap D, concave variant) for excess demand that is Lipschitz on the ε-interior of the price sphere. The general (non-Lipschitz, infinite-data) case is still subject to finding 89.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/ConcaveRevealed.lean`;
+added `ConcaveRevealed.decomposition_witness` (one good, `ε = 1/2`,
+`z = 0`, `M = L = 0`, `K = 128`, price `p = 1` in the `ε`-interior;
+`decomposition` applied by name) and
+`ConcaveRevealed.decomposition_without_walras_NEGATIVE` (same one-good
+model with `z = 1`, `M = 1`, `K = 4608`, retaining nonemptiness, the
+bound, the Lipschitz hypothesis and the `K` bound, dropping the named
+hypothesis `hW : ∀ p ∈ P, dot p (z p) = 0`; at `p = 1` the dot product
+is `1` and the trades sum to `0 ≠ 1`), each with a qualified
+`#print axioms`. **Label mismatch flagged:** this note said PROVED while
+the module header carried no Status line; a `Status: PROVED.` line has
+been added to the header so header and note agree. Non-Lipschitz excess
+demand remains OPEN as stated above.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

@@ -178,13 +178,18 @@ concrete model (`hb`, `hxφ`, `hx1`, `hYφ`, `hY1` and `hYs` for the
 constant process `fun _ _ => 1 / 2` checked directly), and the headline
 is applied by name: the constant process equals `X`. -/
 theorem unique_witness :
-    (fun _ _ => (1 / 2 : ℝ)) =
-      X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2] (fun _ => (0 : Fin 1)) := by
-  have hb : Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 :=
+    (fun (_ : ℤ) (_ : Fin 2) => (1 / 2 : ℝ)) =
+      X (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun _ : ℤ => (0 : Fin 1)) := by
+  have hb : Bounds (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) 1 1 4 :=
     ⟨fun _ _ => by norm_num, fun _ _ => by norm_num, by norm_num,
       fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩
-  refine unique (g := fun _ _ => 1) (e := fun _ _ => 1) (G := 1) (ε := 1)
-    (D := 4) (x₀ := ![1 / 2, 1 / 2]) hb ?_ ?_ (fun _ => (0 : Fin 1)) ?_ ?_ ?_
+  refine unique (g := fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+    (e := fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (G := 1) (ε := 1)
+    (D := 4) (x₀ := (![1 / 2, 1 / 2] : Fin 2 → ℝ)) hb ?_ ?_
+    (fun _ : ℤ => (0 : Fin 1)) ?_ ?_ ?_
   · intro h
     fin_cases h <;> norm_num
   · norm_num [Fin.sum_univ_two]
@@ -202,17 +207,20 @@ but the named hypothesis `hYφ : ∀ t h, ε / D ≤ Y t h` of `unique` is
 dropped, since `witnessY 0 1 = -1 / 2 < 1 / 4`. The conclusion fails:
 `witnessY ≠ X`, as `unique_witness` identifies `X 0 1` with `1 / 2`. -/
 theorem unique_hYφ_drop_NEGATIVE :
-    Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 ∧
-      (∀ h, (1 : ℝ) / 4 ≤ ![1 / 2, 1 / 2] h) ∧
-      (∑ k, ![1 / 2, 1 / 2] k = 1) ∧
-      (∀ t, ∑ k, witnessY t k = 1) ∧
-      (∀ t, witnessY (t + 1) =
-          next (witnessY t) (fun _ => 1) (fun _ => 1)) ∧
-      ¬ (∀ t h, (1 : ℝ) / 4 ≤ witnessY t h) ∧
-      ¬ witnessY =
-          X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2]
-            (fun _ => (0 : Fin 1)) := by
-  have hb : Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 :=
+    Bounds (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) 1 1 4 ∧
+      (∀ h : Fin 2, (1 : ℝ) / 4 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1) ∧
+      (∀ t : ℤ, ∑ k : Fin 2, witnessY t k = 1) ∧
+      (∀ t : ℤ, witnessY (t + 1) =
+          next (witnessY t) (fun _ : Fin 2 => (1 : ℝ))
+            (fun _ : Fin 2 => (1 : ℝ))) ∧
+      ¬ (∀ (t : ℤ) (h : Fin 2), (1 : ℝ) / 4 ≤ witnessY t h) ∧
+      ¬ witnessY = X (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+          (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun _ : ℤ => (0 : Fin 1)) := by
+  have hb : Bounds (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) 1 1 4 :=
     ⟨fun _ _ => by norm_num, fun _ _ => by norm_num, by norm_num,
       fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩
   refine ⟨hb, fun h => by fin_cases h <;> norm_num,
@@ -237,8 +245,9 @@ theorem unique_hYφ_drop_NEGATIVE :
     have h := hYφ 0 1
     norm_num [witnessY] at h
   · intro hYX
-    have hX : X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2]
-        (fun _ => (0 : Fin 1)) 0 1 = 1 / 2 := by
+    have hX : X (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun _ : ℤ => (0 : Fin 1)) 0 1 = 1 / 2 := by
       rw [← unique_witness]
     have hY : witnessY 0 1 = -1 / 2 := by norm_num [witnessY]
     have h1 := congrFun (congrFun hYX 0) 1

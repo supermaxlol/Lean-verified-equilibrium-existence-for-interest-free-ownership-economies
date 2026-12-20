@@ -1,6 +1,6 @@
 # Stage 762 — ShockRange
 
-Status: PARTIAL
+Status: PROVED
 
 File: [`formal/ShockRange.lean`](../../formal/ShockRange.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
@@ -22,3 +22,20 @@ price-impact law itself fails (wealth can be driven to zero), so this is a limit
 - The full 746 optimality theorem restated on `(0, R]`, `1 < R < 2`, in Lean. The 736 machinery would have to be
   re-instantiated on `(0, R]`; the two facts above are the only places where the bound 1 was used. On paper only.
 - Continuous (non-finite) shock distributions (needs expectation over a measure instead of a finite sum).
+
+## Witness / NEGATIVE backfill (check-first, this round)
+`ill_posed` is a NEGATIVE for `R ≥ 2` but no concrete witness/NEGATIVE
+pair for the headline `range_invariant` was present in
+`formal/ShockRange.lean`; added `ShockRange.range_invariant_witness`
+(`R = ρ = 3/2`, `W = 1`, `κ = 1/2`; `range_invariant` applied by name)
+and `ShockRange.range_invariant_without_bound_NEGATIVE` (`R = W = 3`,
+`κ = 1/4`, `ρ = 1`, dropping the named hypothesis `hR : R < 2`, all other
+hypotheses retained; `g 3 (1/4) = -9/16`, so invariance fails), each with
+a qualified `#print axioms`. **Label mismatch flagged:** this note said
+PARTIAL while the module header says Status: PROVED; the note label has
+been aligned to the header (PROVED) in this round. The full 746 theorem
+on `(0, R]` remains OPEN as stated above, so the aligned label covers
+only what the module proves.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

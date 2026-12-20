@@ -244,8 +244,10 @@ theorem phi_NEGATIVE_four :
   funext i
   fin_cases i
   · unfold Φ; norm_num
-  · norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
+  · unfold Φ; simp only [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+    norm_num [CohortNondegenerate.T, FrechetLink.ext,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
 
 /-- A second zero in the NEGATIVE below: `x = ![1, 1 / 4]`. -/
 theorem phi_NEGATIVE_quarter :
@@ -257,8 +259,10 @@ theorem phi_NEGATIVE_quarter :
   funext i
   fin_cases i
   · unfold Φ; norm_num
-  · norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
+  · unfold Φ; simp only [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+    norm_num [CohortNondegenerate.T, FrechetLink.ext,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
 
 /-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
 dropped and `p = 1 / 2`; the elementary hypotheses `hN`, `hB`, `hπ`,

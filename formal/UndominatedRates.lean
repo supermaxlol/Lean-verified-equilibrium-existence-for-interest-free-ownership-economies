@@ -17,7 +17,7 @@ So for `R ≥ 2` the economically relevant problem (undominated rates) has the i
 that drive 746. Not claimed: the 746 optimality theorem itself for `R ≥ 2`. It needs 739 with a STATE-DEPENDENT
 action set `κ ≥ 1 − 1/W` (the restricted set is not of 739's fixed-interval form), and the dominance step needs
 the value to be nondecreasing in wealth. Both are OPEN.
-Status: draft. -/
+Status: PARTIAL (proved partial closure; the 746 optimality theorem for `R ≥ 2` is OPEN). -/
 noncomputable section
 open Set
 
@@ -71,6 +71,33 @@ theorem factor_bounds {W κ : ℝ} (hW : 0 < W) (hκ : κ ∈ Ioo (0 : ℝ) 1) (
   have hz0 : 0 < (1 - κ) * W := mul_pos (by linarith [hκ.2]) hW
   exact ⟨Real.log_nonneg (by linarith), Real.log_le_log (by linarith) (by linarith)⟩
 
+/-- Witness: `R = W = ρ = 4` (so `R ≥ 2`) with the undominated rate
+`κ = 3 / 4`, where `(1 - κ) * W = 1`. `invariant` applied by name
+gives `0 < g 4 (3 / 4)` and next wealth `4 * g 4 (3 / 4) ∈ Ioc 0 4`,
+showing its hypotheses are jointly satisfiable at a shock bound
+above the range where 762's breakdown occurs. -/
+theorem invariant_witness :
+    0 < g (4 : ℝ) (3 / 4 : ℝ) ∧ (4 : ℝ) * g (4 : ℝ) (3 / 4 : ℝ) ∈ Ioc (0 : ℝ) 4 :=
+  invariant (R := (4 : ℝ)) (W := (4 : ℝ)) (κ := (3 / 4 : ℝ)) (ρ := (4 : ℝ))
+    (by norm_num) ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+    (by norm_num) ⟨by norm_num, by norm_num⟩
+
+/-- NEGATIVE: the same `R = W = ρ = 4` with the dominated rate
+`κ = 1 / 4`, dropping the named hypothesis `hz : (1 - κ) * W ≤ 1` of
+`invariant` (here `(1 - 1 / 4) * 4 = 3 > 1`; the other hypotheses
+`1 ≤ R`, `W ∈ Ioc 0 R`, `κ ∈ Ioo 0 1`, `ρ ∈ Ioc 0 R` are retained).
+Then `g 4 (1 / 4) = 3 * (2 - 3) = -3`, so `0 < g 4 (1 / 4)` and hence
+the conclusion of `invariant` fails: next wealth is not positive. -/
+theorem invariant_without_undominated_NEGATIVE :
+    ¬ (1 - (1 / 4 : ℝ)) * 4 ≤ 1 ∧
+      ¬ (0 < g (4 : ℝ) (1 / 4 : ℝ) ∧ (4 : ℝ) * g (4 : ℝ) (1 / 4 : ℝ) ∈ Ioc (0 : ℝ) 4) := by
+  have hg : g (4 : ℝ) (1 / 4 : ℝ) = -3 := by
+    unfold g
+    norm_num
+  refine ⟨by norm_num, fun h => ?_⟩
+  rw [hg] at h
+  exact (by norm_num : ¬ (0 : ℝ) < -3) h.1
+
 end UndominatedRates
 
 end
@@ -79,3 +106,5 @@ end
 #print axioms UndominatedRates.undominated_nonempty
 #print axioms UndominatedRates.invariant
 #print axioms UndominatedRates.factor_bounds
+#print axioms UndominatedRates.invariant_witness
+#print axioms UndominatedRates.invariant_without_undominated_NEGATIVE

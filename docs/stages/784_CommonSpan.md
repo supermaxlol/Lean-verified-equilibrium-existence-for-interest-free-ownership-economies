@@ -31,3 +31,25 @@ CLOSED as a characterization:
 
 Not claimed: a closed form for prices when γ differs across households. No aggregation result is expected. Prices
 are characterized by the first-order conditions.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair was present in
+`formal/CommonSpan.lean`; added `CommonSpan.long_bound_witness`
+(two states, beliefs `![1/2, 1/2]`, storage plus a risky project
+paying `![0, 2]`, holdings `u = ![1, 0]`, prices `q = ![1, 2]`:
+the long portfolio `a = ![0, 1]` is valued at most at its cost
+`2`, by `long_bound` applied by name, the household's `Kkt`
+verified concretely) and
+`CommonSpan.long_bound_without_nonneg_portfolio_NEGATIVE` (same
+household and `Kkt` with the short portfolio `a = ![0, -1]`,
+dropping the named hypothesis `ha : ∀ j, 0 ≤ a j`; kernel value
+`-1` exceeds cost `-2`, so the conclusion fails), each with a
+qualified `#print axioms`. **Label mismatch flagged:** this note
+said PROVED while the module header carried no status label; the
+header has been aligned to `Status: PROVED.` so header and note
+agree. Honest status of this round: the additions are **not
+compiled** (no local compile run) and the new axiom audits are
+**not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing
+declarations.

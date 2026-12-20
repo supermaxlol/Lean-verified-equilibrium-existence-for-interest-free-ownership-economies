@@ -15,7 +15,7 @@ idle is scrapped at the end of the period: installed holdings carry forward as
 (iii) `sstep_exists`, `sstep_pos`, `sstep_unique`, `spath_exists_unique`: exactly one path for every sequence of
       states; savings positive, holdings and reserve nonnegative. The running decision is the same in every
       equilibrium of a period because the control votes are.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -172,6 +172,44 @@ theorem spath_exists_unique [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh}
     rw [ih] at h1
     exact sstep_unique (g n).2.1 h1 (hstep n)
 
+/-- Witness: one project (`Fin 1`) standing idle (`m = 1 < 2 = c`) with
+scrap share `ρ ≡ 1 / 2`, depreciation `d ≡ 1 / 4` and `x = 8` units.
+`scrap_le` applied by name gives that scrapping carries no more units
+forward than 690: here `keep = 1 / 2`, so `3` units are carried forward
+against the `6` without scrapping. -/
+theorem scrap_le_witness :
+    keep (fun _ : Fin 1 => (1 / 2 : ℝ)) 1 2 0 = 1 / 2 ∧
+      (1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) *
+          keep (fun _ : Fin 1 => (1 / 2 : ℝ)) 1 2 0 * 8 ≤
+        (1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) * 8 := by
+  have hkeep : keep (fun _ : Fin 1 => (1 / 2 : ℝ)) 1 2 0 = 1 / 2 := by
+    unfold keep
+    rw [if_neg (by norm_num : ¬ (2 : ℝ) ≤ 1)]
+    norm_num
+  refine ⟨hkeep, scrap_le (ρ := fun _ : Fin 1 => (1 / 2 : ℝ))
+    (d := fun _ : Fin 1 => (1 / 4 : ℝ)) (x := (8 : ℝ))
+    (fun _ : Fin 1 => by norm_num) (fun _ : Fin 1 => by norm_num)
+    (fun _ : Fin 1 => by norm_num) (by norm_num) 1 2 0⟩
+
+/-- NEGATIVE: the same idle project, depreciation `d ≡ 1 / 4` and
+`x = 8`, but scrap share `ρ ≡ -1`, dropping the named hypothesis
+`hρ0 : ∀ j, 0 ≤ ρ j` of `scrap_le` (`hρ1`, `hd1` and `hx` are
+retained). Then `keep = 2`: scrapping creates units, `12` are carried
+forward against the `6` without scrapping, and the conclusion of
+`scrap_le` fails. -/
+theorem scrap_le_without_nonneg_scrap_NEGATIVE :
+    ¬ (∀ j : Fin 1, 0 ≤ (fun _ : Fin 1 => (-1 : ℝ)) j) ∧
+      ¬ ((1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) *
+            keep (fun _ : Fin 1 => (-1 : ℝ)) 1 2 0 * 8 ≤
+          (1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) * 8) := by
+  have hkeep : keep (fun _ : Fin 1 => (-1 : ℝ)) 1 2 0 = 2 := by
+    unfold keep
+    rw [if_neg (by norm_num : ¬ (2 : ℝ) ≤ 1)]
+    norm_num
+  refine ⟨fun h => by have h0 := h 0; norm_num at h0, fun h => ?_⟩
+  rw [hkeep] at h
+  norm_num at h
+
 end ScrapIdle
 
 end
@@ -180,3 +218,5 @@ end
 #print axioms ScrapIdle.scrap_le
 #print axioms ScrapIdle.idle_scrapped
 #print axioms ScrapIdle.spath_exists_unique
+#print axioms ScrapIdle.scrap_le_witness
+#print axioms ScrapIdle.scrap_le_without_nonneg_scrap_NEGATIVE

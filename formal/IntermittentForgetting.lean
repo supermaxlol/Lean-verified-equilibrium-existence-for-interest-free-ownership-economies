@@ -376,8 +376,9 @@ the concrete model (`hφ`, `hx`, `hx0`, `hx1`, `hyφ`, `hy1`, `he`,
 checked in the proof), and the headline is applied by name: after
 `n` windows every ratio of ratios is at most `1 + (3/5)^n * (3 - 1)`. -/
 theorem forget_iter_witness :
-    ∀ n, (∀ h, 0 < (fun _ _ => (1 / 2 : ℝ)) (n * 1) h) ∧
-      Rb ((fun _ _ => (1 / 2 : ℝ)) (n * 1)) ((fun _ _ => (1 / 2 : ℝ)) (n * 1))
+    ∀ n : ℕ, (∀ h : Fin 2, 0 < (fun _ : ℕ => fun _ : Fin 2 => (1 / 2 : ℝ)) (n * 1) h) ∧
+      Rb ((fun _ : ℕ => fun _ : Fin 2 => (1 / 2 : ℝ)) (n * 1))
+        ((fun _ : ℕ => fun _ : Fin 2 => (1 / 2 : ℝ)) (n * 1))
         (1 + (3 / 5 : ℝ) ^ n * (3 - 1)) := by
   have h := forget_iter (H := Fin 2) (x := fun _ _ => (1 / 2 : ℝ))
     (yy := fun _ _ => (1 / 2 : ℝ)) (g := fun _ _ => (1 : ℝ)) (e := fun _ _ => (1 : ℝ))
@@ -389,11 +390,14 @@ theorem forget_iter_witness :
     (fun _ => funext fun _ => by unfold next raw; norm_num [Fin.sum_univ_two])
     (fun _ => funext fun _ => by unfold next raw; norm_num [Fin.sum_univ_two])
     (fun _ _ => ⟨0, by norm_num, le_refl _⟩)
-    (fun _ _ => by norm_num [Rb])
+    (fun _ _ => by norm_num)
   intro n
   obtain ⟨hpos, hRb⟩ := h n
   refine ⟨hpos, ?_⟩
-  convert hRb using 2 <;> norm_num
+  have hκ : (1 - (1 - (1 : ℝ) / (1 + 1)) * (1 / 2))
+      / (1 + (1 - (1 : ℝ) / (1 + 1)) * (1 / 2)) = 3 / 5 := by norm_num
+  rw [hκ] at hRb
+  exact hRb
 
 /-- NEGATIVE. The same returns `g = 1`, reference path
 `yy = ![1/2, 1/2]`, floor `φ = 1/2` and bounds
@@ -408,32 +412,39 @@ fails already after one window: the ratio of ratios is
 `1 + (3/5) * (3 - 1) = 11/5`. -/
 theorem forget_iter_hwin_drop_NEGATIVE :
     (0 : ℝ) < 1 / 2 ∧
-      (∀ t h, 0 ≤ (fun _ => ![3 / 4, 1 / 4]) t h) ∧
-      (∀ h, 0 < (fun _ => ![3 / 4, 1 / 4]) 0 h) ∧
-      (∀ t, ∑ k, (fun _ => ![3 / 4, 1 / 4]) t k = 1) ∧
-      (∀ t h, (1 / 2 : ℝ) ≤ (fun _ => ![1 / 2, 1 / 2]) t h) ∧
-      (∀ t, ∑ k, (fun _ => ![1 / 2, 1 / 2]) t k = 1) ∧
-      (∀ t h, 0 ≤ (fun _ _ => (0 : ℝ)) t h) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, 0 ≤ (fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) t h) ∧
+      (∀ h : Fin 2, 0 < (fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) 0 h) ∧
+      (∀ t : ℕ, ∑ k : Fin 2, (fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) t k = 1) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (1 / 2 : ℝ) ≤ (fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t h) ∧
+      (∀ t : ℕ, ∑ k : Fin 2, (fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t k = 1) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, 0 ≤ (fun _ : ℕ => fun _ : Fin 2 => (0 : ℝ)) t h) ∧
       (0 : ℝ) < 1 ∧
-      (∀ t h, (1 : ℝ) ≤ (fun _ _ => (1 : ℝ)) t h) ∧
-      (∀ t h, (fun _ _ => (1 : ℝ)) t h ≤ 1) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (1 : ℝ) ≤ (fun _ : ℕ => fun _ : Fin 2 => (1 : ℝ)) t h) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (fun _ : ℕ => fun _ : Fin 2 => (1 : ℝ)) t h ≤ 1) ∧
       (0 : ℝ) < 1 ∧
-      (∀ t, (fun _ => ![3 / 4, 1 / 4]) (t + 1)
-        = next ((fun _ => ![3 / 4, 1 / 4]) t) ((fun _ _ => (1 : ℝ)) t)
-            ((fun _ _ => (0 : ℝ)) t)) ∧
-      (∀ t, (fun _ => ![1 / 2, 1 / 2]) (t + 1)
-        = next ((fun _ => ![1 / 2, 1 / 2]) t) ((fun _ _ => (1 : ℝ)) t)
-            ((fun _ _ => (0 : ℝ)) t)) ∧
-      ¬ (∀ n h, ∃ s, s < 1 ∧ (1 : ℝ) ≤ (fun _ _ => (0 : ℝ)) (n * 1 + s) h) ∧
-      Rb ((fun _ => ![3 / 4, 1 / 4]) 0) ((fun _ => ![1 / 2, 1 / 2]) 0) 3 ∧
-      ¬ ∀ n, (∀ h, 0 < (fun _ => ![3 / 4, 1 / 4]) (n * 1) h) ∧
-          Rb ((fun _ => ![3 / 4, 1 / 4]) (n * 1)) ((fun _ => ![1 / 2, 1 / 2]) (n * 1))
+      (∀ t : ℕ, (fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) (t + 1)
+        = next ((fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) t)
+            ((fun _ : ℕ => fun _ : Fin 2 => (1 : ℝ)) t)
+            ((fun _ : ℕ => fun _ : Fin 2 => (0 : ℝ)) t)) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (t + 1)
+        = next ((fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t)
+            ((fun _ : ℕ => fun _ : Fin 2 => (1 : ℝ)) t)
+            ((fun _ : ℕ => fun _ : Fin 2 => (0 : ℝ)) t)) ∧
+      ¬ (∀ n : ℕ, ∀ h : Fin 2, ∃ s : ℕ, s < 1
+          ∧ (1 : ℝ) ≤ (fun _ : ℕ => fun _ : Fin 2 => (0 : ℝ)) (n * 1 + s) h) ∧
+      Rb ((fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) 0)
+        ((fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) 0) 3 ∧
+      ¬ ∀ n : ℕ, (∀ h : Fin 2, 0 < (fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) (n * 1) h) ∧
+          Rb ((fun _ : ℕ => (![3 / 4, 1 / 4] : Fin 2 → ℝ)) (n * 1))
+            ((fun _ : ℕ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (n * 1))
             (1 + (3 / 5 : ℝ) ^ n * (3 - 1)) := by
   refine ⟨by norm_num, fun _ h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
     fun h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
-    fun _ => by norm_num [Fin.sum_univ_two],
+    fun _ => by norm_num [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons],
     fun _ h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
-    fun _ => by norm_num [Fin.sum_univ_two], fun _ _ => le_refl _, one_pos,
+    fun _ => by norm_num [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons], fun _ _ => le_refl _, one_pos,
     fun _ _ => le_refl _, fun _ _ => le_refl _, one_pos,
     fun _ => funext fun h => by
       fin_cases h <;> simp [next, raw, Fin.sum_univ_two] <;> norm_num,
@@ -443,11 +454,11 @@ theorem forget_iter_hwin_drop_NEGATIVE :
       obtain ⟨s, -, hes⟩ := hw 0 0
       norm_num at hes,
     fun i j => by fin_cases i <;> fin_cases j <;>
-      norm_num [Rb, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
+      norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
     fun hcon => ?_⟩
   obtain ⟨-, hRb⟩ := hcon 1
   have h01 := hRb 0 1
-  norm_num [Rb, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h01
+  norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h01
 
 
 end IntermittentForgetting

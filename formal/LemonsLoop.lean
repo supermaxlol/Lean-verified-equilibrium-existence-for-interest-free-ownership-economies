@@ -74,7 +74,6 @@ theorem no_trade_witness : (∅ : Finset Unit) = ∅ := by
       1 * ∑ k ∈ (∅ : Finset Unit),
         (fun _ => (1 : ℝ) : Unit → ℝ) k * (fun _ => (1 : ℝ) : Unit → ℝ) k := by
     simp only [Finset.sum_empty]
-    norm_num
   exact no_trade hw (by norm_num) (by norm_num) (by norm_num) hsell hprice
 
 /-- NEGATIVE: the same one-unit model with buyer value `g = 2` and

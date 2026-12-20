@@ -129,9 +129,9 @@ theorem weight_exists_without_continuity_NEGATIVE :
       w * (if w ≤ (1 : ℝ) then (1 / 2 : ℝ) else (1 : ℝ)) = 1 := by
   rintro ⟨w, hw, heq⟩
   by_cases h : w ≤ (1 : ℝ)
-  · rw [if_pos h] at heq
+  · rw [ite_eq_left h] at heq
     linarith [hw.1]
-  · rw [if_neg h] at heq
+  · rw [ite_eq_right h] at heq
     have h' : (1 : ℝ) < w := lt_of_not_ge h
     linarith
 

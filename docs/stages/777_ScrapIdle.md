@@ -28,3 +28,21 @@ forward as `(1 − d_j) · keep_j · (H_hj + u_hj)`, where `keep_j = 1` if the u
 
 ## Status
 PROVED. `ScrapIdle.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 4 audited statements. Confirmed by the release CI build. This closes 690's scrapping item.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair was present in
+`formal/ScrapIdle.lean`; added `ScrapIdle.scrap_le_witness` (one idle
+project, `ρ = 1/2`, `d = 1/4`, `x = 8`: `keep = 1/2` and scrapping
+carries `3` units forward against `6` without, by `scrap_le` applied
+by name) and `ScrapIdle.scrap_le_without_nonneg_scrap_NEGATIVE` (same
+project with `ρ = -1`, dropping the named hypothesis
+`hρ0 : ∀ j, 0 ≤ ρ j`; then `keep = 2` and `12` units are carried
+forward, so the conclusion fails), each with a qualified
+`#print axioms`. **Label mismatch flagged:** this note said PROVED
+while the module header said `Status: draft.`; the header has been
+aligned to `Status: PROVED.` so header and note agree. Honest status
+of this round: the additions are **not compiled** (no local compile
+run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them; the compiled/audit evidence above is
+for the pre-existing declarations.

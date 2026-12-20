@@ -182,7 +182,7 @@ theorem share_one_ae_witness :
     ∀ᵐ y ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
       Tendsto (fun n => ![(2 : ℝ) ^ n, 1] 0 / ∑ k, ![(2 : ℝ) ^ n, 1] k)
         atTop (𝓝 1) := by
-  have hmeas : Measurable shift := by
+  have hmeas : Measurable (shift (Sx := Fin 1)) := by
     unfold shift
     exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
   have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
@@ -221,18 +221,20 @@ The conclusion fails: household `0`'s share is constantly `1 / 2`,
 which does not tend to `1`. -/
 theorem share_one_ae_hgap_drop_NEGATIVE :
     Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) ∧
-      (∀ h s, 0 < (fun _ _ => (1 : ℝ)) h s) ∧
-      (∀ (y : ℕ → Fin 1) t h, 0 < ![1, 1] h) ∧
-      (∀ (y : ℕ → Fin 1) t k,
-        ![1, 1] 0 / ![1, 1] k = ![1, 1] 0 / ![1, 1] k * ((1 : ℝ) / 1)) ∧
+      (∀ (h : Fin 2) (s : Fin 1), 0 < (fun _ _ => (1 : ℝ)) h s) ∧
+      (∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2), 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      (∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),
+        (![1, 1] : Fin 2 → ℝ) 0 / (![1, 1] : Fin 2 → ℝ) k =
+          (![1, 1] : Fin 2 → ℝ) 0 / (![1, 1] : Fin 2 → ℝ) k * ((1 : ℝ) / 1)) ∧
       ¬ (∀ k : Fin 2, k ≠ 0 →
           ∫ y, Real.log ((fun _ _ => (1 : ℝ)) k (y 0))
               ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))) <
             ∫ y, Real.log ((fun _ _ => (1 : ℝ)) 0 (y 0))
               ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1)))) ∧
       ¬ ∀ᵐ y ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
-          Tendsto (fun n => ![1, 1] 0 / ∑ k, ![1, 1] k) atTop (𝓝 1) := by
-  have hmeas : Measurable shift := by
+          Tendsto (fun n : ℕ => (![1, 1] : Fin 2 → ℝ) 0 /
+            ∑ k : Fin 2, (![1, 1] : Fin 2 → ℝ) k) atTop (𝓝 1) := by
+  have hmeas : Measurable (shift (Sx := Fin 1)) := by
     unfold shift
     exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
   have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by

@@ -112,7 +112,7 @@ theorem resale_regimes_without_antitone_seller_NEGATIVE :
       (fun x : ℝ => -(x - 1) ^ 2 - p * (-1 : ℝ) * x)) ∧
     ¬ AntitoneOn (fun x : ℝ => -(x - 1) ^ 2) (Icc (0 : ℝ) 1) ∧
     (∀ (x : ℝ), x ∈ Icc (0 : ℝ) 1 → -(x - 1) ^ 2 ≤ -((1 : ℝ) - 1) ^ 2) ∧
-    ¬ (0 : ℝ) ≤ (∑ k : Fin 1, (-1 : ℝ) * (1 : ℝ)) - 0 := by
+    ¬ (0 : ℝ) ≤ (∑ _k : Fin 1, (-1 : ℝ) * (1 : ℝ)) - 0 := by
   refine ⟨fun (p : ℝ) =>
       ((FavouriteContinuity.quad_strict (1 + p / 2)).add_const
         ((1 + p / 2) ^ 2 - 1)).congr

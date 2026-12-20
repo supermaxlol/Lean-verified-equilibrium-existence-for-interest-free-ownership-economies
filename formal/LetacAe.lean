@@ -229,7 +229,7 @@ theorem witnessMap_aeContracting :
         rw [LetacGeneral.Zb_witnessMap, LetacGeneral.Zb_witnessMap, Real.dist_eq,
           show x / 2 ^ n - y / 2 ^ n = (x - y) / 2 ^ n by ring, abs_div,
           abs_of_pos (by positivity : (0 : ℝ) < 2 ^ n), div_pow, one_pow,
-          div_eq_mul_inv]
+          div_eq_mul_inv, one_div]
     rw [hfun]
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 : ℝ) / 2 < 1)).const_mul
@@ -244,7 +244,7 @@ theorem Zl_negativeMap (x : ℝ) (ω : ℕ → Fin 1) :
   exact Filter.Tendsto.limUnder_eq tendsto_const_nhds
 
 /-- Non-vacuity witness. Every hypothesis of `converge` holds for
-the halving map (`witnessMap_aeContracting`, `measurableSet_univ`,
+the halving map (`witnessMap_aeContracting`, `MeasurableSet.univ`,
 full measure of `Set.univ`, `LetacGeneral.measurable_witnessMap`,
 reference start `0 ∈ Set.Icc 0 1`, start `1 ∈ Set.Icc 0 1`), and
 the headline is applied by name: from `1` the forward chain
@@ -255,7 +255,7 @@ theorem converge_witness (f : ℝ →ᵇ ℝ≥0) :
       (𝓝 (∫⁻ z, (f z : ℝ≥0∞)
         ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
           (Zl LetacGeneral.witnessMap Set.univ 0)))) :=
-  converge (Measure.dirac 0) witnessMap_aeContracting measurableSet_univ
+  converge (Measure.dirac 0) witnessMap_aeContracting MeasurableSet.univ
     (Eventually.of_forall fun ω => Set.mem_univ ω)
     LetacGeneral.measurable_witnessMap ⟨le_refl 0, zero_le_one⟩
     ⟨zero_le_one, le_refl 1⟩ f
@@ -296,13 +296,13 @@ theorem converge_merge_drop_NEGATIVE :
               (Zl LetacGeneral.negativeMap Set.univ 0)))) := by
   refine ⟨isClosed_Icc, fun a y hy => hy, fun a => continuousOn_id,
     fun ω _ => Set.mem_univ _, fun ω _ x _ => ?_, fun hmerge => ?_,
-    measurableSet_univ, Eventually.of_forall fun ω => Set.mem_univ ω,
+    MeasurableSet.univ, Eventually.of_forall fun ω => Set.mem_univ ω,
     LetacGeneral.measurable_negativeMap, ⟨le_refl 0, zero_le_one⟩,
     ⟨zero_le_one, le_refl 1⟩, fun hlim => ?_⟩
   · have hfun : (fun n => Zb LetacGeneral.negativeMap n ω x) = fun _ => x :=
       funext fun n => LetacGeneral.Zb_negativeMap n ω x
     rw [hfun]
-    exact cauchySeq_const
+    exact cauchySeq_const x
   · have h1 := hmerge (fun _ => 0) (Set.mem_univ _) 0 ⟨le_refl 0, zero_le_one⟩ 1
       ⟨zero_le_one, le_refl 1⟩
     have hfun : (fun n => dist (Zb LetacGeneral.negativeMap n (fun _ => 0) 0)

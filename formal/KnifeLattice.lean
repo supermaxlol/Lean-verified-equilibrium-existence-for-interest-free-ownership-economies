@@ -102,7 +102,7 @@ the constant path `0` (`hh`, `hlat` with `z = 0`, and `hret` are
 checked in the proof), and the headline is applied by name: some
 lattice point `z * 1` is visited at arbitrarily late dates. -/
 theorem visited_io_witness :
-    ∃ z : ℤ, ∀ m, ∃ n, m ≤ n ∧ (fun _ => (0 : ℝ)) n = z * 1 :=
+    ∃ z : ℤ, ∀ m : ℕ, ∃ n : ℕ, m ≤ n ∧ (fun _ : ℕ => (0 : ℝ)) n = z * 1 :=
   visited_io (S := fun _ => (0 : ℝ)) (h := 1) (c := 0) one_pos
     (fun _ => ⟨0, by norm_num⟩) (fun m => ⟨m, le_refl m, by norm_num⟩)
 
@@ -114,10 +114,10 @@ lattice point `z` is visited at arbitrarily late dates, since the
 path passes each point once and moves on. -/
 theorem visited_io_hret_drop_NEGATIVE :
     (0 : ℝ) < 1 ∧
-      (∀ n, ∃ z : ℤ, (fun n => (n : ℝ)) n = z * 1) ∧
-      ¬ (∀ m, ∃ n, m ≤ n ∧ |(fun n => (n : ℝ)) n| ≤ 0) ∧
-      ¬ ∃ z : ℤ, ∀ m, ∃ n, m ≤ n ∧ (fun n => (n : ℝ)) n = z * 1 := by
-  refine ⟨one_pos, fun n => ⟨n, by push_cast; ring⟩, ?_, ?_⟩
+      (∀ n : ℕ, ∃ z : ℤ, (fun n : ℕ => (n : ℝ)) n = z * 1) ∧
+      ¬ (∀ m : ℕ, ∃ n : ℕ, m ≤ n ∧ |(fun n : ℕ => (n : ℝ)) n| ≤ 0) ∧
+      ¬ ∃ z : ℤ, ∀ m : ℕ, ∃ n : ℕ, m ≤ n ∧ (fun n : ℕ => (n : ℝ)) n = z * 1 := by
+  refine ⟨one_pos, fun n => ⟨(n : ℤ), by push_cast; ring⟩, ?_, ?_⟩
   · intro hret
     obtain ⟨n, hn, hc⟩ := hret 1
     have hn0 : (n : ℝ) = 0 :=

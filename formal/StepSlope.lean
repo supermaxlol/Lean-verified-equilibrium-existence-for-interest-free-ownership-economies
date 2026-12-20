@@ -17,7 +17,9 @@ the anticipated aggregate `A` rises. Under increasing returns to pooling `a` ris
       `k/(1 + γ) = 1` exactly.
 
 Not claimed: the multi-state case with increasing returns (the slope bound on saving then needs a bound on how
-the optimum moves with `a` and `c` state by state). -/
+the optimum moves with `a` and `c` state by state).
+
+Status: PARTIAL. -/
 noncomputable section
 open Set Finset
 
@@ -158,6 +160,68 @@ theorem continuum_opt {A : ℝ} (hA : A ∈ Ioo (0 : ℝ) 1) :
 #print axioms StepSlope.a_strictMono
 #print axioms StepSlope.continuum
 #print axioms StepSlope.continuum_opt
+
+/-- Witness: one household (`Fin 1`) with `γ = 1`, `y = 2`, ratio
+`r A = 1 - A / 2` falling at rate `k = 1 / 2`, so
+`k / (1 + γ) = 1 / 4 < 1`. The aggregate `A = 2 / 3` is a step,
+and `step_unique` applied by name gives that any two steps
+coincide, showing its hypotheses are satisfiable with a falling
+ratio. -/
+theorem step_unique_witness :
+    (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h (2 / 3 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (2 / 3 : ℝ)) ∧
+      ∀ (A B : ℝ), (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h A) (fun _ : Fin 1 => (2 : ℝ)) h = A) →
+        (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h B) (fun _ : Fin 1 => (2 : ℝ)) h = B) → A = B := by
+  refine ⟨by norm_num [savr, Fin.sum_univ_one], ?_⟩
+  intro A B hA hB
+  refine step_unique (γ := fun _ : Fin 1 => (1 : ℝ))
+    (y := fun _ : Fin 1 => (2 : ℝ)) (k := fun _ : Fin 1 => (1 / 2 : ℝ))
+    (r := fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one]) ?_ hA hB
+  intro h A B hAB
+  show (1 - A / 2 : ℝ) - (1 - B / 2) ≤ (1 / 2 : ℝ) * (B - A)
+  linarith
+
+/-- NEGATIVE: the same one household with `γ = 1` and `y = 2`, but
+ratio `r A = 2 - 2 * A` falling at rate `k = 2` (so `hγ`, `hk`
+and `hr` of `step_unique` are retained), dropping the named
+hypothesis `hK : ∑ h, k h / (1 + γ h) < 1`: here
+`k / (1 + γ) = 1`. Both `A = 1 / 4` and `A = 1 / 2` are steps,
+so the uniqueness conclusion of `step_unique` fails. This is the
+boundary case of the existing `continuum` NEGATIVE, stated for
+`step_unique` itself. -/
+theorem step_unique_without_slope_bound_NEGATIVE :
+    (∀ (h : Fin 1), (0 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ (h : Fin 1), (0 : ℝ) ≤ (fun _ : Fin 1 => (2 : ℝ)) h) ∧
+      (∀ (h : Fin 1) (A B : ℝ), A ≤ B →
+        (fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h A - (fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h B ≤
+          (fun _ : Fin 1 => (2 : ℝ)) h * (B - A)) ∧
+      ¬ (∑ h : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) h /
+          (1 + (fun _ : Fin 1 => (1 : ℝ)) h) < 1) ∧
+      ¬ (∀ (A B : ℝ), (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h A) (fun _ : Fin 1 => (2 : ℝ)) h = A) →
+        (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h B) (fun _ : Fin 1 => (2 : ℝ)) h = B) → A = B) := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num, ?_,
+    by norm_num [Fin.sum_univ_one], ?_⟩
+  · intro h A B hAB
+    show (2 - 2 * A : ℝ) - (2 - 2 * B) ≤ (2 : ℝ) * (B - A)
+    linarith
+  · intro huniq
+    have h1 : (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 4 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (1 / 4 : ℝ)) := by
+      norm_num [savr, Fin.sum_univ_one]
+    have h2 : (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (1 / 2 : ℝ)) := by
+      norm_num [savr, Fin.sum_univ_one]
+    have hEq := huniq (1 / 4 : ℝ) (1 / 2 : ℝ) h1 h2
+    norm_num at hEq
+
+#print axioms StepSlope.step_unique_witness
+#print axioms StepSlope.step_unique_without_slope_bound_NEGATIVE
 
 end StepSlope
 

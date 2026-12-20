@@ -31,3 +31,21 @@ project `j` is `(1 − ω_j) H_hj + ω_j σ_jh Σ_k H_kj`.
 
 ## Status
 PROVED. `ClaimantHouseholds.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 4 audited statements. Confirmed by the release CI build. This closes 700's open item.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair for a headline theorem was present in
+`formal/ClaimantHouseholds.lean`; added `ClaimantHouseholds.col_sum_witness`
+(one project with claim share `ω ≡ 1/2`, two households holding the claim in
+equal proportions `σ j h = 1/2`, installed stakes `![2, 4]`; `col_sum`
+applied by name, giving that income stakes add up to installed units) and
+`ClaimantHouseholds.col_sum_without_shares_sum_NEGATIVE` (same project,
+share, and stakes with `σ j h = 1` for both households, dropping the named
+hypothesis `hσ1 : ∀ j, ∑ h, σ j h = 1`; the stakes then add up to `9`
+rather than the installed `6`), each with a qualified `#print axioms`.
+**Label mismatch flagged:** this note said PROVED while the module header
+said `Status: draft.`; the header has been aligned to `Status: PROVED.` so
+header and note agree. Honest status of this round: the additions are
+**not compiled** (no local compile run) and the new axiom audits are
+**not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing declarations.

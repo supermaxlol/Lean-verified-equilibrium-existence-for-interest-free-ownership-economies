@@ -107,8 +107,8 @@ still monotone and still satisfies Blackwell discounting with
 solves `Bs e = 1 + M e Bs` in every state: the two equations give
 `Bs 0 = Bs 1`, hence `Bs 0 = 1 + Bs 0`. -/
 theorem coeff_limit_without_discount_NEGATIVE :
-    (∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g → (f 0 + f 1) / 2 ≤ (g 0 + g 1) / 2) ∧
-    (∀ (e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ), 0 ≤ c →
+    (∀ (_e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g → (f 0 + f 1) / 2 ≤ (g 0 + g 1) / 2) ∧
+    (∀ (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ), 0 ≤ c →
       ((f 0 + c) + (f 1 + c)) / 2 ≤ (f 0 + f 1) / 2 + (1 : ℝ) * c) ∧
     ¬ ∃ Bs : Fin 2 → ℝ, ∀ e : Fin 2, Bs e = 1 + (Bs 0 + Bs 1) / 2 := by
   refine ⟨fun (_e : Fin 2) (f g : Fin 2 → ℝ) (hfg : f ≤ g) => by

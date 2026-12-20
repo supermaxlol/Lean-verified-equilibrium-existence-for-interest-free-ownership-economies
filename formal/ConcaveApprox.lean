@@ -15,7 +15,9 @@ of consumers with continuous, monotone, CONCAVE utilities when `z` is Lipschitz 
       utilities (763): every continuous excess demand on `P` is, uniformly within any `δ`, the excess demand of an
       economy with concave utilities.
 
-Not claimed: an exact concave decomposition of a continuous, non-Lipschitz `z` (finding 89; OPEN). -/
+Not claimed: an exact concave decomposition of a continuous, non-Lipschitz `z` (finding 89; OPEN).
+
+Status: PROVED. -/
 
 open scoped BigOperators
 open Finset
@@ -312,6 +314,77 @@ theorem approx_decomposition (z : (S → ℝ) → S → ℝ) {ε δ : ℝ} (hε 
   exact ⟨zt, M, K, hK0, hclose,
     ConcaveRevealed.decomposition zt ε M L K hε hM hL hK0 hKA hne hWt hzt hLip⟩
 
+/-- Witness: one good (`S = Fin 1`), `ε = 1 / 2`, precision
+`δ = 1 / 2` and zero excess demand `z = 0`. The price `p = 1`
+lies in the `ε`-interior `Pε (1 / 2)`, Walras' law and continuity
+hold since `z = 0`, and `approx` applied by name gives a bounded
+Lipschitz approximant within `1 / 2` of `z` on `Pε (1 / 2)`
+satisfying Walras' law there, showing its hypotheses are
+satisfiable. -/
+theorem approx_witness :
+    ∃ zt : (Fin 1 → ℝ) → Fin 1 → ℝ, ∃ M L : ℝ, 0 ≤ M ∧ 0 ≤ L ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt p k - (fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)) p k| ≤ (1 / 2 : ℝ)) ∧
+      (∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) → dot p (zt p) = 0) ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt p k| ≤ M) ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        ∀ (q : Fin 1 → ℝ), q ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt q k - zt p k| ≤ L * √(dist2 p q)) := by
+  have hp : (fun _ : Fin 1 => (1 : ℝ)) ∈ Pε (S := Fin 1) (1 / 2 : ℝ) := by
+    show (dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+        ∀ s, 0 < (fun _ : Fin 1 => (1 : ℝ)) s) ∧
+      ∀ s, (1 / 2 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) s
+    refine ⟨⟨?_, fun _ => one_pos⟩, fun _ => by norm_num⟩
+    norm_num [dot, Fin.sum_univ_one]
+  refine approx (fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ))
+    (ε := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    ⟨fun _ : Fin 1 => (1 : ℝ), hp⟩ ?_ ?_
+  · intro p _
+    simp [dot]
+  · intro k
+    exact continuousOn_const
+
+/-- NEGATIVE: the same one-good model (`S = Fin 1`, `ε = 1 / 2`,
+zero excess demand `z = 0`, same `ε`-interior, Walras' law and
+continuity retained, as in `approx_witness`), but precision
+`δ = -1`, dropping the named hypothesis `hδ : 0 < δ` of `approx`.
+No approximant can lie within `-1` of `z`, since
+`|zt p k - z p k| ≥ 0 > -1`, so the conclusion of `approx`
+fails. -/
+theorem approx_without_pos_delta_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧
+      (Pε (S := Fin 1) (1 / 2 : ℝ)).Nonempty ∧
+      (∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        dot p ((fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)) p) = 0) ∧
+      (∀ (k : Fin 1),
+        ContinuousOn (fun (p : Fin 1 → ℝ) =>
+          (fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)) p k)
+          (Pε (S := Fin 1) (1 / 2 : ℝ))) ∧
+      ¬ (0 : ℝ) < -1 ∧
+      ¬ (∃ zt : (Fin 1 → ℝ) → Fin 1 → ℝ, ∃ M L : ℝ, 0 ≤ M ∧ 0 ≤ L ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt p k - (fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)) p k| ≤ (-1 : ℝ)) ∧
+      (∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) → dot p (zt p) = 0) ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt p k| ≤ M) ∧
+      (∀ (k : Fin 1), ∀ (p : Fin 1 → ℝ), p ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        ∀ (q : Fin 1 → ℝ), q ∈ Pε (S := Fin 1) (1 / 2 : ℝ) →
+        |zt q k - zt p k| ≤ L * √(dist2 p q))) := by
+  have hp : (fun _ : Fin 1 => (1 : ℝ)) ∈ Pε (S := Fin 1) (1 / 2 : ℝ) := by
+    show (dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+        ∀ s, 0 < (fun _ : Fin 1 => (1 : ℝ)) s) ∧
+      ∀ s, (1 / 2 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) s
+    refine ⟨⟨?_, fun _ => one_pos⟩, fun _ => by norm_num⟩
+    norm_num [dot, Fin.sum_univ_one]
+  refine ⟨by norm_num, ⟨fun _ : Fin 1 => (1 : ℝ), hp⟩,
+    fun p _ => by simp [dot], fun k => continuousOn_const, by norm_num, ?_⟩
+  intro h
+  obtain ⟨zt, M, L, _hM, _hL, hclose, _hW, _hbd, _hLip⟩ := h
+  have hc := hclose 0 (fun _ : Fin 1 => (1 : ℝ)) hp
+  exact absurd hc (not_le.2 (lt_of_lt_of_le (by norm_num : (-1 : ℝ) < 0)
+    (abs_nonneg _)))
+
 end ConcaveApprox
 
 end
@@ -321,3 +394,5 @@ end
 #print axioms ConcaveApprox.infc_abs_lip
 #print axioms ConcaveApprox.approx
 #print axioms ConcaveApprox.approx_decomposition
+#print axioms ConcaveApprox.approx_witness
+#print axioms ConcaveApprox.approx_without_pos_delta_NEGATIVE

@@ -37,3 +37,23 @@ of such plans can exceed `v*`, since they omit the negative future utility). Fin
 ## Status
 
 PROVED. `CRRAVerification.lean` compiles clean on 2026-12-03 (laptop and GitHub CI agree): 0 errors, 5 audited declarations, standard axioms only, no `sorryAx`.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in
+`formal/CRRAVerification.lean`; added
+`CRRAVerification.util_le_witness` (one shock state, `p = ρ = R = 1`,
+`γ = 1/2`, `β = 1/4` so `κ = 1/4`, constant plan `σ = 1/2`,
+`n = 1`, `W = 1`; `util_le` applied by name) and
+`CRRAVerification.util_without_gamma_lt_one_NEGATIVE` (same model
+with `γ = 2`, dropping the named hypothesis `hγ1 : γ < 1` of
+`util_le`, `Hyp`/`σ`/`n`/`W` retained; one-period utility `-2`
+exceeds `vstar 1 = -4` since `Astar 2 (1/4) = 4`), each with a
+qualified `#print axioms`. **Label mismatch flagged:** this note said
+PROVED while the module header said `Status: draft.`; the header has
+been aligned to `Status: PROVED.` so header and note agree (the
+note's compiled/audit evidence above is for the pre-existing
+declarations; `γ > 1` plans violating transversality and infinitely
+many shocks remain as stated in Limits above). Honest status of this
+round: the additions are **not compiled** (no local compile run) and
+the new axiom audits are **not in evidence** until a compile/CI
+verdict covers them.

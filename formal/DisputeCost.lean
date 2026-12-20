@@ -21,7 +21,7 @@ and the voted income pool works on these as in 680.
 Not claimed: delay of payment beyond the period (689's reserve carries unpaid funds); costs that depend on the
 outcome of the vote or are chosen strategically; combining the cost with 685's shocks, menu and failure in one
 statement.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -221,6 +221,82 @@ theorem dpath_exists_unique [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} {�
     rw [ih] at h1
     exact dstep_unique (g n).2.1 h1 (hstep n)
 
+/-- Witness: one state, one project and one household (`Fin 1` each),
+dispute-cost share `φ ≡ 1 / 2`, depreciation `d ≡ 0` and initial state
+with savings `1` and no installed holdings. The setup family is
+obtained from `setup_exists` applied to the concrete economy with
+`θ = K = R = π = ς = β ≡ 1`, `c ≡ 0` and `τ = 1 / 2` (so every
+`Setup` field is discharged by that theorem, not supplied), and
+`dstep_exists` applied by name gives a next state. -/
+theorem dstep_exists_witness :
+    ∃ P : (Fin 1 → ℝ) → Setup (Fin 1) (Fin 1) (Fin 1), ∃ p',
+      DStep P (fun (_ : Fin 1) (_ : Fin 1) => (1 / 2 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ))
+        (((fun _ : Fin 1 => (1 : ℝ)),
+          (fun (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))) :
+          (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)) 0 p' := by
+  obtain ⟨Q, _hQ⟩ := setup_exists
+    ({ θ := fun _ : Fin 1 => (1 : ℝ), K := fun _ : Fin 1 => (1 : ℝ),
+       c := fun _ : Fin 1 => (0 : ℝ), R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ),
+       π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ),
+       ς := fun _ : Fin 1 => (1 : ℝ), β := fun _ : Fin 1 => (1 : ℝ),
+       τ := (1 / 2 : ℝ), b := (1 : ℝ),
+       hθ := fun _ : Fin 1 => one_pos, hK := fun _ : Fin 1 => one_pos,
+       hc := fun _ : Fin 1 => le_rfl,
+       hR := fun (_ : Fin 1) (_ : Fin 1) => zero_le_one,
+       hcov := fun _ : Fin 1 => ⟨0, one_pos⟩,
+       hpay := fun _ : Fin 1 => ⟨0, one_pos⟩,
+       hπ := fun (_ : Fin 1) (_ : Fin 1) => one_pos,
+       hπ1 := fun _ : Fin 1 => by simp,
+       hς := fun _ : Fin 1 => zero_le_one, hς1 := by simp,
+       hβ := fun _ : Fin 1 => one_pos, hβb := fun _ : Fin 1 => le_rfl,
+       hτ0 := by norm_num, hτ1 := by norm_num } :
+      Economy (Fin 1) (Fin 1) (Fin 1))
+    (by
+      intro x y h
+      funext j
+      have hj : j = 0 := Subsingleton.elim j 0
+      subst hj
+      have h0 := h 0
+      simp only [OverlapUniqueness.W, Fin.sum_univ_one] at h0
+      simpa using h0)
+  exact ⟨fun _ : Fin 1 → ℝ => Q,
+    dstep_exists (fun _ : Fin 1 → ℝ => Q)
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 / 2 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ))
+      (p := (((fun _ : Fin 1 => (1 : ℝ)),
+        (fun (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))) :
+        (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)))
+      (fun _ : Fin 1 => one_pos) 0⟩
+
+/-- NEGATIVE: the same dispute-cost share `φ ≡ 1 / 2`, depreciation
+`d ≡ 0` and no installed holdings, but initial savings `-1`, dropping
+the named hypothesis `hS : ∀ h, 0 < p.1 h` of `dstep_exists`. For
+every setup family there is then no next state: a step would require
+an equilibrium in which the household's spending
+`∑ j, q j * u 0 j` equals its savings `-1`, but prices are positive
+and holdings nonnegative, so spending is nonnegative. Positive
+initial savings cannot be dropped. -/
+theorem dstep_exists_without_pos_savings_NEGATIVE :
+    ¬ (∀ h : Fin 1,
+        0 < (((fun _ : Fin 1 => (-1 : ℝ)),
+          (fun (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))) :
+          (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)).1 h) ∧
+      ∀ P : (Fin 1 → ℝ) → Setup (Fin 1) (Fin 1) (Fin 1), ¬ ∃ p',
+        DStep P (fun (_ : Fin 1) (_ : Fin 1) => (1 / 2 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ))
+          (((fun _ : Fin 1 => (-1 : ℝ)),
+            (fun (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))) :
+            (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)) 0 p' := by
+  refine ⟨fun h => by have h0 := h 0; norm_num at h0, fun P hP => ?_⟩
+  obtain ⟨p', q, u, e, _hn, _hm⟩ := hP
+  have hb := (e.kelly 0).budget
+  change ∑ j : Fin 1, q j * u 0 j = -1 at hb
+  have hnonneg : 0 ≤ ∑ j : Fin 1, q j * u 0 j :=
+    Finset.sum_nonneg fun j _ =>
+      mul_nonneg (e.price_pos j).le ((e.kelly 0).nonneg j)
+  linarith
+
 end DisputeCost
 
 end
@@ -229,3 +305,5 @@ end
 #print axioms DisputeCost.accountsD
 #print axioms DisputeCost.dstep_zero
 #print axioms DisputeCost.dpath_exists_unique
+#print axioms DisputeCost.dstep_exists_witness
+#print axioms DisputeCost.dstep_exists_without_pos_savings_NEGATIVE

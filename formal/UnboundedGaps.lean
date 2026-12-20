@@ -145,16 +145,16 @@ conclusion fails at `i = 0`: it would require `3 / 4 ≤ 1 / 2`. -/
 theorem gap_floor_hs_drop_NEGATIVE :
     (∀ t h, 0 ≤ ![1 / 2, 1 / 2] h) ∧
       (∀ t, ∑ k, ![1 / 2, 1 / 2] k = 1) ∧
-      (∀ t h, 0 ≤ (fun _ _ => (1 : ℝ)) t h) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
       0 < (1 : ℝ) ∧
-      (∀ t h, (1 : ℝ) ≤ (fun _ _ => (1 : ℝ)) t h) ∧
-      (∀ t, ∑ k, (fun _ _ => (1 : ℝ)) t k +
-          ∑ k, (fun _ _ => (1 : ℝ)) t k ≤ 4) ∧
+      (∀ (t : ℕ) (h : Fin 2), (1 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
+      (∀ t, ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k +
+          ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k ≤ 4) ∧
       (1 : ℝ) ≤ 4 ∧
       0 < (3 : ℝ) ∧
       (∀ t, ![1 / 2, 1 / 2] =
           next ![1 / 2, 1 / 2] (fun _ => 1) (fun _ => 1)) ∧
-      ¬ (3 : ℝ) ≤ (fun _ _ => (1 : ℝ)) 0 0 ∧
+      ¬ (3 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 0 0 ∧
       ¬ ∀ i, (3 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
   refine ⟨fun t h => by fin_cases h <;> norm_num,
     fun t => by norm_num [Fin.sum_univ_two],

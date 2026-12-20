@@ -145,10 +145,12 @@ theorem log_optimal_witness :
   have hfeas : ∀ i : ℕ, (fun _ : ℕ => (1 : ℝ)) i ∈ Icc (0 : ℝ) 1 :=
     fun _i : ℕ => ⟨zero_le_one, le_rfl⟩
   refine ⟨p, hp, hprod, hlog, ?_, ?_⟩
-  · rw [← hone]
-    exact hprod (fun _ : ℕ => (1 : ℝ)) hfeas
-  · rw [← hlogone]
-    exact (hlog (fun _ : ℕ => (1 : ℝ)) hfeas (by rw [hone]; norm_num)).2
+  · have hle := hprod (fun _ : ℕ => (1 : ℝ)) hfeas
+    rw [hone] at hle
+    exact hle
+  · have hle := (hlog (fun _ : ℕ => (1 : ℝ)) hfeas (by rw [hone]; norm_num)).2
+    rw [hlogone] at hle
+    exact hle
 
 /-- NEGATIVE: dropping the named hypothesis `hA : IsCompact A` in
 `log_optimal`, in the same one-period model (consumption `max a 0`,

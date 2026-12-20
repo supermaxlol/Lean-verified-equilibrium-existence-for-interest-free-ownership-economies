@@ -155,9 +155,10 @@ theorem history_le_without_feasible_NEGATIVE :
     linarith
   have hnorm : ‖vstar H‖ = 0 := by
     have hfun : vstar H = 0 := by
-      funext x
+      apply BoundedContinuousFunction.ext
+      intro x
       cases x
-      exact hv
+      simpa using hv
     rw [hfun, norm_zero]
   have hJH : JH (fun (_ : Unit) (a : Fin 2) => (a : ℝ))
         (fun (x : Unit) (_ : Fin 2) (_ : Unit) => x) (fun _ : Unit => (1 : ℝ))

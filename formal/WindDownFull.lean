@@ -126,7 +126,7 @@ def divisionClaims : Claims (Fin 1) (Fin 1) (Fin 1) where
   hz1 := fun _ _ => by norm_num
   hd := fun _ _ => by norm_num
   hρ := fun _ => by norm_num
-  hρ1 := by simp [Fin.sum_univ_one]
+  hρ1 := by simp
   hτ0 := by norm_num
   hτ1 := by norm_num
 
@@ -142,8 +142,8 @@ theorem division_delivers_witness :
         + (1 : ℝ) * (fun _ => (1 : ℝ)) 0
           * net divisionClaims (fun _ _ => (2 : ℝ)) 0 0 :=
   division_delivers divisionClaims (fun _ _ => (2 : ℝ)) (w := 1) (u := fun _ => 1)
-    (by norm_num) (by simp [Fin.sum_univ_one]) 0 0 ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
-    (by simp [Fin.sum_univ_one]) 0
+    (by norm_num) (by simp) 0 0 ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
+    (by simp) 0
 
 /-- NEGATIVE. The same claims, payoff and holdings as the witness,
 with `hu` and `hf` retained for `w = -1` (hence `st.f = -2`), but
@@ -163,7 +163,7 @@ theorem division_delivers_hw_drop_NEGATIVE :
           = ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1)).h 0
             + (-1 : ℝ) * (fun _ => (1 : ℝ)) 0
               * net divisionClaims (fun _ _ => (2 : ℝ)) 0 0) := by
-  refine ⟨by simp [Fin.sum_univ_one], by simp [Fin.sum_univ_one],
+  refine ⟨by simp, by simp,
     by norm_num, fun hcon => ?_⟩
   norm_num [wind, own, rest, Restructuring.C, hold, bucket, net,
     divisionClaims, Fin.sum_univ_one] at hcon

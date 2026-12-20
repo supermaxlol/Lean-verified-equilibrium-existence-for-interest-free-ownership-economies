@@ -114,12 +114,12 @@ monotone and still satisfies the lower bound with `alo = 0`, but with
 so `hhi` fails, and the upper geometric bound fails at `n = 2`:
 `Bm M 2 0 = 7 / 4 > 21 / 16 = 1 + 1 / 4 + 1 / 16`. -/
 theorem Bm_bounds_without_upper_NEGATIVE :
-    (∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+    (∀ (_e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
       (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2)) ∧
-    (∀ (e : Fin 2) (c : ℝ), 0 ≤ c →
+    (∀ (_e : Fin 2) (c : ℝ), 0 ≤ c →
       (0 : ℝ) * c ≤ (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 +
         (fun _ : Fin 2 => c) 1) / 2)) ∧
-    (¬ ∀ (e : Fin 2) (c : ℝ), 0 ≤ c →
+    (¬ ∀ (_e : Fin 2) (c : ℝ), 0 ≤ c →
       (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 +
         (fun _ : Fin 2 => c) 1) / 2) ≤ (1 / 4 : ℝ) * c) ∧
     ¬ Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 ≤

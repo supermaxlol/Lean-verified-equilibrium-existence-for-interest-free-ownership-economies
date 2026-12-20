@@ -16,7 +16,7 @@ household (the bound is aggregate)". The voted income pool turns the aggregate f
 Not claimed: a household floor with no lower bound on the voted rate. Without pooling, 607 (`ratio_zero_ae`, in
 the share model) drives a non-contributing household's SHARE to zero, but a vanishing share does not by itself rule
 out an absolute floor when aggregate savings grow, so that case stays OPEN.
-Status: draft. -/
+Status: PARTIAL. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -111,6 +111,36 @@ theorem household_floor [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} {d : J
   exact mul_le_mul (mul_le_mul_of_nonneg_left (hτ t q u e) ha) hF hF0
     (mul_nonneg ha (hτ0.trans (hτ t q u e)))
 
+/-- Witness: one state (`Fin 1`), own resources `a ≡ 2`, mean resources
+`Y ≡ 6` and pooling rate `τ = 1 / 2`. `after_ge` applied by name gives
+that pooling leaves at least `τ` times the mean: `3 ≤ 4`, where `4` is
+the household's resources after pooling. -/
+theorem after_ge_witness :
+    (1 / 2 : ℝ) * (fun _ : Fin 1 => (6 : ℝ)) 0 ≤
+      PoolVote.after (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (6 : ℝ))
+        (1 / 2 : ℝ) 0 :=
+  after_ge (a := fun _ : Fin 1 => (2 : ℝ)) (Y := fun _ : Fin 1 => (6 : ℝ))
+    (τ := (1 / 2 : ℝ)) (s := (0 : Fin 1)) (by norm_num) (by norm_num)
+    (by norm_num)
+
+/-- NEGATIVE: the same own resources `a ≡ 2` and mean `Y ≡ 6`, but
+pooling rate `τ = 2`, dropping the named hypothesis `hτ1 : τ ≤ 1` of
+`after_ge` (`ha` and `_hτ0` are retained). Resources after pooling are
+then `(1 - 2) * 2 + 2 * 6 = 10 < 12 = τ * Y`, so the conclusion of
+`after_ge` fails: the pooling rate cannot exceed one. -/
+theorem after_ge_without_rate_le_one_NEGATIVE :
+    ¬ (2 : ℝ) ≤ 1 ∧
+      ¬ ((2 : ℝ) * (fun _ : Fin 1 => (6 : ℝ)) 0 ≤
+          PoolVote.after (fun _ : Fin 1 => (2 : ℝ))
+            (fun _ : Fin 1 => (6 : ℝ)) (2 : ℝ) 0) := by
+  have hval : PoolVote.after (fun _ : Fin 1 => (2 : ℝ))
+      (fun _ : Fin 1 => (6 : ℝ)) (2 : ℝ) 0 = 10 := by
+    unfold PoolVote.after
+    norm_num
+  refine ⟨by norm_num, fun h => ?_⟩
+  rw [hval] at h
+  norm_num at h
+
 end HouseholdFloor
 
 end
@@ -118,3 +148,5 @@ end
 #print axioms HouseholdFloor.sum_after
 #print axioms HouseholdFloor.hh_step
 #print axioms HouseholdFloor.household_floor
+#print axioms HouseholdFloor.after_ge_witness
+#print axioms HouseholdFloor.after_ge_without_rate_le_one_NEGATIVE
