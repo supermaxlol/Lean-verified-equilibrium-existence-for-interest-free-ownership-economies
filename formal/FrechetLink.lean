@@ -292,17 +292,14 @@ theorem frechet_link_NEGATIVE :
     have heq1 : (fun s : ℝ => Φ 1 1 oneSeq twoSeq oneSeq (1 / 2) (![1, 1] + s • ![0, 1], 0) 1)
         = fun s => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s) := by
       funext s
-      have he0 : ext (![1, 1] + s • ![0, 1]) 0 = 1 := by
-        simp [ext]
-      have he1 : ext (![1, 1] + s • ![0, 1]) 1 = 1 + s := by
-        simp [ext]; ring
-      have hT1 : CohortNondegenerate.T 1 1 (ext (![1, 1] + s • ![0, 1])) 1 = 1 + s := by
-        simp [CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, he1]
       have hT0 : CohortNondegenerate.T 1 1 (ext (![1, 1] + s • ![0, 1])) 0 = 2 + s := by
-        simp [CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, he0, he1]
+        simp [CohortNondegenerate.T, Finset.sum_range_succ, ext]
         ring
-      simp only [Φ, Finset.sum_range_one, oneSeq, twoSeq, he1, hT1, hT0]
-      norm_num
+      have he1' : ext ![1, 1 + s] 1 = 1 + s := by simp [ext]
+      have hT1' : CohortNondegenerate.T 1 1 (ext ![1, 1 + s]) 1 = 1 + s := by
+        simp [CohortNondegenerate.T, ext]
+      simp only [Φ, Finset.sum_range_one, oneSeq, twoSeq, hT0]
+      norm_num [he1', hT1']
       ring
     rw [heq1] at h1d
     have ha : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ)) (1 / 2) 0 := by

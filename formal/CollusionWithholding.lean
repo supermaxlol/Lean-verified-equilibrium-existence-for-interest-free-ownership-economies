@@ -76,8 +76,8 @@ theorem withholds_pivotal_composition_witness :
         StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1))
           (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
   refine ⟨by norm_num, by norm_num, ?_⟩
-  exact (withholds_pivotal_composition (A := Fin 1) (v := 1) (d := 3) (R := 1) (S := 1)
-    (g := -1) (by norm_num) (by norm_num) (0 : Fin 1)).2
+  exact withholds_pivotal_composition (A := Fin 1) (v := 1) (d := 3) (R := 1) (S := 1)
+    (g := -1) (by norm_num) (by norm_num) (0 : Fin 1)
 
 /-- NEGATIVE for `withholds_pivotal_composition`: dropping the named hypothesis `h`
 (`v < d`) in the same model breaks the withholding gain: at `v = 3`, `d = 1` the gain

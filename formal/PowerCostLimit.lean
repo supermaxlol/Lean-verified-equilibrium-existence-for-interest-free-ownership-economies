@@ -222,10 +222,12 @@ theorem share_tendsto_witness :
     Filter.Tendsto (fun t => x ((pstep 1 (1 / 2))^[t] ![1, 3]) 0)
         Filter.atTop (nhds (1 / 2)) ∧
       pstep 1 (1 / 2) ![1, 3] 1 / pstep 1 (1 / 2) ![1, 3] 0 < 3 := by
-  have h := share_tendsto (u := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+  have h := share_tendsto (b := 1) (r := 1 / 2) (u := ![1, 3])
+    (fun k => by fin_cases k <;> norm_num)
     (by norm_num) (by norm_num) (by norm_num) 0
   refine ⟨by simpa using h, ?_⟩
-  have hs := strict_ratio_step (w := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+  have hs := strict_ratio_step (b := 1) (r := 1 / 2) (i := 0) (j := 1) (w := ![1, 3])
+    (fun k => by fin_cases k <;> norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   norm_num at hs
   exact hs
@@ -258,7 +260,7 @@ theorem share_tendsto_NEGATIVE :
     obtain ⟨s, hs, hih⟩ := hsc t
     rw [hih]
     unfold x
-    simp only [Fin.sum_univ_two]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     field_simp [hs.ne']
     ring
   intro h

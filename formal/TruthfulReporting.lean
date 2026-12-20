@@ -64,11 +64,11 @@ theorem quadratic_truthful_composition_witness :
           ≤ StakeSlash.pay 1 1 0 2 (fun _ : Fin 3 => true) a := by
   obtain ⟨hscore, hpay⟩ := quadratic_truthful_composition (A := Fin 3) (p := 1 / 2)
     (q := 1 / 4) (R := 1) (S := 1) (g := 0) (k := 2) (by norm_num) (by norm_num)
-    (by norm_num) true
-  refine ⟨by norm_num, by norm_num, by norm_num, hscore, fun a b => ?_⟩
+    (by simp) true
+  refine ⟨by norm_num, by norm_num, by simp, hscore, fun a b => ?_⟩
   have hupd : Function.update (fun _ : Fin 3 => true) a b
       = @Function.update (Fin 3) (fun _ => Bool)
-          (fun x y => Classical.propDecidable (x = y)) (fun _ => true) a b := by
+          (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => true) a b := by
     funext x
     by_cases hx : x = a <;> simp [Function.update, hx]
   rw [hupd]

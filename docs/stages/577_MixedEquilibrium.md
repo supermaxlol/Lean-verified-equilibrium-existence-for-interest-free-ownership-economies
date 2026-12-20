@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MixedEquilibrium.lean`](../../formal/MixedEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/MixedEquilibrium.lean`](../../formal/MixedEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -31,3 +31,5 @@ The same economy has endowment `0` everywhere.
 This drops the endowment positivity hypothesis `he`.
 Positive consumption cannot sum to zero endowment.
 So the headline conclusion fails.
+
+Limits: the witness covers only `γ ∈ {1, 2}` in that one economy (two nodes, one asset traded at the root, constant weights/endowments); no explicit prices or portfolios are exhibited. Label unchanged: PROVED for every `γ_i ≥ 1` as stated.

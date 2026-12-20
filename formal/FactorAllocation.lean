@@ -106,13 +106,15 @@ theorem factor_optimal_composition_witness :
     (∑ i : Fin 1, (fun _ => (1 : ℝ)) i *
       ((fun _ => (1 : ℝ)) i / (∑ j : Fin 1, (fun _ => (1 : ℝ)) j) * 1 /
         (fun _ => (1 : ℝ)) i) = 1) ∧
-    ∃ x, EnergyAllocation.feasible (fun _ => (1 : ℝ)) 1 x ∧
-      ∀ y, EnergyAllocation.feasible (fun _ => (1 : ℝ)) 1 y →
-        EnergyAllocation.value (fun _ => (1 : ℝ)) y ≤
-          EnergyAllocation.value (fun _ => (1 : ℝ)) x) := by
+    ∃ x : Fin 1 → ℝ,
+      EnergyAllocation.feasible ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) 1 x ∧
+      ∀ y : Fin 1 → ℝ,
+        EnergyAllocation.feasible ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) 1 y →
+        EnergyAllocation.value ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) y ≤
+          EnergyAllocation.value ((fun _ => (1 : ℝ)) : Fin 1 → ℝ) x) := by
   refine ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num,
     by simp [Fin.sum_univ_one], by norm_num, fun _ => by norm_num, by norm_num, ?_⟩
-  exact factor_optimal_composition (α := fun _ => (1 : ℝ)) (p := fun _ => (1 : ℝ))
+  exact factor_optimal_composition (I := Fin 1) (α := fun _ => (1 : ℝ)) (p := fun _ => (1 : ℝ))
     (f := fun _ => (1 : ℝ)) (cap := fun _ => (1 : ℝ)) (v := fun _ => (1 : ℝ))
     (B := 1) (E := 1) (fun _ => by norm_num) (fun _ => by norm_num)
     (fun _ => by norm_num) (by simp [Fin.sum_univ_one]) (by norm_num) (fun _ => by norm_num)
@@ -133,9 +135,9 @@ theorem factor_optimal_composition_NEGATIVE :
       ((fun _ => (0 : ℝ)) i / (∑ j : Fin 1, (fun _ => (0 : ℝ)) j) * 1 /
         (fun _ => (1 : ℝ)) i) = 1) := by
   refine ⟨fun h => lt_irrefl 0 (h 0), fun _ => by norm_num,
-    fun _ => by norm_num, by simp [Fin.sum_univ_one],
+    fun _ => by norm_num, by simp,
     by norm_num, ?_⟩
-  simp [Fin.sum_univ_one]
+  simp
 
 end FactorAllocation
 

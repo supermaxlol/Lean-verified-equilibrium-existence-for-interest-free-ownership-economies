@@ -107,7 +107,7 @@ theorem slow_prices_wash_out_NEGATIVE :
     ¬ Filter.Tendsto (fun _t : ℕ => share ![3, 1] ![1, 1] 0 0) Filter.atTop (nhds (1 / 2)) := by
   refine ⟨fun h => by
     have := (Filter.tendsto_atTop.1 h) 1
-    obtain ⟨t, ht⟩ := this
+    obtain ⟨t, ht⟩ := Filter.eventually_atTop.1 this
     have := ht t le_rfl
     norm_num at this, ?_⟩
   have heq : (fun _t : ℕ => share ![3, 1] ![1, 1] 0 0) = fun _ => (3 : ℝ) / 4 := by

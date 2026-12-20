@@ -90,11 +90,11 @@ theorem own_reaches_composition_witness :
       (∀ k : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) k) ∧
       0 < (fun _ : ℕ => (1 : ℝ)) 0 ∧
       (∀ k : ℕ, 0 < pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) (k + 1)) ∧
-      ((1 : ℝ) + min 5 3 < 10 ↔ 1 + 5 - 10 < max (5 - 3) 0) := by
+      ((1 : ℝ) + min 5 3 < 10 ↔ (1 : ℝ) + 5 - 10 < max (5 - 3) 0) := by
   exact ⟨fun _ => by norm_num, fun _ => by norm_num, by norm_num,
     own_reaches_composition (Y := fun _ : ℕ => (1 : ℝ))
       (a := fun _ : ℕ => (1 / 2 : ℝ)) (fun _ => by norm_num)
-      (fun _ => by norm_num) (by norm_num) 5 3 1 10⟩
+      (fun _ => by norm_num) (by norm_num) (5 : ℝ) (3 : ℝ) (1 : ℝ) (10 : ℝ)⟩
 
 /-- NEGATIVE for `own_reaches_composition`: dropping the named hypothesis
 `hY0` (`0 < Y 0`) breaks the reaches conclusion in the same chain: with every

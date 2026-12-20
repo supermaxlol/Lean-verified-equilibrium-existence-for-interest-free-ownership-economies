@@ -1,6 +1,6 @@
 # Stage 552: FailureBranch
 
-File: [`formal/FailureBranch.lean`](../../formal/FailureBranch.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/FailureBranch.lean`](../../formal/FailureBranch.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 

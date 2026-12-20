@@ -1,6 +1,6 @@
 # Stage 554: FavouriteContinuity
 
-File: [`formal/FavouriteContinuity.lean`](../../formal/FavouriteContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
+File: [`formal/FavouriteContinuity.lean`](../../formal/FavouriteContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 

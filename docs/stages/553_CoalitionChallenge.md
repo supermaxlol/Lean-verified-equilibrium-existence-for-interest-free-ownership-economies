@@ -1,6 +1,6 @@
 # Stage 553: CoalitionChallenge
 
-File: [`formal/CoalitionChallenge.lean`](../../formal/CoalitionChallenge.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
+File: [`formal/CoalitionChallenge.lean`](../../formal/CoalitionChallenge.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 

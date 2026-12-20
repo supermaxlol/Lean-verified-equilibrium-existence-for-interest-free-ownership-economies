@@ -111,19 +111,28 @@ theorem value_incomplete_composition_witness :
       (∃ ψ : Fin 1 → ℝ, (∀ s, 0 < ψ s) ∧ ∃ θ : Fin 1 → Fin 1 → ℝ,
         ∑ i : Fin 1, θ i =
           ∑ i : Fin 1, ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i ∧
-        ∀ i, (∀ s, 0 < IncompleteNegishi.pay (fun _ _ => (1 : ℝ)) (θ i) s) ∧
-          IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ))) (θ i) ≤
-            IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ)))
-              ((fun _ _ => (1 : ℝ)) i) ∧
+        ∀ i, (∀ s, 0 < IncompleteNegishi.pay
+            ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) (θ i) s) ∧
+          IncompleteNegishi.cost
+              (IncompleteNegishi.qp ψ ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ))
+              (θ i) ≤
+            IncompleteNegishi.cost
+              (IncompleteNegishi.qp ψ ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ))
+              (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) ∧
           ∀ θ' : Fin 1 → ℝ,
-            IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ))) θ' ≤
-              IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ)))
-                ((fun _ _ => (1 : ℝ)) i) →
-            (∀ s, 0 < IncompleteNegishi.pay (fun _ _ => (1 : ℝ)) θ' s) →
-            IncompleteNegishi.EU ((fun _ _ => (1 : ℝ)) i) ((fun _ => Real.log) i)
-                (fun _ _ => (1 : ℝ)) θ' ≤
-              IncompleteNegishi.EU ((fun _ _ => (1 : ℝ)) i) ((fun _ => Real.log) i)
-                (fun _ _ => (1 : ℝ)) (θ i)) ∧
+            IncompleteNegishi.cost
+                (IncompleteNegishi.qp ψ ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ)) θ' ≤
+              IncompleteNegishi.cost
+                (IncompleteNegishi.qp ψ ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ))
+                (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) →
+            (∀ s, 0 < IncompleteNegishi.pay
+              ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) θ' s) →
+            IncompleteNegishi.EU
+                (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) ((fun _ => Real.log) i)
+                ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) θ' ≤
+              IncompleteNegishi.EU
+                (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) ((fun _ => Real.log) i)
+                ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) (θ i)) ∧
       ∀ x ∈ span (fun j s => if (j : ℕ) = s.val then (1 : ℝ) else 0) {0},
         (fun _ : Fin 2 → ℝ => (0 : ℝ)) x ≤
           sSup ((fun _ : Fin 2 → ℝ => (0 : ℝ)) ''
@@ -142,7 +151,8 @@ theorem value_incomplete_composition_witness :
       span (fun j s => if (j : ℕ) = s.val then (1 : ℝ) else 0) {0, 1}) :=
     ⟨0, by rintro _ ⟨_, _, rfl⟩; simp⟩
   exact ⟨hπ, hγ, hu, he, hsub, hb,
-    value_incomplete_composition _ hπ _ hγ _ hu _ _ he _ hsub _ hb⟩
+    value_incomplete_composition (I := Fin 1) (Sx := Fin 1) (J := Fin 1) (Ω := Fin 2)
+      _ hπ _ hγ _ hu _ _ he _ hsub _ hb⟩
 
 /-- NEGATIVE for `value_incomplete_composition`: dropping the named hypothesis
 `h` (`Jset ⊆ Jset'`, assets only open) in the same two-state model breaks

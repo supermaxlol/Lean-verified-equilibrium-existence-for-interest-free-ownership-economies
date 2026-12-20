@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/UtilFloor.lean`](../../formal/UtilFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
+File: [`formal/UtilFloor.lean`](../../formal/UtilFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -39,4 +39,4 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Closed by 575, 576: event-tree half of stage 390 (Gap C at γ = 1).
 - Nothing in this note stays OPEN.
 
-Witness/NEGATIVE backfill: `floor_witness` applies `floor` to capped log utility `logCap 2`, weights `![1 / 2, 1 / 2]`, endowment and consumption `![1, 1]`. `floor_NEGATIVE` drops positive weights (`hπ`) with weights `![0, 1 / 2]`, consumption `![1 / 2, 1]`: participation holds but the floor at node `0` is `1`, above consumption there. Label unchanged: PROVED interface step; Gap C OPEN as above.
+Witness/NEGATIVE backfill: `floor_witness` applies `floor` to capped log utility `logCap 2`, weights `![1 / 2, 1 / 2]`, endowment and consumption `![1, 1]`. `floor_NEGATIVE` drops positive weights (`hπ`) with weights `![0, 1 / 2]`, consumption `![1 / 2, 1]`: participation holds but the floor at node `0` is `1`, above consumption there. Limits: the witness uses only `logCap 2` with consumption equal to endowment at node `0`; the `crra` instance and the tangent/combination/`uh`/`exists_eps` block are not witnessed here. Label unchanged: PROVED interface step; Gap C closure is by stages 575–576, not this file alone (see update above).

@@ -316,6 +316,39 @@ theorem zero_rate_saving [Nonempty Hh] {γ y : Hh → ℝ} (hγ : ∀ h, 0 < γ 
   rw [h1, e]
   exact max_eq_right (div_nonneg (mul_pos (hγ h) (hy h)).le (by have := hγ h; linarith))
 
+/-- Witness for `foreseen_vote_exists`: two households with saving
+weights `γ = ![1, 1]` and incomes `y = ![2, 4]`. Every hypothesis is
+checked and `foreseen_vote_exists` is applied. -/
+theorem foreseen_vote_exists_witness :
+    (∀ h : Fin 2, 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      (∀ h : Fin 2, 0 < (![2, 4] : Fin 2 → ℝ) h) ∧
+      ∃ τ S, Consistent (![1, 1] : Fin 2 → ℝ) (![2, 4] : Fin 2 → ℝ) τ S ∧
+        0 < ∑ k, S k ∧
+        ∀ h, 0 ≤ S h ∧ S h < (![2, 4] : Fin 2 → ℝ) h :=
+  ⟨fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    foreseen_vote_exists (fun h => by fin_cases h <;> norm_num)
+      (fun h => by fin_cases h <;> norm_num)⟩
+
+/-- NEGATIVE for `foreseen_vote_exists`: same `γ = ![1, 1]`, with the
+named hypothesis `hy` (positive incomes) dropped at `y = ![-2, -4]`.
+The saving-weight hypothesis still holds, and the conclusion fails:
+its savings bounds `0 ≤ S 0 < y 0 = -2` are impossible. -/
+theorem foreseen_vote_exists_NEGATIVE :
+    (∀ h : Fin 2, 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      ¬ (∀ h : Fin 2, 0 < (![-2, -4] : Fin 2 → ℝ) h) ∧
+      ¬ ∃ τ S, Consistent (![1, 1] : Fin 2 → ℝ) (![-2, -4] : Fin 2 → ℝ) τ S ∧
+        0 < ∑ k, S k ∧
+        ∀ h, 0 ≤ S h ∧ S h < (![-2, -4] : Fin 2 → ℝ) h := by
+  refine ⟨fun h => by fin_cases h <;> norm_num, ?_, ?_⟩
+  · intro hy
+    have h0 : (0 : ℝ) < -2 := hy 0
+    norm_num at h0
+  · rintro ⟨τ, S, -, -, hb⟩
+    have h1 : 0 ≤ S 0 := (hb 0).1
+    have h2 : S 0 < -2 := (hb 0).2
+    linarith
+
 end ForeseenVote
 
 end
@@ -328,3 +361,5 @@ end
 #print axioms ForeseenVote.foreseen_vote_exists
 #print axioms ForeseenVote.poor_majority_full
 #print axioms ForeseenVote.zero_rate_saving
+#print axioms ForeseenVote.foreseen_vote_exists_witness
+#print axioms ForeseenVote.foreseen_vote_exists_NEGATIVE

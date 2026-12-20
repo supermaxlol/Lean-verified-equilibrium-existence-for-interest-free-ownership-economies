@@ -115,7 +115,7 @@ theorem log_allocation_composition_NEGATIVE :
   rintro ⟨z, hz, -⟩
   have h0 := (hz.1 0).1
   have hsum := hz.2
-  simp [Fin.sum_univ_one] at hsum
+  simp at hsum
   linarith
 
 end SectorInvestment

@@ -13,7 +13,9 @@ Setting of stage 498 (scale follows total savings, assumed). Stage 505 needed no
 (v) `costly_grows`, `costly_shrinks`: sufficient conditions for growth and decline.
 
 Limits: bounds only, and wide ones; the lower factor ignores the surplus. With common beliefs and saving
-rates the exact factor is in stage 511, which allows start-up costs and binding capacity. -/
+rates the exact factor is in stage 511, which allows start-up costs and binding capacity.
+
+**Witness/NEGATIVE (fix pass).** `costly_bounds_witness` applies `costly_bounds` to `growthWitnessEconomy`, savings `![4]`, `ℓ = ![1/2]`, `lo = ![1]`. `costly_shrinks_hg_drop_NEGATIVE` drops `hg` at `g = 2` (rate bound retained); totals stay at least `4` by the `ℓ = ![1]`, `lo = ![2]` lower bound, so they do not tend to `0`. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -265,6 +267,61 @@ theorem costly_shrinks [Nonempty Hh] {E : Economy Sx J Hh} {β1 : ℝ} (hβ1 : �
   rw [zero_mul] at hlim
   exact squeeze_zero (fun t => (hA t).le) hind hlim
 
+/-- Witness for `costly_bounds`: the concrete `growthWitnessEconomy`
+(one state/project/household, `θ = K = 1`, `c = 0`, payoff `2`,
+saving rate `1/2`), savings `![4]`, `β₀ = β₁ = 1/2`, `ℓ = ![1/2]`,
+`lo = ![1]`; a growth step exists by `gstep_exists`, every hypothesis
+is checked, and `costly_bounds` gives the two-sided bound. -/
+theorem costly_bounds_witness :
+    ∃ S' : Fin 1 → ℝ, GStep growthWitnessEconomy (![4] : Fin 1 → ℝ) 0 S' ∧
+      (1 / 2 : ℝ) * 1 * (∑ h, (![4] : Fin 1 → ℝ) h) ≤ ∑ h, S' h ∧
+      ∑ h, S' h ≤ (1 / 2 : ℝ) *
+        (∑ j, growthWitnessEconomy.R 0 j * growthWitnessEconomy.K j + 1) *
+        (∑ h, (![4] : Fin 1 → ℝ) h) := by
+  obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
+    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) 0
+  refine ⟨S', hS', costly_bounds (β0 := 1 / 2) (β1 := 1 / 2)
+    (ℓ := ![1 / 2]) (lo := ![1]) (by norm_num) (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy])
+    (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]) (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
+    (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
+    (fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy])
+    hS'⟩
+
+/-- NEGATIVE for `costly_shrinks`: same `growthWitnessEconomy` and
+savings `![4]`, state `0` repeated, but the named hypothesis `hg`
+(`g < 1`) is dropped at `g = 2`, while `hg0` and the rate bound `hle`
+still hold. Totals never fall: `costly_bounds` with `ℓ = ![1]`,
+`lo = ![2]`, `β₀ = 1/2` gives each total at least the previous one,
+hence at least `4`, so the totals do not tend to `0`. -/
+theorem costly_shrinks_hg_drop_NEGATIVE :
+    ¬ (2 : ℝ) < 1 ∧
+      (∀ t : ℕ, (1 / 2 : ℝ) *
+        (∑ j, growthWitnessEconomy.R 0 j * growthWitnessEconomy.K j + 1) ≤ 2) ∧
+      ∃ S : ℕ → Fin 1 → ℝ, S 0 = ![4] ∧
+        (∀ t, GStep growthWitnessEconomy (S t) 0 (S (t + 1))) ∧
+        ¬ Tendsto (fun t => ∑ h, S t h) atTop (𝓝 0) := by
+  obtain ⟨S, ⟨h0, hstep⟩, -, -⟩ := gpath_exists_unique growthWitnessEconomy
+    (S0 := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) (fun _ => 0)
+  have hmono : ∀ t, ∑ h, S t h ≤ ∑ h, S (t + 1) h := fun t => by
+    have h1 := (costly_bounds (β0 := 1 / 2) (β1 := 1 / 2)
+      (ℓ := ![1]) (lo := ![2]) (by norm_num) (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy])
+      (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]) (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
+      (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
+      (fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy])
+      (hstep t)).1
+    simpa using h1
+  have hlower : ∀ t, (4 : ℝ) ≤ ∑ h, S t h := by
+    intro t
+    induction t with
+    | zero => rw [h0]; norm_num [Fin.sum_univ_one]
+    | succ n ih => exact le_trans ih (hmono n)
+  refine ⟨by norm_num, fun _ => by
+    norm_num [growthWitnessEconomy, Fin.sum_univ_one], S, h0, hstep, fun hlim => ?_⟩
+  obtain ⟨t, ht⟩ := (hlim.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 2))).exists
+  have h4 := hlower t
+  simp only [Set.mem_Iio] at ht
+  linarith
+
 end CostlyGrowth
 
 end
@@ -277,3 +334,5 @@ end
 #print axioms CostlyGrowth.costly_bounds
 #print axioms CostlyGrowth.costly_grows
 #print axioms CostlyGrowth.costly_shrinks
+#print axioms CostlyGrowth.costly_bounds_witness
+#print axioms CostlyGrowth.costly_shrinks_hg_drop_NEGATIVE

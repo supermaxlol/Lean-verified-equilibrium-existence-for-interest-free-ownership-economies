@@ -127,7 +127,7 @@ theorem share_limit_NEGATIVE :
     intro t
     induction t with
     | zero => rfl
-    | succ t ih => funext i; simp [u, ih]
+    | succ t ih => funext i; fin_cases i <;> simp [u, ih]
   have heq : (fun t => share 0 ![3, 1] ![0, 0] t 0) = fun _ => (3 : ℝ) / 4 := by
     funext t
     unfold share
@@ -135,7 +135,10 @@ theorem share_limit_NEGATIVE :
     norm_num [Fin.sum_univ_two]
   intro h
   rw [heq] at h
-  norm_num [Fin.sum_univ_two] at h
+  have htarget : ((0 * (![3, 1] : Fin 2 → ℝ) 0 + (![0, 0] : Fin 2 → ℝ) 0) /
+      (0 * ∑ j, (![3, 1] : Fin 2 → ℝ) j + ∑ j, (![0, 0] : Fin 2 → ℝ) j)) = 0 := by
+    norm_num [Fin.sum_univ_two]
+  rw [htarget] at h
   have := tendsto_nhds_unique h tendsto_const_nhds
   norm_num at this
 

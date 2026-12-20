@@ -1,6 +1,6 @@
 # Stage 556: FailurePricing
 
-File: [`formal/FailurePricing.lean`](../../formal/FailurePricing.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
+File: [`formal/FailurePricing.lean`](../../formal/FailurePricing.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 

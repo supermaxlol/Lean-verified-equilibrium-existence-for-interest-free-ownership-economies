@@ -70,8 +70,12 @@ theorem witness_no_arb {q : Fin 3 → ℝ} (hq0 : q 0 = 1 / 2) (hq1 : q 1 = 1 / 
     intro s
     fin_cases s <;> simp [pay, Rb, witnessR, Fin.sum_univ_two]
   simp only [hpay] at hnn hs
-  simp only [Fin.sum_univ_two, Function.comp_apply]
-  fin_cases s <;> simp at hq0 hq1 ⊢ <;> linarith [hnn 0, hnn 1]
+  simp only [Fin.sum_univ_two, Function.comp_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+  rw [hq0, hq1]
+  fin_cases s
+  · change 0 < v 0 at hs; linarith [hnn 0, hnn 1]
+  · change 0 < v 1 at hs; linarith [hnn 0, hnn 1]
 
 /-- Witness for `state_prices_all`: payoffs `witnessR`, basis firms `![0, 1]`, prices
 `![1 / 2, 1 / 3, 5 / 6]`; the law of one price and no arbitrage among the basis firms

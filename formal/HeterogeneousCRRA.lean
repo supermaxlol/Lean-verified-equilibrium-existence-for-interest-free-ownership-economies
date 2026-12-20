@@ -265,7 +265,7 @@ theorem crra_hetero_exists_NEGATIVE :
   simp only [crraDemand, aggDemand, cesDemand, Fin.sum_univ_two,
     zero_mul, zero_div, add_zero] at hc
   have hsup : 0 < supplyAt 1 1 (q 0) := by
-    unfold supplyAt; simp only []; exact lt_min (by simpa using hp) one_pos
+    unfold supplyAt; exact lt_min (by simpa using hp) one_pos
   exact (ne_of_lt hsup) hc
 
 end HeterogeneousCRRA

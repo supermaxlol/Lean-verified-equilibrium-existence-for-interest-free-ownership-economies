@@ -112,6 +112,109 @@ theorem mpath_exists_unique [Nonempty Hh] (E : Economy Sx J Hh) {δ : Hh → ℝ
   path_of (Good := fun S : Hh → ℝ => ∀ h, 0 < S h) (fun _ hS s => mstep_exists E hδ hS s)
     (fun _ _ _ _ h => cstep_pos h) (fun _ _ _ _ hS h1 h2 => mstep_unique E hδ hS h1 h2) hS0 ω
 
+/-- Witness for `joint_optimal`: one state and project, `γ = 1`, income
+`y = 2` (candidate consumption `1`, saving `1`), `π = ![1]`, `R = ![![1]]`,
+`δ = 0`, Kuhn--Tucker portfolio `q = u = ![1]`, alternative consumption
+`1 / 2` and portfolio `v = ![1 / 2]`. Every hypothesis is checked and
+`joint_optimal` is applied. -/
+theorem joint_optimal_witness :
+    0 < (1 : ℝ) ∧ 0 < (2 : ℝ) ∧
+      (∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 ∧ -1 < (0 : ℝ) ∧
+      CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0 (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      0 < (1 / 2 : ℝ) ∧ (∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j) ∧
+      MixedCrra.Dom (![1] : Fin 1 → ℝ) 0 (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (![1 / 2] : Fin 1 → ℝ) ∧
+      (1 / 2 : ℝ) + ∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j ≤ 2 ∧
+      Real.log (1 / 2) + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
+          (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ)
+        ≤ Real.log (2 / (1 + 1)) + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
+          (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := by
+  have hR : ∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
+      (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
+      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+    nonneg := fun j => by fin_cases j <;> norm_num
+    budget := by norm_num [Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    foc_le := fun j => by
+      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+        CrraOverlap.pw, W, Fin.sum_univ_one]
+    foc_eq := fun j _ => by
+      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+        CrraOverlap.pw, W, Fin.sum_univ_one]
+  have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0
+      (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) :=
+    ⟨fun _ s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+      fun h => absurd h (lt_irrefl 0)⟩
+  have hb : (1 / 2 : ℝ)
+      + ∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j ≤ 2 := by
+    norm_num [Fin.sum_univ_one]
+  exact ⟨by norm_num, by norm_num, hR, hπ, hπ1, by norm_num, hk, by norm_num,
+    hv, hd, hb,
+    joint_optimal (by norm_num) (by norm_num) hR hπ hπ1 (by norm_num) hk
+      (by norm_num) hv hd hb⟩
+
+/-- NEGATIVE for `joint_optimal`: same data and Kuhn--Tucker portfolio,
+with the named hypothesis `hb` (the alternative plan is affordable)
+dropped at consumption `c = 2` and portfolio `v = ![1]`, costing
+`2 + 1 = 3 > y = 2`. Every other hypothesis holds, and the optimality
+conclusion fails: it would give `log 2 ≤ log 1 = 0`. -/
+theorem joint_optimal_NEGATIVE :
+    0 < (1 : ℝ) ∧ 0 < (2 : ℝ) ∧
+      (∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 ∧ -1 < (0 : ℝ) ∧
+      CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0 (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      0 < (2 : ℝ) ∧ (∀ j : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) j) ∧
+      MixedCrra.Dom (![1] : Fin 1 → ℝ) 0 (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (![1] : Fin 1 → ℝ) ∧
+      ¬ (2 : ℝ) + ∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1] : Fin 1 → ℝ) j ≤ 2 ∧
+      ¬ Real.log 2 + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
+          (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ)
+        ≤ Real.log (2 / (1 + 1)) + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
+          (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := by
+  have hR : ∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
+      (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
+      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+    nonneg := fun j => by fin_cases j <;> norm_num
+    budget := by norm_num [Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    foc_le := fun j => by
+      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+        CrraOverlap.pw, W, Fin.sum_univ_one]
+    foc_eq := fun j _ => by
+      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+        CrraOverlap.pw, W, Fin.sum_univ_one]
+  have hv : ∀ j : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0
+      (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
+    ⟨fun _ s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+      fun h => absurd h (lt_irrefl 0)⟩
+  refine ⟨by norm_num, by norm_num, hR, hπ, hπ1, by norm_num, hk, by norm_num,
+    hv, hd, by norm_num [Fin.sum_univ_one], fun h => ?_⟩
+  have h0 : Real.log (2 / (1 + 1) : ℝ) = 0 := by norm_num
+  rw [h0] at h
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
 end MixedCycle
 
 end
@@ -121,3 +224,5 @@ end
 #print axioms MixedCycle.mstep_exists
 #print axioms MixedCycle.mstep_unique
 #print axioms MixedCycle.mpath_exists_unique
+#print axioms MixedCycle.joint_optimal_witness
+#print axioms MixedCycle.joint_optimal_NEGATIVE
