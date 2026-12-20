@@ -159,7 +159,7 @@ theorem tendsto_of_ge {f : ℕ → ℝ} {c : ℝ} (t : ℕ) (h : ∀ T, t ≤ T 
 variable (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
   (E : ∀ T, FiniteEq μ m φ κ A α s δ lam T (KT T) (LT T) (wT T) (rT T) (γT T) (ℓT T) (xT T))
   (hK0 : ∀ T, KT T 0 = K0) (hx0 : ∀ T, xT T 0 = x0)
-include H E hK0 hx0
+include H hδ1 E hK0 hx0
 
 theorem tendsto_K : Tendsto KT atTop (𝓝 (Kp μ m φ A α s δ K0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT => (eventually_eq H hδ1 E hK0 hx0 t T hT).1
@@ -199,6 +199,7 @@ theorem horizon_limit :
     tendsto_r H hδ1 E hK0 hx0, tendsto_gamma H hδ1 E hK0 hx0, tendsto_hours H hδ1 E hK0 hx0,
     tendsto_shares H hδ1 E hK0 hx0⟩
 
+omit hδ1 in
 /-- **Joint limit: horizons and dates both to infinity, with `t ≤ T`.** -/
 theorem joint_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}
@@ -220,6 +221,7 @@ theorem joint_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl
       show xp μ m φ κ A α s δ lam K0 x0 (tn n) i = xT (Tn n) (tn n) i
       rw [(e n).2.2.2.2.2]
 
+omit hδ1 in
 /-- **The terminal values of the horizon-`T` equilibrium tend to the stationary state.** -/
 theorem diagonal [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}
@@ -230,6 +232,7 @@ theorem diagonal [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 :
   joint_limit H E hK0 hx0 hs hδ hδ1 hl0 hl1 hκ S h0 hx (Tn := id) (tn := id)
     (fun _ => le_rfl) tendsto_id
 
+omit hδ1 in
 /-- **Iterated limit: first `T → ∞` at each date, then `t → ∞`.** -/
 theorem iterated_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}

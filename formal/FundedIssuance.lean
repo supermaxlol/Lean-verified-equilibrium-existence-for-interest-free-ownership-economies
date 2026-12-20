@@ -88,10 +88,21 @@ theorem stage440_witness_cash_conserved :
     let ha : Affordable (1 : ℝ) ((1 : ℝ) / 2) (fun _ : Unit => (2 : ℝ))
         GrowingState.stage439GState :=
       fun i : Fin 2 => by
-        fin_cases i <;>
-          norm_num [cost, GrowingState.alloc, GrowingState.sh,
+        have hown0 : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+        have hown1 : GrowingState.stage439GState.s.ownership 1 () = 3 := rfl
+        have hres0 : GrowingState.stage439GState.s.resources 0 = 10 := rfl
+        have hres1 : GrowingState.stage439GState.s.resources 1 = 12 := rfl
+        fin_cases i
+        · norm_num [cost, GrowingState.alloc, GrowingState.sh,
             GrowingState.stage439GState, UncertainRun.stage427State,
             CycleGovernance.share]
+          rw [hown0, hres0]
+          norm_num
+        · norm_num [cost, GrowingState.alloc, GrowingState.sh,
+            GrowingState.stage439GState, UncertainRun.stage427State,
+            CycleGovernance.share]
+          rw [hown1, hres1]
+          norm_num
     ∑ i : Fin 2,
         (GrowingState.stage439GState.s.resources i -
           (fissue (1 : ℝ) ((1 : ℝ) / 2) (by norm_num) (by norm_num) (by norm_num)
@@ -120,12 +131,20 @@ theorem stage440_negative_drop_affordable :
   constructor
   · intro ha
     have h0 := ha 0
+    have hown : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+    have hres : GrowingState.stage439GState.s.resources 0 = 10 := rfl
     norm_num [cost, GrowingState.alloc, GrowingState.sh,
       GrowingState.stage439GState, UncertainRun.stage427State,
       CycleGovernance.share] at h0
-  · norm_num [cost, GrowingState.alloc, GrowingState.sh,
+    rw [hown, hres] at h0
+    norm_num at h0
+  · have hown : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+    have hres : GrowingState.stage439GState.s.resources 0 = 10 := rfl
+    norm_num [cost, GrowingState.alloc, GrowingState.sh,
       GrowingState.stage439GState, UncertainRun.stage427State,
       CycleGovernance.share]
+    rw [hown, hres]
+    norm_num
 
 end FundedIssuance
 

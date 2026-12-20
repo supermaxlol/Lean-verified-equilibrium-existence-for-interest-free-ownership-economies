@@ -1033,7 +1033,8 @@ theorem debreu_closed_cap_unique_NEGATIVE :
     have hdxp : ∀ n : ℕ, dx w 0 (p n) = ![1 - (p n 0) ^ 2, -(p n 0 * p n 1)] := by
       intro n
       funext s
-      fin_cases s <;> simp [dx, dirk, hw_of_ne _ (hp_ne n)] <;> ring
+      fin_cases s <;> simp [dx, dirk, hw_of_ne _ (hp_ne n)]
+      all_goals ring
     have hdx_lim : Tendsto (fun n => dx w 0 (p n)) atTop (𝓝 ![16 / 25, -12 / 25]) := by
       have heq : (fun n => dx w 0 (p n)) =
           fun n => ![1 - (p n 0) ^ 2, -(p n 0 * p n 1)] := funext hdxp
