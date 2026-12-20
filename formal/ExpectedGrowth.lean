@@ -114,7 +114,7 @@ theorem stage445_witness_expected_units :
             (ext p) 2).N () = 147 / 8 := by
   rw [expected_units (g0 := (1 : ℝ) / 2) _ (by norm_num) (fun b : Bool => by cases b <;> norm_num) _
     GrowingState.stage439GState ((1 : ℝ) / 2) (by norm_num) (by norm_num)
-    (fun _ : Bool => (1 : ℝ) / 2) (by simp; norm_num) 2 ()]
+    (fun _ : Bool => (1 : ℝ) / 2) (by simp) 2 ()]
   simp [GrowingState.stage439GState]; norm_num
 
 /-- NEGATIVE (Stage 445): dropping the named hypothesis `hπ`

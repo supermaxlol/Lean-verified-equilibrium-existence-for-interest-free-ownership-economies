@@ -130,6 +130,7 @@ def stage447Data : OwnershipCRRA.Data (Fin 1) Unit where
     have h0 := congrFun h ()
     simp only [Fin.sum_univ_one] at h0
     have h2 : (2 : ℝ) * a 0 = 2 * b 0 := h0
+    show a 0 = b 0
     linarith
 
 def stage447Inputs : Inputs (Fin 2) (Fin 1) Unit where

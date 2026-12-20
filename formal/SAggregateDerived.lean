@@ -361,7 +361,7 @@ theorem headline_witness :
         norm_num
       rw [mul_assoc (1 : ℝ) _ _, hpow]
       norm_num
-    · unfold EnterpriseInvest.Finances
+    · unfold EnterpriseInvest.Finances EnterpriseInvest.invest
       norm_num
     · funext i
       norm_num [ConstrainedShares.stepK, VotedOwnership.issue,
