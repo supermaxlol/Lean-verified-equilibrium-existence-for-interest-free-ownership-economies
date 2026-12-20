@@ -83,9 +83,12 @@ hypothesis is retained, but the rate `1` is defeated by the rival `0`. -/
 /-- Non-vacuity witness. Every hypothesis of `foreseen_cundef` holds
 for the one-household model above, and the headline is applied by name. -/
 theorem foreseen_cundef_witness :
-    CombinedCycle.CUndef (fun _ => 0) (fun _ _ => 1) (fun _ _ => 1) (fun _ _ => 2)
-      (fun _ => 1) 1 := by
-  have hVC : ∀ t : ℝ, CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 2) t
+    CombinedCycle.CUndef (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 := by
+  have hVC : ∀ t : ℝ, CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) t
       = Real.log (1 + t) := by
     intro t
     unfold CombinedCycle.VC
@@ -104,8 +107,8 @@ theorem foreseen_cundef_witness :
     (w := fun _ => 1) (fun _ => zero_le_one) (fav := fun _ => 1)
     (fun _ => ⟨zero_le_one, le_rfl⟩) ?_ (τ := 1) ⟨zero_le_one, le_rfl⟩ ?_ ?_
   · intro k a ha
-    show CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 2) a
-      ≤ CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 2) 1
+    show CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) a
+      ≤ CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) 1
     rw [hVC, hVC]
     exact Real.log_le_log (by linarith [ha.1]) (by linarith [ha.2])
   · show (∑ k : Fin 1, (fun _ => (1 : ℝ)) k)
@@ -124,25 +127,28 @@ theorem foreseen_cundef_witness :
 `0`, not at the favourite `1`; and `1` is not undefeated, as the
 rival `0` defeats it. -/
 theorem foreseen_cundef_hpk_drop_NEGATIVE :
-    (∀ k, -1 < (fun _ => (0 : ℝ)) k) ∧
-    (∀ k s, 0 ≤ (fun _ _ => (1 : ℝ)) k s) ∧
-    (∀ k s, 0 < (fun _ _ => (2 : ℝ)) k s) ∧
-    (∀ k s, 0 < (fun _ _ => (1 : ℝ)) k s) ∧
-    (∀ k, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
-    (∀ k, (fun _ => (1 : ℝ)) k ∈ Icc (0 : ℝ) 1) ∧
+    (∀ k : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) k) ∧
+    (∀ (k : Fin 1) (s : Fin 1), 0 ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s) ∧
+    (∀ (k : Fin 1) (s : Fin 1), 0 < (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) k s) ∧
+    (∀ (k : Fin 1) (s : Fin 1), 0 < (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s) ∧
+    (∀ k : Fin 1, 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    (∀ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k ∈ Icc (0 : ℝ) 1) ∧
     (1 : ℝ) ∈ Icc (0 : ℝ) 1 ∧
-    (∑ k : Fin 1, (fun _ => (1 : ℝ)) k
-      ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => (fun _ => (1 : ℝ)) k ≤ 1), (fun _ => (1 : ℝ)) k) ∧
-    (∑ k : Fin 1, (fun _ => (1 : ℝ)) k
-      ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => (1 : ℝ) ≤ (fun _ => (1 : ℝ)) k), (fun _ => (1 : ℝ)) k) ∧
-    ¬ (∀ k, ∀ a ∈ Icc (0 : ℝ) 1,
-      CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k)
-          ((fun _ _ => (2 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k) a
-        ≤ CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k)
-          ((fun _ _ => (2 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k) ((fun _ => (1 : ℝ)) k)) ∧
-    ¬ CombinedCycle.CUndef (fun _ => 0) (fun _ _ => 1) (fun _ _ => 2) (fun _ _ => 1)
-      (fun _ => 1) 1 := by
-  have hVC : ∀ t : ℝ, CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 2) (fun _ => 1) t
+    (∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k
+      ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) k ≤ 1), (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    (∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k
+      ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k : Fin 1 => (1 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) k), (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    ¬ (∀ k : Fin 1, ∀ a ∈ Icc (0 : ℝ) 1,
+      CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k) a
+        ≤ CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k) ((fun _ : Fin 1 => (1 : ℝ)) k)) ∧
+    ¬ CombinedCycle.CUndef (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 := by
+  have hVC : ∀ t : ℝ, CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) t
       = Real.log (2 - t) := by
     intro t
     unfold CombinedCycle.VC
@@ -164,21 +170,21 @@ theorem foreseen_cundef_hpk_drop_NEGATIVE :
   · rw [hfilter2]
     norm_num [Fin.sum_univ_one]
   · have hle := hpk 0 0 ⟨le_rfl, zero_le_one⟩
-    have hle' : CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 2) (fun _ => 1) 0
-        ≤ CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 2) (fun _ => 1) 1 := hle
+    have hle' : CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0
+        ≤ CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 := hle
     rw [hVC, hVC] at hle'
     simp only [show (2 : ℝ) - 0 = 2 by norm_num, show (2 : ℝ) - 1 = 1 by norm_num,
       Real.log_one] at hle'
     exact absurd hle' (not_le.2 hlog)
   · have hle := hcon.2 0 ⟨le_rfl, zero_le_one⟩
     have hempty : Finset.univ.filter (fun k : Fin 1 =>
-        CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k)
-            ((fun _ _ => (2 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k) 0
-          ≤ CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k)
-            ((fun _ _ => (2 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k) 1) = ∅ :=
+        CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+            ((fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k) 0
+          ≤ CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+            ((fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k) 1) = ∅ :=
       Finset.filter_false_of_mem (fun k _ => by
-        have hle' : ¬ (CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 2) (fun _ => 1) 0
-            ≤ CombinedCycle.VC 0 (fun _ => (1 : ℝ)) (fun _ => 2) (fun _ => 1) 1) := by
+        have hle' : ¬ (CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0
+            ≤ CombinedCycle.VC 0 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1) := by
           rw [hVC, hVC]
           simp only [show (2 : ℝ) - 0 = 2 by norm_num, show (2 : ℝ) - 1 = 1 by norm_num,
             Real.log_one]

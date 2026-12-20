@@ -81,6 +81,31 @@ theorem capital_income_d (α A δ K : ℝ) (hK : 0 < K) :
   unfold rgross
   linear_combination this
 
+
+/-- Backfill witness (Stage 928): `holder_share` at `α = 1 / 2`, `A = 1`,
+holder patience `b = 1 / 2`, `n = 2` households: the holder consumes the
+fraction `1 / 2 + (1 - 1 / 2) / 2` of output. -/
+theorem witness_holder_share :
+    ((rstar (1 / 2) 1 (1 / 2) - 1) * kstar (1 / 2) 1 (1 / 2) +
+        wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) / 2) /
+        (1 * kstar (1 / 2) 1 (1 / 2) ^ (1 / 2 : ℝ)) =
+      1 / 2 + (1 - 1 / 2) / 2 :=
+  holder_share (1 / 2) 1 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+
+/-- Backfill NEGATIVE (Stage 928): dropping the named hypothesis `hα1`
+(`α < 1`, assumed in `holder_ratio`) breaks the positivity of the other
+households' share: at `α = 2` (same `A = 1`, `b = 1 / 2`, `n = 2` as the
+witness) `other_share` gives the share `(1 - 2) / 2 = -1 / 2`. The share
+identities themselves hold without `hα1`; what fails is that the shares
+are shares of output. -/
+theorem other_share_NEGATIVE :
+    ¬ (0 ≤ (wage 2 1 (kstar 2 1 (1 / 2)) / 2) /
+        (1 * kstar 2 1 (1 / 2) ^ (2 : ℝ))) := by
+  rw [other_share 2 1 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)]
+  norm_num
+
 end FactorShares
 
 #print axioms FactorShares.capital_income
@@ -89,3 +114,5 @@ end FactorShares
 #print axioms FactorShares.other_share
 #print axioms FactorShares.holder_ratio
 #print axioms FactorShares.capital_income_d
+#print axioms FactorShares.witness_holder_share
+#print axioms FactorShares.other_share_NEGATIVE

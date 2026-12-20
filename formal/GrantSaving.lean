@@ -218,25 +218,29 @@ theorem stationary_exists_witness :
 
 /-- NEGATIVE for `stationary_exists`, dropping the single named
 hypothesis `hl0` (`0 ≤ lam`). The model is the witness model with
-`λ = -1` in place of `λ = 1 / 2`; every other parameter and
+`λ = -2` in place of `λ = 1 / 2`; every other parameter and
 hypothesis is unchanged, including `hl1`. The conclusion is false:
-at `λ = -1` the joint step sends every share to `1 / 4`, so a fixed
-distribution would sum to `1 / 2`, not one. -/
+equal patience makes `patienceStep` the identity on the simplex, so a
+fixed distribution satisfies `s i = (-s i + 3 / 2) / 2`, i.e. every
+share is `1 / 2`, below the floor `(1 - (-2)) / 2 / 2 = 3 / 4`. -/
 theorem stationary_exists_NEGATIVE :
     ¬ ∃ s : Fin 2 → ℝ, Simplex s ∧
-      jointStep 1 (-1) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
-      ∀ i, (1 - (-1)) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i := by
-  rintro ⟨s, hs, hfix, -⟩
-  have hi : ∀ i : Fin 2, s i = 1 / 4 := by
+      jointStep 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
+      ∀ i, (1 - (-2)) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i := by
+  rintro ⟨s, hs, hfix, hfloor⟩
+  have hsumβ : ∑ j : Fin 2, (1 / 2 : ℝ) * s j = 1 / 2 := by
+    rw [← Finset.mul_sum, hs.2]
+    norm_num
+  have hi : ∀ i : Fin 2, s i = 1 / 2 := by
     intro i
     have h := congrFun hfix i
-    unfold jointStep VotedOwnership.issue at h
-    rw [Fintype.card_fin] at h
-    norm_num at h
+    simp only [jointStep, VotedOwnership.issue, patienceStep] at h
+    rw [Fintype.card_fin, hsumβ,
+      show (1 / 2 : ℝ) * s i / (1 / 2) = s i by ring] at h
     linarith
-  have hsum := hs.2
-  rw [Fin.sum_univ_two, hi 0, hi 1] at hsum
-  norm_num at hsum
+  have hf := hfloor 0
+  rw [Fintype.card_fin, hi 0] at hf
+  norm_num at hf
 
 end GrantSaving
 

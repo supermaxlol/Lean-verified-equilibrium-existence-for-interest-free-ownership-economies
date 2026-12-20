@@ -155,8 +155,8 @@ applied by name: almost surely the walk returns within every
 `δ > 0` infinitely often. -/
 theorem chung_fuchs_witness :
     ∀ᵐ ω ∂(Measure.dirac ()), ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
-      |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < δ := by
-  have hX : iIndepFun (fun _ _ : Unit => (0 : ℝ)) (Measure.dirac ()) := by
+      |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < δ := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (Measure.dirac ()) := by
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   exact chung_fuchs (Ω := Unit) (μ := Measure.dirac ())
@@ -171,19 +171,19 @@ hypothesis `h0` of `chung_fuchs` is dropped, since the mean is `1`.
 The conclusion fails at `δ = 1 / 2`: `S n = n`, so `|S n| < 1 / 2`
 never holds for `n ≥ 2`. -/
 theorem chung_fuchs_h0_drop_NEGATIVE :
-    (∀ i, Measurable ((fun _ _ : Unit => (1 : ℝ)) i)) ∧
-      iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) ∧
-      (∀ i, IdentDistrib ((fun _ _ : Unit => (1 : ℝ)) i)
-        ((fun _ _ : Unit => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
-      Integrable ((fun _ _ : Unit => (1 : ℝ)) 0) (Measure.dirac ()) ∧
-      ¬ (∫ x, (fun _ _ : Unit => (1 : ℝ)) 0 x ∂(Measure.dirac ()) = 0) ∧
+    (∀ i, Measurable ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)) ∧
+      iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) ∧
+      (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)
+        ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
+      Integrable ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0) (Measure.dirac ()) ∧
+      ¬ (∫ x, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 x ∂(Measure.dirac ()) = 0) ∧
       ¬ ∀ᵐ ω ∂(Measure.dirac ()), ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
-          |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < δ := by
-  have hX : iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) := by
+          |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω| < δ := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) := by
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   have hS : ∀ n (ω : Unit),
-      KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω = n := by
+      KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω = n := by
     intro n ω
     simp [KnifeWindow.S]
   refine ⟨fun _ => measurable_const, hX,

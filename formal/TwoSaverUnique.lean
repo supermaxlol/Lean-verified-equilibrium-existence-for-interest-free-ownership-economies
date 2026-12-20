@@ -79,7 +79,33 @@ theorem unique (κ₁ κ₂ γ lam x y : ℝ) (h1 : 0 < κ₁) (h2 : 0 < κ₂) 
   have : a * ((1 - x) * (1 - y)) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hneg.le hpp
   nlinarith [mul_pos hc0 h1]
 
+/-- Concrete witness. Saving fractions one half and one quarter, issuance
+growth one and equal-sharing weight one half: any two fixed shares in
+`[0, 1]` are equal, by `unique`. -/
+theorem unique_witness :
+    ∀ (x y : ℝ), x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 →
+      g (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) x = x →
+      g (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) y = y → x = y := by
+  intro x y hx hy hfx hfy
+  exact unique (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) x y (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hx hy hfx hfy
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same
+saving fractions and issuance growth, but with `lam = 1` so no part of
+issuance is shared equally, both zero and one are fixed shares in
+`[0, 1]`, so uniqueness fails. -/
+theorem unique_NEGATIVE :
+    ¬ ∀ (x y : ℝ), x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 →
+      g (1 / 2 : ℝ) (1 / 4) 1 1 x = x →
+      g (1 / 2 : ℝ) (1 / 4) 1 1 y = y → x = y := by
+  intro h
+  have h01 := h 0 1 ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+    (by unfold g; norm_num) (by unfold g; norm_num)
+  norm_num at h01
+
 end TwoSaverUnique
 
 #print axioms TwoSaverUnique.fixed_poly
 #print axioms TwoSaverUnique.unique
+#print axioms TwoSaverUnique.unique_witness
+#print axioms TwoSaverUnique.unique_NEGATIVE

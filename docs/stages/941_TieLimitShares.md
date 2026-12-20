@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TieLimitShares.lean`](../../formal/TieLimitShares.lean) (3 audited declarations; imports Mathlib, `TieConvergence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TieLimitShares.lean`](../../formal/TieLimitShares.lean) (5 audited declarations; imports Mathlib, `TieConvergence`). Backfill additions not compiled in this round; no CI verdict in evidence.
 
 On Stage 940's path, with `S` nonempty, `γ > 0` and `λ < 1`:
 
@@ -18,3 +18,15 @@ paths.
 ## Not claimed
 
 The limit when the tied savers save unequal fractions.
+
+## Backfill audit
+
+Witness: `share_limit_witness` applies `share_limit` at two savers,
+`γ = 1`, `λ = 0`, `q = 1 / 2`, starting shares `3 / 4` and `1 / 4`;
+saver `0`'s share tends to `1 / 2`. NEGATIVE: `share_limit_NEGATIVE`
+drops the named hypothesis `hl1 : lam < 1` at the same numbers with
+`λ = 1`; the shares stay `3 / 4` and `1 / 4` from date one on, so saver
+`0`'s share does not tend to `1 / 2`. No existing statement changed.
+Label flag: the formal header carries no status label; the note label
+PROVED is retained, not upgraded. Additions not compiled in this round;
+no CI verdict in evidence.

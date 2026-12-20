@@ -1996,7 +1996,7 @@ theorem concave_utility_prefers_convex_order_smaller_witness :
     intro x _ y _ a b ha hb _hab
     simp only [smul_eq_mul]
     have htri : |a * x + b * y| ≤ a * |x| + b * |y| :=
-      calc |a * x + b * y| ≤ |a * x| + |b * y| := abs_add _ _
+      calc |a * x + b * y| ≤ |a * x| + |b * y| := abs_add_le _ _
         _ = a * |x| + b * |y| := by
             rw [abs_mul, abs_mul, abs_of_nonneg ha, abs_of_nonneg hb]
     linarith

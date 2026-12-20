@@ -58,8 +58,51 @@ theorem return_same (α A1 A2 b : ℝ) (hα : 0 < α) (hα1 : α < 1) (h1 : 0 < 
   have e2 := rstar_patient α A2 b hα hα1 h2 hb hb1
   exact mul_left_cancel₀ hb.ne' (e1.trans e2.symm)
 
+/-- Concrete witness for `wage_mono_A`, applied by name at `α = 1 / 2`,
+`A1 = 2`, `A2 = 4` and `b = 1 / 2`. -/
+theorem wage_mono_A_witness :
+    wage (1 / 2) 2 (kstar (1 / 2) 2 (1 / 2)) <
+      wage (1 / 2) 4 (kstar (1 / 2) 4 (1 / 2)) :=
+  wage_mono_A (1 / 2) 2 4 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `wage_mono_A`, dropping the single named hypothesis
+`h12` (`A1 < A2`) in the same model with the productivities swapped,
+`A1 = 4` and `A2 = 2`; `hα`, `hα1`, `h1`, `hb` and `hb1` still hold.
+Here `kstar (1 / 2) 4 (1 / 2) = 4` with wage `4`, while
+`kstar (1 / 2) 2 (1 / 2) = 1` with wage `1`, so the conclusion
+`4 < 1` fails. -/
+theorem wage_mono_A_NEGATIVE :
+    ¬ wage (1 / 2) 4 (kstar (1 / 2) 4 (1 / 2)) <
+      wage (1 / 2) 2 (kstar (1 / 2) 2 (1 / 2)) := by
+  have hk4 : kstar (1 / 2 : ℝ) 4 (1 / 2) = 4 := by
+    unfold kstar
+    rw [show ((1 / 2 : ℝ) * 4 * (1 / 2) / (1 - 1 / 2)) = 2 by norm_num,
+      show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]
+    norm_num
+  have hk2 : kstar (1 / 2 : ℝ) 2 (1 / 2) = 1 := by
+    unfold kstar
+    rw [show ((1 / 2 : ℝ) * 2 * (1 / 2) / (1 - 1 / 2)) = 1 by norm_num, Real.one_rpow]
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hw4 : wage (1 / 2 : ℝ) 4 (kstar (1 / 2) 4 (1 / 2)) = 4 := by
+    rw [hk4]
+    unfold wage
+    rw [hsqrt]
+    norm_num
+  have hw2 : wage (1 / 2 : ℝ) 2 (kstar (1 / 2) 2 (1 / 2)) = 1 := by
+    rw [hk2]
+    unfold wage
+    rw [Real.one_rpow]
+    norm_num
+  rw [hw4, hw2]
+  norm_num
+
 end TFPSpillover
 
 #print axioms TFPSpillover.kstar_mono_A
 #print axioms TFPSpillover.wage_mono_A
 #print axioms TFPSpillover.return_same
+#print axioms TFPSpillover.wage_mono_A_witness
+#print axioms TFPSpillover.wage_mono_A_NEGATIVE

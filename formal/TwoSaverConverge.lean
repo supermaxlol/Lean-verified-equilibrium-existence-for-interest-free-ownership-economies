@@ -74,8 +74,33 @@ theorem converges_frugal (h2 : 0 < κ₂) (h21 : κ₂ < κ₁) (hγ : 0 < γ) (
   exact ⟨xs, hlo, hhi, converges (h2.trans h21) h2 hγ hl0 hl1 xs
     ⟨by linarith, hhi.le⟩ hfix x0 hx0⟩
 
+/-- Concrete witness. Saving fractions one half and one quarter, issuance
+growth one and equal-sharing weight one half, starting from an equal
+split: the share path converges to a limit strictly between one half
+and one, by `converges_frugal`. -/
+theorem converges_frugal_witness :
+    ∃ xs, 1 / 2 < xs ∧ xs < 1 ∧
+      Tendsto (gpath (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) (1 / 2)) atTop (𝓝 xs) :=
+  converges_frugal (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (1 / 2) ⟨by norm_num, by norm_num⟩
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same
+saving fractions, issuance growth and starting share, but with
+`lam = 1` so no part of issuance is shared equally, there is no limit
+strictly between one half and one: such a limit would be a fixed point
+by `limit_fixed`, and Stage 961's NEGATIVE rules that out. -/
+theorem converges_frugal_NEGATIVE :
+    ¬ ∃ xs, 1 / 2 < xs ∧ xs < 1 ∧
+      Tendsto (gpath (1 / 2 : ℝ) (1 / 4) 1 1 (1 / 2)) atTop (𝓝 xs) := by
+  rintro ⟨xs, hlo, hhi, hlim⟩
+  exact exists_split_strict_NEGATIVE ⟨xs, hlo, hhi,
+    limit_fixed (by norm_num) (by norm_num) (1 / 2) xs
+      ⟨by linarith, hhi.le⟩ hlim⟩
+
 end TwoSaverConverge
 
 #print axioms TwoSaverConverge.limit_fixed
 #print axioms TwoSaverConverge.converges
 #print axioms TwoSaverConverge.converges_frugal
+#print axioms TwoSaverConverge.converges_frugal_witness
+#print axioms TwoSaverConverge.converges_frugal_NEGATIVE

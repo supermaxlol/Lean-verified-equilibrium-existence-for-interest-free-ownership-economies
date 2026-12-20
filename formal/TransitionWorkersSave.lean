@@ -65,8 +65,30 @@ theorem workers_save (α A β b : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 < 
   rw [hxdef, Real.rpow_inv_rpow hq.le h1]
   linarith
 
+/-- Concrete witness. Capital share one half, productivity two, holder
+patience one half and worker patience one half. Some positive starting
+stock makes the date-one return break the no-saving condition, by
+`workers_save`. -/
+theorem workers_save_witness :
+    ∃ K0 : ℝ, 0 < K0 ∧
+      1 < (1 / 2 : ℝ) * mpk (1 / 2 : ℝ) 2 (kpath (1 / 2 : ℝ) 2 (1 / 2) K0 1) :=
+  workers_save (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hb` (`0 < b`). At the same
+capital share, productivity and holder patience, with worker patience
+zero, no starting stock breaks the no-saving condition, because the
+left-hand side is zero. -/
+theorem workers_save_NEGATIVE :
+    ¬ ∃ K0 : ℝ, 0 < K0 ∧
+      1 < (0 : ℝ) * mpk (1 / 2 : ℝ) 2 (kpath (1 / 2 : ℝ) 2 (1 / 2) K0 1) := by
+  rintro ⟨K0, _hK0, h1⟩
+  norm_num at h1
+
 end TransitionWorkersSave
 
 #print axioms TransitionWorkersSave.mpk_large
 #print axioms TransitionWorkersSave.reach
 #print axioms TransitionWorkersSave.workers_save
+#print axioms TransitionWorkersSave.workers_save_witness
+#print axioms TransitionWorkersSave.workers_save_NEGATIVE

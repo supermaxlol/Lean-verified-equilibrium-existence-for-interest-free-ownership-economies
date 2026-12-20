@@ -120,8 +120,28 @@ theorem exists_fixed [Nonempty I] (γ lam : ℝ) (κ : I → ℝ) (hγ : 0 < γ)
     (fun i => hdenpos M hM i) hFM
   exact ⟨share γ lam κ M, hs, hfix⟩
 
+/-- Concrete witness. Two households each saving one half, issuance
+growth one and no pro-rata part (`lam = 0`): some split on the simplex
+is stationary, by `exists_fixed`. -/
+theorem exists_fixed_witness :
+    ∃ s : Fin 2 → ℝ, Simplex s ∧
+      stepK 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s :=
+  exists_fixed 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (by norm_num)
+    (by norm_num) (by norm_num) (fun _ : Fin 2 => by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hl0` (`0 ≤ lam`) in
+`den_mono`. In the same two-household model with `lam = -2`, each
+denominator falls as the saving mass rises from one to two, so the
+monotonicity conclusion fails. -/
+theorem den_mono_NEGATIVE :
+    ¬ den 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) 1 0 ≤
+      den 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) 2 0 := by
+  norm_num [den]
+
 end ManySaverExist
 
 #print axioms ManySaverExist.den_mono
 #print axioms ManySaverExist.F_low
 #print axioms ManySaverExist.exists_fixed
+#print axioms ManySaverExist.exists_fixed_witness
+#print axioms ManySaverExist.den_mono_NEGATIVE

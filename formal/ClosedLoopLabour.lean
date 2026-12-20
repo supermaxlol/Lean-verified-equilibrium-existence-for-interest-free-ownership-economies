@@ -112,7 +112,52 @@ theorem closed_loop_labour {I : Type*} [Fintype I] [DecidableEq I] [Nonempty I]
   rw [hres]
   ring
 
+/-- Concrete witness for `closed_loop_labour`, applied by name at
+`α = 1 / 2`, `A = 1`, `δ = 0`, `γ = 1`, `lam = 0`, two households with
+`β = ℓ = s0 = fun _ => 1 / 2` and holder `i0 = 0`; the statement is the
+goods-resources component of the headline conclusion. -/
+theorem closed_loop_labour_witness :
+    let K := kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0
+    let R := rgross (1 / 2 : ℝ) 1 0 K
+    let y : Fin 2 → ℝ := fun i => (1 / 2 : ℝ) * wage (1 / 2) 1 K
+    ∑ i, ((if i = 0 then (R - 1) * K else 0) + y i) =
+      1 * K ^ (1 / 2 : ℝ) - 0 * K :=
+  (closed_loop_labour (I := Fin 2) (1 / 2) 1 0 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+    (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 / 2 : ℝ)) 0
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 2 => by norm_num) (by norm_num)
+    (fun _ : Fin 2 => le_refl (1 / 2 : ℝ))
+    (fun _ : Fin 2 => by norm_num)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num) (by norm_num)
+    ⟨fun _ : Fin 2 => by norm_num, by norm_num [Fin.sum_univ_two]⟩
+    (by norm_num)).2.2.2.2.1
+
+/-- NEGATIVE for `closed_loop_labour`, dropping the single named hypothesis
+`hsum` (`∑ i, ℓ i = 1`) in the same model with `ℓ = fun _ => 1`, so the
+labour weights sum to `2`; the other hypotheses still hold. The
+goods-resources component then fails: total income exceeds output less
+replacement by the positive wage, so the full headline conclusion fails. -/
+theorem closed_loop_labour_NEGATIVE :
+    ¬ (let K := kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0
+       let R := rgross (1 / 2 : ℝ) 1 0 K
+       let y : Fin 2 → ℝ := fun i => (1 : ℝ) * wage (1 / 2) 1 K
+       ∑ i, ((if i = 0 then (R - 1) * K else 0) + y i) =
+         1 * K ^ (1 / 2 : ℝ) - 0 * K) := by
+  intro h
+  have hK : 0 < kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0 :=
+    kstar_d_pos (1 / 2) 1 (1 / 2) 0 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have hw : 0 < wage (1 / 2 : ℝ) 1 (kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0) :=
+    wage_pos (1 / 2) 1 _ (by norm_num) (by norm_num) hK
+  have hhalf := resources_labour (I := Fin 2) (1 / 2) 1 0
+    (kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0) (fun _ : Fin 2 => (1 / 2 : ℝ)) 0 hK
+    (by norm_num [Fin.sum_univ_two])
+  norm_num [Fin.sum_univ_two] at h hhalf
+  linarith
+
 end ClosedLoopLabour
 
 #print axioms ClosedLoopLabour.resources_labour
 #print axioms ClosedLoopLabour.closed_loop_labour
+#print axioms ClosedLoopLabour.closed_loop_labour_witness
+#print axioms ClosedLoopLabour.closed_loop_labour_NEGATIVE

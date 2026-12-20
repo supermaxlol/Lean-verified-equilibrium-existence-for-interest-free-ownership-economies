@@ -749,7 +749,7 @@ theorem sequential_equilibrium_NEGATIVE :
     (0 : Fin 2 × Unit → ℝ) ∈ convexHull ℝ
       ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
         : Set (Fin 2 × Unit → ℝ)) ∧
-    (∀ (j : Fin 2) (y : Fin 2 × Unit → ℝ),
+    (∀ (_j : Fin 2) (y : Fin 2 × Unit → ℝ),
       y ∈ convexHull ℝ
         ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
           : Set (Fin 2 × Unit → ℝ)) →

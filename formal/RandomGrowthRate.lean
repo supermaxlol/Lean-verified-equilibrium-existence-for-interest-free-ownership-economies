@@ -366,10 +366,6 @@ theorem rate_gap_hstep_drop_NEGATIVE :
     have h0 := hstep 0 0
     simp only [Fin.sum_univ_one] at h0
     norm_num at h0
-    have hexp : (2 : ℝ) ≤ Real.exp 1 := by
-      have h := Real.add_one_le_exp (1 : ℝ)
-      linarith
-    linarith
   · intro hlim
     obtain ⟨n, hnlt, hn1⟩ := ((hlim.eventually
       (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and

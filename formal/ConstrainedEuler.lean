@@ -167,6 +167,7 @@ theorem constant_grant_hand_to_mouth_witness :
       ∑ t ∈ range (1 + 1), ((1 : ℝ) / 2) ^ t * Real.log 1 := by
   have ha : ∀ t : ℕ, 0 ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
     intro t
+    show 0 ≤ if t = 0 then (1 : ℝ) / 2 else 0
     split <;> norm_num
   have hca : ∀ t : ℕ, 0 < cons 1 1 (fun _ : ℕ => (1 : ℝ))
       (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by

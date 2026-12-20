@@ -264,7 +264,12 @@ theorem reciprocal_settles_witness :
   obtain ⟨s, lam, hs0, hlam0, hs, hl⟩ :=
     reciprocal_path_exists (I := Fin 2) (2 : ℝ) (1 : ℝ) (1 / 10 : ℝ) (0 : ℝ)
       (![(1 : ℝ), 0] : Fin 2 → ℝ) (0 : ℝ)
-  refine ⟨s, lam, hs0, hlam0, hs, hl, ?_⟩
+  have hl' : ∀ t, lam (t + 1) =
+      if (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10) then 1 else 0 := fun t => by
+    by_cases h : (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10)
+    · simp only [hl t, eq_true h, ↓reduceIte]
+    · simp only [hl t, eq_false h, ↓reduceIte]
+  refine ⟨s, lam, hs0, hlam0, hs, hl', ?_⟩
   exact reciprocal_settles (I := Fin 2) (n := (2 : ℝ)) (γ := (1 : ℝ))
     (c := (1 / 10 : ℝ)) (lo := (0 : ℝ)) (by norm_num) (by norm_num) le_rfl
     (by norm_num) s lam ⟨hlam0.ge, by rw [hlam0]; norm_num⟩ hs hl

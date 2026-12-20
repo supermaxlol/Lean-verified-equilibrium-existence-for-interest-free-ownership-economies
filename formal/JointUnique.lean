@@ -42,6 +42,61 @@ theorem unique (α A β δ φ Lw k L : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA :
   obtain ⟨hw, hρ, -⟩ := stationary α A β δ hα hα1 hA hβ hβ1 hδ0
   exact HolderFixedPoint.unique hw hρ.le hφ L hL
 
+/-- Concrete witness. At `α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`,
+leisure weight `φ = 1` and worker labour `Lw = 1`, the pair `k = 1`,
+`L = 1` satisfies the Euler condition and the labour fixed point, so
+it is the stationary pair, by `unique`. -/
+theorem unique_witness :
+    (1 : ℝ) = kstar_d (1 / 2) 2 (1 / 2) 0 ∧
+      (1 : ℝ) = Lstar (wage (1 / 2) 2 (kstar_d (1 / 2) 2 (1 / 2) 0))
+        ((rgross (1 / 2) 2 0 (kstar_d (1 / 2) 2 (1 / 2) 0) - 1) *
+          kstar_d (1 / 2) 2 (1 / 2) 0) 1 1 :=
+  unique (1 / 2) 2 (1 / 2) 0 1 1 1 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+    (by norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk])
+    (by norm_num [WageGrant.wage, DepreciationGolden.rgross,
+      ModifiedGoldenRule.mpk, LabourChoice.lstar])
+
+/-- NEGATIVE. Drop the named hypothesis `hR`
+(`β * rgross α A δ k = 1`) in `unique`. At the same parameters as the
+witness, `k = 2` with total labour at its labour fixed point (the
+premise below, which holds by `HolderFixedPoint.fixed`) is not the
+stationary pair, since `kstar_d (1 / 2) 2 (1 / 2) 0 = 1 ≠ 2`; the
+Euler condition is the dropped hypothesis. -/
+theorem unique_NEGATIVE :
+    ¬ (Lstar (wage (1 / 2) 2 2) ((rgross (1 / 2) 2 0 2 - 1) * 2) 1 1 =
+        1 + lstar (wage (1 / 2) 2 2)
+          ((rgross (1 / 2) 2 0 2 - 1) * 2 *
+            Lstar (wage (1 / 2) 2 2) ((rgross (1 / 2) 2 0 2 - 1) * 2) 1 1)
+          1 →
+      (2 : ℝ) = kstar_d (1 / 2) 2 (1 / 2) 0 ∧
+        Lstar (wage (1 / 2) 2 2) ((rgross (1 / 2) 2 0 2 - 1) * 2) 1 1 =
+          Lstar (wage (1 / 2) 2 (kstar_d (1 / 2) 2 (1 / 2) 0))
+            ((rgross (1 / 2) 2 0 (kstar_d (1 / 2) 2 (1 / 2) 0) - 1) *
+              kstar_d (1 / 2) 2 (1 / 2) 0) 1 1) := by
+  intro h
+  have hL : Lstar (wage (1 / 2) 2 2) ((rgross (1 / 2) 2 0 2 - 1) * 2) 1 1 =
+      1 + lstar (wage (1 / 2) 2 2)
+        ((rgross (1 / 2) 2 0 2 - 1) * 2 *
+          Lstar (wage (1 / 2) 2 2) ((rgross (1 / 2) 2 0 2 - 1) * 2) 1 1) 1 :=
+    HolderFixedPoint.fixed (wage_pos (1 / 2) 2 2 (by norm_num) (by norm_num)
+      (by norm_num))
+      (by
+        have h1 : (0 : ℝ) ≤ ModifiedGoldenRule.mpk (1 / 2) 2 2 := by
+          unfold ModifiedGoldenRule.mpk
+          positivity
+        unfold DepreciationGolden.rgross
+        linarith)
+      (by norm_num)
+  have hk : kstar_d (1 / 2) 2 (1 / 2) 0 = 1 := by
+    norm_num [DepreciationGolden.kstar_d]
+  have h1 := (h hL).1
+  rw [hk] at h1
+  norm_num at h1
+
 end JointUnique
 
 #print axioms JointUnique.unique
+#print axioms JointUnique.unique_witness
+#print axioms JointUnique.unique_NEGATIVE

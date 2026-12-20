@@ -242,12 +242,12 @@ theorem foreseen_equilibrium_hvpos_drop_NEGATIVE :
   · obtain ⟨fav, -, τ, -, h1, h2⟩ := hcon
     by_cases hle : fav 0 τ ≤ τ
     · rw [Finset.filter_true_of_mem (fun h _ => by
-        have hh : h = 0 := by fin_cases h <;> rfl
+        have hh : h = 0 := by fin_cases h; rfl
         subst hh; exact hle)] at h1
       norm_num [Fin.sum_univ_one, hv] at h1
     · have hle' : τ ≤ fav 0 τ := (lt_of_not_ge hle).le
       rw [Finset.filter_true_of_mem (fun h _ => by
-        have hh : h = 0 := by fin_cases h <;> rfl
+        have hh : h = 0 := by fin_cases h; rfl
         subst hh; exact hle')] at h2
       norm_num [Fin.sum_univ_one, hv] at h2
 

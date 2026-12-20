@@ -106,7 +106,8 @@ theorem infinite_sequential_witness :
             ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) →
           ∑' k, (1 / 2 : ℝ) ^ k * witnessSeqEconomy.U i (x' k) ≤
             ∑' k, (1 / 2 : ℝ) ^ k * witnessSeqEconomy.U i (x k i)) := by
-  refine infinite_sequential (fun _ => witnessSeqEconomy) (fun _ => rfl) ?_
+  refine infinite_sequential (I := Unit) (J := Unit) (D := Unit) (G := Unit)
+    (β := (1 / 2 : ℝ)) (B := (1 : ℝ)) (fun _ => witnessSeqEconomy) (fun _ => rfl) ?_
     (by norm_num) (by norm_num) ?_
   · intro _k _i _x _x' h _t _ht0 _ht1
     exact absurd h (lt_irrefl (1 / 2 : ℝ))

@@ -72,9 +72,45 @@ theorem le_mass (κ s : I → ℝ) (hs : Simplex s) (K : ℝ) (hK : ∀ i, K ≤
     _ ≤ ∑ j, κ j * s j :=
         sum_le_sum (fun j _ => mul_le_mul_of_nonneg_right (hK j) (hs.1 j))
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1` and equal-sharing weight `λ = 0`: at the stationary
+split `![2 / 3, 1 / 3]` household `0`'s share is at most the ceiling
+`(1 + 0 * 1 + (1 - 0) * 1 / 2) / (1 + 1) = 3 / 4`, by `ceiling`. -/
+theorem ceiling_witness :
+    ![2 / 3, 1 / 3] (0 : Fin 2) ≤
+      (1 + 0 * 1 + (1 - 0) * 1 / (Fintype.card (Fin 2) : ℝ)) / (1 + 1) := by
+  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+    fin_cases i <;> norm_num
+  have hs : Simplex ![2 / 3, 1 / 3] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  exact ceiling 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
+    (by norm_num) hκ hs hfix 0
+
+/-- NEGATIVE. Drop the named hypothesis `hs` (`Simplex s`). At the same
+saving fractions, issuance growth and equal-sharing weight, the split
+`![-1 / 4, 5 / 4]` is stationary but not on the simplex, and household
+`1` holds `5 / 4`, above the ceiling `3 / 4`, so the `ceiling` conclusion
+fails. -/
+theorem ceiling_NEGATIVE :
+    ¬ ∀ s : Fin 2 → ℝ, stepK 1 0 ![5 / 8, 1 / 4] s = s →
+      ∀ i : Fin 2, s i ≤
+        (1 + 0 * 1 + (1 - 0) * 1 / (Fintype.card (Fin 2) : ℝ)) / (1 + 1) := by
+  intro h
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![-1 / 4, 5 / 4] = ![-1 / 4, 5 / 4] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  have hle := h ![-1 / 4, 5 / 4] hfix 1
+  simp only [Matrix.cons_val_one, Matrix.head_cons] at hle
+  norm_num at hle
+
 end ManySaverBounds
 
 #print axioms ManySaverBounds.ceiling
 #print axioms ManySaverBounds.ceiling_lt_one
 #print axioms ManySaverBounds.mass_le
 #print axioms ManySaverBounds.le_mass
+#print axioms ManySaverBounds.ceiling_witness
+#print axioms ManySaverBounds.ceiling_NEGATIVE

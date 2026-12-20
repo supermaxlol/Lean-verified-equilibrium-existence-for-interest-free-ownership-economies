@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LabourIncomeEffect.lean`](../../formal/LabourIncomeEffect.lean) (4 audited declarations; imports Mathlib, `LabourChoice`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourIncomeEffect.lean`](../../formal/LabourIncomeEffect.lean) (6 audited declarations; imports Mathlib, `LabourChoice`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Continuing Stage 953.
 
@@ -19,3 +19,7 @@ Labour weights then depend on the ownership distribution.
 ## Not claimed
 
 The joint fixed point of labour choice, wages, saving and ownership. That is open.
+
+## Backfill audit
+
+Witness: `witness_holder_works_less` applies `holder_works_less` at wage `w = 2`, leisure weight `φ = 1` and capital income `m = 1`. NEGATIVE: `holder_works_less_NEGATIVE` drops the named hypothesis `hm` (`0 < m`); at `m = 0` the chosen hours coincide and the strict inequality fails. Label unchanged: PROVED. The formal header carries no explicit status label, so the note label is flagged as unmatched in the header, not upgraded. Witness and NEGATIVE added in this backfill round; not compiled in this round and no CI verdict in evidence.

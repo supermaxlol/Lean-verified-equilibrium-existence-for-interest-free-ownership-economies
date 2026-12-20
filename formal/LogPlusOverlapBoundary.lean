@@ -537,7 +537,7 @@ theorem logplus_rra_le_one_sharp_boundary_witness :
         GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₂ u₂ ∧
         GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₃ u₃ ∧
         q₁ ≠ q₂ ∧ q₁ ≠ q₃ ∧ q₂ ≠ q₃ :=
-  logplus_rra_le_one_sharp_boundary.2
+  logplus_rra_le_one_sharp_boundary.{0, 0, 0}.2
 
 /-- NEGATIVE (Stage 868): the same ramp-bonus economy, retaining
 `Bonus gRamp gRamp' 9` for every household, dropping the single named

@@ -384,7 +384,7 @@ theorem general_dynamic_NEGATIVE :
             ≤ x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) →
           ∀ i : Fin 2, ¬ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
             < x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) ∧
-        (∀ (i j : Fin 2), 0 ≤ (1 / 2 : ℝ) * val p (y j)) ∧
+        (∀ (_i j : Fin 2), 0 ≤ (1 / 2 : ℝ) * val p (y j)) ∧
         (∑ _i : Fin 2, ∑ _j : Fin 2, (1 / 2 : ℝ) * val p (y _j)
           = ∑ j : Fin 2, val p (y j)) ∧
         (∀ (d : Fin 2) (g : Unit),

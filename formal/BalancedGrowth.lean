@@ -124,7 +124,7 @@ theorem positive_balanced_growth_witness :
   have hP : SelfReproduction.Productive (fun _ _ : Unit => (1 / 2 : ℝ)) := by
     refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
     unfold SelfReproduction.mulVec
-    simp only [Fintype.sum_unit]
+    simp only [Fintype.sum_unique]
     norm_num
   exact positive_balanced_growth (G := Unit)
     (A := fun _ _ : Unit => (1 / 2 : ℝ)) hA hP
@@ -144,7 +144,8 @@ theorem positive_balanced_growth_NEGATIVE :
   rintro ⟨γ, hγ, x, c, hx, hc, hfeas⟩
   have h0 := hfeas 0 Unit.unit
   unfold SelfReproduction.mulVec at h0
-  simp only [Fintype.sum_unit, zero_add, pow_zero, pow_one, one_mul] at h0
+  simp only [Fintype.sum_unique, PUnit.default_eq_unit, zero_add, pow_zero, pow_one,
+    one_mul] at h0
   have hpos : 0 < γ * x Unit.unit := mul_pos hγ (hx Unit.unit)
   have hexp : (1 + γ) * x Unit.unit = x Unit.unit + γ * x Unit.unit := by ring
   linarith [hexp, hpos, hc Unit.unit]

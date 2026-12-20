@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LabourChoice.lean`](../../formal/LabourChoice.lean) (8 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourChoice.lean`](../../formal/LabourChoice.lean) (8 audited declarations; imports Mathlib). Not compiled in this backfill round; no CI verdict in evidence.
 
 So far labour weights were primitives. Here a household chooses how much to work. It has
 non-labour income `m ≥ 0` (for example capital income), wage `w > 0`, and weight `φ > 0` on
@@ -23,10 +23,14 @@ Labour supply inside the full economy, where `w` and `m` depend on the capital s
 
 ## Batch H audit
 
-Witness: `labour_choice_witness` gives chosen hours one half at wage two,
-income zero and leisure weight one, and applies optimality. NEGATIVE:
-`lstar_mem_NEGATIVE` drops the interior hypothesis and the formula leaves
-the feasible set. Composition: `optimal_foc_composition` joins optimality
-and the first-order condition at the same parameters. Labour supply inside
-the full economy remains with later stages. Hollow test: the headline is
-proved in the file. Label unchanged: PROVED.
+Witness: `labour_choice_witness` gives chosen hours one quarter at wage
+two, non-labour income one and leisure weight one, and applies
+optimality. NEGATIVE: `lstar_mem_NEGATIVE` drops the interior hypothesis
+and the formula leaves the feasible set. Composition:
+`optimal_foc_composition` joins optimality and the first-order condition
+at the same parameters. Labour supply inside the full economy remains
+with later stages. Hollow test: the headline is proved in the file.
+Label unchanged: PROVED. The formal header carries no explicit status
+label, so the note label is flagged as unmatched in the header, not
+upgraded. Witness and NEGATIVE were already in file in this backfill
+round; not compiled in this round and no CI verdict in evidence.

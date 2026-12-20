@@ -495,9 +495,9 @@ theorem phi_NEGATIVE_right :
   have hT0 : (5 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   have hT1 : (1 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   have hT2 : (3 / 16 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
-  have hsqrt2' : (3 / 32 + -(Real.sqrt 2 * (1 / 16))) ^ ((1 : ℝ) / 2) =
+  have hsqrt2' : (3 / 32 + Real.sqrt 2 * (-1 / 16)) ^ ((1 : ℝ) / 2) =
       (2 - Real.sqrt 2) / 8 := by
-    rw [show (3 : ℝ) / 32 + -(Real.sqrt 2 * (1 / 16)) =
+    rw [show (3 : ℝ) / 32 + Real.sqrt 2 * (-1 / 16) =
       (3 - 2 * Real.sqrt 2) / 32 by ring]
     exact hsqrt2
   have h640 : (640 - Real.sqrt 2 * 64) ≠ 0 := ne_of_gt (by linarith)
@@ -508,8 +508,8 @@ theorem phi_NEGATIVE_right :
   · unfold Φ; norm_num
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
       Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
-      field_simp [hT0, hT1, hT2]; ring_nf; rw [hsqrt1];
-      field_simp [h640]; linarith [hs2, hs3, hs4]
+      field_simp [hT0, hT1, hT2]; ring_nf;
+      field_simp [h640]; linarith [hsqrt1, hs2, hs3, hs4]
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
       Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
       field_simp [hT0, hT1, hT2]; ring_nf; rw [hsqrt2'];

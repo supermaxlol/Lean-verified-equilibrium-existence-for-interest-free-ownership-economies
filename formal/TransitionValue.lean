@@ -86,8 +86,72 @@ theorem optimal (α A β K0 : ℝ) (kk : ℕ → ℝ) (hα : 0 < α) (hα1 : α 
     (fun T => gain_le_tail α A β K0 kk hα hα1 hA hβ hK0 hab hkk0 hkk hcc T)
   linarith
 
+/-- Concrete witness for `optimal`, applied by name at `α = 1 / 2`, `A = 2`,
+`β = 1 / 2`, `K0 = 1`, with the alternative path taken to be the transition
+path itself and `U'` its value from `value`. -/
+theorem optimal_witness :
+    (Real.log ((1 - (1 / 2) * (1 / 2)) * 2) +
+        (1 / 2) * Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) * (1 - 1 / 2)⁻¹ +
+      (1 / 2) * (Real.log 1 - Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) *
+        (1 - (1 / 2) * (1 / 2))⁻¹ ≤
+    (Real.log ((1 - (1 / 2) * (1 / 2)) * 2) +
+        (1 / 2) * Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) * (1 - 1 / 2)⁻¹ +
+      (1 / 2) * (Real.log 1 - Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) *
+        (1 - (1 / 2) * (1 / 2))⁻¹ := by
+  have hv := value (1 / 2) 2 (1 / 2) 1 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  have hU' : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+        Real.log (2 * kpath (1 / 2) 2 (1 / 2) 1 t ^ (1 / 2 : ℝ) -
+          kpath (1 / 2) 2 (1 / 2) 1 (t + 1))) atTop
+      (𝓝 ((Real.log ((1 - (1 / 2) * (1 / 2)) * 2) +
+          (1 / 2) * Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) * (1 - 1 / 2)⁻¹ +
+        (1 / 2) * (Real.log 1 - Real.log (kstar_d (1 / 2) 2 (1 / 2) 1)) *
+          (1 - (1 / 2) * (1 / 2))⁻¹)) := by
+    refine hv.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    have hr := TransitionEuler.resources (1 / 2) 2 (1 / 2) 1 t
+    have he : cpath (1 / 2) 2 (1 / 2) 1 t =
+        2 * kpath (1 / 2) 2 (1 / 2) 1 t ^ (1 / 2 : ℝ) -
+          kpath (1 / 2) 2 (1 / 2) 1 (t + 1) := by
+      linarith
+    rw [he]
+  have hkk : ∀ t : ℕ, 0 < kpath (1 / 2) 2 (1 / 2) 1 t :=
+    fun t => path_pos (1 / 2) 2 (1 / 2) 1 (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) t
+  have hcc : ∀ t : ℕ, 0 < 2 * kpath (1 / 2) 2 (1 / 2) 1 t ^ (1 / 2 : ℝ) -
+      kpath (1 / 2) 2 (1 / 2) 1 (t + 1) := by
+    intro t
+    have hr := TransitionEuler.resources (1 / 2) 2 (1 / 2) 1 t
+    have hc := TransitionEuler.cons_pos (1 / 2) 2 (1 / 2) 1 (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) t
+    linarith
+  exact optimal (1 / 2) 2 (1 / 2) 1 (kpath (1 / 2) 2 (1 / 2) 1) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) rfl
+    hkk hcc _ hU'
+
+/-- NEGATIVE for `optimal`, dropping the single named hypothesis `hβ1`
+(`β < 1`) in the same model with `β = 2`; `hα`, `hα1`, `hA`, `hβ`, `hK0`
+and the feasibility hypotheses for the constant path `kk = fun _ => 1`
+(with utility limit `U' = 0`) still hold. The value expression is then
+`-(1 / 2) * Real.log 4 < 0`, so `U' ≤ V` fails. -/
+theorem optimal_NEGATIVE :
+    ¬ (0 : ℝ) ≤
+      (Real.log ((1 - (1 / 2) * 2) * 2) +
+          (1 / 2) * Real.log (kstar_d (1 / 2) 2 2 1)) * (1 - 2)⁻¹ +
+        (1 / 2) * (Real.log 1 - Real.log (kstar_d (1 / 2) 2 2 1)) *
+          (1 - (1 / 2) * 2)⁻¹ := by
+  intro h
+  have hk : kstar_d (1 / 2) 2 2 1 = 4 := by
+    rw [kstar_one]
+    norm_num [show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]
+  rw [hk] at h
+  norm_num [Real.log_zero] at h
+  have hlog4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  linarith
+
 end TransitionValue
 
 #print axioms TransitionValue.log_cons
 #print axioms TransitionValue.value
 #print axioms TransitionValue.optimal
+#print axioms TransitionValue.optimal_witness
+#print axioms TransitionValue.optimal_NEGATIVE

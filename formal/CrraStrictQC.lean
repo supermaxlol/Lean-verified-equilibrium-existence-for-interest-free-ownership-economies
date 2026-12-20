@@ -166,53 +166,53 @@ identity versus swapped holdings are both equilibria at
 /-- Non-vacuity witness for `crra_prices_unique` on the `Fin 1`
 model above; the headline is applied by name. -/
 theorem crra_prices_unique_witness :
-    (∃ x q, Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ))
-      (fun _ z => z 0) x q) ∧
-    ∀ x x' q q', Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ))
-        (fun _ z => z 0) x q →
-      Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun _ z => z 0) x' q' →
+    (∃ x q, Eqm (ι := Fin 1) (J := Fin 1) (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x q) ∧
+    ∀ x x' q q', Eqm (ι := Fin 1) (J := Fin 1) (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x q →
+      Eqm (ι := Fin 1) (J := Fin 1) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x' q' →
       x = x' ∧ q = q' := by
   have hinj : ∀ z w : Fin 1 → ℝ,
-      pay (fun _ _ => (1 : ℝ)) z = pay (fun _ _ => (1 : ℝ)) w → z = w := by
+      pay (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) z = pay (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) w → z = w := by
     intro z w h
     funext j
     have hj : j = 0 := Subsingleton.elim j 0
     subst hj
     have h0 := congrFun h 0
     simpa [pay, Fin.sum_univ_one] using h0
-  have hδ : ∀ k : Fin 1, -1 < (fun _ => (0 : ℝ)) k := fun k => by norm_num
-  have hπ : ∀ (k : Fin 1) (s : Fin 1), 0 < (fun _ _ => (1 : ℝ)) k s :=
+  have hδ : ∀ k : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) k := fun k => by norm_num
+  have hπ : ∀ (k : Fin 1) (s : Fin 1), 0 < (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s :=
     fun k s => one_pos
-  have hpos : ∀ k : Fin 1, ∀ z : Fin 1 → ℝ, z ∈ C → 0 < (fun _ z => z 0) k z →
-      ∀ s, 0 < pay (fun _ _ => (1 : ℝ)) z s := by
+  have hpos : ∀ k : Fin 1, ∀ z : Fin 1 → ℝ, z ∈ C → 0 < (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z →
+      ∀ s, 0 < pay (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) z s := by
     intro k z _hz hMz s
     simp only [pay, Fin.sum_univ_one, one_mul]
     exact hMz
   have hce : ∀ k : Fin 1, ∀ z : Fin 1 → ℝ, z ∈ C →
-      (∀ s, 0 < pay (fun _ _ => (1 : ℝ)) z s) →
-      0 < (fun _ z => z 0) k z ∧
-        ut ((fun _ => (0 : ℝ)) k) ((fun _ z => z 0) k z) =
-          EU ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 : ℝ)) k)
-            (pay (fun _ _ => (1 : ℝ)) z) := by
+      (∀ s, 0 < pay (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) z s) →
+      0 < (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z ∧
+        ut ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z) =
+          EU ((fun _ : Fin 1 => (0 : ℝ)) k) ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+            (pay (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) z) := by
     intro k z _hz hpay
     refine ⟨by
       have h0 := hpay 0
       simpa [pay, Fin.sum_univ_one] using h0, by
       simp [EU, pay, Fin.sum_univ_one]⟩
   have hhom : ∀ (k : Fin 1) (z : Fin 1 → ℝ) (t : ℝ), z ∈ C → 0 < t →
-      (fun _ z => z 0) k (t • z) = t * (fun _ z => z 0) k z :=
+      (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k (t • z) = t * (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z :=
     fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul]
-  have hconc : ∀ k : Fin 1, ConcaveOn ℝ C ((fun _ z => z 0) k) := by
+  have hconc : ∀ k : Fin 1, ConcaveOn ℝ C ((fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k) := by
     intro k
     refine ⟨?_, fun z _hz w _hw a b _ha _hb _hab => by
       simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]⟩
     intro z hz w hw a b ha hb _hab j
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hz j)) (mul_nonneg hb (hw j))
-  have hB : ∀ k : Fin 1, 0 < (fun _ => (1 : ℝ)) k := fun k => one_pos
+  have hB : ∀ k : Fin 1, 0 < (fun _ : Fin 1 => (1 : ℝ)) k := fun k => one_pos
   have hD : ∀ (k : Fin 1) (z : Fin 1 → ℝ) (j : Fin 1), z ∈ C → 0 < z j →
-      HasDerivAt (fun t : ℝ => (fun _ z => z 0) k (z + t • Pi.single j (1 : ℝ)))
-        ((fun _ _ _ => (1 : ℝ)) k z j) 0 := by
+      HasDerivAt (fun t : ℝ => (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k (z + t • Pi.single j (1 : ℝ)))
+        ((fun (_ : Fin 1) (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ)) k z j) 0 := by
     intro k z j _hz _hzj
     have hj : j = 0 := Subsingleton.elim j 0
     subst hj
@@ -221,13 +221,13 @@ theorem crra_prices_unique_witness :
         fun t => z 0 + t from
       funext fun t => by simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]]
     simpa using (hasDerivAt_id (0 : ℝ)).const_add (z 0)
-  have he : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun _ z => z 0)
-      (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) := by
+  have he : Eqm (ι := Fin 1) (J := Fin 1) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
     refine ⟨⟨fun k j => zero_le_one, fun j => by simp [Fin.sum_univ_one]⟩,
       fun j => one_pos, fun j => by simp [Fin.sum_univ_one],
       fun k => by simp [Fin.sum_univ_one], fun k => one_pos,
       fun k z _hz hcost => by simpa [Fin.sum_univ_one] using hcost⟩
-  exact ⟨⟨fun _ _ => (1 : ℝ), fun _ => (1 : ℝ), he⟩,
+  exact ⟨⟨fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), he⟩,
     fun x x' q q' he he' =>
       crra_prices_unique (B := fun _ : Fin 1 => (1 : ℝ))
         (R := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
@@ -243,31 +243,31 @@ every other hypothesis retained but the named hypothesis `hinj`
 dropped; identity and swapped holdings are both equilibria. -/
 theorem crra_prices_unique_hinj_drop_NEGATIVE :
     ¬ (∀ z w : Fin 2 → ℝ,
-      pay (fun _ _ => (1 : ℝ)) z = pay (fun _ _ => (1 : ℝ)) w → z = w) ∧
-    (∀ k : Fin 2, -1 < (fun _ => (0 : ℝ)) k) ∧
-    (∀ (k : Fin 2) (s : Fin 2), 0 < (fun _ _ => (1 / 2 : ℝ)) k s) ∧
-    (∀ k : Fin 2, ∀ z : Fin 2 → ℝ, z ∈ C → 0 < (fun _ z => z 0 + z 1) k z →
-      ∀ s, 0 < pay (fun _ _ => (1 : ℝ)) z s) ∧
+      pay (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) z = pay (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) w → z = w) ∧
+    (∀ k : Fin 2, -1 < (fun _ : Fin 2 => (0 : ℝ)) k) ∧
+    (∀ (k : Fin 2) (s : Fin 2), 0 < (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) k s) ∧
+    (∀ k : Fin 2, ∀ z : Fin 2 → ℝ, z ∈ C → 0 < (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k z →
+      ∀ s, 0 < pay (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) z s) ∧
     (∀ k : Fin 2, ∀ z : Fin 2 → ℝ, z ∈ C →
-      (∀ s, 0 < pay (fun _ _ => (1 : ℝ)) z s) →
-      0 < (fun _ z => z 0 + z 1) k z ∧
-        ut ((fun _ => (0 : ℝ)) k) ((fun _ z => z 0 + z 1) k z) =
-          EU ((fun _ => (0 : ℝ)) k) ((fun _ _ => (1 / 2 : ℝ)) k)
-            (pay (fun _ _ => (1 : ℝ)) z)) ∧
+      (∀ s, 0 < pay (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) z s) →
+      0 < (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k z ∧
+        ut ((fun _ : Fin 2 => (0 : ℝ)) k) ((fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k z) =
+          EU ((fun _ : Fin 2 => (0 : ℝ)) k) ((fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) k)
+            (pay (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) z)) ∧
     (∀ (k : Fin 2) (z : Fin 2 → ℝ) (t : ℝ), z ∈ C → 0 < t →
-      (fun _ z => z 0 + z 1) k (t • z) = t * (fun _ z => z 0 + z 1) k z) ∧
-    (∀ k : Fin 2, ConcaveOn ℝ C ((fun _ z => z 0 + z 1) k)) ∧
-    (∀ k : Fin 2, 0 < (fun _ => (1 : ℝ)) k) ∧
+      (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k (t • z) = t * (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k z) ∧
+    (∀ k : Fin 2, ConcaveOn ℝ C ((fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k)) ∧
+    (∀ k : Fin 2, 0 < (fun _ : Fin 2 => (1 : ℝ)) k) ∧
     (∀ (k : Fin 2) (z : Fin 2 → ℝ) (j : Fin 2), z ∈ C → 0 < z j →
-      HasDerivAt (fun t : ℝ => (fun _ z => z 0 + z 1) k (z + t • Pi.single j (1 : ℝ)))
-        ((fun _ _ _ => (1 : ℝ)) k z j) 0) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun _ z => z 0 + z 1)
-      (fun k j => if j = k then (1 : ℝ) else 0) (fun _ => (1 : ℝ)) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun _ z => z 0 + z 1)
-      (fun k j => if j = k then (0 : ℝ) else 1) (fun _ => (1 : ℝ)) ∧
-    ¬ ((fun k j => if j = k then (1 : ℝ) else 0) =
-        (fun k j => if j = k then (0 : ℝ) else 1) ∧
-      (fun _ => (1 : ℝ)) = (fun _ => (1 : ℝ))) := by
+      HasDerivAt (fun t : ℝ => (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k (z + t • Pi.single j (1 : ℝ)))
+        ((fun (_ : Fin 2) (_ : Fin 2 → ℝ) (_ : Fin 2) => (1 : ℝ)) k z j) 0) ∧
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2))
+      (fun (k j : Fin 2) => if j = k then (1 : ℝ) else 0) (fun _ : Fin 2 => (1 : ℝ)) ∧
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2))
+      (fun (k j : Fin 2) => if j = k then (0 : ℝ) else 1) (fun _ : Fin 2 => (1 : ℝ)) ∧
+    ¬ ((fun (k j : Fin 2) => if j = k then (1 : ℝ) else 0) =
+        (fun (k j : Fin 2) => if j = k then (0 : ℝ) else 1) ∧
+      (fun _ : Fin 2 => (1 : ℝ)) = (fun _ : Fin 2 => (1 : ℝ))) := by
   refine ⟨?_, fun k => by norm_num, fun k s => by norm_num, ?_, ?_,
     fun k z t _ _ => by simp only [Pi.smul_apply, smul_eq_mul]; ring, ?_,
     fun k => one_pos, ?_, ?_, ?_, ?_⟩
@@ -294,7 +294,7 @@ theorem crra_prices_unique_hinj_drop_NEGATIVE :
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hz j)) (mul_nonneg hb (hw j))
   · intro k z j _hz _hzj
-    have hfun : (fun t : ℝ => (fun _ z => z 0 + z 1) k
+    have hfun : (fun t : ℝ => (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k
         (z + t • Pi.single j (1 : ℝ))) = fun t => (z 0 + z 1) + t := by
       funext t
       fin_cases j; simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring

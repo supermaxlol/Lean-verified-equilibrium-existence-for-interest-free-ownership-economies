@@ -131,9 +131,50 @@ theorem gain_le_tail (α A β K0 : ℝ) (kk : ℕ → ℝ) (hα : 0 < α) (hα1 
         β ^ T * kk (T + 1) / cpath α A β K0 T := by ring
   linarith
 
+/-- Concrete witness for `gain_le_tail`, applied by name at `α = 1 / 2`,
+`A = 2`, `β = 1 / 2`, `K0 = 1`, the constant feasible path
+`kk = fun _ => 1` and horizon `T = 0`. -/
+theorem gain_le_tail_witness :
+    ∑ t ∈ range (0 + 1), (1 / 2 : ℝ) ^ t *
+        (Real.log (2 * (fun _ : ℕ => (1 : ℝ)) t ^ (1 / 2 : ℝ) -
+            (fun _ : ℕ => (1 : ℝ)) (t + 1)) -
+          Real.log (cpath (1 / 2) 2 (1 / 2) 1 t)) ≤
+      (1 / 2) ^ 0 * ((1 / 2) * (1 / 2) / (1 - (1 / 2) * (1 / 2))) :=
+  gain_le_tail (1 / 2) 2 (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) rfl
+    (fun _ : ℕ => by norm_num)
+    (fun _ : ℕ => by
+      show (0 : ℝ) < 2 * (1 : ℝ) ^ (1 / 2 : ℝ) - 1
+      rw [Real.one_rpow]
+      norm_num) 0
+
+/-- NEGATIVE for `gain_le_tail`, dropping the single named hypothesis `hab`
+(`α * β < 1`) in the same model with `β = 3`, so `α * β = 3 / 2`; `hα`,
+`hα1`, `hA`, `hβ`, `hK0` and the feasibility hypotheses for the same
+constant path still hold. At `T = 0` the gain is `0` while the tail bound
+is `-3`, so the conclusion fails. -/
+theorem gain_le_tail_NEGATIVE :
+    ¬ ∑ t ∈ range (0 + 1), (3 : ℝ) ^ t *
+        (Real.log (2 * (fun _ : ℕ => (1 : ℝ)) t ^ (1 / 2 : ℝ) -
+            (fun _ : ℕ => (1 : ℝ)) (t + 1)) -
+          Real.log (cpath (1 / 2) 2 3 1 t)) ≤
+      (3 : ℝ) ^ 0 * ((1 / 2) * 3 / (1 - (1 / 2) * 3)) := by
+  intro h
+  simp only [zero_add, range_one, sum_singleton, pow_zero, one_mul] at h
+  have hc : cpath (1 / 2) 2 3 1 0 = -1 := by
+    norm_num [cpath, kpath]
+  rw [hc] at h
+  have hlog : Real.log (-1 : ℝ) = 0 := by
+    rw [Real.log_neg_eq_log]
+    exact Real.log_one
+  rw [hlog] at h
+  norm_num [Real.one_rpow] at h
+
 end TransitionOptimal
 
 #print axioms TransitionOptimal.rpow_concave
 #print axioms TransitionOptimal.log_diff_le
 #print axioms TransitionOptimal.gain_bound
 #print axioms TransitionOptimal.gain_le_tail
+#print axioms TransitionOptimal.gain_le_tail_witness
+#print axioms TransitionOptimal.gain_le_tail_NEGATIVE

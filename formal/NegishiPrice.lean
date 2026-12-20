@@ -188,7 +188,10 @@ theorem price_step_witness :
         19 - 20 * v () () + v () () ^ 2 := by ring
     rw [hexp] at hprod
     have hquad : -(-10 * v () () + v () () ^ 2 / 2) ≤ 19 / 2 := by linarith [hprod]
-    linarith [hlog, hquad]
+    calc Real.log (v () () + 1) - (-10 * v () () + v () () ^ 2 / 2)
+        = Real.log (v () () + 1) + (-(-10 * v () () + v () () ^ 2 / 2)) := by ring
+      _ ≤ Real.log (1 + 1) + 19 / 2 := add_le_add hlog hquad
+      _ = Real.log (1 + 1) - (-10 * (1 : ℝ) + (1 : ℝ) ^ 2 / 2) := by ring
   obtain ⟨q, hq0, hqle, hqeq, hqcl⟩ := price_step (Sx := Unit) (J := Unit)
     (Hh := Unit) (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (1 : ℝ))
     (c := fun _ : Unit => (-10 : ℝ)) (fun _ : Unit => one_pos)

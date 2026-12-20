@@ -88,8 +88,36 @@ theorem exists_split_strict (κ₁ κ₂ γ lam : ℝ) (h2 : 0 < κ₂) (h21 : �
   rw [div_eq_iff hγ1.ne'] at hfx
   linarith
 
+/-- Concrete witness. Saving fractions one half and one quarter, issuance
+growth one and equal-sharing weight one half: there is a stationary split
+strictly between one half and one, by `exists_split_strict`. -/
+theorem exists_split_strict_witness :
+    ∃ x, 1 / 2 < x ∧ x < 1 ∧ g (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) x = x :=
+  exists_split_strict (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same
+saving fractions and issuance growth, but with `lam = 1` so no part of
+issuance is shared equally, the only fixed point above one half is one
+itself: there is no stationary split strictly between one half and
+one. -/
+theorem exists_split_strict_NEGATIVE :
+    ¬ ∃ x, 1 / 2 < x ∧ x < 1 ∧ g (1 / 2 : ℝ) (1 / 4) 1 1 x = x := by
+  rintro ⟨x, hx1, hx2, hfx⟩
+  have hD : (0 : ℝ) < (1 / 2) * x + (1 / 4) * (1 - x) := by linarith
+  have hg : g (1 / 2 : ℝ) (1 / 4) 1 1 x =
+      (1 / 2 * x) / ((1 / 2) * x + (1 / 4) * (1 - x)) := by
+    unfold g
+    ring
+  rw [hg, div_eq_iff hD.ne'] at hfx
+  have hlt : x * x < x := by
+    nlinarith [mul_pos (sub_pos.mpr hx2) (show (0 : ℝ) < x by linarith)]
+  nlinarith [hfx, hlt]
+
 end TwoSaverSplit
 
 #print axioms TwoSaverSplit.step_fin2
 #print axioms TwoSaverSplit.exists_split
 #print axioms TwoSaverSplit.exists_split_strict
+#print axioms TwoSaverSplit.exists_split_strict_witness
+#print axioms TwoSaverSplit.exists_split_strict_NEGATIVE

@@ -67,7 +67,7 @@ theorem Am_closed_without_row_sum_NEGATIVE :
     (¬ ∀ e : Fin 2, ∑ _e' : Fin 2, (1 : ℝ) = 1) ∧
       Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 = 2 ∧
       Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 ≠
-        ∑ k : ℕ ∈ Finset.range (1 + 1), (1 / 2 : ℝ) ^ k := by
+        ∑ k ∈ Finset.range (1 + 1), (1 / 2 : ℝ) ^ k := by
   have hAm : Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 = 2 := by
     norm_num [Am, Fin.sum_univ_two]
   refine ⟨?_, hAm, ?_⟩

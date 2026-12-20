@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ManySaverUnique.lean`](../../formal/ManySaverUnique.lean) (3 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ManySaverUnique.lean`](../../formal/ManySaverUnique.lean) (5 audited declarations; imports Mathlib, `ManySaverReduce`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stage 967.
 
@@ -16,3 +16,17 @@ any positive saving fractions.
 ## Not claimed
 
 That paths converge to it from every start (proved only for two savers, Stage 964).
+
+## Backfill audit
+
+Witness: `unique_witness` applies `unique` by name at two savers with
+saving fractions `![5 / 8, 1 / 4]`, `γ = 1`, `λ = 0`, exhibiting the
+stationary split `![2 / 3, 1 / 3]` on the simplex and concluding every
+stationary split on the simplex equals it. NEGATIVE: `unique_NEGATIVE`
+drops the named hypothesis `hl1` (`λ < 1`) at the same saving fractions
+and issuance growth with `λ = 1`; both `![1, 0]` and `![0, 1]` are then
+stationary on the simplex, so uniqueness fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

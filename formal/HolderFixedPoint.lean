@@ -94,6 +94,22 @@ theorem idle_if (hw : 0 < w) (hρ : 0 < ρ) (hφ : 0 < φ) (hLw : 0 < Lw)
     util w (ρ * Lw) φ ℓ ≤ util w (ρ * Lw) φ 0 :=
   corner _ hw (mul_pos hρ hLw) hφ hc ℓ hℓ0 hℓ1
 
+/-- Concrete witness. Wage one, capital income per unit of labour one,
+leisure weight one and wage-only labour one: the explicit total labour
+`Lstar` solves the holder's feedback equation, by `fixed`. -/
+theorem fixed_witness :
+    Lstar 1 1 1 1 = 1 + lstar 1 (1 * Lstar 1 1 1 1) 1 :=
+  fixed (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hρ` (`0 ≤ ρ`) in
+`interior_iff`. At the same wage, leisure weight and wage-only labour,
+but with `ρ = -3`, the right-hand inequality holds while the left-hand
+one fails, so the equivalence breaks. -/
+theorem interior_iff_NEGATIVE :
+    ¬ ((1 : ℝ) * ((-3) * Lstar 1 (-3) 1 1) ≤ 1 ↔
+      (1 : ℝ) * ((-3) * 1) ≤ 1) := by
+  norm_num [Lstar]
+
 end HolderFixedPoint
 
 #print axioms HolderFixedPoint.den_pos
@@ -102,3 +118,5 @@ end HolderFixedPoint
 #print axioms HolderFixedPoint.interior_iff
 #print axioms HolderFixedPoint.hours_nonneg
 #print axioms HolderFixedPoint.idle_if
+#print axioms HolderFixedPoint.fixed_witness
+#print axioms HolderFixedPoint.interior_iff_NEGATIVE

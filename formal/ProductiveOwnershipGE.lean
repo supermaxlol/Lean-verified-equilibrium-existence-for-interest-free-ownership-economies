@@ -440,7 +440,7 @@ theorem productive_ownership_equilibrium_NEGATIVE :
             x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
               ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
         (∀ s, ∑ i, x i s
-          ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y j s)) ∧
+          ≤ ∑ i : Fin 2, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y j s)) ∧
         (∃ t, EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1 t ∧
           y 0 = L (fun _u : Unit => ((0 : Fin 2), ()))
             (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t ∧
@@ -473,13 +473,13 @@ theorem productive_ownership_equilibrium_NEGATIVE :
             (1 / 2 : ℝ) * payV (fun d => vd p d (y j))
               - (1 / 2 : ℝ) * callV (fun d => vd p d (y j))
               = (1 / 2 : ℝ) * ∑ d, vd p d (y j)) ∧
-        (∀ i d, 0 < vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+        (∀ (i d : Fin 2), 0 < vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
           + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) := by
   have hL : ∀ t : Unit → ℝ, L (fun _u : Unit => ((0 : Fin 2), ()))
         (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t ((1 : Fin 2), ())
       = t () * 2 := by
     intro t
-    simp [L, DynamicEconomy.use, Pi.single_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp [L, DynamicEconomy.use, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
       x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
         < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →

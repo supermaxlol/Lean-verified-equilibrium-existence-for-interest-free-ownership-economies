@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/HolderHoursResponse.lean`](../../formal/HolderHoursResponse.lean) (4 audited declarations; imports Mathlib, `HolderFixedPoint`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HolderHoursResponse.lean`](../../formal/HolderHoursResponse.lean) (6 audited declarations; imports Mathlib, `HolderFixedPoint`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stage 965: wage `w > 0`, capital income per unit of labour `ρ`, leisure weight
 `φ > 0`, worker labour `L_w`. Total labour is `L* = w((1+φ)L_w + 1)/((1+φ)w + φρ)`.
@@ -18,3 +18,17 @@ work more, because its capital income rises with total labour, but total labour 
 ## Not claimed
 
 Responses of the wage or of `ρ` themselves (they are taken as given).
+
+## Backfill audit
+
+Witness: `hours_fall_witness` applies `hours_fall` by name at wage
+`w = 1`, capital income per unit of labour `ρ = 1`, leisure weight
+`φ = 1`, raising worker labour from `0` to `1 / 2`: the holder's hours
+strictly fall. NEGATIVE: `hours_fall_NEGATIVE` drops the named
+hypothesis `hρ` (`0 < ρ`) at the same wage, leisure weight and worker
+labour values with `ρ = 0`; the holder's hours are `1 / 2` in both
+cases, so the strict fall fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

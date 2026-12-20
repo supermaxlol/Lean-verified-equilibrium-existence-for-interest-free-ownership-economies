@@ -76,8 +76,51 @@ theorem unique (γ lam : ℝ) (κ s s' : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ 
   rw [(fixed_form γ lam κ s hγ hl1 hκ hs hf i).2, (fixed_form γ lam κ s' hγ hl1 hκ hs' hf' i).2,
     heq]
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1` and equal-sharing weight `λ = 0`: the split
+`![2 / 3, 1 / 3]` is stationary on the simplex, and by `unique` every
+stationary split on the simplex equals it. -/
+theorem unique_witness :
+    ∀ s' : Fin 2 → ℝ, Simplex s' → stepK 1 0 ![5 / 8, 1 / 4] s' = s' →
+      s' = ![2 / 3, 1 / 3] := by
+  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+    fin_cases i <;> norm_num
+  have hs : Simplex ![2 / 3, 1 / 3] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  intro s' hs' hf'
+  exact unique 1 0 ![5 / 8, 1 / 4] s' ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
+    (by norm_num) hκ hs' hs hf' hfix
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same
+saving fractions and issuance growth, but with `lam = 1` so no part of
+issuance is shared equally, both `![1, 0]` and `![0, 1]` are stationary
+splits on the simplex, so uniqueness fails. -/
+theorem unique_NEGATIVE :
+    ¬ ∀ s s' : Fin 2 → ℝ, Simplex s → Simplex s' →
+      stepK 1 1 ![5 / 8, 1 / 4] s = s → stepK 1 1 ![5 / 8, 1 / 4] s' = s' →
+      s = s' := by
+  intro h
+  have hs1 : Simplex ![1, 0] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hs2 : Simplex ![0, 1] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hf1 : stepK 1 1 ![5 / 8, 1 / 4] ![1, 0] = ![1, 0] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  have hf2 : stepK 1 1 ![5 / 8, 1 / 4] ![0, 1] = ![0, 1] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  have h01 := congrFun (h ![1, 0] ![0, 1] hs1 hs2 hf1 hf2) 0
+  simp only [Matrix.cons_val_zero] at h01
+  norm_num at h01
+
 end ManySaverUnique
 
 #print axioms ManySaverUnique.F_anti
 #print axioms ManySaverUnique.F_one
 #print axioms ManySaverUnique.unique
+#print axioms ManySaverUnique.unique_witness
+#print axioms ManySaverUnique.unique_NEGATIVE

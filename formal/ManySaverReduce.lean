@@ -116,6 +116,32 @@ theorem of_form [Nonempty I] (γ lam : ℝ) (κ : I → ℝ) (hγ : 0 < γ) (hl0
   rw [step_eq, hmass, div_eq_iff hb.ne']
   linear_combination -(key i)
 
+/-- Concrete witness. Two households each saving one half, issuance
+growth one, no pro-rata part (`lam = 0`) and saving mass one half: the
+share formula gives a stationary split on the simplex with that mass,
+by `of_form`. -/
+theorem of_form_witness :
+    Simplex (share 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2)) ∧
+      ∑ j, (fun _ : Fin 2 => (1 / 2 : ℝ)) j *
+        share 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2) j = 1 / 2 ∧
+      stepK 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+          (share 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2)) =
+        share 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2) :=
+  of_form 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (by norm_num) (1 / 2) (by norm_num)
+    (fun _ : Fin 2 => by norm_num [den])
+    (by norm_num [F, share, cc, den, Fin.sum_univ_two])
+
+/-- NEGATIVE. Drop the named hypothesis `hF` (`F γ lam κ M = 1`). In the
+same two-household model, at saving mass one instead of one half every
+other hypothesis of `of_form` still holds, but the share formula sums
+to two thirds, so it is not on the simplex. -/
+theorem of_form_NEGATIVE :
+    ¬ Simplex (share 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) 1) := by
+  intro h
+  have hsum := h.2
+  norm_num [share, cc, den, Fin.sum_univ_two] at hsum
+
 end ManySaverReduce
 
 #print axioms ManySaverReduce.cc_pos
@@ -123,3 +149,5 @@ end ManySaverReduce
 #print axioms ManySaverReduce.mass_pos
 #print axioms ManySaverReduce.fixed_form
 #print axioms ManySaverReduce.of_form
+#print axioms ManySaverReduce.of_form_witness
+#print axioms ManySaverReduce.of_form_NEGATIVE

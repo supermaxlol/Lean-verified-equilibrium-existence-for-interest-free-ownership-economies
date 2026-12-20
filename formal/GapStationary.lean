@@ -638,7 +638,7 @@ theorem stationary_hp_drop_NEGATIVE :
   have hΦ : ∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
       ShareDynamics.next p.2 (![1, 1] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ) :=
     fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
-  refine ⟨gb, by norm_num, fun _ hb => absurd hb (Set.not_mem_empty _),
+  refine ⟨gb, by norm_num, fun _ hb => absurd hb (Set.notMem_empty _),
     MeasurableSet.empty, hΦ,
     ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩,
     by simp, ?_⟩
@@ -652,7 +652,7 @@ theorem stationary_hp_drop_NEGATIVE :
     intro hω
     rw [mem_Ω₀] at hω
     obtain ⟨b, -, hb⟩ := hω 0
-    exact absurd hb (Set.not_mem_empty _)
+    exact absurd hb (Set.notMem_empty _)
   have hne : Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
         (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4]
       ≠ ![3 / 4, 1 / 4] := by
@@ -669,11 +669,13 @@ theorem stationary_hp_drop_NEGATIVE :
         {![3 / 4, 1 / 4]} = 1 := by
     have hmem : Measure.dirac ![3 / 4, 1 / 4] {![3 / 4, 1 / 4]} = 1 :=
       Measure.dirac_apply_of_mem (Set.mem_singleton _)
-    rw [heq] at hmem
-    exact hmem
+    exact (congrArg (fun μ : Measure (Fin 2 → ℝ) => μ {![3 / 4, 1 / 4]})
+      heq).symm.trans hmem
   have h2 : Measure.dirac (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
         (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4])
-        {![3 / 4, 1 / 4]} = 0 := by simp [hne]
+        {![3 / 4, 1 / 4]} = 0 := by
+    rw [Measure.dirac_apply,
+      Set.indicator_of_notMem (by rw [Set.mem_singleton_iff]; exact hne)]
   rw [h2] at h1
   exact zero_ne_one h1
 

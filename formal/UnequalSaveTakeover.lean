@@ -85,8 +85,43 @@ theorem top_takes_all (γ : ℝ) (κ s0 : I → ℝ) (hγ : 0 ≤ γ) (hκ : ∀
   rw [hsum t] at e
   linarith
 
+
+/-- Backfill witness (Stage 956): `top_takes_all` at `γ = 0`, saving
+fractions `κ = ![1 / 2, 1 / 4]`, starting shares `s0 = ![1 / 2, 1 / 2]`
+and top saver `i0 = 0`: its share tends to one. -/
+theorem witness_top_takes_all :
+    Tendsto (fun t : ℕ => pathK 0 1 (fun _ : ℕ => ![(1 / 2 : ℝ), 1 / 4])
+      ![(1 / 2 : ℝ), 1 / 2] t 0) atTop (𝓝 1) := by
+  refine top_takes_all 0 _ _ (by norm_num) ?_ ?_ 0 (by norm_num) ?_
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · refine ⟨fun i => ?_, ?_⟩
+    · fin_cases i
+      · norm_num
+      · norm_num
+    · norm_num [Fin.sum_univ_two]
+  · intro j hj
+    fin_cases j
+    · exact absurd rfl hj
+    · norm_num
+
+/-- Backfill NEGATIVE (Stage 956): dropping the named hypothesis `hj`
+(`κ j < κ i0`) in `others_vanish`, in the same model with `j = i0 = 0`,
+breaks the conclusion: the top saver's share tends to one by
+`witness_top_takes_all`, not to zero. -/
+theorem others_vanish_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ => pathK 0 1 (fun _ : ℕ => ![(1 / 2 : ℝ), 1 / 4])
+      ![(1 / 2 : ℝ), 1 / 2] t 0) atTop (𝓝 0) := by
+  intro h
+  have heq := tendsto_nhds_unique witness_top_takes_all h
+  norm_num at heq
+
 end UnequalSaveTakeover
 
 #print axioms UnequalSaveTakeover.bound
 #print axioms UnequalSaveTakeover.others_vanish
 #print axioms UnequalSaveTakeover.top_takes_all
+#print axioms UnequalSaveTakeover.witness_top_takes_all
+#print axioms UnequalSaveTakeover.others_vanish_NEGATIVE

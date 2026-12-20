@@ -190,13 +190,13 @@ theorem dated_value_hbound_drop_NEGATIVE :
     fun hb => by
       have h := hb 0 ![0, 1] (by simp [Fin.forall_fin_two])
       rw [Fin.sum_univ_two] at h
-      norm_num [Matrix.cons_val_one, Matrix.head_cons] at h,
+      norm_num [Matrix.cons_val_one] at h,
     fun hcon => ?_⟩
   have hb := hcon.1 (1 / 2) ![0, 1 / 2] (by norm_num)
     (by simp [Fin.forall_fin_two])
     (by rw [Fin.sum_univ_two]
-        norm_num [Matrix.cons_val_one, Matrix.head_cons])
-    (by norm_num [Matrix.cons_val_one, Matrix.head_cons])
+        norm_num [Matrix.cons_val_one])
+    (by norm_num [Matrix.cons_val_one])
   have hUhalf : U (-1) (1 / 2 : ℝ) = -2 := by
     unfold U
     norm_num [Real.rpow_neg_one]
@@ -207,8 +207,8 @@ theorem dated_value_hbound_drop_NEGATIVE :
   have hUarg : U (-1) (0 + 2 * (1 / 2 : ℝ)) = -1 := by
     rw [show (0 : ℝ) + 2 * (1 / 2) = 1 by norm_num]
     exact hU1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hb
-  norm_num [hUhalf, hUarg, hA0, hA1] at hb
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hb
+  norm_num [hUhalf, hUarg, hU1, hA0, hA1] at hb
 
 end EZHorizonHist
 
