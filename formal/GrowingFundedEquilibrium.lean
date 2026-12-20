@@ -305,9 +305,159 @@ theorem growing_funded_equilibrium
     exact growth_dominance hβ0 hβ1 hg hβπ hPpos (hzpos i) (by rw [hzsP i]; ring)
       z a hz ha h0 hs
 
+/-- Concrete witness for `growing_funded_equilibrium`, applied by name at
+one good and one household (`Unit`), input coefficient `1 / 2`, growth
+`γ = 1 / 4`, residual return `π = 1 / 2`, patience `β = 5 / 6` (so
+`β (1 + π) = 1 + γ`), fund share `φ = 1 / 2`, wage `w = 1`, and unit
+labour coefficient, basket, labour supply, ownership share and evidence
+share. Productivity `hP` at coefficient `5 / 8` and row productivity
+`hPπ` at coefficient `3 / 4` are proved inline. -/
+theorem growing_funded_equilibrium_witness :
+    ∃ (p x : Unit → ℝ) (Z K P D : ℝ) (zs : Unit → ℝ),
+      K = ∑ j, SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j * x j ∧
+      P = ∑ g, p g * (fun _ : Unit => (1 : ℝ)) g ∧
+      D = ((1 / 2 : ℝ) - 1 / 4) * ((1 / 2 : ℝ) * K) ∧
+      (∀ j, 0 ≤ p j) ∧
+      (∀ j, p j = (1 + (1 / 2 : ℝ)) *
+        SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      0 < P ∧ 0 ≤ K ∧ (1 / 4 : ℝ) < 1 / 2 ∧ 0 ≤ D ∧
+      (∀ g, 0 ≤ x g) ∧ 0 < Z ∧
+      (∀ (t : ℕ) (g : Unit),
+        SelfReproduction.mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+            (fun j : Unit => (1 + (1 / 4 : ℝ)) ^ (t + 1) * x j) g +
+          (1 + (1 / 4 : ℝ)) ^ t * (Z * (fun _ : Unit => (1 : ℝ)) g) =
+        (1 + (1 / 4 : ℝ)) ^ t * x g) ∧
+      (∀ t : ℕ, ∑ j, (fun _ : Unit => (1 : ℝ)) j *
+          ((1 + (1 / 4 : ℝ)) ^ t * x j) =
+        ∑ i, (1 + (1 / 4 : ℝ)) ^ t * (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∀ (t : ℕ) (g : Unit),
+        ∑ i, zs i * (1 + (1 / 4 : ℝ)) ^ t * (fun _ : Unit => (1 : ℝ)) g =
+          (1 + (1 / 4 : ℝ)) ^ t * (Z * (fun _ : Unit => (1 : ℝ)) g)) ∧
+      (1 / 2 : ℝ) * K + ∑ i, (1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K = K ∧
+      (∀ t : ℕ, (1 + (1 / 2 : ℝ)) * ((1 / 2 : ℝ) * K * (1 + (1 / 4 : ℝ)) ^ t) =
+        D * (1 + (1 / 4 : ℝ)) ^ t + (1 / 2 : ℝ) * K * (1 + (1 / 4 : ℝ)) ^ (t + 1)) ∧
+      (∀ i, 0 < zs i ∧
+        P * zs i + (1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K *
+            (1 + (1 / 4 : ℝ)) =
+          1 * (fun _ : Unit => (1 : ℝ)) i + (fun _ : Unit => (1 : ℝ)) i * D +
+            (1 + (1 / 2 : ℝ)) *
+              ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K)) ∧
+      (∀ i (z a : ℕ → ℝ), (∀ t, 0 < z t) → (∀ t, 0 ≤ a t) →
+        P * z 0 + a 0 ≤ 1 * (fun _ : Unit => (1 : ℝ)) i +
+          (fun _ : Unit => (1 : ℝ)) i * D +
+          (1 + (1 / 2 : ℝ)) *
+            ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K) →
+        (∀ t, P * z (t + 1) + a (t + 1) ≤
+          (1 * (fun _ : Unit => (1 : ℝ)) i + (fun _ : Unit => (1 : ℝ)) i * D) *
+              (1 + (1 / 4 : ℝ)) ^ (t + 1) +
+            (1 + (1 / 2 : ℝ)) * a t) →
+        (∀ N : ℕ, ∑ t ∈ Finset.range (N + 1),
+            (5 / 6 : ℝ) ^ t *
+              (Real.log (z t) - Real.log (zs i * (1 + (1 / 4 : ℝ)) ^ t)) ≤
+          ((5 / 6 : ℝ) ^ N *
+              ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K *
+                (1 + (1 / 4 : ℝ))) -
+            ((5 / 6 : ℝ) / (1 + (1 / 4 : ℝ))) ^ N * a N) / (P * zs i)) ∧
+        (∀ Lim : ℝ, Tendsto (fun N : ℕ => ∑ t ∈ Finset.range (N + 1),
+            (5 / 6 : ℝ) ^ t *
+              (Real.log (z t) - Real.log (zs i * (1 + (1 / 4 : ℝ)) ^ t)))
+            atTop (𝓝 Lim) → Lim ≤ 0)) := by
+  have hA : ∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (1 / 2 : ℝ)) g j :=
+    fun _ _ => by norm_num
+  have hP : SelfReproduction.Productive
+      (fun g j : Unit => (1 + (1 / 4 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) := by
+    refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
+    unfold SelfReproduction.mulVec
+    simp only [Fintype.sum_unit]
+    norm_num
+  have hPπ : SelfReproduction.Productive
+      (fun j g : Unit => (1 + (1 / 2 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) := by
+    refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
+    unfold SelfReproduction.mulVec
+    simp only [Fintype.sum_unit]
+    norm_num
+  exact growing_funded_equilibrium (G := Unit) (I := Unit)
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) hA (γ := (1 / 4 : ℝ)) (by norm_num) hP
+    (β := (5 / 6 : ℝ)) (π := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (by norm_num) hPπ (w := (1 : ℝ)) one_pos
+    (l := fun _ : Unit => (1 : ℝ)) (fun _ => one_pos)
+    (cb := fun _ : Unit => (1 : ℝ)) (fun _ => zero_le_one)
+    (by norm_num [Fintype.sum_unit])
+    (L := fun _ : Unit => (1 : ℝ)) (θ := fun _ : Unit => (1 : ℝ))
+    (σ := fun _ : Unit => (1 : ℝ)) (fun _ => one_pos) (fun _ => zero_le_one)
+    (by norm_num [Fintype.sum_unit]) (fun _ => zero_le_one)
+    (by norm_num [Fintype.sum_unit]) (φ := (1 / 2 : ℝ)) (by norm_num)
+    (by norm_num)
+
+/-- NEGATIVE for `growing_funded_equilibrium`, dropping the single named
+hypothesis `hcb1` (`0 < ∑ g, cb g`). The model is the witness model with
+the zero basket `cb = fun _ => 0` in place of the unit basket; every
+other parameter and hypothesis is unchanged. The conclusion is false:
+it requires `0 < P` with `P = ∑ g, p g * cb g = 0`. -/
+theorem growing_funded_equilibrium_NEGATIVE :
+    ¬ ∃ (p x : Unit → ℝ) (Z K P D : ℝ) (zs : Unit → ℝ),
+      K = ∑ j, SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j * x j ∧
+      P = ∑ g, p g * (fun _ : Unit => (0 : ℝ)) g ∧
+      D = ((1 / 2 : ℝ) - 1 / 4) * ((1 / 2 : ℝ) * K) ∧
+      (∀ j, 0 ≤ p j) ∧
+      (∀ j, p j = (1 + (1 / 2 : ℝ)) *
+        SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      0 < P ∧ 0 ≤ K ∧ (1 / 4 : ℝ) < 1 / 2 ∧ 0 ≤ D ∧
+      (∀ g, 0 ≤ x g) ∧ 0 < Z ∧
+      (∀ (t : ℕ) (g : Unit),
+        SelfReproduction.mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+            (fun j : Unit => (1 + (1 / 4 : ℝ)) ^ (t + 1) * x j) g +
+          (1 + (1 / 4 : ℝ)) ^ t * (Z * (fun _ : Unit => (0 : ℝ)) g) =
+        (1 + (1 / 4 : ℝ)) ^ t * x g) ∧
+      (∀ t : ℕ, ∑ j, (fun _ : Unit => (1 : ℝ)) j *
+          ((1 + (1 / 4 : ℝ)) ^ t * x j) =
+        ∑ i, (1 + (1 / 4 : ℝ)) ^ t * (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∀ (t : ℕ) (g : Unit),
+        ∑ i, zs i * (1 + (1 / 4 : ℝ)) ^ t * (fun _ : Unit => (0 : ℝ)) g =
+          (1 + (1 / 4 : ℝ)) ^ t * (Z * (fun _ : Unit => (0 : ℝ)) g)) ∧
+      (1 / 2 : ℝ) * K + ∑ i, (1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K = K ∧
+      (∀ t : ℕ, (1 + (1 / 2 : ℝ)) * ((1 / 2 : ℝ) * K * (1 + (1 / 4 : ℝ)) ^ t) =
+        D * (1 + (1 / 4 : ℝ)) ^ t + (1 / 2 : ℝ) * K * (1 + (1 / 4 : ℝ)) ^ (t + 1)) ∧
+      (∀ i, 0 < zs i ∧
+        P * zs i + (1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K *
+            (1 + (1 / 4 : ℝ)) =
+          1 * (fun _ : Unit => (1 : ℝ)) i + (fun _ : Unit => (1 : ℝ)) i * D +
+            (1 + (1 / 2 : ℝ)) *
+              ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K)) ∧
+      (∀ i (z a : ℕ → ℝ), (∀ t, 0 < z t) → (∀ t, 0 ≤ a t) →
+        P * z 0 + a 0 ≤ 1 * (fun _ : Unit => (1 : ℝ)) i +
+          (fun _ : Unit => (1 : ℝ)) i * D +
+          (1 + (1 / 2 : ℝ)) *
+            ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K) →
+        (∀ t, P * z (t + 1) + a (t + 1) ≤
+          (1 * (fun _ : Unit => (1 : ℝ)) i + (fun _ : Unit => (1 : ℝ)) i * D) *
+              (1 + (1 / 4 : ℝ)) ^ (t + 1) +
+            (1 + (1 / 2 : ℝ)) * a t) →
+        (∀ N : ℕ, ∑ t ∈ Finset.range (N + 1),
+            (5 / 6 : ℝ) ^ t *
+              (Real.log (z t) - Real.log (zs i * (1 + (1 / 4 : ℝ)) ^ t)) ≤
+          ((5 / 6 : ℝ) ^ N *
+              ((1 - (1 / 2 : ℝ)) * (fun _ : Unit => (1 : ℝ)) i * K *
+                (1 + (1 / 4 : ℝ))) -
+            ((5 / 6 : ℝ) / (1 + (1 / 4 : ℝ))) ^ N * a N) / (P * zs i)) ∧
+        (∀ Lim : ℝ, Tendsto (fun N : ℕ => ∑ t ∈ Finset.range (N + 1),
+            (5 / 6 : ℝ) ^ t *
+              (Real.log (z t) - Real.log (zs i * (1 + (1 / 4 : ℝ)) ^ t)))
+            atTop (𝓝 Lim) → Lim ≤ 0)) := by
+  intro h
+  obtain ⟨_p, _x, _Z, _K, P, _D, _zs, _hK, hPeq, _hD, _hp0, _hp, hPpos,
+    _hrest⟩ := h
+  simp only [mul_zero, Finset.sum_const_zero] at hPeq
+  rw [hPeq] at hPpos
+  exact lt_irrefl 0 hPpos
+
 end GrowingFundedEquilibrium
 
 #print axioms GrowingFundedEquilibrium.mulVec_scale
 #print axioms GrowingFundedEquilibrium.growth_dominance
 #print axioms GrowingFundedEquilibrium.growth_productive
 #print axioms GrowingFundedEquilibrium.growing_funded_equilibrium
+#print axioms GrowingFundedEquilibrium.growing_funded_equilibrium_witness
+#print axioms GrowingFundedEquilibrium.growing_funded_equilibrium_NEGATIVE

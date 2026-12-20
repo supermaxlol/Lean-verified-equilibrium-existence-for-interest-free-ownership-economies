@@ -154,6 +154,77 @@ theorem constant_grant_hand_to_mouth (β R y : ℝ) (a : ℕ → ℝ) (hβ : 0 <
     | succ t => rw [cons_succ]; ring
   simpa [hc] using h
 
+
+/-- Concrete witness for `constant_grant_hand_to_mouth`, applied by
+name at `β = 1 / 2`, `R = 1`, constant grant `y = 1`, horizon `T = 1`,
+against the plan that saves `1 / 2` at date `0` and nothing after:
+its discounted log utility to date `1` is at most the hand-to-mouth
+value. -/
+theorem constant_grant_hand_to_mouth_witness :
+    ∑ t ∈ range (1 + 1), ((1 : ℝ) / 2) ^ t *
+        Real.log (cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t) ≤
+      ∑ t ∈ range (1 + 1), ((1 : ℝ) / 2) ^ t * Real.log 1 := by
+  have ha : ∀ t : ℕ, 0 ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
+    intro t
+    split <;> norm_num
+  have hca : ∀ t : ℕ, 0 < cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
+    intro t
+    cases t with
+    | zero =>
+      rw [cons_zero]
+      norm_num
+    | succ t =>
+      cases t with
+      | zero =>
+        rw [cons_succ]
+        norm_num
+      | succ t =>
+        rw [cons_succ]
+        simp
+  exact constant_grant_hand_to_mouth (1 / 2) 1 1
+    (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0)
+    (by norm_num) (by norm_num) (by norm_num) ha hca 1
+
+/-- NEGATIVE for `constant_grant_hand_to_mouth`, dropping the single
+named hypothesis `hβR` (`β * R ≤ 1`). The model is the witness model
+with `β` raised to `2`, so `β * R = 2`; every other parameter,
+including the saving plan, is unchanged. Saving `1 / 2` at date `0`
+now beats hand-to-mouth: utility to date `1` is `log (9 / 8) > 0`. -/
+theorem constant_grant_hand_to_mouth_NEGATIVE :
+    ¬ ∑ t ∈ range (1 + 1), (2 : ℝ) ^ t *
+        Real.log (cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t) ≤
+      ∑ t ∈ range (1 + 1), (2 : ℝ) ^ t * Real.log 1 := by
+  have hcons0 : cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 0 = 1 / 2 := by
+    rw [cons_zero]
+    norm_num
+  have hcons1 : cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 1 = 3 / 2 := by
+    show cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) (0 + 1) = 3 / 2
+    rw [cons_succ]
+    norm_num
+  have hsum : ∑ t ∈ range (1 + 1), (2 : ℝ) ^ t *
+        Real.log (cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t)
+      = Real.log (1 / 2) + 2 * Real.log (3 / 2) := by
+    norm_num [Finset.sum_range_succ, hcons0, hcons1]
+  have hrhs : ∑ t ∈ range (1 + 1), (2 : ℝ) ^ t * Real.log 1 = 0 := by
+    norm_num [Finset.sum_range_succ]
+  have hlog : Real.log (1 / 2) + 2 * Real.log (3 / 2) = Real.log (9 / 8) := by
+    rw [show (2 : ℝ) * Real.log (3 / 2) = Real.log ((3 / 2) ^ 2) by
+      rw [Real.log_pow]
+      norm_num, ← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  intro h
+  rw [hsum, hrhs, hlog] at h
+  have hpos : 0 < Real.log (9 / 8) :=
+    Real.log_pos (by norm_num)
+  linarith
+
 end ConstrainedEuler
 
 #print axioms ConstrainedEuler.telescope
@@ -162,3 +233,5 @@ end ConstrainedEuler
 #print axioms ConstrainedEuler.kkt_optimal
 #print axioms ConstrainedEuler.hand_to_mouth_optimal
 #print axioms ConstrainedEuler.constant_grant_hand_to_mouth
+#print axioms ConstrainedEuler.constant_grant_hand_to_mouth_witness
+#print axioms ConstrainedEuler.constant_grant_hand_to_mouth_NEGATIVE

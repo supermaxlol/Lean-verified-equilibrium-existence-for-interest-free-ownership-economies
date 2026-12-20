@@ -147,6 +147,54 @@ theorem stationary_patience_order [Nonempty I] (γ lam : ℝ) (β s : I → ℝ)
     (mul_pos (c_pos (I := I) γ lam hγ hl1) (weight_pos β s hβ hs)).le
     (denom_pos γ lam β s hγ hl0 hl1 hβ hs hfix k) (by nlinarith)
 
+
+/-- Concrete witness for `stationary_unique`, applied by name at two
+households (`Fin 2`), `γ = 1`, `λ = 0` and equal patience
+`fun _ => 1 / 2`: the resting distributions `![1 / 2, 1 / 2]` and
+`fun _ => 1 / 2` are equal. -/
+theorem stationary_unique_witness :
+    (![1 / 2, 1 / 2] : Fin 2 → ℝ) = fun _ : Fin 2 => (1 / 2 : ℝ) := by
+  have hs : Simplex (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hs' : Simplex (fun _ : Fin 2 => (1 / 2 : ℝ)) :=
+    ⟨fun _ => by norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : jointStep 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1 / 2, 1 / 2] =
+      ![1 / 2, 1 / 2] := by
+    funext i
+    fin_cases i <;> norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  have hfix' : jointStep 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) = fun _ : Fin 2 => (1 / 2 : ℝ) := by
+    funext i
+    norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  exact stationary_unique (I := Fin 2) 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+    ![1 / 2, 1 / 2] (fun _ : Fin 2 => (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ => by norm_num) hs hs' hfix hfix'
+
+/-- NEGATIVE for `stationary_unique`, dropping the single named hypothesis
+`hl1` (`lam < 1`) with `λ = 1` in place of `λ = 0`; `hγ`, `hl0` and `hβ`
+still hold. With no equal part, both `![1, 0]` and `![0, 1]` are resting
+distributions at patience `![1, 1 / 2]`, so uniqueness fails. -/
+theorem stationary_unique_NEGATIVE :
+    Simplex (![1, 0] : Fin 2 → ℝ) ∧ Simplex (![0, 1] : Fin 2 → ℝ) ∧
+    jointStep 1 1 ![1, 1 / 2] ![1, 0] = ![1, 0] ∧
+    jointStep 1 1 ![1, 1 / 2] ![0, 1] = ![0, 1] ∧
+    ¬ (![1, 0] : Fin 2 → ℝ) = ![0, 1] := by
+  refine ⟨⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_two]⟩,
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩,
+    ?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  · funext i
+    fin_cases i <;> norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  · intro h
+    have h0 := congrFun h 0
+    norm_num at h0
+
 end StationaryUniqueN
 
 #print axioms StationaryUniqueN.fixed_eq
@@ -157,3 +205,5 @@ end StationaryUniqueN
 #print axioms StationaryUniqueN.fixed_secular
 #print axioms StationaryUniqueN.stationary_unique
 #print axioms StationaryUniqueN.stationary_patience_order
+#print axioms StationaryUniqueN.stationary_unique_witness
+#print axioms StationaryUniqueN.stationary_unique_NEGATIVE

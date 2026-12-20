@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/DepreciationGolden.lean`](../../formal/DepreciationGolden.lean) (7 audited declarations; imports Mathlib, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DepreciationGolden.lean`](../../formal/DepreciationGolden.lean) (9 audited declarations; imports Mathlib, `ModifiedGoldenRule`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stage 916 had no depreciation. Here a fraction `δ ≥ 0` of capital wears out each date, so
 the gross return is `R(K) = 1 - δ + α A K^(α - 1)`. Write `D = 1 - β (1 - δ)`.
@@ -24,3 +24,9 @@ range; values above one have no physical meaning here and are not used anywhere 
 
 Wages and resource clearing with depreciation (Stage 921 has `δ = 0`),
 and the path to the stationary state.
+
+## Witness and NEGATIVE (already in file)
+
+- Check-first: `witness_golden_rule_d` (applies `golden_rule_d` and `kstar_d_pos` by name at `α = β = 1 / 2`, `A = 1`, `δ = 0`) and `D_pos_NEGATIVE` (drops the named hypothesis `hβ1`, `β < 1`, at `β = 2`, `δ = 0`) were already present in the formal file, with qualified `#print axioms` lines; no formal edit was made in this round.
+- Audited count corrected 7 → 9 to match the nine qualified `#print axioms` lines. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

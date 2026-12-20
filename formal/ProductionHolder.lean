@@ -81,9 +81,133 @@ theorem production_stationary {I : Type*} [Fintype I] [DecidableEq I] (α A : �
     (rstar_patient α A (β i0) hα hα1 hA (hβ i0) hβ1)
     (fun i => rstar_others α A (β i0) (β i) hα hα1 hA (hβ i0) hβ1 (htop i)) hy hK.le hc
 
+/-- Concrete witness for `production_stationary`, applied by name at two
+households (`Fin 2`), `α = 1 / 2`, `A = 2`, patience `![1 / 2, 1 / 4]`
+(household `0` most patient), grants `fun _ => 1` and `i0 = 0`: capital
+clears at `kstar (1 / 2) 2 (1 / 2)`, household `1` optimally consumes
+its grant, and household `0`'s stationary plan bounds every feasible
+plan. -/
+theorem production_stationary_witness :
+    (∑ i, (if i = 0 then kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) else 0) = kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0)) ∧
+    (∀ i, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0)) ((fun _ : Fin 2 => (1 : ℝ)) i) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) i) a t) → ∀ T,
+      ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) i ^ t *
+          Real.log (cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0)) ((fun _ : Fin 2 => (1 : ℝ)) i) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) i) a t) ≤
+        ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) i ^ t * Real.log ((fun _ : Fin 2 => (1 : ℝ)) i)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0))
+        (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 0) a t) → ∀ U,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T, (![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0 ^ t * Real.log (cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0))
+        (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 0) a t)) atTop (𝓝 U) →
+      U ≤ (1 - (![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0)⁻¹ *
+        Real.log ((rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) - 1) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0)) :=
+  production_stationary (1 / 2) 2 (![(1 / 2 : ℝ), 1 / 4] : Fin 2 → ℝ) (fun _ : Fin 2 => (1 : ℝ)) 0
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    (by norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    (fun _ => by norm_num)
+
+/-- NEGATIVE for `production_stationary`, dropping the single named
+hypothesis `htop` (`∀ i, β i ≤ β i0`) in the same model with patience
+`![1 / 2, 3 / 4]` in place of `![1 / 2, 1 / 4]`, so household `1` is
+more patient than the designated holder `0`; `hα`, `hα1`, `hA`, `hβ`,
+`hβ1` and `hy` still hold. Here `rstar (1 / 2) 2 (1 / 2) = 2`, and
+household `1`, saving `1 / 4` at date `0` only, consumes `3 / 4` then
+`3 / 2` and beats consuming its grant `1` at both dates, so the
+non-holder optimality component, and hence the conclusion, fails. -/
+theorem production_stationary_NEGATIVE :
+    ¬ ((∑ i, (if i = 0 then kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) else 0) = kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0)) ∧
+    (∀ i, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0)) ((fun _ : Fin 2 => (1 : ℝ)) i) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) i) a t) → ∀ T,
+      ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) i ^ t *
+          Real.log (cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0)) ((fun _ : Fin 2 => (1 : ℝ)) i) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) i) a t) ≤
+        ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) i ^ t * Real.log ((fun _ : Fin 2 => (1 : ℝ)) i)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+        (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 0) a t) → ∀ U,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T, (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0 ^ t * Real.log (cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+        (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 0) a t)) atTop (𝓝 U) →
+      U ≤ (1 - (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0)⁻¹ *
+        Real.log ((rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) - 1) * kstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) + (fun _ : Fin 2 => (1 : ℝ)) 0))) := by
+  have hb0 : (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0 = 1 / 2 := by norm_num
+  have hk : kstar (1 / 2 : ℝ) 2 (1 / 2) = 1 := by
+    unfold kstar
+    rw [show ((1 / 2 : ℝ) * 2 * (1 / 2) / (1 - 1 / 2)) = 1 by norm_num]
+    exact Real.one_rpow _
+  have hr : rstar (1 / 2 : ℝ) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0) = 2 := by
+    rw [hb0]
+    unfold rstar
+    rw [hk]
+    simp [mpk]
+  intro h
+  obtain ⟨-, hothers, -⟩ := h
+  have ha : ∀ t, 0 ≤ (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t :=
+    fun t => by by_cases ht : t = 0 <;> simp [ht]
+  have ha_le : ∀ t, (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t ≤ 1 / 4 :=
+    fun t => by by_cases ht : t = 0 <;> simp [ht]
+  have hca : ∀ t, 0 < cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+      ((fun _ : Fin 2 => (1 : ℝ)) 1) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t := by
+    intro t
+    cases t with
+    | zero => rw [cons_zero]; norm_num
+    | succ t =>
+      rw [cons_succ, hr]
+      have h1 := ha t
+      have h2 := ha_le (t + 1)
+      show 0 < 2 * (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t + 1 -
+        (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) (t + 1)
+      linarith
+  have hle := hothers 1 (by norm_num)
+    (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) ha hca 1
+  have hc0 : cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+      ((fun _ : Fin 2 => (1 : ℝ)) 1) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) 0 = 3 / 4 := by
+    rw [cons_zero]; norm_num
+  have hc1 : cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+      ((fun _ : Fin 2 => (1 : ℝ)) 1) (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) 1 = 3 / 2 := by
+    rw [show (1 : ℕ) = 0 + 1 from rfl, cons_succ, hr]; norm_num
+  have hb1 : (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 1 = 3 / 4 := by norm_num
+  have hL : (∑ t ∈ range (1 + 1), (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 1 ^ t *
+        Real.log (cons (rstar (1 / 2) 2 ((![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 0))
+          ((fun _ : Fin 2 => (1 : ℝ)) 1)
+          (fun _ => (fun _ : Fin 2 => (1 : ℝ)) 1)
+          (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t)) =
+      Real.log (3 / 4) + (3 / 4) * Real.log (3 / 2) := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, hc0, hc1, hb1]
+  have hR : (∑ t ∈ range (1 + 1), (![(1 / 2 : ℝ), 3 / 4] : Fin 2 → ℝ) 1 ^ t *
+        Real.log ((fun _ : Fin 2 => (1 : ℝ)) 1)) = 0 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, Real.log_one]
+  rw [hL, hR] at hle
+  have key : 0 < Real.log (3 / 4 : ℝ) + (3 / 4) * Real.log (3 / 2) := by
+    have e : 4 * (Real.log (3 / 4 : ℝ) + (3 / 4) * Real.log (3 / 2)) =
+        Real.log (2187 / 2048 : ℝ) := by
+      have h1 : (4 : ℝ) * Real.log (3 / 4 : ℝ) = Real.log ((3 / 4 : ℝ) ^ 4) := by
+        rw [Real.log_pow]
+        push_cast
+        ring
+      have h2 : (3 : ℝ) * Real.log (3 / 2 : ℝ) = Real.log ((3 / 2 : ℝ) ^ 3) := by
+        rw [Real.log_pow]
+        push_cast
+        ring
+      calc 4 * (Real.log (3 / 4 : ℝ) + (3 / 4) * Real.log (3 / 2))
+          = Real.log ((3 / 4 : ℝ) ^ 4) + Real.log ((3 / 2 : ℝ) ^ 3) := by
+            rw [← h1, ← h2]
+            ring
+        _ = Real.log (2187 / 2048 : ℝ) := by
+            rw [← Real.log_mul (by norm_num) (by norm_num)]
+            norm_num
+    have hpos : 0 < Real.log (2187 / 2048 : ℝ) := Real.log_pos (by norm_num)
+    linarith
+  linarith
+
 end ProductionHolder
 
 #print axioms ProductionHolder.rstar_patient
 #print axioms ProductionHolder.rstar_pos
 #print axioms ProductionHolder.rstar_others
 #print axioms ProductionHolder.production_stationary
+#print axioms ProductionHolder.production_stationary_witness
+#print axioms ProductionHolder.production_stationary_NEGATIVE

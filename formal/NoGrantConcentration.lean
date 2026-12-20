@@ -74,6 +74,75 @@ theorem less_patient_vanishes [Nonempty I] (γ : ℝ) (hγ : 0 ≤ γ) (β s0 : 
   exact squeeze_zero (fun t => (jointPath_simplex γ 1 β s0 hγ zero_le_one le_rfl hβ hs0 t).1 i)
     (fun t => share_bound γ hγ β s0 hβ hs0 i j hj t) h
 
+/-- Concrete witness for `less_patient_vanishes`, applied by name at
+two households (`Fin 2`), `γ = 1`, patience `1 / 2` for household `0`
+and `1` for household `1`, and equal initial shares `1 / 2`: the less
+patient household `0`'s share on the no-grant (`lam = 1`) joint path
+tends to zero. -/
+theorem less_patient_vanishes_witness :
+    Tendsto (fun t : ℕ => jointPath 1 1
+        (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1)
+        (fun _ : Fin 2 => (1 : ℝ) / 2) t 0) atTop (𝓝 0) := by
+  have hs0 : Simplex (fun _ : Fin 2 => (1 : ℝ) / 2) :=
+    ⟨fun _ => by norm_num, by
+      rw [Fin.sum_univ_two]
+      norm_num⟩
+  have hβ : ∀ k : Fin 2,
+      0 < (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) k := by
+    intro k
+    fin_cases k
+    · rw [if_pos rfl]
+      norm_num
+    · rw [if_neg (by decide)]
+      norm_num
+  have hb : (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) 0 <
+      (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) 1 := by
+    rw [if_pos rfl, if_neg (by decide)]
+    norm_num
+  exact less_patient_vanishes 1 (by norm_num)
+    (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1)
+    (fun _ : Fin 2 => (1 : ℝ) / 2) hβ hs0 0 1 (by norm_num) hb
+
+/-- NEGATIVE for `less_patient_vanishes`, dropping the single named
+hypothesis `hb` (`β i < β j`). The model is the witness model with
+equal patience `1 / 2` for both households in place of patience `1`
+for household `1`; every other parameter and hypothesis is unchanged,
+including `hj`. The conclusion is false: by `ratio_identity` the two
+shares stay equal, and since they sum to one household `0`'s share is
+`1 / 2` at every date, so it does not tend to zero. -/
+theorem less_patient_vanishes_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ => jointPath 1 1
+        (fun _ : Fin 2 => (1 : ℝ) / 2)
+        (fun _ : Fin 2 => (1 : ℝ) / 2) t 0) atTop (𝓝 0) := by
+  have hs0 : Simplex (fun _ : Fin 2 => (1 : ℝ) / 2) :=
+    ⟨fun _ => by norm_num, by
+      rw [Fin.sum_univ_two]
+      norm_num⟩
+  have hshare : ∀ t : ℕ, jointPath 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
+      (fun _ : Fin 2 => (1 : ℝ) / 2) t 0 = 1 / 2 := by
+    intro t
+    have hsimplex := jointPath_simplex 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
+      (fun _ : Fin 2 => (1 : ℝ) / 2) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ => by norm_num) hs0 t
+    rw [Fin.sum_univ_two] at hsimplex
+    have hratio := ratio_identity 1 (by norm_num)
+      (fun _ : Fin 2 => (1 : ℝ) / 2) (fun _ : Fin 2 => (1 : ℝ) / 2) 0 1 t
+    have hpos : (0 : ℝ) < (1 / 2) ^ t * (1 / 2) :=
+      mul_pos (pow_pos (by norm_num) t) (by norm_num)
+    have hequal : jointPath 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
+        (fun _ : Fin 2 => (1 : ℝ) / 2) t 1 =
+        jointPath 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
+          (fun _ : Fin 2 => (1 : ℝ) / 2) t 0 :=
+      mul_right_cancel₀ hpos.ne' hratio
+    linarith [hsimplex.2]
+  intro htendsto
+  obtain ⟨t, ht⟩ := (htendsto.eventually
+    (gt_mem_nhds (show (0 : ℝ) < 1 / 4 by norm_num))).exists
+  have ht' : jointPath 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
+      (fun _ : Fin 2 => (1 : ℝ) / 2) t 0 < 1 / 4 := ht
+  rw [hshare t] at ht'
+  norm_num at ht'
+
 end NoGrantConcentration
 
 end
@@ -83,3 +152,5 @@ end
 #print axioms NoGrantConcentration.le_one_of_simplex
 #print axioms NoGrantConcentration.share_bound
 #print axioms NoGrantConcentration.less_patient_vanishes
+#print axioms NoGrantConcentration.less_patient_vanishes_witness
+#print axioms NoGrantConcentration.less_patient_vanishes_NEGATIVE

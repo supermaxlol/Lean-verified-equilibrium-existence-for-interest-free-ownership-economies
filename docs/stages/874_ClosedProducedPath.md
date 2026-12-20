@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ClosedProducedPath.lean`](../../formal/ClosedProducedPath.lean) (8 audited declarations and two concrete economy definitions; imports ProducedCapitalPath). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+File: [`formal/ClosedProducedPath.lean`](../../formal/ClosedProducedPath.lean) (8 audited declarations and two concrete economy definitions; imports ProducedCapitalPath). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 ## Why this stage
 

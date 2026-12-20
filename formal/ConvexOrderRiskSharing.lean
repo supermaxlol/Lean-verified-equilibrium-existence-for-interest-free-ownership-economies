@@ -1992,7 +1992,8 @@ theorem concave_utility_prefers_convex_order_smaller_witness :
   apply concave_utility_prefers_convex_order_smaller
   · exact isConvexOrderLe_dirac_barycentricBalayageMeasure
       (by norm_num) (by norm_num) (by norm_num)
-  · intro x _ y _ a b ha hb _hab
+  · refine ⟨convex_univ, ?_⟩
+    intro x _ y _ a b ha hb _hab
     simp only [smul_eq_mul]
     have htri : |a * x + b * y| ≤ a * |x| + b * |y| :=
       calc |a * x + b * y| ≤ |a * x| + |b * y| := abs_add _ _

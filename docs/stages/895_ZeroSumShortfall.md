@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ZeroSumShortfall.lean`](../../formal/ZeroSumShortfall.lean) (4 audited declarations; imports Mathlib, `CashLimitedIssue`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ZeroSumShortfall.lean`](../../formal/ZeroSumShortfall.lean) (6 audited declarations; imports Mathlib, `CashLimitedIssue`). This note edit was not compiled and no CI verdict for it is in evidence; the witness and NEGATIVE below were already in the formal file, with qualified `#print axioms` lines, but their audit output is not in evidence here.
 
 Stage 894 showed that when bidders are short of cash, buyers gain and existing units lose value.
 Here we show the two amounts are exactly equal. Nothing is created or destroyed. Value only moves.
@@ -23,3 +23,5 @@ Any welfare ranking of transfers. The model has no output, so a transfer is all 
 ## Batch H 600 to 899
 
 transfer_witness_composition applies holders_loss_eq_buyer_gain, buyerGain_zero_iff and overpay_loss. gain_nonzero_off_no_arbitrage_price_NEGATIVE drops the price equality in the same model.
+
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED. The label is not upgraded. Audited-declaration count corrected to include the already-present witness and NEGATIVE.

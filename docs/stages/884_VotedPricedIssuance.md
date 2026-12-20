@@ -2,7 +2,7 @@
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Bids follow a supplied rule. They are not chosen optimally at the price. No secondary market clearing is shown.
 
-File: [`formal/VotedPricedIssuance.lean`](../../formal/VotedPricedIssuance.lean) (13 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/VotedPricedIssuance.lean`](../../formal/VotedPricedIssuance.lean) (15 audited declarations; imports Mathlib, `VotedOwnership`). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 In Stage 882 the pro-rata part of new issuance went to holders in proportion to their shares, at
 no price. Here that part is sold. Each date the firm issues `γ` new units per unit outstanding.
@@ -32,3 +32,9 @@ shares falls by at least the fixed factor `(M + γ β_k) / (M + γ β_h) < 1` ea
 ## Not claimed
 
 Bids chosen optimally given the price (here bids are a fixed rule of patience and shares), and a price that also clears a secondary market in existing units.
+
+## Witness and NEGATIVE
+
+- `priced_impatient_vanishes_witness` applies `priced_impatient_vanishes` by name at two households (`Fin 2`), `γ = 1`, patience `β = fun j : Fin 2 => ((j.val : ℝ) + 1) / 4` (`β 0 = 1 / 4`, `β 1 = 1 / 2`) and equal initial shares `1 / 2`: household `0`'s share tends to zero.
+- `priced_impatient_vanishes_NEGATIVE` drops the single named hypothesis `hhk` (`β k < β h`): the same model with roles reversed (`k = 1`, `h = 0`). Household `1`'s share tends to one (household `0`'s tends to zero and shares sum to one), not zero.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PARTIAL (bids follow a supplied rule, not chosen optimally at the price; no secondary market clearing). The label is not upgraded.

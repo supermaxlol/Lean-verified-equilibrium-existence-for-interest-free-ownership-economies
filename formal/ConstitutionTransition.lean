@@ -185,7 +185,10 @@ theorem phase_in_NEGATIVE :
     intro L hL _t
     exfalso
     have h0 := hL 0
-    show (0 : ℝ) ≤ L 0 ∧ L 0 ≤ -2 at h0
+    have hLb : Lb 1 (-2) (-1) 0 = -2 := by
+      unfold Lb
+      rw [ite_eq_left (by norm_num : (0 : ℕ) < 1)]
+    rw [hLb] at h0
     linarith [h0.1, h0.2]
   exact absurd (h.1 hcov) (by norm_num)
 

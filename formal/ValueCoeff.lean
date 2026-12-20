@@ -116,7 +116,6 @@ theorem limit_without_aeff_lt_one_NEGATIVE :
       ⟨0, Finset.mem_range.2 (by omega)⟩)
   have hev := h.eventually (Iio_mem_nhds (show (-1 : ℝ) < 0 by norm_num))
   obtain ⟨n, hn⟩ := hev.exists
-  simp only [Set.mem_Iio] at hn
   exact absurd hn (not_lt.2 (hpos n).le)
 
 end ValueCoeff

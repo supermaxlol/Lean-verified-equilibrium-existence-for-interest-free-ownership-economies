@@ -167,14 +167,14 @@ constant zero moves on the one-point space at `ε = 1`, `k = 2`
 headline is applied by name. -/
 theorem count_witness :
     ∑' n, (Measure.dirac ())
-        {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < ((2 : ℕ) : ℝ) * 1}
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < ((2 : ℕ) : ℝ) * 1}
       ≤ 2 * ((2 : ℕ) : ℝ≥0∞) * ∑' m, (Measure.dirac ())
-        {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) m ω| < 1} := by
-  have hX : iIndepFun (fun _ _ : Unit => (0 : ℝ)) (Measure.dirac ()) := by
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) m ω| < 1} := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (Measure.dirac ()) := by
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   exact count (Ω := Unit) (μ := Measure.dirac ())
-    (X := fun _ _ : Unit => (0 : ℝ)) (ε := 1)
+    (X := fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (ε := 1)
     (fun _ => measurable_const) hX
     (fun _ => IdentDistrib.refl measurable_const.aemeasurable) one_pos 2
 
@@ -279,7 +279,8 @@ theorem count_hid_drop_NEGATIVE :
       rw [tsum_eq_single 0 (fun b hb => by simp [hb])]
       simp
     rw [hlhs, hrhs]
-    simp
+    simp only [mul_one]
+    exact fun h => (ENNReal.mul_ne_top (by norm_num) (ENNReal.natCast_ne_top 2)) (top_le_iff.1 h)
 
 
 end KnifeCount

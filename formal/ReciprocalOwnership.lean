@@ -247,6 +247,65 @@ theorem common_saving_exact {g σ : ℝ} (hg : 0 < g) (hσ : 0 < σ) (x : I → 
   rw [hs, mul_div_assoc, mul_div_cancel_left₀ _ hσ.ne',
     show x h + g * x h = (1 + g) * x h by ring, mul_div_cancel_left₀ _ (by linarith)]
 
+/-- Concrete witness for `reciprocal_settles`, applied by name at two
+households (`Fin 2`), `n = 2`, `γ = 1`, band `c = 1 / 10`, mixed rule
+`lo = 0`, concentrated starting shares `![1, 0]` and initial rule
+`lam 0 = 0`. The coupled path is obtained from `reciprocal_path_exists`
+at the same parameters, so the settling conclusion is for the path
+starting from that concentrated distribution. -/
+theorem reciprocal_settles_witness :
+    ∃ (s : ℕ → Fin 2 → ℝ) (lam : ℕ → ℝ),
+      s 0 = (![(1 : ℝ), 0] : Fin 2 → ℝ) ∧ lam 0 = 0 ∧
+      (∀ t, s (t + 1) = issue (2 : ℝ) (1 : ℝ) (lam t) (s t)) ∧
+      (∀ t, lam (t + 1) =
+        if (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10) then 1 else 0) ∧
+      ∃ T, ∀ t, T ≤ t → (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10) ∧
+        lam (t + 1) = 1 := by
+  obtain ⟨s, lam, hs0, hlam0, hs, hl⟩ :=
+    reciprocal_path_exists (I := Fin 2) (2 : ℝ) (1 : ℝ) (1 / 10 : ℝ) (0 : ℝ)
+      (![(1 : ℝ), 0] : Fin 2 → ℝ) (0 : ℝ)
+  refine ⟨s, lam, hs0, hlam0, hs, hl, ?_⟩
+  exact reciprocal_settles (I := Fin 2) (n := (2 : ℝ)) (γ := (1 : ℝ))
+    (c := (1 / 10 : ℝ)) (lo := (0 : ℝ)) (by norm_num) (by norm_num) le_rfl
+    (by norm_num) s lam ⟨hlam0.ge, by rw [hlam0]; norm_num⟩ hs hl
+
+/-- NEGATIVE for `reciprocal_settles`, dropping the single named
+hypothesis `hlo1` (`lo < 1`). The model is the witness model with
+`lo = 1` in place of `lo = 0` (so the initial rule is forced to
+`lam 0 = 1` by `lo ≤ lam 0 ≤ 1`); every other parameter and hypothesis
+is unchanged. Both branches of the rule then give `lam t = 1`, issuance
+is always pro rata, the concentrated shares `![1, 0]` never move, and
+household `0` stays at distance `1 / 2 > 1 / 10` from equal shares, so
+the settling conclusion is false for every such path. -/
+theorem reciprocal_settles_NEGATIVE :
+    ¬ ∃ (s : ℕ → Fin 2 → ℝ) (lam : ℕ → ℝ),
+      s 0 = (![(1 : ℝ), 0] : Fin 2 → ℝ) ∧ lam 0 = 1 ∧
+      (∀ t, s (t + 1) = issue (2 : ℝ) (1 : ℝ) (lam t) (s t)) ∧
+      (∀ t, lam (t + 1) =
+        if (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10) then 1 else 1) ∧
+      ∃ T, ∀ t, T ≤ t → (∀ i, |s t i - 1 / (2 : ℝ)| ≤ 1 / 10) ∧
+        lam (t + 1) = 1 := by
+  rintro ⟨s, lam, hs0, hlam0, hs, hl, T, hT⟩
+  have hlam : ∀ t, lam t = 1 := by
+    intro t
+    cases t with
+    | zero => exact hlam0
+    | succ t =>
+      rw [hl t]
+      split_ifs
+      · rfl
+      · rfl
+  have hfix : ∀ t, s t = (![(1 : ℝ), 0] : Fin 2 → ℝ) := by
+    intro t
+    induction t with
+    | zero => exact hs0
+    | succ t ih =>
+      rw [hs t, hlam t, pro_rata_freezes (show (0 : ℝ) < 1 by norm_num) (s t), ih]
+  obtain ⟨hband, _hrule⟩ := hT T le_rfl
+  have h0 := hband 0
+  rw [hfix T] at h0
+  norm_num at h0
+
 end ReciprocalOwnership
 
 #print axioms ReciprocalOwnership.issue_dev
@@ -258,3 +317,5 @@ end ReciprocalOwnership
 #print axioms ReciprocalOwnership.exact_macro_iff
 #print axioms ReciprocalOwnership.macro_not_exact
 #print axioms ReciprocalOwnership.common_saving_exact
+#print axioms ReciprocalOwnership.reciprocal_settles_witness
+#print axioms ReciprocalOwnership.reciprocal_settles_NEGATIVE

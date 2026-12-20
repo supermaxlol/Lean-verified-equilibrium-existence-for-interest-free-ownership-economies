@@ -60,6 +60,31 @@ theorem consumption_gap_tendsto {β R P y : ℝ} (a₀ : ℝ) (hβ0 : 0 < β) (h
   exact squeeze_zero (fun N => consumption_gap_nonneg a₀ hβ0 hβR hR1 hP ha₀ N)
     (fun N => consumption_gap_le a₀ hβ0 hβR hR1 hP ha₀ N) h
 
+/-- Concrete witness for `holding_gap_tendsto` and
+`consumption_gap_tendsto`, applied by name at `β = 1 / 2`, `R = 2`,
+`P = 1`, `y = 0`, `a₀ = 1` and date `t = 0`: both the holdings gap
+and the consumption gap tend to zero. -/
+theorem horizon_gap_limit_witness :
+    Tendsto (fun d : ℕ => (1 : ℝ) - aH 2 1 (0 + d) 0) atTop (𝓝 0) ∧
+      Tendsto (fun N : ℕ => cH 1 2 0 1 N - (0 + (2 - 1) * 1) / 1)
+        atTop (𝓝 0) :=
+  ⟨holding_gap_tendsto (β := (1 / 2 : ℝ)) (R := 2) 1 (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) 0,
+    consumption_gap_tendsto (β := (1 / 2 : ℝ)) (R := 2) (P := 1) (y := 0) 1
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `consumption_gap_nonneg`, dropping the single named
+hypothesis `ha₀` (`0 ≤ a₀`). The model is the witness model with
+`a₀ = -1` in place of `a₀ = 1`, at horizon `N = 0`; every other
+parameter and hypothesis is unchanged. The conclusion is false: by
+Stage 889 `consumption_gap` the gap is `-1`, not nonnegative. -/
+theorem consumption_gap_nonneg_NEGATIVE :
+    ¬ (0 : ℝ) ≤ cH 1 2 0 (-1) 0 - (0 + (2 - 1) * (-1)) / 1 := by
+  have hgap := consumption_gap (β := (1 / 2 : ℝ)) (R := 2) (P := 1) (y := 0)
+    (-1) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0
+  rw [hgap]
+  norm_num
+
 end HorizonGapLimit
 
 end
@@ -67,3 +92,5 @@ end
 #print axioms HorizonGapLimit.holding_gap_tendsto
 #print axioms HorizonGapLimit.consumption_gap_nonneg
 #print axioms HorizonGapLimit.consumption_gap_tendsto
+#print axioms HorizonGapLimit.horizon_gap_limit_witness
+#print axioms HorizonGapLimit.consumption_gap_nonneg_NEGATIVE

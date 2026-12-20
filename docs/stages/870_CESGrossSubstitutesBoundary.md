@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CESGrossSubstitutesBoundary.lean`](../../formal/CESGrossSubstitutesBoundary.lean) (7 audited declarations; imports IntegratedMonetaryFX). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CESGrossSubstitutesBoundary.lean`](../../formal/CESGrossSubstitutesBoundary.lean) (9 audited declarations; imports IntegratedMonetaryFX). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -18,3 +18,7 @@ Closes the preference-foundation open item left by Stage 842 (`GrossSubstitutes`
 ## Not claimed
 
 - Deriving gross substitutes outside `σ ≥ 1` (proved impossible here for every `σ < 1`).
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: `cesExcess_grossSub_of_ge_one_witness` applies `cesExcess_grossSub_of_ge_one` by name at `I = Unit`, `S = Bool`, `ω = α = fun _ _ => 1`, `σ = fun _ => 1`; `cesExcess_grossSub_of_ge_one_NEGATIVE` retains `hα` and `hσ`, dropping the single named hypothesis `hω : ∀ i s, 0 < ω i s` (`ω = fun _ _ => -1`), where gross substitutes fails at `p = fun _ => 1`, `q = (1, 2)`, `k = false` (excess demand `0` → `-1/2`). Qualified `#print axioms` lines added for both (audited count 7 → 9). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

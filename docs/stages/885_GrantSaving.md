@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/GrantSaving.lean`](../../formal/GrantSaving.lean) (11 audited declarations; imports Mathlib, `FixedPointTheorems.brouwer`, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GrantSaving.lean`](../../formal/GrantSaving.lean) (13 audited declarations; imports Mathlib, `FixedPointTheorems.brouwer`, `VotedOwnership`). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 Stage 882 had households save optimally, and it had issuance with an equal grant. It did not put
 the two on one path. The difficulty is that a grant is income. A household that expects grants
@@ -38,3 +38,9 @@ issuance with rule `λ`.
 ## Not claimed
 
 The joint path with the borrowing limit binding (Part C uses the unconstrained patience step), uniqueness of the stationary distribution, and convergence to it.
+
+## Witness and NEGATIVE
+
+- `stationary_exists_witness` applies `stationary_exists` by name at two households (`Fin 2`), `γ = 1`, `λ = 1 / 2` and equal patience `β = fun _ : Fin 2 => 1 / 2`: a stationary distribution exists with every household at or above the equal-grant floor.
+- `stationary_exists_NEGATIVE` drops the single named hypothesis `hl0` (`0 ≤ lam`): the same model with `λ = -1` (`hl1` still holds). The joint step sends every share to `1 / 4`, so a fixed distribution would sum to `1 / 2`, not one.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PARTIAL (Part C uses the unconstrained patience step; uniqueness and convergence are not claimed). The label is not upgraded.

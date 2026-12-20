@@ -64,9 +64,30 @@ theorem return_falls (α A b1 b2 : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 <
   have p2 := rstar_pos α A b2 hα hA (by linarith) h2
   nlinarith
 
+/-- Concrete witness. Capital share one half, technology one, holder
+patience rising from one quarter to one half, two households: by
+`spillover` each non-holder's wage share is strictly higher. -/
+theorem spillover_witness :
+    wage ((1 : ℝ) / 2) 1 (kstar (1 / 2) 1 (1 / 4)) / 2 <
+      wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) / 2 :=
+  spillover (1 / 2) 1 (1 / 4) (1 / 2) 2 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the single named hypothesis `h12`: in the same model
+with the patience order reversed, the wage share at patience one half
+is not below that at patience one quarter, by `spillover` itself, so
+the conclusion fails. -/
+theorem spillover_NEGATIVE :
+    ¬ wage ((1 : ℝ) / 2) 1 (kstar (1 / 2) 1 (1 / 2)) / 2 <
+      wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 4)) / 2 :=
+  not_lt.2 (spillover (1 / 2) 1 (1 / 4) (1 / 2) 2 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).le
+
 end PatienceSpillover
 
 #print axioms PatienceSpillover.kstar_mono
 #print axioms PatienceSpillover.wage_mono
 #print axioms PatienceSpillover.spillover
 #print axioms PatienceSpillover.return_falls
+#print axioms PatienceSpillover.spillover_witness
+#print axioms PatienceSpillover.spillover_NEGATIVE

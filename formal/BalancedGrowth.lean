@@ -110,9 +110,50 @@ theorem no_balanced_growth {A : G → G → ℝ} {γ : ℝ} {q c : G → ℝ}
   exact no_reproduction (A := fun g j => (1 + γ) * A g j) (fun j => by rw [hv]; exact hqA j)
     hqc ⟨x, hx0, fun g => by rw [hm]; exact hx g⟩
 
+/-- Concrete witness for `positive_balanced_growth`, applied by name at one
+good (`Unit`) with input coefficient `1 / 2`. Productivity `hP` is proved
+inline from the unit bundle, whose inputs are `1 / 2 < 1`. -/
+theorem positive_balanced_growth_witness :
+    ∃ γ : ℝ, 0 < γ ∧ ∃ x c : Unit → ℝ, (∀ g, 0 < x g) ∧ (∀ g, 0 < c g) ∧
+      ∀ (t : ℕ) (g : Unit),
+        SelfReproduction.mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+            (fun j : Unit => (1 + γ) ^ (t + 1) * x j) g + (1 + γ) ^ t * c g =
+          (1 + γ) ^ t * x g := by
+  have hA : ∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (1 / 2 : ℝ)) g j :=
+    fun _ _ => by norm_num
+  have hP : SelfReproduction.Productive (fun _ _ : Unit => (1 / 2 : ℝ)) := by
+    refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
+    unfold SelfReproduction.mulVec
+    simp only [Fintype.sum_unit]
+    norm_num
+  exact positive_balanced_growth (G := Unit)
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) hA hP
+
+/-- NEGATIVE for `positive_balanced_growth`, dropping the single named
+hypothesis `hP` (`Productive A`). The model is the witness model with the
+input coefficient raised from `1 / 2` to `1`, so every bundle needs inputs
+equal to itself and `hP` fails; non-negativity `hA` still holds. The
+conclusion is false: at date `0` feasibility would require
+`(1 + γ) * x + c = x` with `γ, x, c > 0`. -/
+theorem positive_balanced_growth_NEGATIVE :
+    ¬ ∃ γ : ℝ, 0 < γ ∧ ∃ x c : Unit → ℝ, (∀ g, 0 < x g) ∧ (∀ g, 0 < c g) ∧
+      ∀ (t : ℕ) (g : Unit),
+        SelfReproduction.mulVec (fun _ _ : Unit => (1 : ℝ))
+            (fun j : Unit => (1 + γ) ^ (t + 1) * x j) g + (1 + γ) ^ t * c g =
+          (1 + γ) ^ t * x g := by
+  rintro ⟨γ, hγ, x, c, hx, hc, hfeas⟩
+  have h0 := hfeas 0 Unit.unit
+  unfold SelfReproduction.mulVec at h0
+  simp only [Fintype.sum_unit, zero_add, pow_zero, pow_one, one_mul] at h0
+  have hpos : 0 < γ * x Unit.unit := mul_pos hγ (hx Unit.unit)
+  have hexp : (1 + γ) * x Unit.unit = x Unit.unit + γ * x Unit.unit := by ring
+  linarith [hexp, hpos, hc Unit.unit]
+
 end BalancedGrowth
 
 #print axioms BalancedGrowth.balanced_path_iff
 #print axioms BalancedGrowth.growth_rate_exists
 #print axioms BalancedGrowth.positive_balanced_growth
 #print axioms BalancedGrowth.no_balanced_growth
+#print axioms BalancedGrowth.positive_balanced_growth_witness
+#print axioms BalancedGrowth.positive_balanced_growth_NEGATIVE

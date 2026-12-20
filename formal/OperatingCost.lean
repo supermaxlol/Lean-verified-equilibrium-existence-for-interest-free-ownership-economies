@@ -300,18 +300,18 @@ to the unit setup with operating cost, depreciation and
 retention `1 / 2`. -/
 theorem opath_exists_unique_witness :
     ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+      (Pa 0 = ((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) ∧
         ∀ t, OStep (fun _ => unitSetup) (fun _ _ _ => 1 / 2)
           (fun _ => 1 / 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+        (Qa 0 = ((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) ∧
           ∀ t, OStep (fun _ => unitSetup) (fun _ _ _ => 1 / 2)
             (fun _ => 1 / 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa :=
   opath_exists_unique (P := fun _ => unitSetup) (oc := fun _ _ _ => 1 / 2)
     (d := fun _ => 1 / 2) (lam := 1 / 2)
-    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1, 1))
+    (p0 := ((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1))
     (fun _ => by norm_num) (by norm_num) (by norm_num)
     ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩ (fun _ => 0)
 
@@ -322,15 +322,16 @@ initial state and states with depreciation `d = fun _ => 2`.
 gives next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
 theorem opath_exists_unique_hd1_drop_NEGATIVE :
     (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
-    Ok ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+    Ok (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1)
+      : St (Fin 1) (Fin 1)) ∧
     ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+      (Pa 0 = ((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) ∧
         ∀ t, OStep (fun _ => unitSetup) (fun _ _ _ => 1 / 2)
           (fun _ => 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+        (Qa 0 = ((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) ∧
           ∀ t, OStep (fun _ => unitSetup) (fun _ _ _ => 1 / 2)
             (fun _ => 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
@@ -339,8 +340,8 @@ theorem opath_exists_unique_hd1_drop_NEGATIVE :
     fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hstep.2 0
-  have hm0 := hm 0 0
-  dsimp only at hm0
+  have hm0 : (Pa (0 + 1)).2.1 0 0
+      = (1 - 2) * ((Pa 0).2.1 0 0 + u 0 0) := hm 0 0
   have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0

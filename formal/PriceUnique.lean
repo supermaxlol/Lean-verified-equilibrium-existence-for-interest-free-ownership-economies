@@ -236,25 +236,95 @@ theorem holdings_unique_hsq_drop_NEGATIVE :
   · intro hsq
     have h := hsq (0 : Fin 2) (fun j : Fin 2 => if j = (0 : Fin 2) then (1 : ℝ) else 0)
       (fun j : Fin 2 => if j = (0 : Fin 2) then (0 : ℝ) else 1)
-      (fun j => by split_ifs; norm_num) (fun j => by split_ifs; norm_num)
+      (fun j => by
+        show 0 ≤ if j = (0 : Fin 2) then (1 : ℝ) else 0
+        split_ifs <;> norm_num)
+      (fun j => by
+        show 0 ≤ if j = (0 : Fin 2) then (0 : ℝ) else 1
+        split_ifs <;> norm_num)
       (by norm_num) (by norm_num)
       (by
         intro hcon
         have h0 := congrFun hcon (0 : Fin 2)
         norm_num at h0)
     norm_num [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
-  · refine ⟨⟨fun k j => by split_ifs; norm_num,
-        fun j => by fin_cases j; simp [Fin.sum_univ_two]⟩,
-      fun j => one_pos, fun j => by fin_cases j; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; norm_num,
-      fun k z _hz hcost => by fin_cases k; simpa [Fin.sum_univ_two] using hcost⟩
-  · refine ⟨⟨fun k j => by split_ifs; norm_num,
-        fun j => by fin_cases j; simp [Fin.sum_univ_two]⟩,
-      fun j => one_pos, fun j => by fin_cases j; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; norm_num,
-      fun k z _hz hcost => by fin_cases k; simpa [Fin.sum_univ_two] using hcost⟩
+  · have hone : ∀ a : Fin 2, (∑ b, if a = b then (1 : ℝ) else 0) = 1 ∧
+        (∑ b, if b = a then (1 : ℝ) else 0) = 1 := fun a =>
+      ⟨(Finset.sum_eq_single a (fun b _ hb => by simp [Ne.symm hb])
+          (fun h => absurd (Finset.mem_univ a) h)).trans (by simp),
+        (Finset.sum_eq_single a (fun b _ hb => by simp [hb])
+          (fun h => absurd (Finset.mem_univ a) h)).trans (by simp)⟩
+    have hval : ∀ k : Fin 2,
+        (if (0 : Fin 2) = k then (1 : ℝ) else 0) +
+          (if (1 : Fin 2) = k then (1 : ℝ) else 0) = 1 := fun k => by
+      rw [← Fin.sum_univ_two (fun j => if j = k then (1 : ℝ) else 0)]
+      exact (hone k).2
+    refine ⟨⟨fun k j => by
+          show 0 ≤ if j = k then (1 : ℝ) else 0
+          split_ifs <;> norm_num,
+        fun j => le_of_eq (hone j).1⟩,
+      fun j => one_pos, fun j => (hone j).1,
+      fun k => by
+        show (∑ j, (1 : ℝ) * if j = k then (1 : ℝ) else 0) = 1
+        simp only [one_mul]
+        exact (hone k).2,
+      fun k => by
+        show (0 : ℝ) < (if (0 : Fin 2) = k then (1 : ℝ) else 0) +
+          (if (1 : Fin 2) = k then (1 : ℝ) else 0)
+        rw [hval k]
+        exact one_pos,
+      fun k z _hz hcost => by
+        show z (0 : Fin 2) + z (1 : Fin 2) ≤
+          (if (0 : Fin 2) = k then (1 : ℝ) else 0) +
+            (if (1 : Fin 2) = k then (1 : ℝ) else 0)
+        rw [hval k]
+        simpa [Fin.sum_univ_two] using hcost⟩
+  · have hone : ∀ a : Fin 2, (∑ b, if a = b then (1 : ℝ) else 0) = 1 ∧
+        (∑ b, if b = a then (1 : ℝ) else 0) = 1 := fun a =>
+      ⟨(Finset.sum_eq_single a (fun b _ hb => by simp [Ne.symm hb])
+          (fun h => absurd (Finset.mem_univ a) h)).trans (by simp),
+        (Finset.sum_eq_single a (fun b _ hb => by simp [hb])
+          (fun h => absurd (Finset.mem_univ a) h)).trans (by simp)⟩
+    have hzero : ∀ a : Fin 2, (∑ b, if a = b then (0 : ℝ) else 1) = 1 ∧
+        (∑ b, if b = a then (0 : ℝ) else 1) = 1 := fun a => by
+      constructor
+      · have hsum : (∑ b, if a = b then (0 : ℝ) else 1) =
+            ∑ b, (1 - if a = b then (1 : ℝ) else 0) :=
+          Finset.sum_congr rfl fun b _ => by split_ifs <;> norm_num
+        rw [hsum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, (hone a).1]
+        norm_num
+      · have hsum : (∑ b, if b = a then (0 : ℝ) else 1) =
+            ∑ b, (1 - if b = a then (1 : ℝ) else 0) :=
+          Finset.sum_congr rfl fun b _ => by split_ifs <;> norm_num
+        rw [hsum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, (hone a).2]
+        norm_num
+    have hval' : ∀ k : Fin 2,
+        (if (0 : Fin 2) = k then (0 : ℝ) else 1) +
+          (if (1 : Fin 2) = k then (0 : ℝ) else 1) = 1 := fun k => by
+      rw [← Fin.sum_univ_two (fun j => if j = k then (0 : ℝ) else 1)]
+      exact (hzero k).2
+    refine ⟨⟨fun k j => by
+          show 0 ≤ if j = k then (0 : ℝ) else 1
+          split_ifs <;> norm_num,
+        fun j => le_of_eq (hzero j).1⟩,
+      fun j => one_pos, fun j => (hzero j).1,
+      fun k => by
+        show (∑ j, (1 : ℝ) * if j = k then (0 : ℝ) else 1) = 1
+        simp only [one_mul]
+        exact (hzero k).2,
+      fun k => by
+        show (0 : ℝ) < (if (0 : Fin 2) = k then (0 : ℝ) else 1) +
+          (if (1 : Fin 2) = k then (0 : ℝ) else 1)
+        rw [hval' k]
+        exact one_pos,
+      fun k z _hz hcost => by
+        show z (0 : Fin 2) + z (1 : Fin 2) ≤
+          (if (0 : Fin 2) = k then (0 : ℝ) else 1) +
+            (if (1 : Fin 2) = k then (0 : ℝ) else 1)
+        rw [hval' k]
+        simpa [Fin.sum_univ_two] using hcost⟩
   · intro hcon
     have h0 := congrFun (congrFun hcon (0 : Fin 2)) 0
     norm_num at h0

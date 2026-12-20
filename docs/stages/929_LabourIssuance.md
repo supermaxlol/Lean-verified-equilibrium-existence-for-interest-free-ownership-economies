@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LabourIssuance.lean`](../../formal/LabourIssuance.lean) (4 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourIssuance.lean`](../../formal/LabourIssuance.lean) (6 audited declarations; imports Mathlib, `ConstrainedShares`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stage 909's issuance gives the fraction `λ` of new shares pro rata and the rest in equal parts.
 Here the rest goes by labour supplied: household `i` gets the weight `ℓ_i`, with `ℓ_i ≥ 0` and
@@ -24,3 +24,10 @@ A household that supplies no labour and does not save holds nothing at rest.
 
 Which weights an economy should choose, and labour supply chosen by
 households.
+
+## Backfill witness and NEGATIVE
+
+- `labour_single_saver_witness` applies `labour_single_saver` by name at `I = Fin 2`, `γ = 1`, `λ = 1 / 2`, labour weights `3 / 4` and `1 / 4`, only household `0` saving (fraction `1 / 2`), equal starting shares, `t = 0`.
+- `labour_single_saver_NEGATIVE` drops the single named hypothesis `hκ0` in the same model with both households saving `1 / 2`; household `1` holds `7 / 16` at date one, not the single-saver issuance value `1 / 16`, so the conclusion fails.
+- Audited count 4 → 6, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

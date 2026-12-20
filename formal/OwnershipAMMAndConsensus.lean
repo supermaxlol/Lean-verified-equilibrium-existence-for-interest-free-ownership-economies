@@ -1599,19 +1599,18 @@ theorem interest_free_cfmm_liquidity_duality_witness :
         (AMMCore.cpmmMarketMaker 1).sellRateAt
           (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
           (⟨0, by norm_num⟩ : Fin (2 * 1)).castSucc := by
-  haveI : AMMCore.IsCFMM (AMMCore.cpmmMarketMaker 1) :=
-    AMMCore.isCFMM_cpmmMarketMaker one_pos
-  haveI : AMMCore.IsReserveGrid
-      (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid) :=
+  exact @interest_free_cfmm_liquidity_duality (AMMCore.cpmmMarketMaker 1)
+    (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+    (AMMCore.isCFMM_cpmmMarketMaker one_pos)
     ⟨by
       show (0 : ℝ) < ((0 : Fin (2 * 1 + 1)).val : ℝ) + 1
-      simp
+      simp,
      by
       intro i j hij
       show (i.val : ℝ) + 1 < (j.val : ℝ) + 1
       have h : (i.val : ℝ) < (j.val : ℝ) := by exact_mod_cast hij
       linarith⟩
-  exact interest_free_cfmm_liquidity_duality _ _ ⟨0, by norm_num⟩
+    ⟨0, by norm_num⟩
 
 /-- NEGATIVE (Stage 866): the same constant-product pool
 `M = AMMCore.cpmmMarketMaker 1` (with `AMMCore.IsCFMM M` retained),

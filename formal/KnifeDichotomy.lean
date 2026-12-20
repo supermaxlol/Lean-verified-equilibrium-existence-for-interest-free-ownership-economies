@@ -80,7 +80,7 @@ mean is still `0`, yet recurrence fails. -/
 
 /-- NEGATIVE moves: every date reads coordinate `0`, so the walk is
 `n * ![-1, 1] (x 0)`. -/
-def corrX (i : ℕ) (x : ℕ → Fin 2) : ℝ := (![-1, 1] : Fin 2 → ℝ) (x 0)
+def corrX (_i : ℕ) (x : ℕ → Fin 2) : ℝ := (![-1, 1] : Fin 2 → ℝ) (x 0)
 
 /-- Non-vacuity witness. Every hypothesis of `dichotomy` holds for
 `KnifeBounded.witnessX` under `KnifeSpread.witnessμ` (`hXm`, `hX`,
@@ -128,7 +128,7 @@ theorem dichotomy_hX_drop_NEGATIVE :
   have hne : 0 < KnifeSpread.witnessμ {x | corrX 0 x ≠ 0} := by
     have hset : {x : ℕ → Fin 2 | corrX 0 x ≠ 0} = Set.univ := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true, corrX]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true, corrX]
       generalize x 0 = s
       fin_cases s <;> norm_num
     rw [hset]

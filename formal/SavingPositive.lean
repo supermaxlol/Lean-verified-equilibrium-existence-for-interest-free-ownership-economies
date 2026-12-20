@@ -168,15 +168,15 @@ theorem saving_pos_witness :
 /-- NEGATIVE: same parameters with `a = 1/2`. All hypotheses except
 the named `hD` are retained, `0` is optimal, and `0 < 0` fails. -/
 theorem saving_pos_hD_drop_NEGATIVE :
-    (0 ≤ (1 : ℝ)) ∧ (∀ t : Fin 1, 0 ≤ (1 : ℝ)) ∧
-    (∀ t : Fin 1, 0 < (1 / 2 : ℝ)) ∧ (∀ t : Fin 1, 0 < (1 : ℝ)) ∧
+    (0 ≤ (1 : ℝ)) ∧ (∀ _t : Fin 1, 0 ≤ (1 : ℝ)) ∧
+    (∀ _t : Fin 1, 0 < (1 / 2 : ℝ)) ∧ (∀ _t : Fin 1, 0 < (1 : ℝ)) ∧
     (0 < (1 : ℝ)) ∧ (0 : ℝ) ∈ Ico (0 : ℝ) 1 ∧
     (∀ x' ∈ Ico (0 : ℝ) 1,
       V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
           (fun _ : Fin 1 => (1 : ℝ)) 1 x' ≤
         V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
           (fun _ : Fin 1 => (1 : ℝ)) 1 0) ∧
-    ¬ (1 / (1 : ℝ) < 1 * ∑ t : Fin 1, (1 : ℝ) * ((1 / 2) / 1)) ∧
+    ¬ (1 / (1 : ℝ) < 1 * ∑ _t : Fin 1, (1 : ℝ) * ((1 / 2) / 1)) ∧
     ¬ (0 < (0 : ℝ)) :=
   ⟨zero_le_one, fun _ => zero_le_one, fun _ => by norm_num,
    fun _ => one_pos, one_pos, ⟨le_rfl, one_pos⟩,

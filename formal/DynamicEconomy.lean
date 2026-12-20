@@ -359,45 +359,49 @@ theorem general_dynamic_NEGATIVE :
     (∀ _j : Fin 2, (0 : Fin 2 × Unit → ℝ) ∈ (Set.univ : Set (Fin 2 × Unit → ℝ))) ∧
     ¬ ∃ p ∈ priceSimplex (Fin 2 × Unit), ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
         ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
-        (∀ j, y j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ)) ∧
+        (∀ j : Fin 2, y j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ)) ∧
           ∀ y' ∈ (Set.univ : Set (Fin 2 × Unit → ℝ)), val p y' ≤ val p (y j)) ∧
-        (∀ i, x i ∈ budgetU p
+        (∀ i : Fin 2, x i ∈ budgetU p
             (val p (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
-              + ∑ j, (1 / 2 : ℝ) * val p (y j)) ∧
+              + ∑ j : Fin 2, (1 / 2 : ℝ) * val p (y j)) ∧
           ∀ x' ∈ budgetU p
               (val p (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
-                + ∑ j, (1 / 2 : ℝ) * val p (y j)),
+                + ∑ j : Fin 2, (1 / 2 : ℝ) * val p (y j)),
             x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
               ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
         (∀ (d : Fin 2) (g : Unit),
-          ∑ i, x i (d, g)
-            ≤ ∑ i, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j, y j (d, g)) ∧
+          ∑ i : Fin 2, x i (d, g)
+            ≤ ∑ i : Fin 2, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j : Fin 2, y j (d, g)) ∧
         (∀ (d : Fin 2) (g : Unit),
-          p (d, g) * (∑ i, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j, y j (d, g)
-            - ∑ i, x i (d, g)) = 0) ∧
+          p (d, g) * (∑ i : Fin 2, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j : Fin 2, y j (d, g)
+            - ∑ i : Fin 2, x i (d, g)) = 0) ∧
         (∀ (x' : Fin 2 → Fin 2 × Unit → ℝ) (y' : Fin 2 → Fin 2 × Unit → ℝ),
-          (∀ j, y' j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ))) → (∀ i s, 0 ≤ x' i s) →
-          (∀ s, ∑ i, x' i s
-            ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y' j s) →
-          (∀ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+          (∀ j : Fin 2, y' j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ))) →
+          (∀ (i : Fin 2) (s : Fin 2 × Unit), 0 ≤ x' i s) →
+          (∀ s : Fin 2 × Unit, ∑ i : Fin 2, x' i s
+            ≤ ∑ i : Fin 2, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j : Fin 2, y' j s) →
+          (∀ i : Fin 2, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
             ≤ x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) →
-          ∀ i, ¬ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+          ∀ i : Fin 2, ¬ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
             < x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) ∧
-        (∀ i j, 0 ≤ (1 / 2 : ℝ) * val p (y j)) ∧
+        (∀ (i j : Fin 2), 0 ≤ (1 / 2 : ℝ) * val p (y j)) ∧
         (∑ _i : Fin 2, ∑ _j : Fin 2, (1 / 2 : ℝ) * val p (y _j)
-          = ∑ j, val p (y j)) ∧
+          = ∑ j : Fin 2, val p (y j)) ∧
         (∀ (d : Fin 2) (g : Unit),
-          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
-            < (x i + Pi.single (d, g) 1) (0, ())
-              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, g) 1) (1, ())) →
+          (∃ i : Fin 2, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + (Pi.single (d, g) (1 : ℝ) : Fin 2 × Unit → ℝ)) (0, ())
+              + ((i.val : ℝ) + 1) *
+                (x i + (Pi.single (d, g) (1 : ℝ) : Fin 2 × Unit → ℝ)) (1, ())) →
           0 < p (d, g)) ∧
         (∀ (d : Fin 2) (H F : Unit),
-          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
-            < (x i + Pi.single (d, H) 1) (0, ())
-              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, H) 1) (1, ())) →
-          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
-            < (x i + Pi.single (d, F) 1) (0, ())
-              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, F) 1) (1, ())) →
+          (∃ i : Fin 2, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + (Pi.single (d, H) (1 : ℝ) : Fin 2 × Unit → ℝ)) (0, ())
+              + ((i.val : ℝ) + 1) *
+                (x i + (Pi.single (d, H) (1 : ℝ) : Fin 2 × Unit → ℝ)) (1, ())) →
+          (∃ i : Fin 2, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + (Pi.single (d, F) (1 : ℝ) : Fin 2 × Unit → ℝ)) (0, ())
+              + ((i.val : ℝ) + 1) *
+                (x i + (Pi.single (d, F) (1 : ℝ) : Fin 2 × Unit → ℝ)) (1, ())) →
           0 < p (d, F) / p (d, H)) ∧
         (∀ (_j : Fin 2) (e o : Fin 2 × Unit) (a cap : ℝ),
           (Set.univ : Set (Fin 2 × Unit → ℝ)) = line (use e o a) cap →

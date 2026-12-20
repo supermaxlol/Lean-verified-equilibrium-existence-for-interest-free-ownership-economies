@@ -3595,7 +3595,7 @@ conclusion of `co_investment_funds_supermodular_and_potential` is then
 false: player `0`'s payoff `x 0 * (1 - x 0) + (-1) * x 0 * x 1` fails
 increasing differences between `(0, 0)` and `(1, 1)`. -/
 theorem co_investment_funds_NEGATIVE :
-    (∀ i : Fin 2, ContinuousOn (fun x : ℝ => x * (1 - x)) (Set.Icc (0 : ℝ) 1)) ∧
+    (∀ _i : Fin 2, ContinuousOn (fun x : ℝ => x * (1 - x)) (Set.Icc (0 : ℝ) 1)) ∧
     ¬ (0 : ℝ) ≤ -1 ∧
     ¬ IsSupermodularGameOn (fun _ : Fin 2 => Set.Icc (0 : ℝ) 1)
         (fun i x => x i * (1 - x i) + (-1) * x 0 * x 1) := by

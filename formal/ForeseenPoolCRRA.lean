@@ -200,7 +200,7 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
     · rw [ite_eq_left h]; exact zero_le_one
     · rw [ite_eq_right h]
   · apply Set.Finite.isCompact
-    apply Set.Finite.subset (Set.finite_insert (jumpF 0) (Set.finite_singleton (jumpF 1)))
+    refine Set.Finite.subset ((Set.finite_singleton (jumpF 1)).insert (jumpF 0)) ?_
     rintro _ ⟨τ, rfl⟩
     by_cases h : τ < 1 / 2
     · rw [Set.mem_insert_iff]

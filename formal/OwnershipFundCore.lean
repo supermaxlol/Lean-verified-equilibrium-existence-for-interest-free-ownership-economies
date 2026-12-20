@@ -1868,7 +1868,7 @@ theorem supermodular_fund_core_shapley_cba_NEGATIVE :
     intro h
     rw [coreSet_majorityGame3_eq_empty] at h
     obtain ⟨x, hx⟩ := h
-    exact Set.not_mem_empty x hx
+    exact Set.notMem_empty x hx
   refine ⟨isGrounded_majorityGame3, hw, hsingle, ?_, hne⟩
   intro hsm
   exact hne (supermodular_fund_core_shapley_cba isGrounded_majorityGame3 hsm hw hsingle).2.2.1

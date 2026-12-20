@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ReciprocalOwnership.lean`](../../formal/ReciprocalOwnership.lean) (9 audited declarations; imports Mathlib only). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ReciprocalOwnership.lean`](../../formal/ReciprocalOwnership.lean) (11 audited declarations; imports Mathlib only). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -39,3 +39,9 @@ That last failure cannot happen here, because every rule with `λ ∈ [lo, 1]` w
 - The rule is one threshold rule. It is not chosen by a modelled vote.
 - The issuance step has no prices or production.
 - No stochastic aggregation result is proved here.
+
+## Witness and NEGATIVE (backfill)
+
+- `reciprocal_settles_witness` applies `reciprocal_settles` by name at two households (`Fin 2`), `n = 2`, `γ = 1`, band `c = 1 / 10`, mixed rule `lo = 0`, concentrated starting shares `![1, 0]` and initial rule `lam 0 = 0`, with the coupled path obtained from `reciprocal_path_exists` at the same parameters.
+- `reciprocal_settles_NEGATIVE` drops the single named hypothesis `hlo1` (`lo < 1`): the same model with `lo = 1` (forcing `lam 0 = 1`). Both branches of the rule then give `lam t = 1`, issuance is always pro rata, the shares `![1, 0]` never move, and household `0` stays at distance `1 / 2 > 1 / 10` from equal shares, so the settling conclusion is false.
+- Qualified `#print axioms` lines added for both (audited count 9 → 11). No existing statement was weakened or changed. Label: the formal header lists the results under "**Proved.**" but carries no explicit `Status:` label; the note label **PROVED** agrees with that list and is left unchanged, not upgraded.

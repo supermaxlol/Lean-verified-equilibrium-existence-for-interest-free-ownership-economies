@@ -295,11 +295,11 @@ theorem vpath_exists_unique_hd1_drop_NEGATIVE :
           ∀ t, VStep (fun _ => unitSetup) (fun _ => 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => absurd (hd1 0) (by norm_num), fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
   have hm0 := hm 0 0
-  dsimp only at hm0
+  change (Pa (0 + 1)).2 0 0 = (1 - 2) * ((Pa 0).2 0 0 + u 0 0) at hm0
   have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0

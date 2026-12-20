@@ -176,7 +176,7 @@ theorem unique_of_grossSub_witness :
     show (∑ s, p s) / (2 * p k) - 1 < (∑ s, q s) / (2 * q k) - 1
     rw [← hk]
     have hdiv : (∑ s, p s) / (2 * p k) < (∑ s, q s) / (2 * p k) :=
-      (div_lt_div_right (mul_pos (by norm_num) (hp k))).2 hsum
+      div_lt_div_of_pos_right hsum (mul_pos (by norm_num) (hp k))
     linarith
   have hh : Homog (fun p : Bool → ℝ => fun k : Bool => (∑ s, p s) / (2 * p k) - 1) := by
     intro p _hp t ht

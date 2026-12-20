@@ -184,7 +184,7 @@ theorem dated_value_hbound_drop_NEGATIVE :
     fun _ z t _ _ => by
       show t * z 0 + 2 * (t * z 1) = t * (z 0 + 2 * z 1)
       ring,
-    fun _ => by simp [Fin.forall_fin_two],
+    fun _ => by simp,
     fun _ => by rw [Fin.sum_univ_two]; simp,
     fun _ => by simp,
     fun hb => by
@@ -197,8 +197,6 @@ theorem dated_value_hbound_drop_NEGATIVE :
     (by rw [Fin.sum_univ_two]
         norm_num [Matrix.cons_val_one, Matrix.head_cons])
     (by norm_num [Matrix.cons_val_one, Matrix.head_cons])
-  have hMz : ![0, 1 / 2] 0 + 2 * ![0, 1 / 2] 1 = 1 := by
-    norm_num [Matrix.cons_val_one, Matrix.head_cons]
   have hUhalf : U (-1) (1 / 2 : ℝ) = -2 := by
     unfold U
     norm_num [Real.rpow_neg_one]
@@ -206,8 +204,11 @@ theorem dated_value_hbound_drop_NEGATIVE :
     unfold U
     norm_num [Real.one_rpow]
   have hA0 : AseqT (-1) 1 (fun _ => 1) 0 = 1 := rfl
-  rw [hMz, hUhalf, hU1, hA0, hA1] at hb
-  norm_num at hb
+  have hUarg : U (-1) (0 + 2 * (1 / 2 : ℝ)) = -1 := by
+    rw [show (0 : ℝ) + 2 * (1 / 2) = 1 by norm_num]
+    exact hU1
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hb
+  norm_num [hUhalf, hUarg, hA0, hA1] at hb
 
 end EZHorizonHist
 

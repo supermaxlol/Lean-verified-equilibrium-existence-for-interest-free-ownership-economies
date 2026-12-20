@@ -526,6 +526,35 @@ theorem logplus_rra_le_one_sharp_boundary :
 
 end CounterexampleEconomy
 
+/-- Witness (Stage 868): `logplus_rra_le_one_sharp_boundary` applied by name;
+its second conjunct at the explicit ramp bonus `gRamp` and symmetric
+2-household economy (`symTheta`, `symK`, `symC`, `symPi`, `diagR`, `symS`)
+gives `RRA > 1` together with three pairwise distinct equilibria. -/
+theorem logplus_rra_le_one_sharp_boundary_witness :
+    ¬ MonotoneOn (fun w => w * gRamp' w) (Ioi 0) ∧
+      ∃ (q₁ q₂ q₃ : Bool → ℝ) (u₁ u₂ u₃ : Bool → Bool → ℝ),
+        GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₁ u₁ ∧
+        GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₂ u₂ ∧
+        GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₃ u₃ ∧
+        q₁ ≠ q₂ ∧ q₁ ≠ q₃ ∧ q₂ ≠ q₃ :=
+  logplus_rra_le_one_sharp_boundary.2
+
+/-- NEGATIVE (Stage 868): the same ramp-bonus economy, retaining
+`Bonus gRamp gRamp' 9` for every household, dropping the single named
+hypothesis `hRRA : ∀ h, MonotoneOn (fun w => w * g' h w) (Ioi 0)` of the
+uniqueness conjunct of `logplus_rra_le_one_sharp_boundary`. Price
+uniqueness then fails: two equilibria have distinct prices. -/
+theorem logplus_rra_le_one_sharp_boundary_NEGATIVE :
+    (∀ _ : Bool, Bonus gRamp gRamp' 9) ∧
+      ¬ MonotoneOn (fun w => w * gRamp' w) (Ioi 0) ∧
+      ∃ (q₁ q₂ : Bool → ℝ) (u₁ u₂ : Bool → Bool → ℝ),
+        GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₁ u₁ ∧
+        GEq symTheta symK symC symPi diagR (fun _ => gRamp) symS q₂ u₂ ∧
+        q₁ ≠ q₂ := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, q₁, q₂, _, u₁, u₂, _, h1, h2, _, h12, _, _,
+    _, _, _⟩ := logplus_rra_gt_one_three_equilibria
+  exact ⟨fun _ => gRamp_bonus, gRamp_rra_gt_one, q₁, q₂, u₁, u₂, h1, h2, h12⟩
+
 end LogPlusOverlapBoundary
 
 #print axioms LogPlusOverlapBoundary.gRamp_bonus
@@ -533,3 +562,5 @@ end LogPlusOverlapBoundary
 #print axioms LogPlusOverlapBoundary.logplus_single_household_law_of_demand_fails
 #print axioms LogPlusOverlapBoundary.logplus_rra_gt_one_three_equilibria
 #print axioms LogPlusOverlapBoundary.logplus_rra_le_one_sharp_boundary
+#print axioms LogPlusOverlapBoundary.logplus_rra_le_one_sharp_boundary_witness
+#print axioms LogPlusOverlapBoundary.logplus_rra_le_one_sharp_boundary_NEGATIVE

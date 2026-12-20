@@ -156,7 +156,7 @@ equilibria are retained, the named hypothesis `hM : CE M g` is
 dropped, and the two equilibrium prices differ. -/
 theorem prices_unique_hM_drop_NEGATIVE :
     (∀ k : Fin 2, ConcaveOn ℝ (C (J := Fin 2)) ((fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2))) k)) ∧
-    (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
+    (∀ _k : Fin 2, 0 < (1 : ℝ)) ∧
     Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2)))
       (fun _ _ => 1 / 2) (fun _ => 1) ∧
     Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2)))

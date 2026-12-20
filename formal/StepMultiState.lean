@@ -213,7 +213,7 @@ theorem step_unique_multi_NEGATIVE :
       (∑ h : Bool, (fun (_ : Bool) (A : ℝ) => A / 2) h A) = A →
       (∑ h : Bool, (fun (_ : Bool) (A : ℝ) => A / 2) h B) = B → A = B := by
   intro h
-  have h01 := h 0 1 (by simp) (by simp [Fintype.sum_bool])
+  have h01 := h 0 1 (by simp) (by simp)
   norm_num at h01
 
 #print axioms StepMultiState.step_unique_multi_witness

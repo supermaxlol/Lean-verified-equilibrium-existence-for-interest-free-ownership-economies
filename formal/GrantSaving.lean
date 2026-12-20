@@ -204,6 +204,40 @@ theorem stationary_floor_pos [Nonempty I] (γ lam : ℝ) (hγ : 0 < γ) (hl1 : l
     0 < (1 - lam) * γ / (Fintype.card I : ℝ) / (1 + γ) :=
   div_pos (div_pos (mul_pos (by linarith) hγ) (card_pos_real (I := I))) (by linarith)
 
+/-- Concrete witness for `stationary_exists`, applied by name at two
+households (`Fin 2`), `γ = 1`, `λ = 1 / 2`, and equal patience
+`β = fun _ : Fin 2 => 1 / 2`: a stationary distribution of shares
+exists and every household holds at least the equal-grant floor in
+it. -/
+theorem stationary_exists_witness :
+    ∃ s : Fin 2 → ℝ, Simplex s ∧
+      jointStep 1 (1 / 2) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
+      ∀ i, (1 - 1 / 2) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i :=
+  stationary_exists 1 (1 / 2) (fun _ : Fin 2 => (1 / 2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (fun j => by norm_num)
+
+/-- NEGATIVE for `stationary_exists`, dropping the single named
+hypothesis `hl0` (`0 ≤ lam`). The model is the witness model with
+`λ = -1` in place of `λ = 1 / 2`; every other parameter and
+hypothesis is unchanged, including `hl1`. The conclusion is false:
+at `λ = -1` the joint step sends every share to `1 / 4`, so a fixed
+distribution would sum to `1 / 2`, not one. -/
+theorem stationary_exists_NEGATIVE :
+    ¬ ∃ s : Fin 2 → ℝ, Simplex s ∧
+      jointStep 1 (-1) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
+      ∀ i, (1 - (-1)) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i := by
+  rintro ⟨s, hs, hfix, -⟩
+  have hi : ∀ i : Fin 2, s i = 1 / 4 := by
+    intro i
+    have h := congrFun hfix i
+    unfold jointStep VotedOwnership.issue at h
+    rw [Fintype.card_fin] at h
+    norm_num at h
+    linarith
+  have hsum := hs.2
+  rw [Fin.sum_univ_two, hi 0, hi 1] at hsum
+  norm_num at hsum
+
 end GrantSaving
 
 end
@@ -219,3 +253,5 @@ end
 #print axioms GrantSaving.joint_floor
 #print axioms GrantSaving.stationary_exists
 #print axioms GrantSaving.stationary_floor_pos
+#print axioms GrantSaving.stationary_exists_witness
+#print axioms GrantSaving.stationary_exists_NEGATIVE

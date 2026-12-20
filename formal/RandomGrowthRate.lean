@@ -342,7 +342,7 @@ savings step); the normalised gap does not tend to `0`. -/
 theorem rate_gap_hstep_drop_NEGATIVE :
     Bounds (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
         (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) 0 1 1 ∧
-      (∀ n k, 0 < Real.exp (n : ℝ)) ∧
+      (∀ (n : ℕ) (_k : Fin 1), 0 < Real.exp (n : ℝ)) ∧
       (∀ h : Fin 1, (1 : ℝ) / 1
         ≤ sh (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) 0 h) ∧
       ¬ (∀ (n : ℕ) (k : Fin 1), Real.exp ((n + 1 : ℕ) : ℝ)
@@ -361,7 +361,7 @@ theorem rate_gap_hstep_drop_NEGATIVE :
       (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) 0 1 1 :=
     ⟨fun a h => le_refl 0, fun a h => le_refl 0, one_pos, fun a h => le_refl 1,
       fun a => by simp⟩
-  refine ⟨hb, fun n k => Real.exp_pos _, fun h => by simp [sh, tot], ?_, ?_⟩
+  refine ⟨hb, fun n _k => Real.exp_pos _, fun h => by simp [sh, tot], ?_, ?_⟩
   · intro hstep
     have h0 := hstep 0 0
     simp only [Fin.sum_univ_one] at h0

@@ -577,11 +577,11 @@ backward limit is stationary. -/
 theorem stationary_witness :
     (Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
         (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ) ![3 / 4, 1 / 4])
+          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ (Set.univ : Set Unit)) ![3 / 4, 1 / 4])
       = ((Measure.dirac ()).prod
           ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
             (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ)
+              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ (Set.univ : Set Unit))
               ![3 / 4, 1 / 4]))).map
           (LetacGeneral.Ψ (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
             (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1))) := by
@@ -594,8 +594,8 @@ theorem stationary_witness :
   have hgood : Good Set.univ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 :=
     fun _ _ h => ⟨⟨0, by norm_num, by fin_cases h <;> norm_num⟩,
       ⟨0, by norm_num, by fin_cases h <;> norm_num⟩⟩
-  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
-      ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
+  have hΦ : ∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 (![1, 1] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ) :=
     fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
   have hx0 : ![3 / 4, 1 / 4] ∈ Sx :=
     ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
@@ -615,17 +615,17 @@ theorem stationary_hp_drop_NEGATIVE :
       0 < (1 : ℝ) ∧
       Good ∅ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 ∧
       MeasurableSet (∅ : Set Unit) ∧
-      (∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
-        ShareDynamics.next p.2 ![1, 1] ![1, 1]) ∧
+      (∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+        ShareDynamics.next p.2 (![1, 1] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ)) ∧
       ![3 / 4, 1 / 4] ∈ Sx ∧
       ¬ (Measure.dirac () (∅ : Set Unit) ≠ 0) ∧
       ¬ ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
           (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-            (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅) ![3 / 4, 1 / 4])
+            (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ (∅ : Set Unit)) ![3 / 4, 1 / 4])
         = ((Measure.dirac ()).prod
             ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
               (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-                (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅)
+                (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ (∅ : Set Unit))
                 ![3 / 4, 1 / 4]))).map
             (LetacGeneral.Ψ (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
               (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)))) := by
@@ -635,8 +635,8 @@ theorem stationary_hp_drop_NEGATIVE :
       fun _ _ h => by fin_cases h <;> norm_num,
       fun _ _ h => by fin_cases h <;> norm_num,
       fun _ _ => by norm_num [Fin.sum_univ_two]⟩
-  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
-      ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
+  have hΦ : ∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 (![1, 1] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ) :=
     fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
   refine ⟨gb, by norm_num, fun _ hb => absurd hb (Set.not_mem_empty _),
     MeasurableSet.empty, hΦ,
@@ -644,7 +644,7 @@ theorem stationary_hp_drop_NEGATIVE :
     by simp, ?_⟩
   intro heq
   have hZl : LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅) ![3 / 4, 1 / 4]
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ (∅ : Set Unit)) ![3 / 4, 1 / 4]
       = fun _ => ![3 / 4, 1 / 4] := by
     funext ω
     unfold LetacAe.Zl

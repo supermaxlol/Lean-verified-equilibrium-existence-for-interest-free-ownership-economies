@@ -143,8 +143,8 @@ witness, but with threshold `ε = 3`: `hx`, `hx1`, `he`, `hgmin`, `hg`,
 `hs : ε ≤ e s h` of `gap_floor` is dropped, since `e 0 0 = 1 < 3`. The
 conclusion fails at `i = 0`: it would require `3 / 4 ≤ 1 / 2`. -/
 theorem gap_floor_hs_drop_NEGATIVE :
-    (∀ (t : ℕ) (h : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
-      (∀ t : ℕ, ∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1) ∧
+    (∀ (_t : ℕ) (h : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ _t : ℕ, ∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1) ∧
       (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
       0 < (1 : ℝ) ∧
       (∀ (t : ℕ) (h : Fin 2), (1 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
@@ -152,7 +152,7 @@ theorem gap_floor_hs_drop_NEGATIVE :
           ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k ≤ 4) ∧
       (1 : ℝ) ≤ 4 ∧
       0 < (3 : ℝ) ∧
-      (∀ t : ℕ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) =
+      (∀ _t : ℕ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) =
           next (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun _ => 1) (fun _ => 1)) ∧
       ¬ (3 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 0 0 ∧
       ¬ ∀ i : ℕ, (3 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by

@@ -148,6 +148,39 @@ theorem today_prefers_lo_iff [Nonempty I] (γ lo r : ℝ) (δ : ℕ → ℝ) (T 
       mul_neg_of_neg_of_pos (by linarith) hk
     linarith
 
+/-- Concrete witness for `today_prefers_one_iff`, applied by name at
+`γ = 1`, `lo = 0`, future rule `r = 0`, discount `δ = fun _ => 1`,
+horizon `T = 1` and shares `1 / 4` and `3 / 4`: the household above
+the equal share strictly prefers voting `1` today exactly when it is
+above `1 / 2`. -/
+theorem today_prefers_one_witness :
+    fwdValue 1 (fun _ : ℕ => (1 : ℝ)) 1 (switch 0 0)
+        (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true
+      < fwdValue 1 (fun _ : ℕ => (1 : ℝ)) 1 (switch 1 0)
+        (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true
+      ↔ 1 / (Fintype.card Bool : ℝ)
+        < (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true :=
+  today_prefers_one_iff 1 0 0 (fun _ : ℕ => (1 : ℝ)) 1
+    (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) one_pos (by norm_num)
+    le_rfl (fun _ : ℕ => zero_le_one) 0 (by norm_num) one_pos true
+
+/-- NEGATIVE for `today_prefers_one_iff`, dropping the single named
+hypothesis `hlo1` (`lo < 1`). The model is the witness model with
+`lo = 1` in place of `lo = 0`; every other parameter and hypothesis
+is unchanged. The conclusion is false: voting `lo` today is then
+voting `1` today, so there is no strict preference, although the
+household is above the equal share. -/
+theorem today_prefers_one_NEGATIVE :
+    ¬ (fwdValue 1 (fun _ : ℕ => (1 : ℝ)) 1 (switch 1 0)
+        (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true
+      < fwdValue 1 (fun _ : ℕ => (1 : ℝ)) 1 (switch 1 0)
+        (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true
+      ↔ 1 / (Fintype.card Bool : ℝ)
+        < (fun b : Bool => if b then (3 / 4 : ℝ) else 1 / 4) true) := by
+  intro h
+  have hlt := h.2 (by norm_num [Fintype.card_bool])
+  exact lt_irrefl _ hlt
+
 end SincereVoting
 
 end
@@ -158,3 +191,5 @@ end
 #print axioms SincereVoting.today_gap
 #print axioms SincereVoting.today_prefers_one_iff
 #print axioms SincereVoting.today_prefers_lo_iff
+#print axioms SincereVoting.today_prefers_one_witness
+#print axioms SincereVoting.today_prefers_one_NEGATIVE

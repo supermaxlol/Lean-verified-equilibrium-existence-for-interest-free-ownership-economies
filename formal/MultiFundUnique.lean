@@ -156,26 +156,26 @@ and one fund with `δ = 1`, `y = 1`, `w = 3` and zero inflow `n = 0`
 fulfilled return vector conclusion. -/
 theorem multi_fund_unique_witness :
     ∃ R : Unit → ℝ, ((∀ f, 1 ≤ R f) ∧
-      (∀ f, (R f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R f =
+      (∀ f, (R f - 1) * Sf (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) R f =
         (fun _ : Unit => (0 : ℝ)) f) ∧
       (∀ h τ, (∀ f, 0 ≤ τ f) → ∑ f, τ f < (fun _ : Unit => (3 : ℝ)) h →
-        U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+        U ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
             ((fun _ : Unit => (3 : ℝ)) h) R τ ≤
-          U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+          U ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
             ((fun _ : Unit => (3 : ℝ)) h) R
-            (tau ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            (tau ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
               ((fun _ : Unit => (3 : ℝ)) h) R))) ∧
       ∀ R' : Unit → ℝ, (∀ f, 1 ≤ R' f) →
-        (∀ f, (R' f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R' f =
+        (∀ f, (R' f - 1) * Sf (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) R' f =
           (fun _ : Unit => (0 : ℝ)) f) → R' = R := by
-  refine multi_fund_unique (δ := fun _ _ => 1) (y := fun _ _ => 1)
-    (w := fun _ => 3) (n := fun _ => 0) (fun _ _ => by norm_num)
+  refine multi_fund_unique (H := Unit) (F := Unit) (δ := fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (y := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (w := fun _ : Unit => (3 : ℝ)) (n := fun _ : Unit => (0 : ℝ)) (fun _ _ => by norm_num)
     (fun _ _ => by norm_num) (fun _ => by norm_num) ?_ (fun _ => le_rfl) ?_
   · intro _h _f
     simp only [Finset.univ_unique, Finset.sum_singleton]
     norm_num
   · intro f
-    have hm : m (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (3 : ℝ)) f
+    have hm : m (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) f
         = 1 / 2 := by
       simp only [m, Finset.univ_unique, Finset.sum_singleton]
       norm_num
@@ -190,22 +190,22 @@ conclusion is then false: at any `R ≥ 1` contributions are
 `Sf R = 3 / 2 - 1 / (2 * R ()) > 0`, so `(R () - 1) * Sf R ≥ 0 ≠ -1`. -/
 theorem multi_fund_unique_NEGATIVE :
     ¬ ∃ R : Unit → ℝ, ((∀ f, 1 ≤ R f) ∧
-      (∀ f, (R f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R f =
+      (∀ f, (R f - 1) * Sf (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) R f =
         (fun _ : Unit => (-1 : ℝ)) f) ∧
       (∀ h τ, (∀ f, 0 ≤ τ f) → ∑ f, τ f < (fun _ : Unit => (3 : ℝ)) h →
-        U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+        U ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
             ((fun _ : Unit => (3 : ℝ)) h) R τ ≤
-          U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+          U ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
             ((fun _ : Unit => (3 : ℝ)) h) R
-            (tau ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            (tau ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
               ((fun _ : Unit => (3 : ℝ)) h) R))) ∧
       ∀ R' : Unit → ℝ, (∀ f, 1 ≤ R' f) →
-        (∀ f, (R' f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R' f =
+        (∀ f, (R' f - 1) * Sf (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) R' f =
           (fun _ : Unit => (-1 : ℝ)) f) → R' = R := by
   rintro ⟨R, ⟨hR, hfix, _hopt⟩, _huniq⟩
   have hR1 : (1 : ℝ) ≤ R () := hR ()
   have hR0 : R () ≠ 0 := ne_of_gt (by linarith)
-  have hSf : Sf (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (3 : ℝ)) R ()
+  have hSf : Sf (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) R ()
       = 3 / 2 - 1 / (2 * R ()) := by
     unfold Sf tau tot
     simp only [Finset.univ_unique, Finset.sum_singleton]

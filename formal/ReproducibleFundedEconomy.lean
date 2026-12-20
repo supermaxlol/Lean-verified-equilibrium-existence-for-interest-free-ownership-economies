@@ -161,9 +161,143 @@ theorem joined_economy (E : PFClosedEconomy I J G T) (F : Fund I)
     fun v hv => HawkinsSimon.price_unique hA hv,
     fun c hc => SelfReproduction.leontief_solution hA0 hP hc⟩
 
+/-- Concrete closed economy for the `joined_economy` witness.
+It is the Stage 874 witness economy with input coefficient `1 / 2`
+in place of `1`, so the technology is productive.
+One household, one enterprise, one good, horizon `T = 1`,
+zero endowments, founding stake `1`, tradable float `1 / 2`,
+enterprise output between `0` and `1` at every date. -/
+noncomputable def joinedWitnessEconomy : PFClosedEconomy (Fin 1) (Fin 1) (Fin 1) 1 where
+  U := fun _ c => c 0 0 + c 1 0
+  U_cont := fun _ => by fun_prop
+  U_qc := fun _ r x hx y hy a b ha hb hab => by
+    have hx' : r ≤ x 0 0 + x 1 0 := hx
+    have hy' : r ≤ y 0 0 + y 1 0 := hy
+    have h1 := mul_le_mul_of_nonneg_left hx' ha
+    have h2 := mul_le_mul_of_nonneg_left hy' hb
+    have h3 : a * r + b * r = r := by rw [← add_mul, hab, one_mul]
+    show r ≤ (a • x + b • y) 0 0 + (a • x + b • y) 1 0
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    linarith
+  ω := fun _ _ _ => 0
+  ω_nonneg := fun _ _ _ => le_rfl
+  θ₀ := fun _ _ => 1
+  θ₀_pos := fun _ _ => one_pos
+  θ₀_sum := fun _ => by simp
+  A := fun _ _ : Fin 1 => (1 / 2 : ℝ)
+  A_nonneg := fun _ _ => by norm_num
+  μ := 1 / 2
+  μ_pos := by norm_num
+  μ_lt_one := by norm_num
+  Y := fun _ _ => Set.Icc 0 (fun _ => 1)
+  Y_compact := fun _ _ => isCompact_Icc
+  Y_convex := fun _ _ => convex_Icc 0 (fun _ => 1)
+  Y_zero := fun _ _ => ⟨le_rfl, fun _ => zero_le_one⟩
+  Y_nonneg := fun _ _ _ hy g => hy.1 g
+
+/-- Concrete fund for the `joined_economy` witness:
+contribution rate `1 / 2`, evidence share `1`. -/
+def joinedWitnessFund : Fund (Fin 1) where
+  τ := fun _ : Fin 1 => (1 / 2 : ℝ)
+  τ_nonneg := fun _ => by norm_num
+  τ_lt_one := fun _ => by norm_num
+  σ := fun _ : Fin 1 => (1 : ℝ)
+  σ_nonneg := fun _ => zero_le_one
+  σ_sum := by simp
+
+/-- Concrete witness for `joined_economy`, applied by name at
+`joinedWitnessEconomy` and `joinedWitnessFund`.
+Strict quasi-concavity `hss`, survival `hsurv` and productivity
+`hA` of the coefficient `1 / 2` technology are proved inline. -/
+theorem joined_economy_witness :
+    (∃ pv hh y, IsClosedEq (withFundC joinedWitnessEconomy joinedWitnessFund) pv hh y ∧
+      (∀ i t, (withFundC joinedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
+        (1 - joinedWitnessFund.τ i) * joinedWitnessEconomy.wealth i pv (hh, y) t +
+          joinedWitnessFund.σ i *
+            ∑ k, joinedWitnessFund.τ k * joinedWitnessEconomy.wealth k pv (hh, y) t) ∧
+      (∀ t, ∑ i, (withFundC joinedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
+        ∑ i, joinedWitnessEconomy.wealth i pv (hh, y) t)) ∧
+    (IsUnit (1 - (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ)) ∧
+      ∀ g j, 0 ≤ (1 - (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ))⁻¹ g j) ∧
+    (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
+      ∃! x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        x = (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) *ᵥ x + c) ∧
+    (∀ v : Fin 1 → ℝ, (∀ g, 0 ≤ v g) →
+      ∃! p : Fin 1 → ℝ, (∀ g, 0 ≤ p g) ∧
+        p = p ᵥ* (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) + v) ∧
+    (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
+      ∃ x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = SelfReproduction.mulVec joinedWitnessEconomy.A x g + c g) := by
+  have hss : ∀ (i : Fin 1) (c c' : Fin (1 + 1) → Fin 1 → ℝ),
+      joinedWitnessEconomy.U i c < joinedWitnessEconomy.U i c' →
+      ∀ α : ℝ, 0 < α → α < 1 →
+        joinedWitnessEconomy.U i c
+          < joinedWitnessEconomy.U i ((1 - α) • c + α • c') := by
+    intro i c c' h α hα0 _hα1
+    have h' : c 0 0 + c 1 0 < c' 0 0 + c' 1 0 := by
+      dsimp only [joinedWitnessEconomy] at h
+      exact h
+    dsimp only [joinedWitnessEconomy]
+    show c 0 0 + c 1 0 < ((1 - α) • c + α • c') 0 0 + ((1 - α) • c + α • c') 1 0
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    nlinarith [mul_pos hα0 (sub_pos.mpr h')]
+  have hsurv : ∀ t, ∃ j, ∃ y' ∈ joinedWitnessEconomy.Y t j, ∀ g, 0 < y' g :=
+    fun _ => ⟨0, fun _ : Fin 1 => 1, by simp [joinedWitnessEconomy, Pi.le_def],
+      fun _ => one_pos⟩
+  have hA : HawkinsSimon.Productive
+      (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) := by
+    refine ⟨?_, fun _ : Fin 1 => 1, fun _ => one_pos, ?_⟩
+    · intro i j
+      show (0 : ℝ) ≤ 1 / 2
+      norm_num
+    · intro i
+      simp only [Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_one]
+      show (1 / 2 : ℝ) * 1 < 1
+      norm_num
+  exact joined_economy joinedWitnessEconomy joinedWitnessFund hss hsurv hA
+
+/-- NEGATIVE for `joined_economy`, dropping the single named
+hypothesis `hA` (productivity of `E.A`).
+The model is the witness model with input coefficient `1` in place
+of `1 / 2`, namely `closedWitnessEconomy`, with the same fund;
+`hss` and `hsurv` still hold there, as in Stage 874.
+The joined conclusion is false: its reproduction component at unit
+net demand would need a stock `x` with `x 0 = x 0 + 1`. -/
+theorem joined_economy_NEGATIVE :
+    ¬ ((∃ pv hh y, IsClosedEq (withFundC closedWitnessEconomy joinedWitnessFund) pv hh y ∧
+      (∀ i t, (withFundC closedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
+        (1 - joinedWitnessFund.τ i) * closedWitnessEconomy.wealth i pv (hh, y) t +
+          joinedWitnessFund.σ i *
+            ∑ k, joinedWitnessFund.τ k * closedWitnessEconomy.wealth k pv (hh, y) t) ∧
+      (∀ t, ∑ i, (withFundC closedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
+        ∑ i, closedWitnessEconomy.wealth i pv (hh, y) t)) ∧
+    (IsUnit (1 - (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ)) ∧
+      ∀ g j, 0 ≤ (1 - (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ))⁻¹ g j) ∧
+    (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
+      ∃! x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        x = (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) *ᵥ x + c) ∧
+    (∀ v : Fin 1 → ℝ, (∀ g, 0 ≤ v g) →
+      ∃! p : Fin 1 → ℝ, (∀ g, 0 ≤ p g) ∧
+        p = p ᵥ* (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) + v) ∧
+    (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
+      ∃ x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = SelfReproduction.mulVec closedWitnessEconomy.A x g + c g)) := by
+  intro h
+  obtain ⟨x, _hx0, hx⟩ :=
+    h.2.2.2.2 (fun _ : Fin 1 => 1) (fun _ => zero_le_one)
+  have h0 := hx 0
+  have hsum : SelfReproduction.mulVec closedWitnessEconomy.A x 0 = x 0 := by
+    simp only [SelfReproduction.mulVec, Fin.sum_univ_one]
+    show (1 : ℝ) * x 0 = x 0
+    exact one_mul (x 0)
+  rw [hsum] at h0
+  linarith
+
 #print axioms ReproducibleFundedEconomy.fund_wealth
 #print axioms ReproducibleFundedEconomy.fund_balancedC
 #print axioms ReproducibleFundedEconomy.productive_bridge
 #print axioms ReproducibleFundedEconomy.joined_economy
+#print axioms ReproducibleFundedEconomy.joined_economy_witness
+#print axioms ReproducibleFundedEconomy.joined_economy_NEGATIVE
 
 end ReproducibleFundedEconomy

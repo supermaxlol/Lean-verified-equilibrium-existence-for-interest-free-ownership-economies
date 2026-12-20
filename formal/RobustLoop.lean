@@ -143,7 +143,7 @@ conclusion fails: any first step gives next holdings
 `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`. -/
 theorem rpath_exists_unique_hd1_drop_NEGATIVE :
     ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
-    ¬ (∀ s j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ (∀ _s _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
       (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
         ∀ t, RStep (fun _ => Finset.univ) (fun _ _ => menuUnitSetup) (fun _ _ => False)
@@ -166,7 +166,7 @@ theorem rpath_exists_unique_hd1_drop_NEGATIVE :
     rw [hExt]
     show EndogenousMenu.ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
     unfold EndogenousMenu.ext
-    exact dif_pos (Finset.mem_univ 0)
+    exact dite_eq_left (Finset.mem_univ 0)
   have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _

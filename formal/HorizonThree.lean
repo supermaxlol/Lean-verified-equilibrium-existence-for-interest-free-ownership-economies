@@ -452,18 +452,21 @@ theorem phi_NEGATIVE_left :
   have hT0' : (9 + Real.sqrt 2 * 4) ≠ 0 := by positivity
   have hT1 : (8 + 4 * Real.sqrt 2) ≠ 0 := by positivity
   have hT1' : (8 + Real.sqrt 2 * 4) ≠ 0 := by positivity
+  have hsqrt' : (6 + Real.sqrt 2 * 4) ^ ((1 : ℝ) / 2) = 2 + Real.sqrt 2 := by
+    rw [show (6 : ℝ) + Real.sqrt 2 * 4 = 6 + 4 * Real.sqrt 2 by ring]
+    exact hsqrt
   funext i
   fin_cases i
   · unfold Φ; norm_num
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
-      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; rw [hsqrt']; linarith [hs2]
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
-      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; rw [hsqrt']; linarith [hs2]
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
-      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; rw [hsqrt']; linarith [hs2]
 
 /-- A second zero in the NEGATIVE below:
 `x = ![1, 1 / 16, (3 - 2√2) / 32, (3 - 2√2) / 32]`, at `p = 1 / 2` and
@@ -492,18 +495,29 @@ theorem phi_NEGATIVE_right :
   have hT0 : (5 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   have hT1 : (1 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   have hT2 : (3 / 16 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
+  have hsqrt2' : (3 / 32 + -(Real.sqrt 2 * (1 / 16))) ^ ((1 : ℝ) / 2) =
+      (2 - Real.sqrt 2) / 8 := by
+    rw [show (3 : ℝ) / 32 + -(Real.sqrt 2 * (1 / 16)) =
+      (3 - 2 * Real.sqrt 2) / 32 by ring]
+    exact hsqrt2
+  have h640 : (640 - Real.sqrt 2 * 64) ≠ 0 := ne_of_gt (by linarith)
+  have h128 : (128 - Real.sqrt 2 * 64) ≠ 0 := ne_of_gt (by linarith)
+  have h3 : (3 - Real.sqrt 2 * 2) ≠ 0 := ne_of_gt (by linarith)
   funext i
   fin_cases i
   · unfold Φ; norm_num
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
-      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT1, hT2]; ring_nf; rw [hsqrt1];
+      field_simp [h640]; linarith [hs2, hs3, hs4]
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
-      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT1, hT2]; ring_nf; rw [hsqrt2'];
+      field_simp [h640, h128]; linarith [hs2, hs3, hs4]
   · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
-      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
-      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ];
+      field_simp [hT0, hT1, hT2]; ring_nf; rw [hsqrt2'];
+      field_simp [h640, h128, h3]; linarith [hs2, hs3, hs4]
 
 /-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
 dropped and `p = 1 / 2`; `hB`, `hπ`, `hπp`, `hn` and `hē` are
@@ -530,7 +544,7 @@ theorem unique_N3_hp_drop_NEGATIVE :
     fun j _ => one_pos, zero_le_one, by norm_num, fun h => ?_⟩
   have heq := h 1 zero_le_one le_rfl ![1, 6 + 4 * Real.sqrt 2, 1, 1]
     ![1, 1 / 16, (3 - 2 * Real.sqrt 2) / 32, (3 - 2 * Real.sqrt 2) / 32]
-    (fun i => by fin_cases i <;> norm_num <;> linarith [Real.sqrt_nonneg (2 : ℝ)])
+    (fun i => by fin_cases i <;> norm_num; linarith [Real.sqrt_nonneg (2 : ℝ)])
     (fun i => by fin_cases i <;> norm_num <;> linarith)
     phi_NEGATIVE_left phi_NEGATIVE_right
   have h1 := congrFun heq 1

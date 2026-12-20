@@ -76,9 +76,37 @@ theorem golden_unique (α A β K : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 <
   unfold kstar
   rw [e, Real.rpow_neg hx.le]
 
+/-- Concrete witness for `golden_rule`, applied by name at `α = 1 / 2`,
+`A = 2` and `β = 1 / 2`: here `kstar (1 / 2) 2 (1 / 2) = 1`, the
+marginal product there is `1`, and `β * (1 + mpk) = 1`. -/
+theorem golden_rule_witness :
+    (1 / 2 : ℝ) * (1 + mpk (1 / 2) 2 (kstar (1 / 2) 2 (1 / 2))) = 1 :=
+  golden_rule (1 / 2) 2 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `golden_rule`, dropping the single named hypothesis
+`hA` (`0 < A`) in the same model with `A = 0` in place of `A = 2`;
+`hα`, `hα1`, `hβ` and `hβ1` still hold. With no production the
+marginal product is `0`, the gross return is `1`, and
+`β * (1 + mpk) = 1 / 2 ≠ 1`. -/
+theorem golden_rule_NEGATIVE :
+    ¬ (1 / 2 : ℝ) * (1 + mpk (1 / 2) 0 (kstar (1 / 2) 0 (1 / 2))) = 1 := by
+  have hk : kstar (1 / 2 : ℝ) 0 (1 / 2) = 0 := by
+    unfold kstar
+    rw [show ((1 / 2 : ℝ) * 0 * (1 / 2) / (1 - 1 / 2)) = 0 by norm_num]
+    exact Real.zero_rpow (by norm_num)
+  have hm : mpk (1 / 2 : ℝ) 0 (kstar (1 / 2) 0 (1 / 2)) = 0 := by
+    rw [hk]
+    unfold mpk
+    norm_num
+  rw [hm]
+  norm_num
+
 end ModifiedGoldenRule
 
 #print axioms ModifiedGoldenRule.kstar_pos
 #print axioms ModifiedGoldenRule.mpk_pos
 #print axioms ModifiedGoldenRule.golden_rule
 #print axioms ModifiedGoldenRule.golden_unique
+#print axioms ModifiedGoldenRule.golden_rule_witness
+#print axioms ModifiedGoldenRule.golden_rule_NEGATIVE

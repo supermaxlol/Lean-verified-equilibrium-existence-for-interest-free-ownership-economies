@@ -289,7 +289,7 @@ theorem rpath_exists_unique_hd1_drop_NEGATIVE :
     (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
     Ok (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)), 1) :
       St (Fin 1) (Fin 1)) ∧
-    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → St (Fin 1) (Fin 1),
       (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
         ∀ t, RStep (fun _ => unitSetup) (fun _ => 2) (1 / 2)

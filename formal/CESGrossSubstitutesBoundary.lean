@@ -479,6 +479,47 @@ theorem ces_below_one_three_equilibria :
 
 end SharpThresholdBelowOne
 
+/-- Witness (Stage 870): `cesExcess_grossSub_of_ge_one` applied by name at
+`I = Unit`, `S = Bool`, `ω = fun _ _ => 1`, `α = fun _ _ => 1`,
+`σ = fun _ => 1` (the Cobb--Douglas boundary `σ = 1`): aggregate CES
+excess demand has strict gross substitutes. -/
+theorem cesExcess_grossSub_of_ge_one_witness :
+    GrossSubstitutes.GrossSub
+      (cesExcess (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+        (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))) :=
+  cesExcess_grossSub_of_ge_one (fun _ _ => one_pos) (fun _ _ => one_pos)
+    (fun _ => le_refl 1)
+
+/-- NEGATIVE (Stage 870): the same 1-household, 2-good model
+(`α = fun _ _ => 1`, `σ = fun _ => 1`, with `hα` and `hσ` retained),
+dropping the single named hypothesis `hω : ∀ i s, 0 < ω i s` by taking
+`ω = fun _ _ => -1`. Gross substitutes then fails at
+`p = fun _ => 1`, `q = fun b => if b then 2 else 1`, `k = false`:
+excess demand falls from `0` to `-1 / 2`. -/
+theorem cesExcess_grossSub_of_ge_one_NEGATIVE :
+    (∀ (i : Unit) (s : Bool), 0 < (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) i s) ∧
+      (∀ i : Unit, 1 ≤ (fun _ : Unit => (1 : ℝ)) i) ∧
+      ¬ GrossSubstitutes.GrossSub
+        (cesExcess (fun (_ : Unit) (_ : Bool) => (-1 : ℝ))
+          (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))) := by
+  have hpq : ∀ b : Bool, (fun _ : Bool => (1 : ℝ)) b ≤
+      (fun b : Bool => if b then (2 : ℝ) else 1) b := by
+    intro b
+    cases b
+    · norm_num
+    · norm_num
+  have hne : (fun _ : Bool => (1 : ℝ)) ≠ (fun b : Bool => if b then (2 : ℝ) else 1) := by
+    intro heq
+    have htrue := congrFun heq true
+    norm_num at htrue
+  refine ⟨fun _ _ => one_pos, fun _ => le_refl 1, fun hgs => ?_⟩
+  have h := hgs (fun _ : Bool => (1 : ℝ)) (fun b : Bool => if b then (2 : ℝ) else 1)
+    (fun _ => one_pos) hpq hne false rfl
+  simp only [cesExcess, cesDemand, Finset.univ_unique, Finset.sum_singleton,
+    Fintype.sum_bool, Real.one_rpow, sub_self, Real.rpow_zero, Bool.false_eq_true,
+    ite_true, ite_false] at h
+  norm_num at h
+
 end CESGrossSubstitutesBoundary
 
 #print axioms CESGrossSubstitutesBoundary.cesDemand_optimal
@@ -488,3 +529,5 @@ end CESGrossSubstitutesBoundary
 #print axioms CESGrossSubstitutesBoundary.ces_unique_equilibrium_on_PFin
 #print axioms CESGrossSubstitutesBoundary.ces_below_one_fails_grossSub
 #print axioms CESGrossSubstitutesBoundary.ces_below_one_three_equilibria
+#print axioms CESGrossSubstitutesBoundary.cesExcess_grossSub_of_ge_one_witness
+#print axioms CESGrossSubstitutesBoundary.cesExcess_grossSub_of_ge_one_NEGATIVE

@@ -770,18 +770,18 @@ theorem sequential_equilibrium_NEGATIVE :
           ∀ y' ∈ convexHull ℝ
               ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
                 : Set (Fin 2 × Unit → ℝ)), val p y' ≤ val p (y j)) ∧
-        (∀ i, (∀ s, 0 ≤ x i s) ∧
-          (∀ d, vd p d (x i)
+        (∀ i : Fin 2, (∀ s : Fin 2 × Unit, 0 ≤ x i s) ∧
+          (∀ d : Fin 2, vd p d (x i)
             ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
-              + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) ∧
-          ∀ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) →
-            (∀ d, vd p d x'
+              + ∑ j : Fin 2, (1 / 2 : ℝ) * vd p d (y j)) ∧
+          ∀ x' : Fin 2 × Unit → ℝ, (∀ s : Fin 2 × Unit, 0 ≤ x' s) →
+            (∀ d : Fin 2, vd p d x'
               ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
-                + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) →
+                + ∑ j : Fin 2, (1 / 2 : ℝ) * vd p d (y j)) →
             x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
               ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
-        ∀ s, ∑ i, x i s
-          ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y j s := by
+        ∀ s : Fin 2 × Unit, ∑ i : Fin 2, x i s
+          ≤ ∑ i : Fin 2, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j : Fin 2, y j s := by
   have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
       x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
         < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
@@ -798,7 +798,7 @@ theorem sequential_equilibrium_NEGATIVE :
       ring
     rw [hlin]
     nlinarith [mul_pos ht0 (sub_pos.2 h)]
-  refine ⟨(Set.toFinite _).isCompact_convexHull, convex_convexHull ℝ _,
+  refine ⟨(Set.toFinite _).isCompact_convexHull (𝕜 := ℝ), convex_convexHull ℝ _,
     subset_convexHull ℝ _ (by simp), ?_, by norm_num [Fin.sum_univ_two], hss, ?_⟩
   · intro _j y hy s
     rw [convexHull_pair] at hy
@@ -831,7 +831,7 @@ theorem sequential_equilibrium_NEGATIVE :
         exact hp1 d
       simp only [MaximumTheorem.val, hps, one_mul]
       rw [Fintype.sum_prod_type]
-      norm_num [Fin.sum_univ_two, Fintype.sum_unit]
+      norm_num [Fin.sum_univ_two, Fintype.univ_unit]
     have hyj : ∀ j : Fin 2, y j
         = (fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000) := by
       intro j
@@ -849,7 +849,7 @@ theorem sequential_equilibrium_NEGATIVE :
     have hbud := (hx 0).2.1 0
     rw [hvd, hvd] at hbud
     have hsum : (∑ j : Fin 2, (1 / 2 : ℝ) * vd p 0 (y j)) = -100 := by
-      rw [Fin.sum_univ_two, hyj 0, hyj 1, hvd, hvd]
+      rw [Fin.sum_univ_two, hyj 0, hyj 1, hvd]
       norm_num
     rw [hsum] at hbud
     have hx0 := (hx 0).1 (0, ())

@@ -111,9 +111,114 @@ theorem stationary_ownership {I : Type*} [Fintype I] [DecidableEq I] (β : I →
   · exact constant_grant_hand_to_mouth (β i) R (y i) a (hβ i) (hle i) (hy i) ha hca T
   · exact patient_holder_optimal (β i0) R (y i0) K a (hβ i0) hβ1 h0 hK hc ha hca U hU
 
+
+/-- Concrete witness for `stationary_ownership`, applied by name at two
+households (`Fin 2`), patience `![1 / 2, 1 / 4]`, return `R = 2`,
+grants `![1, 1]`, most patient household `i0 = 0` (so `β i0 * R = 1`),
+and capital `K = 1`: capital clears with household `0` holding it,
+household `1` optimally consumes its grant, and holding is optimal
+for household `0`. -/
+theorem stationary_ownership_witness :
+    (∑ i : Fin 2, (if i = 0 then (1 : ℝ) else 0) = 1) ∧
+    (∀ i : Fin 2, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons 2 (![1, 1] i) (fun _ : ℕ => ![1, 1] i) a t) → ∀ T : ℕ,
+      ∑ t ∈ range (T + 1), ![1 / 2, 1 / 4] i ^ t *
+          Real.log (cons 2 (![1, 1] i) (fun _ : ℕ => ![1, 1] i) a t) ≤
+        ∑ t ∈ range (T + 1), ![1 / 2, 1 / 4] i ^ t * Real.log (![1, 1] i)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons 2 (2 * 1 + ![1, 1] 0) (fun _ : ℕ => ![1, 1] 0) a t) →
+      ∀ U : ℝ,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T,
+        ![1 / 2, 1 / 4] 0 ^ t *
+          Real.log (cons 2 (2 * 1 + ![1, 1] 0) (fun _ : ℕ => ![1, 1] 0) a t))
+        atTop (𝓝 U) →
+      U ≤ (1 - ![1 / 2, 1 / 4] 0)⁻¹ * Real.log ((2 - 1) * 1 + ![1, 1] 0)) := by
+  have hβ : ∀ i : Fin 2, 0 < ![1 / 2, 1 / 4] i := by
+    intro i
+    fin_cases i <;> norm_num
+  have hle : ∀ i : Fin 2, ![1 / 2, 1 / 4] i * 2 ≤ 1 := by
+    intro i
+    fin_cases i <;> norm_num
+  have hy : ∀ i : Fin 2, 0 < ![1, 1] i := by
+    intro i
+    fin_cases i <;> norm_num
+  exact stationary_ownership ![1 / 2, 1 / 4] 2 ![1, 1] 0 1 hβ
+    (by norm_num) (by norm_num) hle hy (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `stationary_ownership`, dropping the single named
+hypothesis `hle` (`∀ i, β i * R ≤ 1`). The model is the witness model
+with household `1`'s patience raised to `2`, so `β 1 * R = 4`; every
+other parameter is unchanged. Household `1` no longer optimally
+consumes its grant: saving `1 / 2` at date `0` and nothing after
+gives utility `log 2 > 0` to date `1`, against `0` hand-to-mouth. -/
+theorem stationary_ownership_NEGATIVE :
+    ¬ ((∑ i : Fin 2, (if i = 0 then (1 : ℝ) else 0) = 1) ∧
+    (∀ i : Fin 2, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons 2 (![1, 1] i) (fun _ : ℕ => ![1, 1] i) a t) → ∀ T : ℕ,
+      ∑ t ∈ range (T + 1), ![1 / 2, 2] i ^ t *
+          Real.log (cons 2 (![1, 1] i) (fun _ : ℕ => ![1, 1] i) a t) ≤
+        ∑ t ∈ range (T + 1), ![1 / 2, 2] i ^ t * Real.log (![1, 1] i)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons 2 (2 * 1 + ![1, 1] 0) (fun _ : ℕ => ![1, 1] 0) a t) →
+      ∀ U : ℝ,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T,
+        ![1 / 2, 2] 0 ^ t *
+          Real.log (cons 2 (2 * 1 + ![1, 1] 0) (fun _ : ℕ => ![1, 1] 0) a t))
+        atTop (𝓝 U) →
+      U ≤ (1 - ![1 / 2, 2] 0)⁻¹ * Real.log ((2 - 1) * 1 + ![1, 1] 0))) := by
+  have ha : ∀ t : ℕ, 0 ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
+    intro t
+    split <;> norm_num
+  have hca : ∀ t : ℕ, 0 < cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
+    intro t
+    cases t with
+    | zero =>
+      rw [cons_zero]
+      norm_num
+    | succ t =>
+      cases t with
+      | zero =>
+        rw [cons_succ]
+        norm_num
+      | succ t =>
+        rw [cons_succ]
+        simp
+  have hcons0 : cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 0 = 1 / 2 := by
+    rw [cons_zero]
+    norm_num
+  have hcons1 : cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 1 = 2 := by
+    show cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+      (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) (0 + 1) = 2
+    rw [cons_succ]
+    norm_num
+  have hsum : ∑ t ∈ range (1 + 1), ![1 / 2, 2] 1 ^ t *
+        Real.log (cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+          (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t)
+      = Real.log (1 / 2) + 2 * Real.log 2 := by
+    norm_num [Finset.sum_range_succ, hcons0, hcons1]
+  have hrhs : ∑ t ∈ range (1 + 1), ![1 / 2, 2] 1 ^ t *
+      Real.log (![1, 1] 1) = 0 := by
+    norm_num [Finset.sum_range_succ]
+  have hlog : Real.log (1 / 2) + 2 * Real.log 2 = Real.log 2 := by
+    rw [show (2 : ℝ) * Real.log 2 = Real.log ((2 : ℝ) ^ 2) by
+      rw [Real.log_pow]
+      norm_num, ← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  intro h
+  have hspec := h.2.1 1 (by decide)
+    (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) ha hca 1
+  rw [hsum, hrhs, hlog] at hspec
+  have hpos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
 end StationaryHolder
 
 #print axioms StationaryHolder.holder_cons
 #print axioms StationaryHolder.patient_holder_optimal
 #print axioms StationaryHolder.stationary_forces_rate
 #print axioms StationaryHolder.stationary_ownership
+#print axioms StationaryHolder.stationary_ownership_witness
+#print axioms StationaryHolder.stationary_ownership_NEGATIVE
