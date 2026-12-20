@@ -116,7 +116,8 @@ alias b17_saving_level_not_growth := BalancedGrowthPath.saving_level_not_growth
 /-- B18 (1023). `δ = 0`: equilibria exist, capital tends to `+∞`, no stationary state. -/
 alias b18_delta_zero := InfiniteBoundary.delta_zero
 
-/-- B19 (1023). `δ = 1`: `γ_t = 0`, and no issuance rate finances positive investment. -/
+/-- B19 (1023). `δ = 1`: no infinite-horizon equilibrium exists, since no issuance
+rate finances positive investment at full depreciation. -/
 alias b19_delta_one := InfiniteBoundary.delta_one
 
 /-- B20 (1023). `λ = 1`, `κ_k < κ_h`, `x_0 h > 0`: `x_t k → 0` in every equilibrium. -/
