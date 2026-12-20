@@ -1,6 +1,6 @@
 # Stage 725 — ValueCoeffDated
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/ValueCoeffDated.lean`](../../formal/ValueCoeffDated.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
@@ -19,3 +19,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 733, 741, 743: Markov reaction: limit theorem (no closed form expected).
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note previously said PROVED; mismatch flagged, no label upgrade).
+`Bseq_mono_witness` applies `Bseq_mono` by name to constant paths `a = 1 / 2`, `a' = 1` at `n = 2`: `Bseq a 2 = 7 / 4 ≤ 3 = Bseq a' 2`.
+`Bseq_mono_without_nonneg_NEGATIVE` drops the named hypothesis `ha` (nonnegativity of `a`) with `a = -2`, `a' = -1`, retaining `haa`; then `Bseq a 2 = 3` is not at most `Bseq a' 2 = 1`.
+Added this round and not yet compiled; the qualified `#print axioms` audits for both new declarations are in the file but their output is not yet in evidence.

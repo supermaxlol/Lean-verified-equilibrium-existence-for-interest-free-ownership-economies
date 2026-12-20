@@ -295,7 +295,7 @@ theorem optimal_ha_drop_NEGATIVE :
             ![![0, 1], ![0, 2]] (fun _ => 1)
           = (1 / 2) * Real.log 1 + (1 / 2) * Real.log 4 := by
         norm_num [U, wealth, price, D, Fin.sum_univ_two]
-      rw [e, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+      rw [e, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow, Real.log_one]
       ring
     rw [hR] at hle
     linarith

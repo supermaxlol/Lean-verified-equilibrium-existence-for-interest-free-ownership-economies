@@ -91,6 +91,90 @@ theorem effort_select [Fintype J] {lo hi : J → ℝ} (hlh : lo ≤ hi) {Φ : (J
       (∃ m ∈ Icc lo hi, Φ m = m ∧ ∀ m' ∈ Icc lo hi, Φ m' = m' → m' ≤ m) :=
   ⟨least_fix hlh hmap hmono, greatest_fix hlh hmap hmono⟩
 
+/-! ## Concrete witness and NEGATIVE for `effort_select`
+
+One project (`J = Fin 1`), box `[1, 2]` (`lo = fun _ => 1`,
+`hi = fun _ => 2`) and the example valuation `Φ2` of (i), whose
+hypotheses `hmap` and `hmono` are `two_consistent_hyp`. The
+witness applies `effort_select` by name and records the two
+distinct consistent values `1` and `2` from `two_consistent`, so
+the least and greatest selections are over a genuinely
+non-unique set. The NEGATIVE keeps the same box and retains
+`hlh` and `hmap`, but takes the valuation
+`fun m _ => if m 0 < 2 then 2 else 1`, which maps the box into
+itself, dropping the named hypothesis `hmono`; it has no
+consistent value at all, so both the least and the greatest
+selection conclusions fail. -/
+
+/-- Non-vacuity witness: `effort_select` applied by name to
+`Φ2` on `[1, 2]`, with the two distinct consistent values `1`
+and `2` from `two_consistent`. -/
+theorem effort_select_witness :
+    ((∃ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)), Φ2 m = m ∧
+        ∀ m' ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+          Φ2 m' = m' → m ≤ m') ∧
+      (∃ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)), Φ2 m = m ∧
+        ∀ m' ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+          Φ2 m' = m' → m' ≤ m)) ∧
+    Φ2 (fun _ : Fin 1 => (1 : ℝ)) = (fun _ => 1) ∧
+    Φ2 (fun _ : Fin 1 => (2 : ℝ)) = (fun _ => 2) ∧
+    (fun _ : Fin 1 => (1 : ℝ)) ≠ (fun _ => 2) :=
+  ⟨effort_select (J := Fin 1) (lo := fun _ : Fin 1 => (1 : ℝ))
+      (hi := fun _ : Fin 1 => (2 : ℝ)) (Φ := Φ2) (fun j => by norm_num)
+      two_consistent_hyp.2.1 two_consistent_hyp.2.2,
+    (two_consistent (J := Fin 1)).1, (two_consistent (J := Fin 1)).2.1,
+    (two_consistent (J := Fin 1)).2.2⟩
+
+/-- NEGATIVE: the same box `[1, 2]` with valuation
+`fun m _ => if m 0 < 2 then 2 else 1`. `hlh` and `hmap` are
+retained, the named hypothesis `hmono` is dropped, and there is
+no consistent value, so the least and greatest selection
+conclusions fail. -/
+theorem effort_select_hmono_drop_NEGATIVE :
+    ((fun _ : Fin 1 => (1 : ℝ)) ≤ (fun _ : Fin 1 => (2 : ℝ))) ∧
+    (∀ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+      (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m ∈
+        Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))) ∧
+    ¬ (∀ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+        ∀ m' ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)), m ≤ m' →
+          (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m ≤
+            (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m') ∧
+    ¬ ((∃ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+          (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m = m ∧
+          ∀ m' ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+            (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m' = m' →
+            m ≤ m') ∧
+        (∃ m ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+          (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m = m ∧
+          ∀ m' ∈ Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)),
+            (fun m : Fin 1 → ℝ => fun _ : Fin 1 => if m 0 < 2 then (2 : ℝ) else 1) m' = m' →
+            m' ≤ m)) := by
+  refine ⟨fun j => by norm_num, ?_, ?_, ?_⟩
+  · intro m _hm
+    refine ⟨fun j => ?_, fun j => ?_⟩
+    · show (1 : ℝ) ≤ if m 0 < 2 then (2 : ℝ) else 1
+      split_ifs with _hlt
+      · norm_num
+      · norm_num
+    · show (if m 0 < 2 then (2 : ℝ) else 1) ≤ 2
+      split_ifs with _hlt
+      · norm_num
+      · norm_num
+  · intro hmono
+    have hle := hmono (fun _ => (1 : ℝ)) ⟨le_refl _, fun j => by norm_num⟩
+      (fun _ => (2 : ℝ)) ⟨fun j => by norm_num, le_refl _⟩ (fun j => by norm_num)
+    have h0 := hle 0
+    dsimp only at h0
+    rw [if_pos (by norm_num : (1 : ℝ) < 2), if_neg (by norm_num : ¬ (2 : ℝ) < 2)] at h0
+    norm_num at h0
+  · rintro ⟨⟨m, hm, hfix, _hleast⟩, _hgreatest⟩
+    have hm2 : m 0 ≤ 2 := hm.2 0
+    have h0 := congrFun hfix 0
+    dsimp only at h0
+    split_ifs at h0 with hlt
+    · linarith
+    · linarith
+
 end EffortSelect
 
 end
@@ -98,3 +182,5 @@ end
 #print axioms EffortSelect.least_fix
 #print axioms EffortSelect.two_consistent
 #print axioms EffortSelect.effort_select
+#print axioms EffortSelect.effort_select_witness
+#print axioms EffortSelect.effort_select_hmono_drop_NEGATIVE

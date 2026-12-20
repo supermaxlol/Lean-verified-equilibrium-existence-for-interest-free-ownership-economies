@@ -291,17 +291,17 @@ theorem decomposition_witness :
     let P : Set (Fin 2 → ℝ) :=
       {p | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s}
     (∀ p ∈ P, ∀ s, (0 : ℝ) =
-        ∑ k, trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p s) ∧
-    (∀ k, ∀ p ∈ P,
+        ∑ k : Fin 2, trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p s) ∧
+    (∀ k : Fin 2, ∀ p ∈ P,
         dot p (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p) = 0) ∧
-    (∀ k, ∀ p ∈ P, ∀ y, dot p y ≤ 0 →
+    (∀ k : Fin 2, ∀ p ∈ P, ∀ y, dot p y ≤ 0 →
         V P (1 / (1 / 2 : ℝ)) k y ≤
           V P (1 / (1 / 2 : ℝ)) k
             (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p)) ∧
-    (∀ k, Continuous (V P (1 / (1 / 2 : ℝ)) k)) ∧
-    (∀ k y y', (∀ s, y s ≤ y' s) →
+    (∀ k : Fin 2, Continuous (V P (1 / (1 / 2 : ℝ)) k)) ∧
+    (∀ (k : Fin 2) (y y' : Fin 2 → ℝ), (∀ s, y s ≤ y' s) →
         V P (1 / (1 / 2 : ℝ)) k y ≤ V P (1 / (1 / 2 : ℝ)) k y') ∧
-    (∀ k, QuasiconcaveOn ℝ Set.univ (V P (1 / (1 / 2 : ℝ)) k)) := by
+    (∀ k : Fin 2, QuasiconcaveOn ℝ Set.univ (V P (1 / (1 / 2 : ℝ)) k)) := by
   refine decomposition (fun _ _ => 0) (1 / 2) 0 (by norm_num) le_rfl ?_ ?_ ?_
   · refine ⟨![3 / 5, 4 / 5], ?_⟩
     show (dot ![3 / 5, 4 / 5] ![3 / 5, 4 / 5] = 1 ∧
@@ -324,33 +324,33 @@ The conclusion fails: at that `p` and `s = 0` the trades sum to
 theorem decomposition_hW_drop_NEGATIVE :
     {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
         ∀ s, (1 / 2 : ℝ) ≤ p s}.Nonempty ∧
-      (∀ k, ∀ q ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+      (∀ k : Fin 2, ∀ q ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
           ∀ s, (1 / 2 : ℝ) ≤ p s}, |(1 : ℝ)| ≤ 1) ∧
       ¬ (∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
           ∀ s, (1 / 2 : ℝ) ≤ p s}, dot p (fun _ => (1 : ℝ)) = 0) ∧
       ¬ ((∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
             ∀ s, (1 / 2 : ℝ) ≤ p s}, ∀ s, (1 : ℝ) =
-            ∑ k, trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p s) ∧
-        (∀ k, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+            ∑ k : Fin 2, trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p s) ∧
+        (∀ k : Fin 2, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
             ∀ s, (1 / 2 : ℝ) ≤ p s},
             dot p (trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p)
               = 0) ∧
-        (∀ k, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+        (∀ k : Fin 2, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
             ∀ s, (1 / 2 : ℝ) ≤ p s}, ∀ y, dot p y ≤ 0 →
             V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
                 ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y ≤
               V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
                   ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k
                 (trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p)) ∧
-        (∀ k, Continuous (V {p : Fin 2 → ℝ |
+        (∀ k : Fin 2, Continuous (V {p : Fin 2 → ℝ |
             p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s}
             (1 / (1 / 2 : ℝ)) k)) ∧
-        (∀ k y y', (∀ s, y s ≤ y' s) →
+        (∀ (k : Fin 2) (y y' : Fin 2 → ℝ), (∀ s, y s ≤ y' s) →
             V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
                 ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y ≤
               V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
                   ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y') ∧
-        (∀ k, QuasiconcaveOn ℝ Set.univ
+        (∀ k : Fin 2, QuasiconcaveOn ℝ Set.univ
             (V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
                 ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k))) := by
   have hp : ![3 / 5, 4 / 5] ∈ {p : Fin 2 → ℝ |

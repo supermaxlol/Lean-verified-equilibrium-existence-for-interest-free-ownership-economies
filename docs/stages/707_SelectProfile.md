@@ -1,8 +1,8 @@
 # Stage 707 — SelectProfile
 
-Status: PARTIAL
+Status: PROVED
 
-File: [`formal/SelectProfile.lean`](../../formal/SelectProfile.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/SelectProfile.lean`](../../formal/SelectProfile.lean). Axiom audits: 3 qualified `#print axioms` (`SelectProfile.least_foreseen`, `SelectProfile.least_foreseen_witness`, `SelectProfile.least_foreseen_hmono_drop_NEGATIVE`); `evidence/axioms/SelectProfile.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 A selection rule for 684's anticipated vote profile (697 showed it is not unique in general).
 
@@ -32,3 +32,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 756 `LeastFromBottom` (compiled): with fixed weights and favourites that are monotone and continuous from below,
 learning from the bottom by the voted median rises to the least foreseen profile (`least_from_bottom`). With weights that
 react to the profile it can cycle for ever although a foreseen profile exists (`reacting_cycle`, NEGATIVE).
+
+Limits (actual): `least_foreseen` assumes `hw` (weights nonnegative), `hI` (favourites in `[0, 1]` for every anticipation) and `hmono` (favourites monotone in the anticipated profile); weights are fixed by construction (`wc` does not take `τ`), and `fav`/`wc` are supplied. Monotonicity of 524/507 favourites is not proved here and can fail (542, above); weights reacting to the profile and adaptive learning reaching the least profile stay OPEN as above. The file header label is PROVED; this note previously said PARTIAL and is corrected to PROVED to match.
+
+## Witness and NEGATIVE
+
+`least_foreseen_witness`: one project, one holder, constant favourites `1 / 2`, unit weight; `least_foreseen` applied by name. `least_foreseen_hmono_drop_NEGATIVE`: same unit weight with `fav τ = if τ () < 1 / 2 then 1 else 0`; `hw`, `hI` retained, `hmono` dropped, and no profile is foreseen (a foreseen profile would need `fav τ = τ ()`), so the least-foreseen conclusion fails.

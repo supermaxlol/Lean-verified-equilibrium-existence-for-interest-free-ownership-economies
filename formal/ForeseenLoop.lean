@@ -97,6 +97,67 @@ theorem tpath_exists [Nonempty Hh] {P : (J → ℝ) → (J → ℝ) → Setup Sx
   obtain ⟨Pa, ⟨h0, _⟩, ht, hpos, _⟩ := tpath_sel (P := P) hd1 hσ hp0 ω
   exact ⟨Pa, h0, ht, hpos⟩
 
+
+/-! ## Concrete witness and NEGATIVE for `tpath_exists`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant setup family `fun _ _ => unitSetup` (679's unit setup),
+constant favourites `fav = fun _ _ _ _ => 1 / 2` and weights
+`w = fun _ _ _ _ => 1`, depreciation `d = fun _ => 1 / 2`, initial
+savings and installed holdings both `1`, shock sequence
+`fun _ => 0`. The NEGATIVE keeps the same setup family, favourites,
+weights, initial state and shocks, retains `hfav`, `hw`, `hw0`,
+`hI` and `hp0`, but takes `d = fun _ => 2`, dropping the named
+hypothesis `hd1 : ∀ j, d j ≤ 1`; the first step then forces next
+holdings `(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility,
+so no path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `tpath_exists` applied by name to the unit
+setup with constant favourites and weights, depreciation `1 / 2`. -/
+theorem tpath_exists_witness :
+    ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ), Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+      (∀ t, TStep (fun _ _ => unitSetup) (fun _ _ _ _ => 1 / 2) (fun _ _ _ _ => 1)
+        (fun _ => 1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+      ∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j :=
+  tpath_exists (P := fun _ _ => unitSetup) (d := fun _ => 1 / 2)
+    (fav := fun _ _ _ _ => 1 / 2) (w := fun _ _ _ _ => 1)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1))
+    (fun _ => by norm_num) (fun _ _ _ => continuous_const)
+    (fun _ _ _ => continuous_const) (fun _ _ _ _ => zero_le_one)
+    (fun _ _ _ _ => ⟨by norm_num, by norm_num⟩)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit setup, favourites, weights, initial
+state and shocks with depreciation `d = fun _ => 2`. `hfav`, `hw`,
+`hw0`, `hI` and `hp0` are retained, the named hypothesis `hd1` is
+dropped, and the conclusion fails: any first step gives next
+holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem tpath_exists_hd1_drop_NEGATIVE :
+    (∀ (X : Fin 1 → ℝ) (j k : Fin 1), Continuous (fun _ => (1 / 2 : ℝ))) ∧
+    (∀ (X : Fin 1 → ℝ) (j k : Fin 1), Continuous (fun _ => (1 : ℝ))) ∧
+    (∀ (X : Fin 1 → ℝ) (j k : Fin 1) (τ : Fin 1 → ℝ), (0 : ℝ) ≤ 1) ∧
+    (∀ (X : Fin 1 → ℝ) (j k : Fin 1) (τ : Fin 1 → ℝ), (1 / 2 : ℝ) ∈ Icc 0 1) ∧
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+      (∀ t, TStep (fun _ _ => unitSetup) (fun _ _ _ _ => 1 / 2) (fun _ _ _ _ => 1)
+        (fun _ => 2) (Pa t) 0 (Pa (t + 1))) ∧
+      ∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j := by
+  refine ⟨fun _ _ _ => continuous_const, fun _ _ _ => continuous_const,
+    fun _ _ _ _ => zero_le_one, fun _ _ _ _ => ⟨by norm_num, by norm_num⟩,
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
+    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+  obtain ⟨Pa, h0, hstep, hadm⟩ := hP
+  obtain ⟨_τ, _hτ, hPS⟩ := hstep 0
+  obtain ⟨_q, u, e, _hn, hm⟩ := hPS
+  have hm0 : (Pa (0 + 1)).2 0 0 = (1 - 2) * ((Pa 0).2 0 0 + u 0 0) := hm 0 0
+  have hhold : (Pa 0).2 0 0 = 1 := by rw [h0]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2 0 0 := (hadm (0 + 1)).2 0 0
+  linarith
+
 end ForeseenLoop
 
 end
@@ -104,3 +165,5 @@ end
 #print axioms ForeseenLoop.fore_nonempty
 #print axioms ForeseenLoop.tpath_sel
 #print axioms ForeseenLoop.tpath_exists
+#print axioms ForeseenLoop.tpath_exists_witness
+#print axioms ForeseenLoop.tpath_exists_hd1_drop_NEGATIVE

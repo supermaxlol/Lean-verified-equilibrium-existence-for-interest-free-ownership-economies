@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/BeliefVote.lean`](../../formal/BeliefVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 8 linter warnings, not errors).
+File: [`formal/BeliefVote.lean`](../../formal/BeliefVote.lean). Axiom audits: 5 qualified `#print axioms` (`BeliefVote.median_fixed`, `BeliefVote.holder_strict`, `BeliefVote.foreseen_vote`, `BeliefVote.foreseen_vote_witness`, `BeliefVote.foreseen_vote_hw0_drop_NEGATIVE`); `evidence/axioms/BeliefVote.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first three, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Settles:** the voting fixed point in stage 514's open case ("with different beliefs owners disagree, and prices that anticipate a majority vote remain open"). It does not settle all of 514; see the hypothesis below.
 
@@ -37,3 +37,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 646: continuous equilibrium family (uniqueness of the foreseen mixture: see 658/667).
 - Whatever the list does not cover stays OPEN.
+
+Limits (actual): `foreseen_vote` takes as hypotheses a family of design incomes `A k τ`, `B k τ` and vote weights `w k τ` that are continuous in the anticipated mixture `τ`, with positive incomes, nonnegative weights, curvature `δ k > -1`, and designs differing in a believed state for every holder and `τ`. Existence of a price-equilibrium family with these continuity properties is not proved in this stage, uniqueness of the foreseen mixture is not claimed, and the majority-vote unbeaten property of the median rests on stage 494 rather than being part of this theorem's conclusion.
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headline `foreseen_vote`. `foreseen_vote_witness`: one holder (`Fin 1`), one state (`Fin 1`), `δ = 0`, `π = 1`, constant incomes `A = 1`, `B = 2`, weight `w = 1`; headline applied by name. `foreseen_vote_hw0_drop_NEGATIVE`: same holder, state, curvature, belief and incomes, `hdiff` and weight continuity retained, named hypothesis `hw0` dropped via `w = -1`; for every favourite and `τ` one median inequality reads `-1 ≤ -2`, so the conclusion fails. The singleton model checks non-vacuity of `foreseen_vote` and the necessity of `hw0`; with constant incomes/weights it does not exercise the continuity-in-`τ` input that is the stage's remaining hypothesis.

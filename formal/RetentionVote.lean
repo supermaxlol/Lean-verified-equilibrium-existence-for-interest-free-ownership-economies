@@ -106,9 +106,124 @@ theorem voted_path {Sx J Hh Ξ : Type*} [Fintype Sx] [Fintype J] [Fintype Hh] [N
   nmpath_exists_unique hd1 (fun p ξ s => (rmed_mem (hw p ξ s) (ht p ξ s)).1)
     (fun p ξ s => (rmed_mem (hw p ξ s) (ht p ξ s)).2) hr0 hr1 hp0 ξ σ
 
+/-! ## Concrete witness and NEGATIVE for `voted_path`
+
+One state, one project, one household, one shock, one voter
+(`Fin 1` throughout), menu `Av = fun _ => Finset.univ` with 682's
+`menuUnitSetup` on the menu type, operating cost `oc = 0`,
+outside share `ω = 1 / 2`, no failure (`F = fun _ _ => False`),
+depreciation `dS = fun _ _ => 1 / 2`, learning rate
+`lr = fun _ => 1 / 2`, vote weight `wv = fun _ _ _ _ => 1` and
+ideal rate `tv = fun _ _ _ _ => 1 / 2`, so the retention rule is
+the voted median of the single ideal rate `1 / 2`. Initial
+savings, installed holdings and reserve all `1`, initial
+contract value `8`, shock and state sequences `fun _ => 0`. The
+witness applies `voted_path` by name. The NEGATIVE keeps the
+same menu, setup family, operating cost, outside share, failure
+event, learning rate, vote weight, ideal rate, initial state and
+sequences, retains `hr0`, `hr1`, `hw`, `ht` and `hp0`, but takes
+`dS = fun _ _ => 2`, dropping the named hypothesis
+`hd1 : ∀ s j, dS s j ≤ 1`; the first step then forces next
+holdings `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`, contradicting
+admissibility, so no path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `voted_path` applied by name to the
+menu unit setup with a single voter of weight `1` and ideal
+retention rate `1 / 2`. -/
+theorem voted_path_witness :
+    ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+        ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+          (fun _ _ _ _ => (0 : ℝ))
+          (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+          (fun _ _ => False) (fun _ _ => (1 / 2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+          (fun _p _ξ _s => rmed (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)))
+          (Pa t) (0 : Fin 1) (0 : Fin 1) (Pa (t + 1))) ∧
+      (∀ t, MOk (Pa t)) ∧
+      ∀ Qa : ℕ → MSt (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+          ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+            (fun _ _ _ _ => (0 : ℝ))
+            (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+            (fun _ _ => False) (fun _ _ => (1 / 2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+            (fun _p _ξ _s => rmed (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)))
+            (Qa t) (0 : Fin 1) (0 : Fin 1) (Qa (t + 1))) →
+        Qa = Pa :=
+  voted_path (ι := Fin 1) (Sx := Fin 1) (J := Fin 1) (Hh := Fin 1) (Ξ := Fin 1)
+    (Av := fun _ => Finset.univ) (P := fun _ _ _ => menuUnitSetup)
+    (oc := fun _ _ _ _ => (0 : ℝ))
+    (ω := fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+    (F := fun _ _ => False) (dS := fun _ _ => (1 / 2 : ℝ)) (lr := fun _ => (1 / 2 : ℝ))
+    (wv := fun _ _ _ _ => (1 : ℝ)) (tv := fun _ _ _ _ => (1 / 2 : ℝ))
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)))
+    (fun _ _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ _ _ => zero_le_one)
+    (fun _ _ _ _ => ⟨by norm_num, by norm_num⟩)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one, fun _ => by norm_num⟩
+    (fun _ => (0 : Fin 1)) (fun _ => (0 : Fin 1))
+
+/-- NEGATIVE: the same menu, setup family, operating cost,
+outside share, failure event, learning rate, vote weight, ideal
+rate, initial state and sequences with depreciation
+`dS = fun _ _ => 2`. `hr0`, `hr1`, `hw`, `ht` and `hp0` are
+retained, the named hypothesis `hd1` is dropped, and the
+conclusion fails: any first step gives next holdings
+`(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`. -/
+theorem voted_path_hd1_drop_NEGATIVE :
+    (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧ (∀ _j : Fin 1, (1 / 2 : ℝ) < 1) ∧
+    (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s _k : Fin 1, (0 : ℝ) ≤ 1) ∧
+    (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s _k : Fin 1, (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1) ∧
+    MOk ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+    ¬ (∀ _s _j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+        ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+          (fun _ _ _ _ => (0 : ℝ))
+          (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+          (fun _ _ => False) (fun _ _ => (2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+          (fun _p _ξ _s => rmed (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)))
+          (Pa t) (0 : Fin 1) (0 : Fin 1) (Pa (t + 1))) ∧
+      (∀ t, MOk (Pa t)) ∧
+      ∀ Qa : ℕ → MSt (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+          ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+            (fun _ _ _ _ => (0 : ℝ))
+            (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+            (fun _ _ => False) (fun _ _ => (2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+            (fun _p _ξ _s => rmed (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)))
+            (Qa t) (0 : Fin 1) (0 : Fin 1) (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num,
+    fun _ _ _ _ => zero_le_one,
+    fun _ _ _ _ => ⟨by norm_num, by norm_num⟩,
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one, fun _ => by norm_num⟩,
+    fun hd1 => by
+      have h0 := hd1 (0 : Fin 1) (0 : Fin 1)
+      norm_num at h0,
+    fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨HA, hk, hH, _hm⟩ := hstep.2 0
+  obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hk
+  have hm0 : HA 0 ⟨0, Finset.mem_univ 0⟩ =
+      (1 - 2) * ((Pa 0).2.1 0 0 + u 0 ⟨0, Finset.mem_univ 0⟩) :=
+    hm 0 ⟨0, Finset.mem_univ 0⟩
+  have hnext : (Pa (0 + 1)).2.1 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
+    rw [hH]
+    show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold ext
+    exact dif_pos (Finset.mem_univ 0)
+  have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _
+  obtain ⟨_hsav, hnn, _hres, _hcon⟩ := hadm (0 + 1)
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := hnn 0 0
+  linarith
+
 end RetentionVote
 
 end
 
 #print axioms RetentionVote.rmed_undefeated
 #print axioms RetentionVote.voted_path
+#print axioms RetentionVote.voted_path_witness
+#print axioms RetentionVote.voted_path_hd1_drop_NEGATIVE

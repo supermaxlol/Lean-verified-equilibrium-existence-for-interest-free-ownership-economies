@@ -303,9 +303,89 @@ theorem equilibrium {B : ι → ℝ} (hB : ∀ k, 0 < B k) {v : ι → J → ℝ
       _ ≤ u v x k / B k * B k := mul_le_mul_of_nonneg_left hbud (div_nonneg (hu k).le (hB k).le)
       _ = u v x k := by field_simp [(hB k).ne']
 
+/-! ## Concrete witness and NEGATIVE for `equilibrium`
+
+One household (`Fin 1`), two issues (`Fin 2`), budget `B = 1`.
+The witness takes values `v = 1` for both issues and applies
+`equilibrium` by name. The NEGATIVE keeps the same household,
+issues and budget, with `hB`, `hv` and `hval` retained, but takes
+`v = 1` on issue `0` and `v = 0` on issue `1`, dropping the named
+hypothesis `hvalued`; the equilibrium price of issue `1` is then
+`0`, so the price-positivity part of the conclusion fails. -/
+
+/-- Non-vacuity witness for `equilibrium` on the model above. -/
+theorem equilibrium_witness :
+    ∃ x : Fin 1 → Fin 2 → ℝ, Feas x ∧ (∀ j, ∑ k, x k j = 1) ∧
+      (∀ j, 0 < q (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 2 => (1 : ℝ)) x j) ∧
+      (∀ k, ∑ j, q (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 2 => (1 : ℝ)) x j * x k j = 1) ∧
+      ∀ k (z : Fin 2 → ℝ), (∀ j, 0 ≤ z j) →
+        ∑ j, q (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 : ℝ)) x j * z j ≤ 1 →
+          ∑ j, (1 : ℝ) * z j ≤
+            u (fun _ : Fin 1 => fun _ : Fin 2 => (1 : ℝ)) x k := by
+  exact equilibrium (B := fun _ : Fin 1 => (1 : ℝ))
+    (v := fun _ : Fin 1 => fun _ : Fin 2 => (1 : ℝ))
+    (fun _ => by norm_num) (fun _ _ => by norm_num)
+    (fun _ => ⟨0, by norm_num⟩) (fun _ => ⟨0, by norm_num⟩)
+
+/-- NEGATIVE for `equilibrium`: same model as the witness except
+issue `1` is valued by nobody, with `hB`, `hv` and `hval` retained
+but the named hypothesis `hvalued` dropped. -/
+theorem equilibrium_hvalued_drop_NEGATIVE :
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+      (∀ k : Fin 1, ∀ j : Fin 2,
+        0 ≤ (fun _ : Fin 1 => fun j : Fin 2 =>
+          if j = 0 then (1 : ℝ) else 0) k j) ∧
+      (∀ k : Fin 1, ∃ j : Fin 2,
+        0 < (fun _ : Fin 1 => fun j : Fin 2 =>
+          if j = 0 then (1 : ℝ) else 0) k j) ∧
+      ¬ (∀ j : Fin 2, ∃ k : Fin 1,
+          0 < (fun _ : Fin 1 => fun j : Fin 2 =>
+            if j = 0 then (1 : ℝ) else 0) k j) ∧
+      ¬ ∃ x : Fin 1 → Fin 2 → ℝ, Feas x ∧ (∀ j, ∑ k, x k j = 1) ∧
+          (∀ j, 0 < q (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => fun j : Fin 2 =>
+              if j = 0 then (1 : ℝ) else 0) x j) ∧
+          (∀ k, ∑ j, q (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => fun j : Fin 2 =>
+              if j = 0 then (1 : ℝ) else 0) x j * x k j = 1) ∧
+          ∀ k (z : Fin 2 → ℝ), (∀ j, 0 ≤ z j) →
+            ∑ j, q (fun _ : Fin 1 => (1 : ℝ))
+                (fun _ : Fin 1 => fun j : Fin 2 =>
+                  if j = 0 then (1 : ℝ) else 0) x j * z j ≤ 1 →
+              ∑ j, (if j = 0 then (1 : ℝ) else 0) * z j ≤
+                u (fun _ : Fin 1 => fun j : Fin 2 =>
+                  if j = 0 then (1 : ℝ) else 0) x k := by
+  refine ⟨fun _ => by norm_num, ?_, fun _ => ⟨0, by norm_num⟩, ?_, ?_⟩
+  · intro k j
+    by_cases hj : j = 0
+    · rw [if_pos hj]; norm_num
+    · rw [if_neg hj]; norm_num
+  · intro hvalued
+    obtain ⟨k, hk⟩ := hvalued 1
+    rw [if_neg (by decide)] at hk
+    norm_num at hk
+  · rintro ⟨x, _, _, hqpos, _, _⟩
+    have hqle : q (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun j : Fin 2 =>
+          if j = 0 then (1 : ℝ) else 0) x 1 ≤ 0 := by
+      unfold q
+      refine sup'_le univ univ_nonempty fun k _ => ?_
+      show (1 : ℝ) * (if (1 : Fin 2) = 0 then (1 : ℝ) else 0) /
+          u (fun _ : Fin 1 => fun j : Fin 2 =>
+            if j = 0 then (1 : ℝ) else 0) x k ≤ 0
+      rw [if_neg (by decide)]
+      norm_num
+    have hq1 := hqpos 1
+    linarith
+
 end RiskNeutralStep
 
 end
 
 #print axioms RiskNeutralStep.eg_exists
 #print axioms RiskNeutralStep.equilibrium
+#print axioms RiskNeutralStep.equilibrium_witness
+#print axioms RiskNeutralStep.equilibrium_hvalued_drop_NEGATIVE

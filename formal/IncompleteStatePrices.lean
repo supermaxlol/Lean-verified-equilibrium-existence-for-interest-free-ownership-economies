@@ -159,9 +159,76 @@ theorem state_prices (hu : ∀ c, 0 < c → HasDerivAt u (u' c) c) (hu' : ∀ c,
   rw [e, hj]
   field_simp
 
+/-! ## Concrete witness and NEGATIVE for `state_prices`
+
+Two states (`Fin 2`), one firm (`Fin 1`, so markets are incomplete),
+beliefs `π = 1 / 2`, log utility, payoff `R = 1` in both states,
+price `q = 1`, budget `w = 1`, `Adm = univ`, holding `v = 1`. Then
+`pay R v s = 1`, expected utility of a feasible `v'` is
+`log (v' 0) ≤ 0`, so `v` is an `Optimum`, and the witness applies
+`state_prices` by name. The NEGATIVE keeps the same states, firm,
+beliefs, utility, payoffs, budget, admissible set and holding, with
+`hu`, `hu'`, `hπ` and `hw` retained, but takes `q = -1`, dropping
+the named hypothesis `ho` (the budget is not exhausted:
+`-1 ≠ 1`); the conclusion fails, since `q = -1` cannot equal
+`p 0 + p 1` with `p > 0`. -/
+
+/-- Non-vacuity witness for `state_prices` on the incomplete-market
+model above. -/
+theorem state_prices_witness :
+    ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+      ∀ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j
+        = ∑ s, p s * (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) s j := by
+  have ho : Optimum (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+      (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
+      Set.univ (fun _ : Fin 1 => (1 : ℝ)) := by
+    refine ⟨by simp, fun s => by simp [pay], Filter.univ_mem, ?_⟩
+    intro v' _ hb hp
+    simp only [Fin.sum_univ_one, one_mul] at hb
+    have hp0 : 0 < v' 0 := by
+      have h := hp 0
+      simpa [pay] using h
+    have hEU : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) v' = Real.log (v' 0) := by
+      simp [EU, pay, Fin.sum_univ_two]; ring
+    have hEUv : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 0 := by
+      simp [EU, pay, Fin.sum_univ_two]
+    rw [hEU, hEUv]
+    exact Real.log_nonpos hp0.le hb
+  exact state_prices (fun c hc => Real.hasDerivAt_log hc.ne')
+    (fun c hc => inv_pos.2 hc) (fun s => by norm_num) one_pos ho
+
+/-- NEGATIVE for `state_prices`: same model as the witness except
+`q = -1`, with `hu`, `hu'`, `hπ`, `hw` retained but the named
+hypothesis `ho` dropped; no positive state prices represent `q`. -/
+theorem state_prices_ho_drop_NEGATIVE :
+    (∀ c : ℝ, 0 < c → HasDerivAt Real.log c⁻¹ c) ∧
+      (∀ c : ℝ, 0 < c → 0 < c⁻¹) ∧
+      (∀ s : Fin 2, 0 < (1 / 2 : ℝ)) ∧
+      (0 : ℝ) < 1 ∧
+      ¬ Optimum (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+          (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (-1 : ℝ)) 1
+          Set.univ (fun _ : Fin 1 => (1 : ℝ)) ∧
+      ¬ ∃ p : Fin 2 → ℝ, (∀ s, 0 < p s) ∧
+          ∀ j : Fin 1, (fun _ : Fin 1 => (-1 : ℝ)) j
+            = ∑ s, p s * (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) s j := by
+  refine ⟨fun c hc => Real.hasDerivAt_log hc.ne', fun c hc => inv_pos.2 hc,
+    fun s => by norm_num, one_pos, ?_, ?_⟩
+  · intro ho
+    have hbudget := ho.budget
+    norm_num [Fin.sum_univ_one] at hbudget
+  · rintro ⟨p, hp, hq⟩
+    have h0 := hq 0
+    simp only [Fin.sum_univ_two] at h0
+    simp at h0
+    linarith [hp 0, hp 1]
+
 end IncompleteStatePrices
 
 end
 
 #print axioms IncompleteStatePrices.foc_dir
 #print axioms IncompleteStatePrices.state_prices
+#print axioms IncompleteStatePrices.state_prices_witness
+#print axioms IncompleteStatePrices.state_prices_ho_drop_NEGATIVE

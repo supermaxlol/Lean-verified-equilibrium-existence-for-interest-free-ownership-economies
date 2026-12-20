@@ -208,7 +208,7 @@ theorem cpath_exists_unique_witness :
         y = x :=
   cpath_exists_unique (E := InvestmentGrowth.growthWitnessEconomy) (σ := 1 / 2)
     (dep := 0) (κ := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    ⟨fun h => by fin_cases h <;> norm_num, by norm_num⟩ (fun _ => 0)
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩ (fun _ => 0)
 
 /-- NEGATIVE for `cstep_good`: same `growthWitnessEconomy` and initial
 state `(![4], 1)`, but the named hypothesis `hσ` (`0 < σ`) is dropped at
@@ -222,7 +222,7 @@ theorem cstep_good_hσ_drop_NEGATIVE :
         CStep InvestmentGrowth.growthWitnessEconomy 0 1 1 ((![4] : Fin 1 → ℝ), 1) 0 y ∧
           ¬ Good y := by
   have hx : Good ((![4] : Fin 1 → ℝ), 1) :=
-    ⟨fun h => by fin_cases h <;> norm_num, by norm_num⟩
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩
   obtain ⟨y, hy⟩ := cstep_exists (E := InvestmentGrowth.growthWitnessEconomy)
     (σ := 0) (dep := 1) (κ := 1) (by norm_num) hx 0
   refine ⟨le_rfl, by norm_num, by norm_num, y, hy, fun hgood => ?_⟩

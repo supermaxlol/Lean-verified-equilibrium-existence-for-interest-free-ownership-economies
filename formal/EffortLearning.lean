@@ -151,6 +151,74 @@ theorem learn_geometric {P : (J → ℝ) → (J → ℝ) → Setup Sx J Hh} {d l
       rw [pow_succ]
       linear_combination (1 - lr j) * ih
 
+
+/-! ## Concrete witness and NEGATIVE for `mpath_exists_unique`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant setup family `fun _ _ => unitSetup` (679's unit setup),
+depreciation `d = fun _ => 1 / 2`, learning rate
+`lr = fun _ => 1 / 2`, initial savings and installed holdings
+both `1`, initial contract value `8` (the unit setup's `m`), shock
+sequence `fun _ => 0`. The NEGATIVE keeps the same setup family,
+learning rate, initial state and shocks, retains `hl0`, `hl1` and
+`hp0`, but takes `d = fun _ => 2`, dropping the named hypothesis
+`hd1 : ∀ j, d j ≤ 1`; the first step then forces next holdings
+`(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility, so no
+path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `mpath_exists_unique` applied by name to
+the unit setup with depreciation and learning rate `1 / 2`. -/
+theorem mpath_exists_unique_witness :
+    ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ) × (Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, fun _ => 8) ∧
+        ∀ t, MStep (fun _ _ => unitSetup) (fun _ => 1 / 2) (fun _ => 1 / 2)
+          (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ (∀ h j, 0 ≤ (Pa t).2.1 h j) ∧
+        ∀ j, 0 < (Pa t).2.2 j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ) × (Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, fun _ => 8) ∧
+          ∀ t, MStep (fun _ _ => unitSetup) (fun _ => 1 / 2) (fun _ => 1 / 2)
+            (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa :=
+  mpath_exists_unique (P := fun _ _ => unitSetup) (d := fun _ => 1 / 2)
+    (lr := fun _ => 1 / 2)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1, fun _ => 8))
+    (fun _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, fun _ => by norm_num⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit setup, learning rate, initial state and
+shocks with depreciation `d = fun _ => 2`. `hl0`, `hl1` and `hp0`
+are retained, the named hypothesis `hd1` is dropped, and the
+conclusion fails: any first step gives next holdings
+`(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem mpath_exists_unique_hd1_drop_NEGATIVE :
+    (∀ j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧ (∀ j : Fin 1, (1 / 2 : ℝ) < 1) ∧
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ (∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+      ∀ _j : Fin 1, (0 : ℝ) < 8) ∧
+    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ) × (Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, fun _ => 8) ∧
+        ∀ t, MStep (fun _ _ => unitSetup) (fun _ => 2) (fun _ => 1 / 2)
+          (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ (∀ h j, 0 ≤ (Pa t).2.1 h j) ∧
+        ∀ j, 0 < (Pa t).2.2 j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ) × (Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, fun _ => 8) ∧
+          ∀ t, MStep (fun _ _ => unitSetup) (fun _ => 2) (fun _ => 1 / 2)
+            (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num,
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, fun _ => by norm_num⟩,
+    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨_q, u, e, _hn, hm⟩ := (hstep.2 0).1
+  have hm0 : (Pa (0 + 1)).2.1 0 0 = (1 - 2) * ((Pa 0).2.1 0 0 + u 0 0) := hm 0 0
+  have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := (hadm (0 + 1)).2.1 0 0
+  linarith
+
 end EffortLearning
 
 end
@@ -158,3 +226,5 @@ end
 #print axioms EffortLearning.mpath_exists_unique
 #print axioms EffortLearning.learn_bounded
 #print axioms EffortLearning.learn_geometric
+#print axioms EffortLearning.mpath_exists_unique_witness
+#print axioms EffortLearning.mpath_exists_unique_hd1_drop_NEGATIVE

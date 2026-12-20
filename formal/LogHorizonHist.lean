@@ -104,9 +104,92 @@ theorem policy_value (hπ1 : ∀ h, ∑ s, π h s = 1) {zs : List S → J → �
       simp only [b, pol] at h6 ⊢
       linarith
 
+/-! ## Concrete witness and NEGATIVE for `plan_bound` and `policy_value`
+
+One state and one issue (`Fin 1`), `π = R = q = z* = 1`, `ℓ = 0`,
+`β = 1 / 2`. The witness applies `policy_value` and `plan_bound` by
+name. The NEGATIVE keeps the same state, issue, `π`, `q`, `ℓ`, `z*`
+and `β`, with `hπ1`, `hzs`, `hq`, `hLs` and `hβ` retained, but takes
+`R = 0`, dropping the named hypothesis `hrs`; every portfolio then
+pays `0`, so the policy is not feasible. -/
+
+/-- Non-vacuity witness for `plan_bound` and `policy_value` on the
+model above; both headlines are applied by name. -/
+theorem plan_bound_policy_value_witness :
+    Feasible (S := Fin 1) (J := Fin 1) (fun _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ))
+        (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) ∧
+      (∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), 0 < W →
+        val (S := Fin 1) (J := Fin 1) (fun _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ)) (1 / 2)
+            (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) n h W =
+          a (1 / 2) n * Real.log W +
+            b (S := Fin 1) (fun _ _ => (1 : ℝ)) (1 / 2) (fun _ => (0 : ℝ)) n h) ∧
+      ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), 0 < W →
+        val (S := Fin 1) (J := Fin 1) (fun _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ)) (1 / 2)
+            (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) n h W ≤
+          a (1 / 2) n * Real.log W +
+            b (S := Fin 1) (fun _ _ => (1 : ℝ)) (1 / 2) (fun _ => (0 : ℝ)) n h := by
+  have hpol := policy_value (π := fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ))
+    (R := fun _ : List (Fin 1) => fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+    (q := fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ))
+    (ℓ := fun _ : List (Fin 1) => (0 : ℝ))
+    (zs := fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) (β := 1 / 2)
+    (fun h => by simp [Fin.sum_univ_one])
+    (fun h j => zero_le_one)
+    (fun h => by simp [cost, Fin.sum_univ_one])
+    (fun h s => by simp [ret, Fin.sum_univ_one])
+    (fun h => by simp [L, ret, Fin.sum_univ_one])
+    (by norm_num)
+  refine ⟨hpol.1, hpol.2, plan_bound ?_ ?_ ?_ (by norm_num) hpol.1⟩
+  · intro h s
+    exact zero_le_one
+  · intro h
+    simp [Fin.sum_univ_one]
+  · intro h z hz hcost hret
+    simp [L, ret, cost, Fin.sum_univ_one]
+
+/-- NEGATIVE for `policy_value`: same model as the witness except
+`R = 0`, with `hπ1`, `hzs`, `hq`, `hLs` and `hβ` retained but the
+named hypothesis `hrs` dropped. -/
+theorem policy_value_hrs_drop_NEGATIVE :
+    (∀ h : List (Fin 1),
+      ∑ s : Fin 1, (fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h s = 1) ∧
+    (∀ (h : List (Fin 1)) (j : Fin 1),
+      0 ≤ (fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h j) ∧
+    (∀ h : List (Fin 1),
+      cost ((fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h) = 1) ∧
+    ¬ (∀ (h : List (Fin 1)) (s : Fin 1),
+      0 < ret ((fun _ : List (Fin 1) => fun _ : Fin 1 => fun _ : Fin 1 => (0 : ℝ)) h)
+        ((fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h) s) ∧
+    (∀ h : List (Fin 1),
+      L ((fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h)
+          ((fun _ : List (Fin 1) => fun _ : Fin 1 => fun _ : Fin 1 => (0 : ℝ)) h)
+          ((fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) h) =
+        (fun _ : List (Fin 1) => (0 : ℝ)) h) ∧
+    (0 : ℝ) < 1 / 2 ∧
+    ¬ (Feasible (S := Fin 1) (J := Fin 1) (fun _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ))
+          (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) ∧
+        ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), 0 < W →
+          val (S := Fin 1) (J := Fin 1) (fun _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) (1 / 2)
+              (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) n h W =
+            a (1 / 2) n * Real.log W +
+              b (S := Fin 1) (fun _ _ => (1 : ℝ)) (1 / 2) (fun _ => (0 : ℝ)) n h) := by
+  refine ⟨fun h => by simp [Fin.sum_univ_one], fun h j => zero_le_one,
+    fun h => by simp [cost, Fin.sum_univ_one], ?_,
+    fun h => by simp [L, ret, Fin.sum_univ_one], by norm_num, ?_⟩
+  · intro hrs
+    have h := hrs [] 0
+    simp [ret] at h
+  · rintro ⟨hfeas, -⟩
+    obtain ⟨-, -, -, hret, -⟩ := hfeas 0 [] 1 one_pos
+    have h := hret 0
+    simp [ret] at h
+
 end LogHorizonHist
 
 end
 
 #print axioms LogHorizonHist.plan_bound
 #print axioms LogHorizonHist.policy_value
+#print axioms LogHorizonHist.plan_bound_policy_value_witness
+#print axioms LogHorizonHist.policy_value_hrs_drop_NEGATIVE

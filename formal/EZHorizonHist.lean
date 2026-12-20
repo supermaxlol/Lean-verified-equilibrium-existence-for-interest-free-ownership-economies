@@ -106,6 +106,109 @@ theorem hist_attained {ρ β A y m : ℝ} (hρ1 : ρ < 1) (hβ : 0 < β) (hA : 0
         nextA ρ β m A * U ρ y :=
   bellman_attained hρ1 hβ hA hm hy (Mt_hom hG ha hR) hzs hq hMs
 
+/-! ## Concrete witness and NEGATIVE for `dated_value`
+
+Two assets (`J = Fin 2`), `ρ = -1`, `β = y = 1`, `m = fun _ => 1`,
+prices `q = fun _ _ => 1`, best portfolio `zs = fun _ => ![1, 0]`,
+date `n = 0`. The witness has `M = fun _ z => z 0 + z 1` at every
+date. The NEGATIVE keeps the same parameters, prices and portfolio
+but takes `M = fun _ z => z 0 + 2 * z 1`, dropping the named
+hypothesis `hbound`; homogeneity, `hzs`, `hq` and `hMs` are
+retained at every date, yet `c = 1 / 2`, `z = ![0, 1 / 2]` is
+affordable and gives value `-3 > -4`, so the bound in the
+conclusion fails. -/
+
+/-- Non-vacuity witness: `dated_value` applied by name to the
+two-asset dated model above. -/
+theorem dated_value_witness :
+    (∀ (c : ℝ) (z : Fin 2 → ℝ), 0 < c → (∀ j, 0 ≤ z j) →
+        c + ∑ j, (1 : ℝ) * z j ≤ 1 → 0 < z 0 + z 1 →
+        U (-1) c + 1 * AseqT (-1) 1 (fun _ => 1) 0 * U (-1) (z 0 + z 1) ≤
+          AseqT (-1) 1 (fun _ => 1) (0 + 1) * U (-1) 1) ∧
+      U (-1) (c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) +
+          1 * AseqT (-1) 1 (fun _ => 1) 0 *
+            U (-1) (((1 - c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) • ![1, 0]) 0 +
+              ((1 - c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) • ![1, 0]) 1) =
+        AseqT (-1) 1 (fun _ => 1) (0 + 1) * U (-1) 1 :=
+  dated_value (J := Fin 2) (ρ := -1) (β := 1) (y := 1) (m := fun _ => 1)
+    (M := fun _ z => z 0 + z 1) (q := fun _ _ => 1) (zs := fun _ => ![1, 0])
+    (by norm_num) (by norm_num) one_pos (fun _ => one_pos) one_pos
+    (fun _ z t _ _ => by
+      show t * z 0 + t * z 1 = t * (z 0 + z 1)
+      ring)
+    (fun _ z _ => by
+      show z 0 + z 1 ≤ 1 * ∑ j : Fin 2, (1 : ℝ) * z j
+      have hsum : ∑ j : Fin 2, (1 : ℝ) * z j = z 0 + z 1 := by
+        rw [Fin.sum_univ_two]
+        ring
+      rw [hsum]
+      simp)
+    (fun _ => by simp [Fin.forall_fin_two])
+    (fun _ => by rw [Fin.sum_univ_two]; simp)
+    (fun _ => by simp)
+    0
+
+/-- NEGATIVE: the same dated model with `M = fun _ z => z 0 + 2 * z 1`.
+All hypotheses of `dated_value` are retained except the named
+`hbound`, which fails at date `0`, `z = ![0, 1]`, and the conclusion
+fails at `c = 1 / 2`, `z = ![0, 1 / 2]` (value `-3`, bound `-4`). -/
+theorem dated_value_hbound_drop_NEGATIVE :
+    (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧
+    (∀ _n : ℕ, (0 : ℝ) < 1) ∧ (0 : ℝ) < 1 ∧
+    (∀ (_n : ℕ) (z : Fin 2 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
+      (t • z) 0 + 2 * (t • z) 1 = t * (z 0 + 2 * z 1)) ∧
+    (∀ _n : ℕ, ∀ j, 0 ≤ ![1, 0] j) ∧
+    (∀ _n : ℕ, ∑ j, (1 : ℝ) * ![1, 0] j = 1) ∧
+    (∀ _n : ℕ, ![1, 0] 0 + 2 * ![1, 0] 1 = 1) ∧
+    ¬ (∀ (_n : ℕ) (z : Fin 2 → ℝ), (∀ j, 0 ≤ z j) →
+        z 0 + 2 * z 1 ≤ 1 * ∑ j, (1 : ℝ) * z j) ∧
+    ¬ ((∀ (c : ℝ) (z : Fin 2 → ℝ), 0 < c → (∀ j, 0 ≤ z j) →
+          c + ∑ j, (1 : ℝ) * z j ≤ 1 → 0 < z 0 + 2 * z 1 →
+          U (-1) c + 1 * AseqT (-1) 1 (fun _ => 1) 0 * U (-1) (z 0 + 2 * z 1) ≤
+            AseqT (-1) 1 (fun _ => 1) (0 + 1) * U (-1) 1) ∧
+        U (-1) (c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) +
+            1 * AseqT (-1) 1 (fun _ => 1) 0 *
+              U (-1) (((1 - c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) • ![1, 0]) 0 +
+                2 * ((1 - c0 (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) 1) • ![1, 0]) 1) =
+          AseqT (-1) 1 (fun _ => 1) (0 + 1) * U (-1) 1) := by
+  have hA1 : AseqT (-1) 1 (fun _ => 1) (0 + 1) = 4 := by
+    have hkap : kap (1 * AseqT (-1) 1 (fun _ => 1) 0) (-1) 1 = 1 := by
+      show kap (1 * (1 : ℝ)) (-1) 1 = 1
+      unfold kap
+      simp [Real.one_rpow]
+    show nextA (-1) 1 1 (AseqT (-1) 1 (fun _ => 1) 0) = 4
+    unfold nextA
+    rw [hkap, show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+    norm_num
+  refine ⟨by norm_num, by norm_num, one_pos, fun _ => one_pos, one_pos,
+    fun _ z t _ _ => by
+      show t * z 0 + 2 * (t * z 1) = t * (z 0 + 2 * z 1)
+      ring,
+    fun _ => by simp [Fin.forall_fin_two],
+    fun _ => by rw [Fin.sum_univ_two]; simp,
+    fun _ => by simp,
+    fun hb => by
+      have h := hb 0 ![0, 1] (by simp [Fin.forall_fin_two])
+      rw [Fin.sum_univ_two] at h
+      norm_num [Matrix.cons_val_one, Matrix.head_cons] at h,
+    fun hcon => ?_⟩
+  have hb := hcon.1 (1 / 2) ![0, 1 / 2] (by norm_num)
+    (by simp [Fin.forall_fin_two])
+    (by rw [Fin.sum_univ_two]
+        norm_num [Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num [Matrix.cons_val_one, Matrix.head_cons])
+  have hMz : ![0, 1 / 2] 0 + 2 * ![0, 1 / 2] 1 = 1 := by
+    norm_num [Matrix.cons_val_one, Matrix.head_cons]
+  have hUhalf : U (-1) (1 / 2 : ℝ) = -2 := by
+    unfold U
+    norm_num [Real.rpow_neg_one]
+  have hU1 : U (-1) (1 : ℝ) = -1 := by
+    unfold U
+    norm_num [Real.one_rpow]
+  have hA0 : AseqT (-1) 1 (fun _ => 1) 0 = 1 := rfl
+  rw [hMz, hUhalf, hU1, hA0, hA1] at hb
+  norm_num at hb
+
 end EZHorizonHist
 
 end
@@ -113,3 +216,5 @@ end
 #print axioms EZHorizonHist.dated_value
 #print axioms EZHorizonHist.Mt_hom
 #print axioms EZHorizonHist.hist_attained
+#print axioms EZHorizonHist.dated_value_witness
+#print axioms EZHorizonHist.dated_value_hbound_drop_NEGATIVE

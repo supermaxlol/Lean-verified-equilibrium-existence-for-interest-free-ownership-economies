@@ -335,7 +335,7 @@ theorem kpath_exists_unique_witness :
         y = x :=
   kpath_exists_unique (E := InvestmentGrowth.growthWitnessEconomy) (dep := 0) (ι := 1)
     (by norm_num) (by norm_num)
-    ⟨fun h => by fin_cases h <;> norm_num, by norm_num⟩ (fun _ => 0)
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩ (fun _ => 0)
 
 /-- NEGATIVE for `kstep_good`: same `growthWitnessEconomy` and initial
 state `(![4], 1)`, but the named hypothesis `hι` (`0 < ι`) is dropped at
@@ -348,7 +348,7 @@ theorem kstep_good_hι_drop_NEGATIVE :
         KStep InvestmentGrowth.growthWitnessEconomy 1 0 ((![4] : Fin 1 → ℝ), 1) 0 y ∧
           ¬ Good y := by
   have hx : Good ((![4] : Fin 1 → ℝ), 1) :=
-    ⟨fun h => by fin_cases h <;> norm_num, by norm_num⟩
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩
   obtain ⟨y, hy⟩ := kstep_exists (E := InvestmentGrowth.growthWitnessEconomy)
     (dep := 1) (ι := 0) hx 0
   refine ⟨le_rfl, by norm_num, y, hy, fun hgood => ?_⟩

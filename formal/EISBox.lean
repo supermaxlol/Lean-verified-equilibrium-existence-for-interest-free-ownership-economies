@@ -150,9 +150,137 @@ theorem eis_market {K J : Type*} [Fintype K] [Fintype J] [Nonempty K] {M : K →
     hbox
   exact ⟨B, fun k => ⟨hpos B hB k, (hB k (mem_univ k)).2⟩, x, q, hF, hfix, hbpb⟩
 
+/-! ## Concrete witness and NEGATIVE for `eis_market`
+
+One household and one issue (`Fin 1`), value `M k z = z 0`,
+`y = γ = 1`. At every positive budget, `x = 1`, `q = B` is an
+equilibrium and equilibrium values are unique, as checked in the
+two model lemmas. The witness takes `ρ = 1 / 2` and applies
+`eis_market` by name. The NEGATIVE keeps the same household, issue,
+`M`, `y` and `γ`, with `hM`, `hhom`, `hmono`, `hμ`, `hy`, `hγ`,
+`hexist` and `hval` retained, but takes `ρ = 2`, dropping the named
+hypothesis `hρ1`; then `sav 1 1 2 (1 / B) = B ^ 2 / (1 + B ^ 2)`,
+which no budget `B ∈ (0, 1]` equals. -/
+
+/-- Equilibria exist at every positive budget in the witness model. -/
+lemma eis_market_model_hexist :
+    ∀ B : Fin 1 → ℝ, (∀ k, 0 < B k) →
+      ∃ x q, EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q := by
+  intro B hB
+  refine ⟨fun _ _ => (1 : ℝ), B, fun k j => zero_le_one,
+    fun j => by simp [Fin.sum_univ_one], fun j => (hB j).le,
+    fun k => by
+      have hk : k = 0 := Subsingleton.elim k 0
+      subst hk
+      simp [Fin.sum_univ_one],
+    fun k z _hz hcost => ?_⟩
+  have hk : k = 0 := Subsingleton.elim k 0
+  subst hk
+  simp only [Fin.sum_univ_one] at hcost
+  have h1 : B 0 * z 0 < B 0 * 1 := by simpa using hcost
+  show z 0 ≤ 1
+  exact (lt_of_mul_lt_mul_left h1 (hB 0).le).le
+
+/-- Equilibrium values are unique in the witness model. -/
+lemma eis_market_model_hval :
+    ∀ B : Fin 1 → ℝ, (∀ k, 0 < B k) →
+      ∀ x q x' q', EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q →
+        EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x' q' →
+        ∀ k, (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x k) =
+          (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x' k) := by
+  intro B _hB x q x' q' hF hF' k
+  have hx : x 0 0 = 1 := by
+    have h := hF.2.1 0
+    simpa [Fin.sum_univ_one] using h
+  have hx' : x' 0 0 = 1 := by
+    have h := hF'.2.1 0
+    simpa [Fin.sum_univ_one] using h
+  have hk : k = 0 := Subsingleton.elim k 0
+  subst hk
+  show x 0 0 = x' 0 0
+  rw [hx, hx']
+
+/-- Non-vacuity witness for `eis_market` on the model above, with
+`ρ = 1 / 2`; the headline is applied by name. -/
+theorem eis_market_witness :
+    ∃ B : Fin 1 → ℝ, (∀ k, 0 < B k ∧ B k ≤ 1) ∧
+      ∃ x q, EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q ∧
+        (∀ k, B k = sav 1 1 (1 / 2) (x k 0 / B k)) ∧
+        ∀ k (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+          z 0 ≤ x k 0 / B k * ∑ j, q j * z j :=
+  eis_market (M := fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0)
+    (y := fun _ : Fin 1 => (1 : ℝ)) (γ := fun _ : Fin 1 => (1 : ℝ))
+    (ρ := fun _ : Fin 1 => (1 / 2 : ℝ))
+    (fun k => continuous_apply 0)
+    (fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul])
+    (fun k z z' _ hz' => hz' 0)
+    (fun k => one_pos)
+    (fun k => one_pos)
+    (fun k => one_pos)
+    (fun k => by norm_num)
+    eis_market_model_hexist
+    eis_market_model_hval
+
+/-- NEGATIVE for `eis_market`: same model as the witness except
+`ρ = 2`, with every other hypothesis retained but the named
+hypothesis `hρ1` dropped. -/
+theorem eis_market_hρ1_drop_NEGATIVE :
+    (∀ k : Fin 1, Continuous ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k)) ∧
+    (∀ (k : Fin 1) (z : Fin 1 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
+      (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (t • z) =
+        t * (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z) ∧
+    (∀ (k : Fin 1) (z z' : Fin 1 → ℝ), (∀ j, 0 ≤ z j) → (∀ j, z j ≤ z' j) →
+      (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z ≤
+        (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z') ∧
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1)) ∧
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    ¬ (∀ k : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) k < 1) ∧
+    (∀ B : Fin 1 → ℝ, (∀ k, 0 < B k) →
+      ∃ x q, EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q) ∧
+    (∀ B : Fin 1 → ℝ, (∀ k, 0 < B k) →
+      ∀ x q x' q', EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q →
+        EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x' q' →
+        ∀ k, (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x k) =
+          (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x' k)) ∧
+    ¬ ∃ B : Fin 1 → ℝ, (∀ k, 0 < B k ∧ B k ≤ 1) ∧
+      ∃ x q, EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q ∧
+        (∀ k, B k = sav 1 1 2 (x k 0 / B k)) ∧
+        ∀ k (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+          z 0 ≤ x k 0 / B k * ∑ j, q j * z j := by
+  refine ⟨fun k => continuous_apply 0,
+    fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul],
+    fun k z z' _ hz' => hz' 0, fun k => one_pos, fun k => one_pos,
+    fun k => one_pos, ?_, eis_market_model_hexist, eis_market_model_hval, ?_⟩
+  · intro hρ1
+    have h := hρ1 0
+    norm_num at h
+  · rintro ⟨B, hB, x, q, hF, hfix, -⟩
+    have hx : x 0 0 = 1 := by
+      have h := hF.2.1 0
+      simpa [Fin.sum_univ_one] using h
+    have hfix0 := hfix 0
+    rw [hx] at hfix0
+    have hkap : kap 1 2 (1 / B 0) = B 0 ^ 2 := by
+      unfold kap
+      rw [show (1 : ℝ) / (1 - 2) = -1 by norm_num, Real.rpow_neg_one, one_mul,
+        Real.rpow_two, div_pow, one_pow, one_div, inv_inv]
+    have hsav : sav 1 1 2 (1 / B 0) = B 0 ^ 2 / (1 + B 0 ^ 2) := by
+      unfold sav
+      rw [hkap, one_mul]
+    rw [hsav] at hfix0
+    have hden : (0 : ℝ) < 1 + B 0 ^ 2 := by nlinarith [sq_nonneg (B 0)]
+    rw [eq_div_iff hden.ne'] at hfix0
+    have hcube : (0 : ℝ) < B 0 ^ 3 := pow_pos (hB 0).1 3
+    have hsqle : B 0 ^ 2 ≤ B 0 := by
+      nlinarith [mul_nonneg (hB 0).1.le (show (0 : ℝ) ≤ 1 - B 0 by linarith [(hB 0).2])]
+    nlinarith [hfix0, hcube, hsqle]
+
 end EISBox
 
 end
 
 #print axioms EISBox.box_exists
 #print axioms EISBox.eis_market
+#print axioms EISBox.eis_market_witness
+#print axioms EISBox.eis_market_hρ1_drop_NEGATIVE

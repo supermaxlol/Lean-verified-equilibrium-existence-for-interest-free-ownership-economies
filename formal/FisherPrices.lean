@@ -119,9 +119,95 @@ theorem prices_unique (hM : CE M g) (hconc : ∀ k, ConcaveOn ℝ C (M k)) (hB :
     linarith [he'.2.2.1 j, sum_nonpos fun k (_ : k ∈ Finset.univ) => h k]
   rw [price_pin hM hB hs hk, price_pin hM hB he' hk]
 
+/-! ## Concrete witness and NEGATIVE for `prices_unique`
+
+Witness: one household, one issue, linear `M k z = z 0`, `g = 1`,
+`B = 1`, `x = 1`, `q = q' = 1`, reusing stage 661's `linearCE`.
+NEGATIVE: two households, two issues, `M k z = min (z 0) (z 1)`
+(concave), `B = 1`, `x k j = 1/2`, with equilibria at both
+`q = (1, 1)` and `q' = (1/2, 3/2)`; the named hypothesis
+`hM : CE M g` is dropped (for `g = 0` its supergradient field fails
+at `z = (1/2, 1/2)`, `z' = (1, 1)`), and `q ≠ q'`. -/
+
+/-- Non-vacuity witness: `prices_unique` applied by name to the linear
+`Fin 1` model. -/
+theorem prices_unique_witness : (fun _ : Fin 1 => (1 : ℝ)) = fun _ => 1 := by
+  have heqm : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => 1) (fun _ z => z 0)
+      (fun _ _ => 1) (fun _ => 1) :=
+    ⟨⟨fun _ _ => zero_le_one, fun _ => by simp [Fin.sum_univ_one]⟩,
+     fun _ => one_pos,
+     fun _ => by rw [Fin.sum_univ_one],
+     fun _ => by rw [Fin.sum_univ_one]; norm_num,
+     fun _ => one_pos,
+     fun _ z _ hbud => by
+       rw [Fin.sum_univ_one] at hbud
+       show z 0 ≤ 1
+       linarith⟩
+  have hconc : ∀ k : Fin 1, ConcaveOn ℝ C ((fun _ z => z 0) k) := fun _ =>
+    ⟨fun a ha b hb s t hs ht _ j => by
+       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+       exact add_nonneg (mul_nonneg hs (ha j)) (mul_nonneg ht (hb j)),
+     fun a _ b _ s t _ _ _ => by
+       simp [smul_eq_mul, Pi.add_apply, Pi.smul_apply]⟩
+  exact prices_unique linearCE hconc (fun _ => one_pos) heqm heqm
+
+/-- NEGATIVE: the `min` model above. Concavity, `hB` and both
+equilibria are retained, the named hypothesis `hM : CE M g` is
+dropped, and the two equilibrium prices differ. -/
+theorem prices_unique_hM_drop_NEGATIVE :
+    (∀ k : Fin 2, ConcaveOn ℝ C ((fun _ z => min (z 0) (z 1)) k)) ∧
+    (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun _ z => min (z 0) (z 1))
+      (fun _ _ => 1 / 2) (fun _ => 1) ∧
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun _ z => min (z 0) (z 1))
+      (fun _ _ => 1 / 2) ![1 / 2, 3 / 2] ∧
+    ¬ CE (ι := Fin 2) (J := Fin 2) (fun _ z => min (z 0) (z 1)) (fun _ _ _ => 0) ∧
+    (fun _ : Fin 2 => (1 : ℝ)) ≠ ![1 / 2, 3 / 2] := by
+  have hfeas : Feas (ι := Fin 2) (J := Fin 2) (fun _ _ => (1 / 2 : ℝ)) :=
+    ⟨fun _ _ => by norm_num, fun _ => by rw [Fin.sum_univ_two]; norm_num⟩
+  refine ⟨fun _ =>
+      ⟨fun a ha b hb s t hs ht _ j => by
+         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+         exact add_nonneg (mul_nonneg hs (ha j)) (mul_nonneg ht (hb j)),
+       fun a _ b _ s t hs ht _ => by
+         simp only [smul_eq_mul, Pi.add_apply, Pi.smul_apply]
+         apply le_min
+         · nlinarith [mul_le_mul_of_nonneg_left (min_le_left (a 0) (a 1)) hs,
+             mul_le_mul_of_nonneg_left (min_le_left (b 0) (b 1)) ht]
+         · nlinarith [mul_le_mul_of_nonneg_left (min_le_right (a 0) (a 1)) hs,
+             mul_le_mul_of_nonneg_left (min_le_right (b 0) (b 1)) ht]⟩,
+    fun _ => one_pos,
+    ⟨hfeas, fun _ => one_pos,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by norm_num,
+     fun _ z _ hbud => by
+       rw [Fin.sum_univ_two] at hbud
+       show min (z 0) (z 1) ≤ 1 / 2
+       linarith [min_le_left (z 0) (z 1), min_le_right (z 0) (z 1)]⟩,
+    ⟨hfeas, fun j => by fin_cases j <;> norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by norm_num,
+     fun _ z _ hbud => by
+       rw [Fin.sum_univ_two] at hbud
+       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hbud
+       show min (z 0) (z 1) ≤ 1 / 2
+       linarith [min_le_left (z 0) (z 1), min_le_right (z 0) (z 1)]⟩,
+    fun hM => by
+      have hsup := hM.sup 0 (fun _ => 1 / 2) (fun _ => by norm_num) (by norm_num)
+        (fun _ => 1) (fun _ => zero_le_one)
+      simp only [Fin.sum_univ_two, zero_mul, add_zero, min_self] at hsup
+      norm_num at hsup,
+    fun h => by
+      have h0 := congrFun h 0
+      norm_num at h0⟩
+
 end FisherPrices
 
 end
 
 #print axioms FisherPrices.swap
 #print axioms FisherPrices.prices_unique
+#print axioms FisherPrices.prices_unique_witness
+#print axioms FisherPrices.prices_unique_hM_drop_NEGATIVE

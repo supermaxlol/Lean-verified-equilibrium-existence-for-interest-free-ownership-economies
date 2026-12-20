@@ -98,6 +98,87 @@ theorem failure_xpath [Nonempty Hh] (P : Setup Sx J Hh) {δ : Hh → ℝ} (hδ :
       ∀ T : ℕ → Hh → ℝ, (T 0 = S0 ∧ ∀ t, XStep P δ (T t) (ω t) (T (t + 1))) → T = S :=
   xpath_exists_unique P hδ hS0 ω
 
+
+/-! ## Concrete witness and NEGATIVE for `division_delivers`
+
+One state, one project, one holder (`Fin 1` throughout): allowed
+claims are the bucket `φ * D = (1 / 2) * 1`, gross payoff
+`R = fun _ _ => 2`, so `net C R 0 0 = max (2 - 1 / 2) 0 = 3 / 2`;
+division weight `w = 1`, holdings `u = fun _ => 1` and the firm
+account holds `st.f = 2 = (∑ k, w * u k) * R 0 0`. The NEGATIVE
+keeps the same claims, payoff and holdings, with `hu` and `hf`
+retained (so `st.f = -2`), but takes `w = -1`, dropping the named
+hypothesis `hw : 0 < w`; the wind-down then credits the holder `0`,
+not `w * u h * net C R 0 0 = -3 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `division_delivers`
+holds for the one-state model above (`hw` and `hu` since `w = 1`
+and `∑ u = 1`, `hf` since `st.f = 2`), and the headline is applied
+by name. -/
+theorem division_delivers_witness :
+    (wind (fun i => (∑ k : Fin 1, (1 : ℝ) * (fun _ => (1 : ℝ)) k)
+          * bucket ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
+      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
+      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
+      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
+      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
+      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
+      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) 0 0 i)
+        (hold fun k => (1 : ℝ) * (fun _ => (1 : ℝ)) k) ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))).h 0
+      = ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1)).h 0
+        + (1 : ℝ) * (fun _ => (1 : ℝ)) 0
+          * net ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
+      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
+      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
+      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
+      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
+      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
+      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) 0 0 :=
+  division_delivers ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
+      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
+      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
+      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
+      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
+      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
+      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) (w := 1) (u := fun _ => 1)
+    (by norm_num) (by simp [Fin.sum_univ_one]) 0 0 ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
+    (by simp [Fin.sum_univ_one]) 0
+
+/-- NEGATIVE. The same claims, payoff and holdings as the witness,
+with `hu` and `hf` retained for `w = -1` (hence `st.f = -2`), but
+the named hypothesis `hw : 0 < w` of `division_delivers` is dropped.
+The conclusion fails: winding down credits the holder `0` (the
+residual `rest (-2) (-1 / 2)` is `0`), while
+`w * u h * net C R 0 0 = -3 / 2`. -/
+theorem division_delivers_hw_drop_NEGATIVE :
+    (0 < ∑ k : Fin 1, (fun _ => (1 : ℝ)) k) ∧
+      ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1)).f
+        = (∑ k : Fin 1, (-1 : ℝ) * (fun _ => (1 : ℝ)) k)
+          * (fun _ _ => (2 : ℝ)) 0 0 ∧
+      ¬ (0 < (-1 : ℝ)) ∧
+      ¬ ((wind (fun i => (∑ k : Fin 1, (-1 : ℝ) * (fun _ => (1 : ℝ)) k)
+              * bucket ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
+      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
+      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
+      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
+      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
+      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
+      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) 0 0 i)
+            (hold fun k => (-1 : ℝ) * (fun _ => (1 : ℝ)) k) ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1))).h 0
+          = ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1)).h 0
+            + (-1 : ℝ) * (fun _ => (1 : ℝ)) 0
+              * net ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
+      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
+      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
+      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
+      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
+      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
+      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) 0 0) := by
+  refine ⟨by simp [Fin.sum_univ_one], by simp [Fin.sum_univ_one],
+    by norm_num, fun hcon => ?_⟩
+  norm_num [wind, own, rest, Restructuring.C, hold, bucket, net,
+    Fin.sum_univ_one] at hcon
+
 end WindDownFull
 
 end
@@ -107,3 +188,5 @@ end
 #print axioms WindDownFull.division_delivers
 #print axioms WindDownFull.claimants_receive
 #print axioms WindDownFull.failure_xpath
+#print axioms WindDownFull.division_delivers_witness
+#print axioms WindDownFull.division_delivers_hw_drop_NEGATIVE

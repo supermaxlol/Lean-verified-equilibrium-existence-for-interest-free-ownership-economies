@@ -74,6 +74,80 @@ theorem holds_storage {π : Sx → ℝ} {R : Sx → J → ℝ} {S : ℝ} {q u : 
   rw [Fintype.sum_option] at this
   simpa [aug, hfail] using this
 
+/-! ## Concrete witness and NEGATIVE for `storage_exists`
+
+Two states, one project, one household (`Fin 2`, `Fin 1`,
+`Fin 1`): the project pays `1` in state `0` and `0` in state `1`
+(a joint failure there), beliefs `π = 1 / 2` in each state,
+savings `S = 1`, project `θ = K = 1`, `c = 0`, storage
+`θs = Ks = 1`, `cs = 0`. The witness applies `storage_exists`
+by name. The NEGATIVE keeps the same economy, retains every
+hypothesis except `hKs`, and takes storage capacity `Ks = -1`,
+dropping the named hypothesis `hKs : 0 < Ks`; clearing the
+storage asset would then require total holdings
+`supplyC 1 (-1) 0 q ≤ -1`, while holdings are nonnegative, so
+no augmented equilibrium exists. -/
+
+/-- Non-vacuity witness: `storage_exists` applied by name to the
+two-state economy above, with a joint failure in state `1`. -/
+theorem storage_exists_witness :
+    ∃ q u, SelEq (augP (1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)))
+      (augP (1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)))
+      (augP (0 : ℝ) (fun _ : Fin 1 => (0 : ℝ)))
+      (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ) / 2)
+      (aug (fun (s : Fin 2) (_ : Fin 1) => if s = 0 then (1 : ℝ) else 0))
+      (fun _ : Fin 1 => (1 : ℝ)) q u := by
+  have hR : ∀ (s : Fin 2) (j : Fin 1),
+      0 ≤ (fun (s : Fin 2) (_ : Fin 1) => if s = 0 then (1 : ℝ) else 0) s j := by
+    intro s _j
+    by_cases hs : s = 0
+    · norm_num [hs]
+    · norm_num [hs]
+  exact storage_exists (Sx := Fin 2) (J := Fin 1) (Hh := Fin 1)
+    (θ := fun _ : Fin 1 => (1 : ℝ)) (K := fun _ : Fin 1 => (1 : ℝ))
+    (c := fun _ : Fin 1 => (0 : ℝ)) (θs := (1 : ℝ)) (Ks := (1 : ℝ))
+    (cs := (0 : ℝ)) (π := fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ) / 2)
+    (R := fun (s : Fin 2) (_ : Fin 1) => if s = 0 then (1 : ℝ) else 0)
+    (S := fun _ : Fin 1 => (1 : ℝ))
+    (fun _ => one_pos) (fun _ => le_rfl) (fun _ => one_pos) one_pos le_rfl
+    one_pos (fun _ => one_pos) (fun _ _ => by norm_num)
+    (fun _ => by norm_num [Fin.sum_univ_two]) hR
+    (fun _ => ⟨0, by norm_num⟩)
+
+/-- NEGATIVE: the same two-state economy with storage capacity
+`Ks = -1`. Every hypothesis except `hKs` is retained, the named
+hypothesis `hKs` is dropped, and no augmented equilibrium
+exists: storage clearing forces total holdings at most `-1`. -/
+theorem storage_exists_hKs_drop_NEGATIVE :
+    (∀ _j : Fin 1, (0 : ℝ) < 1) ∧ (∀ _j : Fin 1, (0 : ℝ) ≤ 0) ∧
+    (∀ _j : Fin 1, (0 : ℝ) < 1) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧
+    ¬ (0 : ℝ) < -1 ∧ (∀ _h : Fin 1, (0 : ℝ) < 1) ∧
+    (∀ (_h : Fin 1) (_s : Fin 2), (0 : ℝ) < 1 / 2) ∧
+    (∀ _h : Fin 1, (∑ _s : Fin 2, (1 : ℝ) / 2) = 1) ∧
+    (∀ (s : Fin 2) (_j : Fin 1), 0 ≤ if s = 0 then (1 : ℝ) else 0) ∧
+    (∀ _j : Fin 1, ∃ s : Fin 2, 0 < if s = 0 then (1 : ℝ) else 0) ∧
+    ¬ ∃ q u, SelEq (augP (1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)))
+      (augP (-1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)))
+      (augP (0 : ℝ) (fun _ : Fin 1 => (0 : ℝ)))
+      (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ) / 2)
+      (aug (fun (s : Fin 2) (_ : Fin 1) => if s = 0 then (1 : ℝ) else 0))
+      (fun _ : Fin 1 => (1 : ℝ)) q u := by
+  refine ⟨fun _ => one_pos, fun _ => le_rfl, fun _ => one_pos, one_pos,
+    le_rfl, fun hKs => by norm_num at hKs, fun _ => one_pos,
+    fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two],
+    fun s _j => ?_, fun _ => ⟨0, by norm_num⟩, fun h => ?_⟩
+  · by_cases hs : s = 0
+    · norm_num [hs]
+    · norm_num [hs]
+  · obtain ⟨_q, u, e⟩ := h
+    have hnn : 0 ≤ ∑ h, u h none :=
+      sum_nonneg fun h _ => (e.kelly h).nonneg none
+    have hle : (∑ h, u h none) ≤ -1 := by
+      rw [e.clears none]
+      unfold supplyC
+      exact min_le_right _ _
+    linarith
+
 end JointFailure
 
 end
@@ -81,3 +155,5 @@ end
 #print axioms JointFailure.no_eq_joint
 #print axioms JointFailure.storage_exists
 #print axioms JointFailure.holds_storage
+#print axioms JointFailure.storage_exists_witness
+#print axioms JointFailure.storage_exists_hKs_drop_NEGATIVE

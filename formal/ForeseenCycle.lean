@@ -180,16 +180,16 @@ def foreseenWitnessEconomy : Economy (Fin 1) (Fin 1) (Unit) where
   β := fun _ => 1 / 2
   τ := 1 / 2
   b := 1 / 2
-  hθ := fun j => by fin_cases j <;> norm_num
-  hK := fun j => by fin_cases j <;> norm_num
-  hc := fun j => by fin_cases j <;> norm_num
-  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
-  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
-  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
-  hπ := fun _ s => by fin_cases s <;> norm_num
+  hθ := fun j => by fin_cases j ; norm_num
+  hK := fun j => by fin_cases j ; norm_num
+  hc := fun j => by fin_cases j ; norm_num
+  hR := fun s j => by fin_cases s ; fin_cases j ; norm_num
+  hcov := fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s ; norm_num
   hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
   hς := fun _ => by norm_num
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => by norm_num
   hβb := fun _ => le_rfl
   hτ0 := by norm_num
@@ -236,8 +236,8 @@ theorem wstep_exists_NEGATIVE :
     fun h => ?_⟩
   obtain ⟨S', q, u, e, -, -⟩ := h
   have hbudget := (e.kelly ()).budget
-  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons] at hbudget
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hbudget
+
   have hnn : 0 ≤ ∑ j, q j * u () j :=
     Finset.sum_nonneg fun j _ => mul_nonneg (e.price_pos j).le ((e.kelly ()).nonneg j)
   linarith

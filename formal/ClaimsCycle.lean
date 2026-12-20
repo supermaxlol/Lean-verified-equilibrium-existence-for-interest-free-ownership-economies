@@ -342,7 +342,7 @@ def witnessClaims : Claims (Fin 2) (Fin 2) (Fin 1) where
   hz1 := fun _ _ => by norm_num
   hd := fun _ _ => by norm_num
   hρ := fun _ => by norm_num
-  hρ1 := by simp [Fin.sum_univ_one]
+  hρ1 := by simp
   hτ0 := by norm_num
   hτ1 := by norm_num
 

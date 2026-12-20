@@ -290,6 +290,135 @@ theorem market_step [Nonempty K] (hM : ∀ k, Continuous (M k))
     fun k z hz => bang_per_buck hhom (hE B.1 B.2) (hBpos B.1 B.2 k) hz⟩
   exact congrFun (mem_singleton_iff.1 hB) k
 
+/-! ## Concrete witness and NEGATIVE for `market_step`
+
+One household and one issue (`Fin 1`), value `M k z = z 0`,
+`lo = 1 / 2`, `y = 1`. At every budget `B` in the box, `x = 1`,
+`q = B` is an equilibrium and equilibrium values are unique, as
+checked in the two model lemmas. The witness takes constant saving
+`σ = 1 / 2` and applies `market_step` by name. The NEGATIVE keeps
+the same household, issue, `M`, `lo` and `y`, with `hM`, `hhom`,
+`hmono`, `hμ`, `hlo`, `hly`, `hexist`, `hval` and `hσ` retained,
+but takes `σ = 2`, dropping the named hypothesis `hbox`; a
+self-confirming budget would have to equal `2`, outside the box. -/
+
+/-- Equilibria exist at every budget in the witness model's box. -/
+lemma market_step_model_hexist :
+    ∀ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∃ x q, FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q := by
+  intro B hB
+  refine ⟨fun _ _ => (1 : ℝ), B, fun k j => zero_le_one,
+    fun j => by simp [Fin.sum_univ_one], fun j => by
+      have hj := hB j (mem_univ j)
+      linarith [hj.1],
+    fun k => by
+      have hk : k = 0 := Subsingleton.elim k 0
+      subst hk
+      simp [Fin.sum_univ_one],
+    fun k z _hz hcost => ?_⟩
+  have hk : k = 0 := Subsingleton.elim k 0
+  subst hk
+  have hBpos : (0 : ℝ) < B 0 := by
+    have h0 := hB 0 (mem_univ 0)
+    linarith [h0.1]
+  simp only [Fin.sum_univ_one] at hcost
+  have h1 : B 0 * z 0 < B 0 * 1 := by simpa using hcost
+  show z 0 ≤ 1
+  exact (lt_of_mul_lt_mul_left h1 hBpos.le).le
+
+/-- Equilibrium values are unique in the witness model. -/
+lemma market_step_model_hval :
+    ∀ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∀ x q x' q', FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q →
+        FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x' q' →
+        ∀ k, (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x k) =
+          (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x' k) := by
+  intro B hB x q x' q' hF hF' k
+  have hx : x 0 0 = 1 := by
+    have h := hF.2.1 0
+    simpa [Fin.sum_univ_one] using h
+  have hx' : x' 0 0 = 1 := by
+    have h := hF'.2.1 0
+    simpa [Fin.sum_univ_one] using h
+  have hk : k = 0 := Subsingleton.elim k 0
+  subst hk
+  show x 0 0 = x' 0 0
+  rw [hx, hx']
+
+/-- Non-vacuity witness for `market_step` on the model above, with
+constant saving `σ = 1 / 2`; the headline is applied by name. -/
+theorem market_step_witness :
+    ∃ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∃ x q, FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q ∧
+        (∀ k, B k = 1 / 2) ∧
+        ∀ k (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+          z 0 ≤ x k 0 / B k * ∑ j, q j * z j :=
+  market_step (M := fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0)
+    (lo := fun _ : Fin 1 => (1 / 2 : ℝ)) (y := fun _ : Fin 1 => (1 : ℝ))
+    (σ := fun _ : Fin 1 => fun _ : ℝ => (1 / 2 : ℝ))
+    (fun k => continuous_apply 0)
+    (fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul])
+    (fun k z z' _ hz' => hz' 0)
+    (fun k => one_pos)
+    (fun k => by norm_num)
+    (fun k => by norm_num)
+    market_step_model_hexist
+    market_step_model_hval
+    (fun k => continuousOn_const)
+    (fun k m _ => ⟨le_rfl, by norm_num⟩)
+
+/-- NEGATIVE for `market_step`: same model as the witness except
+constant saving `σ = 2`, with every other hypothesis retained but
+the named hypothesis `hbox` dropped. -/
+theorem market_step_hbox_drop_NEGATIVE :
+    (∀ k : Fin 1, Continuous ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k)) ∧
+    (∀ (k : Fin 1) (z : Fin 1 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
+      (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (t • z) =
+        t * (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z) ∧
+    (∀ (k : Fin 1) (z z' : Fin 1 → ℝ), (∀ j, 0 ≤ z j) → (∀ j, z j ≤ z' j) →
+      (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z ≤
+        (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k z') ∧
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1)) ∧
+    (∀ k : Fin 1, 0 < (fun _ : Fin 1 => (1 / 2 : ℝ)) k) ∧
+    (∀ k : Fin 1, (fun _ : Fin 1 => (1 / 2 : ℝ)) k ≤ (fun _ : Fin 1 => (1 : ℝ)) k) ∧
+    (∀ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∃ x q, FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q) ∧
+    (∀ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∀ x q x' q', FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q →
+        FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x' q' →
+        ∀ k, (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x k) =
+          (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (x' k)) ∧
+    (∀ k : Fin 1, ContinuousOn ((fun _ : Fin 1 => fun _ : ℝ => (2 : ℝ)) k)
+      (Icc ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1) /
+          ∑ i, (fun _ : Fin 1 => (1 : ℝ)) i)
+        ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1) /
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) k))) ∧
+    ¬ (∀ k : Fin 1, ∀ m ∈ Icc
+        ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1) /
+          ∑ i, (fun _ : Fin 1 => (1 : ℝ)) i)
+        ((fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) k (fun _ => 1) /
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) k),
+        (fun _ : Fin 1 => fun _ : ℝ => (2 : ℝ)) k m ∈
+          Icc ((fun _ : Fin 1 => (1 / 2 : ℝ)) k) ((fun _ : Fin 1 => (1 : ℝ)) k)) ∧
+    ¬ ∃ B ∈ box (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      ∃ x q, FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q ∧
+        (∀ k, B k = 2) ∧
+        ∀ k (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+          z 0 ≤ x k 0 / B k * ∑ j, q j * z j := by
+  refine ⟨fun k => continuous_apply 0,
+    fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul],
+    fun k z z' _ hz' => hz' 0, fun k => one_pos,
+    fun k => by norm_num, fun k => by norm_num,
+    market_step_model_hexist, market_step_model_hval,
+    fun k => continuousOn_const, ?_, ?_⟩
+  · intro hbox
+    have h := hbox 0 1 ⟨by norm_num [Fin.sum_univ_one], by norm_num⟩
+    exact absurd h.2 (by norm_num)
+  · rintro ⟨B, hB, x, q, -, hfix, -⟩
+    have hB0 := hB 0 (mem_univ 0)
+    have h2 := hfix 0
+    linarith [hB0.2]
+
 end EISMarket
 
 end
@@ -297,3 +426,5 @@ end
 #print axioms EISMarket.feq_closed
 #print axioms EISMarket.bang_per_buck
 #print axioms EISMarket.market_step
+#print axioms EISMarket.market_step_witness
+#print axioms EISMarket.market_step_hbox_drop_NEGATIVE

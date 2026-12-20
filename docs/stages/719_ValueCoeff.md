@@ -1,6 +1,6 @@
 # Stage 719 — ValueCoeff
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/ValueCoeff.lean`](../../formal/ValueCoeff.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
@@ -30,3 +30,10 @@ No closed form is expected for the value coefficient under general or persistent
 finite fixed-point system. The answer is the characterisation already proved: the exact `Σ_{k≤n} a^k` when reaction
 is linear on constants (719/733 `Bm_exact`), the bounds `Σ alo^k ≤ B_n ≤ Σ ahi^k` (733), and the limit as the unique
 fixed point (741). Labelled "no closed form expected", not OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note previously said PROVED; mismatch flagged, no label upgrade).
+`closed_form_witness` applies `Aseq_closed` and `c0_closed` by name in the log case `ρ = 0`, `β = 1 / 2`, `m = 1` (`aeff = 1 / 2`): `Aseq 0 (1 / 2) 1 1 = 3 / 2` and consumption out of wealth `7` is `4`.
+`limit_without_aeff_lt_one_NEGATIVE` drops the named hypothesis `ha1 : aeff ρ β m < 1` in `c0_limit`, same log-case model with `β = 2` (`aeff 0 2 1 = 2`): every term is positive, so the sequence cannot tend to `(1 - aeff) * 1 = -1`.
+Added this round and not yet compiled; the qualified `#print axioms` audits for both new declarations are in the file but their output is not yet in evidence.

@@ -97,6 +97,79 @@ theorem ll_path [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} (f : (J → �
         Qa = Pa :=
   opath_exists_unique hd1 hl0 hl1 hp0 ω
 
+/-! ## Concrete witness and NEGATIVE for `ll_path`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant setup family `fun _ => unitSetup` (679's unit setup),
+committed fee `f = 1 / 2`, retention `lam = 1 / 2`, initial
+savings, installed holdings and reserve all `1`, state sequence
+`fun _ => 0`. The witness takes depreciation `d = fun _ => 1 / 2`
+and applies `ll_path` by name. The NEGATIVE keeps the same setup
+family, fee, retention, initial state and states, retains `hl0`,
+`hl1` and `hp0`, but takes `d = fun _ => 2`, dropping the named
+hypothesis `hd1 : ∀ j, d j ≤ 1`; the first step then forces next
+holdings `(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting
+admissibility, so no path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `ll_path` applied by name to the unit
+setup with committed fee, depreciation and retention `1 / 2`. -/
+theorem ll_path_witness :
+    ∃ Pa : ℕ → St (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+        ∀ t, OStep (fun _ => unitSetup)
+          (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
+          (fun _ => 1 / 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, Ok (Pa t)) ∧
+      ∀ Qa : ℕ → St (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+          ∀ t, OStep (fun _ => unitSetup)
+            (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
+            (fun _ => 1 / 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa :=
+  ll_path (P := fun _ => unitSetup)
+    (f := fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ) / 2)
+    (d := fun _ => 1 / 2) (lam := 1 / 2)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1, 1))
+    (fun _ => by norm_num) (by norm_num) (by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit setup, fee, retention, initial state
+and states with depreciation `d = fun _ => 2`. `hl0`, `hl1` and
+`hp0` are retained, the named hypothesis `hd1` is dropped, and
+the conclusion fails: any first step gives next holdings
+`(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem ll_path_hd1_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+    Ok ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → St (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+        ∀ t, OStep (fun _ => unitSetup)
+          (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
+          (fun _ => 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, Ok (Pa t)) ∧
+      ∀ Qa : ℕ → St (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+          ∀ t, OStep (fun _ => unitSetup)
+            (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
+            (fun _ => 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨by norm_num, by norm_num,
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩,
+    fun hd1 => by
+      have h0 := hd1 (0 : Fin 1)
+      norm_num at h0,
+    fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hstep.2 0
+  have hm0 := hm 0 0
+  dsimp only at hm0
+  have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := (hadm (0 + 1)).2.1 0 0
+  linarith
+
 end LimitedLiability
 
 end
@@ -104,3 +177,5 @@ end
 #print axioms LimitedLiability.split
 #print axioms LimitedLiability.fair_fee
 #print axioms LimitedLiability.ll_path
+#print axioms LimitedLiability.ll_path_witness
+#print axioms LimitedLiability.ll_path_hd1_drop_NEGATIVE

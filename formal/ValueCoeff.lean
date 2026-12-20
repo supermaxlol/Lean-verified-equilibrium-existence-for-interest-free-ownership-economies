@@ -79,6 +79,46 @@ theorem c0_limit (hρ1 : ρ < 1) (hβ : 0 < β) (hm : 0 < m) (ha1 : aeff ρ β m
   refine (hinv.const_mul y).congr fun n => ?_
   rw [c0_closed hρ1 hβ hm, div_eq_mul_inv]
 
+/-- Witness: the log case `ρ = 0` with `β = 1 / 2` and `m = 1`, so the
+effective discount factor is `aeff 0 (1 / 2) 1 = 1 / 2`. By `Aseq_closed`
+the one-period value coefficient is `1 + 1 / 2 = 3 / 2`, and by
+`c0_closed` optimal consumption out of wealth `7` is
+`7 / (1 + 1 / 2 + 1 / 4) = 4`. -/
+theorem closed_form_witness :
+    Aseq 0 (1 / 2) 1 1 = 3 / 2 ∧
+      c0 0 (1 / 2) 1 (Aseq 0 (1 / 2) 1 1) 7 = 4 := by
+  have ha : aeff 0 (1 / 2) 1 = 1 / 2 := by
+    simp only [aeff, Real.one_rpow, mul_one, sub_zero, div_one, Real.rpow_one]
+  constructor
+  · rw [Aseq_closed (ρ := 0) (β := 1 / 2) (m := 1) (by norm_num) (by norm_num)
+      one_pos 1, ha]
+    norm_num [Finset.sum_range_succ]
+  · rw [c0_closed (ρ := 0) (β := 1 / 2) (m := 1) (by norm_num) (by norm_num)
+      one_pos 1 7, ha]
+    norm_num [Finset.sum_range_succ]
+
+/-- NEGATIVE: dropping the named hypothesis `ha1 : aeff ρ β m < 1` in
+`c0_limit`, in the same log-case model (`ρ = 0`, `m = 1`, wealth `1`) but
+with `β = 2`, so `aeff 0 2 1 = 2`. Every finite-horizon consumption term
+is positive, so the sequence cannot tend to the claimed limit
+`(1 - aeff 0 2 1) * 1 = -1`. -/
+theorem limit_without_aeff_lt_one_NEGATIVE :
+    aeff 0 2 1 = 2 ∧
+      ¬ Tendsto (fun n => c0 0 2 1 (Aseq 0 2 1 n) 1) atTop (𝓝 (-1)) := by
+  have ha : aeff 0 2 1 = 2 := by
+    simp only [aeff, Real.one_rpow, mul_one, sub_zero, div_one, Real.rpow_one]
+  refine ⟨ha, fun h => ?_⟩
+  have hpos : ∀ n : ℕ, 0 < c0 0 2 1 (Aseq 0 2 1 n) 1 := by
+    intro n
+    rw [c0_closed (ρ := 0) (β := 2) (m := 1) (by norm_num) (by norm_num)
+      one_pos n 1, ha]
+    exact div_pos one_pos (Finset.sum_pos (fun k _ => pow_pos two_pos k)
+      ⟨0, Finset.mem_range.2 (by omega)⟩)
+  have hev := h.eventually (Iio_mem_nhds (show (-1 : ℝ) < 0 by norm_num))
+  obtain ⟨n, hn⟩ := hev.exists
+  simp only [Set.mem_Iio] at hn
+  exact absurd hn (not_lt.2 (hpos n).le)
+
 end ValueCoeff
 
 end
@@ -86,3 +126,5 @@ end
 #print axioms ValueCoeff.Aseq_closed
 #print axioms ValueCoeff.c0_closed
 #print axioms ValueCoeff.c0_limit
+#print axioms ValueCoeff.closed_form_witness
+#print axioms ValueCoeff.limit_without_aeff_lt_one_NEGATIVE

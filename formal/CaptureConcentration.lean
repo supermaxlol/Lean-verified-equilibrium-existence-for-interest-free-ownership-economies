@@ -103,9 +103,12 @@ theorem herfindahl_persists_composition_witness :
     (∑ i : Fin 2, ![3 / 4, 1 / 4] i = 1) ∧ (1 : ℝ) + 1 ≠ 0 ∧
       1 / (Fintype.card (Fin 2) : ℝ) ≤ herf ![3 / 4, 1 / 4] ∧
       ControlInheritance.iter 1 0 (1 / 4) (3 / 4) 2 = 3 / 4 := by
-  refine ⟨by norm_num [Fin.sum_univ_two], by norm_num, ?_⟩
-  exact herfindahl_persists_composition (by norm_num [Fin.sum_univ_two]) 1 (1 / 4)
-    (3 / 4) (by norm_num) 2
+  have hsum : (∑ i : Fin 2, ![3 / 4, 1 / 4] i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hg : (1 : ℝ) + 1 ≠ 0 := by norm_num
+  have hcomp := herfindahl_persists_composition (ι := Fin 2)
+    (s := ![3 / 4, 1 / 4]) hsum 1 (1 / 4) (3 / 4) hg 2
+  exact ⟨hsum, hg, hcomp.1, hcomp.2⟩
 
 /-- NEGATIVE for `herfindahl_persists_composition`: dropping the named hypothesis
 `hg` (`1 + g ≠ 0`) breaks persistence: at `g = -1` one step sends the share `3 / 4`

@@ -145,9 +145,132 @@ theorem jcapacity_law {P : (J → ℝ) → Setup Sx J Hh} {d : J → ℝ}
   obtain ⟨q, u, e, _, hm⟩ := hs
   exact ⟨q, u, e, fun j => capacity_law hm j⟩
 
+/-! ## Concrete witness and NEGATIVE for `jpath_exists_unique`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant setup family `fun _ => unitSetup` below, built on 678's
+`unitEconomy` (effort `κ = 1`, contract value `m = 8`, alternative
+payoff `B = 2`, patience `γ = 1`, claims `D = φ = d = ρ = 1`,
+`z = 1 / 2`, pool rate `τ = 1 / 10`, as in `setup_exists`),
+initial savings and installed holdings both `1`, shock sequence
+`fun _ => 0`. The witness takes depreciation `d = fun _ => 1 / 2`.
+The NEGATIVE keeps the same setup family, initial state and
+shocks, retains `hp0`, but takes `d = fun _ => 2`, dropping the
+named hypothesis `hd1 : ∀ j, d j ≤ 1`; the first step then forces
+next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting
+admissibility, so no path as in the conclusion exists. -/
+
+/-- Claims of the unit setup. -/
+def unitClaims : Claims (Fin 1) (Fin 1) (Fin 1) where
+  D := fun _ _ => 1
+  φ := fun _ _ => 1
+  z := fun _ _ => 1 / 2
+  d := fun _ _ => 1
+  ρ := fun _ => 1
+  τ := 1 / 10
+  hD := fun _ _ => zero_le_one
+  hφ := fun _ _ => zero_le_one
+  hz := fun _ _ => by norm_num
+  hz1 := fun _ _ => by norm_num
+  hd := fun _ _ => zero_le_one
+  hρ := fun _ => zero_le_one
+  hρ1 := by simp [Fin.sum_univ_one]
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Owners' payoff in the unit setup, as in `setup_exists`. -/
+lemma owners_unit (r : Fin 1 → Fin 1 → ℝ) (s j : Fin 1) :
+    owners (fun _ => (1 : ℝ)) (fun _ => 8) r s j = 2 * r s j := by
+  unfold owners
+  rw [EffortContract.pay_half (fun _ => one_pos)]
+  norm_num
+
+/-- Net payoff of the unit economy under the unit claims. -/
+lemma net_unit :
+    net unitClaims (owners (fun _ => (1 : ℝ)) (fun _ => 8) unitEconomy.R) =
+      fun _ _ => 1 := by
+  funext s j
+  change max (owners (fun _ => (1 : ℝ)) (fun _ => 8) unitEconomy.R s j - 1 * 1) 0 = 1
+  rw [owners_unit]
+  show max (2 * (1 : ℝ) - 1 * 1) 0 = 1
+  norm_num
+
+/-- The one-state, one-project, one-household setup used below
+and in stage 680. -/
+def unitSetup : Setup (Fin 1) (Fin 1) (Fin 1) where
+  E := unitEconomy
+  κ := fun _ => 1
+  m := fun _ => 8
+  C := unitClaims
+  B := fun _ _ => 2
+  γ := fun _ => 1
+  hκ := fun _ => one_pos
+  hm := fun _ => by norm_num
+  hB := fun _ _ => by norm_num
+  hγ := fun _ => one_pos
+  hcov := fun _ => ⟨0, by rw [net_unit]; exact one_pos⟩
+  hpay := fun _ => ⟨0, by rw [net_unit]; exact one_pos⟩
+  hnet := fun s j _ => by
+    change 0 < max (owners (fun _ => (1 : ℝ)) (fun _ => 8)
+      (fun _ _ => (2 : ℝ)) s j - 1 * 1) 0
+    rw [owners_unit]
+    norm_num
+  hinj := fun x y h => by
+    funext j
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    have h0 := h 0
+    rw [net_unit] at h0
+    simpa [W, Fin.sum_univ_one] using h0
+
+/-- Non-vacuity witness: `jpath_exists_unique` applied by name to
+the unit setup with depreciation `1 / 2`. -/
+theorem jpath_exists_unique_witness :
+    ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, JStep (fun _ => unitSetup) (fun _ => 1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, JStep (fun _ => unitSetup) (fun _ => 1 / 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa :=
+  jpath_exists_unique (P := fun _ => unitSetup) (d := fun _ => 1 / 2)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1)) (ω := fun _ => 0)
+    (fun _ => by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit setup, initial state and shocks with
+depreciation `d = fun _ => 2`. `hp0` is retained, the named
+hypothesis `hd1` is dropped, and the conclusion fails: any first
+step gives next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem jpath_exists_unique_hd1_drop_NEGATIVE :
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, JStep (fun _ => unitSetup) (fun _ => 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, JStep (fun _ => unitSetup) (fun _ => 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
+    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
+  have hm0 := hm 0 0
+  dsimp only at hm0
+  have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2 0 0 := (hadm (0 + 1)).2 0 0
+  linarith
+
 end JointLoop
 
 end
 
 #print axioms JointLoop.jpath_exists_unique
 #print axioms JointLoop.jcapacity_law
+#print axioms JointLoop.jpath_exists_unique_witness
+#print axioms JointLoop.jpath_exists_unique_hd1_drop_NEGATIVE

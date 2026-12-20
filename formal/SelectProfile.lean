@@ -156,8 +156,88 @@ theorem least_foreseen {J Hh : Type*} [Fintype J] [Fintype Hh]
     linarith
   refine ⟨τs, ⟨hcube, fun j => ⟨hlow j, hhigh j⟩⟩, fun τ' hτ' => hle τ' ⟨hτ'.1, fun j => (hτ'.2 j).1⟩⟩
 
+/-! ## Concrete witness and NEGATIVE for `least_foreseen`
+
+One project and one holder (`Unit`), voting weight `wc = 1`.
+The witness takes constant favourites `fav = 1 / 2`, which are
+monotone. The NEGATIVE keeps the same weight, retaining `hw`
+and `hI`, but takes `fav τ = if τ () < 1 / 2 then 1 else 0`,
+dropping the named hypothesis `hmono` (the favourite falls
+from `1` to `0` as the anticipation rises from `0` to
+`1 / 2`); no profile is then foreseen, since a foreseen
+profile would need `fav τ = τ ()`, so the least-foreseen
+conclusion fails. -/
+
+/-- Non-vacuity witness: `least_foreseen` applied by name to
+constant favourites `1 / 2` and unit weight. -/
+theorem least_foreseen_witness :
+    ∃ τ ∈ Fore (fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+        (fun _ _ _ => (1 : ℝ)),
+      ∀ τ' ∈ Fore (fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+          (fun _ _ _ => (1 : ℝ)), τ ≤ τ' :=
+  least_foreseen (fav := fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+    (wc := fun _ _ => (1 : ℝ)) (fun _ _ => zero_le_one)
+    (fun _ _ _ => ⟨by norm_num, by norm_num⟩)
+    (fun _ _ _ _ _ => le_rfl)
+
+/-- NEGATIVE: the same unit weight with favourites
+`if τ () < 1 / 2 then 1 else 0`. `hw` and `hI` are retained,
+the named hypothesis `hmono` is dropped, and no foreseen
+profile exists. -/
+theorem least_foreseen_hmono_drop_NEGATIVE :
+    (∀ _j _k : Unit, (0 : ℝ) ≤ 1) ∧
+    (∀ (j k : Unit) (τ : Unit → ℝ),
+      (if τ () < 1 / 2 then (1 : ℝ) else 0) ∈ Set.Icc 0 1) ∧
+    ¬ (∀ (j k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
+        (if τ () < 1 / 2 then (1 : ℝ) else 0) ≤
+          if τ' () < 1 / 2 then (1 : ℝ) else 0) ∧
+    ¬ ∃ τ ∈ Fore
+        (fun (_ _ : Unit) (τ : Unit → ℝ) =>
+          if τ () < 1 / 2 then (1 : ℝ) else 0)
+        (fun _ _ _ => (1 : ℝ)),
+      ∀ τ' ∈ Fore
+          (fun (_ _ : Unit) (τ : Unit → ℝ) =>
+            if τ () < 1 / 2 then (1 : ℝ) else 0)
+          (fun _ _ _ => (1 : ℝ)), τ ≤ τ' := by
+  refine ⟨fun _ _ => zero_le_one, fun _j _k τ => ?_,
+    fun hmono => ?_, fun h => ?_⟩
+  · by_cases hlt : τ () < 1 / 2
+    · rw [if_pos hlt]
+      exact ⟨zero_le_one, le_rfl⟩
+    · rw [if_neg hlt]
+      exact ⟨le_rfl, zero_le_one⟩
+  · have h := hmono () () (fun _ => 0) (fun _ => 1 / 2)
+      (fun _ => by norm_num)
+    dsimp only at h
+    rw [if_pos (by norm_num : (0 : ℝ) < 1 / 2),
+      if_neg (by norm_num : ¬ (1 / 2 : ℝ) < 1 / 2)] at h
+    norm_num at h
+  · obtain ⟨τ, hτ, _hleast⟩ := h
+    obtain ⟨_hcube, hmed⟩ := hτ
+    obtain ⟨hlow, hhigh⟩ := hmed ()
+    unfold Low at hlow
+    unfold High at hhigh
+    dsimp only at hlow hhigh
+    by_cases hlt : τ () < 1 / 2
+    · rw [if_pos hlt] at hlow
+      have hnot : ¬ (1 : ℝ) ≤ τ () := by linarith
+      rw [Finset.filter_false_of_mem (fun _k _ => hnot),
+        Finset.sum_empty, mul_zero, Fintype.sum_unique] at hlow
+      dsimp only at hlow
+      norm_num at hlow
+    · rw [if_neg hlt] at hhigh
+      have hnot : ¬ τ () ≤ (0 : ℝ) := by
+        have hge : (1 / 2 : ℝ) ≤ τ () := not_lt.1 hlt
+        linarith
+      rw [Finset.filter_false_of_mem (fun _k _ => hnot),
+        Finset.sum_empty, mul_zero, Fintype.sum_unique] at hhigh
+      dsimp only at hhigh
+      norm_num at hhigh
+
 end SelectProfile
 
 end
 
 #print axioms SelectProfile.least_foreseen
+#print axioms SelectProfile.least_foreseen_witness
+#print axioms SelectProfile.least_foreseen_hmono_drop_NEGATIVE

@@ -177,6 +177,69 @@ theorem attained {ρ γ y m : ℝ} {M : (J → ℝ) → ℝ} {q : J → ℝ}
     ring
   · rw [hhom zs (y - c₀) hzs (sub_pos.2 hc0y), hMs, mul_comm (y - c₀) m]
 
+/-! ## Concrete witness and NEGATIVE for `plan_optimal`
+
+One issue (`Fin 1`), `ρ = -1`, `γ = 1`, `y = 2`, `m = 1`, `q = 1` and
+the linear certainty equivalent `M z = z 0`, so the bound
+`M z ≤ m * ∑ j, q j * z j` holds with equality. The witness takes
+`c₀ = 1`, which satisfies the first-order condition
+`1 ^ (-2) = 1 * 1 * (1 * (2 - 1)) ^ (-2)`, against the affordable
+plan `c = 1`, `z = 1`. The NEGATIVE keeps the same model and plan
+but takes `c₀ = 1 / 2`, dropping the named hypothesis
+`hfoc : c₀ ^ (ρ - 1) = γ * m * (m * (y - c₀)) ^ (ρ - 1)`
+(`(1 / 2) ^ (-2) = 4 ≠ 4 / 9 = (3 / 2) ^ (-2)`); the optimality
+conclusion then fails, since `U (-1) c = -1 / c` gives `-2` for the
+plan against `-2 - 2 / 3` for the alleged optimum. -/
+
+/-- Non-vacuity witness: `plan_optimal` applied by name at
+`ρ = -1`, `c₀ = 1`. -/
+theorem plan_optimal_witness :
+    U (-1) 1 + 1 * U (-1) ((fun z : Fin 1 → ℝ => z 0) (fun _ => 1)) ≤
+      U (-1) 1 + 1 * U (-1) (1 * (2 - 1)) :=
+  plan_optimal (by norm_num) (by norm_num) one_pos one_pos
+    (fun z _ => by simp)
+    one_pos (by norm_num)
+    (by simp)
+    one_pos (fun _ => zero_le_one)
+    (by simp only [Fin.sum_univ_one, one_mul]; norm_num)
+    one_pos
+
+/-- NEGATIVE: same model and plan with `c₀ = 1 / 2`. Every other
+hypothesis of `plan_optimal` is retained, the named hypothesis
+`hfoc` is dropped, and the optimality conclusion fails. -/
+theorem plan_optimal_hfoc_drop_NEGATIVE :
+    (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    (∀ z : Fin 1 → ℝ, (∀ j, 0 ≤ z j) →
+      (fun z : Fin 1 → ℝ => z 0) z ≤ 1 * ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * z j) ∧
+    (0 : ℝ) < 1 / 2 ∧ (1 : ℝ) / 2 < 2 ∧
+    ¬ ((1 / 2 : ℝ) ^ ((-1 : ℝ) - 1) =
+      1 * 1 * (1 * (2 - 1 / 2)) ^ ((-1 : ℝ) - 1)) ∧
+    (0 : ℝ) < 1 ∧ (∀ j : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) j) ∧
+    (1 : ℝ) + ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * (fun _ => (1 : ℝ)) j ≤ 2 ∧
+    (0 : ℝ) < (fun z : Fin 1 → ℝ => z 0) (fun _ => 1) ∧
+    ¬ (U (-1) 1 + 1 * U (-1) ((fun z : Fin 1 → ℝ => z 0) (fun _ => 1)) ≤
+      U (-1) (1 / 2) + 1 * U (-1) (1 * (2 - 1 / 2))) := by
+  have hbound : ∀ z : Fin 1 → ℝ, (∀ j, 0 ≤ z j) →
+      (fun z : Fin 1 → ℝ => z 0) z ≤
+        1 * ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * z j :=
+    fun z _ => by simp
+  have hfoc : ¬ ((1 / 2 : ℝ) ^ ((-1 : ℝ) - 1) =
+      1 * 1 * (1 * (2 - 1 / 2)) ^ ((-1 : ℝ) - 1)) := by
+    have e1 : (1 / 2 : ℝ) ^ ((-1 : ℝ) - 1) = 4 := by
+      rw [show (-1 : ℝ) - 1 = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
+      norm_num
+    have e2 : (1 * (2 - 1 / 2) : ℝ) ^ ((-1 : ℝ) - 1) = 4 / 9 := by
+      rw [show (-1 : ℝ) - 1 = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
+      norm_num
+    rw [e1, e2]
+    norm_num
+  refine ⟨by norm_num, by norm_num, one_pos, one_pos, hbound,
+    by norm_num, by norm_num, hfoc, one_pos, fun _ => zero_le_one,
+    by simp only [Fin.sum_univ_one, one_mul]; norm_num, one_pos, ?_⟩
+  unfold U
+  simp only [Real.one_rpow, Real.rpow_neg_one]
+  norm_num
+
 end EISPlan
 
 end
@@ -184,3 +247,5 @@ end
 #print axioms EISPlan.plan_optimal
 #print axioms EISPlan.consumption_unique
 #print axioms EISPlan.foc_solution
+#print axioms EISPlan.plan_optimal_witness
+#print axioms EISPlan.plan_optimal_hfoc_drop_NEGATIVE

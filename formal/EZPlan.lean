@@ -243,6 +243,146 @@ theorem explicit_feasible (hβ : 0 < β) (hm : ∀ n h, 0 < m n h)
 
 end main
 
+
+/-! ## Concrete witness and NEGATIVE for `plan_bound`
+
+One asset and one state (`J = S = Fin 1`), `ρ = -1`, `β = 1`,
+prices and payoffs identically `1`, best values `m = fun _ _ => 1`,
+and the policy consuming `1 / 2` and holding `1 / 2` at every
+history. The witness takes `G h v = v 0`; then
+`wt = Co ^ (-1) ≤ 1` (since `Co ≥ 1`), so `hbound` holds. The
+NEGATIVE keeps the same prices, payoffs, best values and policy,
+retains `hρ1`, `hρ0`, `hβ`, `hGmono`, `hGpos`, `_hR` and `hm`,
+but takes `G h v = 2 * v 0`, dropping the named hypothesis
+`hbound` (at `n = 0`, `z = fun _ => 1` it reads `2 ≤ 1`); the
+conclusion fails at `n = 1`, `h = []`, `W = 1`, where the policy
+is feasible with value `-3 > -4 = Co 1 [] * U (-1) 1`. -/
+
+/-- Non-vacuity witness: `plan_bound` applied by name to the
+one-asset, one-state model above. -/
+theorem plan_bound_witness :
+    ∀ n (h : List (Fin 1)) W, 0 < W →
+      Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
+          (fun _ _ _ _ => 1 / 2) n h W →
+        Val (-1) 1 (fun _ v => v 0) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
+            (fun _ _ _ _ => 1 / 2) n h W ≤
+          Co (-1) 1 (fun _ _ => 1) n h * U (-1) W ∧
+        0 < (-1) * Val (-1) 1 (fun _ v => v 0) (fun _ _ _ => 1)
+            (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) n h W := by
+  have hCo1 : ∀ n (h : List (Fin 1)), 1 ≤ Co (-1) 1 (fun _ _ => 1) n h := by
+    intro n h
+    cases n with
+    | zero => exact le_refl 1
+    | succ n =>
+      show (1 : ℝ) ≤ nextA (-1) 1 1 1
+      have hk := kap_pos (γ := 1 * 1) (ρ := (-1 : ℝ)) (m := 1) one_pos one_pos
+      unfold nextA
+      rw [show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+      nlinarith [hk, mul_pos hk hk]
+  have hbound : ∀ n (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+      Mt ((fun _ v => v 0) h) (wt (-1) 1 (fun _ _ => 1) n h)
+          ((fun _ _ _ => (1 : ℝ)) h) z ≤
+        (fun _ _ => (1 : ℝ)) n h * ∑ j, (fun _ _ _ => (1 : ℝ)) h j * z j := by
+    intro n h z hz
+    have hwt : wt (-1) 1 (fun _ _ => 1) n h 0 ≤ 1 := by
+      unfold wt
+      rw [show (1 : ℝ) / (-1) = -1 by norm_num, Real.rpow_neg_one]
+      exact inv_le_one_of_one_le₀ (hCo1 n (h ++ [0]))
+    unfold Mt pay
+    simp only [Fin.sum_univ_one, one_mul]
+    exact mul_le_of_le_one_left (hz 0) hwt
+  exact plan_bound (ρ := -1) (β := 1) (G := fun _ v => v 0)
+    (R := fun _ _ _ => 1) (q := fun _ _ _ => 1) (m := fun _ _ => 1)
+    (by norm_num) (by norm_num) one_pos
+    (fun _ _ _ _ hle => hle 0) (fun _ v hv => hv 0)
+    (fun _ _ _ => zero_le_one) (fun _ _ => one_pos) hbound
+    (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2)
+
+/-- NEGATIVE: the same model with `G h v = 2 * v 0`. Every
+hypothesis of `plan_bound` is retained except the named
+`hbound`, which fails at `n = 0`, `z = fun _ => 1`, and the
+conclusion fails at `n = 1`, `h = []`, `W = 1` (value `-3`
+against bound `-4`). -/
+theorem plan_bound_hbound_drop_NEGATIVE :
+    (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧
+    (∀ (h : List (Fin 1)) (v w : Fin 1 → ℝ), (∀ s, 0 ≤ v s) →
+      (∀ s, v s ≤ w s) → (fun _ v => 2 * v 0) h v ≤ (fun _ v => 2 * v 0) h w) ∧
+    (∀ (h : List (Fin 1)) (v : Fin 1 → ℝ), (∀ s, 0 < v s) →
+      0 < (fun _ v => 2 * v 0) h v) ∧
+    (∀ (_h : List (Fin 1)) (_s _j : Fin 1), (0 : ℝ) ≤ 1) ∧
+    (∀ (_n : ℕ) (_h : List (Fin 1)), (0 : ℝ) < 1) ∧
+    ¬ (∀ n (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+      Mt ((fun _ v => 2 * v 0) h) (wt (-1) 1 (fun _ _ => 1) n h)
+          ((fun _ _ _ => (1 : ℝ)) h) z ≤
+        (fun _ _ => (1 : ℝ)) n h * ∑ j, (fun _ _ _ => (1 : ℝ)) h j * z j) ∧
+    ¬ ∀ n (h : List (Fin 1)) W, 0 < W →
+      Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
+          (fun _ _ _ _ => 1 / 2) n h W →
+        Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
+            (fun _ _ _ _ => 1 / 2) n h W ≤
+          Co (-1) 1 (fun _ _ => 1) n h * U (-1) W ∧
+        0 < (-1) * Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
+            (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) n h W := by
+  have hU12 : U (-1) (1 / 2) = -2 := by
+    unfold U
+    rw [Real.rpow_neg_one]
+    norm_num
+  have hUinv : Uinv (-1) (-2) = 1 / 2 := by
+    unfold Uinv
+    rw [show (1 : ℝ) / (-1) = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  have hU1 : U (-1) 1 = -1 := by
+    unfold U
+    rw [Real.one_rpow]
+    norm_num
+  have hCo : Co (-1) 1 (fun _ _ => 1) 1 [] = 4 := by
+    show nextA (-1) 1 1 1 = 4
+    have hkap : kap (1 * 1) (-1) 1 = 1 := by
+      unfold kap
+      simp [Real.one_rpow]
+    unfold nextA
+    rw [hkap, show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+    norm_num
+  have hFeas : Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
+      (fun _ _ _ _ => 1 / 2) 1 [] 1 := by
+    show (0 : ℝ) < 1 / 2 ∧ (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧
+      1 / 2 + ∑ _j : Fin 1, (1 : ℝ) * (1 / 2) ≤ 1 ∧
+      (∀ s : Fin 1, 0 < pay (fun _ _ => 1) (fun _ => 1 / 2) s) ∧
+      ∀ _s : Fin 1, True
+    refine ⟨by norm_num, fun _ => by norm_num, ?_, fun s => ?_, fun _ => trivial⟩
+    · simp only [Fin.sum_univ_one, one_mul]
+      norm_num
+    · simp only [pay, Fin.sum_univ_one, one_mul]
+      norm_num
+  have hVal : Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
+      (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) 1 [] 1 = -3 := by
+    show U (-1) (1 / 2) + 1 * U (-1) ((fun _ v => 2 * v 0) []
+      (fun s => Uinv (-1) (Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
+        (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) 0 ([] ++ [s])
+        (pay ((fun _ _ _ => (1 : ℝ)) []) ((fun _ _ _ _ => (1 / 2 : ℝ)) 0 [] 1) s)))) = -3
+    simp only [pay, Fin.sum_univ_one, one_mul]
+    rw [hU12, hUinv, show (2 : ℝ) * (1 / 2) = 1 by norm_num, hU1]
+    norm_num
+  refine ⟨by norm_num, by norm_num, one_pos,
+    fun _ v w _ hle => by
+      show 2 * v 0 ≤ 2 * w 0
+      linarith [hle 0],
+    fun _ v hv => by
+      show 0 < 2 * v 0
+      linarith [hv 0],
+    fun _ _ _ => zero_le_one, fun _ _ => one_pos, ?_, ?_⟩
+  · intro hb
+    have h := hb 0 [] (fun _ => 1) (fun _ => zero_le_one)
+    unfold Mt wt pay at h
+    simp only [Fin.sum_univ_one, one_mul] at h
+    have hCo0 : Co (-1) 1 (fun _ _ => 1) 0 ([] ++ [0]) = 1 := rfl
+    rw [hCo0, Real.one_rpow] at h
+    norm_num at h
+  · intro hcon
+    obtain ⟨hle, _hpos⟩ := hcon 1 [] 1 one_pos hFeas
+    rw [hVal, hCo, hU1] at hle
+    norm_num at hle
+
 end EZPlan
 
 end
@@ -250,3 +390,5 @@ end
 #print axioms EZPlan.plan_bound
 #print axioms EZPlan.plan_attained
 #print axioms EZPlan.explicit_feasible
+#print axioms EZPlan.plan_bound_witness
+#print axioms EZPlan.plan_bound_hbound_drop_NEGATIVE

@@ -140,6 +140,178 @@ theorem spill_entry (B0 : Finset J) (w : J → J → ℝ) {thr X : J → ℝ} {j
   simp only [spill, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
   exact Or.inr h
 
+
+/-! ## Concrete witness and NEGATIVE for `epath_exists_unique`
+
+One state, one project, one household (`Fin 1` throughout), menu
+`Av = fun _ => Finset.univ`, so the open project type is
+`MenuUnit = ↥(Finset.univ : Finset (Fin 1))`. The setup on that
+menu, `menuUnitSetup`, copies 679's `unitSetup` (unit economy,
+`κ = 1`, `m = 8`, unit claims, `B = 2`, `γ = 1`) to the menu
+type. Initial savings and installed holdings both `1`, shock
+sequence `fun _ => 0`, depreciation `d = fun _ => 1 / 2`. The
+NEGATIVE keeps the same menu, setup family, initial state and
+shocks, retains `hp0`, but takes `d = fun _ => 2`, dropping the
+named hypothesis `hd1 : ∀ j, d j ≤ 1`; the first step then forces
+next holdings `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`, contradicting
+admissibility, so no path as in the conclusion exists. -/
+
+/-- The one open project of the witness menu. -/
+abbrev MenuUnit := ↥(Finset.univ : Finset (Fin 1))
+
+/-- Unit economy on the menu type, as in 678's `unitEconomy`. -/
+def menuUnitEconomy : Economy (Fin 1) MenuUnit (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 0
+  R := fun _ _ => 1
+  π := fun _ _ => 1
+  ς := fun _ => 1
+  β := fun _ => 1
+  τ := 0
+  b := 1
+  hθ := fun _ => one_pos
+  hK := fun _ => one_pos
+  hc := fun _ => le_refl 0
+  hR := fun _ _ => zero_le_one
+  hcov := fun _ => ⟨⟨0, Finset.mem_univ 0⟩, one_pos⟩
+  hpay := fun _ => ⟨0, one_pos⟩
+  hπ := fun _ _ => one_pos
+  hπ1 := fun _ => by simp [Fin.sum_univ_one]
+  hς := fun _ => zero_le_one
+  hς1 := by simp [Fin.sum_univ_one]
+  hβ := fun _ => one_pos
+  hβb := fun _ => le_refl 1
+  hτ0 := le_refl 0
+  hτ1 := zero_le_one
+
+/-- Unit claims on the menu type, as in 679's `unitClaims`. -/
+def menuUnitClaims : ClaimsCycle.Claims (Fin 1) MenuUnit (Fin 1) where
+  D := fun _ _ => 1
+  φ := fun _ _ => 1
+  z := fun _ _ => 1 / 2
+  d := fun _ _ => 1
+  ρ := fun _ => 1
+  τ := 1 / 10
+  hD := fun _ _ => zero_le_one
+  hφ := fun _ _ => zero_le_one
+  hz := fun _ _ => by norm_num
+  hz1 := fun _ _ => by norm_num
+  hd := fun _ _ => zero_le_one
+  hρ := fun _ => zero_le_one
+  hρ1 := by simp [Fin.sum_univ_one]
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Owners' payoff in the menu unit setup, as in 679. -/
+lemma owners_menuUnit (r : Fin 1 → MenuUnit → ℝ) (s : Fin 1) (j : MenuUnit) :
+    owners (fun _ => (1 : ℝ)) (fun _ => 8) r s j = 2 * r s j := by
+  unfold owners
+  rw [EffortContract.pay_half (fun _ => one_pos)]
+  norm_num
+
+/-- Net payoff of the menu unit economy under the menu unit claims. -/
+lemma net_menuUnit :
+    ClaimsCycle.net menuUnitClaims (owners (fun _ => (1 : ℝ)) (fun _ => 8) menuUnitEconomy.R) =
+      fun _ _ => 1 := by
+  funext s j
+  change max (owners (fun _ => (1 : ℝ)) (fun _ => 8) menuUnitEconomy.R s j - 1 * 1) 0 = 1
+  rw [owners_menuUnit]
+  show max (2 * (1 : ℝ) - 1 * 1) 0 = 1
+  norm_num
+
+/-- The unit setup on the menu type, as in 679's `unitSetup`. -/
+def menuUnitSetup : Setup (Fin 1) MenuUnit (Fin 1) where
+  E := menuUnitEconomy
+  κ := fun _ => 1
+  m := fun _ => 8
+  C := menuUnitClaims
+  B := fun _ _ => 2
+  γ := fun _ => 1
+  hκ := fun _ => one_pos
+  hm := fun _ => by norm_num
+  hB := fun _ _ => by norm_num
+  hγ := fun _ => one_pos
+  hcov := fun _ => ⟨⟨0, Finset.mem_univ 0⟩, by rw [net_menuUnit]; exact one_pos⟩
+  hpay := fun _ => ⟨0, by rw [net_menuUnit]; exact one_pos⟩
+  hnet := fun s j _ => by
+    change 0 < max (owners (fun _ => (1 : ℝ)) (fun _ => 8)
+      (fun _ _ => (2 : ℝ)) s j - 1 * 1) 0
+    rw [owners_menuUnit]
+    norm_num
+  hinj := fun x y h => by
+    funext j
+    have hj : j = ⟨0, Finset.mem_univ 0⟩ := Subtype.ext (Subsingleton.elim j.1 0)
+    subst hj
+    have h0 := h 0
+    rw [net_menuUnit] at h0
+    have hsum : ∀ z : MenuUnit → ℝ,
+        W (fun _ _ => (1 : ℝ)) z 0 = z ⟨0, Finset.mem_univ 0⟩ := by
+      intro z
+      unfold W
+      rw [Finset.sum_eq_single ⟨0, Finset.mem_univ 0⟩]
+      · simp
+      · intro b _ hb
+        exact (hb (Subtype.ext (Subsingleton.elim b.1 0))).elim
+      · intro hcon
+        exact absurd (Finset.mem_univ _) hcon
+    rw [hsum x, hsum y] at h0
+    exact h0
+
+/-- Non-vacuity witness: `epath_exists_unique` applied by name to
+the menu unit setup with depreciation `1 / 2`. -/
+theorem epath_exists_unique_witness :
+    ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, EStep (fun _ => Finset.univ) (fun _ => menuUnitSetup) (fun _ => 1 / 2)
+          (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, EStep (fun _ => Finset.univ) (fun _ => menuUnitSetup) (fun _ => 1 / 2)
+            (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa :=
+  epath_exists_unique (Av := fun _ => Finset.univ) (P := fun _ => menuUnitSetup)
+    (d := fun _ => 1 / 2) (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1))
+    (fun _ => by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same menu, setup family, initial state and shocks
+with depreciation `d = fun _ => 2`. `hp0` is retained, the named
+hypothesis `hd1` is dropped, and the conclusion fails: any first
+step gives next holdings `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`. -/
+theorem epath_exists_unique_hd1_drop_NEGATIVE :
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, EStep (fun _ => Finset.univ) (fun _ => menuUnitSetup) (fun _ => 2)
+          (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, EStep (fun _ => Finset.univ) (fun _ => menuUnitSetup) (fun _ => 2)
+            (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
+    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨HA, hPS, hExt⟩ := hstep.2 0
+  obtain ⟨_q, u, e, _hn, hm⟩ := hPS
+  have hm0 : HA 0 ⟨0, Finset.mem_univ 0⟩ =
+      (1 - 2) * ((Pa 0).2 0 0 + u 0 ⟨0, Finset.mem_univ 0⟩) :=
+    hm 0 ⟨0, Finset.mem_univ 0⟩
+  have hnext : (Pa (0 + 1)).2 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
+    rw [hExt]
+    show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold ext
+    exact dif_pos (Finset.mem_univ 0)
+  have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2 0 0 := (hadm (0 + 1)).2 0 0
+  linarith
+
 end EndogenousMenu
 
 end
@@ -147,3 +319,5 @@ end
 #print axioms EndogenousMenu.epath_exists_unique
 #print axioms EndogenousMenu.exit_writeoff
 #print axioms EndogenousMenu.spill_mono
+#print axioms EndogenousMenu.epath_exists_unique_witness
+#print axioms EndogenousMenu.epath_exists_unique_hd1_drop_NEGATIVE

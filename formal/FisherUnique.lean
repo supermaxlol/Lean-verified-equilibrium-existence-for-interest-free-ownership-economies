@@ -218,6 +218,80 @@ theorem prices_unique {v : ι → J → ℝ} (_hv : ∀ k j, 0 ≤ v k j) (hB : 
   rw [linear_price hB he j, linear_price hB he' j]
   simp only [hu]
 
+/-! ## Concrete witness and NEGATIVE for `eqm_maximises`
+
+Two households, one issue, budgets `B = 1`, allocation `x k 0 = 1/2`
+and price `q = 2`. The witness has linear `M k z = z 0`. The NEGATIVE
+keeps the same budgets, allocation and price but takes the affine
+`M k z = 1 + ![10, 1] k * z 0`, dropping the named hypothesis
+`hhom` (homogeneity); it is still an equilibrium, yet the feasible
+`y = (1, 0)` gives Eisenberg–Gale value `log 11 > log 9`. -/
+
+/-- Non-vacuity witness: `eqm_maximises` applied by name to the linear
+two-household model. -/
+theorem eqm_maximises_witness :
+    ∀ y : Fin 2 → Fin 1 → ℝ, Feas y → (∀ k, 0 < y k 0) →
+      F (fun _ => 1) (fun _ z => z 0) y ≤
+        F (fun _ => 1) (fun _ z => z 0) (fun _ _ => 1 / 2) := by
+  have heqm : Eqm (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun _ z => z 0)
+      (fun _ _ => 1 / 2) (fun _ => 2) :=
+    ⟨⟨fun _ _ => by norm_num, fun _ => by rw [Fin.sum_univ_two]; norm_num⟩,
+     fun _ => by norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by rw [Fin.sum_univ_one]; norm_num,
+     fun _ => by norm_num,
+     fun _ z _ hbud => by
+       rw [Fin.sum_univ_one] at hbud
+       show z 0 ≤ 1 / 2
+       linarith⟩
+  exact fun y hy hpos => eqm_maximises
+    (fun _ _ _ _ _ => by simp [Pi.smul_apply, smul_eq_mul])
+    (fun _ => one_pos) heqm hy hpos
+
+/-- NEGATIVE: the affine model above. `hB`, the equilibrium, feasibility
+and positivity are retained, the named hypothesis `hhom` is dropped,
+and the Eisenberg–Gale maximality conclusion fails (`log 11 > log 9`). -/
+theorem eqm_maximises_hhom_drop_NEGATIVE :
+    (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
+    Eqm (ι := Fin 2) (J := Fin 1) (fun _ => 1)
+      (fun k z => 1 + ![10, 1] k * z 0) (fun _ _ => 1 / 2) (fun _ => 2) ∧
+    Feas (fun k _ => ![1, 0] k) ∧
+    (∀ k : Fin 2, 0 < 1 + ![10, 1] k * ![1, 0] k) ∧
+    ¬ (∀ k : Fin 2, ∀ z : Fin 1 → ℝ, ∀ t : ℝ, z ∈ C → 0 < t →
+      1 + ![10, 1] k * (t • z) 0 = t * (1 + ![10, 1] k * z 0)) ∧
+    ¬ F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0) (fun k _ => ![1, 0] k) ≤
+      F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0) (fun _ _ => 1 / 2) := by
+  have hFy : F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+      (fun k _ => ![1, 0] k) = Real.log 11 := by
+    unfold F
+    rw [Fin.sum_univ_two]
+    norm_num [Real.log_one]
+  have hFx : F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+      (fun _ _ => (1 / 2 : ℝ)) = Real.log 9 := by
+    unfold F
+    rw [Fin.sum_univ_two]
+    norm_num only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      one_mul]
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  refine ⟨fun _ => one_pos,
+    ⟨⟨fun _ _ => by norm_num, fun _ => by rw [Fin.sum_univ_two]; norm_num⟩,
+     fun _ => by norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num,
+     fun _ => by rw [Fin.sum_univ_one]; norm_num,
+     fun k => by fin_cases k <;> norm_num,
+     fun k z _ hbud => by
+       rw [Fin.sum_univ_one] at hbud
+       fin_cases k <;> simp <;> linarith⟩,
+    ⟨fun k _ => by fin_cases k <;> norm_num,
+     fun _ => by rw [Fin.sum_univ_two]; norm_num⟩,
+    fun k => by fin_cases k <;> norm_num,
+    fun hhom => by
+      have h := hhom 0 0 2 (fun _ => le_rfl) two_pos
+      simp at h,
+    by rw [hFy, hFx]
+       exact not_le.2 (Real.log_lt_log (by norm_num) (by norm_num))⟩
+
 end FisherUnique
 
 end
@@ -225,3 +299,5 @@ end
 #print axioms FisherUnique.eqm_maximises
 #print axioms FisherUnique.values_unique
 #print axioms FisherUnique.prices_unique
+#print axioms FisherUnique.eqm_maximises_witness
+#print axioms FisherUnique.eqm_maximises_hhom_drop_NEGATIVE

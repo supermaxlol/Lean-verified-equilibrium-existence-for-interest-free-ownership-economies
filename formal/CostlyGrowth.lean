@@ -295,7 +295,7 @@ still hold. Totals never fall: `costly_bounds` with `ℓ = ![1]`,
 hence at least `4`, so the totals do not tend to `0`. -/
 theorem costly_shrinks_hg_drop_NEGATIVE :
     ¬ (2 : ℝ) < 1 ∧
-      (∀ t : ℕ, (1 / 2 : ℝ) *
+      (∀ _t : ℕ, (1 / 2 : ℝ) *
         (∑ j, growthWitnessEconomy.R 0 j * growthWitnessEconomy.K j + 1) ≤ 2) ∧
       ∃ S : ℕ → Fin 1 → ℝ, S 0 = ![4] ∧
         (∀ t, GStep growthWitnessEconomy (S t) 0 (S (t + 1))) ∧

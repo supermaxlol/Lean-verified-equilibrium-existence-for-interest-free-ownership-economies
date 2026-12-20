@@ -86,6 +86,36 @@ theorem fixed_unique {Hh : Type*} [Fintype Hh] {σ : Hh → ℝ → ℝ} (hσ : 
   · have : ∑ k, σ k A ≤ ∑ k, σ k B := sum_le_sum fun k _ => hσ k h.le
     linarith
 
+/-! ## Concrete witness and NEGATIVE for `fixed_unique`
+
+One household (`Fin 1`). The witness takes constant saving
+`σ h A = 1/2`, which is antitone, with the step `A = B = 1/2`.
+The NEGATIVE keeps one household but takes `σ h A = A`, dropping
+the named hypothesis `hσ : ∀ h, Antitone (σ h)`; both `A = 0` and
+`B = 1` are then steps, and `A ≠ B`. -/
+
+/-- Non-vacuity witness: `fixed_unique` applied by name to constant
+saving `σ h A = 1/2`. -/
+theorem fixed_unique_witness :
+    (∀ h : Fin 1, Antitone ((fun _ _ => (1 / 2 : ℝ)) h)) ∧
+    (∑ h : Fin 1, (fun _ _ => (1 / 2 : ℝ)) h (1 / 2) = 1 / 2) ∧
+    (1 / 2 : ℝ) = 1 / 2 :=
+  ⟨fun _ => antitone_const, by rw [Fin.sum_univ_one],
+   fixed_unique (fun _ => antitone_const)
+     (by rw [Fin.sum_univ_one]) (by rw [Fin.sum_univ_one])⟩
+
+/-- NEGATIVE: `σ h A = A`. Both fixed-point equations are retained,
+the named hypothesis `hσ` is dropped, and the two steps differ. -/
+theorem fixed_unique_hσ_drop_NEGATIVE :
+    ¬ (∀ h : Fin 1, Antitone ((fun _ A => A) h)) ∧
+    (∑ h : Fin 1, (fun _ A => A) h (0 : ℝ) = 0) ∧
+    (∑ h : Fin 1, (fun _ A => A) h (1 : ℝ) = 1) ∧
+    (0 : ℝ) ≠ 1 :=
+  ⟨fun hσ => by
+     have h := hσ 0 (a := 0) (b := 1) zero_le_one
+     norm_num at h,
+   by rw [Fin.sum_univ_one], by rw [Fin.sum_univ_one], by norm_num⟩
+
 end StepUnique
 
 end
@@ -93,3 +123,5 @@ end
 #print axioms StepUnique.saving_anti
 #print axioms StepUnique.sigma_anti
 #print axioms StepUnique.fixed_unique
+#print axioms StepUnique.fixed_unique_witness
+#print axioms StepUnique.fixed_unique_hσ_drop_NEGATIVE

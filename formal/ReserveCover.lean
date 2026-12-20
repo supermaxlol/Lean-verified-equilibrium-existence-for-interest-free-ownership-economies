@@ -75,8 +75,58 @@ theorem opt_exists [Nonempty J] {π : Sx → ℝ} {R : Sx → J → ℝ} (hR : �
   obtain ⟨u, hu, hmax⟩ := (bud_compact hq).exists_isMaxOn (bud_nonempty hq hS) hcont
   exact ⟨u, hu, fun v hv => hmax hv⟩
 
+/-! ## Concrete witness and NEGATIVE
+
+One state, one project (`Fin 1` throughout) under joint failure:
+payoffs `R = fun _ _ => 0`, reserve income `y = 1`, price
+`q = fun _ => 1`, savings `S = 1`, state weights `π = fun _ => 1`,
+portfolio `u = fun _ => 1`. The witness applies `opt_exists` by
+name and evaluates `wealth` at the same model: wealth is `1`,
+hence positive, even though the only project pays zero. The
+NEGATIVE keeps the same payoffs and portfolio, retains `hR` and
+`hu`, but takes `y = 0`, dropping the named hypothesis
+`hy : 0 < y` of `wealth_pos`; wealth is then `0`, so the
+positivity conclusion of (i) fails. It does not falsify
+`opt_exists` itself in this model: at `y = 0` the objective is
+identically `0` (Lean's `Real.log 0 = 0`), so an optimum still
+exists there; `hy` is what makes state wealth, and with it the
+log objective, genuinely positive rather than a junk value. -/
+
+/-- Non-vacuity witness: `opt_exists` applied by name under
+joint failure (`R = 0`) with reserve income `y = 1`, and
+`wealth` at the unit portfolio equals `1`, hence is positive. -/
+theorem opt_exists_witness :
+    (∃ u ∈ Bud (fun _ : Fin 1 => (1 : ℝ)) 1,
+      ∀ v ∈ Bud (fun _ : Fin 1 => (1 : ℝ)) 1,
+        obj (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) 1 v ≤
+          obj (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => (0 : ℝ)) 1 u) ∧
+    wealth (fun _ _ => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 0 = 1 ∧
+    0 < wealth (fun _ _ => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 0 := by
+  refine ⟨opt_exists (Sx := Fin 1) (J := Fin 1) (π := fun _ : Fin 1 => (1 : ℝ))
+      (R := fun _ _ => (0 : ℝ)) (y := 1) (q := fun _ : Fin 1 => (1 : ℝ)) (S := 1)
+      (fun _ _ => le_rfl) one_pos (fun _ => one_pos) zero_le_one, ?_, ?_⟩
+  · unfold wealth
+    simp
+  · exact wealth_pos (Sx := Fin 1) (J := Fin 1) (R := fun _ _ => (0 : ℝ)) (y := 1)
+      (u := fun _ : Fin 1 => (1 : ℝ)) (fun _ _ => le_rfl) one_pos
+      (fun _ => zero_le_one) 0
+
+/-- NEGATIVE: the same zero payoffs and unit portfolio with
+reserve income `y = 0`. `hR` and `hu` are retained, the named
+hypothesis `hy : 0 < y` of `wealth_pos` is dropped, and state
+wealth is `0`, so the positivity conclusion fails. -/
+theorem wealth_pos_hy_drop_NEGATIVE :
+    (∀ _s _j : Fin 1, (0 : ℝ) ≤ 0) ∧ (∀ _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (0 < (0 : ℝ)) ∧
+    ¬ 0 < wealth (fun _ _ => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 0 := by
+  refine ⟨fun _ _ => le_rfl, fun _ => zero_le_one, by norm_num, ?_⟩
+  unfold wealth
+  simp
+
 end ReserveCover
 
 end
 
 #print axioms ReserveCover.opt_exists
+#print axioms ReserveCover.opt_exists_witness
+#print axioms ReserveCover.wealth_pos_hy_drop_NEGATIVE

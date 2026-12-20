@@ -149,6 +149,101 @@ theorem wired_unique {ρ : ℝ} {γ W : H → ℝ} {m : ℝ → ℝ} (hγ : ∀ 
   · exact loop_unique a b hγ hW hpos c h1 h2 hf1 hf2
   · exact loop_unique_neg a hγ hW hWp hpos c h1 h2 hf1 hf2
 
+/-! ## Concrete witness and NEGATIVE for `loop_unique_neg`
+
+One household (`Fin 1`), `ρ = -1`, patience `γ = 1`, wealth
+`W = 1`. The witness takes the constant return `m = 1`, so
+`m x * x = x` is nondecreasing. The NEGATIVE keeps the same
+`ρ`, `γ` and `W`, retaining `hρ0`, `hγ`, `hW`, `hWp` and
+`hel`, but takes `m S = if S = 0 then 0 else 1`, dropping the
+named hypothesis `hpos` (it fails at `S = 0`); then both
+`S = 0` and `S = 1 / 2` are saving fixed points, so the
+uniqueness conclusion fails. -/
+
+/-- Non-vacuity witness: `loop_unique_neg` applied by name at
+`ρ = -1`, `γ = W = m = 1`, one household. -/
+theorem loop_unique_neg_witness :
+    ∀ S1 S2 : ℝ, S1 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) →
+      S2 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) →
+      agg (-1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℝ => (1 : ℝ)) S1 = S1 →
+      agg (-1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℝ => (1 : ℝ)) S2 = S2 →
+      S1 = S2 :=
+  fun S1 S2 h1 h2 hf1 hf2 =>
+    loop_unique_neg (ρ := (-1 : ℝ)) (γ := fun _ : Fin 1 => (1 : ℝ))
+      (W := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : ℝ => (1 : ℝ))
+      (by norm_num : (-1 : ℝ) < 0) (fun _ => one_pos) (fun _ => zero_le_one)
+      (by norm_num [Fin.sum_univ_one]) (fun _ _ => one_pos)
+      (fun x _ y _ hxy => by
+        show (1 : ℝ) * x ≤ 1 * y
+        linarith) h1 h2 hf1 hf2
+
+/-- NEGATIVE: the same `ρ = -1`, `γ = W = 1` with return
+`m S = if S = 0 then 0 else 1`. `hρ0`, `hγ`, `hW`, `hWp`
+and `hel` are retained, the named hypothesis `hpos` is
+dropped, and `0` and `1 / 2` are both fixed points. -/
+theorem loop_unique_neg_hpos_drop_NEGATIVE :
+    (-1 : ℝ) < 0 ∧ (∀ _h : Fin 1, (0 : ℝ) < 1) ∧
+    (∀ _h : Fin 1, (0 : ℝ) ≤ 1) ∧ 0 < ∑ _h : Fin 1, (1 : ℝ) ∧
+    (∀ x ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)),
+      ∀ y ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)), x ≤ y →
+        (if x = 0 then (0 : ℝ) else 1) * x ≤
+          (if y = 0 then (0 : ℝ) else 1) * y) ∧
+    ¬ (∀ x ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)),
+        0 < if x = 0 then (0 : ℝ) else 1) ∧
+    ∃ S1 S2 : ℝ, S1 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) ∧
+      S2 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) ∧
+      agg (-1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun S : ℝ => if S = 0 then (0 : ℝ) else 1) S1 = S1 ∧
+      agg (-1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun S : ℝ => if S = 0 then (0 : ℝ) else 1) S2 = S2 ∧
+      S1 ≠ S2 := by
+  refine ⟨by norm_num, fun _ => one_pos, fun _ => zero_le_one,
+    by norm_num [Fin.sum_univ_one], fun x hx y hy hxy => ?_,
+    fun hpos => ?_, 0, 1 / 2,
+    ⟨le_rfl, by norm_num [Fin.sum_univ_one]⟩,
+    ⟨by norm_num, by norm_num [Fin.sum_univ_one]⟩, ?_, ?_,
+    by norm_num⟩
+  · by_cases hx0 : x = 0
+    · subst hx0
+      by_cases hy0 : y = 0
+      · subst hy0
+        norm_num
+      · rw [if_pos rfl, if_neg hy0]
+        simp only [zero_mul, one_mul]
+        exact hy.1
+    · have hy0 : y ≠ 0 := by
+        rintro rfl
+        exact hx0 (le_antisymm hxy hx.1)
+      rw [if_neg hx0, if_neg hy0]
+      simp only [one_mul]
+      exact hxy
+  · have h0 := hpos 0 ⟨le_rfl, by norm_num [Fin.sum_univ_one]⟩
+    rw [if_pos rfl] at h0
+    exact lt_irrefl 0 h0
+  · have hk : kap (1 : ℝ) (-1) 0 = 0 := by
+      unfold kap
+      rw [Real.zero_rpow (by norm_num : (-1 : ℝ) ≠ 0), mul_zero,
+        Real.zero_rpow (by norm_num : (1 / (1 - -1) : ℝ) ≠ 0)]
+    unfold agg
+    rw [Fin.sum_univ_one]
+    show sr (-1 : ℝ) 1 (if (0 : ℝ) = 0 then (0 : ℝ) else 1) * 1 = 0
+    rw [if_pos rfl]
+    unfold sr
+    rw [hk]
+    norm_num
+  · have hk : kap (1 : ℝ) (-1) 1 = 1 := by
+      unfold kap
+      rw [Real.one_rpow, mul_one, Real.one_rpow]
+    unfold agg
+    rw [Fin.sum_univ_one]
+    show sr (-1 : ℝ) 1 (if (1 / 2 : ℝ) = 0 then (0 : ℝ) else 1) * 1 = 1 / 2
+    rw [if_neg (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+    unfold sr
+    rw [hk]
+    norm_num
+
 end NegRhoLoop
 
 end
@@ -156,3 +251,5 @@ end
 #print axioms NegRhoLoop.loop_unique_neg
 #print axioms NegRhoLoop.wired_exists
 #print axioms NegRhoLoop.wired_unique
+#print axioms NegRhoLoop.loop_unique_neg_witness
+#print axioms NegRhoLoop.loop_unique_neg_hpos_drop_NEGATIVE

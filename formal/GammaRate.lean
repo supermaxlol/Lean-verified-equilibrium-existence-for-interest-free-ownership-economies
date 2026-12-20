@@ -154,7 +154,7 @@ theorem P_asymptotic_NEGATIVE :
   rw [hseq] at hn1
   have hge : (1 : ℝ) ≤ (3 / 2 : ℝ) ^ (n + 1) :=
     one_le_pow₀ (by norm_num)
-  simp only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs,
+  simp only [dist_zero_right, Real.norm_eq_abs,
     abs_of_pos (by positivity : (0 : ℝ) < (3 / 2 : ℝ) ^ (n + 1))] at hn1
   linarith
 

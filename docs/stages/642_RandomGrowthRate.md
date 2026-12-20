@@ -1,8 +1,8 @@
 # Stage 642 — RandomGrowthRate
 
-Status: PROVED
+Status: PARTIAL (aligned to the `formal/RandomGrowthRate.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/RandomGrowthRate.lean`](../../formal/RandomGrowthRate.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
+File: [`formal/RandomGrowthRate.lean`](../../formal/RandomGrowthRate.lean). Axiom audits: 6 qualified `#print axioms` (`RandomGrowthRate.rate_gap`, `RandomGrowthRate.average_ae`, `RandomGrowthRate.growth_rate`, `RandomGrowthRate.link522`, `RandomGrowthRate.rate_gap_witness`, `RandomGrowthRate.rate_gap_hstep_drop_NEGATIVE`); `evidence/axioms/RandomGrowthRate.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first four, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Closes:** stage 522's stated limit. With output varying across states and incomplete pooling, 522 proved only bounds; "the exact rate is then a growth rate of a product of random matrices."
 
@@ -31,3 +31,9 @@ So the rate stage 522 left open is the top Lyapunov exponent of `diag(g_s) + e_s
 - **Measurability:** `ω ↦ log Γ_{ω 0}(X_0)` is measurable. This is routine and is assumed rather than proved.
 
 **Not claimed:** a closed form for `Λ`.
+
+Limits (actual): `rate_gap` assumes stage-612 `Bounds` (in particular a common contribution of at least `ε > 0` in every state), starting shares above the floor `ε / D`, a positive savings path and the savings step `hstep`; `average_ae`/`growth_rate` additionally assume a stationary ergodic state law and measurability of `ω ↦ log Γ_{ω 0}(X_0)`, which is assumed, not proved. No closed form for `Λ` is claimed.
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headline `rate_gap`. `rate_gap_witness`: one household (`Fin 1`), one state (`Unit`), `g = 0`, `e = 1`, `Bounds` with `G = 0`, `ε = 1`, `D = 1`, growth factor `Γ = 1`, constant savings path `S n = 1`; headline applied by name. `rate_gap_hstep_drop_NEGATIVE`: same `g`, `e`, bounds, starting shares and window sequence, positivity and floor retained, named hypothesis `hstep` dropped via `S n = Real.exp n` (already `exp 1 ≠ 1` at `n = 0`); the normalised gap is constantly `1` for `n ≥ 1`, so the conclusion fails. The singleton model checks non-vacuity of `rate_gap` and the necessity of `hstep`; it does not instantiate the ergodic conclusions `average_ae`/`growth_rate` or the stage-522 link `link522`.

@@ -174,6 +174,104 @@ theorem installed_output (F : Economy Sx J Hh) (H : Hh → J → ℝ) (s : Sx) :
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun j _ => by rw [Xc, Finset.mul_sum]
 
+/-! ## Concrete witness and NEGATIVE for `lpath_exists_unique`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant economy family `fun _ => unitEconomy` below (all
+primitives `1`, except start-up cost `c = 0` and pooling rate
+`τ = 0`), initial savings and installed holdings both `1`, shock
+sequence `fun _ => 0`. The witness takes depreciation
+`d = fun _ => 1 / 2`. The NEGATIVE keeps the same economy family,
+initial state and shocks, retains `hinj` and `hp0`, but takes
+`d = fun _ => 2`, dropping the named hypothesis
+`hd1 : ∀ j, d j ≤ 1`; the first step then forces next holdings
+`(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility, so no
+path as in the conclusion exists. -/
+
+/-- The one-state, one-project, one-household economy used below. -/
+def unitEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 0
+  R := fun _ _ => 1
+  π := fun _ _ => 1
+  ς := fun _ => 1
+  β := fun _ => 1
+  τ := 0
+  b := 1
+  hθ := fun _ => one_pos
+  hK := fun _ => one_pos
+  hc := fun _ => le_refl 0
+  hR := fun _ _ => zero_le_one
+  hcov := fun _ => ⟨0, one_pos⟩
+  hpay := fun _ => ⟨0, one_pos⟩
+  hπ := fun _ _ => one_pos
+  hπ1 := fun _ => by simp [Fin.sum_univ_one]
+  hς := fun _ => zero_le_one
+  hς1 := by simp [Fin.sum_univ_one]
+  hβ := fun _ => one_pos
+  hβb := fun _ => le_refl 1
+  hτ0 := le_refl 0
+  hτ1 := zero_le_one
+
+/-- Payoffs of the unit economy determine holdings. -/
+lemma unitEconomy_hinj :
+    ∀ X : Fin 1 → ℝ, ∀ z w : Fin 1 → ℝ,
+      (∀ s, W ((fun _ => unitEconomy) X).R z s =
+        W ((fun _ => unitEconomy) X).R w s) → z = w := by
+  intro _X z w h
+  funext j
+  have hj : j = 0 := Subsingleton.elim j 0
+  subst hj
+  have h0 := h 0
+  simpa [W, Fin.sum_univ_one, unitEconomy] using h0
+
+/-- Non-vacuity witness: `lpath_exists_unique` applied by name to
+the unit economy with depreciation `1 / 2`. -/
+theorem lpath_exists_unique_witness :
+    ∃ P : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (P 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, LStep (fun _ => unitEconomy) (fun _ => 1 / 2) (P t) 0 (P (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (P t).1 h) ∧ ∀ h j, 0 ≤ (P t).2 h j) ∧
+      ∀ Q : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Q 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, LStep (fun _ => unitEconomy) (fun _ => 1 / 2) (Q t) 0 (Q (t + 1))) →
+        Q = P :=
+  lpath_exists_unique (E := fun _ => unitEconomy) (d := fun _ => 1 / 2)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1)) (ω := fun _ => 0)
+    (fun _ => by norm_num) unitEconomy_hinj
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit economy, initial state and shocks with
+depreciation `d = fun _ => 2`. `hinj` and `hp0` are retained, the
+named hypothesis `hd1` is dropped, and the conclusion fails: any
+first step gives next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem lpath_exists_unique_hd1_drop_NEGATIVE :
+    (∀ X : Fin 1 → ℝ, ∀ z w : Fin 1 → ℝ,
+      (∀ s, W ((fun _ => unitEconomy) X).R z s =
+        W ((fun _ => unitEconomy) X).R w s) → z = w) ∧
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ P : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (P 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, LStep (fun _ => unitEconomy) (fun _ => 2) (P t) 0 (P (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (P t).1 h) ∧ ∀ h j, 0 ≤ (P t).2 h j) ∧
+      ∀ Q : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Q 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, LStep (fun _ => unitEconomy) (fun _ => 2) (Q t) 0 (Q (t + 1))) →
+        Q = P := by
+  refine ⟨unitEconomy_hinj, ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
+    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+  obtain ⟨P, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
+  have hm0 := hm 0 0
+  dsimp only at hm0
+  have hhold : (P 0).2 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (P (0 + 1)).2 0 0 := (hadm (0 + 1)).2 0 0
+  linarith
+
 end InstalledCapital
 
 end
@@ -181,3 +279,5 @@ end
 #print axioms InstalledCapital.lpath_exists_unique
 #print axioms InstalledCapital.capacity_law
 #print axioms InstalledCapital.installed_output
+#print axioms InstalledCapital.lpath_exists_unique_witness
+#print axioms InstalledCapital.lpath_exists_unique_hd1_drop_NEGATIVE

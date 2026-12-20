@@ -179,6 +179,51 @@ theorem rateT_floor {ρ β kb : ℝ} {m : ℕ → ℝ} (hρ1 : ρ < 1) (hβ : 0 
   rw [le_div_iff₀ hb.1, ← le_div_iff₀' h1]
   exact hb.2
 
+
+/-! ## Concrete witness and NEGATIVE for `rate_limit`
+
+`ρ = 0`, `m = 1`, so `kk 0 β 1 = β`. The witness takes
+`β = 1 / 2`, hence `kk = 1 / 2 < 1` and the consumption fraction
+tends to `1 - kk = 1 / 2`. The NEGATIVE keeps `ρ = 0`, `m = 1`,
+retains `hρ1`, `hβ` and `hm`, but takes `β = 2`, dropping the
+named hypothesis `hk : kk ρ β m < 1` (here `kk = 2`); the
+conclusion would force the (everywhere positive) consumption
+fraction to tend to `1 - 2 = -1`, which it does not. -/
+
+/-- Non-vacuity witness: `rate_limit` applied by name at
+`ρ = 0`, `β = 1 / 2`, `m = 1`. -/
+theorem rate_limit_witness :
+    Tendsto (rate 0 (1 / 2) 1) atTop (𝓝 (1 - kk 0 (1 / 2) 1)) := by
+  have hkk : kk 0 (1 / 2) 1 = 1 / 2 := by
+    unfold kk
+    rw [Real.one_rpow, mul_one, show (1 : ℝ) / (1 - 0) = 1 by norm_num, Real.rpow_one]
+  exact rate_limit (ρ := 0) (β := 1 / 2) (m := 1) (by norm_num) (by norm_num)
+    one_pos (by rw [hkk]; norm_num)
+
+/-- NEGATIVE: the same `ρ = 0`, `m = 1` with `β = 2`. `hρ1`,
+`hβ` and `hm` are retained, the named hypothesis `hk` is
+dropped (`kk 0 2 1 = 2`), and the conclusion fails: the rate is
+positive at every horizon, so it cannot tend to `-1`. -/
+theorem rate_limit_hk_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 ∧ ¬ kk 0 2 1 < 1 ∧
+    ¬ Tendsto (rate 0 2 1) atTop (𝓝 (1 - kk 0 2 1)) := by
+  have hkk : kk 0 2 1 = 2 := by
+    unfold kk
+    rw [Real.one_rpow, mul_one, show (1 : ℝ) / (1 - 0) = 1 by norm_num, Real.rpow_one]
+  refine ⟨by norm_num, by norm_num, one_pos, by rw [hkk]; norm_num, fun hlim => ?_⟩
+  have hpos : ∀ n, 0 < rate 0 2 1 n := fun n => by
+    unfold rate
+    refine div_pos one_pos ?_
+    have hk := kap_pos (ρ := (0 : ℝ))
+      (mul_pos (by norm_num : (0 : ℝ) < 2)
+        (Aseq_pos (ρ := (0 : ℝ)) (β := 2) (m := 1) (by norm_num) one_pos n)) one_pos
+    linarith
+  have hev := hlim.eventually
+    (lt_mem_nhds (show 1 - kk 0 2 1 < -1 / 2 by rw [hkk]; norm_num))
+  obtain ⟨n, hn⟩ := hev.exists
+  have hn' := hpos n
+  linarith
+
 end EZLimit
 
 end
@@ -186,3 +231,5 @@ end
 #print axioms EZLimit.rate_limit
 #print axioms EZLimit.rate_vanish
 #print axioms EZLimit.rateT_floor
+#print axioms EZLimit.rate_limit_witness
+#print axioms EZLimit.rate_limit_hk_drop_NEGATIVE

@@ -410,8 +410,12 @@ theorem cpath_exists_unique_witness :
       norm_num [EndogenousCycle.witnessEconomy]
     simp only [W, Fin.sum_univ_two, hR00, hR01] at h0
     simp only [W, Fin.sum_univ_two, hR10, hR11] at h1
+    have hx0 : x 0 = y 0 := by linarith
+    have hx1 : x 1 = y 1 := by linarith
     funext j
-    fin_cases j <;> linarith
+    fin_cases j
+    · simpa using hx0
+    · simpa using hx1
   have hB0 : ∀ s j, 0 ≤ (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j :=
     fun _ _ => by norm_num
   have hB : ∀ s j, 0 < EndogenousCycle.witnessEconomy.R s j →
@@ -470,8 +474,12 @@ theorem cpath_exists_unique_NEGATIVE :
       norm_num [EndogenousCycle.witnessEconomy]
     simp only [W, Fin.sum_univ_two, hR00, hR01] at h0
     simp only [W, Fin.sum_univ_two, hR10, hR11] at h1
+    have hx0 : x 0 = y 0 := by linarith
+    have hx1 : x 1 = y 1 := by linarith
     funext j
-    fin_cases j <;> linarith
+    fin_cases j
+    · simpa using hx0
+    · simpa using hx1
   refine ⟨hinj, fun _ _ => by norm_num, fun _ _ _ => by norm_num,
     fun _ _ => by norm_num, fun _ => by norm_num,
     fun h => by have := h 0; norm_num at this, fun h => ?_⟩

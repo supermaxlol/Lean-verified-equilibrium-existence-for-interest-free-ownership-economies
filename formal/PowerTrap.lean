@@ -148,6 +148,7 @@ theorem trap_not_equalise_NEGATIVE :
     have ha : (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 0 ≠ 0 :=
       ne_of_gt (by rw [h1]; exact h2)
     field_simp
+    norm_num
   refine ⟨hpos, by norm_num, ?_⟩
   exact tendsto_const_nhds.congr fun t => (hshare t).symm
 

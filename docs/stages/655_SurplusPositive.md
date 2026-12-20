@@ -1,8 +1,8 @@
 # Stage 655: SurplusPositive
 
-Status: PARTIAL
+Status: PARTIAL (aligned to the `formal/SurplusPositive.lean` file header)
 
-File: [`formal/SurplusPositive.lean`](../../formal/SurplusPositive.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/SurplusPositive.lean`](../../formal/SurplusPositive.lean). Axiom audits: 5 qualified `#print axioms` (`SurplusPositive.V_deriv`, `SurplusPositive.opt_pos`, `SurplusPositive.cycle_pos`, `SurplusPositive.cycle_pos_witness`, `SurplusPositive.cycle_pos_hp_drop_NEGATIVE`); `evidence/axioms/SurplusPositive.txt` records only `propext`, `Classical.choice`, `Quot.sound` for `opt_pos` and `cycle_pos`, no `sorryAx`. The `V_deriv`, witness and NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Question (654 open item):** Does the 654 step have positive aggregate saving? Stage 510's admissible states (`Good`) need this.
 
@@ -21,3 +21,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 656: step uniqueness under monotone ratio.
 - Whatever the list does not cover stays OPEN.
+
+Limits (actual): `opt_pos` assumes positive returns and lump sums (`_ha`, `hc`), `hy`, and the marginal-value condition `hmarg : 1 / y < γ * ∑ t, π t * (a t / c t)`; `cycle_pos` assumes `hY`, continuity (`hσ`), nonnegativity (`hσ0`), the aggregate bound (`hσY`) and some household saving a positive amount at anticipated aggregate `0` (`hp`). That `hp` follows from `hmarg` at `A = 0` in the stage-654 model is the reading above, not a Lean composition here; uniqueness of the step is not claimed.
+
+## Witness and NEGATIVE
+
+`cycle_pos_witness`: one household (`Fin 1`), `Y = 1`, constant saving rule `σ = fun _ _ => 1 / 2`, positive at `0`; `cycle_pos` applied by name. `cycle_pos_hp_drop_NEGATIVE`: the same constant rule lowered to `0`; `hY`, `hσ`, `hσ0` and `hσY` are retained, the named hypothesis `hp` is dropped, and no positive fixed point exists. The witness saving rule is constant: it is not derived from `opt_pos` or the value `V`.

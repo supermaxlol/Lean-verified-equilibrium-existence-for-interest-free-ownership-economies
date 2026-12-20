@@ -129,6 +129,106 @@ theorem horizon_value {ρ β y m : ℝ} (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ :
       bellman_step hρ1 hρ0 hβ (Aseq_pos hβ hm n) hm hy hbound hc hz hbud hMz,
     (bellman_attained hρ1 hβ (Aseq_pos hβ hm n) hm hy hhom hzs hq hMs).2⟩
 
+/-! ## Concrete witness and NEGATIVE for `horizon_value`
+
+Two assets (`J = Fin 2`), `ρ = -1`, `β = y = m = 1`, prices
+`q = fun _ => 1`, best portfolio `zs = ![1, 0]`, horizon `n = 0`.
+The witness has `M z = z 0 + z 1`. The NEGATIVE keeps the same
+parameters, prices and portfolio but takes `M z = z 0 + 2 * z 1`,
+dropping the named hypothesis `hbound`; homogeneity, `hzs`, `hq`
+and `hMs` are retained, yet `c = 1 / 2`, `z = ![0, 1 / 2]` is
+affordable and gives value `-3 > -4 = Aseq (-1) 1 1 1 * U (-1) 1`,
+so the bound in the conclusion fails. -/
+
+/-- Non-vacuity witness: `horizon_value` applied by name to the
+two-asset model above. -/
+theorem horizon_value_witness :
+    (∀ (c : ℝ) (z : Fin 2 → ℝ), 0 < c → (∀ j, 0 ≤ z j) →
+        c + ∑ j, (1 : ℝ) * z j ≤ 1 → 0 < z 0 + z 1 →
+        U (-1) c + 1 * Aseq (-1) 1 1 0 * U (-1) (z 0 + z 1) ≤
+          Aseq (-1) 1 1 (0 + 1) * U (-1) 1) ∧
+      U (-1) (c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) +
+          1 * Aseq (-1) 1 1 0 *
+            U (-1) (((1 - c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) • ![1, 0]) 0 +
+              ((1 - c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) • ![1, 0]) 1) =
+        Aseq (-1) 1 1 (0 + 1) * U (-1) 1 :=
+  horizon_value (J := Fin 2) (ρ := -1) (β := 1) (y := 1) (m := 1)
+    (M := fun z => z 0 + z 1) (q := fun _ => 1) (zs := ![1, 0])
+    (by norm_num) (by norm_num) one_pos one_pos one_pos
+    (fun z t _ _ => by
+      show t * z 0 + t * z 1 = t * (z 0 + z 1)
+      ring)
+    (fun z _ => by
+      show z 0 + z 1 ≤ 1 * ∑ j : Fin 2, (1 : ℝ) * z j
+      have hsum : ∑ j : Fin 2, (1 : ℝ) * z j = z 0 + z 1 := by
+        rw [Fin.sum_univ_two]
+        ring
+      rw [hsum]
+      simp)
+    (by simp [Fin.forall_fin_two])
+    (by rw [Fin.sum_univ_two]; simp)
+    (by simp)
+    0
+
+/-- NEGATIVE: the same two-asset model with `M z = z 0 + 2 * z 1`.
+All hypotheses of `horizon_value` are retained except the named
+`hbound`, which fails at `z = ![0, 1]`, and the conclusion fails
+at `c = 1 / 2`, `z = ![0, 1 / 2]` (value `-3` against bound `-4`). -/
+theorem horizon_value_hbound_drop_NEGATIVE :
+    (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    (∀ (z : Fin 2 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
+      (t • z) 0 + 2 * (t • z) 1 = t * (z 0 + 2 * z 1)) ∧
+    (∀ j, 0 ≤ ![1, 0] j) ∧ (∑ j, (1 : ℝ) * ![1, 0] j = 1) ∧
+    ![1, 0] 0 + 2 * ![1, 0] 1 = 1 ∧
+    ¬ (∀ z : Fin 2 → ℝ, (∀ j, 0 ≤ z j) →
+        z 0 + 2 * z 1 ≤ 1 * ∑ j, (1 : ℝ) * z j) ∧
+    ¬ ((∀ (c : ℝ) (z : Fin 2 → ℝ), 0 < c → (∀ j, 0 ≤ z j) →
+          c + ∑ j, (1 : ℝ) * z j ≤ 1 → 0 < z 0 + 2 * z 1 →
+          U (-1) c + 1 * Aseq (-1) 1 1 0 * U (-1) (z 0 + 2 * z 1) ≤
+            Aseq (-1) 1 1 (0 + 1) * U (-1) 1) ∧
+        U (-1) (c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) +
+            1 * Aseq (-1) 1 1 0 *
+              U (-1) (((1 - c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) • ![1, 0]) 0 +
+                2 * ((1 - c0 (-1) 1 1 (Aseq (-1) 1 1 0) 1) • ![1, 0]) 1) =
+          Aseq (-1) 1 1 (0 + 1) * U (-1) 1) := by
+  have hA1 : Aseq (-1) 1 1 (0 + 1) = 4 := by
+    have hkap : kap (1 * Aseq (-1) 1 1 0) (-1) 1 = 1 := by
+      show kap (1 * (1 : ℝ)) (-1) 1 = 1
+      unfold kap
+      simp [Real.one_rpow]
+    show nextA (-1) 1 1 (Aseq (-1) 1 1 0) = 4
+    unfold nextA
+    rw [hkap, show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+    norm_num
+  refine ⟨by norm_num, by norm_num, one_pos, one_pos, one_pos,
+    fun z t _ _ => by
+      show t * z 0 + 2 * (t * z 1) = t * (z 0 + 2 * z 1)
+      ring,
+    by simp [Fin.forall_fin_two],
+    by rw [Fin.sum_univ_two]; simp,
+    by simp,
+    fun hb => by
+      have h := hb ![0, 1] (by simp [Fin.forall_fin_two])
+      rw [Fin.sum_univ_two] at h
+      norm_num [Matrix.cons_val_one, Matrix.head_cons] at h,
+    fun hcon => ?_⟩
+  have hb := hcon.1 (1 / 2) ![0, 1 / 2] (by norm_num)
+    (by simp [Fin.forall_fin_two])
+    (by rw [Fin.sum_univ_two]
+        norm_num [Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num [Matrix.cons_val_one, Matrix.head_cons])
+  have hMz : ![0, 1 / 2] 0 + 2 * ![0, 1 / 2] 1 = 1 := by
+    norm_num [Matrix.cons_val_one, Matrix.head_cons]
+  have hUhalf : U (-1) (1 / 2 : ℝ) = -2 := by
+    unfold U
+    norm_num [Real.rpow_neg_one]
+  have hU1 : U (-1) (1 : ℝ) = -1 := by
+    unfold U
+    norm_num [Real.one_rpow]
+  have hA0 : Aseq (-1) 1 1 0 = 1 := rfl
+  rw [hMz, hUhalf, hU1, hA0, hA1] at hb
+  norm_num at hb
+
 end EZHorizon
 
 end
@@ -136,3 +236,5 @@ end
 #print axioms EZHorizon.bellman_step
 #print axioms EZHorizon.bellman_attained
 #print axioms EZHorizon.horizon_value
+#print axioms EZHorizon.horizon_value_witness
+#print axioms EZHorizon.horizon_value_hbound_drop_NEGATIVE

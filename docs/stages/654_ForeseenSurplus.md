@@ -1,8 +1,8 @@
 # Stage 654: ForeseenSurplus
 
-Status: PARTIAL
+Status: PARTIAL (aligned to the `formal/ForeseenSurplus.lean` file header)
 
-File: [`formal/ForeseenSurplus.lean`](../../formal/ForeseenSurplus.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
+File: [`formal/ForeseenSurplus.lean`](../../formal/ForeseenSurplus.lean). Axiom audits: 5 qualified `#print axioms` (`ForeseenSurplus.opt_exists`, `ForeseenSurplus.opt_unique`, `ForeseenSurplus.cycle_fixed`, `ForeseenSurplus.cycle_fixed_witness`, `ForeseenSurplus.cycle_fixed_hσY_drop_NEGATIVE`); `evidence/axioms/ForeseenSurplus.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Question (510 limit):** In stage 510 a household saves foreseeing next period's pooled portfolio income, but not its share of next period's founders' surplus. Does the cycle still work when the surplus is foreseen too?
 
@@ -24,3 +24,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 655, 656: positivity (655); uniqueness under monotone ratio (656).
 - Whatever the list does not cover stays OPEN.
+
+Limits (actual): `opt_exists`/`opt_unique` assume `hγ`, `hπ`, `ha`, `hc` and `hy`; `cycle_fixed` assumes each household's optimal saving `σ h` is continuous in the anticipated aggregate (`hσ`), nonnegative (`hσ0`) and aggregates to at most `Y` (`hσY`, with `hY`). Continuity of `σ` in `A` — in particular continuity of next period's surplus in `A` — is a hypothesis here, not derived from `opt_unique` plus stage 651 in Lean; uniqueness of the step and positivity of `A` are not claimed in this stage.
+
+## Witness and NEGATIVE
+
+`cycle_fixed_witness`: one household (`Fin 1`), `Y = 1`, constant saving rule `σ = fun _ _ => 1 / 2`; `cycle_fixed` applied by name. `cycle_fixed_hσY_drop_NEGATIVE`: the same constant rule raised to `2`; `hY`, `hσ` and `hσ0` are retained, the named hypothesis `hσY` is dropped, and no anticipated aggregate in `[0, 1]` equals the aggregate saved. The witness saving rule is constant: it is not derived from the value `V`, so `opt_exists`/`opt_unique` are not instantiated by it.

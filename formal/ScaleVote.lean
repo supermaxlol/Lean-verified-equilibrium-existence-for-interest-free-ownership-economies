@@ -100,19 +100,19 @@ function `h k = id` and weight `w = ![1]`. The named hypotheses `hc`,
 median share on `[0, 1/2]` beaten by no share in the interval. -/
 theorem scale_vote_witness :
     ∃ m ∈ Icc (0 : ℝ) (1 / 2), ∀ σ ∈ Icc (0 : ℝ) (1 / 2),
-      ∑ k, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
-        (fun k => (fun _ x : ℝ => x) k
+      ∑ k : Fin 1, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
+        (fun k : Fin 1 => (fun (_ : Fin 1) (x : ℝ) => x) k
             (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) σ)
               (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) σ))
-          ≤ (fun _ x : ℝ => x) k
+          ≤ (fun (_ : Fin 1) (x : ℝ) => x) k
             (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) m)
               (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) m))),
         (![1] : Fin 1 → ℝ) k :=
-  scale_vote (c := ![4]) (dep := ![0]) (κ := ![1]) (σm := 1 / 2)
-    (h := fun _ x : ℝ => x) (w := ![1])
-    (fun k => by fin_cases k <;> norm_num) (fun k => by fin_cases k <;> norm_num)
+  scale_vote (ι := Fin 1) (c := ![4]) (dep := ![0]) (κ := ![1]) (σm := 1 / 2)
+    (h := fun (_ : Fin 1) (x : ℝ) => x) (w := ![1])
+    (fun k => by fin_cases k ; norm_num) (fun k => by fin_cases k ; norm_num)
     (by norm_num) (by norm_num) (fun _ => monotone_id)
-    (fun k => by fin_cases k <;> norm_num)
+    (fun k => by fin_cases k ; norm_num)
 
 /-- NEGATIVE for `scale_vote`: same single owner (`c = ![4]`, `dep = ![0]`,
 `κ = ![1]`, `h k = id`, `w = ![1]`, with `hc`, `hκ`, `hσm`, `hh`, `hw`
@@ -123,20 +123,20 @@ theorem scale_vote_hσm0_drop_NEGATIVE :
     (∀ k : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) k) ∧
       (∀ k : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) k) ∧
       (-1 / 2 : ℝ) < 1 ∧
-      (∀ k : Fin 1, Monotone ((fun _ x : ℝ => x) k)) ∧
+      (∀ k : Fin 1, Monotone ((fun (_ : Fin 1) (x : ℝ) => x) k)) ∧
       (∀ k : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) k) ∧
       ¬ (0 : ℝ) ≤ -1 / 2 ∧
       ¬ ∃ m ∈ Icc (0 : ℝ) (-1 / 2), ∀ σ ∈ Icc (0 : ℝ) (-1 / 2),
-        ∑ k, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
-          (fun k => (fun _ x : ℝ => x) k
+        ∑ k : Fin 1, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
+          (fun k : Fin 1 => (fun (_ : Fin 1) (x : ℝ) => x) k
               (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) σ)
                 (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) σ))
-            ≤ (fun _ x : ℝ => x) k
+            ≤ (fun (_ : Fin 1) (x : ℝ) => x) k
               (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) m)
                 (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) m))),
           (![1] : Fin 1 → ℝ) k := by
-  refine ⟨fun k => by fin_cases k <;> norm_num, fun k => by fin_cases k <;> norm_num,
-    by norm_num, fun _ => monotone_id, fun k => by fin_cases k <;> norm_num,
+  refine ⟨fun k => by fin_cases k ; norm_num, fun k => by fin_cases k ; norm_num,
+    by norm_num, fun _ => monotone_id, fun k => by fin_cases k ; norm_num,
     by norm_num, fun hex => ?_⟩
   obtain ⟨m, hm, -⟩ := hex
   linarith [hm.1, hm.2]

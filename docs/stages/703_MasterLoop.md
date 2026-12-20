@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/MasterLoop.lean`](../../formal/MasterLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 6 linter warnings, not errors).
+File: [`formal/MasterLoop.lean`](../../formal/MasterLoop.lean). Axiom audits: 3 qualified `#print axioms` in this file (`MasterLoop.mpath_exists_unique`, `MasterLoop.master_accounts`, `MasterLoop.master_failed`), recorded in `evidence/axioms/MasterLoop.txt` as only `propext`, `Classical.choice`, `Quot.sound`, no `sorryAx`; plus 2 qualified audits for the capstone witness/NEGATIVE pair in `formal/Witness703_711_754.lean` (`CapstoneWitness703.witness703`, `CapstoneWitness703.witness703_NEGATIVE`), recorded in `evidence/axioms/Witness703_711_754.txt` on the same terms. No formal edit and no compile in the backfill round: the pair already existed, so no new audit is outstanding for this stage.
 
 One step relation that merges 681 (learned contract values), 682 (endogenous menu), 683 (failure), 685 (robust loop) and 702 (reserve + operating cost + installed votes + outside claims).
 
@@ -29,3 +29,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 Storage is not needed when households have reserve income: 754 `ReserveMaster` (compiled) runs this loop (menu, failure, learned contract values, netted costs) on 749's reserve equilibrium, with a unique path for any number of issues (753). 754b adds state-dependent retention and net-income rules.
 
 Capstone witness/NEGATIVE pair: `formal/Witness703_711_754.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.
+
+Limits (actual): `mpath_exists_unique` assumes depreciation bound `hd1 : ∀ s j, dS s j ≤ 1`, retention `hl0 : 0 ≤ lam`, `hl1 : lam ≤ 1`, learning rates `hr0 : ∀ j, 0 ≤ lr j`, `hr1 : ∀ j, lr j < 1` and an admissible initial state `hp0 : MOk p0`; the menu `Av`, setup family `P`, operating cost `oc`, outside shares `ω`, failure predicate `F`, depreciation, learning rates, retention, initial state, shocks and states are supplied. Joint failure enters only through each setup's covering field (storage, `storage_cov`), and votes here are on gross payoff (net-income votes are 705/711, separate relations). The file header label is PARTIAL and this note already said PARTIAL; no label correction was needed.
+
+## Witness and NEGATIVE
+
+Already covered before this round, so no pair was added to `MasterLoop.lean`: `CapstoneWitness703.witness703` in `formal/Witness703_711_754.lean` applies `MasterLoop.mpath_exists_unique` by name (two states, two households, one project on the menu, setup from `FullCycle.setup_exists`), and `CapstoneWitness703.witness703_NEGATIVE` keeps the same data with initial savings `-1`, retaining `hd1`, `hl0`, `hl1`, `hr0`, `hr1` and dropping the named hypothesis `hp0 : MOk p0`, so no admissible path exists. Note the NEGATIVE changes the initial state rather than a step parameter; a same-initial-state `hd1`-drop pair in-file was not added in this round.

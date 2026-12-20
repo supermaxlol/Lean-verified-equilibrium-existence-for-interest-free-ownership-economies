@@ -143,6 +143,106 @@ theorem foreseen_equilibrium (hRm : ∀ s j, Continuous fun τ => Rm τ s j) (hd
     (fun h => v_cont hRm hdet h j0) (fun h τ => (hvpos h τ).le)
   exact ⟨fav, fun h τ => (hfav h τ).1, τ, hτ, h1, h2⟩
 
+
+/-! ## Concrete witness and NEGATIVE for `foreseen_equilibrium`
+
+One state/firm and one holder (`Fin 1` throughout), constant payoff
+matrix `Rm = fun _ => 1`, supply `X0 = fun _ => 1`, savings and
+beliefs `S = π = 1`. Then `Rt = 1`, payoffs `c = 1` and holdings
+`v = 1`; with designs `D0 = fun _ => 1` and `D1 = fun _ => 2` the
+incomes are `1` and `2`. The NEGATIVE keeps the same matrix,
+savings and beliefs but flips the supply to `X0 = fun _ => -1`
+(so `c = v = -1`) and takes designs `D0 = fun _ => -1`,
+`D1 = fun _ => -2`, which keeps both incomes positive (`1` and
+`2`); it drops the named hypothesis `hvpos : ∀ h τ, 0 < v h τ j0`.
+With a single holder of weight `-1` the two median inequalities
+cannot both hold: whichever side of `τ` the favourite lies on,
+that side's filtered sum is `-1` and `-1 ≤ 2 * (-1)` is false. -/
+
+/-- Non-vacuity witness. Every hypothesis of `foreseen_equilibrium`
+holds for the one-state model above (`hRm` and `hdet` since
+`Rm = 1`, `hA`/`hB` since the incomes are `1` and `2`, `hvpos`
+since `v = 1`, `hD` since the designs differ), and the headline is
+applied by name. -/
+theorem foreseen_equilibrium_witness :
+    ∃ fav : Fin 1 → ℝ → ℝ, (∀ h τ, fav h τ ∈ Set.Icc (0 : ℝ) 1) ∧
+      ∃ τ ∈ Set.Icc (0 : ℝ) 1,
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 ∧
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 := by
+  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ s = 1 := by
+    intro h τ s
+    fin_cases s
+    norm_num [c, Rt, BeliefGrowth.W, BeliefGrowth.P, SpannedPortfolio.pay,
+      Fin.sum_univ_one]
+  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 = 1 := by
+    intro h τ
+    simp [v, hc]
+  refine foreseen_equilibrium (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (1 : ℝ)))
+    (S := fun _ => 1) (π := fun _ _ => 1) (j0 := 0)
+    (D0 := fun _ => 1) (D1 := fun _ => 2) (fun s j => continuous_const)
+    (fun τ => by simp) (fun h s => one_pos) ?_ ?_ ?_ ⟨0, by norm_num⟩
+  · intro h τ s
+    fin_cases s
+    norm_num [inc, hc, hv, Matrix.one_apply_eq]
+  · intro h τ s
+    fin_cases s
+    norm_num [inc, hc, hv, Matrix.one_apply_eq]
+  · intro h τ
+    rw [hv h τ]; norm_num
+
+/-- NEGATIVE. The same matrix, savings and beliefs as the witness,
+with supply flipped to `X0 = fun _ => -1` and designs
+`D0 = fun _ => -1`, `D1 = fun _ => -2`: `hRm`, `hdet`, `hπ`,
+`hA`, `hB` and `hD` are retained (the incomes are `1` and `2`),
+but the named hypothesis `hvpos : ∀ h τ, 0 < v h τ j0` of
+`foreseen_equilibrium` is dropped, since `v = -1`. The conclusion
+fails by the single-holder weight argument above. -/
+theorem foreseen_equilibrium_hvpos_drop_NEGATIVE :
+    (∀ s j, Continuous fun τ => (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) τ s j) ∧
+      (∀ τ, IsUnit ((fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) τ).det) ∧
+      (∀ h s, 0 < (fun _ _ => (1 : ℝ)) h s) ∧
+      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ => 1) (π := fun _ _ => 1) 0 (fun _ => (-1 : ℝ)) h τ s) ∧
+      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ => 1) (π := fun _ _ => 1) 0 (fun _ => (-2 : ℝ)) h τ s) ∧
+      (∃ s, (fun _ => (-1 : ℝ)) s ≠ (fun _ => (-2 : ℝ)) s) ∧
+      ¬ (∀ h τ, 0 < v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0) ∧
+      ¬ (∃ fav : Fin 1 → ℝ → ℝ, (∀ h τ, fav h τ ∈ Set.Icc (0 : ℝ) 1) ∧
+      ∃ τ ∈ Set.Icc (0 : ℝ) 1,
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 ∧
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0) := by
+  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ s = -1 := by
+    intro h τ s
+    fin_cases s
+    norm_num [c, Rt, BeliefGrowth.W, BeliefGrowth.P, SpannedPortfolio.pay,
+      Fin.sum_univ_one]
+  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 = -1 := by
+    intro h τ
+    simp [v, hc]
+  refine ⟨fun s j => continuous_const, fun τ => by simp,
+    fun h s => one_pos, fun h τ s => ?_, fun h τ s => ?_,
+    ⟨0, by norm_num⟩, fun hvpos => ?_, fun hcon => ?_⟩
+  · fin_cases s
+    norm_num [inc, hc, hv, Matrix.one_apply_eq]
+  · fin_cases s
+    norm_num [inc, hc, hv, Matrix.one_apply_eq]
+  · have h := hvpos 0 0
+    rw [hv 0 0] at h
+    norm_num at h
+  · obtain ⟨fav, -, τ, -, h1, h2⟩ := hcon
+    by_cases hle : fav 0 τ ≤ τ
+    · rw [Finset.filter_true_of_mem (fun h _ => by
+        have hh : h = 0 := by fin_cases h <;> rfl
+        subst hh; exact hle)] at h1
+      norm_num [Fin.sum_univ_one, hv] at h1
+    · have hle' : τ ≤ fav 0 τ := (lt_of_not_ge hle).le
+      rw [Finset.filter_true_of_mem (fun h _ => by
+        have hh : h = 0 := by fin_cases h <;> rfl
+        subst hh; exact hle')] at h2
+      norm_num [Fin.sum_univ_one, hv] at h2
+
 end VoteContinuity
 
 end
@@ -152,3 +252,5 @@ end
 #print axioms VoteContinuity.clears
 #print axioms VoteContinuity.v_cont
 #print axioms VoteContinuity.foreseen_equilibrium
+#print axioms VoteContinuity.foreseen_equilibrium_witness
+#print axioms VoteContinuity.foreseen_equilibrium_hvpos_drop_NEGATIVE

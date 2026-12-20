@@ -519,7 +519,7 @@ theorem birkhoffErgodicTheorem'_hf_drop_NEGATIVE :
     simp
   rw [hval] at hlim
   obtain ⟨n, hnlt, hn2⟩ := ((hlim.eventually
-    (Filter.eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and
+    (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and
     (Filter.eventually_ge_atTop 2)).exists
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   change birkhoffAverage ℝ (fun _ : Bool => false)

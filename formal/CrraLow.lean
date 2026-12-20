@@ -602,23 +602,23 @@ theorem low_optimal_witness :
         ≤ ∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
           * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ) := by
   have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num
+    fun s => by fin_cases s ; norm_num
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
       (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
-    nonneg := fun j => by fin_cases j <;> norm_num
+    nonneg := fun j => by fin_cases j ; norm_num
     budget := by norm_num [Fin.sum_univ_one]
-    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+      fin_cases j ; norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
+      fin_cases j ; norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
-    fun j => by fin_cases j <;> norm_num
+    fun j => by fin_cases j ; norm_num
   have hWv : ∀ s : Fin 1,
       0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
   have hb : (∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j) ≤ 1 := by
     norm_num [Fin.sum_univ_one]
   exact ⟨hπ, hπ1, by norm_num, by norm_num, by norm_num, hk, hv, hWv, hb,
@@ -645,23 +645,23 @@ theorem low_optimal_NEGATIVE :
         ≤ ∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
           * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ) := by
   have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num
+    fun s => by fin_cases s ; norm_num
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
       (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
-    nonneg := fun j => by fin_cases j <;> norm_num
+    nonneg := fun j => by fin_cases j ; norm_num
     budget := by norm_num [Fin.sum_univ_one]
-    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+      fin_cases j ; norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
+      fin_cases j ; norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) j :=
-    fun j => by fin_cases j <;> norm_num
+    fun j => by fin_cases j ; norm_num
   have hWv : ∀ s : Fin 1,
       0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
   have h4 : (4 : ℝ) ^ (1 / 2 : ℝ) = 2 := by
     rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
       ← Real.rpow_mul (by norm_num)]
@@ -670,10 +670,13 @@ theorem low_optimal_NEGATIVE :
     by norm_num [Fin.sum_univ_one], fun hcon => ?_⟩
   have hL : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
         * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![4] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ)) = 2 := by
-    simp [Fin.sum_univ_one, W, h4]
+    have h4' : (4 : ℝ) ^ (2 : ℝ)⁻¹ = 2 := by
+      rw [show (2 : ℝ)⁻¹ = 1 / 2 by norm_num]
+      exact h4
+    simp [W, h4']
   have hR : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s
         * W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s ^ (1 / 2 : ℝ)) = 1 := by
-    simp [Fin.sum_univ_one, W]
+    simp [W]
   rw [hL, hR] at hcon
   norm_num at hcon
 

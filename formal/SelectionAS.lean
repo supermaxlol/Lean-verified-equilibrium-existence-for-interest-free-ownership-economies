@@ -226,10 +226,10 @@ theorem ratio_zero_ae_NEGATIVE :
     fun h => by fin_cases h <;> norm_num [negπ, Fin.sum_univ_two], rfl,
     fun h => h rfl, ?_, ?_⟩
   · intro x t
-    have h0 : negπ 0 (x t) = 1 / 2 :=
-      (fun s => by fin_cases s <;> simp [negπ]) (x t)
-    have h1 : negπ 1 (x t) = 1 / 2 :=
-      (fun s => by fin_cases s <;> simp [negπ]) (x t)
+    have key : ∀ s : Fin 2, negπ 0 s = 1 / 2 ∧ negπ 1 s = 1 / 2 := by
+      intro s
+      fin_cases s <;> simp [negπ]
+    obtain ⟨h0, h1⟩ := key (x t)
     norm_num [negT, h0, h1]
   · intro hcon
     have hfalse : ∀ᵐ x ∂witnessμ, False := hcon.mono fun x hx => by
