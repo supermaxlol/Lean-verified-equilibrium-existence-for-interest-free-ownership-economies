@@ -100,14 +100,14 @@ theorem herfindahl_persists_composition [Nonempty ι] {s : ι → ℝ}
 `g = 1`, `cS = 1 / 4`, `s0 = 3 / 4`, `n = 2`; hypotheses checked and the composition
 applied. -/
 theorem herfindahl_persists_composition_witness :
-    (∑ i : Fin 2, ![3 / 4, 1 / 4] i = 1) ∧ (1 : ℝ) + 1 ≠ 0 ∧
-      1 / (Fintype.card (Fin 2) : ℝ) ≤ herf ![3 / 4, 1 / 4] ∧
+    (∑ i : Fin 2, (![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) i = 1) ∧ (1 : ℝ) + 1 ≠ 0 ∧
+      1 / (Fintype.card (Fin 2) : ℝ) ≤ herf (![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) ∧
       ControlInheritance.iter 1 0 (1 / 4) (3 / 4) 2 = 3 / 4 := by
-  have hsum : (∑ i : Fin 2, ![3 / 4, 1 / 4] i) = 1 := by
+  have hsum : (∑ i : Fin 2, (![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) i) = 1 := by
     norm_num [Fin.sum_univ_two]
   have hg : (1 : ℝ) + 1 ≠ 0 := by norm_num
   have hcomp := herfindahl_persists_composition (ι := Fin 2)
-    (s := ![3 / 4, 1 / 4]) hsum 1 (1 / 4) (3 / 4) hg 2
+    (s := (![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ)) hsum 1 (1 / 4) (3 / 4) hg 2
   exact ⟨hsum, hg, hcomp.1, hcomp.2⟩
 
 /-- NEGATIVE for `herfindahl_persists_composition`: dropping the named hypothesis

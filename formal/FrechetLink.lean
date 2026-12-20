@@ -316,7 +316,8 @@ theorem frechet_link_NEGATIVE :
       have hden : HasDerivAt (fun s : ℝ => 2 + s) 1 0 := by
         simpa [add_comm] using (hasDerivAt_id (0 : ℝ)).add_const 2
       have h := hnum.div hden (by norm_num)
-      convert h using 1 <;> norm_num
+      convert h using 1
+      norm_num
     have hexp : HasDerivAt (fun s : ℝ => (1 + s) ^ (1 / 2 : ℝ) - 2 * (1 + s) / (2 + s)) 0 0 := by
       refine (ha.sub hb).congr_deriv ?_
       norm_num

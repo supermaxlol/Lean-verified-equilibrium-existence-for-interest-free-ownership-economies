@@ -443,16 +443,16 @@ def fullWitnessEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
   β := fun _ => 1 / 2
   τ := 0
   b := 1 / 2
-  hθ := fun j => by fin_cases j <;> norm_num
-  hK := fun j => by fin_cases j <;> norm_num
-  hc := fun j => by fin_cases j <;> norm_num
-  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
-  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
-  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
-  hπ := fun _ s => by fin_cases s <;> norm_num
+  hθ := fun j => by fin_cases j ; norm_num
+  hK := fun j => by fin_cases j ; norm_num
+  hc := fun j => by fin_cases j ; norm_num
+  hR := fun s j => by fin_cases s ; fin_cases j ; norm_num
+  hcov := fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s ; norm_num
   hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
   hς := fun _ => by norm_num
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => by norm_num
   hβb := fun _ => le_rfl
   hτ0 := by norm_num
@@ -467,17 +467,19 @@ theorem fstep_exists_witness :
       (∀ h, 0 < (![4] : Fin 1 → ℝ) h) ∧
       ∃ S' : Fin 1 → ℝ, FStep P (![4] : Fin 1 → ℝ) 0 S' := by
   have hinj : ∀ x y : Fin 1 → ℝ,
-      (∀ s, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
-    intro x y h
+      (∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
+    intro (x : Fin 1 → ℝ) (y : Fin 1 → ℝ)
+      (h : ∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s)
     funext j
-    fin_cases j
-    have h0 := h 0
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    have h0 : W fullWitnessEconomy.R x 0 = W fullWitnessEconomy.R y 0 := h 0
     unfold W at h0
     norm_num [Fin.sum_univ_one, fullWitnessEconomy] at h0
     linarith
   obtain ⟨P, hPE, -, -, -, -⟩ := setup_exists fullWitnessEconomy hinj
   have hS : ∀ h, 0 < (![4] : Fin 1 → ℝ) h :=
-    fun h => by fin_cases h <;> norm_num
+    fun h => by fin_cases h ; norm_num
   exact ⟨P, hPE, hS, fstep_exists P hS 0⟩
 
 /-- NEGATIVE for `fstep_exists`: the same setup for
@@ -490,11 +492,13 @@ theorem fstep_exists_NEGATIVE :
       ¬ (∀ h, 0 < (![-4] : Fin 1 → ℝ) h) ∧
       ¬ ∃ S' : Fin 1 → ℝ, FStep P (![-4] : Fin 1 → ℝ) 0 S' := by
   have hinj : ∀ x y : Fin 1 → ℝ,
-      (∀ s, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
-    intro x y h
+      (∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
+    intro (x : Fin 1 → ℝ) (y : Fin 1 → ℝ)
+      (h : ∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s)
     funext j
-    fin_cases j
-    have h0 := h 0
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    have h0 : W fullWitnessEconomy.R x 0 = W fullWitnessEconomy.R y 0 := h 0
     unfold W at h0
     norm_num [Fin.sum_univ_one, fullWitnessEconomy] at h0
     linarith

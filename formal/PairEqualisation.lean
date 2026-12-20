@@ -619,12 +619,13 @@ theorem power_share_tendsto_hcond_drop_NEGATIVE :
     (lam := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
   have hpos : ∀ k, 0 < ![1, ρ] k := fun k => by
-    fin_cases k <;>
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons] <;> linarith
+    fin_cases k
+    · simp
+    · simp
+      linarith
   refine ⟨one_pos, by norm_num, by norm_num, by norm_num, by norm_num,
     ![1, ρ], hpos, htrap ![1, ρ] hpos ?_⟩
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   linarith
 
 end PairEqualisation

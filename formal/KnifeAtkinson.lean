@@ -281,7 +281,7 @@ theorem recurrent_h0_drop_NEGATIVE :
     · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
     · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
   refine ⟨herg, measurable_const, integrable_const 1,
-    by simp [integral_dirac], ?_⟩
+    by simp, ?_⟩
   intro hrec
   obtain ⟨x, hx⟩ := hrec.exists
   obtain ⟨n, hn, hlt⟩ := hx (1 / 2) (by norm_num) 1

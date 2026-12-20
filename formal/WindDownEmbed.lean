@@ -179,14 +179,27 @@ the wind-down then credits the holder `0`, not `Rf * v h = 1`. -/
 for the one-state failure model above (`hv` since `∑ v = 1`, `hf`
 since `st.f = 2`), and the headline is applied by name. -/
 theorem branch_delivers_witness :
-    (branch (fun _ _ => True) (fun _ _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
-        (fun _ _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) 0 0
+    (branch (fun (_ : Fin 1) (_ : Fin 1) => True)
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (0 : Fin 1)
         ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))).h 0
       = ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1)).h 0
-        + Rf (fun _ _ => True) (fun _ _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
-            (fun _ _ _ => (1 : ℝ)) 0 0 * (fun _ => (1 : ℝ)) 0 :=
-  branch_delivers (by simp [Fin.sum_univ_one]) 0 0 _
-    (fun _ => by simp [Fin.sum_univ_one]) 0
+        + Rf (fun (_ : Fin 1) (_ : Fin 1) => True)
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (0 : Fin 1) (0 : Fin 1) * (fun _ : Fin 1 => (1 : ℝ)) 0 :=
+  branch_delivers (I := Fin 1) (H := Fin 1) (Sx := Fin 1) (J := Fin 1)
+    (F := fun (_ : Fin 1) (_ : Fin 1) => True)
+    (ρ := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (a := fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+    (c := fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (v := fun _ : Fin 1 => (1 : ℝ))
+    (by simp) (0 : Fin 1) (0 : Fin 1)
+    ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
+    (fun _ => by simp) (0 : Fin 1)
 
 /-- NEGATIVE. The same failure model as the witness, with `hv`
 retained, but the named hypothesis
@@ -196,16 +209,23 @@ dropped: with `st.f = 0` the wind-down credits the holder `0`
 `Rf * v h = 1`, so the conclusion fails. -/
 theorem branch_delivers_hf_drop_NEGATIVE :
     (0 < ∑ k : Fin 1, (fun _ => (1 : ℝ)) k) ∧
-      ¬ ((fun _ _ => True) (0 : Fin 1) 0 →
+      ¬ ((fun (_ : Fin 1) (_ : Fin 1) => True) (0 : Fin 1) (0 : Fin 1) →
           ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1)).f
-            = (∑ k : Fin 1, (fun _ => (1 : ℝ)) k) * (fun _ _ => (2 : ℝ)) 0 0) ∧
-      ¬ ((branch (fun _ _ => True) (fun _ _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
-            (fun _ _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) 0 0
+            = (∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k) *
+              (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) (0 : Fin 1) (0 : Fin 1)) ∧
+      ¬ ((branch (fun (_ : Fin 1) (_ : Fin 1) => True)
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (0 : Fin 1)
             ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1))).h 0
           = ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1)).h 0
-            + Rf (fun _ _ => True) (fun _ _ => (1 : ℝ)) (fun _ _ => (2 : ℝ))
-                (fun _ _ _ => (1 : ℝ)) 0 0 * (fun _ => (1 : ℝ)) 0) := by
-  refine ⟨by simp [Fin.sum_univ_one], fun hf => ?_, fun hcon => ?_⟩
+            + Rf (fun (_ : Fin 1) (_ : Fin 1) => True)
+                (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+                (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+                (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+                (0 : Fin 1) (0 : Fin 1) * (fun _ : Fin 1 => (1 : ℝ)) 0) := by
+  refine ⟨by simp, fun hf => ?_, fun hcon => ?_⟩
   · have h := hf trivial
     norm_num [Fin.sum_univ_one] at h
   · norm_num [branch, Rf, windR, hold, wind, own, rest, Restructuring.C,

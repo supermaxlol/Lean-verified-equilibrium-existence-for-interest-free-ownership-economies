@@ -133,28 +133,28 @@ theorem joint_optimal_witness :
         ≤ Real.log (2 / (1 + 1)) + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
           (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := by
   have hR : ∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j :=
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+    fun s j => by fin_cases s ; fin_cases j ; norm_num
   have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num
+    fun s => by fin_cases s ; norm_num
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
       (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
-    nonneg := fun j => by fin_cases j <;> norm_num
+    nonneg := fun j => by fin_cases j ; norm_num
     budget := by norm_num [Fin.sum_univ_one]
-    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
-      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+      fin_cases j ; norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
         CrraOverlap.pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+      fin_cases j ; norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
         CrraOverlap.pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
-    fun j => by fin_cases j <;> norm_num
+    fun j => by fin_cases j ; norm_num
   have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (![1 / 2] : Fin 1 → ℝ) :=
-    ⟨fun _ s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    ⟨fun _ s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
       fun h => absurd h (lt_irrefl 0)⟩
   have hb : (1 / 2 : ℝ)
       + ∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j ≤ 2 := by
@@ -189,28 +189,28 @@ theorem joint_optimal_NEGATIVE :
         ≤ Real.log (2 / (1 + 1)) + 1 * MixedCrra.Val (![1] : Fin 1 → ℝ) 0
           (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := by
   have hR : ∀ s j : Fin 1, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j :=
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+    fun s j => by fin_cases s ; fin_cases j ; norm_num
   have hπ : ∀ s : Fin 1, 0 < (![1] : Fin 1 → ℝ) s :=
-    fun s => by fin_cases s <;> norm_num
+    fun s => by fin_cases s ; norm_num
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
       (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
-    nonneg := fun j => by fin_cases j <;> norm_num
+    nonneg := fun j => by fin_cases j ; norm_num
     budget := by norm_num [Fin.sum_univ_one]
-    wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
+    wpos := fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
-      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+      fin_cases j ; norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
         CrraOverlap.pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
+      fin_cases j ; norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
         CrraOverlap.pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) j :=
-    fun j => by fin_cases j <;> norm_num
+    fun j => by fin_cases j ; norm_num
   have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
-    ⟨fun _ s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    ⟨fun _ s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
       fun h => absurd h (lt_irrefl 0)⟩
   refine ⟨by norm_num, by norm_num, hR, hπ, hπ1, by norm_num, hk, by norm_num,
     hv, hd, by norm_num [Fin.sum_univ_one], fun h => ?_⟩

@@ -79,9 +79,72 @@ theorem spend_scaled {π : Sx → ℝ} {R : Sx → J → ℝ} {S y : ℝ} {u : J
         rw [sum_div]; exact sum_congr rfl fun j _ => by ring
     _ = S := by rw [h, mul_div_assoc, div_self hφ.ne', mul_one]
 
+/-- Witness: one state and one project (`Fin 1`), belief `1`, payoff `1`,
+savings `S = 2`, reserve income `y = 1`, holdings `u = 1`, so state wealth
+is `W = 1` and `phi = 1 / (1 + 1) = 1 / 2`. `spend_lt` gives spending at
+the income-adjusted reservation prices below savings `2`, and
+`spend_scaled` gives that the prices divided by `phi` exhaust the budget. -/
+theorem spend_lt_witness :
+    phi (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        1 (fun _ : Fin 1 => (1 : ℝ)) = 1 / 2 ∧
+      (∑ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j *
+        resvY (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          2 1 (fun _ : Fin 1 => (1 : ℝ)) j) < 2 ∧
+      (∑ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j *
+        (resvY (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            2 1 (fun _ : Fin 1 => (1 : ℝ)) j /
+          phi (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            1 (fun _ : Fin 1 => (1 : ℝ)))) = 2 := by
+  have hphi : phi (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) 1 (fun _ : Fin 1 => (1 : ℝ))
+      = 1 / 2 := by
+    unfold phi OverlapUniqueness.W
+    simp only [Fin.sum_univ_one]
+    norm_num
+  have hW : ∀ s : Fin 1, 0 ≤ OverlapUniqueness.W
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) s := by
+    intro s
+    unfold OverlapUniqueness.W
+    simp only [Fin.sum_univ_one]
+    norm_num
+  refine ⟨hphi, ?_, ?_⟩
+  · exact spend_lt (Sx := Fin 1) (J := Fin 1)
+      (π := fun _ : Fin 1 => (1 : ℝ))
+      (R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (S := (2 : ℝ)) (y := (1 : ℝ))
+      (u := fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => one_pos)
+      (by simp only [Fin.sum_univ_one]) (by norm_num) one_pos hW
+  · exact spend_scaled (Sx := Fin 1) (J := Fin 1)
+      (π := fun _ : Fin 1 => (1 : ℝ))
+      (R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (S := (2 : ℝ)) (y := (1 : ℝ))
+      (u := fun _ : Fin 1 => (1 : ℝ)) (by rw [hphi]; norm_num)
+
+/-- NEGATIVE: dropping the named hypothesis `hy : 0 < y` in `spend_lt`, in
+the same one-state/one-project model but with reserve income `y = 0`
+(belief, payoff, savings and wealth hypotheses retained). Then
+`phi = 1 / (1 + 0) = 1` and, by `spend_resvY`, spending at the reservation
+prices is exactly savings `2`, not below it: the shortfall is entirely
+due to positive reserve income. -/
+theorem spend_lt_without_pos_income_NEGATIVE :
+    phi (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        0 (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+      ¬ (∑ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j *
+        resvY (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          2 0 (fun _ : Fin 1 => (1 : ℝ)) j) < 2 := by
+  have hphi : phi (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) 0 (fun _ : Fin 1 => (1 : ℝ))
+      = 1 := by
+    unfold phi OverlapUniqueness.W
+    simp only [Fin.sum_univ_one]
+    norm_num
+  refine ⟨hphi, ?_⟩
+  rw [spend_resvY, hphi]
+  norm_num
+
 end IncomeMultiplier
 
 end
 
 #print axioms IncomeMultiplier.spend_lt
 #print axioms IncomeMultiplier.spend_scaled
+#print axioms IncomeMultiplier.spend_lt_witness
+#print axioms IncomeMultiplier.spend_lt_without_pos_income_NEGATIVE

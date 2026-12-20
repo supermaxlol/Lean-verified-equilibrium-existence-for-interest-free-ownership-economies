@@ -157,13 +157,13 @@ for the concrete model (`hg`, `hgap : log 1 < log 2`, `hm`, `hind`,
 headline is applied by name: almost surely `x n 1 / x n 0 =
 1 / 2 ^ n` tends to `0`. -/
 theorem ratio_zero_ae_witness :
-    ∀ᵐ y ∂(Measure.dirac ()), Tendsto (fun n => 1 / (2 : ℝ) ^ n) atTop (𝓝 0) := by
+    ∀ᵐ _y ∂(Measure.dirac ()), Tendsto (fun n => 1 / (2 : ℝ) ^ n) atTop (𝓝 0) := by
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have h := ratio_zero_ae (Hh := Fin 2) (Sx := Fin 1) (Ω := Unit)
     (μ := Measure.dirac ()) (q := ![1]) (g := ![![2], ![1]]) (h := 0) (k := 1)
     (ω := fun _ _ => 0) (x := fun _ n => ![(2 : ℝ) ^ n, 1])
     (fun h s => by fin_cases h <;> fin_cases s <;> norm_num)
-    (by simp [Fin.sum_univ_one]; linarith)
+    (by simp; linarith)
     (fun _ => measurable_const)
     (fun _ _ _ => indepFun_const_left _ _)
     (fun _ => IdentDistrib.refl measurable_const.aemeasurable)
@@ -171,7 +171,7 @@ theorem ratio_zero_ae_witness :
       have hs : s = 0 := Subsingleton.elim _ _
       subst hs
       simp [Measure.real])
-    (fun _ _ j => by fin_cases j <;> simp <;> positivity)
+    (fun _ _ j => by fin_cases j <;> simp)
     (fun _ t => by
       have e : (2 : ℝ) ^ (t + 1) = 2 ^ t * 2 := pow_succ 2 t
       simp [e])
@@ -187,20 +187,29 @@ larger expected log return for household `0`) is dropped, since
 every `n`, which does not tend to `0`. -/
 theorem ratio_zero_ae_hgap_drop_NEGATIVE :
     (∀ h s, 0 < (![![1], ![1]] : Fin 2 → Fin 1 → ℝ) h s) ∧
-      (∀ i, Measurable (fun _ _ => (0 : Fin 1)) i) ∧
-      Pairwise (fun i j => IndepFun ((fun _ _ => (0 : Fin 1)) i)
-        ((fun _ _ => (0 : Fin 1)) j) (Measure.dirac ())) ∧
-      (∀ i, IdentDistrib ((fun _ _ => (0 : Fin 1)) i)
-        ((fun _ _ => (0 : Fin 1)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
-      (∀ s, (Measure.dirac ()).real ((fun _ _ => (0 : Fin 1)) 0 ⁻¹' {s}) = ![1] s) ∧
-      (∀ (y : Unit) (t : ℕ) (j : Fin 2), 0 < (fun _ _ => ![1, 1]) y t j) ∧
-      (∀ (y : Unit) (t : ℕ), (fun _ _ => ![1, 1]) y (t + 1) 0 / (fun _ _ => ![1, 1]) y (t + 1) 1
-        = (fun _ _ => ![1, 1]) y t 0 / (fun _ _ => ![1, 1]) y t 1
-          * ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0 ((fun _ _ => (0 : Fin 1)) t y)
-            / (![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1 ((fun _ _ => (0 : Fin 1)) t y))) ∧
+      (∀ i : ℕ, Measurable ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) i)) ∧
+      Pairwise (fun (i j : ℕ) =>
+        IndepFun ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) i)
+          ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) j) (Measure.dirac ())) ∧
+      (∀ i : ℕ, IdentDistrib ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) i)
+        ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) 0)
+        (Measure.dirac ()) (Measure.dirac ())) ∧
+      (∀ s : Fin 1, (Measure.dirac ()).real
+        ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) 0 ⁻¹' {s}) = ![1] s) ∧
+      (∀ (y : Unit) (t : ℕ) (j : Fin 2),
+        0 < (fun (_ : Unit) (_ : ℕ) => (![1, 1] : Fin 2 → ℝ)) y t j) ∧
+      (∀ (y : Unit) (t : ℕ),
+        (fun (_ : Unit) (_ : ℕ) => (![1, 1] : Fin 2 → ℝ)) y (t + 1) 0 /
+            (fun (_ : Unit) (_ : ℕ) => (![1, 1] : Fin 2 → ℝ)) y (t + 1) 1
+        = (fun (_ : Unit) (_ : ℕ) => (![1, 1] : Fin 2 → ℝ)) y t 0 /
+            (fun (_ : Unit) (_ : ℕ) => (![1, 1] : Fin 2 → ℝ)) y t 1
+          * ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0
+              ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) t y)
+            / (![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1
+              ((fun (_ : ℕ) (_ : Unit) => (0 : Fin 1)) t y))) ∧
       ¬ (∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1 s)
           < ∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0 s)) ∧
-      ¬ ∀ᵐ y ∂(Measure.dirac ()),
+      ¬ ∀ᵐ _y ∂(Measure.dirac ()),
           Tendsto (fun n => (![1, 1] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 0)
             atTop (𝓝 0) := by
   refine ⟨fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
@@ -212,7 +221,7 @@ theorem ratio_zero_ae_hgap_drop_NEGATIVE :
       simp [Measure.real],
     fun _ _ j => by fin_cases j <;> norm_num,
     fun _ _ => by norm_num,
-    by simp [Fin.sum_univ_one],
+    by simp,
     fun hcon => ?_⟩
   obtain ⟨y, hy⟩ := hcon.exists
   obtain ⟨n, hn⟩ := (hy.eventually_lt_const zero_lt_one).exists

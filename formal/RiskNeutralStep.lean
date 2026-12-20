@@ -360,23 +360,25 @@ theorem equilibrium_hvalued_drop_NEGATIVE :
                   if j = 0 then (1 : ℝ) else 0) x k := by
   refine ⟨fun _ => by norm_num, ?_, fun _ => ⟨0, by norm_num⟩, ?_, ?_⟩
   · intro k j
+    show 0 ≤ if j = 0 then (1 : ℝ) else 0
     by_cases hj : j = 0
-    · rw [if_pos hj]; norm_num
-    · rw [if_neg hj]; norm_num
+    · rw [ite_eq_left hj]; norm_num
+    · rw [ite_eq_right hj]; norm_num
   · intro hvalued
     obtain ⟨k, hk⟩ := hvalued 1
-    rw [if_neg (by decide)] at hk
+    change 0 < (if (1 : Fin 2) = 0 then (1 : ℝ) else 0) at hk
+    rw [ite_eq_right (by decide : ¬ (1 : Fin 2) = 0)] at hk
     norm_num at hk
   · rintro ⟨x, _, _, hqpos, _, _⟩
     have hqle : q (fun _ : Fin 1 => (1 : ℝ))
         (fun _ : Fin 1 => fun j : Fin 2 =>
           if j = 0 then (1 : ℝ) else 0) x 1 ≤ 0 := by
       unfold q
-      refine sup'_le univ univ_nonempty fun k _ => ?_
+      refine Finset.sup'_le Finset.univ_nonempty _ fun k _ => ?_
       show (1 : ℝ) * (if (1 : Fin 2) = 0 then (1 : ℝ) else 0) /
           u (fun _ : Fin 1 => fun j : Fin 2 =>
             if j = 0 then (1 : ℝ) else 0) x k ≤ 0
-      rw [if_neg (by decide)]
+      rw [ite_eq_right (by decide : ¬ (1 : Fin 2) = 0)]
       norm_num
     have hq1 := hqpos 1
     linarith

@@ -37,8 +37,88 @@ theorem resale_clears {ι : Type*} [Fintype ι] {V : ι → ℝ × ℝ → ℝ} 
     (continuous_finsetSum _ fun k _ => continuous_const.mul (hgc k)).sub hs
   exact ResalePrice.clearing_exists (E := fun p => ∑ k, Xb k * g k p - sup p) hq hc.continuousOn h0 hq'
 
+/-- Witness: one household (`Fin 1`) with value `-(x - (1 - p)) ^ 2`, so the
+optimal trade share peaks at `1 - p`; trade capacity `1`, outside supply
+`1 / 2`, `q = 1`. `resale_clears` gives the continuous optimal share `g`;
+optimality forces `g 0 0 = 1` and `g 0 1 = 0`, so the boundary signs
+`E 0 = 1 / 2 ≥ 0 ≥ -1 / 2 = E 1` hold and a clearing price exists in
+`Icc 0 1`. -/
+theorem resale_clears_witness :
+    ∃ g : Fin 1 → ℝ → ℝ, (∀ k : Fin 1, Continuous (g k)) ∧
+      (∀ (k : Fin 1) (p : ℝ), g k p ∈ Icc (0 : ℝ) 1 ∧
+        ∀ x ∈ Icc (0 : ℝ) 1,
+          -(x - (1 - p)) ^ 2 ≤ -(g k p - (1 - p)) ^ 2) ∧
+      ∃ p ∈ Icc (0 : ℝ) 1, (∑ k : Fin 1, (1 : ℝ) * g k p) - 1 / 2 = 0 := by
+  obtain ⟨g, hgc, hg, hclear⟩ := resale_clears (ι := Fin 1)
+    (V := fun (_ : Fin 1) (q : ℝ × ℝ) => -(q.2 - (1 - q.1)) ^ 2)
+    (fun _ : Fin 1 => by fun_prop)
+    (fun (_ : Fin 1) (p : ℝ) => FavouriteContinuity.quad_strict (1 - p))
+    (fun _ : Fin 1 => (1 : ℝ))
+    (sup := fun _ : ℝ => (1 / 2 : ℝ)) continuous_const
+    (q := (1 : ℝ)) zero_le_one
+  have hg0 : g 0 0 = 1 := by
+    have h := (hg 0 0).2 1 ⟨zero_le_one, le_rfl⟩
+    nlinarith [sq_nonneg (g 0 0 - 1)]
+  have hg1 : g 0 1 = 0 := by
+    have h := (hg 0 1).2 0 ⟨le_rfl, zero_le_one⟩
+    nlinarith [sq_nonneg (g 0 1)]
+  refine ⟨g, hgc, hg, hclear ?_ ?_⟩
+  · simp only [Fin.sum_univ_one, one_mul]
+    rw [hg0]
+    norm_num
+  · simp only [Fin.sum_univ_one, one_mul]
+    rw [hg1]
+    norm_num
+
+/-- NEGATIVE: dropping the named hypothesis `hV` (joint continuity of the
+household value) in `resale_clears`, in the same one-household model
+(capacity `1`, supply `1 / 2`, `q = 1`) but with the peak jumping from `1`
+to `0` at price `1 / 2`. Strict concavity in the share is retained
+(`FavouriteContinuity.quad_strict`), so any optimal share is forced to be
+the peak; the boundary signs hold (`E 0 = 1 / 2`, `E 1 = -1 / 2`) yet
+excess demand is always `±1 / 2`, never `0`, so the clearing conclusion
+of `resale_clears` fails. -/
+theorem resale_clears_without_continuity_NEGATIVE :
+    (∀ (k : Fin 1) (p : ℝ), StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
+      (fun x : ℝ => -(x - (if p < 1 / 2 then (1 : ℝ) else 0)) ^ 2)) ∧
+      ¬ ∃ g : Fin 1 → ℝ → ℝ, (∀ k : Fin 1, Continuous (g k)) ∧
+        (∀ (k : Fin 1) (p : ℝ), g k p ∈ Icc (0 : ℝ) 1 ∧
+          ∀ x ∈ Icc (0 : ℝ) 1,
+            -(x - (if p < 1 / 2 then (1 : ℝ) else 0)) ^ 2 ≤
+              -(g k p - (if p < 1 / 2 then (1 : ℝ) else 0)) ^ 2) ∧
+        ((0 : ℝ) ≤ (∑ k : Fin 1, (1 : ℝ) * g k 0) - 1 / 2 →
+          (∑ k : Fin 1, (1 : ℝ) * g k 1) - 1 / 2 ≤ 0 →
+          ∃ p ∈ Icc (0 : ℝ) 1, (∑ k : Fin 1, (1 : ℝ) * g k p) - 1 / 2 = 0) := by
+  refine ⟨fun (_ : Fin 1) (p : ℝ) =>
+    FavouriteContinuity.quad_strict (if p < 1 / 2 then (1 : ℝ) else 0), ?_⟩
+  rintro ⟨g, _hgc, hg, hclear⟩
+  have hpeak : ∀ p : ℝ, g 0 p = if p < 1 / 2 then (1 : ℝ) else 0 := by
+    intro p
+    by_cases hp : p < 1 / 2
+    · rw [if_pos hp]
+      have h := (hg 0 p).2 1 ⟨zero_le_one, le_rfl⟩
+      rw [if_pos hp] at h
+      nlinarith [sq_nonneg (g 0 p - 1)]
+    · rw [if_neg hp]
+      have h := (hg 0 p).2 0 ⟨le_rfl, zero_le_one⟩
+      rw [if_neg hp] at h
+      nlinarith [sq_nonneg (g 0 p)]
+  have hsum : ∀ p : ℝ, (∑ k : Fin 1, (1 : ℝ) * g k p) - 1 / 2 = g 0 p - 1 / 2 := by
+    intro p
+    simp only [Fin.sum_univ_one, one_mul]
+  obtain ⟨p, _hpIcc, hp0⟩ := hclear (by rw [hsum, hpeak]; norm_num)
+    (by rw [hsum, hpeak]; norm_num)
+  rw [hsum, hpeak] at hp0
+  by_cases hp : p < 1 / 2
+  · rw [if_pos hp] at hp0
+    norm_num at hp0
+  · rw [if_neg hp] at hp0
+    norm_num at hp0
+
 end ResaleDemand
 
 end
 
 #print axioms ResaleDemand.resale_clears
+#print axioms ResaleDemand.resale_clears_witness
+#print axioms ResaleDemand.resale_clears_without_continuity_NEGATIVE

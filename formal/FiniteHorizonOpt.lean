@@ -94,9 +94,74 @@ theorem plan_attains (hA : IsCompact A) (hne : A.Nonempty) (hr : Continuous (Fun
       rintro _ ⟨b, hb, rfl⟩
       exact hmax hb
 
+/-- Witness: one period, state and action both `ℝ`, action set `Icc 0 1`,
+reward equal to the action, state unchanged, terminal value `0`.
+`plan_attains` gives a feasible plan attaining `V` at `x = 0`, and
+`plan_le` applied to the constant plan `1` (which earns `1`) shows
+`1 ≤ V 1 0`. -/
+theorem plan_attains_witness :
+    (∃ p : ℕ → ℝ, (∀ i : ℕ, p i ∈ Set.Icc (0 : ℝ) 1) ∧
+      tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) => x)
+          (fun _ : ℝ => (0 : ℝ)) 1 0 p =
+        V (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+          (fun (x : ℝ) (_ : ℝ) => x) (fun _ : ℝ => (0 : ℝ)) 1 0) ∧
+      (1 : ℝ) ≤ V (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+          (fun (x : ℝ) (_ : ℝ) => x) (fun _ : ℝ => (0 : ℝ)) 1 0 := by
+  have hr : Continuous (Function.uncurry (fun (_ : ℝ) (a : ℝ) => a)) :=
+    continuous_snd
+  have hf : Continuous (Function.uncurry (fun (x : ℝ) (_ : ℝ) => x)) :=
+    continuous_fst
+  have hg : Continuous (fun _ : ℝ => (0 : ℝ)) := continuous_const
+  refine ⟨plan_attains (X := ℝ) (Act := ℝ) (A := Set.Icc (0 : ℝ) 1)
+    (r := fun (_ : ℝ) (a : ℝ) => a) (f := fun (x : ℝ) (_ : ℝ) => x)
+    (g := fun _ : ℝ => (0 : ℝ)) isCompact_Icc
+    ⟨0, left_mem_Icc.2 zero_le_one⟩ hr hf hg 1 0, ?_⟩
+  have hle := plan_le (X := ℝ) (Act := ℝ) (A := Set.Icc (0 : ℝ) 1)
+    (r := fun (_ : ℝ) (a : ℝ) => a) (f := fun (x : ℝ) (_ : ℝ) => x)
+    (g := fun _ : ℝ => (0 : ℝ)) isCompact_Icc hr hf hg 1 0
+    (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => ⟨zero_le_one, le_rfl⟩)
+  have htot : tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) => x)
+      (fun _ : ℝ => (0 : ℝ)) 1 0 (fun _ : ℕ => (1 : ℝ)) = 1 := rfl
+  rw [htot] at hle
+  exact hle
+
+/-- NEGATIVE: dropping the named hypothesis `hA : IsCompact A` in
+`plan_attains`, in the same one-period model but with the non-compact
+action set `Ico 0 1` (nonempty, reward/transition/terminal value still
+continuous). The value is `sSup (Ico 0 1) = 1`, but every feasible plan
+earns its first action, which is `< 1`, so no feasible plan attains `V`. -/
+theorem plan_attains_without_compact_NEGATIVE :
+    ¬ ∃ p : ℕ → ℝ, (∀ i : ℕ, p i ∈ Set.Ico (0 : ℝ) 1) ∧
+      tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) => x)
+          (fun _ : ℝ => (0 : ℝ)) 1 0 p =
+        V (Set.Ico (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+          (fun (x : ℝ) (_ : ℝ) => x) (fun _ : ℝ => (0 : ℝ)) 1 0 := by
+  rintro ⟨p, hp, heq⟩
+  have hV : V (Set.Ico (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+      (fun (x : ℝ) (_ : ℝ) => x) (fun _ : ℝ => (0 : ℝ)) 1 0 = 1 := by
+    show sSup ((fun a : ℝ => a + 0) '' Set.Ico (0 : ℝ) 1) = 1
+    have himg : (fun a : ℝ => a + 0) '' Set.Ico (0 : ℝ) 1 = Set.Ico (0 : ℝ) 1 := by
+      ext y
+      simp only [Set.mem_image, Set.mem_Ico, add_zero]
+      constructor
+      · rintro ⟨a, ha, rfl⟩
+        exact ha
+      · intro hy
+        exact ⟨y, hy, rfl⟩
+    rw [himg]
+    exact csSup_Ico zero_lt_one
+  have htot : tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) => x)
+      (fun _ : ℝ => (0 : ℝ)) 1 0 p = p 0 := by
+    show p 0 + 0 = p 0
+    exact add_zero _
+  rw [htot, hV] at heq
+  exact absurd heq (ne_of_lt (hp 0).2)
+
 end FiniteHorizonOpt
 
 end
 
 #print axioms FiniteHorizonOpt.plan_le
 #print axioms FiniteHorizonOpt.plan_attains
+#print axioms FiniteHorizonOpt.plan_attains_witness
+#print axioms FiniteHorizonOpt.plan_attains_without_compact_NEGATIVE

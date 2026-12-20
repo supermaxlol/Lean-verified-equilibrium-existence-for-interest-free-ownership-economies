@@ -206,19 +206,15 @@ theorem kelly_closed_without_pos_floor_NEGATIVE :
       fun _ => ?_, fun _ _ => ?_⟩, fun _ => zero_le_one, fun _ => ?_⟩
     · unfold W
       simp only [Fin.sum_univ_one]
-      dsimp only
       positivity
     · unfold resv W
       simp only [Fin.sum_univ_one]
-      dsimp only
       simp [hτ.ne']
     · unfold resv W
       simp only [Fin.sum_univ_one]
-      dsimp only
       simp [hτ.ne']
     · unfold W
       simp only [Fin.sum_univ_one]
-      dsimp only
       positivity
   have hlim : Filter.Tendsto
       (fun n : ℕ => ((1 : ℝ) / (n + 1), fun _ : Fin 1 => (1 : ℝ),

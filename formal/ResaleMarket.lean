@@ -89,7 +89,7 @@ the conclusion fails. -/
 /-- Non-vacuity witness: `resale_eq` applied by name to the
 perfect-substitute model above. -/
 theorem resale_eq_witness :
-    (∀ h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
       (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) 3
       (fun _ : Fin 2 => (3 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))) ∧
     (∀ s : Fin 1, (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) s 0 =
@@ -124,7 +124,7 @@ theorem resale_eq_witness :
 and prices `2` and `1`. `hK`, `hj` and `hk` are retained, the
 named hypothesis `hjk` is dropped, and the conclusion fails. -/
 theorem resale_eq_hjk_drop_NEGATIVE :
-    (∀ h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
       (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
       (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
       (fun _ : Fin 2 => (1 : ℝ))) ∧

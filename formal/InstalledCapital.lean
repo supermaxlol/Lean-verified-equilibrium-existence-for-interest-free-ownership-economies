@@ -206,9 +206,9 @@ def unitEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
   hcov := fun _ => ⟨0, one_pos⟩
   hpay := fun _ => ⟨0, one_pos⟩
   hπ := fun _ _ => one_pos
-  hπ1 := fun _ => by simp [Fin.sum_univ_one]
+  hπ1 := fun _ => by simp
   hς := fun _ => zero_le_one
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => one_pos
   hβb := fun _ => le_refl 1
   hτ0 := le_refl 0
@@ -240,7 +240,7 @@ theorem lpath_exists_unique_witness :
   lpath_exists_unique (E := fun _ => unitEconomy) (d := fun _ => 1 / 2)
     (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1)) (ω := fun _ => 0)
     (fun _ => by norm_num) unitEconomy_hinj
-    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩
 
 /-- NEGATIVE: the same unit economy, initial state and shocks with
 depreciation `d = fun _ => 2`. `hinj` and `hp0` are retained, the
@@ -261,7 +261,7 @@ theorem lpath_exists_unique_hd1_drop_NEGATIVE :
           ∀ t, LStep (fun _ => unitEconomy) (fun _ => 2) (Q t) 0 (Q (t + 1))) →
         Q = P := by
   refine ⟨unitEconomy_hinj, ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => by have h := hd1 0; norm_num at h, fun hP => ?_⟩
   obtain ⟨P, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
   have hm0 := hm 0 0

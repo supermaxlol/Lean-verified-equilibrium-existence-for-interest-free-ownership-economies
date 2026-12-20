@@ -64,8 +64,67 @@ theorem resale_unique {ι : Type*} [Fintype ι] {u : ι → ℝ → ℝ} (hu : �
   exact ⟨p, hp, hE, fun p' hp' hE' =>
     ResalePrice.clearing_unique (hanti.strictAntiOn _) hp' hp hE' hE⟩
 
+/-- Witness: one household (`Fin 1`) with value `-(x - 10) ^ 2` and trade
+capacity `1`, outside supply `sup p = p`, `q = 1`. `resale_unique` is
+applied by name, giving the continuous optimal-share function and the
+conditional existence of a unique clearing price in `Icc 0 1`. The last
+component checks the boundary-sign antecedent is realised in this model:
+at every price in `Icc 0 1` the household's objective is maximised at the
+cap `x = 1`, so excess demand at the cap is `1 - p`, nonnegative at
+`p = 0` and zero at `p = 1`. -/
+theorem resale_unique_witness :
+    ∃ g : Fin 1 → ℝ → ℝ, (∀ k : Fin 1, Continuous (g k)) ∧
+      ((0 : ℝ) ≤ (∑ k : Fin 1, (1 : ℝ) * g k 0) - 0 →
+        (∑ k : Fin 1, (1 : ℝ) * g k 1) - 1 ≤ 0 →
+        ∃ (p : ℝ), p ∈ Icc (0 : ℝ) 1 ∧ (∑ k : Fin 1, (1 : ℝ) * g k p) - p = 0 ∧
+          ∀ (p' : ℝ), p' ∈ Icc (0 : ℝ) 1 → (∑ k : Fin 1, (1 : ℝ) * g k p') - p' = 0 →
+            p' = p) ∧
+      ∀ (p : ℝ), p ∈ Icc (0 : ℝ) 1 → ∀ (x : ℝ), x ∈ Icc (0 : ℝ) 1 →
+        -(x - 10) ^ 2 - p * (1 : ℝ) * x ≤ -((1 : ℝ) - 10) ^ 2 - p * (1 : ℝ) * 1 := by
+  obtain ⟨g, hgc, hclear⟩ := resale_unique (ι := Fin 1)
+    (u := fun (_ : Fin 1) (x : ℝ) => -(x - 10) ^ 2)
+    (fun _ : Fin 1 => by fun_prop)
+    (fun _ : Fin 1 => (1 : ℝ))
+    (fun (_ : Fin 1) (p : ℝ) =>
+      ((FavouriteContinuity.quad_strict (10 + p / 2)).add_const
+        ((10 + p / 2) ^ 2 - 100)).congr (fun (x : ℝ) (_hx : x ∈ Icc (0 : ℝ) 1) => by simp only [Pi.add_apply]; ring))
+    (sup := fun p : ℝ => p) continuous_id strictMono_id
+    (q := (1 : ℝ)) zero_le_one
+  refine ⟨g, hgc, hclear, ?_⟩
+  intro p hp x hx
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx.2)
+    (show (0 : ℝ) ≤ 19 - x - p by linarith [hx.2, hp.2])]
+
+/-- NEGATIVE: dropping the named hypothesis `hsm : StrictMono sup` in
+`resale_unique`, in the same one-household model (value `-(x - 10) ^ 2`,
+capacity `1`, `q = 1`) but with flat outside supply `sup p = 1`. The
+household still optimally trades at the cap `x = 1` at every price in
+`Icc 0 1` (first component, as in the witness), so excess demand is
+`1 - 1 = 0` at every such price: the boundary signs hold, yet both
+`p = 0` and `p = 1` clear, so there is no unique clearing price. (The
+headline conclusion does not tie its existential `g` to optimality, so
+the failure is exhibited at the concrete optimal share `g ≡ 1`.) -/
+theorem resale_unique_without_strict_supply_NEGATIVE :
+    (∀ (p : ℝ), p ∈ Icc (0 : ℝ) 1 → ∀ (x : ℝ), x ∈ Icc (0 : ℝ) 1 →
+      -(x - 10) ^ 2 - p * (1 : ℝ) * x ≤ -((1 : ℝ) - 10) ^ 2 - p * (1 : ℝ) * 1) ∧
+    ¬ ∃ (p : ℝ), p ∈ Icc (0 : ℝ) 1 ∧ (∑ k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 ∧
+        ∀ (p' : ℝ), p' ∈ Icc (0 : ℝ) 1 → (∑ k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 →
+          p' = p := by
+  refine ⟨fun (p : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) => ?_, ?_⟩
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hx.2)
+      (show (0 : ℝ) ≤ 19 - x - p by linarith [hx.2, hp.2])]
+  · rintro ⟨p, _hp, _hE, huniq⟩
+    have h0 : (0 : ℝ) = p :=
+      huniq 0 ⟨le_rfl, zero_le_one⟩ (by norm_num [Fin.sum_univ_one])
+    have h1 : (1 : ℝ) = p :=
+      huniq 1 ⟨zero_le_one, le_rfl⟩ (by norm_num [Fin.sum_univ_one])
+    rw [← h0] at h1
+    norm_num at h1
+
 end ResaleUnique
 
 end
 
 #print axioms ResaleUnique.resale_unique
+#print axioms ResaleUnique.resale_unique_witness
+#print axioms ResaleUnique.resale_unique_without_strict_supply_NEGATIVE

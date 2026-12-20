@@ -266,7 +266,7 @@ theorem ae_unbounded_hind_drop_NEGATIVE :
         simp [psum, KnifeSpread.corrω, hx0]
       rw [hpsum] at hn
       norm_num at hn
-    have hle := measure_mono hsub
+    have hle := measure_mono (μ := KnifeSpread.witnessμ) hsub
     rw [hnull] at hle
     have hprob0 : KnifeSpread.witnessμ {x : ℕ → Fin 2 | x 0 = 0} = 1 / 2 := by
       have hset : {x : ℕ → Fin 2 | x 0 = 0}

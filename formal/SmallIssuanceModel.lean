@@ -192,21 +192,21 @@ theorem unique_small_issuance_model {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : 
     y (inK y e he0 he1 hy hzy) hzx hzy
 
 /-- Constant sequence `1` (patience). -/
-def oneSeq (j : ℕ) : ℝ := 1
+def oneSeq (_j : ℕ) : ℝ := 1
 
 /-- Constant sequence `2` (initial weight). -/
-def twoSeq (j : ℕ) : ℝ := 2
+def twoSeq (_j : ℕ) : ℝ := 2
 
 /-- One household per class. -/
-def oneNat (j : ℕ) : ℕ := 1
+def oneNat (_j : ℕ) : ℕ := 1
 
 /-- No households per class, for the NEGATIVE. -/
-def zeroNat (j : ℕ) : ℕ := 0
+def zeroNat (_j : ℕ) : ℕ := 0
 
 theorem witness_zero {n : ℕ → ℕ} :
     Φ 1 1 oneSeq twoSeq (fun j => (n j : ℝ)) 2 (![1, 1], 0) = 0 := by
   funext i
-  fin_cases i <;> norm_num [Φ, ext, CohortNondegenerate.T, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+  fin_cases i <;> norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T, oneSeq, twoSeq, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
 
 /-- Witness for `unique_small_issuance_model`: horizon `1`, one patience class
 with patience `1`, weight `2`, one household, `p = 2`, positive zero `![1, 1]`
@@ -248,7 +248,7 @@ theorem zero_isFix_NEGATIVE :
     fin_cases i <;> norm_num
   · intro hf
     have h := hf.2.2 1 (by norm_num) (by norm_num)
-    haveI : IsEmpty (Hs 1 zeroNat) := ⟨fun h => Fin.elim0 h.2⟩
+    have : IsEmpty (Hs 1 zeroNat) := ⟨fun h => Fin.elim0 h.2⟩
     simp [CohortBox.RHS, ext_lt] at h
 
 end SmallIssuanceModel

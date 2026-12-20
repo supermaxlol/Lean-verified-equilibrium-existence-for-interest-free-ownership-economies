@@ -59,8 +59,189 @@ theorem eq_continuous {θ K c : J → ℝ} {πf : T → Hh → Sx → ℝ} {Rf :
       fun h _ j _ => ⟨(e.kelly h).nonneg j, holding_le e h j⟩⟩
   exact cont_of_unique hE hU' hbox hfK
 
+/-- Witness: one state, one project and one household (`Fin 1`), parameter
+`τ : ℝ`, all primitives constant in `τ` and equal to `1` except costs
+`c = 0` (slopes, capacities, beliefs, payoffs, savings all `1`; bounds
+`Rb = Smin = πmin = r0 = Sb = θ0 = K0 = 1`, `cm = 0`). The all-ones pair
+is the unique period equilibrium: budget `q * u = 1` and clearing
+`u = min q 1` force `q = u = 1`. Hence hypothesis `hU` of `eq_continuous`
+holds for the constant selection, and `eq_continuous` applied by name
+gives its continuity. -/
+theorem eq_continuous_witness :
+    Continuous (fun _ : ℝ => ((fun _ : Fin 1 => (1 : ℝ)),
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))) := by
+  have e : SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) :=
+    ⟨fun _ => one_pos,
+      fun _ => ⟨fun _ => zero_le_one, by simp,
+        fun _ => by
+          unfold W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num,
+        fun _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num,
+        fun _ _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num⟩,
+      fun _ => by
+        simp only [Fin.sum_univ_one, supplyC]
+        dsimp only
+        norm_num⟩
+  have hU : ∀ (τ : ℝ) (x : (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)),
+      SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) x.1 x.2 ↔
+        x = ((fun _ : Fin 1 => (1 : ℝ)),
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))) := by
+    intro τ x
+    constructor
+    · intro h
+      have hq : 0 < x.1 0 := h.price_pos 0
+      have hbudget : x.1 0 * x.2 0 0 = 1 := by
+        have hb := (h.kelly 0).budget
+        simpa only [Fin.sum_univ_one] using hb
+      have hclear : x.2 0 0 = min (x.1 0) 1 := by
+        have hc := h.clears 0
+        simp only [Fin.sum_univ_one, supplyC] at hc
+        rw [hc, sub_zero, max_eq_left hq.le, one_mul]
+      have huq : x.2 0 0 = 1 ∧ x.1 0 = 1 := by
+        by_cases hq1 : x.1 0 ≤ 1
+        · rw [min_eq_left hq1] at hclear
+          rw [hclear] at hbudget
+          have hfactor : (1 - x.1 0) * (1 + x.1 0) = 0 := by
+            linear_combination -hbudget
+          rcases mul_eq_zero.1 hfactor with h1 | h1
+          · have hqeq : x.1 0 = 1 := by linarith
+            exact ⟨by rw [hclear, hqeq], hqeq⟩
+          · linarith
+        · push_neg at hq1
+          rw [min_eq_right hq1.le] at hclear
+          rw [hclear, mul_one] at hbudget
+          linarith
+      obtain ⟨hu, hqeq⟩ := huq
+      apply Prod.ext
+      · funext j
+        obtain rfl : j = 0 := Subsingleton.elim j 0
+        exact hqeq
+      · funext h j
+        obtain rfl : h = 0 := Subsingleton.elim h 0
+        obtain rfl : j = 0 := Subsingleton.elim j 0
+        exact hu
+    · intro hx
+      rw [hx]
+      exact e
+  exact eq_continuous (Sx := Fin 1) (J := Fin 1) (Hh := Fin 1) (T := ℝ)
+    (θ := fun _ : Fin 1 => (1 : ℝ)) (K := fun _ : Fin 1 => (1 : ℝ))
+    (c := fun _ : Fin 1 => (0 : ℝ))
+    (πf := fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (Rf := fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (Sf := fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ))
+    continuous_const continuous_const continuous_const
+    (Rb := (1 : ℝ)) (Smin := (1 : ℝ)) (πmin := (1 : ℝ)) (r0 := (1 : ℝ))
+    (Sb := (1 : ℝ)) (cm := (0 : ℝ)) (θ0 := (1 : ℝ)) (K0 := (1 : ℝ))
+    one_pos (fun _ _ _ => zero_le_one) (fun _ _ _ => le_rfl) one_pos
+    (fun _ _ => le_rfl) (fun _ => by simp) one_pos (fun _ _ _ => le_rfl)
+    one_pos (fun _ _ => ⟨0, le_rfl⟩) (fun _ _ => ⟨0, le_rfl⟩) one_pos
+    (fun _ => le_rfl) one_pos (fun _ => le_rfl) (fun _ => le_rfl)
+    (f := fun _ : ℝ => ((fun _ : Fin 1 => (1 : ℝ)),
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))) hU
+
+/-- NEGATIVE: dropping the named hypothesis `hU` (the selection is the
+unique period equilibrium at every parameter) in `eq_continuous`, in the
+same all-ones constant-primitive model, but with the selection jumping
+from the equilibrium price `1` for `τ < 0` to price `2` for `τ ≥ 0`.
+All continuity and bound hypotheses on primitives are retained; `hU`
+fails at `τ = 0` (the all-ones equilibrium is not the selected pair) and
+the selected pair is discontinuous at `0`, so the conclusion of
+`eq_continuous` fails without `hU`. -/
+theorem eq_continuous_without_unique_NEGATIVE :
+    (¬ ∀ (τ : ℝ) (x : (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)),
+      SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) x.1 x.2 ↔
+        x = (if τ < 0 then ((fun _ : Fin 1 => (1 : ℝ)),
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))
+          else ((fun _ : Fin 1 => (2 : ℝ)),
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))))) ∧
+      ¬ Continuous (fun τ : ℝ => if τ < 0
+        then ((fun _ : Fin 1 => (1 : ℝ)),
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))
+        else ((fun _ : Fin 1 => (2 : ℝ)),
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))) := by
+  have e : SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) :=
+    ⟨fun _ => one_pos,
+      fun _ => ⟨fun _ => zero_le_one, by simp,
+        fun _ => by
+          unfold W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num,
+        fun _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num,
+        fun _ _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          dsimp only
+          norm_num⟩,
+      fun _ => by
+        simp only [Fin.sum_univ_one, supplyC]
+        dsimp only
+        norm_num⟩
+  refine ⟨?_, ?_⟩
+  · intro hU
+    have h := (hU 0 ((fun _ : Fin 1 => (1 : ℝ)),
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))).1 e
+    rw [if_neg (by norm_num : ¬ (0 : ℝ) < 0)] at h
+    have h1 := congrFun (congrArg Prod.fst h) 0
+    dsimp only at h1
+    norm_num at h1
+  · intro hcont
+    have hc : Continuous (fun τ : ℝ =>
+        ((if τ < 0 then ((fun _ : Fin 1 => (1 : ℝ)),
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))
+          else ((fun _ : Fin 1 => (2 : ℝ)),
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))))).1 0) :=
+      (continuous_apply 0).comp (continuous_fst.comp hcont)
+    have hca := hc.continuousAt (x := (0 : ℝ))
+    rw [Metric.continuousAt_iff] at hca
+    obtain ⟨δ, hδ, hδ'⟩ := hca (1 / 2) (by norm_num)
+    have hlt : dist (-δ / 2) (0 : ℝ) < δ := by
+      rw [dist_zero_right, Real.norm_eq_abs, abs_neg,
+        abs_of_pos (by linarith : (0 : ℝ) < δ / 2)]
+      linarith
+    have hdist := hδ' hlt
+    rw [if_pos (by linarith : -δ / 2 < 0),
+      if_neg (by norm_num : ¬ (0 : ℝ) < 0)] at hdist
+    dsimp only at hdist
+    simp only [Real.dist_eq] at hdist
+    norm_num at hdist
+
 end EqContinuity
 
 end
 
 #print axioms EqContinuity.eq_continuous
+#print axioms EqContinuity.eq_continuous_witness
+#print axioms EqContinuity.eq_continuous_without_unique_NEGATIVE

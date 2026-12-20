@@ -804,8 +804,8 @@ theorem mixed_exists_witness :
       ∃ q u, CEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
         (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) (![-1 / 2, 1] : Fin 2 → ℝ)
         (![![2]] : Fin 1 → Fin 1 → ℝ) (![1, 1] : Fin 2 → ℝ) q u := by
-  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j <;> norm_num
-  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j <;> norm_num
+  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
   have hS : ∀ h, 0 < (![1, 1] : Fin 2 → ℝ) h := fun h => by fin_cases h <;> norm_num
   have hπ : ∀ h s, 0 < (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) h s :=
     fun h s => by fin_cases h <;> fin_cases s <;> norm_num
@@ -814,11 +814,11 @@ theorem mixed_exists_witness :
   have hδ : ∀ h, -1 < (![-1 / 2, 1] : Fin 2 → ℝ) h :=
     fun h => by fin_cases h <;> norm_num
   have hR : ∀ s j, 0 ≤ (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+    fun s j => by fin_cases s ; fin_cases j ; norm_num
   have hcov : ∀ s, ∃ j, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
-    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
   have hpay : ∀ j, ∃ s, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
-    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
   exact ⟨hθ, hc0, hS, hπ, hπ1, hδ, hR, hcov, hpay,
     mixed_exists hθ hc0 hθ hS hπ hπ1 hδ hR hcov hpay⟩
 
@@ -842,19 +842,19 @@ theorem mixed_exists_hcov_drop_NEGATIVE :
       ¬ ∃ q u, CEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
         (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![-1 / 2] : Fin 1 → ℝ)
         (![![1], ![0]] : Fin 2 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) q u := by
-  refine ⟨fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun h => by fin_cases h <;> norm_num,
-    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
-    fun h => by fin_cases h <;> norm_num [Fin.sum_univ_two],
-    fun h => by fin_cases h <;> norm_num,
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun h => by fin_cases h ; norm_num,
+    fun h s => by fin_cases h ; fin_cases s <;> norm_num,
+    fun h => by fin_cases h ; norm_num [Fin.sum_univ_two],
+    fun h => by fin_cases h ; norm_num,
     fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
-    fun h => by obtain ⟨j, hj⟩ := h 1; fin_cases j <;> norm_num at hj,
-    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩,
+    fun h => by obtain ⟨j, hj⟩ := h 1; fin_cases j ; norm_num at hj,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
     fun h => ?_⟩
   obtain ⟨q, u, e⟩ := h
   have hw := (e.kkt 0).wpos 1
-  simp [W, Fin.sum_univ_one] at hw
+  simp [W] at hw
 
 end MixedCrra
 

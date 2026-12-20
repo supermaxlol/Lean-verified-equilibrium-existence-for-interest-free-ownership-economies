@@ -324,7 +324,7 @@ The conclusion fails: at that `p` and `s = 0` the trades sum to
 theorem decomposition_hW_drop_NEGATIVE :
     {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
         ∀ s, (1 / 2 : ℝ) ≤ p s}.Nonempty ∧
-      (∀ k : Fin 2, ∀ q ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+      (∀ _k : Fin 2, ∀ q ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
           ∀ s, (1 / 2 : ℝ) ≤ p s}, |(1 : ℝ)| ≤ 1) ∧
       ¬ (∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
           ∀ s, (1 / 2 : ℝ) ≤ p s}, dot p (fun _ => (1 : ℝ)) = 0) ∧

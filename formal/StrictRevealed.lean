@@ -355,7 +355,8 @@ theorem strict_mono_witness :
       rw [Real.sqrt_one] at hlt
       show (0 : ℝ) < (Real.sqrt (1 + t ^ 2) - 1) / 2
       linarith
-    · intro x _ y _ hxy a b ha hb hab
+    · refine ⟨convex_univ, ?_⟩
+      intro x _ y _ hxy a b ha hb hab
       simp only [smul_eq_mul]
       have hA2 : Real.sqrt (1 + x ^ 2) ^ 2 = 1 + x ^ 2 :=
         Real.sq_sqrt (by positivity)
@@ -438,7 +439,8 @@ theorem strict_mono_hsl_drop_NEGATIVE :
     rw [Set.mem_singleton_iff] at hp
     subst hp
     fin_cases s <;> norm_num
-  · intro x _ y _ hxy a b ha hb hab
+  · refine ⟨convex_univ, ?_⟩
+    intro x _ y _ hxy a b ha hb hab
     simp only [smul_eq_mul]
     have hpos : (0 : ℝ) < a * b * (x - y) ^ 2 :=
       mul_pos (mul_pos ha hb) (sq_pos_of_ne_zero (sub_ne_zero.2 hxy))

@@ -164,21 +164,17 @@ theorem price_floor_witness :
         fun _ => by
           unfold W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num⟩,
       fun _ => by
         simp only [Fin.sum_univ_one, supplyC]
-        dsimp only
         norm_num⟩
   refine ⟨e, ?_⟩
   exact price_floor (Sx := Fin 1) (J := Fin 1) (Hh := Fin 1)
@@ -218,27 +214,22 @@ theorem price_floor_without_hpay_NEGATIVE :
         fun _ => by
           unfold W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num⟩,
       fun _ => by
         simp only [Fin.sum_univ_one, supplyC]
-        dsimp only
         norm_num⟩
   refine ⟨e, fun hpay => ?_, ?_⟩
   · obtain ⟨_s, hs⟩ := hpay 0
     norm_num at hs
   · simp only [Fin.sum_univ_one]
-    dsimp only
     norm_num
 
 end EqFloors

@@ -196,7 +196,10 @@ plan against `-2 - 2 / 3` for the alleged optimum. -/
 theorem plan_optimal_witness :
     U (-1) 1 + 1 * U (-1) ((fun z : Fin 1 → ℝ => z 0) (fun _ => 1)) ≤
       U (-1) 1 + 1 * U (-1) (1 * (2 - 1)) :=
-  plan_optimal (by norm_num) (by norm_num) one_pos one_pos
+  plan_optimal (J := Fin 1) (ρ := -1) (γ := 1) (y := 2) (m := 1)
+    (M := fun z : Fin 1 → ℝ => z 0) (q := fun _ : Fin 1 => (1 : ℝ))
+    (c₀ := 1) (c := 1) (z := fun _ : Fin 1 => (1 : ℝ))
+    (by norm_num) (by norm_num) one_pos one_pos
     (fun z _ => by simp)
     one_pos (by norm_num)
     (by simp)
@@ -237,7 +240,7 @@ theorem plan_optimal_hfoc_drop_NEGATIVE :
     by norm_num, by norm_num, hfoc, one_pos, fun _ => zero_le_one,
     by simp only [Fin.sum_univ_one, one_mul]; norm_num, one_pos, ?_⟩
   unfold U
-  simp only [Real.one_rpow, Real.rpow_neg_one]
+  simp only [Real.rpow_neg_one]
   norm_num
 
 end EISPlan

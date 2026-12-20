@@ -165,7 +165,7 @@ theorem effort_select_hmono_drop_NEGATIVE :
       (fun _ => (2 : ℝ)) ⟨fun j => by norm_num, le_refl _⟩ (fun j => by norm_num)
     have h0 := hle 0
     dsimp only at h0
-    rw [if_pos (by norm_num : (1 : ℝ) < 2), if_neg (by norm_num : ¬ (2 : ℝ) < 2)] at h0
+    rw [ite_eq_left (by norm_num : (1 : ℝ) < 2), ite_eq_right (by norm_num : ¬ (2 : ℝ) < 2)] at h0
     norm_num at h0
   · rintro ⟨⟨m, hm, hfix, _hleast⟩, _hgreatest⟩
     have hm2 : m 0 ≤ 2 := hm.2 0
