@@ -143,8 +143,9 @@ theorem admits_certified_composition_witness :
       1 ≤ authYes ({()} : Finset Unit) (fun _ : Unit => true) ∧
       ∃ (sig : Unit → Finset Unit) (reported truth : Unit → ℝ),
         EvidenceGate.QuorumOK (fun _ => True) 1 sig ∧ reported () ≠ truth () := by
-  refine ⟨by simp [Admits, authYes], ?_⟩
-  exact admits_certified_composition (by simp [Admits, authYes])
+  have h : Admits ({()} : Finset Unit) 1 10 (fun _ : Unit => true) 5
+      (⟨1, 5, ()⟩ : Event Unit) := by simp [Admits, authYes]
+  exact ⟨h, admits_certified_composition h⟩
 
 /-- NEGATIVE for `admits_certified_composition`: dropping the named hypothesis `h`
 (admission) breaks the quorum conclusion: one authorised attester reporting `false`

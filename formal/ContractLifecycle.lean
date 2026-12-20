@@ -145,8 +145,10 @@ theorem step_payer_escrow_composition_witness :
     ⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩,
     ⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩, ⟨⟨0, 1, true, 7⟩, 10, 0, .settled⟩,
     Step.settle _ rfl, Nat.zero_le 1, ?_⟩
-  exact step_payer_escrow_composition (Step.settle _ rfl) _ _ _ _ _
-    (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial) _ _ (Nat.zero_le 1)
+  exact step_payer_escrow_composition
+    (Step.settle (⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩ : Live (Fin 2) Bool) rfl)
+    _ _ _ _ _ (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial) _ _
+    (by exact Nat.zero_le 1)
 
 /-- NEGATIVE for `step_payer_escrow_composition`: dropping the named
 hypothesis `h` (a lifecycle `Step`) breaks the payer conclusion in the same

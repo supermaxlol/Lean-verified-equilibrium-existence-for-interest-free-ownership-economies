@@ -107,7 +107,12 @@ theorem state_prices_witness :
     (by simp) ?_ ?_ ?_
   · intro x y hxy hs
     obtain ⟨s, hs⟩ := hs
-    fin_cases s <;> simp only [witnessU, Fin.isValue] at hs ⊢ <;> linarith [hxy 0, hxy 1]
+    have hs' : x 0 < y 0 ∨ x 1 < y 1 := by
+      fin_cases s
+      · exact Or.inl hs
+      · exact Or.inr hs
+    simp only [witnessU]
+    rcases hs' with h | h <;> linarith [hxy 0, hxy 1]
   · simp
   · intro v hv
     have hpay : ∀ s, pay (1 : Matrix (Fin 2) (Fin 2) ℝ) v s = v s := by

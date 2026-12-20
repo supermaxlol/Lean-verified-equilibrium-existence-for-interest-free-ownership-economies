@@ -135,7 +135,7 @@ theorem forms_escrow_composition_witness :
   · exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1)
   · exact forms_escrow_composition _ _ _ _ _ (fun _ _ _ _ => trivial)
       (fun _ _ _ _ => trivial) _ _
-      ((EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1))
+      (by exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1))
       (forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
         (by norm_num))
 

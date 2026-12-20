@@ -172,7 +172,7 @@ theorem kelly_optimal_witness :
   have hW : ∀ s, 0 < W exR exq exy s := fun s => by
     fin_cases s <;> simp [hW0, hW1]
   have hW' : ∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s := fun s => by
-    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two] <;> norm_num
+    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two]; norm_num
   have hsum : (∑ j, (![2, 2] : Fin 2 → ℝ) j) = ∑ j, exy j := by
     simp [exy, Fin.sum_univ_two]; norm_num
   exact ⟨hπ, hq, hW, hW', hsum, example_foc,
@@ -196,14 +196,14 @@ theorem kelly_optimal_NEGATIVE :
       ¬ EU exπ exR exq exy ≤ EU exπ exR exq (![2, 2] : Fin 2 → ℝ) := by
   obtain ⟨hW0, hW1⟩ := example_W
   have hW' : ∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s := fun s => by
-    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two] <;> norm_num
+    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two]; norm_num
   have hfoc : ¬ (∃ lam : ℝ, ∀ j, ∑ s, exπ s * exR s j /
       (exq j * W exR exq (![2, 2] : Fin 2 → ℝ) s) = lam) := by
     rintro ⟨lam, hlam⟩
     have h0 := hlam 0
     have h1 := hlam 1
     simp only [Fin.sum_univ_two, W, exπ, exR, exq, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons] at h0 h1
+      Matrix.cons_val_one] at h0 h1
     norm_num at h0 h1
     rw [← h0] at h1; norm_num at h1
   have hEU : EU exπ exR exq (![2, 2] : Fin 2 → ℝ)

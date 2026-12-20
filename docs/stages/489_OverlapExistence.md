@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/OverlapExistence.lean`](../../formal/OverlapExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 1 clean audit, no sorryAx).
+File: [`formal/OverlapExistence.lean`](../../formal/OverlapExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 3 clean audits, no sorryAx).
 
 ## Setup
 Stage 483 proved that the joint issue equilibrium with overlapping payoffs is unique but not that it
@@ -37,3 +37,8 @@ individual holdings need not be when issues are redundant.
   construction requires every issue to pay in some state (`hpay`) and every state to be covered
   (`hcov`).
 - Non-log utility with overlap.
+
+## Witness/NEGATIVE backfill
+- `overlap_exists_witness`: one household, common beliefs `![1/2, 1/2]`, payoffs `![![1, 3], ![1, 0]]`, savings `4`, `θ = K = ![3, 1]`; all hypotheses checked and `overlap_exists` applied.
+- `overlap_exists_NEGATIVE`: same `θ = K`, beliefs and savings with named hypothesis `hpay` dropped by zeroing issue `1`'s payoffs (`R = ![![1, 0], ![1, 0]]`, coverage retained); positive-price supply `min q₁ 1 > 0` forces a holder whose reservation price is `0 ≠ q₁`, so no `OverlapEq` exists.
+- Composition: `overlap_exists` is the Brouwer fixed point of `priceMap` in this module. Heterogeneous beliefs are stage 490; non-log utility remains OPEN.

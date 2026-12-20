@@ -310,6 +310,73 @@ theorem expansion_threshold [Nonempty Hh] {θ K c : Fin 2 → ℝ} (hθ : ∀ j,
     rw [hz, mul_zero, add_zero] at hsp
     nlinarith
 
+/-- Concrete economy for the witness/NEGATIVE pair below: two states, two
+issues (`θ = K = ![3, 1]`, `c = ![0, 1/2]`, payoffs `![![1, 3], ![1, 0]]`),
+one household with beliefs `![1/2, 1/2]`, surplus share `1`, saving rate
+and bound `1/2`, pooling rate `1/2`. -/
+def witnessEconomy : Economy (Fin 2) (Fin 2) (Fin 1) where
+  θ := ![3, 1]
+  K := ![3, 1]
+  c := ![0, 1 / 2]
+  R := ![![1, 3], ![1, 0]]
+  π := fun _ => ![1 / 2, 1 / 2]
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 1 / 2
+  b := 1 / 2
+  hθ := fun j => by fin_cases j <;> norm_num
+  hK := fun j => by fin_cases j <;> norm_num
+  hc := fun j => by fin_cases j <;> norm_num
+  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s <;> norm_num
+  hπ1 := fun _ => by norm_num [Fin.sum_univ_two]
+  hς := fun _ => by norm_num
+  hς1 := by simp [Fin.sum_univ_one]
+  hβ := fun _ => by norm_num
+  hβb := fun _ => le_rfl
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `path_exists_unique`: the `witnessEconomy` above, initial
+savings `4` and the constant realised-state sequence `0`; the hypothesis
+is checked and `path_exists_unique` is applied. -/
+theorem path_exists_unique_witness :
+    (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, Step witnessEconomy (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, Step witnessEconomy (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hS0 : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hS0, path_exists_unique witnessEconomy hS0 (fun _ => 0)⟩
+
+/-- NEGATIVE for `path_exists_unique`: same `witnessEconomy` and realised
+states, but the named hypothesis `hS0` (positive initial savings) is
+dropped at initial savings `-4`. The conclusion's positivity clause
+already fails at `t = 0`, since the path must start at `-4`. -/
+theorem path_exists_unique_NEGATIVE :
+    ¬ (∀ h, 0 < (fun _ : Fin 1 => (-4 : ℝ)) h) ∧
+      ¬ ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+          ∀ t, Step witnessEconomy (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+            ∀ t, Step witnessEconomy (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  refine ⟨fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨S, ⟨h0, -⟩, hpos, -⟩ := h
+  have h00 := hpos 0 0
+  rw [h0] at h00
+  norm_num at h00
+
 end EndogenousCycle
 
 end
@@ -326,3 +393,5 @@ end
 #print axioms EndogenousCycle.total_bounded
 #print axioms EndogenousCycle.share_floor
 #print axioms EndogenousCycle.expansion_threshold
+#print axioms EndogenousCycle.path_exists_unique_witness
+#print axioms EndogenousCycle.path_exists_unique_NEGATIVE

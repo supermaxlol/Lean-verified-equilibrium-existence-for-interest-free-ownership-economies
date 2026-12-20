@@ -84,12 +84,12 @@ theorem mean_log_ratio_witness :
     (ω := witnessω) (T := witnessT) ?_ witnessπ_pos (by norm_num) ?_ ?_ ?_ ?_ ?_
     (Real.log 2) ?_ ?_ 3
   · norm_num [Fin.sum_univ_two]
-  · have hlog : Real.log (3 / 4 : ℝ) - Real.log (1 / 4 : ℝ) = Real.log 3 := by
-      rw [← Real.log_div (by norm_num) (by norm_num)]
+  · have h34 : Real.log (3 / 4 : ℝ) + Real.log 4 = Real.log 3 := by
+      rw [← Real.log_mul (by norm_num) (by norm_num)]
+      congr 1
       norm_num
-    have h13 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by
-      rw [show (1 / 3 : ℝ) = (3 : ℝ)⁻¹ by norm_num, Real.log_inv]
-    simp [Fin.sum_univ_two, d, witnessπ, hlog, h13]
+    simp [Fin.sum_univ_two, d, witnessπ]
+    linarith [h34]
   · intro i
     exact measurable_const
   · intro i

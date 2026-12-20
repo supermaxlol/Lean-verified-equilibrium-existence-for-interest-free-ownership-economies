@@ -159,7 +159,7 @@ theorem vanishing_trade_NEGATIVE :
     ¬ Filter.Tendsto (fun _ : ℕ => (3 : ℝ) / 2) Filter.atTop (nhds (1 / 2)) := by
   refine ⟨fun h => by
     have := tendsto_nhds_unique h tendsto_const_nhds
-    norm_num at this, fun _t => by norm_num [step], fun h => by
+    norm_num at this, fun _t => by unfold ShareConvergence.step; norm_num, fun h => by
     have := tendsto_nhds_unique h tendsto_const_nhds
     norm_num at this⟩
 

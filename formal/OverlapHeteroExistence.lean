@@ -517,6 +517,91 @@ theorem overlap_hetero_exists_unique [Nonempty Hh] {θ K : J → ℝ} (hθ : ∀
   obtain ⟨q, u, e⟩ := overlap_hetero_exists hθ hK hS hπ hπ1 hR hcov hpay
   exact ⟨q, u, e, fun q' u' e' => overlap_unique θ K hθ hK hS hπ hπ1 e' e⟩
 
+/-- Witness for `sel_exists`: two households with heterogeneous beliefs
+`![![1/2, 1/2], ![1/4, 3/4]]`, two states, two issues with payoffs
+`![![1, 3], ![1, 0]]`, savings `![4, 2]`, `θ = K = ![3, 1]` and start-up
+costs `c = ![0, 1/2]`; every hypothesis is checked and `sel_exists` is
+applied. -/
+theorem sel_exists_witness :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ h, 0 < (![4, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h s, 0 < (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+        Fin 2 → Fin 2 → ℝ) h s) ∧
+      (∀ h, ∑ s, (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+        Fin 2 → Fin 2 → ℝ) h s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ∃ q u, SelEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] : Fin 2 → Fin 2 → ℝ)
+        (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (![4, 2] : Fin 2 → ℝ) q u := by
+  have hθ : ∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have hc0 : ∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have hS : ∀ h, 0 < (![4, 2] : Fin 2 → ℝ) h := fun h => by
+    fin_cases h <;> norm_num
+  have hπ : ∀ h s, 0 < (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+      Fin 2 → Fin 2 → ℝ) h s :=
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num
+  have hπ1 : ∀ h, ∑ s, (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+      Fin 2 → Fin 2 → ℝ) h s = 1 :=
+    fun h => by fin_cases h <;> norm_num [Fin.sum_univ_two]
+  have hR : ∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hcov : ∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  have hpay : ∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  exact ⟨hθ, hc0, hθ, hS, hπ, hπ1, hR, hcov, hpay,
+    sel_exists hθ hc0 hθ hS hπ hπ1 hR hcov hpay⟩
+
+/-- NEGATIVE for `sel_exists`: same heterogeneous beliefs, payoffs,
+savings, `θ = ![3, 1]` and `c = ![0, 1/2]`, but the named hypothesis
+`hK` (positive capacities) is dropped at `K = ![3, -1]`. Clearing issue
+`1` would require total holdings equal to
+`supplyC 1 (-1) (1/2) q₁ ≤ -1`, while holdings are nonnegative, so no
+`SelEq` exists and the conclusion fails. -/
+theorem sel_exists_NEGATIVE :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j) ∧
+      ¬ (∀ j, 0 < (![3, -1] : Fin 2 → ℝ) j) ∧
+      (∀ h, 0 < (![4, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h s, 0 < (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+        Fin 2 → Fin 2 → ℝ) h s) ∧
+      (∀ h, ∑ s, (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] :
+        Fin 2 → Fin 2 → ℝ) h s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ¬ ∃ q u, SelEq (![3, 1] : Fin 2 → ℝ) (![3, -1] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]] : Fin 2 → Fin 2 → ℝ)
+        (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (![4, 2] : Fin 2 → ℝ) q u := by
+  refine ⟨fun j => by fin_cases j <;> norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun h => by have := h 1; norm_num at this,
+    fun h => by fin_cases h <;> norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun h => by fin_cases h <;> norm_num [Fin.sum_univ_two],
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩,
+    fun h => ?_⟩
+  obtain ⟨q, u, e⟩ := h
+  have hnn : 0 ≤ ∑ h, u h 1 :=
+    Finset.sum_nonneg fun h _ => (e.kelly h).nonneg 1
+  have hle : ∑ h, u h 1 ≤ -1 := by
+    rw [e.clears 1]
+    unfold supplyC
+    simpa using min_le_right _ _
+  linarith
+
 end OverlapHeteroExistence
 
 end
@@ -532,3 +617,5 @@ end
 #print axioms OverlapHeteroExistence.sel_unique
 #print axioms OverlapHeteroExistence.overlap_hetero_exists
 #print axioms OverlapHeteroExistence.overlap_hetero_exists_unique
+#print axioms OverlapHeteroExistence.sel_exists_witness
+#print axioms OverlapHeteroExistence.sel_exists_NEGATIVE

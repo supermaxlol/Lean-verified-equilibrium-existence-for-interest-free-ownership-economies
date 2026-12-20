@@ -68,8 +68,16 @@ theorem truth_dominant_witness :
           (decide (StakeSlash.acc k (Function.update r a θ) ≠ θ)))
           (Function.update r a θ) a := by
   refine ⟨2, 1, 5, 2, true, fun _ => false, 0, by norm_num, ?_⟩
-  exact truth_dominant (A := Fin 3) (R := 2) (S := 1) (g := 5) (by norm_num) 2 true
+  have h := truth_dominant (A := Fin 3) (R := 2) (S := 1) (g := 5) (by norm_num) 2 true
     (fun _ => false) 0
+  have e : ∀ b : Bool, Function.update (fun _ : Fin 3 => false) 0 b =
+      @Function.update (Fin 3) (fun _ => Bool)
+        (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => false) 0 b := by
+    intro b
+    funext x
+    by_cases hx : x = 0 <;> simp [Function.update, hx]
+  rw [e (!true), e true]
+  exact h
 
 /-- NEGATIVE: dropping the named hypothesis `hRS` (`-S < R`) with reward `-2`
 and stake `1` in the same challenge round, lying pays `4` against `3` for

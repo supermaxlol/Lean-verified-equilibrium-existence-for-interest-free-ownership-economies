@@ -63,7 +63,7 @@ theorem surplus_strictMono_witness :
       alpha 1 2 = 1 ∧ surplus 1 1 (alpha 1 2) = 1 / 2 := by
   refine ⟨surplus_strictMono (θ := 1) (κ := 1) (a := 1 / 2) (b := 1)
       (by norm_num) (by norm_num) (by norm_num) le_rfl,
-    equal_split_example.1, (pro_rata_efficient (by norm_num) 2).1,
+    equal_split_example.1, (pro_rata_efficient (θ := (1 : ℝ)) (κ := (1 : ℝ)) (by norm_num) 2).1,
     equal_split_example.2⟩
 
 /-- NEGATIVE: same `θ = κ = 1`, but dropping the named hypothesis `hb`

@@ -202,6 +202,129 @@ theorem pool_threshold [Nonempty Hh] {θ K c : Fin 2 → ℝ} (hθ : ∀ j, 0 < 
     have h6 : T * (p ^ 2 * T) ≤ T * (θ 0 * (ℓ * c 1) ^ 2) := by nlinarith
     exact absurd (le_of_mul_le_mul_left h6 hTpos) (not_le.2 h1)
 
+/-- Witness for `pool_threshold`: one household, beliefs `![1/2, 1/2]`
+(loss probability `p = 1/2`), productive issue paying `![1, 1/2]`
+(`ℓ = 1/2`) and pool paying `![0, 1]`, `θ = ![8/9, 1]`, `K = ![10, 10]`,
+`c = ![0, 1/2]`, savings `6`. The equilibrium `q = ![9/4, 3/2]`,
+`u = ![2, 1]` is constructed and checked, every hypothesis is checked,
+and `pool_threshold` is applied. -/
+theorem pool_threshold_witness :
+    (∀ j, 0 < (![8 / 9, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![10, 10] : Fin 2 → ℝ) j) ∧
+      (![0, 1 / 2] : Fin 2 → ℝ) 0 = 0 ∧ 0 < (![0, 1 / 2] : Fin 2 → ℝ) 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) < 1 / 2 ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h 0) ∧
+      (∀ h, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h 1 = 1 / 2) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      (![8 / 9, 1] : Fin 2 → ℝ) 0 * (1 / 2 * (![0, 1 / 2] : Fin 2 → ℝ) 1) ≤
+        (![10, 10] : Fin 2 → ℝ) 0 * (1 / 2) ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 0 0 = 1 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 1 0 = 1 / 2 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 0 1 = 0 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 1 1 = 1 ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (6 : ℝ)) h) ∧
+      SelEq (![8 / 9, 1] : Fin 2 → ℝ) (![10, 10] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (6 : ℝ)) (![9 / 4, 3 / 2] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) ∧
+      (0 < ∑ h, (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) h 1 ↔
+        (![8 / 9, 1] : Fin 2 → ℝ) 0 * (1 / 2 * (![0, 1 / 2] : Fin 2 → ℝ) 1) ^ 2 <
+          (1 / 2 : ℝ) ^ 2 * ∑ h, (fun _ : Fin 1 => (6 : ℝ)) h) := by
+  have hθ : ∀ j, 0 < (![8 / 9, 1] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have hK : ∀ j, 0 < (![10, 10] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have e : SelEq (![8 / 9, 1] : Fin 2 → ℝ) (![10, 10] : Fin 2 → ℝ)
+      (![0, 1 / 2] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ)
+      (fun _ : Fin 1 => (6 : ℝ)) (![9 / 4, 3 / 2] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
+      fun j => by fin_cases j <;>
+        simp [supplyC, Fin.sum_univ_one] <;> norm_num⟩
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_two],
+      fun s => by fin_cases s <;>
+        simp [W, Fin.sum_univ_two] <;> norm_num,
+      fun j => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num,
+      fun j _ => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num⟩
+  exact ⟨hθ, hK, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ => by norm_num, fun _ => by norm_num,
+    fun _ => by norm_num [Fin.sum_univ_two], by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ => by norm_num, e,
+    pool_threshold hθ hK (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+      (fun _ => by norm_num [Fin.sum_univ_two]) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => by norm_num) e⟩
+
+/-- NEGATIVE for `pool_threshold`: same `θ = ![8/9, 1]`, `c = ![0, 1/2]`,
+`ℓ = p = 1/2`, beliefs and payoffs, but the named hypothesis `hbig`
+(`θ₀ (ℓ c₁) ≤ K₀ p`) is dropped by capping the productive issue at
+`K = ![1/4, 10]`, so `2/9 ≤ 1/8` fails. The equilibrium
+`q = ![136/225, 8/15]`, `u = ![1/4, 1/30]`, savings `38/225` is
+constructed and checked: the pool is financed (`1/30 > 0`) although
+`θ₀ (ℓ c₁)² = 1/18` is not below `p² S = 19/450`, so the threshold
+equivalence fails. -/
+theorem pool_threshold_NEGATIVE :
+    (∀ j, 0 < (![8 / 9, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![1 / 4, 10] : Fin 2 → ℝ) j) ∧
+      (![0, 1 / 2] : Fin 2 → ℝ) 0 = 0 ∧ 0 < (![0, 1 / 2] : Fin 2 → ℝ) 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) < 1 / 2 ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h 0) ∧
+      (∀ h, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h 1 = 1 / 2) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      ¬ (![8 / 9, 1] : Fin 2 → ℝ) 0 * (1 / 2 * (![0, 1 / 2] : Fin 2 → ℝ) 1) ≤
+        (![1 / 4, 10] : Fin 2 → ℝ) 0 * (1 / 2) ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 0 0 = 1 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 1 0 = 1 / 2 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 0 1 = 0 ∧
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ) 1 1 = 1 ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (38 / 225 : ℝ)) h) ∧
+      SelEq (![8 / 9, 1] : Fin 2 → ℝ) (![1 / 4, 10] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (38 / 225 : ℝ)) (![136 / 225, 8 / 15] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 4, 1 / 30] : Fin 2 → ℝ)) ∧
+      ¬ (0 < ∑ h, (fun _ : Fin 1 => (![1 / 4, 1 / 30] : Fin 2 → ℝ)) h 1 ↔
+        (![8 / 9, 1] : Fin 2 → ℝ) 0 * (1 / 2 * (![0, 1 / 2] : Fin 2 → ℝ) 1) ^ 2 <
+          (1 / 2 : ℝ) ^ 2 * ∑ h, (fun _ : Fin 1 => (38 / 225 : ℝ)) h) := by
+  have e : SelEq (![8 / 9, 1] : Fin 2 → ℝ) (![1 / 4, 10] : Fin 2 → ℝ)
+      (![0, 1 / 2] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+      (![![1, 0], ![1 / 2, 1]] : Fin 2 → Fin 2 → ℝ)
+      (fun _ : Fin 1 => (38 / 225 : ℝ)) (![136 / 225, 8 / 15] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![1 / 4, 1 / 30] : Fin 2 → ℝ)) := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
+      fun j => by fin_cases j <;>
+        simp [supplyC, Fin.sum_univ_one] <;> norm_num⟩
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_two],
+      fun s => by fin_cases s <;>
+        simp [W, Fin.sum_univ_two] <;> norm_num,
+      fun j => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num,
+      fun j _ => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num⟩
+  refine ⟨fun j => by fin_cases j <;> norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ => by norm_num, fun _ => by norm_num,
+    fun _ => by norm_num [Fin.sum_univ_two], by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ => by norm_num, e, fun h => ?_⟩
+  have hfin : 0 < ∑ h, (fun _ : Fin 1 => (![1 / 4, 1 / 30] : Fin 2 → ℝ)) h 1 := by
+    norm_num [Fin.sum_univ_one]
+  have hthr := h.1 hfin
+  norm_num [Fin.sum_univ_one] at hthr
+
 end ProtectionFunding
 
 end
@@ -211,3 +334,5 @@ end
 #print axioms ProtectionFunding.interior_price
 #print axioms ProtectionFunding.pool_financed
 #print axioms ProtectionFunding.pool_threshold
+#print axioms ProtectionFunding.pool_threshold_witness
+#print axioms ProtectionFunding.pool_threshold_NEGATIVE

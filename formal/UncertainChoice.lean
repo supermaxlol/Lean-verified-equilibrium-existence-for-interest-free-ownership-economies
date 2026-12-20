@@ -125,10 +125,12 @@ theorem log_saving_policy_composition_witness :
     Stochastic (fun _ _ : Fin 1 => (1 : ℝ)) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
       (∀ s : Fin 1, 0 < (fun _ => (1 : ℝ)) s) ∧ (0 : ℝ) < 1 / 2 ∧ (1 : ℝ) / 2 < 2 ∧
       (∃ σ : ℕ → Fin 1 → Fin 1, (∀ n x, σ n x ∈ Set.univ) ∧
-        ∀ n x, StochasticOpt.tot (fun _ _ => (0 : ℝ)) (fun _ _ _ => (0 : Fin 1))
-            (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) σ n x =
-          StochasticOpt.V Set.univ (fun _ _ => (0 : ℝ)) (fun _ _ _ => (0 : Fin 1))
-            (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) n x) ∧
+        ∀ n x, StochasticOpt.tot (fun _ _ : Fin 1 => (0 : ℝ))
+            (fun _ _ _ : Fin 1 => (0 : Fin 1))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) σ n x =
+          StochasticOpt.V Set.univ (fun _ _ : Fin 1 => (0 : ℝ))
+            (fun _ _ _ : Fin 1 => (0 : Fin 1))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) n x) ∧
       U (fun _ _ : Fin 1 => (1 : ℝ)) 0 1 2 (fun _ => 1) (1 / 2) ≤
         U (fun _ _ : Fin 1 => (1 : ℝ)) 0 1 2 (fun _ => 1) (2 / (1 + 1)) := by
   refine ⟨⟨fun _ _ => by norm_num, fun _ => by simp⟩, by norm_num, by norm_num,
@@ -152,7 +154,9 @@ theorem log_saving_policy_composition_NEGATIVE :
     simp [U, StochasticEconomy.expect]
   have hU2 : U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1)
         (2 / (1 + (-2))) = Real.log 2 - 2 * Real.log 4 := by
-    norm_num [U, StochasticEconomy.expect, Fin.sum_univ_one, Real.log_neg_eq_log] <;> ring
+    rw [show (2 : ℝ) / (1 + (-2)) = -2 by norm_num]
+    simp only [U, StochasticEconomy.expect, Fin.sum_univ_one]
+    norm_num [Real.log_neg_eq_log]
   intro hle
   rw [hU1, hU2, h4] at hle
   linarith

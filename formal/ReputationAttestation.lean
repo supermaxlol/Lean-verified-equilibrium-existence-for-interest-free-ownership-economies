@@ -69,9 +69,17 @@ theorem reputation_one_shot_composition_witness :
         StakeSlash.pay 1 1 0 2 (Function.update (fun _ : Fin 3 => true) a bb) a
           ≤ StakeSlash.pay 1 1 0 2 (fun _ : Fin 3 => true) a := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  exact reputation_one_shot_composition (A := Fin 3) (b := 1) (δ := 1 / 2) (g := 2)
-    (R := 1) (S := 1) (gg := 0) (k := 2) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) true
+  obtain ⟨h1, h2⟩ := reputation_one_shot_composition (A := Fin 3) (b := 1) (δ := 1 / 2)
+    (g := 2) (R := 1) (S := 1) (gg := 0) (k := 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) true
+  refine ⟨h1, fun a bb => ?_⟩
+  have e : Function.update (fun _ : Fin 3 => true) a bb =
+      @Function.update (Fin 3) (fun _ => Bool)
+        (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => true) a bb := by
+    funext x
+    by_cases hx : x = a <;> simp [Function.update, hx]
+  rw [e]
+  exact h2 a bb
 
 /-- NEGATIVE for `reputation_one_shot_composition`: dropping the named hypothesis `hb`
 (`b ≤ δ * g / (1 - δ)`) in the same model breaks deterrence: at `b = 3`, `δ = 1/2`,

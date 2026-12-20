@@ -91,7 +91,11 @@ theorem grid_condorcet_witness :
     refine ⟨convex_Icc 0 1, ?_⟩
     intro x _ y _ a b ha hb hab
     simp only [smul_eq_mul]
-    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+    have hkey : -((a * x + b * y - c) ^ 2)
+        = a * (-(x - c) ^ 2) + b * (-(y - c) ^ 2) + a * b * (x - y) ^ 2 := by
+      have hb' : b = 1 - a := by linarith
+      subst hb'; ring
+    linarith [hkey, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
   have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
     intro a b hab
     apply div_le_div_of_nonneg_right _ (by norm_num)
@@ -117,7 +121,11 @@ theorem grid_condorcet_NEGATIVE :
     refine ⟨convex_Icc 0 1, ?_⟩
     intro x _ y _ a b ha hb hab
     simp only [smul_eq_mul]
-    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+    have hkey : -((a * x + b * y - c) ^ 2)
+        = a * (-(x - c) ^ 2) + b * (-(y - c) ^ 2) + a * b * (x - y) ^ 2 := by
+      have hb' : b = 1 - a := by linarith
+      subst hb'; ring
+    linarith [hkey, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
   have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
     intro a b hab
     apply div_le_div_of_nonneg_right _ (by norm_num)

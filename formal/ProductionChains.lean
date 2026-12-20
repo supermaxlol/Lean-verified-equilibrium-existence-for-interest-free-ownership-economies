@@ -104,8 +104,8 @@ theorem chain_bounded_composition_witness :
       (∀ j : Fin 1, 0 < (fun _ => (10 : ℝ)) j) ∧
       (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
       (fun _ : Fin 1 => (1 : ℝ)) ≤ (fun _ => 2) ∧
-      (∀ j : Fin 1, ContinuousOn (fun q => (fun _ _ => (2 : ℝ)) q j)
-        (Set.Icc (fun _ => 1) (fun _ => 2))) ∧
+      (∀ j : Fin 1, ContinuousOn (fun q : Fin 1 → ℝ => (fun _ _ => (2 : ℝ)) q j)
+        (Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2))) ∧
       (∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2), ∀ j,
         q j * (fun _ _ => (2 : ℝ)) q j ≤ 4) ∧
       (∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2), ∀ j,

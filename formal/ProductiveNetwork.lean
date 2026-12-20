@@ -136,7 +136,8 @@ theorem network_output_composition_witness :
         ∀ g, x g = mulVec (fun _ _ => (1 / 2 : ℝ)) x g + (fun _ => (1 : ℝ)) g := by
   have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
     ⟨fun _ => 1, fun _ => one_pos, fun g => by
-      simp [mulVec, Fin.sum_univ_one]⟩
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
   exact ⟨fun _ _ => by norm_num, hP, fun _ => by norm_num,
     network_output_composition (fun _ _ => by norm_num) hP
       (fun _ => by norm_num)⟩
@@ -153,7 +154,7 @@ theorem network_output_composition_NEGATIVE :
   refine ⟨fun _ _ => by norm_num, fun _ => by norm_num, ?_⟩
   rintro ⟨x, -, hx⟩
   have h := hx 0
-  simp [mulVec, Fin.sum_univ_one] at h
+  simp [mulVec] at h
 
 end ProductiveNetwork
 

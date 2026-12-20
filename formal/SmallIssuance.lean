@@ -269,7 +269,7 @@ theorem local_unique_NEGATIVE :
       ¬ ∃ δ > 0, ∀ x y : ℝ, ∀ e : ℝ, dist (x, e) (0, (0 : ℝ)) < δ →
         dist (y, e) (0, (0 : ℝ)) < δ →
         (fun _ : ℝ × ℝ => (0 : ℝ)) (x, e) = (fun _ : ℝ × ℝ => (0 : ℝ)) (y, e) → x = y := by
-  refine ⟨hasStrictFDerivAt_const (0, 0) 0, ?_, ?_⟩
+  refine ⟨hasStrictFDerivAt_const (0 : ℝ) ((0, 0) : ℝ × ℝ), ?_, ?_⟩
   · intro h
     have h1 := h 1
     norm_num at h1

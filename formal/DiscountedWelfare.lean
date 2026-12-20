@@ -88,11 +88,14 @@ theorem discounted_bound_witness :
     (∑ p, (![1] : Fin 1 → ℝ) p *
         bound (fun x : ℝ => -x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => 4) p = -12) := by
   have hconc : ConcaveOn ℝ Set.univ (fun x : ℝ => -x ^ 2) := by
+    refine ⟨convex_univ, ?_⟩
     intro x _ y _ a b ha hb hab
     have hb' : b = 1 - a := by linarith
     subst hb'
     simp only [smul_eq_mul]
-    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+    have hkey : -((a * x + (1 - a) * y) ^ 2)
+        = a * (-x ^ 2) + (1 - a) * (-y ^ 2) + a * (1 - a) * (x - y) ^ 2 := by ring
+    linarith [hkey, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
   refine ⟨discounted_bound _ hconc (by norm_num) 2 _ (fun p => by fin_cases p <;> norm_num)
     _ _ _ (fun p t => by norm_num [Fin.sum_univ_two]), ?_, ?_⟩ <;>
     norm_num [dw, bound, Fin.sum_univ_one, Fin.sum_univ_two, Finset.sum_range_succ]
@@ -108,7 +111,7 @@ theorem discounted_bound_NEGATIVE :
         bound (fun x : ℝ => x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => 4) p) := by
   constructor
   · intro h
-    have := h (Set.mem_univ 4) (Set.mem_univ 0)
+    have := h.2 (Set.mem_univ 4) (Set.mem_univ 0)
       (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
       (by norm_num : (1 : ℝ) / 2 + 1 / 2 = 1)
     norm_num at this

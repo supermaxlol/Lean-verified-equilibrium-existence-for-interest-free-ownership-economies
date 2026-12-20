@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/KellyExistence.lean`](../../formal/KellyExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits, no sorryAx).
+File: [`formal/KellyExistence.lean`](../../formal/KellyExistence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
 
 ## Setup
 Stage 480 showed that a portfolio satisfying the Kelly (Kuhn–Tucker) conditions is optimal for a log
@@ -28,3 +28,8 @@ perturbing along `u(1 − t/S) + t e_j/q_j`. That perturbation stays affordable 
 - This is the household problem at given prices. Existence of the joint issue equilibrium with
   overlapping payoffs is a separate question, settled under common beliefs in stage 489.
 - Utilities other than log.
+
+## Witness/NEGATIVE backfill
+- `kelly_exists_optimal_witness`: beliefs `![1/2, 1/2]`, payoffs `![![1, 3], ![1, 0]]`, prices `![1, 1]`, savings `4`; all hypotheses checked and `kelly_exists_optimal` applied.
+- `kelly_exists_optimal_NEGATIVE`: same beliefs/prices/savings with named hypothesis `hcov` dropped by zeroing state `1`'s payoffs (`R = ![![1, 3], ![0, 0]]`, nonnegativity retained); state-`1` wealth is `0` for every portfolio, so no `Kelly` portfolio exists.
+- Composition: `kelly_exists_optimal` composes `kelly_exists` with stage-483 `kelly_kkt_optimal`. Joint equilibrium existence is stage 489/490; non-log utility remains OPEN.

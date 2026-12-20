@@ -69,8 +69,15 @@ theorem truth_fails_witness :
     ∃ (R S g : ℝ) (a : Fin 3),
       g < 0 ∧ pay R S g (Fintype.card (Fin 3)) (fun _ => true) a <
         pay R S g (Fintype.card (Fin 3)) (Function.update (fun _ => true) a false) a :=
-  ⟨2, 1, -1, 0, by norm_num,
-    truth_fails (A := Fin 3) (R := 2) (S := 1) (g := -1) (by norm_num) 0⟩
+  ⟨2, 1, -1, 0, by norm_num, by
+    have h := truth_fails (A := Fin 3) (R := 2) (S := 1) (g := -1) (by norm_num) 0
+    have e : Function.update (fun _ : Fin 3 => true) 0 false =
+        @Function.update (Fin 3) (fun _ => Bool)
+          (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => true) 0 false := by
+      funext x
+      by_cases hx : x = 0 <;> simp [Function.update, hx]
+    rw [e]
+    exact h⟩
 
 /-- NEGATIVE: dropping the named hypothesis `hg` (`g < 0`) with private gain
 `1` in the same unanimity scheme, truthful reporting pays `3` against `2`

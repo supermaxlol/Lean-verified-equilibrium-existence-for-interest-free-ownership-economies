@@ -237,7 +237,7 @@ theorem crra_exists_unique_NEGATIVE :
   have hsup : 0 < supplyAt ((fun _ : Fin 2 => (1 : ℝ)) 0)
       ((fun _ : Fin 2 => (1 : ℝ)) 0) (q 0) := by
     unfold supplyAt; simp only []; exact lt_min (by simpa using hp) one_pos
-  rw [hc] at hsup; exact lt_irrefl 0 hsup
+  rw [← hc] at hsup; exact lt_irrefl 0 hsup
 
 end StateContingentCRRA
 

@@ -277,6 +277,84 @@ theorem overlap_exists [Nonempty Sx] [Nonempty J] [Nonempty Hh]
     rw [hsumS, one_mul]
     rfl
 
+/-- Witness for `overlap_exists`: one household, two states, two issues,
+common beliefs `![1/2, 1/2]`, payoffs `![![1, 3], ![1, 0]]`, savings `4`,
+`θ = K = ![3, 1]`; every hypothesis is checked and `overlap_exists` is
+applied. -/
+theorem overlap_exists_witness :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ q u, OverlapEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (4 : ℝ)) q u := by
+  have hθ : ∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := fun s => by
+    fin_cases s <;> norm_num
+  have hπ1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hR : ∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hcov : ∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  have hpay : ∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  have hS : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hθ, hθ, hπ, hπ1, hR, hcov, hpay, hS,
+    overlap_exists _ _ hθ hθ hπ hπ1 hR hcov hpay hS⟩
+
+/-- NEGATIVE for `overlap_exists`: same `θ = K = ![3, 1]`, beliefs and
+savings, but the named hypothesis `hpay` (every issue pays in some state)
+is dropped by zeroing issue `1`'s payoffs, `R = ![![1, 0], ![1, 0]]`
+(every state is still covered, by issue `0`). At any positive price the
+supply of issue `1` is `min q₁ 1 > 0`, so the household holds it, but its
+reservation price is `0`, contradicting the `Kelly` equality for held
+issues. Hence no equilibrium exists and the conclusion fails. -/
+theorem overlap_exists_NEGATIVE :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 0], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 0], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ¬ (∀ j, ∃ s, 0 < (![![1, 0], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ¬ ∃ q u, OverlapEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (![![1, 0], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (4 : ℝ)) q u := by
+  refine ⟨fun j => by fin_cases j <;> norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two],
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩,
+    fun h => ?_, fun _ => by norm_num, fun h => ?_⟩
+  · obtain ⟨s, hs⟩ := h 1
+    fin_cases s <;> norm_num at hs
+  · obtain ⟨q, u, e⟩ := h
+    have hq1 : 0 < q 1 := e.price_pos 1
+    have hu : 0 < u 0 1 := by
+      have hc := e.clears 1
+      rw [Fin.sum_univ_one] at hc
+      rw [hc]
+      unfold JointProduction.supplyAt
+      exact lt_min (by simpa using hq1) (by norm_num)
+    have hf := (e.kelly 0).foc_eq 1 hu
+    unfold OverlapUniqueness.resv at hf
+    rw [Fin.sum_univ_two] at hf
+    norm_num at hf
+    linarith
+
 end OverlapExistence
 
 #print axioms OverlapExistence.overlap_exists
+#print axioms OverlapExistence.overlap_exists_witness
+#print axioms OverlapExistence.overlap_exists_NEGATIVE
