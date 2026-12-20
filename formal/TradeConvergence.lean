@@ -89,7 +89,7 @@ theorem stage441_witness_perturbed_bound :
     (fun _ : ℕ => (19 : ℝ) / 30) (g0 := (1 : ℝ) / 2) (lam := (1 : ℝ) / 2)
     (n := (3 : ℝ)) (E := (1 : ℝ) / 10) (by norm_num)
     (fun _ : ℕ => by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (fun _ : ℕ => by norm_num [step]) (fun _ : ℕ => by norm_num) 2
+    (fun _ : ℕ => by unfold ShareConvergence.step; norm_num) (fun _ : ℕ => by norm_num) 2
   exact h
 
 /-- NEGATIVE (Stage 441): dropping the named hypothesis `hl1`
