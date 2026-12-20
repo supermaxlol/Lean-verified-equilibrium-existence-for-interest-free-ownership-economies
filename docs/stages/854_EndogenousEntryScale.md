@@ -1,8 +1,8 @@
 # Stage 854 — EndogenousEntryScale (endogenous enterprise entry, exit, scale, and the non-convex fixed-cost boundary)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/EndogenousEntryScale.lean`](../../formal/EndogenousEntryScale.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/EndogenousEntryScale.lean`](../../formal/EndogenousEntryScale.lean) (10 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -48,3 +48,7 @@ and the exact non-convex fixed-cost non-existence limit.
 
 - Existence of a pure price-taking competitive equilibrium under non-convex indivisible fixed setup costs
   (disproved directly by `fixed_cost_nonexistence`).
+
+## Witness and NEGATIVE (backfill)
+
+No concrete witness/NEGATIVE backfill pair and no separate `Witness854` module were present (`selective_entry_witness` and `fixed_cost_nonexistence` are headline results, not a backfill pair applying a headline theorem with a hypothesis-dropping NEGATIVE), so both were added. `scaleTech_entry_exit_opt_witness` applies `scaleTech_entry_exit_opt` by name with `D = Bool`, `G = Unit`, `d₀ = false`, unit input, later-date output `4`, `a = b = T = 1` and unit prices (input cost `C = 1`, operating revenue `R = 4`, optimal scale `tstar = 1`, optimal input `cstar = 3 / 2`), exporting feasibility, value maximality, the entry equivalence, the exit leg and the positive value/call/return leg. `scaleTech_entry_exit_opt_negative_drop_hT` is the same entry model (`a = b = C = 1`, `R = 4`) with the named hypothesis `hT : 0 < T` dropped (`T = -1`): the formula scale is `-1`, so the entry equivalence `0 < tstar ↔ a * C < R` fails without `hT`.

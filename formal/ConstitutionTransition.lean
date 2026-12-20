@@ -163,4 +163,33 @@ theorem constitution_tv {I C : ℕ → ℝ} {T : ℝ} (hT : 0 < T) (hC : ∀ t, 
 #print axioms ConstitutionTransition.phase_in
 #print axioms ConstitutionTransition.constitution_tv
 
+/-- Witness (Stage 835): `phase_in` applied by name at switch date `t0 = 1`,
+phase-in length `k = 2`, bounds `L0 = 1` and `L1 = 2` and reserve `T = 2`;
+the phase-in covers, since `2 * (2 - 1) ≤ 2`. -/
+theorem phase_in_witness :
+    (coversTV (Lb 1 1 2) (Cp 1 2 1 2) 2 ↔ ((2 : ℕ) : ℝ) * (2 - 1) ≤ 2) ∧
+      coversTV (Lb 1 1 2) (Cp 1 2 1 2) 2 := by
+  have h := phase_in (L0 := 1) (L1 := 2) (T := 2) 1 2 (by norm_num) (by norm_num)
+  exact ⟨h, h.2 (by norm_num)⟩
+
+/-- NEGATIVE (Stage 835): bounds `L0 = -2` and `L1 = -1` (so `hL` still
+holds), switch date `t0 = 1`, phase-in length `k = 2` and reserve `T = 0`,
+dropping the single named hypothesis `hL0` (`0 ≤ L0`). The headline
+equivalence is then false: no claims path satisfies `0 ≤ L t ≤ Lb t`, so
+`coversTV` holds vacuously, while `2 * (-1 - -2) ≤ 0` is false. -/
+theorem phase_in_NEGATIVE :
+    ¬ (coversTV (Lb 1 (-2) (-1)) (Cp 1 2 (-2) (-1)) 0 ↔
+      ((2 : ℕ) : ℝ) * (-1 - -2) ≤ 0) := by
+  intro h
+  have hcov : coversTV (Lb 1 (-2) (-1)) (Cp 1 2 (-2) (-1)) 0 := by
+    intro L hL _t
+    exfalso
+    have h0 := hL 0
+    show (0 : ℝ) ≤ L 0 ∧ L 0 ≤ -2 at h0
+    linarith [h0.1, h0.2]
+  exact absurd (h.1 hcov) (by norm_num)
+
+#print axioms ConstitutionTransition.phase_in_witness
+#print axioms ConstitutionTransition.phase_in_NEGATIVE
+
 end ConstitutionTransition

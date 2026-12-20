@@ -480,9 +480,11 @@ theorem measurable_next_const (c : ℝ) :
   apply Measurable.of_eval
   intro h
   apply Measurable.div
-  · exact (((measurable_pi_apply h).comp measurable_snd).mul_const 1).add_const c
+  · exact (((measurable_pi_apply (X := fun _ : Fin 2 => ℝ) h).comp
+      measurable_snd).mul_const (1 : ℝ)).add_const c
   · exact Finset.measurable_sum _ fun k _ =>
-      (((measurable_pi_apply k).comp measurable_snd).mul_const 1).add_const c
+      (((measurable_pi_apply (X := fun _ : Fin 2 => ℝ) k).comp
+        measurable_snd).mul_const (1 : ℝ)).add_const c
 
 /-- The witness window bounds: `gW = eW = 1`, `D = 1`,
 `gmin = G = ε = 1`, `Dt = 4`. -/
@@ -627,8 +629,8 @@ theorem converge_hwin_drop_NEGATIVE :
     rw [show LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1)
           (fun _ : Fin 2 => (1 / 2 : ℝ)) = fun _ => fun _ : Fin 2 => (1 / 2 : ℝ) from
         funext fun ω => Zlim_Tw_negative ω, Measure.map_const]
-    simp only [measure_univ, one_smul]
-    simp [witnessF_witnessRef]
+    simp only [measure_univ, one_smul, lintegral_dirac]
+    exact witnessF_witnessRef
   rw [hconst, hRHS] at hlim
   have heq := tendsto_nhds_unique tendsto_const_nhds hlim
   have hle := ENNReal.coe_le_coe.1 heq.le

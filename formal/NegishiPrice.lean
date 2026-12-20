@@ -182,8 +182,12 @@ theorem price_step_witness :
       max_eq_left (by norm_num : (1 / 2 : ℝ) ≤ (1 : ℝ) + 1)]
     have hlog : Real.log (v () () + 1) ≤ Real.log (1 + (1 : ℝ)) :=
       Real.log_le_log (by linarith) (by linarith)
-    nlinarith [mul_nonneg (sub_nonneg.2 hv1)
-      (show (0 : ℝ) ≤ 19 - v () () by linarith)]
+    have hprod : (0 : ℝ) ≤ (1 - v () ()) * (19 - v () ()) :=
+      mul_nonneg (sub_nonneg.2 hv1) (by linarith)
+    have hexp : (1 - v () ()) * (19 - v () ()) =
+        19 - 20 * v () () + v () () ^ 2 := by ring
+    rw [hexp] at hprod
+    linarith [hlog, hprod]
   obtain ⟨q, hq0, hqle, hqeq, hqcl⟩ := price_step (Sx := Unit) (J := Unit)
     (Hh := Unit) (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (1 : ℝ))
     (c := fun _ : Unit => (-10 : ℝ)) (fun _ : Unit => one_pos)

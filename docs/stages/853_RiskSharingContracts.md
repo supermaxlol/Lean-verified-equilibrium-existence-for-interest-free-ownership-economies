@@ -1,8 +1,8 @@
 # Stage 853 — RiskSharingContracts (default-free nonlinear risk-sharing contracts and reserve-backed floors)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/RiskSharingContracts.lean`](../../formal/RiskSharingContracts.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/RiskSharingContracts.lean`](../../formal/RiskSharingContracts.lean) (10 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -46,3 +46,7 @@ and funded physical-reserve floors.
   `[0, X d]`, respecting the exact physical ceiling `no_unbacked_safe_payoff_above_min`).
 - That a funded physical reserve eliminates shortfalls above funded capacity `X d + B d` (the exact
   shortfall boundary is proved in `reserve_floor_capacity_boundary`).
+
+## Witness and NEGATIVE (backfill)
+
+No concrete witness/NEGATIVE backfill pair and no separate `Witness853` module were present, so both were added. `no_unbacked_safe_payoff_above_min_witness` applies `no_unbacked_safe_payoff_above_min` by name on the single operating state `s = {true}` with constant revenue `X = 2` and promised floor `F = 3`: no default-free contract guarantees `3` in that state, and `min 3 2 < 3`. `no_unbacked_safe_payoff_above_min_negative_drop_hlt` is the same single-state model with the named hypothesis `hlt : X d₀ < F` dropped (`F = 2`): the default-free contract `φ = 2` does guarantee the floor `2`, so the ceiling conclusion fails without `hlt`.

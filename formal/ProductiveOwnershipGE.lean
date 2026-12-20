@@ -250,6 +250,305 @@ theorem productive_ownership_equilibrium (E : SequentialEconomy.SeqEconomy I J D
 
 end GE
 
+/-- Witness (Stage 841): `productive_ownership_equilibrium` applied by name
+to the concrete sequential economy with two households, two enterprises,
+two dates and one good per date: tastes `U i x = x (0, ()) + (i + 1) *
+x (1, ())`, endowments `ω i s = i + s.1 + 2`, every household owns half of
+each enterprise, capital-call bound `c = 1` (funded, since
+`∑ j, θ i j * c j s = 1 < ω i s`), and every enterprise is the energy fund
+with one use converting the date-`0` good into `2` units of the date-`1`
+good, capacity `1` and energy limit `1`, so enterprise `0` satisfies
+`hF`. The hypothesis `hss` is discharged for these linear tastes, and the
+full headline conclusion is stated for this economy. -/
+theorem productive_ownership_equilibrium_witness :
+    ∃ E : SequentialEconomy.SeqEconomy (Fin 2) (Fin 2) (Fin 2) Unit,
+      E.U = (fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())) ∧
+      E.ω = (fun i : Fin 2 => fun s : Fin 2 × Unit =>
+        (i.val : ℝ) + (s.1.val : ℝ) + 2) ∧
+      E.θ = (fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)) ∧
+      E.Y = (fun _j : Fin 2 => fundSet (fun _u : Unit => ((0 : Fin 2), ()))
+        (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+        (fun _u : Unit => (1 : ℝ)) 1) ∧
+      E.c = (fun _j : Fin 2 => fun _s : Fin 2 × Unit => (1 : ℝ)) ∧
+      (∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ), E.U i x < E.U i x' →
+        ∀ t : ℝ, 0 < t → t < 1 → E.U i x < E.U i ((1 - t) • x + t • x')) ∧
+      E.Y 0 = fundSet (fun _u : Unit => ((0 : Fin 2), ()))
+        (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+        (fun _u : Unit => (1 : ℝ)) 1 ∧
+      ∃ p ∈ Pset (Fin 2) Unit, ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        ((∀ j, y j ∈ E.Y j ∧ ∀ y' ∈ E.Y j, val p y' ≤ val p (y j)) ∧
+        (∀ i, (∀ s, 0 ≤ x i s) ∧
+          (∀ d, vd p d (x i) ≤ vd p d (E.ω i) + ∑ j, E.θ i j * vd p d (y j)) ∧
+          ∀ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) →
+            (∀ d, vd p d x' ≤ vd p d (E.ω i) + ∑ j, E.θ i j * vd p d (y j)) →
+            E.U i x' ≤ E.U i (x i)) ∧
+        (∀ s, ∑ i, x i s ≤ ∑ i, E.ω i s + ∑ j, y j s)) ∧
+        (∃ t, EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1 t ∧
+          y 0 = L (fun _u : Unit => ((0 : Fin 2), ()))
+            (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t ∧
+          val p (y 0) = EnergyAllocation.value
+            (v p (fun _u : Unit => ((0 : Fin 2), ()))
+              (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t ∧
+          (∀ t', EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1 t' →
+            EnergyAllocation.value
+              (v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t'
+              ≤ EnergyAllocation.value
+                (v p (fun _u : Unit => ((0 : Fin 2), ()))
+                  (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t) ∧
+          (∀ u, v p (fun _u : Unit => ((0 : Fin 2), ()))
+              (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) u < 0 →
+            t u = 0) ∧
+          (∀ u w, u ≠ w → 0 < t u → t w < (fun _u : Unit => (1 : ℝ)) w →
+            v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) w
+              ≤ v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) u)) ∧
+        (∀ j, 0 ≤ ∑ d, vd p d (y j) ∧ ∑ d, vd p d (y j) = val p (y j) ∧
+          (0 < callV (fun d => vd p d (y j)) →
+            (ret (fun d => vd p d (y j)) - 1) * callV (fun d => vd p d (y j))
+              = ∑ d, vd p d (y j) ∧
+            1 ≤ ret (fun d => vd p d (y j)))) ∧
+        (∀ j, ∑ i, E.θ i j * callV (fun d => vd p d (y j))
+            = callV (fun d => vd p d (y j)) ∧
+          ∀ i, 0 ≤ E.θ i j * ∑ d, vd p d (y j) ∧
+            E.θ i j * payV (fun d => vd p d (y j))
+              - E.θ i j * callV (fun d => vd p d (y j))
+              = E.θ i j * ∑ d, vd p d (y j)) ∧
+        (∀ i d, 0 < vd p d (E.ω i) + ∑ j, E.θ i j * vd p d (y j)) := by
+  have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ()) := by
+    intro i x x' h t ht0 _ht1
+    have hlin : ((1 - t) • x + t • x') (0, ())
+          + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())
+        = (1 - t) * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+          + t * (x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hlin]
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  let E : SequentialEconomy.SeqEconomy (Fin 2) (Fin 2) (Fin 2) Unit := {
+    U := fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+    U_cont := by intro i; continuity
+    U_qc := by
+      intro i c x hx y hy a b ha hb hab
+      have hlin : (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+          = a * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+            + b * (y (0, ()) + ((i.val : ℝ) + 1) * y (1, ())) := by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        ring
+      refine ⟨trivial, ?_⟩
+      show c ≤ (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+      rw [hlin]
+      have hx2 : c ≤ x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()) := hx.2
+      have hy2 : c ≤ y (0, ()) + ((i.val : ℝ) + 1) * y (1, ()) := hy.2
+      have h1 := mul_le_mul_of_nonneg_left hx2 ha
+      have h2 := mul_le_mul_of_nonneg_left hy2 hb
+      have hc : c = a * c + b * c := by rw [← add_mul, hab, one_mul]
+      linarith
+    ω := fun i : Fin 2 => fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2
+    ω_pos := by
+      intro i s
+      have h1 : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (s.1.val : ℝ) := Nat.cast_nonneg _
+      show (0 : ℝ) < (i.val : ℝ) + (s.1.val : ℝ) + 2
+      linarith
+    θ := fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)
+    θ_nonneg := by intro i j; norm_num
+    θ_sum := by intro j; norm_num [Fin.sum_univ_two]
+    Y := fun _j : Fin 2 => fundSet (fun _u : Unit => ((0 : Fin 2), ()))
+      (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+      (fun _u : Unit => (1 : ℝ)) 1
+    Y_compact := fun _j => fundSet_compact _ _ _ _ _
+    Y_convex := fun _j => fundSet_convex _ _ _ _ _
+    Y_zero := fun _j => fundSet_zero _ _ _ (fun _u => by norm_num) (by norm_num)
+    M := 4
+    M_nonneg := by norm_num
+    c := fun _j : Fin 2 => fun _s : Fin 2 × Unit => (1 : ℝ)
+    Y_call := by
+      intro j y hy s
+      obtain ⟨t, ht, rfl⟩ := hy
+      have ht0 : (0 : ℝ) ≤ t () := (ht.1 ()).1
+      have ht1 : t () ≤ 1 := (ht.1 ()).2
+      show (-1 : ℝ) ≤ L (fun _u : Unit => ((0 : Fin 2), ()))
+        (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t s
+      have hcoord : L (fun _u : Unit => ((0 : Fin 2), ()))
+            (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t s
+          = t () * DynamicEconomy.use ((0 : Fin 2), ()) ((1 : Fin 2), ()) 2 s := by
+        simp [L, Pi.smul_apply, smul_eq_mul]
+      rw [hcoord]
+      simp only [DynamicEconomy.use, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+        Pi.single_apply]
+      split_ifs
+      · nlinarith
+      · nlinarith
+      · nlinarith
+      · nlinarith
+    funded := by
+      intro i s
+      show (∑ _j : Fin 2, (1 / 2 : ℝ) * 1) < (i.val : ℝ) + (s.1.val : ℝ) + 2
+      rw [Fin.sum_univ_two]
+      have h1 : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (s.1.val : ℝ) := Nat.cast_nonneg _
+      norm_num
+      linarith
+  }
+  exact ⟨E, rfl, rfl, rfl, rfl, rfl, hss, rfl,
+    productive_ownership_equilibrium E hss 0 (fun _u : Unit => ((0 : Fin 2), ()))
+      (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+      (fun _u : Unit => (1 : ℝ)) 1 rfl⟩
+
+/-- NEGATIVE (Stage 841): the same tastes, endowments, shares and fund
+parameters as the witness, but every production set is inaction `{0}`,
+dropping the single named hypothesis `hF` (`{0}` is not the fund set: the
+full-allocation plan is in the fund set and is not zero), while `hss`
+still holds. Prices are forced to `1` at each date, the fund's per-unit
+value is `2 * 1 - 1 = 1`, and the only allocation with plan `y 0 = 0` is
+`t = 0`, which is not the stage 815 optimum; so the full headline
+conclusion is false. -/
+theorem productive_ownership_equilibrium_NEGATIVE :
+    ({0} : Set (Fin 2 × Unit → ℝ)) ≠ fundSet (fun _u : Unit => ((0 : Fin 2), ()))
+      (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+      (fun _u : Unit => (1 : ℝ)) 1 ∧
+    (∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())) ∧
+    ¬ ∃ p ∈ Pset (Fin 2) Unit, ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        ((∀ j, y j ∈ ({0} : Set (Fin 2 × Unit → ℝ)) ∧
+            ∀ y' ∈ ({0} : Set (Fin 2 × Unit → ℝ)), val p y' ≤ val p (y j)) ∧
+        (∀ i, (∀ s, 0 ≤ x i s) ∧
+          (∀ d, vd p d (x i)
+            ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+              + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) ∧
+          ∀ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) →
+            (∀ d, vd p d x'
+              ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+                + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) →
+            x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
+              ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
+        (∀ s, ∑ i, x i s
+          ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y j s)) ∧
+        (∃ t, EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1 t ∧
+          y 0 = L (fun _u : Unit => ((0 : Fin 2), ()))
+            (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t ∧
+          val p (y 0) = EnergyAllocation.value
+            (v p (fun _u : Unit => ((0 : Fin 2), ()))
+              (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t ∧
+          (∀ t', EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1 t' →
+            EnergyAllocation.value
+              (v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t'
+              ≤ EnergyAllocation.value
+                (v p (fun _u : Unit => ((0 : Fin 2), ()))
+                  (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t) ∧
+          (∀ u, v p (fun _u : Unit => ((0 : Fin 2), ()))
+              (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) u < 0 →
+            t u = 0) ∧
+          (∀ u w, u ≠ w → 0 < t u → t w < (fun _u : Unit => (1 : ℝ)) w →
+            v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) w
+              ≤ v p (fun _u : Unit => ((0 : Fin 2), ()))
+                (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) u)) ∧
+        (∀ j, 0 ≤ ∑ d, vd p d (y j) ∧ ∑ d, vd p d (y j) = val p (y j) ∧
+          (0 < callV (fun d => vd p d (y j)) →
+            (ret (fun d => vd p d (y j)) - 1) * callV (fun d => vd p d (y j))
+              = ∑ d, vd p d (y j) ∧
+            1 ≤ ret (fun d => vd p d (y j)))) ∧
+        (∀ j, ∑ _i : Fin 2, (1 / 2 : ℝ) * callV (fun d => vd p d (y j))
+            = callV (fun d => vd p d (y j)) ∧
+          ∀ i, 0 ≤ (1 / 2 : ℝ) * ∑ d, vd p d (y j) ∧
+            (1 / 2 : ℝ) * payV (fun d => vd p d (y j))
+              - (1 / 2 : ℝ) * callV (fun d => vd p d (y j))
+              = (1 / 2 : ℝ) * ∑ d, vd p d (y j)) ∧
+        (∀ i d, 0 < vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+          + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) := by
+  have hL : ∀ t : Unit → ℝ, L (fun _u : Unit => ((0 : Fin 2), ()))
+        (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) t ((1 : Fin 2), ())
+      = t () * 2 := by
+    intro t
+    simp [L, DynamicEconomy.use, Pi.single_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ()) := by
+    intro i x x' h t ht0 _ht1
+    have hlin : ((1 - t) • x + t • x') (0, ())
+          + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())
+        = (1 - t) * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+          + t * (x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hlin]
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  refine ⟨?_, hss, ?_⟩
+  · intro hEq
+    have hmem : L (fun _u : Unit => ((0 : Fin 2), ()))
+          (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+          (fun _u : Unit => (1 : ℝ))
+        ∈ fundSet (fun _u : Unit => ((0 : Fin 2), ()))
+          (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))
+          (fun _u : Unit => (1 : ℝ)) 1 :=
+      ⟨fun _u : Unit => (1 : ℝ),
+        ⟨fun _u => ⟨by norm_num, by norm_num⟩, by simp⟩, rfl⟩
+    rw [← hEq] at hmem
+    rw [Set.mem_singleton_iff] at hmem
+    have hcoord := congrFun hmem ((1 : Fin 2), ())
+    rw [hL] at hcoord
+    norm_num at hcoord
+  · rintro ⟨p, hp, _x, y, ⟨hy, _hx, _hf⟩, ⟨t, _ht, hyt, _hval, hopt, _hneg, _hex⟩,
+      _hret, _hown, _hsolv⟩
+    have hp1 : ∀ d : Fin 2, p (d, ()) = 1 := by
+      intro d
+      have h := (hp d).2
+      simpa [SequentialEconomy.block] using h
+    have hy0 : y 0 = 0 := by
+      have hmem := (hy 0).1
+      rwa [Set.mem_singleton_iff] at hmem
+    have ht0 : t () = 0 := by
+      have hcoord := congrFun hyt ((1 : Fin 2), ())
+      rw [hy0, hL] at hcoord
+      simp only [Pi.zero_apply] at hcoord
+      linarith
+    have hv : v p (fun _u : Unit => ((0 : Fin 2), ()))
+        (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)) () = 1 := by
+      show (2 : ℝ) * p ((1 : Fin 2), ()) - p ((0 : Fin 2), ()) = 1
+      rw [hp1 1, hp1 0]
+      norm_num
+    have hfeas : EnergyAllocation.feasible (fun _u : Unit => (1 : ℝ)) 1
+        (fun _u : Unit => (1 : ℝ)) :=
+      ⟨fun _u => ⟨by norm_num, by norm_num⟩, by simp⟩
+    have hle := hopt (fun _u : Unit => (1 : ℝ)) hfeas
+    have hval1 : EnergyAllocation.value
+        (v p (fun _u : Unit => ((0 : Fin 2), ()))
+          (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ)))
+        (fun _u : Unit => (1 : ℝ)) = 1 := by
+      simp [EnergyAllocation.value, hv]
+    have hvalt : EnergyAllocation.value
+        (v p (fun _u : Unit => ((0 : Fin 2), ()))
+          (fun _u : Unit => ((1 : Fin 2), ())) (fun _u : Unit => (2 : ℝ))) t = 0 := by
+      simp [EnergyAllocation.value, hv, ht0]
+    rw [hval1, hvalt] at hle
+    norm_num at hle
+
+#print axioms ProductiveOwnershipGE.productive_ownership_equilibrium_witness
+#print axioms ProductiveOwnershipGE.productive_ownership_equilibrium_NEGATIVE
+
 end ProductiveOwnershipGE
 
 #print axioms ProductiveOwnershipGE.pay_sub_call

@@ -150,11 +150,18 @@ optimal by `saving_zero`, and `0 < x` fails. -/
 theorem saving_pos_witness :
     ∃ x ∈ Ico (0 : ℝ) 1,
       (∀ x' ∈ Ico (0 : ℝ) 1,
-        V 1 (fun _ => 1) (fun _ => 2) (fun _ => 1) 1 x' ≤
-          V 1 (fun _ => 1) (fun _ => 2) (fun _ => 1) 1 x) ∧ 0 < x := by
-  obtain ⟨x, hx, hm⟩ := opt_exists (T := Fin 1) zero_le_one
+        V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 x' ≤
+          V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 x) ∧ 0 < x := by
+  obtain ⟨x, hx, hm⟩ := opt_exists (T := Fin 1) (γ := (1 : ℝ))
+    (π := fun _ : Fin 1 => (1 : ℝ)) (a := fun _ : Fin 1 => (2 : ℝ))
+    (c := fun _ : Fin 1 => (1 : ℝ)) (y := (1 : ℝ)) zero_le_one
     (fun _ => zero_le_one) (fun _ => by norm_num) (fun _ => by norm_num) one_pos
-  exact ⟨x, hx, hm, saving_pos zero_le_one (fun _ => zero_le_one)
+  exact ⟨x, hx, hm, saving_pos (T := Fin 1) (γ := (1 : ℝ))
+    (π := fun _ : Fin 1 => (1 : ℝ)) (a := fun _ : Fin 1 => (2 : ℝ))
+    (c := fun _ : Fin 1 => (1 : ℝ)) (y := (1 : ℝ)) (x := x)
+    zero_le_one (fun _ => zero_le_one)
     (fun _ => by norm_num) (fun _ => by norm_num) one_pos
     (by norm_num [Fin.sum_univ_one]) hx hm⟩
 
@@ -165,13 +172,17 @@ theorem saving_pos_hD_drop_NEGATIVE :
     (∀ t : Fin 1, 0 < (1 / 2 : ℝ)) ∧ (∀ t : Fin 1, 0 < (1 : ℝ)) ∧
     (0 < (1 : ℝ)) ∧ (0 : ℝ) ∈ Ico (0 : ℝ) 1 ∧
     (∀ x' ∈ Ico (0 : ℝ) 1,
-      V 1 (fun _ => 1) (fun _ => 1 / 2) (fun _ => 1) 1 x' ≤
-        V 1 (fun _ => 1) (fun _ => 1 / 2) (fun _ => 1) 1 0) ∧
+      V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 x' ≤
+        V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 0) ∧
     ¬ (1 / (1 : ℝ) < 1 * ∑ t : Fin 1, (1 : ℝ) * ((1 / 2) / 1)) ∧
     ¬ (0 < (0 : ℝ)) :=
   ⟨zero_le_one, fun _ => zero_le_one, fun _ => by norm_num,
    fun _ => one_pos, one_pos, ⟨le_rfl, one_pos⟩,
-   saving_zero zero_le_one (fun _ => zero_le_one) (fun _ => by norm_num)
+   saving_zero (T := Fin 1) (γ := (1 : ℝ)) (π := fun _ : Fin 1 => (1 : ℝ))
+     (a := fun _ : Fin 1 => (1 / 2 : ℝ)) (c := fun _ : Fin 1 => (1 : ℝ))
+     (y := (1 : ℝ)) zero_le_one (fun _ => zero_le_one) (fun _ => by norm_num)
      (fun _ => one_pos) one_pos (by norm_num [Fin.sum_univ_one]),
    by norm_num [Fin.sum_univ_one], lt_irrefl 0⟩
 

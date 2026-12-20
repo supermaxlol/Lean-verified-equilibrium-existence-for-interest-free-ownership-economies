@@ -2,7 +2,7 @@
 
 Status: **PARTIAL**. Liquid equilibrium existence is proved. Efficiency assumes spanning, interior holdings, supplied shadow weights, a valuation identity, enterprise optimality and exact clearing. Shadow weights are not derived from household optimality.
 
-File: [`formal/OwnershipLiquidityEfficiency.lean`](../../formal/OwnershipLiquidityEfficiency.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/OwnershipLiquidityEfficiency.lean`](../../formal/OwnershipLiquidityEfficiency.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -55,3 +55,7 @@ still fails.
   transferable future cash flows (interior non-shorted holdings) and state spanning across operating dates,
   as disproved directly by `inalienable_income_inefficient` and `incomplete_span_inefficient`.
 - Short-selling of enterprise shares or credit borrowing against inalienable future endowments.
+
+## Witness and NEGATIVE (backfill)
+
+Witness and NEGATIVE were already present in the formal file, so no formal change was made in this round, and there is no separate `Witness852` module. The note label **PARTIAL** matches the formal header (`Status: PARTIAL. ...`); no label is upgraded. `capitalized_liquid_efficient_witness` is the concrete capitalized interior Pareto-efficient witness in `liquidEffEconomy` (via `liquid_ownership_pareto_efficient`), and `inalienable_income_inefficient` and `incomplete_span_inefficient` are the two sharp failure counterexamples (inalienable future income and incomplete state span).

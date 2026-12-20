@@ -203,18 +203,18 @@ same state wealth, and differ. -/
 one-state, one-issue log model above, at the interior optimum
 `1 / 2`. -/
 theorem portfolio_unique_witness :
-    Fz 2 (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 1 / 2) ∧
+    Fz 2 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) ∧
     (∀ z' : Fin 1 → ℝ, Fz 2 (fun _ : Fin 1 => (1 : ℝ)) z' →
-      V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) z' ≤
-        V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) (fun _ => 1 / 2)) ∧
-    (fun _ : Fin 1 => (1 / 2 : ℝ)) = fun _ => 1 / 2 := by
+      V (Sx := Fin 1) (J := Fin 1) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) z' ≤
+        V (Sx := Fin 1) (J := Fin 1) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))) ∧
+    (fun _ : Fin 1 => (1 / 2 : ℝ)) = fun _ : Fin 1 => (1 / 2 : ℝ) := by
   have hopt : ∀ z' : Fin 1 → ℝ, Fz 2 (fun _ : Fin 1 => (1 : ℝ)) z' →
-      V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) z' ≤
-        V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) (fun _ => 1 / 2) := by
+      V (Sx := Fin 1) (J := Fin 1) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) z' ≤
+        V (Sx := Fin 1) (J := Fin 1) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) := by
     intro z' hz'
     obtain ⟨hz0, hzlt⟩ := hz'
     have ht0 := hz0 0
@@ -233,17 +233,20 @@ theorem portfolio_unique_witness :
     rw [show (2 : ℝ) - 1 / 2 = 3 / 2 by norm_num,
       show (1 : ℝ) / 2 + 1 = 3 / 2 by norm_num]
     linarith
-  have hFz : Fz 2 (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 1 / 2) :=
+  have hFz : Fz 2 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) :=
     ⟨fun _ => by norm_num,
      by simp only [Fin.sum_univ_one, one_mul]; norm_num⟩
-  refine ⟨hFz, hopt, portfolio_unique
+  refine ⟨hFz, hopt, portfolio_unique (Sx := Fin 1) (J := Fin 1)
+    (Lf := fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s))
+    (γ := (1 : ℝ)) (y := (2 : ℝ)) (q := fun _ : Fin 1 => (1 : ℝ))
+    (R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (τ := fun _ : Fin 1 => (1 : ℝ))
     (Llog_strict (π := fun _ : Fin 1 => (1 : ℝ)) (fun _ => one_pos))
     one_pos (fun _ _ => zero_le_one) (fun _ => one_pos)
     (fun z z' h => by
       funext j
-      have h0 := h 0
+      have h0 := h (0 : Fin 1)
       simp only [Fin.sum_univ_one, one_mul] at h0
-      rw [Subsingleton.elim j 0]
+      rw [Subsingleton.elim j (0 : Fin 1)]
       exact h0)
     hFz hFz hopt hopt⟩
 
@@ -260,27 +263,27 @@ theorem portfolio_unique_hinj_drop_NEGATIVE :
     ¬ (∀ z z' : Fin 2 → ℝ,
         (∀ s : Fin 1, ∑ j, (fun _ _ => (1 : ℝ)) s j * z j =
           ∑ j, (fun _ _ => (1 : ℝ)) s j * z' j) → z = z') ∧
-    Fz 2 (fun _ : Fin 2 => (1 : ℝ)) ![1 / 2, 0] ∧
-    Fz 2 (fun _ : Fin 2 => (1 : ℝ)) ![0, 1 / 2] ∧
+    Fz 2 (fun _ : Fin 2 => (1 : ℝ)) (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) ∧
+    Fz 2 (fun _ : Fin 2 => (1 : ℝ)) (![(0 : ℝ), 1 / 2] : Fin 2 → ℝ) ∧
     (∀ z' : Fin 2 → ℝ, Fz 2 (fun _ : Fin 2 => (1 : ℝ)) z' →
-      V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) z' ≤
-        V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) ![1 / 2, 0]) ∧
+      V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) z' ≤
+        V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ)) ∧
     (∀ z' : Fin 2 → ℝ, Fz 2 (fun _ : Fin 2 => (1 : ℝ)) z' →
-      V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) z' ≤
-        V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) ![0, 1 / 2]) ∧
-    (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) ≠ ![0, 1 / 2] := by
-  have hne : (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) ≠ ![0, 1 / 2] := by
+      V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) z' ≤
+        V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (![(0 : ℝ), 1 / 2] : Fin 2 → ℝ)) ∧
+    (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) ≠ (![(0 : ℝ), 1 / 2] : Fin 2 → ℝ) := by
+  have hne : (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) ≠ (![(0 : ℝ), 1 / 2] : Fin 2 → ℝ) := by
     intro h
     have h0 := congrFun h 0
     simp only [Matrix.cons_val_zero] at h0
     norm_num at h0
   have hbound : ∀ z' : Fin 2 → ℝ, Fz 2 (fun _ : Fin 2 => (1 : ℝ)) z' →
-      V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-          (fun _ => 1) (fun _ _ => 1) (fun _ => 1) z' ≤
+      V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+          (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) z' ≤
         Real.log (3 / 2) + Real.log (3 / 2) := by
     intro z' hz'
     obtain ⟨hz0, hzlt⟩ := hz'
@@ -299,20 +302,20 @@ theorem portfolio_unique_hinj_drop_NEGATIVE :
     unfold V Wt
     simp only [Fin.sum_univ_two, Fin.sum_univ_one, one_mul]
     linarith
-  have hV1 : V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-        (fun _ => 1) (fun _ _ => 1) (fun _ => 1) ![1 / 2, 0] =
+  have hV1 : V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+        (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (![(1 / 2 : ℝ), 0] : Fin 2 → ℝ) =
       Real.log (3 / 2) + Real.log (3 / 2) := by
     unfold V Wt
     simp only [Fin.sum_univ_two, Fin.sum_univ_one, one_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, add_zero]
+      Matrix.cons_val_zero, Matrix.cons_val_one, add_zero]
     rw [show (2 : ℝ) - 1 / 2 = 3 / 2 by norm_num,
       show (1 : ℝ) / 2 + 1 = 3 / 2 by norm_num]
-  have hV2 : V (fun w : Fin 1 → ℝ => ∑ s, (1 : ℝ) * Real.log (w s)) 1 2
-        (fun _ => 1) (fun _ _ => 1) (fun _ => 1) ![0, 1 / 2] =
+  have hV2 : V (Sx := Fin 1) (J := Fin 2) (fun w : Fin 1 → ℝ => ∑ s : Fin 1, (1 : ℝ) * Real.log (w s)) 1 2
+        (fun _ : Fin 2 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (![(0 : ℝ), 1 / 2] : Fin 2 → ℝ) =
       Real.log (3 / 2) + Real.log (3 / 2) := by
     unfold V Wt
     simp only [Fin.sum_univ_two, Fin.sum_univ_one, one_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, zero_add]
+      Matrix.cons_val_zero, Matrix.cons_val_one, zero_add]
     rw [show (2 : ℝ) - 1 / 2 = 3 / 2 by norm_num,
       show (1 : ℝ) / 2 + 1 = 3 / 2 by norm_num]
   refine ⟨Llog_strict (π := fun _ : Fin 1 => (1 : ℝ)) (fun _ => one_pos),
@@ -320,10 +323,10 @@ theorem portfolio_unique_hinj_drop_NEGATIVE :
     fun hinj => hne (hinj _ _ fun _ => by simp [Fin.sum_univ_two]),
     ⟨by simp [Fin.forall_fin_two],
      by simp only [Fin.sum_univ_two, one_mul, Matrix.cons_val_zero,
-       Matrix.cons_val_one, Matrix.head_cons, add_zero]; norm_num⟩,
+       Matrix.cons_val_one, add_zero]; norm_num⟩,
     ⟨by simp [Fin.forall_fin_two],
      by simp only [Fin.sum_univ_two, one_mul, Matrix.cons_val_zero,
-       Matrix.cons_val_one, Matrix.head_cons, zero_add]; norm_num⟩,
+       Matrix.cons_val_one, zero_add]; norm_num⟩,
     fun z' hz' => by rw [hV1]; exact hbound z' hz',
     fun z' hz' => by rw [hV2]; exact hbound z' hz', hne⟩
 

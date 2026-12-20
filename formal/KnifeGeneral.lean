@@ -405,7 +405,7 @@ but the named hypothesis `h0 : ∫ x, X 0 x ∂μ = 0` of `ae_all_windows`
 is dropped, since that integral is `1`. The conclusion fails on every
 path: `S n x = n`, so after date `1` it is never within `1 / 2` of `0`. -/
 theorem ae_all_windows_h0_drop_NEGATIVE :
-    (∀ i, Measurable (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i) ∧
+    (∀ i, Measurable ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i)) ∧
       iIndepFun (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) KnifeSpread.witnessμ ∧
       (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i)
         ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) 0)
@@ -421,7 +421,8 @@ theorem ae_all_windows_h0_drop_NEGATIVE :
       KnifeSpread.witnessμ := by
     unfold KnifeSpread.witnessμ
     exact ProbabilityTheory.iIndepFun_infinitePi
-      (X := fun _ _ : Fin 2 => (1 : ℝ)) (fun _ => measurable_const)
+      (X := fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ))
+      (fun (_ : ℕ) => measurable_const)
   refine ⟨fun _ => measurable_const, hX,
     fun _ => IdentDistrib.refl measurable_const.aemeasurable,
     fun _ _ => by norm_num, by simp, by simp, fun hcon => ?_⟩

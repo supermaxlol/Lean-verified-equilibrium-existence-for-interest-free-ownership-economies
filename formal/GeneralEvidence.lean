@@ -72,10 +72,80 @@ theorem general_equilibrium [Nonempty H] {δ wv : H → ℝ} (hδ : ∀ h, 0 < �
     fun σ hσ h => utility_mono (hδ h) (hw h) (hR σ hσ) (R_mono hS (hmax σ hσ))
   exact ⟨σs, hm, ic_on.2 hm.2, each, fun σ hσ => sum_le_sum (fun h _ => each σ hσ h), by ring⟩
 
+/-- Witness for `general_equilibrium`: two members with patience `1` and endowment `2`, the
+linear evidence technology `al = EvidenceMechanism.al (1 / 2)`,
+`be = EvidenceMechanism.be (1 / 2)`, `π = 1 / 2`, `d = 2`, `w = 2`, claim benefit `B = 2`,
+stake `k = 1`, honest claims `m = 4` (the floor numerator is constantly `1 / 2`); the
+headline is applied by name. -/
+theorem general_equilibrium_witness :
+    ∃ σs ∈ feas (EvidenceMechanism.al (1 / 2)) 2 1,
+      ClaimsIncentive.gain (1 - EvidenceMechanism.al (1 / 2) σs) 2 1 ≤ 0 ∧
+      (∀ σ ∈ feas (EvidenceMechanism.al (1 / 2)) 2 1, ∀ h : Bool,
+        U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+            (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+              (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σ))
+            (tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h))
+          ≤ U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+            (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+              (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σs))
+            (tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h))) ∧
+      (∀ σ ∈ feas (EvidenceMechanism.al (1 / 2)) 2 1,
+        W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+            (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+              (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σ))
+          ≤ W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+            (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+              (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σs))) ∧
+      (1 - EvidenceMechanism.be (1 / 2) σs) * 4 = 4 - EvidenceMechanism.be (1 / 2) σs * 4 := by
+  have hal : Continuous (EvidenceMechanism.al (1 / 2)) :=
+    (continuous_const (c := (1 / 2 : ℝ))).mul
+      ((continuous_const (c := (1 : ℝ))).sub continuous_id)
+  have hbe : Continuous (EvidenceMechanism.be (1 / 2)) :=
+    (continuous_const (c := (1 / 2 : ℝ))).mul continuous_id
+  have h1 : EvidenceMechanism.al (1 / 2) 1 * (2 + 1) ≤ 1 := by
+    unfold EvidenceMechanism.al
+    norm_num
+  have hSval : S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)) = 2 := by
+    unfold S tstar
+    rw [Fintype.sum_bool]
+    norm_num
+  have hR : ∀ σ ∈ feas (EvidenceMechanism.al (1 / 2)) 2 1,
+      0 < R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σ) := by
+    intro σ _
+    have hflg : flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σ
+        = 1 / 2 := by
+      unfold flg EvidenceMechanism.al EvidenceMechanism.be
+      ring
+    rw [hflg, hSval]
+    unfold WelfareObjective.R
+    norm_num
+  exact general_equilibrium (δ := fun _ : Bool => (1 : ℝ)) (wv := fun _ : Bool => (2 : ℝ))
+    (al := EvidenceMechanism.al (1 / 2)) (be := EvidenceMechanism.be (1 / 2))
+    (π := (1 / 2 : ℝ)) (d := (2 : ℝ)) (w := (2 : ℝ)) (B := (2 : ℝ)) (k := (1 : ℝ))
+    (m := (4 : ℝ))
+    (fun _ => one_pos) (fun _ => by norm_num) hal hbe h1 hR
+
+/-- NEGATIVE for `general_equilibrium`: in the same model, dropping the named hypothesis `h1`
+(`al 1 * (B + k) ≤ k`) by taking the constant technology `al = fun _ => 1` breaks the
+conclusion: no test stops false claims (`1 * (2 + 1) = 3 > 1`), so the feasible set is empty
+and no equilibrium test exists. The other hypotheses `hδ`, `hw`, `hal`, `hbe` and `hR`
+(the last vacuously, over the empty feasible set) still hold. -/
+theorem general_equilibrium_NEGATIVE :
+    ¬ ∃ σs ∈ feas (fun _ : ℝ => (1 : ℝ)) 2 1,
+      ClaimsIncentive.gain (1 - (fun _ : ℝ => (1 : ℝ)) σs) 2 1 ≤ 0 := by
+  intro h
+  obtain ⟨σs, hσ, -⟩ := h
+  have h2 := hσ.2
+  change (1 : ℝ) * (2 + 1) ≤ 1 at h2
+  norm_num at h2
+
 #print axioms GeneralEvidence.ic_on
 #print axioms GeneralEvidence.feasible_compact
 #print axioms GeneralEvidence.one_mem
 #print axioms GeneralEvidence.best_exists
 #print axioms GeneralEvidence.general_equilibrium
+#print axioms GeneralEvidence.general_equilibrium_witness
+#print axioms GeneralEvidence.general_equilibrium_NEGATIVE
 
 end GeneralEvidence

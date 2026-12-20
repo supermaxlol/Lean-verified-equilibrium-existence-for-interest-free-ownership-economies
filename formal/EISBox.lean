@@ -168,11 +168,11 @@ lemma eis_market_model_hexist :
       ∃ x q, EISMarket.FEq (fun _ : Fin 1 => fun z : Fin 1 → ℝ => z 0) B x q := by
   intro B hB
   refine ⟨fun _ _ => (1 : ℝ), B, fun k j => zero_le_one,
-    fun j => by simp [Fin.sum_univ_one], fun j => (hB j).le,
+    fun j => by simp, fun j => (hB j).le,
     fun k => by
       have hk : k = 0 := Subsingleton.elim k 0
       subst hk
-      simp [Fin.sum_univ_one],
+      simp,
     fun k z _hz hcost => ?_⟩
   have hk : k = 0 := Subsingleton.elim k 0
   subst hk

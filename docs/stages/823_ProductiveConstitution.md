@@ -1,8 +1,8 @@
 # Stage 823 — ProductiveConstitution (one productive-finance constitution derived from stated primitives)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/ProductiveConstitution.lean`](../../formal/ProductiveConstitution.lean) (2 theorems; imports LossReserve, TrancheFromProduction, WelfareObjective). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 2 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ProductiveConstitution.lean`](../../formal/ProductiveConstitution.lean) (4 theorems; imports LossReserve, TrancheFromProduction, WelfareObjective). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -22,6 +22,14 @@ evidence technology `a, b`; the claim benefit `B` and the claimant's stake `k`; 
 
 This answers the v2.11 review point that 806 did not import 804: one statement now connects 804's reliability and
 dividend, 805's verification and penalty, and 806's `E` and `T`.
+
+- **`constitution_from_primitives_witness`** (backfill). The headline applied by name at two households
+  (patience `1`, endowment `6`, so `S = 6`), `g = 1/2`, `A = 3`, `c = 1` (so `D = 1`), `δ_s = 0`, `δ_f = 1/2`,
+  `π_p = 1/2`, `w_f = 1`, `a = b = 1/2`, `B = 2`, `k = 1` (floor numerator constantly `1/4`, `σ* = 1`), two loss
+  states of weight `1/2` and loss `1`, `C = 2`, `T = 1`.
+- **`constitution_from_primitives_NEGATIVE`** (backfill). Same model with the named hypothesis `hsf`
+  (`δ_s < δ_f`) dropped by swapping to `δ_s = 1/2`, `δ_f = 0`: the tranche conclusion `v_s < v_f` becomes
+  `2 < 1` and fails; the other hypotheses, including `hcap` (`2 ≤ 6`), still hold.
 
 ## Not claimed
 

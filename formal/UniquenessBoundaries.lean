@@ -1012,6 +1012,22 @@ theorem logplus_overlap_unique {Sx J Hh : Type*} [Fintype Sx] [Fintype J] [Finty
 
 end NonCRRAOverlapUniqueness
 
+/-- Witness (Stage 851): `multi_state_bound_sharp` applied by name at
+`γ = 1` and slope bound `k = 3 / 2` (strictly inside the one-state uniqueness
+region `k < 1 + γ = 2`), exporting the full conclusion: a two-state
+distribution `π`, income `y > 0`, and positive ratio profile `r` with slope
+bound `3 / 2` admitting two distinct strictly positive step equilibria
+`A₁ = 1 < 2 = A₂`. (The NEGATIVE content of this stage is already in this
+file: `multi_state_bound_sharp` itself and `anti_multi_not_unique`, the
+boundary-equality counterexample dropping the strictness in `hsub`.) -/
+theorem multi_state_bound_sharp_witness :
+    ∃ (π : Bool → ℝ) (y : ℝ) (r : ℝ → Bool → ℝ),
+      (∀ t, 0 ≤ π t) ∧ (∑ t, π t = 1) ∧ 0 < y ∧
+      (∀ A t, 0 < r A t) ∧
+      (∀ A B, A ≤ B → ∀ t, r A t - r B t ≤ (3 / 2 : ℝ) * (B - A)) ∧
+      StepMultiState.IsOpt 1 π (r 1) y 1 ∧ StepMultiState.IsOpt 1 π (r 2) y 2 :=
+  multi_state_bound_sharp (γ := (1 : ℝ)) (k := (3 / 2 : ℝ)) (by norm_num) (by norm_num)
+
 end UniquenessBoundaries
 
 #print axioms UniquenessBoundaries.multi_state_bound_sharp
@@ -1021,3 +1037,4 @@ end UniquenessBoundaries
 #print axioms UniquenessBoundaries.law_of_demand_core
 #print axioms UniquenessBoundaries.rra_le_one_sum_bound
 #print axioms UniquenessBoundaries.logplus_overlap_unique
+#print axioms UniquenessBoundaries.multi_state_bound_sharp_witness

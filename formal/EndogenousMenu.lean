@@ -283,7 +283,7 @@ hypothesis `hd1` is dropped, and the conclusion fails: any first
 step gives next holdings `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`. -/
 theorem epath_exists_unique_hd1_drop_NEGATIVE :
     ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
-    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
       (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
         ∀ t, EStep (fun _ => Finset.univ) (fun _ => menuUnitSetup) (fun _ => 2)

@@ -186,16 +186,16 @@ constant zero moves on the one-point space (`hXm`, `hX`, `hid` and
 applied by name: almost surely `|S n| < 2` infinitely often. -/
 theorem io_of_sum_witness :
     ∀ᵐ ω ∂(Measure.dirac ()), ∀ m, ∃ n, m ≤ n ∧
-      |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 2 * 1 := by
-  have hX : iIndepFun (fun _ _ : Unit => (0 : ℝ)) (Measure.dirac ()) := by
+      |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < 2 * 1 := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (Measure.dirac ()) := by
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   have hsum : ∑' n, (Measure.dirac ())
-      {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1} = ∞ := by
+      {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < 1} = ∞ := by
     have h : ∀ n, (Measure.dirac ())
-        {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1} = 1 := by
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < 1} = 1 := by
       intro n
-      have hset : {ω : Unit | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1}
+      have hset : {ω : Unit | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < 1}
           = Set.univ := by
         ext ω
         simp [KnifeWindow.S]
@@ -204,7 +204,7 @@ theorem io_of_sum_witness :
     simp_rw [h]
     exact ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero
   exact io_of_sum (Ω := Unit) (μ := Measure.dirac ())
-    (X := fun _ _ : Unit => (0 : ℝ)) (ε := 1)
+    (X := fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (ε := 1)
     (fun _ => measurable_const) hX
     (fun _ => IdentDistrib.refl measurable_const.aemeasurable) hsum
 
@@ -214,30 +214,30 @@ hypothesis `hsum` of `io_of_sum` is dropped, since `S n = n` makes the
 visit sum equal to `1`, not `∞`. The conclusion fails: `|S n| < 2`
 never holds for `n ≥ 2`. -/
 theorem io_of_sum_hsum_drop_NEGATIVE :
-    (∀ i, Measurable ((fun _ _ : Unit => (1 : ℝ)) i)) ∧
-      iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) ∧
-      (∀ i, IdentDistrib ((fun _ _ : Unit => (1 : ℝ)) i)
-        ((fun _ _ : Unit => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
+    (∀ i, Measurable ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)) ∧
+      iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) ∧
+      (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)
+        ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
       ¬ (∑' n, (Measure.dirac ())
-          {ω | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 1} = ∞) ∧
+          {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω| < 1} = ∞) ∧
       ¬ ∀ᵐ ω ∂(Measure.dirac ()), ∀ m, ∃ n, m ≤ n ∧
-          |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 2 * 1 := by
-  have hX : iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) := by
+          |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω| < 2 * 1 := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) := by
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   have hS : ∀ n (ω : Unit),
-      KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω = n := by
+      KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω = n := by
     intro n ω
     simp [KnifeWindow.S]
   refine ⟨fun _ => measurable_const, hX,
     fun _ => IdentDistrib.refl measurable_const.aemeasurable, ?_, ?_⟩
   · have h : ∀ n, (Measure.dirac ())
-        {ω | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 1}
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω| < 1}
         = if n = 0 then 1 else 0 := by
       intro n
       cases n with
       | zero =>
-        have hset : {ω : Unit | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) 0 ω| < 1}
+        have hset : {ω : Unit | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 ω| < 1}
             = Set.univ := by
           ext ω
           simp [KnifeWindow.S]
@@ -245,7 +245,7 @@ theorem io_of_sum_hsum_drop_NEGATIVE :
         simp
       | succ n =>
         have hset : {ω : Unit |
-            |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) (n + 1) ω| < 1} = ∅ := by
+            |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (n + 1) ω| < 1} = ∅ := by
           ext ω
           simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
           rw [hS]

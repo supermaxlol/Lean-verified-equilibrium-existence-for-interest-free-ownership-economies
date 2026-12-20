@@ -178,8 +178,8 @@ theorem horizon_value_hbound_drop_NEGATIVE :
     (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
     (∀ (z : Fin 2 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
       (t • z) 0 + 2 * (t • z) 1 = t * (z 0 + 2 * z 1)) ∧
-    (∀ j, 0 ≤ ![1, 0] j) ∧ (∑ j, (1 : ℝ) * ![1, 0] j = 1) ∧
-    ![1, 0] 0 + 2 * ![1, 0] 1 = 1 ∧
+    (∀ j, 0 ≤ (![1, 0] : Fin 2 → ℝ) j) ∧ (∑ j, (1 : ℝ) * ![1, 0] j = 1) ∧
+    (![1, 0] : Fin 2 → ℝ) 0 + 2 * (![1, 0] : Fin 2 → ℝ) 1 = 1 ∧
     ¬ (∀ z : Fin 2 → ℝ, (∀ j, 0 ≤ z j) →
         z 0 + 2 * z 1 ≤ 1 * ∑ j, (1 : ℝ) * z j) ∧
     ¬ ((∀ (c : ℝ) (z : Fin 2 → ℝ), 0 < c → (∀ j, 0 ≤ z j) →
@@ -204,7 +204,7 @@ theorem horizon_value_hbound_drop_NEGATIVE :
     fun z t _ _ => by
       show t * z 0 + 2 * (t * z 1) = t * (z 0 + 2 * z 1)
       ring,
-    by simp [Fin.forall_fin_two],
+    by simp,
     by rw [Fin.sum_univ_two]; simp,
     by simp,
     fun hb => by
@@ -217,7 +217,7 @@ theorem horizon_value_hbound_drop_NEGATIVE :
     (by rw [Fin.sum_univ_two]
         norm_num [Matrix.cons_val_one, Matrix.head_cons])
     (by norm_num [Matrix.cons_val_one, Matrix.head_cons])
-  have hMz : ![0, 1 / 2] 0 + 2 * ![0, 1 / 2] 1 = 1 := by
+  have hMz : (![0, 1 / 2] : Fin 2 → ℝ) 0 + 2 * (![0, 1 / 2] : Fin 2 → ℝ) 1 = 1 := by
     norm_num [Matrix.cons_val_one, Matrix.head_cons]
   have hUhalf : U (-1) (1 / 2 : ℝ) = -2 := by
     unfold U

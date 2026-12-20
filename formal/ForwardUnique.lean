@@ -103,4 +103,48 @@ theorem forward_unique_anti [Subsingleton S] {Pl : Plan} {E : Economy I S} {M : 
 #print axioms ForwardUnique.forward_unique_concave
 #print axioms ForwardUnique.forward_unique_anti
 
+/-- Witness (Stage 837): `fixed_unique_concave` applied by name at two
+states with the affine map `Φ V s = (V s + 1) / 2`, which is monotone and
+strictly sub-homogeneous (`μ * (V s + 1) / 2 < (μ * V s + 1) / 2` for
+`0 < μ < 1`). Any two positive fixed points agree. -/
+theorem fixed_unique_concave_witness :
+    ∀ V W : Bool → ℝ, (∀ s : Bool, 0 < V s) → (∀ s : Bool, 0 < W s) →
+      (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) V = V →
+      (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) W = W → V = W := by
+  have hmono : ∀ V W : Bool → ℝ, V ≤ W →
+      (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) V ≤
+        (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) W := by
+    intro V W h s
+    show (V s + 1) / 2 ≤ (W s + 1) / 2
+    linarith [h s]
+  have hsub : ∀ V : Bool → ℝ, (∀ s : Bool, 0 < V s) → ∀ μ : ℝ, 0 < μ → μ < 1 →
+      ∀ s : Bool, μ * (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) V s <
+        (fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) (μ • V) s := by
+    intro V _hV μ _hμ0 hμ1 s
+    simp only [Pi.smul_apply, smul_eq_mul]
+    show μ * ((V s + 1) / 2) < (μ * V s + 1) / 2
+    have e : μ * ((V s + 1) / 2) = (μ * V s + μ) / 2 := by ring
+    rw [e]
+    linarith
+  intro V W hV hW hVf hWf
+  exact fixed_unique_concave (S := Bool)
+    (Φ := fun V : Bool → ℝ => fun s : Bool => (V s + 1) / 2) hmono hsub hV hW hVf hWf
+
+/-- NEGATIVE (Stage 837): the same two states with the identity map
+`Φ V = V`, which is still monotone (`hmono` holds), dropping the single
+named hypothesis `hsub` (strict sub-homogeneity). The headline conclusion
+is then false: the constant values `1` and `2` are distinct positive fixed
+points. -/
+theorem fixed_unique_concave_NEGATIVE :
+    ¬ ∀ V W : Bool → ℝ, (∀ s : Bool, 0 < V s) → (∀ s : Bool, 0 < W s) →
+      (fun V : Bool → ℝ => V) V = V → (fun V : Bool → ℝ => V) W = W → V = W := by
+  intro h
+  have heq := h (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+    (fun _ => one_pos) (fun _ => by norm_num) rfl rfl
+  have hfalse := congrFun heq false
+  norm_num at hfalse
+
+#print axioms ForwardUnique.fixed_unique_concave_witness
+#print axioms ForwardUnique.fixed_unique_concave_NEGATIVE
+
 end ForwardUnique

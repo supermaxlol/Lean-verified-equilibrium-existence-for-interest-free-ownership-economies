@@ -81,21 +81,17 @@ theorem eq_continuous_witness :
         fun _ => by
           unfold W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num⟩,
       fun _ => by
         simp only [Fin.sum_univ_one, supplyC]
-        dsimp only
         norm_num⟩
   have hU : ∀ (τ : ℝ) (x : (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ)),
       SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
@@ -126,7 +122,7 @@ theorem eq_continuous_witness :
           · have hqeq : x.1 0 = 1 := by linarith
             exact ⟨by rw [hclear, hqeq], hqeq⟩
           · linarith
-        · push_neg at hq1
+        · push Not at hq1
           rw [min_eq_right hq1.le] at hclear
           rw [hclear, mul_one] at hbudget
           linarith
@@ -193,29 +189,24 @@ theorem eq_continuous_without_unique_NEGATIVE :
         fun _ => by
           unfold W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num,
         fun _ _ => by
           unfold resv W
           simp only [Fin.sum_univ_one]
-          dsimp only
           norm_num⟩,
       fun _ => by
         simp only [Fin.sum_univ_one, supplyC]
-        dsimp only
         norm_num⟩
   refine ⟨?_, ?_⟩
   · intro hU
     have h := (hU 0 ((fun _ : Fin 1 => (1 : ℝ)),
       (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)))).1 e
-    rw [if_neg (by norm_num : ¬ (0 : ℝ) < 0)] at h
-    have h1 := congrFun (congrArg Prod.fst h) 0
-    dsimp only at h1
+    rw [ite_eq_right (by norm_num : ¬ (0 : ℝ) < 0)] at h
+    have h1 : (1 : ℝ) = 2 := congrFun (congrArg Prod.fst h) 0
     norm_num at h1
   · intro hcont
     have hc : Continuous (fun τ : ℝ =>
@@ -228,15 +219,15 @@ theorem eq_continuous_without_unique_NEGATIVE :
     rw [Metric.continuousAt_iff] at hca
     obtain ⟨δ, hδ, hδ'⟩ := hca (1 / 2) (by norm_num)
     have hlt : dist (-δ / 2) (0 : ℝ) < δ := by
-      rw [dist_zero_right, Real.norm_eq_abs, abs_neg,
-        abs_of_pos (by linarith : (0 : ℝ) < δ / 2)]
+      rw [dist_zero_right, Real.norm_eq_abs,
+        abs_of_neg (by linarith : -δ / 2 < 0)]
       linarith
     have hdist := hδ' hlt
-    rw [if_pos (by linarith : -δ / 2 < 0),
-      if_neg (by norm_num : ¬ (0 : ℝ) < 0)] at hdist
-    dsimp only at hdist
-    simp only [Real.dist_eq] at hdist
-    norm_num at hdist
+    rw [ite_eq_left (by linarith : -δ / 2 < 0),
+      ite_eq_right (by norm_num : ¬ (0 : ℝ) < 0)] at hdist
+    have hdist' : dist (1 : ℝ) 2 < 1 / 2 := hdist
+    rw [Real.dist_eq] at hdist'
+    norm_num at hdist'
 
 end EqContinuity
 

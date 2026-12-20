@@ -1,8 +1,8 @@
 # Stage 846 — IntegratedOwnershipEconomy (simultaneous equilibrium of voluntary contributions, funds, reserves, and evidence)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).
 
-File: [`formal/IntegratedOwnershipEconomy.lean`](../../formal/IntegratedOwnershipEconomy.lean) (6 audited declarations; imports ProductiveOwnershipGE, ClaimsIncentive). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/IntegratedOwnershipEconomy.lean`](../../formal/IntegratedOwnershipEconomy.lean) (7 audited declarations; imports ProductiveOwnershipGE, ClaimsIncentive). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -51,3 +51,7 @@ ownership.
   enterprise/fund objectives are supplied primitives.
 - Uniqueness, stability, convergence of price adjustment, Pareto efficiency of the sequential equilibrium, and
   an infinite horizon are not claimed here (see Stages 847–848 for their boundaries and extensions).
+
+## Witness and NEGATIVE (backfill)
+
+A concrete witness was already present in the formal file (`active_economy_witness`, above) and there is no separate `Witness846` module, but no NEGATIVE was present, so the missing NEGATIVE was added. `strict_monotone_clearing_NEGATIVE` drops the single named hypothesis `hmono` (strict monotonicity of utility) of `strict_monotone_clearing`: in `constUtilityWitnessEconomy` (the witness economy with constant utility, so `hmono` fails) at prices `zeroSpotPricePv` (zero date-`false` goods price, unit date-`true` and ownership prices), with zero consumption, holdings, production and fund plan, every remaining hypothesis (`hpv`, `_hy_op`, `hx`, `hc0G`, `hc0J`, `hcD`) holds, but strict positivity of every goods price fails at `(false, ())`.

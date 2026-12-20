@@ -388,6 +388,65 @@ theorem integrated_gross_substitutes [Nonempty J] (d₀ : D)
 
 end UniquenessAndStability
 
+/-- Witness (Stage 848): `foreign_receipt_on_finset` applied by name on the two
+operating dates `Bool` with weights `π = fun _ => 1 / 2`, revenues
+`X = fun d => if d then 6 else 2` (so `M = 4`) and required receipt `Q = 1`
+(so `βstar = 1 / 4`), exporting the full least-share and `NetFX` conclusion. -/
+theorem foreign_receipt_on_finset_witness :
+    let M := ∑ d ∈ ({false, true} : Finset Bool),
+      (fun _ : Bool => (1 / 2 : ℝ)) d * (fun d : Bool => if d then (6 : ℝ) else 2) d
+    let βstar := (1 : ℝ) / M
+    βstar * M = 1 ∧ (βstar ≤ 1 ↔ (1 : ℝ) ≤ M) ∧
+    (∀ β : ℝ, (1 : ℝ) ≤ β * M → βstar ≤ β) ∧
+    (1 - βstar) * M = M - 1 ∧
+    ((1 : ℝ) ≤ M → ∀ d ∈ ({false, true} : Finset Bool),
+      0 ≤ NetFX.nfxOwn βstar ((fun d : Bool => if d then (6 : ℝ) else 2) d) 0) ∧
+    (∀ d ∈ ({false, true} : Finset Bool),
+      NetFX.nfxDebt 1 ((fun d : Bool => if d then (6 : ℝ) else 2) d) 0 < 0 ↔
+        (fun d : Bool => if d then (6 : ℝ) else 2) d < 1) ∧
+    (∀ d ∈ ({false, true} : Finset Bool), ∀ O : ℝ,
+      NetFX.nfxOwn βstar ((fun d : Bool => if d then (6 : ℝ) else 2) d) O -
+        NetFX.nfxDebt 1 ((fun d : Bool => if d then (6 : ℝ) else 2) d) O =
+        1 - βstar * (fun d : Bool => if d then (6 : ℝ) else 2) d) ∧
+    (∀ O : Bool → ℝ,
+      ∑ d ∈ ({false, true} : Finset Bool),
+          (fun _ : Bool => (1 / 2 : ℝ)) d *
+            NetFX.nfxOwn βstar ((fun d : Bool => if d then (6 : ℝ) else 2) d) (O d) =
+        ∑ d ∈ ({false, true} : Finset Bool),
+          (fun _ : Bool => (1 / 2 : ℝ)) d *
+            NetFX.nfxDebt 1 ((fun d : Bool => if d then (6 : ℝ) else 2) d) (O d)) := by
+  refine foreign_receipt_on_finset ({false, true} : Finset Bool)
+    (fun _ : Bool => (1 / 2 : ℝ)) (fun d : Bool => if d then (6 : ℝ) else 2) ?_ ?_ ?_ 1
+  · rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+    norm_num
+  · intro d _
+    cases d
+    · norm_num
+    · norm_num
+  · rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+    norm_num
+
+/-- NEGATIVE (Stage 848): same two-date model and weights, dropping the single
+named hypothesis `hX` (`∀ d ∈ s, 0 ≤ X d`) by taking revenues
+`X = fun d => if d then 6 else -2`. The other hypotheses still hold
+(`hπ1`: weights sum to `1`; `hM`: `M = 2 > 0`, and `Q = 1 ≤ M` with
+`βstar = Q / M = 1 / 2`), but the no-FX-drain conclusion fails at `false`:
+`NetFX.nfxOwn (1 / 2) (-2) 0 = -2 < 0`. -/
+theorem foreign_receipt_on_finset_NEGATIVE :
+    (∑ d ∈ ({false, true} : Finset Bool), (fun _ : Bool => (1 / 2 : ℝ)) d = 1) ∧
+    (0 < ∑ d ∈ ({false, true} : Finset Bool),
+      (fun _ : Bool => (1 / 2 : ℝ)) d * (fun d : Bool => if d then (6 : ℝ) else -2) d) ∧
+    ¬ ∀ d ∈ ({false, true} : Finset Bool),
+      0 ≤ NetFX.nfxOwn (1 / 2) ((fun d : Bool => if d then (6 : ℝ) else -2) d) 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+    norm_num
+  · rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+    norm_num
+  · intro h
+    have hfalse := h false (by simp)
+    norm_num [NetFX.nfxOwn] at hfalse
+
 end IntegratedMonetaryFX
 
 #print axioms IntegratedMonetaryFX.foreign_receipt_on_finset
@@ -398,3 +457,5 @@ end IntegratedMonetaryFX
 #print axioms IntegratedMonetaryFX.integrated_fiat_worthless
 #print axioms IntegratedMonetaryFX.eq_of_PFin_smul
 #print axioms IntegratedMonetaryFX.integrated_gross_substitutes
+#print axioms IntegratedMonetaryFX.foreign_receipt_on_finset_witness
+#print axioms IntegratedMonetaryFX.foreign_receipt_on_finset_NEGATIVE

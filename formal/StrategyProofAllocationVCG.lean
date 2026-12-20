@@ -2475,6 +2475,45 @@ theorem investor_enterprise_stable_matching_invariance {U A : Type*} [Finite U] 
   ⟨MatchingCore.nonempty_stableMatchings Fu Fa,
    fun _ _ h1 h2 u => MatchingCore.isSome_eq_of_isStableMatching h1 h2 u⟩
 
+
+/-- Witness (Stage 864): `clarke_project_allocation_dsic_and_ir` applied by
+name at the explicit parameters `I = Fin 2` participants and `Ω = Fin 2`
+outcomes: welfare maximisation, DSIC, and ex-post IR on nonnegative
+valuations for the Clarke-pivot mechanism. -/
+theorem clarke_project_allocation_dsic_and_ir_witness :
+    QuasilinearCore.MaximizesWelfare
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2)) ∧
+      QuasilinearCore.IsDSIC
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))
+        (QuasilinearCore.clarkePayment
+          (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))) ∧
+      QuasilinearCore.IsExPostIROn
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))
+        (QuasilinearCore.clarkePayment
+          (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2)))
+        (fun _ : Fin 2 => {v : Fin 2 → ℝ | ∀ a, 0 ≤ v a}) :=
+  clarke_project_allocation_dsic_and_ir (I := Fin 2) (Ω := Fin 2)
+
+/-- NEGATIVE (Stage 864): the same `Fin 2 × Fin 2` Clarke-pivot mechanism,
+with welfare maximisation and DSIC retained, dropping the single named
+hypothesis `hnonneg : ∀ i, ∀ v_i ∈ V i, ∀ a, 0 ≤ v_i a` (nonnegative
+valuations, the hypothesis of `isExPostIROn_clarkePayment` behind the bridge)
+by allowing signed valuations. Unrestricted ex-post individual rationality
+then fails. -/
+theorem clarke_project_allocation_dsic_and_ir_NEGATIVE :
+    QuasilinearCore.MaximizesWelfare
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2)) ∧
+      QuasilinearCore.IsDSIC
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))
+        (QuasilinearCore.clarkePayment
+          (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))) ∧
+      ¬ QuasilinearCore.IsExPostIR
+        (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))
+        (QuasilinearCore.clarkePayment
+          (QuasilinearCore.welfareMaximizer (ι := Fin 2) (α := Fin 2))) := by
+  obtain ⟨hmax, hdsic, -⟩ := clarke_project_allocation_dsic_and_ir (I := Fin 2) (Ω := Fin 2)
+  exact ⟨hmax, hdsic, QuasilinearCore.not_isExPostIR_clarkePayment _⟩
+
 end OwnershipMechanismBridge
 
 end StrategyProofAllocationVCG
@@ -2487,3 +2526,5 @@ end StrategyProofAllocationVCG
 #print axioms StrategyProofAllocationVCG.MatchingCore.isSome_eq_of_isStableMatching
 #print axioms StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir
 #print axioms StrategyProofAllocationVCG.investor_enterprise_stable_matching_invariance
+#print axioms StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir_witness
+#print axioms StrategyProofAllocationVCG.clarke_project_allocation_dsic_and_ir_NEGATIVE

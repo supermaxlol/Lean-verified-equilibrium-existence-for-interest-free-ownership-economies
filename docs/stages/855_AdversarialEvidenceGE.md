@@ -1,8 +1,8 @@
 # Stage 855 — AdversarialEvidenceGE (adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/AdversarialEvidenceGE.lean`](../../formal/AdversarialEvidenceGE.lean) (6 audited declarations; imports DynamicIntegratedEconomy, SidePayments). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/AdversarialEvidenceGE.lean`](../../formal/AdversarialEvidenceGE.lean) (8 audited declarations; imports DynamicIntegratedEconomy, SidePayments). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -52,3 +52,7 @@ theorems and two sharp adversarial limits.
 
 - That physical ground truth `θ` is observed without an independent or trusted check mechanism: the verified
   challenge round's access to `θ` remains an explicit institutional boundary outside mathematics.
+
+## Witness and NEGATIVE (backfill)
+
+No concrete witness/NEGATIVE backfill pair and no separate `Witness855` module were present (`unchallenged_collusion_persists` and `bribery_breaks_under_low_stake` are headline adversarial boundaries, not a backfill pair), so both were added. `derived_audit_curves_valid_witness` applies `derived_audit_curves_valid` by name at baseline rates `α₀ = 1 / 2`, `β₀ = 1 / 4`, exporting continuity, convexity on `[0, 1]`, `[0, 1]` bounds and strict IC at `σ = 1`. `derived_audit_curves_valid_negative_drop_hα` is the same audit-curve model with the named hypothesis `hα : α₀ ∈ Set.Icc 0 1` dropped (`α₀ = 2`, keeping `β₀ = 1 / 4`): the `[0, 1]` bound on `αAud 2` fails at `σ = 0`, where `αAud 2 0 = 2 > 1`.

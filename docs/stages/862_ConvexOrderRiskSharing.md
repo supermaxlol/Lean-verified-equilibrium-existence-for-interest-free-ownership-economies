@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ConvexOrderRiskSharing.lean`](../../formal/ConvexOrderRiskSharing.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Probability.ConvexOrder.Basic` and `PaperLib.Probability.Finance.KellyPortfolio.{Optimality,Supermartingale}`, The PaperLib contributors, Apache 2.0 license, with risk-sharing and zero-debt equity bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ConvexOrderRiskSharing.lean`](../../formal/ConvexOrderRiskSharing.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Probability.ConvexOrder.Basic` and `PaperLib.Probability.Finance.KellyPortfolio.{Optimality,Supermartingale}`, The PaperLib contributors, Apache 2.0 license, with risk-sharing and zero-debt equity bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -17,3 +17,7 @@ Generalises Stage 847's finite-state spread lemma to arbitrary Borel probability
 ## Not claimed
 
 - Leverage, margin borrowing, or short-selling (excluded by `IsProbDist`).
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: `concave_utility_prefers_convex_order_smaller_witness` applies `concave_utility_prefers_convex_order_smaller` by name at the explicit parameters `μ = Measure.dirac 0`, `ν = barycentricBalayageMeasure (-1) 0 1`, `u x = -|x|`; `concave_utility_prefers_convex_order_smaller_NEGATIVE` is the same pair of measures dropping the single named hypothesis `hu_conc : ConcaveOn ℝ Set.univ u` (`u x = x ^ 2`, convex order and both integrabilities retained), where the expected-utility conclusion fails (`1 ≤ 0` is false). Qualified `#print axioms` lines were added for both new declarations (audited count 8 → 10). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

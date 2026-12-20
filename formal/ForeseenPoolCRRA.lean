@@ -108,20 +108,20 @@ theorem jumpA_sum (τ : ℝ) (s : Fin 2) : ∑ i, jumpA τ i s = 4 := by
   · fin_cases s
     · rw [Fin.sum_univ_two]
       unfold jumpA
-      rw [if_pos h, if_pos h]
+      rw [ite_eq_left h, ite_eq_left h]
       norm_num
     · rw [Fin.sum_univ_two]
       unfold jumpA
-      rw [if_pos h, if_pos h]
+      rw [ite_eq_left h, ite_eq_left h]
       norm_num
   · fin_cases s
     · rw [Fin.sum_univ_two]
       unfold jumpA
-      rw [if_neg h, if_neg h]
+      rw [ite_eq_right h, ite_eq_right h]
       norm_num
     · rw [Fin.sum_univ_two]
       unfold jumpA
-      rw [if_neg h, if_neg h]
+      rw [ite_eq_right h, ite_eq_right h]
       norm_num
 
 /-- With `δ = 0` and beliefs concentrated on state `k`, the value is
@@ -131,9 +131,9 @@ theorem VC_jump (k : Fin 2) (τ t : ℝ) :
       = Real.log ((1 - t) * jumpA τ k k + t * 2) := by
   unfold CombinedCycle.VC
   rw [Finset.sum_eq_single k]
-  · simp only [eq_self_iff_true, if_true, one_mul, CombinedCycle.ut_zero, PoolVote.after]
+  · simp only [ite_true, one_mul, CombinedCycle.ut_zero, PoolVote.after]
   · intro s _ hsk
-    rw [if_neg hsk, zero_mul]
+    simp only [ite_eq_right hsk, zero_mul]
   · intro h
     exact absurd (Finset.mem_univ k) h
 
@@ -150,8 +150,8 @@ theorem foreseen_pool_of_supplied_equilibrium_graph_witness :
     (fun k s => by
       show 0 ≤ (if s = k then (1 : ℝ) else 0)
       by_cases h : s = k
-      · rw [if_pos h]; exact zero_le_one
-      · rw [if_neg h]; exact le_rfl)
+      · rw [ite_eq_left h]; exact zero_le_one
+      · rw [ite_eq_right h])
     (Eq := fun _ x => x = jumpF 0)
     (isClosed_eq continuous_snd continuous_const)
     (f := fun _ => jumpF 0) (fun _ _ => Iff.rfl)
@@ -162,7 +162,7 @@ theorem foreseen_pool_of_supplied_equilibrium_graph_witness :
       norm_num)
     (fun _ _ => rfl)
     (fun k _ s => jumpA_pos 0 k s)
-    (fun k _ => ⟨k, by show (0 : ℝ) < (if k = k then (1 : ℝ) else 0); rw [if_pos rfl]; exact one_pos, jumpA_ne_two 0 k k⟩)
+    (fun k _ => ⟨k, by show (0 : ℝ) < (if k = k then (1 : ℝ) else 0); rw [ite_eq_left rfl]; exact one_pos, jumpA_ne_two 0 k k⟩)
   exact ⟨fav, τ, hτ, by simpa using h1, by simpa using h2⟩
 
 /-- NEGATIVE. The jumping graph `jumpF` with `Eq` constantly true:
@@ -172,8 +172,8 @@ retained, but the named hypothesis `hU` of
 conclusion fails: both favourites jump from `1` to `0` at `τ = 1 / 2`,
 so no anticipated rate is a median of them. -/
 theorem foreseen_pool_hU_drop_NEGATIVE :
-    (∀ k, -1 < (fun _ => (0 : ℝ)) k) ∧
-    (∀ k s, 0 ≤ (fun k s => if s = k then (1 : ℝ) else 0) k s) ∧
+    (∀ k : Fin 2, -1 < (fun _ : Fin 2 => (0 : ℝ)) k) ∧
+    (∀ k s : Fin 2, 0 ≤ (fun (k s : Fin 2) => if s = k then (1 : ℝ) else 0) k s) ∧
     IsClosed {p : ℝ × ((Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ) × (Fin 2 → ℝ)) |
       (fun _ _ => True) p.1 p.2} ∧
     IsCompact (Set.range jumpF) ∧
@@ -181,13 +181,13 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
     (∀ τ k s, (jumpF τ).2.1 k s = (∑ i, (jumpF τ).1 i s) / Fintype.card (Fin 2)) ∧
     (∀ τ k, (jumpF τ).2.2 k = 1) ∧
     (∀ k τ s, 0 < (jumpF τ).1 k s) ∧
-    (∀ k τ, ∃ s, 0 < (fun k s => if s = k then (1 : ℝ) else 0) k s ∧
+    (∀ k τ, ∃ s, 0 < (fun (k s : Fin 2) => if s = k then (1 : ℝ) else 0) k s ∧
       (jumpF τ).1 k s ≠ (jumpF τ).2.1 k s) ∧
     ¬ (∀ τ x, (fun _ _ => True) τ x ↔ x = jumpF τ) ∧
     ¬ (∃ fav : Fin 2 → ℝ → ℝ, (∀ k τ, fav k τ ∈ Icc (0 : ℝ) 1 ∧ ∀ a ∈ Icc (0 : ℝ) 1,
-        CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun k s => if s = k then (1 : ℝ) else 0) k)
+        CombinedCycle.VC ((fun _ : Fin 2 => (0 : ℝ)) k) ((fun (k s : Fin 2) => if s = k then (1 : ℝ) else 0) k)
             ((jumpF (BeliefVote.cl τ)).1 k) ((jumpF (BeliefVote.cl τ)).2.1 k) a
-          ≤ CombinedCycle.VC ((fun _ => (0 : ℝ)) k) ((fun k s => if s = k then (1 : ℝ) else 0) k)
+          ≤ CombinedCycle.VC ((fun _ : Fin 2 => (0 : ℝ)) k) ((fun (k s : Fin 2) => if s = k then (1 : ℝ) else 0) k)
             ((jumpF (BeliefVote.cl τ)).1 k) ((jumpF (BeliefVote.cl τ)).2.1 k) (fav k τ)) ∧
       ∃ τ ∈ Icc (0 : ℝ) 1,
         (Fintype.card (Fin 2) : ℝ) ≤ 2 * (Finset.univ.filter (fun k => fav k τ ≤ τ)).card ∧
@@ -197,8 +197,8 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
     fun k τ s => jumpA_pos τ k s, fun k τ => ?_, fun hU => ?_, fun hcon => ?_⟩
   · show 0 ≤ (if s = k then (1 : ℝ) else 0)
     by_cases h : s = k
-    · rw [if_pos h]; exact zero_le_one
-    · rw [if_neg h]; exact le_rfl
+    · rw [ite_eq_left h]; exact zero_le_one
+    · rw [ite_eq_right h]
   · apply Set.Finite.isCompact
     apply Set.Finite.subset (Set.finite_insert (jumpF 0) (Set.finite_singleton (jumpF 1)))
     rintro _ ⟨τ, rfl⟩
@@ -210,7 +210,7 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
       show jumpA τ = jumpA 0
       funext k s
       unfold jumpA
-      rw [if_pos h, if_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+      rw [ite_eq_left h, ite_eq_left (by norm_num : (0 : ℝ) < 1 / 2)]
     · rw [Set.mem_insert_iff]
       right
       rw [Set.mem_singleton_iff]
@@ -219,15 +219,15 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
       show jumpA τ = jumpA 1
       funext k s
       unfold jumpA
-      rw [if_neg h, if_neg (by norm_num : ¬ (1 : ℝ) < 1 / 2)]
+      rw [ite_eq_right h, ite_eq_right (by norm_num : ¬ (1 : ℝ) < 1 / 2)]
   · show (2 : ℝ) = (∑ i, jumpA τ i s) / (Fintype.card (Fin 2) : ℝ)
     rw [jumpA_sum]
     norm_num
-  · exact ⟨k, by show (0 : ℝ) < (if k = k then (1 : ℝ) else 0); rw [if_pos rfl]; exact one_pos, jumpA_ne_two τ k k⟩
+  · exact ⟨k, by show (0 : ℝ) < (if k = k then (1 : ℝ) else 0); rw [ite_eq_left rfl]; exact one_pos, jumpA_ne_two τ k k⟩
   · have h := (hU 0 ((fun _ _ => 0), (fun _ _ => 0), (fun _ => 0))).1 trivial
     have hA : (0 : ℝ) = jumpA 0 0 0 := congrArg (fun x => x.1 0 0) h
     unfold jumpA at hA
-    rw [if_pos (by norm_num : (0 : ℝ) < 1 / 2), if_pos rfl] at hA
+    rw [ite_eq_left (by norm_num : (0 : ℝ) < 1 / 2), ite_eq_left rfl] at hA
     norm_num at hA
   · obtain ⟨fav, hfav, τ, hτ, h1, h2⟩ := hcon
     have hcl : BeliefVote.cl τ = τ := BeliefVote.cl_of_mem hτ
@@ -235,34 +235,34 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
       intro k
       unfold jumpA
       by_cases h : τ < 1 / 2
-      · rw [if_pos h, if_pos rfl, if_pos h]
-      · rw [if_neg h, if_pos rfl, if_neg h]
+      · rw [ite_eq_left h, ite_eq_left rfl, ite_eq_left h]
+      · rw [ite_eq_right h, ite_eq_left rfl, ite_eq_right h]
     have hfav_eq : ∀ k, fav k τ = if τ < 1 / 2 then 1 else 0 := by
       intro k
       obtain ⟨hfavmem, hfavmax⟩ := hfav k τ
       by_cases h : τ < 1 / 2
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         have hle := hfavmax 1 ⟨zero_le_one, le_rfl⟩
         rw [hcl] at hle
         have hle' : CombinedCycle.VC 0 (fun s => if s = k then (1 : ℝ) else 0)
               (jumpA τ k) (fun _ => 2) 1
             ≤ CombinedCycle.VC 0 (fun s => if s = k then (1 : ℝ) else 0)
               (jumpA τ k) (fun _ => 2) (fav k τ) := hle
-        rw [VC_jump, VC_jump, hself k, if_pos h] at hle'
+        rw [VC_jump, VC_jump, hself k, ite_eq_left h] at hle'
         have hrw : (1 - fav k τ) * 1 + fav k τ * 2 = 1 + fav k τ := by ring
         rw [hrw] at hle'
         norm_num at hle'
         have hlog := (Real.log_le_log_iff (by norm_num : (0 : ℝ) < 2)
           (by linarith [hfavmem.1] : (0 : ℝ) < 1 + fav k τ)).1 hle'
         linarith [hfavmem.2]
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         have hle := hfavmax 0 ⟨le_rfl, zero_le_one⟩
         rw [hcl] at hle
         have hle' : CombinedCycle.VC 0 (fun s => if s = k then (1 : ℝ) else 0)
               (jumpA τ k) (fun _ => 2) 0
             ≤ CombinedCycle.VC 0 (fun s => if s = k then (1 : ℝ) else 0)
               (jumpA τ k) (fun _ => 2) (fav k τ) := hle
-        rw [VC_jump, VC_jump, hself k, if_neg h] at hle'
+        rw [VC_jump, VC_jump, hself k, ite_eq_right h] at hle'
         have hrw : (1 - fav k τ) * 3 + fav k τ * 2 = 3 - fav k τ := by ring
         rw [hrw] at hle'
         norm_num at hle'
@@ -272,17 +272,17 @@ theorem foreseen_pool_hU_drop_NEGATIVE :
     by_cases h : τ < 1 / 2
     · have hempty : Finset.univ.filter (fun k => fav k τ ≤ τ) = ∅ :=
         Finset.filter_false_of_mem (fun k _ => by
-          rw [hfav_eq k, if_pos h]
+          rw [hfav_eq k, ite_eq_left h]
           exact not_le.2 (by linarith))
       rw [hempty] at h1
-      simp only [Finset.card_empty, Nat.cast_zero, mul_zero] at h1
+      simp only [Finset.card_empty, Nat.cast_zero, mul_zero, Fintype.card_fin] at h1
       norm_num at h1
     · have hempty : Finset.univ.filter (fun k => τ ≤ fav k τ) = ∅ :=
         Finset.filter_false_of_mem (fun k _ => by
-          rw [hfav_eq k, if_neg h]
+          rw [hfav_eq k, ite_eq_right h]
           exact not_le.2 (by linarith))
       rw [hempty] at h2
-      simp only [Finset.card_empty, Nat.cast_zero, mul_zero] at h2
+      simp only [Finset.card_empty, Nat.cast_zero, mul_zero, Fintype.card_fin] at h2
       norm_num at h2
 
 

@@ -230,8 +230,8 @@ theorem unique_hYφ_drop_NEGATIVE :
     change (1 / 2 + (1 / 3 : ℝ) ^ t) + (1 / 2 - (1 / 3 : ℝ) ^ t) = 1
     ring
   · intro t
-    have hkey : (3 : ℝ) ^ (-1 - t) = ((3 : ℝ) ^ t)⁻¹ * (1 / 3) := by
-      rw [show (-1 - t : ℤ) = -(t + 1) by ring, zpow_neg,
+    have hkey : (3 : ℝ) ^ (-1 + -t) = ((3 : ℝ) ^ t)⁻¹ * (1 / 3) := by
+      rw [show (-1 + -t : ℤ) = -(t + 1) by ring, zpow_neg,
         zpow_add₀ (by norm_num : (3 : ℝ) ≠ 0), zpow_one, mul_inv]
       ring
     funext h

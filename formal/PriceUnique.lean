@@ -160,22 +160,22 @@ unique in the NEGATIVE, as the header notes for the linear case. -/
 on the `Fin 1` model above; both headlines are applied by name. -/
 theorem prices_unique_witness :
     (∃ x q, Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ))
-      (fun _ z => z 0) x q) ∧
+      (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x q) ∧
     ∀ x x' q q', Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ))
-        (fun _ z => z 0) x q →
-      Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun _ z => z 0) x' q' →
+        (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x q →
+      Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) x' q' →
       x = x' ∧ q = q' := by
   have hhom : ∀ (k : Fin 1) (z : Fin 1 → ℝ) (t : ℝ), z ∈ C → 0 < t →
-      (fun _ z => z 0) k (t • z) = t * (fun _ z => z 0) k z :=
+      (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k (t • z) = t * (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z :=
     fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul]
-  have hconc : ∀ k : Fin 1, ConcaveOn ℝ C ((fun _ z => z 0) k) := by
+  have hconc : ∀ k : Fin 1, ConcaveOn ℝ (C (J := Fin 1)) ((fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k) := by
     intro k
     refine ⟨?_, fun z _hz w _hw a b _ha _hb _hab => by
       simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]⟩
     intro z hz w hw a b ha hb _hab j
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hz j)) (mul_nonneg hb (hw j))
-  have hsq : StrictQC (ι := Fin 1) (J := Fin 1) (fun _ z => z 0) := by
+  have hsq : StrictQC (ι := Fin 1) (J := Fin 1) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) := by
     intro k z w _hz _hw _hMz hzw hne
     exfalso
     apply hne
@@ -185,26 +185,26 @@ theorem prices_unique_witness :
     exact hzw
   have hB : ∀ k : Fin 1, 0 < (fun _ => (1 : ℝ)) k := fun k => one_pos
   have hD : ∀ (k : Fin 1) (z : Fin 1 → ℝ) (j : Fin 1), z ∈ C → 0 < z j →
-      HasDerivAt (fun t : ℝ => (fun _ z => z 0) k (z + t • Pi.single j (1 : ℝ)))
+      HasDerivAt (fun t : ℝ => (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k (z + t • (Pi.single j (1 : ℝ) : Fin 1 → ℝ)))
         ((fun _ _ _ => (1 : ℝ)) k z j) 0 := by
     intro k z j _hz _hzj
     have hj : j = 0 := Subsingleton.elim j 0
     subst hj
-    show HasDerivAt (fun t : ℝ => (z + t • Pi.single (0 : Fin 1) (1 : ℝ)) 0) 1 0
-    rw [show (fun t : ℝ => (z + t • Pi.single (0 : Fin 1) (1 : ℝ)) 0) =
+    show HasDerivAt (fun t : ℝ => (z + t • (Pi.single (0 : Fin 1) (1 : ℝ) : Fin 1 → ℝ)) (0 : Fin 1)) 1 0
+    rw [show (fun t : ℝ => (z + t • (Pi.single (0 : Fin 1) (1 : ℝ) : Fin 1 → ℝ)) (0 : Fin 1)) =
         fun t => z 0 + t from
       funext fun t => by simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]]
     simpa using (hasDerivAt_id (0 : ℝ)).const_add (z 0)
-  have he : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun _ z => z 0)
+  have he : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => (1 : ℝ)) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1))
       (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) := by
-    refine ⟨⟨fun k j => zero_le_one, fun j => by simp [Fin.sum_univ_one]⟩,
-      fun j => one_pos, fun j => by simp [Fin.sum_univ_one],
-      fun k => by simp [Fin.sum_univ_one], fun k => one_pos,
+    refine ⟨⟨fun k j => zero_le_one, fun j => by simp⟩,
+      fun j => one_pos, fun j => by simp,
+      fun k => by simp, fun k => one_pos,
       fun k z _hz hcost => by simpa [Fin.sum_univ_one] using hcost⟩
   exact ⟨⟨fun _ _ => (1 : ℝ), fun _ => (1 : ℝ), he⟩,
     fun x x' q q' he he' =>
-      ⟨holdings_unique hhom hconc hsq hB he he',
-        prices_unique hhom hconc hsq hB hD he he'⟩⟩
+      ⟨holdings_unique (ι := Fin 1) (J := Fin 1) hhom hconc hsq hB he he',
+        prices_unique (ι := Fin 1) (J := Fin 1) hhom hconc hsq hB hD he he'⟩⟩
 
 /-- NEGATIVE for `holdings_unique`: two households and two issues,
 linear `M k z = z 0 + z 1`, `B = 1`, with `hhom`, `hconc`, `hB`,
@@ -212,16 +212,16 @@ linear `M k z = z 0 + z 1`, `B = 1`, with `hhom`, `hconc`, `hB`,
 identity and swapped holdings are both equilibria at `q = 1`. -/
 theorem holdings_unique_hsq_drop_NEGATIVE :
     (∀ (k : Fin 2) (z : Fin 2 → ℝ) (t : ℝ), z ∈ C → 0 < t →
-      (fun _ z => z 0 + z 1) k (t • z) = t * (fun _ z => z 0 + z 1) k z) ∧
-    (∀ k : Fin 2, ConcaveOn ℝ C ((fun _ z => z 0 + z 1) k)) ∧
-    ¬ StrictQC (ι := Fin 2) (J := Fin 2) (fun _ z => z 0 + z 1) ∧
+      (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k (t • z) = t * (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k z) ∧
+    (∀ k : Fin 2, ConcaveOn ℝ (C (J := Fin 2)) ((fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k)) ∧
+    ¬ StrictQC (ι := Fin 2) (J := Fin 2) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) ∧
     (∀ k : Fin 2, 0 < (fun _ => (1 : ℝ)) k) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun _ z => z 0 + z 1)
-      (fun k j => if j = k then (1 : ℝ) else 0) (fun _ => (1 : ℝ)) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun _ z => z 0 + z 1)
-      (fun k j => if j = k then (0 : ℝ) else 1) (fun _ => (1 : ℝ)) ∧
-    ¬ (fun k j => if j = k then (1 : ℝ) else 0) =
-      (fun k j => if j = k then (0 : ℝ) else 1) := by
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2))
+      (fun (k j : Fin 2) => if j = k then (1 : ℝ) else 0) (fun _ => (1 : ℝ)) ∧
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => (1 : ℝ)) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2))
+      (fun (k j : Fin 2) => if j = k then (0 : ℝ) else 1) (fun _ => (1 : ℝ)) ∧
+    ¬ (fun (k j : Fin 2) => if j = k then (1 : ℝ) else 0) =
+      (fun (k j : Fin 2) => if j = k then (0 : ℝ) else 1) := by
   refine ⟨fun k z t _ _ => by
       simp only [Pi.smul_apply, smul_eq_mul]; ring, ?_, ?_,
     fun k => one_pos, ?_, ?_, ?_⟩
@@ -234,13 +234,13 @@ theorem holdings_unique_hsq_drop_NEGATIVE :
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hz j)) (mul_nonneg hb (hw j))
   · intro hsq
-    have h := hsq 0 (fun j => if j = 0 then (1 : ℝ) else 0)
-      (fun j => if j = 0 then (0 : ℝ) else 1)
+    have h := hsq (0 : Fin 2) (fun j : Fin 2 => if j = (0 : Fin 2) then (1 : ℝ) else 0)
+      (fun j : Fin 2 => if j = (0 : Fin 2) then (0 : ℝ) else 1)
       (fun j => by split_ifs; norm_num) (fun j => by split_ifs; norm_num)
       (by norm_num) (by norm_num)
       (by
         intro hcon
-        have h0 := congrFun hcon 0
+        have h0 := congrFun hcon (0 : Fin 2)
         norm_num at h0)
     norm_num [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
   · refine ⟨⟨fun k j => by split_ifs; norm_num,
@@ -256,7 +256,7 @@ theorem holdings_unique_hsq_drop_NEGATIVE :
       fun k => by fin_cases k; norm_num,
       fun k z _hz hcost => by fin_cases k; simpa [Fin.sum_univ_two] using hcost⟩
   · intro hcon
-    have h0 := congrFun (congrFun hcon 0) 0
+    have h0 := congrFun (congrFun hcon (0 : Fin 2)) 0
     norm_num at h0
 
 end PriceUnique

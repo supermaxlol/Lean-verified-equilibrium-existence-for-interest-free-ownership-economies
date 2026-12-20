@@ -132,9 +132,9 @@ at `z = (1/2, 1/2)`, `z' = (1, 1)`), and `q ≠ q'`. -/
 /-- Non-vacuity witness: `prices_unique` applied by name to the linear
 `Fin 1` model. -/
 theorem prices_unique_witness : (fun _ : Fin 1 => (1 : ℝ)) = fun _ => 1 := by
-  have heqm : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => 1) (fun _ z => z 0)
+  have heqm : Eqm (ι := Fin 1) (J := Fin 1) (fun _ => 1) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1))
       (fun _ _ => 1) (fun _ => 1) :=
-    ⟨⟨fun _ _ => zero_le_one, fun _ => by simp [Fin.sum_univ_one]⟩,
+    ⟨⟨fun _ _ => zero_le_one, fun _ => by simp⟩,
      fun _ => one_pos,
      fun _ => by rw [Fin.sum_univ_one],
      fun _ => by rw [Fin.sum_univ_one]; norm_num,
@@ -143,26 +143,26 @@ theorem prices_unique_witness : (fun _ : Fin 1 => (1 : ℝ)) = fun _ => 1 := by
        rw [Fin.sum_univ_one] at hbud
        show z 0 ≤ 1
        linarith⟩
-  have hconc : ∀ k : Fin 1, ConcaveOn ℝ C ((fun _ z => z 0) k) := fun _ =>
+  have hconc : ∀ k : Fin 1, ConcaveOn ℝ (C (J := Fin 1)) ((fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k) := fun _ =>
     ⟨fun a ha b hb s t hs ht _ j => by
        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
        exact add_nonneg (mul_nonneg hs (ha j)) (mul_nonneg ht (hb j)),
      fun a _ b _ s t _ _ _ => by
        simp [smul_eq_mul, Pi.add_apply, Pi.smul_apply]⟩
-  exact prices_unique linearCE hconc (fun _ => one_pos) heqm heqm
+  exact prices_unique (ι := Fin 1) (J := Fin 1) linearCE hconc (fun _ => one_pos) heqm heqm
 
 /-- NEGATIVE: the `min` model above. Concavity, `hB` and both
 equilibria are retained, the named hypothesis `hM : CE M g` is
 dropped, and the two equilibrium prices differ. -/
 theorem prices_unique_hM_drop_NEGATIVE :
-    (∀ k : Fin 2, ConcaveOn ℝ C ((fun _ z => min (z 0) (z 1)) k)) ∧
+    (∀ k : Fin 2, ConcaveOn ℝ (C (J := Fin 2)) ((fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2))) k)) ∧
     (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun _ z => min (z 0) (z 1))
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2)))
       (fun _ _ => 1 / 2) (fun _ => 1) ∧
-    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun _ z => min (z 0) (z 1))
-      (fun _ _ => 1 / 2) ![1 / 2, 3 / 2] ∧
-    ¬ CE (ι := Fin 2) (J := Fin 2) (fun _ z => min (z 0) (z 1)) (fun _ _ _ => 0) ∧
-    (fun _ : Fin 2 => (1 : ℝ)) ≠ ![1 / 2, 3 / 2] := by
+    Eqm (ι := Fin 2) (J := Fin 2) (fun _ => 1) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2)))
+      (fun _ _ => 1 / 2) (![(1 / 2 : ℝ), 3 / 2] : Fin 2 → ℝ) ∧
+    ¬ CE (ι := Fin 2) (J := Fin 2) (fun (_ : Fin 2) (z : Fin 2 → ℝ) => min (z (0 : Fin 2)) (z (1 : Fin 2))) (fun (_ : Fin 2) (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ∧
+    (fun _ : Fin 2 => (1 : ℝ)) ≠ (![(1 / 2 : ℝ), 3 / 2] : Fin 2 → ℝ) := by
   have hfeas : Feas (ι := Fin 2) (J := Fin 2) (fun _ _ => (1 / 2 : ℝ)) :=
     ⟨fun _ _ => by norm_num, fun _ => by rw [Fin.sum_univ_two]; norm_num⟩
   refine ⟨fun _ =>
@@ -183,17 +183,21 @@ theorem prices_unique_hM_drop_NEGATIVE :
      fun _ => by norm_num,
      fun _ z _ hbud => by
        rw [Fin.sum_univ_two] at hbud
-       show min (z 0) (z 1) ≤ 1 / 2
-       linarith [min_le_left (z 0) (z 1), min_le_right (z 0) (z 1)]⟩,
+       have hmin : min (z (0 : Fin 2)) (z (1 : Fin 2)) ≤ 1 / 2 := by
+         linarith [min_le_left (z (0 : Fin 2)) (z (1 : Fin 2)),
+           min_le_right (z (0 : Fin 2)) (z (1 : Fin 2))]
+       exact hmin.trans (le_of_eq (min_self (1 / 2 : ℝ)).symm)⟩,
     ⟨hfeas, fun j => by fin_cases j <;> norm_num,
      fun _ => by rw [Fin.sum_univ_two]; norm_num,
      fun _ => by rw [Fin.sum_univ_two]; norm_num,
      fun _ => by norm_num,
      fun _ z _ hbud => by
        rw [Fin.sum_univ_two] at hbud
-       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hbud
-       show min (z 0) (z 1) ≤ 1 / 2
-       linarith [min_le_left (z 0) (z 1), min_le_right (z 0) (z 1)]⟩,
+       simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hbud
+       have hmin : min (z (0 : Fin 2)) (z (1 : Fin 2)) ≤ 1 / 2 := by
+         linarith [min_le_left (z (0 : Fin 2)) (z (1 : Fin 2)),
+           min_le_right (z (0 : Fin 2)) (z (1 : Fin 2))]
+       exact hmin.trans (le_of_eq (min_self (1 / 2 : ℝ)).symm)⟩,
     fun hM => by
       have hsup := hM.sup 0 (fun _ => 1 / 2) (fun _ => by norm_num) (by norm_num)
         (fun _ => 1) (fun _ => zero_le_one)

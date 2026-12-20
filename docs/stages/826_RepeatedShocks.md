@@ -1,8 +1,8 @@
 # Stage 826 — RepeatedShocks (the reserve under repeated shocks, path by path)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/RepeatedShocks.lean`](../../formal/RepeatedShocks.lean) (6 theorems; imports LossReserve). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/RepeatedShocks.lean`](../../formal/RepeatedShocks.lean) (8 theorems; imports LossReserve). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -20,6 +20,12 @@ Unused capacity refills the buffer up to `T`, and excess claims are paid from it
   never weaker.
 - **(iv) `least_dynamic_reserve`.** Every date before `N` is paid exactly when `T ≥ d t` for all `t ≤ N`, so the least
   reserve for a claims path is the largest run total: derived from the path.
+
+- **`least_dynamic_reserve_witness`** (backfill). The headline applied by name at constant excess `x t = 1`,
+  horizon `N = 2`, reserve `T = 2` (the boundary case `d 2 = 2`).
+- **`least_dynamic_reserve_NEGATIVE`** (backfill). Same model with the named hypothesis `hT` (`0 ≤ T`)
+  dropped by taking `T = −1`, `N = 0`: paying every date before `0` is vacuous, but `d x 0 = 0` is not at
+  most `−1`, so the equivalence fails.
 
 ## Not claimed
 

@@ -453,10 +453,17 @@ theorem phi_NEGATIVE_left :
   have hT1 : (8 + 4 * Real.sqrt 2) ≠ 0 := by positivity
   have hT1' : (8 + Real.sqrt 2 * 4) ≠ 0 := by positivity
   funext i
-  fin_cases i <;>
-    norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ, Finset.sum_range_one, hsqrt] <;>
-    field_simp <;> ring_nf <;> norm_num [hs2]
+  fin_cases i
+  · unfold Φ; norm_num
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt];
+      field_simp [hT0, hT0', hT1, hT1']; ring_nf; norm_num [hs2]
 
 /-- A second zero in the NEGATIVE below:
 `x = ![1, 1 / 16, (3 - 2√2) / 32, (3 - 2√2) / 32]`, at `p = 1 / 2` and
@@ -486,10 +493,17 @@ theorem phi_NEGATIVE_right :
   have hT1 : (1 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   have hT2 : (3 / 16 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   funext i
-  fin_cases i <;>
-    norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ, Finset.sum_range_one, hsqrt1, hsqrt2] <;>
-    field_simp <;> ring_nf <;> norm_num [hs2, hs3, hs4]
+  fin_cases i
+  · unfold Φ; norm_num
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
+      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
+      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
+  · unfold Φ; simp [FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt1, hsqrt2];
+      field_simp [hT0, hT1, hT2]; ring_nf; norm_num [hs2, hs3, hs4]
 
 /-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
 dropped and `p = 1 / 2`; `hB`, `hπ`, `hπp`, `hn` and `hē` are
@@ -520,7 +534,7 @@ theorem unique_N3_hp_drop_NEGATIVE :
     (fun i => by fin_cases i <;> norm_num <;> linarith)
     phi_NEGATIVE_left phi_NEGATIVE_right
   have h1 := congrFun heq 1
-  simp only [Matrix.cons_val_one, Matrix.head_cons] at h1
+  simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h1
   linarith [Real.sqrt_nonneg (2 : ℝ)]
 
 end HorizonThree

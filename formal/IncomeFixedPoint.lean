@@ -137,11 +137,66 @@ theorem fixed_point {δ w y : H → ℝ} (hδ : ∀ h, 0 < δ h) (hy : ∀ h, 0 
   obtain ⟨R, hR, hRe⟩ := intermediate_value_Icc hRb hc ⟨hlo, hhi⟩
   exact ⟨R, hR, hRe⟩
 
+/-- Witness for `fixed_point`: two households with patience `1`, endowment `2` and second-date
+income `1` (so `S(1) = 1`), net inflow `n = 1`; the headline is applied by name. -/
+theorem fixed_point_witness :
+    ∃ R ∈ Icc 1 (1 + 1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) 1),
+      (R - 1) * S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) R = 1 := by
+  have hts : ts 1 2 1 1 = 1 / 2 := by
+    unfold ts
+    rw [max_eq_right (by norm_num)]
+    norm_num
+  have hSval : S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+      (fun _ : Bool => (1 : ℝ)) 1 = 1 := by
+    unfold S
+    rw [Fintype.sum_bool]
+    show ts 1 2 1 1 + ts 1 2 1 1 = 1
+    rw [hts]
+    norm_num
+  have hS1 : 0 < S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+      (fun _ : Bool => (1 : ℝ)) 1 := by
+    rw [hSval]
+    norm_num
+  exact fixed_point (δ := fun _ : Bool => (1 : ℝ)) (w := fun _ : Bool => (2 : ℝ))
+    (y := fun _ : Bool => (1 : ℝ)) (n := (1 : ℝ))
+    (fun _ => one_pos) (fun _ => one_pos) (by norm_num) hS1
+
+/-- NEGATIVE for `fixed_point`: in the same model, dropping the named hypothesis `hn`
+(`0 ≤ n`) by taking `n = -1` breaks the conclusion: since `S(1) = 1`, the interval
+`[1, 1 + n / S(1)] = [1, 0]` is empty, so no such return exists. The other hypotheses
+`hδ`, `hy` and `hS1` still hold. -/
+theorem fixed_point_NEGATIVE :
+    ¬ ∃ R ∈ Icc 1 (1 + -1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) 1),
+      (R - 1) * S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) R = -1 := by
+  have hts : ts 1 2 1 1 = 1 / 2 := by
+    unfold ts
+    rw [max_eq_right (by norm_num)]
+    norm_num
+  have hSval : S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+      (fun _ : Bool => (1 : ℝ)) 1 = 1 := by
+    unfold S
+    rw [Fintype.sum_bool]
+    show ts 1 2 1 1 + ts 1 2 1 1 = 1
+    rw [hts]
+    norm_num
+  intro h
+  obtain ⟨R, hR, -⟩ := h
+  rw [hSval] at hR
+  obtain ⟨hlo, hhi⟩ := hR
+  norm_num at hhi
+  linarith
+
 #print axioms IncomeFixedPoint.ts_mem
 #print axioms IncomeFixedPoint.optimal_y
 #print axioms IncomeFixedPoint.tau_mono
 #print axioms IncomeFixedPoint.S_mono
 #print axioms IncomeFixedPoint.S_cont
 #print axioms IncomeFixedPoint.fixed_point
+#print axioms IncomeFixedPoint.fixed_point_witness
+#print axioms IncomeFixedPoint.fixed_point_NEGATIVE
 
 end IncomeFixedPoint

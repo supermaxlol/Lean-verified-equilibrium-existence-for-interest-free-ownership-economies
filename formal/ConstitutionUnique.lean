@@ -109,4 +109,111 @@ theorem test_not_unique (πp D wf : ℝ) (σ σ' : ℝ) :
 #print axioms ConstitutionUnique.alloc_not_unique
 #print axioms ConstitutionUnique.test_not_unique
 
+/-- Witness (Stage 833): `numbers_unique` applied by name at two households
+(`δ = 1`, `w = 2`, `yo = 1`, so `S(1) = 1` and `S(2) = 3 / 2`), two energy
+uses (`cp = v = 1`, budget `1`, allocation `x = x' = ![1, 0]`), zero evidence
+functions with `πp = 1`, `D = 3 / 2`, `wf = 0`, `B = k = 1`, tests
+`σ = σ' = 0`, `δb = 0`, `K0 = Q = 1` and returns `R = R' = 2`. -/
+theorem numbers_unique_witness :
+    EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] =
+      EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] ∧
+    GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 =
+      GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 ∧
+    (2 : ℝ) = 2 ∧
+    (∀ h : Bool, IncomeFixedPoint.ts ((fun _ : Bool => (1 : ℝ)) h)
+        ((fun _ : Bool => (2 : ℝ)) h) ((fun _ : Bool => (1 : ℝ)) h) 2 =
+      IncomeFixedPoint.ts ((fun _ : Bool => (1 : ℝ)) h)
+        ((fun _ : Bool => (2 : ℝ)) h) ((fun _ : Bool => (1 : ℝ)) h) 2) ∧
+    IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) 2 =
+      IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+        (fun _ : Bool => (1 : ℝ)) 2 := by
+  have hts1 : IncomeFixedPoint.ts 1 2 1 1 = 1 / 2 := by
+    unfold IncomeFixedPoint.ts
+    rw [max_eq_right (by norm_num)]
+    norm_num
+  have hts2 : IncomeFixedPoint.ts 1 2 1 2 = 3 / 4 := by
+    unfold IncomeFixedPoint.ts
+    rw [max_eq_right (by norm_num)]
+    norm_num
+  have hS1 : 0 < IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+      (fun _ : Bool => (1 : ℝ)) 1 := by
+    unfold IncomeFixedPoint.S
+    rw [Fintype.sum_bool]
+    show 0 < IncomeFixedPoint.ts 1 2 1 1 + IncomeFixedPoint.ts 1 2 1 1
+    rw [hts1]
+    norm_num
+  have hS2 : IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+      (fun _ : Bool => (1 : ℝ)) 2 = 3 / 2 := by
+    unfold IncomeFixedPoint.S
+    rw [Fintype.sum_bool]
+    show IncomeFixedPoint.ts 1 2 1 2 + IncomeFixedPoint.ts 1 2 1 2 = 3 / 2
+    rw [hts2]
+    norm_num
+  have hvx : EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] = 1 := by
+    norm_num [EnergyAllocation.value, Fin.sum_univ_two]
+  have hx : EnergyAllocation.feasible (fun _ : Fin 2 => (1 : ℝ)) 1 ![(1 : ℝ), 0] := by
+    refine ⟨fun i => ?_, by norm_num [Fin.sum_univ_two]⟩
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hxo : ∀ z : Fin 2 → ℝ, EnergyAllocation.feasible (fun _ : Fin 2 => (1 : ℝ)) 1 z →
+      EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) z ≤
+        EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] := by
+    intro z hz
+    have hvz : EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) z = ∑ i, z i := by
+      simp [EnergyAllocation.value]
+    rw [hvx, hvz]
+    exact hz.2
+  have hσ : (0 : ℝ) ∈ GeneralEvidence.feas (fun _ : ℝ => (0 : ℝ)) 1 1 := by
+    refine ⟨⟨le_rfl, by norm_num⟩, ?_⟩
+    norm_num
+  have hσo : ∀ s : ℝ, s ∈ GeneralEvidence.feas (fun _ : ℝ => (0 : ℝ)) 1 1 →
+      GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) s ≤
+        GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 := by
+    intro s _hs
+    norm_num [GeneralEvidence.flg]
+  have he : (2 - 1) * IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ))
+        (fun _ : Bool => (2 : ℝ)) (fun _ : Bool => (1 : ℝ)) 2 =
+      GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 +
+        (1 - 1 / ((EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] - 0) * 1)) *
+          ((EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] - 0) * 1) := by
+    rw [hS2, hvx]
+    norm_num [GeneralEvidence.flg]
+  exact numbers_unique (H := Bool) (δ := fun _ : Bool => (1 : ℝ))
+    (w := fun _ : Bool => (2 : ℝ)) (yo := fun _ : Bool => (1 : ℝ))
+    (fun _ => one_pos) (fun _ => one_pos) hS1
+    (ι := Fin 2) (cp := fun _ : Fin 2 => (1 : ℝ)) (v := fun _ : Fin 2 => (1 : ℝ))
+    (Eg := 1) (x := ![(1 : ℝ), 0]) hx hxo (x' := ![(1 : ℝ), 0]) hx hxo
+    (al := fun _ : ℝ => (0 : ℝ)) (be := fun _ : ℝ => (0 : ℝ))
+    (πp := 1) (D := 3 / 2) (wf := 0) (B := 1) (k := 1) (σ := 0) hσ hσo (σ' := 0) hσ hσo
+    (δb := 0) (K0 := 1) (Q := 1) (R := 2) (R' := 2)
+    (by norm_num) (by norm_num) he he
+
+/-- NEGATIVE (Stage 833): the same primitives, but the first allocation is
+`x = ![0, 0]` instead of `![1, 0]`, dropping the single named hypothesis
+`hxo` (optimality of `x`); feasibility, the second allocation's optimality,
+the tests and both return equations still hold. The headline conclusion is
+then false, since `value v x = 0 ≠ 1 = value v x'`. -/
+theorem numbers_unique_NEGATIVE :
+    ¬ (EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(0 : ℝ), 0] =
+        EnergyAllocation.value (fun _ : Fin 2 => (1 : ℝ)) ![(1 : ℝ), 0] ∧
+      GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 =
+        GeneralEvidence.flg 1 (3 / 2) 0 (fun _ : ℝ => (0 : ℝ)) (fun _ : ℝ => (0 : ℝ)) 0 ∧
+      (2 : ℝ) = 2 ∧
+      (∀ h : Bool, IncomeFixedPoint.ts ((fun _ : Bool => (1 : ℝ)) h)
+          ((fun _ : Bool => (2 : ℝ)) h) ((fun _ : Bool => (1 : ℝ)) h) 2 =
+        IncomeFixedPoint.ts ((fun _ : Bool => (1 : ℝ)) h)
+          ((fun _ : Bool => (2 : ℝ)) h) ((fun _ : Bool => (1 : ℝ)) h) 2) ∧
+      IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+          (fun _ : Bool => (1 : ℝ)) 2 =
+        IncomeFixedPoint.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+          (fun _ : Bool => (1 : ℝ)) 2) := by
+  intro h
+  have h1 := h.1
+  norm_num [EnergyAllocation.value, Fin.sum_univ_two] at h1
+
+#print axioms ConstitutionUnique.numbers_unique_witness
+#print axioms ConstitutionUnique.numbers_unique_NEGATIVE
+
 end ConstitutionUnique

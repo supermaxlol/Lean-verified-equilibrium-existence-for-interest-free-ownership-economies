@@ -348,6 +348,33 @@ theorem integrated_collusion_proof_equilibrium (E : OwnershipEconomy I J F D G)
 
 end IntegratedAdversarial
 
+/-- Witness (Stage 855): `derived_audit_curves_valid` applied by name at
+baseline rates `α₀ = 1 / 2` and `β₀ = 1 / 4`: both audit curves are
+continuous, convex on `[0, 1]`, bounded in `[0, 1]`, and satisfy strict IC at
+`σ = 1` for every positive claimant stake. -/
+theorem derived_audit_curves_valid_witness :
+    Continuous (αAud (1 / 2 : ℝ)) ∧
+    Continuous (βAud (1 / 4 : ℝ)) ∧
+    ConvexOn ℝ (Set.Icc 0 1) (αAud (1 / 2 : ℝ)) ∧
+    ConvexOn ℝ (Set.Icc 0 1) (βAud (1 / 4 : ℝ)) ∧
+    (∀ σ ∈ Set.Icc (0 : ℝ) 1, 0 ≤ αAud (1 / 2 : ℝ) σ ∧ αAud (1 / 2 : ℝ) σ ≤ 1) ∧
+    (∀ σ ∈ Set.Icc (0 : ℝ) 1, 0 ≤ βAud (1 / 4 : ℝ) σ ∧ βAud (1 / 4 : ℝ) σ ≤ 1) ∧
+    (∀ (Lfal Kstk : ℝ), 0 < Kstk → αAud (1 / 2 : ℝ) 1 * (Lfal + Kstk) < Kstk) :=
+  derived_audit_curves_valid (α₀ := (1 / 2 : ℝ)) (β₀ := (1 / 4 : ℝ))
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+
+/-- NEGATIVE (Stage 855): same audit-curve model with the named hypothesis
+`hα : α₀ ∈ Set.Icc 0 1` dropped by taking `α₀ = 2` (keeping `β₀ = 1 / 4`):
+the `[0, 1]` bound on `αAud 2` already fails at `σ = 0`, where
+`αAud 2 0 = 2 > 1`. -/
+theorem derived_audit_curves_valid_negative_drop_hα :
+    ¬ (2 : ℝ) ∈ Set.Icc 0 1 ∧
+    ¬ ∀ σ ∈ Set.Icc (0 : ℝ) 1, 0 ≤ αAud 2 σ ∧ αAud 2 σ ≤ 1 := by
+  refine ⟨fun h => absurd h.2 (by norm_num), fun h => ?_⟩
+  have h0 := h 0 ⟨le_rfl, zero_le_one⟩
+  unfold αAud at h0
+  norm_num at h0
+
 end AdversarialEvidenceGE
 
 #print axioms AdversarialEvidenceGE.derived_audit_curves_valid
@@ -356,4 +383,6 @@ end AdversarialEvidenceGE
 #print axioms AdversarialEvidenceGE.equilibrium_bribe_bound
 #print axioms AdversarialEvidenceGE.bribery_breaks_under_low_stake
 #print axioms AdversarialEvidenceGE.integrated_collusion_proof_equilibrium
+#print axioms AdversarialEvidenceGE.derived_audit_curves_valid_witness
+#print axioms AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_hα
 

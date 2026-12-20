@@ -149,6 +149,78 @@ theorem multi_fund_unique {δ y : H → F → ℝ} {w : H → ℝ} (hδ : ∀ h 
   refine ⟨R, ⟨fun f => (hRb f).1, hfix, hopt⟩, fun R' hR' hfix' => ?_⟩
   exact returns_unique hδ hy hn hm hsmall hR' (fun f => (hRb f).1) hfix' hfix
 
+
+/-- Witness (Stage 845): `multi_fund_unique` applied by name at one household
+and one fund with `δ = 1`, `y = 1`, `w = 3` and zero inflow `n = 0`
+(so `m = 1 / 2` and `hsmall` is `0 < 1 / 4`), exporting the full exactly-one
+fulfilled return vector conclusion. -/
+theorem multi_fund_unique_witness :
+    ∃ R : Unit → ℝ, ((∀ f, 1 ≤ R f) ∧
+      (∀ f, (R f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R f =
+        (fun _ : Unit => (0 : ℝ)) f) ∧
+      (∀ h τ, (∀ f, 0 ≤ τ f) → ∑ f, τ f < (fun _ : Unit => (3 : ℝ)) h →
+        U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            ((fun _ : Unit => (3 : ℝ)) h) R τ ≤
+          U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            ((fun _ : Unit => (3 : ℝ)) h) R
+            (tau ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+              ((fun _ : Unit => (3 : ℝ)) h) R))) ∧
+      ∀ R' : Unit → ℝ, (∀ f, 1 ≤ R' f) →
+        (∀ f, (R' f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R' f =
+          (fun _ : Unit => (0 : ℝ)) f) → R' = R := by
+  refine multi_fund_unique (δ := fun _ _ => 1) (y := fun _ _ => 1)
+    (w := fun _ => 3) (n := fun _ => 0) (fun _ _ => by norm_num)
+    (fun _ _ => by norm_num) (fun _ => by norm_num) ?_ (fun _ => le_rfl) ?_
+  · intro _h _f
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+  · intro f
+    have hm : m (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (3 : ℝ)) f
+        = 1 / 2 := by
+      simp only [m, Finset.univ_unique, Finset.sum_singleton]
+      norm_num
+    rw [hm]
+    norm_num
+
+/-- NEGATIVE (Stage 845): the same one-household, one-fund primitives
+`δ = 1`, `y = 1`, `w = 3` with inflow `n = -1`, dropping the single named
+hypothesis `hn` (`0 ≤ n f`; `hδ`, `hy`, `hw`, `hint` still hold, and
+`hsmall` still holds since `-1 * L = -3 / 2 < 1 / 4 = m ^ 2`). The headline
+conclusion is then false: at any `R ≥ 1` contributions are
+`Sf R = 3 / 2 - 1 / (2 * R ()) > 0`, so `(R () - 1) * Sf R ≥ 0 ≠ -1`. -/
+theorem multi_fund_unique_NEGATIVE :
+    ¬ ∃ R : Unit → ℝ, ((∀ f, 1 ≤ R f) ∧
+      (∀ f, (R f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R f =
+        (fun _ : Unit => (-1 : ℝ)) f) ∧
+      (∀ h τ, (∀ f, 0 ≤ τ f) → ∑ f, τ f < (fun _ : Unit => (3 : ℝ)) h →
+        U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            ((fun _ : Unit => (3 : ℝ)) h) R τ ≤
+          U ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+            ((fun _ : Unit => (3 : ℝ)) h) R
+            (tau ((fun _ _ => (1 : ℝ)) h) ((fun _ _ => (1 : ℝ)) h)
+              ((fun _ : Unit => (3 : ℝ)) h) R))) ∧
+      ∀ R' : Unit → ℝ, (∀ f, 1 ≤ R' f) →
+        (∀ f, (R' f - 1) * Sf (fun _ _ => 1) (fun _ _ => 1) (fun _ => 3) R' f =
+          (fun _ : Unit => (-1 : ℝ)) f) → R' = R := by
+  rintro ⟨R, ⟨hR, hfix, _hopt⟩, _huniq⟩
+  have hR1 : (1 : ℝ) ≤ R () := hR ()
+  have hR0 : R () ≠ 0 := ne_of_gt (by linarith)
+  have hSf : Sf (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => (3 : ℝ)) R ()
+      = 3 / 2 - 1 / (2 * R ()) := by
+    unfold Sf tau tot
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    field_simp
+    ring
+  have hfix0 : (R () - 1) * (3 / 2 - 1 / (2 * R ())) = -1 := by
+    have h := hfix ()
+    rwa [hSf] at h
+  have hle : 1 / (2 * R ()) ≤ 1 / 2 := by
+    rw [div_le_div_iff₀ (by linarith) (by norm_num)]
+    nlinarith
+  have hnonneg : (0 : ℝ) ≤ (R () - 1) * (3 / 2 - 1 / (2 * R ())) :=
+    mul_nonneg (by linarith) (by linarith)
+  linarith
+
 end MultiFundUnique
 
 #print axioms MultiFundUnique.inv_diff
@@ -156,3 +228,5 @@ end MultiFundUnique
 #print axioms MultiFundUnique.Sf_lip
 #print axioms MultiFundUnique.returns_unique
 #print axioms MultiFundUnique.multi_fund_unique
+#print axioms MultiFundUnique.multi_fund_unique_witness
+#print axioms MultiFundUnique.multi_fund_unique_NEGATIVE

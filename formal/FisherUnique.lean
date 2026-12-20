@@ -253,7 +253,7 @@ theorem eqm_maximises_witness :
 and positivity are retained, the named hypothesis `hhom` is dropped,
 and the Eisenberg–Gale maximality conclusion fails (`log 11 > log 9`). -/
 theorem eqm_maximises_hhom_drop_NEGATIVE :
-    (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
+    (∀ _k : Fin 2, 0 < (1 : ℝ)) ∧
     Eqm (ι := Fin 2) (J := Fin 1) (fun _ => 1)
       (fun k z => 1 + ![10, 1] k * z 0) (fun _ _ => 1 / 2) (fun _ => 2) ∧
     Feas (ι := Fin 2) (J := Fin 1) (fun k _ => ![1, 0] k) ∧

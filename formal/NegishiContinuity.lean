@@ -366,9 +366,9 @@ theorem argmax_image_without_unique_NEGATIVE :
       ∀ y : ℝ, y ∈ Set.Icc (0 : ℝ) 1 → (0 : ℝ) ≤ (0 : ℝ)
     refine ⟨?_, fun (y : ℝ) (_ : y ∈ Set.Icc (0 : ℝ) 1) => le_rfl⟩
     by_cases hp : p ≤ (0 : ℝ)
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       exact ⟨le_rfl, zero_le_one⟩
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact ⟨zero_le_one, le_rfl⟩
   · have hc0 : ContinuousAt
         (fun p : ℝ => if p ≤ (0 : ℝ) then (0 : ℝ) else (1 : ℝ)) (0 : ℝ) :=
@@ -379,7 +379,7 @@ theorem argmax_image_without_unique_NEGATIVE :
       rw [Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
       linarith
     have hdist := hδ' hlt
-    rw [if_neg (not_le.2 (half_pos hδ)), if_pos le_rfl] at hdist
+    rw [ite_eq_right (not_le.2 (half_pos hδ)), ite_eq_left le_rfl] at hdist
     change dist (1 : ℝ) (0 : ℝ) < (1 / 2 : ℝ) at hdist
     norm_num [Real.dist_eq] at hdist
 

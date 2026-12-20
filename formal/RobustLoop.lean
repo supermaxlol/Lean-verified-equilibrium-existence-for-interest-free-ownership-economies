@@ -155,17 +155,17 @@ theorem rpath_exists_unique_hd1_drop_NEGATIVE :
             (fun _ _ => 2) (Qa t) 0 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0 0], fun hP => ?_⟩
+    fun hd1 => absurd (hd1 0 0) (by norm_num), fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨HA, ⟨_q, u, e, _hn, hm⟩, hExt⟩ := hstep.2 0
   have hm0 := hm 0 ⟨0, Finset.mem_univ 0⟩
   unfold Dd at hm0
   dsimp only [res] at hm0
-  rw [if_neg not_false] at hm0
+  rw [ite_eq_right not_false] at hm0
   have hnext : (Pa (0 + 1)).2 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
     rw [hExt]
-    show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
-    unfold ext
+    show EndogenousMenu.ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold EndogenousMenu.ext
     exact dif_pos (Finset.mem_univ 0)
   have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0

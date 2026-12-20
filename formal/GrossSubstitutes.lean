@@ -156,6 +156,79 @@ theorem limit_equilibrium (hz : Continuous z) (hh : 0 < h) (hm : 0 < m) (hhm : h
   have := (Finset.sum_eq_zero_iff_of_nonneg (fun s _ => sq_nonneg (z a s))).1 h0 s (Finset.mem_univ s)
   simpa using this
 
+/-- Witness (Stage 842): `unique_of_grossSub` applied by name on two goods
+with excess demand `z p k = (p false + p true) / (2 * p k) - 1`, which has
+strict gross substitutes (`hgs`: raising some prices while holding `p k`
+fixed raises the numerator) and is homogeneous of degree zero (`hh`). The
+constant price vectors `1` and `2` are both equilibria, and the headline
+concludes they are proportional. -/
+theorem unique_of_grossSub_witness :
+    ∃ t : ℝ, 0 < t ∧ (fun _ : Bool => (2 : ℝ)) = t • (fun _ : Bool => (1 : ℝ)) := by
+  have hgs : GrossSub (fun p : Bool → ℝ => fun k : Bool => (∑ s, p s) / (2 * p k) - 1) := by
+    intro p q hp hle hne k hk
+    have hex : ∃ s, p s < q s := by
+      by_contra h
+      push Not at h
+      exact hne (funext (fun s => le_antisymm (hle s) (h s)))
+    obtain ⟨s0, hs0⟩ := hex
+    have hsum : (∑ s, p s) < ∑ s, q s :=
+      Finset.sum_lt_sum (fun s _ => hle s) ⟨s0, Finset.mem_univ s0, hs0⟩
+    show (∑ s, p s) / (2 * p k) - 1 < (∑ s, q s) / (2 * q k) - 1
+    rw [← hk]
+    have hdiv : (∑ s, p s) / (2 * p k) < (∑ s, q s) / (2 * p k) :=
+      (div_lt_div_right (mul_pos (by norm_num) (hp k))).2 hsum
+    linarith
+  have hh : Homog (fun p : Bool → ℝ => fun k : Bool => (∑ s, p s) / (2 * p k) - 1) := by
+    intro p _hp t ht
+    funext k
+    show (∑ s, (t • p) s) / (2 * (t • p) k) - 1 = (∑ s, p s) / (2 * p k) - 1
+    have hsum : (∑ s, (t • p) s) = t * ∑ s, p s := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun s _ => by simp [Pi.smul_apply, smul_eq_mul])
+    rw [hsum]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [show 2 * (t * p k) = t * (2 * p k) by ring, mul_div_mul_left _ _ ht.ne']
+  have hzp : (fun p : Bool → ℝ => fun k : Bool => (∑ s, p s) / (2 * p k) - 1)
+      (fun _ : Bool => (1 : ℝ)) = 0 := by
+    funext k
+    show (∑ _s : Bool, (1 : ℝ)) / (2 * (1 : ℝ)) - 1 = 0
+    norm_num [Finset.sum_const, Finset.card_univ, Fintype.card_bool]
+  have hzq : (fun p : Bool → ℝ => fun k : Bool => (∑ s, p s) / (2 * p k) - 1)
+      (fun _ : Bool => (2 : ℝ)) = 0 := by
+    funext k
+    show (∑ _s : Bool, (2 : ℝ)) / (2 * (2 : ℝ)) - 1 = 0
+    norm_num [Finset.sum_const, Finset.card_univ, Fintype.card_bool]
+  exact unique_of_grossSub hgs hh (fun _ => one_pos) (fun _ => by norm_num) hzp hzq
+
+/-- NEGATIVE (Stage 842): the same two goods with identically zero excess
+demand, dropping the single named hypothesis `hgs` (strict gross
+substitutes), while `hh` (homogeneity), positivity of both price vectors
+and both equilibrium equations still hold. The headline conclusion is then
+false: `p = (1, 1)` and `q = (1, 2)` are both equilibria but are not
+proportional. -/
+theorem unique_of_grossSub_NEGATIVE :
+    Homog (fun _p : Bool → ℝ => fun _k : Bool => (0 : ℝ)) ∧
+    (∀ s : Bool, 0 < (fun _ : Bool => (1 : ℝ)) s) ∧
+    (∀ s : Bool, 0 < (fun b : Bool => if b then (2 : ℝ) else 1) s) ∧
+    (fun _p : Bool → ℝ => fun _k : Bool => (0 : ℝ)) (fun _ : Bool => (1 : ℝ)) = 0 ∧
+    (fun _p : Bool → ℝ => fun _k : Bool => (0 : ℝ))
+      (fun b : Bool => if b then (2 : ℝ) else 1) = 0 ∧
+    ¬ ∃ t : ℝ, 0 < t ∧ (fun b : Bool => if b then (2 : ℝ) else 1)
+        = t • (fun _ : Bool => (1 : ℝ)) := by
+  refine ⟨fun p _hp t _ht => rfl, fun _ => one_pos, fun s => ?_, rfl, rfl, ?_⟩
+  · cases s
+    · norm_num
+    · norm_num
+  · rintro ⟨t, _ht, heq⟩
+    have h1 := congrFun heq false
+    have h2 := congrFun heq true
+    simp only [Pi.smul_apply, smul_eq_mul, mul_one] at h1 h2
+    norm_num at h1 h2
+    linarith
+
+#print axioms GrossSubstitutes.unique_of_grossSub_witness
+#print axioms GrossSubstitutes.unique_of_grossSub_NEGATIVE
+
 end GrossSubstitutes
 
 #print axioms GrossSubstitutes.unique_of_grossSub

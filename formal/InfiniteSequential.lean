@@ -59,7 +59,98 @@ theorem infinite_sequential (E : ℕ → SeqEconomy I J D G) (hθ : ∀ k, (E k)
   refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hβ0 k)
   exact (hx k i).2.2 (x' k) (hx'0 k) (fun d => (hθ k).symm ▸ hx'b k d)
 
+
+/-- Concrete one-household, one-enterprise, one-date, one-good sequential economy
+used by the Stage 843 witness and NEGATIVE: constant utility `1 / 2`, unit
+endowment, full ownership, zero production only, no capital calls. -/
+def witnessSeqEconomy : SeqEconomy Unit Unit Unit Unit where
+  U := fun _ _ => 1 / 2
+  U_cont := fun _ => continuous_const
+  U_qc := fun _ r x hx _y _hy _a _b _ha _hb _hab => ⟨Set.mem_univ _, hx.2⟩
+  ω := fun _ _ => 1
+  ω_pos := fun _ _ => by norm_num
+  θ := fun _ _ => 1
+  θ_nonneg := fun _ _ => by norm_num
+  θ_sum := fun _ => by simp
+  Y := fun _ => {(0 : Unit × Unit → ℝ)}
+  Y_compact := fun _ => isCompact_singleton
+  Y_convex := fun _ => convex_singleton _
+  Y_zero := fun _ => rfl
+  M := 1
+  M_nonneg := by norm_num
+  c := fun _ _ => 0
+  Y_call := fun _ y hy _ => by
+    rw [Set.mem_singleton_iff.1 hy]
+    norm_num
+  funded := fun _ _ => by simp
+
+/-- Witness (Stage 843): `infinite_sequential` applied by name to the constant
+sequence of `witnessSeqEconomy` economies with discount factor `β = 1 / 2`
+(and utility bound `B = 1`), exporting the full infinite-horizon equilibrium
+conclusion. -/
+theorem infinite_sequential_witness :
+    ∃ p : ℕ → Unit × Unit → ℝ, ∃ x : ℕ → Unit → Unit × Unit → ℝ,
+      ∃ y : ℕ → Unit → Unit × Unit → ℝ,
+      (∀ k, p k ∈ Pset Unit Unit) ∧
+      (∀ k j, y k j ∈ witnessSeqEconomy.Y j ∧
+        ∀ y' ∈ witnessSeqEconomy.Y j, val (p k) y' ≤ val (p k) (y k j)) ∧
+      (∀ k s, ∑ i, x k i s ≤ ∑ i, witnessSeqEconomy.ω i s + ∑ j, y k j s) ∧
+      (∀ k i, (∀ s, 0 ≤ x k i s) ∧
+        ∀ d, vd (p k) d (x k i) ≤ vd (p k) d (witnessSeqEconomy.ω i) +
+          ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) ∧
+      (∀ k i d, 0 < vd (p k) d (witnessSeqEconomy.ω i) +
+        ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) ∧
+      (∀ i, Summable (fun k => (1 / 2 : ℝ) ^ k * witnessSeqEconomy.U i (x k i)) ∧
+        ∀ x' : ℕ → Unit × Unit → ℝ, (∀ k s, 0 ≤ x' k s) →
+          (∀ k d, vd (p k) d (x' k) ≤ vd (p k) d (witnessSeqEconomy.ω i) +
+            ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) →
+          ∑' k, (1 / 2 : ℝ) ^ k * witnessSeqEconomy.U i (x' k) ≤
+            ∑' k, (1 / 2 : ℝ) ^ k * witnessSeqEconomy.U i (x k i)) := by
+  refine infinite_sequential (fun _ => witnessSeqEconomy) (fun _ => rfl) ?_
+    (by norm_num) (by norm_num) ?_
+  · intro _k _i _x _x' h _t _ht0 _ht1
+    exact absurd h (lt_irrefl (1 / 2 : ℝ))
+  · intro _k _i _x
+    refine ⟨?_, ?_⟩
+    · show (0 : ℝ) ≤ 1 / 2
+      norm_num
+    · show (1 / 2 : ℝ) ≤ 1
+      norm_num
+
+/-- NEGATIVE (Stage 843): the same constant sequence of `witnessSeqEconomy`
+economies with discount factor `β = 1`, dropping the single named hypothesis
+`hβ1` (`β < 1`; `hθ`, `hss`, `hβ0` and `hU` with `B = 1` still hold). The
+headline conclusion is then false: utility is constantly `1 / 2`, so the
+required summability of `fun k => (1 : ℝ) ^ k * (1 / 2)` fails. -/
+theorem infinite_sequential_NEGATIVE :
+    ¬ ∃ p : ℕ → Unit × Unit → ℝ, ∃ x : ℕ → Unit → Unit × Unit → ℝ,
+      ∃ y : ℕ → Unit → Unit × Unit → ℝ,
+      (∀ k, p k ∈ Pset Unit Unit) ∧
+      (∀ k j, y k j ∈ witnessSeqEconomy.Y j ∧
+        ∀ y' ∈ witnessSeqEconomy.Y j, val (p k) y' ≤ val (p k) (y k j)) ∧
+      (∀ k s, ∑ i, x k i s ≤ ∑ i, witnessSeqEconomy.ω i s + ∑ j, y k j s) ∧
+      (∀ k i, (∀ s, 0 ≤ x k i s) ∧
+        ∀ d, vd (p k) d (x k i) ≤ vd (p k) d (witnessSeqEconomy.ω i) +
+          ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) ∧
+      (∀ k i d, 0 < vd (p k) d (witnessSeqEconomy.ω i) +
+        ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) ∧
+      (∀ i, Summable (fun k => (1 : ℝ) ^ k * witnessSeqEconomy.U i (x k i)) ∧
+        ∀ x' : ℕ → Unit × Unit → ℝ, (∀ k s, 0 ≤ x' k s) →
+          (∀ k d, vd (p k) d (x' k) ≤ vd (p k) d (witnessSeqEconomy.ω i) +
+            ∑ j, witnessSeqEconomy.θ i j * vd (p k) d (y k j)) →
+          ∑' k, (1 : ℝ) ^ k * witnessSeqEconomy.U i (x' k) ≤
+            ∑' k, (1 : ℝ) ^ k * witnessSeqEconomy.U i (x k i)) := by
+  rintro ⟨_p, _x, _y, _hp, _hy, _hf, _hx, _hsolv, hlast⟩
+  have hsum := (hlast ()).1
+  simp only [one_pow, one_mul] at hsum
+  have hconst : Summable (fun _ : ℕ => (1 / 2 : ℝ)) := hsum
+  have hlim := hconst.tendsto_atTop_zero
+  have heq : (1 / 2 : ℝ) = 0 := tendsto_nhds_unique tendsto_const_nhds hlim
+  norm_num at heq
+
 end InfiniteSequential
 
 #print axioms InfiniteSequential.summable_disc
 #print axioms InfiniteSequential.infinite_sequential
+#print axioms InfiniteSequential.infinite_sequential_witness
+#print axioms InfiniteSequential.infinite_sequential_NEGATIVE

@@ -920,6 +920,47 @@ theorem optimal_stationary_policy_unbounded_R (S : ShockR R p ρ) (hβ0 : 0 < β
     hτA, hstat, hconv,
     fun _ hτ W0 _ hU => policy_optimal_all_R S hβ0 hβ1 hS hτ W0 hU⟩
 
+/-- Witness (Stage 850): `optimal_stationary_policy_unbounded_R` applied by
+name at shock bound `R = 4`, discount `β = 1 / 2`, and the single certain
+shock `p = fun _ : Unit => 1`, `ρ = fun _ : Unit => 4`, exporting the full
+package: a strictly increasing value function on `(0, 4]` and an undominated
+stationary optimal policy beating every well-posed history-dependent policy. -/
+theorem optimal_stationary_policy_unbounded_R_witness :
+    ∃ (V : XR 4 → ℝ) (τstar : List Unit → ℝ → ℝ),
+      (∀ W₁ W₂ : XR 4, W₁.1 < W₂.1 → V W₁ < V W₂) ∧
+      AdmUndom 4 τstar ∧
+      (∀ h₁ h₂ W, τstar h₁ W = τstar h₂ W) ∧
+      (∀ W0 : XR 4, Tendsto (fun n => JL (1 / 2) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (4 : ℝ)) n τstar W0.1) atTop (𝓝 (V W0))) ∧
+      (∀ (τ : List Unit → ℝ → ℝ), AdmAll 4 τ → ∀ (W0 : XR 4) {U : ℝ},
+        Tendsto (fun n => JL (1 / 2) (fun _ : Unit => (1 : ℝ))
+            (fun _ : Unit => (4 : ℝ)) n τ W0.1) atTop (𝓝 U) → U ≤ V W0) := by
+  have hS : ShockR 4 (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (4 : ℝ)) :=
+    ⟨by norm_num, fun _ => by norm_num, by simp, fun _ => by norm_num,
+      fun _ => by norm_num⟩
+  exact optimal_stationary_policy_unbounded_R (β := (1 / 2 : ℝ)) hS
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE (Stage 850): same model (`R = 4`, certain shock `ρ = 4`), dropping
+the single named hypothesis `hz : (1 - κ) * W < 2` of `next_mem_all` /
+`bell_all_R` by taking wealth `W = 4` and rate `κ = 1 / 4`, so
+`(1 - κ) * W = 3`. The other hypotheses still hold (`W ∈ Ioc 0 4`,
+`κ ∈ Ioo 0 1`), but the next-wealth conclusion fails:
+`g 4 (1 / 4) = 3 * (2 - 3) = -3`, so `ρ * g 4 (1 / 4) = -12 ∉ Ioc 0 4`
+(the ill-posed region of Stage 762). -/
+theorem next_mem_all_NEGATIVE :
+    (4 : ℝ) ∈ Ioc (0 : ℝ) 4 ∧ (1 / 4 : ℝ) ∈ Ioo (0 : ℝ) 1 ∧
+    ¬ (1 - (1 / 4 : ℝ)) * 4 < 2 ∧
+    ¬ (fun _ : Unit => (4 : ℝ)) () * g 4 (1 / 4) ∈ Ioc (0 : ℝ) 4 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  intro h
+  obtain ⟨h1, -⟩ := h
+  have hg : g 4 (1 / 4) = -3 := by
+    unfold g
+    norm_num
+  rw [hg] at h1
+  norm_num at h1
+
 end LogShockUnboundedR
 
 end
@@ -932,3 +973,5 @@ end
 #print axioms LogShockUnboundedR.policy_optimal_all_R
 #print axioms LogShockUnboundedR.greedy_value_R
 #print axioms LogShockUnboundedR.optimal_stationary_policy_unbounded_R
+#print axioms LogShockUnboundedR.optimal_stationary_policy_unbounded_R_witness
+#print axioms LogShockUnboundedR.next_mem_all_NEGATIVE

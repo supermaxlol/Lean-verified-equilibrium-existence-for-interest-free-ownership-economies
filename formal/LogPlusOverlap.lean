@@ -709,6 +709,7 @@ theorem tangent_witness :
       (continuous_const.add (continuous_id.max continuous_const)).log
         (fun w : ℝ => ne_of_gt (by
           have hmax : (0 : ℝ) ≤ max w 0 := le_max_right w 0
+          show (0 : ℝ) < 1 + max w 0
           linarith))
     conc := by
       refine ⟨convex_Ici 0, fun x hx y hy a b ha hb hab => ?_⟩
@@ -740,10 +741,9 @@ theorem tangent_witness :
         rw [max_eq_left (mem_Ioi.1 ht).le]
       have h1 : HasDerivAt (fun t : ℝ => 1 + t) 1 w := by
         simpa using (hasDerivAt_id w).const_add (1 : ℝ)
-      have h2 := (Real.hasDerivAt_log
-        (ne_of_gt (show (0 : ℝ) < 1 + w by linarith))).comp w h1
       have hd : HasDerivAt (fun t : ℝ => Real.log (1 + t)) ((1 + w)⁻¹) w := by
-        simpa using h2
+        simpa [one_div] using
+          h1.log (ne_of_gt (show (0 : ℝ) < 1 + w by linarith))
       exact hd.congr_of_eventuallyEq hev
     dnn := fun w hw => inv_nonneg.2 (by linarith)
     dle := fun w hw =>
@@ -755,6 +755,7 @@ theorem tangent_witness :
       (continuous_const.add continuous_id).continuousOn.inv₀
         (fun w hw => ne_of_gt (by
           have hw0 : (0 : ℝ) < w := mem_Ioi.1 hw
+          show (0 : ℝ) < 1 + w
           linarith)) }
   exact tangent (g := fun w : ℝ => Real.log (1 + max w 0))
     (g' := fun w : ℝ => (1 + w)⁻¹) (B := (1 : ℝ)) hb

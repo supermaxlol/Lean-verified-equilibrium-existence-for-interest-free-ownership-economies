@@ -210,17 +210,17 @@ theorem loop_unique_neg_hpos_drop_NEGATIVE :
       by_cases hy0 : y = 0
       · subst hy0
         norm_num
-      · rw [if_pos rfl, if_neg hy0]
+      · rw [ite_eq_left rfl, ite_eq_right hy0]
         simp only [zero_mul, one_mul]
         exact hy.1
     · have hy0 : y ≠ 0 := by
         rintro rfl
         exact hx0 (le_antisymm hxy hx.1)
-      rw [if_neg hx0, if_neg hy0]
+      rw [ite_eq_right hx0, ite_eq_right hy0]
       simp only [one_mul]
       exact hxy
   · have h0 := hpos 0 ⟨le_rfl, by norm_num [Fin.sum_univ_one]⟩
-    rw [if_pos rfl] at h0
+    rw [ite_eq_left rfl] at h0
     exact lt_irrefl 0 h0
   · have hk : kap (1 : ℝ) (-1) 0 = 0 := by
       unfold kap
@@ -229,7 +229,7 @@ theorem loop_unique_neg_hpos_drop_NEGATIVE :
     unfold agg
     rw [Fin.sum_univ_one]
     show sr (-1 : ℝ) 1 (if (0 : ℝ) = 0 then (0 : ℝ) else 1) * 1 = 0
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold sr
     rw [hk]
     norm_num
@@ -239,7 +239,7 @@ theorem loop_unique_neg_hpos_drop_NEGATIVE :
     unfold agg
     rw [Fin.sum_univ_one]
     show sr (-1 : ℝ) 1 (if (1 / 2 : ℝ) = 0 then (0 : ℝ) else 1) * 1 = 1 / 2
-    rw [if_neg (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+    rw [ite_eq_right (by norm_num : (1 / 2 : ℝ) ≠ 0)]
     unfold sr
     rw [hk]
     norm_num

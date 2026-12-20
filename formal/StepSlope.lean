@@ -168,12 +168,12 @@ and `step_unique` applied by name gives that any two steps
 coincide, showing its hypotheses are satisfiable with a falling
 ratio. -/
 theorem step_unique_witness :
-    (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h (2 / 3 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (2 / 3 : ℝ)) ∧
-      ∀ (A B : ℝ), (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h A) (fun _ : Fin 1 => (2 : ℝ)) h = A) →
-        (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h B) (fun _ : Fin 1 => (2 : ℝ)) h = B) → A = B := by
+    (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h (2 / 3 : ℝ)) ((fun _ : Fin 1 => (2 : ℝ)) h) = (2 / 3 : ℝ)) ∧
+      ∀ (A B : ℝ), (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h A) ((fun _ : Fin 1 => (2 : ℝ)) h) = A) →
+        (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (1 : ℝ) - A / 2) h B) ((fun _ : Fin 1 => (2 : ℝ)) h) = B) → A = B := by
   refine ⟨by norm_num [savr, Fin.sum_univ_one], ?_⟩
   intro A B hA hB
   refine step_unique (γ := fun _ : Fin 1 => (1 : ℝ))
@@ -201,21 +201,21 @@ theorem step_unique_without_slope_bound_NEGATIVE :
           (fun _ : Fin 1 => (2 : ℝ)) h * (B - A)) ∧
       ¬ (∑ h : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) h /
           (1 + (fun _ : Fin 1 => (1 : ℝ)) h) < 1) ∧
-      ¬ (∀ (A B : ℝ), (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h A) (fun _ : Fin 1 => (2 : ℝ)) h = A) →
-        (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h B) (fun _ : Fin 1 => (2 : ℝ)) h = B) → A = B) := by
+      ¬ (∀ (A B : ℝ), (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h A) ((fun _ : Fin 1 => (2 : ℝ)) h) = A) →
+        (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h B) ((fun _ : Fin 1 => (2 : ℝ)) h) = B) → A = B) := by
   refine ⟨fun _ => by norm_num, fun _ => by norm_num, ?_,
     by norm_num [Fin.sum_univ_one], ?_⟩
   · intro h A B hAB
     show (2 - 2 * A : ℝ) - (2 - 2 * B) ≤ (2 : ℝ) * (B - A)
     linarith
   · intro huniq
-    have h1 : (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 4 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (1 / 4 : ℝ)) := by
+    have h1 : (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 4 : ℝ)) ((fun _ : Fin 1 => (2 : ℝ)) h) = (1 / 4 : ℝ)) := by
       norm_num [savr, Fin.sum_univ_one]
-    have h2 : (∑ h : Fin 1, savr (fun _ : Fin 1 => (1 : ℝ)) h
-        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) h = (1 / 2 : ℝ)) := by
+    have h2 : (∑ h : Fin 1, savr ((fun _ : Fin 1 => (1 : ℝ)) h)
+        ((fun (_ : Fin 1) (A : ℝ) => (2 : ℝ) - 2 * A) h (1 / 2 : ℝ)) ((fun _ : Fin 1 => (2 : ℝ)) h) = (1 / 2 : ℝ)) := by
       norm_num [savr, Fin.sum_univ_one]
     have hEq := huniq (1 / 4 : ℝ) (1 / 2 : ℝ) h1 h2
     norm_num at hEq

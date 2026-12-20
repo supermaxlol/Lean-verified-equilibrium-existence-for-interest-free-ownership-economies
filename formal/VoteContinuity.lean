@@ -167,21 +167,22 @@ applied by name. -/
 theorem foreseen_equilibrium_witness :
     ∃ fav : Fin 1 → ℝ → ℝ, (∀ h τ, fav h τ ∈ Set.Icc (0 : ℝ) 1) ∧
       ∃ τ ∈ Set.Icc (0 : ℝ) 1,
-        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
-          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 ∧
-        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
-          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 := by
-  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ s = 1 := by
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0 ∧
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0 := by
+  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ s = 1 := by
     intro h τ s
     fin_cases s
     norm_num [c, Rt, BeliefGrowth.W, BeliefGrowth.P, SpannedPortfolio.pay,
       Fin.sum_univ_one]
-  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 = 1 := by
+  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0 = 1 := by
     intro h τ
     simp [v, hc]
   refine foreseen_equilibrium (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (1 : ℝ)))
-    (S := fun _ => 1) (π := fun _ _ => 1) (j0 := 0)
-    (D0 := fun _ => 1) (D1 := fun _ => 2) (fun s j => continuous_const)
+    (S := fun _ : Fin 1 => (1 : ℝ)) (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (j0 := (0 : Fin 1)) (D0 := fun _ : Fin 1 => (1 : ℝ))
+    (D1 := fun _ : Fin 1 => (2 : ℝ)) (fun s j => continuous_const)
     (fun τ => by simp) (fun h s => one_pos) ?_ ?_ ?_ ⟨0, by norm_num⟩
   · intro h τ s
     fin_cases s
@@ -202,23 +203,23 @@ fails by the single-holder weight argument above. -/
 theorem foreseen_equilibrium_hvpos_drop_NEGATIVE :
     (∀ s j, Continuous fun τ => (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) τ s j) ∧
       (∀ τ, IsUnit ((fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) τ).det) ∧
-      (∀ h s, 0 < (fun _ _ => (1 : ℝ)) h s) ∧
-      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ => 1) (π := fun _ _ => 1) 0 (fun _ => (-1 : ℝ)) h τ s) ∧
-      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ => 1) (π := fun _ _ => 1) 0 (fun _ => (-2 : ℝ)) h τ s) ∧
+      (∀ h s, 0 < (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h s) ∧
+      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ : Fin 1 => (1 : ℝ)) (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) 0 (fun _ => (-1 : ℝ)) h τ s) ∧
+      (∀ h τ s, 0 < inc (Rm := (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ))) (X0 := (fun _ => (-1 : ℝ))) (S := fun _ : Fin 1 => (1 : ℝ)) (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) 0 (fun _ => (-2 : ℝ)) h τ s) ∧
       (∃ s, (fun _ => (-1 : ℝ)) s ≠ (fun _ => (-2 : ℝ)) s) ∧
-      ¬ (∀ h τ, 0 < v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0) ∧
+      ¬ (∀ h τ, 0 < v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0) ∧
       ¬ (∃ fav : Fin 1 → ℝ → ℝ, (∀ h τ, fav h τ ∈ Set.Icc (0 : ℝ) 1) ∧
       ∃ τ ∈ Set.Icc (0 : ℝ) 1,
-        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
-          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 ∧
-        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0
-          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0) := by
-  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ s = -1 := by
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => fav h τ ≤ τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0 ∧
+        ∑ h, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0
+          ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => τ ≤ fav h τ), v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0) := by
+  have hc : ∀ h τ s, c (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ s = -1 := by
     intro h τ s
     fin_cases s
     norm_num [c, Rt, BeliefGrowth.W, BeliefGrowth.P, SpannedPortfolio.pay,
       Fin.sum_univ_one]
-  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ => 1) (fun _ _ => 1) h τ 0 = -1 := by
+  have hv : ∀ h τ, v (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun _ => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h τ 0 = -1 := by
     intro h τ
     simp [v, hc]
   refine ⟨fun s j => continuous_const, fun τ => by simp,

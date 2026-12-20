@@ -632,6 +632,233 @@ theorem owner_solvent_each_date (p : D × G → ℝ) (hp : p ∈ Pset D G) (y : 
 
 end SeqEconomy
 
+/-- Witness (Stage 840): `sequential_equilibrium` applied by name to the
+concrete sequential economy with two households, two enterprises, two dates
+and one good per date: tastes `U i x = x (0, ()) + (i + 1) * x (1, ())`,
+endowments `ω i s = i + s.1 + 2`, every household owns half of each
+enterprise, each production set is inaction `{0}`, and the capital-call
+bound is `c = 1`, which is funded since `∑ j, θ i j * c j s = 1 < ω i s`.
+The semi-strict quasi-concavity hypothesis `hss` is discharged for these
+linear tastes, and the full headline conclusion is stated for this
+economy. -/
+theorem sequential_equilibrium_witness :
+    ∃ E : SeqEconomy (Fin 2) (Fin 2) (Fin 2) Unit,
+      E.U = (fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())) ∧
+      E.ω = (fun i : Fin 2 => fun s : Fin 2 × Unit =>
+        (i.val : ℝ) + (s.1.val : ℝ) + 2) ∧
+      E.θ = (fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)) ∧
+      E.Y = (fun _j : Fin 2 => ({0} : Set (Fin 2 × Unit → ℝ))) ∧
+      E.c = (fun _j : Fin 2 => fun _s : Fin 2 × Unit => (1 : ℝ)) ∧
+      (∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ), E.U i x < E.U i x' →
+        ∀ t : ℝ, 0 < t → t < 1 → E.U i x < E.U i ((1 - t) • x + t • x')) ∧
+      ∃ p ∈ Pset (Fin 2) Unit, ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        (∀ j, y j ∈ E.Y j ∧ ∀ y' ∈ E.Y j, val p y' ≤ val p (y j)) ∧
+        (∀ i, (∀ s, 0 ≤ x i s) ∧
+          (∀ d, vd p d (x i) ≤ vd p d (E.ω i) + ∑ j, E.θ i j * vd p d (y j)) ∧
+          ∀ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) →
+            (∀ d, vd p d x' ≤ vd p d (E.ω i) + ∑ j, E.θ i j * vd p d (y j)) →
+            E.U i x' ≤ E.U i (x i)) ∧
+        ∀ s, ∑ i, x i s ≤ ∑ i, E.ω i s + ∑ j, y j s := by
+  have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ()) := by
+    intro i x x' h t ht0 _ht1
+    have hlin : ((1 - t) • x + t • x') (0, ())
+          + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())
+        = (1 - t) * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+          + t * (x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hlin]
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  let E : SeqEconomy (Fin 2) (Fin 2) (Fin 2) Unit := {
+    U := fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+    U_cont := by intro i; continuity
+    U_qc := by
+      intro i c x hx y hy a b ha hb hab
+      have hlin : (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+          = a * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+            + b * (y (0, ()) + ((i.val : ℝ) + 1) * y (1, ())) := by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        ring
+      refine ⟨trivial, ?_⟩
+      show c ≤ (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+      rw [hlin]
+      have hx2 : c ≤ x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()) := hx.2
+      have hy2 : c ≤ y (0, ()) + ((i.val : ℝ) + 1) * y (1, ()) := hy.2
+      have h1 := mul_le_mul_of_nonneg_left hx2 ha
+      have h2 := mul_le_mul_of_nonneg_left hy2 hb
+      have hc : c = a * c + b * c := by rw [← add_mul, hab, one_mul]
+      linarith
+    ω := fun i : Fin 2 => fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2
+    ω_pos := by
+      intro i s
+      have h1 : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (s.1.val : ℝ) := Nat.cast_nonneg _
+      show (0 : ℝ) < (i.val : ℝ) + (s.1.val : ℝ) + 2
+      linarith
+    θ := fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)
+    θ_nonneg := by intro i j; norm_num
+    θ_sum := by intro j; norm_num [Fin.sum_univ_two]
+    Y := fun _j : Fin 2 => ({0} : Set (Fin 2 × Unit → ℝ))
+    Y_compact := fun _j => isCompact_singleton
+    Y_convex := fun _j => convex_singleton 0
+    Y_zero := fun _j => Set.mem_singleton 0
+    M := 4
+    M_nonneg := by norm_num
+    c := fun _j : Fin 2 => fun _s : Fin 2 × Unit => (1 : ℝ)
+    Y_call := by
+      intro j y hy s
+      rw [Set.mem_singleton_iff] at hy
+      subst hy
+      simp
+    funded := by
+      intro i s
+      show (∑ _j : Fin 2, (1 / 2 : ℝ) * 1) < (i.val : ℝ) + (s.1.val : ℝ) + 2
+      rw [Fin.sum_univ_two]
+      have h1 : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (s.1.val : ℝ) := Nat.cast_nonneg _
+      norm_num
+      linarith
+  }
+  exact ⟨E, rfl, rfl, rfl, rfl, rfl, hss, SeqEconomy.sequential_equilibrium E hss⟩
+
+/-- NEGATIVE (Stage 840): the same tastes, endowments and ownership shares
+as the witness, but each enterprise's production set is the segment from
+inaction to the plan that calls `100` at date `0` and pays `1000` at date
+`1`, with capital-call bound `c = 100`. Every field still holds except the
+single named field `funded`: `∑ j, θ 0 j * c j (0, ()) = 100` is not below
+`ω 0 (0, ()) = 2`. Prices are forced to `1` at each date (one good per
+date), so each enterprise maximises value only at the full plan, each
+owner's date-`0` wealth is `2 - 100 < 0`, and no consumption satisfies the
+date-`0` budget: the full headline conclusion is false. -/
+theorem sequential_equilibrium_NEGATIVE :
+    IsCompact (convexHull ℝ
+      ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+        : Set (Fin 2 × Unit → ℝ))) ∧
+    Convex ℝ (convexHull ℝ
+      ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+        : Set (Fin 2 × Unit → ℝ))) ∧
+    (0 : Fin 2 × Unit → ℝ) ∈ convexHull ℝ
+      ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+        : Set (Fin 2 × Unit → ℝ)) ∧
+    (∀ (j : Fin 2) (y : Fin 2 × Unit → ℝ),
+      y ∈ convexHull ℝ
+        ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+          : Set (Fin 2 × Unit → ℝ)) →
+      ∀ s, -(100 : ℝ) ≤ y s) ∧
+    ¬ (∑ _j : Fin 2, (1 / 2 : ℝ) * 100) < (2 : ℝ) ∧
+    (∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())) ∧
+    ¬ ∃ p ∈ Pset (Fin 2) Unit, ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        (∀ j, y j ∈ convexHull ℝ
+            ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+              : Set (Fin 2 × Unit → ℝ)) ∧
+          ∀ y' ∈ convexHull ℝ
+              ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+                : Set (Fin 2 × Unit → ℝ)), val p y' ≤ val p (y j)) ∧
+        (∀ i, (∀ s, 0 ≤ x i s) ∧
+          (∀ d, vd p d (x i)
+            ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+              + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) ∧
+          ∀ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) →
+            (∀ d, vd p d x'
+              ≤ vd p d (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+                + ∑ j, (1 / 2 : ℝ) * vd p d (y j)) →
+            x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
+              ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
+        ∀ s, ∑ i, x i s
+          ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y j s := by
+  have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ()) := by
+    intro i x x' h t ht0 _ht1
+    have hlin : ((1 - t) • x + t • x') (0, ())
+          + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())
+        = (1 - t) * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+          + t * (x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hlin]
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  refine ⟨(Set.toFinite _).isCompact_convexHull, convex_convexHull ℝ _,
+    subset_convexHull ℝ _ (by simp), ?_, by norm_num [Fin.sum_univ_two], hss, ?_⟩
+  · intro _j y hy s
+    rw [convexHull_pair] at hy
+    obtain ⟨a, b, ha, hb, hab, rfl⟩ := hy
+    have hb1 : b ≤ 1 := by linarith
+    show -(100 : ℝ) ≤ (a • (0 : Fin 2 × Unit → ℝ)
+      + b • (fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000)) s
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, mul_zero, zero_add]
+    split_ifs
+    · nlinarith
+    · nlinarith
+  · rintro ⟨p, hp, x, y, hy, hx, _hf⟩
+    have hp1 : ∀ d : Fin 2, p (d, ()) = 1 := by
+      intro d
+      have h := (hp d).2
+      simpa [block] using h
+    have hvd : ∀ (d : Fin 2) (z : Fin 2 × Unit → ℝ), vd p d z = z (d, ()) := by
+      intro d z
+      simp [vd, hp1 d]
+    have hplan : (fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000)
+        ∈ convexHull ℝ
+          ({0, fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000}
+            : Set (Fin 2 × Unit → ℝ)) :=
+      subset_convexHull ℝ _ (by simp)
+    have hvalplan : val p (fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000)
+        = 900 := by
+      have hps : ∀ s : Fin 2 × Unit, p s = 1 := by
+        rintro ⟨d, g⟩
+        cases g
+        exact hp1 d
+      simp only [MaximumTheorem.val, hps, one_mul]
+      rw [Fintype.sum_prod_type]
+      norm_num [Fin.sum_univ_two, Fintype.sum_unit]
+    have hyj : ∀ j : Fin 2, y j
+        = (fun s : Fin 2 × Unit => if s.1 = 0 then (-100 : ℝ) else 1000) := by
+      intro j
+      have hmem := (hy j).1
+      rw [convexHull_pair] at hmem
+      obtain ⟨a, b, ha, hb, hab, hyeq⟩ := hmem
+      have hmax := (hy j).2 _ hplan
+      rw [hvalplan, ← hyeq, MaximumTheorem.val_lin] at hmax
+      have hval0 : val p (0 : Fin 2 × Unit → ℝ) = 0 := by simp [MaximumTheorem.val]
+      rw [hval0, hvalplan] at hmax
+      have hb1 : b = 1 := by linarith
+      have ha0 : a = 0 := by linarith
+      rw [← hyeq, ha0, hb1]
+      simp
+    have hbud := (hx 0).2.1 0
+    rw [hvd, hvd] at hbud
+    have hsum : (∑ j : Fin 2, (1 / 2 : ℝ) * vd p 0 (y j)) = -100 := by
+      rw [Fin.sum_univ_two, hyj 0, hyj 1, hvd, hvd]
+      norm_num
+    rw [hsum] at hbud
+    have hx0 := (hx 0).1 (0, ())
+    norm_num at hbud
+    linarith
+
+#print axioms SequentialEconomy.sequential_equilibrium_witness
+#print axioms SequentialEconomy.sequential_equilibrium_NEGATIVE
+
 end SequentialEconomy
 
 #print axioms SequentialEconomy.joint_gnd

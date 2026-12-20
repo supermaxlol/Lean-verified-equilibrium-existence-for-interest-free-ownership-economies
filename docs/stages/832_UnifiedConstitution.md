@@ -1,8 +1,8 @@
 # Stage 832 — UnifiedConstitution (830 and 831 in one theorem, with the cash yield and the foreign share derived)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded. The separate capstone witness module referenced below is labelled PARTIAL; that mismatch is flagged, not resolved by upgrading either label)
 
-File: [`formal/UnifiedConstitution.lean`](../../formal/UnifiedConstitution.lean) (1 theorem; imports JointConstitution, EnergyConstitution). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/UnifiedConstitution.lean`](../../formal/UnifiedConstitution.lean) (3 theorems; imports JointConstitution, EnergyConstitution). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -43,3 +43,7 @@ a reserve `T > 0`, the every-path payment criterion (829).
 - No model derives its primitives; nothing here shows that the arrangement works as a real institution.
 
 Capstone witness/NEGATIVE pair: `formal/Witness832.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.
+
+## Witness and NEGATIVE (backfill)
+
+The formal file itself carried no witness/NEGATIVE pair (the pair above lives in the separate `formal/Witness832.lean` module), so an in-file pair was added at the same concrete primitives. `unified_constitution_witness` applies `unified_constitution` by name at two households (patiences `![1 / 2, 3 / 4]`, wealth `![4, 4]`, other income `![1 / 4, 1 / 4]`), evidence functions `σ / 4` and `σ / 2`, production `g = 1`, `A = 2`, `c = 1`, seller patience `1 / 4`, energy capacities `![1, 1]`, values `![3, 2]`, budget `1`, reference allocation `![1, 0]`, `δb = 1`, `K0 = 2`, `Q = 2`, depreciation path constantly `1 / 2`, `Lmax = 1`, `T = 1`, discharging every named hypothesis and exporting the full headline conclusion. `unified_constitution_NEGATIVE` keeps the same primitives with `Q = 100`, dropping the single named hypothesis `hQz` (`Q ≤ (value v z - δb) * K0`); optimal energy value `y ≤ 3` forces `M = (y - 1) * 2 ≤ 4`, so no share `β ∈ [0, 1]` can satisfy `β * M = 100` and the least-share leg is false.

@@ -97,19 +97,20 @@ the named hypothesis `hσ : ∀ h, Antitone (σ h)`; both `A = 0` and
 /-- Non-vacuity witness: `fixed_unique` applied by name to constant
 saving `σ h A = 1/2`. -/
 theorem fixed_unique_witness :
-    (∀ h : Fin 1, Antitone ((fun _ _ => (1 / 2 : ℝ)) h)) ∧
-    (∑ h : Fin 1, (fun _ _ => (1 / 2 : ℝ)) h (1 / 2) = 1 / 2) ∧
+    (∀ h : Fin 1, Antitone ((fun (_ : Fin 1) (_ : ℝ) => (1 / 2 : ℝ)) h)) ∧
+    (∑ h : Fin 1, (fun (_ : Fin 1) (_ : ℝ) => (1 / 2 : ℝ)) h (1 / 2) = 1 / 2) ∧
     (1 / 2 : ℝ) = 1 / 2 :=
   ⟨fun _ => antitone_const, by rw [Fin.sum_univ_one],
-   fixed_unique (fun _ => antitone_const)
+   fixed_unique (Hh := Fin 1) (σ := fun (_ : Fin 1) (_ : ℝ) => (1 / 2 : ℝ))
+     (A := (1 / 2 : ℝ)) (B := (1 / 2 : ℝ)) (fun _ => antitone_const)
      (by rw [Fin.sum_univ_one]) (by rw [Fin.sum_univ_one])⟩
 
 /-- NEGATIVE: `σ h A = A`. Both fixed-point equations are retained,
 the named hypothesis `hσ` is dropped, and the two steps differ. -/
 theorem fixed_unique_hσ_drop_NEGATIVE :
-    ¬ (∀ h : Fin 1, Antitone ((fun _ A => A) h)) ∧
-    (∑ h : Fin 1, (fun _ A => A) h (0 : ℝ) = 0) ∧
-    (∑ h : Fin 1, (fun _ A => A) h (1 : ℝ) = 1) ∧
+    ¬ (∀ h : Fin 1, Antitone ((fun (_ : Fin 1) (A : ℝ) => A) h)) ∧
+    (∑ h : Fin 1, (fun (_ : Fin 1) (A : ℝ) => A) h (0 : ℝ) = 0) ∧
+    (∑ h : Fin 1, (fun (_ : Fin 1) (A : ℝ) => A) h (1 : ℝ) = 1) ∧
     (0 : ℝ) ≠ 1 :=
   ⟨fun hσ => by
      have h := hσ 0 (a := 0) (b := 1) zero_le_one

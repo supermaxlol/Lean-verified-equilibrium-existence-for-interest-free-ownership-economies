@@ -547,6 +547,28 @@ theorem integrated_risk_sharing_package (E : OwnershipEconomy I J F D G)
 
 end IntegratedLift
 
+/-- Witness (Stage 853): `no_unbacked_safe_payoff_above_min` applied by name on
+the single operating state `s = {true}` with constant revenue `X = 2` and
+promised floor `F = 3 > 2`: no default-free contract guarantees `3` in that
+state, and `min 3 2 < 3`. -/
+theorem no_unbacked_safe_payoff_above_min_witness :
+    (∀ φ : Bool → ℝ, IsDefaultFree {true} (fun _ : Bool => (2 : ℝ)) φ →
+      ¬ ∀ d ∈ ({true} : Finset Bool), (3 : ℝ) ≤ φ d) ∧
+    min (3 : ℝ) (2 : ℝ) < 3 :=
+  no_unbacked_safe_payoff_above_min {true} (fun _ : Bool => (2 : ℝ)) 3 true
+    (Finset.mem_singleton_self true) (by norm_num)
+
+/-- NEGATIVE (Stage 853): same single-state model (`s = {true}`, `X = 2`) with
+the named hypothesis `hlt : X d₀ < F` dropped by taking `F = 2`: the
+default-free contract `φ = 2` does guarantee the floor `2`, so the ceiling
+conclusion fails without `hlt`. -/
+theorem no_unbacked_safe_payoff_above_min_negative_drop_hlt :
+    ¬ (fun _ : Bool => (2 : ℝ)) true < 2 ∧
+    ∃ φ : Bool → ℝ, IsDefaultFree {true} (fun _ : Bool => (2 : ℝ)) φ ∧
+      ∀ d ∈ ({true} : Finset Bool), (2 : ℝ) ≤ φ d :=
+  ⟨by norm_num, fun _ : Bool => (2 : ℝ),
+    fun _ _ => ⟨by norm_num, le_rfl⟩, fun _ _ => le_rfl⟩
+
 end RiskSharingContracts
 
 #print axioms RiskSharingContracts.no_unbacked_safe_payoff_above_min
@@ -557,3 +579,5 @@ end RiskSharingContracts
 #print axioms RiskSharingContracts.reserve_floor_capacity_boundary
 #print axioms RiskSharingContracts.integrated_nonlinear_dominates_linear
 #print axioms RiskSharingContracts.integrated_risk_sharing_package
+#print axioms RiskSharingContracts.no_unbacked_safe_payoff_above_min_witness
+#print axioms RiskSharingContracts.no_unbacked_safe_payoff_above_min_negative_drop_hlt

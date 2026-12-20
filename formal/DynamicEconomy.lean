@@ -242,4 +242,182 @@ end Dynamic
 #print axioms DynamicEconomy.general_dynamic
 #print axioms DynamicEconomy.regime_change_ge
 
+/-- Witness (Stage 839): `general_dynamic` applied by name to the concrete
+economy with two households, two enterprises, two dates and one good per
+date: tastes `U i x = x (0, ()) + (i + 1) * x (1, ())`, endowments
+`ω i s = i + s.1 + 2`, every household owns half of each enterprise, and
+each production set is inaction `{0}`. The semi-strict quasi-concavity
+`hss` and non-satiation `hns` hypotheses are discharged for these linear
+tastes, and the full headline conclusion is stated for this economy. -/
+theorem general_dynamic_witness :
+    ∃ E : Economy (Fin 2) (Fin 2) (Fin 2 × Unit),
+      E.U = (fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())) ∧
+      E.ω = (fun i : Fin 2 => fun s : Fin 2 × Unit =>
+        (i.val : ℝ) + (s.1.val : ℝ) + 2) ∧
+      E.θ = (fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)) ∧
+      E.Y = (fun _j : Fin 2 => ({0} : Set (Fin 2 × Unit → ℝ))) ∧
+      (∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ), E.U i x < E.U i x' →
+        ∀ t : ℝ, 0 < t → t < 1 → E.U i x < E.U i ((1 - t) • x + t • x')) ∧
+      (∀ (i : Fin 2) (x : Fin 2 × Unit → ℝ), (∀ s, 0 ≤ x s) →
+        ∃ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) ∧ E.U i x < E.U i x') ∧
+      ∃ p ∈ priceSimplex (Fin 2 × Unit), ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        (∀ j, y j ∈ E.Y j ∧ ∀ y' ∈ E.Y j, val p y' ≤ val p (y j)) ∧
+        (∀ i, x i ∈ budgetU p (val p (E.ω i) + ∑ j, E.θ i j * val p (y j)) ∧
+          ∀ x' ∈ budgetU p (val p (E.ω i) + ∑ j, E.θ i j * val p (y j)),
+            E.U i x' ≤ E.U i (x i)) ∧
+        (∀ (d : Fin 2) (g : Unit), ∑ i, x i (d, g) ≤ ∑ i, E.ω i (d, g) + ∑ j, y j (d, g)) ∧
+        (∀ (d : Fin 2) (g : Unit),
+          p (d, g) * (∑ i, E.ω i (d, g) + ∑ j, y j (d, g) - ∑ i, x i (d, g)) = 0) ∧
+        (∀ (x' : Fin 2 → Fin 2 × Unit → ℝ) (y' : Fin 2 → Fin 2 × Unit → ℝ),
+          (∀ j, y' j ∈ E.Y j) → (∀ i s, 0 ≤ x' i s) →
+          (∀ s, ∑ i, x' i s ≤ ∑ i, E.ω i s + ∑ j, y' j s) →
+          (∀ i, E.U i (x i) ≤ E.U i (x' i)) → ∀ i, ¬ E.U i (x i) < E.U i (x' i)) ∧
+        (∀ i j, 0 ≤ E.θ i j * val p (y j)) ∧
+        (∑ i, ∑ j, E.θ i j * val p (y j) = ∑ j, val p (y j)) ∧
+        (∀ (d : Fin 2) (g : Unit),
+          (∃ i, E.U i (x i) < E.U i (x i + Pi.single (d, g) 1)) → 0 < p (d, g)) ∧
+        (∀ (d : Fin 2) (H F : Unit),
+          (∃ i, E.U i (x i) < E.U i (x i + Pi.single (d, H) 1)) →
+          (∃ i, E.U i (x i) < E.U i (x i + Pi.single (d, F) 1)) → 0 < p (d, F) / p (d, H)) ∧
+        (∀ (j : Fin 2) (e o : Fin 2 × Unit) (a cap : ℝ), E.Y j = line (use e o a) cap →
+          0 ≤ cap → (p e < a * p o → y j = cap • use e o a) ∧ (a * p o < p e → y j = 0)) := by
+  have hss : ∀ (i : Fin 2) (x x' : Fin 2 × Unit → ℝ),
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+        < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) →
+      ∀ t : ℝ, 0 < t → t < 1 →
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < ((1 - t) • x + t • x') (0, ())
+            + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ()) := by
+    intro i x x' h t ht0 _ht1
+    have hlin : ((1 - t) • x + t • x') (0, ())
+          + ((i.val : ℝ) + 1) * ((1 - t) • x + t • x') (1, ())
+        = (1 - t) * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+          + t * (x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hlin]
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  have hns : ∀ (i : Fin 2) (x : Fin 2 × Unit → ℝ), (∀ s, 0 ≤ x s) →
+      ∃ x' : Fin 2 × Unit → ℝ, (∀ s, 0 ≤ x' s) ∧
+        x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+          < x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ()) := by
+    intro i x hx
+    refine ⟨fun s => x s + 1, fun s => by linarith [hx s], ?_⟩
+    show x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+      < (x (0, ()) + 1) + ((i.val : ℝ) + 1) * (x (1, ()) + 1)
+    have hi : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+    linarith
+  let E : Economy (Fin 2) (Fin 2) (Fin 2 × Unit) := {
+    U := fun i : Fin 2 => fun x : Fin 2 × Unit → ℝ =>
+      x (0, ()) + ((i.val : ℝ) + 1) * x (1, ())
+    U_cont := by intro i; continuity
+    U_qc := by
+      intro i c x hx y hy a b ha hb hab
+      have hlin : (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+          = a * (x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()))
+            + b * (y (0, ()) + ((i.val : ℝ) + 1) * y (1, ())) := by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        ring
+      refine ⟨trivial, ?_⟩
+      show c ≤ (a • x + b • y) (0, ()) + ((i.val : ℝ) + 1) * (a • x + b • y) (1, ())
+      rw [hlin]
+      have hx2 : c ≤ x (0, ()) + ((i.val : ℝ) + 1) * x (1, ()) := hx.2
+      have hy2 : c ≤ y (0, ()) + ((i.val : ℝ) + 1) * y (1, ()) := hy.2
+      have h1 := mul_le_mul_of_nonneg_left hx2 ha
+      have h2 := mul_le_mul_of_nonneg_left hy2 hb
+      have hc : c = a * c + b * c := by rw [← add_mul, hab, one_mul]
+      linarith
+    ω := fun i : Fin 2 => fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2
+    ω_pos := by
+      intro i s
+      have h1 : (0 : ℝ) ≤ (i.val : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (s.1.val : ℝ) := Nat.cast_nonneg _
+      show (0 : ℝ) < (i.val : ℝ) + (s.1.val : ℝ) + 2
+      linarith
+    θ := fun _i : Fin 2 => fun _j : Fin 2 => (1 / 2 : ℝ)
+    θ_nonneg := by intro i j; norm_num
+    θ_sum := by intro j; norm_num [Fin.sum_univ_two]
+    Y := fun _j : Fin 2 => ({0} : Set (Fin 2 × Unit → ℝ))
+    Y_compact := fun _j => isCompact_singleton
+    Y_convex := fun _j => convex_singleton 0
+    Y_zero := fun _j => Set.mem_singleton 0
+    M := 4
+    M_nonneg := by norm_num
+  }
+  exact ⟨E, rfl, rfl, rfl, rfl, hss, hns, general_dynamic E hss hns⟩
+
+/-- NEGATIVE (Stage 839): the same tastes, endowments and ownership shares
+as the witness, but with every production set `Set.univ`, dropping the
+single named field `Y_compact` (the sets are still convex and still contain
+inaction). At any simplex price some dated good has positive price, firm
+profit is unbounded above, and no plan maximises it, so the full headline
+conclusion is false. -/
+theorem general_dynamic_NEGATIVE :
+    (∀ _j : Fin 2, Convex ℝ (Set.univ : Set (Fin 2 × Unit → ℝ))) ∧
+    (∀ _j : Fin 2, (0 : Fin 2 × Unit → ℝ) ∈ (Set.univ : Set (Fin 2 × Unit → ℝ))) ∧
+    ¬ ∃ p ∈ priceSimplex (Fin 2 × Unit), ∃ x : Fin 2 → Fin 2 × Unit → ℝ,
+        ∃ y : Fin 2 → Fin 2 × Unit → ℝ,
+        (∀ j, y j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ)) ∧
+          ∀ y' ∈ (Set.univ : Set (Fin 2 × Unit → ℝ)), val p y' ≤ val p (y j)) ∧
+        (∀ i, x i ∈ budgetU p
+            (val p (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+              + ∑ j, (1 / 2 : ℝ) * val p (y j)) ∧
+          ∀ x' ∈ budgetU p
+              (val p (fun s : Fin 2 × Unit => (i.val : ℝ) + (s.1.val : ℝ) + 2)
+                + ∑ j, (1 / 2 : ℝ) * val p (y j)),
+            x' (0, ()) + ((i.val : ℝ) + 1) * x' (1, ())
+              ≤ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())) ∧
+        (∀ (d : Fin 2) (g : Unit),
+          ∑ i, x i (d, g)
+            ≤ ∑ i, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j, y j (d, g)) ∧
+        (∀ (d : Fin 2) (g : Unit),
+          p (d, g) * (∑ i, ((i.val : ℝ) + (d.val : ℝ) + 2) + ∑ j, y j (d, g)
+            - ∑ i, x i (d, g)) = 0) ∧
+        (∀ (x' : Fin 2 → Fin 2 × Unit → ℝ) (y' : Fin 2 → Fin 2 × Unit → ℝ),
+          (∀ j, y' j ∈ (Set.univ : Set (Fin 2 × Unit → ℝ))) → (∀ i s, 0 ≤ x' i s) →
+          (∀ s, ∑ i, x' i s
+            ≤ ∑ i, ((i.val : ℝ) + (s.1.val : ℝ) + 2) + ∑ j, y' j s) →
+          (∀ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            ≤ x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) →
+          ∀ i, ¬ x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < x' i (0, ()) + ((i.val : ℝ) + 1) * x' i (1, ())) ∧
+        (∀ i j, 0 ≤ (1 / 2 : ℝ) * val p (y j)) ∧
+        (∑ _i : Fin 2, ∑ _j : Fin 2, (1 / 2 : ℝ) * val p (y _j)
+          = ∑ j, val p (y j)) ∧
+        (∀ (d : Fin 2) (g : Unit),
+          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + Pi.single (d, g) 1) (0, ())
+              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, g) 1) (1, ())) →
+          0 < p (d, g)) ∧
+        (∀ (d : Fin 2) (H F : Unit),
+          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + Pi.single (d, H) 1) (0, ())
+              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, H) 1) (1, ())) →
+          (∃ i, x i (0, ()) + ((i.val : ℝ) + 1) * x i (1, ())
+            < (x i + Pi.single (d, F) 1) (0, ())
+              + ((i.val : ℝ) + 1) * (x i + Pi.single (d, F) 1) (1, ())) →
+          0 < p (d, F) / p (d, H)) ∧
+        (∀ (_j : Fin 2) (e o : Fin 2 × Unit) (a cap : ℝ),
+          (Set.univ : Set (Fin 2 × Unit → ℝ)) = line (use e o a) cap →
+          0 ≤ cap → (p e < a * p o → y _j = cap • use e o a)
+            ∧ (a * p o < p e → y _j = 0)) := by
+  refine ⟨fun _j => convex_univ, fun _j => trivial, ?_⟩
+  rintro ⟨p, hp, _x, y, hy, _hx, _hf, _hfree, _heff, _hd, _hsum, _hpos, _hfx, _henergy⟩
+  obtain ⟨_hpnn, hpsum⟩ := hp
+  have hex : ∃ s, 0 < p s := by
+    by_contra h
+    push Not at h
+    have h0 : ∑ s, p s ≤ 0 := Finset.sum_nonpos (fun s _ => h s)
+    rw [hpsum] at h0
+    norm_num at h0
+  obtain ⟨s, hs⟩ := hex
+  have hle := (hy 0).2 (y 0 + Pi.single s 1) trivial
+  rw [val_add, val_single] at hle
+  linarith
+
+#print axioms DynamicEconomy.general_dynamic_witness
+#print axioms DynamicEconomy.general_dynamic_NEGATIVE
+
 end DynamicEconomy

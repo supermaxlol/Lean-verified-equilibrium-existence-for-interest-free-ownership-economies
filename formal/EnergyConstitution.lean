@@ -61,4 +61,57 @@ theorem energy_constitution {y δb K0 β S Lmax T : ℝ} {δ : ℕ → ℝ}
 
 #print axioms EnergyConstitution.energy_constitution
 
+/-- Witness (Stage 831): `energy_constitution` applied by name at
+yield `y = 2`, obsolescence bound `δb = 1`, initial capacity `K0 = 1`,
+investor share `β = 1 / 2`, contributions `S = 3`, claims bound
+`Lmax = 1`, reserve `T = 1` and zero depreciation path. Every named
+hypothesis is discharged at these parameters; the full headline
+conclusion, including `Lmax < I0`, is exported. -/
+theorem energy_constitution_witness :
+    let r : ℝ := 1 / 2
+    let K : ℕ → ℝ := ObsolescenceReserve.Kown 2 r (fun (_ : ℕ) => (0 : ℝ)) 1
+    let Dt : ℕ → ℝ := fun (t : ℕ) => (1 - 1 / 2) * ((1 - r) * 2 * K t)
+    let Df : ℝ := (1 - 1 / 2) * ((2 - 1) * 1)
+    let I0 : ℝ := 3 + Df
+    (1 : ℝ) < I0 →
+    (∀ (t : ℕ), (1 : ℝ) ≤ K t) ∧ (∀ (t : ℕ), Df ≤ Dt t) ∧
+    fund (kh 1 1) I0 (rh I0 1 1) = I0 + 1 ∧ capc I0 (rh I0 1 1) (kh 1 1) = 1 ∧
+    ReserveChoice.covers 1 1 1 ∧
+    (∀ (t : ℕ), pay (kh 1 1) I0 (rh I0 1 1) + (Dt t - Df) = 3 + Dt t - 1 ∧
+      I0 - 1 ≤ pay (kh 1 1) I0 (rh I0 1 1) + (Dt t - Df)) ∧
+    (∀ R : ℝ, 0 ≤ R → ShockIncidence.shortfall (1 / 2 * R) R = 0) := by
+  exact energy_constitution (y := 2) (δb := 1) (K0 := 1) (β := 1 / 2)
+    (S := 3) (Lmax := 1) (T := 1) (δ := fun (_ : ℕ) => (0 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun (_ : ℕ) => by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE (Stage 831): the same model with investor share `β = 2`,
+dropping the single named hypothesis `hβ1` (`β ≤ 1`); every other
+hypothesis still holds and `Lmax = 1 < I0 = 2`, but the headline
+conclusion is false because at revenue `R = 1` the investor claim
+`2 * 1` exceeds revenue, so its shortfall is not `0`. -/
+theorem energy_constitution_NEGATIVE :
+    ¬ (let r : ℝ := 1 / 2
+    let K : ℕ → ℝ := ObsolescenceReserve.Kown 2 r (fun (_ : ℕ) => (0 : ℝ)) 1
+    let Dt : ℕ → ℝ := fun (t : ℕ) => (1 - 2) * ((1 - r) * 2 * K t)
+    let Df : ℝ := (1 - 2) * ((2 - 1) * 1)
+    let I0 : ℝ := 3 + Df
+    (1 : ℝ) < I0 →
+    (∀ (t : ℕ), (1 : ℝ) ≤ K t) ∧ (∀ (t : ℕ), Df ≤ Dt t) ∧
+    fund (kh 1 1) I0 (rh I0 1 1) = I0 + 1 ∧ capc I0 (rh I0 1 1) (kh 1 1) = 1 ∧
+    ReserveChoice.covers 1 1 1 ∧
+    (∀ (t : ℕ), pay (kh 1 1) I0 (rh I0 1 1) + (Dt t - Df) = 3 + Dt t - 1 ∧
+      I0 - 1 ≤ pay (kh 1 1) I0 (rh I0 1 1) + (Dt t - Df)) ∧
+    (∀ R : ℝ, 0 ≤ R → ShockIncidence.shortfall (2 * R) R = 0)) := by
+  intro h
+  have h' := h (show (1 : ℝ) < 3 + (1 - 2) * ((2 - 1) * 1) by norm_num)
+  obtain ⟨-, -, -, -, -, -, hsf⟩ := h'
+  have hbad := hsf 1 (by norm_num)
+  unfold ShockIncidence.shortfall at hbad
+  norm_num at hbad
+
+#print axioms EnergyConstitution.energy_constitution_witness
+#print axioms EnergyConstitution.energy_constitution_NEGATIVE
+
 end EnergyConstitution

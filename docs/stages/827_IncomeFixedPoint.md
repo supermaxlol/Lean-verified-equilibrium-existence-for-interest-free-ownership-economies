@@ -1,8 +1,8 @@
 # Stage 827 — IncomeFixedPoint (chosen contributions with other second-date income: a fixed point)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/IncomeFixedPoint.lean`](../../formal/IncomeFixedPoint.lean) (6 theorems; imports ChosenContributions). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/IncomeFixedPoint.lean`](../../formal/IncomeFixedPoint.lean) (8 theorems; imports ChosenContributions). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -18,6 +18,12 @@ also receives `y_h > 0` later: utility `log (w_h − τ) + δ_h log (y_h + R τ)
   there is `R* ∈ [1, 1 + n/S(1)]` with `(R* − 1) S(R*) = n`: the return members expect, given which they choose
   their contributions, is the return the fund pays under fair shares. This is a rational-expectations equilibrium of
   the contribution stage.
+
+- **`fixed_point_witness`** (backfill). The headline applied by name at two households with patience `1`,
+  endowment `2`, second-date income `1` (so `S(1) = 1`), net inflow `n = 1`.
+- **`fixed_point_NEGATIVE`** (backfill). Same model with the named hypothesis `hn` (`0 ≤ n`) dropped by
+  taking `n = −1`: since `S(1) = 1` the interval `[1, 1 + n/S(1)] = [1, 0]` is empty, so no such return
+  exists; `hδ`, `hy` and `hS1` still hold.
 
 ## Not claimed
 

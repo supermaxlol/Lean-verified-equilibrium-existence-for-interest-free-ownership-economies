@@ -667,6 +667,91 @@ theorem salam_arrow_debreu_equivalence
 
 end TheoremD
 
+/-- Witness (Stage 856): `salam_arrow_debreu_equivalence` applied by name
+with `D = Bool`, `G = Unit`, `d₀ = false`, unit prices `p = 1`, discount
+weights `lw false = 1`, `lw true = 1 / 2`, endowment `ω = 2` at both dates
+and consumption `x = (3, 0)`: date-by-date *salam* affordability is exactly
+the Arrow–Debreu lifetime budget inequality for this plan. -/
+theorem salam_arrow_debreu_equivalence_witness :
+    (∃ q_sal : Bool → Unit → ℝ,
+      (vd (fun _ : Bool × Unit => (1 : ℝ)) false
+          (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+        + ∑ d ∈ Finset.univ.filter (· ≠ false), ∑ g : Unit,
+            (((fun d : Bool => if d then (1 / 2 : ℝ) else 1) d
+              * (fun _ : Bool × Unit => (1 : ℝ)) (d, g)) * q_sal d g)
+        ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) false
+            (fun _ : Bool × Unit => (2 : ℝ))) ∧
+      (∀ d : Bool, d ≠ false →
+        vd (fun _ : Bool × Unit => (1 : ℝ)) d
+            (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+          ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) d
+              (fun _ : Bool × Unit => (2 : ℝ))
+            + ∑ g : Unit, (fun _ : Bool × Unit => (1 : ℝ)) (d, g) * q_sal d g))
+    ↔ (∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 1) d
+          * vd (fun _ : Bool × Unit => (1 : ℝ)) d
+            (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+        ≤ ∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 1) d
+          * vd (fun _ : Bool × Unit => (1 : ℝ)) d
+            (fun _ : Bool × Unit => (2 : ℝ))) :=
+  salam_arrow_debreu_equivalence (D := Bool) (G := Unit) false
+    (fun _ : Bool × Unit => (1 : ℝ))
+    (fun d : Bool => if d then (1 / 2 : ℝ) else 1) rfl
+    (fun d => by cases d <;> norm_num)
+    (fun _ _ => ⟨(), by norm_num⟩)
+    (fun _ : Bool × Unit => (2 : ℝ))
+    (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+
+/-- NEGATIVE (Stage 856): same two-date model (`p = 1`, `ω = 2`, `x = (3, 0)`,
+`lw true = 1 / 2`, all weights positive) with the named hypothesis
+`hlw0 : lw d₀ = 1` dropped by taking `lw false = 2`: the *salam* side holds
+with delivery `q_sal = -2`, but the lifetime budget side reads `6 ≤ 5`, so
+the equivalence fails without `hlw0`. -/
+theorem salam_arrow_debreu_equivalence_negative_drop_hlw0 :
+    ¬ (fun d : Bool => if d then (1 / 2 : ℝ) else 2) false = 1 ∧
+    (∀ d : Bool, 0 < (fun d : Bool => if d then (1 / 2 : ℝ) else 2) d) ∧
+    ¬ ((∃ q_sal : Bool → Unit → ℝ,
+        (vd (fun _ : Bool × Unit => (1 : ℝ)) false
+            (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+          + ∑ d ∈ Finset.univ.filter (· ≠ false), ∑ g : Unit,
+              (((fun d : Bool => if d then (1 / 2 : ℝ) else 2) d
+                * (fun _ : Bool × Unit => (1 : ℝ)) (d, g)) * q_sal d g)
+          ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) false
+              (fun _ : Bool × Unit => (2 : ℝ))) ∧
+        (∀ d : Bool, d ≠ false →
+          vd (fun _ : Bool × Unit => (1 : ℝ)) d
+              (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+            ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) d
+                (fun _ : Bool × Unit => (2 : ℝ))
+              + ∑ g : Unit, (fun _ : Bool × Unit => (1 : ℝ)) (d, g) * q_sal d g))
+      ↔ (∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 2) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d
+              (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+          ≤ ∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 2) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d
+              (fun _ : Bool × Unit => (2 : ℝ)))) := by
+  have hf : Finset.univ.filter (fun d : Bool => d ≠ false) = {true} := by decide
+  refine ⟨by norm_num, fun d => by cases d <;> norm_num, fun hiff => ?_⟩
+  have hLHS : ∃ q_sal : Bool → Unit → ℝ,
+      (vd (fun _ : Bool × Unit => (1 : ℝ)) false
+          (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+        + ∑ d ∈ Finset.univ.filter (· ≠ false), ∑ g : Unit,
+            (((fun d : Bool => if d then (1 / 2 : ℝ) else 2) d
+              * (fun _ : Bool × Unit => (1 : ℝ)) (d, g)) * q_sal d g)
+        ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) false
+            (fun _ : Bool × Unit => (2 : ℝ))) ∧
+      (∀ d : Bool, d ≠ false →
+        vd (fun _ : Bool × Unit => (1 : ℝ)) d
+            (fun s : Bool × Unit => if s.1 then (0 : ℝ) else 3)
+          ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) d
+              (fun _ : Bool × Unit => (2 : ℝ))
+            + ∑ g : Unit, (fun _ : Bool × Unit => (1 : ℝ)) (d, g) * q_sal d g) :=
+    ⟨fun _ _ => (-2 : ℝ), by norm_num [vd, hf], fun d hd => by
+      cases d
+      · exact absurd rfl hd
+      · norm_num [vd]⟩
+  have hR := hiff.1 hLHS
+  norm_num [vd, Fintype.sum_bool] at hR
+
 end PriceOfTimeAndRiba
 
 #print axioms PriceOfTimeAndRiba.no_riba_contract_in_equilibrium
@@ -676,3 +761,5 @@ end PriceOfTimeAndRiba
 #print axioms PriceOfTimeAndRiba.household_shadow_rates_strictly_differ
 #print axioms PriceOfTimeAndRiba.salam_restores_efficiency
 #print axioms PriceOfTimeAndRiba.salam_arrow_debreu_equivalence
+#print axioms PriceOfTimeAndRiba.salam_arrow_debreu_equivalence_witness
+#print axioms PriceOfTimeAndRiba.salam_arrow_debreu_equivalence_negative_drop_hlw0

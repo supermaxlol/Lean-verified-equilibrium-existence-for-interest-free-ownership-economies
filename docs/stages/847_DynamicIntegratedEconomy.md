@@ -1,8 +1,8 @@
 # Stage 847 — DynamicIntegratedEconomy (ownership vs. debt, storage and ownership dynamics, and efficiency)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).
 
-File: [`formal/DynamicIntegratedEconomy.lean`](../../formal/DynamicIntegratedEconomy.lean) (8 audited declarations; imports IntegratedOwnershipEconomy). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/DynamicIntegratedEconomy.lean`](../../formal/DynamicIntegratedEconomy.lean) (9 audited declarations; imports IntegratedOwnershipEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -47,3 +47,7 @@ establishing the exact Pareto-efficiency boundary of date-by-date budgets.
 - That ownership dominates debt for both operator and investor simultaneously (the opposite risk-aversion rankings
   are proved explicitly).
 - Uniqueness or stability of the integrated equilibrium.
+
+## Witness and NEGATIVE (backfill)
+
+A concrete NEGATIVE was already present in the formal file (`integrated_date_budgets_inefficient`, above) and there is no separate `Witness847` module, but no concrete witness applying a headline theorem was present, so the missing witness was added. `integrated_dynamic_path_witness` applies `integrated_dynamic_path` by name to the constant sequence of `ineffEconomy` economies, with storage `storeCarry false true () (1 / 2)` and ownership-inheritance weight `μ = 1 / 2`, exporting the full infinite-horizon integrated path conclusion (the strong-funding proof used in `withState` is exported existentially).

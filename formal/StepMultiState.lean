@@ -171,4 +171,52 @@ theorem isOpt_of_V {γ : ℝ} {π a c : T → ℝ} (ha : ∀ t, 0 < a t) (hc : �
 #print axioms StepMultiState.step_unique_multi
 #print axioms StepMultiState.isOpt_of_V
 
+/-- Witness (Stage 836): `step_unique_multi` applied by name at two
+households and two states, with `γ = 0`, `π = 0`, ratios `r = 1`, income
+`y = 2`, rates `k = 1 / 4` (so `Σ_h k_h = 1 / 2 < 1`) and optimal saving
+`σ = 0` (with `γ = 0` the value `log (2 - x)` is maximised at `x = 0`).
+Any two anticipated aggregates equal to the aggregate saved agree. -/
+theorem step_unique_multi_witness :
+    ∀ A B : ℝ,
+      (∑ h : Bool, (fun (_ : Bool) (_ : ℝ) => (0 : ℝ)) h A) = A →
+      (∑ h : Bool, (fun (_ : Bool) (_ : ℝ) => (0 : ℝ)) h B) = B → A = B := by
+  have hopt : IsOpt 0 (fun _ : Bool => (0 : ℝ)) (fun _ : Bool => (1 : ℝ)) 2 0 := by
+    refine ⟨⟨le_rfl, by norm_num⟩, fun x' hx' => ?_⟩
+    unfold W
+    simp only [zero_mul, add_zero]
+    exact Real.log_le_log (by linarith [hx'.2]) (by linarith [hx'.1])
+  intro A B hA hB
+  exact step_unique_multi (T := Bool) (Hh := Bool) (γ := fun _ : Bool => (0 : ℝ))
+    (y := fun _ : Bool => (2 : ℝ)) (k := fun _ : Bool => (1 : ℝ) / 4)
+    (π := fun (_ : Bool) (_ : Bool) => (0 : ℝ))
+    (r := fun (_ : Bool) (_ : ℝ) (_ : Bool) => (1 : ℝ))
+    (σ := fun (_ : Bool) (_ : ℝ) => (0 : ℝ))
+    (fun _ => le_rfl) (fun _ _ => le_rfl) (fun _ _ _ => one_pos)
+    (fun _ => by norm_num)
+    (by
+      simp only [Fintype.sum_bool]
+      norm_num)
+    (fun _h A' B' hAB _t => by
+      show (1 : ℝ) - 1 ≤ 1 / 4 * (B' - A')
+      have hnn : (0 : ℝ) ≤ 1 / 4 * (B' - A') :=
+        mul_nonneg (by norm_num) (sub_nonneg.2 hAB)
+      linarith)
+    (fun _h _A => hopt) hA hB
+
+/-- NEGATIVE (Stage 836): the same primitives (`γ = 0`, `π = 0`, `r = 1`,
+`y = 2`, `k = 1 / 4`, so `hγ`, `hπ`, `hr`, `hk`, `hK` and `hrk` still hold)
+but with saving rule `σ h A = A / 2`, dropping the single named hypothesis
+`hσ` (optimality of `σ`). The headline conclusion is then false: both
+`A = 0` and `B = 1` equal the aggregate saved. -/
+theorem step_unique_multi_NEGATIVE :
+    ¬ ∀ A B : ℝ,
+      (∑ h : Bool, (fun (_ : Bool) (A : ℝ) => A / 2) h A) = A →
+      (∑ h : Bool, (fun (_ : Bool) (A : ℝ) => A / 2) h B) = B → A = B := by
+  intro h
+  have h01 := h 0 1 (by simp) (by simp [Fintype.sum_bool])
+  norm_num at h01
+
+#print axioms StepMultiState.step_unique_multi_witness
+#print axioms StepMultiState.step_unique_multi_NEGATIVE
+
 end StepMultiState

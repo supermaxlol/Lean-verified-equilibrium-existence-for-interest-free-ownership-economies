@@ -1,8 +1,8 @@
 # Stage 836 — StepMultiState (uniqueness of the foreseen-surplus step with several states and increasing returns)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/StepMultiState.lean`](../../formal/StepMultiState.lean) (8 theorems; imports ForeseenSurplus, StepSlope). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/StepMultiState.lean`](../../formal/StepMultiState.lean) (10 theorems; imports ForeseenSurplus, StepSlope). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -28,3 +28,7 @@ equals the aggregate saved. Ratios may fall, so returns to pooling may increase.
 
 - That `Σ_h k_h < 1` is the weakest condition for a given distribution of states. With one state the weaker
   `Σ_h k_h/(1+γ_h) < 1` suffices (785), and at equality uniqueness fails (785 `continuum`).
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness836` module, so an in-file pair was added. `step_unique_multi_witness` applies `step_unique_multi` by name at two households and two states with `γ = 0`, `π = 0`, `r = 1`, `y = 2`, `k = 1 / 4` and optimal saving `σ = 0`. `step_unique_multi_NEGATIVE` keeps those primitives but takes `σ h A = A / 2`, dropping the single named hypothesis `hσ` (optimality of `σ`); both `A = 0` and `B = 1` then equal the aggregate saved, so uniqueness fails.
