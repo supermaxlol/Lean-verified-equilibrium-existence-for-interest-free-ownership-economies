@@ -94,6 +94,34 @@ floor, the infinite equilibrium price is `1`, and the governance
 constitution actually moves at date zero. The headline
 hypothesis is therefore inhabited, not only its legs separately.
 
+**Feasible composition added.** The composed theorem now surfaces the
+strengthened Stage 1656 conclusion at the same tuple: kernel greatest
+fixed point, positive kernel labour and floors (Stage 1324
+`kernel_eq_predecessor` / `kernel_labour_pos` / `kernel_floors`),
+every Stage 1321 `same_tuple_legs` leg including household, portfolio,
+joint-clearing, operator supply and required-allocation legs, and the
+two conditional legs applied inside the Stage 1656 proof: Stage 1636
+`household_closure_at_supplied_kappa` under named `hμ`, `hσ : par.σ =
+1`, `hκ : par.κ = weightsOf par`, used-rule agreement; Stage 1646
+`firm_issuance_ownership_at_supplied_settlement_join` under a named
+Stage 1024 join `e`, `Ve`, `e.lam = 1`, equilibrium `E` and settled
+identification `hid`. The flagship headline itself applies Stage 1290
+`FinalCapstone.final_capstone` in proof; its regime conjuncts are
+fields of the supplied package `A` and are labelled supplied, not
+derived. Unapplicable, exactly: identifying the Stage 1290 package
+tuple with the Stage 1656 tuple (independent indices and supplied
+objects, no identification theorem; OPEN, Gate D); composing Stages
+1657--1664 (governance, power, contestability, multi-sector,
+heterogeneous, post-wage, identification stages state results at
+their own supplied objects, none at package `A` or at the Stage 1656
+tuple, so importing them would be conjunction beside the headline,
+not composition); a same-model NEGATIVE dropping `A.lam < 1` (the
+field is part of `FinalAssumptions`, so no package with `A.lam = 1`
+exists in this type; that NEGATIVE is OPEN and
+`flagship_boundary_corollary` is not renamed as one).
+`composed_witness_concrete` applies the composed theorem at the Stage
+1290 and Stage 1656 witnesses.
+
 **Status: PARTIAL (BRIDGE), with OPEN residuals.** The Stage 1290
 restatement, its negative boundary, and the explicit conjunction
 with the Stage 1656 capstone conclusion are proved as stated. This
@@ -336,6 +364,15 @@ theorem joint_equilibrium_flagship_with_capstone_PARTIAL
       EndogenousFiniteHorizonExistence.GoodStates (P := P2) par menu b S →
       S ⊆ WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P2)
         par menu b) ∧
+    WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P2)
+        par menu b
+      = WholeDomainSuccessorClosure.PredecessorSet (P := P2) par menu b
+          (WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P2)
+            par menu b) ∧
+    0 < InvariantDomainAndTruncation.labourOf par s0 ∧
+    (b.Kcmin ≤ s0.Kc ∧ b.cashMin ≤ s0.stocks.cash ∧
+      b.reserveMin ≤ s0.stocks.reserve ∧
+      s0.stocks.reserve ≤ s0.stocks.cash ∧ 0 ≤ s0.stocks.escrow) ∧
     (∀ T : ℕ, ∃ eq :
         DeterministicEndogenousEquilibrium.DeterministicEquilibrium
           (P := P2) par menu b T,
@@ -388,7 +425,124 @@ theorem joint_equilibrium_flagship_with_capstone_PARTIAL
                 (eq.eq.sel t).alloc ∧
         (eq.eq.state (t + 1)).x
           = ConstrainedShares.stepK (eq.eq.sel t).γi
-              (eq.eq.sel t).lamUsed par.κ (eq.eq.state t).x) ∧
+              (eq.eq.sel t).lamUsed par.κ (eq.eq.state t).x ∧
+        (∃ (gc : ℝ × ℝ) (C : ℝ) (x : J → ℝ) (alloc : ℝ) (w : ℝ)
+            (r : ℝ),
+          gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
+            par.θ (JointComputeFactorChoice.unitCost par.q par.a)
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).expenditure ∧
+          alloc ∈ HouseholdBestResponseCorrespondence.portfolioBR
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).Rg
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).Rc
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).funds ∧
+          JointGoodsLabourComputeClearing.JointClearing
+            par.A par.α par.γ (eq.eq.state t).K (eq.eq.sel t).L C w r
+            (JointComputeFactorChoice.unitCost par.q par.a) gc.1
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).invGoods
+            (JointComputeFactorChoice.unitCost par.q par.a * gc.2)
+            par.q par.a ∧
+          C = EndogenousDateConsistency.computeQty par (eq.eq.state t)
+            (eq.eq.sel t).L ∧
+          DynamicOperatorMarketClearing.ClearsAt
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).cost
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).cap
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).req
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).inputs
+            (JointComputeFactorChoice.unitCost par.q par.a * gc.2)
+            (JointComputeFactorChoice.unitCost par.q par.a) gc.2 x ∧
+          FirmComputeInvestmentFunding.Funding
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).savings
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).retained
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).invGoods
+            ((EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).funds - alloc)) ∧
+        0 < EndogenousDateConsistency.outputAt par (eq.eq.state t)
+            (eq.eq.sel t) ∧
+        (eq.eq.sel t).alloc
+          = FundingPortfolioAndGoodsClosure.allocRequired par.θ
+              (EndogenousDateConsistency.outputAt par (eq.eq.state t)
+                (eq.eq.sel t))
+              (EndogenousDateConsistency.expenditureAt par
+                (eq.eq.state t) (eq.eq.sel t))
+              (GoodsComputeResourceConstraint.resourceCostOf par.q par.a
+                (EndogenousDateConsistency.computeQty par
+                  (eq.eq.state t) (eq.eq.sel t).L)) ∧
+        (∑ j, (eq.eq.sel t).x j)
+          = EndogenousDateConsistency.computeQty par (eq.eq.state t)
+              (eq.eq.sel t).L ∧
+        (eq.eq.sel t).x
+          ∈ OperatorBestResponseCorrespondence.supplyBR par.q
+              (fun _ => par.a)
+              (OperatorSupplyAttainability.capOf
+                (eq.eq.state t).toDynamicState)
+              (JointComputeFactorChoice.unitCost par.q par.a) ∧
+        ((∀ i, 0 < par.μ i) → par.σ = 1 →
+          par.κ = OwnershipShareMap.weightsOf par →
+          (eq.eq.sel t).lamUsed
+            = GovernanceFeedbackAndAmendment.lamUsed
+                (eq.eq.state t).constitution (eq.eq.state t).x →
+          HouseholdOptimalityBinding.Binding par (eq.eq.state t)
+              (eq.eq.sel t) ∧
+            (∑ i, par.μ i
+                * EndogenousLabourAndHours.dividendIncome par
+                    (eq.eq.state t).toDynamicState (eq.eq.sel t).L
+                    (EndogenousDateConsistency.computeQty par
+                      (eq.eq.state t) (eq.eq.sel t).L) i
+              = ComputeAugmentedProduction.rentC par.A par.α par.γ
+                  (eq.eq.state t).toDynamicState.K (eq.eq.sel t).L
+                  (EndogenousDateConsistency.computeQty par
+                    (eq.eq.state t) (eq.eq.sel t).L)
+                * (eq.eq.state t).toDynamicState.K) ∧
+            EndogenousDateConsistency.savingsAt par (eq.eq.state t)
+                (eq.eq.sel t)
+              = ∑ i, par.μ i
+                  * (EndogenousIncomeExpenditureSaving.marginalSavingRate
+                      (par.βi i)
+                      (EndogenousDateConsistency.goodsReturn par
+                        (eq.eq.state t) (eq.eq.sel t).L)
+                    * EndogenousIncomeExpenditureSaving.incomeOf par
+                        (eq.eq.state t).toDynamicState (eq.eq.sel t).L
+                        (EndogenousDateConsistency.computeQty par
+                          (eq.eq.state t) (eq.eq.sel t).L)
+                        (eq.eq.sel t).D i) ∧
+            OwnershipShareMap.weightsOf par = par.βi ∧ par.κ = par.βi ∧
+            (eq.eq.state (t + 1)).x
+              = OwnershipShareMap.shareSuccessor par
+                  (eq.eq.state t).constitution (eq.eq.sel t).γi
+                  (eq.eq.state t).x) ∧
+        (∀ (e : ProductiveOwnershipEconomy I2) (Ve : e.Valid),
+          e.lam = 1 →
+          ∀ {K L w r γpath : ℕ → ℝ} {ell xsh : ℕ → I2 → ℝ},
+            e.Equilibrium K L w r γpath ell xsh →
+            IssuanceSettlement.settled e K xsh t
+              = DeterministicEndogenousEquilibrium.settlementCash par
+                  (eq.eq.state t) (eq.eq.sel t) →
+            IssuanceSettlement.settled e K xsh t
+                = EnterpriseInvest.invest e.δ (K t) (K (t + 1)) ∧
+              IssuanceSettlement.settled e K xsh t
+                = IntegratedIssuance.price e.δ (K t) * γpath t ∧
+              IssuanceSettlement.settled e K xsh t
+                = e.s * FactorPrices.output e.A e.α (K t) (L t) ∧
+              0 < IssuanceSettlement.settled e K xsh t ∧
+              PricedVote.pricedIssue (γpath t) 1
+                  (ConstrainedShares.saveStep e.κ (xsh t))
+                  (IssuanceSettlement.bid e K xsh t)
+                = xsh (t + 1) ∧
+              IssuanceSettlement.settled e K xsh t
+                = DeterministicEndogenousEquilibrium.investmentCash par
+                    (eq.eq.state t) (eq.eq.sel t))) ∧
     ∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState I2 P2 J2)
       (sel : ℕ → EndogenousDateConsistency.DerivedSelection J2),
       state 0 = s0 ∧
@@ -475,9 +629,44 @@ theorem witness_concrete :
   exact ⟨A, ⟨h.1, h.2.1, h.2.2.1⟩, hsucc, hfloor, hprice, hB.1,
     hs0, hgov, hne⟩
 
+/-- **Composed non-vacuity witness.** The composed theorem applied at
+the Stage 1290 `final_capstone_witness` package and the Stage 1656
+`witness_concrete` economy: regime facts at the package, kernel
+goodness at the capstone economy, and a horizon-one deterministic
+tuple starting at its witness state. -/
+theorem composed_witness_concrete :
+    ∃ (A : FinalCapstone.FinalAssumptions (S := Fin 2) (I := Fin 2)
+          (κ := Fin 1) (J := Fin 1) (P := Unit) (SG := Fin 2)
+          (G := Fin 3))
+      (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+          (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+          (Fin 1)),
+      (0 < A.γ ∧ 0 ≤ A.lam ∧ A.lam < 1) ∧
+      EndogenousFiniteHorizonExistence.GoodStates (P := Unit) par menu b
+          (WholeDomainSuccessorClosure.SuccessorViabilityKernel
+            (P := Unit) par menu b) ∧
+      (∃ eq : DeterministicEndogenousEquilibrium.DeterministicEquilibrium
+            (P := Unit) par menu b 1,
+          eq.eq.state 0 = s0) := by
+  obtain ⟨A, -, -, -, -, -, -, -⟩ :=
+    FinalCapstone.final_capstone_witness
+  obtain ⟨par, V, menu, b, s0, hbK, hbKc, hs0, -, -, -, -, -, -,
+    -, -, -, -⟩ :=
+    JointEndogenousEquilibriumCapstone.witness_concrete
+  obtain ⟨hflag, hcap⟩ :=
+    joint_equilibrium_flagship_with_capstone_PARTIAL A par V menu b s0
+      hs0 hbK hbKc
+  obtain ⟨eq, hstate0, -⟩ := hcap.2.2.2.2.2.2.1 1
+  exact ⟨A, par, menu, b, s0, ⟨hflag.1, hflag.2.1, hflag.2.2.1⟩,
+    hcap.1, eq, hstate0⟩
+
 end JointEquilibriumFlagshipTheorem
 
 #print axioms JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_PARTIAL
 #print axioms JointEquilibriumFlagshipTheorem.joint_equilibrium_flagship_with_capstone_PARTIAL
 #print axioms JointEquilibriumFlagshipTheorem.flagship_boundary_corollary
 #print axioms JointEquilibriumFlagshipTheorem.witness_concrete
+#print axioms JointEquilibriumFlagshipTheorem.composed_witness_concrete
