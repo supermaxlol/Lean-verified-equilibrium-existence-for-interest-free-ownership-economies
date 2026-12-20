@@ -169,7 +169,7 @@ theorem pro_rata_best_witness :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_⟩
   rw [value_pro_rata (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)]
-  norm_num [Seq, m, Fintype.card_fin]
+  norm_num [MixedWelfarePath.Seq, m, Fintype.card_fin]
 
 /-- NEGATIVE: same `θ = κ = 1`, `lam = 1/2` and holdings `(3, 1)`, but
 dropping the named hypothesis `hβ` (`0 ≤ β`) of `W_bounds` at `β = -1`,
@@ -181,7 +181,7 @@ theorem W_bounds_NEGATIVE :
   refine ⟨by norm_num, ?_⟩
   rw [W_formula (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) 1]
-  norm_num [Seq, m, c, gapsq, x, P, D, A, Fin.sum_univ_two, Finset.prod_range_one, Fintype.card_fin]
+  norm_num [MixedWelfarePath.Seq, m, c, gapsq, x, P, D, A, Fin.sum_univ_two, Finset.prod_range_one, Fintype.card_fin]
 
 end DiscountedMixedWelfare
 

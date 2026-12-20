@@ -333,7 +333,7 @@ def witnessEconomy : Economy (Fin 2) (Fin 2) (Fin 1) where
   hπ := fun _ s => by fin_cases s <;> norm_num
   hπ1 := fun _ => by norm_num [Fin.sum_univ_two]
   hς := fun _ => by norm_num
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => by norm_num
   hβb := fun _ => le_rfl
   hτ0 := by norm_num

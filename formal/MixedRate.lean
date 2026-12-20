@@ -216,8 +216,9 @@ theorem P_bounds_witness :
           alpha (D (Fin 2) 1 1 (1 / 2)) (A 1 1 (1 / 2)) := by
   have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
     norm_num [Fin.sum_univ_two]
-  exact ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num,
-    P_bounds hN (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1⟩
+  have hb := P_bounds (θ := (1 : ℝ)) (κ := (1 : ℝ)) (lam := (1 / 2 : ℝ)) hN
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1
+  exact ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num, by simpa using hb⟩
 
 /-- NEGATIVE for `P_bounds`: same `u = ![1, 3]`, `θ = κ = 1`, `t = 1`, but the
 named hypothesis `hl0` (`0 ≤ lam`) is dropped at `lam = -3` (while `lam ≤ 1`

@@ -190,6 +190,104 @@ theorem ae_returns (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
   obtain ⟨k, hak, -, hk⟩ := KnifeReturn.crossing (S := fun n => S X n x) hstep hba ha hb.le
   exact ⟨k, le_trans ham hak, hk⟩
 
+
+/-! ## Concrete witness and NEGATIVE for `ae_returns`
+
+The fair-coin model of stage 563 (`KnifeSpread.witnessμ` on paths
+`ℕ → Fin 2`) with i.i.d. `±1` moves `witnessX`, bound `c = 1`. The
+NEGATIVE keeps the same measure and bound but takes every move to be
+`1`, dropping the named hypothesis `h0` (mean zero); measurability,
+independence, identical distribution and `hne` are retained. -/
+
+/-- Witness moves: i.i.d. `±1` steps reading coordinate `i`. -/
+def witnessX (i : ℕ) (x : ℕ → Fin 2) : ℝ := (![-1, 1] : Fin 2 → ℝ) (x i)
+
+theorem witnessX_measurable : ∀ i, Measurable (witnessX i) :=
+  fun i => (measurable_of_countable _).comp (measurable_pi_apply i)
+
+theorem witnessX_indep : iIndepFun witnessX KnifeSpread.witnessμ := by
+  unfold witnessX KnifeSpread.witnessμ
+  exact ProbabilityTheory.iIndepFun_infinitePi
+    (X := fun _ s => (![-1, 1] : Fin 2 → ℝ) s)
+    (fun _ => measurable_of_countable _)
+
+theorem witnessX_ident : ∀ i, IdentDistrib (witnessX i) (witnessX 0)
+    KnifeSpread.witnessμ KnifeSpread.witnessμ :=
+  fun i => (KnifeSpread.witnessω_ident i).comp (measurable_of_countable _)
+
+theorem witnessX_bound : ∀ i x, |witnessX i x| ≤ 1 := by
+  intro i x
+  unfold witnessX
+  generalize x i = s
+  fin_cases s <;> norm_num
+
+theorem witnessX_mean : ∫ x, witnessX 0 x ∂KnifeSpread.witnessμ = 0 := by
+  have h := KnifeSpread.witness_integral (![-1, 1] : Fin 2 → ℝ)
+  norm_num at h
+  simpa [witnessX] using h
+
+theorem witnessX_ne : 0 < KnifeSpread.witnessμ {x | witnessX 0 x ≠ 0} := by
+  have hset : {x : ℕ → Fin 2 | witnessX 0 x ≠ 0} = Set.univ := by
+    ext x
+    simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true, witnessX]
+    generalize x 0 = s
+    fin_cases s <;> norm_num
+  rw [hset]
+  simp
+
+/-- Non-vacuity witness. Every hypothesis of `ae_returns` holds for the
+i.i.d. `±1` walk `witnessX` under `KnifeSpread.witnessμ` (`hXm`, `hX`,
+`hid`, `hc` with `c = 1`, `h0` and `hne`, checked above), and the
+headline is applied by name: almost surely the walk exceeds every level
+and falls below every level after every date, and returns to `[-1, 1]`
+after every date. -/
+theorem ae_returns_witness :
+    ∀ᵐ x ∂KnifeSpread.witnessμ,
+      (∀ B : ℝ, ∀ m : ℕ, ∃ n, m ≤ n ∧ B < S witnessX n x) ∧
+      (∀ B : ℝ, ∀ m : ℕ, ∃ n, m ≤ n ∧ S witnessX n x < B) ∧
+      (∀ m : ℕ, ∃ n, m ≤ n ∧ |S witnessX n x| ≤ 1) :=
+  ae_returns witnessX_measurable witnessX_indep witnessX_ident (c := 1)
+    witnessX_bound witnessX_mean witnessX_ne
+
+/-- NEGATIVE. The same measure `KnifeSpread.witnessμ` and bound `c = 1`,
+with `hXm`, `hX`, `hid`, `hc` and `hne` retained for the constant moves
+`X i x = 1` (independent, as constant letters of the product model),
+but the named hypothesis `h0 : ∫ x, X 0 x ∂μ = 0` of `ae_returns` is
+dropped, since that integral is `1`. The conclusion fails on every
+path: `S n x = n`, so after date `2` it never returns to `[-1, 1]`. -/
+theorem ae_returns_h0_drop_NEGATIVE :
+    (∀ i, Measurable (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i) ∧
+      iIndepFun (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) KnifeSpread.witnessμ ∧
+      (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i)
+        ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) 0)
+        KnifeSpread.witnessμ KnifeSpread.witnessμ) ∧
+      (∀ i x, |(fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i x| ≤ 1) ∧
+      0 < KnifeSpread.witnessμ
+        {x | (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) 0 x ≠ 0} ∧
+      ¬ (∫ x, (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) 0 x
+          ∂KnifeSpread.witnessμ = 0) ∧
+      ¬ ∀ᵐ x ∂KnifeSpread.witnessμ,
+          (∀ B : ℝ, ∀ m : ℕ, ∃ n, m ≤ n ∧
+            B < S (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) n x) ∧
+          (∀ B : ℝ, ∀ m : ℕ, ∃ n, m ≤ n ∧
+            S (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) n x < B) ∧
+          (∀ m : ℕ, ∃ n, m ≤ n ∧
+            |S (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) n x| ≤ 1) := by
+  have hX : iIndepFun (fun i x => (fun _ : Fin 2 => (1 : ℝ)) (x i))
+      KnifeSpread.witnessμ := by
+    unfold KnifeSpread.witnessμ
+    exact ProbabilityTheory.iIndepFun_infinitePi
+      (X := fun _ _ : Fin 2 => (1 : ℝ)) (fun _ => measurable_const)
+  refine ⟨fun _ => measurable_const, hX,
+    fun _ => IdentDistrib.refl measurable_const.aemeasurable,
+    fun _ _ => by norm_num, by simp, by simp, fun hcon => ?_⟩
+  obtain ⟨x, hx⟩ := hcon.exists
+  obtain ⟨n, hn2, hnle⟩ := hx.2.2 2
+  have hS : S (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) n x = n := by simp [S]
+  rw [hS, abs_of_nonneg (Nat.cast_nonneg n)] at hnle
+  have hn2' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
+  linarith
+
 end KnifeBounded
 
 end
@@ -198,3 +296,5 @@ end
 #print axioms KnifeBounded.freq_big
 #print axioms KnifeBounded.ae_unbdd
 #print axioms KnifeBounded.ae_returns
+#print axioms KnifeBounded.ae_returns_witness
+#print axioms KnifeBounded.ae_returns_h0_drop_NEGATIVE

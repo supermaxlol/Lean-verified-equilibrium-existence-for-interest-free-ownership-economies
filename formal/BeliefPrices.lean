@@ -94,13 +94,15 @@ theorem pibar_clears_composition_witness :
       (∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i) ∧
       (∀ (i : Fin 1) (s : Fin 1), 0 < (fun _ _ => (1 : ℝ)) i s) ∧
       (∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s) ∧
-      pibar (fun _ => (1 : ℝ)) (fun _ => fun _ => (3 : ℝ)) 0 = 3 ∧
-      ∑ i : Fin 1, BeliefComplete.xstar ((fun _ _ => (1 : ℝ)) i) ((fun _ => (1 : ℝ)) i)
-          (fun t => BeliefComplete.pibar (fun _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) t /
-            (fun _ => (2 : ℝ)) t) 0 = 2 := by
+      pibar (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => fun _ : Fin 1 => (3 : ℝ)) (0 : Fin 1) = 3 ∧
+      ∑ i : Fin 1, BeliefComplete.xstar ((fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) i)
+          ((fun _ : Fin 1 => (1 : ℝ)) i)
+          (fun t : Fin 1 => BeliefComplete.pibar (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) t /
+            (fun _ : Fin 1 => (2 : ℝ)) t) (0 : Fin 1) = 2 := by
   refine ⟨by norm_num [Fin.sum_univ_one], fun _ => by norm_num, fun _ _ => by norm_num,
     fun _ => by norm_num, ?_⟩
-  exact pibar_clears_composition (by norm_num [Fin.sum_univ_one]) (fun _ => 3) 0 (fun _ => by norm_num)
+  exact pibar_clears_composition (by norm_num [Fin.sum_univ_one]) (fun _ : Fin 1 => 3) (0 : Fin 1) (fun _ => by norm_num)
     (fun _ _ => by norm_num) (fun _ => by norm_num)
 
 /-- NEGATIVE for `pibar_clears_composition`: dropping the named hypothesis `hθsum`

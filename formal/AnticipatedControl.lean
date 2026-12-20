@@ -523,16 +523,16 @@ theorem exists_eq_witness :
       (0 : ℝ) < 1 ∧
       ∃ q X a, AEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
         (![1] : Fin 1 → ℝ) (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) 1 q X a := by
-  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j <;> norm_num
-  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j <;> norm_num
-  have hπ : ∀ s, 0 < (![1] : Fin 1 → ℝ) s := fun s => by fin_cases s <;> norm_num
+  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hπ : ∀ s, 0 < (![1] : Fin 1 → ℝ) s := fun s => by fin_cases s ; norm_num
   have hπ1 : ∑ s, (![1] : Fin 1 → ℝ) s = 1 := by norm_num [Fin.sum_univ_one]
   have hD : ∀ t s j, 0 ≤ (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
-    fun t s j => by fin_cases t <;> fin_cases s <;> fin_cases j <;> norm_num
+    fun t s j => by fin_cases t ; fin_cases s ; fin_cases j ; norm_num
   have hcov : ∀ s, ∃ t j, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
-    fun s => by fin_cases s <;> exact ⟨0, 0, by norm_num⟩
+    fun s => by fin_cases s ; exact ⟨0, 0, by norm_num⟩
   have hpay : ∀ t j, ∃ s, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
-    fun t j => by fin_cases t <;> fin_cases j <;> exact ⟨0, by norm_num⟩
+    fun t j => by fin_cases t ; fin_cases j ; exact ⟨0, by norm_num⟩
   exact ⟨hθ, hc0, hπ, hπ1, hD, hcov, hpay, one_pos,
     exists_eq hθ hc0 hθ hπ hπ1 hD hcov hpay one_pos⟩
 
@@ -554,17 +554,17 @@ theorem exists_eq_hcov_drop_NEGATIVE :
       ¬ ∃ q X a, AEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
         (![1 / 2, 1 / 2] : Fin 2 → ℝ)
         (![![![1], ![0]]] : Fin 1 → Fin 2 → Fin 1 → ℝ) 1 q X a := by
-  refine ⟨fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
     fun s => by fin_cases s <;> norm_num,
     by norm_num [Fin.sum_univ_two],
-    fun t s j => by fin_cases t <;> fin_cases s <;> fin_cases j <;> norm_num,
-    fun h => by obtain ⟨t, j, hj⟩ := h 1; fin_cases t <;> fin_cases j <;> norm_num at hj,
-    fun t j => by fin_cases t <;> fin_cases j <;> exact ⟨0, by norm_num⟩,
+    fun t s j => by fin_cases t ; fin_cases s <;> fin_cases j <;> norm_num,
+    fun h => by obtain ⟨t, j, hj⟩ := h 1; fin_cases t ; fin_cases j ; norm_num at hj,
+    fun t j => by fin_cases t ; fin_cases j ; exact ⟨0, by norm_num⟩,
     one_pos, fun h => ?_⟩
   obtain ⟨q, X, a, e⟩ := h
   have hw := e.kelly.wpos 1
-  simp [W, mix, Fin.sum_univ_one] at hw
+  simp [W, mix] at hw
 
 end AnticipatedControl
 

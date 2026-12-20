@@ -263,16 +263,16 @@ def crraWitnessEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
   β := fun _ => 1 / 2
   τ := 0
   b := 1 / 2
-  hθ := fun j => by fin_cases j <;> norm_num
-  hK := fun j => by fin_cases j <;> norm_num
-  hc := fun j => by fin_cases j <;> norm_num
-  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
-  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
-  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
-  hπ := fun _ s => by fin_cases s <;> norm_num
+  hθ := fun j => by fin_cases j ; norm_num
+  hK := fun j => by fin_cases j ; norm_num
+  hc := fun j => by fin_cases j ; norm_num
+  hR := fun s j => by fin_cases s ; fin_cases j ; norm_num
+  hcov := fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s ; norm_num
   hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
   hς := fun _ => by norm_num
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => by norm_num
   hβb := fun _ => le_rfl
   hτ0 := by norm_num
@@ -288,7 +288,7 @@ theorem cstep_exists_witness :
         CStep crraWitnessEconomy (fun _ : Fin 1 => (1 : ℝ)) (![4] : Fin 1 → ℝ) 0 S' := by
   have hδ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
   have hS : ∀ h, 0 < (![4] : Fin 1 → ℝ) h :=
-    fun h => by fin_cases h <;> norm_num
+    fun h => by fin_cases h ; norm_num
   exact ⟨hδ, hS, cstep_exists crraWitnessEconomy hδ hS 0⟩
 
 /-- NEGATIVE for `cstep_exists`: same economy, `δ` and state, with the

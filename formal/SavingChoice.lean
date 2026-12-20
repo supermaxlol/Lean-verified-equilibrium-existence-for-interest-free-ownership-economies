@@ -135,25 +135,25 @@ theorem joint_optimal_witness :
           (2 / (1 + 1)) (![1] : Fin 1 → ℝ) := by
   have hk : Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
       (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
-    ⟨fun j => by fin_cases j <;> norm_num,
+    ⟨fun j => by fin_cases j ; norm_num,
       by norm_num [Fin.sum_univ_one],
-      fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
-      fun j => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one],
-      fun j _ => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one]⟩
+      fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
+      fun j => by fin_cases j ; norm_num [resv, W, Fin.sum_univ_one],
+      fun j _ => by fin_cases j ; norm_num [resv, W, Fin.sum_univ_one]⟩
   exact ⟨by norm_num, by norm_num, hk,
-    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s ; norm_num,
     by norm_num [Fin.sum_univ_one], by norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    fun j => by fin_cases j ; norm_num,
+    fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
     by norm_num [Fin.sum_univ_one],
     joint_optimal (γ := 1) (y := 2) (c := 1 / 2)
       (π := (![1] : Fin 1 → ℝ)) (R := (![![1]] : Fin 1 → Fin 1 → ℝ))
       (q := (![1] : Fin 1 → ℝ)) (u := (![1] : Fin 1 → ℝ))
       (v := (![1] : Fin 1 → ℝ)) (by norm_num) (by norm_num) hk
-      (fun s => by fin_cases s <;> norm_num)
+      (fun s => by fin_cases s ; norm_num)
       (by norm_num [Fin.sum_univ_one]) (by norm_num)
-      (fun j => by fin_cases j <;> norm_num)
-      (fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one])
+      (fun j => by fin_cases j ; norm_num)
+      (fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one])
       (by norm_num [Fin.sum_univ_one])⟩
 
 /-- NEGATIVE for `joint_optimal`: same one-state, one-issue model, `γ = 1`,
@@ -176,23 +176,24 @@ theorem joint_optimal_NEGATIVE :
           (2 / (1 + 1)) (![1] : Fin 1 → ℝ) := by
   have hk : Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
       (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
-    ⟨fun j => by fin_cases j <;> norm_num,
+    ⟨fun j => by fin_cases j ; norm_num,
       by norm_num [Fin.sum_univ_one],
-      fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
-      fun j => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one],
-      fun j _ => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one]⟩
+      fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
+      fun j => by fin_cases j ; norm_num [resv, W, Fin.sum_univ_one],
+      fun j _ => by fin_cases j ; norm_num [resv, W, Fin.sum_univ_one]⟩
   refine ⟨by norm_num, by norm_num, hk,
-    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s ; norm_num,
     by norm_num [Fin.sum_univ_one], by norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    fun j => by fin_cases j ; norm_num,
+    fun s => by fin_cases s ; norm_num [W, Fin.sum_univ_one],
     by norm_num [Fin.sum_univ_one], fun h => ?_⟩
   have h2 : U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ) 2
       (![1] : Fin 1 → ℝ) = Real.log 2 := by
-    simp [U, EU, W, Fin.sum_univ_one]
+    simp [U, EU, W]
   have h1 : U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
       (2 / (1 + 1)) (![1] : Fin 1 → ℝ) = 0 := by
-    simp [U, EU, W, Fin.sum_univ_one]
+    simp [U, EU, W]
+    norm_num
   rw [h2, h1] at h
   have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
   linarith

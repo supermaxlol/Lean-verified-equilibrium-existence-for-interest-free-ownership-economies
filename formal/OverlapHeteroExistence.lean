@@ -599,7 +599,7 @@ theorem sel_exists_NEGATIVE :
   have hle : ∑ h, u h 1 ≤ -1 := by
     rw [e.clears 1]
     unfold supplyC
-    simpa using min_le_right _ _
+    simp
   linarith
 
 end OverlapHeteroExistence

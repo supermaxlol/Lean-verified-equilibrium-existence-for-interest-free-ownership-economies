@@ -141,6 +141,83 @@ theorem tie {q : Sx → ℝ} {g : Hh → Sx → ℝ} {h k : Hh}
   simp only [mul_sub, sum_sub_distrib]
   linarith
 
+
+/-! ## Concrete witness and NEGATIVE for `ratio_zero_ae`
+
+Two households, one state occurring with probability one (the
+one-point space with the Dirac measure): household `0`'s return
+factor is `2` every period, household `1`'s is `1`, and the share
+path is `x n = ![2 ^ n, 1]`, so `x n 1 / x n 0 = 1 / 2 ^ n`. The
+NEGATIVE equalises the return factors at `1`, dropping `hgap`; the
+path is then constant `![1, 1]`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `ratio_zero_ae` holds
+for the concrete model (`hg`, `hgap : log 1 < log 2`, `hm`, `hind`,
+`hid`, `hlaw`, `hx` and `hstep` are checked in the proof), and the
+headline is applied by name: almost surely `x n 1 / x n 0 =
+1 / 2 ^ n` tends to `0`. -/
+theorem ratio_zero_ae_witness :
+    ∀ᵐ y ∂(Measure.dirac ()), Tendsto (fun n => 1 / (2 : ℝ) ^ n) atTop (𝓝 0) := by
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have h := ratio_zero_ae (Hh := Fin 2) (Sx := Fin 1) (Ω := Unit)
+    (μ := Measure.dirac ()) (q := ![1]) (g := ![![2], ![1]]) (h := 0) (k := 1)
+    (ω := fun _ _ => 0) (x := fun _ n => ![(2 : ℝ) ^ n, 1])
+    (fun h s => by fin_cases h <;> fin_cases s <;> norm_num)
+    (by simp [Fin.sum_univ_one]; linarith)
+    (fun _ => measurable_const)
+    (fun _ _ _ => indepFun_const_left _ _)
+    (fun _ => IdentDistrib.refl measurable_const.aemeasurable)
+    (fun s => by
+      have hs : s = 0 := Subsingleton.elim _ _
+      subst hs
+      simp [Measure.real])
+    (fun _ _ j => by fin_cases j <;> simp <;> positivity)
+    (fun _ t => by
+      have e : (2 : ℝ) ^ (t + 1) = 2 ^ t * 2 := pow_succ 2 t
+      simp [e])
+  filter_upwards [h] with y hy
+  exact hy.congr fun n => by simp
+
+/-- NEGATIVE. The same two households and one certain state, but
+both return factors equal `1` and the path is constant `![1, 1]`:
+`hg`, `hm`, `hind`, `hid`, `hlaw`, `hx` and `hstep` are retained,
+while the named hypothesis `hgap` of `ratio_zero_ae` (strictly
+larger expected log return for household `0`) is dropped, since
+`log 1 = log 1`. The conclusion fails: `x n 1 / x n 0 = 1` for
+every `n`, which does not tend to `0`. -/
+theorem ratio_zero_ae_hgap_drop_NEGATIVE :
+    (∀ h s, 0 < (![![1], ![1]] : Fin 2 → Fin 1 → ℝ) h s) ∧
+      (∀ i, Measurable (fun _ _ => (0 : Fin 1)) i) ∧
+      Pairwise (fun i j => IndepFun ((fun _ _ => (0 : Fin 1)) i)
+        ((fun _ _ => (0 : Fin 1)) j) (Measure.dirac ())) ∧
+      (∀ i, IdentDistrib ((fun _ _ => (0 : Fin 1)) i)
+        ((fun _ _ => (0 : Fin 1)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
+      (∀ s, (Measure.dirac ()).real ((fun _ _ => (0 : Fin 1)) 0 ⁻¹' {s}) = ![1] s) ∧
+      (∀ (y : Unit) (t : ℕ) (j : Fin 2), 0 < (fun _ _ => ![1, 1]) y t j) ∧
+      (∀ (y : Unit) (t : ℕ), (fun _ _ => ![1, 1]) y (t + 1) 0 / (fun _ _ => ![1, 1]) y (t + 1) 1
+        = (fun _ _ => ![1, 1]) y t 0 / (fun _ _ => ![1, 1]) y t 1
+          * ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0 ((fun _ _ => (0 : Fin 1)) t y)
+            / (![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1 ((fun _ _ => (0 : Fin 1)) t y))) ∧
+      ¬ (∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1 s)
+          < ∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0 s)) ∧
+      ¬ ∀ᵐ y ∂(Measure.dirac ()),
+          Tendsto (fun n => (![1, 1] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 0)
+            atTop (𝓝 0) := by
+  refine ⟨fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun _ => measurable_const, fun _ _ _ => indepFun_const_left _ _,
+    fun _ => IdentDistrib.refl measurable_const.aemeasurable,
+    fun s => by
+      have hs : s = 0 := Subsingleton.elim _ _
+      subst hs
+      simp [Measure.real],
+    fun _ _ j => by fin_cases j <;> norm_num,
+    fun _ _ => by norm_num,
+    by simp [Fin.sum_univ_one],
+    fun hcon => ?_⟩
+  obtain ⟨y, hy⟩ := hcon.exists
+  obtain ⟨n, hn⟩ := (hy.eventually_lt_const zero_lt_one).exists
+  simp at hn
+
 end RandomShares
 
 end
@@ -149,3 +226,5 @@ end
 #print axioms RandomShares.share_one_ae
 #print axioms RandomShares.step_of_next
 #print axioms RandomShares.tie
+#print axioms RandomShares.ratio_zero_ae_witness
+#print axioms RandomShares.ratio_zero_ae_hgap_drop_NEGATIVE

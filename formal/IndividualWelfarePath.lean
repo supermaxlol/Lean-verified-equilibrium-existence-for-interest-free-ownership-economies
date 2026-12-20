@@ -190,7 +190,8 @@ theorem individual_limit_NEGATIVE :
     apply ne_of_gt
     have hD : D (Fin 2) 1 1 0 = 1 := by norm_num [D]
     rw [hD]
-    simp only [Fin.sum_univ_two]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons]
     positivity
   have heq : (fun t => isurplus 1 1 0 ((step 1 1 0)^[t] ![3, 1]) 0)
       = fun _ => (15 : ℝ) / 32 := by

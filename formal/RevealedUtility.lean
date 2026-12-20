@@ -152,6 +152,59 @@ theorem decomposition (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (hε : 0 < ε
     fun k => quasiconcave hP k⟩
   exact decomp (M / ε + 1) z p hp.1.1 (hW p hp) s
 
+
+/-! ## Concrete witness and NEGATIVE for `U_trade`
+
+Two goods, consumer `0`, prices `P = {![3 / 5, 4 / 5],
+![4 / 5, 3 / 5]}` (both in `Cap`), chosen price `p = ![3 / 5, 4 / 5]`.
+The NEGATIVE keeps the same `P` and `p` but takes the constant
+weight `w = -1`, dropping `hw`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `U_trade` holds for
+the concrete model (`hP : P ⊆ Cap`, `hw` for the constant weight
+`1`, and `hp` are checked in the proof), and the headline is
+applied by name: the chosen trade has utility `-(3 / 5) = -p 0`. -/
+theorem U_trade_witness :
+    U ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) 0
+        (trade (fun _ => 1) 0 ![3 / 5, 4 / 5]) = -(3 / 5) := by
+  have hP : ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) ⊆ Cap := by
+    intro r hr
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
+    rcases hr with rfl | rfl <;>
+      refine ⟨by norm_num [dot, Fin.sum_univ_two], fun s => by fin_cases s <;> norm_num⟩
+  have h := U_trade (P := {![3 / 5, 4 / 5], ![4 / 5, 3 / 5]}) hP (fun _ => 1) 0
+    (fun _ _ => one_pos) (p := ![3 / 5, 4 / 5]) (by simp)
+  simpa using h
+
+/-- NEGATIVE. The same prices `P` and chosen price `p`, but the
+constant weight is `-1`: `hP` and `hp` are retained, while the
+named hypothesis `hw : ∀ q ∈ P, 0 < w q` of `U_trade` is dropped.
+The conclusion fails: the trade `![-16 / 25, 12 / 25]` is
+affordable at the other price `q = ![4 / 5, 3 / 5]`
+(`q · trade = -28 / 125 ≤ 0`), so by `U_le` its utility is at most
+`-q 0 = -(4 / 5) < -(3 / 5) = -p 0`. -/
+theorem U_trade_hw_drop_NEGATIVE :
+    ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) ⊆ Cap ∧
+      (![3 / 5, 4 / 5] : Fin 2 → ℝ)
+        ∈ ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) ∧
+      ¬ (∀ q ∈ ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)),
+          0 < (fun _ => (-1 : ℝ)) q) ∧
+      ¬ U ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) 0
+          (trade (fun _ => -1) 0 ![3 / 5, 4 / 5]) = -(3 / 5) := by
+  have hP : ({![3 / 5, 4 / 5], ![4 / 5, 3 / 5]} : Set (Fin 2 → ℝ)) ⊆ Cap := by
+    intro r hr
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
+    rcases hr with rfl | rfl <;>
+      refine ⟨by norm_num [dot, Fin.sum_univ_two], fun s => by fin_cases s <;> norm_num⟩
+  refine ⟨hP, by simp, fun hw => ?_, fun heq => ?_⟩
+  · have h := hw ![3 / 5, 4 / 5] (by simp)
+    norm_num at h
+  · have hle := U_le hP 0 (p := ![4 / 5, 3 / 5]) (by simp)
+      (y := trade (fun _ => -1) 0 ![3 / 5, 4 / 5])
+      (by norm_num [dot, trade, dirk, Fin.sum_univ_two])
+    rw [heq] at hle
+    norm_num at hle
+
 end RevealedUtility
 
 end
@@ -161,3 +214,5 @@ end
 #print axioms RevealedUtility.mono
 #print axioms RevealedUtility.quasiconcave
 #print axioms RevealedUtility.decomposition
+#print axioms RevealedUtility.U_trade_witness
+#print axioms RevealedUtility.U_trade_hw_drop_NEGATIVE

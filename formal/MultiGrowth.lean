@@ -255,19 +255,19 @@ theorem multi_bounds_witness :
                 * growthWitnessEconomy.R 0 j ^ 2) + 1 / 2)
             * (∑ h, (![4] : Fin 1 → ℝ) h) := by
   have hc : ∀ j, growthWitnessEconomy.c j = 0 :=
-    fun j => by fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun j => by fin_cases j ; norm_num [growthWitnessEconomy]
   have hbig : ∀ j, √(growthWitnessEconomy.θ j) ≤ growthWitnessEconomy.K j :=
-    fun j => by fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun j => by fin_cases j ; norm_num [growthWitnessEconomy]
   have hβ0 : ∀ h, (1 / 2 : ℝ) ≤ growthWitnessEconomy.β h :=
-    fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]
+    fun h => by fin_cases h ; norm_num [growthWitnessEconomy]
   have hβ1 : ∀ h, growthWitnessEconomy.β h ≤ 1 / 2 :=
-    fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]
+    fun h => by fin_cases h ; norm_num [growthWitnessEconomy]
   have hlo0 : ∀ s : Fin 1, 0 ≤ (fun _ : Fin 1 => (2 : ℝ)) s := fun _ => by norm_num
   have hlo : ∀ s j, (fun _ : Fin 1 => (2 : ℝ)) s
       ≤ growthWitnessEconomy.R s j * √(growthWitnessEconomy.θ j) :=
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun s j => by fin_cases s ; fin_cases j ; norm_num [growthWitnessEconomy]
   obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
-    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) 0
+    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h ; norm_num) 0
   exact ⟨hc, hbig, by norm_num, hβ0, hβ1, hlo0, hlo, S', hS',
     multi_bounds growthWitnessEconomy hc hbig (by norm_num) hβ0 hβ1 hlo0 hlo hS'⟩
 
@@ -289,19 +289,19 @@ theorem multi_bounds_NEGATIVE :
         ¬ (1 : ℝ) * ((fun _ : Fin 1 => (2 : ℝ)) 0 + 1 / 2)
             * (∑ h, (![4] : Fin 1 → ℝ) h) ≤ ∑ h, S' h := by
   have hc : ∀ j, growthWitnessEconomy.c j = 0 :=
-    fun j => by fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun j => by fin_cases j ; norm_num [growthWitnessEconomy]
   have hbig : ∀ j, √(growthWitnessEconomy.θ j) ≤ growthWitnessEconomy.K j :=
-    fun j => by fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun j => by fin_cases j ; norm_num [growthWitnessEconomy]
   have hβ0 : ∀ h, (1 / 2 : ℝ) ≤ growthWitnessEconomy.β h :=
-    fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]
+    fun h => by fin_cases h ; norm_num [growthWitnessEconomy]
   have hβ1 : ∀ h, growthWitnessEconomy.β h ≤ 1 / 2 :=
-    fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]
+    fun h => by fin_cases h ; norm_num [growthWitnessEconomy]
   have hlo0 : ∀ s : Fin 1, 0 ≤ (fun _ : Fin 1 => (2 : ℝ)) s := fun _ => by norm_num
   have hlo : ∀ s j, (fun _ : Fin 1 => (2 : ℝ)) s
       ≤ growthWitnessEconomy.R s j * √(growthWitnessEconomy.θ j) :=
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy]
+    fun s j => by fin_cases s ; fin_cases j ; norm_num [growthWitnessEconomy]
   obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
-    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) 0
+    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h ; norm_num) 0
   have hup := (multi_bounds growthWitnessEconomy hc hbig (by norm_num) hβ0 hβ1
     hlo0 hlo hS').2
   have hsqrt : √(∑ j, growthWitnessEconomy.θ j

@@ -227,9 +227,9 @@ theorem ratio_zero_ae_NEGATIVE :
     fun h => h rfl, ?_, ?_⟩
   · intro x t
     have h0 : negπ 0 (x t) = 1 / 2 :=
-      (fun s => by fin_cases s <;> norm_num [negπ]) (x t)
+      (fun s => by fin_cases s <;> simp [negπ]) (x t)
     have h1 : negπ 1 (x t) = 1 / 2 :=
-      (fun s => by fin_cases s <;> norm_num [negπ]) (x t)
+      (fun s => by fin_cases s <;> simp [negπ]) (x t)
     norm_num [negT, h0, h1]
   · intro hcon
     have hfalse : ∀ᵐ x ∂witnessμ, False := hcon.mono fun x hx => by

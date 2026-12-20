@@ -273,6 +273,102 @@ theorem decomposition (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (hε : 0 < ε
     fun k y y' h => mono hP hne hL.le k h, fun k => quasiconcave hP hne hL k⟩
   exact decomp (M / ε + 1) z p hp.1.1 (hW p hp) s
 
+/-! ## Concrete witness and NEGATIVE for `decomposition`
+
+Two goods, `ε = 1 / 2`, so `P` is the set of unit prices with both
+coordinates at least `1 / 2`; it contains `![3 / 5, 4 / 5]`. The witness
+takes `z = 0` and `M = 0`. The NEGATIVE keeps the same `ε` and `P` but
+takes `z = fun _ _ => 1` and `M = 1`, dropping the named hypothesis
+`hW : ∀ p ∈ P, dot p (z p) = 0`; `hne` and `hz` are retained, and the
+decomposition component already fails at `p = ![3 / 5, 4 / 5]`, `s = 0`,
+where the trades sum to `4 / 25 ≠ 1 = z p 0`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `decomposition` holds for
+`S = Fin 2`, `z = fun _ _ => 0`, `ε = 1 / 2` and `M = 0` (`hne` via
+`![3 / 5, 4 / 5] ∈ P`, `hW` and `hz` since `z = 0`), and the headline
+is applied by name. -/
+theorem decomposition_witness :
+    let P : Set (Fin 2 → ℝ) :=
+      {p | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s}
+    (∀ p ∈ P, ∀ s, (0 : ℝ) =
+        ∑ k, trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p s) ∧
+    (∀ k, ∀ p ∈ P,
+        dot p (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p) = 0) ∧
+    (∀ k, ∀ p ∈ P, ∀ y, dot p y ≤ 0 →
+        V P (1 / (1 / 2 : ℝ)) k y ≤
+          V P (1 / (1 / 2 : ℝ)) k
+            (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p)) ∧
+    (∀ k, Continuous (V P (1 / (1 / 2 : ℝ)) k)) ∧
+    (∀ k y y', (∀ s, y s ≤ y' s) →
+        V P (1 / (1 / 2 : ℝ)) k y ≤ V P (1 / (1 / 2 : ℝ)) k y') ∧
+    (∀ k, QuasiconcaveOn ℝ Set.univ (V P (1 / (1 / 2 : ℝ)) k)) := by
+  refine decomposition (fun _ _ => 0) (1 / 2) 0 (by norm_num) le_rfl ?_ ?_ ?_
+  · refine ⟨![3 / 5, 4 / 5], ?_⟩
+    show (dot ![3 / 5, 4 / 5] ![3 / 5, 4 / 5] = 1 ∧
+        ∀ s, 0 < ![3 / 5, 4 / 5] s) ∧ ∀ s, (1 / 2 : ℝ) ≤ ![3 / 5, 4 / 5] s
+    refine ⟨⟨?_, fun s => ?_⟩, fun s => ?_⟩
+    · norm_num [dot, Fin.sum_univ_two]
+    · fin_cases s <;> norm_num
+    · fin_cases s <;> norm_num
+  · intro p _
+    simp [dot]
+  · intro k q _
+    simp
+
+/-- NEGATIVE. The same `S = Fin 2`, `ε = 1 / 2` and `P` as the witness,
+with `z = fun _ _ => 1` and `M = 1`: `hne` and `hz` are retained, but
+the named hypothesis `hW : ∀ p ∈ P, dot p (z p) = 0` of `decomposition`
+is dropped, since at `p = ![3 / 5, 4 / 5]` the dot product is `7 / 5`.
+The conclusion fails: at that `p` and `s = 0` the trades sum to
+`4 / 25`, not `z p 0 = 1`. -/
+theorem decomposition_hW_drop_NEGATIVE :
+    {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}.Nonempty ∧
+      (∀ k, ∀ q ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+          ∀ s, (1 / 2 : ℝ) ≤ p s}, |(1 : ℝ)| ≤ 1) ∧
+      ¬ (∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+          ∀ s, (1 / 2 : ℝ) ≤ p s}, dot p (fun _ => (1 : ℝ)) = 0) ∧
+      ¬ ((∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+            ∀ s, (1 / 2 : ℝ) ≤ p s}, ∀ s, (1 : ℝ) =
+            ∑ k, trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p s) ∧
+        (∀ k, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+            ∀ s, (1 / 2 : ℝ) ≤ p s},
+            dot p (trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p)
+              = 0) ∧
+        (∀ k, ∀ p ∈ {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+            ∀ s, (1 / 2 : ℝ) ≤ p s}, ∀ y, dot p y ≤ 0 →
+            V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+                ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y ≤
+              V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+                  ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k
+                (trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p)) ∧
+        (∀ k, Continuous (V {p : Fin 2 → ℝ |
+            p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s}
+            (1 / (1 / 2 : ℝ)) k)) ∧
+        (∀ k y y', (∀ s, y s ≤ y' s) →
+            V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+                ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y ≤
+              V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+                  ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k y') ∧
+        (∀ k, QuasiconcaveOn ℝ Set.univ
+            (V {p : Fin 2 → ℝ | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧
+                ∀ s, (1 / 2 : ℝ) ≤ p s} (1 / (1 / 2 : ℝ)) k))) := by
+  have hp : ![3 / 5, 4 / 5] ∈ {p : Fin 2 → ℝ |
+      p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s} := by
+    show (dot ![3 / 5, 4 / 5] ![3 / 5, 4 / 5] = 1 ∧
+        ∀ s, 0 < ![3 / 5, 4 / 5] s) ∧ ∀ s, (1 / 2 : ℝ) ≤ ![3 / 5, 4 / 5] s
+    refine ⟨⟨?_, fun s => ?_⟩, fun s => ?_⟩
+    · norm_num [dot, Fin.sum_univ_two]
+    · fin_cases s <;> norm_num
+    · fin_cases s <;> norm_num
+  refine ⟨⟨![3 / 5, 4 / 5], hp⟩, fun k q _ => by norm_num, ?_, ?_⟩
+  · intro hW
+    have h := hW ![3 / 5, 4 / 5] hp
+    norm_num [dot, Fin.sum_univ_two] at h
+  · intro h
+    have hsum := h.1 ![3 / 5, 4 / 5] hp 0
+    norm_num [trade, dirk, Fin.sum_univ_two] at hsum
+
 end ContinuousRevealed
 
 end
@@ -281,3 +377,5 @@ end
 #print axioms ContinuousRevealed.continuous
 #print axioms ContinuousRevealed.quasiconcave
 #print axioms ContinuousRevealed.decomposition
+#print axioms ContinuousRevealed.decomposition_witness
+#print axioms ContinuousRevealed.decomposition_hW_drop_NEGATIVE

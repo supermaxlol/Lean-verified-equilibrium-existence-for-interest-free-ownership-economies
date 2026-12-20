@@ -90,6 +90,48 @@ theorem closure_eq {V : Set ℤ} {p q : ℤ} (hp : p ∈ V) (hp0 : 0 < p) (hq : 
   · intro x hx
     exact AddSubmonoid.closure_le.mpr AddSubgroup.subset_closure hx
 
+
+/-! ## Concrete witness and NEGATIVE for `visited_io`
+
+The constant lattice path `S n = 0` with `h = 1`, `c = 0`. The
+NEGATIVE keeps the lattice `h = 1`, `c = 0` but takes `S n = n`,
+dropping `hret`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `visited_io` holds for
+the constant path `0` (`hh`, `hlat` with `z = 0`, and `hret` are
+checked in the proof), and the headline is applied by name: some
+lattice point `z * 1` is visited at arbitrarily late dates. -/
+theorem visited_io_witness :
+    ∃ z : ℤ, ∀ m, ∃ n, m ≤ n ∧ (fun _ => (0 : ℝ)) n = z * 1 :=
+  visited_io (S := fun _ => (0 : ℝ)) (h := 1) (c := 0) one_pos
+    (fun _ => ⟨0, by norm_num⟩) (fun m => ⟨m, le_refl m, by norm_num⟩)
+
+/-- NEGATIVE. The lattice path `S n = n` with the same `h = 1`,
+`c = 0`: `hh` and `hlat` are retained, but the named hypothesis
+`hret : ∀ m, ∃ n, m ≤ n ∧ |S n| ≤ c` of `visited_io` is dropped
+(no date `n ≥ 1` has `|n| ≤ 0`). The conclusion fails: no fixed
+lattice point `z` is visited at arbitrarily late dates, since the
+path passes each point once and moves on. -/
+theorem visited_io_hret_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧
+      (∀ n, ∃ z : ℤ, (fun n => (n : ℝ)) n = z * 1) ∧
+      ¬ (∀ m, ∃ n, m ≤ n ∧ |(fun n => (n : ℝ)) n| ≤ 0) ∧
+      ¬ ∃ z : ℤ, ∀ m, ∃ n, m ≤ n ∧ (fun n => (n : ℝ)) n = z * 1 := by
+  refine ⟨one_pos, fun n => ⟨n, by push_cast; ring⟩, ?_, ?_⟩
+  · intro hret
+    obtain ⟨n, hn, hc⟩ := hret 1
+    have hn0 : (n : ℝ) = 0 :=
+      le_antisymm (abs_le.mp hc).2 (Nat.cast_nonneg n)
+    have : n = 0 := by exact_mod_cast hn0
+    omega
+  · rintro ⟨z, hz⟩
+    obtain ⟨n, hn, he⟩ := hz (z.toNat + 1)
+    have he' : ((n : ℤ) : ℝ) = (z : ℝ) := by
+      push_cast
+      simpa using he
+    have hnz : (n : ℤ) = z := by exact_mod_cast he'
+    omega
+
 end KnifeLattice
 
 end
@@ -97,3 +139,5 @@ end
 #print axioms KnifeLattice.visited_io
 #print axioms KnifeLattice.neg_closure
 #print axioms KnifeLattice.closure_eq
+#print axioms KnifeLattice.visited_io_witness
+#print axioms KnifeLattice.visited_io_hret_drop_NEGATIVE

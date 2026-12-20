@@ -214,11 +214,11 @@ theorem overlap_unique_witness :
       (fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) := by
     refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
       fun j => by fin_cases j <;>
-        simp [supplyAt, Fin.sum_univ_one] <;> norm_num⟩
+        simp [supplyAt]⟩
     refine ⟨fun j => by fin_cases j <;> norm_num,
       by norm_num [Fin.sum_univ_two],
       fun s => by fin_cases s <;>
-        simp [W, Fin.sum_univ_two] <;> norm_num,
+        simp [W, Fin.sum_univ_two],
       fun j => by fin_cases j <;>
         simp [resv, W, Fin.sum_univ_two] <;> norm_num,
       fun j _ => by fin_cases j <;>
@@ -269,11 +269,11 @@ theorem overlap_unique_NEGATIVE :
       (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) := by
     refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
       fun j => by fin_cases j <;>
-        simp [supplyAt, Fin.sum_univ_two] <;> norm_num⟩
+        simp [supplyAt]⟩
     refine ⟨fun j => by fin_cases j <;> norm_num,
       by norm_num [Fin.sum_univ_two],
       fun s => by fin_cases s <;>
-        simp [W, Fin.sum_univ_two] <;> norm_num,
+        simp [W, Fin.sum_univ_two],
       fun j => by fin_cases j <;>
         simp [resv, W, Fin.sum_univ_two] <;> norm_num,
       fun j _ => by fin_cases j <;>
@@ -290,7 +290,7 @@ theorem overlap_unique_NEGATIVE :
       refine ⟨fun j => by fin_cases j <;> norm_num,
         by norm_num [Fin.sum_univ_two],
         fun s => by fin_cases s <;>
-          simp [W, Fin.sum_univ_two] <;> norm_num,
+          simp [W, Fin.sum_univ_two] ; norm_num,
         fun j => by fin_cases j <;>
           simp [resv, W, Fin.sum_univ_two] <;> norm_num,
         fun j _ => by fin_cases j <;>

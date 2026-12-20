@@ -302,6 +302,116 @@ theorem shares_ergodic [IsProbabilityMeasure μ] (hT : MeasurePreserving T μ μ
   refine hω.congr fun n => ?_
   rfl
 
+/-! ## Concrete witness and NEGATIVE for `shares_ergodic`
+
+Two households starting at `![1 / 2, 1 / 2]`, no contributions, and the
+one-point probability space with `T = id` (measure-preserving and ergodic,
+checked in the proof) and returns `G = ![2, 1]`. The NEGATIVE equalises
+the returns at `![1, 1]`, dropping the named hypothesis `hgap`; every
+other hypothesis is retained and the share ratio is constantly `1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `shares_ergodic` holds for
+the concrete model (`hT`, `herg`, `hG`, `hgmin`, `hGb`, `hE`, `hx0`, `hek`
+and `hgap : log 1 < log 2` are checked in the proof), and the headline is
+applied by name: almost surely `x n 1 / x n 0` tends to `0`. -/
+theorem shares_ergodic_witness :
+    ∀ᵐ ω ∂(Measure.dirac ()),
+      Tendsto (fun n => xs ![1 / 2, 1 / 2]
+          (fun t => (fun _ => ![2, 1]) (id^[t] ω))
+          ((fun _ _ _ => ![0, 0]) ω) n 1
+          / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![2, 1]) (id^[t] ω))
+              ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
+  have herg : Ergodic id (Measure.dirac ()) := by
+    refine ⟨MeasurePreserving.id _, ?_⟩
+    constructor
+    intro s _ _
+    rw [eventuallyEmptyOrUniv_iff]
+    by_cases hs : () ∈ s
+    · exact Or.inl (Eventually.of_forall fun x => by
+        have hx : x = () := Subsingleton.elim _ _
+        subst hx
+        exact hs)
+    · exact Or.inr (Eventually.of_forall fun x => by
+        have hx : x = () := Subsingleton.elim _ _
+        subst hx
+        exact hs)
+  exact shares_ergodic (Ω := Unit) (μ := Measure.dirac ()) (T := id)
+    (G := fun _ => ![2, 1]) (E := fun _ _ _ => ![0, 0]) (x0 := ![1 / 2, 1 / 2])
+    (h := 0) (k := 1) (gmin := 1) (Gmax := 2)
+    (MeasurePreserving.id _) herg (fun _ => measurable_const) (by norm_num)
+    (fun _ h => by fin_cases h <;> norm_num)
+    (fun _ _ h => by fin_cases h <;> norm_num)
+    (fun h => by fin_cases h <;> norm_num)
+    (fun _ _ => by norm_num)
+    (by simpa [integral_dirac] using
+      Real.log_pos (show (1 : ℝ) < 2 by norm_num))
+
+/-- NEGATIVE. The same two households, start, zero contributions and
+one-point ergodic environment, but both return factors equal `1`: `hT`,
+`herg`, `hG`, `hgmin`, `hGb`, `hE`, `hx0` and `hek` are retained, while
+the named hypothesis `hgap` of `shares_ergodic` is dropped, since
+`log 1 = log 1`. The conclusion fails: the shares never move, so
+`x n 1 / x n 0 = 1` for every `n`, which does not tend to `0`. -/
+theorem shares_ergodic_hgap_drop_NEGATIVE :
+    MeasurePreserving id (Measure.dirac ()) (Measure.dirac ()) ∧
+      Ergodic id (Measure.dirac ()) ∧
+      (∀ h, Measurable fun ω : Unit => (fun _ => ![1, 1]) ω h) ∧
+      0 < (1 : ℝ) ∧
+      (∀ ω h, (1 : ℝ) ≤ (fun _ => ![1, 1]) ω h
+        ∧ (fun _ => ![1, 1]) ω h ≤ 2) ∧
+      (∀ ω t h, 0 ≤ (fun _ _ _ => ![0, 0]) ω t h) ∧
+      (∀ h, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ ω t, (fun _ _ _ => ![0, 0]) ω t 1 = 0) ∧
+      ¬ (∫ ω, Real.log ((fun _ => ![1, 1]) ω 1) ∂(Measure.dirac ())
+          < ∫ ω, Real.log ((fun _ => ![1, 1]) ω 0) ∂(Measure.dirac ())) ∧
+      ¬ ∀ᵐ ω ∂(Measure.dirac ()),
+          Tendsto (fun n => xs ![1 / 2, 1 / 2]
+              (fun t => (fun _ => ![1, 1]) (id^[t] ω))
+              ((fun _ _ _ => ![0, 0]) ω) n 1
+              / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![1, 1]) (id^[t] ω))
+                  ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
+  have herg : Ergodic id (Measure.dirac ()) := by
+    refine ⟨MeasurePreserving.id _, ?_⟩
+    constructor
+    intro s _ _
+    rw [eventuallyEmptyOrUniv_iff]
+    by_cases hs : () ∈ s
+    · exact Or.inl (Eventually.of_forall fun x => by
+        have hx : x = () := Subsingleton.elim _ _
+        subst hx
+        exact hs)
+    · exact Or.inr (Eventually.of_forall fun x => by
+        have hx : x = () := Subsingleton.elim _ _
+        subst hx
+        exact hs)
+  have hxs : ∀ n, xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n
+      = ![1 / 2, 1 / 2] := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+        show ShareDynamics.next
+            (xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n)
+            ![1, 1] ![0, 0] = ![1 / 2, 1 / 2]
+        rw [ih]
+        funext h
+        fin_cases h <;>
+          norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
+  refine ⟨MeasurePreserving.id _, herg, fun _ => measurable_const,
+    by norm_num, fun _ h => by fin_cases h <;> norm_num,
+    fun _ _ h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, fun _ _ => by norm_num,
+    by simp, ?_⟩
+  intro hlim
+  obtain ⟨ω, hω⟩ := hlim.exists
+  obtain ⟨n, hn⟩ :=
+    (hω.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists
+  have hn' : xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 1
+      / xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 0 < 1 / 2 :=
+    hn
+  rw [hxs n] at hn'
+  norm_num at hn'
+
 end Shares
 
 end BirkhoffBounded
@@ -311,3 +421,5 @@ end
 #print axioms BirkhoffBounded.maximal
 #print axioms BirkhoffBounded.birkhoff
 #print axioms BirkhoffBounded.shares_ergodic
+#print axioms BirkhoffBounded.shares_ergodic_witness
+#print axioms BirkhoffBounded.shares_ergodic_hgap_drop_NEGATIVE

@@ -560,6 +560,123 @@ theorem converge (gb : GBounds gW eW gmin G Dt) (hε : 0 < ε) (hgood : Good Gd 
   LetacAe.converge ν (aeContracting gb hε hgood (nonempty_of_measure_ne_zero hp)) (Ω₀_measurable hGd)
     (full ν hGd hp) (T_measurable hΦ) hx₀ hx f
 
+/-! ## Concrete witness and NEGATIVE for `stationary`
+
+Two households, one window type occurring with probability one, returns and
+contributions both `![1, 1]`, `L = 1`, `ε = 1`, start `![3/4, 1/4]`. The
+NEGATIVE keeps the same model but takes `Gd = ∅`, dropping the named
+hypothesis `hp` (`ν Gd ≠ 0`); `Good ∅` holds vacuously and every other
+hypothesis is retained. Then no path lies in `Ω₀ ∅`, so the backward limit
+is constantly the start, while one window moves the start, and the
+stationarity conclusion fails. -/
+
+/-- Non-vacuity witness. Every hypothesis of `stationary` holds for the
+concrete model (`gb`, `hε`, `hgood`, `hGd`, `hp`, `hΦ` and `hx₀` are
+checked in the proof), and the headline is applied by name: the law of the
+backward limit is stationary. -/
+theorem stationary_witness :
+    (Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
+        (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ) ![3 / 4, 1 / 4])
+      = ((Measure.dirac ()).prod
+          ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
+            (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ)
+              ![3 / 4, 1 / 4]))).map
+          (LetacGeneral.Ψ (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+            (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1))) := by
+  have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+      (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 4 :=
+    ⟨by norm_num, fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ => by norm_num [Fin.sum_univ_two]⟩
+  have hgood : Good Set.univ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 :=
+    fun _ _ h => ⟨⟨0, by norm_num, by fin_cases h <;> norm_num⟩,
+      ⟨0, by norm_num, by fin_cases h <;> norm_num⟩⟩
+  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
+    fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
+  have hx0 : ![3 / 4, 1 / 4] ∈ Sx :=
+    ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  exact stationary (Measure.dirac ()) gb (by norm_num) hgood MeasurableSet.univ
+    (by simp) hΦ hx0
+
+/-- NEGATIVE. The same two households, one certain window type, returns and
+contributions `![1, 1]` and start `![3 / 4, 1 / 4]`, but `Gd = ∅`: `gb`,
+`hε`, `hgood` (vacuously), `hGd`, `hΦ` and `hx₀` are retained, while the
+named hypothesis `hp` of `stationary` is dropped, since
+`Measure.dirac () ∅ = 0`. The conclusion fails: no path is in `Ω₀ ∅`, so
+the backward limit is constantly `![3 / 4, 1 / 4]`, but one window moves
+that start, so its point mass is not stationary. -/
+theorem stationary_hp_drop_NEGATIVE :
+    GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 4 ∧
+      0 < (1 : ℝ) ∧
+      Good ∅ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 ∧
+      MeasurableSet (∅ : Set Unit) ∧
+      (∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+        ShareDynamics.next p.2 ![1, 1] ![1, 1]) ∧
+      ![3 / 4, 1 / 4] ∈ Sx ∧
+      ¬ (Measure.dirac () (∅ : Set Unit) ≠ 0) ∧
+      ¬ ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
+          (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+            (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅) ![3 / 4, 1 / 4])
+        = ((Measure.dirac ()).prod
+            ((Measure.infinitePi fun _ : ℕ => Measure.dirac ()).map
+              (LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+                (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅)
+                ![3 / 4, 1 / 4]))).map
+            (LetacGeneral.Ψ (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)))) := by
+  have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+      (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 4 :=
+    ⟨by norm_num, fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ => by norm_num [Fin.sum_univ_two]⟩
+  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
+    fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
+  refine ⟨gb, by norm_num, fun _ hb => absurd hb (Set.not_mem_empty _),
+    MeasurableSet.empty, hΦ,
+    ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩,
+    by simp, ?_⟩
+  intro heq
+  have hZl : LetacAe.Zl (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ ∅) ![3 / 4, 1 / 4]
+      = fun _ => ![3 / 4, 1 / 4] := by
+    funext ω
+    unfold LetacAe.Zl
+    rw [ite_eq_right]
+    intro hω
+    rw [mem_Ω₀] at hω
+    obtain ⟨b, -, hb⟩ := hω 0
+    exact absurd hb (Set.not_mem_empty _)
+  have hne : Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4]
+      ≠ ![3 / 4, 1 / 4] := by
+    intro h
+    have h0 : (ShareDynamics.next
+        (ShareDynamics.next ![3 / 4, 1 / 4] ![1, 1] ![1, 1]) ![1, 1] ![1, 1]) 0
+        = 3 / 4 := congrFun h 0
+    norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two] at h0
+  rw [hZl, Measure.map_const] at heq
+  simp only [measure_univ, one_smul] at heq
+  rw [Measure.dirac_prod_dirac, Measure.map_dirac' (T_measurable (L := 1) hΦ)] at heq
+  have h1 : Measure.dirac (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4])
+        {![3 / 4, 1 / 4]} = 1 := by
+    have hmem : Measure.dirac ![3 / 4, 1 / 4] {![3 / 4, 1 / 4]} = 1 :=
+      Measure.dirac_apply_of_mem (Set.mem_singleton _)
+    rw [heq] at hmem
+    exact hmem
+  have h2 : Measure.dirac (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4])
+        {![3 / 4, 1 / 4]} = 0 := by simp [hne]
+  rw [h2] at h1
+  exact zero_ne_one h1
+
 end GapStationary
 
 end
@@ -570,3 +687,5 @@ end
 #print axioms GapStationary.stationary
 #print axioms GapStationary.unique
 #print axioms GapStationary.converge
+#print axioms GapStationary.stationary_witness
+#print axioms GapStationary.stationary_hp_drop_NEGATIVE

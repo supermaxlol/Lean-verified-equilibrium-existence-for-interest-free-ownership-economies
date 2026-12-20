@@ -192,6 +192,149 @@ theorem converge (hc : AeContracting T K Ω₀) (hΩ : MeasurableSet Ω₀) (hfu
     (by simp [lintegral_const, measure_univ]) (hfull.mono fun ω hω => ?_)
   exact (ENNReal.continuous_coe.comp f.continuous).continuousAt.tendsto.comp (Zb_tendsto hc hx₀ hx hω)
 
+/-! ## Concrete witness and NEGATIVE for `converge`
+
+The stage 618 concrete model, with `Ω₀ = Set.univ`: one state
+(`A = Fin 1`, law `Measure.dirac 0`), `Y = ℝ`, `K = Set.Icc 0 1`.
+The witness map is `LetacGeneral.witnessMap a y = y / 2`, whose
+backward compositions are Cauchy and merge on every path. The
+NEGATIVE keeps the same `K` and `Ω₀`, but takes
+`LetacGeneral.negativeMap a y = y`, dropping the `merge` field of
+`AeContracting` (the `cauchy` field still holds, since backward
+compositions are constant). -/
+
+/-- The halving map satisfies the a.e. merging hypotheses on `[0, 1]`
+with `Ω₀ = Set.univ`. -/
+theorem witnessMap_aeContracting :
+    AeContracting LetacGeneral.witnessMap (Set.Icc 0 1) Set.univ where
+  closed := LetacGeneral.witnessMap_contracting.closed
+  maps := LetacGeneral.witnessMap_contracting.maps
+  cont := LetacGeneral.witnessMap_contracting.cont
+  shiftΩ := fun ω _ => Set.mem_univ _
+  cauchy := fun ω _ x _ => by
+    have hfun : (fun n => Zb LetacGeneral.witnessMap n ω x)
+        = fun n => x / 2 ^ n :=
+      funext fun n => LetacGeneral.Zb_witnessMap n ω x
+    rw [hfun]
+    have hlim : Tendsto (fun n : ℕ => x / 2 ^ n) atTop (𝓝 0) := by
+      have h := (tendsto_pow_atTop_nhds_zero_of_lt_one
+        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 : ℝ) / 2 < 1)).const_mul x
+      simpa [div_pow, div_eq_mul_inv] using h
+    exact hlim.cauchySeq
+  merge := fun ω _ x _ y _ => by
+    have hfun : (fun n => dist (Zb LetacGeneral.witnessMap n ω x)
+          (Zb LetacGeneral.witnessMap n ω y))
+        = fun n => |x - y| * (1 / 2) ^ n :=
+      funext fun n => by
+        rw [LetacGeneral.Zb_witnessMap, LetacGeneral.Zb_witnessMap, Real.dist_eq,
+          show x / 2 ^ n - y / 2 ^ n = (x - y) / 2 ^ n by ring, abs_div,
+          abs_of_pos (by positivity : (0 : ℝ) < 2 ^ n), div_pow, one_pow,
+          div_eq_mul_inv]
+    rw [hfun]
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 : ℝ) / 2 < 1)).const_mul
+        |x - y|
+
+theorem Zl_negativeMap (x : ℝ) (ω : ℕ → Fin 1) :
+    Zl LetacGeneral.negativeMap Set.univ x ω = x := by
+  have hfun : (fun n => Zb LetacGeneral.negativeMap n ω x) = fun _ => x :=
+    funext fun n => LetacGeneral.Zb_negativeMap n ω x
+  unfold Zl
+  rw [ite_eq_left (Set.mem_univ ω), hfun]
+  exact Filter.Tendsto.limUnder_eq tendsto_const_nhds
+
+/-- Non-vacuity witness. Every hypothesis of `converge` holds for
+the halving map (`witnessMap_aeContracting`, `measurableSet_univ`,
+full measure of `Set.univ`, `LetacGeneral.measurable_witnessMap`,
+reference start `0 ∈ Set.Icc 0 1`, start `1 ∈ Set.Icc 0 1`), and
+the headline is applied by name: from `1` the forward chain
+converges in law to the law of `Zl LetacGeneral.witnessMap Set.univ 0`. -/
+theorem converge_witness (f : ℝ →ᵇ ℝ≥0) :
+    Tendsto (fun n => ∫⁻ ω, (f (X LetacGeneral.witnessMap n ω 1) : ℝ≥0∞)
+        ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
+      (𝓝 (∫⁻ z, (f z : ℝ≥0∞)
+        ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+          (Zl LetacGeneral.witnessMap Set.univ 0)))) :=
+  converge (Measure.dirac 0) witnessMap_aeContracting measurableSet_univ
+    (Eventually.of_forall fun ω => Set.mem_univ ω)
+    LetacGeneral.measurable_witnessMap ⟨le_refl 0, zero_le_one⟩
+    ⟨zero_le_one, le_refl 1⟩ f
+
+/-- NEGATIVE. The same `K = Set.Icc 0 1`, `Ω₀ = Set.univ`,
+one-state law and starts, but the map is the identity
+`LetacGeneral.negativeMap a y = y`: the `closed`, `maps`, `cont`,
+`shiftΩ` and `cauchy` fields of `AeContracting`, measurability and
+full measure of `Ω₀`, joint measurability and both start
+memberships are retained, while the named hypothesis
+`merge : ∀ ω ∈ Ω₀, ∀ x ∈ K, ∀ y ∈ K, Tendsto (fun n => dist (Zb T n ω x) (Zb T n ω y)) atTop (𝓝 0)`
+is dropped, since the starts `0` and `1` stay at distance `1`. The
+conclusion fails for `LetacGeneral.witnessF`: the forward chain
+stays at `1`, so its test integral stays at `1`, while
+`Zl LetacGeneral.negativeMap Set.univ 0 = 0` gives `0`. -/
+theorem converge_merge_drop_NEGATIVE :
+    IsClosed (Set.Icc (0 : ℝ) 1) ∧
+      (∀ a, ∀ y ∈ Set.Icc (0 : ℝ) 1,
+        LetacGeneral.negativeMap a y ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ a, ContinuousOn (LetacGeneral.negativeMap a) (Set.Icc (0 : ℝ) 1)) ∧
+      (∀ ω ∈ (Set.univ : Set (ℕ → Fin 1)), shift ω ∈ (Set.univ : Set (ℕ → Fin 1))) ∧
+      (∀ ω ∈ (Set.univ : Set (ℕ → Fin 1)), ∀ x ∈ Set.Icc (0 : ℝ) 1,
+        CauchySeq fun n => Zb LetacGeneral.negativeMap n ω x) ∧
+      ¬ (∀ ω ∈ (Set.univ : Set (ℕ → Fin 1)), ∀ x ∈ Set.Icc (0 : ℝ) 1,
+          ∀ y ∈ Set.Icc (0 : ℝ) 1,
+          Tendsto (fun n => dist (Zb LetacGeneral.negativeMap n ω x)
+            (Zb LetacGeneral.negativeMap n ω y)) atTop (𝓝 0)) ∧
+      MeasurableSet (Set.univ : Set (ℕ → Fin 1)) ∧
+      (∀ᵐ ω ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)),
+        ω ∈ (Set.univ : Set (ℕ → Fin 1))) ∧
+      Measurable (Ψ LetacGeneral.negativeMap) ∧
+      (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
+      ¬ Tendsto (fun n => ∫⁻ ω,
+            (LetacGeneral.witnessF (X LetacGeneral.negativeMap n ω 1) : ℝ≥0∞)
+            ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
+          (𝓝 (∫⁻ z, (LetacGeneral.witnessF z : ℝ≥0∞)
+            ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+              (Zl LetacGeneral.negativeMap Set.univ 0)))) := by
+  refine ⟨isClosed_Icc, fun a y hy => hy, fun a => continuousOn_id,
+    fun ω _ => Set.mem_univ _, fun ω _ x _ => ?_, fun hmerge => ?_,
+    measurableSet_univ, Eventually.of_forall fun ω => Set.mem_univ ω,
+    LetacGeneral.measurable_negativeMap, ⟨le_refl 0, zero_le_one⟩,
+    ⟨zero_le_one, le_refl 1⟩, fun hlim => ?_⟩
+  · have hfun : (fun n => Zb LetacGeneral.negativeMap n ω x) = fun _ => x :=
+      funext fun n => LetacGeneral.Zb_negativeMap n ω x
+    rw [hfun]
+    exact cauchySeq_const
+  · have h1 := hmerge (fun _ => 0) (Set.mem_univ _) 0 ⟨le_refl 0, zero_le_one⟩ 1
+      ⟨zero_le_one, le_refl 1⟩
+    have hfun : (fun n => dist (Zb LetacGeneral.negativeMap n (fun _ => 0) 0)
+          (Zb LetacGeneral.negativeMap n (fun _ => 0) 1)) = fun _ => (1 : ℝ) :=
+      funext fun n => by
+        rw [LetacGeneral.Zb_negativeMap, LetacGeneral.Zb_negativeMap]
+        norm_num [Real.dist_eq]
+    rw [hfun] at h1
+    have heq := tendsto_nhds_unique tendsto_const_nhds h1
+    norm_num at heq
+  · have hconst : (fun n => ∫⁻ ω,
+          (LetacGeneral.witnessF (X LetacGeneral.negativeMap n ω 1) : ℝ≥0∞)
+          ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)))
+        = fun _ => (1 : ℝ≥0∞) := by
+      funext n
+      rw [show (fun ω => (LetacGeneral.witnessF
+            (X LetacGeneral.negativeMap n ω 1) : ℝ≥0∞)) = fun _ => 1 from
+        funext fun ω => by
+          rw [LetacGeneral.X_negativeMap]
+          exact LetacGeneral.witnessF_one]
+      simp
+    have hRHS : (∫⁻ z, (LetacGeneral.witnessF z : ℝ≥0∞)
+          ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+            (Zl LetacGeneral.negativeMap Set.univ 0))) = 0 := by
+      rw [show Zl LetacGeneral.negativeMap Set.univ 0 = fun _ => (0 : ℝ) from
+        funext fun ω => Zl_negativeMap 0 ω, Measure.map_const]
+      simp only [measure_univ, one_smul]
+      simp [LetacGeneral.witnessF_zero]
+    rw [hconst, hRHS] at hlim
+    exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds hlim)
+
+
 end LetacAe
 
 end
@@ -200,3 +343,5 @@ end
 #print axioms LetacAe.stationary
 #print axioms LetacAe.unique
 #print axioms LetacAe.converge
+#print axioms LetacAe.converge_witness
+#print axioms LetacAe.converge_merge_drop_NEGATIVE

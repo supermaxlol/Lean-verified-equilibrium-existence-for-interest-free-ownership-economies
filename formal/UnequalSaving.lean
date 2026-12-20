@@ -254,8 +254,8 @@ theorem profile_exists_witness :
       (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
       (∀ h, 0 < (![4, 8] : Fin 2 → ℝ) h) ∧
       ∃ S : Fin 2 → ℝ,
-        (∀ h, S h = best (1 / 2) 2 (![1, 2] : Fin 2 → ℝ) h
-          (![4, 8] : Fin 2 → ℝ) h (∑ k, S k)) ∧
+        (∀ h, S h = best (1 / 2) 2 ((![1, 2] : Fin 2 → ℝ) h)
+          ((![4, 8] : Fin 2 → ℝ) h) (∑ k, S k)) ∧
         0 < ∑ k, S k ∧
         ∀ h, 0 ≤ S h ∧ S h < (![4, 8] : Fin 2 → ℝ) h := by
   have hτ : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
@@ -275,8 +275,8 @@ theorem profile_exists_NEGATIVE :
       (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
       ¬ (∀ h, 0 < (![-4, -8] : Fin 2 → ℝ) h) ∧
       ¬ ∃ S : Fin 2 → ℝ,
-        (∀ h, S h = best (1 / 2) 2 (![1, 2] : Fin 2 → ℝ) h
-          (![-4, -8] : Fin 2 → ℝ) h (∑ k, S k)) ∧
+        (∀ h, S h = best (1 / 2) 2 ((![1, 2] : Fin 2 → ℝ) h)
+          ((![-4, -8] : Fin 2 → ℝ) h) (∑ k, S k)) ∧
         0 < ∑ k, S k ∧
         ∀ h, 0 ≤ S h ∧ S h < (![-4, -8] : Fin 2 → ℝ) h := by
   refine ⟨⟨by norm_num, by norm_num⟩, by norm_num,

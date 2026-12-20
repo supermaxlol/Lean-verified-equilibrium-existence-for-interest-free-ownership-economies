@@ -67,9 +67,122 @@ theorem dichotomy (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
   · intro h0
     exact KnifeGeneral.ae_all_windows hXm hX hid hc h0 hne
 
+
+/-! ## Concrete witness and NEGATIVE for `dichotomy`
+
+The fair-coin model of stage 563 with the i.i.d. `±1` moves
+`KnifeBounded.witnessX` of stage 628, bound `c = 1`: the mean is `0`,
+so the dichotomy's recurrence side holds. The NEGATIVE keeps the same
+measure, bound and one-period `±1` law but reads coordinate `0` at every
+date (`corrX`), dropping the named hypothesis `hX` (independence);
+measurability, identical distribution, `hc` and `hne` are retained, the
+mean is still `0`, yet recurrence fails. -/
+
+/-- NEGATIVE moves: every date reads coordinate `0`, so the walk is
+`n * ![-1, 1] (x 0)`. -/
+def corrX (i : ℕ) (x : ℕ → Fin 2) : ℝ := (![-1, 1] : Fin 2 → ℝ) (x 0)
+
+/-- Non-vacuity witness. Every hypothesis of `dichotomy` holds for
+`KnifeBounded.witnessX` under `KnifeSpread.witnessμ` (`hXm`, `hX`,
+`hid`, `hc` with `c = 1` and `hne` from stage 628), the headline is
+applied by name, and since the mean is `0` its recurrence side holds:
+almost surely, for every `δ > 0`, `|S_n| < δ` at arbitrarily late
+dates. -/
+theorem dichotomy_witness :
+    (∀ᵐ ω ∂KnifeSpread.witnessμ, ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+      |KnifeWindow.S id KnifeBounded.witnessX n ω| < δ) ∧
+    ∫ x, KnifeBounded.witnessX 0 x ∂KnifeSpread.witnessμ = 0 :=
+  ⟨(dichotomy KnifeBounded.witnessX_measurable KnifeBounded.witnessX_indep
+      KnifeBounded.witnessX_ident (c := 1) KnifeBounded.witnessX_bound
+      KnifeBounded.witnessX_ne).2 KnifeBounded.witnessX_mean,
+    KnifeBounded.witnessX_mean⟩
+
+/-- NEGATIVE. The same measure `KnifeSpread.witnessμ`, bound `c = 1` and
+one-period `±1` law as the witness, with `hXm`, `hid`, `hc` and `hne`
+retained for `corrX`, but the named hypothesis `hX : iIndepFun X μ` of
+`dichotomy` is dropped: `corrX 0` and `corrX 1` are the same function,
+so the event that both equal `1` has probability `1 / 2`, not
+`(1 / 2) * (1 / 2)`. The dichotomy itself fails: the mean is `0`, yet
+`|S n x| = n` on every path, so recurrence within `1 / 2` after date
+`1` never happens. -/
+theorem dichotomy_hX_drop_NEGATIVE :
+    (∀ i, Measurable (corrX i)) ∧
+      (∀ i, IdentDistrib (corrX i) (corrX 0)
+        KnifeSpread.witnessμ KnifeSpread.witnessμ) ∧
+      (∀ i x, |corrX i x| ≤ 1) ∧
+      0 < KnifeSpread.witnessμ {x | corrX 0 x ≠ 0} ∧
+      ¬ iIndepFun corrX KnifeSpread.witnessμ ∧
+      ¬ ((∀ᵐ ω ∂KnifeSpread.witnessμ, ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+            |KnifeWindow.S id corrX n ω| < δ) ↔
+          ∫ x, corrX 0 x ∂KnifeSpread.witnessμ = 0) := by
+  have hm : ∀ i, Measurable (corrX i) :=
+    fun _ => (measurable_of_countable _).comp (measurable_pi_apply 0)
+  have hid : ∀ i, IdentDistrib (corrX i) (corrX 0)
+      KnifeSpread.witnessμ KnifeSpread.witnessμ :=
+    fun _ => IdentDistrib.refl (hm 0).aemeasurable
+  have hc : ∀ i x, |corrX i x| ≤ 1 := by
+    intro i x
+    unfold corrX
+    generalize x 0 = s
+    fin_cases s <;> norm_num
+  have hne : 0 < KnifeSpread.witnessμ {x | corrX 0 x ≠ 0} := by
+    have hset : {x : ℕ → Fin 2 | corrX 0 x ≠ 0} = Set.univ := by
+      ext x
+      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true, corrX]
+      generalize x 0 = s
+      fin_cases s <;> norm_num
+    rw [hset]
+    simp
+  have hmean : ∫ x, corrX 0 x ∂KnifeSpread.witnessμ = 0 := by
+    have h := KnifeSpread.witness_integral (![-1, 1] : Fin 2 → ℝ)
+    norm_num at h
+    simpa [corrX] using h
+  have hprob : KnifeSpread.witnessμ (corrX 0 ⁻¹' {1}) = 1 / 2 := by
+    have hset : corrX 0 ⁻¹' {(1 : ℝ)} = (fun x : ℕ → Fin 2 => x 0) ⁻¹' {1} := by
+      ext x
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, corrX]
+      generalize x 0 = s
+      fin_cases s <;> norm_num
+    rw [hset, ← MeasureTheory.Measure.map_apply (measurable_pi_apply 0)
+      (measurableSet_singleton 1)]
+    show MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x 0)
+        KnifeSpread.witnessμ {1} = 1 / 2
+    unfold KnifeSpread.witnessμ
+    rw [MeasureTheory.Measure.infinitePi_map_eval,
+      MeasureTheory.Measure.uniformOfFinset_apply_singleton]
+    simp [one_div]
+  refine ⟨hm, hid, hc, hne, fun hX => ?_, fun hiff => ?_⟩
+  · have hindep := (hX.indepFun (show (0 : ℕ) ≠ 1 by norm_num)).measure_inter_preimage_eq_mul
+      {1} {1} (measurableSet_singleton 1) (measurableSet_singleton 1)
+    have hinter : corrX 0 ⁻¹' {(1 : ℝ)} ∩ corrX 1 ⁻¹' {(1 : ℝ)}
+        = corrX 0 ⁻¹' {(1 : ℝ)} := by
+      ext x
+      simp [corrX]
+    have hprob1 : KnifeSpread.witnessμ (corrX 1 ⁻¹' {1}) = 1 / 2 := hprob
+    rw [hinter, hprob, hprob1] at hindep
+    have h2 := congrArg ENNReal.toReal hindep
+    simp only [ENNReal.toReal_mul, ENNReal.toReal_div, ENNReal.toReal_one,
+      ENNReal.toReal_ofNat] at h2
+    norm_num at h2
+  · have hrec := hiff.2 hmean
+    obtain ⟨x, hx⟩ := hrec.exists
+    obtain ⟨n, hn1, hnlt⟩ := hx (1 / 2) (by norm_num) 1
+    have hS : KnifeWindow.S id corrX n x
+        = n * (![-1, 1] : Fin 2 → ℝ) (x 0) := by
+      simp [KnifeWindow.S, corrX, Finset.sum_const, Finset.card_range,
+        nsmul_eq_mul]
+    have hf : |(![-1, 1] : Fin 2 → ℝ) (x 0)| = 1 := by
+      generalize x 0 = s
+      fin_cases s <;> norm_num
+    rw [hS, abs_mul, hf, mul_one, abs_of_nonneg (Nat.cast_nonneg n)] at hnlt
+    have hn1' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
+    linarith
+
 end KnifeDichotomy
 
 end
 
 #print axioms KnifeDichotomy.escape
 #print axioms KnifeDichotomy.dichotomy
+#print axioms KnifeDichotomy.dichotomy_witness
+#print axioms KnifeDichotomy.dichotomy_hX_drop_NEGATIVE

@@ -140,7 +140,7 @@ theorem joint_optimal_witness :
     norm_num [Fin.sum_univ_one]
   have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
-      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
     nonneg := fun j => by fin_cases j <;> norm_num
     budget := by norm_num [Fin.sum_univ_one]
     wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
@@ -149,7 +149,7 @@ theorem joint_optimal_witness :
         CrraOverlap.pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
       fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
-        CrraOverlap.pw, W, Fin.sum_univ_one]
+        CrraOverlap.pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
     fun j => by fin_cases j <;> norm_num
   have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0
@@ -161,7 +161,11 @@ theorem joint_optimal_witness :
     norm_num [Fin.sum_univ_one]
   exact ⟨by norm_num, by norm_num, hR, hπ, hπ1, by norm_num, hk, by norm_num,
     hv, hd, hb,
-    joint_optimal (by norm_num) (by norm_num) hR hπ hπ1 (by norm_num) hk
+    joint_optimal (Sx := Fin 1) (J := Fin 1) (γ := 1) (y := 2) (c := 1 / 2)
+      (π := (![1] : Fin 1 → ℝ)) (δ := 0)
+      (R := (![![1]] : Fin 1 → Fin 1 → ℝ)) (q := (![1] : Fin 1 → ℝ))
+      (u := (![1] : Fin 1 → ℝ)) (v := (![1 / 2] : Fin 1 → ℝ))
+      (by norm_num) (by norm_num) hR hπ hπ1 (by norm_num) hk
       (by norm_num) hv hd hb⟩
 
 /-- NEGATIVE for `joint_optimal`: same data and Kuhn--Tucker portfolio,
@@ -192,7 +196,7 @@ theorem joint_optimal_NEGATIVE :
     norm_num [Fin.sum_univ_one]
   have hk : CrraOverlap.Kkt (![1] : Fin 1 → ℝ) 0
       (![![1]] : Fin 1 → Fin 1 → ℝ) (1 * 2 / (1 + 1))
-      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+      (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
     nonneg := fun j => by fin_cases j <;> norm_num
     budget := by norm_num [Fin.sum_univ_one]
     wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
@@ -201,7 +205,7 @@ theorem joint_optimal_NEGATIVE :
         CrraOverlap.pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
       fin_cases j <;> norm_num [CrraOverlap.mrs, CrraOverlap.G, CrraOverlap.kw,
-        CrraOverlap.pw, W, Fin.sum_univ_one]
+        CrraOverlap.pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) j :=
     fun j => by fin_cases j <;> norm_num
   have hd : MixedCrra.Dom (![1] : Fin 1 → ℝ) 0

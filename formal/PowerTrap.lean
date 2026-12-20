@@ -145,6 +145,8 @@ theorem trap_not_equalise_NEGATIVE :
     obtain ⟨h1, h2⟩ := heq t
     unfold x
     rw [Fin.sum_univ_two, ← h1]
+    have ha : (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 0 ≠ 0 :=
+      ne_of_gt (by rw [h1]; exact h2)
     field_simp
   refine ⟨hpos, by norm_num, ?_⟩
   exact tendsto_const_nhds.congr fun t => (hshare t).symm

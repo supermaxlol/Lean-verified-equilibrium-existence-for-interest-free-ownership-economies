@@ -156,31 +156,31 @@ theorem effort_equilibrium_witness :
                 (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u' h) s) ∧
             (∀ j, ∑ h, u h j = ∑ h, u' h j) ∧
             ∀ j, 0 < ∑ h, u h j → q j = q' j := by
-  exact ⟨fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
-    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩,
-    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩,
-    fun h => by fin_cases h <;> norm_num,
-    fun _ s => by fin_cases s <;> norm_num,
+  exact ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun s j => by fin_cases s ; fin_cases j ; norm_num,
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
+    fun h => by fin_cases h ; norm_num,
+    fun _ s => by fin_cases s ; norm_num,
     fun _ => by norm_num [Fin.sum_univ_one],
     effort_equilibrium (θ := (![1] : Fin 1 → ℝ)) (K := (![1] : Fin 1 → ℝ))
       (c := (![0] : Fin 1 → ℝ)) (κ := (![1] : Fin 1 → ℝ))
       (m := (![1] : Fin 1 → ℝ)) (r := (![![1]] : Fin 1 → Fin 1 → ℝ))
       (S := (![1] : Fin 1 → ℝ)) (π := fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
-      (fun j => by fin_cases j <;> norm_num)
-      (fun j => by fin_cases j <;> norm_num)
-      (fun j => by fin_cases j <;> norm_num)
-      (fun j => by fin_cases j <;> norm_num)
-      (fun j => by fin_cases j <;> norm_num)
-      (fun s j => by fin_cases s <;> fin_cases j <;> norm_num)
-      (fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩)
-      (fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩)
-      (fun h => by fin_cases h <;> norm_num)
-      (fun _ s => by fin_cases s <;> norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun s j => by fin_cases s ; fin_cases j ; norm_num)
+      (fun s => by fin_cases s ; exact ⟨0, by norm_num⟩)
+      (fun j => by fin_cases j ; exact ⟨0, by norm_num⟩)
+      (fun h => by fin_cases h ; norm_num)
+      (fun _ s => by fin_cases s ; norm_num)
       (fun _ => by norm_num [Fin.sum_univ_one])⟩
 
 /-- NEGATIVE for `effort_equilibrium`: same one-state, one-project,
@@ -222,22 +222,22 @@ theorem effort_equilibrium_NEGATIVE :
                 (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u' h) s) ∧
             (∀ j, ∑ h, u h j = ∑ h, u' h j) ∧
             ∀ j, 0 < ∑ h, u h j → q j = q' j := by
-  refine ⟨fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
-    fun j => by fin_cases j <;> norm_num,
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
     fun h => by have := h 0; norm_num at this,
-    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
-    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩,
-    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩,
-    fun h => by fin_cases h <;> norm_num,
-    fun _ s => by fin_cases s <;> norm_num,
+    fun s j => by fin_cases s ; fin_cases j ; norm_num,
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
+    fun h => by fin_cases h ; norm_num,
+    fun _ s => by fin_cases s ; norm_num,
     fun _ => by norm_num [Fin.sum_univ_one],
     fun h => ?_⟩
   obtain ⟨q, u, e, -⟩ := h
   have hw := (e.kelly 0).wpos 0
   have hu := (e.kelly 0).nonneg 0
-  simp [W, pay, ownerPay, effort, Fin.sum_univ_one] at hw
+  simp [W, pay, ownerPay, effort] at hw
   linarith
 
 end EffortContract

@@ -606,14 +606,14 @@ theorem low_optimal_witness :
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
-      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
     nonneg := fun j => by fin_cases j <;> norm_num
     budget := by norm_num [Fin.sum_univ_one]
     wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
       fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![1 / 2] : Fin 1 → ℝ) j :=
     fun j => by fin_cases j <;> norm_num
   have hWv : ∀ s : Fin 1,
@@ -622,7 +622,8 @@ theorem low_optimal_witness :
   have hb : (∑ j : Fin 1, (![1] : Fin 1 → ℝ) j * (![1 / 2] : Fin 1 → ℝ) j) ≤ 1 := by
     norm_num [Fin.sum_univ_one]
   exact ⟨hπ, hπ1, by norm_num, by norm_num, by norm_num, hk, hv, hWv, hb,
-    low_optimal hπ hπ1 (by norm_num) (by norm_num) (by norm_num) hk hv hWv hb⟩
+    low_optimal (ε := (1 / 2 : ℝ)) hπ hπ1 (by norm_num) (by norm_num)
+      (by norm_num) hk hv hWv hb⟩
 
 /-- NEGATIVE for `low_optimal`: same one-state, one-project data and
 the same Kuhn–Tucker portfolio `u = ![1]`, with the named hypothesis
@@ -648,14 +649,14 @@ theorem low_optimal_NEGATIVE :
   have hπ1 : (∑ s : Fin 1, (![1] : Fin 1 → ℝ) s) = 1 := by
     norm_num [Fin.sum_univ_one]
   have hk : Kkt (![1] : Fin 1 → ℝ) (-(1 / 2 : ℝ))
-      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) where
+      (![![1]] : Fin 1 → Fin 1 → ℝ) 1 (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) := {
     nonneg := fun j => by fin_cases j <;> norm_num
     budget := by norm_num [Fin.sum_univ_one]
     wpos := fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one]
     foc_le := fun j => by
       fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
     foc_eq := fun j _ => by
-      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one]
+      fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_one] }
   have hv : ∀ j : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) j :=
     fun j => by fin_cases j <;> norm_num
   have hWv : ∀ s : Fin 1,

@@ -1,8 +1,8 @@
 # Stage 629 — KnifeGeneral
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/KnifeGeneral.lean`](../../formal/KnifeGeneral.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 15 linter warnings, not errors).
+File: [`formal/KnifeGeneral.lean`](../../formal/KnifeGeneral.lean`). Axiom audits: 6 qualified `#print axioms` (`KnifeGeneral.reach`, `KnifeGeneral.ae_supp`, `KnifeGeneral.window_return`, `KnifeGeneral.ae_all_windows`, `KnifeGeneral.ae_all_windows_witness`, `KnifeGeneral.ae_all_windows_h0_drop_NEGATIVE`); `evidence/axioms/KnifeGeneral.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Claim.** For i.i.d. real moves with any bounded law (|X| ≤ c), mean zero and P(X ≠ 0) > 0:
 almost surely, for every δ > 0, |S_n| < δ infinitely often (liminf |S_n| = 0). Removes stage 627's finite-state assumption.
@@ -23,3 +23,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 633, 636: unbounded moves; dependent recurrence (Atkinson).
 - Nothing in this note stays OPEN.
+
+Limits (actual): `ae_all_windows` assumes measurable i.i.d. real moves (`hXm`, `hX`, `hid`) bounded by `c` (`hc`), mean zero (`h0`), and `P(X_0 ≠ 0) > 0` (`hne`), on a probability space; the deterministic `reach` step assumes the support set `V` contains a positive and a negative point. The conclusion is `|S_n| < δ` infinitely often a.s. for every `δ > 0`; unbounded moves are not claimed by this stage.
+
+## Witness and NEGATIVE
+
+`ae_all_windows_witness`: fair-coin product model with stage 628's i.i.d. `±1` moves `KnifeBounded.witnessX`, `c = 1`; `ae_all_windows` applied by name gives `|S_n| < δ` at arbitrarily late dates a.s. for every `δ > 0`. `ae_all_windows_h0_drop_NEGATIVE`: same measure and bound with constant moves `X i x = 1`; `hXm`, `hX`, `hid`, `hc`, `hne` retained, `h0` dropped (integral `1 ≠ 0`), and `S_n = n` is never within `1/2` of `0` after date `1`.

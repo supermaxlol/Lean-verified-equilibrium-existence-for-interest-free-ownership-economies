@@ -172,9 +172,106 @@ theorem io_of_sum (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
   obtain ⟨n, hn, hlt⟩ := h
   exact ⟨n, hn, by rw [S_eq]; exact hlt⟩
 
+/-! ## Concrete witness and NEGATIVE for `io_of_sum`
+
+One-point space with the Dirac measure. Witness moves are constantly
+`0`, so `S n = 0`, every visit probability is `1` and `hsum` holds at
+`ε = 1`. The NEGATIVE keeps the same space and `ε = 1` but moves are
+constantly `1`, dropping the named hypothesis `hsum`: then `S n = n`,
+the visit sum is `1`, and `|S n| < 2` fails for every `n ≥ 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `io_of_sum` holds for
+constant zero moves on the one-point space (`hXm`, `hX`, `hid` and
+`hsum` at `ε = 1` are checked in the proof), and the headline is
+applied by name: almost surely `|S n| < 2` infinitely often. -/
+theorem io_of_sum_witness :
+    ∀ᵐ ω ∂(Measure.dirac ()), ∀ m, ∃ n, m ≤ n ∧
+      |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 2 * 1 := by
+  have hX : iIndepFun (fun _ _ : Unit => (0 : ℝ)) (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  have hsum : ∑' n, (Measure.dirac ())
+      {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1} = ∞ := by
+    have h : ∀ n, (Measure.dirac ())
+        {ω | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1} = 1 := by
+      intro n
+      have hset : {ω : Unit | |KnifeWindow.S id (fun _ _ : Unit => (0 : ℝ)) n ω| < 1}
+          = Set.univ := by
+        ext ω
+        simp [KnifeWindow.S]
+      rw [hset]
+      simp
+    simp_rw [h]
+    exact ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero
+  exact io_of_sum (Ω := Unit) (μ := Measure.dirac ())
+    (X := fun _ _ : Unit => (0 : ℝ)) (ε := 1)
+    (fun _ => measurable_const) hX
+    (fun _ => IdentDistrib.refl measurable_const.aemeasurable) hsum
+
+/-- NEGATIVE. The same one-point space and `ε = 1`, but moves are
+constantly `1`: `hXm`, `hX` and `hid` are retained, while the named
+hypothesis `hsum` of `io_of_sum` is dropped, since `S n = n` makes the
+visit sum equal to `1`, not `∞`. The conclusion fails: `|S n| < 2`
+never holds for `n ≥ 2`. -/
+theorem io_of_sum_hsum_drop_NEGATIVE :
+    (∀ i, Measurable ((fun _ _ : Unit => (1 : ℝ)) i)) ∧
+      iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) ∧
+      (∀ i, IdentDistrib ((fun _ _ : Unit => (1 : ℝ)) i)
+        ((fun _ _ : Unit => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
+      ¬ (∑' n, (Measure.dirac ())
+          {ω | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 1} = ∞) ∧
+      ¬ ∀ᵐ ω ∂(Measure.dirac ()), ∀ m, ∃ n, m ≤ n ∧
+          |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 2 * 1 := by
+  have hX : iIndepFun (fun _ _ : Unit => (1 : ℝ)) (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  have hS : ∀ n (ω : Unit),
+      KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω = n := by
+    intro n ω
+    simp [KnifeWindow.S]
+  refine ⟨fun _ => measurable_const, hX,
+    fun _ => IdentDistrib.refl measurable_const.aemeasurable, ?_, ?_⟩
+  · have h : ∀ n, (Measure.dirac ())
+        {ω | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) n ω| < 1}
+        = if n = 0 then 1 else 0 := by
+      intro n
+      cases n with
+      | zero =>
+        have hset : {ω : Unit | |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) 0 ω| < 1}
+            = Set.univ := by
+          ext ω
+          simp [KnifeWindow.S]
+        rw [hset]
+        simp
+      | succ n =>
+        have hset : {ω : Unit |
+            |KnifeWindow.S id (fun _ _ : Unit => (1 : ℝ)) (n + 1) ω| < 1} = ∅ := by
+          ext ω
+          simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+          rw [hS]
+          have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+          rw [abs_of_nonneg (by positivity)]
+          push_cast
+          linarith
+        rw [hset]
+        simp
+    simp_rw [h]
+    rw [tsum_eq_single 0 (fun b hb => by simp [hb])]
+    simp
+  · intro hcon
+    obtain ⟨ω, hω⟩ := hcon.exists
+    obtain ⟨n, hn, hlt⟩ := hω 2
+    rw [hS] at hlt
+    have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    rw [abs_of_nonneg (Nat.cast_nonneg n)] at hlt
+    linarith
+
+
 end KnifeSum
 
 end
 
 #print axioms KnifeSum.shift_law
 #print axioms KnifeSum.io_of_sum
+#print axioms KnifeSum.io_of_sum_witness
+#print axioms KnifeSum.io_of_sum_hsum_drop_NEGATIVE

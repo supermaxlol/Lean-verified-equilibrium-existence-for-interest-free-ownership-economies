@@ -155,6 +155,96 @@ theorem law_shift [MeasurableSpace A] {μ : Measure (ℤ → A)} {x₀ : H → �
     rw [past_T]
   rw [hc, ← Measure.map_map hXm hT, hinv]
 
+/-! ## Concrete witness and NEGATIVE for `unique`
+
+Two households, one state (`A = Fin 1`), `g a h = e a h = 1`,
+`G = ε = 1`, `D = 4` (floor `ε / D = 1 / 4`), start
+`x₀ = ![1 / 2, 1 / 2]` and `ω = fun _ => 0`. The constant process
+`Y t h = 1 / 2` is a two-sided solution above the floor, so `unique`
+identifies `X` with it. The NEGATIVE keeps the same bounds, start and
+state sequence but takes the two-sided solution `witnessY`, whose
+deviation from `1 / 2` is `(1 / 3) ^ t`, dropping the named hypothesis
+`hYφ : ∀ t h, ε / D ≤ Y t h` (at `t = 0`, `h = 1` the value is
+`-1 / 2`); `hb`, `hxφ`, `hx1`, `hY1` and `hYs` are retained and
+`witnessY ≠ X`. -/
+
+/-- NEGATIVE two-sided solution: deviation `(1 / 3) ^ t` from `1 / 2`,
+so it solves the dynamics and sums to one but dips below the floor. -/
+def witnessY (t : ℤ) (h : Fin 2) : ℝ :=
+  if h = 0 then 1 / 2 + (1 / 3 : ℝ) ^ t else 1 / 2 - (1 / 3 : ℝ) ^ t
+
+/-- Non-vacuity witness. Every hypothesis of `unique` holds for the
+concrete model (`hb`, `hxφ`, `hx1`, `hYφ`, `hY1` and `hYs` for the
+constant process `fun _ _ => 1 / 2` checked directly), and the headline
+is applied by name: the constant process equals `X`. -/
+theorem unique_witness :
+    (fun _ _ => (1 / 2 : ℝ)) =
+      X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2] (fun _ => (0 : Fin 1)) := by
+  have hb : Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 :=
+    ⟨fun _ _ => by norm_num, fun _ _ => by norm_num, by norm_num,
+      fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩
+  refine unique (g := fun _ _ => 1) (e := fun _ _ => 1) (G := 1) (ε := 1)
+    (D := 4) (x₀ := ![1 / 2, 1 / 2]) hb ?_ ?_ (fun _ => (0 : Fin 1)) ?_ ?_ ?_
+  · intro h
+    fin_cases h <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · intro t h
+    norm_num
+  · intro t
+    norm_num [Fin.sum_univ_two]
+  · intro t
+    funext h
+    fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two]
+
+/-- NEGATIVE. The same bounds, start and state sequence as the witness,
+with `Y = witnessY`: `hb`, `hxφ`, `hx1`, `hY1` and `hYs` are retained,
+but the named hypothesis `hYφ : ∀ t h, ε / D ≤ Y t h` of `unique` is
+dropped, since `witnessY 0 1 = -1 / 2 < 1 / 4`. The conclusion fails:
+`witnessY ≠ X`, as `unique_witness` identifies `X 0 1` with `1 / 2`. -/
+theorem unique_hYφ_drop_NEGATIVE :
+    Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 ∧
+      (∀ h, (1 : ℝ) / 4 ≤ ![1 / 2, 1 / 2] h) ∧
+      (∑ k, ![1 / 2, 1 / 2] k = 1) ∧
+      (∀ t, ∑ k, witnessY t k = 1) ∧
+      (∀ t, witnessY (t + 1) =
+          next (witnessY t) (fun _ => 1) (fun _ => 1)) ∧
+      ¬ (∀ t h, (1 : ℝ) / 4 ≤ witnessY t h) ∧
+      ¬ witnessY =
+          X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2]
+            (fun _ => (0 : Fin 1)) := by
+  have hb : Bounds (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) 1 1 4 :=
+    ⟨fun _ _ => by norm_num, fun _ _ => by norm_num, by norm_num,
+      fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩
+  refine ⟨hb, fun h => by fin_cases h <;> norm_num,
+    by norm_num [Fin.sum_univ_two], ?_, ?_, ?_, ?_⟩
+  · intro t
+    rw [Fin.sum_univ_two]
+    change (1 / 2 + (1 / 3 : ℝ) ^ t) + (1 / 2 - (1 / 3 : ℝ) ^ t) = 1
+    ring
+  · intro t
+    have hz : (1 / 3 : ℝ) ^ (t + 1) = (1 / 3 : ℝ) ^ t / 3 := by
+      rw [zpow_add_one₀ (by norm_num)]
+      ring
+    have hsum : ∑ k, raw (witnessY t) (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)) k
+        = 3 := by
+      rw [Fin.sum_univ_two]
+      change ((1 / 2 + (1 / 3 : ℝ) ^ t) * 1 + 1) +
+          ((1 / 2 - (1 / 3 : ℝ) ^ t) * 1 + 1) = 3
+      ring
+    funext h
+    fin_cases h <;> simp [next, raw, witnessY, hz, hsum] <;> ring
+  · intro hYφ
+    have h := hYφ 0 1
+    norm_num [witnessY] at h
+  · intro hYX
+    have hX : X (fun _ _ => 1) (fun _ _ => 1) ![1 / 2, 1 / 2]
+        (fun _ => (0 : Fin 1)) 0 1 = 1 / 2 := by
+      rw [← unique_witness]
+    have hY : witnessY 0 1 = -1 / 2 := by norm_num [witnessY]
+    have h1 := congrFun (congrFun hYX 0) 1
+    rw [hY, hX] at h1
+    norm_num at h1
+
 end StationaryDependent
 
 end
@@ -163,3 +253,5 @@ end
 #print axioms StationaryDependent.forward_tendsto
 #print axioms StationaryDependent.unique
 #print axioms StationaryDependent.law_shift
+#print axioms StationaryDependent.unique_witness
+#print axioms StationaryDependent.unique_hYφ_drop_NEGATIVE

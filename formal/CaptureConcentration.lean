@@ -84,7 +84,8 @@ theorem witness_herfindahl :
 (shares sum to one) in the same model breaks `herfindahl_le_one`: shares
 `![2, 0]` have index `4 > 1`. -/
 theorem herfindahl_le_one_NEGATIVE : ¬ herf ![2, 0] ≤ 1 := by
-  norm_num [herf, Fin.sum_univ_two]
+  intro h
+  norm_num [herf, Fin.sum_univ_two] at h
 
 /-- Composition (fix-brief alias round, PARTIAL integration): `herfindahl_ge` composed
 with Stage 359's `pro_rata_majority_persists` (`pro_rata_persists_359`), applied in

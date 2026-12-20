@@ -244,11 +244,11 @@ theorem pool_threshold_witness :
       (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) := by
     refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
       fun j => by fin_cases j <;>
-        simp [supplyC, Fin.sum_univ_one] <;> norm_num⟩
+        simp [supplyC] <;> norm_num⟩
     refine ⟨fun j => by fin_cases j <;> norm_num,
       by norm_num [Fin.sum_univ_two],
       fun s => by fin_cases s <;>
-        simp [W, Fin.sum_univ_two] <;> norm_num,
+        simp [W, Fin.sum_univ_two],
       fun j => by fin_cases j <;>
         simp [resv, W, Fin.sum_univ_two] <;> norm_num,
       fun j _ => by fin_cases j <;>
@@ -304,11 +304,11 @@ theorem pool_threshold_NEGATIVE :
       (fun _ : Fin 1 => (![1 / 4, 1 / 30] : Fin 2 → ℝ)) := by
     refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
       fun j => by fin_cases j <;>
-        simp [supplyC, Fin.sum_univ_one] <;> norm_num⟩
+        simp [supplyC] <;> norm_num⟩
     refine ⟨fun j => by fin_cases j <;> norm_num,
       by norm_num [Fin.sum_univ_two],
       fun s => by fin_cases s <;>
-        simp [W, Fin.sum_univ_two] <;> norm_num,
+        simp [W, Fin.sum_univ_two] ; norm_num,
       fun j => by fin_cases j <;>
         simp [resv, W, Fin.sum_univ_two] <;> norm_num,
       fun j _ => by fin_cases j <;>

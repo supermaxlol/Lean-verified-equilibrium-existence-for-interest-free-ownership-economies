@@ -279,12 +279,12 @@ theorem costly_bounds_witness :
         (∑ j, growthWitnessEconomy.R 0 j * growthWitnessEconomy.K j + 1) *
         (∑ h, (![4] : Fin 1 → ℝ) h) := by
   obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
-    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) 0
+    (S := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h ; norm_num) 0
   refine ⟨S', hS', costly_bounds (β0 := 1 / 2) (β1 := 1 / 2)
-    (ℓ := ![1 / 2]) (lo := ![1]) (by norm_num) (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy])
-    (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]) (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
-    (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
-    (fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy])
+    (ℓ := ![1 / 2]) (lo := ![1]) (by norm_num) (fun h => by fin_cases h ; norm_num [growthWitnessEconomy])
+    (fun h => by fin_cases h ; norm_num [growthWitnessEconomy]) (fun j => by fin_cases j ; norm_num [growthWitnessEconomy])
+    (fun j => by fin_cases j ; norm_num [growthWitnessEconomy])
+    (fun s j => by fin_cases s ; fin_cases j ; norm_num [growthWitnessEconomy])
     hS'⟩
 
 /-- NEGATIVE for `costly_shrinks`: same `growthWitnessEconomy` and
@@ -301,13 +301,13 @@ theorem costly_shrinks_hg_drop_NEGATIVE :
         (∀ t, GStep growthWitnessEconomy (S t) 0 (S (t + 1))) ∧
         ¬ Tendsto (fun t => ∑ h, S t h) atTop (𝓝 0) := by
   obtain ⟨S, ⟨h0, hstep⟩, -, -⟩ := gpath_exists_unique growthWitnessEconomy
-    (S0 := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h <;> norm_num) (fun _ => 0)
+    (S0 := (![4] : Fin 1 → ℝ)) (fun h => by fin_cases h ; norm_num) (fun _ => 0)
   have hmono : ∀ t, ∑ h, S t h ≤ ∑ h, S (t + 1) h := fun t => by
     have h1 := (costly_bounds (β0 := 1 / 2) (β1 := 1 / 2)
-      (ℓ := ![1]) (lo := ![2]) (by norm_num) (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy])
-      (fun h => by fin_cases h <;> norm_num [growthWitnessEconomy]) (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
-      (fun j => by fin_cases j <;> norm_num [growthWitnessEconomy])
-      (fun s j => by fin_cases s <;> fin_cases j <;> norm_num [growthWitnessEconomy])
+      (ℓ := ![1]) (lo := ![2]) (by norm_num) (fun h => by fin_cases h ; norm_num [growthWitnessEconomy])
+      (fun h => by fin_cases h ; norm_num [growthWitnessEconomy]) (fun j => by fin_cases j ; norm_num [growthWitnessEconomy])
+      (fun j => by fin_cases j ; norm_num [growthWitnessEconomy])
+      (fun s j => by fin_cases s ; fin_cases j ; norm_num [growthWitnessEconomy])
       (hstep t)).1
     simpa using h1
   have hlower : ∀ t, (4 : ℝ) ≤ ∑ h, S t h := by
@@ -319,7 +319,7 @@ theorem costly_shrinks_hg_drop_NEGATIVE :
     norm_num [growthWitnessEconomy, Fin.sum_univ_one], S, h0, hstep, fun hlim => ?_⟩
   obtain ⟨t, ht⟩ := (hlim.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 2))).exists
   have h4 := hlower t
-  simp only [Set.mem_Iio] at ht
+  have ht' : ∑ h, S t h < 2 := ht
   linarith
 
 end CostlyGrowth

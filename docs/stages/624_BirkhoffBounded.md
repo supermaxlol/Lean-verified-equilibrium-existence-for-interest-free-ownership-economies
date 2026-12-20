@@ -1,8 +1,8 @@
 # Stage 624 — BirkhoffBounded
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/BirkhoffBounded.lean`](../../formal/BirkhoffBounded.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 9 linter warnings, not errors).
+File: [`formal/BirkhoffBounded.lean`](../../formal/BirkhoffBounded.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 9 linter warnings, not errors).
 
 Birkhoff's pointwise ergodic theorem for bounded measurable functions (not in Mathlib), and its use for shares.
 
@@ -16,3 +16,27 @@ Birkhoff's pointwise ergodic theorem for bounded measurable functions (not in Ma
 
 Not covered: unbounded integrable functions; non-ergodic stationary returns (the limit is then the conditional
 expectation on invariant sets; not proved).
+
+## Witness and NEGATIVE
+
+Witness: `shares_ergodic_witness` (added in this round; none was
+present). Two households starting at `![1/2, 1/2]`, no contributions, the
+one-point probability space with `T = id` (measure-preserving and
+ergodic, checked in the proof) and returns `![2, 1]`; `shares_ergodic`
+is applied by name and almost surely `x n 1 / x n 0` tends to `0`.
+
+NEGATIVE: `shares_ergodic_hgap_drop_NEGATIVE` (added in this round). The
+same households, start, zero contributions and one-point ergodic
+environment with both return factors equal to `1`, dropping the named
+hypothesis `hgap` (`log 1 = log 1`); `hT`, `herg`, `hG`, `hgmin`, `hGb`,
+`hE`, `hx0` and `hek` are retained. The conclusion fails: the ratio is
+constantly `1`, not tending to `0`.
+
+Limits: the witness space is a single point, so it does not probe
+genuine ergodicity, the maximal lemma or `birkhoff` for non-constant
+functions; the NEGATIVE drops `hgap` by equalising returns, not by
+reversing the gap, and does not test dropping ergodicity (stage 625).
+The label above is corrected from PROVED to PARTIAL to match the file
+header (unbounded integrable functions are not covered). The audit count
+above is the actual 5 `#print axioms` declarations (3 before this round,
+plus the two added here).

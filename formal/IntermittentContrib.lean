@@ -104,6 +104,162 @@ theorem intermittent_floor {x : ℕ → Hh → ℝ} {g e : ℕ → Hh → ℝ} (
   exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hρ0 hρ1 (by omega))
     (div_nonneg hε.le hD0.le)
 
+/-! ## Concrete witness and NEGATIVE
+
+Two households with alternating contributions: household `0`
+contributes `1` at even dates and `0` at odd dates, household `1`
+the reverse, returns `g t = ![1, 1]` throughout. The share path
+alternates `x t = ![1/3, 2/3]` (even `t`) and `![2/3, 1/3]` (odd
+`t`), which is exactly the share step for these returns and
+contributions. With `gmin = 1`, `D = 3` (`∑ g + ∑ e = 3`), `ε = 1`,
+window `K = 2`, household `h = 0` contributes in every window of two
+periods, and `intermittent_floor` gives the floor
+`(1/3)(1/3)^(2-1) = 1/9`. The NEGATIVE keeps the same path, returns,
+contributions and `gmin = ε = 1`, `K = 2`, but takes `D = 1`,
+dropping the named hypothesis
+`hD : ∀ t, ∑ k, g t k + ∑ k, e t k ≤ D`. -/
+
+/-- Parity helper for the alternating witness path. -/
+theorem not_even_succ_of_even {t : ℕ} (ht : Even t) : ¬ Even (t + 1) := by
+  obtain ⟨r, hr⟩ := ht
+  rintro ⟨s, hs⟩
+  omega
+
+/-- Parity helper for the alternating witness path. -/
+theorem even_succ_of_not_even {t : ℕ} (ht : ¬ Even t) : Even (t + 1) := by
+  obtain ⟨r, hr⟩ := Nat.not_even_iff_odd.1 ht
+  exact ⟨r + 1, by omega⟩
+
+/-- Non-vacuity witness. Every hypothesis of `intermittent_floor`
+holds for the alternating-contribution model and it is applied by
+name; `contrib_floor` is also applied by name for the one-step floor
+`1/3` after household `0` contributes. -/
+theorem intermittent_floor_witness :
+    (∀ t : ℕ, (1 : ℝ) / 3 * (1 / 3) ^ (2 - 1)
+        ≤ (fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+            else ![2 / 3, 1 / 3]) (t + 2) 0) ∧
+      (1 : ℝ) / 3 ≤ next (![1 / 3, 2 / 3] : Fin 2 → ℝ) ![1, 1] ![1, 0] 0 := by
+  refine ⟨intermittent_floor
+    (x := fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ) else ![2 / 3, 1 / 3])
+    (g := fun _ : ℕ => (![1, 1] : Fin 2 → ℝ))
+    (e := fun t : ℕ => if Even t then (![1, 0] : Fin 2 → ℝ) else ![0, 1])
+    (gmin := 1) (D := 3) (ε := 1) (h := 0) (K := 2)
+    (fun t h => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; fin_cases h <;> norm_num
+      · simp only [ht, ite_false]; fin_cases h <;> norm_num)
+    (fun t => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; norm_num [Fin.sum_univ_two]
+      · simp only [ht, ite_false]; norm_num [Fin.sum_univ_two])
+    (fun t h => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; fin_cases h <;> norm_num
+      · simp only [ht, ite_false]; fin_cases h <;> norm_num) (by norm_num)
+    (fun t h => by fin_cases h <;> norm_num)
+    (fun t => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; norm_num [Fin.sum_univ_two]
+      · simp only [ht, ite_false]; norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (fun t => by
+      by_cases ht : Even t
+      · have ht1 : ¬ Even (t + 1) := not_even_succ_of_even ht
+        simp only [ht1, ht, ite_false, ite_true]
+        funext h
+        fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two]
+      · have ht1 : Even (t + 1) := even_succ_of_not_even ht
+        simp only [ht1, ht, ite_true, ite_false]
+        funext h
+        fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two])
+    (fun t => by
+      by_cases ht : Even t
+      · exact ⟨0, by norm_num, by
+          rw [Nat.add_zero]
+          simp only [ht, ite_true]
+          norm_num⟩
+      · exact ⟨1, by norm_num, by
+          have ht1 : Even (t + 1) := even_succ_of_not_even ht
+          simp only [ht1, ite_true]
+          norm_num⟩),
+    contrib_floor (gmin := 1) (D := 3) (ε := 1) (h := 0)
+      (fun h => by fin_cases h <;> norm_num) (by norm_num [Fin.sum_univ_two])
+      (fun h => by fin_cases h <;> norm_num) (by norm_num)
+      (fun h => by fin_cases h <;> norm_num) (by norm_num [Fin.sum_univ_two])
+      (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE. The same alternating path, returns and contributions
+as the witness, with `hx`, `hx1`, `he`, `hgmin`, `hg`, `hgD`, `hε`,
+`hnext` and `hwin` retained, but `D = 1` in place of `D = 3`,
+dropping the named hypothesis
+`hD : ∀ t, ∑ k, g t k + ∑ k, e t k ≤ D` of `intermittent_floor`
+(the actual sum is `3`). The claimed floor becomes
+`(1/1)(1/1)^(2-1) = 1`, above the actual share at date `2`, which is
+`1/3`: the conclusion fails. -/
+theorem intermittent_floor_hD_drop_NEGATIVE :
+    (∀ t : ℕ, ∀ h : Fin 2, (0 : ℝ)
+        ≤ (fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+            else ![2 / 3, 1 / 3]) t h) ∧
+      (∀ t : ℕ, ∑ k : Fin 2, (fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+            else ![2 / 3, 1 / 3]) t k = 1) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (0 : ℝ)
+        ≤ (fun t : ℕ => if Even t then (![1, 0] : Fin 2 → ℝ) else ![0, 1]) t h) ∧
+      (0 : ℝ) < 1 ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (1 : ℝ) ≤ (fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t h) ∧
+      (1 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 ∧
+      (∀ t : ℕ, (fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+            else ![2 / 3, 1 / 3]) (t + 1)
+        = next ((fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+            else ![2 / 3, 1 / 3]) t)
+            ((fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t)
+            ((fun t : ℕ => if Even t then (![1, 0] : Fin 2 → ℝ) else ![0, 1]) t)) ∧
+      (∀ t : ℕ, ∃ j, j < 2 ∧ (1 : ℝ)
+        ≤ (fun t : ℕ => if Even t then (![1, 0] : Fin 2 → ℝ) else ![0, 1]) (t + j) 0) ∧
+      ¬ (∀ t : ℕ, ∑ k : Fin 2, (fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t k
+          + ∑ k : Fin 2, (fun t : ℕ => if Even t then (![1, 0] : Fin 2 → ℝ)
+              else ![0, 1]) t k ≤ 1) ∧
+      ¬ (∀ t : ℕ, (1 : ℝ) / 1 * (1 / 1) ^ (2 - 1)
+          ≤ (fun t : ℕ => if Even t then (![1 / 3, 2 / 3] : Fin 2 → ℝ)
+              else ![2 / 3, 1 / 3]) (t + 2) 0) := by
+  refine ⟨fun t h => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; fin_cases h <;> norm_num
+      · simp only [ht, ite_false]; fin_cases h <;> norm_num,
+    fun t => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; norm_num [Fin.sum_univ_two]
+      · simp only [ht, ite_false]; norm_num [Fin.sum_univ_two],
+    fun t h => by
+      by_cases ht : Even t
+      · simp only [ht, ite_true]; fin_cases h <;> norm_num
+      · simp only [ht, ite_false]; fin_cases h <;> norm_num, by norm_num,
+    fun t h => by fin_cases h <;> norm_num, by norm_num, by norm_num,
+    fun t => by
+      by_cases ht : Even t
+      · have ht1 : ¬ Even (t + 1) := not_even_succ_of_even ht
+        simp only [ht1, ht, ite_false, ite_true]
+        funext h
+        fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two]
+      · have ht1 : Even (t + 1) := even_succ_of_not_even ht
+        simp only [ht1, ht, ite_true, ite_false]
+        funext h
+        fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two],
+    fun t => by
+      by_cases ht : Even t
+      · exact ⟨0, by norm_num, by
+          rw [Nat.add_zero]
+          simp only [ht, ite_true]
+          norm_num⟩
+      · exact ⟨1, by norm_num, by
+          have ht1 : Even (t + 1) := even_succ_of_not_even ht
+          simp only [ht1, ite_true]
+          norm_num⟩,
+    fun hD => by
+      have := hD 0
+      norm_num [Fin.sum_univ_two] at this,
+    fun hfloor => by
+      have := hfloor 0
+      norm_num at this⟩
+
 end IntermittentContrib
 
 end
@@ -111,3 +267,5 @@ end
 #print axioms IntermittentContrib.step_lower
 #print axioms IntermittentContrib.contrib_floor
 #print axioms IntermittentContrib.intermittent_floor
+#print axioms IntermittentContrib.intermittent_floor_witness
+#print axioms IntermittentContrib.intermittent_floor_hD_drop_NEGATIVE

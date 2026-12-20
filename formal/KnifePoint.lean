@@ -131,6 +131,59 @@ theorem sqrt_two_example (N : Bool → ℕ)
   · exact hf
   · exact ht
 
+
+/-! ## Concrete witness and NEGATIVE for `hits_zero`
+
+The skip-free lattice path `0, 1, 0, 0, …` on `h = 1`. The NEGATIVE
+keeps `h = 1`, the start at `0` and the positive value at date `1`,
+but falls by two steps to `−1`, dropping `hstep`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `hits_zero` holds for
+the path that is `1` at date `1` and `0` elsewhere (`hh`, `h0`,
+`hstep` with steps `+1, −1, 0, …`, and `ha : 0 < S 1` are checked
+in the proof), and the headline is applied by name: crossing to
+`S 2 = 0 ≤ 0` hits zero at some `n` with `1 < n ≤ 2`. -/
+theorem hits_zero_witness :
+    ∃ n, 1 < n ∧ n ≤ 2 ∧ (fun n => if n = 1 then (1 : ℝ) else 0) n = 0 := by
+  refine hits_zero (S := fun n => if n = 1 then (1 : ℝ) else 0) (h := 1) (a := 1)
+    one_pos (by norm_num) ?_ (by norm_num) 2 (by norm_num) (by norm_num)
+  intro i
+  by_cases hi : i = 1
+  · subst hi; exact ⟨-1, le_refl _, by norm_num⟩
+  · by_cases hi0 : i = 0
+    · subst hi0; exact ⟨1, by norm_num, by norm_num⟩
+    · exact ⟨0, by norm_num, by simp [hi, show i + 1 ≠ 1 by omega]⟩
+
+/-- NEGATIVE. The same start and positive value at date `1`, but the
+path then falls to `−1`: the named hypothesis
+`hstep : ∀ i, ∃ k : ℤ, -1 ≤ k ∧ S (i + 1) - S i = k * h` of
+`hits_zero` is dropped (the step at `i = 1` is `−2`), while `hh`,
+`h0` and `ha` are retained and `S 2 = −1 ≤ 0`. The conclusion
+fails: the only `n` with `1 < n ≤ 2` is `2`, and `S 2 = −1 ≠ 0`,
+so a two-step fall jumps over zero. -/
+theorem hits_zero_hstep_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧
+      (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) 0 = 0 ∧
+      0 < (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) 1 ∧
+      ¬ (∀ i, ∃ k : ℤ, -1 ≤ k ∧
+          (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) (i + 1)
+            - (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) i = k * 1) ∧
+      (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) 2 ≤ 0 ∧
+      ¬ ∃ n, 1 < n ∧ n ≤ 2 ∧
+          (fun n => if n = 1 then (1 : ℝ) else if n = 0 then 0 else -1) n = 0 := by
+  refine ⟨one_pos, by norm_num, by norm_num, ?_, by norm_num, ?_⟩
+  · intro hstep
+    obtain ⟨k, hk, hk2⟩ := hstep 1
+    have e : (k : ℝ) = -2 := by
+      norm_num at hk2
+      linarith
+    have hk' : k = -2 := by exact_mod_cast e
+    omega
+  · rintro ⟨n, h1, h2, h3⟩
+    have hn : n = 2 := by omega
+    subst hn
+    norm_num at h3
+
 end KnifePoint
 
 end
@@ -139,3 +192,5 @@ end
 #print axioms KnifePoint.ae_point
 #print axioms KnifePoint.no_return
 #print axioms KnifePoint.sqrt_two_example
+#print axioms KnifePoint.hits_zero_witness
+#print axioms KnifePoint.hits_zero_hstep_drop_NEGATIVE

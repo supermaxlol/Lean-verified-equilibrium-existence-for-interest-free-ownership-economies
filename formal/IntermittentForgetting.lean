@@ -359,6 +359,97 @@ theorem forget_iter {φ gmin G ε : ℝ} (hφ : 0 < φ) (hx : ∀ t h, 0 ≤ x t
     refine ⟨hxpos' (n * D) D hpos, fun i j => (hblk i j).trans (le_of_eq ?_)⟩
     ring
 
+/-! ## Concrete witness and NEGATIVE for `forget_iter`
+
+Two households, returns `g = 1`, reference shares `yy = ![1/2, 1/2]`
+(so the floor is `φ = 1/2`), `gmin = G = ε = 1`, window `D = 1`,
+initial ratio bound `R = 3`; then
+`κ = (1 - (1 - 1/2) * (1/2)) / (1 + (1 - 1/2) * (1/2)) = 3/5`.
+The witness path is `x = ![1/2, 1/2]` with contributions `e = 1`
+every period. The NEGATIVE keeps the same returns, reference path,
+floor and bounds, but takes `x = ![3/4, 1/4]` and contributions
+`e = 0`, dropping `hwin`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `forget_iter` holds for
+the concrete model (`hφ`, `hx`, `hx0`, `hx1`, `hyφ`, `hy1`, `he`,
+`hgmin`, `hg`, `hgG`, `hε`, `hxn`, `hyn`, `hwin` and `hR` are
+checked in the proof), and the headline is applied by name: after
+`n` windows every ratio of ratios is at most `1 + (3/5)^n * (3 - 1)`. -/
+theorem forget_iter_witness :
+    ∀ n, (∀ h, 0 < (fun _ _ => (1 / 2 : ℝ)) (n * 1) h) ∧
+      Rb ((fun _ _ => (1 / 2 : ℝ)) (n * 1)) ((fun _ _ => (1 / 2 : ℝ)) (n * 1))
+        (1 + (3 / 5 : ℝ) ^ n * (3 - 1)) := by
+  have h := forget_iter (H := Fin 2) (x := fun _ _ => (1 / 2 : ℝ))
+    (yy := fun _ _ => (1 / 2 : ℝ)) (g := fun _ _ => (1 : ℝ)) (e := fun _ _ => (1 : ℝ))
+    (φ := 1 / 2) (gmin := 1) (G := 1) (ε := 1) (D := 1) (R := 3)
+    (by norm_num) (fun _ _ => by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num [Fin.sum_univ_two]) (fun _ _ => le_refl _)
+    (fun _ => by norm_num [Fin.sum_univ_two]) (fun _ _ => by norm_num) one_pos
+    (fun _ _ => le_refl _) (fun _ _ => le_refl _) one_pos
+    (fun _ => funext fun _ => by unfold next raw; norm_num [Fin.sum_univ_two])
+    (fun _ => funext fun _ => by unfold next raw; norm_num [Fin.sum_univ_two])
+    (fun _ _ => ⟨0, by norm_num, le_refl _⟩)
+    (fun _ _ => by norm_num [Rb])
+  intro n
+  obtain ⟨hpos, hRb⟩ := h n
+  refine ⟨hpos, ?_⟩
+  convert hRb using 2 <;> norm_num
+
+/-- NEGATIVE. The same returns `g = 1`, reference path
+`yy = ![1/2, 1/2]`, floor `φ = 1/2` and bounds
+`gmin = G = ε = 1`, `D = 1`, `R = 3`, but `x = ![3/4, 1/4]` and
+contributions `e = 0`: `hφ`, `hx`, `hx0`, `hx1`, `hyφ`, `hy1`,
+`he`, `hgmin`, `hg`, `hgG`, `hε`, `hxn`, `hyn` and `hR` are
+retained, while the named hypothesis
+`hwin : ∀ n h, ∃ s, s < D ∧ ε ≤ e (n * D + s) h` of `forget_iter`
+is dropped, since no household ever contributes. The conclusion
+fails already after one window: the ratio of ratios is
+`((3/4)/(1/2)) / ((1/4)/(1/2)) = 3`, which exceeds
+`1 + (3/5) * (3 - 1) = 11/5`. -/
+theorem forget_iter_hwin_drop_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧
+      (∀ t h, 0 ≤ (fun _ => ![3 / 4, 1 / 4]) t h) ∧
+      (∀ h, 0 < (fun _ => ![3 / 4, 1 / 4]) 0 h) ∧
+      (∀ t, ∑ k, (fun _ => ![3 / 4, 1 / 4]) t k = 1) ∧
+      (∀ t h, (1 / 2 : ℝ) ≤ (fun _ => ![1 / 2, 1 / 2]) t h) ∧
+      (∀ t, ∑ k, (fun _ => ![1 / 2, 1 / 2]) t k = 1) ∧
+      (∀ t h, 0 ≤ (fun _ _ => (0 : ℝ)) t h) ∧
+      (0 : ℝ) < 1 ∧
+      (∀ t h, (1 : ℝ) ≤ (fun _ _ => (1 : ℝ)) t h) ∧
+      (∀ t h, (fun _ _ => (1 : ℝ)) t h ≤ 1) ∧
+      (0 : ℝ) < 1 ∧
+      (∀ t, (fun _ => ![3 / 4, 1 / 4]) (t + 1)
+        = next ((fun _ => ![3 / 4, 1 / 4]) t) ((fun _ _ => (1 : ℝ)) t)
+            ((fun _ _ => (0 : ℝ)) t)) ∧
+      (∀ t, (fun _ => ![1 / 2, 1 / 2]) (t + 1)
+        = next ((fun _ => ![1 / 2, 1 / 2]) t) ((fun _ _ => (1 : ℝ)) t)
+            ((fun _ _ => (0 : ℝ)) t)) ∧
+      ¬ (∀ n h, ∃ s, s < 1 ∧ (1 : ℝ) ≤ (fun _ _ => (0 : ℝ)) (n * 1 + s) h) ∧
+      Rb ((fun _ => ![3 / 4, 1 / 4]) 0) ((fun _ => ![1 / 2, 1 / 2]) 0) 3 ∧
+      ¬ ∀ n, (∀ h, 0 < (fun _ => ![3 / 4, 1 / 4]) (n * 1) h) ∧
+          Rb ((fun _ => ![3 / 4, 1 / 4]) (n * 1)) ((fun _ => ![1 / 2, 1 / 2]) (n * 1))
+            (1 + (3 / 5 : ℝ) ^ n * (3 - 1)) := by
+  refine ⟨by norm_num, fun _ h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
+    fun h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
+    fun _ => by norm_num [Fin.sum_univ_two],
+    fun _ h => by fin_cases h <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
+    fun _ => by norm_num [Fin.sum_univ_two], fun _ _ => le_refl _, one_pos,
+    fun _ _ => le_refl _, fun _ _ => le_refl _, one_pos,
+    fun _ => funext fun h => by
+      fin_cases h <;> simp [next, raw, Fin.sum_univ_two] <;> norm_num,
+    fun _ => funext fun h => by
+      fin_cases h <;> simp [next, raw, Fin.sum_univ_two] <;> norm_num,
+    fun hw => by
+      obtain ⟨s, -, hes⟩ := hw 0 0
+      norm_num at hes,
+    fun i j => by fin_cases i <;> fin_cases j <;>
+      norm_num [Rb, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
+    fun hcon => ?_⟩
+  obtain ⟨-, hRb⟩ := hcon 1
+  have h01 := hRb 0 1
+  norm_num [Rb, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h01
+
+
 end IntermittentForgetting
 
 end
@@ -367,3 +458,5 @@ end
 #print axioms IntermittentForgetting.bridge
 #print axioms IntermittentForgetting.forget_block
 #print axioms IntermittentForgetting.forget_iter
+#print axioms IntermittentForgetting.forget_iter_witness
+#print axioms IntermittentForgetting.forget_iter_hwin_drop_NEGATIVE
