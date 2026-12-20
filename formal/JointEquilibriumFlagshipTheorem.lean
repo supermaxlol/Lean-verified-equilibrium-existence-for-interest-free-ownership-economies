@@ -650,7 +650,7 @@ theorem composed_witness_concrete :
             (P := Unit) par menu b) ∧
       (∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
             (Fin 1))
-          (sel : ℕ → EndogenousDateConsistency.DerivedSelection (Fin 1)),
+          (_sel : ℕ → EndogenousDateConsistency.DerivedSelection (Fin 1)),
           state 0 = s0) := by
   obtain ⟨A, -, -, -, -, -, -, -⟩ :=
     FinalCapstone.final_capstone_witness

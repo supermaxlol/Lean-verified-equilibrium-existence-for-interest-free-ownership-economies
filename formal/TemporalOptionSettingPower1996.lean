@@ -167,10 +167,7 @@ theorem temporalOptionSettingPower1996_PARTIAL
       NormSanctioned canonicalNorms Conduct.distressSale := by
   refine ⟨hprice, ?_, ?_, ?_,
     culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
-  · unfold FeasibleOptions
-    split_ifs with h
-    · simp
-    · exact absurd hwait h
+  · simp [FeasibleOptions, hwait]
   · unfold FeasibleOptions
     split_ifs with h
     · exact absurd h hmust
