@@ -225,7 +225,7 @@ theorem lower_box (hb : ∀ h, 0 < bh h) (hπ : ∀ h, 0 ≤ π h) {W : ℝ} (h�
   exact ⟨Real.rpow_pos_of_pos hLpos _, this⟩
 
 /-- Constant path `1`. -/
-def constOne (t : ℕ) : ℝ := 1
+def constOne (_t : ℕ) : ℝ := 1
 
 /-- Path jumping to `3` after date `0`, for the NEGATIVE. -/
 def jumpThree (t : ℕ) : ℝ := if t = 0 then 1 else 3
@@ -242,7 +242,7 @@ theorem constOne_isFix : IsFix 1 ![2] ![1] 2 0 constOne := by
 `p = 2`, no issuance, constant path `1` (checked to solve the system); the path
 lies in the box at date `1`. -/
 theorem lower_box_witness :
-    (let c := cl 1 ![2] ![1] (max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1)
+    (let c := cl 1 ![2] ![1] (max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1);
       0 < (c * c ^ (2 - 1 : ℝ)⁻¹) ^ (2 : ℝ)⁻¹ ∧
         (c * c ^ (2 - 1 : ℝ)⁻¹) ^ (2 : ℝ)⁻¹ ≤ constOne 1) ∧
       constOne 1 ≤ max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1 := by

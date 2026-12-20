@@ -1,6 +1,6 @@
 # Stage 1044: DynamicIncomplete (dynamic incomplete markets)
 
-File: [`formal/DynamicIncomplete.lean`](../../formal/DynamicIncomplete.lean) (6 audited declarations; imports Mathlib, `IncompleteNegishi`, `ConsumptionFloor`, `IncompleteStatePrices`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DynamicIncomplete.lean`](../../formal/DynamicIncomplete.lean) (9 audited declarations; imports Mathlib, `IncompleteNegishi`, `ConsumptionFloor`, `IncompleteStatePrices`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 The assets open at a date form a set; assets open and close over time.
 
@@ -17,3 +17,5 @@ Status: **PROVED**.
 ## Not claimed
 
 Equilibrium when the set of open assets is chosen in equilibrium.
+
+Alias composition (fix-brief round): `value_incomplete_composition` applies Stage 386's `incomplete_existence_386` and `value_mono` in one proof, with `value_incomplete_composition_witness` (one household/state/asset, log utility) and `value_incomplete_composition_NEGATIVE` (dropping `h : Jset ⊆ Jset'`: span on `{0,1}` is not inside span on `{0}`). `sequential_390` and `state_prices_643` remain aliases not used in proofs. Equilibrium with the open asset set chosen in equilibrium remains OPEN.

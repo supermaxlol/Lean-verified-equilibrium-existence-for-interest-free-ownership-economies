@@ -1,6 +1,6 @@
 # Stage 1070: ProductiveNetwork (a general productive network)
 
-File: [`formal/ProductiveNetwork.lean`](../../formal/ProductiveNetwork.lean) (5 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ProductiveNetwork.lean`](../../formal/ProductiveNetwork.lean) (11 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 **Results.**
 
@@ -9,6 +9,8 @@ File: [`formal/ProductiveNetwork.lean`](../../formal/ProductiveNetwork.lean) (5 
 * `value_added_identity`: value added over gross output equals the value of final demand, at any prices.
 
 **Built on.** Stage 876 (`leontief_876`, `prices_876`, `no_output_876`).
+
+* `network_output_composition` (fix-brief alias round, PARTIAL integration): `network_output` composed with Stage 876's `leontief_solution` (`leontief_876`), applied in the proof; qualified `#print axioms` lines were also added for the three aliases. The witness is one good with input coefficient `1 / 2` and final demand `1`; the NEGATIVE drops the named hypothesis `hP` (`Productive`): coefficient `1` with demand `1` admits no serving output. `prices_876` and `no_output_876` remain aliases not used in proofs.
 
 Status: **PROVED**.
 

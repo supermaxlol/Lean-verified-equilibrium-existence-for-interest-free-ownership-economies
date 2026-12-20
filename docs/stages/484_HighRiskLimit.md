@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/HighRiskLimit.lean`](../../formal/HighRiskLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits, no sorryAx).
+File: [`formal/HighRiskLimit.lean`](../../formal/HighRiskLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
 
 ## Setup
 This is the stage 467/473 holdings-feedback dynamic under pure pro-rata payout. Contributor `i` adds `θ x_i / (κ + v x_i²)` per date, where `x_i` is their share, `κ > 0` is the cost and `v > 0` is the risk penalty. Stage 473 proved convergence only for `v ≤ κ`. Its `order_reversal` example showed that for `v > κ` holdings can swap order, so the monotone argument fails.
@@ -20,3 +20,8 @@ Large risk aversion can reorder holdings along the way, but it cannot stop conve
 ## Open
 - Rates of convergence.
 - (Risk aversion with `lam > 0` is stage 479 `risk_share_tendsto`, any `v ≥ 0`.)
+
+## Witness/NEGATIVE backfill
+- `share_tendsto_witness`: `θ = κ = 1`, `v = 2` (`v > κ`), `u = ![1, 3]`; all hypotheses checked and `share_tendsto` applied.
+- `share_tendsto_NEGATIVE`: same `κ`/`v`/`u` with named hypothesis `hθ` (`0 < θ`) dropped at `θ = 0`; contributions `0`, holdings frozen, share stays `1/4`, not `1/2`.
+- Composition: imported `RiskAverseFeedback.rstep`/`rcontrib`/`x`; `ex_tendsto` composes stage-479 `max_contract_tendsto`. Rates remain OPEN as above.

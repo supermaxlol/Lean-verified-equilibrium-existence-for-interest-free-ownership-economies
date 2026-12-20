@@ -1568,3 +1568,16 @@ generalisation. Their closed headlines are renamed
 `*_canonical_check_PARTIAL`, statements unchanged, and any weaker
 lemma is not counted as a fix. The earlier 36 canonical_check
 renames are likewise relabels, listed separately in the ledger.
+
+## Routine round 2026-12-21
+
+Branch CI 50666682677 on 9412136 FAILED (actual log: errors in
+17 formal files, formal warnings in 7). Fixes applied in source in
+the same round; no statement weakening. Alias composition added for
+1042, 1044, 1046, 1047, 1049, 1056, 1063-1066, 1068-1071, 1074,
+1076 (witness + NEGATIVE each); backfill witness/NEGATIVE for
+475-486. Capstones 1976, 2000, 2024, 2032 still lean on
+`_canonical_check` components for legs their general headlines do
+not conclude; they stay PARTIAL. Hollow stages 1974, 1993, 1994,
+1999, 2017, 2018, 2023, 2029, 2031 remain OPEN for review, not
+counted as fixes. Counts 0/2/10 unchanged. No merge, no publish.

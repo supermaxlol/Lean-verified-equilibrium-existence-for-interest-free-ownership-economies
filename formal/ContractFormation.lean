@@ -96,6 +96,62 @@ theorem forms_example (c : Contract P K) (hne : c.payer ≠ c.payee) (hpos : 0 <
 /-- Escrow dispatcher: an accepted event is a step whose consent check held. -/
 alias escrow_consent := EscrowDispatcher.accepted_sound
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `forms_both_consent`
+composed with the escrow dispatcher's `accepted_sound` (`escrow_consent`),
+applied in the proof, not merely cited. A formed contract has both parties'
+consent, and an accepted escrow event is a guarded step. -/
+theorem forms_escrow_composition {A : Type*} [Fintype A] [DecidableEq A]
+    (T : IntegerEscrow.Terms A) (consent settled : A → ℕ → ℕ → Prop)
+    (cc sc : A → ℕ → ℕ → Bool)
+    (hc : ∀ a n r, cc a n r = true → consent a n r)
+    (hs : ∀ a n r, sc a n r = true → settled a n r)
+    (s : IntegerEscrow.State A) (e : EscrowDispatcher.Event A)
+    (ha : (EscrowDispatcher.dispatch T cc sc s e).accepted = true)
+    {o : Offer P K} {a : Acceptance P K} (hf : Forms o a) :
+    ((o.proposer = o.terms.payer ∧ a.acceptor = o.terms.payee) ∨
+      (o.proposer = o.terms.payee ∧ a.acceptor = o.terms.payer)) ∧
+      IntegerEscrow.Step T consent settled s
+        (EscrowDispatcher.dispatch T cc sc s e).state :=
+  ⟨forms_both_consent hf, escrow_consent T consent settled cc sc hc hs s e ha⟩
+
+/-- Witness for `forms_escrow_composition`: the contract `0 → 1` of amount `7`
+offered by `0` and accepted by `1`, and a one-actor escrow whose clock ticks
+from `0` to `1` and is accepted; hypotheses checked and the composition
+applied. -/
+theorem forms_escrow_composition_witness :
+    ∃ (T : IntegerEscrow.Terms (Fin 1)) (s : IntegerEscrow.State (Fin 1)),
+      Forms (⟨0, ⟨0, 1, true, 7⟩⟩ : Offer (Fin 2) Bool)
+          (⟨1, ⟨0, 1, true, 7⟩⟩ : Acceptance (Fin 2) Bool) ∧
+        (EscrowDispatcher.dispatch T (fun _ _ _ => true) (fun _ _ _ => true) s
+          (.tick 1)).accepted = true ∧
+        ((0 = (0 : Fin 2) ∧ 1 = 1) ∨ (0 = 1 ∧ 1 = (0 : Fin 2))) ∧
+        IntegerEscrow.Step T (fun _ _ _ => True) (fun _ _ _ => True) s
+          (EscrowDispatcher.dispatch T (fun _ _ _ => true) (fun _ _ _ => true) s
+            (.tick 1)).state := by
+  refine ⟨⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩,
+    ⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩, ?_, ?_, ?_⟩
+  · exact forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
+      (by norm_num)
+  · exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1)
+  · exact forms_escrow_composition _ _ _ _ _ (fun _ _ _ _ => trivial)
+      (fun _ _ _ _ => trivial) _ _
+      ((EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1))
+      (forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
+        (by norm_num))
+
+/-- NEGATIVE for `forms_escrow_composition`: dropping the named hypothesis
+`hf` (`Forms o a`) breaks the consent conclusion in the same model: the payer
+`0` accepting their own offer gives neither consent pattern, although the
+escrow tick is still accepted. -/
+theorem forms_escrow_composition_NEGATIVE :
+    ∃ (T : IntegerEscrow.Terms (Fin 1)) (s : IntegerEscrow.State (Fin 1)),
+      (EscrowDispatcher.dispatch T (fun _ _ _ => true) (fun _ _ _ => true) s
+          (.tick 1)).accepted = true ∧
+        ¬ ((0 = (0 : Fin 2) ∧ 0 = 1) ∨ (0 = 1 ∧ 0 = (0 : Fin 2))) := by
+  refine ⟨⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩,
+    ⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩, ?_, by decide⟩
+  exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1)
+
 end ContractFormation
 
 #print axioms ContractFormation.forms_both_consent
@@ -105,3 +161,6 @@ end ContractFormation
 #print axioms ContractFormation.forms_enforceable
 #print axioms ContractFormation.forms_example
 #print axioms ContractFormation.escrow_consent
+#print axioms ContractFormation.forms_escrow_composition
+#print axioms ContractFormation.forms_escrow_composition_witness
+#print axioms ContractFormation.forms_escrow_composition_NEGATIVE

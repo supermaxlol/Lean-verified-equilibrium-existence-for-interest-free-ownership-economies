@@ -63,7 +63,7 @@ theorem gap_three_quarter : gap (3 / 4) 2 4 (3 - Real.sqrt 3) = 0 := by
   linear_combination -h3
 
 theorem sqrt5_bounds : 1 < Real.sqrt 5 ∧ Real.sqrt 5 < 3 :=
-  ⟨Real.one_lt_sqrt.2 (by norm_num), Real.sqrt_lt' (by norm_num) |>.2 (by norm_num)⟩
+  ⟨Real.lt_sqrt_of_sq_lt (by norm_num), Real.sqrt_lt' (by norm_num) |>.2 (by norm_num)⟩
 
 theorem sqrt3_bounds : 0 < Real.sqrt 3 ∧ Real.sqrt 3 < 3 :=
   ⟨Real.sqrt_pos.2 (by norm_num), Real.sqrt_lt' (by norm_num) |>.2 (by norm_num)⟩
@@ -79,7 +79,7 @@ theorem price_rises_witness : 3 - Real.sqrt 5 < 3 - Real.sqrt 3 := by
   · linarith [sqrt5_bounds.2]
   · linarith [sqrt5_bounds.1]
   · linarith [sqrt3_bounds.2]
-  · have h : Real.sqrt 3 < 3 := sqrt3_bounds.2
+  · have h : 0 < Real.sqrt 3 := sqrt3_bounds.1
     linarith
 
 /-- NEGATIVE for `price_rises`, dropping the named hypothesis `hππ` (`π < π'`)

@@ -58,6 +58,110 @@ alias nonergodic_1049 := BirkhoffNonErgodic.shares_nonergodic
 /-- Stage 638: ergodic returns without contributions, one type takes all. -/
 alias ergodic_takeover_1049 := ErgodicShares.share_one_ae
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `ratio_vanishes`
+composed with Stage 638's `share_one_ae` (`ergodic_takeover_1049`), applied in
+the proof, not merely cited. `knife_edge_1049` and `nonergodic_1049` remain
+aliases not used in proofs; stability for general dynamic stochastic economies
+with production remains OPEN. -/
+theorem ratio_ergodic_composition {Hh Sx : Type*} [Fintype Hh] [Fintype Sx]
+    [MeasurableSpace Sx] [MeasurableSingletonClass Sx]
+    {ν : MeasureTheory.Measure (ℕ → Sx)} [MeasureTheory.IsProbabilityMeasure ν]
+    (hν : Ergodic ErgodicShares.shift ν) {g : Hh → Sx → ℝ}
+    (hg : ∀ h s, 0 < g h s) {h : Hh}
+    (hgap : ∀ k, k ≠ h → ∫ y, Real.log (g k (y 0)) ∂ν <
+      ∫ y, Real.log (g h (y 0)) ∂ν)
+    {x : (ℕ → Sx) → ℕ → Hh → ℝ} (hx : ∀ y t h, 0 < x y t h)
+    (hstep : ∀ y t k, x y (t + 1) h / x y (t + 1) k =
+      x y t h / x y t k * (g h (y t) / g k (y t)))
+    {gk gh xk xh : ℝ} (hk : 0 ≤ gk) (hlt : gk < gh) :
+    (∀ᵐ y ∂ν, Filter.Tendsto (fun n => x y n h / ∑ k, x y n k) Filter.atTop
+        (nhds 1)) ∧
+      Filter.Tendsto (fun n : ℕ => (gk ^ n * xk) / (gh ^ n * xh)) Filter.atTop
+        (nhds 0) :=
+  ⟨ergodic_takeover_1049 hν hg hgap hx hstep, ratio_vanishes hk hlt⟩
+
+/-- Witness for `ratio_ergodic_composition`: two types, one state, Dirac law on
+the constant path (ergodic, since the shift fixes it), returns `2` for type `0`
+and `1` for type `1`, holdings `2 ^ t` and `1`; locally `gk = xk = xh = 1`,
+`gh = 2`. Hypotheses checked and the composition applied. -/
+theorem ratio_ergodic_composition_witness :
+    Ergodic ErgodicShares.shift
+        (MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) ∧
+      (∀ h s, 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s) ∧
+      (∀ k : Fin 2, k ≠ 0 →
+        ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y 0))
+            ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) <
+          ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y 0))
+            ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1)))) ∧
+      (∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2),
+        0 < (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t h) ∧
+      (∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),
+        (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
+            (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
+          (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
+              (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
+            ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y t) /
+              (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y t))) ∧
+      (0 : ℝ) ≤ 1 ∧ (1 : ℝ) < 2 ∧
+      (∀ᵐ y ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
+        Filter.Tendsto
+          (fun n => (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y n 0 /
+            ∑ k, (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y n k)
+          Filter.atTop (nhds 1)) ∧
+      Filter.Tendsto (fun n : ℕ => ((1 : ℝ) ^ n * 1) / (2 ^ n * 1)) Filter.atTop
+        (nhds 0) := by
+  have hmeas : Measurable ErgodicShares.shift := by
+    unfold ErgodicShares.shift
+    exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
+  have herg : Ergodic ErgodicShares.shift
+      (MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
+    refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
+    · simp [MeasureTheory.Measure.map_dirac hmeas, ErgodicShares.shift]
+    · rw [Filter.eventuallyEmptyOrUniv_iff]
+      by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
+      · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
+      · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
+  have hg : ∀ h s, 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s := by
+    intro h s; fin_cases h <;> norm_num
+  have hgap : ∀ k : Fin 2, k ≠ 0 →
+      ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y 0))
+          ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) <
+        ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y 0))
+          ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
+    intro k hk
+    fin_cases k
+    · exact absurd rfl hk
+    · simp [Real.log_pos (by norm_num : (1 : ℝ) < 2)]
+  have hx : ∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2),
+      0 < (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t h := by
+    intro y t h
+    by_cases hh : h = 0 <;> simp only [hh, if_true, if_false]
+    · exact pow_pos (by norm_num) t
+    · norm_num
+  have hstep : ∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),
+      (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
+          (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
+        (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
+            (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
+          ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y t) /
+            (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y t)) := by
+    intro y t k
+    fin_cases k <;> simp [pow_succ] <;> ring
+  exact ⟨herg, hg, hgap, hx, hstep, by norm_num, by norm_num,
+    ratio_ergodic_composition herg hg hgap hx hstep (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `ratio_ergodic_composition`: dropping the named hypothesis
+`hlt` (`gk < gh`) in `ratio_vanishes`, same model with `gk = gh = xk = xh = 1`:
+the ratio is constantly `1` and does not vanish. -/
+theorem ratio_ergodic_composition_NEGATIVE :
+    ¬ Filter.Tendsto (fun n : ℕ => ((1 : ℝ) ^ n * 1) / (1 ^ n * 1)) Filter.atTop
+      (nhds 0) := by
+  intro hlim
+  have h1 : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds 0) := by
+    simpa using hlim
+  have := Filter.Tendsto.unique h1 tendsto_const_nhds
+  norm_num at this
+
 end StochasticBoundaries
 
 #print axioms StochasticBoundaries.ratio_vanishes
@@ -65,3 +169,6 @@ end StochasticBoundaries
 #print axioms StochasticBoundaries.knife_edge_1049
 #print axioms StochasticBoundaries.nonergodic_1049
 #print axioms StochasticBoundaries.ergodic_takeover_1049
+#print axioms StochasticBoundaries.ratio_ergodic_composition
+#print axioms StochasticBoundaries.ratio_ergodic_composition_witness
+#print axioms StochasticBoundaries.ratio_ergodic_composition_NEGATIVE

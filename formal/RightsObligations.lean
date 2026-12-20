@@ -119,6 +119,46 @@ theorem triggered_mono_NEGATIVE :
           [⟨1, 0, true⟩, ⟨2, 0, true⟩] {2} := by
   constructor <;> decide
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `duty_eq_right`
+composed with Stage 409's `step_accounting` (`canonical_accounting`), applied
+in the proof, not merely cited. No alias remains unused; netting across
+parties and priority among duties remain OPEN. The witness and NEGATIVE for
+this stage are `witness_duty_eq_right` and `triggered_mono_NEGATIVE` above,
+plus the composition witness below. -/
+theorem duty_accounting_composition {H J S : Type*} [Fintype H] [Fintype J]
+    {N : J → ℝ} (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) (j : J) [DecidableEq P] [Fintype P]
+    (os : List (Obligation P)) :
+    (CycleWaterfall.reserveUse x.loss s.reserve j
+        + FundedProtection.payout
+            (CycleWaterfall.pool x.loss s.reserve s.pool s.pool_nonneg) j
+        + CycleResolution.limitedLoss x.loss s.reserve x.output N s.pool
+            s.pool_nonneg j
+        + CycleResolution.writeOff x.loss s.reserve x.output N s.pool
+            s.pool_nonneg j = x.loss j) ∧
+      ∑ p, duty os p = ∑ p, right os p :=
+  ⟨canonical_accounting x s j, duty_eq_right os⟩
+
+/-- Witness for `duty_accounting_composition`: the Stage 409 witness state and
+inputs (two households, one enterprise), and the two-obligation book
+`[0 owes 1: 7, 1 owes 0: 3]`. Hypotheses checked and the composition applied. -/
+theorem duty_accounting_composition_witness :
+    ∃ (s0 : CanonicalState.State (Fin 2) Unit (fun _ : Unit => (2 : ℝ)))
+      (x : ℕ → CanonicalState.Inputs (Fin 2) Unit (Fin 2)),
+      (CycleWaterfall.reserveUse (x 0).loss s0.reserve ()
+          + FundedProtection.payout
+              (CycleWaterfall.pool (x 0).loss s0.reserve s0.pool s0.pool_nonneg) ()
+          + CycleResolution.limitedLoss (x 0).loss s0.reserve (x 0).output
+              (fun _ : Unit => (2 : ℝ)) s0.pool s0.pool_nonneg ()
+          + CycleResolution.writeOff (x 0).loss s0.reserve (x 0).output
+              (fun _ : Unit => (2 : ℝ)) s0.pool s0.pool_nonneg () = (x 0).loss ()) ∧
+        ∑ p : Fin 2, duty ([⟨0, 1, 7, 1⟩, ⟨1, 0, 3, 2⟩] :
+            List (Obligation (Fin 2))) p =
+          ∑ p : Fin 2, right ([⟨0, 1, 7, 1⟩, ⟨1, 0, 3, 2⟩] :
+            List (Obligation (Fin 2))) p := by
+  obtain ⟨s0, x, -⟩ := CanonicalState.witness_run_interface
+  exact ⟨s0, x, duty_accounting_composition (x 0) s0 () _⟩
+
 end RightsObligations
 
 #print axioms RightsObligations.triggered_mono
@@ -130,3 +170,5 @@ end RightsObligations
 #print axioms RightsObligations.canonical_accounting
 #print axioms RightsObligations.witness_duty_eq_right
 #print axioms RightsObligations.triggered_mono_NEGATIVE
+#print axioms RightsObligations.duty_accounting_composition
+#print axioms RightsObligations.duty_accounting_composition_witness

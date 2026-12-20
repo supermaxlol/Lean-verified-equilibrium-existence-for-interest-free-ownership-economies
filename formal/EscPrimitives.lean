@@ -180,7 +180,7 @@ theorem triggered_reads_composition_witness :
         EvidenceInterface.accept 1 ((fun _ _ : Unit => true) ()) := by
   refine ⟨?_, (triggered_reads_composition (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool)
     [⟨1, 0, true⟩, ⟨2, 0, false⟩, ⟨3, 0, true⟩] {1, 3}
-    (fun _ _ : Unit => true) 1 rfl).2⟩
+    (fun _ _ : Unit => true) 1 (w₁ := ()) (w₂ := ()) rfl).2⟩
   rw [triggered_length]
   decide
 
@@ -188,8 +188,8 @@ theorem triggered_reads_composition_witness :
 (the two worlds give the same reports) breaks the settlement equality: a report that
 follows the world is accepted in one world and not the other. -/
 theorem triggered_reads_composition_NEGATIVE :
-    EvidenceInterface.accept 1 ((fun b _ : Fin 1 => b) true) ≠
-      EvidenceInterface.accept 1 ((fun b _ : Fin 1 => b) false) := by
+    EvidenceInterface.accept 1 ((fun (b : Bool) (_ : Fin 1) => b) true) ≠
+      EvidenceInterface.accept 1 ((fun (b : Bool) (_ : Fin 1) => b) false) := by
   decide
 
 end EscPrimitives

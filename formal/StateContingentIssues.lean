@@ -103,6 +103,7 @@ theorem contingent_optimal_NEGATIVE :
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hEU : EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] ![2, 2] = Real.log 2 := by
     norm_num [EU, Fin.sum_univ_two]
+    ring
   have hEU2 : EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1]
       (fun j => (![1 / 2, 1 / 2] : Fin 2 → ℝ) j * 2) = 0 := by
     norm_num [EU, Fin.sum_univ_two]

@@ -479,6 +479,64 @@ theorem power_share_tendsto [Nonempty H] {b r : ℝ} (hb : 0 < b) (hr : 1 ≤ r)
       (𝓝 (1 / Fintype.card H)) :=
   share_tendsto (power_bounded hb hr hl0 hl1 hcond) hpos i
 
+
+/-- Witness for `share_tendsto`: mean-variance response
+`g k = 1 * k / (1 + 2 * k ^ 2)` (so `v = 2 > κ = 1`, the case stage 476 left
+open), `lam = 1/2`, `u = ![1, 3]`. The `Bounded` package is supplied by
+composing `risk_bounded`, positivity is checked, and `share_tendsto` is
+applied. -/
+theorem share_tendsto_witness :
+    Bounded (fun k => 1 * k / (1 + 2 * k ^ 2)) (1 / 2) 1
+        (1 * (1 / 2) / (1 + 2)) (1 / 1) ∧
+      (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧
+      Tendsto (fun t => x ((gstep (fun k => 1 * k / (1 + 2 * k ^ 2)) (1 / 2))^[t]
+          (![1, 3] : Fin 2 → ℝ)) 0) atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hg : Bounded (fun k => 1 * k / (1 + 2 * k ^ 2)) (1 / 2) 1
+      (1 * (1 / 2) / (1 + 2)) (1 / 1) :=
+    risk_bounded (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)
+  have hpos : ∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  exact ⟨hg, hpos, share_tendsto hg hpos 0⟩
+
+/-- NEGATIVE for `share_tendsto`: same `lam = 1/2`, `L = 1`, `gmin = 1/2`,
+`gmax = 1` and `u = ![1, 3]`, but the named `Bounded.lower` hypothesis
+(`gmin ≤ g a` on `[lam, 1]`) is dropped at `g = 0`; the other `Bounded`
+fields still hold. Holdings are frozen, so household `0`'s share stays
+`1/4` and does not tend to `1/2`. -/
+theorem share_tendsto_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 2 ∧
+      ¬ (∀ a : ℝ, 1 / 2 ≤ a → a ≤ 1 → 1 / 2 ≤ (fun _ : ℝ => (0 : ℝ)) a) ∧
+      (∀ a : ℝ, 1 / 2 ≤ a → a ≤ 1 → (fun _ : ℝ => (0 : ℝ)) a ≤ 1) ∧
+      (0 : ℝ) ≤ 1 ∧ (1 : ℝ) * (1 - 1 / 2) < 1 ∧
+      (∀ a b : ℝ, 1 / 2 ≤ a → a ≤ b → b ≤ 1 →
+        (fun _ : ℝ => (0 : ℝ)) b * a ≤
+          (fun _ : ℝ => (0 : ℝ)) a * (a + 1 * (b - a))) ∧
+      (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧
+      ¬ Tendsto (fun t => x ((gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2))^[t]
+          (![1, 3] : Fin 2 → ℝ)) 0) atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hstep : gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2) (![1, 3] : Fin 2 → ℝ)
+      = (![1, 3] : Fin 2 → ℝ) := by
+    funext i; simp [gstep]
+  have hiter : ∀ t, (gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2))^[t]
+      (![1, 3] : Fin 2 → ℝ) = (![1, 3] : Fin 2 → ℝ) := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Function.iterate_succ_apply', hstep]; exact ih
+  have hshare : x (![1, 3] : Fin 2 → ℝ) 0 = 1 / 4 := by
+    unfold x; norm_num [Fin.sum_univ_two]
+  refine ⟨by norm_num, by norm_num, by norm_num, fun h => by
+      have := h (1 / 2) le_rfl (by norm_num); simp at this; norm_num at this,
+    fun a _ _ => by simp, by norm_num, by norm_num,
+    fun a b _ _ _ => by simp,
+    fun k => by fin_cases k <;> norm_num, fun hT => ?_⟩
+  have hconst : Tendsto (fun _ : ℕ => (1 / 4 : ℝ)) atTop
+      (𝓝 (1 / Fintype.card (Fin 2))) :=
+    hT.congr fun t => by rw [hiter t, hshare]
+  have heq := tendsto_nhds_unique hconst tendsto_const_nhds
+  simp only [Fintype.card_fin] at heq; norm_num at heq
+
 end BoundedMixedLimit
 
 end
@@ -494,3 +552,5 @@ end
 #print axioms BoundedMixedLimit.power_bounded
 #print axioms BoundedMixedLimit.risk_share_tendsto
 #print axioms BoundedMixedLimit.power_share_tendsto
+#print axioms BoundedMixedLimit.share_tendsto_witness
+#print axioms BoundedMixedLimit.share_tendsto_NEGATIVE

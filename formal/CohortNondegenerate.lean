@@ -120,13 +120,13 @@ theorem nondegenerate {N m : ℕ} {B π : ℕ → ℝ} {ρ X : ℕ → ℝ} {p :
   exact PathUniquenessGeneral.core_general hrs hX0 hB hBm hQnn (fun t => rfl)
 
 /-- Constant sequence `1` (patience). -/
-def oneSeq (j : ℕ) : ℝ := 1
+def oneSeq (_j : ℕ) : ℝ := 1
 
 /-- Constant sequence `2` (initial weight). -/
-def twoSeq (j : ℕ) : ℝ := 2
+def twoSeq (_j : ℕ) : ℝ := 2
 
 /-- Constant path `1`. -/
-def constOne (t : ℕ) : ℝ := 1
+def constOne (_t : ℕ) : ℝ := 1
 
 /-- Direction jumping to `1` after date `0`, for the NEGATIVE. -/
 def stepOne (t : ℕ) : ℝ := if t = 0 then 0 else 1

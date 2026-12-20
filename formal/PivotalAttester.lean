@@ -69,7 +69,8 @@ theorem truth_fails_witness :
     ∃ (R S g : ℝ) (a : Fin 3),
       g < 0 ∧ pay R S g (Fintype.card (Fin 3)) (fun _ => true) a <
         pay R S g (Fintype.card (Fin 3)) (Function.update (fun _ => true) a false) a :=
-  ⟨2, 1, -1, 0, by norm_num, truth_fails (by norm_num) 0⟩
+  ⟨2, 1, -1, 0, by norm_num,
+    truth_fails (A := Fin 3) (R := 2) (S := 1) (g := -1) (by norm_num) 0⟩
 
 /-- NEGATIVE: dropping the named hypothesis `hg` (`g < 0`) with private gain
 `1` in the same unanimity scheme, truthful reporting pays `3` against `2`
@@ -84,7 +85,6 @@ theorem truth_fails_NEGATIVE :
       = false := by decide
   simp only [Fintype.card_fin]
   simp [StakeSlash.pay, hacc1, hacc0]
-  norm_num
 
 end PivotalAttester
 

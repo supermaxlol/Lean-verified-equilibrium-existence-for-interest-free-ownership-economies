@@ -113,6 +113,48 @@ alias leontief_876 := SelfReproduction.leontief_solution
 alias prices_876 := SelfReproduction.ownership_prices
 alias no_output_876 := SelfReproduction.no_reproduction
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `network_output`
+composed with Stage 876's `leontief_solution` (`leontief_876`), applied in
+the proof, not merely cited. `prices_876` and `no_output_876` remain aliases
+not used in proofs. -/
+theorem network_output_composition {A : G → G → ℝ} (hA : ∀ g j, 0 ≤ A g j)
+    (hP : Productive A) {c : G → ℝ} (hc : ∀ g, 0 ≤ c g) :
+    (∃! x : G → ℝ, (∀ g, 0 ≤ x g) ∧ ∀ g, x g = mulVec A x g + c g) ∧
+      ∃ x : G → ℝ, (∀ g, 0 ≤ x g) ∧ ∀ g, x g = mulVec A x g + c g :=
+  ⟨network_output hA hP hc, leontief_876 hA hP hc⟩
+
+/-- Witness for `network_output_composition`: one good, input coefficient
+`1 / 2`, final demand `1`; the bundle `1` is productive since its input
+requirement is `1 / 2`. Hypotheses checked and the composition applied. -/
+theorem network_output_composition_witness :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ => (1 / 2 : ℝ)) g j) ∧
+      Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+      (∀ g : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) g) ∧
+      (∃! x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = mulVec (fun _ _ => (1 / 2 : ℝ)) x g + (fun _ => (1 : ℝ)) g) ∧
+      ∃ x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = mulVec (fun _ _ => (1 / 2 : ℝ)) x g + (fun _ => (1 : ℝ)) g := by
+  have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp [mulVec, Fin.sum_univ_one]⟩
+  exact ⟨fun _ _ => by norm_num, hP, fun _ => by norm_num,
+    network_output_composition (fun _ _ => by norm_num) hP
+      (fun _ => by norm_num)⟩
+
+/-- NEGATIVE for `network_output_composition`: dropping the named hypothesis
+`hP` (`Productive A`) breaks the conclusion in the same one-good model: with
+input coefficient `1` and final demand `1`, gross output would have to equal
+itself plus one, so no output serves the demand. -/
+theorem network_output_composition_NEGATIVE :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) g j) ∧
+      (∀ g : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) g) ∧
+      ¬ ∃ x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = mulVec (fun _ _ => (1 : ℝ)) x g + (fun _ => (1 : ℝ)) g := by
+  refine ⟨fun _ _ => by norm_num, fun _ => by norm_num, ?_⟩
+  rintro ⟨x, -, hx⟩
+  have h := hx 0
+  simp [mulVec, Fin.sum_univ_one] at h
+
 end ProductiveNetwork
 
 #print axioms ProductiveNetwork.fixed_nonpos
@@ -120,3 +162,9 @@ end ProductiveNetwork
 #print axioms ProductiveNetwork.leontief_unique
 #print axioms ProductiveNetwork.network_output
 #print axioms ProductiveNetwork.value_added_identity
+#print axioms ProductiveNetwork.leontief_876
+#print axioms ProductiveNetwork.prices_876
+#print axioms ProductiveNetwork.no_output_876
+#print axioms ProductiveNetwork.network_output_composition
+#print axioms ProductiveNetwork.network_output_composition_witness
+#print axioms ProductiveNetwork.network_output_composition_NEGATIVE

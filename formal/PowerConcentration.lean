@@ -218,6 +218,53 @@ theorem tie_stays {u : H → ℝ} (hpos : ∀ k, 0 < u k) (hb : 0 < b) (hr0 : 0 
     (hij : u i = u j) (t : ℕ) : (pstep b r)^[t] u i = (pstep b r)^[t] u j :=
   le_antisymm (order_iter hpos hb hr0 hij.le t) (order_iter hpos hb hr0 hij.ge t)
 
+
+/-- Witness for `leader_share_tendsto_one`: `b = 1`, `r = 2`, `u = ![1, 3]`,
+unique leader `L = 1`; every hypothesis is checked and
+`leader_share_tendsto_one` is applied. -/
+theorem leader_share_tendsto_one_witness :
+    (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧ (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 ∧
+      (∀ k, k ≠ 1 → (![1, 3] : Fin 2 → ℝ) k < (![1, 3] : Fin 2 → ℝ) 1) ∧
+      Tendsto (fun t => x ((pstep 1 2)^[t] (![1, 3] : Fin 2 → ℝ)) 1)
+        atTop (𝓝 1) := by
+  have hpos : ∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  have hL : ∀ k, k ≠ (1 : Fin 2) →
+      (![1, 3] : Fin 2 → ℝ) k < (![1, 3] : Fin 2 → ℝ) 1 := by
+    intro k hk
+    fin_cases k
+    · norm_num
+    · exact absurd rfl hk
+  exact ⟨hpos, by norm_num, by norm_num, hL,
+    leader_share_tendsto_one hpos (by norm_num) (by norm_num) hL⟩
+
+/-- NEGATIVE for `leader_share_tendsto_one`: same `b = 1`, `r = 2` and
+leader `L = 1`, but the named unique-leader hypothesis `hLs` is dropped at
+the tie `u = ![3, 3]`; the other hypotheses still hold. By composing
+`tie_stays` the holdings stay equal, so the leader's share stays `1/2`
+and does not tend to `1`. -/
+theorem leader_share_tendsto_one_NEGATIVE :
+    (∀ k, 0 < (![3, 3] : Fin 2 → ℝ) k) ∧ (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 ∧
+      ¬ (∀ k, k ≠ 1 → (![3, 3] : Fin 2 → ℝ) k < (![3, 3] : Fin 2 → ℝ) 1) ∧
+      ¬ Tendsto (fun t => x ((pstep 1 2)^[t] (![3, 3] : Fin 2 → ℝ)) 1)
+        atTop (𝓝 1) := by
+  have hpos : ∀ k, 0 < (![3, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  have hshare : ∀ t, x ((pstep 1 2)^[t] (![3, 3] : Fin 2 → ℝ)) 1 = 1 / 2 := by
+    intro t
+    have heq := tie_stays hpos (by norm_num) (by norm_num)
+      (show (![3, 3] : Fin 2 → ℝ) 0 = (![3, 3] : Fin 2 → ℝ) 1 by norm_num) t
+    have hp := pos_iter hpos (by norm_num : (0 : ℝ) < 1) t 1
+    unfold x
+    rw [Fin.sum_univ_two, heq]
+    field_simp
+  refine ⟨hpos, by norm_num, by norm_num, fun h => by
+      have := h 0 (by norm_num); norm_num at this, fun hT => ?_⟩
+  have hconst : Tendsto (fun _ : ℕ => (1 / 2 : ℝ)) atTop (𝓝 1) :=
+    hT.congr fun t => hshare t
+  have heq := tendsto_nhds_unique hconst tendsto_const_nhds
+  norm_num at heq
+
 end PowerConcentration
 
 end
@@ -231,3 +278,5 @@ end
 #print axioms PowerConcentration.share_tendsto_zero
 #print axioms PowerConcentration.leader_share_tendsto_one
 #print axioms PowerConcentration.tie_stays
+#print axioms PowerConcentration.leader_share_tendsto_one_witness
+#print axioms PowerConcentration.leader_share_tendsto_one_NEGATIVE

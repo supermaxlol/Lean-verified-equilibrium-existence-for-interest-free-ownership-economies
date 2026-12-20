@@ -71,20 +71,22 @@ theorem risk_cost_example :
 `u x = -(x - 8)^2`. `expected_jensen` applies and the bound is strict:
 expected welfare `-1` is below welfare `0` of the mean resource `8`. -/
 theorem expected_jensen_witness :
-    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) (![9, 7] : Fin 2 → ℝ) s
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s)
       ≤ (fun x : ℝ => -(x - 8) ^ 2)
         (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s)) ∧
-    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) (![9, 7] : Fin 2 → ℝ) s = -1) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s) = -1) ∧
     ((fun x : ℝ => -(x - 8) ^ 2)
         (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s) = 0) := by
   have hconc : ConcaveOn ℝ Set.univ (fun x : ℝ => -(x - 8) ^ 2) := by
+    refine ⟨convex_univ, ?_⟩
     intro x _ y _ a b ha hb hab
     have hb' : b = 1 - a := by linarith
     subst hb'
     simp only [smul_eq_mul]
     nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
-  refine ⟨expected_jensen _ hconc _ (fun s => by fin_cases s <;> norm_num)
-    (by norm_num [Fin.sum_univ_two]) _, ?_, ?_⟩ <;>
+  refine ⟨expected_jensen (Sh := Fin 2) _ hconc ![1 / 2, 1 / 2]
+    (fun s => by fin_cases s <;> norm_num)
+    (by norm_num [Fin.sum_univ_two]) ![9, 7], ?_, ?_⟩ <;>
     norm_num [Fin.sum_univ_two]
 
 /-- NEGATIVE: same states, probabilities and resources, but dropping the named
@@ -92,12 +94,12 @@ hypothesis `hu` (concavity): with the convex utility `u x = (x - 8)^2` the
 Jensen conclusion fails, `1 ≤ 0` being false. -/
 theorem expected_jensen_NEGATIVE :
     ¬ ConcaveOn ℝ Set.univ (fun x : ℝ => (x - 8) ^ 2) ∧
-    ¬ (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => (x - 8) ^ 2) (![9, 7] : Fin 2 → ℝ) s
+    ¬ (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => (x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s)
       ≤ (fun x : ℝ => (x - 8) ^ 2)
         (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s)) := by
   constructor
   · intro h
-    have := h (Set.mem_univ 9) (Set.mem_univ 7)
+    have := h.2 (Set.mem_univ 9) (Set.mem_univ 7)
       (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
       (by norm_num : (1 : ℝ) / 2 + 1 / 2 = 1)
     norm_num at this

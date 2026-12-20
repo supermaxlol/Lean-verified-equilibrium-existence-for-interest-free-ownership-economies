@@ -1,6 +1,6 @@
 # Stage 1056: AppealsCorrection (disputes, appeals and correction)
 
-File: [`formal/AppealsCorrection.lean`](../../formal/AppealsCorrection.lean) (7 audited declarations; imports Mathlib, `DisputeAudit`, `DisputeFinality`, `FormedDispute`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/AppealsCorrection.lean`](../../formal/AppealsCorrection.lean) (10 audited declarations; imports Mathlib, `DisputeAudit`, `DisputeFinality`, `FormedDispute`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 A first decision wrong with probability `e₁`; appeals correct errors except with probability `e₂`.
 
@@ -18,3 +18,5 @@ Boundary: these results follow from the evidence system's assumptions; they do n
 ## Not claimed
 
 That appeals are always brought. Appeal costs and delays.
+
+Alias composition (fix-brief round): `rounds_conservation_composition` applies Stage 413's `dispute_conservation_413` and `rounds_vanish` in one proof, with `rounds_conservation_composition_witness` (one claim of `3` from a pool of `10`, `e₁ = e₂ = 1/2`) and `rounds_conservation_composition_NEGATIVE` (dropping `h2 : e₂ ≤ 1`: `e₂ = 2` doubles the error). `no_pay_disputed_413`, `reversed_unpaid_1068` and `funded_dispute_793` remain aliases not used in proofs. Appeals always being brought, costs and delays remain OPEN.

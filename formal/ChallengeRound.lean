@@ -66,9 +66,10 @@ theorem truth_dominant_witness :
           (Function.update r a (!θ)) a <
         pay' R S g (final k (Function.update r a θ) θ
           (decide (StakeSlash.acc k (Function.update r a θ) ≠ θ)))
-          (Function.update r a θ) a :=
-  ⟨2, 1, 5, 2, true, fun _ => false, 0, by norm_num,
-    truth_dominant (by norm_num) 2 true (fun _ => false) 0⟩
+          (Function.update r a θ) a := by
+  refine ⟨2, 1, 5, 2, true, fun _ => false, 0, by norm_num, ?_⟩
+  exact truth_dominant (A := Fin 3) (R := 2) (S := 1) (g := 5) (by norm_num) 2 true
+    (fun _ => false) 0
 
 /-- NEGATIVE: dropping the named hypothesis `hRS` (`-S < R`) with reward `-2`
 and stake `1` in the same challenge round, lying pays `4` against `3` for
@@ -83,11 +84,9 @@ theorem truth_dominant_NEGATIVE :
           (decide (StakeSlash.acc k (Function.update r a θ) ≠ θ)))
           (Function.update r a θ) a := by
   refine ⟨-2, 1, 5, 2, true, fun _ => false, 0, by norm_num, ?_⟩
-  have hacc1 : StakeSlash.acc 2 (Function.update (fun _ : Fin 3 => false) 0 false)
-      = false := by decide
   have hacc0 : StakeSlash.acc 2 (Function.update (fun _ : Fin 3 => false) 0 true)
       = false := by decide
-  simp [pay', final, hacc1, hacc0]
+  simp [pay', final, hacc0]
   norm_num
 
 end ChallengeRound

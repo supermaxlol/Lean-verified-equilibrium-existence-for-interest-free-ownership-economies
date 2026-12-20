@@ -83,7 +83,10 @@ theorem level_floor_fails_NEGATIVE :
   constructor
   · norm_num
   · rintro ⟨K, hK0, hK⟩
-    have hu0 : u 2 0 = 0 := by simp [u]
+    have hu0 : u 2 0 = 0 := by
+      unfold u
+      rw [Real.zero_rpow (by norm_num : (1 - (2 : ℝ)) ≠ 0)]
+      norm_num
     have huK : u 2 K ≤ 0 := by
       unfold u
       exact div_nonpos_of_nonneg_of_nonpos (Real.rpow_nonneg hK0 _) (by norm_num)

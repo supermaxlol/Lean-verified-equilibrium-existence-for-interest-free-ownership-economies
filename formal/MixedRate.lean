@@ -199,6 +199,49 @@ theorem shortfall_bounds {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (h
   · nlinarith [mul_le_mul_of_nonneg_left e1 hc]
   · nlinarith [mul_le_mul_of_nonneg_left e2 hc]
 
+
+/-- Witness for `P_bounds`: two households `u = ![1, 3]`, `θ = κ = 1`,
+`lam = 1/2`, `t = 1`; every hypothesis is checked and `P_bounds` is applied. -/
+theorem P_bounds_witness :
+    (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+      ((∑ j, (![1, 3] : Fin 2 → ℝ) j) /
+          ((∑ j, (![1, 3] : Fin 2 → ℝ) j) + 1 * D (Fin 2) 1 1 (1 / 2))) ^
+          alpha (D (Fin 2) 1 1 (1 / 2)) (A 1 1 (1 / 2))
+        ≤ P 1 1 (1 / 2) (![1, 3] : Fin 2 → ℝ) 1 ∧
+      P 1 1 (1 / 2) (![1, 3] : Fin 2 → ℝ) 1 ≤
+        (((∑ j, (![1, 3] : Fin 2 → ℝ) j) + D (Fin 2) 1 1 (1 / 2)) /
+          ((∑ j, (![1, 3] : Fin 2 → ℝ) j) + 1 * D (Fin 2) 1 1 (1 / 2) +
+            D (Fin 2) 1 1 (1 / 2))) ^
+          alpha (D (Fin 2) 1 1 (1 / 2)) (A 1 1 (1 / 2)) := by
+  have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num,
+    P_bounds hN (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1⟩
+
+/-- NEGATIVE for `P_bounds`: same `u = ![1, 3]`, `θ = κ = 1`, `t = 1`, but the
+named hypothesis `hl0` (`0 ≤ lam`) is dropped at `lam = -3` (while `lam ≤ 1`
+still holds). Then `D = -2`, `A = 4`, `alpha = 3`, `P = 4`, and the lower
+bound is `(4 / 2) ^ 3 = 8`, so the two-sided bound fails. -/
+theorem P_bounds_NEGATIVE :
+    (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      ¬ (0 : ℝ) ≤ -3 ∧ (-3 : ℝ) ≤ 1 ∧
+      ¬ (((∑ j, (![1, 3] : Fin 2 → ℝ) j) /
+            ((∑ j, (![1, 3] : Fin 2 → ℝ) j) + 1 * D (Fin 2) 1 1 (-3))) ^
+            alpha (D (Fin 2) 1 1 (-3)) (A 1 1 (-3))
+          ≤ P 1 1 (-3) (![1, 3] : Fin 2 → ℝ) 1 ∧
+        P 1 1 (-3) (![1, 3] : Fin 2 → ℝ) 1 ≤
+          (((∑ j, (![1, 3] : Fin 2 → ℝ) j) + D (Fin 2) 1 1 (-3)) /
+            ((∑ j, (![1, 3] : Fin 2 → ℝ) j) + 1 * D (Fin 2) 1 1 (-3) +
+              D (Fin 2) 1 1 (-3))) ^
+            alpha (D (Fin 2) 1 1 (-3)) (A 1 1 (-3))) := by
+  have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num, fun h => ?_⟩
+  have h1 := h.1
+  norm_num [alpha, MixedPayoutFeedback.D, MixedPayoutFeedback.A,
+    MixedWelfarePath.P, Fin.sum_univ_two] at h1
+
 end MixedRate
 
 end
@@ -210,3 +253,5 @@ end
 #print axioms MixedRate.alpha_eq
 #print axioms MixedRate.P_bounds
 #print axioms MixedRate.shortfall_bounds
+#print axioms MixedRate.P_bounds_witness
+#print axioms MixedRate.P_bounds_NEGATIVE

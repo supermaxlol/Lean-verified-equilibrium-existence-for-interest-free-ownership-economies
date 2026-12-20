@@ -140,6 +140,7 @@ theorem vanishing_trade_witness :
     have hs := step_dev (γ := 1) (lam := 0) (n := 2)
       (x := 1 / 2 + (1 / 2 : ℝ) ^ t / 4 + 0) (by norm_num) (by norm_num)
     norm_num [rho] at hs
+    simp only [add_zero]
     rw [pow_succ]
     linarith
   exact ⟨vanishing_trade (fun _ => 1) (fun _ => 0)
@@ -154,7 +155,7 @@ share path is constant at `3/2` and does not tend to the equal share `1/2`
 (the stage-441 bound is attained, cf. `constant_trade_misses`). -/
 theorem vanishing_trade_NEGATIVE :
     ¬ Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds 0) ∧
-    (∀ t, (3 : ℝ) / 2 = step 1 0 2 (3 / 2 + 1)) ∧
+    (∀ _t : ℕ, (3 : ℝ) / 2 = step 1 0 2 (3 / 2 + 1)) ∧
     ¬ Filter.Tendsto (fun _ : ℕ => (3 : ℝ) / 2) Filter.atTop (nhds (1 / 2)) := by
   refine ⟨fun h => by
     have := tendsto_nhds_unique h tendsto_const_nhds

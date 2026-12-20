@@ -144,7 +144,7 @@ theorem foreseen_fixed (hw : ∀ k, 0 ≤ w k) (hW : 0 < ∑ k, w k) {f : ι →
 def witnessFav (k : Fin 2) (τ : ℝ) : ℝ := τ / 2 + k.val / 4
 
 /-- Discontinuous favourites for the NEGATIVE: favourite `1` below `1 / 2`, `0` above. -/
-def stepFav (k : Fin 2) (τ : ℝ) : ℝ := if τ < 1 / 2 then 1 else 0
+def stepFav (_k : Fin 2) (τ : ℝ) : ℝ := if τ < 1 / 2 then 1 else 0
 
 /-- Witness for `foreseen_fixed`: two households of weight `1` with favourites
 `witnessFav`; continuity and the range hypothesis are checked and the headline applied. -/

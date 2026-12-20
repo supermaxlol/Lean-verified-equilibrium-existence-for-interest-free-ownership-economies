@@ -103,7 +103,7 @@ theorem quad_strict (c : ℝ) : StrictConcaveOn ℝ (Icc (0 : ℝ) 1) (fun x => 
 def witnessV (k : Fin 2) (q : ℝ × ℝ) : ℝ := -(q.2 - (q.1 / 2 + (k.val + 1) / 4)) ^ 2
 
 /-- Values for the NEGATIVE: the peak jumps from `1` to `0` at anticipated rate `1 / 2`. -/
-def stepV (k : Fin 2) (q : ℝ × ℝ) : ℝ := -(q.2 - (if q.1 < 1 / 2 then 1 else 0)) ^ 2
+def stepV (_k : Fin 2) (q : ℝ × ℝ) : ℝ := -(q.2 - (if q.1 < 1 / 2 then 1 else 0)) ^ 2
 
 /-- Witness for `foreseen_median`: two households of weight `1` with values
 `witnessV`; joint continuity and strict concavity are checked and the headline applied. -/

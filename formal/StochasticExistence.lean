@@ -63,6 +63,86 @@ alias a3_hetero_749 := NegishiHetero.a3_hetero
 /-- Stage 490: overlapping generations with heterogeneous households. -/
 alias overlap_490 := OverlapHeteroExistence.overlap_hetero_exists
 
+/-- Composition (fix-brief alias round, PARTIAL integration):
+`equilibrium_efficient` composed with Stage 749's `a3_hetero` (`a3_hetero_749`),
+applied in the proof, not merely cited. `overlap_490` remains an alias not used
+in proofs; that each household chooses `θ i Y s` at prices `π s / Y s`, and
+existence with production, saving and shocks together, remain OPEN here. -/
+theorem efficient_a3_composition {Hh J Sx : Type*} [Fintype Hh] [Fintype J]
+    [Fintype Sx] [Nonempty Hh] [Nonempty J] {θA KA cA : J → ℝ}
+    (hθA : ∀ j, 0 < θA j) (hKA : ∀ j, 0 < KA j) {πA : Hh → Sx → ℝ}
+    (hπA : ∀ h s, 0 < πA h s) (hπA1 : ∀ h, ∑ s, πA h s = 1) {RA : Sx → J → ℝ}
+    (hRA : ∀ s j, 0 ≤ RA s j) (hpayA : ∀ j, ∃ s, 0 < RA s j) {yA : Hh → ℝ}
+    (hyA : ∀ h, 0 < yA h) {SA : Hh → ℝ} (hSA : ∀ h, 0 < SA h)
+    {θ : I → ℝ} {π Y : S → ℝ} {c : S → I → ℝ} (hθ0 : ∀ i, 0 < θ i)
+    (hθ : ∑ i, θ i = 1) (hπ : ∀ s, 0 ≤ π s) (hY0 : ∀ s, 0 < Y s)
+    (hc : ∀ s i, 0 < c s i) (hY : ∀ s, ∑ i, c s i = Y s) :
+    (∃ (w : Hh → ℝ) (q : J → ℝ) (u : Hh → J → ℝ), (∀ h, 0 < w h) ∧
+        OverlapHeteroExistence.Feas KA u ∧ (∀ j, 0 < q j) ∧
+        (∀ h j, IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j ≤ q j) ∧
+        (∀ h j, 0 < u h j → IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j = q j) ∧
+        (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC (θA j) (KA j) (cA j) (q j)) ∧
+        ∀ h, ∑ j, q j * u h j = SA h) ∧
+      ∑ s, π s * ∑ i, θ i * Real.log (c s i) ≤
+        ∑ s, π s * ∑ i, θ i * Real.log (θ i * Y s) :=
+  ⟨a3_hetero_749 hθA hKA hπA hπA1 hRA hpayA hyA hSA,
+    equilibrium_efficient hθ0 hθ hπ hY0 hc hY⟩
+
+/-- Witness for `efficient_a3_composition`: one household, one issue, one state,
+all weights, beliefs, returns and incomes `1`; locally one household and state
+with `θ = π = 1`, output `2` and consumption `2`. Hypotheses checked and the
+composition applied. -/
+theorem efficient_a3_composition_witness :
+    (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+      (∀ h s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) h s) ∧
+      (∀ h : Fin 1, ∑ s : Fin 1, (fun _ _ => (1 : ℝ)) h s = 1) ∧
+      (∀ s j : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) s j) ∧
+      (∀ j : Fin 1, ∃ s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) s j) ∧
+      (∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i) ∧
+      (∑ i : Fin 1, (fun _ => (1 : ℝ)) i = 1) ∧
+      (∀ s : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) s) ∧
+      (∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s) ∧
+      (∀ s i : Fin 1, 0 < (fun _ _ => (2 : ℝ)) s i) ∧
+      (∀ s : Fin 1, ∑ i : Fin 1, (fun _ _ => (2 : ℝ)) s i = (fun _ => (2 : ℝ)) s) ∧
+      (∃ (w : Fin 1 → ℝ) (q : Fin 1 → ℝ) (u : Fin 1 → Fin 1 → ℝ),
+        (∀ h, 0 < w h) ∧ OverlapHeteroExistence.Feas (fun _ => 1) u ∧
+        (∀ j, 0 < q j) ∧
+        (∀ h j, IncomeMultiplier.resvY ((fun _ _ => (1 : ℝ)) h) (fun _ _ => 1)
+          (w h) ((fun _ => (1 : ℝ)) h) (u h) j ≤ q j) ∧
+        (∀ h j, 0 < u h j →
+          IncomeMultiplier.resvY ((fun _ _ => (1 : ℝ)) h) (fun _ _ => 1)
+            (w h) ((fun _ => (1 : ℝ)) h) (u h) j = q j) ∧
+        (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC ((fun _ => (1 : ℝ)) j)
+          ((fun _ => (1 : ℝ)) j) ((fun _ => (1 : ℝ)) j) (q j)) ∧
+        ∀ h, ∑ j, q j * u h j = (fun _ => (1 : ℝ)) h) ∧
+      ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 1, (fun _ => (1 : ℝ)) i * Real.log ((fun _ _ => (2 : ℝ)) s i) ≤
+        ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 1, (fun _ => (1 : ℝ)) i *
+            Real.log ((fun _ => (1 : ℝ)) i * (fun _ => (2 : ℝ)) s) := by
+  have h1 : ∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j := fun _ => by norm_num
+  have hπA : ∀ h s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) h s := fun _ _ => by norm_num
+  have hπA1 : ∀ h : Fin 1, ∑ s : Fin 1, (fun _ _ => (1 : ℝ)) h s = 1 :=
+    fun _ => by simp
+  have hRA : ∀ s j : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) s j := fun _ _ => by norm_num
+  have hpayA : ∀ j : Fin 1, ∃ s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) s j :=
+    fun _ => ⟨0, by norm_num⟩
+  have hθ : ∑ i : Fin 1, (fun _ => (1 : ℝ)) i = 1 := by simp
+  have hπ : ∀ s : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) s := fun _ => by norm_num
+  have hY0 : ∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s := fun _ => by norm_num
+  have hc : ∀ s i : Fin 1, 0 < (fun _ _ => (2 : ℝ)) s i := fun _ _ => by norm_num
+  have hY : ∀ s : Fin 1, ∑ i : Fin 1, (fun _ _ => (2 : ℝ)) s i = (fun _ => (2 : ℝ)) s :=
+    fun _ => by simp
+  exact ⟨h1, hπA, hπA1, hRA, hpayA, h1, hθ, hπ, hY0, hc, hY,
+    efficient_a3_composition h1 h1 hπA hπA1 hRA hpayA h1 h1 h1 hθ hπ hY0 hc hY⟩
+
+/-- NEGATIVE for `efficient_a3_composition`: dropping the named hypothesis `hθ`
+(shares sum to one) in the same one-household model breaks `clears`: with
+`θ = 2` and output `3` the allocation pays `6`, not `3`. -/
+theorem efficient_a3_composition_NEGATIVE :
+    ¬ ∑ i : Fin 1, (fun _ => (2 : ℝ)) i * (3 : ℝ) = 3 := by
+  norm_num [Fin.sum_univ_one]
+
 end StochasticExistence
 
 #print axioms StochasticExistence.budget_exact
@@ -70,3 +150,6 @@ end StochasticExistence
 #print axioms StochasticExistence.equilibrium_efficient
 #print axioms StochasticExistence.a3_hetero_749
 #print axioms StochasticExistence.overlap_490
+#print axioms StochasticExistence.efficient_a3_composition
+#print axioms StochasticExistence.efficient_a3_composition_witness
+#print axioms StochasticExistence.efficient_a3_composition_NEGATIVE

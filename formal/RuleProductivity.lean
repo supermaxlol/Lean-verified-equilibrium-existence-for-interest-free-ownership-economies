@@ -61,7 +61,8 @@ theorem equal_split_example :
 theorem surplus_strictMono_witness :
     surplus 1 1 (1 / 2) < surplus 1 1 1 ∧ surplus 1 1 (alpha 0 2) = 3 / 8 ∧
       alpha 1 2 = 1 ∧ surplus 1 1 (alpha 1 2) = 1 / 2 := by
-  refine ⟨surplus_strictMono (by norm_num) (by norm_num) (by norm_num) le_rfl,
+  refine ⟨surplus_strictMono (θ := 1) (κ := 1) (a := 1 / 2) (b := 1)
+      (by norm_num) (by norm_num) (by norm_num) le_rfl,
     equal_split_example.1, (pro_rata_efficient (by norm_num) 2).1,
     equal_split_example.2⟩
 

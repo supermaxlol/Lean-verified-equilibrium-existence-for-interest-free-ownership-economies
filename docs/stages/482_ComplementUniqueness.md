@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ComplementUniqueness.lean`](../../formal/ComplementUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
+File: [`formal/ComplementUniqueness.lean`](../../formal/ComplementUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 clean audits, no sorryAx).
 
 ## Setup
 The joint issue equilibrium of stages 429/446 (`MultiJoint`): firms supply `min(θ_j q_j, K_j)`, households have CES demand with their own wealth `W_h ≥ 0`, weights `a_h > 0` and elasticity `σ_h`. Stage 478 proved uniqueness only when every `σ_h ≥ 1` (every CRRA `γ_h ≤ 1`). Stage 471 covered `0 < σ < 1` only for one common elasticity.
@@ -20,3 +20,8 @@ No gross-substitutes condition is needed. The proof is a monotonicity argument: 
 ## Open
 - Non-CES complements.
 - Overlapping payoffs in the joint equilibrium (480 covers the household problem only).
+
+## Witness/NEGATIVE backfill
+- `crra_hetero_exists_unique_witness`: two issues/households, `θ = K = 1`, savings `![1, 2]`, risk aversions `![2, 3]` (both above log), beliefs `1/2`, payoffs `1`; all hypotheses checked and `crra_hetero_exists_unique` applied.
+- `crra_hetero_exists_unique_NEGATIVE`: same model with named hypothesis `hS0` (`0 < S h0`) dropped at all-zero savings (`0 ≤ S h` retained); aggregate demand `0` against positive supply, so no equilibrium exists.
+- Composition: existence composes stage-478 `crra_hetero_exists`, uniqueness the `house` monotonicity argument. Non-CES complements remain OPEN as above.

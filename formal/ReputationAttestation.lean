@@ -23,6 +23,8 @@ version with stakes.
 **Not claimed here.** Imperfect detection. That excluded attesters cannot return under another name.
 -/
 
+open scoped Classical
+
 namespace ReputationAttestation
 
 theorem honest_value {δ g : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) :
@@ -67,7 +69,8 @@ theorem reputation_one_shot_composition_witness :
         StakeSlash.pay 1 1 0 2 (Function.update (fun _ : Fin 3 => true) a bb) a
           ≤ StakeSlash.pay 1 1 0 2 (fun _ : Fin 3 => true) a := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  exact reputation_one_shot_composition (by norm_num) (by norm_num) (by norm_num)
+  exact reputation_one_shot_composition (A := Fin 3) (b := 1) (δ := 1 / 2) (g := 2)
+    (R := 1) (S := 1) (gg := 0) (k := 2) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) true
 
 /-- NEGATIVE for `reputation_one_shot_composition`: dropping the named hypothesis `hb`

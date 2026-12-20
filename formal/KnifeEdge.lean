@@ -62,13 +62,13 @@ theorem equal_types {π : Hh → Sx → ℝ} (hπ : ∀ h s, 0 < π h s) {h k : 
 def witnessπ : Fin 2 → Fin 2 → ℝ := ![![3 / 4, 1 / 4], ![1 / 4, 3 / 4]]
 
 /-- The realised state is always state `0`. -/
-def witnessω (i : ℕ) (x : Unit) : Fin 2 := 0
+def witnessω (_i : ℕ) (_x : Unit) : Fin 2 := 0
 
 /-- Constant wealths `2` and `1`. -/
-def witnessT (x : Unit) (t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 else 1
+def witnessT (_x : Unit) (_t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 else 1
 
 /-- Wealths with household `0` growing by a factor `3` each period. -/
-def growingT (x : Unit) (t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 * 3 ^ t else 1
+def growingT (_x : Unit) (t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 * 3 ^ t else 1
 
 theorem witnessπ_pos : ∀ h s, 0 < witnessπ h s := by
   intro h s
@@ -87,8 +87,9 @@ theorem mean_log_ratio_witness :
   · have hlog : Real.log (3 / 4 : ℝ) - Real.log (1 / 4 : ℝ) = Real.log 3 := by
       rw [← Real.log_div (by norm_num) (by norm_num)]
       norm_num
-    simp only [Fin.sum_univ_two]
-    norm_num [d, witnessπ, hlog, show (1 / 3 : ℝ) = (3 : ℝ)⁻¹ by norm_num, Real.log_inv]
+    have h13 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by
+      rw [show (1 / 3 : ℝ) = (3 : ℝ)⁻¹ by norm_num, Real.log_inv]
+    simp [Fin.sum_univ_two, d, witnessπ, hlog, h13]
   · intro i
     exact measurable_const
   · intro i
@@ -125,6 +126,7 @@ theorem mean_log_ratio_NEGATIVE :
   · have hval : ∫ x, Real.log (growingT x 3 0 / growingT x 3 1)
         ∂(MeasureTheory.Measure.dirac ()) = Real.log 54 := by
       simp [growingT]
+      norm_num
     rw [hval]
     exact ne_of_gt (Real.log_lt_log (by norm_num) (by norm_num))
 

@@ -91,8 +91,9 @@ theorem share_limit_witness :
   have h := share_limit (u0 := ![3, 1]) (c := ![1, 1])
     (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
   norm_num [Fin.sum_univ_two] at h
-  refine ⟨h, rich_stay_ahead (by norm_num [Fin.sum_univ_two])
-    (by norm_num [Fin.sum_univ_two]) 0 (by norm_num [Fin.sum_univ_two]) 2⟩
+  refine ⟨h, rich_stay_ahead (u0 := ![3, 1]) (c := ![1, 1])
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
+    (by norm_num [Fin.sum_univ_two]) 2⟩
 
 /-- NEGATIVE: same initial units `(3, 1)`, but dropping the named hypothesis
 `hC` (`0 < ∑ c`) with zero contributions: household `0`'s share stays at `3/4`
@@ -109,8 +110,6 @@ theorem share_limit_NEGATIVE :
   intro h
   rw [heq] at h
   norm_num [Fin.sum_univ_two] at h
-  have := tendsto_nhds_unique h tendsto_const_nhds
-  norm_num at this
 
 end DynamicContribution
 

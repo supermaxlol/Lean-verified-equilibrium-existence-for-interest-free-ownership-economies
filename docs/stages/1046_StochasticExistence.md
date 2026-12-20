@@ -1,6 +1,6 @@
 # Stage 1046: StochasticExistence (stochastic multi-household equilibrium)
 
-File: [`formal/StochasticExistence.lean`](../../formal/StochasticExistence.lean) (5 audited declarations; imports Mathlib, `ContingentOwnership`, `BeliefPrices`, `NegishiHetero`, `OverlapHeteroExistence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StochasticExistence.lean`](../../formal/StochasticExistence.lean) (8 audited declarations; imports Mathlib, `ContingentOwnership`, `BeliefPrices`, `NegishiHetero`, `OverlapHeteroExistence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 Log households with shares `θ i` of output and a common belief; state claims cost `π s / Y s`.
 
@@ -20,3 +20,5 @@ Existence with production, saving and shocks together.
 
 
 Update (Stage 1108): production and saving under shocks are now covered with log utility and full depreciation. The saving share `α β` is pinned by the stochastic Euler equation for every kernel. Optimality over all plans and `δ < 1` stay OPEN.
+
+Alias composition (fix-brief round): `efficient_a3_composition` applies Stage 749's `a3_hetero_749` and `equilibrium_efficient` in one proof, with `efficient_a3_composition_witness` (one household/issue/state) and `efficient_a3_composition_NEGATIVE` (dropping `hθ`: `θ = 2` pays `6` against output `3`). `overlap_490` remains an alias not used in proofs. Household choice of `θ i Y s` at prices `π s / Y s` and existence with production, saving and shocks together remain OPEN; status unchanged (PARTIAL).

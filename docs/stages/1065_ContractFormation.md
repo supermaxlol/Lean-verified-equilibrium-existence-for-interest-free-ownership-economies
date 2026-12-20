@@ -1,6 +1,6 @@
 # Stage 1065: ContractFormation (Contract formation)
 
-File: [`formal/ContractFormation.lean`](../../formal/ContractFormation.lean) (7 audited declarations; imports Mathlib, `EscrowDispatcher`, `EscPrimitives`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ContractFormation.lean`](../../formal/ContractFormation.lean) (10 audited declarations; imports Mathlib, `EscrowDispatcher`, `EscPrimitives`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
 
 A contract forms when an offer is accepted by its counterparty with matching terms.
 
@@ -11,6 +11,8 @@ A contract forms when an offer is accepted by its counterparty with matching ter
 * `forms_enforceable`: formed contracts have distinct parties and a positive amount; `forms_example` gives one.
 
 **Built on.** The escrow dispatcher (`escrow_consent`).
+
+* `forms_escrow_composition` (fix-brief alias round, PARTIAL integration): `forms_both_consent` composed with the escrow dispatcher's `accepted_sound` (`escrow_consent`), applied in the proof. `forms_escrow_composition_witness` applies it to the contract `0 → 1` of amount `7` and an accepted escrow clock tick; `forms_escrow_composition_NEGATIVE` drops the named hypothesis `hf` (`Forms`): the payer accepting their own offer gives neither consent pattern, although the tick is still accepted. No other alias exists in this module.
 
 Status: **PROVED**.
 

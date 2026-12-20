@@ -231,7 +231,7 @@ holds for all small issuance levels. -/
 theorem unique_small_issuance_witness :
     ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : ℝ,
       witnessΦ (x, e) = 0 → witnessΦ (y, e) = 0 → x = y := by
-  refine unique_small_issuance witnessΦ_deriv (by norm_num) witnessΦ_lower ?_
+  refine unique_small_issuance (K := Set.Icc (-1) 1) witnessΦ_deriv (by norm_num) witnessΦ_lower ?_
     isCompact_Icc ?_ ?_
   · unfold witnessΦ
     exact continuous_fst
@@ -248,7 +248,7 @@ with continuity only on `Icc (-1) 1 ×ˢ Icc 0 1`. -/
 theorem unique_small_issuance_on_witness :
     ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : ℝ,
       witnessΦ (x, e) = 0 → witnessΦ (y, e) = 0 → x = y := by
-  refine unique_small_issuance_on witnessΦ_deriv (by norm_num) witnessΦ_lower
+  refine unique_small_issuance_on (K := Set.Icc (-1) 1) witnessΦ_deriv (by norm_num) witnessΦ_lower
     isCompact_Icc ?_ ?_ ?_
   · unfold witnessΦ
     exact continuous_fst.continuousOn
@@ -264,7 +264,7 @@ theorem unique_small_issuance_on_witness :
 (derivative bounded below): the zero system has strict derivative `0` at `(0, 0)`,
 the lower bound fails, and local uniqueness fails in every neighbourhood. -/
 theorem local_unique_NEGATIVE :
-    HasStrictFDerivAt (fun _ : ℝ × ℝ => (0 : ℝ)) 0 (0, 0) ∧
+    HasStrictFDerivAt (fun _ : ℝ × ℝ => (0 : ℝ)) (0 : (ℝ × ℝ) →L[ℝ] ℝ) ((0, 0) : ℝ × ℝ) ∧
       ¬ (∀ v : ℝ, 1 * ‖v‖ ≤ ‖(0 : ℝ × ℝ →L[ℝ] ℝ) (v, 0)‖) ∧
       ¬ ∃ δ > 0, ∀ x y : ℝ, ∀ e : ℝ, dist (x, e) (0, (0 : ℝ)) < δ →
         dist (y, e) (0, (0 : ℝ)) < δ →

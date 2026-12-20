@@ -64,6 +64,60 @@ alias opt_815 := EnergyAllocation.opt_exists
 alias shadow_815 := EnergyAllocation.shadow_optimal
 alias exchange_815 := EnergyAllocation.exchange
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `log_allocation`
+composed with Stage 815's `opt_exists` (`opt_815`), applied in the proof, not
+merely cited. `share_optimal_1045` is already applied inside `log_allocation`;
+`shadow_815` and `exchange_815` remain aliases not used in proofs. -/
+theorem log_allocation_composition {w x cap v : J → ℝ} {S E : ℝ}
+    (hw : ∀ j, 0 < w j) (hx : ∀ j, 0 < x j) (hS : ∑ j, x j = S) (hS0 : 0 < S)
+    (hcap : ∀ j, 0 ≤ cap j) (hE : 0 ≤ E) :
+    (∑ j, w j * Real.log (x j) ≤
+      ∑ j, w j * Real.log (w j / (∑ i, w i) * S)) ∧
+      ∃ z, EnergyAllocation.feasible cap E z ∧
+        ∀ y, EnergyAllocation.feasible cap E y →
+          EnergyAllocation.value v y ≤ EnergyAllocation.value v z :=
+  ⟨log_allocation hw hx hS hS0, opt_815 hcap hE⟩
+
+/-- Witness for `log_allocation_composition`: one sector with weight `1`,
+split `1` of savings `1`, capacity `2`, energy budget `2` and return `1`;
+hypotheses checked and the composition applied. -/
+theorem log_allocation_composition_witness :
+    (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+      (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+      (∑ j : Fin 1, (fun _ => (1 : ℝ)) j) = 1 ∧ (0 : ℝ) < 1 ∧
+      (∀ j : Fin 1, 0 ≤ (fun _ => (2 : ℝ)) j) ∧ (0 : ℝ) ≤ 2 ∧
+      (∑ j : Fin 1, (fun _ => (1 : ℝ)) j *
+          Real.log ((fun _ => (1 : ℝ)) j) ≤
+        ∑ j : Fin 1, (fun _ => (1 : ℝ)) j *
+          Real.log ((fun _ => (1 : ℝ)) j /
+            (∑ i : Fin 1, (fun _ => (1 : ℝ)) i) * 1)) ∧
+      ∃ z, EnergyAllocation.feasible (fun _ : Fin 1 => 2) 2 z ∧
+        ∀ y, EnergyAllocation.feasible (fun _ : Fin 1 => 2) 2 y →
+          EnergyAllocation.value (fun _ => 1) y ≤
+            EnergyAllocation.value (fun _ => 1) z := by
+  exact ⟨fun _ => by norm_num, fun _ => by norm_num, by norm_num [Fin.sum_univ_one],
+    by norm_num, fun _ => by norm_num, by norm_num,
+    log_allocation_composition (fun _ => by norm_num) (fun _ => by norm_num)
+      (by norm_num [Fin.sum_univ_one]) (by norm_num) (fun _ => by norm_num)
+      (by norm_num)⟩
+
+/-- NEGATIVE for `log_allocation_composition`: dropping the named hypothesis
+`hE` (`0 ≤ E`) breaks the optimum-existence conclusion in the same one-sector
+model: with energy budget `-1` and capacity `2`, no allocation is feasible,
+since a feasible allocation is non-negative and sums to at most `-1`. -/
+theorem log_allocation_composition_NEGATIVE :
+    (∀ j : Fin 1, 0 ≤ (fun _ => (2 : ℝ)) j) ∧
+      ¬ ∃ z, EnergyAllocation.feasible (fun _ : Fin 1 => 2) (-1) z ∧
+        ∀ y, EnergyAllocation.feasible (fun _ : Fin 1 => 2) (-1) y →
+          EnergyAllocation.value (fun _ => 1) y ≤
+            EnergyAllocation.value (fun _ => 1) z := by
+  refine ⟨fun _ => by norm_num, ?_⟩
+  rintro ⟨z, hz, -⟩
+  have h0 := (hz.1 0).1
+  have hsum := hz.2
+  simp [Fin.sum_univ_one] at hsum
+  linarith
+
 end SectorInvestment
 
 #print axioms SectorInvestment.log_allocation
@@ -71,3 +125,10 @@ end SectorInvestment
 #print axioms SectorInvestment.log_more_savings
 #print axioms SectorInvestment.linear_le_best
 #print axioms SectorInvestment.linear_best_attained
+#print axioms SectorInvestment.share_optimal_1045
+#print axioms SectorInvestment.opt_815
+#print axioms SectorInvestment.shadow_815
+#print axioms SectorInvestment.exchange_815
+#print axioms SectorInvestment.log_allocation_composition
+#print axioms SectorInvestment.log_allocation_composition_witness
+#print axioms SectorInvestment.log_allocation_composition_NEGATIVE

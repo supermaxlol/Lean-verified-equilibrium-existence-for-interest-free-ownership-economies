@@ -186,6 +186,63 @@ theorem paid_final_NEGATIVE :
       1 ∉ (⟨∅, ∅, ∅, {1}⟩ : St).rev) := by
   simp
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `paid_final`
+composed with Stage 413's `conservation` (`audit_conservation`), applied in
+the proof, not merely cited. `audit_paid_attested`, `audit_paid_upheld` and
+`funded_dispute` remain aliases not used in proofs. -/
+theorem paid_final_audit_composition {s : St} (hs : Reach adm upholds closed s)
+    {i : ℕ} (hi : i ∈ s.paid) {n : ℕ} {attests upholds' : Fin n → Prop}
+    (f0 : ℕ) (amt : Fin n → ℕ) {s' : DisputeAudit.State n}
+    (hr : DisputeAudit.Reachable attests upholds'
+      (DisputeAudit.initial f0 amt) s') :
+    (adm i ∧ i ∈ s.fin ∧ i ∉ s.rev) ∧
+      s'.funds + ∑ j, DisputeAudit.paidAmt s' j = f0 :=
+  ⟨paid_final hs hi, audit_conservation f0 amt hr⟩
+
+/-- Witness for `paid_final_audit_composition`: event `1` is recognised,
+finalised and paid in a reachable record, and a one-claim audit pool starts
+with funds `5` and claim amount `5`; hypotheses checked and the composition
+applied. -/
+theorem paid_final_audit_composition_witness :
+    Reach (fun _ => True) (fun _ => False) (fun _ => True)
+        { init with recog := {1}, fin := {1}, paid := {1} } ∧
+      (1 : ℕ) ∈ ({ init with recog := {1}, fin := {1}, paid := {1} } : St).paid ∧
+      DisputeAudit.Reachable (fun _ : Fin 1 => True) (fun _ : Fin 1 => False)
+        (DisputeAudit.initial 5 (fun _ => 5))
+        (DisputeAudit.initial 5 (fun _ => 5)) ∧
+      ((fun _ : ℕ => True) 1 ∧
+        1 ∈ ({ init with recog := {1}, fin := {1}, paid := {1} } : St).fin ∧
+        1 ∉ ({ init with recog := {1}, fin := {1}, paid := {1} } : St).rev) ∧
+      (DisputeAudit.initial 5 (fun _ : Fin 1 => 5)).funds +
+          ∑ j, DisputeAudit.paidAmt (DisputeAudit.initial 5 (fun _ : Fin 1 => 5)) j
+        = 5 := by
+  have h1 : Reach (fun _ => True) (fun _ => False) (fun _ => True)
+      { init with recog := {1} } :=
+    Reach.step Reach.init
+      (Step.recognise init 1 trivial (by simp [init]) (by simp [init]))
+  have h2 : Reach (fun _ => True) (fun _ => False) (fun _ => True)
+      { init with recog := {1}, fin := {1} } :=
+    Reach.step h1 (Step.finalise _ 1 (by simp) trivial)
+  have h3 : Reach (fun _ => True) (fun _ => False) (fun _ => True)
+      { init with recog := {1}, fin := {1}, paid := {1} } :=
+    Reach.step h2 (Step.pay _ 1 (by simp) (by simp [init]))
+  exact ⟨h3, by simp, DisputeAudit.Reachable.refl,
+    paid_final_audit_composition h3 (by simp) 5 (fun _ => 5)
+      DisputeAudit.Reachable.refl⟩
+
+/-- NEGATIVE for `paid_final_audit_composition`: dropping the named
+hypothesis `hs` (`Reach`) breaks the paid-final conclusion in the same record
+shape, although the audit pool still satisfies its reachability hypothesis:
+a record merely listing event `1` as paid, with admission always false and
+nothing final, does not satisfy the conclusion. -/
+theorem paid_final_audit_composition_NEGATIVE :
+    DisputeAudit.Reachable (fun _ : Fin 1 => True) (fun _ : Fin 1 => False)
+        (DisputeAudit.initial 5 (fun _ => 5))
+        (DisputeAudit.initial 5 (fun _ => 5)) ∧
+      ¬ ((fun _ : ℕ => False) 1 ∧ 1 ∈ (⟨∅, ∅, ∅, {1}⟩ : St).fin ∧
+        1 ∉ (⟨∅, ∅, ∅, {1}⟩ : St).rev) :=
+  ⟨DisputeAudit.Reachable.refl, by simp⟩
+
 end DisputeFinality
 
 #print axioms DisputeFinality.inv_step
@@ -202,3 +259,6 @@ end DisputeFinality
 #print axioms DisputeFinality.funded_dispute
 #print axioms DisputeFinality.witness_paid_final
 #print axioms DisputeFinality.paid_final_NEGATIVE
+#print axioms DisputeFinality.paid_final_audit_composition
+#print axioms DisputeFinality.paid_final_audit_composition_witness
+#print axioms DisputeFinality.paid_final_audit_composition_NEGATIVE

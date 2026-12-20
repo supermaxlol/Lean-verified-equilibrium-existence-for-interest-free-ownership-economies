@@ -75,13 +75,15 @@ theorem payout_vote_witness :
       linear_combination b * huv
     exact h.le
   have hp : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
-      ((fun _ σ => 1 - σ) k) := fun k => by
-    have e : (fun _ σ => 1 - σ) k = fun σ => (-1) * σ + 1 := by
+      ((fun _ σ => 1 - σ) k) := fun _k => by
+    show ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ : ℝ => 1 - σ)
+    have e : (fun σ : ℝ => 1 - σ) = fun σ => (-1) * σ + 1 := by
       funext σ; ring
     rw [e]; exact haffine (-1) 1
   have hg : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
-      ((fun _ σ => σ / 2) k) := fun k => by
-    have e : (fun _ σ => σ / 2) k = fun σ => (1 / 2) * σ + 0 := by
+      ((fun _ σ => σ / 2) k) := fun _k => by
+    show ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ : ℝ => σ / 2)
+    have e : (fun σ : ℝ => σ / 2) = fun σ => (1 / 2) * σ + 0 := by
       funext σ; ring
     rw [e]; exact haffine (1 / 2) 0
   exact ⟨![1, 1], fun _ σ => 1 - σ, fun _ σ => σ / 2,
@@ -112,13 +114,15 @@ theorem payout_vote_NEGATIVE :
       linear_combination b * huv
     exact h.le
   have hp : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
-      ((fun _ σ => 1 - σ) k) := fun k => by
-    have e : (fun _ σ => 1 - σ) k = fun σ => (-1) * σ + 1 := by
+      ((fun _ σ => 1 - σ) k) := fun _k => by
+    show ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ : ℝ => 1 - σ)
+    have e : (fun σ : ℝ => 1 - σ) = fun σ => (-1) * σ + 1 := by
       funext σ; ring
     rw [e]; exact haffine (-1) 1
   have hg : ∀ k : Fin 2, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1)
-      ((fun _ σ => σ / 2) k) := fun k => by
-    have e : (fun _ σ => σ / 2) k = fun σ => (1 / 2) * σ + 0 := by
+      ((fun _ σ => σ / 2) k) := fun _k => by
+    show ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun σ : ℝ => σ / 2)
+    have e : (fun σ : ℝ => σ / 2) = fun σ => (1 / 2) * σ + 0 := by
       funext σ; ring
     rw [e]; exact haffine (1 / 2) 0
   refine ⟨![-1, 0], fun _ σ => 1 - σ, fun _ σ => σ / 2,

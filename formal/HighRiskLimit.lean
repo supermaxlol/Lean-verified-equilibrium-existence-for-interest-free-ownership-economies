@@ -298,6 +298,48 @@ theorem share_tendsto {u : H → ℝ} (hpos : ∀ k, 0 < u k) (hθ : 0 < θ) (h�
   unfold x
   rw [← Finset.sum_div, inv_div]
 
+
+/-- Witness for `share_tendsto`: `θ = κ = 1`, `v = 2` (so `v > κ`, the case
+stage 473 left open), `u = ![1, 3]`; every hypothesis is checked and
+`share_tendsto` is applied. -/
+theorem share_tendsto_witness :
+    (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      (0 : ℝ) < 2 ∧
+      Tendsto (fun t => x ((rstep 1 1 2)^[t] (![1, 3] : Fin 2 → ℝ)) 0)
+        atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hpos : ∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  exact ⟨hpos, by norm_num, by norm_num, by norm_num,
+    share_tendsto hpos (by norm_num) (by norm_num) (by norm_num) 0⟩
+
+/-- NEGATIVE for `share_tendsto`: same `κ = 1`, `v = 2` and `u = ![1, 3]`,
+but the named hypothesis `hθ` (`0 < θ`) is dropped at `θ = 0`; the other
+hypotheses still hold. Contributions are then `0`, holdings are frozen,
+and household `0`'s share stays `1/4` instead of tending to `1/2`. -/
+theorem share_tendsto_NEGATIVE :
+    (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧ ¬ (0 : ℝ) < 0 ∧ (0 : ℝ) < 1 ∧
+      (0 : ℝ) < 2 ∧
+      ¬ Tendsto (fun t => x ((rstep 0 1 2)^[t] (![1, 3] : Fin 2 → ℝ)) 0)
+        atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hpos : ∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  have hstep : rstep 0 1 2 (![1, 3] : Fin 2 → ℝ) = (![1, 3] : Fin 2 → ℝ) := by
+    funext i; simp [rstep, rcontrib]
+  have hiter : ∀ t, (rstep 0 1 2)^[t] (![1, 3] : Fin 2 → ℝ)
+      = (![1, 3] : Fin 2 → ℝ) := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Function.iterate_succ_apply', hstep]; exact ih
+  have hshare : x (![1, 3] : Fin 2 → ℝ) 0 = 1 / 4 := by
+    unfold x; norm_num [Fin.sum_univ_two]
+  refine ⟨hpos, by norm_num, by norm_num, by norm_num, fun hT => ?_⟩
+  have hconst : Tendsto (fun _ : ℕ => (1 / 4 : ℝ)) atTop
+      (𝓝 (1 / Fintype.card (Fin 2))) :=
+    hT.congr fun t => by rw [hiter t, hshare]
+  have heq := tendsto_nhds_unique hconst tendsto_const_nhds
+  simp only [Fintype.card_fin] at heq; norm_num at heq
+
 end HighRiskLimit
 
 end
@@ -309,3 +351,5 @@ end
 #print axioms HighRiskLimit.ex_tendsto
 #print axioms HighRiskLimit.ratio_tendsto_one
 #print axioms HighRiskLimit.share_tendsto
+#print axioms HighRiskLimit.share_tendsto_witness
+#print axioms HighRiskLimit.share_tendsto_NEGATIVE

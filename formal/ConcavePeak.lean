@@ -87,7 +87,9 @@ theorem grid_condorcet_witness :
       ∃ m : Fin 3, ∀ x : Fin 3,
         ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => F k (g x) ≤ F k (g m)), w k := by
   have hconc : ∀ c : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun t => -((t - c) ^ 2)) := by
-    intro c x _ y _ a b ha hb hab
+    intro c
+    refine ⟨convex_Icc 0 1, ?_⟩
+    intro x _ y _ a b ha hb hab
     simp only [smul_eq_mul]
     nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
   have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
@@ -111,7 +113,9 @@ theorem grid_condorcet_NEGATIVE :
       ¬ ∃ m : Fin 3, ∀ x : Fin 3,
         ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => F k (g x) ≤ F k (g m)), w k := by
   have hconc : ∀ c : ℝ, ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun t => -((t - c) ^ 2)) := by
-    intro c x _ y _ a b ha hb hab
+    intro c
+    refine ⟨convex_Icc 0 1, ?_⟩
+    intro x _ y _ a b ha hb hab
     simp only [smul_eq_mul]
     nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
   have hg : Monotone (fun d : Fin 3 => (d : ℕ) / 2 : Fin 3 → ℝ) := by
@@ -127,7 +131,6 @@ theorem grid_condorcet_NEGATIVE :
   have h := hm m
   rw [Finset.filter_true_of_mem (fun k _ => le_rfl)] at h
   simp [Fin.sum_univ_two] at h
-  norm_num at h
 
 end ConcavePeak
 
