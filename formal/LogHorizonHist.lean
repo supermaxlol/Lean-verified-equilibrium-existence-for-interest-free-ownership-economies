@@ -133,19 +133,19 @@ theorem plan_bound_policy_value_witness :
     (q := fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ))
     (ℓ := fun _ : List (Fin 1) => (0 : ℝ))
     (zs := fun _ : List (Fin 1) => fun _ : Fin 1 => (1 : ℝ)) (β := 1 / 2)
-    (fun h => by simp [Fin.sum_univ_one])
+    (fun h => by simp)
     (fun h j => zero_le_one)
-    (fun h => by simp [cost, Fin.sum_univ_one])
-    (fun h s => by simp [ret, Fin.sum_univ_one])
-    (fun h => by simp [L, ret, Fin.sum_univ_one])
+    (fun h => by simp [cost])
+    (fun h s => by simp [ret])
+    (fun h => by simp [L, ret])
     (by norm_num)
   refine ⟨hpol.1, hpol.2, plan_bound ?_ ?_ ?_ (by norm_num) hpol.1⟩
   · intro h s
     exact zero_le_one
   · intro h
-    simp [Fin.sum_univ_one]
+    simp
   · intro h z hz hcost hret
-    simp [L, ret, cost, Fin.sum_univ_one]
+    simp [L, ret, cost]
 
 /-- NEGATIVE for `policy_value`: same model as the witness except
 `R = 0`, with `hπ1`, `hzs`, `hq`, `hLs` and `hβ` retained but the
@@ -174,9 +174,9 @@ theorem policy_value_hrs_drop_NEGATIVE :
               (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ _ => (1 : ℝ))) n h W =
             a (1 / 2) n * Real.log W +
               b (S := Fin 1) (fun _ _ => (1 : ℝ)) (1 / 2) (fun _ => (0 : ℝ)) n h) := by
-  refine ⟨fun h => by simp [Fin.sum_univ_one], fun h j => zero_le_one,
-    fun h => by simp [cost, Fin.sum_univ_one], ?_,
-    fun h => by simp [L, ret, Fin.sum_univ_one], by norm_num, ?_⟩
+  refine ⟨fun h => by simp, fun h j => zero_le_one,
+    fun h => by simp [cost], ?_,
+    fun h => by simp [L, ret], by norm_num, ?_⟩
   · intro hrs
     have h := hrs [] 0
     simp [ret] at h

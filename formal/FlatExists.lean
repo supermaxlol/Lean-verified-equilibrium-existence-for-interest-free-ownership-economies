@@ -545,8 +545,8 @@ theorem strict_debreu_witness :
   have hp : ![1] ∈ (E (S := Fin 1) 1) := by
     show (![1] ∈ (Cap : Set (Fin 1 → ℝ)) ∧ ∀ s, (1 : ℝ) ≤ ![1] s)
     refine ⟨⟨by norm_num [dot, Fin.sum_univ_one], fun s => ?_⟩, fun s => ?_⟩
-    · fin_cases s <;> norm_num
-    · fin_cases s <;> norm_num
+    · fin_cases s; norm_num
+    · fin_cases s; norm_num
   exact strict_debreu (fun _ _ => 0) 1 0 (by norm_num) le_rfl ⟨![1], hp⟩
     (fun p _ => by simp [dot]) (fun k q _ => by simp)
     (fun k => continuousOn_const)
@@ -560,8 +560,8 @@ at that `p` and `s = 0` the single trade sums to `0`, not
 `z p 0 = 1`. -/
 theorem strict_debreu_hW_drop_NEGATIVE :
     (0 < (1 : ℝ)) ∧ (0 ≤ (1 : ℝ)) ∧ (E (S := Fin 1) 1).Nonempty ∧
-      (∀ k : Fin 1, ∀ q ∈ (E (S := Fin 1) 1), |(1 : ℝ)| ≤ 1) ∧
-      (∀ k : Fin 1, ContinuousOn (fun _ : Fin 1 → ℝ => (1 : ℝ)) (E (S := Fin 1) 1)) ∧
+      (∀ _k : Fin 1, ∀ q ∈ (E (S := Fin 1) 1), |(1 : ℝ)| ≤ 1) ∧
+      (∀ _k : Fin 1, ContinuousOn (fun _ : Fin 1 → ℝ => (1 : ℝ)) (E (S := Fin 1) 1)) ∧
       ¬ (∀ p ∈ (E (S := Fin 1) 1), dot p (fun _ => (1 : ℝ)) = 0) ∧
       ¬ (∃ h : Fin 1 → ℝ → ℝ, ∀ k, Flat (E (S := Fin 1) 1) 1 (1 / 1 + 1 + 1) (h k) k (fun q => (1 / 1 + 1) * q k + 1) ∧
       (∀ p ∈ (E (S := Fin 1) 1), ∀ s, (1 : ℝ) = ∑ k, trade (fun q => (1 / 1 + 1) * q k + 1) k p s) ∧
@@ -573,8 +573,8 @@ theorem strict_debreu_hW_drop_NEGATIVE :
   have hp : ![1] ∈ (E (S := Fin 1) 1) := by
     show (![1] ∈ (Cap : Set (Fin 1 → ℝ)) ∧ ∀ s, (1 : ℝ) ≤ ![1] s)
     refine ⟨⟨by norm_num [dot, Fin.sum_univ_one], fun s => ?_⟩, fun s => ?_⟩
-    · fin_cases s <;> norm_num
-    · fin_cases s <;> norm_num
+    · fin_cases s; norm_num
+    · fin_cases s; norm_num
   refine ⟨by norm_num, by norm_num, ⟨![1], hp⟩, fun k q _ => by norm_num,
     fun k => continuousOn_const, fun hW => ?_, fun hcon => ?_⟩
   · have h := hW ![1] hp

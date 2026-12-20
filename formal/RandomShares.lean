@@ -210,8 +210,8 @@ theorem ratio_zero_ae_hgap_drop_NEGATIVE :
       ¬ (∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 1 s)
           < ∑ s, ![1] s * Real.log ((![![1], ![1]] : Fin 2 → Fin 1 → ℝ) 0 s)) ∧
       ¬ ∀ᵐ _y ∂(Measure.dirac ()),
-          Tendsto (fun n => (![1, 1] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 0)
-            atTop (𝓝 0) := by
+          Tendsto (fun _n : ℕ => (![1, 1] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 0)
+            atTop (𝓝 (0 : ℝ)) := by
   refine ⟨fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
     fun _ => measurable_const, fun _ _ _ => indepFun_const_left _ _,
     fun _ => IdentDistrib.refl measurable_const.aemeasurable,

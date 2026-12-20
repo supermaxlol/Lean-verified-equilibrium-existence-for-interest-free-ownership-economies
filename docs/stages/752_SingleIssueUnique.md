@@ -23,3 +23,19 @@ With 749 and 751, the single-issue reserve economy therefore has exactly one pat
 
 ## Update 2026-12-02 (stage 753)
 The uniqueness item with two or more issues and reserve income is closed by 753 `MultiIssueUnique` (compiled): state wealth, weights, prices of held issues, volumes and the 751 savings path are unique.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/SingleIssueUnique.lean`;
+added `SingleIssueUnique.eq_unique_witness` (two households `Fin 2`, one
+issue/state `Unit`, `θ = 1/4`, `K = 2`, `c = 0`, `π = R = y = S = 1`;
+equilibrium from 749 `a3_hetero`, uniqueness by `eq_unique` applied by
+name) and `SingleIssueUnique.eq_unique_without_unique_issue_NEGATIVE`
+(same constants with two issues `Fin 2`, dropping the named hypothesis
+`[Unique J]`; diagonal vs swapped holdings at weights `![3,3]`, prices
+`![2,2]` are distinct equilibria), each with a qualified `#print axioms`.
+Note label PROVED aligns with the module header (Status: PROVED; two or
+more issues OPEN there is the uniqueness scope, settled by 753 — the
+NEGATIVE records exactly that holdings uniqueness fails with two issues);
+no mismatch. Honest status of this round: the additions are **not
+compiled** (no local compile run) and the new axiom audits are **not in
+evidence** until a compile/CI verdict covers them.

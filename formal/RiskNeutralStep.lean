@@ -363,7 +363,7 @@ theorem equilibrium_hvalued_drop_NEGATIVE :
     show 0 ≤ if j = 0 then (1 : ℝ) else 0
     by_cases hj : j = 0
     · rw [ite_eq_left hj]; norm_num
-    · rw [ite_eq_right hj]; norm_num
+    · rw [ite_eq_right hj]
   · intro hvalued
     obtain ⟨k, hk⟩ := hvalued 1
     change 0 < (if (1 : Fin 2) = 0 then (1 : ℝ) else 0) at hk

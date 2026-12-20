@@ -207,6 +207,52 @@ theorem loop_vote {Du DW : Set ℝ} {π : ι → Sx → ℝ} {u W : ℝ → ℝ}
 
 end loop
 
+/-- Witness: one state (`Sx = Unit`) with probability `1`, period
+utility `u = 0`, continuation value `W x = -(x ^ 2)`, discount
+factor `β = 1 / 2`, payouts `p = q = 0` and next-period wealth
+`p' + λ q'` with `p' = 0`, `q' = 1`, so the loop value of the
+retention rate is `λ ↦ -(λ ^ 2) / 2`. `loop_rate_concave`
+applied by name gives its concavity on `[0, 1]`. -/
+theorem loop_rate_concave_witness :
+    ConcaveOn ℝ (Icc 0 1)
+      (rateVal (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : ℝ → ℝ)
+        (fun x : ℝ => -(x ^ 2)) (1 / 2 : ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (0 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (1 : ℝ) : Unit → ℝ)) := by
+  have hπ : ∀ s : Unit, 0 ≤ (fun _ => (1 : ℝ) : Unit → ℝ) s :=
+    fun _ => zero_le_one
+  have hW : ConcaveOn ℝ Set.univ (fun x : ℝ => -(x ^ 2)) := by
+    refine ⟨convex_univ, fun x _ y _ a b ha hb hab => ?_⟩
+    simp only [smul_eq_mul]
+    have key : a * (-(x ^ 2)) + b * (-(y ^ 2)) =
+        -((a * x + b * y) ^ 2) - a * b * (x - y) ^ 2 := by
+      linear_combination (a * x ^ 2 + b * y ^ 2) * hab
+    have hnn : (0 : ℝ) ≤ a * b * (x - y) ^ 2 :=
+      mul_nonneg (mul_nonneg ha hb) (sq_nonneg _)
+    linarith
+  exact loop_rate_concave hπ (by norm_num) (concaveOn_const 0 convex_univ) hW
+    (fun _ _ _ => Set.mem_univ _) (fun _ _ _ => Set.mem_univ _)
+
+/-- NEGATIVE: the same one-state model (probability `1`, `u = 0`,
+`W x = -(x ^ 2)`, `p = q = p' = 0`, `q' = 1` retained) with
+discount factor `β = -1`, dropping the named hypothesis
+`hβ : 0 ≤ β` of `loop_rate_concave`: the loop value is then
+`λ ↦ λ ^ 2`, which is not concave on `[0, 1]`, since at the
+midpoint `1 / 2` concavity would require `1 / 2 ≤ 1 / 4`. -/
+theorem loop_rate_concave_without_discount_NEGATIVE :
+    ¬ ConcaveOn ℝ (Icc 0 1)
+      (rateVal (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : ℝ → ℝ)
+        (fun x : ℝ => -(x ^ 2)) (-1 : ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (0 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (1 : ℝ) : Unit → ℝ)) := by
+  intro hconc
+  have h := hconc.2 (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩)
+    (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩)
+    (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+    (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+  simp only [smul_eq_mul, rateVal, Finset.univ_unique, Finset.sum_singleton] at h
+  norm_num at h
+
 end BellmanConcave
 
 end
@@ -215,3 +261,5 @@ end
 #print axioms BellmanConcave.bellman_concave
 #print axioms BellmanConcave.value_concave
 #print axioms BellmanConcave.loop_vote
+#print axioms BellmanConcave.loop_rate_concave_witness
+#print axioms BellmanConcave.loop_rate_concave_without_discount_NEGATIVE

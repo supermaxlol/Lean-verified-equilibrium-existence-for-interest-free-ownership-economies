@@ -121,7 +121,7 @@ theorem plan_attains_witness :
     (g := fun _ : ℝ => (0 : ℝ)) isCompact_Icc hr hf hg 1 0
     (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => ⟨zero_le_one, le_rfl⟩)
   have htot : tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) => x)
-      (fun _ : ℝ => (0 : ℝ)) 1 0 (fun _ : ℕ => (1 : ℝ)) = 1 := rfl
+      (fun _ : ℝ => (0 : ℝ)) 1 0 (fun _ : ℕ => (1 : ℝ)) = 1 := by simp [tot]
   rw [htot] at hle
   exact hle
 

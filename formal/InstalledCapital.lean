@@ -251,7 +251,7 @@ theorem lpath_exists_unique_hd1_drop_NEGATIVE :
       (∀ s, W ((fun _ => unitEconomy) X).R z s =
         W ((fun _ => unitEconomy) X).R w s) → z = w) ∧
     ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
-    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ P : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
       (P 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
         ∀ t, LStep (fun _ => unitEconomy) (fun _ => 2) (P t) 0 (P (t + 1))) ∧

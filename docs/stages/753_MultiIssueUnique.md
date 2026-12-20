@@ -48,3 +48,17 @@ have the same savings, the same state wealth and the same weights at every date,
 ## Not claimed (facts, not gaps)
 - Individual holdings when issues are redundant (666): only state wealth is pinned down.
 - The price of an issue held in neither equilibrium: any price at or below cost clears with zero supply.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/MultiIssueUnique.lean`;
+added `MultiIssueUnique.multi_unique_witness` (two households/issues
+`Fin 2`, one state `Unit`, `θ = 1/8`, `K = 2`, `c = 0`, `π = R = y = S = 1`;
+equilibrium from 749 `a3_hetero`, conclusion by `multi_unique` applied by
+name) and `MultiIssueUnique.multi_unique_without_positive_savings_NEGATIVE`
+(same model with `S = ![0,1]`, dropping the named hypothesis
+`hS : ∀ h, 0 < S h`; household 0 holds/spends nothing so its weight is
+unpinned — weights `![1,3]` and `![2,3]` both give equilibria), each with
+a qualified `#print axioms`. Note label PROVED aligns with the module
+header (Status: PROVED); no mismatch. Honest status of this round: the
+additions are **not compiled** (no local compile run) and the new axiom
+audits are **not in evidence** until a compile/CI verdict covers them.

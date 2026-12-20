@@ -209,10 +209,12 @@ theorem kelly_closed_without_pos_floor_NEGATIVE :
       positivity
     · unfold resv W
       simp only [Fin.sum_univ_one]
-      simp [hτ.ne']
+      simp
+      exact le_of_eq (inv_mul_cancel₀ (one_div_pos.mp hτ).ne')
     · unfold resv W
       simp only [Fin.sum_univ_one]
-      simp [hτ.ne']
+      simp
+      exact inv_mul_cancel₀ (one_div_pos.mp hτ).ne'
     · unfold W
       simp only [Fin.sum_univ_one]
       positivity

@@ -202,7 +202,11 @@ theorem plan_optimal_witness :
     (by norm_num) (by norm_num) one_pos one_pos
     (fun z _ => by simp)
     one_pos (by norm_num)
-    (by simp)
+    (by
+      show (1 : ℝ) ^ ((-1 : ℝ) - 1) =
+        1 * 1 * (1 * (2 - 1)) ^ ((-1 : ℝ) - 1)
+      rw [show (2 : ℝ) - 1 = 1 by norm_num]
+      simp only [one_mul, Real.one_rpow])
     one_pos (fun _ => zero_le_one)
     (by simp only [Fin.sum_univ_one, one_mul]; norm_num)
     one_pos

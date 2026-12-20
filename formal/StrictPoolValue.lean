@@ -125,9 +125,10 @@ theorem vc_strict_NEGATIVE :
   · rintro ⟨s, -, hs⟩
     exact hs rfl
   · intro h
-    have hlt := h.2 (x := 0) (y := 1) (by constructor <;> norm_num)
-      (by constructor <;> norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    simp [VC, ut_zero, PoolVote.after, Fin.sum_univ_two] at hlt
+    have hlt := h.2 (x := 0) (y := 1) (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
+      ⟨le_refl 0, zero_le_one⟩ ⟨zero_le_one, le_refl 1⟩ (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)
+    norm_num [VC, ut_zero, PoolVote.after, Fin.sum_univ_two] at hlt
 
 end StrictPoolValue
 

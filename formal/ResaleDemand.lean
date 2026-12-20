@@ -79,7 +79,7 @@ the peak; the boundary signs hold (`E 0 = 1 / 2`, `E 1 = -1 / 2`) yet
 excess demand is always `±1 / 2`, never `0`, so the clearing conclusion
 of `resale_clears` fails. -/
 theorem resale_clears_without_continuity_NEGATIVE :
-    (∀ (k : Fin 1) (p : ℝ), StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
+    (∀ (_k : Fin 1) (p : ℝ), StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
       (fun x : ℝ => -(x - (if p < 1 / 2 then (1 : ℝ) else 0)) ^ 2)) ∧
       ¬ ∃ g : Fin 1 → ℝ → ℝ, (∀ k : Fin 1, Continuous (g k)) ∧
         (∀ (k : Fin 1) (p : ℝ), g k p ∈ Icc (0 : ℝ) 1 ∧
@@ -95,13 +95,13 @@ theorem resale_clears_without_continuity_NEGATIVE :
   have hpeak : ∀ p : ℝ, g 0 p = if p < 1 / 2 then (1 : ℝ) else 0 := by
     intro p
     by_cases hp : p < 1 / 2
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       have h := (hg 0 p).2 1 ⟨zero_le_one, le_rfl⟩
-      rw [if_pos hp] at h
+      rw [ite_eq_left hp] at h
       nlinarith [sq_nonneg (g 0 p - 1)]
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       have h := (hg 0 p).2 0 ⟨le_rfl, zero_le_one⟩
-      rw [if_neg hp] at h
+      rw [ite_eq_right hp] at h
       nlinarith [sq_nonneg (g 0 p)]
   have hsum : ∀ p : ℝ, (∑ k : Fin 1, (1 : ℝ) * g k p) - 1 / 2 = g 0 p - 1 / 2 := by
     intro p
@@ -110,9 +110,9 @@ theorem resale_clears_without_continuity_NEGATIVE :
     (by rw [hsum, hpeak]; norm_num)
   rw [hsum, hpeak] at hp0
   by_cases hp : p < 1 / 2
-  · rw [if_pos hp] at hp0
+  · rw [ite_eq_left hp] at hp0
     norm_num at hp0
-  · rw [if_neg hp] at hp0
+  · rw [ite_eq_right hp] at hp0
     norm_num at hp0
 
 end ResaleDemand

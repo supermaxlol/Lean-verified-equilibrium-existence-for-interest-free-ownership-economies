@@ -448,7 +448,7 @@ theorem power_exact_hb_drop_NEGATIVE :
     Filter.Tendsto.congr (fun t => by
       rw [hconst t]; norm_num [x, Fin.sum_univ_three]) hlim
   have heq : (3 / 5 : ℝ) = 1 / 3 :=
-    tendsto_nhds_unique atTop_neBot hlim2 tendsto_const_nhds
+    tendsto_nhds_unique hlim2 tendsto_const_nhds
   norm_num at heq
 
 end ManyExact

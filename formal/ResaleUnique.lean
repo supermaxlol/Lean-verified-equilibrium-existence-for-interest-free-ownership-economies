@@ -86,8 +86,8 @@ theorem resale_unique_witness :
     (fun _ : Fin 1 => by fun_prop)
     (fun _ : Fin 1 => (1 : ℝ))
     (fun (_ : Fin 1) (p : ℝ) =>
-      ((FavouriteContinuity.quad_strict (10 + p / 2)).add_const
-        ((10 + p / 2) ^ 2 - 100)).congr (fun (x : ℝ) (_hx : x ∈ Icc (0 : ℝ) 1) => by simp only [Pi.add_apply]; ring))
+      ((FavouriteContinuity.quad_strict (10 - p / 2)).add_const
+        ((10 - p / 2) ^ 2 - 100)).congr (fun (x : ℝ) (_hx : x ∈ Icc (0 : ℝ) 1) => by simp only [Pi.add_apply]; ring))
     (sup := fun p : ℝ => p) continuous_id strictMono_id
     (q := (1 : ℝ)) zero_le_one
   refine ⟨g, hgc, hclear, ?_⟩
@@ -107,8 +107,8 @@ the failure is exhibited at the concrete optimal share `g ≡ 1`.) -/
 theorem resale_unique_without_strict_supply_NEGATIVE :
     (∀ (p : ℝ), p ∈ Icc (0 : ℝ) 1 → ∀ (x : ℝ), x ∈ Icc (0 : ℝ) 1 →
       -(x - 10) ^ 2 - p * (1 : ℝ) * x ≤ -((1 : ℝ) - 10) ^ 2 - p * (1 : ℝ) * 1) ∧
-    ¬ ∃ (p : ℝ), p ∈ Icc (0 : ℝ) 1 ∧ (∑ k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 ∧
-        ∀ (p' : ℝ), p' ∈ Icc (0 : ℝ) 1 → (∑ k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 →
+    ¬ ∃ (p : ℝ), p ∈ Icc (0 : ℝ) 1 ∧ (∑ _k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 ∧
+        ∀ (p' : ℝ), p' ∈ Icc (0 : ℝ) 1 → (∑ _k : Fin 1, (1 : ℝ) * (1 : ℝ)) - 1 = 0 →
           p' = p := by
   refine ⟨fun (p : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) => ?_, ?_⟩
   · nlinarith [mul_nonneg (sub_nonneg.mpr hx.2)

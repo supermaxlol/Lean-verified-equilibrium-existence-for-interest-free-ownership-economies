@@ -101,6 +101,88 @@ theorem vote_not_mono :
   simp only [vval, val_eq, voted, fav, R, h1, h2, Finset.univ_unique, Finset.sum_singleton]
   norm_num
 
+/-- Witness: one project, one state and one household
+(`J = Sx = Hh = Unit`) with `κ = 1 / 4`, state probability `1`,
+payoff `R τ = max (τ ()) 0` (nonnegative and nondecreasing in the
+voted profile), favourite the clamped contract value
+`min (max (m ()) 0) 1` and weight `1`. `vval_mono` applied by
+name gives that the valuation at `m = 0` is at most the valuation
+at `m = 1 / 2`. -/
+theorem vval_mono_witness :
+    vval (fun _ => (1 / 4 : ℝ) : Unit → ℝ) (fun _ => (1 : ℝ) : Unit → ℝ)
+        (fun _ _ τ => max (τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) (fun _ => (0 : ℝ) : Unit → ℝ) ≤
+      vval (fun _ => (1 / 4 : ℝ) : Unit → ℝ) (fun _ => (1 : ℝ) : Unit → ℝ)
+        (fun _ _ τ => max (τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) (fun _ => (1 / 2 : ℝ) : Unit → ℝ) := by
+  have hκ : ∀ j : Unit, 0 < (fun _ => (1 / 4 : ℝ) : Unit → ℝ) j :=
+    fun _ => by norm_num
+  have hp : ∀ s : Unit, 0 ≤ (fun _ => (1 : ℝ) : Unit → ℝ) s :=
+    fun _ => zero_le_one
+  have hR0 : ∀ (s j : Unit) (τ : Unit → ℝ),
+      0 ≤ (fun _ _ τ => max (τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ) s j τ :=
+    fun _ _ _ => le_max_right _ _
+  have hRm : ∀ (s j : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
+      (fun _ _ τ => max (τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ) s j τ ≤
+        (fun _ _ τ => max (τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ) s j τ' := by
+    intro s j τ τ' h
+    show max (τ ()) 0 ≤ max (τ' ()) 0
+    exact max_le_max (h ()) le_rfl
+  have hw : ∀ j k : Unit, 0 ≤ (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) j k :=
+    fun _ _ => zero_le_one
+  have hI : ∀ (j k : Unit) (m : Unit → ℝ),
+      (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ) j k m ∈
+        Icc (0 : ℝ) 1 := by
+    intro j k m
+    show min (max (m ()) 0) 1 ∈ Icc (0 : ℝ) 1
+    exact ⟨le_min (le_max_right _ _) zero_le_one, min_le_right _ _⟩
+  have hmono : ∀ (j k : Unit) (m m' : Unit → ℝ), m ≤ m' →
+      (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ) j k m ≤
+        (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ) j k m' := by
+    intro j k m m' h
+    show min (max (m ()) 0) 1 ≤ min (max (m' ()) 0) 1
+    exact min_le_min (max_le_max (h ()) le_rfl) le_rfl
+  exact vval_mono hκ hp hR0 hRm hw hI hmono (fun _ => le_rfl) (fun _ => by norm_num)
+
+/-- NEGATIVE: the same one-project, one-state, one-household model
+(`κ = 1 / 4`, probability `1`, clamped favourite, weight `1`
+retained) with payoff `R τ = max (1 - τ ()) 0`, dropping the
+named hypothesis `hRm` (payoffs nondecreasing in the voted
+profile) of `vval_mono`, while `hR0` is retained: the voted
+profile equals the contract value on `[0, 1]`, so the valuation
+is `1 / 4` at `m = 1 / 2` and `0` at `m = 1`, and monotonicity
+of the valuation fails. -/
+theorem vval_mono_without_payoff_monotone_NEGATIVE :
+    ¬ (vval (fun _ => (1 / 4 : ℝ) : Unit → ℝ) (fun _ => (1 : ℝ) : Unit → ℝ)
+        (fun _ _ τ => max (1 - τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) (fun _ => (1 / 2 : ℝ) : Unit → ℝ) ≤
+      vval (fun _ => (1 / 4 : ℝ) : Unit → ℝ) (fun _ => (1 : ℝ) : Unit → ℝ)
+        (fun _ _ τ => max (1 - τ ()) 0 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) (fun _ => (1 : ℝ) : Unit → ℝ)) := by
+  have hvoted : ∀ c : ℝ, c ∈ Icc (0 : ℝ) 1 →
+      voted (fun _ _ m => min (max (m ()) 0) 1 : Unit → Unit → (Unit → ℝ) → ℝ)
+          (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) (fun _ => c) = fun _ => c := by
+    intro c hc
+    funext u
+    cases u
+    show rmed (fun _ => (1 : ℝ)) (fun _ => min (max c 0) 1) = c
+    rw [max_eq_left hc.1, min_eq_left hc.2]
+    exact rmed_one (t := fun _ => c) hc
+  have hmax1 : max (1 - (1 / 2 : ℝ)) 0 = 1 / 2 := max_eq_left (by norm_num)
+  have hmax2 : max (1 - (1 : ℝ)) 0 = 0 := by
+    rw [show (1 : ℝ) - 1 = 0 by norm_num]
+    exact max_eq_right le_rfl
+  intro hle
+  have h := hle ()
+  simp only [vval, val_eq, hvoted (1 / 2) ⟨by norm_num, by norm_num⟩,
+    hvoted 1 ⟨zero_le_one, le_rfl⟩, Finset.univ_unique, Finset.sum_singleton,
+    hmax1, hmax2] at h
+  norm_num at h
+
 end VoteMonotone
 
 end
@@ -108,3 +190,5 @@ end
 #print axioms VoteMonotone.vval_mono
 #print axioms VoteMonotone.vote_effort_select
 #print axioms VoteMonotone.vote_not_mono
+#print axioms VoteMonotone.vval_mono_witness
+#print axioms VoteMonotone.vval_mono_without_payoff_monotone_NEGATIVE

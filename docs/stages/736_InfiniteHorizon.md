@@ -1,6 +1,6 @@
 # 736 InfiniteHorizon (D5: 708 infinite horizon)
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/InfiniteHorizon.lean`](../../formal/InfiniteHorizon.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 2 linter warnings, not errors).
 
@@ -20,3 +20,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 739, 740: stochastic / log infinite horizon.
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note previously said PROVED; mismatch flagged, no label upgrade).
+`greedy_witness` applies `greedy` by name to state/action `ℝ`, action set `Icc 0 1`, constant reward `1`, unchanged state, `β = 1/2`, bound `1`: a stationary policy attains the Bellman equation in every state and `vstar H 0 = 2`.
+`greedy_without_discount_NEGATIVE` drops the named hypothesis `hβ1 : β < 1` (`β = 1`) in the same model (compactness, nonemptiness, continuity, reward bound and `0 ≤ β` retained); a value function and greedy policy would satisfy `v x = 1 + 1 * v x`, impossible.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

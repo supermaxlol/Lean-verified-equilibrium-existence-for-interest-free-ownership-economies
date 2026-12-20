@@ -152,7 +152,7 @@ theorem hits_zero_witness :
   · subst hi; exact ⟨-1, le_refl _, by norm_num⟩
   · by_cases hi0 : i = 0
     · subst hi0; exact ⟨1, by norm_num, by norm_num⟩
-    · exact ⟨0, by norm_num, by simp [hi, show i + 1 ≠ 1 by omega]⟩
+    · exact ⟨0, by norm_num, by simp [hi, hi0]⟩
 
 /-- NEGATIVE. The same start and positive value at date `1`, but the
 path then falls to `−1`: the named hypothesis

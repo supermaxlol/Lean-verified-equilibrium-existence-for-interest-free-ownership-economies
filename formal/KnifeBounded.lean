@@ -229,7 +229,7 @@ theorem witnessX_mean : ∫ x, witnessX 0 x ∂KnifeSpread.witnessμ = 0 := by
 theorem witnessX_ne : 0 < KnifeSpread.witnessμ {x | witnessX 0 x ≠ 0} := by
   have hset : {x : ℕ → Fin 2 | witnessX 0 x ≠ 0} = Set.univ := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true, witnessX]
+    simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true, witnessX]
     generalize x 0 = s
     fin_cases s <;> norm_num
   rw [hset]
@@ -256,7 +256,7 @@ but the named hypothesis `h0 : ∫ x, X 0 x ∂μ = 0` of `ae_returns` is
 dropped, since that integral is `1`. The conclusion fails on every
 path: `S n x = n`, so after date `2` it never returns to `[-1, 1]`. -/
 theorem ae_returns_h0_drop_NEGATIVE :
-    (∀ i, Measurable (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i) ∧
+    (∀ i, Measurable ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i)) ∧
       iIndepFun (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) KnifeSpread.witnessμ ∧
       (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) i)
         ((fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) 0)
@@ -277,10 +277,11 @@ theorem ae_returns_h0_drop_NEGATIVE :
       KnifeSpread.witnessμ := by
     unfold KnifeSpread.witnessμ
     exact ProbabilityTheory.iIndepFun_infinitePi
-      (X := fun _ _ : Fin 2 => (1 : ℝ)) (fun _ => measurable_const)
+      (X := fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ))
+      (fun (_ : ℕ) => measurable_const)
   refine ⟨fun _ => measurable_const, hX,
     fun _ => IdentDistrib.refl measurable_const.aemeasurable,
-    fun _ _ => by norm_num, by simp, by simp, fun hcon => ?_⟩
+    fun _ _ => by norm_num, by simp, by simp [integral_const], fun hcon => ?_⟩
   obtain ⟨x, hx⟩ := hcon.exists
   obtain ⟨n, hn2, hnle⟩ := hx.2.2 2
   have hS : S (fun (_ : ℕ) (_ : ℕ → Fin 2) => (1 : ℝ)) n x = n := by simp [S]

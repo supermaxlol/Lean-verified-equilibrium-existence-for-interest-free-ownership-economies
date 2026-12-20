@@ -178,10 +178,10 @@ theorem log_price_witness :
       simpa [pay] using h
     have hEU : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
         (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) v' = Real.log (v' 0) := by
-      simp [EU, pay, Fin.sum_univ_two]; ring
+      simp [EU, pay]
     have hEUv : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
         (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 0 := by
-      simp [EU, pay, Fin.sum_univ_two]
+      simp [EU, pay]
     rw [hEU, hEUv]
     exact Real.log_nonpos hp0.le hb
   intro j
@@ -212,10 +212,10 @@ theorem log_price_hπ1_drop_NEGATIVE :
       simpa [pay] using h
     have hEU : EU (fun _ : Fin 2 => (1 : ℝ)) Real.log
         (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) v' = 2 * Real.log (v' 0) := by
-      simp [EU, pay, Fin.sum_univ_two]; ring
+      simp [EU, pay]
     have hEUv : EU (fun _ : Fin 2 => (1 : ℝ)) Real.log
         (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 0 := by
-      simp [EU, pay, Fin.sum_univ_two]
+      simp [EU, pay]
     rw [hEU, hEUv]
     have hlog : Real.log (v' 0) ≤ 0 := Real.log_nonpos hp0.le hb
     linarith

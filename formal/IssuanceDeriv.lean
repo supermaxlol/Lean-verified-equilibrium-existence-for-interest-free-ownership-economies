@@ -211,8 +211,10 @@ theorem unique_of_kernel_witness :
             (fun _ => ((1 : ℕ) : ℝ)) 2 0 (ext x) (ext v)
             ((1 : Fin (1 + 1)) : ℕ) = 0 := by
           have h := hl 1 le_rfl le_rfl
-          simp only [Lin, Fin.isValue, Finset.Ico_self, Finset.sum_empty,
-            mul_zero, add_zero] at h ⊢
+          have h1val : ((1 : Fin (1 + 1)) : ℕ) = 1 := by decide
+          rw [h1val]
+          simp only [Lin, Finset.Ico_self, Finset.sum_empty, mul_zero,
+            add_zero] at h ⊢
           exact h
         have huniq := hcomp.unique h2
         rw [hLin] at huniq
@@ -242,11 +244,8 @@ theorem phi_NEGATIVE_four :
   funext i
   fin_cases i
   · unfold Φ; norm_num
-  · unfold Φ
-    simp only [ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ]
-    norm_num [CohortNondegenerate.T, ext, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ, hsqrt]
+  · norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
 
 /-- A second zero in the NEGATIVE below: `x = ![1, 1 / 4]`. -/
 theorem phi_NEGATIVE_quarter :
@@ -258,11 +257,8 @@ theorem phi_NEGATIVE_quarter :
   funext i
   fin_cases i
   · unfold Φ; norm_num
-  · unfold Φ
-    simp only [ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ]
-    norm_num [CohortNondegenerate.T, ext, Finset.sum_Ico_eq_sum_range,
-      Finset.sum_range_succ, hsqrt]
+  · norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T,
+      Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
 
 /-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
 dropped and `p = 1 / 2`; the elementary hypotheses `hN`, `hB`, `hπ`,

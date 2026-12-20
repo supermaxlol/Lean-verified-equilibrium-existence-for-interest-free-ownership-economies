@@ -340,11 +340,11 @@ theorem strict_mono_witness :
       rw [Set.mem_singleton_iff] at hp
       subst hp
       exact ⟨by norm_num [dot, Fin.sum_univ_one],
-        fun s => by fin_cases s <;> norm_num⟩
+        fun s => by fin_cases s; norm_num⟩
     · intro p hp s
       rw [Set.mem_singleton_iff] at hp
       subst hp
-      fin_cases s <;> norm_num
+      fin_cases s; norm_num
     · exact ((Real.continuous_sqrt.comp
         (continuous_const.add (continuous_pow 2))).sub
         continuous_const).div_const _
@@ -434,11 +434,11 @@ theorem strict_mono_hsl_drop_NEGATIVE :
     rw [Set.mem_singleton_iff] at hp
     subst hp
     exact ⟨by norm_num [dot, Fin.sum_univ_one],
-      fun s => by fin_cases s <;> norm_num⟩
+      fun s => by fin_cases s; norm_num⟩
   · intro p hp s
     rw [Set.mem_singleton_iff] at hp
     subst hp
-    fin_cases s <;> norm_num
+    fin_cases s; norm_num
   · refine ⟨convex_univ, ?_⟩
     intro x _ y _ hxy a b ha hb hab
     simp only [smul_eq_mul]

@@ -316,6 +316,73 @@ theorem planner_vi_y {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j) {π : Hh → S
     ring
   rw [e4]; exact hD0
 
+/-- Witness: one household, one state and one asset (all `Unit`),
+`θ = 1`, `K = 0`, `c = 0`, beliefs `π = 1`, returns `R = 1`, reserve
+income `y = 1`. `negishi_shares_continuous` applied by name gives a
+maximiser selection for every positive weight profile whose wealth
+profile and every spending share are continuous in the weights. -/
+theorem negishi_shares_continuous_witness :
+    ∃ sel : Pos Unit → Unit → Unit → ℝ,
+      (∀ w : Pos Unit, sel w ∈ argmax
+        (F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (0 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)))
+        (fun _ : Pos Unit =>
+          {v : Unit → Unit → ℝ | Feas (fun _ : Unit => (0 : ℝ)) v}) w) ∧
+      Continuous (fun w : Pos Unit =>
+        prof (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (sel w)) ∧
+      ∀ h : Unit, Continuous (fun w : Pos Unit =>
+        share (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ))
+          (prof (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (sel w)) h) :=
+  negishi_shares_continuous (Sx := Unit) (J := Unit) (Hh := Unit)
+    (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (0 : ℝ))
+    (c := fun _ : Unit => (0 : ℝ))
+    (π := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (R := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (y := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos) (fun _ : Unit => le_rfl)
+    (fun (_ : Unit) (_ : Unit) => one_pos)
+    (fun (_ : Unit) (_ : Unit) => zero_le_one)
+    (fun _ : Unit => one_pos)
+
+/-- NEGATIVE: dropping the named hypothesis `huniq` (all maximisers have
+the same `g`-image) in `argmax_image_continuous`, with parameter, choice
+and image spaces all `ℝ`, constant objective `F = 0`, fixed compact
+choice set `B = Icc 0 1`, `g = id` and the selection
+`sel p = if p ≤ 0 then 0 else 1`. Every `sel p` is a maximiser (the
+objective is constant), and `F`, `g` are continuous with `B` closed and
+compact, but `g ∘ sel = sel` is discontinuous at `0`, since `0` and `1`
+are both maximisers with different `g`-images. -/
+theorem argmax_image_without_unique_NEGATIVE :
+    (∀ p : ℝ, (if p ≤ (0 : ℝ) then (0 : ℝ) else (1 : ℝ)) ∈
+      argmax (fun _ : ℝ × ℝ => (0 : ℝ))
+        (fun _ : ℝ => Set.Icc (0 : ℝ) 1) p) ∧
+    ¬ Continuous (fun p : ℝ =>
+      if p ≤ (0 : ℝ) then (0 : ℝ) else (1 : ℝ)) := by
+  refine ⟨fun p : ℝ => ?_, fun hc => ?_⟩
+  · show (if p ≤ (0 : ℝ) then (0 : ℝ) else (1 : ℝ)) ∈ Set.Icc (0 : ℝ) 1 ∧
+      ∀ y : ℝ, y ∈ Set.Icc (0 : ℝ) 1 → (0 : ℝ) ≤ (0 : ℝ)
+    refine ⟨?_, fun (y : ℝ) (_ : y ∈ Set.Icc (0 : ℝ) 1) => le_rfl⟩
+    by_cases hp : p ≤ (0 : ℝ)
+    · rw [if_pos hp]
+      exact ⟨le_rfl, zero_le_one⟩
+    · rw [if_neg hp]
+      exact ⟨zero_le_one, le_rfl⟩
+  · have hc0 : ContinuousAt
+        (fun p : ℝ => if p ≤ (0 : ℝ) then (0 : ℝ) else (1 : ℝ)) (0 : ℝ) :=
+      hc.continuousAt
+    obtain ⟨δ, hδ, hδ'⟩ :=
+      Metric.continuousAt_iff.1 hc0 (1 / 2 : ℝ) (by norm_num)
+    have hlt : dist (δ / 2) (0 : ℝ) < δ := by
+      rw [Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
+      linarith
+    have hdist := hδ' hlt
+    rw [if_neg (not_le.2 (half_pos hδ)), if_pos le_rfl] at hdist
+    change dist (1 : ℝ) (0 : ℝ) < (1 / 2 : ℝ) at hdist
+    norm_num [Real.dist_eq] at hdist
+
 end NegishiContinuity
 
 end
@@ -324,3 +391,5 @@ end
 #print axioms NegishiContinuity.wealth_unique
 #print axioms NegishiContinuity.negishi_shares_continuous
 #print axioms NegishiContinuity.planner_vi_y
+#print axioms NegishiContinuity.negishi_shares_continuous_witness
+#print axioms NegishiContinuity.argmax_image_without_unique_NEGATIVE

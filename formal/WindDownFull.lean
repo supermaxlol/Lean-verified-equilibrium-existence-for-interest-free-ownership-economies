@@ -111,36 +111,37 @@ retained (so `st.f = -2`), but takes `w = -1`, dropping the named
 hypothesis `hw : 0 < w`; the wind-down then credits the holder `0`,
 not `w * u h * net C R 0 0 = -3 / 2`. -/
 
+/-- Concrete claims for the witness/NEGATIVE pair below: allowed claims
+`φ * D = (1 / 2) * 1`, claimant share `ρ = 1`, pool rate `τ = 0`. -/
+def divisionClaims : Claims (Fin 1) (Fin 1) (Fin 1) where
+  D := fun _ _ => 1
+  φ := fun _ _ => 1 / 2
+  z := fun _ _ => 1
+  d := fun _ _ => 0
+  ρ := fun _ => 1
+  τ := 0
+  hD := fun _ _ => by norm_num
+  hφ := fun _ _ => by norm_num
+  hz := fun _ _ => by norm_num
+  hz1 := fun _ _ => by norm_num
+  hd := fun _ _ => by norm_num
+  hρ := fun _ => by norm_num
+  hρ1 := by simp [Fin.sum_univ_one]
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
 /-- Non-vacuity witness. Every hypothesis of `division_delivers`
 holds for the one-state model above (`hw` and `hu` since `w = 1`
 and `∑ u = 1`, `hf` since `st.f = 2`), and the headline is applied
 by name. -/
 theorem division_delivers_witness :
     (wind (fun i => (∑ k : Fin 1, (1 : ℝ) * (fun _ => (1 : ℝ)) k)
-          * bucket ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
-      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
-      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
-      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
-      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
-      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
-      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) 0 0 i)
+          * bucket divisionClaims 0 0 i)
         (hold fun k => (1 : ℝ) * (fun _ => (1 : ℝ)) k) ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))).h 0
       = ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1)).h 0
         + (1 : ℝ) * (fun _ => (1 : ℝ)) 0
-          * net ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
-      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
-      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
-      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
-      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
-      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
-      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) 0 0 :=
-  division_delivers ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
-      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
-      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
-      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
-      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
-      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
-      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) (w := 1) (u := fun _ => 1)
+          * net divisionClaims (fun _ _ => (2 : ℝ)) 0 0 :=
+  division_delivers divisionClaims (fun _ _ => (2 : ℝ)) (w := 1) (u := fun _ => 1)
     (by norm_num) (by simp [Fin.sum_univ_one]) 0 0 ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
     (by simp [Fin.sum_univ_one]) 0
 
@@ -157,27 +158,15 @@ theorem division_delivers_hw_drop_NEGATIVE :
           * (fun _ _ => (2 : ℝ)) 0 0 ∧
       ¬ (0 < (-1 : ℝ)) ∧
       ¬ ((wind (fun i => (∑ k : Fin 1, (-1 : ℝ) * (fun _ => (1 : ℝ)) k)
-              * bucket ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
-      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
-      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
-      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
-      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
-      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
-      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) 0 0 i)
+              * bucket divisionClaims 0 0 i)
             (hold fun k => (-1 : ℝ) * (fun _ => (1 : ℝ)) k) ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1))).h 0
           = ({ h := fun _ => 0, e := fun _ => 0, f := -2, x := 0 } : St (Fin 1)).h 0
             + (-1 : ℝ) * (fun _ => (1 : ℝ)) 0
-              * net ({ D := fun _ _ => 1, φ := fun _ _ => 1 / 2, z := fun _ _ => 1,
-      d := fun _ _ => 0, ρ := fun _ => 1, τ := 0,
-      hD := fun _ _ => by norm_num, hφ := fun _ _ => by norm_num,
-      hz := fun _ _ => by norm_num, hz1 := fun _ _ => by norm_num,
-      hd := fun _ _ => by norm_num, hρ := fun _ => by norm_num,
-      hρ1 := by simp [Fin.sum_univ_one], hτ0 := by norm_num,
-      hτ1 := by norm_num } : Claims (Fin 1) (Fin 1) (Fin 1)) (fun _ _ => (2 : ℝ)) 0 0) := by
+              * net divisionClaims (fun _ _ => (2 : ℝ)) 0 0) := by
   refine ⟨by simp [Fin.sum_univ_one], by simp [Fin.sum_univ_one],
     by norm_num, fun hcon => ?_⟩
   norm_num [wind, own, rest, Restructuring.C, hold, bucket, net,
-    Fin.sum_univ_one] at hcon
+    divisionClaims, Fin.sum_univ_one] at hcon
 
 end WindDownFull
 

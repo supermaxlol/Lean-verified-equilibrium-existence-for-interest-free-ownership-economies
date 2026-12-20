@@ -90,9 +90,124 @@ theorem concave_strategyproof {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {Vk : ι 
   simp only [cl_of_mem (rmed_mem hw ht), cl_of_mem (rmed_mem hw ht')] at h
   exact h
 
+
+/-- Witness: two voters (`Fin 2`) with weights `![1, 1]` and ideal
+rates `![0, 1]`; voter `0`, whose utility `U a = -|a|` is
+single-peaked at its true ideal `0`, reports `r = 1` instead.
+`rmed_strategyproof` applied by name gives that the median under
+the misreport is weakly worse for voter `0` than the truthful
+median. -/
+theorem rmed_strategyproof_witness :
+    (fun a : ℝ => -|a|)
+        (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+          (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1)) ≤
+      (fun a : ℝ => -|a|)
+        (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)) := by
+  have hw : ∀ k : Fin 2, 0 ≤ (![(1 : ℝ), 1] : Fin 2 → ℝ) k := by
+    intro k
+    fin_cases k <;> norm_num
+  have ht : ∀ k : Fin 2, (![(0 : ℝ), 1] : Fin 2 → ℝ) k ∈ Icc (0 : ℝ) 1 := by
+    intro k
+    fin_cases k
+    · exact ⟨le_rfl, zero_le_one⟩
+    · exact ⟨zero_le_one, le_rfl⟩
+  have hsp : ∀ a b : ℝ,
+      ((![(0 : ℝ), 1] : Fin 2 → ℝ) 0 ≤ a ∧ a ≤ b) ∨
+        (b ≤ a ∧ a ≤ (![(0 : ℝ), 1] : Fin 2 → ℝ) 0) →
+      (fun x : ℝ => -|x|) b ≤ (fun x : ℝ => -|x|) a := by
+    intro a b hab
+    show -|b| ≤ -|a|
+    rcases hab with ⟨ha, hab⟩ | ⟨hba, ha⟩
+    · change (0 : ℝ) ≤ a at ha
+      exact neg_le_neg (by
+        rw [abs_of_nonneg ha]
+        exact le_trans hab (le_abs_self b))
+    · change a ≤ (0 : ℝ) at ha
+      exact neg_le_neg (by
+        rw [abs_of_nonpos ha]
+        linarith [neg_le_abs b])
+  exact rmed_strategyproof hw ht 0 hsp ⟨zero_le_one, le_rfl⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hsp` (single-peaked
+preferences at the true ideal) of `rmed_strategyproof` in the
+same two-voter model, with utility `U a = a` instead of `-|a|`
+(weights `![1, 1]`, ideals `![0, 1]`, voter `0` reporting `1`
+retained): voter `0` strictly gains by misreporting, since the
+truthful median is at most `0` (half the weight has ideal at or
+below `0`) while the median after the report `![1, 1]` is at
+least `1`. So the strategy-proofness conclusion fails without
+single-peakedness at the true ideal. -/
+theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
+    ¬ (fun a : ℝ => a)
+        (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+          (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1)) ≤
+      (fun a : ℝ => a)
+        (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)) := by
+  have hw : ∀ k : Fin 2, 0 ≤ (![(1 : ℝ), 1] : Fin 2 → ℝ) k := by
+    intro k
+    fin_cases k <;> norm_num
+  have ht : ∀ k : Fin 2, (![(0 : ℝ), 1] : Fin 2 → ℝ) k ∈ Icc (0 : ℝ) 1 := by
+    intro k
+    fin_cases k
+    · exact ⟨le_rfl, zero_le_one⟩
+    · exact ⟨zero_le_one, le_rfl⟩
+  have ht' : ∀ k : Fin 2,
+      Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 k ∈ Icc (0 : ℝ) 1 := by
+    intro k
+    fin_cases k
+    · rw [Function.update_self]
+      exact ⟨zero_le_one, le_rfl⟩
+    · rw [Function.update_of_ne (by norm_num : (1 : Fin 2) ≠ 0)]
+      exact ⟨zero_le_one, le_rfl⟩
+  have htot : ∑ k : Fin 2, (![(1 : ℝ), 1] : Fin 2 → ℝ) k = 2 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  have htruth : rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+      (![(0 : ℝ), 1] : Fin 2 → ℝ) ≤ 0 := by
+    refine rmed_le hw ht ⟨le_rfl, zero_le_one⟩ ?_
+    have hge : (1 : ℝ) ≤ ∑ k ∈ Finset.univ.filter
+        (fun k : Fin 2 => (![(0 : ℝ), 1] : Fin 2 → ℝ) k ≤ 0),
+        (![(1 : ℝ), 1] : Fin 2 → ℝ) k :=
+      Finset.single_le_sum (fun k _ => hw k)
+        (Finset.mem_filter.2 ⟨Finset.mem_univ 0, le_rfl⟩)
+    unfold Low
+    rw [htot]
+    linarith
+  have hrep : (1 : ℝ) ≤ rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+      (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1) := by
+    by_contra hlt
+    push Not at hlt
+    have hLow := rmed_low hw ht'
+    unfold Low at hLow
+    rw [htot] at hLow
+    have hupd : ∀ k : Fin 2,
+        Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 k = 1 := by
+      intro k
+      fin_cases k
+      · exact Function.update_self _ _ _
+      · rw [Function.update_of_ne (by norm_num : (1 : Fin 2) ≠ 0)]
+    have hempty : Finset.univ.filter
+        (fun k : Fin 2 =>
+          Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 k ≤
+            rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+              (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1)) =
+        ∅ :=
+      Finset.filter_false_of_mem fun k _ hk => by
+        rw [hupd k] at hk
+        linarith
+    rw [hempty] at hLow
+    norm_num at hLow
+  intro hle
+  change rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+      (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1) ≤
+    rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ) at hle
+  linarith
+
 end MedianStrategyProof
 
 end
 
 #print axioms MedianStrategyProof.rmed_strategyproof
 #print axioms MedianStrategyProof.concave_strategyproof
+#print axioms MedianStrategyProof.rmed_strategyproof_witness
+#print axioms MedianStrategyProof.rmed_strategyproof_without_single_peaked_NEGATIVE

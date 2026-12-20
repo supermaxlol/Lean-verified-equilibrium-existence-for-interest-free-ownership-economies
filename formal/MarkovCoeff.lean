@@ -123,7 +123,7 @@ theorem Bm_bounds_without_upper_NEGATIVE :
       (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 +
         (fun _ : Fin 2 => c) 1) / 2) ≤ (1 / 4 : ℝ) * c) ∧
     ¬ Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 ≤
-        ∑ k : ℕ ∈ Finset.range (2 + 1), (1 / 4 : ℝ) ^ k := by
+        ∑ k ∈ Finset.range (2 + 1), (1 / 4 : ℝ) ^ k := by
   have hM : ∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
       (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2) := by
     intro _e f g hfg

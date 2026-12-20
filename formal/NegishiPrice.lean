@@ -121,9 +121,176 @@ theorem a3_equilibrium [Nonempty Hh] {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j
     exact this
   exact negishi_budget (hqeq h) (hu.1.1 h) hphi
 
+/-- Witness: one household, one state and one asset (all `Unit`),
+`θ = 1`, `K = 1`, `c = -10`, beliefs `π = 1`, returns `R = 1`, reserve
+income `y = 1`, weight `w = 1` and holdings `u = 1`. The planner
+objective at holdings `v` is `log (max (v + 1) (1 / 2)) + 10 * v - v ^ 2 / 2`,
+increasing on the feasible interval `[0, 1]`, so `u = 1` is a planner
+maximiser. `price_step` applied by name gives supporting prices `q`
+with reservation prices at most `q`, equality on the held issue and
+supply clearing; the reservation price is `1 / (1 + 1) = 1 / 2`, so
+`q () = 1 / 2`. -/
+theorem price_step_witness :
+    ∃ q : Unit → ℝ, (∀ j : Unit, 0 < q j) ∧
+      (∀ (h j : Unit), resvY ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (1 : ℝ)
+          ((fun _ : Unit => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) j ≤
+        q j) ∧
+      (∀ (h j : Unit), 0 < (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h j →
+        resvY ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (1 : ℝ)
+          ((fun _ : Unit => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) j =
+        q j) ∧
+      (∀ j : Unit, ∑ h : Unit, (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h j =
+        supplyC ((fun _ : Unit => (1 : ℝ)) j) ((fun _ : Unit => (1 : ℝ)) j)
+          ((fun _ : Unit => (-10 : ℝ)) j) (q j)) ∧
+      q () = 1 / 2 := by
+  have hF : ∀ v : Unit → Unit → ℝ,
+      F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩, v) =
+        Real.log (max (v () () + 1) (1 / 2)) -
+          (-10 * v () () + v () () ^ 2 / 2) := by
+    intro v
+    unfold F costs W
+    simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, mul_one]
+  have hmax : (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) ∈
+      argmax (F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)))
+        (fun _ : Pos Unit => {v : Unit → Unit → ℝ |
+          Feas (fun _ : Unit => (1 : ℝ)) v})
+        ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩ := by
+    refine ⟨⟨fun (_h : Unit) (_j : Unit) => zero_le_one, fun (_j : Unit) => by
+      simp only [Finset.univ_unique, Finset.sum_singleton, le_refl]⟩,
+      fun (v : Unit → Unit → ℝ) (hv : Feas (fun _ : Unit => (1 : ℝ)) v) => ?_⟩
+    have hv0 : (0 : ℝ) ≤ v () () := hv.1 () ()
+    have hv1 : v () () ≤ 1 := by
+      have h := hv.2 ()
+      simp only [Finset.univ_unique, Finset.sum_singleton] at h
+      exact h
+    have hFu := hF (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    change F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩,
+            fun (_ : Unit) (_ : Unit) => (1 : ℝ)) =
+        Real.log (max ((1 : ℝ) + 1) (1 / 2)) - (-10 * (1 : ℝ) + (1 : ℝ) ^ 2 / 2)
+      at hFu
+    rw [hF v, hFu, max_eq_left (by linarith : (1 / 2 : ℝ) ≤ v () () + 1),
+      max_eq_left (by norm_num : (1 / 2 : ℝ) ≤ (1 : ℝ) + 1)]
+    have hlog : Real.log (v () () + 1) ≤ Real.log (1 + (1 : ℝ)) :=
+      Real.log_le_log (by linarith) (by linarith)
+    nlinarith [mul_nonneg (sub_nonneg.2 hv1)
+      (show (0 : ℝ) ≤ 19 - v () () by linarith)]
+  obtain ⟨q, hq0, hqle, hqeq, hqcl⟩ := price_step (Sx := Unit) (J := Unit)
+    (Hh := Unit) (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (1 : ℝ))
+    (c := fun _ : Unit => (-10 : ℝ)) (fun _ : Unit => one_pos)
+    (fun _ : Unit => one_pos) (π := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Unit) => one_pos)
+    (R := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Unit) => zero_le_one)
+    (fun _ : Unit => ⟨(), one_pos⟩) (y := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos)
+    ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩ hmax
+  have hres : resvY (fun _ : Unit => (1 : ℝ))
+        (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (1 : ℝ) (1 : ℝ)
+        (fun _ : Unit => (1 : ℝ)) () = 1 / 2 := by
+    unfold resvY W
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+  have heq := hqeq () () one_pos
+  change resvY (fun _ : Unit => (1 : ℝ))
+      (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (1 : ℝ) (1 : ℝ)
+      (fun _ : Unit => (1 : ℝ)) () = q () at heq
+  rw [hres] at heq
+  exact ⟨q, hq0, hqle, hqeq, hqcl, heq.symm⟩
+
+/-- NEGATIVE: dropping the named hypothesis
+`hpay : ∀ j, ∃ s, 0 < R s j` in `price_step`, in the same
+one-household model as the witness (`θ = 1`, `K = 1`, `c = -10`,
+`π = 1`, `y = 1`, `w = 1`, `u = 1`, so `hθ`, `hK`, `hπ`, `hR` and `hy`
+are retained) but with returns `R = 0`. Holdings `u = 1` are still a
+planner maximiser (the objective is `log 1 + 10 * v - v ^ 2 / 2`,
+increasing on `[0, 1]`), but the reservation price is `0`, so no price
+`q () > 0` can equal it on the held issue, and the conclusion of
+`price_step` fails. -/
+theorem price_step_without_payoff_NEGATIVE :
+    (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) ∈
+      argmax (F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (fun _ : Unit => (1 : ℝ)))
+        (fun _ : Pos Unit => {v : Unit → Unit → ℝ |
+          Feas (fun _ : Unit => (1 : ℝ)) v})
+        ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩ ∧
+    ¬ ∃ q : Unit → ℝ, (∀ j : Unit, 0 < q j) ∧
+      (∀ (h j : Unit), 0 < (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h j →
+        resvY ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h)
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (1 : ℝ)
+          ((fun _ : Unit => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h) j =
+        q j) ∧
+      ∀ j : Unit, ∑ h : Unit, (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) h j =
+        supplyC ((fun _ : Unit => (1 : ℝ)) j) ((fun _ : Unit => (1 : ℝ)) j)
+          ((fun _ : Unit => (-10 : ℝ)) j) (q j) := by
+  have hF : ∀ v : Unit → Unit → ℝ,
+      F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩, v) =
+        Real.log (max ((0 : ℝ) + 1) (1 / 2)) -
+          (-10 * v () () + v () () ^ 2 / 2) := by
+    intro v
+    unfold F costs W
+    simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, mul_one,
+      zero_mul, zero_add]
+  have hmax : (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) ∈
+      argmax (F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (fun _ : Unit => (1 : ℝ)))
+        (fun _ : Pos Unit => {v : Unit → Unit → ℝ |
+          Feas (fun _ : Unit => (1 : ℝ)) v})
+        ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩ := by
+    refine ⟨⟨fun (_h : Unit) (_j : Unit) => zero_le_one, fun (_j : Unit) => by
+      simp only [Finset.univ_unique, Finset.sum_singleton, le_refl]⟩,
+      fun (v : Unit → Unit → ℝ) (hv : Feas (fun _ : Unit => (1 : ℝ)) v) => ?_⟩
+    have hv0 : (0 : ℝ) ≤ v () () := hv.1 () ()
+    have hv1 : v () () ≤ 1 := by
+      have h := hv.2 ()
+      simp only [Finset.univ_unique, Finset.sum_singleton] at h
+      exact h
+    have hFu := hF (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    change F (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (-10 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => one_pos⟩,
+            fun (_ : Unit) (_ : Unit) => (1 : ℝ)) =
+        Real.log (max ((0 : ℝ) + 1) (1 / 2)) - (-10 * (1 : ℝ) + (1 : ℝ) ^ 2 / 2)
+      at hFu
+    rw [hF v, hFu]
+    nlinarith [mul_nonneg (sub_nonneg.2 hv1)
+      (show (0 : ℝ) ≤ 19 - v () () by linarith)]
+  refine ⟨hmax, ?_⟩
+  rintro ⟨q, hq0, hqeq, _hqcl⟩
+  have hres : resvY (fun _ : Unit => (1 : ℝ))
+        (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (1 : ℝ) (1 : ℝ)
+        (fun _ : Unit => (1 : ℝ)) () = 0 := by
+    unfold resvY W
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+  have heq := hqeq () () one_pos
+  change resvY (fun _ : Unit => (1 : ℝ))
+      (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (1 : ℝ) (1 : ℝ)
+      (fun _ : Unit => (1 : ℝ)) () = q () at heq
+  rw [hres] at heq
+  have hq := hq0 ()
+  linarith
+
 end NegishiPrice
 
 end
 
 #print axioms NegishiPrice.price_step
 #print axioms NegishiPrice.a3_equilibrium
+#print axioms NegishiPrice.price_step_witness
+#print axioms NegishiPrice.price_step_without_payoff_NEGATIVE

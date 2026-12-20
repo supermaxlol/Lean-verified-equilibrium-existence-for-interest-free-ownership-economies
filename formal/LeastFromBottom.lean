@@ -229,6 +229,108 @@ theorem reacting_cycle :
 
 end react
 
+/-- Witness: one project and one household (`J = Hh = Unit`) with
+constant favourite `1 / 2` and weight `1`. `least_from_bottom`
+applied by name gives that the learning iterates from `0` rise
+and never overshoot any foreseen profile. -/
+theorem least_from_bottom_witness :
+    Monotone (fun n : ℕ =>
+      (learn (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[n] 0) ∧
+    ∀ τ' ∈ Fore (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ _ => (1 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ),
+      ∀ n : ℕ,
+        (learn (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ)
+          (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[n] 0 ≤ τ' := by
+  have hw : ∀ j k : Unit, 0 ≤ (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) j k :=
+    fun _ _ => zero_le_one
+  have hI : ∀ (j k : Unit) (τ : Unit → ℝ),
+      (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ) j k τ ∈
+        Icc (0 : ℝ) 1 :=
+    fun _ _ _ => ⟨by norm_num, by norm_num⟩
+  have hmono : ∀ (j k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
+      (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ) j k τ ≤
+        (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ) j k τ' :=
+    fun _ _ _ _ _ => le_rfl
+  have h := least_from_bottom hw hI hmono
+  exact ⟨h.1, h.2.1⟩
+
+/-- NEGATIVE: the same one-project, one-household model (weight
+`1` retained, so `hw` holds, and favourites in `[0, 1]`, so `hI`
+holds) with favourite `1 - min (max (τ ()) 0) 1`, dropping the
+named hypothesis `hmono` (favourites monotone in the
+anticipation) of `least_from_bottom`: learning from `0` jumps
+to `1` and back to `0`, so the iterates do not rise and the
+monotonicity conclusion fails. -/
+theorem least_from_bottom_without_monotone_NEGATIVE :
+    (∀ j k : Unit, 0 ≤ (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) j k) ∧
+    (∀ (j k : Unit) (τ : Unit → ℝ),
+      (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
+        Unit → Unit → (Unit → ℝ) → ℝ) j k τ ∈ Icc (0 : ℝ) 1) ∧
+    ¬ Monotone (fun n : ℕ =>
+      (learn (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
+          Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[n] 0) := by
+  have hrmed : ∀ t : Unit → ℝ, t () ∈ Icc (0 : ℝ) 1 →
+      rmed (fun _ => (1 : ℝ)) t = t () := by
+    intro t ht
+    have hw : ∀ k : Unit, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) k := fun _ => zero_le_one
+    have ht' : ∀ k : Unit, t k ∈ Icc (0 : ℝ) 1 := fun k => by
+      cases k
+      exact ht
+    refine le_antisymm (rmed_le hw ht' ht ?_) ?_
+    · unfold Low
+      simp
+    · have hl := rmed_low hw ht'
+      unfold Low at hl
+      by_contra hc
+      have hnot : ¬ t () ≤ rmed (fun _ => (1 : ℝ)) t := hc
+      simp [hnot] at hl
+      linarith
+  have e1 : (learn (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
+        Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[1] (0 : Unit → ℝ) =
+      fun _ => (1 : ℝ) := by
+    funext u
+    cases u
+    show rmed (fun _ => (1 : ℝ)) (fun _ => 1 - min (max (0 : ℝ) 0) 1) = 1
+    have hc : (1 : ℝ) - min (max (0 : ℝ) 0) 1 = 1 := by
+      rw [max_self, min_eq_left zero_le_one, sub_zero]
+    have ht : (fun _ => (1 : ℝ) - min (max (0 : ℝ) 0) 1) () ∈ Icc (0 : ℝ) 1 := by
+      show (1 : ℝ) - min (max (0 : ℝ) 0) 1 ∈ Icc (0 : ℝ) 1
+      rw [hc]
+      exact ⟨zero_le_one, le_rfl⟩
+    rw [hrmed _ ht]
+    exact hc
+  have e2 : (learn (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
+        Unit → Unit → (Unit → ℝ) → ℝ)
+        (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[2] (0 : Unit → ℝ) =
+      fun _ => (0 : ℝ) := by
+    rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply', e1]
+    funext u
+    cases u
+    show rmed (fun _ => (1 : ℝ)) (fun _ => 1 - min (max (1 : ℝ) 0) 1) = 0
+    have hc : (1 : ℝ) - min (max (1 : ℝ) 0) 1 = 0 := by
+      rw [max_eq_left zero_le_one, min_self]
+      norm_num
+    have ht : (fun _ => (1 : ℝ) - min (max (1 : ℝ) 0) 1) () ∈ Icc (0 : ℝ) 1 := by
+      show (1 : ℝ) - min (max (1 : ℝ) 0) 1 ∈ Icc (0 : ℝ) 1
+      rw [hc]
+      exact ⟨le_rfl, zero_le_one⟩
+    rw [hrmed _ ht]
+    exact hc
+  refine ⟨fun _ _ => zero_le_one, ?_, ?_⟩
+  · intro j k τ
+    show (1 : ℝ) - min (max (τ ()) 0) 1 ∈ Icc (0 : ℝ) 1
+    have h1 : (0 : ℝ) ≤ min (max (τ ()) 0) 1 :=
+      le_min (le_max_right _ _) zero_le_one
+    have h2 : min (max (τ ()) 0) 1 ≤ 1 := min_le_right _ _
+    exact ⟨by linarith, by linarith⟩
+  · intro hmono
+    have h := hmono (by norm_num : (1 : ℕ) ≤ 2) ()
+    rw [e1, e2] at h
+    norm_num at h
+
 end LeastFromBottom
 
 end
@@ -237,3 +339,5 @@ end
 #print axioms LeastFromBottom.rmed_cont
 #print axioms LeastFromBottom.least_from_bottom
 #print axioms LeastFromBottom.reacting_cycle
+#print axioms LeastFromBottom.least_from_bottom_witness
+#print axioms LeastFromBottom.least_from_bottom_without_monotone_NEGATIVE

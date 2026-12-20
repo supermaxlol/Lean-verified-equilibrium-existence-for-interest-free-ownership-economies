@@ -32,3 +32,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 746: log + finitely many shocks (746); general unbounded rewards OPEN.
 - Whatever the list does not cover stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PROVED, as in this note (the file header defers to the note for the label; no mismatch, no label change).
+`greedy_value_witness` applies `eps_exists` and `greedy_value` by name at `β = 1/2`, initial wealth `W₀ = 1` (`one`): some `ε` with `Small (1/2) ε` and a stationary policy valued in `Icc ε (1 - ε)` whose plan's discounted log utility converges to `V` at `one`.
+`greedy_without_positive_discount_NEGATIVE` drops the named hypothesis `hβ0 : 0 < β` in `greedy_value` (`β = 0`, `β < 1` retained) in the same model at `W₀ = 1`: no `κ ∈ Ioo 0 1` maximises the one-period reward `log κ`, since `(κ + 1)/2` does strictly better; the supremum at `κ = 1` is not attained.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).
