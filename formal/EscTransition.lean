@@ -159,7 +159,7 @@ theorem esc_transition_witness :
       triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) [⟨1, 0, true⟩]
         { init with recog := {1}, fin := {1}, paid := {1} }.paid := by decide
   exact ⟨{ init with recog := {1}, fin := {1}, paid := {1} }, ⟨0, 1, 7, 1⟩, h3,
-    by simp, hw, hf, hx, rfl, esc_transition hw h3 hf hx⟩
+    by simp, hw, hf, hx, rfl, by simpa using esc_transition hw h3 hf hx⟩
 
 /-- **NEGATIVE for `esc_transition`, dropping `hs`.** The same history,
 contract and payment. The record lists event 1 as paid. Nothing is final.
