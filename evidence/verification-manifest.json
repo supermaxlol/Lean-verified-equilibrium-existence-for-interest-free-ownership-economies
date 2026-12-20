@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1888,
-  "audited_endpoints": 16265,
+  "module_count": 1889,
+  "audited_endpoints": 16280,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -38028,6 +38028,32 @@
         "PowerEmpirical.governance_drop_NEGATIVE",
         "PowerEmpirical.witness_2040",
         "PowerEmpirical.viable_nextState2040"
+      ],
+      "lint_warnings": 0
+    },
+    "EndogenousLoopClosure": {
+      "stage": "LOOP",
+      "title": "ENDOGENOUS_LOOP_CLOSURE",
+      "source": "formal/EndogenousLoopClosure.lean",
+      "source_sha256": "7fb8a59685b41fe9c90ac395f3b5046aff09271597837a1166a484f8ce8851ff",
+      "audit_log": "evidence/axioms/EndogenousLoopClosure.txt",
+      "audit_log_sha256": "eda2f6c90ad3b56d21abac65cea844e15b085b77359fabc9faa4e5ab0f70cda6",
+      "audited_declarations": [
+        "EndogenousLoopClosure.successorShares_eq_saveStep",
+        "EndogenousLoopClosure.viable_subset_kernel",
+        "EndogenousLoopClosure.kernel_eq_viable",
+        "EndogenousLoopClosure.viable_recursive",
+        "EndogenousLoopClosure.idle_start_doomed_NEGATIVE",
+        "EndogenousLoopClosure.goodsClear_iff_settlement",
+        "EndogenousLoopClosure.datedPrice_clears_iff",
+        "EndogenousLoopClosure.ownership_law_econ",
+        "EndogenousLoopClosure.endogenous_loop_closes_PARTIAL",
+        "EndogenousLoopClosure.loop_econ_unique",
+        "EndogenousLoopClosure.loop_witness",
+        "EndogenousLoopClosure.loop_fails_without_price",
+        "EndogenousLoopClosure.loop_fails_without_settlement",
+        "EndogenousLoopClosure.loop_fails_without_funding",
+        "EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE"
       ],
       "lint_warnings": 0
     }

@@ -1,0 +1,17 @@
+'EndogenousLoopClosure.successorShares_eq_saveStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.viable_subset_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.kernel_eq_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.viable_recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.idle_start_doomed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.goodsClear_iff_settlement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.datedPrice_clears_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.ownership_law_econ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.endogenous_loop_closes_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_econ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_fails_without_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_fails_without_settlement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_fails_without_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
