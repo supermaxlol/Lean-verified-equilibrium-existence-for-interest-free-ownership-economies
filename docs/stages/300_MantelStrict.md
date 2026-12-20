@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 Same as stage 296: finitely many strictly positive, distinct, normalised price vectors `p k`, and
@@ -25,3 +25,5 @@ textbook-quality preferences.
 - Finite price sets only. The full Debreu 1974 statement (every continuous Walras function on an open price set) is not proved.
 - Utilities are strictly concave but not smooth (minimum of smooth pieces).
 - Net-trade formulation, `p · y ≤ 0`.
+
+Four tests: `mantel_strict_witness` constructs two goods, one price vector ![3/5, 4/5], excess demand ![4, -3] obeying Walras' law, satisfying every hypothesis, then applies `mantel_strict`. `mantel_strict_NEGATIVE` drops the named Walras hypothesis `hW` in the same model: excess demand ![1, 0] has value 3/5 at the price, and no utilities and budget-balanced net trades can aggregate to it, so the conclusion fails. Composition: the module is Mathlib-only and does not import stage 296, so composition with earlier stages remains OPEN; inside the module `mantel_strict` uses `afriat_strict`. Hollow: the utilities and trades are constructed, not supplied. No statement changed.

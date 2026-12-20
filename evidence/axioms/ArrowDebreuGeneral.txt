@@ -10,3 +10,5 @@
 'ArrowDebreu.Economy.efficient_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArrowDebreu.Economy.dividends_exhaust_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArrowDebreu.Economy.dividend_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.witness_competitive_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.competitive_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

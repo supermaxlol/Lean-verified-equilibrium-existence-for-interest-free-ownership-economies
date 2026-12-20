@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 / Mathlib + `GEOverlap`, 12 audited declarations, all
+Lean 4.35 / Mathlib + `GEOverlap`, 14 audited declarations, plus the `witnessEconomy` definition, all
 `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-242 and
 stage-257 sources and the generic part of stage 260 are inlined.
 
@@ -40,3 +40,16 @@ Limits: exact equality of supply and demand is not proved (it would need free di
 production, which a compact production set excludes). The final theorems assume
 semi-strict quasi-concavity and non-satiation in addition to the stage-260 hypotheses.
 Production sets are compact. Finite goods.
+
+Four tests (fix brief section 1). Witness:
+`ArrowDebreu.Economy.witness_competitive_equilibrium` applies the
+headline to the concrete two-household, two-firm, two-good economy
+`witnessEconomy`, checking every structure field and the extra
+hypotheses `hss` and `hns` for its linear tastes. NEGATIVE:
+`ArrowDebreu.Economy.competitive_equilibrium_NEGATIVE` drops the named
+field `Y_compact` with every firm's production set `Set.univ`, still
+convex and containing inaction; profit is then unbounded at any simplex
+price and no plan maximises it. Composition: the headline imports and
+uses `MaximumTheorem` and `SetValuedGND`, and is proved through
+`equilibrium_unbounded` and `budget_binds` inside the file. Hollow: the
+price, plans and optimal bundles are derived, not supplied.

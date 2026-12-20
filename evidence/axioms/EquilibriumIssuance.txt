@@ -9,3 +9,5 @@
 'EquilibriumIssuance.eqRate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumIssuance.equal_issuance_equilibrium_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumIssuance.pro_rata_equilibrium_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumIssuance.witness_equal_issuance_equilibrium_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumIssuance.equal_issuance_equilibrium_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

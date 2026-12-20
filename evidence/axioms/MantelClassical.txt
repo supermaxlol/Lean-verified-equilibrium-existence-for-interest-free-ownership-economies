@@ -7,3 +7,5 @@
 'Mantel.cutil_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mantel.cutil_quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mantel.consumption_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mantel.util_quasiconcave_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mantel.util_quasiconcave_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

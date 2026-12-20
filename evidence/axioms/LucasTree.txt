@@ -4,3 +4,5 @@
 'LucasTree.tree_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LucasTree.tree_bellman_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LucasTree.tree_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LucasTree.tree_bellman_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LucasTree.tree_bellman_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

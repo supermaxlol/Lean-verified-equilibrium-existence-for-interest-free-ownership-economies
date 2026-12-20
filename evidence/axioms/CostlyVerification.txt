@@ -9,3 +9,5 @@
 'CostlyVerification.riskless_qard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostlyVerification.collateral_qard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostlyVerification.collateral_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyVerification.townsend_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyVerification.townsend_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

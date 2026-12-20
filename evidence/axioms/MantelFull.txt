@@ -10,3 +10,5 @@
 'MantelFull.u_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFull.u_quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFull.mantel_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFull.mantel_full_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFull.mantel_full_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

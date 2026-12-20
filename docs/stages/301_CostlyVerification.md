@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 A borrower needs `I` from a lender. Output `y s ≥ 0` depends on a finite state `s` that only the
@@ -35,3 +35,5 @@ So qard (interest-free loan) works exactly for covered lending: collateralised l
 - Dominance is stated for the lender's payoff and the verification set. That the face can then be lowered to hand surplus back to the borrower needs a continuity step not formalised here.
 - The lender's outside option is cash. If the outside option is an ownership claim with positive expected return, the break-even target rises above `I`; the same proofs apply with `I` replaced by that target, but the "no time premium" reading then needs care.
 - No pooling across borrowers. Diversification (many independent borrowers) can lower the required premium but not to zero when defaults are correlated.
+
+Four tests: `townsend_witness` constructs two equally likely states, output ![1, 4], verification cost 1, and the truth-telling contract paying ![1, 2] verified only in the low state, satisfying every hypothesis, then applies `townsend`. `townsend_NEGATIVE` drops the named truth-telling hypothesis `hIC` in the same model: the contract instead pays ![1, 1/2], the borrower gains by misreporting, and its low-state payment 1 exceeds the dominating debt payment 1/2, so the conclusion fails. Composition: the module is Mathlib-only and imports no earlier stage, so composition with earlier stages remains OPEN; inside the module `townsend` uses `ic_debt_form`, `debt_dominates` and `lnet_mono`. Hollow: debt dominance is derived from truth-telling and limited liability, not supplied. No statement changed.

@@ -5,3 +5,5 @@
 'MantelFinite.afriat_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFinite.dot_mdir' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFinite.mantel_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFinite.mantel_finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFinite.mantel_finite_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 17 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 The stage 301 model is unchanged: finite states, output `y s ≥ 0` seen only by the borrower, verification at cost `c`, truth-telling and limited liability. Stage 301's eleven results are re-proved in this file. The new results are listed below.
@@ -24,3 +24,5 @@ The difference is a real resource cost, `c · P(no default)` per contract agains
 - Same as stage 301: deterministic audits, one period, risk-neutral, finite states.
 - Profit sharing is modelled as a linear share `θ y`. Non-linear sharing rules are covered by the general truth-telling result `ic_debt_form` but not stated separately.
 - No moral hazard in effort. Debt and equity also differ in effort incentives, which this model leaves out.
+
+Four tests: `profit_share_audits_witness` constructs two states with output ![1, 4], profit share 1/2 paying ![1/2, 2], verified only in the low state, satisfying every hypothesis, then applies `profit_share_audits`. `profit_share_audits_NEGATIVE` drops the named truth-telling hypothesis `hIC` in the same model: with nothing verified the borrower gains by reporting the low state, and that low state is below the top output yet unverified, so the conclusion fails. Composition: stage 301 is re-proved inline, not imported, so composition with earlier stages remains OPEN; inside the module `profit_share_audits` uses `ic_debt_form`. Hollow: the audit requirement is derived from truth-telling, not supplied. No statement changed.

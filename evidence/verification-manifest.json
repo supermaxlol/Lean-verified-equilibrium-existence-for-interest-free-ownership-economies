@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16354,
+  "audited_endpoints": 16439,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -1867,9 +1867,9 @@
       "stage": 253,
       "title": "EQUILIBRIUM_ISSUANCE",
       "source": "formal/EquilibriumIssuance.lean",
-      "source_sha256": "a3e1010d92deacd9c67e8e02a3d5dfc15cb513b9fbbbcbfea0cd1ec981714dd4",
+      "source_sha256": "21737d234e1508a2408a87e5ec8306935e739720d25c6c6294f36abece00c025",
       "audit_log": "evidence/axioms/EquilibriumIssuance.txt",
-      "audit_log_sha256": "41b05cd1a8ae01cfda3209665ac609a823b08cc6d360567d2498bab11c236983",
+      "audit_log_sha256": "0cecc3d7493ccf5da79a0f5e00db8a83c25a666b53db7eb024105eb278df12cc",
       "audited_declarations": [
         "EquilibriumIssuance.saver_optimal",
         "EquilibriumIssuance.equilibrium_price",
@@ -1881,7 +1881,9 @@
         "EquilibriumIssuance.eqRate_lt_one",
         "EquilibriumIssuance.eqRate_nonneg",
         "EquilibriumIssuance.equal_issuance_equilibrium_converges",
-        "EquilibriumIssuance.pro_rata_equilibrium_preserves"
+        "EquilibriumIssuance.pro_rata_equilibrium_preserves",
+        "EquilibriumIssuance.witness_equal_issuance_equilibrium_converges",
+        "EquilibriumIssuance.equal_issuance_equilibrium_converges_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -1889,13 +1891,15 @@
       "stage": 254,
       "title": "CONVEX_VALUED_PRODUCTION",
       "source": "formal/ConvexValuedProduction.lean",
-      "source_sha256": "6c0699b61ec11064c1f305436369c813dfac0c8ef44875928d87600c20275e80",
+      "source_sha256": "390223b861a6e2e9fbc76ab64786aa135d12797f167d4d7bc25bd543c7363f87",
       "audit_log": "evidence/axioms/ConvexValuedProduction.txt",
-      "audit_log_sha256": "650c017f3eaa9571ed57dc20f6ade65261c771973fc13758f2278eb8727f96d5",
+      "audit_log_sha256": "f242e29d5fb1d4413b07770661c6e5b9aad771ebc1a35921374ea3655eb3108e",
       "audited_declarations": [
         "SetValuedGND.setValued_gnd",
         "CorrProductionEconomy.net_closed",
-        "CorrProductionEconomy.equilibrium_exists"
+        "CorrProductionEconomy.equilibrium_exists",
+        "CorrProductionEconomy.witness_equilibrium_exists",
+        "CorrProductionEconomy.equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -1923,15 +1927,17 @@
       "stage": 256,
       "title": "DEBREU_DECOMPOSITION",
       "source": "formal/DebreuDecomposition.lean",
-      "source_sha256": "c7c7c1dd823bb150cbcf64f2a79a01ba3676c217a612d9546646dbb1323a684a",
+      "source_sha256": "778d3b036b46e55379bcf08d3f0887f6f1bce592fd08aaf336b2403adc2131a5",
       "audit_log": "evidence/axioms/DebreuDecomposition.txt",
-      "audit_log_sha256": "05807c4cff9d175a7cdd7b9f7669071706359c9a21583585fe9e09fa66908375",
+      "audit_log_sha256": "db50f9b14d9ad13b84fc205ea95022e939714cbb3b58f2ed10a6083bda25b58e",
       "audited_declarations": [
         "DebreuDecomposition.nsq_pos",
         "DebreuDecomposition.proj_walras",
         "DebreuDecomposition.decomposition",
         "DebreuDecomposition.exists_positive_coeff",
-        "DebreuDecomposition.positive_decomposition"
+        "DebreuDecomposition.positive_decomposition",
+        "DebreuDecomposition.witness_positive_decomposition",
+        "DebreuDecomposition.positive_decomposition_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -1965,9 +1971,9 @@
       "stage": 258,
       "title": "BELLMAN_CONTRACTION",
       "source": "formal/BellmanContraction.lean",
-      "source_sha256": "e32f8a31105c776c9ded585f5e85040bc7a346c1dfb45f7b80bc411af1e6b236",
+      "source_sha256": "fede680dc75caff5d60a102f389284b636948e7555dc35dcbef2d650f886e49e",
       "audit_log": "evidence/axioms/BellmanContraction.txt",
-      "audit_log_sha256": "515b5a7d208dc6db075174ddad9c9c1bd5600186ecb893f7b42c99907b186db5",
+      "audit_log_sha256": "cc2c714d8aaa8ca69c2407e754b524be69daca8d7efc4cc6a4ab31397f0a19e9",
       "audited_declarations": [
         "BellmanContraction.blackwell",
         "BellmanContraction.blackwell_fixed_point",
@@ -1977,7 +1983,9 @@
         "BellmanContraction.log_split",
         "BellmanContraction.saver_gap",
         "BellmanContraction.saver_bellman_le",
-        "BellmanContraction.saver_bellman_eq"
+        "BellmanContraction.saver_bellman_eq",
+        "BellmanContraction.witness_mdp_bellman",
+        "BellmanContraction.mdp_bellman_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2005,9 +2013,9 @@
       "stage": 260,
       "title": "ARROW_DEBREU_CAPSTONE",
       "source": "formal/ArrowDebreuCapstone.lean",
-      "source_sha256": "ad21ab8a624241bf5e319f49025263896d2430a79bd8c789cb74a2889d993055",
+      "source_sha256": "3a74242bd725da72dddefb08257748102f2e5fce264cf8b6b9e887f9c1b662b8",
       "audit_log": "evidence/axioms/ArrowDebreuCapstone.txt",
-      "audit_log_sha256": "f4639254731c2728b44ca274acafb8095fd84bc0492d384ff0e70147b0d31f4e",
+      "audit_log_sha256": "3cf8798ff07efbaf6985a9e17c86c698c00fa28c56b4ad572909b8a13cc66729",
       "audited_declarations": [
         "ArrowDebreu.retr_continuous",
         "ArrowDebreu.profit_continuous",
@@ -2015,7 +2023,9 @@
         "ArrowDebreu.Economy.dem_closed",
         "ArrowDebreu.Economy.N_closed",
         "ArrowDebreu.Economy.N_walras",
-        "ArrowDebreu.Economy.equilibrium_exists"
+        "ArrowDebreu.Economy.equilibrium_exists",
+        "ArrowDebreu.Economy.witness_equilibrium_exists",
+        "ArrowDebreu.Economy.equilibrium_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2023,9 +2033,9 @@
       "stage": 261,
       "title": "ARROW_DEBREU_GENERAL",
       "source": "formal/ArrowDebreuGeneral.lean",
-      "source_sha256": "d533969a84fbcf3f23aeee9efca8f57aa813997296038cd03a65a11fd554d98f",
+      "source_sha256": "253624855f40ee8d8921a838f8f02658541c75a1bdd0e905ca89e40104a7ce35",
       "audit_log": "evidence/axioms/ArrowDebreuGeneral.txt",
-      "audit_log_sha256": "d526063f18e226e5ff66723beca4f67e2713fb248bbd1398d3c36cb22b87481e",
+      "audit_log_sha256": "f896df31f90abbf97a7287462ab04c45e6085d1f9fa89a733c28e7fc89595b7a",
       "audited_declarations": [
         "ArrowDebreu.semistrict_of_concave",
         "ArrowDebreu.budget_binds",
@@ -2038,7 +2048,9 @@
         "ArrowDebreu.Economy.first_welfare",
         "ArrowDebreu.Economy.efficient_equilibrium",
         "ArrowDebreu.Economy.dividends_exhaust_profit",
-        "ArrowDebreu.Economy.dividend_nonneg"
+        "ArrowDebreu.Economy.dividend_nonneg",
+        "ArrowDebreu.Economy.witness_competitive_equilibrium",
+        "ArrowDebreu.Economy.competitive_equilibrium_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -2047,9 +2059,9 @@
       "stage": 262,
       "title": "MANTEL_RATIONALIZABLE",
       "source": "formal/MantelRationalizable.lean",
-      "source_sha256": "1abe9007dc99c0c5f332210fe4a2c78346227d05ec31de8a8036dad498ca3fb3",
+      "source_sha256": "7924ae4d8b8e17ab60116a8fb1e1e0e683702e35dda9045ca9c6dd145cddc944",
       "audit_log": "evidence/axioms/MantelRationalizable.txt",
-      "audit_log_sha256": "25b88e30de5aaff7182b411b555cb795d7b4c0de9ff3b86f56c6cbfd3c8259f6",
+      "audit_log_sha256": "41eec90ea82ccab57866c7fbe06be3cdbb925af96c1234526f331284a0014ec3",
       "audited_declarations": [
         "Mantel.rp_level",
         "Mantel.exists_higher",
@@ -2057,7 +2069,9 @@
         "Mantel.util_le",
         "Mantel.util_lt",
         "Mantel.decompose_rational",
-        "Mantel.mantel_rationalizable"
+        "Mantel.mantel_rationalizable",
+        "Mantel.witness_mantel_rationalizable",
+        "Mantel.mantel_rationalizable_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2065,9 +2079,9 @@
       "stage": 263,
       "title": "INFINITE_HORIZON_ISSUANCE",
       "source": "formal/InfiniteHorizonIssuance.lean",
-      "source_sha256": "e5bbed3a0fa6bf931c36559f5ae53c4b68567a04ac8c386913e27d88209176e9",
+      "source_sha256": "b36bcfa3178d5dff7edb3a3ad616fc6b6af119f176f938ccdbb036dee9ebea76",
       "audit_log": "evidence/axioms/InfiniteHorizonIssuance.txt",
-      "audit_log_sha256": "cf43d1c968d053070bd82ca084f4636ba236e733d4c72df0d0a4428d43de419f",
+      "audit_log_sha256": "bd6d4f3a20d47755cdaa37be1516a8a7b94f9afdbe978ef01f6aaa7f8ed8f33a",
       "audited_declarations": [
         "InfiniteHorizonIssuance.clearing_cap",
         "InfiniteHorizonIssuance.cap_clears",
@@ -2075,7 +2089,9 @@
         "InfiniteHorizonIssuance.trade_preserves_share",
         "InfiniteHorizonIssuance.consumption_share",
         "InfiniteHorizonIssuance.share_converges",
-        "InfiniteHorizonIssuance.pro_rata_preserves"
+        "InfiniteHorizonIssuance.pro_rata_preserves",
+        "InfiniteHorizonIssuance.witness_share_converges",
+        "InfiniteHorizonIssuance.share_converges_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2083,15 +2099,17 @@
       "stage": 264,
       "title": "SAVER_OPTIMALITY",
       "source": "formal/SaverOptimality.lean",
-      "source_sha256": "5fa49aaa871d801778f535e07f09f812dcbe2398b550190d253cf9d2139765f1",
+      "source_sha256": "876581b742eea829fa0fe7546b417d61bdaeb9eeace5499f82085942ae3bbecd",
       "audit_log": "evidence/axioms/SaverOptimality.txt",
-      "audit_log_sha256": "af890046429ee3a5864ebbe6045af797fdfaa4a85832d318f6347a195dfd69e1",
+      "audit_log_sha256": "b5a331122f844595ff85e3af4230b66cdcb123ad4790db7364177dede97a713f",
       "audited_declarations": [
         "SaverOptimality.truncated_le",
         "SaverOptimality.truncated_eq",
         "SaverOptimality.rule_tail",
         "SaverOptimality.rule_value",
-        "SaverOptimality.rule_optimal"
+        "SaverOptimality.rule_optimal",
+        "SaverOptimality.witness_rule_optimal",
+        "SaverOptimality.rule_optimal_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2099,14 +2117,16 @@
       "stage": 265,
       "title": "EQUILIBRIUM_CORE",
       "source": "formal/EquilibriumCore.lean",
-      "source_sha256": "ae16314357f70e3de4587a0d9ef9fc0e7515df1cf9893338a033da61ccaa9111",
+      "source_sha256": "5db115f50e39c06c1f5e06f3323d9c5d425eb39bde411d3d4a14df5a700607e7",
       "audit_log": "evidence/axioms/EquilibriumCore.txt",
-      "audit_log_sha256": "efefe56838a5c078fa45a339fd543f60917590e3f847a3d7aa45dbec80b9864c",
+      "audit_log_sha256": "f0bf9f166351318838aa6359315b2fc048c254398c00a0ff1814ceb3e2c28fbd",
       "audited_declarations": [
         "EquilibriumCore.cost_strict",
         "EquilibriumCore.cost_weak",
         "EquilibriumCore.not_blocked",
-        "EquilibriumCore.pareto_efficient"
+        "EquilibriumCore.pareto_efficient",
+        "EquilibriumCore.witness_not_blocked",
+        "EquilibriumCore.not_blocked_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2233,11 +2253,13 @@
       "stage": 273,
       "title": "OWNERSHIP_UNIQUE",
       "source": "formal/OwnershipUnique.lean",
-      "source_sha256": "863795a6fe706470b4001886e39853e2a8e3f1dc7803480540fbc2129625d094",
+      "source_sha256": "aaad572507eaf0c9eb8ae29aecc8b4d374224dba02517f4eaa00c2c838769cd4",
       "audit_log": "evidence/axioms/OwnershipUnique.txt",
-      "audit_log_sha256": "56fd5521613e7a0ebda94428477a40b7da1bbf45acf874fdaf2a94c9118db6c8",
+      "audit_log_sha256": "90e17468e7b0f1f4057fe33dd5f2f122d43da1cbb3c13d20c58d3071805450f3",
       "audited_declarations": [
-        "OwnershipUnique.optimal_is_share"
+        "OwnershipUnique.optimal_is_share",
+        "OwnershipUnique.witness_optimal_is_share",
+        "OwnershipUnique.optimal_is_share_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2245,16 +2267,18 @@
       "stage": 274,
       "title": "POWER_UTILITY",
       "source": "formal/PowerUtility.lean",
-      "source_sha256": "765fc79cb3334fd45da7ac611d3929163a8a8d95c9eba137101cf6a7e2c66f07",
+      "source_sha256": "6ec3ce30eb58209ac7c1b90ff82dca979dcc4f66023bebc19d56b91ae1dddae3",
       "audit_log": "evidence/axioms/PowerUtility.txt",
-      "audit_log_sha256": "2ff4aff6c3a0adf98033d92c57fdc2c5dae758bce0c978d308192919fcd3e68a",
+      "audit_log_sha256": "61c69d168bbbb75399b71d0cbd2e9f7d6caa9a88ba22e51255f538a6c63594ac",
       "audited_declarations": [
         "PowerUtility.inv_supergradient",
         "PowerUtility.inv_strict_supergradient",
         "PowerUtility.inv_homogeneous",
         "PowerUtility.sqrt_supergradient",
         "PowerUtility.sqrt_homogeneous",
-        "PowerUtility.crra2_ownership_equilibrium"
+        "PowerUtility.crra2_ownership_equilibrium",
+        "PowerUtility.witness_crra2_ownership_equilibrium",
+        "PowerUtility.crra2_ownership_equilibrium_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2262,11 +2286,13 @@
       "stage": 275,
       "title": "EFFICIENT_IS_OWNERSHIP",
       "source": "formal/EfficientIsOwnership.lean",
-      "source_sha256": "9d960066880326bdc9123b5e8131f072bb8ea333c148125b685f9c1a80bfef19",
+      "source_sha256": "08e7ccd6e36155b8f83858e12c588d895f6e2300eaaa65c2987955f822044f34",
       "audit_log": "evidence/axioms/EfficientIsOwnership.txt",
-      "audit_log_sha256": "78d64e7aff031b40935512a82d4d69f30b2950908967c12b3322bbb55b8bf904",
+      "audit_log_sha256": "4fb5d04d2617896e368916614c4d24b00a13094ba8120eec971bb0e71740a1f8",
       "audited_declarations": [
-        "EfficientIsOwnership.efficient_is_ownership"
+        "EfficientIsOwnership.efficient_is_ownership",
+        "EfficientIsOwnership.witness_efficient_is_ownership",
+        "EfficientIsOwnership.efficient_is_ownership_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2274,12 +2300,14 @@
       "stage": 276,
       "title": "PRICE_UNIQUENESS",
       "source": "formal/PriceUniqueness.lean",
-      "source_sha256": "2180d8581ed9c5e9735fd0ea408f125252eb8a1efe026e54b8c7ad3bdba2df4f",
+      "source_sha256": "e87a8568ad4627a8a0c1551e49e0aac21e24a8e2f9cd82cc432cb25c5282ad9e",
       "audit_log": "evidence/axioms/PriceUniqueness.txt",
-      "audit_log_sha256": "c671ba4e058d56147962cc6360e163e0473276645f374217af9cae942988ee65",
+      "audit_log_sha256": "6e4a066047cba12591da6437929ba3df6d66eb4811eda0cd26835ffe13735c9b",
       "audited_declarations": [
         "PriceUniqueness.foc",
-        "PriceUniqueness.price_proportional"
+        "PriceUniqueness.price_proportional",
+        "PriceUniqueness.witness_price_proportional",
+        "PriceUniqueness.price_proportional_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2287,12 +2315,14 @@
       "stage": 277,
       "title": "SAVER_OPTIMALITY_ALL",
       "source": "formal/SaverOptimalityAll.lean",
-      "source_sha256": "d098b20aa75fa1b4826cdcc5cfd3cd7191055ef66474b035ebb333433e0d4b40",
+      "source_sha256": "311ece34c6f241283195d296a0e1d2051610ae0ed45890884c05b08aa65d3956",
       "audit_log": "evidence/axioms/SaverOptimalityAll.txt",
-      "audit_log_sha256": "40c46304b99b83b685dc80ab5a6fb46924b2f7a317da3132837248e293ede96c",
+      "audit_log_sha256": "dcaf1bd0745df65626d4d50ec6a9dc2781fe3f0179a42737380dbf8a85475a95",
       "audited_declarations": [
         "SaverOptimalityAll.step_bound",
-        "SaverOptimalityAll.rule_optimal_all"
+        "SaverOptimalityAll.rule_optimal_all",
+        "SaverOptimalityAll.witness_rule_optimal_all",
+        "SaverOptimalityAll.rule_optimal_all_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2300,11 +2330,13 @@
       "stage": 278,
       "title": "EXACT_CLEARING",
       "source": "formal/ExactClearing.lean",
-      "source_sha256": "162afb5cb3e9030d87d1dc6087f4d94599760243271ee23ed542d04b69cebd1e",
+      "source_sha256": "0435bbcfb233279e97e6936941b0251ba8488226d640627afa6a7456a10c6629",
       "audit_log": "evidence/axioms/ExactClearing.txt",
-      "audit_log_sha256": "039040423d3fae9054a52ebb7c733e94b06f110980fdb6b40d4a27dfdb62902e",
+      "audit_log_sha256": "d64704414e9306533c128517941040c21ee5bcc2c9a092375c5d84e48ee1a41d",
       "audited_declarations": [
-        "ArrowDebreu.Economy.exact_equilibrium"
+        "ArrowDebreu.Economy.exact_equilibrium",
+        "ArrowDebreu.Economy.witness_exact_equilibrium",
+        "ArrowDebreu.Economy.exact_equilibrium_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2312,9 +2344,9 @@
       "stage": 279,
       "title": "GENERAL_CRRA",
       "source": "formal/GeneralCRRA.lean",
-      "source_sha256": "1f0fc336bbb3467899f5c1404ffa4cb0103ccbf21190bd7171cb425f31902664",
+      "source_sha256": "0077b9b57373e3196ec038ba15cd1eec542671c728e082055e4eae1a54052832",
       "audit_log": "evidence/axioms/GeneralCRRA.txt",
-      "audit_log_sha256": "358aa729b8bf1be9ad04331ded8a20bcba4a8cc7cd84cd8333b9263a6ec12ab0",
+      "audit_log_sha256": "341c6cda3b09a27db07423e997e6dbc771642bcdb153643023245eee56f63a7d",
       "audited_declarations": [
         "GeneralCRRA.bernoulli_neg",
         "GeneralCRRA.bernoulli_neg_strict",
@@ -2322,7 +2354,9 @@
         "GeneralCRRA.crra_supergradient",
         "GeneralCRRA.crra_strict_supergradient",
         "GeneralCRRA.crra_homogeneous",
-        "GeneralCRRA.crra_ownership_equilibrium"
+        "GeneralCRRA.crra_ownership_equilibrium",
+        "GeneralCRRA.witness_crra_ownership_equilibrium",
+        "GeneralCRRA.crra_ownership_equilibrium_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2330,11 +2364,13 @@
       "stage": 280,
       "title": "EQUILIBRIUM_IS_OWNERSHIP",
       "source": "formal/EquilibriumIsOwnership.lean",
-      "source_sha256": "fde7a852639df01a947bb1cf3efa36a2f1a120447c7392bceaaed1671f1f42ed",
+      "source_sha256": "9e0c90d3d7c19c40af29cd2bc704a076d9fe99d1aadb95efd51f7fcc3779fb91",
       "audit_log": "evidence/axioms/EquilibriumIsOwnership.txt",
-      "audit_log_sha256": "dd02a74c092cef05434bb2f58dab89f0db0c2de91793b6df018950bc84da176a",
+      "audit_log_sha256": "54d6077c339c11c02bacd3be32498bf247ce51e5d33c22ea5080c13eef9539ef",
       "audited_declarations": [
-        "EquilibriumIsOwnership.equilibrium_is_ownership"
+        "EquilibriumIsOwnership.equilibrium_is_ownership",
+        "EquilibriumIsOwnership.witness_equilibrium_is_ownership",
+        "EquilibriumIsOwnership.equilibrium_is_ownership_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2342,13 +2378,15 @@
       "stage": 281,
       "title": "CRRA_UNIQUE",
       "source": "formal/CRRAUnique.lean",
-      "source_sha256": "98ae27b6cbc38f220625317c734a423d048616792542015084f4cdef66786d87",
+      "source_sha256": "d6f5ed77128b3d4b975687f7c773ab814d83bf92f2584181b6f5ccb0d0155f1d",
       "audit_log": "evidence/axioms/CRRAUnique.txt",
-      "audit_log_sha256": "a5b391c2a4f15c5a0c88adddd43c4b18aeff8f3d0c50509ddb2e466b8014979a",
+      "audit_log_sha256": "192c17f14970b789c73ee2574712d548e90003c5f234a2f3025a7b5e1ea8d1a2",
       "audited_declarations": [
         "CRRAUnique.bernoulli_pos_strict",
         "CRRAUnique.crra_strict_supergradient_all",
-        "CRRAUnique.crra_equilibrium_is_ownership"
+        "CRRAUnique.crra_equilibrium_is_ownership",
+        "CRRAUnique.witness_crra_equilibrium_is_ownership",
+        "CRRAUnique.crra_equilibrium_is_ownership_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2356,15 +2394,17 @@
       "stage": 282,
       "title": "HETEROGENEOUS_SHARING",
       "source": "formal/HeterogeneousSharing.lean",
-      "source_sha256": "756134de1297b7f46462c854da075cb742044a164c339254fb45d0c12b5a0ccd",
+      "source_sha256": "858504c34752c6b9be173a89910ca46615444d2e27b3a0c928ba6787961c3926",
       "audit_log": "evidence/axioms/HeterogeneousSharing.txt",
-      "audit_log_sha256": "7d2d84ec5a7551777540c209f04c83ac8ca6ecd4cca9971263f7bc478b635427",
+      "audit_log_sha256": "277402443ac5890c8beaeb5b1aef5a410360a167a994c62679eb63cf2ffab9c3",
       "audited_declarations": [
         "HeterogeneousSharing.hara_optimal",
         "HeterogeneousSharing.hara_clears",
         "HeterogeneousSharing.linear_rule",
         "HeterogeneousSharing.side_payments_cancel",
-        "HeterogeneousSharing.ownership_fails_heterogeneous"
+        "HeterogeneousSharing.ownership_fails_heterogeneous",
+        "HeterogeneousSharing.witness_ownership_fails_heterogeneous",
+        "HeterogeneousSharing.ownership_fails_heterogeneous_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2421,16 +2461,18 @@
       "stage": 286,
       "title": "LUCAS_TREE_OWNERSHIP",
       "source": "formal/LucasTree.lean",
-      "source_sha256": "f46f284337de5f1f505f752e7af781317a12b049a11ae1550e595e4ca55c5a8e",
+      "source_sha256": "7c39188968106f8f6e05028f1b7d61bddbc255db39df8093fad8c47210437b9f",
       "audit_log": "evidence/axioms/LucasTree.txt",
-      "audit_log_sha256": "3a5c34bbbb1de3471b62f27732283efa7d2571d0c5915b5ee022df6b94e1a98f",
+      "audit_log_sha256": "c007366f9f1bbbcac36a3b4394a5c81a4ae01f35f1fb8b9d64675994f39c5dee",
       "audited_declarations": [
         "LucasTree.tree_price_euler",
         "LucasTree.hold_bellman",
         "LucasTree.hold_bellman_eq",
         "LucasTree.tree_bellman",
         "LucasTree.tree_bellman_eq",
-        "LucasTree.tree_clears"
+        "LucasTree.tree_clears",
+        "LucasTree.tree_bellman_witness",
+        "LucasTree.tree_bellman_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2438,9 +2480,9 @@
       "stage": 287,
       "title": "MANTEL_CLASSICAL_PROPERTIES",
       "source": "formal/MantelClassical.lean",
-      "source_sha256": "94c88bbdf815592185d341436358ecee578e97933f67417150c317831c3706d7",
+      "source_sha256": "4cf4d9a92707ee665e2bfd767825f670ee2a0d386a81443d0b4b307fc8c3746c",
       "audit_log": "evidence/axioms/MantelClassical.txt",
-      "audit_log_sha256": "98b69c5375258783aee6814293510c0a9d96d30c3cdcba4331921af29655457a",
+      "audit_log_sha256": "597497a528b9bed9cd3c27d6bd49677dc328b7eaf922ab288d34420fb48cf7a6",
       "audited_declarations": [
         "Mantel.level_nonneg",
         "Mantel.afford_anti",
@@ -2450,7 +2492,9 @@
         "Mantel.util_nonpos",
         "Mantel.cutil_monotone",
         "Mantel.cutil_quasiconcave",
-        "Mantel.consumption_convex"
+        "Mantel.consumption_convex",
+        "Mantel.util_quasiconcave_witness",
+        "Mantel.util_quasiconcave_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2458,15 +2502,17 @@
       "stage": 288,
       "title": "BOUNDARY_ALLOCATIONS",
       "source": "formal/BoundaryInterior.lean",
-      "source_sha256": "d2977ba1fa33d18cbd98b28ac0dc89a8a75f3cfb71970fe06f7b3b868428cec2",
+      "source_sha256": "ccc86d3f2c6513bbab16766816dcdf5df837b52ace49c4b65c4dd50f96b03ce5",
       "audit_log": "evidence/axioms/BoundaryInterior.txt",
-      "audit_log_sha256": "bac304127f999898569a108cf5d5e1db0a1af9ac07704fae9203893ccb7fadcd",
+      "audit_log_sha256": "2cd9094a3466704134eac2a0f19daf96802940889d8a44185cbcd682ffc64a8e",
       "audited_declarations": [
         "BoundaryInterior.boundary_improvable",
         "BoundaryInterior.optimum_interior",
         "BoundaryInterior.sqrt_inada",
         "BoundaryInterior.sqrt_lip",
-        "BoundaryInterior.sqrt_optimum_interior"
+        "BoundaryInterior.sqrt_optimum_interior",
+        "BoundaryInterior.optimum_interior_witness",
+        "BoundaryInterior.optimum_interior_NEGATIVE_without_hinada"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2474,9 +2520,9 @@
       "stage": 289,
       "title": "LUCAS_TREE_CRRA",
       "source": "formal/LucasCRRA.lean",
-      "source_sha256": "64fcff480e9394aacea2c99d653527cbb940ed6a78fc2ab601b60016b57ad891",
+      "source_sha256": "ce2eb919cf626535113ac3fd509f1f3ae589acccf15b2d1ef13daf030c4830ae",
       "audit_log": "evidence/axioms/LucasCRRA.txt",
-      "audit_log_sha256": "f38fb560b75ee5a9016515581592dfc990f2177560263556c444e4b7bf8c7b3c",
+      "audit_log_sha256": "4a8d3328db4debfa7d9db7c293f1de3bfda38e30b630558f8992c921c6b7b156",
       "audited_declarations": [
         "LucasCRRA.lin_fixed",
         "LucasCRRA.lin_fixed_pos",
@@ -2486,7 +2532,9 @@
         "LucasCRRA.crra_bellman_eq",
         "LucasCRRA.plan_le",
         "LucasCRRA.plan_optimal",
-        "LucasCRRA.hold_attains"
+        "LucasCRRA.hold_attains",
+        "LucasCRRA.plan_optimal_witness",
+        "LucasCRRA.plan_optimal_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2494,14 +2542,16 @@
       "stage": 290,
       "title": "WILSON_CONVERSE",
       "source": "formal/WilsonConverse.lean",
-      "source_sha256": "68970e8e1983ee4f137d55b8c611657e2c6ce9efd2ce5a46d17c6a9a3c54d65a",
+      "source_sha256": "e059c6f7caa84dbe176333b40003d503fe48423106d514a5c508a9a0df2c4c6b",
       "audit_log": "evidence/axioms/WilsonConverse.txt",
-      "audit_log_sha256": "e031c270ba0ca25313caeee7b84fd5d776cfbae15b839765cf476158140c8930",
+      "audit_log_sha256": "8d223b6afa0957d6006651af249fc800c08f76f85fdbfa6e7e8bc21bdcb0632f",
       "audited_declarations": [
         "WilsonConverse.foc_deriv",
         "WilsonConverse.tolerance_share",
         "WilsonConverse.wilson_converse",
-        "WilsonConverse.wilson_hara"
+        "WilsonConverse.wilson_hara",
+        "WilsonConverse.wilson_converse_witness",
+        "WilsonConverse.wilson_converse_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2509,9 +2559,9 @@
       "stage": 291,
       "title": "BOUNDARY_POWER_AND_CORNER",
       "source": "formal/BoundaryPower.lean",
-      "source_sha256": "a56a94140528574195b408ebad9878c7f6cb15eeae2f24d9d1a8a56119bea4c7",
+      "source_sha256": "0629fb08105d87d3e005b8f8099d152f33ab65e892201f24ab309ca9ef28e651",
       "audit_log": "evidence/axioms/BoundaryPower.txt",
-      "audit_log_sha256": "85cc187b1323ec08c1b8769e1a1e233f19bb86246afdaa68843cba74bd02edc1",
+      "audit_log_sha256": "8e90251fc161c1a0b8dc9efc674ad39210d1bc2e56a58df0a6a834ef6732d3eb",
       "audited_declarations": [
         "BoundaryPower.power_inada",
         "BoundaryPower.crra_sg",
@@ -2519,7 +2569,9 @@
         "BoundaryPower.power_optimum_interior",
         "BoundaryPower.cara_not_inada",
         "BoundaryPower.cara_sg",
-        "BoundaryPower.cara_corner_optimal"
+        "BoundaryPower.cara_corner_optimal",
+        "BoundaryPower.power_optimum_interior_witness",
+        "BoundaryPower.power_optimum_interior_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2527,13 +2579,15 @@
       "stage": 292,
       "title": "MANTEL_UTILITIES_DISCONTINUOUS",
       "source": "formal/MantelDiscontinuous.lean",
-      "source_sha256": "103f37a0697750352f0cbfa875b7b196669d3056fdef4cd687fb580da1f4f34d",
+      "source_sha256": "2766fcf67a118a9e53f6eebaafeb8f902e78c7994b011bd498d834d9177aaa12",
       "audit_log": "evidence/axioms/MantelDiscontinuous.txt",
-      "audit_log_sha256": "72a01eab9590c1640fd1b76ee0d533b659a113edcfe335cf9d5462e1d027ea44",
+      "audit_log_sha256": "92051260fe45e4df8766b1b7b9e529fc238579e608452694b1b0068055c8eb5c",
       "audited_declarations": [
         "Mantel.util_unaffordable",
         "Mantel.util_zero_neg",
-        "Mantel.util_not_continuous"
+        "Mantel.util_not_continuous",
+        "Mantel.util_not_continuous_witness",
+        "Mantel.util_not_continuous_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2541,9 +2595,9 @@
       "stage": 293,
       "title": "LUCAS_TREE_MANY_ASSETS",
       "source": "formal/LucasAssets.lean",
-      "source_sha256": "98ec8e41f212a5c472e6727b6d1ecf29383ca2e5aba67f3c0d645a433116c265",
+      "source_sha256": "85796707fb58f3d2f4f922995ab838a638985a80a6ab7f0e50349a0c0717a75d",
       "audit_log": "evidence/axioms/LucasAssets.txt",
-      "audit_log_sha256": "1ff80cd43ee1bb011ff1285f5be1f71fb3e032caf93aeba0af5c2610e324f270",
+      "audit_log_sha256": "5e7d52b515ab09396c9ad416aa2f8572efd62713ec1bbe1bbaa5ba1c4d8a5250",
       "audited_declarations": [
         "LucasAssets.power_sg_nonneg",
         "LucasAssets.log_sg",
@@ -2552,7 +2606,9 @@
         "LucasAssets.gap_le",
         "LucasAssets.ugap_le",
         "LucasAssets.hold_beats_every_plan",
-        "LucasAssets.power_plans"
+        "LucasAssets.power_plans",
+        "LucasAssets.hold_beats_every_plan_witness",
+        "LucasAssets.hold_beats_every_plan_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2560,14 +2616,16 @@
       "stage": 294,
       "title": "WILSON_MANY_HOUSEHOLDS",
       "source": "formal/WilsonMany.lean",
-      "source_sha256": "27943840c9d4ddefa7cb421edce6f19c7abada3a1f9eaf31239c8acf84f24301",
+      "source_sha256": "820a82888135707bd1bf71721b07a90af0b24fc2fc74915c666e3f72ad19bb42",
       "audit_log": "evidence/axioms/WilsonMany.txt",
-      "audit_log_sha256": "6d5e489d52bc0e8899d5344c63f3131a3d81228e4ffd2db155c5da07abde00f6",
+      "audit_log_sha256": "cea27547106d31724e5fcf4ee04e78a1993685105517e52b231069b0f0cf4ecf",
       "audited_declarations": [
         "WilsonMany.wilson_converse_all",
         "WilsonMany.common_cautiousness",
         "WilsonMany.wilson_hara_all",
-        "WilsonMany.tolerance_sum"
+        "WilsonMany.tolerance_sum",
+        "WilsonMany.wilson_converse_all_witness",
+        "WilsonMany.wilson_converse_all_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2575,14 +2633,16 @@
       "stage": 295,
       "title": "BOUNDARY_LOG_CRRA_EXTENDED",
       "source": "formal/BoundaryExtended.lean",
-      "source_sha256": "8a67f95e9cc5e1782cc6264e658f5498937fdefb26aedd25c9018067b23843b3",
+      "source_sha256": "3fbc8935069a2eb31ba62f5da71cdfee3a8278aa11b46e7745f1f2762c1072b2",
       "audit_log": "evidence/axioms/BoundaryExtended.txt",
-      "audit_log_sha256": "c9f7e947ae89694599f81711afddfb8d8705814fdac1b274c563e139f3a70080",
+      "audit_log_sha256": "45daf5c95dd8a888e7d8088520e9468dc426c5619dd51094966ac85c70bd276b",
       "audited_declarations": [
         "BoundaryExtended.log_blowup",
         "BoundaryExtended.crra_neg_blowup",
         "BoundaryExtended.ext_optimum_interior",
-        "BoundaryExtended.log_optimum"
+        "BoundaryExtended.log_optimum",
+        "BoundaryExtended.log_optimum_witness",
+        "BoundaryExtended.log_optimum_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2590,9 +2650,9 @@
       "stage": 296,
       "title": "MANTEL_FINITE_CONTINUOUS",
       "source": "formal/MantelFinite.lean",
-      "source_sha256": "da9606a077e12a253fecfca93e08b753af8f4ff1e511c9563816ffa8009eb5f9",
+      "source_sha256": "8500270d5f2f3054ea6f81cc07968ed414ce4a7fea8f1af61b3bb6d4a02b2a5e",
       "audit_log": "evidence/axioms/MantelFinite.txt",
-      "audit_log_sha256": "3c17f975b0642f180ffca49af7514cb4e22fa0fb8e6bb857fa09272459732fbf",
+      "audit_log_sha256": "63e475dec15767d9301be9d05065fbefe21bca328b4eda9b6dfbb5ad5b28d6a7",
       "audited_declarations": [
         "MantelFinite.dot_affine",
         "MantelFinite.afriat_continuous",
@@ -2600,7 +2660,9 @@
         "MantelFinite.afriat_strictMono",
         "MantelFinite.afriat_potential",
         "MantelFinite.dot_mdir",
-        "MantelFinite.mantel_finite"
+        "MantelFinite.mantel_finite",
+        "MantelFinite.mantel_finite_witness",
+        "MantelFinite.mantel_finite_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2608,13 +2670,15 @@
       "stage": 297,
       "title": "LUCAS_TRANSVERSALITY_DERIVED",
       "source": "formal/LucasTransversality.lean",
-      "source_sha256": "3fe9b4b7ef3bfba116669f7766f2f2155487c90437e735b594e0417e9516be6f",
+      "source_sha256": "5c5392d211cb6bc5f0336a0c1c676d5cd6170fad159aacd19f3ec76e0e614baf",
       "audit_log": "evidence/axioms/LucasTransversality.txt",
-      "audit_log_sha256": "6f1cd7327c088d28f1ec27b43b9dd038f63db68d374380155d5c10b278c22b77",
+      "audit_log_sha256": "350fee63181633a7e7685cdd34e87ff5ddfb6c6cde91abb1008efafb51e7a074",
       "audited_declarations": [
         "LucasTransversality.Fv_bound",
         "LucasTransversality.term_bound",
-        "LucasTransversality.hold_beats_bounded_plans"
+        "LucasTransversality.hold_beats_bounded_plans",
+        "LucasTransversality.hold_beats_bounded_plans_witness",
+        "LucasTransversality.hold_beats_bounded_plans_NEGATIVE_without_hB"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2622,15 +2686,18 @@
       "stage": 298,
       "title": "CRRA_OPTIMUM_CLOSED_FORM",
       "source": "formal/CRRAOptimum.lean",
-      "source_sha256": "234e0477eacced66d5a42acababe1d502ca46cd51895f9573759e708e29e34ea",
+      "source_sha256": "27465464b6b7b14514769dacfaa909c43a76f8f385730c0a51bca918e1e25fa1",
       "audit_log": "evidence/axioms/CRRAOptimum.txt",
-      "audit_log_sha256": "bcf539989a2696b254dc996f14f144a0017e08ea400fa7b335a7747f6c02a539",
+      "audit_log_sha256": "f93bfc3fb482e282a590dd9ae6dbf4a778c1d6875120a24a23476b38552ee272",
       "audited_declarations": [
         "CRRAOptimum.crra_supergradient",
         "CRRAOptimum.power_sg_nonneg",
         "CRRAOptimum.copt_props",
         "CRRAOptimum.crra_optimum",
-        "CRRAOptimum.power_optimum"
+        "CRRAOptimum.power_optimum",
+        "CRRAOptimum.crra_optimum_witness",
+        "CRRAOptimum.power_optimum_witness",
+        "CRRAOptimum.crra_optimum_NEGATIVE_without_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2638,15 +2705,17 @@
       "stage": 299,
       "title": "HETEROGENEOUS_LUCAS_DEBT",
       "source": "formal/HeteroLucas.lean",
-      "source_sha256": "02775991ba2dd4c2c30442ce76b5627560396fd31c6678523f19c630932feff8",
+      "source_sha256": "f88e49a2299551537eeabac49abb0a93907ccfe2fe88ee355ba9ae6cd4aa58ba",
       "audit_log": "evidence/axioms/HeteroLucas.txt",
-      "audit_log_sha256": "422b97204266c0c0f929a5467f93bb45a2e8ff1f37fdc374434752dcb73701c4",
+      "audit_log_sha256": "e2d8079d8f744ac3be815ced8c4f665f17fd6d477f86fe33f73f32b64d2d34fb",
       "audited_declarations": [
         "HeteroLucas.Fv_bound",
         "HeteroLucas.term_bound",
         "HeteroLucas.hold_beats_bounded_plans",
         "HeteroLucas.hold_beats_bounded_e",
-        "HeteroLucas.hetero_equilibrium"
+        "HeteroLucas.hetero_equilibrium",
+        "HeteroLucas.hetero_equilibrium_witness",
+        "HeteroLucas.hetero_equilibrium_NEGATIVE_without_h\u03b81"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2654,9 +2723,9 @@
       "stage": 300,
       "title": "MANTEL_STRICT_UNIQUE_DEMAND",
       "source": "formal/MantelStrict.lean",
-      "source_sha256": "72c93f4159c3254e669dfd77323b6d90b7a3e45134bca91cf022b3ee47871e88",
+      "source_sha256": "9e49e14df69587570c45b65e224f0b0988548afd875ebe11044c3481f2bbb8a2",
       "audit_log": "evidence/axioms/MantelStrict.txt",
-      "audit_log_sha256": "a11d292bb3f85f0a6e333a94aafbf516889e15d6dc0aa64bc7accdfada2ad1ba",
+      "audit_log_sha256": "4c7502cd99c128005ec97e508dc46d774486c8912212b2d904b7b88627e0ee36",
       "audited_declarations": [
         "MantelStrict.psi_strict",
         "MantelStrict.brk_lt",
@@ -2665,7 +2734,9 @@
         "MantelStrict.su_strictMono",
         "MantelStrict.su_unique_opt",
         "MantelStrict.afriat_strict",
-        "MantelStrict.mantel_strict"
+        "MantelStrict.mantel_strict",
+        "MantelStrict.mantel_strict_witness",
+        "MantelStrict.mantel_strict_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2673,9 +2744,9 @@
       "stage": 301,
       "title": "COSTLY_VERIFICATION_INTEREST_FREE",
       "source": "formal/CostlyVerification.lean",
-      "source_sha256": "caee31ed0a2a9e6862d463b40d95695b5da436e3bc4180351d45944cea7c9cc5",
+      "source_sha256": "84ddc457b09a4f0b27c17cba28e93a0643f1c3bb6ba640b77138fe61eadf7037",
       "audit_log": "evidence/axioms/CostlyVerification.txt",
-      "audit_log_sha256": "83a2dc968f447ee9bab5533502c022cf85a7a2888fabde8615d1b8edcc5c1a05",
+      "audit_log_sha256": "1d967f241b8eda2d9540311f855df0823d7a2d86768ec855af6465cb2186543d",
       "audited_declarations": [
         "CostlyVerification.ic_debt_form",
         "CostlyVerification.debt_ic",
@@ -2687,7 +2758,9 @@
         "CostlyVerification.markup_needed",
         "CostlyVerification.riskless_qard",
         "CostlyVerification.collateral_qard",
-        "CostlyVerification.collateral_necessary"
+        "CostlyVerification.collateral_necessary",
+        "CostlyVerification.townsend_witness",
+        "CostlyVerification.townsend_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2695,9 +2768,9 @@
       "stage": 302,
       "title": "MANTEL_FULL_CONTINUUM",
       "source": "formal/MantelFull.lean",
-      "source_sha256": "47b976c29d61389136f29d33c858985fd2315db40712c6bee350a5201a425ca8",
+      "source_sha256": "ef8264ab1a6ff834cba1359b32a18004a62aa207bb56acb0c02d2c46d196f0ba",
       "audit_log": "evidence/axioms/MantelFull.txt",
-      "audit_log_sha256": "808017bdd11b4efabe3b7b22c64c461b4a4d422c775facb884def813e0d59897",
+      "audit_log_sha256": "0747e5fda5dd81c252efdfcdc6b3204ae037bd836efcdc64898bf9d7098f5210",
       "audited_declarations": [
         "MantelFull.dot_dir",
         "MantelFull.xd_budget",
@@ -2710,7 +2783,9 @@
         "MantelFull.rationalize",
         "MantelFull.u_mono",
         "MantelFull.u_quasiconcave",
-        "MantelFull.mantel_full"
+        "MantelFull.mantel_full",
+        "MantelFull.mantel_full_witness",
+        "MantelFull.mantel_full_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2718,9 +2793,9 @@
       "stage": 303,
       "title": "PROFIT_SHARING_COST",
       "source": "formal/ProfitSharingCost.lean",
-      "source_sha256": "a8ddd8af986bb00900d35c4c1423ec8aeecf59cf047559f7ee095c859324837a",
+      "source_sha256": "3b61d79f5dabfda77b172378502995940af6fccaafc27109fe5a313eb0dee12d",
       "audit_log": "evidence/axioms/ProfitSharingCost.txt",
-      "audit_log_sha256": "a3bfc0a0b4b58e8cd88267ce16ff7869ec294afc98f6585f545c3d3d60d27e01",
+      "audit_log_sha256": "da7b304e32dfd283f5893627906afe6533d6b828e1f22ba24492648414a68587",
       "audited_declarations": [
         "ProfitSharingCost.ic_debt_form",
         "ProfitSharingCost.debt_ic",
@@ -2736,7 +2811,9 @@
         "ProfitSharingCost.surplus_split",
         "ProfitSharingCost.surplus_gap",
         "ProfitSharingCost.profit_share_audits",
-        "ProfitSharingCost.profit_share_audit_prob"
+        "ProfitSharingCost.profit_share_audit_prob",
+        "ProfitSharingCost.profit_share_audits_witness",
+        "ProfitSharingCost.profit_share_audits_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2783,16 +2860,18 @@
       "stage": 306,
       "title": "MANTEL_UNIQUE_DEMAND",
       "source": "formal/MantelUnique.lean",
-      "source_sha256": "b87b6ef9d7e0e4db5717054151aa27fffc94e53a65a8ebe6cf3352b82a7e94e0",
+      "source_sha256": "f861150057da4b50da5167e023c35fd84842caf114d156b951295e006da49d31",
       "audit_log": "evidence/axioms/MantelUnique.txt",
-      "audit_log_sha256": "465e90ac6fe627089ad6243b780a836300e948858a24eeee94d865a1f74b0500",
+      "audit_log_sha256": "8991e9c62f36b8d3accfe275e4500246598589ac3d3f4032b43b329f27962be3",
       "audited_declarations": [
         "MantelUnique.decomposition",
         "MantelUnique.unique_demand",
         "MantelUnique.K_convex",
         "MantelUnique.uu_mono",
         "MantelUnique.uu_quasiconcave",
-        "MantelUnique.mantel_unique"
+        "MantelUnique.mantel_unique",
+        "MantelUnique.mantel_unique_witness",
+        "MantelUnique.mantel_unique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2800,9 +2879,9 @@
       "stage": 307,
       "title": "MANTEL_COMPACT",
       "source": "formal/MantelTidy.lean",
-      "source_sha256": "027fcce7c9cca521ef2bd25ae5b8824e0f3e65ee2d757a5b571a28b07d76a6ad",
+      "source_sha256": "6878b45e56cd9f456df860a3fa83326b73113bf200ae7e3de068d0f93c76c51d",
       "audit_log": "evidence/axioms/MantelTidy.txt",
-      "audit_log_sha256": "dca5803910e5bb79d88e7ab9f5fea6a1d402d208a2d7126740883a70b46d0a75",
+      "audit_log_sha256": "e05494dce065bd2dfc806a0cd543d9ca39cd5aee4f60543aac3c915bb360c469",
       "audited_declarations": [
         "MantelTidy.decomposition",
         "MantelTidy.unique_demand",
@@ -2815,7 +2894,9 @@
         "MantelTidy.trade_cont",
         "MantelTidy.mantel_compact",
         "MantelTidy.Seps_compact",
-        "MantelTidy.mantel_debreu"
+        "MantelTidy.mantel_debreu",
+        "MantelTidy.mantel_compact_witness",
+        "MantelTidy.mantel_compact_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2860,7 +2941,7 @@
         "MoralHazard.qard_gain_default",
         "MoralHazard.qard_ic_iff",
         "MoralHazard.ps_financeable_iff_witness",
-        "MoralHazard.ps_financeable_iff_NEGATIVE_without_hΔ"
+        "MoralHazard.ps_financeable_iff_NEGATIVE_without_h\u0394"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -2880,7 +2961,7 @@
         "PoolingLimit.pv_indep_tendsto",
         "PoolingLimit.reserve_floor",
         "PoolingLimit.reserve_floor_witness",
-        "PoolingLimit.reserve_floor_NEGATIVE_without_hρ"
+        "PoolingLimit.reserve_floor_NEGATIVE_without_h\u03c1"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -2888,9 +2969,9 @@
       "stage": 311,
       "title": "INTERMEDIATION_STACK",
       "source": "formal/IntermediationStack.lean",
-      "source_sha256": "fe81c67ebaee73843dceac5381a7f9cadff90c4f3b829d866e04ba95852abfd4",
+      "source_sha256": "90873d87a87df1b565b09f4be82017c9b074501af6260143b0585f9e7f0989b6",
       "audit_log": "evidence/axioms/IntermediationStack.txt",
-      "audit_log_sha256": "20e34a63064994cda7af877d29514529937729ff34c6423917df1b713b0cd9c1",
+      "audit_log_sha256": "ead79e92b551c8a059be480854ce274cba9fbf893dc93a7e7d3e05c2993e931f",
       "audited_declarations": [
         "IntermediationStack.receipts_le",
         "IntermediationStack.receipts_full",
@@ -2901,7 +2982,9 @@
         "IntermediationStack.shortfall_le",
         "IntermediationStack.stack",
         "IntermediationStack.stack_limit",
-        "IntermediationStack.stack_sizing"
+        "IntermediationStack.stack_sizing",
+        "IntermediationStack.stack_witness",
+        "IntermediationStack.stack_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2909,9 +2992,9 @@
       "stage": 312,
       "title": "MANTEL_ENDOWMENTS",
       "source": "formal/MantelEndow.lean",
-      "source_sha256": "e6cacf19075f7208ee83da3a8861160b2eab2a0fc5c7e863f145198908e0b808",
+      "source_sha256": "9b519cf166f64cb7dea2ac8f82c33afc1ac115a9fd89f2fa7a8b2cd2940670a6",
       "audit_log": "evidence/axioms/MantelEndow.txt",
-      "audit_log_sha256": "18bf7323c1b6ad573dba6c321fc21eaf2f3562396f5a82cc2367664f219f1cfa",
+      "audit_log_sha256": "9b3b7fc3894991014ecf0dee92006837d4a2df3c371cdcae6e82c757a5da94fb",
       "audited_declarations": [
         "MantelEndow.decomposition",
         "MantelEndow.unique_demand",
@@ -2926,7 +3009,9 @@
         "MantelEndow.Seps_compact",
         "MantelEndow.mantel_debreu",
         "MantelEndow.xd_abs",
-        "MantelEndow.mantel_endow"
+        "MantelEndow.mantel_endow",
+        "MantelEndow.mantel_endow_witness",
+        "MantelEndow.mantel_endow_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2951,7 +3036,7 @@
         "BoundedPenalty.ps_cost_le_debt",
         "BoundedPenalty.ps_need_tendsto",
         "BoundedPenalty.ps_uniform_ic_witness",
-        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_hΔ"
+        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_h\u0394"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -2972,7 +3057,7 @@
         "Screening.ps_pool_return",
         "Screening.ps_pool_mono",
         "Screening.ps_no_selection_witness",
-        "Screening.ps_no_selection_NEGATIVE_without_hμ'"
+        "Screening.ps_no_selection_NEGATIVE_without_h\u03bc'"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -4459,8 +4544,8 @@
         "EndogenousRest.exists_rest_access",
         "EndogenousRest.stationary_rule",
         "EndogenousRest.exists_stationary_forward",
-        "EndogenousRest.φc_cont",
-        "EndogenousRest.φc_mono",
+        "EndogenousRest.\u03c6c_cont",
+        "EndogenousRest.\u03c6c_mono",
         "EndogenousRest.two_rest_continuous"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -11477,7 +11562,7 @@
       "audit_log": "evidence/axioms/ConcaveApprox.txt",
       "audit_log_sha256": "2e48ecca7fb2abd8927aafc81ed6d6ee43bd1894f3b399edb45841a8aa60021c",
       "audited_declarations": [
-        "ConcaveApprox.Pε_compact",
+        "ConcaveApprox.P\u03b5_compact",
         "ConcaveApprox.infc_ge",
         "ConcaveApprox.infc_abs_lip",
         "ConcaveApprox.approx",
@@ -12662,7 +12747,7 @@
         "SequentialEconomy.SeqEconomy.date_wealth_pos",
         "SequentialEconomy.SeqEconomy.bud_lhc",
         "SequentialEconomy.SeqEconomy.dem_closed",
-        "SequentialEconomy.SeqEconomy.Γ_closed",
+        "SequentialEconomy.SeqEconomy.\u0393_closed",
         "SequentialEconomy.SeqEconomy.sequential_bounded",
         "SequentialEconomy.SeqEconomy.sequential_unbounded",
         "SequentialEconomy.SeqEconomy.sequential_equilibrium",
@@ -15930,7 +16015,7 @@
         "IntegratedFinite.Lp_spec",
         "IntegratedFinite.invest_eq",
         "IntegratedFinite.invest_pos",
-        "IntegratedFinite.γp_pos",
+        "IntegratedFinite.\u03b3p_pos",
         "IntegratedFinite.wp_pos",
         "IntegratedFinite.path_eq",
         "IntegratedFinite.L_eq_Leq",
@@ -16137,7 +16222,7 @@
       "audit_log_sha256": "8ad469f1b4fa636990e7c3cbf1335f767c1fefd26c632f3bdf39b7d69c5af3ed",
       "audited_declarations": [
         "InfiniteBoundary.path_infEq_of",
-        "InfiniteBoundary.γp_pos_of",
+        "InfiniteBoundary.\u03b3p_pos_of",
         "InfiniteBoundary.nonpos_lower",
         "InfiniteBoundary.nonpos_pos",
         "InfiniteBoundary.nonpos_diverges",
@@ -16685,7 +16770,7 @@
         "NonStationaryEquilibrium.hypAt",
         "NonStationaryEquilibrium.capT_pos",
         "NonStationaryEquilibrium.wT_pos",
-        "NonStationaryEquilibrium.γT_pos",
+        "NonStationaryEquilibrium.\u03b3T_pos",
         "NonStationaryEquilibrium.techPath",
         "NonStationaryEquilibrium.L_eq",
         "NonStationaryEquilibrium.techUnique",
@@ -19000,7 +19085,7 @@
         "StationaryDividendEquilibrium.resources",
         "StationaryDividendEquilibrium.saving_share_unique",
         "StationaryDividendEquilibrium.equilibrium_exists_unique_witness",
-        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_hβ1"
+        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
@@ -19105,7 +19190,7 @@
         "EscFinancedProject.esc_budget_identity",
         "EscFinancedProject.esc_net",
         "EscFinancedProject.financeable_from_activity",
-        "EscFinancedProject.forall₂_le_refl",
+        "EscFinancedProject.forall\u2082_le_refl",
         "EscFinancedProject.bufferNeeded_antitone",
         "EscFinancedProject.recognition_lag_costs_buffer",
         "EscFinancedProject.recognition_lag_strict",
@@ -22284,7 +22369,7 @@
       "audit_log": "evidence/axioms/InfiniteAmendmentCycles.txt",
       "audit_log_sha256": "eb75b6e492daa40eb638375e028994a11779956f9ae29a484051a5216a892dab",
       "audited_declarations": [
-        "InfiniteAmendmentCycles.cycleValueβ",
+        "InfiniteAmendmentCycles.cycleValue\u03b2",
         "InfiniteAmendmentCycles.cyclePath",
         "InfiniteAmendmentCycles.cyclePropG_ne_self",
         "InfiniteAmendmentCycles.cyclePropG_cube",
@@ -23007,10 +23092,10 @@
         "ObservableMap.observable_ranges",
         "ObservableMap.concentration_observable_bounds",
         "ObservableMap.observable_scale_invariant",
-        "ObservableMap.fibrePoint₁",
-        "ObservableMap.fibrePoint₂",
-        "ObservableMap.topShare_fibre₁",
-        "ObservableMap.topShare_fibre₂",
+        "ObservableMap.fibrePoint\u2081",
+        "ObservableMap.fibrePoint\u2082",
+        "ObservableMap.topShare_fibre\u2081",
+        "ObservableMap.topShare_fibre\u2082",
         "ObservableMap.observable_not_parameter",
         "ObservableMap.share_rationalises",
         "ObservableMap.observable_witness"
@@ -33387,7 +33472,7 @@
       "audited_declarations": [
         "EquilibriumComputationComplexity.witness_concrete",
         "EquilibriumComputationComplexity.headline_witness",
-        "EquilibriumComputationComplexity.hε_drop_NEGATIVE"
+        "EquilibriumComputationComplexity.h\u03b5_drop_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },

@@ -2,3 +2,5 @@
 'WilsonConverse.tolerance_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonConverse.wilson_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonConverse.wilson_hara' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonConverse.wilson_converse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonConverse.wilson_converse_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

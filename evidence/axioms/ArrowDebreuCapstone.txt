@@ -5,3 +5,5 @@
 'ArrowDebreu.Economy.N_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArrowDebreu.Economy.N_walras' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArrowDebreu.Economy.equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.witness_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.equilibrium_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

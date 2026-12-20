@@ -3,3 +3,5 @@
 'BoundaryInterior.sqrt_inada' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryInterior.sqrt_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryInterior.sqrt_optimum_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryInterior.optimum_interior_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryInterior.optimum_interior_NEGATIVE_without_hinada' depends on axioms: [propext, Classical.choice, Quot.sound]

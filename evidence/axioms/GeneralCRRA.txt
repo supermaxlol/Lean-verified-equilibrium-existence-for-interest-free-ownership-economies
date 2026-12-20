@@ -5,3 +5,5 @@
 'GeneralCRRA.crra_strict_supergradient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralCRRA.crra_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralCRRA.crra_ownership_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRRA.witness_crra_ownership_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRRA.crra_ownership_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

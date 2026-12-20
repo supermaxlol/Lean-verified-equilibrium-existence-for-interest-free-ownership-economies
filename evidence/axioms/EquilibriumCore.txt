@@ -2,3 +2,5 @@
 'EquilibriumCore.cost_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCore.not_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCore.pareto_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCore.witness_not_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCore.not_blocked_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

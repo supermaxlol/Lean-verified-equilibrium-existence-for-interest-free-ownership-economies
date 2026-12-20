@@ -187,6 +187,94 @@ theorem power_optimum [Nonempty S] (p W : ℝ) (π q : S → ℝ) (hp0 : 0 < p) 
   have h3 := mul_le_mul_of_nonneg_left hdb hA'0
   linarith
 
+/-- **Non-vacuity witness for `crra_optimum`.** Two states, `p = -1`,
+wealth `3`, weights `![1, 4]`, unit state prices. Every headline hypothesis
+holds for these concrete objects, and the conclusion is obtained by applying
+`crra_optimum` to them. -/
+theorem crra_optimum_witness :
+    ∃ (p W : ℝ) (π q : Fin 2 → ℝ),
+      p < 1 ∧ p ≠ 0 ∧ (∀ s, 0 < π s) ∧ (∀ s, 0 < q s) ∧ 0 < W ∧
+      (∀ s, 0 < copt p W π q s) ∧ ∑ s, q s * copt p W π q s = W ∧
+      ∀ d : Fin 2 → ℝ, (∀ s, 0 ≤ d s) → ∑ s, q s * d s ≤ W →
+        ext (fun x => 1 / p * x ^ p) π d ≤
+          ext (fun x => 1 / p * x ^ p) π (copt p W π q) := by
+  have hπ : ∀ s : Fin 2, (0 : ℝ) < (![1, 4] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  exact ⟨-1, 3, ![1, 4], ![1, 1], by norm_num, by norm_num, hπ, hq,
+    by norm_num,
+    crra_optimum (-1) 3 ![1, 4] ![1, 1] (by norm_num) (by norm_num) hπ hq
+      (by norm_num)⟩
+
+/-- **Non-vacuity witness for `power_optimum`.** Two states, `p = 1 / 2`,
+wealth `3`, weights `![1, 4]`, unit state prices, rival bundle `![1, 2]`.
+Every headline hypothesis holds, and the conclusion is obtained by applying
+`power_optimum` to these concrete objects. -/
+theorem power_optimum_witness :
+    ∃ (p W : ℝ) (π q d : Fin 2 → ℝ),
+      0 < p ∧ p < 1 ∧ (∀ s, 0 < π s) ∧ (∀ s, 0 < q s) ∧ 0 < W ∧
+      (∀ s, 0 ≤ d s) ∧ ∑ s, q s * d s ≤ W ∧
+      ∑ s, π s * (1 / p * d s ^ p) ≤
+        ∑ s, π s * (1 / p * copt p W π q s ^ p) := by
+  have hπ : ∀ s : Fin 2, (0 : ℝ) < (![1, 4] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hd : ∀ s : Fin 2, (0 : ℝ) ≤ (![1, 2] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hdb : ∑ s, (![1, 1] : Fin 2 → ℝ) s * (![1, 2] : Fin 2 → ℝ) s ≤ (3 : ℝ) := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨1 / 2, 3, ![1, 4], ![1, 1], ![1, 2], by norm_num, by norm_num,
+    hπ, hq, by norm_num, hd, hdb,
+    power_optimum (1 / 2) 3 ![1, 4] ![1, 1] (by norm_num) (by norm_num)
+      hπ hq (by norm_num) ![1, 2] hd hdb⟩
+
+/-- **NEGATIVE: the hypothesis `hπ` cannot be dropped.** Same two-state
+model, `p = -1`, wealth `3` and unit state prices as the witness, but weights
+`![0, 4]`. Every other headline hypothesis holds; `hπ` fails at state `0`,
+and the headline conclusion fails there because the candidate bundle has
+zero consumption in that state. -/
+theorem crra_optimum_NEGATIVE_without_hπ :
+    ∃ (p W : ℝ) (π q : Fin 2 → ℝ),
+      p < 1 ∧ p ≠ 0 ∧ (∀ s, 0 < q s) ∧ 0 < W ∧
+      (¬ ∀ s, 0 < π s) ∧
+      ¬ ((∀ s, 0 < copt p W π q s) ∧ ∑ s, q s * copt p W π q s = W ∧
+        ∀ d : Fin 2 → ℝ, (∀ s, 0 ≤ d s) → ∑ s, q s * d s ≤ W →
+          ext (fun x => 1 / p * x ^ p) π d ≤
+            ext (fun x => 1 / p * x ^ p) π (copt p W π q)) := by
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hnot_hπ : ¬ ∀ s : Fin 2, (0 : ℝ) < (![0, 4] : Fin 2 → ℝ) s := by
+    intro h
+    have h0 := h 0
+    norm_num at h0
+  have hrr : rr (-1) ![0, 4] ![1, 1] (0 : Fin 2) = 0 := by
+    simp only [rr, Matrix.cons_val_zero]
+    rw [zero_div]
+    exact Real.zero_rpow (by norm_num)
+  have hcopt : copt (-1) 3 ![0, 4] ![1, 1] (0 : Fin 2) = 0 := by
+    unfold copt
+    rw [hrr, mul_zero]
+  have hnot_conclusion : ¬ ((∀ s, 0 < copt (-1) 3 ![0, 4] ![1, 1] s) ∧
+      ∑ s, ![1, 1] s * copt (-1) 3 ![0, 4] ![1, 1] s = 3 ∧
+      ∀ d : Fin 2 → ℝ, (∀ s, 0 ≤ d s) → ∑ s, ![1, 1] s * d s ≤ 3 →
+        ext (fun x => 1 / (-1 : ℝ) * x ^ (-1 : ℝ)) ![0, 4] d ≤
+          ext (fun x => 1 / (-1 : ℝ) * x ^ (-1 : ℝ)) ![0, 4]
+            (copt (-1) 3 ![0, 4] ![1, 1])) := by
+    intro h
+    have hpos := h.1 0
+    rw [hcopt] at hpos
+    exact lt_irrefl 0 hpos
+  exact ⟨-1, 3, ![0, 4], ![1, 1], by norm_num, by norm_num, hq,
+    by norm_num, hnot_hπ, hnot_conclusion⟩
+
 end CRRAOptimum
 
 end
@@ -196,3 +284,6 @@ end
 #print axioms CRRAOptimum.copt_props
 #print axioms CRRAOptimum.crra_optimum
 #print axioms CRRAOptimum.power_optimum
+#print axioms CRRAOptimum.crra_optimum_witness
+#print axioms CRRAOptimum.power_optimum_witness
+#print axioms CRRAOptimum.crra_optimum_NEGATIVE_without_hπ

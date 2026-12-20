@@ -1,2 +1,4 @@
 'PriceUniqueness.foc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceUniqueness.price_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceUniqueness.witness_price_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceUniqueness.price_proportional_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

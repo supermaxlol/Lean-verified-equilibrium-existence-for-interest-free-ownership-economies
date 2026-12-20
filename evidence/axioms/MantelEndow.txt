@@ -12,3 +12,5 @@
 'MantelEndow.mantel_debreu' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelEndow.xd_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelEndow.mantel_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelEndow.mantel_endow_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelEndow.mantel_endow_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,3 +4,5 @@
 'MantelUnique.uu_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUnique.uu_quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUnique.mantel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUnique.mantel_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUnique.mantel_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

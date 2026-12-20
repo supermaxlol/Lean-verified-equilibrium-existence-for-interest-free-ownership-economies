@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Statement (`MantelUnique.mantel_unique`)
 
@@ -50,3 +50,16 @@ hypothesis is stated directly on the trade map.
 * Continuity of `Z` → continuity of `x_k` in the `p·q` form is assumed as stated, not derived.
 * The price domain is `S_ε` (bounded away from the boundary), as in Debreu. The boundary behaviour
   of `Z` is not addressed.
+
+## Witness, NEGATIVE, composition (fix brief four tests)
+
+- Witness `mantel_unique_witness`: two goods, singleton price set `{![3/5, 4/5]}` (unit sphere,
+  coordinates `≥ ε = 1/2`), constant excess demand `![4, -3]` bounded by `B = 4`, Walras
+  `3/5·4 + 4/5·(-3) = 0`, singleton trade-map continuity; every hypothesis is discharged
+  concretely and `mantel_unique` is applied by name.
+- NEGATIVE `mantel_unique_NEGATIVE`: same model with excess demand `![4, 0]`, dropping the named
+  Walras hypothesis `hW` (value at the price `12/5 ≠ 0`); all other hypotheses still hold, but
+  the trades aggregate to `64/25 ≠ 4` in good 0, so the headline conclusion fails.
+- Composition: OPEN. The module imports only Mathlib; it does not import stage 302 or any earlier
+  stage, so no earlier theorem is used. Hollow test: the headline conclusion is not a supplied
+  hypothesis or field projection. New declarations pending CI verdict.

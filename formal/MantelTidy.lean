@@ -551,6 +551,100 @@ theorem mantel_debreu (Z : (S → ℝ) → S → ℝ) (ε : ℝ) (hε : 0 < ε)
         uu (alpha Z A k) k (Seps ε) y < uu (alpha Z A k) k (Seps ε) (xd Z A k p)) :=
   mantel_compact Z (Seps ε) ε hε (Seps_compact ε) hZ (fun _ hp => hp.1) (fun _ hp => hp.2) hW
 
+/-- Non-vacuity witness for `mantel_compact`. Two goods, the compact
+singleton price set `{![3 / 5, 4 / 5]}` (unit sphere, every coordinate
+`≥ 1 / 2`), constant excess demand `![4, -3]`, continuous and obeying
+Walras' law `3 / 5 * 4 + 4 / 5 * (-3) = 0`. Every hypothesis holds and the
+headline is applied by name. Composition with an earlier stage is OPEN:
+this module imports only Mathlib and re-derives stage 306 internally. -/
+theorem mantel_compact_witness :
+    (0 : ℝ) < 1 / 2 ∧
+    IsCompact ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) ∧
+    ContinuousOn (fun _ => (![4, -3] : Fin 2 → ℝ))
+      ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s, (1 / 2 : ℝ) ≤ p s) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![4, -3] : Fin 2 → ℝ)) p s = 0) ∧
+    ∃ A : ℝ, ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      (∀ s, ∑ k, xd (fun _ => ![4, -3]) A k p s
+        = (fun _ => (![4, -3] : Fin 2 → ℝ)) p s) ∧
+      (∀ k, dot p (xd (fun _ => ![4, -3]) A k p) = 0) ∧
+      (∀ k y, dot p y ≤ 0 → y ≠ xd (fun _ => ![4, -3]) A k p →
+        uu (alpha (fun _ => ![4, -3]) A k) k
+            ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) y
+          < uu (alpha (fun _ => ![4, -3]) A k) k
+            ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ))
+            (xd (fun _ => ![4, -3]) A k p)) := by
+  have hu : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    norm_num [Fin.sum_univ_two]
+  have hpos : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      (1 / 2 : ℝ) ≤ p s := by
+    intro p hp s
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    fin_cases s <;> norm_num
+  have hW : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![4, -3] : Fin 2 → ℝ)) p s = 0 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    norm_num [Fin.sum_univ_two]
+  exact ⟨by norm_num, isCompact_singleton, continuousOn_const, hu, hpos, hW,
+    mantel_compact (fun _ => ![4, -3]) {![3 / 5, 4 / 5]} (1 / 2)
+      (by norm_num) isCompact_singleton continuousOn_const hu hpos hW⟩
+
+/-- NEGATIVE for `mantel_compact`, dropping the named Walras hypothesis
+`hW`. Same two-good compact singleton price set and `ε = 1 / 2`, but
+constant excess demand `![4, 0]`, whose value at the price is
+`3 / 5 * 4 = 12 / 5 ≠ 0`. Compactness, continuity, sphere and positivity
+still hold, yet no constant `A` makes the headline conclusion true: for
+every `A` the trades aggregate to `64 / 25 ≠ 4` in good `0` (the `A` terms
+cancel), since budget-balanced trades cannot sum to a demand violating
+Walras' law. -/
+theorem mantel_compact_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧
+    IsCompact ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) ∧
+    ContinuousOn (fun _ => (![4, 0] : Fin 2 → ℝ))
+      ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s, (1 / 2 : ℝ) ≤ p s) ∧
+    ¬ (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![4, 0] : Fin 2 → ℝ)) p s = 0) ∧
+    ¬ ∃ A : ℝ, ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      (∀ s, ∑ k, xd (fun _ => ![4, 0]) A k p s
+        = (fun _ => (![4, 0] : Fin 2 → ℝ)) p s) ∧
+      (∀ k, dot p (xd (fun _ => ![4, 0]) A k p) = 0) ∧
+      (∀ k y, dot p y ≤ 0 → y ≠ xd (fun _ => ![4, 0]) A k p →
+        uu (alpha (fun _ => ![4, 0]) A k) k
+            ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) y
+          < uu (alpha (fun _ => ![4, 0]) A k) k
+            ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ))
+            (xd (fun _ => ![4, 0]) A k p)) := by
+  have hu : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    norm_num [Fin.sum_univ_two]
+  have hpos : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      (1 / 2 : ℝ) ≤ p s := by
+    intro p hp s
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    fin_cases s <;> norm_num
+  refine ⟨by norm_num, isCompact_singleton, continuousOn_const, hu, hpos, ?_, ?_⟩
+  · intro h
+    have h0 := h _ (Set.mem_singleton_iff.2 rfl)
+    norm_num [Fin.sum_univ_two] at h0
+  · rintro ⟨A, h⟩
+    obtain ⟨hagg, -, -⟩ := h _ (Set.mem_singleton_iff.2 rfl)
+    have h0 := hagg 0
+    norm_num [xd, alpha, dir, Fin.sum_univ_two] at h0
+    linarith
+
 end MantelTidy
 
 end
@@ -567,3 +661,5 @@ end
 #print axioms MantelTidy.mantel_compact
 #print axioms MantelTidy.Seps_compact
 #print axioms MantelTidy.mantel_debreu
+#print axioms MantelTidy.mantel_compact_witness
+#print axioms MantelTidy.mantel_compact_NEGATIVE

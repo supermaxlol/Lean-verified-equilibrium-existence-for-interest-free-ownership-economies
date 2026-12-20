@@ -106,6 +106,58 @@ theorem log_optimum (π q : S → ℝ) (W : ℝ) (hπ : ∀ s, 0 < π s) (hπ1 :
     rw [ite_eq_right_of_eq_false _ _ (eq_false hd)]
     exact bot_le
 
+
+/-- Non-vacuity witness for `log_optimum`. Two states, probabilities
+`![1 / 2, 1 / 2]`, prices `![1, 2]`, wealth `2`. Every hypothesis holds
+and the headline is applied, giving the interior optimum
+`![1, 1 / 2]` in closed form. -/
+theorem log_optimum_witness :
+    (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s : Fin 2, 0 < (![1, 2] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 2 ∧
+    (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * 2
+      / (![1, 2] : Fin 2 → ℝ) s) ∧
+    (∑ s : Fin 2, (![1, 2] : Fin 2 → ℝ) s
+      * ((![1 / 2, 1 / 2] : Fin 2 → ℝ) s * 2 / (![1, 2] : Fin 2 → ℝ) s)
+      = 2) ∧
+    ∀ d : Fin 2 → ℝ, (∀ s : Fin 2, 0 ≤ d s) →
+      ∑ s : Fin 2, (![1, 2] : Fin 2 → ℝ) s * d s ≤ 2 →
+      ext Real.log (![1 / 2, 1 / 2] : Fin 2 → ℝ) d
+        ≤ ext Real.log (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+            (fun s : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * 2
+              / (![1, 2] : Fin 2 → ℝ) s) := by
+  have hπ : ∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hπ1 : ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hq : ∀ s : Fin 2, 0 < (![1, 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have h := log_optimum (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 2] : Fin 2 → ℝ) (2 : ℝ) hπ hπ1 hq (by norm_num)
+  exact ⟨hπ, hπ1, hq, by norm_num, h.1, h.2.1, h.2.2⟩
+
+/-- NEGATIVE for `log_optimum`, dropping the named hypothesis
+`hπ : ∀ s : Fin 2, 0 < π s`. Same prices and wealth, but probabilities `![0, 1]`:
+they still sum to one, yet the closed-form bundle consumes `0` in state
+`0`, so the interiority leg of the conclusion fails. Strictly positive
+probabilities are what force the log optimum off the boundary. -/
+theorem log_optimum_NEGATIVE :
+    ¬ (∀ s : Fin 2, 0 < (![0, 1] : Fin 2 → ℝ) s) ∧
+    (∑ s : Fin 2, (![0, 1] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s : Fin 2, 0 < (![1, 2] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 2 ∧
+    ¬ ∀ s : Fin 2, 0 < (![0, 1] : Fin 2 → ℝ) s * 2 / (![1, 2] : Fin 2 → ℝ) s := by
+  have hq : ∀ s : Fin 2, 0 < (![1, 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  refine ⟨?_, by norm_num [Fin.sum_univ_two], hq, by norm_num, ?_⟩
+  · intro h
+    have := h (0 : Fin 2)
+    norm_num at this
+  · intro h
+    have := h (0 : Fin 2)
+    norm_num at this
+
 end BoundaryExtended
 
 end
@@ -114,3 +166,5 @@ end
 #print axioms BoundaryExtended.crra_neg_blowup
 #print axioms BoundaryExtended.ext_optimum_interior
 #print axioms BoundaryExtended.log_optimum
+#print axioms BoundaryExtended.log_optimum_witness
+#print axioms BoundaryExtended.log_optimum_NEGATIVE
