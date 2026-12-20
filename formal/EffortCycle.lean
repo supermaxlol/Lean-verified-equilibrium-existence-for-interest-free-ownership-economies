@@ -101,6 +101,77 @@ theorem effort_bound [Nonempty Hh] (E : Economy Sx J Hh) (κ m : J → ℝ) (hκ
   change pay κ m E.R (fun _ => 1 / 2) t j * E.K j = _
   rw [pay_half hκ]
 
+/-- Witness for `effort_cycle`: the stage-491 `EndogenousCycle.witnessEconomy`
+(two states, two issues, one household), `κ = m = 1`, private-loss factor
+`z = 1/2`, saving weight `γ = 1`, initial savings `4` and the constant
+realised-state sequence `0`; every hypothesis is checked and
+`effort_cycle` is applied. -/
+theorem effort_cycle_witness :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, VStep (withEffort EndogenousCycle.witnessEconomy
+              (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+              (fun _ => by norm_num) (fun _ => by norm_num))
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, VStep (withEffort EndogenousCycle.witnessEconomy
+                (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+                (fun _ => by norm_num) (fun _ => by norm_num))
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hκ : ∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j := fun _ => by norm_num
+  have hm : ∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j := fun _ => by norm_num
+  have hz : ∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s :=
+    fun _ _ => by norm_num
+  have hγ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hS0 : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hκ, hm, hz, hγ, hS0,
+    effort_cycle EndogenousCycle.witnessEconomy _ _ hκ hm hz hγ hS0 (fun _ => 0)⟩
+
+/-- NEGATIVE for `effort_cycle`: same economy, `κ`, `m`, `z`, `γ` and
+realised states, with the named hypothesis `hS0` (positive initial savings)
+dropped at initial savings `-4`. The conclusion's positivity clause already
+fails at `t = 0`, since the path must start at `-4`. -/
+theorem effort_cycle_NEGATIVE :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      ¬ (∀ h, 0 < (fun _ : Fin 1 => (-4 : ℝ)) h) ∧
+      ¬ ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+          ∀ t, VStep (withEffort EndogenousCycle.witnessEconomy
+              (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+              (fun _ => by norm_num) (fun _ => by norm_num))
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+            ∀ t, VStep (withEffort EndogenousCycle.witnessEconomy
+                (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+                (fun _ => by norm_num) (fun _ => by norm_num))
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ _ => by norm_num,
+    fun _ => by norm_num, fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨S, ⟨h0, -⟩, hpos, -⟩ := h
+  have h00 := hpos 0 0
+  rw [h0] at h00
+  norm_num at h00
+
 end EffortCycle
 
 end
@@ -109,3 +180,5 @@ end
 #print axioms EffortCycle.effort_cycle
 #print axioms EffortCycle.full_accounts
 #print axioms EffortCycle.effort_bound
+#print axioms EffortCycle.effort_cycle_witness
+#print axioms EffortCycle.effort_cycle_NEGATIVE

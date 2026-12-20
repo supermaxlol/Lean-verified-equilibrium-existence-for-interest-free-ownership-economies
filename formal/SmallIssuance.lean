@@ -277,7 +277,7 @@ theorem local_unique_NEGATIVE :
     have h := hloc (δ / 2) 0 0 ?_ ?_ rfl
     · linarith
     · rw [Prod.dist_eq]
-      simp [Real.dist_eq, abs_of_pos hδ]
+      simp [abs_of_pos hδ]
       linarith
     · rw [Prod.dist_eq]
       simp [hδ]

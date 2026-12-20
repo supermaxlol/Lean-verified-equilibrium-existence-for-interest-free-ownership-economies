@@ -230,10 +230,10 @@ theorem local_unique_model {B π w : ℕ → ℝ} {p : ℝ} (hp : 1 < p) (hB : �
   exact SmallIssuance.local_unique hS hc hA
 
 /-- Constant sequence `1` (patience and multiplicities). -/
-def oneSeq (j : ℕ) : ℝ := 1
+def oneSeq (_j : ℕ) : ℝ := 1
 
 /-- Constant sequence `2` (initial weight). -/
-def twoSeq (j : ℕ) : ℝ := 2
+def twoSeq (_j : ℕ) : ℝ := 2
 
 theorem witness_zero (p : ℝ) (hp : (1 : ℝ) ^ p = 1) :
     Φ 1 1 oneSeq twoSeq oneSeq p (![1, 1], 0) = 0 := by

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ClaimsCycle.lean`](../../formal/ClaimsCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
+File: [`formal/ClaimsCycle.lean`](../../formal/ClaimsCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 14 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -33,3 +33,7 @@ Limits: `D`, the adjudication outcomes `φ` and `d`, the shares `ρ` and the rat
 functions of the state; filing, evidence, delay and cost of disputes are not modelled. In every
 state some project must remain solvent after claims (`hcov`), and every project must pay its owners
 in some state (`hpay`). Households do not foresee pool payments or their receipts as claimants.
+## Witness/NEGATIVE backfill
+- `kpath_exists_unique_witness`: stage-491 `EndogenousCycle.witnessEconomy` with concrete `witnessClaims` (`D = φ = z = d = τ = 1/2`, `ρ = 1`), so net payoffs are `![![3/4, 11/4], ![3/4, 0]]` and `hcov`/`hpay` are checked; `γ = 1`, initial savings `4`, constant realised state `0`; `kpath_exists_unique` applied.
+- `kpath_exists_unique_NEGATIVE`: same model with named hypothesis `hS0` dropped at initial savings `-4`; the conclusion's positivity clause already fails at `t = 0`.
+- Composition: `kpath_exists_unique` composes `kstep_exists`/`kstep_pos`/`kstep_unique` on net payoffs from `net_split`. Filing/evidence/delay/cost of disputes remain unmodelled as above.

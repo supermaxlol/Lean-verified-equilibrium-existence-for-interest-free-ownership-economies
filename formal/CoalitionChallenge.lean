@@ -62,7 +62,7 @@ theorem coalition_proof_NEGATIVE :
   · norm_num
   · rintro ⟨a, ha, hlt⟩
     rw [pay_own, pay_own] at hlt
-    fin_cases a <;> simp at ha hlt <;> norm_num at hlt
+    fin_cases a <;> simp at ha hlt; norm_num at hlt
 
 end CoalitionChallenge
 

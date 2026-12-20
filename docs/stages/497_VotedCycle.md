@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/VotedCycle.lean`](../../formal/VotedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
+File: [`formal/VotedCycle.lean`](../../formal/VotedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 13 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -27,3 +27,8 @@ pool operates at the voted rate. Household `h` then consumes and saves by stage 
 Limits: households do not foresee the pool or the surplus when choosing portfolios and saving, and
 do not foresee future votes. `E.β`, `E.τ` of stage 491 are not used. The project list, unit payoffs,
 beliefs, `z`, and founders' shares are primitives. No growth claim.
+
+## Witness/NEGATIVE backfill
+- `vpath_exists_unique_witness`: stage-491 `witnessEconomy` (two states/issues, one household), retention `z = 1/2`, `γ = 1`, initial savings `4`, constant state sequence `0`; all hypotheses checked and `vpath_exists_unique` applied.
+- `vpath_exists_unique_NEGATIVE`: same economy/`z`/savings/states, named hypothesis `hγ` (positive saving weight) dropped at `γ = -1` (`hz`, `hS0` retained); the first `VStep` forces next savings `γ * pooled / (1 + γ) = 0`, contradicting positivity at `t = 1` — no such path exists.
+- Composition: `vpath_exists_unique` itself composes `vstep_exists`/`vstep_pos`/`vstep_unique` (stage-490 `sel_exists`/`sel_unique`, stage-494 voted rate, stage-493 saving rule). Foreseeing the pool/surplus/votes remains outside the stage, as above.

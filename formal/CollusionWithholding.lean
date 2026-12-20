@@ -30,6 +30,8 @@ Stage 560's `side_payments` (`side_payments_560`). Stage 547's `truth_fails` (`p
 
 namespace CollusionWithholding
 
+open scoped Classical
+
 theorem skeptical_default_discloses (W : Finset ℝ) (hne : W.Nonempty) {w : ℝ} (hw : w ∈ W) :
     W.min' hne ≤ w := W.min'_le w hw
 
@@ -70,11 +72,12 @@ theorem withholds_pivotal_composition {A : Type*} [Fintype A] {v d R S g : ℝ}
 `g = -1`, one attester; hypotheses checked and the composition applied. -/
 theorem withholds_pivotal_composition_witness :
     (1 : ℝ) < 3 ∧ (-1 : ℝ) < 0 ∧ 0 < (3 : ℝ) - 1 ∧
-      StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1)) (fun _ => true) 0 <
+      StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1)) (fun _ : Fin 1 => true) (0 : Fin 1) <
         StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1))
-          (Function.update (fun _ => true) 0 false) 0 := by
+          (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
   refine ⟨by norm_num, by norm_num, ?_⟩
-  exact withholds_pivotal_composition (by norm_num) (by norm_num) 0
+  exact (withholds_pivotal_composition (A := Fin 1) (v := 1) (d := 3) (R := 1) (S := 1)
+    (g := -1) (by norm_num) (by norm_num) (0 : Fin 1)).2
 
 /-- NEGATIVE for `withholds_pivotal_composition`: dropping the named hypothesis `h`
 (`v < d`) in the same model breaks the withholding gain: at `v = 3`, `d = 1` the gain

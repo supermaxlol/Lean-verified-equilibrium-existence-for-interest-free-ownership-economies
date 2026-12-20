@@ -133,8 +133,15 @@ theorem forms_escrow_composition_witness :
   · exact forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
       (by norm_num)
   · exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1)
-  · exact forms_escrow_composition _ _ _ _ _ (fun _ _ _ _ => trivial)
-      (fun _ _ _ _ => trivial) _ _
+  · exact forms_escrow_composition
+      (⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩ :
+        IntegerEscrow.Terms (Fin 1))
+      (fun _ _ _ => True) (fun _ _ _ => True)
+      (fun _ _ _ => true) (fun _ _ _ => true)
+      (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial)
+      (⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+        IntegerEscrow.State (Fin 1))
+      (.tick 1)
       (by exact (EscrowDispatcher.accepted_iff_guard _ _ _ _ _).2 (Nat.zero_le 1))
       (forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
         (by norm_num))

@@ -282,6 +282,68 @@ theorem grows_iff [Nonempty Hh] [Unique J] (E : Economy Sx J Hh) {β : ℝ}
   · intro h
     exact (tendsto_pow_atTop_atTop_of_one_lt h).atTop_mul_const hT
 
+
+/-- Concrete economy for the witness/NEGATIVE pair below: one state, one
+project (`θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`), one household
+with beliefs `![1]`, surplus share `1`, saving rate and bound `1 / 2`,
+pooling rate `0`. -/
+def growthWitnessEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
+  θ := ![1]
+  K := ![1]
+  c := ![0]
+  R := ![![2]]
+  π := fun _ => ![1]
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 0
+  b := 1 / 2
+  hθ := fun j => by fin_cases j <;> norm_num
+  hK := fun j => by fin_cases j <;> norm_num
+  hc := fun j => by fin_cases j <;> norm_num
+  hR := fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  hcov := fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s <;> norm_num
+  hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
+  hς := fun _ => by norm_num
+  hς1 := by simp [Fin.sum_univ_one]
+  hβ := fun _ => by norm_num
+  hβb := fun _ => le_rfl
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `gstep_homogeneous`: the `growthWitnessEconomy` above,
+savings `![4]`, state `0` and scale `g = 2`. A growth step from `![4]`
+exists by `gstep_exists`, the hypothesis `0 < g` is checked, and
+`gstep_homogeneous` is applied to get the doubled step. -/
+theorem gstep_homogeneous_witness :
+    (0 : ℝ) < 2 ∧
+      ∃ S' : Fin 1 → ℝ, GStep growthWitnessEconomy (![4] : Fin 1 → ℝ) 0 S' ∧
+        GStep growthWitnessEconomy (fun h => 2 * (![4] : Fin 1 → ℝ) h) 0
+          (fun h => 2 * S' h) := by
+  obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
+    (S := (![4] : Fin 1 → ℝ))
+    (fun h => by fin_cases h <;> norm_num) 0
+  exact ⟨by norm_num, S', hS',
+    gstep_homogeneous growthWitnessEconomy (g := 2) (by norm_num) hS'⟩
+
+/-- NEGATIVE for `gstep_homogeneous`: same `growthWitnessEconomy`,
+savings `![4]`, state `0` and the same growth step, but the named
+hypothesis `hg` (`0 < g`) is dropped at `g = -1`. The scaled savings
+total `-4`, so the `0 < ∑ h, S h` required inside `GStep` fails and the
+scaled step does not exist; hence the homogeneity conclusion fails. -/
+theorem gstep_homogeneous_NEGATIVE :
+    ¬ (0 : ℝ) < -1 ∧
+      ∃ S' : Fin 1 → ℝ, GStep growthWitnessEconomy (![4] : Fin 1 → ℝ) 0 S' ∧
+        ¬ GStep growthWitnessEconomy (fun h => -1 * (![4] : Fin 1 → ℝ) h) 0
+          (fun h => -1 * S' h) := by
+  obtain ⟨S', hS'⟩ := gstep_exists growthWitnessEconomy
+    (S := (![4] : Fin 1 → ℝ))
+    (fun h => by fin_cases h <;> norm_num) 0
+  refine ⟨by norm_num, S', hS', fun h => ?_⟩
+  obtain ⟨hA, -⟩ := h
+  norm_num [Fin.sum_univ_one] at hA
+
 end InvestmentGrowth
 
 end
@@ -296,3 +358,5 @@ end
 #print axioms InvestmentGrowth.one_project_growth
 #print axioms InvestmentGrowth.growth_path
 #print axioms InvestmentGrowth.grows_iff
+#print axioms InvestmentGrowth.gstep_homogeneous_witness
+#print axioms InvestmentGrowth.gstep_homogeneous_NEGATIVE

@@ -96,7 +96,7 @@ theorem discounted_bound_witness :
     have hkey : -((a * x + (1 - a) * y) ^ 2)
         = a * (-x ^ 2) + (1 - a) * (-y ^ 2) + a * (1 - a) * (x - y) ^ 2 := by ring
     linarith [hkey, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
-  refine ⟨discounted_bound _ hconc (by norm_num) 2 _ (fun p => by fin_cases p <;> norm_num)
+  refine ⟨discounted_bound _ hconc (by norm_num) 2 _ (fun p => by (fin_cases p; norm_num))
     _ _ _ (fun p t => by norm_num [Fin.sum_univ_two]), ?_, ?_⟩ <;>
     norm_num [dw, bound, Fin.sum_univ_one, Fin.sum_univ_two, Finset.sum_range_succ]
 

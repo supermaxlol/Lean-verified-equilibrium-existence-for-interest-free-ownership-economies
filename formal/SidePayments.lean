@@ -73,7 +73,7 @@ theorem side_payments_NEGATIVE :
   · norm_num [Fin.sum_univ_three]
   · rintro ⟨a, -, hlt⟩
     rw [pay_own, pay_own] at hlt
-    fin_cases a <;> simp at hlt <;> norm_num at hlt
+    fin_cases a <;> simp at hlt; norm_num at hlt
 
 end SidePayments
 

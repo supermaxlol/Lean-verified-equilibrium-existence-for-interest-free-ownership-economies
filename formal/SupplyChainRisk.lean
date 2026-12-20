@@ -86,23 +86,24 @@ passes on share `1 / 2`, and the contagion numbers are face `5`, receipt `3`,
 own revenue `1` and downstream debt `10`; hypotheses checked and the
 composition applied. -/
 theorem own_reaches_composition_witness :
-    (∀ k, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
-      (∀ k, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
-      0 < (fun _ => (1 : ℝ)) 0 ∧
-      (∀ k, 0 < pO (fun _ => 1) (fun _ => 1 / 2) (k + 1)) ∧
+    (∀ k : ℕ, 0 ≤ (fun _ : ℕ => (1 : ℝ)) k) ∧
+      (∀ k : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) k) ∧
+      0 < (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      (∀ k : ℕ, 0 < pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) (k + 1)) ∧
       ((1 : ℝ) + min 5 3 < 10 ↔ 1 + 5 - 10 < max (5 - 3) 0) := by
   exact ⟨fun _ => by norm_num, fun _ => by norm_num, by norm_num,
-    own_reaches_composition (fun _ => by norm_num) (fun _ => by norm_num)
-      (by norm_num) 5 3 1 10⟩
+    own_reaches_composition (Y := fun _ : ℕ => (1 : ℝ))
+      (a := fun _ : ℕ => (1 / 2 : ℝ)) (fun _ => by norm_num)
+      (fun _ => by norm_num) (by norm_num) 5 3 1 10⟩
 
 /-- NEGATIVE for `own_reaches_composition`: dropping the named hypothesis
 `hY0` (`0 < Y 0`) breaks the reaches conclusion in the same chain: with every
 revenue `0` and share `1 / 2`, the first downstream payment is `0`, not
 positive. -/
 theorem own_reaches_composition_NEGATIVE :
-    (∀ k, 0 ≤ (fun _ => (0 : ℝ)) k) ∧
-      (∀ k, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
-      ¬ (0 : ℝ) < pO (fun _ => 0) (fun _ => 1 / 2) 1 := by
+    (∀ k : ℕ, 0 ≤ (fun _ : ℕ => (0 : ℝ)) k) ∧
+      (∀ k : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) k) ∧
+      ¬ (0 : ℝ) < pO (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) 1 := by
   refine ⟨fun _ => by norm_num, fun _ => by norm_num, ?_⟩
   simp [DebtCascade.pO]
 

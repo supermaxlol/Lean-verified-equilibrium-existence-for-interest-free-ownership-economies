@@ -152,11 +152,13 @@ theorem log_saving_policy_composition_NEGATIVE :
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
   have hU1 : U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1) 1 = 0 := by
     simp [U, StochasticEconomy.expect]
+    norm_num
   have hU2 : U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1)
         (2 / (1 + (-2))) = Real.log 2 - 2 * Real.log 4 := by
     rw [show (2 : ℝ) / (1 + (-2)) = -2 by norm_num]
     simp only [U, StochasticEconomy.expect, Fin.sum_univ_one]
     norm_num [Real.log_neg_eq_log]
+    ring
   intro hle
   rw [hU1, hU2, h4] at hle
   linarith

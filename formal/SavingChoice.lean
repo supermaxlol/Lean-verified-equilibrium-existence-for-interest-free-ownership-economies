@@ -114,6 +114,89 @@ theorem joint_unique {γ y c : ℝ} (hγ : 0 < γ) (hy : 0 < y) {π : Sx → ℝ
       ((mul_eq_zero.1 hs).resolve_left (hπ s).ne')
     rwa [div_eq_one_iff_eq (hk.wpos s).ne'] at this
 
+
+/-- Witness for `joint_optimal`: one state, one issue paying `1`, beliefs
+`![1]`, `γ = 1`, resources `y = 2`, price and candidate holding `![1]`
+(a `Kelly` portfolio of size `1 * 2 / (1 + 1) = 1`, checked directly),
+alternative consumption `1 / 2` with holding `![1]`. Every hypothesis is
+checked and `joint_optimal` is applied. -/
+theorem joint_optimal_witness :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+      Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      (∀ s, 0 ≤ (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s, (![1] : Fin 1 → ℝ) s = 1) ∧ (0 : ℝ) < 1 / 2 ∧
+      (∀ j, 0 ≤ (![1] : Fin 1 → ℝ) j) ∧
+      (∀ s, 0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s) ∧
+      (1 / 2 + ∑ j, (![1] : Fin 1 → ℝ) j * (![1] : Fin 1 → ℝ) j ≤ 2) ∧
+      U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ) (1 / 2)
+          (![1] : Fin 1 → ℝ)
+        ≤ U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+          (2 / (1 + 1)) (![1] : Fin 1 → ℝ) := by
+  have hk : Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+      (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
+    ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_one],
+      fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+      fun j => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one],
+      fun j _ => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one]⟩
+  exact ⟨by norm_num, by norm_num, hk,
+    fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_one], by norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    by norm_num [Fin.sum_univ_one],
+    joint_optimal (γ := 1) (y := 2) (c := 1 / 2)
+      (π := (![1] : Fin 1 → ℝ)) (R := (![![1]] : Fin 1 → Fin 1 → ℝ))
+      (q := (![1] : Fin 1 → ℝ)) (u := (![1] : Fin 1 → ℝ))
+      (v := (![1] : Fin 1 → ℝ)) (by norm_num) (by norm_num) hk
+      (fun s => by fin_cases s <;> norm_num)
+      (by norm_num [Fin.sum_univ_one]) (by norm_num)
+      (fun j => by fin_cases j <;> norm_num)
+      (fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one])
+      (by norm_num [Fin.sum_univ_one])⟩
+
+/-- NEGATIVE for `joint_optimal`: same one-state, one-issue model, `γ = 1`,
+`y = 2` and the same checked `Kelly` candidate, but the named hypothesis
+`hb` (the budget `c + q·v ≤ y`) is dropped at `c = 2`, `v = ![1]`, so
+`2 + 1 ≤ 2` fails while every other hypothesis still holds. Then
+`U = log 2 > 0 = U` at the candidate, so the optimality conclusion fails. -/
+theorem joint_optimal_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+      Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+        (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) ∧
+      (∀ s, 0 ≤ (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s, (![1] : Fin 1 → ℝ) s = 1) ∧ (0 : ℝ) < 2 ∧
+      (∀ j, 0 ≤ (![1] : Fin 1 → ℝ) j) ∧
+      (∀ s, 0 < W (![![1]] : Fin 1 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) s) ∧
+      ¬ (2 + ∑ j, (![1] : Fin 1 → ℝ) j * (![1] : Fin 1 → ℝ) j ≤ 2) ∧
+      ¬ U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ) 2
+          (![1] : Fin 1 → ℝ)
+        ≤ U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+          (2 / (1 + 1)) (![1] : Fin 1 → ℝ) := by
+  have hk : Kelly (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+      (1 * 2 / (1 + 1)) (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) :=
+    ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_one],
+      fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+      fun j => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one],
+      fun j _ => by fin_cases j <;> norm_num [resv, W, Fin.sum_univ_one]⟩
+  refine ⟨by norm_num, by norm_num, hk,
+    fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_one], by norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_one],
+    by norm_num [Fin.sum_univ_one], fun h => ?_⟩
+  have h2 : U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ) 2
+      (![1] : Fin 1 → ℝ) = Real.log 2 := by
+    simp [U, EU, W, Fin.sum_univ_one]
+  have h1 : U 1 (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+      (2 / (1 + 1)) (![1] : Fin 1 → ℝ) = 0 := by
+    simp [U, EU, W, Fin.sum_univ_one]
+  rw [h2, h1] at h
+  have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  linarith
+
 end SavingChoice
 
 end
@@ -121,3 +204,5 @@ end
 #print axioms SavingChoice.joint_optimal
 #print axioms SavingChoice.joint_affordable
 #print axioms SavingChoice.joint_unique
+#print axioms SavingChoice.joint_optimal_witness
+#print axioms SavingChoice.joint_optimal_NEGATIVE

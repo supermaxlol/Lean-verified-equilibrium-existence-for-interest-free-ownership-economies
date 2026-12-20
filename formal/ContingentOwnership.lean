@@ -102,12 +102,15 @@ theorem shares_contingent_composition_witness :
     (0 : ℝ) < ∑ j : Fin 1, (fun _ => (1 : ℝ)) j ∧
       (∑ j : Fin 1, (fun _ => (1 : ℝ)) j = 1) ∧
       (∑ i : Fin 1, (fun _ => (1 : ℝ)) i / (∑ j : Fin 1, (fun _ => (1 : ℝ)) j) * 2 = 2) ∧
-      StateContingentIssues.EU (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 1) (fun _ => 1) ≤
-        StateContingentIssues.EU (fun _ => (1 : ℝ)) (fun _ => 1) (fun _ => 1)
-          (fun j : Fin 1 => (fun _ => (1 : ℝ)) j * 1) := by
+      StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => 1)
+          (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1) ≤
+        StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => 1)
+          (fun _ : Fin 1 => 1) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) := by
   refine ⟨by norm_num [Fin.sum_univ_one], by norm_num [Fin.sum_univ_one], ?_⟩
-  exact shares_contingent_composition (by norm_num [Fin.sum_univ_one]) 2 (fun _ => 1) (fun _ => 1) (fun _ => 1)
-    (fun _ => 1) (fun _ => by norm_num) (by simp) (fun _ => by norm_num)
+  exact shares_contingent_composition (I := Fin 1) (J := Fin 1) (w := fun _ : Fin 1 => (1 : ℝ))
+    (T := 1) (by norm_num [Fin.sum_univ_one]) 2 (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1)
+    (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1) (fun _ => by norm_num) (by simp)
+    (fun _ => by norm_num)
     (fun _ => by norm_num) (by norm_num) (fun _ => by norm_num)
     (by norm_num [Fin.sum_univ_one])
 

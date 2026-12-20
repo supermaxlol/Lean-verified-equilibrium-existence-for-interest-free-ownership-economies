@@ -146,8 +146,16 @@ theorem step_payer_escrow_composition_witness :
     ⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩, ⟨⟨0, 1, true, 7⟩, 10, 0, .settled⟩,
     Step.settle _ rfl, Nat.zero_le 1, ?_⟩
   exact step_payer_escrow_composition
-    (Step.settle (⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩ : Live (Fin 2) Bool) rfl)
-    _ _ _ _ _ (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial) _ _
+    (Step.settle (consents := fun _ : Fin 2 => True) (now := 0)
+      (⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩ : Live (Fin 2) Bool) rfl)
+    (⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩ :
+      IntegerEscrow.Terms (Fin 1))
+    (fun _ _ _ => True) (fun _ _ _ => True)
+    (fun _ _ _ => true) (fun _ _ _ => true)
+    (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial)
+    (⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+      IntegerEscrow.State (Fin 1))
+    (.tick 1)
     (by exact Nat.zero_le 1)
 
 /-- NEGATIVE for `step_payer_escrow_composition`: dropping the named

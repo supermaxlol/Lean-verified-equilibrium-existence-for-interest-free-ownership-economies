@@ -102,13 +102,15 @@ theorem value_incomplete_composition_witness :
       (∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i) ∧
       (∀ i : Fin 1, ∀ c : ℝ, 0 < c →
         HasDerivAt ((fun _ => Real.log) i) (c ^ (-(fun _ => (1 : ℝ)) i)) c) ∧
-      (∀ i s : Fin 1, 0 < IncompleteNegishi.pay (fun _ _ => (1 : ℝ))
-        ((fun _ _ => (1 : ℝ)) i) s) ∧
+      (∀ i s : Fin 1, 0 < IncompleteNegishi.pay
+        ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ)
+        (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) s) ∧
       ({0} : Finset ℕ) ⊆ {0, 1} ∧
       BddAbove ((fun _ : Fin 2 → ℝ => (0 : ℝ)) ''
         span (fun j s => if (j : ℕ) = s.val then (1 : ℝ) else 0) {0, 1}) ∧
       (∃ ψ : Fin 1 → ℝ, (∀ s, 0 < ψ s) ∧ ∃ θ : Fin 1 → Fin 1 → ℝ,
-        ∑ i, θ i = ∑ i, (fun _ _ => (1 : ℝ)) i ∧
+        ∑ i : Fin 1, θ i =
+          ∑ i : Fin 1, ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i ∧
         ∀ i, (∀ s, 0 < IncompleteNegishi.pay (fun _ _ => (1 : ℝ)) (θ i) s) ∧
           IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ))) (θ i) ≤
             IncompleteNegishi.cost (IncompleteNegishi.qp ψ (fun _ _ => (1 : ℝ)))
@@ -131,8 +133,10 @@ theorem value_incomplete_composition_witness :
   have hu : ∀ i : Fin 1, ∀ c : ℝ, 0 < c →
       HasDerivAt ((fun _ => Real.log) i) (c ^ (-(fun _ => (1 : ℝ)) i)) c :=
     fun _ c hc => by simpa using Real.hasDerivAt_log hc.ne'
-  have he : ∀ i s : Fin 1, 0 < IncompleteNegishi.pay (fun _ _ => (1 : ℝ))
-      ((fun _ _ => (1 : ℝ)) i) s := fun _ _ => by simp [IncompleteNegishi.pay]
+  have he : ∀ i s : Fin 1, 0 < IncompleteNegishi.pay
+      ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ)
+      (((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) i) s :=
+    fun _ _ => by simp [IncompleteNegishi.pay]
   have hsub : ({0} : Finset ℕ) ⊆ {0, 1} := by decide
   have hb : BddAbove ((fun _ : Fin 2 → ℝ => (0 : ℝ)) ''
       span (fun j s => if (j : ℕ) = s.val then (1 : ℝ) else 0) {0, 1}) :=

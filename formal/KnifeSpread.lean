@@ -59,11 +59,11 @@ def witnessμ : MeasureTheory.Measure (ℕ → Fin 2) :=
 def witnessω (i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x i
 
 /-- Perfectly correlated states: every period reads coordinate `0`. -/
-def corrω (i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x 0
+def corrω (_i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x 0
 
 instance : IsProbabilityMeasure
     (MeasureTheory.Measure.uniformOfFinset (Finset.univ : Finset (Fin 2))) :=
-  ⟨by simp [MeasureTheory.Measure.uniformOfFinset_apply]⟩
+  ⟨by simp [MeasureTheory.Measure.uniformOfFinset_apply]; norm_num⟩
 
 instance : IsProbabilityMeasure witnessμ := by
   unfold witnessμ
@@ -98,7 +98,7 @@ theorem witness_integral (g : Fin 2 → ℝ) :
   · simp [Fin.sum_univ_two, integral_smul_measure]
     ring
   · intro a _
-    exact Integrable.of_finite
+    exact (integrable_dirac (f := g) (a := a) (by simp)).smul_measure (by simp)
 
 /-- One period of `![-1, 1]` under the fair coin has variance `1`. -/
 theorem witness_variance :
@@ -108,8 +108,9 @@ theorem witness_variance :
   rw [variance_eq_sub hmem]
   have hsq : ∫ x, ((fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) ^ 2) x ∂witnessμ = 1 := by
     simp only [Pi.pow_apply]
-    rw [witness_integral]
-    norm_num
+    have h := witness_integral (fun y : Fin 2 => (![-1, 1] : Fin 2 → ℝ) y ^ 2)
+    norm_num at h
+    exact h
   have hmean : ∫ x, (![-1, 1] : Fin 2 → ℝ) (x 0) ∂witnessμ = 0 := by
     rw [witness_integral]
     norm_num
@@ -140,12 +141,11 @@ theorem variance_grows_NEGATIVE :
   have hsum : (fun x : ℕ → Fin 2 => ∑ i ∈ range 2, (![-1, 1] : Fin 2 → ℝ) (corrω i x))
       = fun x => 2 * (![-1, 1] : Fin 2 → ℝ) (x 0) := by
     funext x
-    simp [corrω, Finset.sum_range_succ]
-    ring
+    simp [corrω]
   rw [hsum, variance_const_mul] at h
-  have hv : variance (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) witnessμ = 1 :=
+  have hv : variance (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (corrω 0 x)) witnessμ = 1 :=
     witness_variance
-  rw [hv] at h
+  rw [hv, witness_variance] at h
   norm_num at h
 
 end KnifeSpread
