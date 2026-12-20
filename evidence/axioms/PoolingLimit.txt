@@ -5,3 +5,5 @@
 'PoolingLimit.pv_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PoolingLimit.pv_indep_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PoolingLimit.reserve_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolingLimit.reserve_floor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolingLimit.reserve_floor_NEGATIVE_without_hρ' depends on axioms: [propext, Classical.choice, Quot.sound]

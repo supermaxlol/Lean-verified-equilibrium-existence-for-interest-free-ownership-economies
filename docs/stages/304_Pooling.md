@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 There are `N` borrowers on a finite probability space. `L i ω` is borrower `i`'s shortfall, the amount an interest-free lender loses on it. A mutual fund collects a per-member contribution and pays the average shortfall.
@@ -27,3 +27,8 @@ So an interest-free lending system needs two layers:
 - Chebyshev is a crude bound. Sharper tail bounds (Hoeffding, CLT) would give smaller reserves but are not formalised.
 - Equicorrelation (one common `ρ`) is a modelling choice. The general covariance formula `var_avg` holds without it.
 - Contributions are flat per member. No risk-based pricing and no adverse selection into the pool.
+
+## Witness and NEGATIVE (four tests)
+- `mean_floor_witness`: two equally likely states, shortfalls `![2, 4]` and `![4, 6]`, contribution `5`. Every hypothesis of `mean_floor` holds and the headline is applied.
+- `mean_floor_NEGATIVE_without_hcover`: the same pool at contribution `3` drops `hcover`; state `1` average shortfall `5` is uncovered and the mean-floor conclusion fails (expected average `4`).
+- OPEN: the other headlines of this stage (`var_avg_equi`, `reserve`) still have no named witness/NEGATIVE pair.

@@ -79,6 +79,50 @@ theorem cara_clears (τ k : I → ℝ) (y : ℝ) (hT : 0 < ∑ i, τ i) (hk : �
   rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_div, div_self hT.ne', hk]
   ring
 
+/-- Non-vacuity witness for `cara_optimal`: probabilities `1/2, 1/2`,
+output `2, 4`, risk tolerance `τ = 1`, total tolerance `T = 2`, constant
+`k = 0`, and the rival bundle equal to the CARA bundle `![1, 2]`, which
+costs exactly the same. Every hypothesis holds and the headline is
+applied. -/
+theorem witness_cara_optimal :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.exp (-(![2, 4] : Fin 2 → ℝ) s / 2) * (![1, 2] : Fin 2 → ℝ) s
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.exp (-(![2, 4] : Fin 2 → ℝ) s / 2)
+        * (1 / 2 * (![2, 4] : Fin 2 → ℝ) s + 0)) ∧
+    ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (-1 * Real.exp (-(![1, 2] : Fin 2 → ℝ) s / 1))
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (-1 * Real.exp (-(1 / 2 * (![2, 4] : Fin 2 → ℝ) s + 0) / 1)) := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hbud : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.exp (-(![2, 4] : Fin 2 → ℝ) s / 2) * (![1, 2] : Fin 2 → ℝ) s
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.exp (-(![2, 4] : Fin 2 → ℝ) s / 2)
+        * (1 / 2 * (![2, 4] : Fin 2 → ℝ) s + 0) := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hπ, by norm_num, by norm_num, hbud,
+    cara_optimal _ _ _ 1 2 0 hπ (by norm_num) (by norm_num) hbud⟩
+
+/-- NEGATIVE for `cara_optimal`, dropping the named budget hypothesis
+`hbud`. In the same model the rival bundle `![2, 4]`, the whole output in
+each state, costs more than the CARA bundle and gives strictly higher
+expected felicity, so the optimality conclusion fails. -/
+theorem cara_optimal_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+    ¬ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (-1 * Real.exp (-(![2, 4] : Fin 2 → ℝ) s / 1))
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (-1 * Real.exp (-(1 / 2 * (![2, 4] : Fin 2 → ℝ) s + 0) / 1)) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num, ?_⟩
+  intro h
+  have hexp : Real.exp (-4 : ℝ) < Real.exp (-1 : ℝ) :=
+    Real.exp_lt_exp.2 (by norm_num)
+  simp [Fin.sum_univ_two] at h
+  linarith
+
 end CARASharing
 
 end
@@ -86,3 +130,5 @@ end
 #print axioms CARASharing.cara_supergradient
 #print axioms CARASharing.cara_optimal
 #print axioms CARASharing.cara_clears
+#print axioms CARASharing.witness_cara_optimal
+#print axioms CARASharing.cara_optimal_NEGATIVE

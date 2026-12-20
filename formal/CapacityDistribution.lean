@@ -95,6 +95,49 @@ theorem growth_cost_floor (β x x' : H → ℝ) (lo hi R T : ℝ) (hR : 0 ≤ R)
   exact (growth_cost_bound β x x' lo hi hlo hhi hs hs').trans
     (mul_le_mul_of_nonneg_left hT hspread)
 
+/-- Non-vacuity witness for `growth_cost_bound`: two households with saving
+rates `1 / 4` and `3 / 4`, ownership moving entirely from the first household
+to the second, and patience bounds `lo = 1 / 4`, `hi = 3 / 4`. Every
+hypothesis is checked and `growth_cost_bound` is applied. -/
+theorem growth_cost_bound_witness :
+    ∃ (β x x' : Fin 2 → ℝ) (lo hi : ℝ),
+      (∀ h, lo ≤ β h) ∧ (∀ h, β h ≤ hi) ∧ (∑ h, x h = 1) ∧ (∑ h, x' h = 1) ∧
+      |B β x - B β x'| ≤ (hi - lo) / 2 * ∑ h, |x h - x' h| := by
+  have hlo : ∀ h, (1 / 4 : ℝ) ≤ (![1 / 4, 3 / 4] : Fin 2 → ℝ) h := by
+    intro h
+    fin_cases h <;> norm_num
+  have hhi : ∀ h, (![1 / 4, 3 / 4] : Fin 2 → ℝ) h ≤ (3 / 4 : ℝ) := by
+    intro h
+    fin_cases h <;> norm_num
+  have hs : ∑ h, (![1, 0] : Fin 2 → ℝ) h = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hs' : ∑ h, (![0, 1] : Fin 2 → ℝ) h = 1 := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨![1 / 4, 3 / 4], ![1, 0], ![0, 1], 1 / 4, 3 / 4, hlo, hhi, hs, hs',
+    growth_cost_bound _ _ _ _ _ hlo hhi hs hs'⟩
+
+/-- NEGATIVE for `growth_cost_bound`, dropping the share-normalisation
+hypothesis `hs' : ∑ h, x' h = 1` for the same two households: the second
+allocation `x' = ![0, 2]` is not a distribution of ownership, the aggregate
+saving rate jumps from `1 / 4` to `3 / 2`, and the growth-cost bound fails.
+All other hypotheses still hold. -/
+theorem growth_cost_bound_without_normalisation_NEGATIVE :
+    ∃ (β x x' : Fin 2 → ℝ) (lo hi : ℝ),
+      (∀ h, lo ≤ β h) ∧ (∀ h, β h ≤ hi) ∧ (∑ h, x h = 1) ∧
+      ¬ (∑ h, x' h = 1) ∧
+      ¬ |B β x - B β x'| ≤ (hi - lo) / 2 * ∑ h, |x h - x' h| := by
+  have hlo : ∀ h, (1 / 4 : ℝ) ≤ (![1 / 4, 3 / 4] : Fin 2 → ℝ) h := by
+    intro h
+    fin_cases h <;> norm_num
+  have hhi : ∀ h, (![1 / 4, 3 / 4] : Fin 2 → ℝ) h ≤ (3 / 4 : ℝ) := by
+    intro h
+    fin_cases h <;> norm_num
+  have hs : ∑ h, (![1, 0] : Fin 2 → ℝ) h = 1 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨![1 / 4, 3 / 4], ![1, 0], ![0, 2], 1 / 4, 3 / 4, hlo, hhi, hs, ?_, ?_⟩
+  · norm_num [Fin.sum_univ_two]
+  · norm_num [B, Fin.sum_univ_two]
+
 end CapacityDistribution
 
 end
@@ -105,3 +148,5 @@ end
 #print axioms CapacityDistribution.saving_diff
 #print axioms CapacityDistribution.growth_cost_bound
 #print axioms CapacityDistribution.growth_cost_floor
+#print axioms CapacityDistribution.growth_cost_bound_witness
+#print axioms CapacityDistribution.growth_cost_bound_without_normalisation_NEGATIVE

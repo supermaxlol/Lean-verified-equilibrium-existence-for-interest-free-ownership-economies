@@ -9,3 +9,5 @@
 'BorderSobel.top_no_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorderSobel.astar_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorderSobel.astar_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderSobel.astar_lt_one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderSobel.astar_lt_one_NEGATIVE_without_hR' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -89,6 +89,81 @@ theorem log_strict_supergradient (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a 
   have e : 1 / b * (a - b) = a / b - 1 := by field_simp
   linarith
 
+/-- Non-vacuity witness for `fixed_claim_strictly_worse`: log utility with
+`m y = 1 / y`, `h v = 1 / v`, probabilities `1/2, 1/2`, output `2, 4`,
+share `w = 3/4`, fixed claim `a = 1`, `b = 1`. Every hypothesis holds,
+using `log_strict_supergradient`, and the headline is applied. -/
+theorem witness_fixed_claim_strictly_worse :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 3 / 4 ∧
+    (∀ a b : ℝ, 0 < a → 0 < b → a ≠ b →
+      Real.log a < Real.log b + 1 / b * (a - b)) ∧
+    (∀ y : ℝ, 0 < y → 1 / (3 / 4 * y) = 1 / (3 / 4 : ℝ) * (1 / y)) ∧
+    (0 : ℝ) ≤ 1 / (3 / 4 : ℝ) ∧ (1 : ℝ) ≠ 0 ∧
+    (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 ∧
+    (∀ s, 0 < 1 * (![2, 4] : Fin 2 → ℝ) s - 1) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (1 * (![2, 4] : Fin 2 → ℝ) s - 1)
+      ≤ 3 / 4 * ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (![2, 4] : Fin 2 → ℝ) s) ∧
+    ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 * (![2, 4] : Fin 2 → ℝ) s - 1)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (3 / 4 * (![2, 4] : Fin 2 → ℝ) s) := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hY : ∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hsg : ∀ a b : ℝ, 0 < a → 0 < b → a ≠ b →
+      Real.log a < Real.log b + 1 / b * (a - b) :=
+    fun a b ha hb hab => log_strict_supergradient a b ha hb hab
+  have hhom : ∀ y : ℝ, 0 < y → 1 / (3 / 4 * y) = 1 / (3 / 4 : ℝ) * (1 / y) := by
+    intro y hy
+    field_simp
+  have hvar : (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 := by norm_num
+  have hpos : ∀ s, 0 < 1 * (![2, 4] : Fin 2 → ℝ) s - 1 := by
+    intro s; fin_cases s <;> norm_num
+  have hbud : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (1 * (![2, 4] : Fin 2 → ℝ) s - 1)
+      ≤ 3 / 4 * ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (![2, 4] : Fin 2 → ℝ) s := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hπ, hY, by norm_num, hsg, hhom, by norm_num, by norm_num, hvar,
+    hpos, hbud,
+    fixed_claim_strictly_worse _ _ Real.log (fun y => 1 / y) (fun v => 1 / v)
+      (3 / 4) hπ hY (by norm_num) hsg hhom (by norm_num) 1 1 (by norm_num)
+      0 1 hvar hpos hbud⟩
+
+/-- NEGATIVE for `fixed_claim_strictly_worse`, dropping the named hypothesis
+`hb : b ≠ 0`. With `a = w = 1/2` and `b = 0` in the same log model, every
+other hypothesis holds, but the bundle is the share bundle, so the strict
+utility loss fails. -/
+theorem fixed_claim_strictly_worse_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+    (∀ a b : ℝ, 0 < a → 0 < b → a ≠ b →
+      Real.log a < Real.log b + 1 / b * (a - b)) ∧
+    (∀ y : ℝ, 0 < y → 1 / (1 / 2 * y) = 1 / (1 / 2 : ℝ) * (1 / y)) ∧
+    (0 : ℝ) ≤ 1 / (1 / 2 : ℝ) ∧ ¬ ((0 : ℝ) ≠ 0) ∧
+    (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 ∧
+    (∀ s, 0 < 1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0)
+      ≤ 1 / 2 * ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * (1 / (![2, 4] : Fin 2 → ℝ) s) * (![2, 4] : Fin 2 → ℝ) s) ∧
+    ¬ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![2, 4] : Fin 2 → ℝ) s) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num, by norm_num,
+    fun a b ha hb hab => log_strict_supergradient a b ha hb hab,
+    fun y hy => by field_simp, by norm_num, by norm_num, by norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two], ?_⟩
+  intro h
+  simp at h
+
 end HomotheticFixedClaim
 
 end
@@ -96,3 +171,5 @@ end
 #print axioms HomotheticFixedClaim.share_strictly_optimal
 #print axioms HomotheticFixedClaim.fixed_claim_strictly_worse
 #print axioms HomotheticFixedClaim.log_strict_supergradient
+#print axioms HomotheticFixedClaim.witness_fixed_claim_strictly_worse
+#print axioms HomotheticFixedClaim.fixed_claim_strictly_worse_NEGATIVE

@@ -11,3 +11,7 @@
 'ShapeInterest.premium_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShapeInterest.lender_gain_le_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShapeInterest.zero_premium_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeInterest.zero_premium_dominates_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeInterest.zero_premium_dominates_without_premium_order_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

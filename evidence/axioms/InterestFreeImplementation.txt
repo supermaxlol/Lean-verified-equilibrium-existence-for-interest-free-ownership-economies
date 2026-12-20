@@ -12,3 +12,5 @@
 'InterestFreeImpl.arrow_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InterestFreeImpl.arrow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InterestFreeImpl.spans_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterestFreeImpl.budget_eq_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterestFreeImpl.budget_eq_NEGATIVE_without_hD' depends on axioms: [propext, Classical.choice, Quot.sound]

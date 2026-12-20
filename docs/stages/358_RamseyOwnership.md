@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RamseyOwnership.lean`](../../formal/RamseyOwnership.lean).
+Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RamseyOwnership.lean`](../../formal/RamseyOwnership.lean).
 
 The Euler (Ramsey) condition for consumption, `u'(C_t) = β R u'(C_{t+1})`, says that waiting
 must earn the gross real return `R`. It is often read as proving that *interest* must be
@@ -29,3 +29,5 @@ positive. This file shows the required return is delivered in full by ownership 
 Reading: impatience and diminishing marginal utility give waiting a positive time value. That
 value is a return on ownership; it does not require an interest-bearing loan, and a claim on
 output keeps it under inflation, where a nominal claim loses it.
+
+Witness and NEGATIVE (fix round): `ownership_clearing_witness` inhabits every `ownership_clearing` hypothesis (saving rate 1/2, dividend 4, clearing value 4) and applies it. `ownership_clearing_without_clearing_NEGATIVE` drops only the clearing equation in the same economy: value 1 is not the clearing value 4, so the conclusion fails. OPEN remaining: the Ramsey and ownership-return identities have no dropped-positivity NEGATIVE, since they hold whenever the denominators are nonzero; no such NEGATIVE is claimed. Status remains PROVED for the stated identities.

@@ -1,2 +1,4 @@
 'OwnershipEfficiency.share_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipEfficiency.ownership_pareto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipEfficiency.witness_ownership_pareto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipEfficiency.ownership_pareto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

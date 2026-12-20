@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16300,
+  "audited_endpoints": 16354,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -2114,88 +2114,100 @@
       "stage": 266,
       "title": "EQUITY_IMPLEMENTS_AD",
       "source": "formal/EquityImplementsAD.lean",
-      "source_sha256": "c191a586e00cbac244c7d932a396998f00373e79ce5acd07a590e8be33d33a87",
+      "source_sha256": "cfcc53268c24a654ce7f32e5619dfa697d56182baf9bd4ada11671637b4c1b7b",
       "audit_log": "evidence/axioms/EquityImplementsAD.txt",
-      "audit_log_sha256": "4cb6f3bfd8dc5f3523e9be2c851e1919e594676b96d790d09264d7f0029877cd",
+      "audit_log_sha256": "096c9213ffaaa95cda3ce6a677afffbd981e1d7225bff949221f43f5a5ac7467",
       "audited_declarations": [
         "EquityImplementsAD.equity_budget",
         "EquityImplementsAD.equity_optimal",
         "EquityImplementsAD.shares_sum",
-        "EquityImplementsAD.equity_equilibrium"
+        "EquityImplementsAD.equity_equilibrium",
+        "EquityImplementsAD.witness_equity_equilibrium",
+        "EquityImplementsAD.equity_equilibrium_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "FixedClaimCost": {
       "stage": 267,
       "title": "FIXED_CLAIM_COST",
       "source": "formal/FixedClaimCost.lean",
-      "source_sha256": "8840243ba92978e3912ab40a77912b109c99b8dfafe61afa4c74dba37514db15",
+      "source_sha256": "e7f82e481f209e740c0b83ee1364a508f82032697dcacd9dfbc51ade14216874",
       "audit_log": "evidence/axioms/FixedClaimCost.txt",
-      "audit_log_sha256": "201440cf289e2127239e4f93ef105ee06cb52210c491eec4392e8067d7250b89",
+      "audit_log_sha256": "bdcc8e365bdb58d71f66c4242e093bf7f3a69785ce3f49c0489aba16d641d32b",
       "audited_declarations": [
         "FixedClaimCost.equity_strictly_optimal",
         "FixedClaimCost.fixed_claim_differs",
-        "FixedClaimCost.fixed_claim_strictly_worse"
+        "FixedClaimCost.fixed_claim_strictly_worse",
+        "FixedClaimCost.witness_fixed_claim_strictly_worse",
+        "FixedClaimCost.fixed_claim_strictly_worse_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "HomotheticOwnership": {
       "stage": 268,
       "title": "HOMOTHETIC_OWNERSHIP",
       "source": "formal/HomotheticOwnership.lean",
-      "source_sha256": "2272c8ef4f86c0154c48fe4205bfd5f887f8e996d4e22be571669f7c73f178c5",
+      "source_sha256": "a4e1ee3f258fb20f7cc444cfc30bd441d371b75eeea88116c6109abc020709d8",
       "audit_log": "evidence/axioms/HomotheticOwnership.txt",
-      "audit_log_sha256": "c894c370d97fc1abfcbbdba07ba014a22a47f02e45d46ccb17df971c035e9a08",
+      "audit_log_sha256": "b6c350661a7a303d3a9ed4372453e44b980053c58e63bee8d117f2e85471fd81",
       "audited_declarations": [
         "HomotheticOwnership.share_optimal",
         "HomotheticOwnership.ownership_equilibrium",
         "HomotheticOwnership.log_supergradient",
-        "HomotheticOwnership.log_homogeneous"
+        "HomotheticOwnership.log_homogeneous",
+        "HomotheticOwnership.witness_ownership_equilibrium",
+        "HomotheticOwnership.ownership_equilibrium_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "OwnershipEfficiency": {
       "stage": 269,
       "title": "OWNERSHIP_EFFICIENCY",
       "source": "formal/OwnershipEfficiency.lean",
-      "source_sha256": "32b3fa25dbfe500035360b046be51ebcd08d69034dc089c01842c3273d44fa60",
+      "source_sha256": "8c5a540c79cf0446643ca58091530ddb48a86b024e799e3d9a83fb53ec0c6946",
       "audit_log": "evidence/axioms/OwnershipEfficiency.txt",
-      "audit_log_sha256": "ac110fc687d276b0fe2550dda17ff615ffd8126e8a1223e364d8ce3d43389a46",
+      "audit_log_sha256": "f608513bfd2649bdcd627a4a363eab189f0f797cae30140d3ff4ed0818f4060a",
       "audited_declarations": [
         "OwnershipEfficiency.share_gap",
-        "OwnershipEfficiency.ownership_pareto"
+        "OwnershipEfficiency.ownership_pareto",
+        "OwnershipEfficiency.witness_ownership_pareto",
+        "OwnershipEfficiency.ownership_pareto_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "HomotheticFixedClaim": {
       "stage": 270,
       "title": "HOMOTHETIC_FIXED_CLAIM",
       "source": "formal/HomotheticFixedClaim.lean",
-      "source_sha256": "1788d3407e10adf3f9953bca3b720ee974046c91f5b4b8648d09edc3acd86a2d",
+      "source_sha256": "60b3b74f49fe6b2263471974467a234a1c99c30fa7bdd11625cd484d7feb72a7",
       "audit_log": "evidence/axioms/HomotheticFixedClaim.txt",
-      "audit_log_sha256": "01d9dcec90a23a20827ad7ae7603963777a34610f2db791b16674e06163563b7",
+      "audit_log_sha256": "2f363dc5d8dafc991034f014f5f43e21dd120f67bebc1e3f2641759092854071",
       "audited_declarations": [
         "HomotheticFixedClaim.share_strictly_optimal",
         "HomotheticFixedClaim.fixed_claim_strictly_worse",
-        "HomotheticFixedClaim.log_strict_supergradient"
+        "HomotheticFixedClaim.log_strict_supergradient",
+        "HomotheticFixedClaim.witness_fixed_claim_strictly_worse",
+        "HomotheticFixedClaim.fixed_claim_strictly_worse_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "EquityPremium": {
       "stage": 271,
       "title": "EQUITY_PREMIUM",
       "source": "formal/EquityPremium.lean",
-      "source_sha256": "5f5f7fc3696894e8b15714bc5cab09447b56979632b940f13f4fb8af242b53f8",
+      "source_sha256": "86a0e16bba3d413e070d04b73956c1ac5cf0008eedcbe324764db39a6e21d907",
       "audit_log": "evidence/axioms/EquityPremium.txt",
-      "audit_log_sha256": "280621489b74d163f2610efe508d19b0052cff9705d7ef9d33a1488c2f3fcc18",
+      "audit_log_sha256": "2121f2d92d751674aed73222ae82b6e808fe9af6db44c27cc4153e4d4e2a8f89",
       "audited_declarations": [
         "EquityPremium.inv_tangent",
         "EquityPremium.inv_tangent_strict",
         "EquityPremium.riskless_price_ge",
         "EquityPremium.premium_nonneg",
-        "EquityPremium.premium_pos"
+        "EquityPremium.premium_pos",
+        "EquityPremium.witness_premium_pos",
+        "EquityPremium.premium_pos_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "SolvencyByConstruction": {
       "stage": 272,
@@ -2360,44 +2372,50 @@
       "stage": 283,
       "title": "CARA_SHARING",
       "source": "formal/CARASharing.lean",
-      "source_sha256": "659de359aa25ddd429b53861c44ccec437bf7cca470ea1a583e17cb9a9807baf",
+      "source_sha256": "017f6c53d5b0d34cfa48bc993f6b574906d9407a022693064e89654558b59ec8",
       "audit_log": "evidence/axioms/CARASharing.txt",
-      "audit_log_sha256": "48f026233a00041537264338b1fe5cef7df0d9ad9f3f87e68f23e4afc73bd986",
+      "audit_log_sha256": "3af7b6bc6e1df71619d3bfd1386b46a4cc35cbaeab826c65cfa5aac67454c70f",
       "audited_declarations": [
         "CARASharing.cara_supergradient",
         "CARASharing.cara_optimal",
-        "CARASharing.cara_clears"
+        "CARASharing.cara_clears",
+        "CARASharing.witness_cara_optimal",
+        "CARASharing.cara_optimal_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "BeliefSharing": {
       "stage": 284,
       "title": "BELIEF_SHARING",
       "source": "formal/BeliefSharing.lean",
-      "source_sha256": "a1b014304992fcb7652e441dbbef596567cdb5fa27b1740beb13f10fd6805a39",
+      "source_sha256": "d918e1ad48d7bc3929360e2d7d4fdf4ba61645c2e9f059e5ee172665c526faf4",
       "audit_log": "evidence/axioms/BeliefSharing.txt",
-      "audit_log_sha256": "f6580985096e1ed97dc0fa5be8dcda8fb6754228172e79240c360b85a0af50ae",
+      "audit_log_sha256": "7facf9b5ba715569f7362ccecf083e2126e5e223600e748e8d05fed03c8332d6",
       "audited_declarations": [
         "BeliefSharing.belief_optimal",
         "BeliefSharing.belief_cost",
         "BeliefSharing.belief_clears",
-        "BeliefSharing.belief_common"
+        "BeliefSharing.belief_common",
+        "BeliefSharing.witness_belief_optimal",
+        "BeliefSharing.belief_optimal_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "EquityDebt": {
       "stage": 285,
       "title": "EQUITY_AND_DEBT_ONLY",
       "source": "formal/EquityDebt.lean",
-      "source_sha256": "8d55cbd0d4a2684e73642af3849c6811bfc0d3bb6efcc97e23dfc386cafb1611",
+      "source_sha256": "00ec05218fd22d725eed990d3450a320ea149e45b66e05b0da36545dc386361d",
       "audit_log": "evidence/axioms/EquityDebt.txt",
-      "audit_log_sha256": "4ca3d48d0a364a0a6ed5b11a63f95cd7a7652cbd91f854c6adfe66ea5a499633",
+      "audit_log_sha256": "9a153eafc8ee6e69a4fae705af30f1b7435caf6cea1d116f5a80f949280b3bd8",
       "audited_declarations": [
         "EquityDebt.equity_debt_optimal",
         "EquityDebt.debt_zero_unique",
-        "EquityDebt.equity_debt_clears"
+        "EquityDebt.equity_debt_clears",
+        "EquityDebt.witness_debt_zero_unique",
+        "EquityDebt.debt_zero_unique_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "LucasTree": {
       "stage": 286,
@@ -2726,9 +2744,9 @@
       "stage": 304,
       "title": "POOLING_TAKAFUL",
       "source": "formal/Pooling.lean",
-      "source_sha256": "439cb9ba7e121e6091912c92c9ecc6b12ca3d332544b39b2e92c92e74b622d9d",
+      "source_sha256": "0d37fb9e062a2ebcce794419d369208a98ed9d57889d1dfaeeb00ca99fdbb8ff",
       "audit_log": "evidence/axioms/Pooling.txt",
-      "audit_log_sha256": "04c8133aa0af5c524a7dfc1962e50b405ee6a825a1cc9044f65c4d0d7370b6b1",
+      "audit_log_sha256": "a6de3194181d13aeaee760c297ba0087c725fedfaf2a74b1f8ce3f6924e3bd70",
       "audited_declarations": [
         "Pooling.E_avg",
         "Pooling.mean_floor",
@@ -2738,24 +2756,28 @@
         "Pooling.var_avg_equi",
         "Pooling.var_floor",
         "Pooling.chebyshev",
-        "Pooling.reserve"
+        "Pooling.reserve",
+        "Pooling.mean_floor_witness",
+        "Pooling.mean_floor_NEGATIVE_without_hcover"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "LolrHaircut": {
       "stage": 305,
       "title": "LOLR_HAIRCUT",
       "source": "formal/LolrHaircut.lean",
-      "source_sha256": "820228e997c271f5f460857315cb49c236eee14a30b53ace6e4f330a1531ee9c",
+      "source_sha256": "4219ce2ad8a2fd50de552179aa971d47e214f98752e8b78ed03505241093c09c",
       "audit_log": "evidence/axioms/LolrHaircut.txt",
-      "audit_log_sha256": "f4d9da08add0294a04aa8ebb12fa8e00211e4a8e6892d441d8765f4bcee4b036",
+      "audit_log_sha256": "41466d030c93b39af31ad81de165a62d66cd7076372f009b09715b4e4679db0f",
       "audited_declarations": [
         "LolrHaircut.safe_zero_loss",
         "LolrHaircut.loss_antitone",
         "LolrHaircut.market_iff",
-        "LolrHaircut.lolr_design"
+        "LolrHaircut.lolr_design",
+        "LolrHaircut.lolr_design_witness",
+        "LolrHaircut.lolr_design_NEGATIVE_without_hcap"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "MantelUnique": {
       "stage": 306,
@@ -2801,9 +2823,9 @@
       "stage": 308,
       "title": "RANDOM_AUDITS",
       "source": "formal/RandomAudit.lean",
-      "source_sha256": "978bf3a40a752f046b94ff59d415030b9aa370e70afe0bdd2652bb9e577c0e32",
+      "source_sha256": "0298ae8aed9c87b17406d6dc7b01095f7e5723d31fb24050db9634740b770d7a",
       "audit_log": "evidence/axioms/RandomAudit.txt",
-      "audit_log_sha256": "34ad128c7661a16fa43a063c16aebb572da4a397dff1cc9e8ad2aa302fe4a2d0",
+      "audit_log_sha256": "8e9e37aa8fc907bd9a38eea227cdb62931e3930398f1fb67741aee541eba20a3",
       "audited_declarations": [
         "RandomAudit.ic_pair_iff",
         "RandomAudit.det_full",
@@ -2814,17 +2836,19 @@
         "RandomAudit.cost_saving",
         "RandomAudit.ps_astar_le",
         "RandomAudit.ps_break_even",
-        "RandomAudit.ps_beats_debt"
+        "RandomAudit.ps_beats_debt",
+        "RandomAudit.ps_break_even_witness",
+        "RandomAudit.ps_break_even_NEGATIVE_without_hI"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "MoralHazard": {
       "stage": 309,
       "title": "MORAL_HAZARD",
       "source": "formal/MoralHazard.lean",
-      "source_sha256": "dfccdd4216ebbab7e1d506b17287a4ecd287c58da4849db076b99b397f8a7383",
+      "source_sha256": "efff549f214ba6d17e101b5f183810981701ead9338ec2a5e94908efa5182762",
       "audit_log": "evidence/axioms/MoralHazard.txt",
-      "audit_log_sha256": "d35030da67737e8db7a4a7d50b9839de062236677efa030ffdd9dc94fe537aa6",
+      "audit_log_sha256": "66590f262aa1e48cda8c8462bc005454cf0eb6e62c7df800d359a8a78d0764d9",
       "audited_declarations": [
         "MoralHazard.gain_eq",
         "MoralHazard.ps_gain",
@@ -2834,17 +2858,19 @@
         "MoralHazard.ps_gap_strict",
         "MoralHazard.qard_gain",
         "MoralHazard.qard_gain_default",
-        "MoralHazard.qard_ic_iff"
+        "MoralHazard.qard_ic_iff",
+        "MoralHazard.ps_financeable_iff_witness",
+        "MoralHazard.ps_financeable_iff_NEGATIVE_without_hΔ"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "PoolingLimit": {
       "stage": 310,
       "title": "POOLING_LIMIT",
       "source": "formal/PoolingLimit.lean",
-      "source_sha256": "e38bfa0bf9305986890d8ad58d0c70cfd72db1ffaaea11828e1551cf80d23f9d",
+      "source_sha256": "84d85932d91d5392216d5f86feadce0d0cda349868f5cbd652a87242e9a54cde",
       "audit_log": "evidence/axioms/PoolingLimit.txt",
-      "audit_log_sha256": "c90170854a20a71c5d6e842e5262599531b12c839b912c74eb081961abdef375",
+      "audit_log_sha256": "609cc138defb2de586f89d714d85369022ea37cd454838ab8595e20bc5cf2fb4",
       "audited_declarations": [
         "PoolingLimit.pv_tendsto",
         "PoolingLimit.pv_floor",
@@ -2852,9 +2878,11 @@
         "PoolingLimit.pv_eventually_lt",
         "PoolingLimit.pv_indep",
         "PoolingLimit.pv_indep_tendsto",
-        "PoolingLimit.reserve_floor"
+        "PoolingLimit.reserve_floor",
+        "PoolingLimit.reserve_floor_witness",
+        "PoolingLimit.reserve_floor_NEGATIVE_without_hρ"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "IntermediationStack": {
       "stage": 311,
@@ -2906,9 +2934,9 @@
       "stage": 313,
       "title": "BOUNDED_PENALTY_AUDITS",
       "source": "formal/BoundedPenalty.lean",
-      "source_sha256": "e59b8dbafb1ce4eb60c3aa162df3e36f51edb7898527b73a07c7268d80d8b6fe",
+      "source_sha256": "c644f5536ba873d02058e0d78386c07ed421fefe4e3947331fc33adf83488431",
       "audit_log": "evidence/axioms/BoundedPenalty.txt",
-      "audit_log_sha256": "326151a8885f40e0648972b839ee0338fef0196e5410daddac64d9865d35d0bd",
+      "audit_log_sha256": "93ac23948f47895999f3158da28b21e257a480f6bd3e362463d03e06af8d8d1d",
       "audited_declarations": [
         "BoundedPenalty.ic_iff",
         "BoundedPenalty.ic_of_need",
@@ -2921,17 +2949,19 @@
         "BoundedPenalty.need_tendsto",
         "BoundedPenalty.ps_uniform_ic",
         "BoundedPenalty.ps_cost_le_debt",
-        "BoundedPenalty.ps_need_tendsto"
+        "BoundedPenalty.ps_need_tendsto",
+        "BoundedPenalty.ps_uniform_ic_witness",
+        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_hΔ"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "Screening": {
       "stage": 314,
       "title": "SCREENING_NO_INTEREST",
       "source": "formal/Screening.lean",
-      "source_sha256": "3e7899abd11e0f22b72aba64a9b2aef6f3445b038639012dd014173e745210db",
+      "source_sha256": "85cd66131295411aab2f1a26bf3881b63d927fc7e8bcd08de3fd728ce29cc04a",
       "audit_log": "evidence/axioms/Screening.txt",
-      "audit_log_sha256": "971b177e088f96212e82e2487eec91f52263c4dd687a66294c3f1907d5cf3854",
+      "audit_log_sha256": "349a16ef327b7877c6102324607dde58d438ca2b7e140b95dc8a70931af68ce2",
       "audited_declarations": [
         "Screening.debt_borrower_ge",
         "Screening.debt_lender_le",
@@ -2940,17 +2970,19 @@
         "Screening.ps_payoff",
         "Screening.ps_no_selection",
         "Screening.ps_pool_return",
-        "Screening.ps_pool_mono"
+        "Screening.ps_pool_mono",
+        "Screening.ps_no_selection_witness",
+        "Screening.ps_no_selection_NEGATIVE_without_hμ'"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "BorderSobel": {
       "stage": 315,
       "title": "BORDER_SOBEL_AUDITS",
       "source": "formal/BorderSobel.lean",
-      "source_sha256": "ae75ba93e2a5cd8e446ffe7e0046ad82f52555c3b9249cb4359f091d479b7976",
+      "source_sha256": "a6d5e288efa3e017f54f0af82349e59fe086bcb5e91e930cf035ca4baf5fd357",
       "audit_log": "evidence/axioms/BorderSobel.txt",
-      "audit_log_sha256": "741abd4dd021f5a35fd56fce7c1c9d5a19fde65911601a7608677babec977b7a",
+      "audit_log_sha256": "0bcf56b848a95b1b9a31ce8ce2d1b5a409e5de04f96cb69cc8e32c79c190dd25",
       "audited_declarations": [
         "BorderSobel.g_nonneg",
         "BorderSobel.g_le_one",
@@ -2962,9 +2994,11 @@
         "BorderSobel.cost_min",
         "BorderSobel.top_no_audit",
         "BorderSobel.astar_antitone",
-        "BorderSobel.astar_lt_one"
+        "BorderSobel.astar_lt_one",
+        "BorderSobel.astar_lt_one_witness",
+        "BorderSobel.astar_lt_one_NEGATIVE_without_hR"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "MantelUSC": {
       "stage": 316,
@@ -3018,9 +3052,9 @@
       "stage": 318,
       "title": "MEAN_SELECTION",
       "source": "formal/MeanSelection.lean",
-      "source_sha256": "9c8375a926a30b1e782bcd7ad81c4647a1cea171122071979e8c1ca4f7492143",
+      "source_sha256": "465eebdfde6273d9595973365f20ff745a891b1b1e1087a0a0d64a5c553aa868",
       "audit_log": "evidence/axioms/MeanSelection.txt",
-      "audit_log_sha256": "07b50c31216189a65bef789c3876e600307758f07666cd0cda62cada2e59c829",
+      "audit_log_sha256": "7ab1c65e99ca877e98792bc527b23871d6ddd1758cf6bb2a19abc4e9104a082c",
       "audited_declarations": [
         "MeanSelection.subsidy_eq",
         "MeanSelection.subsidy_pos_iff",
@@ -3030,9 +3064,11 @@
         "MeanSelection.stays_iff",
         "MeanSelection.lender_return",
         "MeanSelection.gain_diff",
-        "MeanSelection.contribution_screens"
+        "MeanSelection.contribution_screens",
+        "MeanSelection.stays_iff_witness",
+        "MeanSelection.stays_iff_NEGATIVE_without_hk"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "BorderSobelJoint": {
       "stage": 319,
@@ -3062,9 +3098,9 @@
       "stage": 320,
       "title": "INTEREST_FREE_IMPLEMENTATION",
       "source": "formal/InterestFreeImplementation.lean",
-      "source_sha256": "caf0d127890a2bdb44435d8ca913a9365f3bc369929504bc2caad720c1834889",
+      "source_sha256": "a97cd4321ce92ece20e66b4311e81a6461247d26d7b83b519625d8e22b474a60",
       "audit_log": "evidence/axioms/InterestFreeImplementation.txt",
-      "audit_log_sha256": "07b9000bb67858691746c0be3b384e268cd02718f19cb56f6d6a11e9410e68ba",
+      "audit_log_sha256": "bada41acad1df54f08f45cc4b3458c6eb7bbc24b5ccb230b30aef1d8ecaafb26",
       "audited_declarations": [
         "InterestFreeImpl.cost_eq",
         "InterestFreeImpl.val_add",
@@ -3079,9 +3115,11 @@
         "InterestFreeImpl.arrow_spans",
         "InterestFreeImpl.arrow_indep",
         "InterestFreeImpl.arrow_nonneg",
-        "InterestFreeImpl.spans_of_indep"
+        "InterestFreeImpl.spans_of_indep",
+        "InterestFreeImpl.budget_eq_witness",
+        "InterestFreeImpl.budget_eq_NEGATIVE_without_hD"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "MoralHazardLL": {
       "stage": 321,
@@ -4039,9 +4077,9 @@
       "stage": 350,
       "title": "SHAPE_INTEREST",
       "source": "formal/ShapeInterest.lean",
-      "source_sha256": "92db39f0b5488c609796d93e24ae8ae4d8dcd197fb56c3f514b4d01a101f383e",
+      "source_sha256": "f9c58ab4ca90c82b3a88ad4efeb731c6d9c71f26596c77e2a25fd2bce02f2ec0",
       "audit_log": "evidence/axioms/ShapeInterest.txt",
-      "audit_log_sha256": "62b17f0d1850f746c409dc8c6786c5116b4bfc2b1a99a1183d20cb9b18632380",
+      "audit_log_sha256": "27dbafd2a66578629229f53a5cfa65a5d414f4c1c5252bf022dc56a5cebdd0e6",
       "audited_declarations": [
         "ShapeInterest.surplus_split",
         "ShapeInterest.vterm_le",
@@ -4055,9 +4093,11 @@
         "ShapeInterest.gain_anti",
         "ShapeInterest.premium_transfer",
         "ShapeInterest.lender_gain_le_loss",
-        "ShapeInterest.zero_premium_dominates"
+        "ShapeInterest.zero_premium_dominates",
+        "ShapeInterest.zero_premium_dominates_witness",
+        "ShapeInterest.zero_premium_dominates_without_premium_order_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "OwnershipStability": {
       "stage": 351,
@@ -4138,9 +4178,9 @@
       "stage": 354,
       "title": "HETERO_CRRA_DEBT",
       "source": "formal/HeteroCRRADebt.lean",
-      "source_sha256": "bc07865161bebe34133751911e41241fbf4fee9581c44756bfcd74c577a884be",
+      "source_sha256": "ac1e2d4029c3cd946f69064446df350a7ac0d5cb46d336287c4b0cc4a344fb2d",
       "audit_log": "evidence/axioms/HeteroCRRADebt.txt",
-      "audit_log_sha256": "32feb6e8506ce905bce0ae6a4a1ab1fcdd5955b151fc0caa45f3cc96f7cb0292",
+      "audit_log_sha256": "f6a27cfc8ed9ccd950c2d83a94c9200f544ddcebebc1e9ff7c97e728c8c40f1c",
       "audited_declarations": [
         "HeteroCRRADebt.euler_necessary",
         "HeteroCRRADebt.crra_euler_zero_bond",
@@ -4148,25 +4188,29 @@
         "HeteroCRRADebt.tilted_strict",
         "HeteroCRRADebt.hetero_crra_debt_traded",
         "HeteroCRRADebt.issuer_and_holder",
-        "HeteroCRRADebt.hetero_crra_issuer_holder"
+        "HeteroCRRADebt.hetero_crra_issuer_holder",
+        "HeteroCRRADebt.tilted_strict_witness",
+        "HeteroCRRADebt.tilted_strict_without_output_variation_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "LipschitzObstruction": {
       "stage": 355,
       "title": "LIPSCHITZ_OBSTRUCTION",
       "source": "formal/LipschitzObstruction.lean",
-      "source_sha256": "ce7e2e402a66e79d7b4ae3a9eb257316e29f7d4f765f4c9202d3feabe1224b9d",
+      "source_sha256": "7d331efd241bfdb7e9d22018c5e675d8ed8e66753a5f35cf02fbcf44f137ed4a",
       "audit_log": "evidence/axioms/LipschitzObstruction.txt",
-      "audit_log_sha256": "f77d964c5027125cf29aa227eacc513f6ab935b43743a4188c821d6b19be8804",
+      "audit_log_sha256": "f70ad6818a6b90c9898b75568eea9d28e0e96a2118c188de6246d16d5be9b152",
       "audited_declarations": [
         "LipschitzObstruction.lipschitz_of_tendsto",
         "LipschitzObstruction.lipschitz_of_eventually",
         "LipschitzObstruction.unbounded_constants",
         "LipschitzObstruction.sqrt_not_lipschitz",
-        "LipschitzObstruction.afriat_scale_vanishes"
+        "LipschitzObstruction.afriat_scale_vanishes",
+        "LipschitzObstruction.lipschitz_of_tendsto_witness",
+        "LipschitzObstruction.lipschitz_of_tendsto_without_convergence_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "HeterogeneousIssuance": {
       "stage": 356,
@@ -4246,9 +4290,9 @@
       "stage": 358,
       "title": "RAMSEY_OWNERSHIP",
       "source": "formal/RamseyOwnership.lean",
-      "source_sha256": "a30b89a5ea3fa22d512a876027d642e07704028f32fb8b64062698cecc66d24b",
+      "source_sha256": "c489d794b1e376366e469cae4f1a887e187e37265a24974191e86981926b460a",
       "audit_log": "evidence/axioms/RamseyOwnership.txt",
-      "audit_log_sha256": "413b139eedb8c4a3cbf819e45f7e93720e29049f1751a36a3e87e154d806c764",
+      "audit_log_sha256": "26aeb87c547c34749af7c30f2e52fefe76d26c90cfc4d830e481ed39781cd030",
       "audited_declarations": [
         "RamseyOwnership.ramsey_log",
         "RamseyOwnership.ramsey_crra",
@@ -4259,17 +4303,19 @@
         "RamseyOwnership.fisher_real",
         "RamseyOwnership.fisher_example_deflation",
         "RamseyOwnership.hyperinflation_example",
-        "RamseyOwnership.cash_dominated"
+        "RamseyOwnership.cash_dominated",
+        "RamseyOwnership.ownership_clearing_witness",
+        "RamseyOwnership.ownership_clearing_without_clearing_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "ControlInheritance": {
       "stage": 359,
       "title": "CONTROL_INHERITANCE",
       "source": "formal/ControlInheritance.lean",
-      "source_sha256": "5cb72d5098d71f0afe96587478a25d6868f3588132bdf9e479c86738067101a6",
+      "source_sha256": "546e959c6c882912e8895e2057d71cc56748e96dbb4ac2b2666185bdb5a3d83d",
       "audit_log": "evidence/axioms/ControlInheritance.txt",
-      "audit_log_sha256": "39b89ff6a71436b54516adfad3bf206b59c95532f3ac0fbcae2dd4b256f2c55e",
+      "audit_log_sha256": "62909ae3ce59671c361ea56b1457818a52c192919b613a1fd839e1e655f36cff",
       "audited_declarations": [
         "ControlInheritance.coalition_next",
         "ControlInheritance.coalition_dev",
@@ -4277,34 +4323,38 @@
         "ControlInheritance.majority_gone_at",
         "ControlInheritance.pro_rata_majority_persists",
         "ControlInheritance.estate_split",
-        "ControlInheritance.dynasty_converges"
+        "ControlInheritance.dynasty_converges",
+        "ControlInheritance.majority_dissolves_witness",
+        "ControlInheritance.majority_dissolves_without_equal_issuance_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "CapacityDistribution": {
       "stage": 360,
       "title": "CAPACITY_DISTRIBUTION",
       "source": "formal/CapacityDistribution.lean",
-      "source_sha256": "835fcf8f9c9ad4f570e758dd714813cc436156bd43f2797c5b596d07c046c9d1",
+      "source_sha256": "5eaebfbec7ab9a5905294b15219bb4a7a7ce4e069ba854a6ae6f80a7a475e1fa",
       "audit_log": "evidence/axioms/CapacityDistribution.txt",
-      "audit_log_sha256": "6ec29fa5b00438be65f98421d38c9b2f9f00b2e3269720d0ea0531a3438e120f",
+      "audit_log_sha256": "84e23794c56dbccd0e8dd2b53bbf5eaf336aa3d6b628a9a8482b833bb7603687",
       "audited_declarations": [
         "CapacityDistribution.capacity_path",
         "CapacityDistribution.saving_bounds",
         "CapacityDistribution.common_patience_neutral",
         "CapacityDistribution.saving_diff",
         "CapacityDistribution.growth_cost_bound",
-        "CapacityDistribution.growth_cost_floor"
+        "CapacityDistribution.growth_cost_floor",
+        "CapacityDistribution.growth_cost_bound_witness",
+        "CapacityDistribution.growth_cost_bound_without_normalisation_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "ShockSharing": {
       "stage": 361,
       "title": "SHOCK_SHARING",
       "source": "formal/ShockSharing.lean",
-      "source_sha256": "d03ef427f5d777480b1b597adc6543f14fd10940ae234d420511575ae16debb6",
+      "source_sha256": "95dd2211444b7f32517a8c63cdc72628ddb437edcd8a7631d52103ed60e88376",
       "audit_log": "evidence/axioms/ShockSharing.txt",
-      "audit_log_sha256": "f2ef32f3c03215bb65aa221afc7392a6baeeeb2f9a380b28c516b6c9947dd5b8",
+      "audit_log_sha256": "e446b89f358bf4c8bf33b6f93b9e2b3a0668130c008f297177d6de8d3accb937",
       "audited_declarations": [
         "ShockSharing.equity_conserves",
         "ShockSharing.debt_conserves",
@@ -4312,26 +4362,30 @@
         "ShockSharing.debt_shifts_to_entrepreneur",
         "ShockSharing.small_loss_all_on_entrepreneur",
         "ShockSharing.debt_wipeout",
-        "ShockSharing.equity_survives"
+        "ShockSharing.equity_survives",
+        "ShockSharing.debt_shifts_to_entrepreneur_witness",
+        "ShockSharing.debt_shifts_to_entrepreneur_without_loss_bound_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "DiminishingWelfare": {
       "stage": 362,
       "title": "DIMINISHING_WELFARE",
       "source": "formal/DiminishingWelfare.lean",
-      "source_sha256": "62a875fbbeddfc0b35c55f2682ceb68a3f0a7b5c635cab5d49c86f17a2e0b9ac",
+      "source_sha256": "668de9950103bc2003a6f4e1560ec808c063427a0934e4a2b99cd5ba02cf23db",
       "audit_log": "evidence/axioms/DiminishingWelfare.txt",
-      "audit_log_sha256": "c5a8d1cc0c7f428ce16720f4984dbf63c3351675088959b42fde43616081f209",
+      "audit_log_sha256": "526c4d9fc8f4b2c92f1ef123181a7828d14d675cb7d156c8c6199c222e6973f5",
       "audited_declarations": [
         "DiminishingWelfare.pigou_dalton",
         "DiminishingWelfare.equal_maximises",
         "DiminishingWelfare.concentrated_worse",
         "DiminishingWelfare.concentration_limit",
         "DiminishingWelfare.concentration_eventually_worse",
-        "DiminishingWelfare.floor_welfare"
+        "DiminishingWelfare.floor_welfare",
+        "DiminishingWelfare.pigou_dalton_witness",
+        "DiminishingWelfare.pigou_dalton_without_diminishing_utility_NEGATIVE"
       ],
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
     "OwnershipDynamics": {
       "stage": 363,
@@ -4405,8 +4459,8 @@
         "EndogenousRest.exists_rest_access",
         "EndogenousRest.stationary_rule",
         "EndogenousRest.exists_stationary_forward",
-        "EndogenousRest.\u03c6c_cont",
-        "EndogenousRest.\u03c6c_mono",
+        "EndogenousRest.φc_cont",
+        "EndogenousRest.φc_mono",
         "EndogenousRest.two_rest_continuous"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -11423,7 +11477,7 @@
       "audit_log": "evidence/axioms/ConcaveApprox.txt",
       "audit_log_sha256": "2e48ecca7fb2abd8927aafc81ed6d6ee43bd1894f3b399edb45841a8aa60021c",
       "audited_declarations": [
-        "ConcaveApprox.P\u03b5_compact",
+        "ConcaveApprox.Pε_compact",
         "ConcaveApprox.infc_ge",
         "ConcaveApprox.infc_abs_lip",
         "ConcaveApprox.approx",
@@ -12608,7 +12662,7 @@
         "SequentialEconomy.SeqEconomy.date_wealth_pos",
         "SequentialEconomy.SeqEconomy.bud_lhc",
         "SequentialEconomy.SeqEconomy.dem_closed",
-        "SequentialEconomy.SeqEconomy.\u0393_closed",
+        "SequentialEconomy.SeqEconomy.Γ_closed",
         "SequentialEconomy.SeqEconomy.sequential_bounded",
         "SequentialEconomy.SeqEconomy.sequential_unbounded",
         "SequentialEconomy.SeqEconomy.sequential_equilibrium",
@@ -15876,7 +15930,7 @@
         "IntegratedFinite.Lp_spec",
         "IntegratedFinite.invest_eq",
         "IntegratedFinite.invest_pos",
-        "IntegratedFinite.\u03b3p_pos",
+        "IntegratedFinite.γp_pos",
         "IntegratedFinite.wp_pos",
         "IntegratedFinite.path_eq",
         "IntegratedFinite.L_eq_Leq",
@@ -16083,7 +16137,7 @@
       "audit_log_sha256": "8ad469f1b4fa636990e7c3cbf1335f767c1fefd26c632f3bdf39b7d69c5af3ed",
       "audited_declarations": [
         "InfiniteBoundary.path_infEq_of",
-        "InfiniteBoundary.\u03b3p_pos_of",
+        "InfiniteBoundary.γp_pos_of",
         "InfiniteBoundary.nonpos_lower",
         "InfiniteBoundary.nonpos_pos",
         "InfiniteBoundary.nonpos_diverges",
@@ -16631,7 +16685,7 @@
         "NonStationaryEquilibrium.hypAt",
         "NonStationaryEquilibrium.capT_pos",
         "NonStationaryEquilibrium.wT_pos",
-        "NonStationaryEquilibrium.\u03b3T_pos",
+        "NonStationaryEquilibrium.γT_pos",
         "NonStationaryEquilibrium.techPath",
         "NonStationaryEquilibrium.L_eq",
         "NonStationaryEquilibrium.techUnique",
@@ -18946,7 +19000,7 @@
         "StationaryDividendEquilibrium.resources",
         "StationaryDividendEquilibrium.saving_share_unique",
         "StationaryDividendEquilibrium.equilibrium_exists_unique_witness",
-        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_h\u03b21"
+        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
@@ -19051,7 +19105,7 @@
         "EscFinancedProject.esc_budget_identity",
         "EscFinancedProject.esc_net",
         "EscFinancedProject.financeable_from_activity",
-        "EscFinancedProject.forall\u2082_le_refl",
+        "EscFinancedProject.forall₂_le_refl",
         "EscFinancedProject.bufferNeeded_antitone",
         "EscFinancedProject.recognition_lag_costs_buffer",
         "EscFinancedProject.recognition_lag_strict",
@@ -22230,7 +22284,7 @@
       "audit_log": "evidence/axioms/InfiniteAmendmentCycles.txt",
       "audit_log_sha256": "eb75b6e492daa40eb638375e028994a11779956f9ae29a484051a5216a892dab",
       "audited_declarations": [
-        "InfiniteAmendmentCycles.cycleValue\u03b2",
+        "InfiniteAmendmentCycles.cycleValueβ",
         "InfiniteAmendmentCycles.cyclePath",
         "InfiniteAmendmentCycles.cyclePropG_ne_self",
         "InfiniteAmendmentCycles.cyclePropG_cube",
@@ -22953,10 +23007,10 @@
         "ObservableMap.observable_ranges",
         "ObservableMap.concentration_observable_bounds",
         "ObservableMap.observable_scale_invariant",
-        "ObservableMap.fibrePoint\u2081",
-        "ObservableMap.fibrePoint\u2082",
-        "ObservableMap.topShare_fibre\u2081",
-        "ObservableMap.topShare_fibre\u2082",
+        "ObservableMap.fibrePoint₁",
+        "ObservableMap.fibrePoint₂",
+        "ObservableMap.topShare_fibre₁",
+        "ObservableMap.topShare_fibre₂",
         "ObservableMap.observable_not_parameter",
         "ObservableMap.share_rationalises",
         "ObservableMap.observable_witness"
@@ -33333,7 +33387,7 @@
       "audited_declarations": [
         "EquilibriumComputationComplexity.witness_concrete",
         "EquilibriumComputationComplexity.headline_witness",
-        "EquilibriumComputationComplexity.h\u03b5_drop_NEGATIVE"
+        "EquilibriumComputationComplexity.hε_drop_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },

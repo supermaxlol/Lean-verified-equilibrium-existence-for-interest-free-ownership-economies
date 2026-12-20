@@ -82,6 +82,81 @@ theorem equity_equilibrium (π Y : S → ℝ) (ω : I → S → ℝ) (hπ : ∀ 
     fun s => ?_⟩
   rw [← Finset.sum_mul, hsum, one_mul, hω s]
 
+/-- Non-vacuity witness for `equity_equilibrium`: two states with
+probabilities `1/2, 1/2`, output `2, 4`, and endowments `![1, 1]` and
+`![1, 3]` summing to output in each state. Every hypothesis holds and the
+headline is applied to these objects. -/
+theorem witness_equity_equilibrium :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ i s, 0 < (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ s, ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s) ∧
+    ∃ w : Fin 2 → ℝ, (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧
+      (∀ i, ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+          * (w i * (![2, 4] : Fin 2 → ℝ) s)
+        = ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+          * (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+      (∀ i (x : Fin 2 → ℝ), (∀ s, 0 < x s) →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s * x s
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+            * (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log (x s)
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * Real.log (w i * (![2, 4] : Fin 2 → ℝ) s)) ∧
+      ∀ s, ∑ i, w i * (![2, 4] : Fin 2 → ℝ) s
+        = ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hπ1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hY : ∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hωpos : ∀ i s, 0 < (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s := by
+    intro i s; fin_cases i <;> fin_cases s <;> norm_num
+  have hω : ∀ s, ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num [Fin.sum_univ_two]
+  exact ⟨hπ, hπ1, hY, hωpos, hω,
+    equity_equilibrium _ _ _ hπ hπ1 hY hωpos hω⟩
+
+/-- NEGATIVE for `equity_equilibrium`, dropping the named hypothesis `hω`
+that endowments sum to output. The same probabilities and output, with
+endowments doubled to `![2, 2]` and `![2, 6]`, satisfy every other
+hypothesis, but no shares summing to one can clear against twice output. -/
+theorem equity_equilibrium_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ i s, 0 < (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    ¬ (∀ s, ∑ i, (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s) ∧
+    ¬ ∃ w : Fin 2 → ℝ, (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧
+      (∀ i, ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+          * (w i * (![2, 4] : Fin 2 → ℝ) s)
+        = ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+          * (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+      (∀ i (x : Fin 2 → ℝ), (∀ s, 0 < x s) →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s * x s
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+            * (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log (x s)
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * Real.log (w i * (![2, 4] : Fin 2 → ℝ) s)) ∧
+      ∀ s, ∑ i, w i * (![2, 4] : Fin 2 → ℝ) s
+        = ∑ i, (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two],
+    fun s => by fin_cases s <;> norm_num,
+    fun i s => by fin_cases i <;> fin_cases s <;> norm_num, ?_, ?_⟩
+  · intro hω
+    have h0 := hω 0
+    norm_num [Fin.sum_univ_two] at h0
+  · rintro ⟨w, -, hw1, -, -, hclear⟩
+    have h0 := hclear 0
+    simp [Fin.sum_univ_two] at h0 hw1
+    linarith
+
 end EquityImplementsAD
 
 end
@@ -90,3 +165,5 @@ end
 #print axioms EquityImplementsAD.equity_optimal
 #print axioms EquityImplementsAD.shares_sum
 #print axioms EquityImplementsAD.equity_equilibrium
+#print axioms EquityImplementsAD.witness_equity_equilibrium
+#print axioms EquityImplementsAD.equity_equilibrium_NEGATIVE

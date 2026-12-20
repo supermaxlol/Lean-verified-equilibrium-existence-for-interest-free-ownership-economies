@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Stage 304 proved that the per-member pooled-loss variance is `ρv + (1−ρ)v/N`.
 
@@ -15,3 +15,8 @@ Stage 304 proved that the per-member pooled-loss variance is `ρv + (1−ρ)v/N`
 Reading: takaful pooling removes idiosyncratic risk, but correlated risk must be held as capital (or covered by the LOLR, stage 305).
 
 Honest limits: equicorrelated losses; Chebyshev only.
+
+## Witness and NEGATIVE (four tests)
+- `reserve_floor_witness`: correlation `1/2`, variance `2`, failure target `1/10`, reserve `4`, ten members. Every hypothesis of `reserve_floor` holds and the headline is applied.
+- `reserve_floor_NEGATIVE_without_hρ`: correlation `2` drops `hρ : ρ ≤ 1`; the Chebyshev guarantee holds with reserve `1` yet the reserve floor fails.
+- OPEN: `pv_tendsto` and the other limit headlines still have no named witness/NEGATIVE pair.

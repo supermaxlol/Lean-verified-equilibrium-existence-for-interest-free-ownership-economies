@@ -5,3 +5,7 @@
 'HeteroCRRADebt.hetero_crra_debt_traded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeteroCRRADebt.issuer_and_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeteroCRRADebt.hetero_crra_issuer_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeteroCRRADebt.tilted_strict_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeteroCRRADebt.tilted_strict_without_output_variation_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -132,6 +132,34 @@ theorem astar_lt_one (y R : S → ℝ) (hR : ∀ s, R s < y s) (m : S) : astar y
   · rw [div_lt_one (by linarith [hR s])]; linarith [hR s]
   · exact zero_lt_one
 
+/-- Witness for `astar_lt_one`: outputs `2` and `4` with repayments `1` and
+`2` leave a strict residual in both states, so the headline applies at
+report `0`: the optimal audit probability is below certainty. -/
+theorem astar_lt_one_witness :
+    (∀ s : Fin 2, (![1, 2] : Fin 2 → ℝ) s < (![2, 4] : Fin 2 → ℝ) s) ∧
+      astar (![2, 4] : Fin 2 → ℝ) (![1, 2] : Fin 2 → ℝ) 0 < 1 := by
+  have hR : ∀ s : Fin 2, (![1, 2] : Fin 2 → ℝ) s < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  exact ⟨hR, astar_lt_one _ _ hR 0⟩
+
+/-- NEGATIVE for `astar_lt_one` without the named hypothesis
+`hR : ∀ s, R s < y s`: with repayments `1` and `4` the high state surrenders
+everything (`R 1 = y 1`), the audit need against report `0` is
+`(4 - 1) / (4 - 1) = 1`, and `astar` at report `0` is not below `1`. -/
+theorem astar_lt_one_NEGATIVE_without_hR :
+    ¬ (∀ s : Fin 2, (![1, 4] : Fin 2 → ℝ) s < (![2, 4] : Fin 2 → ℝ) s) ∧
+      ¬ astar (![2, 4] : Fin 2 → ℝ) (![1, 4] : Fin 2 → ℝ) 0 < 1 := by
+  have hg : g (![2, 4] : Fin 2 → ℝ) (![1, 4] : Fin 2 → ℝ) 1 0 = 1 := by
+    norm_num [g]
+  have hle := Finset.le_sup' (fun s : Fin 2 =>
+    g (![2, 4] : Fin 2 → ℝ) (![1, 4] : Fin 2 → ℝ) s 0) (Finset.mem_univ (1 : Fin 2))
+  rw [hg] at hle
+  refine ⟨?_, not_lt.2 hle⟩
+  intro hR
+  have h1 := hR 1
+  norm_num at h1
+
 end BorderSobel
 
 end
@@ -147,3 +175,5 @@ end
 #print axioms BorderSobel.top_no_audit
 #print axioms BorderSobel.astar_antitone
 #print axioms BorderSobel.astar_lt_one
+#print axioms BorderSobel.astar_lt_one_witness
+#print axioms BorderSobel.astar_lt_one_NEGATIVE_without_hR

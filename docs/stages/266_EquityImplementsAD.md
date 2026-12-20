@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
+Lean 4.35 / Mathlib, 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
 no errors, no warnings.
 
 Setting: finitely many states `S` with strictly positive probabilities `π` summing to one,
@@ -23,3 +23,11 @@ state for each household. No fixed claim is needed to reach it.
 
 Limits: log utility, common probabilities, one good per state, one date. Uniqueness of the
 equilibrium is not proved here.
+
+Four tests: `witness_equity_equilibrium` constructs two states (probabilities
+1/2, 1/2; output 2, 4) and two households with endowments ![1, 1] and ![1, 3]
+satisfying every hypothesis, then applies `equity_equilibrium`.
+`equity_equilibrium_NEGATIVE` drops the named hypothesis that endowments sum
+to output (endowments doubled) in the same model and shows the conclusion
+fails. Composition with earlier stages remains OPEN: this module is
+Mathlib-only and does not import stage 252 or 265. No statement changed.

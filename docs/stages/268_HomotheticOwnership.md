@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
+Lean 4.35 / Mathlib, 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`,
 no errors, no warnings.
 
 Setting: as in stage 266, but with any felicity `u` that has a marginal-utility function
@@ -23,3 +23,12 @@ homothetic preferences and common probabilities.
 
 Limits: the hypotheses are verified for log utility only; power utility is not checked.
 Identical preferences and common probabilities are assumed. One good per state, one date.
+
+Four tests: `witness_ownership_equilibrium` constructs log utility with
+m y = 1 / y, probabilities 1/2, 1/2, output 2, 4 and endowments ![1, 1],
+![1, 3] satisfying every hypothesis (using `log_supergradient` and
+`log_homogeneous`), then applies the headline.
+`ownership_equilibrium_NEGATIVE` drops the named hypothesis that endowments
+sum to output (endowments doubled) in the same model and shows the
+conclusion fails. Composition with earlier stages remains OPEN: this module
+is Mathlib-only and does not import stage 266. No statement changed.

@@ -1,3 +1,5 @@
 'FixedClaimCost.equity_strictly_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixedClaimCost.fixed_claim_differs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixedClaimCost.fixed_claim_strictly_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedClaimCost.witness_fixed_claim_strictly_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedClaimCost.fixed_claim_strictly_worse_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

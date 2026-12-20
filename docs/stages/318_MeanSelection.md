@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/MeanSelection.lean`. Completes stage 314 (risk selection removed, mean selection remains).
 
 ## Setting
@@ -18,3 +18,8 @@ Project size I, borrower contribution k ≤ I, lender share θ = (I − k)/μ̄ 
 
 ## Honest limits
 The lender knows only the pool mean. The re-pricing fixed point (unravelling) is not solved. The borrower's capacity to contribute is assumed. Debt avoids mean selection only among borrowers who never default.
+
+## Witness and NEGATIVE (four tests)
+- `stays_iff_witness`: project `10`, contribution `2`, type mean `12`, pool mean `10`, outside premium `1/2`. Both hypotheses hold, `stays_iff` is applied, and the type stays.
+- `stays_iff_NEGATIVE_without_hk`: full contribution `k = I = 10` drops `hk`; the payment inequality holds for mean `20` while the stay condition fails, so the equivalence fails.
+- OPEN: `contribution_screens` and the subsidy headlines still have no named witness/NEGATIVE pair.

@@ -8,3 +8,5 @@
 'RandomAudit.ps_astar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomAudit.ps_break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomAudit.ps_beats_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomAudit.ps_break_even_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomAudit.ps_break_even_NEGATIVE_without_hI' depends on axioms: [propext, Classical.choice, Quot.sound]

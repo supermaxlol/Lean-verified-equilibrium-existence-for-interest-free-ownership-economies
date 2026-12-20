@@ -92,6 +92,31 @@ theorem equity_survives (E F L : ℝ) (hE : 0 < E) (hF : 0 < F) (hLV : L < E + F
   have := (share_mem E F hE hF).2
   exact mul_pos (by linarith) (by linarith)
 
+/-- Non-vacuity witness for `debt_shifts_to_entrepreneur`: entrepreneur stake
+`E = 3`, outside stake `F = 1` and loss `L = 2` within total assets. Every
+hypothesis is checked and `debt_shifts_to_entrepreneur` is applied. -/
+theorem debt_shifts_to_entrepreneur_witness :
+    ∃ E F L : ℝ, 0 < E ∧ 0 < F ∧ 0 ≤ L ∧ L ≤ E + F ∧
+      eqEntrepreneur E F L ≤ debtEntrepreneur E L ∧
+      debtCreditor E L ≤ eqOutsider E F L := by
+  exact ⟨3, 1, 2, by norm_num, by norm_num, by norm_num, by norm_num,
+    debt_shifts_to_entrepreneur 3 1 2 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)⟩
+
+/-- NEGATIVE for `debt_shifts_to_entrepreneur`, dropping the loss-within-assets
+hypothesis `hLV : L ≤ E + F` for the same enterprise: with stakes `E = F = 1`
+and a loss `L = 10` exceeding total assets, the entrepreneur's ownership loss
+share is `5`, above the debt loss `1` capped at the stake, so the conclusion
+fails. All other hypotheses still hold. -/
+theorem debt_shifts_to_entrepreneur_without_loss_bound_NEGATIVE :
+    ∃ E F L : ℝ, 0 < E ∧ 0 < F ∧ 0 ≤ L ∧ ¬ L ≤ E + F ∧
+      ¬ (eqEntrepreneur E F L ≤ debtEntrepreneur E L ∧
+        debtCreditor E L ≤ eqOutsider E F L) := by
+  refine ⟨1, 1, 10, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  intro hcon
+  have hle := hcon.1
+  norm_num [eqEntrepreneur, debtEntrepreneur, share] at hle
+
 end ShockSharing
 
 end
@@ -103,3 +128,5 @@ end
 #print axioms ShockSharing.small_loss_all_on_entrepreneur
 #print axioms ShockSharing.debt_wipeout
 #print axioms ShockSharing.equity_survives
+#print axioms ShockSharing.debt_shifts_to_entrepreneur_witness
+#print axioms ShockSharing.debt_shifts_to_entrepreneur_without_loss_bound_NEGATIVE

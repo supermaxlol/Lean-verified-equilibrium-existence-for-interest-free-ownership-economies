@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/DiminishingWelfare.lean`](../../formal/DiminishingWelfare.lean).
+Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/DiminishingWelfare.lean`](../../formal/DiminishingWelfare.lean).
 
 Stage 250 shows that consumption shares equal ownership (wealth) shares, so with total
 consumption `C` household `h` consumes `x h * C`. Let every household have the same felicity
@@ -25,3 +25,5 @@ Reading: with diminishing marginal utility the same economy yields more total sa
 more evenly ownership is spread. Pro rata issuance drives welfare toward its concentrated value;
 an equal-issuance floor keeps it above an explicit bound. Output is held fixed throughout, so
 this is a statement about distribution, not about growth.
+
+Witness and NEGATIVE (fix round): `pigou_dalton_witness` inhabits every `pigou_dalton` hypothesis (square-root felicity, consumptions 1 and 4, transfer 1) and applies it. `pigou_dalton_without_diminishing_utility_NEGATIVE` drops only strict concavity for the same transfer: convex felicity given by the square makes total felicity fall from 17 to 13, so the conclusion fails. OPEN remaining: `equal_maximises` and the concentration results have no witness and NEGATIVE pair yet. Status remains PROVED for the stated results.

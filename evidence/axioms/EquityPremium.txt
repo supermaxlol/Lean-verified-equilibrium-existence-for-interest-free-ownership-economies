@@ -3,3 +3,5 @@
 'EquityPremium.riskless_price_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquityPremium.premium_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquityPremium.premium_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquityPremium.witness_premium_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquityPremium.premium_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

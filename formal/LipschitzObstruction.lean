@@ -98,6 +98,46 @@ theorem afriat_scale_vanishes (Lz A : ℕ → ℝ) (c δ0 : ℝ) (hc : 0 < c) (h
   simp only [one_div]
   exact h3
 
+/-- Non-vacuity witness for `lipschitz_of_tendsto`: the constant sequence of
+identity functions on `ℝ`, with limit the identity and Lipschitz constant
+`1`. Every hypothesis is checked and `lipschitz_of_tendsto` is applied. This
+does not inhabit `unbounded_constants`, which also needs a non-Lipschitz
+limit of Lipschitz approximants. -/
+theorem lipschitz_of_tendsto_witness :
+    ∃ (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (L : NNReal),
+      (∀ m, LipschitzWith L (f m)) ∧
+      (∀ x, Tendsto (fun m => f m x) atTop (𝓝 (g x))) ∧
+      LipschitzWith L g := by
+  have hf : ∀ m, LipschitzWith 1 ((fun (_ : ℕ) (x : ℝ) => x) m) := fun _ =>
+    LipschitzWith.of_dist_le_mul (fun x y => by simp)
+  have hlim : ∀ x : ℝ, Tendsto (fun m => (fun (_ : ℕ) (x : ℝ) => x) m x) atTop
+      (𝓝 ((fun x : ℝ => x) x)) := fun _ => tendsto_const_nhds
+  exact ⟨fun (_ : ℕ) x => x, fun x => x, 1, hf, hlim,
+    lipschitz_of_tendsto _ _ 1 hf hlim⟩
+
+/-- NEGATIVE for `lipschitz_of_tendsto`, dropping the pointwise convergence
+hypothesis `h` on the same real-line model: the zero functions are
+`1`-Lipschitz, but they do not converge to `g x = √( |x| )`, and `g` is not
+`1`-Lipschitz, by `sqrt_not_lipschitz` on `[0, 1]`. -/
+theorem lipschitz_of_tendsto_without_convergence_NEGATIVE :
+    ∃ (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (L : NNReal),
+      (∀ m, LipschitzWith L (f m)) ∧
+      ¬ (∀ x, Tendsto (fun m => f m x) atTop (𝓝 (g x))) ∧
+      ¬ LipschitzWith L g := by
+  refine ⟨fun _ _ => 0, fun x => Real.sqrt |x|, 1, ?_, ?_, ?_⟩
+  · intro _
+    exact LipschitzWith.of_dist_le_mul (fun x y => by simp)
+  · intro hlim
+    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (hlim 1) (1 / 2) (by norm_num)
+    have hdist := hN N le_rfl
+    norm_num at hdist
+  · intro hLip
+    apply sqrt_not_lipschitz 1 (by norm_num)
+    intro x hx y hy
+    have hdist := hLip.dist_le_mul x y
+    rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg hx.1, abs_of_nonneg hy.1] at hdist
+    simpa using hdist
+
 end LipschitzObstruction
 
 #print axioms LipschitzObstruction.lipschitz_of_tendsto
@@ -105,3 +145,5 @@ end LipschitzObstruction
 #print axioms LipschitzObstruction.unbounded_constants
 #print axioms LipschitzObstruction.sqrt_not_lipschitz
 #print axioms LipschitzObstruction.afriat_scale_vanishes
+#print axioms LipschitzObstruction.lipschitz_of_tendsto_witness
+#print axioms LipschitzObstruction.lipschitz_of_tendsto_without_convergence_NEGATIVE

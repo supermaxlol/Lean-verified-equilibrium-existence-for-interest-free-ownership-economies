@@ -80,6 +80,62 @@ theorem fixed_claim_strictly_worse (π Y : S → ℝ) (a b w : ℝ) (hπ : ∀ s
   obtain ⟨s0, hs0⟩ := fixed_claim_differs Y a b w hb s1 s2 hvar
   exact equity_strictly_optimal π Y (fun s => a * Y s - b) w hπ hπ1 hY hw hx hbud s0 hs0
 
+/-- Non-vacuity witness for `fixed_claim_strictly_worse`: probabilities
+`1/2, 1/2`, output `2, 4`, fixed claim `a = 1`, `b = 1`, wealth `w = 3/4`.
+The bundle `![1, 3]` is positive and costs `5/8 ≤ 3/4`; every hypothesis
+holds and the headline is applied. -/
+theorem witness_fixed_claim_strictly_worse :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 3 / 4 ∧ (1 : ℝ) ≠ 0 ∧
+    (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 ∧
+    (∀ s, 0 < 1 * (![2, 4] : Fin 2 → ℝ) s - 1) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (1 * (![2, 4] : Fin 2 → ℝ) s - 1) ≤ 3 / 4) ∧
+    ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 * (![2, 4] : Fin 2 → ℝ) s - 1)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (3 / 4 * (![2, 4] : Fin 2 → ℝ) s) := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hπ1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hY : ∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hvar : (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 := by norm_num
+  have hx : ∀ s, 0 < 1 * (![2, 4] : Fin 2 → ℝ) s - 1 := by
+    intro s; fin_cases s <;> norm_num
+  have hbud : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+      * (1 * (![2, 4] : Fin 2 → ℝ) s - 1) ≤ 3 / 4 := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hπ, hπ1, hY, by norm_num, by norm_num, hvar, hx, hbud,
+    fixed_claim_strictly_worse _ _ 1 1 (3 / 4) hπ hπ1 hY (by norm_num)
+      (by norm_num) 0 1 hvar hx hbud⟩
+
+/-- NEGATIVE for `fixed_claim_strictly_worse`, dropping the named hypothesis
+`hb : b ≠ 0`. With `a = w = 1/2` and `b = 0` in the same two-state model,
+every other hypothesis holds, but the bundle is the ownership bundle, so
+the strict utility loss fails. -/
+theorem fixed_claim_strictly_worse_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+    ¬ ((0 : ℝ) ≠ 0) ∧
+    (![2, 4] : Fin 2 → ℝ) 0 ≠ (![2, 4] : Fin 2 → ℝ) 1 ∧
+    (∀ s, 0 < 1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0) ≤ 1 / 2) ∧
+    ¬ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![2, 4] : Fin 2 → ℝ) s - 0)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![2, 4] : Fin 2 → ℝ) s) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two],
+    fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,
+    by norm_num, fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two], ?_⟩
+  intro h
+  simp at h
+
 end FixedClaimCost
 
 end
@@ -87,3 +143,5 @@ end
 #print axioms FixedClaimCost.equity_strictly_optimal
 #print axioms FixedClaimCost.fixed_claim_differs
 #print axioms FixedClaimCost.fixed_claim_strictly_worse
+#print axioms FixedClaimCost.witness_fixed_claim_strictly_worse
+#print axioms FixedClaimCost.fixed_claim_strictly_worse_NEGATIVE

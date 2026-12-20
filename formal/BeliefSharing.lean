@@ -75,6 +75,62 @@ theorem belief_common (π P Y : S → ℝ) (w : ℝ) (s : S) (hP : 0 < P s) (h :
     w * π s / P s * Y s = w * Y s := by
   rw [h, mul_div_assoc, div_self hP.ne', mul_one]
 
+/-- Non-vacuity witness for `belief_optimal`: own belief and market belief
+both `![1/2, 1/2]`, output `2, 4`, wealth share `w = 1/2`, and the rival
+bundle equal to the belief bundle `![1, 2]`, costing exactly the same.
+Every hypothesis holds and the headline is applied. -/
+theorem witness_belief_optimal :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+    (∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (![1, 2] : Fin 2 → ℝ) s
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (1 / 2 * (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          / (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![2, 4] : Fin 2 → ℝ) s)) ∧
+    ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log ((![1, 2] : Fin 2 → ℝ) s)
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          / (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![2, 4] : Fin 2 → ℝ) s) := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hY : ∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hx' : ∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hbud : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (![1, 2] : Fin 2 → ℝ) s
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 4] : Fin 2 → ℝ) s
+        * (1 / 2 * (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          / (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![2, 4] : Fin 2 → ℝ) s) := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hπ, hπ, hY, by norm_num, hx', hbud,
+    belief_optimal _ _ _ _ (1 / 2) hπ hπ hY (by norm_num) hx' hbud⟩
+
+/-- NEGATIVE for `belief_optimal`, dropping the named budget hypothesis
+`hbud`. In the same model the rival bundle `![2, 4]`, the whole output in
+each state, costs more than the belief bundle and gives strictly higher
+expected log utility under the household's own beliefs, so the optimality
+conclusion fails. -/
+theorem belief_optimal_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧
+    ¬ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log ((![2, 4] : Fin 2 → ℝ) s)
+      ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+        * Real.log (1 / 2 * (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          / (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![2, 4] : Fin 2 → ℝ) s) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num, by norm_num,
+    fun s => by fin_cases s <;> norm_num, ?_⟩
+  intro h
+  have hlog4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  simp [Fin.sum_univ_two] at h
+  linarith
+
 end BeliefSharing
 
 end
@@ -83,3 +139,5 @@ end
 #print axioms BeliefSharing.belief_cost
 #print axioms BeliefSharing.belief_clears
 #print axioms BeliefSharing.belief_common
+#print axioms BeliefSharing.witness_belief_optimal
+#print axioms BeliefSharing.belief_optimal_NEGATIVE

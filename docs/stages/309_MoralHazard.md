@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 Effort (high/low) shifts the output distribution (`πH`, `πL`); high effort costs `κ`. Under repayment `R` the entrepreneur keeps `y − R`; effort is chosen iff `κ ≤ E_H[y−R] − E_L[y−R]`.
@@ -19,3 +19,8 @@ The dilution objection applies to profit sharing, not to interest-free finance a
 
 ## Honest limits
 Two effort levels only. The default-state condition in `qard_gain_default` is an assumption, not derived. This is not Innes's general optimal-contract theorem (monotone contracts, limited liability on both sides).
+
+## Witness and NEGATIVE (four tests)
+- `ps_financeable_iff_witness`: outputs `0`/`4`, high-effort mean `3`, low-effort mean `1`, effort cost `1`, principal `1`. Every hypothesis holds and `ps_financeable_iff` produces the financing share.
+- `ps_financeable_iff_NEGATIVE_without_hΔ`: swapping the effort distributions drops `hΔ`; the bound side still holds at principal `1` but no share in `[0, 1]` is incentive compatible, so the equivalence fails.
+- OPEN: the other headlines of this stage still have no named witness/NEGATIVE pair. Status remains PARTIAL.

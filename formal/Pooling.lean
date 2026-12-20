@@ -140,6 +140,45 @@ theorem reserve (π : Ω → ℝ) (hπ : ∀ ω, 0 ≤ π ω) (L : ι → Ω →
   rw [abs_of_pos (by linarith)]
   linarith
 
+/-- Witness for `mean_floor`: two equally likely states, two members with
+shortfalls `![2, 4]` and `![4, 6]`, and contribution `5` satisfy every
+hypothesis (the average shortfall is `3` and `5` in the two states), and the
+headline gives the mean floor. -/
+theorem mean_floor_witness :
+    (∀ ω : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω) ∧
+      (∑ ω : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω) = 1 ∧
+      (∀ ω : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω →
+        avg (![![2, 4], ![4, 6]] : Fin 2 → Fin 2 → ℝ) ω ≤ 5) ∧
+      mbar (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (![![2, 4], ![4, 6]] : Fin 2 → Fin 2 → ℝ) ≤ 5 := by
+  have hπ : ∀ ω : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω := by
+    intro ω
+    fin_cases ω <;> norm_num
+  have hπ1 : (∑ ω : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hcover : ∀ ω : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω →
+      avg (![![2, 4], ![4, 6]] : Fin 2 → Fin 2 → ℝ) ω ≤ 5 := by
+    intro ω _
+    fin_cases ω <;> norm_num [avg, Fin.sum_univ_two]
+  exact ⟨hπ, hπ1, hcover, mean_floor _ hπ hπ1 _ 5 hcover⟩
+
+/-- NEGATIVE for `mean_floor` without the named hypothesis `hcover`: the same
+pool with contribution `3` does not cover the average shortfall `5` in state
+`1`, and the mean floor conclusion fails since the expected average
+shortfall is `4`. -/
+theorem mean_floor_NEGATIVE_without_hcover :
+    (∀ ω : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω) ∧
+      (∑ ω : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω) = 1 ∧
+      ¬ (∀ ω : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) ω →
+        avg (![![2, 4], ![4, 6]] : Fin 2 → Fin 2 → ℝ) ω ≤ 3) ∧
+      ¬ mbar (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (![![2, 4], ![4, 6]] : Fin 2 → Fin 2 → ℝ) ≤ 3 := by
+  refine ⟨fun ω => by fin_cases ω <;> norm_num, by norm_num [Fin.sum_univ_two], ?_,
+    by norm_num [mbar, E, Fin.sum_univ_two]⟩
+  intro hcover
+  have h1 := hcover 1 (by norm_num)
+  norm_num [avg, Fin.sum_univ_two] at h1
+
 end Pooling
 
 end
@@ -153,3 +192,5 @@ end
 #print axioms Pooling.var_floor
 #print axioms Pooling.chebyshev
 #print axioms Pooling.reserve
+#print axioms Pooling.mean_floor_witness
+#print axioms Pooling.mean_floor_NEGATIVE_without_hcover
