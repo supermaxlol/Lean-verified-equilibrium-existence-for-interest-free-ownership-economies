@@ -340,11 +340,12 @@ theorem approx_hinc_drop_NEGATIVE :
   rintro ⟨m, n, hmn⟩
   simp only [mul_one] at hmn
   have hge : (1 / 2 : ℝ) ≤ |(m : ℝ) - n - 1 / 2| := by
-    rcases le_or_lt m n with h | h
+    by_cases h : m ≤ n
     · have hle : (m : ℝ) ≤ n := by exact_mod_cast h
       rw [abs_of_nonpos (by linarith)]
       linarith
-    · have hle : (n : ℝ) + 1 ≤ m := by exact_mod_cast h
+    · have hlt : n < m := Nat.lt_of_not_ge h
+      have hle : (n : ℝ) + 1 ≤ m := by exact_mod_cast hlt
       rw [abs_of_nonneg (by linarith)]
       linarith
   linarith

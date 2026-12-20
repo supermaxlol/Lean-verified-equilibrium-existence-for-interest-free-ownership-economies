@@ -371,8 +371,8 @@ retained, the named hypothesis `hB : ∀ k, 0 < B k` is dropped, and
 the equilibrium conclusion fails by clearing plus positive prices. -/
 theorem equilibrium_hB_drop_NEGATIVE :
     CE (ι := Fin 1) (J := Fin 1) (fun _ z => z 0) (fun _ _ _ => 1) ∧
-    (∀ j : Fin 1, ∀ x : Fin 1 → Fin 1 → ℝ, Feas x →
-      (∀ k : Fin 1, 0 < x k 0) → ∃ k : Fin 1, 0 < (1 : ℝ)) ∧
+    (∀ _j : Fin 1, ∀ x : Fin 1 → Fin 1 → ℝ, Feas x →
+      (∀ k : Fin 1, 0 < x k 0) → ∃ _k : Fin 1, 0 < (1 : ℝ)) ∧
     ¬ (∀ k : Fin 1, 0 < (0 : Fin 1 → ℝ) k) ∧
     ¬ ∃ x : Fin 1 → Fin 1 → ℝ, Feas x ∧ (∀ j, ∑ k, x k j = 1) ∧
       (∀ j, 0 < q (0 : Fin 1 → ℝ) (fun _ z => z 0) (fun _ _ _ => 1) x j) ∧

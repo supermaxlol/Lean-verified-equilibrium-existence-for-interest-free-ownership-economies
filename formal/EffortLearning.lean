@@ -209,7 +209,7 @@ theorem mpath_exists_unique_hd1_drop_NEGATIVE :
         Qa = Pa := by
   refine ⟨fun _ => by norm_num, fun _ => by norm_num,
     ⟨fun _ => one_pos, fun _ _ => zero_le_one, fun _ => by norm_num⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => (by norm_num : ¬ (2 : ℝ) ≤ 1) (hd1 0), fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm⟩ := (hstep.2 0).1
   have hm0 : (Pa (0 + 1)).2.1 0 0 = (1 - 2) * ((Pa 0).2.1 0 0 + u 0 0) := hm 0 0

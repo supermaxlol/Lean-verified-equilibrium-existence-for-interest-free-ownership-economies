@@ -1,8 +1,8 @@
 # Stage 818 — LossReserve (the reserve target and the claims level from the loss law)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/LossReserve.lean`](../../formal/LossReserve.lean) (8 theorems; imports ConstitutionEquilibrium). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/LossReserve.lean`](../../formal/LossReserve.lean) (10 theorems; imports ConstitutionEquilibrium). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -24,6 +24,8 @@ claims capacity `C` in place of `E`; claims above `C` are paid from what the fun
 - **(v) `loss_constitution`.** The 806 constitution with `mean < C < I` and `T ≥ T*` has steady fund `I + T`, payout
   `I − C`, retains `T`, pays every state in full and has tail probability at most `var / (C − mean)²`. The payout is
   below `I − mean` by exactly `C − mean`, the cost of the safety margin.
+
+- **Witness/NEGATIVE (backfill).** `loss_constitution_witness` applies `loss_constitution` by name at two states with weights `1/2`, losses `0` and `4` (mean `2`), `C = 3`, `I = 10`, `T = 2`. `loss_constitution_NEGATIVE` drops the named hypothesis `hTs` in the same model (`T = 1/2`): the loss-`4` state has excess `1`, so full payment fails.
 
 ## Not claimed
 

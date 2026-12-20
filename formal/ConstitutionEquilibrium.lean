@@ -113,6 +113,46 @@ theorem enterprise_joins {S D E T B₀ v : ℝ} (hT : 0 < T) (hE : 0 < E) (hEI :
   have hf := fund_hat (I := S + D) hT hEI hE
   exact TrancheContract.trade_exists (I := S) (d := D) hk.1 hk.2 hr.1.le hr.2.le (by rw [hf]; linarith)
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline `constitution_exists` (iii) applied by name. Two
+members (`Fin 2`) contribute `τ = (1, 3)`, the dividend is `D = 2`,
+expected honest claims are `E = 2` and the reserve target is `T = 4`:
+the closed-form constitution's steady fund is the inflow plus `T`, its
+claims capacity is exactly `E`, and its payout is the inflow minus `E`. -/
+theorem witness_806 :
+    fund (kh 2 4)
+        ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+          2 4)
+      = ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2) + 4 ∧
+    capc ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+          2 4)
+        (kh 2 4) = 2 ∧
+    pay (kh 2 4)
+        ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
+          2 4)
+      = ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2) - 2 := by
+  have h := constitution_exists
+    (τ := fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3)
+    (D := 2) (E := 2) (T := 4)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Fin.sum_univ_two])
+  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+/-- NEGATIVE: same two members, contributions `τ = (1, 3)`, dividend
+`D = 2` and reserve target `T = 4`, but expected honest claims `E = 0`,
+dropping `constitution_exists`'s named hypothesis `hE` (`0 < E`). The
+closed-form claims cap is then `kh 0 4 = 0`, so the constitution's
+`0 < kh E T` component fails. -/
+theorem negative_806_drop_hE : ¬ (0 : ℝ) < kh 0 4 := by
+  unfold kh
+  norm_num
+
+#print axioms ConstitutionEquilibrium.witness_806
+#print axioms ConstitutionEquilibrium.negative_806_drop_hE
 #print axioms ConstitutionEquilibrium.pay_add_cap
 #print axioms ConstitutionEquilibrium.payout_bound
 #print axioms ConstitutionEquilibrium.constitution_exists

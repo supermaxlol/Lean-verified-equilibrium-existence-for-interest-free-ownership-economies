@@ -84,6 +84,35 @@ theorem kstar_lt_one {I ρ E : ℝ} (hρ1 : ρ < 1) (hEI : E < I) :
   rw [div_lt_one hd]
   constructor <;> intro h <;> nlinarith [h]
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headlines `cover_iff` (iv) and `ic_iff` (i) applied by name.
+Inflow `I = 10`, payout share `ρ = 1 / 2`, claims cap `κ = 1 / 2` and
+expected honest claims `E = 2`: the cap covers `E` (the least covering cap
+is `1 / 4 ≤ 1 / 2`). With verification `v = 1 / 2`, benefit `b = 2` and
+penalty `k = 2`, a false claim does not pay. -/
+theorem witness_805 :
+    (2 : ℝ) ≤ capc 10 (1 / 2 : ℝ) (1 / 2 : ℝ) ∧
+      gain (1 / 2 : ℝ) 2 2 ≤ 0 := by
+  refine ⟨(cover_iff (I := 10) (ρ := 1 / 2) (κ := 1 / 2) (E := 2)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2
+      (by norm_num), ?_⟩
+  exact (ic_iff (v := 1 / 2) (b := 2) (k := 2) (by norm_num)).2 (by norm_num)
+
+/-- NEGATIVE: same inflow `I = 10`, payout share `ρ = 1 / 2` and cap
+`κ = 1 / 2`, but expected claims `E = 20`, dropping `cover_iff`'s named
+hypothesis `hEI` (`E < I`). The threshold side holds (`-2 ≤ 1 / 2`) while
+the cap pays only `10 / 3 < 20`, so the covering equivalence fails. -/
+theorem negative_805_drop_hEI :
+    ¬ ((20 : ℝ) ≤ capc 10 (1 / 2 : ℝ) (1 / 2 : ℝ) ↔
+      (20 : ℝ) * (1 / 2) / ((1 - 1 / 2) * (10 - 20)) ≤ 1 / 2) := by
+  intro h
+  have hcov := h.2 (by norm_num)
+  rw [capc_eq] at hcov
+  norm_num at hcov
+
+#print axioms ClaimsIncentive.witness_805
+#print axioms ClaimsIncentive.negative_805_drop_hEI
 #print axioms ClaimsIncentive.ic_iff
 #print axioms ClaimsIncentive.least_penalty
 #print axioms ClaimsIncentive.dishonest_excess

@@ -49,3 +49,20 @@ File: [`formal/ConstitutionEquilibrium.lean`](../../formal/ConstitutionEquilibri
 - `E` and `T` are primitives. `T` is not derived from a loss distribution.
 - Every result holds in the steady state or in expectation. A path-by-path floor under joint failure is false (796).
 - The rates in 804 are bounds per date, not a model of how evidence is produced.
+
+## Backfill witness and NEGATIVE
+
+- `witness_806`: two members (`Fin 2`) contributing `τ = (1, 3)`, dividend `D = 2`,
+  expected honest claims `E = 2`, reserve target `T = 4`; applies
+  `constitution_exists` (iii) by name (steady fund = inflow + `T`, claims capacity
+  exactly `E`, payout = inflow − `E`).
+- `negative_806_drop_hE`: same members, contributions, dividend and target with
+  `E = 0`, dropping `constitution_exists`'s named hypothesis `hE` (`0 < E`); the
+  closed-form cap is `kh 0 4 = 0`, so the `0 < kh E T` component fails.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

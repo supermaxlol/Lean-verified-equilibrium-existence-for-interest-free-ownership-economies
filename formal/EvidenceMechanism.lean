@@ -109,6 +109,29 @@ theorem evidence_equilibrium {π d w a b B k m : ℝ} (ha : 0 < a) (hB : 0 ≤ B
   exact ⟨hb.1, hb.2.1, ic_of_strict ha hB hk hb.1,
     fun σ h0 h1 => (best_test (π := π) (d := d) (w := w) (a := a) (b := b) h0 h1).2.2, rfl⟩
 
+/-- Witness for `evidence_equilibrium`: `π = 1 / 2`, `d = 2`, `w = 2`, `a = b = 1 / 2`,
+claim benefit `B = 2`, stake `k = 1`, mean loss `m = 3`; the headline is applied by name. -/
+theorem evidence_equilibrium_witness :
+    let σs := sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) 2 1)
+    s0 (1 / 2) 2 1 ≤ σs ∧ σs ≤ 1 ∧ gain (1 - al (1 / 2) σs) 2 1 ≤ 0 ∧
+    (∀ σ : ℝ, s0 (1 / 2) 2 1 ≤ σ → σ ≤ 1 →
+      fl (1 / 2) 2 2 (1 / 2) (1 / 2) σ ≤ fl (1 / 2) 2 2 (1 / 2) (1 / 2) σs) ∧
+    Eacc (1 / 2) σs 3 = (1 - 1 / 2 * σs) * 3 :=
+  evidence_equilibrium (π := (1 / 2 : ℝ)) (d := (2 : ℝ)) (w := (2 : ℝ)) (a := (1 / 2 : ℝ))
+    (b := (1 / 2 : ℝ)) (B := (2 : ℝ)) (k := (1 : ℝ)) (m := (3 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `evidence_equilibrium`: in the same model, dropping the named hypothesis `hB`
+(`0 ≤ B`) by taking `B = -4` breaks the first conclusion `s0 a B k ≤ σs`: here
+`s0 (1 / 2) (-4) 1 = 5 / 3` while the best test is `σs = 1`. -/
+theorem evidence_equilibrium_NEGATIVE :
+    ¬ s0 (1 / 2) (-4) 1 ≤ sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) (-4) 1) := by
+  have hslope : (0 : ℝ) ≤ 1 / 2 * (1 - 1 / 2) * 2 - 1 / 2 * (1 / 2) * 2 := by norm_num
+  unfold sstar
+  rw [if_pos hslope]
+  unfold s0
+  norm_num
+
 #print axioms EvidenceMechanism.rates
 #print axioms EvidenceMechanism.s0_le_one
 #print axioms EvidenceMechanism.ic_of_strict
@@ -117,5 +140,7 @@ theorem evidence_equilibrium {π d w a b B k m : ℝ} (ha : 0 < a) (hB : 0 ≤ B
 #print axioms EvidenceMechanism.fl_linear
 #print axioms EvidenceMechanism.best_test
 #print axioms EvidenceMechanism.evidence_equilibrium
+#print axioms EvidenceMechanism.evidence_equilibrium_witness
+#print axioms EvidenceMechanism.evidence_equilibrium_NEGATIVE
 
 end EvidenceMechanism

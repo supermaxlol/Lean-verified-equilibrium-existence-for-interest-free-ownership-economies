@@ -184,10 +184,10 @@ theorem share_one_ae_witness :
         atTop (𝓝 1) := by
   have hmeas : Measurable (shift (Sx := Fin 1)) := by
     unfold shift
-    exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
+    exact Measurable.of_eval fun i => measurable_pi_apply (i + 1)
   have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
     refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
-    · simp [Measure.map_dirac hmeas, shift]
+    · exact Measure.map_dirac' hmeas
     · rw [Filter.eventuallyEmptyOrUniv_iff]
       by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
       · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
@@ -201,7 +201,7 @@ theorem share_one_ae_witness :
     fin_cases k
     · exact absurd rfl hk
     · have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
-      simp [integral_dirac, hlog]
+      simp [hlog]
   · intro y t h
     fin_cases h
     · exact pow_pos (by norm_num) t
@@ -236,10 +236,10 @@ theorem share_one_ae_hgap_drop_NEGATIVE :
             ∑ k : Fin 2, (![1, 1] : Fin 2 → ℝ) k) atTop (𝓝 1) := by
   have hmeas : Measurable (shift (Sx := Fin 1)) := by
     unfold shift
-    exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
+    exact Measurable.of_eval fun i => measurable_pi_apply (i + 1)
   have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
     refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
-    · simp [Measure.map_dirac hmeas, shift]
+    · exact Measure.map_dirac' hmeas
     · rw [Filter.eventuallyEmptyOrUniv_iff]
       by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
       · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
@@ -249,7 +249,7 @@ theorem share_one_ae_hgap_drop_NEGATIVE :
     fun _ _ k => by fin_cases k <;> norm_num, ?_, ?_⟩
   · intro hgap
     have h := hgap 1 (by norm_num)
-    simp [integral_dirac] at h
+    simp at h
   · intro hlim
     obtain ⟨y, hy⟩ := hlim.exists
     obtain ⟨n, hn⟩ :=

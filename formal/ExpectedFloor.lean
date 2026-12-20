@@ -137,6 +137,61 @@ theorem expected_floor [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
   rw [Set.indicator_apply]
   simpa only [Set.mem_ofPred_eq] using this
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline component `exp_floor` (i) applied by name on the one-point
+probability space `Unit` with Dirac measure. The balance is
+`B t = 4 + 4 * (1 / 2) ^ t` (so `B 0 = 8`, `B 3 = 9 / 2`), each date keeps the
+share `c = 1 / 2` and adds `d = 2` on the certain event `G t = univ`, whose
+probability is `p = 1`; the expected floor is `min 8 4 = 4`. The gated-path
+headline `expected_floor` (iii) is not instantiated here. -/
+theorem witness_798 :
+    min (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (4 : ℝ) + 4 * (1 / 2 : ℝ) ^ t) 0 ω
+        ∂(Measure.dirac ()))
+        ((1 : ℝ) * 2 / (1 - 1 / 2))
+      ≤ ∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (4 : ℝ) + 4 * (1 / 2 : ℝ) ^ t) 3 ω
+          ∂(Measure.dirac ()) := by
+  refine exp_floor (Ω := Unit)
+    (B := fun (t : ℕ) (_ : Unit) => (4 : ℝ) + 4 * (1 / 2 : ℝ) ^ t)
+    (G := fun _ : ℕ => Set.univ) (c := 1 / 2) (d := 2) (p := 1)
+    (Measure.dirac ()) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : ℕ => integrable_const _) (fun _ : ℕ => MeasurableSet.univ)
+    (fun (t : ℕ) (ω : Unit) => ?_) (fun _ : ℕ => ?_) 3
+  · have hstep_eq : (4 : ℝ) + 4 * (1 / 2 : ℝ) ^ (t + 1)
+        = 1 / 2 * (4 + 4 * (1 / 2 : ℝ) ^ t) + 2 := by
+      rw [pow_succ]
+      ring
+    show (1 / 2 : ℝ) * (4 + 4 * (1 / 2 : ℝ) ^ t)
+        + Set.univ.indicator (fun _ : Unit => (2 : ℝ)) ω
+      ≤ 4 + 4 * (1 / 2 : ℝ) ^ (t + 1)
+    rw [Set.indicator_of_mem (Set.mem_univ ω)]
+    show (1 / 2 : ℝ) * (4 + 4 * (1 / 2 : ℝ) ^ t) + 2 ≤ 4 + 4 * (1 / 2 : ℝ) ^ (t + 1)
+    linarith [hstep_eq]
+  · show (1 : ℝ) ≤ (Measure.dirac ()).real Set.univ
+    simp only [MeasureTheory.Measure.real, measure_univ, ENNReal.one_toReal, le_refl]
+
+/-- NEGATIVE: same one-point probability space, share `c = 1 / 2`, addition
+`d = 2`, certain event and `p = 1`, and the same initial balance `8`, but the
+balance now decays as `B t = 8 * (1 / 2) ^ t`, dropping `exp_floor`'s named
+hypothesis `hstep` (the replenishment step). At `t = 3` the expected balance
+is `1`, below the floor `min 8 4 = 4`. -/
+theorem negative_798_drop_hstep :
+    ¬ min (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
+        ∂(Measure.dirac ()))
+        ((1 : ℝ) * 2 / (1 - 1 / 2))
+      ≤ ∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 3 ω
+          ∂(Measure.dirac ()) := by
+  have e0 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
+      ∂(Measure.dirac ())) = 8 := by simp
+  have e3 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 3 ω
+      ∂(Measure.dirac ())) = 1 := by
+    show (∫ _ω : Unit, (8 : ℝ) * (1 / 2 : ℝ) ^ 3 ∂(Measure.dirac ())) = 1
+    norm_num [integral_const]
+  rw [e0, e3]
+  norm_num
+
+#print axioms ExpectedFloor.witness_798
+#print axioms ExpectedFloor.negative_798_drop_hstep
 #print axioms ExpectedFloor.exp_floor
 #print axioms ExpectedFloor.path_step
 #print axioms ExpectedFloor.expected_floor

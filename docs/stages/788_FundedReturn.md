@@ -26,3 +26,16 @@ and the shock. Dividend at state `s`: `D = Σ_j g_j R_{s j} V_j`. Next fund: `(1
 - A condition on primitives alone that guarantees `d > 0`. That needs output in every state, and joint failure
   gives `d = 0`.
 - Optimal `g`, `ρ`, `κ`, `τ`.
+
+## Backfill witness and NEGATIVE
+
+- `witness_788`: one-issue tranche, rate `2`, payoff `3` (then `0` in the failure leg), volume
+  `4`; applies `div_nonneg` and `dividend_zero_of_fail` by name.
+- `negative_788_drop_tranche_nonneg`: same payoff and volume with rate `-2`, dropping
+  `div_nonneg`'s named hypothesis `hg : ∀ j, 0 ≤ g j`; the dividend is `-24`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: formal header and this note both say PROVED (with the header's stated
+  conditionality on a supplied dividend lower bound); aligned, no mismatch.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

@@ -26,3 +26,19 @@ File: [`formal/ClaimsIncentive.lean`](../../formal/ClaimsIncentive.lean) (7; imp
 - Verification and the penalty are primitives. There is no model of the court; disputes are 790 and 793.
 - Members are risk-neutral in (i).
 - Claims are covered in expectation, not on every date. When a bad date exceeds the cap, 787 pays pro rata.
+
+## Backfill witness and NEGATIVE
+
+- `witness_805`: `I = 10`, `ρ = 1/2`, `κ = 1/2`, `E = 2` (least covering cap
+  `1/4`); applies `cover_iff` (iv) by name, and `ic_iff` (i) with `v = 1/2`,
+  `b = 2`, `k = 2` (false claim does not pay).
+- `negative_805_drop_hEI`: same `I`, `ρ`, `κ` with `E = 20`, dropping `cover_iff`'s
+  named hypothesis `hEI` (`E < I`); the threshold side holds (`−2 ≤ 1/2`) while the
+  cap pays only `10/3 < 20`, so the covering equivalence fails.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

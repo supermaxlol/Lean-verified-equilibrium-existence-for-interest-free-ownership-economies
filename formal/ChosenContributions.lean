@@ -136,6 +136,42 @@ theorem chosen_equilibrium [Nonempty H] {δ w : H → ℝ} (hδ : ∀ h, 0 < δ 
   exact ⟨hS, fun h τ h0 h1 => optimal (hδ h) (hw h) hR h0 h1, fair_return hδ hw hκ0 hκ1 hρ,
     fun h τ h0 h1 => (join_beats_storage (hδ h) (hw h) hS hD h0 h1).1⟩
 
+/-- Witness for `chosen_equilibrium`: two members with patience `1` and endowment `2`,
+dividend `D = 1`, `κ = 1 / 2`, `ρ = 0`; the headline is applied by name. -/
+theorem chosen_equilibrium_witness :
+    0 < S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)) ∧
+    (∀ h : Bool, ∀ τ : ℝ, 0 < τ → τ < (fun _ : Bool => (2 : ℝ)) h →
+      U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+          (1 + 1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))) τ
+        ≤ U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+          (1 + 1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+          (tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h))) ∧
+    (∀ h : Bool, recv (fun k : Bool => tstar ((fun _ : Bool => (1 : ℝ)) k)
+          ((fun _ : Bool => (2 : ℝ)) k) / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        (fun k : Bool => tstar ((fun _ : Bool => (1 : ℝ)) k)
+          ((fun _ : Bool => (2 : ℝ)) k) / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        (1 / 2) 0 (fund (1 / 2) (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)) + 1) 0) h
+      = (1 + 1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        * tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)) ∧
+    (∀ h : Bool, ∀ τ : ℝ, 0 < τ → τ < (fun _ : Bool => (2 : ℝ)) h →
+      U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h) 1 τ
+        ≤ U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+          (1 + 1 / S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+          (tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h))) := by
+  have hδ : ∀ h : Bool, 0 < (fun _ : Bool => (1 : ℝ)) h := fun _ => one_pos
+  have hw : ∀ h : Bool, 0 < (fun _ : Bool => (2 : ℝ)) h := fun _ => by norm_num
+  exact chosen_equilibrium (δ := fun _ : Bool => (1 : ℝ)) (w := fun _ : Bool => (2 : ℝ))
+    (D := (1 : ℝ)) (κ := (1 / 2 : ℝ)) (ρ := (0 : ℝ))
+    hδ hw (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `chosen_equilibrium`: in the same model, dropping the named hypothesis `hδ`
+(`∀ h, 0 < δ h`) by taking patience `0` breaks the first conclusion `0 < S δ w`. -/
+theorem chosen_equilibrium_NEGATIVE :
+    ¬ 0 < S (fun _ : Bool => (0 : ℝ)) (fun _ : Bool => (2 : ℝ)) := by
+  unfold S tstar
+  rw [Fintype.sum_bool]
+  norm_num
+
 #print axioms ChosenContributions.tstar_mem
 #print axioms ChosenContributions.optimal
 #print axioms ChosenContributions.optimal_unique
@@ -144,5 +180,7 @@ theorem chosen_equilibrium [Nonempty H] {δ w : H → ℝ} (hδ : ∀ h, 0 < δ 
 #print axioms ChosenContributions.fair_return
 #print axioms ChosenContributions.join_beats_storage
 #print axioms ChosenContributions.chosen_equilibrium
+#print axioms ChosenContributions.chosen_equilibrium_witness
+#print axioms ChosenContributions.chosen_equilibrium_NEGATIVE
 
 end ChosenContributions

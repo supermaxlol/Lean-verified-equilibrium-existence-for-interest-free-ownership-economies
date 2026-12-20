@@ -463,8 +463,8 @@ theorem witnessF_witnessStart :
   norm_num [Matrix.cons_val_zero]
 
 theorem witnessF_witnessRef :
-    (witnessF (fun _ => (1 / 2 : ℝ)) : ℝ≥0∞) = ((1 / 2 : ℝ≥0) : ℝ≥0∞) := by
-  show ENNReal.ofNNReal ⟨min |(fun _ => (1 / 2 : ℝ)) 0| 1,
+    (witnessF (fun _ : Fin 2 => (1 / 2 : ℝ)) : ℝ≥0∞) = ((1 / 2 : ℝ≥0) : ℝ≥0∞) := by
+  show ENNReal.ofNNReal ⟨min |(fun _ : Fin 2 => (1 / 2 : ℝ)) 0| 1,
     le_min (abs_nonneg _) zero_le_one⟩ = ((1 / 2 : ℝ≥0) : ℝ≥0∞)
   congr 1
   apply Subtype.ext
@@ -473,11 +473,11 @@ theorem witnessF_witnessRef :
 /-- Joint measurability of the one-period map with constant returns
 `1` and constant contributions `c`. -/
 theorem measurable_next_const (c : ℝ) :
-    ∀ s, Measurable fun p : Fin 1 × (Fin 2 → ℝ) =>
-      next p.2 ((fun _ _ _ => (1 : ℝ)) p.1 s) ((fun _ _ _ => c) p.1 s) := by
+    ∀ s : ℕ, Measurable fun p : Fin 1 × (Fin 2 → ℝ) =>
+      next p.2 ((fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) p.1 s) ((fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => c) p.1 s) := by
   intro s
   unfold next raw
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro h
   apply Measurable.div
   · exact (((measurable_pi_apply h).comp measurable_snd).mul_const 1).add_const c
@@ -487,7 +487,7 @@ theorem measurable_next_const (c : ℝ) :
 /-- The witness window bounds: `gW = eW = 1`, `D = 1`,
 `gmin = G = ε = 1`, `Dt = 4`. -/
 theorem witnessWBounds :
-    WBounds (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ)) 1 1 1 1 4 where
+    WBounds (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 1 1 1 1 4 where
   hgmin := one_pos
   hg := fun _ _ _ => le_refl 1
   hgG := fun _ _ _ => le_refl 1
@@ -496,10 +496,10 @@ theorem witnessWBounds :
   hε := one_pos
   hwin := fun _ _ => ⟨0, by norm_num, le_refl 1⟩
 
-theorem witnessRef_mem : (fun _ => (1 / 2 : ℝ)) ∈ Kset (φK 1 1 4 1) :=
+theorem witnessRef_mem : (fun _ : Fin 2 => (1 / 2 : ℝ)) ∈ Kset (φK 1 1 4 1) :=
   ⟨fun _ => by unfold φK; norm_num, by norm_num [Fin.sum_univ_two]⟩
 
-theorem witnessStart_mem : ![3 / 4, 1 / 4] ∈ Kset (φK 1 1 4 1) :=
+theorem witnessStart_mem : (![3 / 4, 1 / 4] : Fin 2 → ℝ) ∈ Kset (φK 1 1 4 1) :=
   ⟨fun h => by fin_cases h <;> unfold φK <;>
       norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons],
     by norm_num [Fin.sum_univ_two]⟩
@@ -507,7 +507,7 @@ theorem witnessStart_mem : ![3 / 4, 1 / 4] ∈ Kset (φK 1 1 4 1) :=
 /-- With no contributions and returns `1`, the one-period window map
 is the identity on share vectors. -/
 theorem Tw_negative (b : Fin 1) {x : Fin 2 → ℝ} (hx1 : ∑ k, x k = 1) :
-    Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1 b x = x := by
+    Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1 b x = x := by
   show next x (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) = x
   funext h
   unfold next raw
@@ -516,34 +516,34 @@ theorem Tw_negative (b : Fin 1) {x : Fin 2 → ℝ} (hx1 : ∑ k, x k = 1) :
 
 theorem Zb_Tw_negative (n : ℕ) (ω : ℕ → Fin 1) {x : Fin 2 → ℝ}
     (hx1 : ∑ k, x k = 1) :
-    LetacGeneral.Zb (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω x = x := by
+    LetacGeneral.Zb (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω x = x := by
   induction n generalizing ω with
   | zero => rfl
   | succ n ih =>
-    show Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1 (ω 0)
-        (LetacGeneral.Zb (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n
+    show Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1 (ω 0)
+        (LetacGeneral.Zb (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n
           (StationaryShares.shift ω) x) = x
     rw [ih (StationaryShares.shift ω)]
     exact Tw_negative (ω 0) hx1
 
 theorem X_Tw_negative (n : ℕ) (ω : ℕ → Fin 1) {x : Fin 2 → ℝ}
     (hx1 : ∑ k, x k = 1) :
-    LetacGeneral.X (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω x = x := by
+    LetacGeneral.X (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω x = x := by
   induction n generalizing ω with
   | zero => rfl
   | succ n ih =>
-    show LetacGeneral.X (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n
+    show LetacGeneral.X (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n
         (StationaryShares.shift ω)
-        (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1 (ω 0) x) = x
+        (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1 (ω 0) x) = x
     rw [Tw_negative (ω 0) hx1]
     exact ih (StationaryShares.shift ω)
 
 theorem Zlim_Tw_negative (ω : ℕ → Fin 1) :
-    LetacGeneral.Zlim (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1)
-        (fun _ => (1 / 2 : ℝ)) ω = fun _ => (1 / 2 : ℝ) := by
+    LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1)
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) ω = fun _ => (1 / 2 : ℝ) := by
   have hfun : (fun n => LetacGeneral.Zb
-        (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω
-        (fun _ => (1 / 2 : ℝ))) = fun _ => fun _ => (1 / 2 : ℝ) :=
+        (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω
+        (fun _ : Fin 2 => (1 / 2 : ℝ))) = fun _ => fun _ : Fin 2 => (1 / 2 : ℝ) :=
     funext fun n => Zb_Tw_negative n ω (by norm_num [Fin.sum_univ_two])
   unfold LetacGeneral.Zlim
   rw [hfun]
@@ -557,13 +557,13 @@ applied by name: the window chain converges in law to the law of
 the backward limit. -/
 theorem converge_witness (f : (Fin 2 → ℝ) →ᵇ ℝ≥0) :
     Tendsto (fun n => ∫⁻ ω,
-        (f (LetacGeneral.X (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ)) 1) n ω
-          (fun _ => (1 / 2 : ℝ))) : ℝ≥0∞)
+        (f (LetacGeneral.X (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 1) n ω
+          (fun _ : Fin 2 => (1 / 2 : ℝ))) : ℝ≥0∞)
         ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
       (𝓝 (∫⁻ z, (f z : ℝ≥0∞)
         ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
-          (LetacGeneral.Zlim (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (1 : ℝ)) 1)
-            (fun _ => (1 / 2 : ℝ)))))) :=
+          (LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 1)
+            (fun _ : Fin 2 => (1 / 2 : ℝ)))))) :=
   converge (Measure.dirac 0) witnessWBounds (measurable_next_const 1)
     witnessRef_mem witnessRef_mem f
 
@@ -579,26 +579,26 @@ is the identity on share vectors, so the test integral stays at
 `3/4`, while the backward limit from `fun _ => 1/2` gives `1/2`. -/
 theorem converge_hwin_drop_NEGATIVE :
     (0 : ℝ) < 1 ∧
-      (∀ b s h, (1 : ℝ) ≤ (fun _ _ _ => (1 : ℝ)) b s h) ∧
-      (∀ b s h, (fun _ _ _ => (1 : ℝ)) b s h ≤ 1) ∧
-      (∀ b s h, 0 ≤ (fun _ _ _ => (0 : ℝ)) b s h) ∧
-      (∀ b s, ∑ k, (fun _ _ _ => (1 : ℝ)) b s k
-        + ∑ k, (fun _ _ _ => (0 : ℝ)) b s k ≤ 4) ∧
+      (∀ (b : Fin 1) (s : ℕ) (h : Fin 2), (1 : ℝ) ≤ (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) b s h) ∧
+      (∀ (b : Fin 1) (s : ℕ) (h : Fin 2), (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) b s h ≤ 1) ∧
+      (∀ (b : Fin 1) (s : ℕ) (h : Fin 2), 0 ≤ (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) b s h) ∧
+      (∀ (b : Fin 1) (s : ℕ), ∑ k : Fin 2, (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) b s k
+        + ∑ k : Fin 2, (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) b s k ≤ 4) ∧
       (0 : ℝ) < 1 ∧
-      ¬ (∀ b h, ∃ s, s < 1 ∧ (1 : ℝ) ≤ (fun _ _ _ => (0 : ℝ)) b s h) ∧
-      (∀ s, Measurable fun p : Fin 1 × (Fin 2 → ℝ) =>
-        next p.2 ((fun _ _ _ => (1 : ℝ)) p.1 s) ((fun _ _ _ => (0 : ℝ)) p.1 s)) ∧
-      (fun _ => (1 / 2 : ℝ)) ∈ Kset (φK 1 1 4 1) ∧
-      ![3 / 4, 1 / 4] ∈ Kset (φK 1 1 4 1) ∧
+      ¬ (∀ (b : Fin 1) (h : Fin 2), ∃ s : ℕ, s < 1 ∧ (1 : ℝ) ≤ (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) b s h) ∧
+      (∀ s : ℕ, Measurable fun p : Fin 1 × (Fin 2 → ℝ) =>
+        next p.2 ((fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) p.1 s) ((fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) p.1 s)) ∧
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) ∈ Kset (φK 1 1 4 1) ∧
+      (![3 / 4, 1 / 4] : Fin 2 → ℝ) ∈ Kset (φK 1 1 4 1) ∧
       ¬ Tendsto (fun n => ∫⁻ ω,
             (witnessF (LetacGeneral.X
-              (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω
+              (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω
               ![3 / 4, 1 / 4]) : ℝ≥0∞)
             ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
           (𝓝 (∫⁻ z, (witnessF z : ℝ≥0∞)
             ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
-              (LetacGeneral.Zlim (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1)
-                (fun _ => (1 / 2 : ℝ)))))) := by
+              (LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1)
+                (fun _ : Fin 2 => (1 / 2 : ℝ)))))) := by
   refine ⟨one_pos, fun _ _ _ => le_refl 1, fun _ _ _ => le_refl 1,
     fun _ _ _ => le_refl 0, fun _ _ => by norm_num [Fin.sum_univ_two], one_pos,
     fun hwin => by
@@ -608,13 +608,13 @@ theorem converge_hwin_drop_NEGATIVE :
     fun hlim => ?_⟩
   have hconst : (fun n => ∫⁻ ω,
         (witnessF (LetacGeneral.X
-          (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω
+          (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω
           ![3 / 4, 1 / 4]) : ℝ≥0∞)
         ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)))
       = fun _ => ((3 / 4 : ℝ≥0) : ℝ≥0∞) := by
     funext n
     rw [show (fun ω => (witnessF (LetacGeneral.X
-            (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1) n ω
+            (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1) n ω
             ![3 / 4, 1 / 4]) : ℝ≥0∞)) = fun _ => ((3 / 4 : ℝ≥0) : ℝ≥0∞) from
       funext fun ω => by
         rw [X_Tw_negative n ω (by norm_num [Fin.sum_univ_two])]
@@ -622,10 +622,10 @@ theorem converge_hwin_drop_NEGATIVE :
     simp
   have hRHS : (∫⁻ z, (witnessF z : ℝ≥0∞)
         ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
-          (LetacGeneral.Zlim (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1)
-            (fun _ => (1 / 2 : ℝ))))) = ((1 / 2 : ℝ≥0) : ℝ≥0∞) := by
-    rw [show LetacGeneral.Zlim (Tw (fun _ _ _ => (1 : ℝ)) (fun _ _ _ => (0 : ℝ)) 1)
-          (fun _ => (1 / 2 : ℝ)) = fun _ => fun _ => (1 / 2 : ℝ) from
+          (LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1)
+            (fun _ : Fin 2 => (1 / 2 : ℝ))))) = ((1 / 2 : ℝ≥0) : ℝ≥0∞) := by
+    rw [show LetacGeneral.Zlim (Tw (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) (fun (_ : Fin 1) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) 1)
+          (fun _ : Fin 2 => (1 / 2 : ℝ)) = fun _ => fun _ : Fin 2 => (1 / 2 : ℝ) from
         funext fun ω => Zlim_Tw_negative ω, Measure.map_const]
     simp only [measure_univ, one_smul]
     simp [witnessF_witnessRef]

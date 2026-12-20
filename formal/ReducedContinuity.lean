@@ -173,6 +173,38 @@ theorem weight_upper [Nonempty Sx] {θ K c : J → ℝ} {π : Hh → Sx → ℝ}
     _ ≤ (Qb * ∑ j, u j) * (T + y h) := h5
     _ = Qb * (T + y h) * ∑ j, u j := by ring
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline components `slack_iff` (i) and `spend_total` (ii) applied
+by name. Complementary slackness at `u = 2`, `r = q = 1`; total spending for
+one household and one issue (`Fin 1`) with price `3`, holding `2` and savings
+`6`. The equilibrium-box bounds (iii)–(vi), which need a concrete `IsEq`
+equilibrium, and the continuity theorem itself (later parts of Stage 800) are
+not instantiated here. -/
+theorem witness_800 :
+    (((0 : ℝ) < 2 → (1 : ℝ) = 1) ↔ (2 : ℝ) * (1 - 1) = 0) ∧
+      ∑ j : Fin 1, (fun _ : Fin 1 => (3 : ℝ)) j *
+          ∑ h : Fin 1, (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) h j
+        = ∑ h : Fin 1, (fun _ : Fin 1 => (6 : ℝ)) h :=
+  ⟨slack_iff (u := 2) (r := 1) (q := 1) (by norm_num) (by norm_num),
+    spend_total (q := fun _ : Fin 1 => (3 : ℝ))
+      (u := fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+      (S := fun _ : Fin 1 => (6 : ℝ))
+      (fun _ : Fin 1 => by norm_num [Fin.sum_univ_one])⟩
+
+/-- NEGATIVE: same complementary-slackness model with `r = 0`, `q = 1`, but
+`u = -1`, dropping `slack_iff`'s named hypothesis `hu` (`0 ≤ u`). The
+implication `0 < -1 → 0 = 1` holds vacuously while `(-1) * (1 - 0) = -1 ≠ 0`,
+so the closed-condition equivalence fails. -/
+theorem negative_800_drop_hu :
+    ¬ (((0 : ℝ) < -1 → (0 : ℝ) = 1) ↔ (-1 : ℝ) * (1 - 0) = 0) := by
+  intro h
+  have hprod : (-1 : ℝ) * (1 - 0) = 0 :=
+    h.mp (fun (hlt : (0 : ℝ) < -1) => absurd hlt (by norm_num))
+  norm_num at hprod
+
+#print axioms ReducedContinuity.witness_800
+#print axioms ReducedContinuity.negative_800_drop_hu
 #print axioms ReducedContinuity.slack_iff
 #print axioms ReducedContinuity.spend_total
 #print axioms ReducedContinuity.price_upper

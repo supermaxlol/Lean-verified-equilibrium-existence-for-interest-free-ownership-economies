@@ -154,7 +154,7 @@ theorem vc_neg_two (t : ℝ) (ht : 0 ≤ t) :
     ring
   have h1 : PoolVote.after (fun _ => 1) ![1, 2] t 1 = 1 + t := by
     unfold PoolVote.after
-    simp only [Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     ring
   unfold VC
   rw [Fin.sum_univ_two, h0, h1, ut_neg_two one_pos,
@@ -169,7 +169,7 @@ own-income, pooled-income and difference hypotheses of
 fails: at `t = 0, 1` the midpoint value `13 / 8` is below the average
 `7 / 4` of the endpoint values. -/
 theorem vc_strict_crra_hδ_drop_NEGATIVE :
-    (∀ s : Fin 2, (0 : ℝ) ≤ 1) ∧ (∀ s : Fin 2, (0 : ℝ) < 1) ∧
+    (∀ _s : Fin 2, (0 : ℝ) ≤ 1) ∧ (∀ _s : Fin 2, (0 : ℝ) < 1) ∧
       (∀ s : Fin 2, (0 : ℝ) < ![1, 2] s) ∧
       (∃ s : Fin 2, (0 : ℝ) < 1 ∧ (1 : ℝ) ≠ ![1, 2] s) ∧
       ¬ (-1 : ℝ) < -2 ∧

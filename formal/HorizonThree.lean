@@ -433,8 +433,7 @@ theorem unique_N3_witness :
     (n := fun _ => 1) (p := 2) (ē := 1)
     (by norm_num) (fun j _ => one_pos)
     (fun j _ => by linarith [Real.sqrt_nonneg (2 : ℝ)])
-    (by simp only [Finset.sum_range_one];
-      linarith [Real.sqrt_nonneg (2 : ℝ)])
+    (by simp only [Finset.sum_range_one]; linarith [Real.sqrt_nonneg (2 : ℝ)])
     (fun j _ => one_pos) (by norm_num)
 
 /-- One zero in the NEGATIVE below: `x = ![1, 6 + 4√2, 1, 1]`, at
@@ -449,9 +448,13 @@ theorem phi_NEGATIVE_left :
       show (6 + 4 * Real.sqrt 2) = (2 + Real.sqrt 2) ^ 2 by
         linear_combination -hs2,
       Real.sqrt_sq (by positivity)]
+  have hT0 : (9 + 4 * Real.sqrt 2) ≠ 0 := by positivity
+  have hT0' : (9 + Real.sqrt 2 * 4) ≠ 0 := by positivity
+  have hT1 : (8 + 4 * Real.sqrt 2) ≠ 0 := by positivity
+  have hT1' : (8 + Real.sqrt 2 * 4) ≠ 0 := by positivity
   funext i
   fin_cases i <;>
-    norm_num [Φ, ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+    norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
       Finset.sum_range_succ, Finset.sum_range_one, hsqrt] <;>
     field_simp <;> ring_nf <;> norm_num [hs2]
 
@@ -475,11 +478,18 @@ theorem phi_NEGATIVE_right :
       show (3 - 2 * Real.sqrt 2) / 32 = ((2 - Real.sqrt 2) / 8) ^ 2 by
         linear_combination (-(1 / 64 : ℝ)) * hs2,
       Real.sqrt_sq (by linarith)]
+  have hs3 : (Real.sqrt 2) ^ 3 = 2 * Real.sqrt 2 := by
+    linear_combination (Real.sqrt 2) * hs2
+  have hs4 : (Real.sqrt 2) ^ 4 = 4 := by
+    linear_combination ((Real.sqrt 2) ^ 2 + 2) * hs2
+  have hT0 : (5 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
+  have hT1 : (1 / 4 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
+  have hT2 : (3 / 16 - Real.sqrt 2 / 8) ≠ 0 := ne_of_gt (by linarith)
   funext i
   fin_cases i <;>
-    norm_num [Φ, ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
+    norm_num [Φ, FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range,
       Finset.sum_range_succ, Finset.sum_range_one, hsqrt1, hsqrt2] <;>
-    field_simp <;> ring_nf <;> norm_num [hs2]
+    field_simp <;> ring_nf <;> norm_num [hs2, hs3, hs4]
 
 /-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
 dropped and `p = 1 / 2`; `hB`, `hπ`, `hπp`, `hn` and `hē` are
@@ -502,8 +512,7 @@ theorem unique_N3_hp_drop_NEGATIVE :
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   refine ⟨fun j _ => one_pos,
     fun j _ => by linarith [Real.sqrt_nonneg (2 : ℝ)],
-    by simp only [Finset.sum_range_one];
-      linarith [Real.sqrt_nonneg (2 : ℝ)],
+    by simp only [Finset.sum_range_one]; linarith [Real.sqrt_nonneg (2 : ℝ)],
     fun j _ => one_pos, zero_le_one, by norm_num, fun h => ?_⟩
   have heq := h 1 zero_le_one le_rfl ![1, 6 + 4 * Real.sqrt 2, 1, 1]
     ![1, 1 / 16, (3 - 2 * Real.sqrt 2) / 32, (3 - 2 * Real.sqrt 2) / 32]

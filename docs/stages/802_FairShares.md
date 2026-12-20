@@ -24,3 +24,19 @@ the dividend from the production tranche. Member `h` holds a payout share `ω_h`
 
 - Only the steady state is covered. The transition is 801 (ii).
 - `θ` is an expected claim share. How claims are judged is left to 790 and 793.
+
+## Backfill witness and NEGATIVE
+
+- `witness_802`: two members (`Fin 2`) contributing `τ = (1, 3)`, dividend `D = 2`,
+  claims share `κ = 1/4`, payout share `ρ = 1/2`; applies `pass_through` (i) with equal
+  shares `1/2` and `fair_voluntary` (iii) for member `0` by name.
+- `negative_802_drop_hD`: same members, contributions and shares with dividend
+  `D = -2`, dropping `fair_voluntary`'s named hypothesis `hD` (`0 ≤ D`); member `0`
+  receives `1/2` under fair shares, below its contribution `1`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

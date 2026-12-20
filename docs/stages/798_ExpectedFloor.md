@@ -28,3 +28,20 @@ does hold there.
 - Measurability and integrability of the fund along random paths are assumed, not derived from the gating rule.
 - The probability bound `p` for a productive and certified date is assumed. It depends on how the certificate
   relates to the shock law.
+
+## Backfill witness and NEGATIVE
+
+- `witness_798`: one-point probability space (`Unit`, Dirac measure), balance
+  `B t = 4 + 4 * (1/2)^t`, share `c = 1/2`, addition `d = 2` on the certain event,
+  `p = 1`; applies headline component `exp_floor` (i) by name (expected floor
+  `min 8 4 = 4`). The gated-path headline `expected_floor` (iii) is not instantiated.
+- `negative_798_drop_hstep`: same space, share, addition, event and initial balance
+  `8`, balance decaying as `8 * (1/2)^t`, dropping `exp_floor`'s named hypothesis
+  `hstep`; at `t = 3` the expected balance `1` is below the floor `4`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

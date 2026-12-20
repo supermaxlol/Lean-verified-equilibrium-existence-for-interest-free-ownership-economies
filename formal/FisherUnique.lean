@@ -230,9 +230,10 @@ keeps the same budgets, allocation and price but takes the affine
 /-- Non-vacuity witness: `eqm_maximises` applied by name to the linear
 two-household model. -/
 theorem eqm_maximises_witness :
-    ∀ y : Fin 2 → Fin 1 → ℝ, Feas y → (∀ k, 0 < y k 0) →
-      F (fun _ => 1) (fun _ z => z 0) y ≤
-        F (fun _ => 1) (fun _ z => z 0) (fun _ _ => 1 / 2) := by
+    ∀ y : Fin 2 → Fin 1 → ℝ, Feas (ι := Fin 2) (J := Fin 1) y →
+      (∀ k : Fin 2, 0 < y k 0) →
+      F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun _ z => z 0) y ≤
+        F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun _ z => z 0) (fun _ _ => 1 / 2) := by
   have heqm : Eqm (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun _ z => z 0)
       (fun _ _ => 1 / 2) (fun _ => 2) :=
     ⟨⟨fun _ _ => by norm_num, fun _ => by rw [Fin.sum_univ_two]; norm_num⟩,
@@ -255,18 +256,20 @@ theorem eqm_maximises_hhom_drop_NEGATIVE :
     (∀ k : Fin 2, 0 < (1 : ℝ)) ∧
     Eqm (ι := Fin 2) (J := Fin 1) (fun _ => 1)
       (fun k z => 1 + ![10, 1] k * z 0) (fun _ _ => 1 / 2) (fun _ => 2) ∧
-    Feas (fun k _ => ![1, 0] k) ∧
+    Feas (ι := Fin 2) (J := Fin 1) (fun k _ => ![1, 0] k) ∧
     (∀ k : Fin 2, 0 < 1 + ![10, 1] k * ![1, 0] k) ∧
-    ¬ (∀ k : Fin 2, ∀ z : Fin 1 → ℝ, ∀ t : ℝ, z ∈ C → 0 < t →
+    ¬ (∀ k : Fin 2, ∀ z : Fin 1 → ℝ, ∀ t : ℝ, z ∈ C (J := Fin 1) → 0 < t →
       1 + ![10, 1] k * (t • z) 0 = t * (1 + ![10, 1] k * z 0)) ∧
-    ¬ F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0) (fun k _ => ![1, 0] k) ≤
-      F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0) (fun _ _ => 1 / 2) := by
-  have hFy : F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+    ¬ F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+        (fun k _ => ![1, 0] k) ≤
+      F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+        (fun _ _ => 1 / 2) := by
+  have hFy : F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
       (fun k _ => ![1, 0] k) = Real.log 11 := by
     unfold F
     rw [Fin.sum_univ_two]
     norm_num [Real.log_one]
-  have hFx : F (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
+  have hFx : F (ι := Fin 2) (J := Fin 1) (fun _ => 1) (fun k z => 1 + ![10, 1] k * z 0)
       (fun _ _ => (1 / 2 : ℝ)) = Real.log 9 := by
     unfold F
     rw [Fin.sum_univ_two]
@@ -282,6 +285,7 @@ theorem eqm_maximises_hhom_drop_NEGATIVE :
      fun k => by fin_cases k <;> norm_num,
      fun k z _ hbud => by
        rw [Fin.sum_univ_one] at hbud
+       change (2 : ℝ) * z 0 ≤ 1 at hbud
        fin_cases k <;> simp <;> linarith⟩,
     ⟨fun k _ => by fin_cases k <;> norm_num,
      fun _ => by rw [Fin.sum_univ_two]; norm_num⟩,

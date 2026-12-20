@@ -97,6 +97,69 @@ theorem tradeoff (π d w α β a b : ℝ) :
   unfold num
   constructor <;> intro h <;> nlinarith [h]
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline `derived_floor` (iii) applied by name on the one-point
+probability space `Unit` with Dirac measure. The balance is constantly `8`;
+each date keeps the share `c = 1 / 2`, production and certification are
+certain (`Pr t = A t = univ`), the dividend is `d = 4`, the false-accept
+cost is `w = 2`, and the primitive rates are `π = α = β = 1 / 2`, so the
+expected floor at `t = 3` is `min 8 1 = 1`. -/
+theorem witness_804 :
+    min (∫ ω : Unit, (fun (_t : ℕ) (_ : Unit) => (8 : ℝ)) 0 ω
+        ∂(Measure.dirac ()))
+        (((1 / 2 : ℝ) * (1 - 1 / 2) * 4 - 1 / 2 * (1 - 1 / 2) * 2) / (1 - 1 / 2))
+      ≤ ∫ ω : Unit, (fun (_t : ℕ) (_ : Unit) => (8 : ℝ)) 3 ω
+          ∂(Measure.dirac ()) := by
+  refine derived_floor (Ω := Unit)
+    (B := fun (_t : ℕ) (_ : Unit) => (8 : ℝ))
+    (Pr := fun _t : ℕ => Set.univ) (A := fun _t : ℕ => Set.univ)
+    (c := 1 / 2) (d := 4) (w := 2) (π := 1 / 2) (α := 1 / 2) (β := 1 / 2)
+    (Measure.dirac ()) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (fun _t : ℕ => integrable_const _)
+    (fun _t : ℕ => MeasurableSet.univ) (fun _t : ℕ => MeasurableSet.univ)
+    (fun (t : ℕ) (ω : Unit) => ?_) (fun _t : ℕ => ?_) (fun _t : ℕ => ?_)
+    (fun _t : ℕ => ?_) 3
+  · show (1 / 2 : ℝ) * 8
+        + (Set.univ ∩ Set.univ).indicator (fun _ : Unit => (4 : ℝ)) ω
+        - ((Set.univ : Set Unit)ᶜ ∩ Set.univ).indicator (fun _ : Unit => (2 : ℝ)) ω
+      ≤ 8
+    rw [Set.univ_inter, Set.indicator_of_mem (Set.mem_univ ω),
+      Set.indicator_of_notMem (by simp : ω ∉ (Set.univ : Set Unit)ᶜ ∩ Set.univ)]
+    norm_num
+  · show (1 / 2 : ℝ) ≤ (Measure.dirac ()).real Set.univ
+    rw [probReal_univ]
+    norm_num
+  · show (1 - (1 / 2 : ℝ)) * (Measure.dirac ()).real Set.univ
+      ≤ (Measure.dirac ()).real (Set.univ ∩ Set.univ)
+    rw [Set.univ_inter, probReal_univ]
+    norm_num
+  · show (Measure.dirac ()).real ((Set.univ : Set Unit)ᶜ ∩ Set.univ)
+      ≤ (1 / 2 : ℝ) * (Measure.dirac ()).real (Set.univ : Set Unit)ᶜ
+    simp
+
+/-- NEGATIVE: same one-point probability space, rates and floor `min 8 1`,
+and the same initial balance `8`, but the balance now decays as
+`B t = 8 * (1 / 2) ^ t`, dropping `derived_floor`'s named hypothesis
+`hstep` (the replenishment step). At `t = 4` the expected balance is
+`1 / 2`, below the floor `1`. -/
+theorem negative_804_drop_hstep :
+    ¬ min (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
+        ∂(Measure.dirac ()))
+        (((1 / 2 : ℝ) * (1 - 1 / 2) * 4 - 1 / 2 * (1 - 1 / 2) * 2) / (1 - 1 / 2))
+      ≤ ∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 4 ω
+          ∂(Measure.dirac ()) := by
+  have e0 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
+      ∂(Measure.dirac ())) = 8 := by simp
+  have e4 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 4 ω
+      ∂(Measure.dirac ())) = 1 / 2 := by
+    show (∫ _ω : Unit, (8 : ℝ) * (1 / 2 : ℝ) ^ 4 ∂(Measure.dirac ())) = 1 / 2
+    norm_num [integral_const]
+  rw [e0, e4]
+  norm_num
+
+#print axioms DerivedReliability.witness_804
+#print axioms DerivedReliability.negative_804_drop_hstep
 #print axioms DerivedReliability.exp_floor_net
 #print axioms DerivedReliability.derived_rates
 #print axioms DerivedReliability.derived_floor

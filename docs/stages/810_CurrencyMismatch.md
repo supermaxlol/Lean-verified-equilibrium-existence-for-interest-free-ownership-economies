@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CurrencyMismatch.lean`](../../formal/CurrencyMismatch.lean) (6 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/CurrencyMismatch.lean`](../../formal/CurrencyMismatch.lean) (8 theorems; imports `ShockIncidence`). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -27,3 +27,7 @@ domestic units. An ownership claim pays the investor `α R s` domestic units.
 
 - The exchange rate is exogenous. Its feedback from defaults is not modelled. Net foreign-exchange flows are treated in
   813–814.
+
+## Backfill
+
+`currency_mismatch_witness` applies `critical_rate` by name at `Dx = 4`, revenue `6`, rate `2`, `own_fx_free` by name at share `1 / 2` of revenue `10`, and `investor_fx_risk` by name at rates `2` and `4`. `own_fx_free_without_alpha_le_one_NEGATIVE` drops the named hypothesis `hα1 : α ≤ 1` of `own_fx_free` in the same model (share `2`, revenue `10`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

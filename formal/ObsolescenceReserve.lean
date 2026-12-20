@@ -129,4 +129,29 @@ theorem debt_exhausts {y D δb K0 : ℝ} (hyδ : δb ≤ y) (hgap : (y - δb) * 
 #print axioms ObsolescenceReserve.debt_spiral
 #print axioms ObsolescenceReserve.debt_exhausts
 
+/-- Backfill witness: `y = 1`, `r = 1 / 2`, `δb = 1 / 2`, `K0 = 10`
+via `own_floor` at `t = 2`, and debt service `D = 6` via
+`debt_exhausts` in the same parameters. -/
+theorem obsolescence_reserve_witness :
+    (10 : ℝ) ≤ Kown (1 : ℝ) (1 / 2 : ℝ) (fun _ : ℕ => (1 / 2 : ℝ)) 10 2 ∧
+      ∃ t : ℕ, Kdebt (1 : ℝ) 6 (fun _ : ℕ => (1 / 2 : ℝ)) 10 t < 0 :=
+  ⟨own_floor (y := (1 : ℝ)) (r := (1 / 2 : ℝ)) (δb := (1 / 2 : ℝ)) (K0 := (10 : ℝ))
+      (δ := fun _ : ℕ => (1 / 2 : ℝ)) (by norm_num)
+      (fun _ : ℕ => le_rfl) (by norm_num) 2,
+    debt_exhausts (y := (1 : ℝ)) (D := (6 : ℝ)) (δb := (1 / 2 : ℝ)) (K0 := (10 : ℝ))
+      (by norm_num) (by norm_num)⟩
+
+/-- Backfill NEGATIVE: dropping the named hypothesis
+`hr : δb ≤ r * y` of `own_floor` in the same model (`y = 1`,
+`r = 0`, `δb = 1 / 2`, `K0 = 10`), capacity falls below its floor
+at `t = 1`. -/
+theorem own_floor_without_retention_cover_NEGATIVE :
+    ¬ (10 : ℝ) ≤ Kown (1 : ℝ) 0 (fun _ : ℕ => (1 / 2 : ℝ)) 10 1 := by
+  intro h
+  simp only [Kown] at h
+  norm_num at h
+
+#print axioms ObsolescenceReserve.obsolescence_reserve_witness
+#print axioms ObsolescenceReserve.own_floor_without_retention_cover_NEGATIVE
+
 end ObsolescenceReserve

@@ -199,6 +199,115 @@ theorem later_forward [Nonempty Hh] {I S : Type*} [Fintype I] [Fintype S]
       hc.comp_continuous (hφ s) (fun a => hφok a s)
     exact ((continuous_const.mul (continuous_snd.comp this)).div_const _)
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline component `gpath_cont` (i) applied by name. The state is
+`ℝ`, evidence and shock are `Unit`, the date step adds one
+(`p' = p + 1`), the certificate is state-independent and always true, and the
+invariant set is `Set.univ`; the gated state at date `2` is continuous in the
+initial state and stays in `Set.univ`. The assembly headline `later_forward`
+(v) is not instantiated here. -/
+theorem witness_799 :
+    ContinuousOn
+        (fun p0 : ℝ => GatedPath.gpath
+          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) => p' = p + 1)
+          (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+          (fun _ : ℕ => ()) (fun _ : ℕ => ()) 2) Set.univ ∧
+      ∀ p0 : ℝ, p0 ∈ Set.univ →
+        GatedPath.gpath
+          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) => p' = p + 1)
+          (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+          (fun _ : ℕ => ()) (fun _ : ℕ => ()) 2 ∈ Set.univ := by
+  have hnext : ∀ (p : ℝ) (a b : Unit),
+      GatedPath.gnext (fun (q : ℝ) (_ : Unit) (_ : Unit) (q' : ℝ) => q' = q + 1) p a b
+        = p + 1 :=
+    fun (p : ℝ) (a b : Unit) => GatedPath.gnext_spec ⟨p + 1, rfl⟩
+  refine gpath_cont (St := ℝ) (Ξ := Unit) (Sx := Unit)
+    (Step := fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) => p' = p + 1)
+    (c := fun (_ : Unit) (_ : Unit) => True)
+    (ξ := fun _ : ℕ => ()) (σ := fun _ : ℕ => ()) (U := Set.univ)
+    (fun (p : ℝ) (_ : p ∈ Set.univ) (a b : Unit) => Set.mem_univ _) (fun (a b : Unit) => ?_) 2
+  have e : (fun p : ℝ =>
+        GatedPath.gnext (fun (q : ℝ) (_ : Unit) (_ : Unit) (q' : ℝ) => q' = q + 1) p a b)
+      = fun p : ℝ => p + 1 := funext fun (p : ℝ) => hnext p a b
+  rw [e]
+  exact (continuous_id.add continuous_const).continuousOn
+
+/-- NEGATIVE: same state, evidence, shock, always-true state-independent
+certificate and invariant set, but the date step is now
+`p' = if 0 ≤ p then p + 1 else p`, dropping `gpath_cont`'s named hypothesis
+`hT` (continuity of the date map on the invariant set). The gated state at
+date `1` jumps at `0`, so it is not continuous on `Set.univ`. -/
+theorem negative_799_drop_hT :
+    ¬ ContinuousOn
+        (fun p0 : ℝ => GatedPath.gpath
+          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+            p' = if 0 ≤ p then p + 1 else p)
+          (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+          (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1) Set.univ := by
+  have hf : ∀ p0 : ℝ,
+      GatedPath.gpath
+          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+            p' = if 0 ≤ p then p + 1 else p)
+          (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+          (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1
+        = if 0 ≤ p0 then p0 + 1 else p0 := by
+    intro p0
+    rw [GatedPath.gpath_succ]
+    show (if True then
+        GatedPath.gnext
+          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+            p' = if 0 ≤ p then p + 1 else p) p0 () ()
+      else p0) = if 0 ≤ p0 then p0 + 1 else p0
+    rw [if_pos trivial]
+    exact GatedPath.gnext_spec ⟨if 0 ≤ p0 then p0 + 1 else p0, rfl⟩
+  intro hc
+  have hcont : Continuous
+      (fun p0 : ℝ => GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1) :=
+    continuousOn_univ.mp hc
+  have h0 : (fun p0 : ℝ => GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1) 0 = 1 := by
+    rw [hf 0]
+    norm_num
+  have h1 : Filter.Tendsto
+      (fun p0 : ℝ => GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1)
+      (nhdsWithin (0 : ℝ) (Set.Iio 0))
+      (nhds ((fun p0 : ℝ => GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1) 0)) :=
+    (hcont.continuousAt (x := (0 : ℝ))).tendsto.mono_left nhdsWithin_le_nhds
+  have h2 : Filter.Tendsto
+      (fun p0 : ℝ => GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1)
+      (nhdsWithin (0 : ℝ) (Set.Iio 0)) (nhds (0 : ℝ)) := by
+    refine (tendsto_nhdsWithin_of_tendsto_nhds
+      (continuous_id.tendsto (0 : ℝ))).congr'
+      (eventually_nhdsWithin_of_forall fun (p : ℝ) (hp : p ∈ Set.Iio 0) => ?_)
+    have hp' : ¬ (0 : ℝ) ≤ p := not_le.mpr hp
+    rw [hf p, if_neg hp']
+    rfl
+  have hlim := tendsto_nhds_unique h1 h2
+  rw [h0] at hlim
+  norm_num at hlim
+
+#print axioms LaterClaims.witness_799
+#print axioms LaterClaims.negative_799_drop_hT
 #print axioms LaterClaims.gpath_cont
 #print axioms LaterClaims.fund_upper
 #print axioms LaterClaims.div_le

@@ -87,4 +87,36 @@ theorem retention {Q M : ℝ} (hM : 0 < M) : (1 - Q / M) * M = M - Q := by
 #print axioms NetFX.min_share_least
 #print axioms NetFX.retention
 
+/-- Backfill witness: `β = 1 / 4`, `G = 8`, `O = 2`, `F = 3`,
+`Q = 2`, `M = 8`, applying `nfx_own_eq`, `nfx_own_nonneg_iff`,
+`stranded_own`, `low_state_better`, `min_share` and `retention`
+by name. -/
+theorem netfx_witness :
+    nfxOwn (1 / 4 : ℝ) 8 2 = (1 - 1 / 4) * 8 - 2 ∧
+      (0 ≤ nfxOwn (1 / 4 : ℝ) 8 2 ↔ (2 : ℝ) ≤ (1 - 1 / 4) * 8) ∧
+      0 ≤ nfxOwn (1 / 4 : ℝ) 8 0 ∧
+      nfxDebt 3 8 2 < nfxOwn (1 / 4 : ℝ) 8 2 ∧
+      ((2 : ℝ) / 8 * 8 = 2 ∧ ((2 : ℝ) / 8 ≤ 1 ↔ (2 : ℝ) ≤ 8)) ∧
+      (1 - (2 : ℝ) / 8) * 8 = 8 - 2 :=
+  ⟨nfx_own_eq (β := (1 / 4 : ℝ)) (G := (8 : ℝ)) (O := (2 : ℝ)) (by norm_num),
+    nfx_own_nonneg_iff (β := (1 / 4 : ℝ)) (G := (8 : ℝ)) (O := (2 : ℝ)) (by norm_num),
+    stranded_own (β := (1 / 4 : ℝ)) (G := (8 : ℝ)) (by norm_num) (by norm_num),
+    low_state_better (β := (1 / 4 : ℝ)) (F := (3 : ℝ)) (G := (8 : ℝ)) (O := (2 : ℝ))
+      (by norm_num),
+    min_share (Q := (2 : ℝ)) (M := (8 : ℝ)) (by norm_num),
+    retention (Q := (2 : ℝ)) (M := (8 : ℝ)) (by norm_num)⟩
+
+/-- Backfill NEGATIVE: dropping the named hypothesis `hG : 0 ≤ G`
+of `nfx_own_eq` in the same model (`β = 1 / 4`, `G = -4`,
+`O = 2`), the ownership formula fails: the foreign share is taken
+only from `max G 0 = 0`, not from the negative surplus. -/
+theorem nfx_own_eq_without_nonneg_surplus_NEGATIVE :
+    ¬ nfxOwn (1 / 4 : ℝ) (-4) 2 = (1 - 1 / 4) * (-4) - 2 := by
+  intro h
+  unfold nfxOwn at h
+  norm_num at h
+
+#print axioms NetFX.netfx_witness
+#print axioms NetFX.nfx_own_eq_without_nonneg_surplus_NEGATIVE
+
 end NetFX

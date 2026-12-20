@@ -59,4 +59,29 @@ theorem investor_fx_risk {α r e e' : ℝ} (hα : 0 ≤ α) (hr : 0 ≤ r) (he :
 #print axioms CurrencyMismatch.own_fx_free
 #print axioms CurrencyMismatch.investor_fx_risk
 
+/-- Backfill witness: `Dx = 4`, revenue `6`, rate `2` via
+`critical_rate`; share `1 / 2` of revenue `10` via `own_fx_free`;
+investor receipts at rates `2` and `4` via `investor_fx_risk`. -/
+theorem currency_mismatch_witness :
+    ((6 : ℝ) < 2 * 4 ↔ (6 : ℝ) / 4 < 2) ∧
+      ((1 / 2 : ℝ) * 10 ≤ 10 ∧ shortfall ((1 / 2 : ℝ) * 10) 10 = 0) ∧
+      (1 / 2 : ℝ) * 10 / 4 ≤ (1 / 2 : ℝ) * 10 / 2 :=
+  ⟨critical_rate (e := (2 : ℝ)) (Dx := (4 : ℝ)) (r := (6 : ℝ)) (by norm_num),
+    own_fx_free (S := Fin 1) (α := (1 / 2 : ℝ)) (R := fun _ : Fin 1 => (10 : ℝ))
+      (by norm_num) (fun _ : Fin 1 => by norm_num) 0,
+    investor_fx_risk (α := (1 / 2 : ℝ)) (r := (10 : ℝ)) (e := (2 : ℝ)) (e' := (4 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- Backfill NEGATIVE: dropping the named hypothesis `hα1 : α ≤ 1`
+of `own_fx_free` in the same model (share `2`, revenue `10`), the
+ownership obligation exceeds revenue. -/
+theorem own_fx_free_without_alpha_le_one_NEGATIVE :
+    ¬ ((2 : ℝ) * 10 ≤ 10 ∧ shortfall ((2 : ℝ) * 10) 10 = 0) := by
+  intro h
+  have h1 : (2 : ℝ) * 10 ≤ 10 := h.1
+  norm_num at h1
+
+#print axioms CurrencyMismatch.currency_mismatch_witness
+#print axioms CurrencyMismatch.own_fx_free_without_alpha_le_one_NEGATIVE
+
 end CurrencyMismatch

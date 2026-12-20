@@ -177,9 +177,9 @@ def menuUnitEconomy : Economy (Fin 1) MenuUnit (Fin 1) where
   hcov := fun _ => ⟨⟨0, Finset.mem_univ 0⟩, one_pos⟩
   hpay := fun _ => ⟨0, one_pos⟩
   hπ := fun _ _ => one_pos
-  hπ1 := fun _ => by simp [Fin.sum_univ_one]
+  hπ1 := fun _ => by simp
   hς := fun _ => zero_le_one
-  hς1 := by simp [Fin.sum_univ_one]
+  hς1 := by simp
   hβ := fun _ => one_pos
   hβb := fun _ => le_refl 1
   hτ0 := le_refl 0
@@ -199,7 +199,7 @@ def menuUnitClaims : ClaimsCycle.Claims (Fin 1) MenuUnit (Fin 1) where
   hz1 := fun _ _ => by norm_num
   hd := fun _ _ => zero_le_one
   hρ := fun _ => zero_le_one
-  hρ1 := by simp [Fin.sum_univ_one]
+  hρ1 := by simp
   hτ0 := by norm_num
   hτ1 := by norm_num
 
@@ -246,7 +246,8 @@ def menuUnitSetup : Setup (Fin 1) MenuUnit (Fin 1) where
     have h0 := h 0
     rw [net_menuUnit] at h0
     have hsum : ∀ z : MenuUnit → ℝ,
-        W (fun _ _ => (1 : ℝ)) z 0 = z ⟨0, Finset.mem_univ 0⟩ := by
+        W (Sx := Fin 1) (J := MenuUnit) (fun _ _ => (1 : ℝ)) z 0 =
+          z ⟨0, Finset.mem_univ 0⟩ := by
       intro z
       unfold W
       rw [Finset.sum_eq_single ⟨0, Finset.mem_univ 0⟩]
@@ -294,7 +295,7 @@ theorem epath_exists_unique_hd1_drop_NEGATIVE :
             (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => absurd (hd1 0) (by norm_num), fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨HA, hPS, hExt⟩ := hstep.2 0
   obtain ⟨_q, u, e, _hn, hm⟩ := hPS
@@ -305,7 +306,7 @@ theorem epath_exists_unique_hd1_drop_NEGATIVE :
     rw [hExt]
     show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
     unfold ext
-    exact dif_pos (Finset.mem_univ 0)
+    rw [dite_eq_left (Finset.mem_univ 0)]
   have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _

@@ -45,3 +45,20 @@ criterion.
   not welfare-optimal. A welfare criterion is not in the model.
 - `L` in 791 is the realised operating loss, an outcome and not a policy, so there is no optimal `L(s)` to choose.
   The order in which losses are absorbed was compared earlier (432, welfare of distribution rules).
+
+## Backfill witness and NEGATIVE
+
+- `witness_796`: headline `seq_floor` by name at keep-share `1/2`, `d = 1`, window `k = 2`,
+  date `3`, sequence `2 * (1/2)^n + 1`; and `least_seed_floor` by name on a concrete plan
+  (capacity `10`, cost/buffer/outside `1`) and one-buyer, one-state economy (income/output
+  `1`), holdings `1`, loss `2`, contribution `1/2`, target `1`.
+- `negative_796_drop_recurrence`: same keep-share/`d`/window/date, sequence `2 * (1/2)^n`
+  without the recurrent `+1`, dropping `seq_floor`'s named hypothesis `hhit`; claimed floor
+  `1/2` exceeds the date-`3` value `1/4`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

@@ -215,7 +215,8 @@ theorem exists_largest_without_gains_NEGATIVE :
   refine ⟨Finset.singleton_nonempty (), fun _ _ => one_pos,
     fun _ _ => one_pos, by norm_num, by norm_num, ?_⟩
   rintro ⟨p, ⟨-, hne, hclr⟩, -⟩
-  obtain ⟨k, hk⟩ := hne
+  have hne' := hne
+  obtain ⟨k, hk⟩ := hne'
   have hp1 : (1 : ℝ) < p := by
     have h2 := (Finset.mem_filter.1 hk).2
     simpa using h2

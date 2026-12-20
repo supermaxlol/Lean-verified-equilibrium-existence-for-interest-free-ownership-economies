@@ -114,7 +114,7 @@ concrete model (`hx`, `hx1`, `he`, `hgmin`, `hg`, `hD`, `hgD`, `hε`,
 `hnext` and `hs : (1 : ℝ) ≤ e 0 0` checked directly), and the headline
 is applied by name. -/
 theorem gap_floor_witness :
-    ∀ i, (1 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
+    ∀ i : ℕ, (1 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
   refine gap_floor (x := fun _ => ![1 / 2, 1 / 2]) (g := fun _ _ => 1)
     (e := fun _ _ => 1) (gmin := 1) (D := 4) (ε := 1) (h := 0) (s := 0)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
@@ -143,19 +143,19 @@ witness, but with threshold `ε = 3`: `hx`, `hx1`, `he`, `hgmin`, `hg`,
 `hs : ε ≤ e s h` of `gap_floor` is dropped, since `e 0 0 = 1 < 3`. The
 conclusion fails at `i = 0`: it would require `3 / 4 ≤ 1 / 2`. -/
 theorem gap_floor_hs_drop_NEGATIVE :
-    (∀ t h, 0 ≤ ![1 / 2, 1 / 2] h) ∧
-      (∀ t, ∑ k, ![1 / 2, 1 / 2] k = 1) ∧
+    (∀ (t : ℕ) (h : Fin 2), 0 ≤ ![1 / 2, 1 / 2] h) ∧
+      (∀ t : ℕ, ∑ k : Fin 2, ![1 / 2, 1 / 2] k = 1) ∧
       (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
       0 < (1 : ℝ) ∧
       (∀ (t : ℕ) (h : Fin 2), (1 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
-      (∀ t, ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k +
+      (∀ t : ℕ, ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k +
           ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k ≤ 4) ∧
       (1 : ℝ) ≤ 4 ∧
       0 < (3 : ℝ) ∧
-      (∀ t, ![1 / 2, 1 / 2] =
+      (∀ t : ℕ, ![1 / 2, 1 / 2] =
           next ![1 / 2, 1 / 2] (fun _ => 1) (fun _ => 1)) ∧
       ¬ (3 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 0 0 ∧
-      ¬ ∀ i, (3 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
+      ¬ ∀ i : ℕ, (3 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
   refine ⟨fun t h => by fin_cases h <;> norm_num,
     fun t => by norm_num [Fin.sum_univ_two],
     fun t h => by norm_num, by norm_num,

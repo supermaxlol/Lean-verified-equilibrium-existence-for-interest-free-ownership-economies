@@ -397,7 +397,7 @@ theorem coef_without_k_lt_one_NEGATIVE :
           (2 : ℝ) * coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n := by
         rw [← Real.rpow_natCast,
           ← Real.rpow_mul (mul_nonneg (by norm_num) hpos.le),
-          show (1 : ℝ) / 2 * 2 = 1 by norm_num, Real.rpow_one]
+          show (1 : ℝ) / 2 * ((2 : ℕ) : ℝ) = 1 by norm_num, Real.rpow_one]
       show (2 : ℝ) ^ (n + 1) ≤
         next (2 : ℝ) (2 : ℝ) (coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n)
       unfold next
