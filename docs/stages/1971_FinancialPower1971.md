@@ -21,7 +21,7 @@ against plan and task steer in README item-by-item table.
   ownership not equivalent to effective control is the wave key
   theorem, proved at 1974 and composed at 1976.
 - Built: FinancingTerms, approvedFinancing, financierLoss, canonicalFinancingTerms
-- Headline: financialPower1971_PARTIAL
+- Headline: financialPower1971_canonical_check_PARTIAL
 - Witness (Test A): witness_1971: need 5 approved, 6 refused, loss share 4000
 - NEGATIVE (Test B, same model, named hypothesis dropped): ownership_not_credit_access_NEGATIVE: majority residual owner refused beyond limit though bank wealth covers need
 - Composition (Test C, exact module/theorem): 1865 bankResources/convertWealthToInfra; 1867 canonicalFinancingGateEconomics/accessRent/witness_1867; 1970 bankMachineryClaim. Linear chain
@@ -59,7 +59,7 @@ against plan and task steer in README item-by-item table.
    production names are imported, none redefined. Title share vs
    residual share and wealth conversion vs influence conversion
    are distinct names with no identification theorem.
-5. Results inventory: (a) headline financialPower1971_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline financialPower1971_canonical_check_PARTIAL PROVED-in-model,
    conditional on stipulated terms; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) general lemmas named in the
    module. Stage PARTIAL; OPEN items in Remaining gaps.

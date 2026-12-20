@@ -9,3 +9,5 @@
 'PathUniquenessN.unique_N' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessN.unique_N_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessN.unique_three_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessN.witness_unique_N_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessN.unique_N_band_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

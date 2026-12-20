@@ -129,7 +129,7 @@ theorem domain_not_supplied_hollow :
 /-- Headline, PARTIAL conditional: presentations verify only inside
 their own domain; cross-purpose, cross-version and cross-verifier
 reuse are each rejected on the canonical path. -/
-theorem presentationDomainSeparation1914_PARTIAL :
+theorem presentationDomainSeparation1914_canonical_check_PARTIAL :
     verifyInDomain registryDomain 12345 witnessCred.id
         canonicalBound = true ∧
       verifyInDomain bankDomain 12345 witnessCred.id
@@ -249,7 +249,7 @@ theorem domain_bridge_not_supplied_hollow :
 #print axioms CrossInstitutionPrivacy.witness_bridge1914
 #print axioms CrossInstitutionPrivacy.domain_bridge_tag_drop_NEGATIVE
 #print axioms CrossInstitutionPrivacy.domain_bridge_not_supplied_hollow
-#print axioms CrossInstitutionPrivacy.presentationDomainSeparation1914_PARTIAL
+#print axioms CrossInstitutionPrivacy.presentationDomainSeparation1914_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.cross_domain_reuse_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1914
 

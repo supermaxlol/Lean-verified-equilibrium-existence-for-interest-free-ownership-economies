@@ -899,7 +899,7 @@ theorem stage324_witness_mantel_not_lsc :
     intro q hq
     rw [Set.mem_singleton_iff] at hq
     subst hq
-    simp [Fin.sum_univ_one]
+    simp
   have hpos : ∀ q ∈ ({fun _ : Fin 1 => (1 : ℝ)} : Set (Fin 1 → ℝ)),
       ∀ s, 0 ≤ q s := by
     intro q hq s

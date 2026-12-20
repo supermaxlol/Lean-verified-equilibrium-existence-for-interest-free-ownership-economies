@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: Versioned CorpusSnapshot of 1929 items committed via 1890; A/B members, fabricated 999 non-member, version/item change flips commitment.
-- Headline: datasetAndCorpusSnapshot1930_PARTIAL
+- Headline: datasetAndCorpusSnapshot1930_canonical_check_PARTIAL
 - Witness (Test A): witness_1930: membership + recorded provenance both members.
 - NEGATIVE (Test B, same model, named leg dropped): snapshot_inclusion_not_authentication_NEGATIVE: unauthenticated item is member with verifying opening, provenance not recorded; inclusion != authentication/truth.
 - Composition (Test C, exact module/theorem): 1929 provenanceRecorded, encodeSource; 1890 identityCommitment via 1929 chain.

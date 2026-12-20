@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: SamplingSemantics (temperatureCode, seed); sampledExecute = greedy + seed mod (temperature+1); sampledProofValid binds seed. Seed 42 -> 5, seed 43 -> 6; temperature 0 = greedy for all seeds (general proof).
-- Headline: stochasticExecutionSemantics1941_PARTIAL
+- Headline: stochasticExecutionSemantics1941_canonical_check_PARTIAL
 - Witness (Test A): witness_1941: two seeds, two outputs, each valid only under own seed.
 - NEGATIVE (Test B, same model, named leg dropped): seed_leg_drop_NEGATIVE: sampled output not determined without seed; greedy verifier rejects sampled 6; sampled 6 = correct answer by seed coincidence, not truth.
 - Composition (Test C, exact module/theorem): 1940 routeValid separate leg; 1924 execute/canonicalSemantics; 1925/1927 deterministic relation contrasted, not reused as sampled proof.

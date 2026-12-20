@@ -72,7 +72,7 @@ not and the chain is incomplete; the abstract execution proof is
 accepted (Stage 1927) and sampled semantics check (Stage 1941) at
 specification level only. Specification success and chain
 completeness are different statements. -/
-theorem runtimeAndCompilerAssurance1942_PARTIAL :
+theorem runtimeAndCompilerAssurance1942_canonical_check_PARTIAL :
     levelEstablished canonicalAssuranceChain
         AssuranceLevel.leanSpecification = true ∧
     levelEstablished canonicalAssuranceChain
@@ -132,7 +132,7 @@ theorem assurance_not_supplied_hollow :
           deployed := true } = true := by
   decide
 
-#print axioms VerifiableAI.runtimeAndCompilerAssurance1942_PARTIAL
+#print axioms VerifiableAI.runtimeAndCompilerAssurance1942_canonical_check_PARTIAL
 #print axioms VerifiableAI.specification_not_implementation_NEGATIVE
 #print axioms VerifiableAI.witness_1942
 

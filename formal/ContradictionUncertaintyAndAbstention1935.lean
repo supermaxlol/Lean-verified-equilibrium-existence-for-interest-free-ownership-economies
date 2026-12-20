@@ -66,7 +66,7 @@ def assess (claim : OutputClaim) (sources : List SourceItem) :
 /-- Headline (PARTIAL as a stage): canonical A+B refer claim 1 for
 human review with one contradiction; A alone concludes 5; B alone
 and the empty source list abstain for claim 1. -/
-theorem contradictionUncertaintyAndAbstention1935_PARTIAL :
+theorem contradictionUncertaintyAndAbstention1935_canonical_check_PARTIAL :
     assess canonicalClaim [canonicalSourceA, canonicalSourceB] =
       Assessment.humanReview 1 ∧
     assess canonicalClaim [canonicalSourceA] =
@@ -125,7 +125,7 @@ theorem assessment_not_supplied_hollow :
       assess canonicalClaim [canonicalSourceB] := by
   decide
 
-#print axioms VerifiableAI.contradictionUncertaintyAndAbstention1935_PARTIAL
+#print axioms VerifiableAI.contradictionUncertaintyAndAbstention1935_canonical_check_PARTIAL
 #print axioms VerifiableAI.contradiction_leg_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1935
 

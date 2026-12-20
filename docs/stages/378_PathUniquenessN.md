@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessN.lean`](../../formal/PathUniquenessN.lean).
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessN.lean`](../../formal/PathUniquenessN.lean).
 
 Stage 373 proved uniqueness of the stage 364 equilibrium path with heterogeneous patience and
 `γ ≠ 1` for horizon two. This file proves it for every finite horizon `N`, under a band on `γ`
@@ -34,3 +34,21 @@ than the stage 373 band `1 / 2 < γ ^ 2 < 2`; this file does not supersede stage
 Outside the band uniqueness is neither proved nor refuted, and no example of two distinct
 equilibrium paths is given. Uniqueness is among equilibria with positive returns at every
 date `t < N`; existence is not addressed here.
+
+Four tests (fix brief section 1). Witness: `witness_unique_N_band` at
+horizon `2` with patience factors `1` and `2`, `γ = 11 / 10` (band value
+`6 / 11 < 1`), `g = 1`, `σ = 2`, `c = 6 / 7` (so `amp = 0`, allowed by
+the hypotheses), starting distribution `(1 / 2048, 1 / 3072)` and the
+explicit equilibrium with returns `(2048, 1)`; every hypothesis is
+checked, the equilibrium is verified, and `unique_N_band` is applied
+against an arbitrary second equilibrium with positive returns. NEGATIVE:
+`unique_N_band_NEGATIVE` drops the named hypothesis
+`hx0 : ∀ h, 0 ≤ x0 h` on the same economy with signed starting holdings
+`(37611 / 3584, -10745 / 1536)`; returns `(1, 1)` and `(2048, 1)` are then
+both equilibria with the same distribution path, so uniqueness of returns
+fails even inside the band. Uniqueness outside the band remains OPEN as
+stated in the limits. Composition: OPEN across stages — the file is
+Mathlib-only and restates the stage 364 definitions rather than importing
+them; inside the file the headline is proved from `unique_N`. Hollow: the
+second equilibrium is arbitrary and its equality with the explicit one is
+derived, not supplied.

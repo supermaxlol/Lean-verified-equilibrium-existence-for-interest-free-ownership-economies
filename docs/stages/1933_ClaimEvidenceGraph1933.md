@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: OutputClaim/EvidenceLink graph; linkBacked iff in graph + retrieved + in snapshot + stated values agree; claim1=5 backed by A, fabricated claim2=9 and B-link not backed.
-- Headline: claimEvidenceGraph1933_PARTIAL
+- Headline: claimEvidenceGraph1933_canonical_check_PARTIAL
 - Witness (Test A): witness_1933: backed claim value = executed output = tool output.
 - NEGATIVE (Test B, same model, named leg dropped): link_existence_not_support_NEGATIVE: graph/retrieval/snapshot legs hold for fabricated claim, value leg fails; link existence != support.
 - Composition (Test C, exact module/theorem): 1931 trace, 1930 snapshot, 1932 tool output, 1924 execute.

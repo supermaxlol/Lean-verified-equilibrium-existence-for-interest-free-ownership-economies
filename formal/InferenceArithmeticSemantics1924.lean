@@ -66,7 +66,7 @@ def canonicalSemantics : ArithSemantics :=
 /-- Headline (PARTIAL as a stage): canonical execution is
 3*4 + 5*9 = 57, quantised floor at scale 10 to 5; the semantics
 code distinguishes rounding mode and scale. -/
-theorem inferenceArithmeticSemantics1924_PARTIAL :
+theorem inferenceArithmeticSemantics1924_canonical_check_PARTIAL :
     dotProduct canonicalManifest.weights canonicalRequest.tokens = 57 ∧
     execute canonicalManifest canonicalRequest canonicalSemantics = 5 ∧
     semanticsCode canonicalSemantics ≠
@@ -103,7 +103,7 @@ theorem semantics_not_supplied_hollow :
       quantise { scale := 100, rounding := Rounding.floor } 57 := by
   decide
 
-#print axioms VerifiableAI.inferenceArithmeticSemantics1924_PARTIAL
+#print axioms VerifiableAI.inferenceArithmeticSemantics1924_canonical_check_PARTIAL
 #print axioms VerifiableAI.semantics_leg_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1924
 

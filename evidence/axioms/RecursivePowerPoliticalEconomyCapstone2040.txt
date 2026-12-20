@@ -1,6 +1,4 @@
-'PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.governance_drop_NEGATIVE' does not depend on any axioms
 'PowerEmpirical.witness_2040' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.viable_nextState2040' does not depend on any axioms

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/RiskAverseProtection.lean`](../../formal/RiskAverseProtection.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
+File: [`formal/RiskAverseProtection.lean`](../../formal/RiskAverseProtection.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 declarations with qualified `#print axioms` lines (8 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Question
 Stage 411 used a risk-neutral member. How much coverage does a risk-averse member choose,
@@ -26,3 +26,9 @@ minus `γ/2` times variance. Mean–variance stands in for general concave utili
 - General (non mean–variance) concave utility.
 - Correlated losses across members.
 - That the loading equals the pool's actual cost.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_optimal` applies `optimal` and `constrained_optimal` at `p = 1/10`, `L = 10`, `γ = 1/5`, `m = 1/2`: `αstar = 13/18` dominates every coverage, the stage-411 cap `1/2` dominates every coverage below it, and the cap binds (`example_cap_binds`).
+* NEGATIVE: `constrained_optimal_NEGATIVE` drops `hc : c ≤ αstar p L γ m` in the same parameters with cap `c = 1`: coverage `13/18 ≤ 1` is strictly better than `1` by the exact quadratic `gap`, so the constrained conclusion fails.
+* Composition: The witness composes this stage's optimum with stage 411's incentive cap on the same numbers.
+* Hollow test: Optimality is derived from the gap identity, not supplied. Label unchanged: PROVED.

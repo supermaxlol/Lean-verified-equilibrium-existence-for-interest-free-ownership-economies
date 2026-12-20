@@ -484,7 +484,7 @@ theorem util_quasiconcave_NEGATIVE :
       constructor
       · rintro ⟨hq, hsum⟩
         simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.head_cons, mul_one] at hsum
+          mul_one] at hsum
         have h0 : 0 < q (0 : Fin 2) := hq (0 : Fin 2)
         have h1 : 0 < q (1 : Fin 2) := hq (1 : Fin 2)
         linarith

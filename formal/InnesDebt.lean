@@ -246,8 +246,7 @@ theorem debt_optimal_NEGATIVE :
     have h := hmono 0 1 (by norm_num)
     norm_num at h
   · rintro ⟨D, hD, heq, hle⟩
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at heq hle
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at heq hle
     have hab : min (1 : ℝ) D ≤ min (3 : ℝ) D := min_le_min (by norm_num) le_rfl
     have hb0 : (0 : ℝ) ≤ min (3 : ℝ) D := le_min (by norm_num) hD
     linarith

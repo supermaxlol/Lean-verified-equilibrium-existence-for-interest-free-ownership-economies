@@ -6,3 +6,5 @@
 'ShareConvergence.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareConvergence.pro_rata_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareConvergence.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.stage435_witness_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareConvergence.stage435_negative_drop_lam_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

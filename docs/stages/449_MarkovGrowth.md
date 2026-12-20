@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MarkovGrowth.lean`](../../formal/MarkovGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
+File: [`formal/MarkovGrowth.lean`](../../formal/MarkovGrowth.lean). Status: **proved** (6 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 8 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 - Shocks follow a Markov chain on a finite set of states.
@@ -25,3 +25,9 @@ The 445 bound on expected share concentration holds path by path, so it holds un
 
 ## Open
 - Expected household welfare.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage449_witness_markov_expected_units` applies `markov_expected_units` to the shared model with persistent chain `Pp`, rates `1`/`1/2`, `lam = 1/2`, horizon `2`, starting good: expected units are `657/32`.
+* NEGATIVE: `stage449_negative_drop_row_sum` drops `hP` (rows of `P` sum to `1`) of `mprob_total` in the same two-state model with all transition probabilities `1/4`: horizon-`1` path probabilities sum to `1/2`, not `1`.
+* Hollow test: the witness conclusion is an expected unit count under serial correlation, and the NEGATIVE is a probability total different from `1`; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose Markov expected units with the i.i.d. reduction `iid_reduces` or with expected household welfare. Label unchanged: PROVED.

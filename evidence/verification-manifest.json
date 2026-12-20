@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16463,
+  "audited_endpoints": 16675,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -1971,7 +1971,7 @@
       "stage": 258,
       "title": "BELLMAN_CONTRACTION",
       "source": "formal/BellmanContraction.lean",
-      "source_sha256": "fede680dc75caff5d60a102f389284b636948e7555dc35dcbef2d650f886e49e",
+      "source_sha256": "a842628acdd070090ab36decb5bc3a948b127aa1dfc433616b058ecc8f2892a4",
       "audit_log": "evidence/axioms/BellmanContraction.txt",
       "audit_log_sha256": "cc2c714d8aaa8ca69c2407e754b524be69daca8d7efc4cc6a4ab31397f0a19e9",
       "audited_declarations": [
@@ -2033,7 +2033,7 @@
       "stage": 261,
       "title": "ARROW_DEBREU_GENERAL",
       "source": "formal/ArrowDebreuGeneral.lean",
-      "source_sha256": "253624855f40ee8d8921a838f8f02658541c75a1bdd0e905ca89e40104a7ce35",
+      "source_sha256": "f41a3426a684ff0b9c5b3bdfec19e1c3dd99976d35b8dce26e85e719eca924a5",
       "audit_log": "evidence/axioms/ArrowDebreuGeneral.txt",
       "audit_log_sha256": "f896df31f90abbf97a7287462ab04c45e6085d1f9fa89a733c28e7fc89595b7a",
       "audited_declarations": [
@@ -2059,7 +2059,7 @@
       "stage": 262,
       "title": "MANTEL_RATIONALIZABLE",
       "source": "formal/MantelRationalizable.lean",
-      "source_sha256": "7924ae4d8b8e17ab60116a8fb1e1e0e683702e35dda9045ca9c6dd145cddc944",
+      "source_sha256": "3804ea9258011ccc367431b420ac55a62ab4c207fa923736181df90463401945",
       "audit_log": "evidence/axioms/MantelRationalizable.txt",
       "audit_log_sha256": "41eec90ea82ccab57866c7fbe06be3cdbb925af96c1234526f331284a0014ec3",
       "audited_declarations": [
@@ -2253,7 +2253,7 @@
       "stage": 273,
       "title": "OWNERSHIP_UNIQUE",
       "source": "formal/OwnershipUnique.lean",
-      "source_sha256": "aaad572507eaf0c9eb8ae29aecc8b4d374224dba02517f4eaa00c2c838769cd4",
+      "source_sha256": "a3df507928019829b337402e99ab3d2361a2947993cc115a07d009bb01f98adc",
       "audit_log": "evidence/axioms/OwnershipUnique.txt",
       "audit_log_sha256": "90e17468e7b0f1f4057fe33dd5f2f122d43da1cbb3c13d20c58d3071805450f3",
       "audited_declarations": [
@@ -2267,7 +2267,7 @@
       "stage": 274,
       "title": "POWER_UTILITY",
       "source": "formal/PowerUtility.lean",
-      "source_sha256": "6ec3ce30eb58209ac7c1b90ff82dca979dcc4f66023bebc19d56b91ae1dddae3",
+      "source_sha256": "bf8be2330da9d76e5a98f6d86fe14a3df80335fe41a35a35a66a6075a9428e27",
       "audit_log": "evidence/axioms/PowerUtility.txt",
       "audit_log_sha256": "61c69d168bbbb75399b71d0cbd2e9f7d6caa9a88ba22e51255f538a6c63594ac",
       "audited_declarations": [
@@ -2286,7 +2286,7 @@
       "stage": 275,
       "title": "EFFICIENT_IS_OWNERSHIP",
       "source": "formal/EfficientIsOwnership.lean",
-      "source_sha256": "08e7ccd6e36155b8f83858e12c588d895f6e2300eaaa65c2987955f822044f34",
+      "source_sha256": "12c262f1551341cf6e439008ffc32038eb4c6ca30b39a55ce10554662c608106",
       "audit_log": "evidence/axioms/EfficientIsOwnership.txt",
       "audit_log_sha256": "4fb5d04d2617896e368916614c4d24b00a13094ba8120eec971bb0e71740a1f8",
       "audited_declarations": [
@@ -2300,7 +2300,7 @@
       "stage": 276,
       "title": "PRICE_UNIQUENESS",
       "source": "formal/PriceUniqueness.lean",
-      "source_sha256": "e87a8568ad4627a8a0c1551e49e0aac21e24a8e2f9cd82cc432cb25c5282ad9e",
+      "source_sha256": "fa996068e3467317b4ef7026dbed2d0a702428627d7855c896a1a7e3dbecfe3f",
       "audit_log": "evidence/axioms/PriceUniqueness.txt",
       "audit_log_sha256": "6e4a066047cba12591da6437929ba3df6d66eb4811eda0cd26835ffe13735c9b",
       "audited_declarations": [
@@ -2315,7 +2315,7 @@
       "stage": 277,
       "title": "SAVER_OPTIMALITY_ALL",
       "source": "formal/SaverOptimalityAll.lean",
-      "source_sha256": "311ece34c6f241283195d296a0e1d2051610ae0ed45890884c05b08aa65d3956",
+      "source_sha256": "b57edf0facd21bd17c22be7de1146b7e0146e72cb3f039d62dac799a5cb2aeef",
       "audit_log": "evidence/axioms/SaverOptimalityAll.txt",
       "audit_log_sha256": "dcaf1bd0745df65626d4d50ec6a9dc2781fe3f0179a42737380dbf8a85475a95",
       "audited_declarations": [
@@ -2330,7 +2330,7 @@
       "stage": 278,
       "title": "EXACT_CLEARING",
       "source": "formal/ExactClearing.lean",
-      "source_sha256": "0435bbcfb233279e97e6936941b0251ba8488226d640627afa6a7456a10c6629",
+      "source_sha256": "84b75b99f78bb7e422f48999823b0c29454203f3596e4954d562ff2d72eb4d66",
       "audit_log": "evidence/axioms/ExactClearing.txt",
       "audit_log_sha256": "d64704414e9306533c128517941040c21ee5bcc2c9a092375c5d84e48ee1a41d",
       "audited_declarations": [
@@ -2344,7 +2344,7 @@
       "stage": 279,
       "title": "GENERAL_CRRA",
       "source": "formal/GeneralCRRA.lean",
-      "source_sha256": "0077b9b57373e3196ec038ba15cd1eec542671c728e082055e4eae1a54052832",
+      "source_sha256": "e12988a8301bdbdc2fb7c6ac75d8d39ac794282816b259caeceb207972ce6501",
       "audit_log": "evidence/axioms/GeneralCRRA.txt",
       "audit_log_sha256": "341c6cda3b09a27db07423e997e6dbc771642bcdb153643023245eee56f63a7d",
       "audited_declarations": [
@@ -2364,7 +2364,7 @@
       "stage": 280,
       "title": "EQUILIBRIUM_IS_OWNERSHIP",
       "source": "formal/EquilibriumIsOwnership.lean",
-      "source_sha256": "9e0c90d3d7c19c40af29cd2bc704a076d9fe99d1aadb95efd51f7fcc3779fb91",
+      "source_sha256": "2281a27aedc9592a6200cf3666ccc082b59059d84f69c03a734ec49dc312d815",
       "audit_log": "evidence/axioms/EquilibriumIsOwnership.txt",
       "audit_log_sha256": "54d6077c339c11c02bacd3be32498bf247ce51e5d33c22ea5080c13eef9539ef",
       "audited_declarations": [
@@ -2378,7 +2378,7 @@
       "stage": 281,
       "title": "CRRA_UNIQUE",
       "source": "formal/CRRAUnique.lean",
-      "source_sha256": "d6f5ed77128b3d4b975687f7c773ab814d83bf92f2584181b6f5ccb0d0155f1d",
+      "source_sha256": "9ade1e56a8993e1de09c5f8d870732e12643db26ff0e70c0a74cd9cd28d69569",
       "audit_log": "evidence/axioms/CRRAUnique.txt",
       "audit_log_sha256": "192c17f14970b789c73ee2574712d548e90003c5f234a2f3025a7b5e1ea8d1a2",
       "audited_declarations": [
@@ -2394,7 +2394,7 @@
       "stage": 282,
       "title": "HETEROGENEOUS_SHARING",
       "source": "formal/HeterogeneousSharing.lean",
-      "source_sha256": "858504c34752c6b9be173a89910ca46615444d2e27b3a0c928ba6787961c3926",
+      "source_sha256": "8451f07ee3a36fc619eda684a21f6209aacc39b8d445236acf93d6f67c03a4f8",
       "audit_log": "evidence/axioms/HeterogeneousSharing.txt",
       "audit_log_sha256": "277402443ac5890c8beaeb5b1aef5a410360a167a994c62679eb63cf2ffab9c3",
       "audited_declarations": [
@@ -2461,7 +2461,7 @@
       "stage": 286,
       "title": "LUCAS_TREE_OWNERSHIP",
       "source": "formal/LucasTree.lean",
-      "source_sha256": "7c39188968106f8f6e05028f1b7d61bddbc255db39df8093fad8c47210437b9f",
+      "source_sha256": "0585d6d51c9a976b0d666904ab324fb25de7eed6c86685e0e95aba23898ea2eb",
       "audit_log": "evidence/axioms/LucasTree.txt",
       "audit_log_sha256": "c007366f9f1bbbcac36a3b4394a5c81a4ae01f35f1fb8b9d64675994f39c5dee",
       "audited_declarations": [
@@ -2480,7 +2480,7 @@
       "stage": 287,
       "title": "MANTEL_CLASSICAL_PROPERTIES",
       "source": "formal/MantelClassical.lean",
-      "source_sha256": "4cf4d9a92707ee665e2bfd767825f670ee2a0d386a81443d0b4b307fc8c3746c",
+      "source_sha256": "fc60deaccafae0f19680c308847972a11c3512773a6641715d6ca01e12063439",
       "audit_log": "evidence/axioms/MantelClassical.txt",
       "audit_log_sha256": "597497a528b9bed9cd3c27d6bd49677dc328b7eaf922ab288d34420fb48cf7a6",
       "audited_declarations": [
@@ -2559,7 +2559,7 @@
       "stage": 291,
       "title": "BOUNDARY_POWER_AND_CORNER",
       "source": "formal/BoundaryPower.lean",
-      "source_sha256": "0629fb08105d87d3e005b8f8099d152f33ab65e892201f24ab309ca9ef28e651",
+      "source_sha256": "cb09a71d920464207790b853024ddc56f9f0b4fc5333c7c64c3d77d4e7679f35",
       "audit_log": "evidence/axioms/BoundaryPower.txt",
       "audit_log_sha256": "8e90251fc161c1a0b8dc9efc674ad39210d1bc2e56a58df0a6a834ef6732d3eb",
       "audited_declarations": [
@@ -2616,7 +2616,7 @@
       "stage": 294,
       "title": "WILSON_MANY_HOUSEHOLDS",
       "source": "formal/WilsonMany.lean",
-      "source_sha256": "820a82888135707bd1bf71721b07a90af0b24fc2fc74915c666e3f72ad19bb42",
+      "source_sha256": "23083e6c6133e7f5cb72a5827b250b0fa9779235cdc5d4cfbf88c2a74b43d2f8",
       "audit_log": "evidence/axioms/WilsonMany.txt",
       "audit_log_sha256": "cea27547106d31724e5fcf4ee04e78a1993685105517e52b231069b0f0cf4ecf",
       "audited_declarations": [
@@ -2670,7 +2670,7 @@
       "stage": 297,
       "title": "LUCAS_TRANSVERSALITY_DERIVED",
       "source": "formal/LucasTransversality.lean",
-      "source_sha256": "5c5392d211cb6bc5f0336a0c1c676d5cd6170fad159aacd19f3ec76e0e614baf",
+      "source_sha256": "9cda1d8bd0d012f7128c31cfdd9488b77c302d296426dfe55b7895da2c8c12fb",
       "audit_log": "evidence/axioms/LucasTransversality.txt",
       "audit_log_sha256": "350fee63181633a7e7685cdd34e87ff5ddfb6c6cde91abb1008efafb51e7a074",
       "audited_declarations": [
@@ -3264,7 +3264,7 @@
       "stage": 323,
       "title": "MANTEL_ANY_ENDOWMENTS",
       "source": "formal/MantelAnyEndow.lean",
-      "source_sha256": "c99474cb2ce264435c98eef4a3ddaa7ecc67944b91dad340eb6a27577a0ae192",
+      "source_sha256": "c3d99bcb03155dd05d3d9c6c2dd246a3eb9e5df97317340f859693aa4d755e4a",
       "audit_log": "evidence/axioms/MantelAnyEndow.txt",
       "audit_log_sha256": "178ad62ee269dbb2cfa68d6f5f2326d855e3b0e833c56cc22c5e7e72b1cb83b0",
       "audited_declarations": [
@@ -3293,7 +3293,7 @@
       "stage": 324,
       "title": "MANTEL_NOT_LSC",
       "source": "formal/MantelNotLSC.lean",
-      "source_sha256": "8fafe44cee492965ed47ce140dbc406da57a1e85571c59a24d14536bd292b2d1",
+      "source_sha256": "ebbd25c10ac1c11dc85207f08bbd8792059a8ad71829f8baabe46fdef1626ff4",
       "audit_log": "evidence/axioms/MantelNotLSC.txt",
       "audit_log_sha256": "7d060784219c50b9a830e4d8fb8480e00853c48693e9c4c1f99773295ec90ab4",
       "audited_declarations": [
@@ -3393,7 +3393,7 @@
       "stage": 327,
       "title": "INNES_DEBT",
       "source": "formal/InnesDebt.lean",
-      "source_sha256": "46f804d898ef7cbb2c163984951d55f07840edc6d306ef32c900ffca3e9fafcc",
+      "source_sha256": "c904aa84683fde431be6c4f2368659c82a8d543b6e639e544c2348a053fa2981",
       "audit_log": "evidence/axioms/InnesDebt.txt",
       "audit_log_sha256": "c88ed6832cdbef0a2f2a5fe436a72894c8d3ba55fce267ae18d3b9c78194f394",
       "audited_declarations": [
@@ -3458,7 +3458,7 @@
       "stage": 329,
       "title": "MANTEL_FINITE_ENDOWMENTS",
       "source": "formal/MantelFiniteEndow.lean",
-      "source_sha256": "9f50ec9424026c4c6213affd044234a7864786ae34996092599b23bdf80b069f",
+      "source_sha256": "232557e4a0293d522c8e13a6aec4abcd94cd4bd6c6f3785f7a631accb94521cc",
       "audit_log": "evidence/axioms/MantelFiniteEndow.txt",
       "audit_log_sha256": "7989032d896b3629089ee39dbb18345374ceaf44f7e18f0477b2f775374847d3",
       "audited_declarations": [
@@ -3502,9 +3502,9 @@
       "stage": 330,
       "title": "CONTINUUM_AFRIAT",
       "source": "formal/ContinuumAfriat.lean",
-      "source_sha256": "df7e06a03d9dcb9ed858faec7454cb6b332949bd59f9d2a66769d502a17931e5",
+      "source_sha256": "36b8697ecdce2fb2feee92c95919b24902300e49f1292968512d5fc2cfcdb394",
       "audit_log": "evidence/axioms/ContinuumAfriat.txt",
-      "audit_log_sha256": "c5d08eecca02d4548f3ab6ff3807021b5f93ec8788808de6ec943eac5f1a54c0",
+      "audit_log_sha256": "e4dadad4c35072940cf0f0278fad893ac3bfe98f50d0d716532abc57000324c5",
       "audited_declarations": [
         "ContinuumAfriat.g_sub",
         "ContinuumAfriat.lip_term",
@@ -3521,7 +3521,9 @@
         "ContinuumAfriat.continuum_afriat",
         "ContinuumAfriat.dot_le_one",
         "ContinuumAfriat.dot_dirk",
-        "ContinuumAfriat.debreu_constant_weight"
+        "ContinuumAfriat.debreu_constant_weight",
+        "ContinuumAfriat.continuum_afriat_witness",
+        "ContinuumAfriat.continuum_afriat_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3529,9 +3531,9 @@
       "stage": 331,
       "title": "CONTINUUM_UNIQUE",
       "source": "formal/ContinuumUnique.lean",
-      "source_sha256": "c34c8c92830191a54ab209810ab36d997a0b89552367b6b367662553f8fdc13b",
+      "source_sha256": "602b481f96aafb1fe0882f6b8bb60d3de7b10111e9c9ebdbc3462c455c1f2a81",
       "audit_log": "evidence/axioms/ContinuumUnique.txt",
-      "audit_log_sha256": "37646366e7f79aaa0265c012e30a2ccced6934fb25c807f0e5d5f0f2bdf5cf94",
+      "audit_log_sha256": "548adc6fb7731c17e65982d6e66d4131e6ceeabd764f37b9fc4852d34510e8cb",
       "audited_declarations": [
         "ContinuumUnique.g_sub",
         "ContinuumUnique.lip_term",
@@ -3567,7 +3569,9 @@
         "ContinuumUnique.W_continuous",
         "ContinuumUnique.W_concave",
         "ContinuumUnique.W_mono",
-        "ContinuumUnique.debreu_constant_weight_unique"
+        "ContinuumUnique.debreu_constant_weight_unique",
+        "ContinuumUnique.debreu_constant_weight_unique_witness",
+        "ContinuumUnique.debreu_constant_weight_unique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3575,9 +3579,9 @@
       "stage": 332,
       "title": "MANTEL_EXPLICIT_BOUND_UNSCALED",
       "source": "formal/MantelExplicitBound.lean",
-      "source_sha256": "4399ce2d235611828f312e3b9f66c7dc4a6b06fe2fee666238389a241aabffdb",
+      "source_sha256": "a829d97b023786391812ca75a966827cf44af8c5b25de92e93792cd8c3fd087f",
       "audit_log": "evidence/axioms/MantelExplicitBound.txt",
-      "audit_log_sha256": "efd64ae8d5e16e71b1b277fa1a6e37eb7bf50bdd236298903e52d20543bcb523",
+      "audit_log_sha256": "5d5f7f285cc96d08014565f33e1c409e085732fdf1e9548212680b4aa43c80dd",
       "audited_declarations": [
         "MantelExplicitBound.dot_affine",
         "MantelExplicitBound.afriat_continuous",
@@ -3619,7 +3623,9 @@
         "MantelExplicitBound.mantel_explicit_endow",
         "MantelExplicitBound.mantel_unscaled",
         "MantelExplicitBound.excess_lower",
-        "MantelExplicitBound.unscaled_impossible"
+        "MantelExplicitBound.unscaled_impossible",
+        "MantelExplicitBound.witness_mantel_explicit_endow",
+        "MantelExplicitBound.mantel_explicit_endow_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3627,9 +3633,9 @@
       "stage": 334,
       "title": "PIECEWISE_WEIGHTS",
       "source": "formal/PiecewiseWeights.lean",
-      "source_sha256": "e3272ce892932bf625de3c0ce438ffcdedf2820eebe1fcb4453a6cc591be13bf",
+      "source_sha256": "589cb78a043cfd538533f5036b8af109b7ef4f5c3e64a97d3d77963179539355",
       "audit_log": "evidence/axioms/PiecewiseWeights.txt",
-      "audit_log_sha256": "60acd257caaeb1b3c66bf7079fe7c0b960d435a4031f61366cff6eeac81861ec",
+      "audit_log_sha256": "da89676a3c7992ccaa761fa7e1842cd92beda0ecd5c4583c25f8a4dc99a9e5af",
       "audited_declarations": [
         "PiecewiseWeights.g_sub",
         "PiecewiseWeights.lip_term",
@@ -3654,7 +3660,9 @@
         "PiecewiseWeights.no_unique_of_jump",
         "PiecewiseWeights.debreu_jump",
         "PiecewiseWeights.revealed_sign_invariant",
-        "PiecewiseWeights.debreu_warp"
+        "PiecewiseWeights.debreu_warp",
+        "PiecewiseWeights.debreu_piecewise_witness",
+        "PiecewiseWeights.debreu_piecewise_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3662,9 +3670,9 @@
       "stage": 335,
       "title": "VARIABLE_WEIGHT_UNIQUE",
       "source": "formal/VariableWeightUnique.lean",
-      "source_sha256": "f75eaff5290f761ea50e7b27747e0322a13c51f3bfdcfddb7dee7dff32dc0988",
+      "source_sha256": "065b05f4615d7bab7351b1a33f269b1e626f224d99dbe604f9c25eadb86433b2",
       "audit_log": "evidence/axioms/VariableWeightUnique.txt",
-      "audit_log_sha256": "5f39d77f7aaf6a67b2887cf1498249e0af6176adb5fcf94110b90ba8a0d80425",
+      "audit_log_sha256": "28ffcdfd1bbd0fa5b5d8cf291fbbb44e37dc78ccb7f23435f21014b2224dcf3d",
       "audited_declarations": [
         "VariableWeightUnique.g_sub",
         "VariableWeightUnique.lip_term",
@@ -3692,7 +3700,9 @@
         "VariableWeightUnique.arc_dot_z",
         "VariableWeightUnique.arc_unit",
         "VariableWeightUnique.rich_open",
-        "VariableWeightUnique.debreu_variable_unique"
+        "VariableWeightUnique.debreu_variable_unique",
+        "VariableWeightUnique.debreu_variable_unique_witness",
+        "VariableWeightUnique.variable_afriat_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3700,9 +3710,9 @@
       "stage": 336,
       "title": "WEIGHT_PK_REDUCTION",
       "source": "formal/WeightPkReduction.lean",
-      "source_sha256": "34d01dbd13c2286ff1339edf943704fb86033ea89e1b00df511d63ffd2fbf39a",
+      "source_sha256": "6870fc33ce75456db3d840b5b00a320bfc0cf85c541324af427807e87610debd",
       "audit_log": "evidence/axioms/WeightPkReduction.txt",
-      "audit_log_sha256": "deba599915144807453bfabaa5719e600264038d618e99705fa7f518b29f4ee5",
+      "audit_log_sha256": "0edb5aef6289128ea578b4ce7e3d4c7b13439dcc1e1d052852a8707a5f31e659",
       "audited_declarations": [
         "WeightPkReduction.g_sub",
         "WeightPkReduction.lip_term",
@@ -3722,7 +3732,9 @@
         "WeightPkReduction.debreu_constant_weight",
         "WeightPkReduction.cs_bound",
         "WeightPkReduction.weight_pk_afriat",
-        "WeightPkReduction.weight_pk_rationalised"
+        "WeightPkReduction.weight_pk_rationalised",
+        "WeightPkReduction.weight_pk_rationalised_witness",
+        "WeightPkReduction.weight_pk_rationalised_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3730,9 +3742,9 @@
       "stage": 337,
       "title": "MANTEL_EXACT_FLOOR",
       "source": "formal/MantelExactFloor.lean",
-      "source_sha256": "bf3448d2764a5d0583cbcd3e530ab6e9ac08e1cc167134127911e40e1f29e8d8",
+      "source_sha256": "bca214b88531152c71a216e2e8a819b54cf119dddf4ff266e2ee8a9fd81b9379",
       "audit_log": "evidence/axioms/MantelExactFloor.txt",
-      "audit_log_sha256": "ef71f817db52472509d0b2f4327d28e633678e6763c041bd17e824d9e8ffd3e1",
+      "audit_log_sha256": "2fab4acb89d933c82d7badbf123d87d2b4aa62f135a8ffc835855bb8cca90f46",
       "audited_declarations": [
         "MantelExactFloor.dot_affine",
         "MantelExactFloor.afriat_continuous",
@@ -3777,7 +3789,9 @@
         "MantelExactFloor.unscaled_impossible",
         "MantelExactFloor.mantel_exact_floor",
         "MantelExactFloor.floor_of_Mbd",
-        "MantelExactFloor.floor_sum_ge"
+        "MantelExactFloor.floor_sum_ge",
+        "MantelExactFloor.witness_mantel_exact_floor",
+        "MantelExactFloor.mantel_exact_floor_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3785,9 +3799,9 @@
       "stage": 338,
       "title": "SINGLE_PRICE_EXACT",
       "source": "formal/SinglePriceExact.lean",
-      "source_sha256": "1762e1e977d8277df8acee3b060a76ffdca132281e5c98150d84b50f207948a6",
+      "source_sha256": "3a56fb89c9cf244b125fc7e075612cae0a8d824b43801a23c2d6d70b93dbc861",
       "audit_log": "evidence/axioms/SinglePriceExact.txt",
-      "audit_log_sha256": "b6b37908153f68ebb387c09bcfab6dfe4fe1d3485d18689ae5ec6ebca08c2dbf",
+      "audit_log_sha256": "10adb6c867dc1c6f0584aa4d366a52fb03cfab7d8a28e6c4255df3971f760403",
       "audited_declarations": [
         "SinglePriceExact.kink_le",
         "SinglePriceExact.kink_lt",
@@ -3800,7 +3814,9 @@
         "SinglePriceExact.ku_strictMono",
         "SinglePriceExact.ku_le_dot",
         "SinglePriceExact.ku_unique",
-        "SinglePriceExact.single_price_exact"
+        "SinglePriceExact.single_price_exact",
+        "SinglePriceExact.witness_single_price_exact",
+        "SinglePriceExact.single_price_exact_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3808,9 +3824,9 @@
       "stage": 339,
       "title": "WEIGHT_PK_EXPLICIT",
       "source": "formal/WeightPkExplicit.lean",
-      "source_sha256": "24cb4bdf8d48a79fc1fc453f15ab7a527a9f22a0972659f68a88370c3a050bac",
+      "source_sha256": "a66c8c7e39172981b948e1bc1ffb5d585e3220bb91add524b622788f51b4d333",
       "audit_log": "evidence/axioms/WeightPkExplicit.txt",
-      "audit_log_sha256": "82c764752c2883a057a81dd8590fa42ffaaf7750f0280186edeb42cfe75e5196",
+      "audit_log_sha256": "bf9008cca2eaf977a3efa8b3b845f54cd2bca3020bec5efd71332c9de8036e70",
       "audited_declarations": [
         "WeightPkExplicit.g_continuous",
         "WeightPkExplicit.G_hasDerivAt",
@@ -3822,7 +3838,9 @@
         "WeightPkExplicit.sin_two_ge",
         "WeightPkExplicit.scalar_ab",
         "WeightPkExplicit.L_bounds",
-        "WeightPkExplicit.sigma_symmetric"
+        "WeightPkExplicit.sigma_symmetric",
+        "WeightPkExplicit.scalar_ab_witness",
+        "WeightPkExplicit.scalar_ab_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3830,9 +3848,9 @@
       "stage": 340,
       "title": "DECOMPOSITION_OVERSHOOT",
       "source": "formal/DecompositionOvershoot.lean",
-      "source_sha256": "e8a1c3e96a08d08d98d0c36c5a16fa33885eb3a61850eec1ac078951989b7561",
+      "source_sha256": "05a8827222f64842e9168a28b8e49fe7eeb33343c0f7dca739bb4e55db5d0a49",
       "audit_log": "evidence/axioms/DecompositionOvershoot.txt",
-      "audit_log_sha256": "65b3222d7d559d14070033291e5c21ab2210a817de06d7a220f535f5eb1d140f",
+      "audit_log_sha256": "93f8e98eaecce64d5a2ab837b8ef2517504e6c939b76fd86afc3ce5a67c92335",
       "audited_declarations": [
         "DecompositionOvershoot.p2_unit",
         "DecompositionOvershoot.p2_pos",
@@ -3840,7 +3858,9 @@
         "DecompositionOvershoot.cZ0",
         "DecompositionOvershoot.mx_00",
         "DecompositionOvershoot.mx_10",
-        "DecompositionOvershoot.overshoot"
+        "DecompositionOvershoot.overshoot",
+        "DecompositionOvershoot.overshoot_witness",
+        "DecompositionOvershoot.overshoot_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3848,9 +3868,9 @@
       "stage": 341,
       "title": "BOUNDARY_UNIQUE",
       "source": "formal/BoundaryUnique.lean",
-      "source_sha256": "4b89f13b995460e4d695da080ec9a788ec8e2e2f49ba04500e720b1a2e3025bf",
+      "source_sha256": "e92302c4136df4fdf2ed58d21398157640c84d959f558729a81f980f8addfe76",
       "audit_log": "evidence/axioms/BoundaryUnique.txt",
-      "audit_log_sha256": "ea1fb5a5f9a479970cad3b646b597e2568093a718e015575abcb57a097731046",
+      "audit_log_sha256": "c7e9f53c1799f5bab5e4db2aa79d9505251fa1800b83b15b256675b82ff4eecf",
       "audited_declarations": [
         "BoundaryUnique.g_sub",
         "BoundaryUnique.lip_term",
@@ -3883,7 +3903,9 @@
         "BoundaryUnique.debreu_directional_unique",
         "BoundaryUnique.inward_arc",
         "BoundaryUnique.arc_exits",
-        "BoundaryUnique.debreu_closed_cap_unique"
+        "BoundaryUnique.debreu_closed_cap_unique",
+        "BoundaryUnique.debreu_closed_cap_unique_witness",
+        "BoundaryUnique.debreu_closed_cap_unique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3891,14 +3913,16 @@
       "stage": 342,
       "title": "PERTURBED_WEIGHT",
       "source": "formal/PerturbedWeight.lean",
-      "source_sha256": "f5c897228c7c26e538129c3f0ca9123ceff579104115c149ef0c261d211e1ac4",
+      "source_sha256": "1b5c92f9d67db3a8aed9fd7e2aefe865915d7f6d4e92acbfdbf9d620e1e1cece",
       "audit_log": "evidence/axioms/PerturbedWeight.txt",
-      "audit_log_sha256": "9d7f7f318f266a92e263c35c151cdcb951dfcfb5babc16a63784c20859e37265",
+      "audit_log_sha256": "2809dd4e4ee0cad7dc27eef87226b3af60657379bec155fcfad16f43c2ed56d9",
       "audited_declarations": [
         "PerturbedWeight.perturb_afriat",
         "PerturbedWeight.perturb_afriat_lip",
         "PerturbedWeight.lam_bounds",
-        "PerturbedWeight.debreu_delta"
+        "PerturbedWeight.debreu_delta",
+        "PerturbedWeight.perturb_afriat_witness",
+        "PerturbedWeight.perturb_afriat_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3906,14 +3930,16 @@
       "stage": 343,
       "title": "GRID_LIMIT",
       "source": "formal/GridLimit.lean",
-      "source_sha256": "169a12664153e5914ebe5aee197ce1eeeb928eccd48cf1b96a9bf108202b7960",
+      "source_sha256": "7a8c2fd06f802e5a49f248668f96d943fd37dc11456ceddc66d50ec0afba27d1",
       "audit_log": "evidence/axioms/GridLimit.txt",
-      "audit_log_sha256": "3415502c1b3ace28fb34af5c716a684c08152196551a90347a18152ca7d6e645",
+      "audit_log_sha256": "51e4ae6333e90c947b0af29adb62a7d7202468096412ae8b5b4e496613bcfdf2",
       "audited_declarations": [
         "GridLimit.dot_continuous",
         "GridLimit.uniform_limit_optimal",
         "GridLimit.aggregate_limit",
-        "GridLimit.grid_limit"
+        "GridLimit.grid_limit",
+        "GridLimit.grid_limit_witness",
+        "GridLimit.grid_limit_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3921,9 +3947,9 @@
       "stage": 344,
       "title": "WEIGHT_PK_GLUED",
       "source": "formal/WeightPkGlued.lean",
-      "source_sha256": "0e69e1740c565584a136f9bd6e3a80fc77148c287bd9ba66464a247c531568f5",
+      "source_sha256": "7687f02f26f771ae2ab0f20a494e4d6b27c1c542c003ce2eb6a93d50969b2258",
       "audit_log": "evidence/axioms/WeightPkGlued.txt",
-      "audit_log_sha256": "93331e98f14ed4eb49cd5b07774d22ed7111b07f4e3afbde69ed92924f98a917",
+      "audit_log_sha256": "f53a28cdb2218c2fc3f2dee249e75df823eeb41e57677977c6c633f5025c6721",
       "audited_declarations": [
         "WeightPkReduction.g_sub",
         "WeightPkReduction.lip_term",
@@ -3955,7 +3981,9 @@
         "WeightPkExplicit.scalar_ab",
         "WeightPkExplicit.L_bounds",
         "WeightPkExplicit.sigma_symmetric",
-        "WeightPkGlued.weight_pk_explicit"
+        "WeightPkGlued.weight_pk_explicit",
+        "WeightPkGlued.stage344_witness_weight_pk_explicit",
+        "WeightPkGlued.stage344_negative_drop_hP"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3963,9 +3991,9 @@
       "stage": 345,
       "title": "BOUNDARY_RESOLVED",
       "source": "formal/BoundaryResolved.lean",
-      "source_sha256": "d88c2faf64fcd8fca6705495fa9cf72d243049910f8c89548b3dc5dd43806abc",
+      "source_sha256": "32077130c79a71b9283c87cea88d5f44c0907c5c23a3ddae856aceea435c16e9",
       "audit_log": "evidence/axioms/BoundaryResolved.txt",
-      "audit_log_sha256": "e4d95ec579fc22c5b8a5a9e6dcfaa1bb1bea41bc540e51b4503eb0b21605b059",
+      "audit_log_sha256": "0d2f23b2529609895c8f37f419e0f61f0149babc0b51e30d02f6a86355ab0b49",
       "audited_declarations": [
         "BoundaryResolved.g_sub",
         "BoundaryResolved.lip_term",
@@ -3998,7 +4026,9 @@
         "BoundaryResolved.dot_bshift",
         "BoundaryResolved.uc_afriat",
         "BoundaryResolved.boundary_nonunique",
-        "BoundaryResolved.closed_cap_unique_by_enlarging"
+        "BoundaryResolved.closed_cap_unique_by_enlarging",
+        "BoundaryResolved.stage345_witness_boundary_nonunique",
+        "BoundaryResolved.stage345_negative_drop_hps"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4006,9 +4036,9 @@
       "stage": 346,
       "title": "MARGIN_LEMMA",
       "source": "formal/MarginLemma.lean",
-      "source_sha256": "40f8adf9118804b9660582d1b714aa98952a1fc43208fedbddbc96aa64d209af",
+      "source_sha256": "6d5453948dd0f1afe7315614d062dd0a81bc19f5253da224fb1fd637dc26b95a",
       "audit_log": "evidence/axioms/MarginLemma.txt",
-      "audit_log_sha256": "05754ce619343d0d8a49631fee8ba5af6bc9c3789be69c9b2ffaaf6e89025fe0",
+      "audit_log_sha256": "43cb78bbbe6982a910c9a03b20088a9494a33abb872ecff517c7faaf2b3479d7",
       "audited_declarations": [
         "MarginLemma.g_continuous",
         "MarginLemma.G_hasDerivAt",
@@ -4038,7 +4068,9 @@
         "MarginLemma.coord_le_dist2",
         "MarginLemma.margin_nd",
         "MarginLemma.pk_perturbed_afriat",
-        "MarginLemma.debreu_weight_afriat"
+        "MarginLemma.debreu_weight_afriat",
+        "MarginLemma.stage346_witness_debreu_weight_afriat",
+        "MarginLemma.stage346_negative_drop_hP"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4046,9 +4078,9 @@
       "stage": 347,
       "title": "WEIGHT_PK_UNIQUE",
       "source": "formal/WeightPkUnique.lean",
-      "source_sha256": "b46870ecab40edfd6d793722a5339f8ef3e6ffe41c88f8652df54af56407fdaf",
+      "source_sha256": "1b17c412e136ae3a6feaaadf1808b28c6e77d5969e3e7ca06c3ebab74443943e",
       "audit_log": "evidence/axioms/WeightPkUnique.txt",
-      "audit_log_sha256": "41118aa7f053f4c48f8f8588b4606626b7e7e7b3a600b7d22db5dde16ce7aa83",
+      "audit_log_sha256": "67392b73507417c55ca6650c3a30dab397fbd3e46313ae0399544830e962015b",
       "audited_declarations": [
         "WeightPkUnique.g_sub",
         "WeightPkUnique.lip_term",
@@ -4094,7 +4126,9 @@
         "PkExplicit.sigma_symmetric",
         "PkExplicit.F_diff",
         "PkExplicit.L_diff",
-        "PkExplicit.pk_unique_explicit"
+        "PkExplicit.pk_unique_explicit",
+        "PkExplicit.stage347_witness_pk_unique_explicit",
+        "PkExplicit.stage347_negative_drop_hpos"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4102,9 +4136,9 @@
       "stage": 348,
       "title": "WEIGHT_PK_CLOSED_CAP",
       "source": "formal/WeightPkClosedCap.lean",
-      "source_sha256": "e4e900b21b9c4387c6a539fe8359b3f54cee16ed1bce5738edcedf30b2e47448",
+      "source_sha256": "e831647a91f6efaf648d8a770fa70b34f1ed1dd871c497d6b0ca94de89328555",
       "audit_log": "evidence/axioms/WeightPkClosedCap.txt",
-      "audit_log_sha256": "d4836282778a1640ee3b39a6a0c21e232b88c777cad40458ab11c9de17bd5052",
+      "audit_log_sha256": "a013540353af96c76d446d5a544e84fb26a6d14402037a9599176c30ddd797dd",
       "audited_declarations": [
         "WeightPkUnique.g_sub",
         "WeightPkUnique.lip_term",
@@ -4152,7 +4186,9 @@
         "PkExplicit.L_diff",
         "PkExplicit.pk_unique_explicit",
         "PkExplicit.rich_band",
-        "PkExplicit.pk_unique_closed_cap"
+        "PkExplicit.pk_unique_closed_cap",
+        "PkExplicit.stage348_witness_pk_unique_closed_cap",
+        "PkExplicit.stage348_negative_drop_h\u03b5'\u03b5"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4160,9 +4196,9 @@
       "stage": 349,
       "title": "GRID_COMPACT",
       "source": "formal/GridCompact.lean",
-      "source_sha256": "b6a0b4a7cc4eb192476f1cb86fe4dd443625d16581f963cc73af7dd760cabe9b",
+      "source_sha256": "d2f83068a3962868d4dee23ab26b296a3acc1b8b0163612d123c8756e80def42",
       "audit_log": "evidence/axioms/GridCompact.txt",
-      "audit_log_sha256": "900c7440ff8f37c5a004ec4c3e3cfeae06701af70b417c3e1e80104837b9ded9",
+      "audit_log_sha256": "812e253c71905b91946cc58aea8147f50281974cc5a5f3256fa90629e98a46ef",
       "audited_declarations": [
         "GridCompact.lip_small",
         "GridCompact.lipFun_closed",
@@ -4178,7 +4214,9 @@
         "GridCompact.dot_shift",
         "GridCompact.grid_cluster",
         "GridCompact.grid_cluster_shape",
-        "GridCompact.grid_cluster_family"
+        "GridCompact.grid_cluster_family",
+        "GridCompact.witness_grid_cluster",
+        "GridCompact.grid_cluster_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4212,9 +4250,9 @@
       "stage": 351,
       "title": "OWNERSHIP_STABILITY",
       "source": "formal/OwnershipStability.lean",
-      "source_sha256": "1e918072f3936e5c895916cd5be85c0c9b184f7548d853dd8576eb990923b141",
+      "source_sha256": "5b44c6a6c4b9da1d4ad4e5aad844ceba0fd9d696a6088e61fcd1666dd6ebef3d",
       "audit_log": "evidence/axioms/OwnershipStability.txt",
-      "audit_log_sha256": "b99e2fa22bee3342b7ecb3093e5aec674b8f70f60356d25bbe90723ec446d105",
+      "audit_log_sha256": "c94cbef6a1e4a8ac3e5627f3d3b71de13ce6a1d007d9b5f67f79c1b16c3593d7",
       "audited_declarations": [
         "OwnershipStability.dist2_continuous",
         "OwnershipStability.coord_le",
@@ -4230,7 +4268,9 @@
         "OwnershipStability.ray_eq",
         "OwnershipStability.cd_value_pos",
         "OwnershipStability.cd_unique",
-        "OwnershipStability.cd_stable"
+        "OwnershipStability.cd_stable",
+        "OwnershipStability.stage351_witness_cd_stable",
+        "OwnershipStability.stage351_negative_drop_h\u03ba"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4238,9 +4278,9 @@
       "stage": 352,
       "title": "DERIVED_NEUTRALITY",
       "source": "formal/DerivedNeutrality.lean",
-      "source_sha256": "0ee6720e8a4c92f2c77a8e540aac100b1fdba230daf685d5b3fdbe87cc4339e7",
+      "source_sha256": "a9a0cfcdffeb1fffde9bbd24c61c8aae9f3c06409e3515dbfb69fd9a90206487",
       "audit_log": "evidence/axioms/DerivedNeutrality.txt",
-      "audit_log_sha256": "e3e219013febb21b56c28dbd7496481892a03623809f609ce5dc6ad760a26bcb",
+      "audit_log_sha256": "a92a5032e03edc3ca291af060ed974910e5faee9b341391a5c8f6bed223dacdb",
       "audited_declarations": [
         "DerivedNeutrality.total_wealth",
         "DerivedNeutrality.term_le",
@@ -4253,7 +4293,9 @@
         "DerivedNeutrality.optimal_aggregate",
         "DerivedNeutrality.optimal_demand_ownership_neutral",
         "DerivedNeutrality.optimal_clearing_neutral",
-        "DerivedNeutrality.optimal_consumption_share"
+        "DerivedNeutrality.optimal_consumption_share",
+        "DerivedNeutrality.stage352_witness_optimal_demand_ownership_neutral",
+        "DerivedNeutrality.stage352_negative_drop_h\u03b8'"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4261,9 +4303,9 @@
       "stage": 353,
       "title": "DEBREU_ASSEMBLY",
       "source": "formal/DebreuAssembly.lean",
-      "source_sha256": "3d734349661e85e6a87d08d8a23cddf7ed5bcd94dc49192f08b7429994bdf8b1",
+      "source_sha256": "7e40255d1a9aa78812cf8c3221dd98211f635e673c22cc19338311b2273d5b97",
       "audit_log": "evidence/axioms/DebreuAssembly.txt",
-      "audit_log_sha256": "3ad316fff8d596990253b35ccd7d2d915965265c3c7a7f07f3753d5f7f07d072",
+      "audit_log_sha256": "5876fa204d6a18a784c92161b5f1355119f1a92b1e9bafe0882d31b962c654c9",
       "audited_declarations": [
         "WeightPkReduction.continuum_afriat",
         "WeightPkReduction.dot_dirk",
@@ -4279,7 +4321,9 @@
         "DebreuAssembly.debreu_consumer",
         "DebreuAssembly.debreu_assembly",
         "DebreuAssembly.debreu_assembly_cap",
-        "DebreuAssembly.large_A_exists"
+        "DebreuAssembly.large_A_exists",
+        "DebreuAssembly.stage353_witness_debreu_assembly_cap",
+        "DebreuAssembly.stage353_negative_drop_hW"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4325,9 +4369,9 @@
       "stage": 356,
       "title": "HETEROGENEOUS_ISSUANCE",
       "source": "formal/HeterogeneousIssuance.lean",
-      "source_sha256": "8816d9b2d494d2063dfddc2eab1a51e468bb3bb926930f916d0530217fa0c43e",
+      "source_sha256": "498ff668e6a67bce7b591c614be8387851ec26ff27b1c8b436ab9f8465bdbe6a",
       "audit_log": "evidence/axioms/HeterogeneousIssuance.txt",
-      "audit_log_sha256": "959ab64ad3c058ac31e5880250cb8e1fc376e7e74fc361915af548058c850933",
+      "audit_log_sha256": "1bf8561dadede91c1d24e1470256011316a742ded3b368d223a27e328f5c6a2b",
       "audited_declarations": [
         "HeterogeneousIssuance.aggregate_demand",
         "HeterogeneousIssuance.clearing_unique",
@@ -4353,7 +4397,9 @@
         "HeterogeneousIssuance.low_tends",
         "HeterogeneousIssuance.excluded_floor",
         "HeterogeneousIssuance.excluded_floor_eventually",
-        "HeterogeneousIssuance.common_rate_level"
+        "HeterogeneousIssuance.common_rate_level",
+        "HeterogeneousIssuance.stage356_witness_most_patient_takes_all",
+        "HeterogeneousIssuance.stage356_negative_drop_hr"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4361,9 +4407,9 @@
       "stage": 357,
       "title": "LONG_RUN_OWNERSHIP",
       "source": "formal/LongRunOwnership.lean",
-      "source_sha256": "a005e561daf79c3e68abed9a64564f51a1411d63fc0b64e796f5ab74a36ef370",
+      "source_sha256": "d8576806a16dc3e4276c61164617262b4129577c027e5d877786937af909086f",
       "audit_log": "evidence/axioms/LongRunOwnership.txt",
-      "audit_log_sha256": "4ef302fabb9ecdc9197f0aa412e563d4f04ca3c66224cee8be0eee8deec2e1d6",
+      "audit_log_sha256": "c573d3da9a088908726214a609b4c0f8521ecd126692d02db6e3b102f14d9ef2",
       "audited_declarations": [
         "LongRunOwnership.step_full",
         "LongRunOwnership.stationary_exists",
@@ -4391,7 +4437,9 @@
         "LongRunOwnership.recursion_unique",
         "LongRunOwnership.fut_compare",
         "LongRunOwnership.save_ratio",
-        "LongRunOwnership.forward_takes_all"
+        "LongRunOwnership.forward_takes_all",
+        "LongRunOwnership.stage357_witness_stationary_exists",
+        "LongRunOwnership.stage357_negative_drop_h\u03c3"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4500,9 +4548,9 @@
       "stage": 363,
       "title": "OWNERSHIP_DYNAMICS",
       "source": "formal/OwnershipDynamics.lean",
-      "source_sha256": "ef17f6a459e022230dcf992784fd652f8daeb1b594870ca59082d01b961f225c",
+      "source_sha256": "10bb5b6edb1e426c95bcc9bc6e17c286b9869141352002d9d82b05879281c98d",
       "audit_log": "evidence/axioms/OwnershipDynamics.txt",
-      "audit_log_sha256": "d6de4ad1340e0c0c5771da2304fd8a225d9f3a5c0103dbb4a24444d20fd911e9",
+      "audit_log_sha256": "5e4322eeac11a8b91a148b3ff2d90005a15eac3933d70bcab4cbffa958d4c8c4",
       "audited_declarations": [
         "OwnershipDynamics.pair_bound",
         "OwnershipDynamics.contract_step",
@@ -4522,7 +4570,9 @@
         "OwnershipDynamics.rank_preserved",
         "OwnershipDynamics.threshold_equalizes",
         "OwnershipDynamics.ex_equal_rest",
-        "OwnershipDynamics.ex_unequal_rest"
+        "OwnershipDynamics.ex_unequal_rest",
+        "OwnershipDynamics.witness_converges_tendsto",
+        "OwnershipDynamics.converges_tendsto_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4530,9 +4580,9 @@
       "stage": 364,
       "title": "FINITE_HORIZON_PATH",
       "source": "formal/FiniteHorizonPath.lean",
-      "source_sha256": "ad9e8c650b84e3b4811a5071a0414feef21dcbd893a15fc310b2bc552d565ac5",
+      "source_sha256": "dd44b8539a3baca4b945097a27b7660ae6528e49a943782eeadcc29dd3778c8f",
       "audit_log": "evidence/axioms/FiniteHorizonPath.txt",
-      "audit_log_sha256": "93cf845a98aed02065250517362c6c77a56dd2704b4396e061d24a9a6f63a6c8",
+      "audit_log_sha256": "5cf4dd29ea7628729e82b3d130d3cbb4ff76c852c7fe0a5a63a5c113740305ad",
       "audited_declarations": [
         "FiniteHorizonPath.euler",
         "FiniteHorizonPath.terminal",
@@ -4547,7 +4597,9 @@
         "FiniteHorizonPath.cont_Fc",
         "FiniteHorizonPath.infinite_equilibrium_of",
         "FiniteHorizonPath.infinite_equilibrium",
-        "FiniteHorizonPath.infinite_equilibrium_low"
+        "FiniteHorizonPath.infinite_equilibrium_low",
+        "FiniteHorizonPath.witness_finite_equilibrium",
+        "FiniteHorizonPath.finite_equilibrium_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4555,9 +4607,9 @@
       "stage": 365,
       "title": "ENDOGENOUS_REST",
       "source": "formal/EndogenousRest.lean",
-      "source_sha256": "0b9d9bb441c99cbd5ca93a5e7f83854b054040dfa62127e4a988bcb82184b30b",
+      "source_sha256": "401ee30aa9efea69a431b0b96afcd290d18c8b489265ca8840a2eb2117314327",
       "audit_log": "evidence/axioms/EndogenousRest.txt",
-      "audit_log_sha256": "b9d2b9b222d10fc820eddee45c4f580fce5f130bdfa462b12a221d2d6afdc68c",
+      "audit_log_sha256": "eafcc7d94100d2730f046cb4ceba91d35d91121779bc87620d876585ad3e1a3f",
       "audited_declarations": [
         "EndogenousRest.convex_Simp",
         "EndogenousRest.compact_Simp",
@@ -4570,7 +4622,9 @@
         "EndogenousRest.exists_stationary_forward",
         "EndogenousRest.\u03c6c_cont",
         "EndogenousRest.\u03c6c_mono",
-        "EndogenousRest.two_rest_continuous"
+        "EndogenousRest.two_rest_continuous",
+        "EndogenousRest.witness_exists_rest",
+        "EndogenousRest.exists_rest_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4578,9 +4632,9 @@
       "stage": 366,
       "title": "INCOMPLETE_EXISTENCE",
       "source": "formal/IncompleteExistence.lean",
-      "source_sha256": "16af373d4e1417269d43d9af3418978f8c30cbdb136abe2d90912199d7bdf849",
+      "source_sha256": "36cb6570e0c279bebc54e92a6319d284945e457f86e40a5211715239511cd5ce",
       "audit_log": "evidence/axioms/IncompleteExistence.txt",
-      "audit_log_sha256": "e1d0968d357e1779ced20bbe832944b6d111a00f6e86ac3cd04a5d09a909b9f7",
+      "audit_log_sha256": "946c47e2400d8d19feb132ab90b67c53b0f26bf138d7785d56304414c61dda1e",
       "audited_declarations": [
         "IncompleteExistence.g_anti",
         "IncompleteExistence.optimal",
@@ -4592,7 +4646,9 @@
         "IncompleteExistence.tilted_mem",
         "IncompleteExistence.w_le_dem",
         "IncompleteExistence.dem_le_w",
-        "IncompleteExistence.exists_equilibrium"
+        "IncompleteExistence.exists_equilibrium",
+        "IncompleteExistence.witness_exists_equilibrium",
+        "IncompleteExistence.exists_equilibrium_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4600,9 +4656,9 @@
       "stage": 367,
       "title": "REST_CONVERGENCE",
       "source": "formal/RestConvergence.lean",
-      "source_sha256": "f123aed86d117c957cf54850ec07fe50881e185dcb04c8cdcdebf33226f25bd9",
+      "source_sha256": "d89f4c0e0d234ac887fbecd5fbe8ba5eef8ef55e23291e7457551cc1fe01f115",
       "audit_log": "evidence/axioms/RestConvergence.txt",
-      "audit_log_sha256": "ad97f64653341b32350984f3dc63829bf1f12793ffcf7c1d76d9a82cdd8f94a4",
+      "audit_log_sha256": "2c2a4ebbfab5e63298b0a68805e0610f46cb536c2aae420bdeaef0c572c41dd3",
       "audited_declarations": [
         "RestConvergence.iterate_rate",
         "RestConvergence.contraction_rest",
@@ -4611,7 +4667,9 @@
         "RestConvergence.isClosed_Simp",
         "RestConvergence.step_common",
         "RestConvergence.affR_maps",
-        "RestConvergence.common_patience_converges"
+        "RestConvergence.common_patience_converges",
+        "RestConvergence.witness_common_patience_converges",
+        "RestConvergence.common_patience_converges_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4619,9 +4677,9 @@
       "stage": 368,
       "title": "THRESHOLD_REST",
       "source": "formal/ThresholdRest.lean",
-      "source_sha256": "b7bbef8b98f77ab84f575568fa03d312677f7022ec2b60217aa0493fe174d510",
+      "source_sha256": "3fadaca3b5934ce57247c15011fac908a8537a26aaca1ae73bfdd888df6d0830",
       "audit_log": "evidence/axioms/ThresholdRest.txt",
-      "audit_log_sha256": "0d007f791b31b526cdc791ce1d2c0bbfac792e785b5c30a210703f072905629e",
+      "audit_log_sha256": "1a3bcdfe9332e790ae1df4b01cb9c23489e009d8348605254304465919fdd1a7",
       "audited_declarations": [
         "ThresholdRest.fixed_greatest",
         "ThresholdRest.fixed_least",
@@ -4631,7 +4689,9 @@
         "ThresholdRest.rest_floor",
         "ThresholdRest.exists_rest_threshold",
         "ThresholdRest.exists_rest_all_or_nothing",
-        "ThresholdRest.two_rest_threshold"
+        "ThresholdRest.two_rest_threshold",
+        "ThresholdRest.witness_exists_rest_threshold",
+        "ThresholdRest.exists_rest_threshold_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4639,9 +4699,9 @@
       "stage": 369,
       "title": "OLGMONEY",
       "source": "formal/OLGMoney.lean",
-      "source_sha256": "1477daf3a8f1a895d2e964c9425948953c7d5e59829c69c132f0b030b7e9fe1a",
+      "source_sha256": "55281e1b6567c22a8d4f2cea28e29a8d7ef48aa3656e481625a11b1293e445ac",
       "audit_log": "evidence/axioms/OLGMoney.txt",
-      "audit_log_sha256": "8c1c7d08e4020aac5231ea3007c6150a39adb83e1331e9d55204fea167de628c",
+      "audit_log_sha256": "12c8a59b30be6cf5fdb661ae4847e401a59acee0cc1ac7d146238d8cb4698196",
       "audited_declarations": [
         "OLGMoney.price_clears",
         "OLGMoney.price_return",
@@ -4653,7 +4713,9 @@
         "OLGMoney.euler_of_eq",
         "OLGMoney.exists_iff",
         "OLGMoney.mon_eq_unique",
-        "OLGMoney.welfare"
+        "OLGMoney.welfare",
+        "OLGMoney.witness_exists_iff",
+        "OLGMoney.exists_iff_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4661,9 +4723,9 @@
       "stage": 370,
       "title": "PATH_UNIQUENESS",
       "source": "formal/PathUniqueness.lean",
-      "source_sha256": "205425021172dcc4c41f92d99f96e31beed9fd19f30bbf477a8a88bdce6d5757",
+      "source_sha256": "746731bc1968c6d912b3abeb1f818d8bc2f9d97f0e98845270ea53670a26a450",
       "audit_log": "evidence/axioms/PathUniqueness.txt",
-      "audit_log_sha256": "7b128d9f1d18692b6927bc820256c743ae48bfe88546797780d29a4f63a8317a",
+      "audit_log_sha256": "903efec21ba2e652fcd7916108e285d47fbc920c7c8335e15c407077769534e9",
       "audited_declarations": [
         "PathUniqueness.qs_eq",
         "PathUniqueness.date_unique_common",
@@ -4671,7 +4733,9 @@
         "PathUniqueness.unique_log",
         "PathUniqueness.unique_common",
         "PathUniqueness.date_unique_path",
-        "PathUniqueness.unique_one_period"
+        "PathUniqueness.unique_one_period",
+        "PathUniqueness.witness_unique_one_period",
+        "PathUniqueness.unique_one_period_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4679,9 +4743,9 @@
       "stage": 371,
       "title": "MULTI_ASSET_GEI",
       "source": "formal/MultiAssetGEI.lean",
-      "source_sha256": "e80bdb2009003e2c22d681fdd1af8890c2f31175e5e177189c1e1d384d27793d",
+      "source_sha256": "3e9d7beefd71d4d01a639add9d5b8f907dfcfa406dc3263ab643e15e39a08b30",
       "audit_log": "evidence/axioms/MultiAssetGEI.txt",
-      "audit_log_sha256": "c8f39e13b4008871cb5701644e0659f3a38260f90752fce5e3e7d6b85cf1a771",
+      "audit_log_sha256": "a72089974d09dd0e483c46eb36b5ace449a0f84df14298bf1b3cdc124f5d1b89",
       "audited_declarations": [
         "MultiAssetGEI.concave_lt",
         "MultiAssetGEI.cost_mu",
@@ -4689,7 +4753,9 @@
         "MultiAssetGEI.unique_optimum",
         "MultiAssetGEI.euler_necessary",
         "MultiAssetGEI.state_prices",
-        "MultiAssetGEI.exists_equilibrium_common"
+        "MultiAssetGEI.exists_equilibrium_common",
+        "MultiAssetGEI.witness_exists_equilibrium_common",
+        "MultiAssetGEI.exists_equilibrium_common_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4722,9 +4788,9 @@
       "stage": 373,
       "title": "PATH_UNIQUENESS_HETERO",
       "source": "formal/PathUniquenessHetero.lean",
-      "source_sha256": "d4d695f03d9cfd46211cddea49d970f9c14e9c4804566c450517bde30125c7dd",
+      "source_sha256": "4bf7783e7e3e05c86a5f6364d72d65c13a747501e565e4cd10bfe636b016bae8",
       "audit_log": "evidence/axioms/PathUniquenessHetero.txt",
-      "audit_log_sha256": "ede2b079007b366073149426aaa7173fe7eea08c59930444ba66a936007caa2f",
+      "audit_log_sha256": "1f5a0b89ea86efd63c58507906485283f81504cdc0341719eb5e1114637ef60a",
       "audited_declarations": [
         "PathUniquenessHetero.I_lower",
         "PathUniquenessHetero.I_upper",
@@ -4734,7 +4800,9 @@
         "PathUniquenessHetero.reduced_unique",
         "PathUniquenessHetero.unique_two_period",
         "PathUniquenessHetero.band",
-        "PathUniquenessHetero.unique_two_period_band"
+        "PathUniquenessHetero.unique_two_period_band",
+        "PathUniquenessHetero.witness_unique_two_period_band",
+        "PathUniquenessHetero.unique_two_period_band_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4742,9 +4810,9 @@
       "stage": 374,
       "title": "CONTINUOUS_RATIONALISATION",
       "source": "formal/ContinuousRationalisation.lean",
-      "source_sha256": "144c0e2334874282ef97f22908729daa6e48618252b90abba9754ed23f5c1d01",
+      "source_sha256": "5438707fa8332ea52ed95f22ab3ed024e927af66c83cb9e8c0ebacd10ca2df29",
       "audit_log": "evidence/axioms/ContinuousRationalisation.txt",
-      "audit_log_sha256": "1fe49ce40ae34409750ee9f65406380912eda507dbdba4f40525101703419204",
+      "audit_log_sha256": "b0e8593f45848d37e179aad96b3b56dac2caf595c289d7ec9e4d72db8461b085",
       "audited_declarations": [
         "ContinuousRationalisation.decomp",
         "ContinuousRationalisation.Up_convex",
@@ -4756,7 +4824,9 @@
         "ContinuousRationalisation.quasiconcave",
         "ContinuousRationalisation.coord_ge",
         "ContinuousRationalisation.unique",
-        "ContinuousRationalisation.continuous_mantel_utility"
+        "ContinuousRationalisation.continuous_mantel_utility",
+        "ContinuousRationalisation.witness_continuous_mantel_utility",
+        "ContinuousRationalisation.continuous_mantel_utility_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4764,9 +4834,9 @@
       "stage": 375,
       "title": "MULTI_ASSET_HETERO",
       "source": "formal/MultiAssetHetero.lean",
-      "source_sha256": "877db6ac4440c5b0ed683cfe995cb4bf04d05ae29a19603b7b48f0c5c076485f",
+      "source_sha256": "f4dca21ab574f5edc7e9a5bf9a71089590bf9a8606f3d41450bc2810f603c770",
       "audit_log": "evidence/axioms/MultiAssetHetero.txt",
-      "audit_log_sha256": "1d4749b8d3e5d7eaa19b359b90ff1f496e85572d9cf27d73ba5acbed043d8907",
+      "audit_log_sha256": "2585cbdc5cc1a73f3adbc1f9366575eac897888a4b4c032b7695c2f8a1270788",
       "audited_declarations": [
         "MultiAssetHetero.F_lt",
         "MultiAssetHetero.root_exists",
@@ -4774,7 +4844,9 @@
         "MultiAssetHetero.walras",
         "MultiAssetHetero.exists_weights",
         "MultiAssetHetero.exists_ad_equilibrium",
-        "MultiAssetHetero.exists_equilibrium_complete"
+        "MultiAssetHetero.exists_equilibrium_complete",
+        "MultiAssetHetero.witness_exists_equilibrium_complete",
+        "MultiAssetHetero.exists_equilibrium_complete_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4782,9 +4854,9 @@
       "stage": 376,
       "title": "WEALTH_SAVING_CONTRACTION",
       "source": "formal/WealthSavingContraction.lean",
-      "source_sha256": "e099ff5c6d6c2f1bcad8ea158dd48233316ae8106480117e0d8c3854acbf6785",
+      "source_sha256": "ba77166945d16f9b7279905df46057e5566e9134fba79039455d99c16d3f9436",
       "audit_log": "evidence/axioms/WealthSavingContraction.txt",
-      "audit_log_sha256": "bd39d2e0873f2578b1aee06a5fbcfa9d0bcf3392c3bef7ba153d3777fed25ee4",
+      "audit_log_sha256": "b4e1d3d5251303626aa69f35c497fd4e82b43c66665a56e429beeb089fb6edfd",
       "audited_declarations": [
         "WealthSavingContraction.step_eq",
         "WealthSavingContraction.post_lip",
@@ -4793,7 +4865,9 @@
         "WealthSavingContraction.wealth_saving_contraction",
         "WealthSavingContraction.example_converges",
         "WealthSavingContraction.no_contraction_of_two_rest",
-        "WealthSavingContraction.stage365_rule_fails"
+        "WealthSavingContraction.stage365_rule_fails",
+        "WealthSavingContraction.witness_wealth_saving_contraction",
+        "WealthSavingContraction.wealth_saving_contraction_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4801,9 +4875,9 @@
       "stage": 377,
       "title": "ENDOGENOUS_MONEY",
       "source": "formal/EndogenousMoney.lean",
-      "source_sha256": "d29713e4253c3851f504eef3f689cd16f04958d1cc379376b75635d38b94e7ee",
+      "source_sha256": "705fb72200eebbd3c55b5b422b01e2db4e2cdcdba948bdc69c0359b816155eec",
       "audit_log": "evidence/axioms/EndogenousMoney.txt",
-      "audit_log_sha256": "bb994402a7efd46bfba818ad0b89f9c2d23d291a63fb9ed735fdddbbc0353519",
+      "audit_log_sha256": "a1086150a0d3b2386b58367c5af33f3f1040e9243a6192782b609d996ce2d983",
       "audited_declarations": [
         "EndogenousMoney.young_balances",
         "EndogenousMoney.price_return",
@@ -4816,7 +4890,9 @@
         "EndogenousMoney.balances_anti",
         "EndogenousMoney.golden_rule",
         "EndogenousMoney.feedback_exists",
-        "EndogenousMoney.feedback_unique"
+        "EndogenousMoney.feedback_unique",
+        "EndogenousMoney.witness_feedback_exists",
+        "EndogenousMoney.feedback_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4824,9 +4900,9 @@
       "stage": 378,
       "title": "PATH_UNIQUENESS_N",
       "source": "formal/PathUniquenessN.lean",
-      "source_sha256": "dc15ec1b2a2fbae4707ae2c0a50ccaae1f6dbde62a899fad0e87db821179c596",
+      "source_sha256": "ea5b1c188255b577f712efccbf5f2e6bcfbdd9f0528316947ed896d23c3117df",
       "audit_log": "evidence/axioms/PathUniquenessN.txt",
-      "audit_log_sha256": "7244b32e0a3d43e4a4b8e782d4e060311f7c308beb09857e37479188da047d5d",
+      "audit_log_sha256": "84652debb216a989f30fa6f43b3d4bf02acd67d0baa6b0e66b0be957369b915a",
       "audited_declarations": [
         "PathUniquenessN.F_ratio",
         "PathUniquenessN.rpow_ratio",
@@ -4838,7 +4914,9 @@
         "PathUniquenessN.propagate",
         "PathUniquenessN.unique_N",
         "PathUniquenessN.unique_N_band",
-        "PathUniquenessN.unique_three_period"
+        "PathUniquenessN.unique_three_period",
+        "PathUniquenessN.witness_unique_N_band",
+        "PathUniquenessN.unique_N_band_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4846,9 +4924,9 @@
       "stage": 379,
       "title": "CONTINUOUS_UTILITY",
       "source": "formal/ContinuousUtility.lean",
-      "source_sha256": "7aa5cb0269df506d3271789dba7c84d7266729e2bb0c59ff4e9601a9409058e7",
+      "source_sha256": "5c43c3de66ced0051397297338931e03547c8ff8e5e1ef739670cab7167e976f",
       "audit_log": "evidence/axioms/ContinuousUtility.txt",
-      "audit_log_sha256": "8a4e8ae078b04f8fb0224ffed396e15e9e201ce5710029b3ae0438eb246acf8b",
+      "audit_log_sha256": "4a454f6919cafd5624a7129453a3df337445812ff27529372fe89ee222d5c89d",
       "audited_declarations": [
         "ContinuousUtility.decomp",
         "ContinuousUtility.W_convex",
@@ -4863,7 +4941,9 @@
         "ContinuousUtility.coord_ge2",
         "ContinuousUtility.unique2",
         "ContinuousUtility.continuous_mantel_utility",
-        "ContinuousUtility.continuous_mantel_endowments"
+        "ContinuousUtility.continuous_mantel_endowments",
+        "ContinuousUtility.witness_continuous_mantel_utility",
+        "ContinuousUtility.continuous_mantel_utility_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4871,9 +4951,9 @@
       "stage": 380,
       "title": "INCOMPLETE_MULTI_ASSET",
       "source": "formal/IncompleteMultiAsset.lean",
-      "source_sha256": "579a1bfd02d97274208f2414ec579aa388e3112f1884fc2bc04bdf8a301ec9f9",
+      "source_sha256": "1f2cbd9ebcd3e5d5d4839398c837d5831a68811cfdc3452e834eac8a4752a111",
       "audit_log": "evidence/axioms/IncompleteMultiAsset.txt",
-      "audit_log_sha256": "3d7d3cf4e2cf5e9a9bdd274810e7e08aeca4961c61ce4d6fbb8ce03515df36c8",
+      "audit_log_sha256": "c2e0bac4848731dcecd4fbf9490e5fbf1843bd403a388d269875a78d31b23c0a",
       "audited_declarations": [
         "IncompleteMultiAsset.concave_lt",
         "IncompleteMultiAsset.mid_strict",
@@ -4884,7 +4964,9 @@
         "IncompleteMultiAsset.exists_optimum",
         "IncompleteMultiAsset.optimum_payoff_unique",
         "IncompleteMultiAsset.portfolio_unique",
-        "IncompleteMultiAsset.exists_unique_optimum"
+        "IncompleteMultiAsset.exists_unique_optimum",
+        "IncompleteMultiAsset.witness_exists_optimum",
+        "IncompleteMultiAsset.exists_optimum_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4892,9 +4974,9 @@
       "stage": 381,
       "title": "MONEY_TRANSITION",
       "source": "formal/MoneyTransition.lean",
-      "source_sha256": "c13fcc189319b561718862ca868ad467c8209dcf84ce6668e8151d61026d216c",
+      "source_sha256": "771b362cb9c01f11d4ef798768cfac5a9595a4605abdf77c8c7435f9c942c4b0",
       "audit_log": "evidence/axioms/MoneyTransition.txt",
-      "audit_log_sha256": "d5675c142b0cccd62199fc0227fe024b96bd78869e9c0c54876e4252af747060",
+      "audit_log_sha256": "e75782fa2045fbc03d765fb28ebb6341a33bba5c517cb341941e352ab9d90a45",
       "audited_declarations": [
         "MoneyTransition.Bv_strictMono",
         "MoneyTransition.path_euler",
@@ -4909,7 +4991,9 @@
         "MoneyTransition.no_path_above",
         "MoneyTransition.path_classify",
         "MoneyTransition.path_exists",
-        "MoneyTransition.next_mono_mu"
+        "MoneyTransition.next_mono_mu",
+        "MoneyTransition.witness_path_exists",
+        "MoneyTransition.path_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4917,9 +5001,9 @@
       "stage": 382,
       "title": "INCOMPLETE_MARKETS_EXISTENCE",
       "source": "formal/IncompleteMarketsExistence.lean",
-      "source_sha256": "6daf6e3040a05d15bf260ba524de883fcb03913cbde5b08c342b3e0c98283d7b",
+      "source_sha256": "b613774303b520c23777a9aba3a324db3f2e69e0d8314a4e9c3d807d49714c2d",
       "audit_log": "evidence/axioms/IncompleteMarketsExistence.txt",
-      "audit_log_sha256": "9d01d3729c7dd3032b0a8a0b68bb639138b2d3b99f31df4b4e57f393a89120ed",
+      "audit_log_sha256": "6b6f7719eb249ada7c9752a3ea6c2ef7fe9ed9d1867776507ca6fc9408152c03",
       "audited_declarations": [
         "IncompleteMarketsExistence.exists_optimum",
         "IncompleteMarketsExistence.optimum_payoff_unique",
@@ -4933,7 +5017,9 @@
         "IncompleteMarketsExistence.budget_binds",
         "IncompleteMarketsExistence.walras",
         "IncompleteMarketsExistence.equilibrium_of_payoff_clearing",
-        "IncompleteMarketsExistence.equilibrium_of_zero_excess"
+        "IncompleteMarketsExistence.equilibrium_of_zero_excess",
+        "IncompleteMarketsExistence.witness_dem_continuousAt",
+        "IncompleteMarketsExistence.dem_continuousAt_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4941,9 +5027,9 @@
       "stage": 383,
       "title": "PATH_UNIQUENESS_GS",
       "source": "formal/PathUniquenessGS.lean",
-      "source_sha256": "50c6584bab3ee35b99e95b26fabf1d309f6b807dcf27934202fa3b343f7d86fd",
+      "source_sha256": "f5471dabc785111a9d3bffbcbc0024fd8f5228375571d7afadd9cf7f9f15e12a",
       "audit_log": "evidence/axioms/PathUniquenessGS.txt",
-      "audit_log_sha256": "92622ddbbacb032a69ae15dbd7c075c2974d78dccf53cd101e27416c86805868",
+      "audit_log_sha256": "1a6b7ecb50e2d4a0b31e80a554988a3a4c776b03de05f4fe42e90f67c7776dc2",
       "audited_declarations": [
         "PathUniquenessGS.ex_nonneg",
         "PathUniquenessGS.F_mono",
@@ -4952,7 +5038,9 @@
         "PathUniquenessGS.date_eq",
         "PathUniquenessGS.ordered_unique",
         "PathUniquenessGS.no_higher_path",
-        "PathUniquenessGS.unique_log"
+        "PathUniquenessGS.unique_log",
+        "PathUniquenessGS.witness_ordered_unique",
+        "PathUniquenessGS.ordered_unique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4960,9 +5048,9 @@
       "stage": 384,
       "title": "MONEY_DYNAMICS",
       "source": "formal/MoneyDynamics.lean",
-      "source_sha256": "1d39060e743920a25f921d2b2b1912b3b888b99bfacaffb466ab4441e75bb7f0",
+      "source_sha256": "e43c32867caa3ba7f2da78d03b9bc86663354e3c6867f884efcb9fa5e194d29c",
       "audit_log": "evidence/axioms/MoneyDynamics.txt",
-      "audit_log_sha256": "5481ff2510290a1e5994984aad6cd515f16446880d93667ee33b23cf258e5eb3",
+      "audit_log_sha256": "b2942ba2a2371c5d69cabdd91d2348cc95a54fdbdf61b0e1285f249b4d619860",
       "audited_declarations": [
         "MoneyDynamics.Bv_unbounded",
         "MoneyDynamics.fwd_existsUnique",
@@ -4993,7 +5081,9 @@
         "MoneyDynamics.back_existsUnique",
         "MoneyDynamics.Bv_two_example",
         "MoneyDynamics.fwd_multivalued",
-        "MoneyDynamics.cycle_path"
+        "MoneyDynamics.cycle_path",
+        "MoneyDynamics.witness_fwd_existsUnique",
+        "MoneyDynamics.fwd_existsUnique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5001,9 +5091,9 @@
       "stage": 385,
       "title": "MONEY_CYCLES",
       "source": "formal/MoneyCycles.lean",
-      "source_sha256": "a80267c953a00c44cd4075934b3358c50da9e209a44ff40b310624d78141a8dd",
+      "source_sha256": "b1267d215ba898d9eddcbf449a55e81234013912dda038ca48c55ca2663f75ba",
       "audit_log": "evidence/axioms/MoneyCycles.txt",
-      "audit_log_sha256": "e650eaacd484dfba2f497f2f02d81bc8b1ec07601ae228f80c8a4dd129e9a885",
+      "audit_log_sha256": "470ff6606c4db07a4ba601148d75f1693364f0d58125968b047b7a79515d0388",
       "audited_declarations": [
         "MoneyCycles.stat_unique",
         "MoneyCycles.Ai_continuousAt",
@@ -5013,7 +5103,9 @@
         "MoneyCycles.pos_right_of_deriv",
         "MoneyCycles.two_cycle_exists",
         "MoneyCycles.example_stat",
-        "MoneyCycles.example_cycle"
+        "MoneyCycles.example_cycle",
+        "MoneyCycles.witness_two_cycle_exists",
+        "MoneyCycles.two_cycle_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5021,9 +5113,9 @@
       "stage": 386,
       "title": "INCOMPLETE_NEGISHI",
       "source": "formal/IncompleteNegishi.lean",
-      "source_sha256": "71974c39fc4b3c99e1487e0ea6e7741731fb62a0a460aba913b34ac6df9735fc",
+      "source_sha256": "0509ac98a71bd760181d36a0e27c016a7d20a4343b3c7a652144f14ffa9dfadb",
       "audit_log": "evidence/axioms/IncompleteNegishi.txt",
-      "audit_log_sha256": "9ff7a6030fa68f6fe55a33da898b95e8d878d3d99ae8f0705c584276c8723cb2",
+      "audit_log_sha256": "0eaf11951c95211d518e83cd2a16747b5775e37f84f776eadcd2a99d9d6afb38",
       "audited_declarations": [
         "IncompleteNegishi.planner_foc",
         "IncompleteNegishi.common_projection",
@@ -5035,7 +5127,9 @@
         "IncompleteNegishi.plan_floor",
         "IncompleteNegishi.planner_continuous",
         "IncompleteNegishi.small_weight",
-        "IncompleteNegishi.exists_equilibrium_incomplete"
+        "IncompleteNegishi.exists_equilibrium_incomplete",
+        "IncompleteNegishi.witness_exists_equilibrium_incomplete",
+        "IncompleteNegishi.exists_equilibrium_incomplete_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5043,16 +5137,18 @@
       "stage": 387,
       "title": "PATH_UNIQUENESS_H2",
       "source": "formal/PathUniquenessH2.lean",
-      "source_sha256": "338b57178ab3a8b1368de21ef8a3fdba5fba049e132ce9e3a21969209341bcbc",
+      "source_sha256": "9e589d1750c991630bdc20f4ff94d59f5c33367cec077ce9293c79b93dffdeeb",
       "audit_log": "evidence/axioms/PathUniquenessH2.txt",
-      "audit_log_sha256": "c65ffa2b40e68e31b0453d02c05265d2697a9f437a9d881d38312fa7d08dcfe3",
+      "audit_log_sha256": "0ad14866eb18e5265ac6ceaf961239e259afd49328697394a74a4f9ed5ed9300",
       "audited_declarations": [
         "PathUniquenessH2.slope_pos",
         "PathUniquenessH2.curve_deriv",
         "PathUniquenessH2.curve_exists",
         "PathUniquenessH2.resid_strictMono",
         "PathUniquenessH2.eq_facts",
-        "PathUniquenessH2.unique_h2"
+        "PathUniquenessH2.unique_h2",
+        "PathUniquenessH2.witness_unique_h2",
+        "PathUniquenessH2.unique_h2_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5060,9 +5156,9 @@
       "stage": 388,
       "title": "TWO_DATE_INCOMPLETE",
       "source": "formal/TwoDateIncomplete.lean",
-      "source_sha256": "6ba6fde1e64766d5d289fef5388b9bbd1784032fe048ef7f8c6c5b4af2697b8b",
+      "source_sha256": "8aeab4fa51961261f9982d907802f95372916c674417690b0a75c102ddf2d658",
       "audit_log": "evidence/axioms/TwoDateIncomplete.txt",
-      "audit_log_sha256": "0b4f2748ef3fd52dd1fdb0ff08d4927fa1a859501c1461c22edfc8369b9484d2",
+      "audit_log_sha256": "a3e30e0233faa3223a31729d1deda510c68cb5911cc90848891718ea5016ae89",
       "audited_declarations": [
         "TwoDateIncomplete.planner_foc",
         "TwoDateIncomplete.common_projection",
@@ -5079,7 +5175,9 @@
         "TwoDateIncomplete.pay_dA_some",
         "TwoDateIncomplete.EU_dA",
         "TwoDateIncomplete.cost_dA",
-        "TwoDateIncomplete.exists_equilibrium_two_date"
+        "TwoDateIncomplete.exists_equilibrium_two_date",
+        "TwoDateIncomplete.witness_exists_equilibrium_two_date",
+        "TwoDateIncomplete.exists_equilibrium_two_date_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5087,9 +5185,9 @@
       "stage": 389,
       "title": "PATH_UNIQUENESS_NO_ISSUANCE",
       "source": "formal/PathUniquenessNoIssuance.lean",
-      "source_sha256": "666998afccd9fb3a81c6f7f52cc8b2432803c1fc78cc97fc325b2f07ddf1f1e9",
+      "source_sha256": "9ecc641a3ed3ba375bb452db6e39dd580e599279cbf55ae37700b87d791f29f5",
       "audit_log": "evidence/axioms/PathUniquenessNoIssuance.txt",
-      "audit_log_sha256": "d584e3bb5922c8d1fd823961a7ef4f8df27ff534b642d0c58a880b587e001b55",
+      "audit_log_sha256": "5059089764f04174ba3005a18a59f37eb82f0f613ab173f3851130db0f86c303",
       "audited_declarations": [
         "PathUniquenessNoIssuance.unique_fix",
         "PathUniquenessNoIssuance.unique_fix_common",
@@ -5099,6 +5197,8 @@
         "PathUniquenessNoIssuance.eq_to_fix",
         "PathUniquenessNoIssuance.from_rho",
         "PathUniquenessNoIssuance.unique_noissuance",
+        "PathUniquenessNoIssuance.witness_unique_noissuance",
+        "PathUniquenessNoIssuance.unique_noissuance_NEGATIVE",
         "PathUniquenessNoIssuance.unique_noissuance_common"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -5107,9 +5207,9 @@
       "stage": 390,
       "title": "CONSUMPTION_FLOOR",
       "source": "formal/ConsumptionFloor.lean",
-      "source_sha256": "c63563b8e05aa995d37d5adb0dba8fab5c5eb7ac167fdcc589178082e7a9c812",
+      "source_sha256": "42b3678d50acca3cfc91fef7992751f6ccd8abc31da54dc1a11f0dc6edaa60c6",
       "audit_log": "evidence/axioms/ConsumptionFloor.txt",
-      "audit_log_sha256": "5694ea6a4af439449f96a79bdd534c66dcbfeff960aef7116ccabeed67eb1df4",
+      "audit_log_sha256": "579cfe61772c9f27df84742164fff7c32dde52510e1cfd4142f75cf6c4bcb351",
       "audited_declarations": [
         "ConsumptionFloor.floor",
         "ConsumptionFloor.marg_le",
@@ -5150,7 +5250,9 @@
         "ConsumptionFloor.pay_of_inv",
         "ConsumptionFloor.traded_pos",
         "ConsumptionFloor.equilibrium_exists",
-        "ConsumptionFloor.example_two_period"
+        "ConsumptionFloor.example_two_period",
+        "ConsumptionFloor.witness_equilibrium_exists",
+        "ConsumptionFloor.equilibrium_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5158,9 +5260,9 @@
       "stage": 391,
       "title": "STRICT_RATIONALISATION",
       "source": "formal/StrictRationalisation.lean",
-      "source_sha256": "e6a5bd9e4ab8bbac0940ff7e4482f5328519be7de3e836534539074cd06fefd0",
+      "source_sha256": "7c516887f58b4c2590890e007191a93a48106cc37dce53bf0ba4a0ba6cef2bc0",
       "audit_log": "evidence/axioms/StrictRationalisation.txt",
-      "audit_log_sha256": "01024bde17e12c9f9d4ae56a7413fa8a7ff0bb7d042777100fe7c3c5f1d5b6ee",
+      "audit_log_sha256": "f35c7ccee0ccbbfb6cde43b548b14e3123abf271dddfb628713892705a240edb",
       "audited_declarations": [
         "StrictRationalisation.attain",
         "StrictRationalisation.u_at",
@@ -5177,7 +5279,9 @@
         "StrictRationalisation.psi_cont",
         "StrictRationalisation.exists_L",
         "StrictRationalisation.exists_phi",
-        "StrictRationalisation.strict_rationalisation"
+        "StrictRationalisation.strict_rationalisation",
+        "StrictRationalisation.witness_strict_rationalisation",
+        "StrictRationalisation.strict_rationalisation_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5185,9 +5289,9 @@
       "stage": 392,
       "title": "PATH_UNIQUENESS_ISSUANCE_COMMON",
       "source": "formal/PathUniquenessIssuanceCommon.lean",
-      "source_sha256": "9bb6f9765930d000d3b5d6b6967fb5a85a7ec3c42823e37987669fd1bd2aea4a",
+      "source_sha256": "e56e84d29bb63a4fdfa973cb7e4bffc8b2952df6ed02572a4c90bdfa1162ae75",
       "audit_log": "evidence/axioms/PathUniquenessIssuanceCommon.txt",
-      "audit_log_sha256": "7e80b18d329b8af3f92450864b5169d2e81ab2606283b07fc6327a8d2e0b2382",
+      "audit_log_sha256": "aadddc6d7a26373dc2791b10707ae4399adc38346e82bf658360a3542627f034",
       "audited_declarations": [
         "PathUniquenessIssuanceCommon.unique_fixC",
         "PathUniquenessIssuanceCommon.sum_T",
@@ -5195,7 +5299,9 @@
         "PathUniquenessIssuanceCommon.Xf_pos",
         "PathUniquenessIssuanceCommon.eq_to_fixC",
         "PathUniquenessIssuanceCommon.from_rhoG",
-        "PathUniquenessIssuanceCommon.unique_issuance_common"
+        "PathUniquenessIssuanceCommon.unique_issuance_common",
+        "PathUniquenessIssuanceCommon.witness_unique_issuance_common",
+        "PathUniquenessIssuanceCommon.unique_issuance_common_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5203,15 +5309,17 @@
       "stage": 393,
       "title": "PATH_UNIQUENESS_SPREAD",
       "source": "formal/PathUniquenessSpread.lean",
-      "source_sha256": "55924d8dd3bb9675452fef0dcbb406e20f5093584d3d035f80b12a145ef0ba42",
+      "source_sha256": "cfb06baec82840b7e6f6d7f887aefe877eac9ce17bbaa8a6b97ca983119b5beb",
       "audit_log": "evidence/axioms/PathUniquenessSpread.txt",
-      "audit_log_sha256": "c1ce87b958fdd3ff4b39b177315cd216095f722be469577ba26c07675cecbc99",
+      "audit_log_sha256": "a2e9e14d925590c16b3fb15ef334df58759aadb0ec89ee49810135f1dbd0d231",
       "audited_declarations": [
         "PathUniquenessSpread.two_weight",
         "PathUniquenessSpread.klog",
         "PathUniquenessSpread.unique_fixB",
         "PathUniquenessSpread.pow_ratio",
-        "PathUniquenessSpread.unique_noissuance_spread"
+        "PathUniquenessSpread.unique_noissuance_spread",
+        "PathUniquenessSpread.witness_unique_noissuance_spread",
+        "PathUniquenessSpread.unique_noissuance_spread_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5219,15 +5327,17 @@
       "stage": 394,
       "title": "PATH_UNIQUENESS_SHARP",
       "source": "formal/PathUniquenessSharp.lean",
-      "source_sha256": "bdd25187e6f17bde8a511755c14818c15979d1af25834d13a48a5f7416e8266e",
+      "source_sha256": "aeb2c42b1c2755567c00d501b8b3603610bf83b2e57a5d25cbb0f1b8d9d5c691",
       "audit_log": "evidence/axioms/PathUniquenessSharp.txt",
-      "audit_log_sha256": "1177a4d76feb234846cc49e2d4937f2935540a26c6c703c89f4980342602ef13",
+      "audit_log_sha256": "e20d2bc03474f3cfc14effd6982436e74081e327e49edba3599eb2f5c2e7ffad",
       "audited_declarations": [
         "PathUniquenessSharp.one_d",
         "PathUniquenessSharp.one_dU",
         "PathUniquenessSharp.two_weight_sharp",
         "PathUniquenessSharp.unique_fixS",
-        "PathUniquenessSharp.unique_noissuance_sharp"
+        "PathUniquenessSharp.unique_noissuance_sharp",
+        "PathUniquenessSharp.witness_unique_noissuance_sharp",
+        "PathUniquenessSharp.unique_noissuance_sharp_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5235,9 +5345,9 @@
       "stage": 395,
       "title": "STRICT_POTENTIALS",
       "source": "formal/StrictPotentials.lean",
-      "source_sha256": "2af91b89076cecb3f4730fd4b8f76267707b4f0d7005fb2688a8516ab461f3cb",
+      "source_sha256": "32d5cfe69c40d38f0a5cd4a12a1377a8ff6b341b74b00c4a75d56480cf7edd87",
       "audit_log": "evidence/axioms/StrictPotentials.txt",
-      "audit_log_sha256": "140cbbd7fe2493d80d33496f8b16fbf05762c6be78a94e5c3112b0befa5a5371",
+      "audit_log_sha256": "bf6381c96f3661fa03acbf6cfcf342f6a058c240884d4103873df119c548cfaf",
       "audited_declarations": [
         "StrictPotentials.F_strictAnti",
         "StrictPotentials.perturb_strict",
@@ -5245,7 +5355,9 @@
         "StrictPotentials.cap_compact",
         "StrictPotentials.cont_of_strictConcave",
         "StrictPotentials.strict_debreu_consumer",
-        "StrictPotentials.strict_debreu_assembly"
+        "StrictPotentials.strict_debreu_assembly",
+        "StrictPotentials.witness_strict_debreu_assembly",
+        "StrictPotentials.strict_debreu_assembly_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5253,9 +5365,9 @@
       "stage": 396,
       "title": "PATH_UNIQUENESS_TWO_CLASS",
       "source": "formal/PathUniquenessTwoClass.lean",
-      "source_sha256": "776444d56487418ac2b1a3931a527a7d3e18b1770dbbebd1bf576da2a98f222c",
+      "source_sha256": "e76115370cf191a4f0d55f3d655eaddb07429336026f5b7abcb0300bbd0f3c2d",
       "audit_log": "evidence/axioms/PathUniquenessTwoClass.txt",
-      "audit_log_sha256": "5735977a11a5c0784524899828170e8ac261f161a20d2786eacb72eb5ba10ae4",
+      "audit_log_sha256": "daf9126736680498e41cde3c5cdbfb637588e7a3bcbb8a85f3956b21ff35e8fc",
       "audited_declarations": [
         "PathUniquenessTwoClass.back_nonneg",
         "PathUniquenessTwoClass.dc_prop",
@@ -5264,7 +5376,9 @@
         "PathUniquenessTwoClass.core",
         "PathUniquenessTwoClass.key",
         "PathUniquenessTwoClass.unique_fix_two",
-        "PathUniquenessTwoClass.unique_noissuance_two"
+        "PathUniquenessTwoClass.unique_noissuance_two",
+        "PathUniquenessTwoClass.witness_unique_noissuance_two",
+        "PathUniquenessTwoClass.unique_noissuance_two_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5305,11 +5419,13 @@
       "stage": 398,
       "title": "LINEAR_NONDEGENERATE",
       "source": "formal/LinearNondegenerate.lean",
-      "source_sha256": "2d39d96817743a89e8027b34ccbb59f0d84fef1f97e809a58e7e4667e6f566bb",
+      "source_sha256": "f7a5bfd8fe00f6109aa8774085b18c115d8fae0ee835e74d3a2667a3b6af8837",
       "audit_log": "evidence/axioms/LinearNondegenerate.txt",
-      "audit_log_sha256": "6af17c97193e1d353c1b00c0190dd3cacd90818953f4189d1947cf62fca545f3",
+      "audit_log_sha256": "57fac342f44682d25d98836da8c87e94dcbc894d72ddeddbf3681d9c9329a000",
       "audited_declarations": [
-        "LinearNondegenerate.lin_kernel_zero"
+        "LinearNondegenerate.lin_kernel_zero",
+        "LinearNondegenerate.witness_lin_kernel_zero",
+        "LinearNondegenerate.lin_kernel_zero_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5317,15 +5433,17 @@
       "stage": 399,
       "title": "CYCLE_HANDOFF",
       "source": "formal/CycleHandoff.lean",
-      "source_sha256": "db282ac1a2d54f4400877707424116f4bfcf5d270c3787fbf87db49e6e133e71",
+      "source_sha256": "450fb7cc03500fde056375a1028f47ce28196b47039b0431a665cf7c7c7ad119",
       "audit_log": "evidence/axioms/CycleHandoff.txt",
-      "audit_log_sha256": "68781519c1df3e888c6e689f726da294d7f4c6b137b5736b9613c3d072f30cf3",
+      "audit_log_sha256": "4301887afc8dee660b8b2542aba049e6f3d9d93d996e0516631e1d68ce7347bb",
       "audited_declarations": [
         "CycleHandoff.resources_pos",
         "CycleHandoff.resources_nonpos_of_large_loss",
         "CycleHandoff.unitLoss_eq_zero",
         "CycleHandoff.cycle_continues",
-        "CycleHandoff.formation_then_continuation"
+        "CycleHandoff.formation_then_continuation",
+        "CycleHandoff.witness_formation_then_continuation",
+        "CycleHandoff.formation_then_continuation_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5333,13 +5451,15 @@
       "stage": 400,
       "title": "CYCLE_ITERATE",
       "source": "formal/CycleIterate.lean",
-      "source_sha256": "93bf7a5a51528b2b6b5592cc228f39b109f4fa77581b499a2c2d4c09cda90a5f",
+      "source_sha256": "d9212877201268ca6d88bcef0b66bc811e3fc9d77a6b8e735a22011fd76b87a2",
       "audit_log": "evidence/axioms/CycleIterate.txt",
-      "audit_log_sha256": "f941758ea5ffbb2d4368cbb4a03f4a6e0162efb4edd095f3f2a08a3c422741b6",
+      "audit_log_sha256": "d5cd930cb3db208c442d9a514635c39758d792b3be01c1b6c051776ba66fbd41",
       "audited_declarations": [
         "CycleIterate.next_admissible",
         "CycleIterate.perpetual_cycle",
-        "CycleIterate.formation_then_perpetual_cycle"
+        "CycleIterate.formation_then_perpetual_cycle",
+        "CycleIterate.witness_perpetual_cycle",
+        "CycleIterate.perpetual_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5347,9 +5467,9 @@
       "stage": 401,
       "title": "CYCLE_WATERFALL",
       "source": "formal/CycleWaterfall.lean",
-      "source_sha256": "ef4c01ae0e0ee36b85708f7541704d560bf75be4837008839ba6d44f402b4de0",
+      "source_sha256": "84b380764e5f0b13a26071a414401257df502d82911909827e0b3f2758849370",
       "audit_log": "evidence/axioms/CycleWaterfall.txt",
-      "audit_log_sha256": "f3956aef836f9945d4f426da622fc8175352e24a7157d225a94cb7cff1c9d130",
+      "audit_log_sha256": "8d9a5e6c68830f640332815af4013447de1285f161570b8600bfa9007934ca19",
       "audited_declarations": [
         "CycleWaterfall.loss_accounting",
         "CycleWaterfall.ownerLoss_nonneg",
@@ -5358,7 +5478,9 @@
         "CycleWaterfall.owner_loss_eq_unmet",
         "CycleWaterfall.net_nonneg",
         "CycleWaterfall.net_nonneg_of_funded",
-        "CycleWaterfall.waterfall_cycle"
+        "CycleWaterfall.waterfall_cycle",
+        "CycleWaterfall.witness_waterfall_cycle",
+        "CycleWaterfall.waterfall_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5366,9 +5488,9 @@
       "stage": 402,
       "title": "CYCLE_RESOLUTION",
       "source": "formal/CycleResolution.lean",
-      "source_sha256": "bbf3f4b4913b9695234f7418b6c9fad32173f3a01ee61fcea0de17f8d136f756",
+      "source_sha256": "52374bd5c43b635ba5b472891fb966b73a4e9189e6439d3fa141fa84beb40eae",
       "audit_log": "evidence/axioms/CycleResolution.txt",
-      "audit_log_sha256": "d5b02d62a09f541bcd6bdc5218f0ce7acc509d14e5aa5c1c7b50f5c4171b89e5",
+      "audit_log_sha256": "a3ae835901c031b4f5cf5e5c73c6d8030fcbf35b02fd8060a6b6e1bcaf3f432e",
       "audited_declarations": [
         "CycleResolution.limited_split",
         "CycleResolution.full_accounting",
@@ -5376,7 +5498,9 @@
         "CycleResolution.writeOff_eq_zero_iff",
         "CycleResolution.netLimited_nonneg",
         "CycleResolution.limited_liability_cycle",
-        "CycleResolution.unlimited_liability_can_stop"
+        "CycleResolution.unlimited_liability_can_stop",
+        "CycleResolution.witness_limited_liability_cycle",
+        "CycleResolution.limited_liability_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5384,15 +5508,17 @@
       "stage": 403,
       "title": "CYCLE_REINVEST",
       "source": "formal/CycleReinvest.lean",
-      "source_sha256": "3eb7020057ffc7f3042b9566447a837e64ef45daea8741f90652335b3e489322",
+      "source_sha256": "72542970acef01bcde02b79a160d79f1228123bb35e0c5f810fc37e9dfff884b",
       "audit_log": "evidence/axioms/CycleReinvest.txt",
-      "audit_log_sha256": "bd17e6357c0839dd3d12c1615efa5417d051938cdf49086783441f194f4e4b5c",
+      "audit_log_sha256": "37cabe5d0686d474369ac6c30a163e72b59e695c4fcfb1bd12a6ea3e03661abe",
       "audited_declarations": [
         "CycleReinvest.demand_mono_cash",
         "CycleReinvest.aggregate_mono_cash",
         "CycleReinvest.floorPrice_pos",
         "CycleReinvest.reinvestment_forms",
-        "CycleReinvest.cycle_reinvests"
+        "CycleReinvest.cycle_reinvests",
+        "CycleReinvest.witness_cycle_reinvests",
+        "CycleReinvest.cycle_reinvests_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5400,13 +5526,15 @@
       "stage": 404,
       "title": "INTEGRATED_CYCLE",
       "source": "formal/IntegratedCycle.lean",
-      "source_sha256": "4c21ef60a7b608f8de9ea57001d3560134bf987af9e6a9da884b25770cffb99c",
+      "source_sha256": "494cc814d31f2a79c35849d5fb04350e2f5467e1a0f1a578ffcc5146f0d224f1",
       "audit_log": "evidence/axioms/IntegratedCycle.txt",
-      "audit_log_sha256": "83064f5b7cea6f5a8ed7283a9d462b891acd05aea6dc1be78d4ea7da2a237c94",
+      "audit_log_sha256": "d49e8764113c69df8d7c2059fe10454b1b66981f98020d5dae1b70f6752dbbe6",
       "audited_declarations": [
         "IntegratedCycle.first_accounting",
         "IntegratedCycle.firstResources_pos",
-        "IntegratedCycle.integrated_cycle"
+        "IntegratedCycle.integrated_cycle",
+        "IntegratedCycle.witness_integrated_cycle",
+        "IntegratedCycle.integrated_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5414,14 +5542,16 @@
       "stage": 405,
       "title": "INTEGRATED_EXAMPLE",
       "source": "formal/IntegratedExample.lean",
-      "source_sha256": "717b8e496465c4d9b097ecaa0ae7096575a0d862101ae8c289f2ed1241d2ad50",
+      "source_sha256": "7f2bf565953f78f0dfb0bbd73075c4ef6d151d24c048a1da7f793066c5fc869f",
       "audit_log": "evidence/axioms/IntegratedExample.txt",
-      "audit_log_sha256": "98764527208c219627544d3b664121337e3d210f0c0b7be15eb642c2b8223e0c",
+      "audit_log_sha256": "d2cd906770ed39a6856d11d2ded9a9c9702ebbeff9d9702e2c2db12a5fa55ace",
       "audited_declarations": [
         "IntegratedExample.formation",
         "IntegratedExample.good_state_numbers",
         "IntegratedExample.bad_state_numbers",
-        "IntegratedExample.example_cycle"
+        "IntegratedExample.example_cycle",
+        "IntegratedExample.witness_integrated_cycle",
+        "IntegratedExample.integrated_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5429,9 +5559,9 @@
       "stage": 406,
       "title": "CYCLE_GOVERNANCE",
       "source": "formal/CycleGovernance.lean",
-      "source_sha256": "e120b3a9095670bc0f8e2d84e6edbe3fb1a9e0f33ff9146047f242d402430b5f",
+      "source_sha256": "2fc8e0edb4b10ac062cac9d1a1d099ce0edf64d0f7c5c8033f43b740dbdc858e",
       "audit_log": "evidence/axioms/CycleGovernance.txt",
-      "audit_log_sha256": "5d725c3ea461382acc91b613210cd54703ba120529d28580749d12922061eaeb",
+      "audit_log_sha256": "a056d407bb66b9687cbf76d1f3a1dd47bb4a4b52f0347631384f52703769aca6",
       "audited_declarations": [
         "CycleGovernance.share_sum",
         "CycleGovernance.share_voting_can_concentrate",
@@ -5440,7 +5570,9 @@
         "CycleGovernance.equalVote_sum",
         "CycleGovernance.issuance_dilutes",
         "CycleGovernance.issuance_dilutes_strict",
-        "CycleGovernance.cycle_shares"
+        "CycleGovernance.cycle_shares",
+        "CycleGovernance.witness_cycle_shares",
+        "CycleGovernance.cycle_shares_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5448,15 +5580,17 @@
       "stage": 407,
       "title": "CYCLE_PRODUCTION",
       "source": "formal/CycleProduction.lean",
-      "source_sha256": "d6dde613264aa862239e1281b940cd19f17a46c0f563dd15285376881cb2f577",
+      "source_sha256": "3db4511aad40ac6f9d95b627bf13d37858e32f6033497f5718bef7a67ef66143",
       "audit_log": "evidence/axioms/CycleProduction.txt",
-      "audit_log_sha256": "7d014ded3f4bb52bb6c8bc385e2bd5197730a760c162ccebe8d614239808dc7f",
+      "audit_log_sha256": "a957d7dbe1ce9b16393f15c861e854e79646066e46e611fda3ebc8cff51f1d39",
       "audited_declarations": [
         "CycleProduction.optimal_exists",
         "CycleProduction.law_of_supply",
         "CycleProduction.optimal_profit_nonneg",
         "CycleProduction.produced_nonneg",
-        "CycleProduction.production_cycle"
+        "CycleProduction.production_cycle",
+        "CycleProduction.witness_production_cycle",
+        "CycleProduction.production_cycle_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5464,14 +5598,16 @@
       "stage": 408,
       "title": "JOINT_PRODUCTION",
       "source": "formal/JointProduction.lean",
-      "source_sha256": "3a131091c9d40554f03267ae0a19c35db2fda2dacab0ca7d1ca4f39b71999eb6",
+      "source_sha256": "d38ec41794f0862c8949be60b2571a5349508dc02dce469213c5d58612233f6c",
       "audit_log": "evidence/axioms/JointProduction.txt",
-      "audit_log_sha256": "ae2032d9753602002f4d5947ba4b69fcde00b24547bbc421ced0a609408b50f1",
+      "audit_log_sha256": "492e4c068761519f58b977932dcd528ba550e250d8d29464dc09956b39ef1418",
       "audited_declarations": [
         "JointProduction.supply_optimal",
         "JointProduction.joint_exists",
         "JointProduction.discrete_menu_no_joint",
-        "JointProduction.joint_every_date"
+        "JointProduction.joint_every_date",
+        "JointProduction.witness_joint_exists",
+        "JointProduction.joint_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5479,15 +5615,17 @@
       "stage": 409,
       "title": "CANONICAL_STATE",
       "source": "formal/CanonicalState.lean",
-      "source_sha256": "1c48070dc2de5fb0f2e77e7d732cbb27d41013d5b5807d7e41a97974cd46e431",
+      "source_sha256": "b4bd7db23df4ac3a24c03e598a34dfff1e3702b22bfde19b5bccc38fbbcb4591",
       "audit_log": "evidence/axioms/CanonicalState.txt",
-      "audit_log_sha256": "f7e6f629603a3f210686dfd0d6a403fc92a1f1a793be454354b17fcd4cd1dc85",
+      "audit_log_sha256": "0eea40367baf14fe1b140a65fa829289d648502b2d228dd8f0b09950b47ca454",
       "audited_declarations": [
         "CanonicalState.step_equilibrium",
         "CanonicalState.step_accounting",
         "CanonicalState.shares_distribution",
         "CanonicalState.run_interface",
-        "CanonicalState.formation_run"
+        "CanonicalState.formation_run",
+        "CanonicalState.witness_run_interface",
+        "CanonicalState.shares_distribution_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5495,9 +5633,9 @@
       "stage": 410,
       "title": "CONTROLLED_PRODUCTION",
       "source": "formal/ControlledProduction.lean",
-      "source_sha256": "b7230770f2da8814ac0a4bd9c92b58e70e065af17b3c429df183ccee77c415af",
+      "source_sha256": "44b991f937b8dc4c3a12a15fc691b36bf7e7ebda09e72aed9747c286020b3f93",
       "audit_log": "evidence/axioms/ControlledProduction.txt",
-      "audit_log_sha256": "3ea22da896d80cf92eb5fd7544ec12924aad7ee6dc154b56cc9b57433af84227",
+      "audit_log_sha256": "df8a77f5af0fa6a359b9436f312c48b8980e2ea30597d9f301573a459cb9c567",
       "audited_declarations": [
         "ControlledProduction.chosen_exists",
         "ControlledProduction.unanimity",
@@ -5507,7 +5645,9 @@
         "ControlledProduction.equal_voting_chooses_zero",
         "ControlledProduction.minority_loses",
         "ControlledProduction.governed_cycle",
-        "ControlledProduction.governed_cycle_unanimous"
+        "ControlledProduction.governed_cycle_unanimous",
+        "ControlledProduction.witness_governed_cycle_unanimous",
+        "ControlledProduction.governed_cycle_unanimous_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5515,9 +5655,9 @@
       "stage": 411,
       "title": "PROTECTION_INCENTIVES",
       "source": "formal/ProtectionIncentives.lean",
-      "source_sha256": "5d20e1303e66f77992d9f467b20959327ca6e1a676379f63c7a8edf348819044",
+      "source_sha256": "afa2dc45955cd7ba129a5bad0874c2fd0f80a7d3ec1b18d2064414268ec9cf34",
       "audit_log": "evidence/axioms/ProtectionIncentives.txt",
-      "audit_log_sha256": "4e3e199ea77354ef51549ac810f23e61a71d59fc247d96d14691f45dc595477b",
+      "audit_log_sha256": "5e579fbe80f7d4a86a6cf1ec86529dfd0b97c5f11f0a026e85f4ce25cb2c18c0",
       "audited_declarations": [
         "ProtectionIncentives.full_coverage_moral_hazard",
         "ProtectionIncentives.effort_iff",
@@ -5527,7 +5667,9 @@
         "ProtectionIncentives.verified_effort_iff",
         "ProtectionIncentives.verified_full_first_best",
         "ProtectionIncentives.example_max_coverage",
-        "ProtectionIncentives.example_verified_full"
+        "ProtectionIncentives.example_verified_full",
+        "ProtectionIncentives.witness_ic_iff_le_max",
+        "ProtectionIncentives.ic_iff_le_max_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5535,15 +5677,17 @@
       "stage": 412,
       "title": "WRITE_OFF_INCIDENCE",
       "source": "formal/WriteOffIncidence.lean",
-      "source_sha256": "9df4232e32e46486d030979b613eca5fa5f1365b7766170d8a3e81cd6145bf50",
+      "source_sha256": "f42061d87aa48bb52ae38048ba6ab9d00cb43855c5b73fd1ed7fae68acca5d0e",
       "audit_log": "evidence/axioms/WriteOffIncidence.txt",
-      "audit_log_sha256": "2cab3e0fa19a894cc2777f9fcfa227293fc4509f2cbe17ae11b56c66fd44d98c",
+      "audit_log_sha256": "d962e9e52a931b68ef4d77ea70b3d24c8b4ed563f56771aac3cd00bb84974cc4",
       "audited_declarations": [
         "WriteOffIncidence.price_exists",
         "WriteOffIncidence.markup_eq_expected_writeOff",
         "WriteOffIncidence.rationing",
         "WriteOffIncidence.example_price",
-        "WriteOffIncidence.example_writeOff"
+        "WriteOffIncidence.example_writeOff",
+        "WriteOffIncidence.witness_price_exists",
+        "WriteOffIncidence.price_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5551,16 +5695,18 @@
       "stage": 413,
       "title": "DISPUTE_AUDIT",
       "source": "formal/DisputeAudit.lean",
-      "source_sha256": "e496bea917ddea3b5227e3869194efe52e96ea5e294a6b98bce485db2839b81c",
+      "source_sha256": "430efc902f2cc9bd01d4716d937bffddd98a64898261f2f310bb80c6c3c539f4",
       "audit_log": "evidence/axioms/DisputeAudit.txt",
-      "audit_log_sha256": "fc423ece6de87ca3d46c4120ec8bc0dde9c613293370f0069d0dbb230027485a",
+      "audit_log_sha256": "e6eb9dce2c89c1cb089961a6d96687058c7c14c86abd4032aff366e103a1ae68",
       "audited_declarations": [
         "DisputeAudit.conservation",
         "DisputeAudit.paid_le_funds",
         "DisputeAudit.paid_attested",
         "DisputeAudit.paid_disputed_upheld",
         "DisputeAudit.example_upheld_paid",
-        "DisputeAudit.example_reversed_never_paid"
+        "DisputeAudit.example_reversed_never_paid",
+        "DisputeAudit.witness_conservation",
+        "DisputeAudit.conservation_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5568,14 +5714,16 @@
       "stage": 414,
       "title": "MULTI_ISSUE_EQUILIBRIUM",
       "source": "formal/MultiIssueEquilibrium.lean",
-      "source_sha256": "558defae6fadbcd837b062e12bf8d3c71ef42d3cd97ceaba96bc88daca125543",
+      "source_sha256": "d6dbb368fdaee9d448e2c00e2ba463f8aec05f3d793744f13f0e17605f43e703",
       "audit_log": "evidence/axioms/MultiIssueEquilibrium.txt",
-      "audit_log_sha256": "b0f613a143e0eb1b4bb896d8c1fe791e68fdc274199db486f07b04cd39cedea3",
+      "audit_log_sha256": "e696e6fb08b7519f0db9cdcf3788369d4ef8172a0c413865a6e9bc326f0997ab",
       "audited_declarations": [
         "MultiIssueEquilibrium.zero_exists",
         "MultiIssueEquilibrium.multi_issue_exists",
         "MultiIssueEquilibrium.log_exists",
-        "MultiIssueEquilibrium.example_two_issues"
+        "MultiIssueEquilibrium.example_two_issues",
+        "MultiIssueEquilibrium.witness_log_exists",
+        "MultiIssueEquilibrium.log_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5583,14 +5731,16 @@
       "stage": 415,
       "title": "SECONDARY_JOINT",
       "source": "formal/SecondaryJoint.lean",
-      "source_sha256": "8a668dc45e29b3d28fddef4cf458224e381fa3fb39f5b81e6061b8015aa4217e",
+      "source_sha256": "bb7980e5f308a45500db9c9a16c1c8401e5104da1c43fdec58b795da17e806b7",
       "audit_log": "evidence/axioms/SecondaryJoint.txt",
-      "audit_log_sha256": "f8a7b7bd31c00dfd9222d49aebe7ac1930abfe90102ff3f652e35d239a016fba",
+      "audit_log_sha256": "14110982d6140bc0d99b7c9dcd947c3a8bf2cc8a1fd2f4d07ba4875fda598934",
       "audited_declarations": [
         "SecondaryJoint.general_exists",
         "SecondaryJoint.log_secondary_exists",
         "SecondaryJoint.no_seller_no_clearing",
-        "SecondaryJoint.example_joint"
+        "SecondaryJoint.example_joint",
+        "SecondaryJoint.witness_log_secondary_exists",
+        "SecondaryJoint.log_secondary_exists_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5598,9 +5748,9 @@
       "stage": 416,
       "title": "CREDITOR_PRIORITY",
       "source": "formal/CreditorPriority.lean",
-      "source_sha256": "ecdefb6781ba23f078ec63e4491dfa2b2d93346c89094e72da22c643bdd6e015",
+      "source_sha256": "94b5502e30a271336bc3415cc6719aaeb74dc4c9cc3c0d06ad220e12b6067916",
       "audit_log": "evidence/axioms/CreditorPriority.txt",
-      "audit_log_sha256": "c0caf1279b3674630825186c76fc979f1dbee11b34cdd51c198aa81ff48ae9b6",
+      "audit_log_sha256": "1599107125c512c0bd6e7be5425394a00abd15e6047b4b2347351acc57a293e7",
       "audited_declarations": [
         "CreditorPriority.total_paid",
         "CreditorPriority.absolute_priority",
@@ -5610,7 +5760,9 @@
         "CreditorPriority.markups",
         "CreditorPriority.example_senior",
         "CreditorPriority.example_junior",
-        "CreditorPriority.example_writeOffs"
+        "CreditorPriority.example_writeOffs",
+        "CreditorPriority.witness_both_funded",
+        "CreditorPriority.both_funded_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5618,9 +5770,9 @@
       "stage": 417,
       "title": "RISK_AVERSE_PROTECTION",
       "source": "formal/RiskAverseProtection.lean",
-      "source_sha256": "55fa555dd8b5adb8d10c7c66a1aeffe40c0712484d04d0d56c95ade0ceb2f7be",
+      "source_sha256": "671f9a4efa25d59f0d28a4e34572e1a4d6a1c1775622b618ab5ca9df44bd7eb9",
       "audit_log": "evidence/axioms/RiskAverseProtection.txt",
-      "audit_log_sha256": "76c09cb31e346d9ecb05acf8c5c8eaa020372536335412c03cc54d802c5c9fcc",
+      "audit_log_sha256": "5f7d13d2b1e940e988411c86f3271ddb2daba9cc109214f4d9317b9e0d37df86",
       "audited_declarations": [
         "RiskAverseProtection.gap",
         "RiskAverseProtection.optimal",
@@ -5629,7 +5781,9 @@
         "RiskAverseProtection.partial_if_loaded",
         "RiskAverseProtection.constrained_optimal",
         "RiskAverseProtection.example_star",
-        "RiskAverseProtection.example_cap_binds"
+        "RiskAverseProtection.example_cap_binds",
+        "RiskAverseProtection.witness_optimal",
+        "RiskAverseProtection.constrained_optimal_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5637,9 +5791,9 @@
       "stage": 418,
       "title": "ARBITER_INCENTIVES",
       "source": "formal/ArbiterIncentives.lean",
-      "source_sha256": "494fee0fda4ffe524d8452fb77264fa6db556f4ca4a6885758f55a526206fdeb",
+      "source_sha256": "6cc9af18e824b778952a1e7006130e3236475f67ac4ba11e7a2007f2779ff34c",
       "audit_log": "evidence/axioms/ArbiterIncentives.txt",
-      "audit_log_sha256": "2bcd84d645d244e2dbf64528cc9ab2781851ae29e96af8777f834cabe4340842",
+      "audit_log_sha256": "c32dd43dec535972483df517acb4a650175b6a9c72301ff5fd5ed6bf9ca5804e",
       "audited_declarations": [
         "ArbiterIncentives.flat_fee_corruptible",
         "ArbiterIncentives.honest_iff",
@@ -5649,7 +5803,9 @@
         "ArbiterIncentives.minAudit_least",
         "ArbiterIncentives.stake_audit_tradeoff",
         "ArbiterIncentives.example_audit",
-        "ArbiterIncentives.example_double"
+        "ArbiterIncentives.example_double",
+        "ArbiterIncentives.witness_minAudit_deters",
+        "ArbiterIncentives.minAudit_deters_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5657,9 +5813,9 @@
       "stage": 419,
       "title": "PRIORITY_WATERFALL",
       "source": "formal/PriorityWaterfall.lean",
-      "source_sha256": "a8270327f4fa7e826b823d7a137dd2905c0c964d5db016345f56cc2f11224672",
+      "source_sha256": "b84d62e2f0c81d6477aa0eb257a8ff2b3108f4f5943db2ca06dc75b3558d0719",
       "audit_log": "evidence/axioms/PriorityWaterfall.txt",
-      "audit_log_sha256": "b5bc1ceeed3897e40b91c32f2ece6b4b81f6de372136323d22387f0abc00891e",
+      "audit_log_sha256": "67e62a9320edf0cb65aa2a9e1eb69c3bf95f6dc62e7079d8bdd327ddebba8a8e",
       "audited_declarations": [
         "PriorityWaterfall.total_priority",
         "PriorityWaterfall.pay_nonneg",
@@ -5668,7 +5824,9 @@
         "PriorityWaterfall.total_prorata",
         "PriorityWaterfall.same_total",
         "PriorityWaterfall.example_priority",
-        "PriorityWaterfall.example_prorata"
+        "PriorityWaterfall.example_prorata",
+        "PriorityWaterfall.witness_same_total",
+        "PriorityWaterfall.total_priority_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5676,9 +5834,9 @@
       "stage": 420,
       "title": "CORRELATED_POOL",
       "source": "formal/CorrelatedPool.lean",
-      "source_sha256": "5c7874f7a5c5f9ac89e5200a7297e2556b672e5ad61e82924977a7103f140fb8",
+      "source_sha256": "663c6536934a6af5eb62bc2dfa0cfdcaed45a85e108b5e3be87ddfcf2b8f0aad",
       "audit_log": "evidence/axioms/CorrelatedPool.txt",
-      "audit_log_sha256": "4448a04a308119fafa0c26bb80b2cf60b7147f7920ed5915c6c318e9f7939642",
+      "audit_log_sha256": "0c2c1530e4386f8d30f2f2828e7634b7322af6d2cd2927bb9495fcb953ec79d4",
       "audited_declarations": [
         "CorrelatedPool.cov_diag",
         "CorrelatedPool.cov_off",
@@ -5688,7 +5846,9 @@
         "CorrelatedPool.floor",
         "CorrelatedPool.perfect",
         "CorrelatedPool.share_antitone",
-        "CorrelatedPool.example_100"
+        "CorrelatedPool.example_100",
+        "CorrelatedPool.witness_share_antitone",
+        "CorrelatedPool.floor_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5696,15 +5856,17 @@
       "stage": 421,
       "title": "LOG_UNIQUENESS",
       "source": "formal/LogUniqueness.lean",
-      "source_sha256": "0cdfec7f25f45e651623835fd0a0e90071fc7624dd68841c66b22400eb3290b0",
+      "source_sha256": "a8f0200c335206c2ee877bd083f96d0ef5e7838b776c9cd7d0dcb4207e942309",
       "audit_log": "evidence/axioms/LogUniqueness.txt",
-      "audit_log_sha256": "acac25ef6c6f2f67d62b51e66234c158a0d6761945dee8806ba53d3b378caed1",
+      "audit_log_sha256": "83bfca1bda4a03a195e4d556b8d76ddc4bd3ded73ad070b83f4c35549817ad91",
       "audited_declarations": [
         "LogUniqueness.revenue_strictMono",
         "LogUniqueness.revenue_injective",
         "LogUniqueness.multi_log_unique",
         "LogUniqueness.old_price_eq",
-        "LogUniqueness.secondary_log_unique"
+        "LogUniqueness.secondary_log_unique",
+        "LogUniqueness.witness_multi_log_unique",
+        "LogUniqueness.revenue_injective_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5712,9 +5874,9 @@
       "stage": 422,
       "title": "CYCLE_OWNERSHIP_DYNAMICS",
       "source": "formal/CycleOwnershipDynamics.lean",
-      "source_sha256": "f1c77560882a9a8403fe7d3011f14f61bf2b5afdda65304b2988c1266cc26dc8",
+      "source_sha256": "966cffbfc9a217cb7692333865f8f02597879d9eb12687d85508a7e5f87278f4",
       "audit_log": "evidence/axioms/CycleOwnershipDynamics.txt",
-      "audit_log_sha256": "d86a974bd2fb13d567b4e6dbbc719f10869f638282a71579424997da554ee93e",
+      "audit_log_sha256": "8dc4e310309ec3ca76330f54b80637b5fe6413e31f00e9d4c93b3e8295b68eed",
       "audited_declarations": [
         "CycleOwnershipDynamics.proportional_returns_preserve_shares",
         "CycleOwnershipDynamics.differential_share",
@@ -5731,7 +5893,9 @@
         "CycleOwnershipDynamics.whole_lot_excluded",
         "CycleOwnershipDynamics.fraction_included",
         "CycleOwnershipDynamics.example_one_cycle",
-        "CycleOwnershipDynamics.example_hhi"
+        "CycleOwnershipDynamics.example_hhi",
+        "CycleOwnershipDynamics.witness_path_tendsto",
+        "CycleOwnershipDynamics.path_tendsto_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5739,9 +5903,9 @@
       "stage": 423,
       "title": "MULTI_PERIOD_TRACE",
       "source": "formal/MultiPeriodTrace.lean",
-      "source_sha256": "66edf6b741068bf84897d64af23c15dfa59d5ce5c3eb1f5d6e3d109cfd0bc7cb",
+      "source_sha256": "06ce01ecaff6f14cf5a6b78bb467eb90ed22e8daac62f35569029128900c284c",
       "audit_log": "evidence/axioms/MultiPeriodTrace.txt",
-      "audit_log_sha256": "f0024b4e8898ca78ac9584c00714b9c793aba07c350caf14cd93cd8c20da0534",
+      "audit_log_sha256": "7d79dbf6da13c08fd5381bc1755fcbe74640ee4bfd89ac19ce65dd0387d14843",
       "audited_declarations": [
         "MultiPeriodTrace.dist_total",
         "MultiPeriodTrace.hold_sum",
@@ -5756,7 +5920,9 @@
         "MultiPeriodTrace.farm_shares",
         "MultiPeriodTrace.farm_shares_sum",
         "MultiPeriodTrace.next_resources",
-        "MultiPeriodTrace.date3_net_neg"
+        "MultiPeriodTrace.date3_net_neg",
+        "MultiPeriodTrace.witness_dist_total",
+        "MultiPeriodTrace.net_nonneg_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5764,9 +5930,9 @@
       "stage": 424,
       "title": "ASSET_PRICE_DEMAND",
       "source": "formal/AssetPriceDemand.lean",
-      "source_sha256": "6034ab361abb18b1306a4831279cb0cb3a0f1748bebedc45813ffbd17a723175",
+      "source_sha256": "1f27ec0fdef0b43d3634af6e00a65db3ae12f20a28ffb53673b13f7cb4055518",
       "audit_log": "evidence/axioms/AssetPriceDemand.txt",
-      "audit_log_sha256": "3e55781ea61ab6a9900b372277d1bf47c36664440b31bad245c0abe8439bbd77",
+      "audit_log_sha256": "27b8f86ba0c6c77b70623dae6c89277b9c063c74fb65e811168d28520f7e6bb8",
       "audited_declarations": [
         "AssetPriceDemand.budget_eq",
         "AssetPriceDemand.opt_congr",
@@ -5777,7 +5943,9 @@
         "AssetPriceDemand.noArb_open",
         "AssetPriceDemand.qdem_continuousOn",
         "AssetPriceDemand.aggregate_continuousAt",
-        "AssetPriceDemand.portfolio_continuousAt"
+        "AssetPriceDemand.portfolio_continuousAt",
+        "AssetPriceDemand.witness_qdem_continuousAt",
+        "AssetPriceDemand.qdem_opt_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5785,9 +5953,9 @@
       "stage": 425,
       "title": "BEYOND_LOG_UNIQUENESS",
       "source": "formal/BeyondLogUniqueness.lean",
-      "source_sha256": "e5709f2bebc04702e6790abdc7c3ec0b6ab0a4ab18bc54edd79023b05e502c93",
+      "source_sha256": "4b093d3e09716cf3793028f7fedcf4f8e1a906b7a4040604e20007b602f14123",
       "audit_log": "evidence/axioms/BeyondLogUniqueness.txt",
-      "audit_log_sha256": "d8e43b3f57fbab43bee1900614f320f717d76bffa4a81d03b3edc009fb4f3eeb",
+      "audit_log_sha256": "0b32177819105d1cb303ed1b6b868b616b6c8fac95c3bee42665417cf8e6f345",
       "audited_declarations": [
         "BeyondLogUniqueness.separable_unique_strict",
         "BeyondLogUniqueness.separable_unique_spending",
@@ -5797,7 +5965,9 @@
         "BeyondLogUniqueness.crra_foc",
         "BeyondLogUniqueness.crraSave_strictAnti",
         "BeyondLogUniqueness.crra_unique",
-        "BeyondLogUniqueness.flat_demand_two_equilibria"
+        "BeyondLogUniqueness.flat_demand_two_equilibria",
+        "BeyondLogUniqueness.stage425_witness_separable_unique",
+        "BeyondLogUniqueness.stage425_negative_drop_strictAnti"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5805,15 +5975,17 @@
       "stage": 426,
       "title": "CRRAMULTI_ISSUE",
       "source": "formal/CRRAMultiIssue.lean",
-      "source_sha256": "144b9cc40d01e807d749d3e69084cb2ce8b87e14d13366114d8fd0b89442840b",
+      "source_sha256": "ef556109374796e2b063b44687ca087e469445f29fc467ba1b8205cdc555f7ad",
       "audit_log": "evidence/axioms/CRRAMultiIssue.txt",
-      "audit_log_sha256": "f02211288a345fabcfc8f28697adceb16cbcd61bd6a298afdfa08165d391b7a9",
+      "audit_log_sha256": "ef7688d2784c7350305a670b85785bd3dd0b3f917008dc5ecfbe292b4edccd63",
       "audited_declarations": [
         "CRRAMultiIssue.crra_optimal",
         "CRRAMultiIssue.spend_le",
         "CRRAMultiIssue.low_point",
         "CRRAMultiIssue.crra_exists",
-        "CRRAMultiIssue.crra_exists_unique"
+        "CRRAMultiIssue.crra_exists_unique",
+        "CRRAMultiIssue.stage426_witness_crra_exists_unique",
+        "CRRAMultiIssue.stage426_negative_drop_theta_pos"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5821,9 +5993,9 @@
       "stage": 427,
       "title": "UNCERTAIN_RUN",
       "source": "formal/UncertainRun.lean",
-      "source_sha256": "9b96cbd5fc4f8cbe4ac2c8a5700edf21600774fe519e578bdcc85149f2e9fdeb",
+      "source_sha256": "2c36267f451ad2b084c7ab3e43bc6a847ff0766f244ec9616b9268ea097d9019",
       "audit_log": "evidence/axioms/UncertainRun.txt",
-      "audit_log_sha256": "430320bdf0b6cc4bf6b0a698156cfbb31557e0adc50ad300f5249bc654f59f61",
+      "audit_log_sha256": "1cad85c994f5acfb7a674de5f20214ccc71cbb08ca0982fdf0606541ebd47b45",
       "audited_declarations": [
         "UncertainRun.run_congr",
         "UncertainRun.path_nonanticipating",
@@ -5831,7 +6003,9 @@
         "UncertainRun.expected_accounting",
         "UncertainRun.closed_eq_run",
         "UncertainRun.closed_interface",
-        "UncertainRun.closed_nonanticipating"
+        "UncertainRun.closed_nonanticipating",
+        "UncertainRun.stage427_witness_every_path",
+        "UncertainRun.stage427_negative_drop_path_agreement"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5839,7 +6013,7 @@
       "stage": 428,
       "title": "EVIDENCE_GATE",
       "source": "formal/EvidenceGate.lean",
-      "source_sha256": "5e2ad8ad708977fac265b359c8d3aaff5cae9a6afcd4b764409ab71504888acb",
+      "source_sha256": "a071f1a583b607e3eeee0a1d64877ae6723211d816a6b9bfd6e68cd833d63f08",
       "audit_log": "evidence/axioms/EvidenceGate.txt",
       "audit_log_sha256": "37f531d77495ba4b1ff5ac423439f3cc82bfaa881501dcc7c6e81899ae253e08",
       "audited_declarations": [
@@ -5862,15 +6036,17 @@
       "stage": 429,
       "title": "CROSS_PRICE_UNIQUENESS",
       "source": "formal/CrossPriceUniqueness.lean",
-      "source_sha256": "e6872fe3bec671ed4f97cb4b324a16ef5a240f6bf2c28830c99904d1fc752754",
+      "source_sha256": "087b6242b2c100baea2163f8980c4f1719f9ddbd7f316b3ff0e16c41df38ebac",
       "audit_log": "evidence/axioms/CrossPriceUniqueness.txt",
-      "audit_log_sha256": "42883a6166ca60ba0d6d1df155d19840d1541182b969b6e10ad74c9d6eaf6be0",
+      "audit_log_sha256": "6bde6aac9fca4c6ded959184ab4be43281c33d79830049be1eefc6e347a2b85e",
       "audited_declarations": [
         "CrossPriceUniqueness.no_rise",
         "CrossPriceUniqueness.cross_unique",
         "CrossPriceUniqueness.ces_grossSubst",
         "CrossPriceUniqueness.ces_scale",
-        "CrossPriceUniqueness.ces_unique"
+        "CrossPriceUniqueness.ces_unique",
+        "CrossPriceUniqueness.stage429_witness_ces_unique",
+        "CrossPriceUniqueness.stage429_negative_drop_scale_spend"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5878,9 +6054,9 @@
       "stage": 430,
       "title": "END_TO_END_RUN",
       "source": "formal/EndToEndRun.lean",
-      "source_sha256": "ff43fdb1e4f8cd94a990c3a4a60372b17647358b77ca11c0ad37e8b6607073a4",
+      "source_sha256": "806a73e84c520fe5cadf728b4297670bceea23042d2c5eb2b00ccced5288fc33",
       "audit_log": "evidence/axioms/EndToEndRun.txt",
-      "audit_log_sha256": "d678e623713140ee732496d16f40e317d5adfcd7d58dc8aacc57d7f31cd6c2b7",
+      "audit_log_sha256": "36582d2c8f5e6d0980aaec3e5572ce035171e5ffe2ab414b786a21088a518308",
       "audited_declarations": [
         "EndToEndRun.e2e_eq_gated",
         "EndToEndRun.e2e_interface",
@@ -5888,7 +6064,9 @@
         "EndToEndRun.e2e_provenance",
         "EndToEndRun.e2e_replay",
         "EndToEndRun.e2e_log_prefix",
-        "EndToEndRun.e2e_nonanticipating"
+        "EndToEndRun.e2e_nonanticipating",
+        "EndToEndRun.stage430_witness_e2e_invariants_replay",
+        "EndToEndRun.stage430_negative_drop_cert"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5896,12 +6074,14 @@
       "stage": 431,
       "title": "CESEXISTENCE",
       "source": "formal/CESExistence.lean",
-      "source_sha256": "05f6e7c9e811dbefd66a40470402cf3b0cffd3ee052b834349c038055e670dce",
+      "source_sha256": "350b5d9fde1f81181a10709f903246e060c558627f1991638692abc4e3b8feb6",
       "audit_log": "evidence/axioms/CESExistence.txt",
-      "audit_log_sha256": "db94f860df264b9aff6ef126f0013fae2588487fb35fc3ddc41ab6f4b0cc88e5",
+      "audit_log_sha256": "47204fcedd1e316c9dfdb983da2d929bb3d7f4f8f0aa3fd8540c1e2de1fd6d39",
       "audited_declarations": [
         "CESExistence.ces_exists",
-        "CESExistence.ces_exists_unique"
+        "CESExistence.ces_exists_unique",
+        "CESExistence.stage431_witness_ces_exists_unique",
+        "CESExistence.stage431_negative_drop_wealth_pos"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5909,7 +6089,7 @@
       "stage": 432,
       "title": "GOVERNANCE_WELFARE",
       "source": "formal/GovernanceWelfare.lean",
-      "source_sha256": "96703e998fedaf7335266b2d6139d34b7e9a15bda5783ecaafee5b4865edaf3c",
+      "source_sha256": "8f8373791404298d486e639e6acfe8f2b9731a5ab333810cc9c94a37f9c3da7e",
       "audit_log": "evidence/axioms/GovernanceWelfare.txt",
       "audit_log_sha256": "f3cab9337bd5c30018f39446a89fbb99975886dbc89a2716e445675e935335e8",
       "audited_declarations": [
@@ -5932,11 +6112,13 @@
       "stage": 433,
       "title": "INTEGRATED_ECONOMY",
       "source": "formal/IntegratedEconomy.lean",
-      "source_sha256": "a8d0b71cd930d9919bbce22a969898fa1be94b5fbc23ae7082a7658fc7e77b84",
+      "source_sha256": "93173636d614bba6ac8421c4d7ed441e2d1a7c54529387545c3c2e49b3c191ef",
       "audit_log": "evidence/axioms/IntegratedEconomy.txt",
-      "audit_log_sha256": "5b5c94405105ce29c1c1661ee1eaffc9c73f432d9d586c3e415dfe0f38dbbc3f",
+      "audit_log_sha256": "6c7a9d39278a4b2d175887b8f9630baa19a97003fd4cb3bc1200e04391d913ce",
       "audited_declarations": [
-        "IntegratedEconomy.integrated_economy"
+        "IntegratedEconomy.integrated_economy",
+        "IntegratedEconomy.stage433_witness_integrated",
+        "IntegratedEconomy.stage433_negative_drop_formation_equilibrium"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5944,9 +6126,9 @@
       "stage": 434,
       "title": "UNCERTAIN_EXAMPLE",
       "source": "formal/UncertainExample.lean",
-      "source_sha256": "faeebf0a36f70fa94905474af8997d1a55b91ac8a979811d4b99d6fd68305560",
+      "source_sha256": "d6a32c0d2b6da12750674bfb51d88bd93c61dc3e7d476a6addf4fc83c7c1fae2",
       "audit_log": "evidence/axioms/UncertainExample.txt",
-      "audit_log_sha256": "de455410eab09fb70cd410831424239ea3374c4360239bb71c70f900ebeb024d",
+      "audit_log_sha256": "7b3876bd77dce28ae5abbb3fc845aa8a6a45b9cb5982b9d266e6c1f2ec9457e4",
       "audited_declarations": [
         "UncertainExample.good_net",
         "UncertainExample.good_dist",
@@ -5962,7 +6144,9 @@
         "UncertainExample.bad_dist_noReserve",
         "UncertainExample.good_net_noReserve",
         "UncertainExample.reinvest_shares",
-        "UncertainExample.next_resources_pos"
+        "UncertainExample.next_resources_pos",
+        "UncertainExample.stage434_witness_expected_reinvest",
+        "UncertainExample.stage434_negative_drop_dist_nonneg"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5970,9 +6154,9 @@
       "stage": 435,
       "title": "SHARE_CONVERGENCE",
       "source": "formal/ShareConvergence.lean",
-      "source_sha256": "279561d0ed7eafa411ccaa763c59cc4c0f568c5b9aa714a184099571420bbecb",
+      "source_sha256": "0397f6b639ff9d040e4eae14f5c6217ee9caf6dbf51504839c660819b2ad61a6",
       "audit_log": "evidence/axioms/ShareConvergence.txt",
-      "audit_log_sha256": "f72a3160299e815dc27fe848345c14b827398356655e4a71ace27a55cbd690d2",
+      "audit_log_sha256": "20b142ab6420eedd3d5b6fdb9cf7424c576278d4df3503691ca64e00cde379d3",
       "audited_declarations": [
         "ShareConvergence.step_dev",
         "ShareConvergence.step_sum",
@@ -5981,7 +6165,9 @@
         "ShareConvergence.path_dev_bound",
         "ShareConvergence.converges",
         "ShareConvergence.pro_rata_fixed",
-        "ShareConvergence.entry"
+        "ShareConvergence.entry",
+        "ShareConvergence.stage435_witness_converges",
+        "ShareConvergence.stage435_negative_drop_lam_lt_one"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -5989,15 +6175,17 @@
       "stage": 436,
       "title": "STOCHASTIC_OWNERSHIP",
       "source": "formal/StochasticOwnership.lean",
-      "source_sha256": "b022a58f8f21e09b26f95fac40602542ec8752d2288544ca92fba3c5a6adb2ae",
+      "source_sha256": "2a04d7d573664137dedead437bbe45ed5f947414c3533a7303a107f6607d085c",
       "audit_log": "evidence/axioms/StochasticOwnership.txt",
-      "audit_log_sha256": "55558b7a0564040823969f4da87258f23153d0193dd3859158f2cee31b17fb9e",
+      "audit_log_sha256": "d52ed6408d36e30867d8d89202eb4d6d8f747a8b1cb74c98dc02bf0ea3c8a1c1",
       "audited_declarations": [
         "StochasticOwnership.equal_rule",
         "StochasticOwnership.mixed_rule",
         "StochasticOwnership.pro_rata_rule",
         "StochasticOwnership.entrant",
-        "StochasticOwnership.deconcentrates"
+        "StochasticOwnership.deconcentrates",
+        "StochasticOwnership.stage436_witness_deconcentrates_entrant",
+        "StochasticOwnership.stage436_negative_drop_lam_lt_one"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6005,12 +6193,14 @@
       "stage": 437,
       "title": "OWNERSHIP_COMPOSITION",
       "source": "formal/OwnershipComposition.lean",
-      "source_sha256": "7993591b1600aae3d767b2d72042e5e88ba5aa0c69df0e403b3c8c6ec3c3e7a5",
+      "source_sha256": "6ac2f5efe068815a3e950d5c93d07a287c06b8ec542a3ba30bc0d07dce363d15",
       "audit_log": "evidence/axioms/OwnershipComposition.txt",
-      "audit_log_sha256": "143066a6eca7b0d71cf6def94e025696ac0eb2c28458d5eb1fdcebdba8f6f82b",
+      "audit_log_sha256": "7300ad97d001aefe6ffb77ca1a2fefb7e2526e070086106ad621538dfe482f1a",
       "audited_declarations": [
         "OwnershipComposition.vec_sum",
-        "OwnershipComposition.formation_ownership_dynamics"
+        "OwnershipComposition.formation_ownership_dynamics",
+        "OwnershipComposition.stage437_witness_formation_dynamics",
+        "OwnershipComposition.stage437_negative_drop_shares_sum_one"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6018,14 +6208,16 @@
       "stage": 438,
       "title": "CONCRETE_INTEGRATED",
       "source": "formal/ConcreteIntegrated.lean",
-      "source_sha256": "5455ae803883751a6467036a22b4dcfe35797ec4a5c1e25a3b1dfeba700159d9",
+      "source_sha256": "0511e29121ea98af15eef63d590f59c15d8732e4dee3c571350005dee2ef49ff",
       "audit_log": "evidence/axioms/ConcreteIntegrated.txt",
-      "audit_log_sha256": "15ace37ed32579f1bf1112be95d49fc8414c328cdfa49adcd671662ff3ea8580",
+      "audit_log_sha256": "4e6f1baed166b70355f5e98b0e0aca6d6a87dc9cd4fbcff96884019f3c2b298e",
       "audited_declarations": [
         "ConcreteIntegrated.concrete_run",
         "ConcreteIntegrated.two_rules",
         "ConcreteIntegrated.formation_shares",
-        "ConcreteIntegrated.equal_holders_stay"
+        "ConcreteIntegrated.equal_holders_stay",
+        "ConcreteIntegrated.stage438_witness_concrete_run",
+        "ConcreteIntegrated.stage438_negative_drop_gamma_nonneg"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6033,9 +6225,9 @@
       "stage": 439,
       "title": "GROWING_STATE",
       "source": "formal/GrowingState.lean",
-      "source_sha256": "d13ccf0d6433f72c8aa6ad75de895a769313d95768ca4a870591755035da9126",
+      "source_sha256": "37619627ff8d1294b6f3f8628ecaa3bdf4683e566787558c04d4c81d22e4f465",
       "audit_log": "evidence/axioms/GrowingState.txt",
-      "audit_log_sha256": "0c255752999a62268ec9e46f48e4af7a6f0ffbd6717f5d7f5f9b88f96e9299da",
+      "audit_log_sha256": "9fb19009b4a26709eaa8f58d4ae916fff806f37cf24f755cad8b7fd3b5ea7f5e",
       "audited_declarations": [
         "GrowingState.alloc_sum",
         "GrowingState.issue_share",
@@ -6044,7 +6236,9 @@
         "GrowingState.grow_units",
         "GrowingState.grow_share",
         "GrowingState.grow_path",
-        "GrowingState.grow_converges"
+        "GrowingState.grow_converges",
+        "GrowingState.stage439_witness_issue_share",
+        "GrowingState.stage439_negative_drop_gamma_nonneg"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6052,13 +6246,15 @@
       "stage": 440,
       "title": "FUNDED_ISSUANCE",
       "source": "formal/FundedIssuance.lean",
-      "source_sha256": "290c6dca07cc5e0118b4fe4a7dd0c7292aa89f2185f1c27cd7dff6a781175a4c",
+      "source_sha256": "23bd7cedc72878bcc5e7a12e1bdfa926315a318b19e1816457d5ef9bdf0e973f",
       "audit_log": "evidence/axioms/FundedIssuance.txt",
-      "audit_log_sha256": "447d3105f7033f0681f2d28f0b343480d13550aa32a9f7c927b070a8d1f78573",
+      "audit_log_sha256": "2843319be5f223269c68111f8227435e7162012dbbccd6532a559a797bd4f523",
       "audited_declarations": [
         "FundedIssuance.fissue_share",
         "FundedIssuance.cash_conserved",
-        "FundedIssuance.affordable_of_small"
+        "FundedIssuance.affordable_of_small",
+        "FundedIssuance.stage440_witness_cash_conserved",
+        "FundedIssuance.stage440_negative_drop_affordable"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6066,12 +6262,14 @@
       "stage": 441,
       "title": "TRADE_CONVERGENCE",
       "source": "formal/TradeConvergence.lean",
-      "source_sha256": "f0eb5fed32d4551fc4ba8adb3ad4449364f29124d104c7dc9038a0551a24dea9",
+      "source_sha256": "effc67caf72d99deb1c268bea6823d794163feac5f50c34cff280536fe109c31",
       "audit_log": "evidence/axioms/TradeConvergence.txt",
-      "audit_log_sha256": "d52ce769133e6660b0a19d4bee31bb930154822e7e74f7f000dfbf07c11d7867",
+      "audit_log_sha256": "84125b912a2c98b903579f6e9488ddbfd39b8fa253b40d151f04958068815735",
       "audited_declarations": [
         "TradeConvergence.perturbed_bound",
-        "TradeConvergence.grow_trade_bound"
+        "TradeConvergence.grow_trade_bound",
+        "TradeConvergence.stage441_witness_perturbed_bound",
+        "TradeConvergence.stage441_negative_drop_lam_lt_one"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6079,9 +6277,9 @@
       "stage": 442,
       "title": "ENDOGENOUS_CONTRIBUTION",
       "source": "formal/EndogenousContribution.lean",
-      "source_sha256": "ced6eea3f13269ba81508e7b1054a64df88af0fc22b6ecf94564ef7708404034",
+      "source_sha256": "bb84c3587a5280e3c054a16caca6ec079dc10f79dd66371fcce9ec30ce0d183b",
       "audit_log": "evidence/axioms/EndogenousContribution.txt",
-      "audit_log_sha256": "9857b4f9c148135f8a5589ac897808be791ab53b9c3fb96b5ff53402cc32a3d3",
+      "audit_log_sha256": "cba041c3b6c7804cdc683c25aa4e3f435feb89e401276b0c1439298112e37097",
       "audited_declarations": [
         "EndogenousContribution.pay_eq",
         "EndogenousContribution.best_full",
@@ -6091,7 +6289,9 @@
         "EndogenousContribution.m_strictMono",
         "EndogenousContribution.rho_strictMono",
         "EndogenousContribution.tradeoff",
-        "EndogenousContribution.example3"
+        "EndogenousContribution.example3",
+        "EndogenousContribution.stage442_witness_tradeoff",
+        "EndogenousContribution.stage442_negative_drop_n_gt_one"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6099,9 +6299,9 @@
       "stage": 443,
       "title": "STOCHASTIC_GROWTH",
       "source": "formal/StochasticGrowth.lean",
-      "source_sha256": "3a4e9320ca529cb11d55c1337ea62615c5563469645898421eb87532728122fc",
+      "source_sha256": "8cbbb1c19fd9f810dd1ed55aca25563f4cf0a4472ec5e38587237ad9e0b70f5e",
       "audit_log": "evidence/axioms/StochasticGrowth.txt",
-      "audit_log_sha256": "3406cf069a76f6e91042e77068d8b3d31280d749f2079c15f5a4c8e71bed8386",
+      "audit_log_sha256": "9c3f122ed6846927586fd0167a3c32093ccdc5987f822455d4c299b1741cc7f0",
       "audited_declarations": [
         "StochasticGrowth.stoch_equilibrium",
         "StochasticGrowth.stoch_accounting",
@@ -6112,7 +6312,9 @@
         "StochasticGrowth.rule_mixed_converges",
         "StochasticGrowth.rule_mixed_trade",
         "StochasticGrowth.rule_incentives",
-        "StochasticGrowth.two_state_rho"
+        "StochasticGrowth.two_state_rho",
+        "StochasticGrowth.stage443_witness_stoch_invariants_units",
+        "StochasticGrowth.stage443_negative_drop_rate_bound"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6120,9 +6322,9 @@
       "stage": 444,
       "title": "GATED_GROWTH",
       "source": "formal/GatedGrowth.lean",
-      "source_sha256": "d1df86b76221635850e6914d5eb5e1ad8843c244539751cd51d5b10cc20327f5",
+      "source_sha256": "9e93d5df42894284e3971ac1fa5d94c113b6a049727d7919d70d7f0266505d65",
       "audit_log": "evidence/axioms/GatedGrowth.txt",
-      "audit_log_sha256": "ee52adfe3c2d413a60d7c243c1de14c5f4fc43801499515873b7491aa0ec5678",
+      "audit_log_sha256": "14a4649db4a6b5275f5fb448107d9170a78f49cd5b329263fd31f4722294ccac",
       "audited_declarations": [
         "GatedGrowth.g_provenance",
         "GatedGrowth.g_invariants",
@@ -6130,7 +6332,9 @@
         "GatedGrowth.g_log_prefix",
         "GatedGrowth.g_replay",
         "GatedGrowth.g_nonanticipating",
-        "GatedGrowth.g_truth"
+        "GatedGrowth.g_truth",
+        "GatedGrowth.stage444_witness_g_invariants_replay",
+        "GatedGrowth.stage444_negative_drop_cert"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6138,15 +6342,17 @@
       "stage": 445,
       "title": "EXPECTED_GROWTH",
       "source": "formal/ExpectedGrowth.lean",
-      "source_sha256": "e7924eb2d7afef938551925bdbc954d43badecc92402ef09c9138688572a5783",
+      "source_sha256": "162d87c2ab90f0bc1e18890f2ddf6d052f475db23aac5018a07ea4a78a71d652",
       "audit_log": "evidence/axioms/ExpectedGrowth.txt",
-      "audit_log_sha256": "36630f2e6a5a13cb91cd7bbcae8c5ac9c3576b55be52a3f6d91cce6a0fd97795",
+      "audit_log_sha256": "ac3f978cbb962d041295ce30a22a655574684f9c005bc450c227d38b0da78887",
       "audited_declarations": [
         "ExpectedGrowth.prob_total",
         "ExpectedGrowth.units_formula",
         "ExpectedGrowth.expected_units",
         "ExpectedGrowth.expected_share_bound",
-        "ExpectedGrowth.two_state_expected"
+        "ExpectedGrowth.two_state_expected",
+        "ExpectedGrowth.stage445_witness_expected_units",
+        "ExpectedGrowth.stage445_negative_drop_prob_total"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6154,12 +6360,14 @@
       "stage": 446,
       "title": "CESCOMPLEMENTS",
       "source": "formal/CESComplements.lean",
-      "source_sha256": "d12e02e44cbef6b1c82caa420bc24137a64a97f08c3d7fd2b339f3c56c982f8f",
+      "source_sha256": "588b21cd8857653988fba975de1393919722a6c91ebbeb688283c8aa12b4dfe7",
       "audit_log": "evidence/axioms/CESComplements.txt",
-      "audit_log_sha256": "6a836b55fd5ccb8264f332f95e8e9582a43019320c3331d25d7274824da619ed",
+      "audit_log_sha256": "b09d7f443aaf213b687bebbd8807169f21d3e1f2648333628dc1f8fd01083b9a",
       "audited_declarations": [
         "CESComplements.ces_exists_complements",
-        "CESComplements.ces_exists_all"
+        "CESComplements.ces_exists_all",
+        "CESComplements.stage446_witness_ces_exists_all",
+        "CESComplements.stage446_negative_drop_wealth_pos"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6167,13 +6375,15 @@
       "stage": 447,
       "title": "DISPUTED_GROWTH",
       "source": "formal/DisputedGrowth.lean",
-      "source_sha256": "485e97c4353b6fa7773fcd98d56fbdd4ebb80c2c0c47937929a4d30a7c232c69",
+      "source_sha256": "a7efd6e56ad6abb6487d1a13f09aec77e07047a953381d28067ae563deb4399d",
       "audit_log": "evidence/axioms/DisputedGrowth.txt",
-      "audit_log_sha256": "be04bb8fedb4cd2d8c41545f9d665195a89d5a2afea0c13539153f1cd82fa300",
+      "audit_log_sha256": "0c3ce48b62c8b24bfbe3e94ece0eb75718ba7275d37fddaf890276a8e42bd869",
       "audited_declarations": [
         "DisputedGrowth.d_provenance",
         "DisputedGrowth.d_invariants",
-        "DisputedGrowth.d_executed"
+        "DisputedGrowth.d_executed",
+        "DisputedGrowth.stage447_witness_d_invariants",
+        "DisputedGrowth.stage447_negative_drop_claims_ok"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -6181,16 +6391,18 @@
       "stage": 449,
       "title": "MARKOV_GROWTH",
       "source": "formal/MarkovGrowth.lean",
-      "source_sha256": "1acbce76909c4b7541b99a33d7b1ef90e73353de4b57fc0ea4ab76347299ea03",
+      "source_sha256": "7f86f52c63c5554526088dea0a58e4e90c04b3b50202109491d74b2d708fcc7a",
       "audit_log": "evidence/axioms/MarkovGrowth.txt",
-      "audit_log_sha256": "681e2fad8dafa2b0c783971c8dc9c9eca13d39aefbae65d089f14a8707e0882e",
+      "audit_log_sha256": "df17ab2718e12b73794d913d94dd14a964fe190f9101e61e736e9cf55cab36c8",
       "audited_declarations": [
         "MarkovGrowth.sum_cons",
         "MarkovGrowth.sum_weighted",
         "MarkovGrowth.mprob_total",
         "MarkovGrowth.markov_expected_units",
         "MarkovGrowth.iid_reduces",
-        "MarkovGrowth.persistence_raises_growth"
+        "MarkovGrowth.persistence_raises_growth",
+        "MarkovGrowth.stage449_witness_markov_expected_units",
+        "MarkovGrowth.stage449_negative_drop_row_sum"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -19871,7 +20083,7 @@
       "stage": 1186,
       "title": "ENDOGENOUS_REPRODUCING_ECONOMY",
       "source": "formal/EndogenousReproducingEconomy.lean",
-      "source_sha256": "2927a625883b64a76689a509fc88f0877bb30bdcc5e61a4d3dd8113a49b86179",
+      "source_sha256": "b709f798d4748e9367c624484ddf3c879775b373298ddf4d7a47edb36eabbc41",
       "audit_log": "evidence/axioms/EndogenousReproducingEconomy.txt",
       "audit_log_sha256": "005ab32e172993a35304845cf15c72b1baa7025715ad7001d3f2633d3fc77117",
       "audited_declarations": [
@@ -29342,11 +29554,11 @@
       "stage": 1596,
       "title": "GENERAL_REPRODUCTIVE_VIABILITY_CAPSTONE",
       "source": "formal/GeneralReproductiveViabilityCapstone.lean",
-      "source_sha256": "f7238a207fcb89c6030b9be6b1e7c74aaa8ddd819491d7b794f9ca7792c9ef86",
+      "source_sha256": "c04454af2839adc422b3fa5a73b92a631ffeda4979580e97bf8cd54cd6ab3906",
       "audit_log": "evidence/axioms/GeneralReproductiveViabilityCapstone.txt",
-      "audit_log_sha256": "c7acb7d5a3dbe32bbed900256860c95eb85e1ccb38991aa9b86a9948c8012f84",
+      "audit_log_sha256": "03cef09c5b6bc9ba32ac0d60784d5663c433a1177e1dedb7c630c277d3c3b452",
       "audited_declarations": [
-        "GeneralReproductiveViabilityCapstone.general_reproductive_viability_capstone",
+        "GeneralReproductiveViabilityCapstone.general_reproductive_viability_bridge_PARTIAL",
         "GeneralReproductiveViabilityCapstone.witness_concrete",
         "GeneralReproductiveViabilityCapstone.kkt_complementarity_dropped_NEGATIVE"
       ],
@@ -30888,12 +31100,12 @@
       "stage": 1446,
       "title": "POST_WAGE_DYNAMIC_EQUILIBRIUM_CAPSTONE",
       "source": "formal/PostWageDynamicEquilibriumCapstone.lean",
-      "source_sha256": "b9c9e927e9d525e5af9060573ef7e3134e2d48c272af32e4bf09bfdce544067b",
+      "source_sha256": "bf72a87dd14e29a26c3ea8a554ef908f71529d7fee0a9d4fe65444192f0287bc",
       "audit_log": "evidence/axioms/PostWageDynamicEquilibriumCapstone.txt",
-      "audit_log_sha256": "919807c6100dabe815d1b08d1a7c7c46bddc7e3d77cc0ea0ad819cc7e30f6642",
+      "audit_log_sha256": "cb32f394cf6c71d5fa36f9d2034e569d7283fe9b1b7c9332da950407a2e87bcb",
       "audited_declarations": [
         "PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary",
-        "PostWageDynamicEquilibriumCapstone.replacement_shortfall_NEGATIVE",
+        "PostWageDynamicEquilibriumCapstone.replacement_shortfall_boundary_corollary",
         "PostWageDynamicEquilibriumCapstone.headline_bridge_witness",
         "PostWageDynamicEquilibriumCapstone.feasible_not_viable_NEGATIVE",
         "PostWageDynamicEquilibriumCapstone.witness_concrete"
@@ -33763,7 +33975,7 @@
     "ClosedConditionalCapstone": {
       "stage": 1781,
       "source": "formal/ClosedConditionalCapstone.lean",
-      "source_sha256": "69586aa3ee781a96a31a378008a2269190d67ccaff25e53db000c7cadc0ba356",
+      "source_sha256": "276a07c8fc371e1787d38690a53f249b1dbf208cb7246e654fbd85a198b6ee4d",
       "audit_log": "evidence/axioms/ClosedConditionalCapstone.txt",
       "audit_log_sha256": "d0fe69b37b9e224ec06d1bb4d4008ad460dcbeb617ba3c3b3c8b23d2924d2982",
       "audited_declarations": [
@@ -36056,15 +36268,15 @@
       "stage": 1903,
       "title": "PRIVACY_PRESERVING_REVOCATION1903",
       "source": "formal/PrivacyPreservingRevocation1903.lean",
-      "source_sha256": "ed74aefed7d266fcccd9bce6ef07c8ce934624a3d9403676e9389804356f9507",
+      "source_sha256": "1cfc3d0912b732dd5fff979713fa8b09d268a1df1864a9419743be89f10729d6",
       "audit_log": "evidence/axioms/PrivacyPreservingRevocation1903.txt",
-      "audit_log_sha256": "7874948457ad18ecd0d01d63246bfe08f1d665ec9717d861f8d9527619af196a",
+      "audit_log_sha256": "a7e2a18c02d312c53a5b37c2f78e5fec19ef67596fbac1c316b9abdb2d5cb9d6",
       "audited_declarations": [
         "PrivateEligibility.status_validity_bridge_1903",
         "PrivateEligibility.witness_1903_waveI_bridge",
         "PrivateEligibility.status_validity_bridge_drop_NEGATIVE",
         "PrivateEligibility.status_validity_bridge_not_supplied_hollow",
-        "PrivateEligibility.privacyPreservingRevocation1903_PARTIAL",
+        "PrivateEligibility.privacyPreservingRevocation1903_canonical_check_PARTIAL",
         "PrivateEligibility.revocation_drop_NEGATIVE",
         "PrivateEligibility.witness_1903"
       ],
@@ -36092,11 +36304,11 @@
       "stage": 1905,
       "title": "PROOF_REQUEST_SEMANTICS1905",
       "source": "formal/ProofRequestSemantics1905.lean",
-      "source_sha256": "5b238b86a3ee2142d754a937bf3c59fa42524e369c291dda354bffc794b810e2",
+      "source_sha256": "f5ac901a164d1ed59e9b3e91e2afc559587bff7bd9e14345d0412ceabcbfe47d",
       "audit_log": "evidence/axioms/ProofRequestSemantics1905.txt",
-      "audit_log_sha256": "ce9cc8caaeff1583bccc787d8bea6c7cb693a1c428d28cda3e07f51da45a940d",
+      "audit_log_sha256": "fdb4631a7dc135e73c57ee0495a3f6d504733078c9626326f5ef1152450e8c7c",
       "audited_declarations": [
-        "PrivacyGate.proofRequestSemantics1905_PARTIAL",
+        "PrivacyGate.proofRequestSemantics1905_canonical_check_PARTIAL",
         "PrivacyGate.request_identity_NEGATIVE",
         "PrivacyGate.witness_1905"
       ],
@@ -36106,11 +36318,11 @@
       "stage": 1906,
       "title": "PURPOSE_BOUND_PROOF_REQUEST1906",
       "source": "formal/PurposeBoundProofRequest1906.lean",
-      "source_sha256": "b36cd6ec0a46d6d58742367da3b08c8355d3575ef4e61c699219926da43d4cc4",
+      "source_sha256": "fec1f5ffc1bb5327bee3bb54dfa169c32d47666e19353fb060470153a27f559b",
       "audit_log": "evidence/axioms/PurposeBoundProofRequest1906.txt",
-      "audit_log_sha256": "1dae076a12121908948b53414772df39da8102b599470bac35ae192aad96237e",
+      "audit_log_sha256": "2f23e6adcf8f771d122a9ba2d9e6dd2846f5820c941695c9be179938fad3320c",
       "audited_declarations": [
-        "PrivacyGate.purposeBoundProofRequest1906_PARTIAL",
+        "PrivacyGate.purposeBoundProofRequest1906_canonical_check_PARTIAL",
         "PrivacyGate.purpose_replay_NEGATIVE",
         "PrivacyGate.witness_1906"
       ],
@@ -36120,11 +36332,11 @@
       "stage": 1907,
       "title": "MINIMUM_DISCLOSURE_POLICY1907",
       "source": "formal/MinimumDisclosurePolicy1907.lean",
-      "source_sha256": "742613e224cc22140e62c552a01c8f15bcf53d48eef9ab1f842c5de7c1ca8549",
+      "source_sha256": "099c90259e0151bb565a4cb97e7347ef570a440457a7b530a3d1db710730dce6",
       "audit_log": "evidence/axioms/MinimumDisclosurePolicy1907.txt",
-      "audit_log_sha256": "2c2394359ba02adc15f6cc9c94aaf01a6c3af35ca5ef41d613528116c08dba32",
+      "audit_log_sha256": "44372174e26e5356ad3dc30734f0d3321e41a7811223d19d0dd828ff460f36f7",
       "audited_declarations": [
-        "PrivacyGate.minimumDisclosurePolicy1907_PARTIAL",
+        "PrivacyGate.minimumDisclosurePolicy1907_canonical_check_PARTIAL",
         "PrivacyGate.unnecessary_disclosure_NEGATIVE",
         "PrivacyGate.witness_1907"
       ],
@@ -36148,11 +36360,11 @@
       "stage": 1909,
       "title": "GATE_DECISION_FROM_PROOF1909",
       "source": "formal/GateDecisionFromProof1909.lean",
-      "source_sha256": "87056ecbd893306318781573227d46c51ac34512dffc8396275ce4e9eba344de",
+      "source_sha256": "43048e274c101c67597a00e47c96546916779f9a8671c871b292798723f5ff84",
       "audit_log": "evidence/axioms/GateDecisionFromProof1909.txt",
-      "audit_log_sha256": "d83dbfbf3281fde4892a098ac1b49bfc8fd5470fdde3abf4a0728ee657ffc235",
+      "audit_log_sha256": "92b4a1fc7b6745efa5e6bc55298d9f036891a3fdcd6045421edadd2c3bc84054",
       "audited_declarations": [
-        "PrivacyGate.gateDecisionFromProof1909_PARTIAL",
+        "PrivacyGate.gateDecisionFromProof1909_canonical_check_PARTIAL",
         "PrivacyGate.valid_proof_not_must_approve_NEGATIVE",
         "PrivacyGate.witness_1909"
       ],
@@ -36162,11 +36374,11 @@
       "stage": 1910,
       "title": "REASONED_DECISION_RECEIPT1910",
       "source": "formal/ReasonedDecisionReceipt1910.lean",
-      "source_sha256": "f0ea52244f7a0cbcd5fa0fc8dbbbd2df5c86502839a5c02272a92c434ea2ed04",
+      "source_sha256": "db064b199ecd97cb8542cfe23a6d30526c059d769018be4b21a5336c74d56e99",
       "audit_log": "evidence/axioms/ReasonedDecisionReceipt1910.txt",
-      "audit_log_sha256": "f522947adf6a9eefc83e74ca0244793a027c7a613f096c648610df6a21bd80b5",
+      "audit_log_sha256": "b334e14dd98b5ff908e1be3e732fa5b993ffa467fd7303f77ec00631711564ae",
       "audited_declarations": [
-        "PrivacyGate.reasonedDecisionReceipt1910_PARTIAL",
+        "PrivacyGate.reasonedDecisionReceipt1910_canonical_check_PARTIAL",
         "PrivacyGate.receipt_stripped_NEGATIVE",
         "PrivacyGate.witness_1910"
       ],
@@ -36176,11 +36388,11 @@
       "stage": 1911,
       "title": "PROOF_DECISION_APPEAL1911",
       "source": "formal/ProofDecisionAppeal1911.lean",
-      "source_sha256": "71c9453e4f5077add35cb7a0f3aa0ed9847a96a38dfdc4650eaf3a81ef275b0c",
+      "source_sha256": "5ca5c55ab05ddd047f23c55f3d230d100b4fffd522fe6f2b909095daa8fe7d47",
       "audit_log": "evidence/axioms/ProofDecisionAppeal1911.txt",
-      "audit_log_sha256": "69cf4ee14bc7264d48ea787e83894a83522529f107d979a686998b555397b093",
+      "audit_log_sha256": "df87dc805776e5530a1b724c9d2811bdaded1aaaa7396a0a42a109232018c283",
       "audited_declarations": [
-        "PrivacyGate.proofDecisionAppeal1911_PARTIAL",
+        "PrivacyGate.proofDecisionAppeal1911_canonical_check_PARTIAL",
         "PrivacyGate.appeal_independence_drop_NEGATIVE",
         "PrivacyGate.witness_1911"
       ],
@@ -36204,11 +36416,11 @@
       "stage": 1913,
       "title": "PAIRWISE_PSEUDONYMOUS_IDENTIFIERS1913",
       "source": "formal/PairwisePseudonymousIdentifiers1913.lean",
-      "source_sha256": "92d79ce83191806414ecb4684697bacf500eb5d83c0533a98e83630fe76e268f",
+      "source_sha256": "ef281af3309b891889c37d173139e700a39d0b18ff826171afe4e276d81e021b",
       "audit_log": "evidence/axioms/PairwisePseudonymousIdentifiers1913.txt",
-      "audit_log_sha256": "a8ab128d4e88acbfc2ffd05dcf0b7e748908d47383829ecfbf68569c847cd5d9",
+      "audit_log_sha256": "ed7890982f713d7185b78eb1f84ba5a672a03a7ca2f2342c7341754daa7819bc",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.pairwisePseudonymousIdentifiers1913_PARTIAL",
+        "CrossInstitutionPrivacy.pairwisePseudonymousIdentifiers1913_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.global_id_correlation_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1913"
       ],
@@ -36218,15 +36430,15 @@
       "stage": 1914,
       "title": "PRESENTATION_DOMAIN_SEPARATION1914",
       "source": "formal/PresentationDomainSeparation1914.lean",
-      "source_sha256": "fb1d76d85069cf8c41f6b812bc413747a32f8f004ded7f3b407ce10dba2611b4",
+      "source_sha256": "7553f57474631db3ec93a54009ef8b59185609e86379db97747637006efc95bc",
       "audit_log": "evidence/axioms/PresentationDomainSeparation1914.txt",
-      "audit_log_sha256": "86c7a2c9c023767814ec71564b6b8aab321d288d68ab2028bda6cdcabfc74de5",
+      "audit_log_sha256": "30800a7b77893cc903d9320113f017173e4392b943d6df7bae8b3dd253ed7003",
       "audited_declarations": [
         "CrossInstitutionPrivacy.presentation_domain_1895_bridge1914",
         "CrossInstitutionPrivacy.witness_bridge1914",
         "CrossInstitutionPrivacy.domain_bridge_tag_drop_NEGATIVE",
         "CrossInstitutionPrivacy.domain_bridge_not_supplied_hollow",
-        "CrossInstitutionPrivacy.presentationDomainSeparation1914_PARTIAL",
+        "CrossInstitutionPrivacy.presentationDomainSeparation1914_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.cross_domain_reuse_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1914"
       ],
@@ -36236,11 +36448,11 @@
       "stage": 1915,
       "title": "SCOPED_NULLIFIERS1915",
       "source": "formal/ScopedNullifiers1915.lean",
-      "source_sha256": "beb010388e0a085c8f42109fc53ba131cfa351ba72bb9db75c60332f4ce40892",
+      "source_sha256": "38cd24f9a368516498935c3e01b067ec086b57797be08fac17af3fb942c52d02",
       "audit_log": "evidence/axioms/ScopedNullifiers1915.txt",
-      "audit_log_sha256": "a28bfcfb816b3d6f99853325638711bb0f08f65f5227262cdb679d93468a618a",
+      "audit_log_sha256": "bc8e94aa9c9dfa635fc22b26aaf5a66085d1d961d0aeea0e408acd7c49999cff",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.scopedNullifiers1915_PARTIAL",
+        "CrossInstitutionPrivacy.scopedNullifiers1915_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.nullifier_scope_drop_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1915"
       ],
@@ -36250,11 +36462,11 @@
       "stage": 1916,
       "title": "ISSUER_VERIFIER_COLLUSION_MODEL1916",
       "source": "formal/IssuerVerifierCollusionModel1916.lean",
-      "source_sha256": "9d1cb033e26fb6bb975253e92e70ddfe155086d19817eb4d96de8c62da953535",
+      "source_sha256": "acb2809fecd2a10af8de7fd87de33c2d3e15319207c79dc77f9b2a21666da6c1",
       "audit_log": "evidence/axioms/IssuerVerifierCollusionModel1916.txt",
-      "audit_log_sha256": "fb99d92ad349590e5ec46d6d653963f7769188242ed0a6cd941aa839375a170e",
+      "audit_log_sha256": "0e04f59aca0cf7905693c72c46e6e94246ae9c1846567aa3f81e560a07c7d3b1",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_PARTIAL",
+        "CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.collusion_channel_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1916"
       ],
@@ -36264,11 +36476,11 @@
       "stage": 1917,
       "title": "METADATA_CORRELATION_RESISTANCE1917",
       "source": "formal/MetadataCorrelationResistance1917.lean",
-      "source_sha256": "8184a8c5d5afd61ad5b8c6d6b7b5781376e90b68c5a7561642f7b09445c70683",
+      "source_sha256": "6a9dc576d23f3aa7aecacb711207331e418be9b0cde2969e124bb3e597844a3b",
       "audit_log": "evidence/axioms/MetadataCorrelationResistance1917.txt",
-      "audit_log_sha256": "1519cee6dffe4e0e7b1096074302795d6c20ffda0a45f170eaef0c61c01ee691",
+      "audit_log_sha256": "e9c2d7c23577f1da3674eea4a0f1a8e8a26887a196f49b8ef2a4f28bbb2ffdb7",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.metadataCorrelationResistance1917_PARTIAL",
+        "CrossInstitutionPrivacy.metadataCorrelationResistance1917_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.metadata_channel_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1917"
       ],
@@ -36278,11 +36490,11 @@
       "stage": 1918,
       "title": "CREDENTIAL_RECOVERY_AND_KEY_ROTATION1918",
       "source": "formal/CredentialRecoveryAndKeyRotation1918.lean",
-      "source_sha256": "18c95f67944daf0da8a73d9554347e29f3dc4c56c4fc032c2eb4387f80c33dd0",
+      "source_sha256": "5f852dd2d56a70220872a1325a9bcb7a6f6e3375c001fca695134cec9468014e",
       "audit_log": "evidence/axioms/CredentialRecoveryAndKeyRotation1918.txt",
-      "audit_log_sha256": "53fb1b037cd3b53c1eab25b9006ee8a28c05d05125d4fe077a5afe75014c4008",
+      "audit_log_sha256": "b81715fecd66870c37bbf42c50706bc00b808c517f19337367c65206f709a74a",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.credentialRecoveryAndKeyRotation1918_PARTIAL",
+        "CrossInstitutionPrivacy.credentialRecoveryAndKeyRotation1918_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.recovery_rotation_drop_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1918"
       ],
@@ -36292,11 +36504,11 @@
       "stage": 1919,
       "title": "HOLDER_WALLET_SECURITY1919",
       "source": "formal/HolderWalletSecurity1919.lean",
-      "source_sha256": "a3d867436928611f2f2d3db936ffa734ff16d85a15b2a28057a4024e1d2d98c0",
+      "source_sha256": "782cb58c291d2194d5fc2ed99df1e636e73212e732d8a5ef436484d771493442",
       "audit_log": "evidence/axioms/HolderWalletSecurity1919.txt",
-      "audit_log_sha256": "dcc7a17799d555e57fb57f7c4cf4b2c270e63cbc21c3c4b2c42186dc99b90ade",
+      "audit_log_sha256": "9a9139a98b84e0dd97860bd595aedc38716790f290d0158928e02cfee4838784",
       "audited_declarations": [
-        "CrossInstitutionPrivacy.holderWalletSecurity1919_PARTIAL",
+        "CrossInstitutionPrivacy.holderWalletSecurity1919_canonical_check_PARTIAL",
         "CrossInstitutionPrivacy.wallet_consent_drop_NEGATIVE",
         "CrossInstitutionPrivacy.witness_1919"
       ],
@@ -36334,11 +36546,11 @@
       "stage": 1922,
       "title": "MODEL_IDENTITY_AND_VERSION1922",
       "source": "formal/ModelIdentityAndVersion1922.lean",
-      "source_sha256": "d75f29ee2b8143fc33ddcffb0e13e638f3e1a15dff1a76bb75c5e7008bf60354",
+      "source_sha256": "519e4bd5e29fb168824c4f24f076f4ee5cc6b18760e51b7d2e643725c08060a1",
       "audit_log": "evidence/axioms/ModelIdentityAndVersion1922.txt",
-      "audit_log_sha256": "b746f4fabb8c3b38eb912dbc466e81272cbf23bb4f8eed2c7b89b78312d02fa3",
+      "audit_log_sha256": "e3970edac3001789a253434fb0de0cc5fcd2d42b131cd61ea8836b5567e788e1",
       "audited_declarations": [
-        "VerifiableAI.modelIdentityAndVersion1922_PARTIAL",
+        "VerifiableAI.modelIdentityAndVersion1922_canonical_check_PARTIAL",
         "VerifiableAI.version_leg_drop_NEGATIVE",
         "VerifiableAI.witness_1922"
       ],
@@ -36348,15 +36560,15 @@
       "stage": 1923,
       "title": "INPUT_REQUEST_COMMITMENT1923",
       "source": "formal/InputRequestCommitment1923.lean",
-      "source_sha256": "7d4a5d752621273500cca130952786d71f4346f54bc90e8141cd81573d9536e7",
+      "source_sha256": "af4aff0e357f709934d4694ce4c3f234baa0a0b1e391f0edb928f587aacc42ae",
       "audit_log": "evidence/axioms/InputRequestCommitment1923.txt",
-      "audit_log_sha256": "d0cf7cab104159a1234cda994e475b712319967b515ddbaa3769487f085ee937",
+      "audit_log_sha256": "bbfb2b877ca9d703d87009e63782da5200b46b4146e33a3746bfcaf557ace567",
       "audited_declarations": [
         "VerifiableAI.input_request_context_bridge1923",
         "VerifiableAI.witness_bridge1923",
         "VerifiableAI.request_context_verifier_drop_NEGATIVE",
         "VerifiableAI.request_context_not_supplied_hollow",
-        "VerifiableAI.inputRequestCommitment1923_PARTIAL",
+        "VerifiableAI.inputRequestCommitment1923_canonical_check_PARTIAL",
         "VerifiableAI.request_nonce_hiding_drop_NEGATIVE",
         "VerifiableAI.witness_1923"
       ],
@@ -36366,11 +36578,11 @@
       "stage": 1924,
       "title": "INFERENCE_ARITHMETIC_SEMANTICS1924",
       "source": "formal/InferenceArithmeticSemantics1924.lean",
-      "source_sha256": "34e8e165bb6513aec8b745273466b9e87372855a92cae1f7a8174dc67456edec",
+      "source_sha256": "1d1dbc9ce6e04e736200aa01b7818f93c796c4966d7ea5ad56333b26f8e78a91",
       "audit_log": "evidence/axioms/InferenceArithmeticSemantics1924.txt",
-      "audit_log_sha256": "1eb0501db5d29867d04aa515b7cd0964f71f18a26dbcf97b171b4c56d99a9250",
+      "audit_log_sha256": "ba217098385ce9d3c294a600b2fb2f48b7c9d2efdeace0467c970507ae62b13c",
       "audited_declarations": [
-        "VerifiableAI.inferenceArithmeticSemantics1924_PARTIAL",
+        "VerifiableAI.inferenceArithmeticSemantics1924_canonical_check_PARTIAL",
         "VerifiableAI.semantics_leg_drop_NEGATIVE",
         "VerifiableAI.witness_1924"
       ],
@@ -36398,11 +36610,11 @@
       "stage": 1926,
       "title": "OUTPUT_TRANSCRIPT_BINDING1926",
       "source": "formal/OutputTranscriptBinding1926.lean",
-      "source_sha256": "974606713c3d996ec3a1154fbf86554c7e9bb1dff77e6aa3a657ee8183e31132",
+      "source_sha256": "bdb26dabef422a3f3dc890c55349338e1d856c936b36fa259493154b2db0fe90",
       "audit_log": "evidence/axioms/OutputTranscriptBinding1926.txt",
-      "audit_log_sha256": "ee2703e6a155a44b9a9fc05588ab12c3fb96a9c9996360f05899e6c5c3b49b88",
+      "audit_log_sha256": "54119040cae7f3d387fe511449085de2336c9aae513572cafa2fd0ee6cc3c887",
       "audited_declarations": [
-        "VerifiableAI.outputTranscriptBinding1926_PARTIAL",
+        "VerifiableAI.outputTranscriptBinding1926_canonical_check_PARTIAL",
         "VerifiableAI.transcript_binding_drop_NEGATIVE",
         "VerifiableAI.witness_1926"
       ],
@@ -36458,11 +36670,11 @@
       "stage": 1930,
       "title": "DATASET_AND_CORPUS_SNAPSHOT1930",
       "source": "formal/DatasetAndCorpusSnapshot1930.lean",
-      "source_sha256": "14b33e178efd9cd4ccf23cb5056dd6dd8d1c9de9306a7ce88e6705d85e87ad7a",
+      "source_sha256": "98b8c54ba650fafbf7d072ce47b600394f95f38b14d632de9f625e4374941c0a",
       "audit_log": "evidence/axioms/DatasetAndCorpusSnapshot1930.txt",
-      "audit_log_sha256": "96ea0704e8f0e017574d11eb273cf181194c7155348fc41a38dad808f9ad41d6",
+      "audit_log_sha256": "14c91dd24b53734f204492c0ce95f451f9b385c05ae62c5d2f3641355b97c73c",
       "audited_declarations": [
-        "VerifiableAI.datasetAndCorpusSnapshot1930_PARTIAL",
+        "VerifiableAI.datasetAndCorpusSnapshot1930_canonical_check_PARTIAL",
         "VerifiableAI.snapshot_inclusion_not_authentication_NEGATIVE",
         "VerifiableAI.witness_1930"
       ],
@@ -36472,11 +36684,11 @@
       "stage": 1931,
       "title": "RETRIEVAL_AND_CITATION_TRACE1931",
       "source": "formal/RetrievalAndCitationTrace1931.lean",
-      "source_sha256": "d2bd522bc566a1426832784eb0f18659dfd0a1c1eabb7862dca1299d6dac238e",
+      "source_sha256": "77484264a1785158dc40a07e8a8e68616e12af1355bbadc4793d3278e0a25691",
       "audit_log": "evidence/axioms/RetrievalAndCitationTrace1931.txt",
-      "audit_log_sha256": "ad626c9bab97598cf760d08bb06a7e398dbfdb81c69b05f15af3302c73dd52d3",
+      "audit_log_sha256": "4455148ef34e0deb217fdee15325335515b7fd5af63742b18d8c535de30af46f",
       "audited_declarations": [
-        "VerifiableAI.retrievalAndCitationTrace1931_PARTIAL",
+        "VerifiableAI.retrievalAndCitationTrace1931_canonical_check_PARTIAL",
         "VerifiableAI.trace_without_snapshot_NEGATIVE",
         "VerifiableAI.witness_1931"
       ],
@@ -36486,11 +36698,11 @@
       "stage": 1932,
       "title": "TOOL_EXECUTION_PROVENANCE1932",
       "source": "formal/ToolExecutionProvenance1932.lean",
-      "source_sha256": "68329f98bff47328ef096221fba0b58be3a911df9d6add146c2a7753fd515c59",
+      "source_sha256": "db731f077eb62604a95a2d713b28eac25f40f8abeeb6188497a044743fdcf6da",
       "audit_log": "evidence/axioms/ToolExecutionProvenance1932.txt",
-      "audit_log_sha256": "e31e2bca4f663eb6302f7c9fd914aa3b8bcfb392f65e4911a0eea11fe8f1f5bf",
+      "audit_log_sha256": "9b0c614123c365d2c40d7aa610766acba674263c79f7e5c44b558ed06233c241",
       "audited_declarations": [
-        "VerifiableAI.toolExecutionProvenance1932_PARTIAL",
+        "VerifiableAI.toolExecutionProvenance1932_canonical_check_PARTIAL",
         "VerifiableAI.tool_record_not_correctness_NEGATIVE",
         "VerifiableAI.witness_1932"
       ],
@@ -36500,11 +36712,11 @@
       "stage": 1933,
       "title": "CLAIM_EVIDENCE_GRAPH1933",
       "source": "formal/ClaimEvidenceGraph1933.lean",
-      "source_sha256": "b6749ca0cf7ecc3d39a2e46f840c52927608c4b20d82439ef231bf695213a9ee",
+      "source_sha256": "b2261917d902c7098f5d3f21a87acb27cd19cfd0fdfe84208fb6794e163926b0",
       "audit_log": "evidence/axioms/ClaimEvidenceGraph1933.txt",
-      "audit_log_sha256": "e5b634699a0a1d5c44e21bfdf5a9ae0416d101851682de2184ac025587b2f31c",
+      "audit_log_sha256": "64ce843295e51f9d22f9dfa63410b9c8b7d1e9ec5ccc6f0f07415ce638196dde",
       "audited_declarations": [
-        "VerifiableAI.claimEvidenceGraph1933_PARTIAL",
+        "VerifiableAI.claimEvidenceGraph1933_canonical_check_PARTIAL",
         "VerifiableAI.link_existence_not_support_NEGATIVE",
         "VerifiableAI.witness_1933"
       ],
@@ -36514,11 +36726,11 @@
       "stage": 1934,
       "title": "CITATION_INTEGRITY_VS_SUPPORT1934",
       "source": "formal/CitationIntegrityVsSupport1934.lean",
-      "source_sha256": "a991397ce17b225e6cbbec403f99d0a21aaaadbe83c3c223e07aa03920058427",
+      "source_sha256": "4e8d93d7008bc15288ba5d72a66bb2a6f19b11b763376f50a488b0a4d2ab2363",
       "audit_log": "evidence/axioms/CitationIntegrityVsSupport1934.txt",
-      "audit_log_sha256": "7307bd25c2e9e298e9c333f4dc0a0f998ccaf8ec1fe9d421f8a6fd4fe40be90a",
+      "audit_log_sha256": "6f35a60170c67fa63e32266ab673d0deeca3ca8ff0df9ecf5e59fb9e1e09e87b",
       "audited_declarations": [
-        "VerifiableAI.citationIntegrityVsSupport1934_PARTIAL",
+        "VerifiableAI.citationIntegrityVsSupport1934_canonical_check_PARTIAL",
         "VerifiableAI.integrity_not_support_NEGATIVE",
         "VerifiableAI.witness_1934"
       ],
@@ -36528,11 +36740,11 @@
       "stage": 1935,
       "title": "CONTRADICTION_UNCERTAINTY_AND_ABSTENTION1935",
       "source": "formal/ContradictionUncertaintyAndAbstention1935.lean",
-      "source_sha256": "7f17058c6e993e46e104fc875a4b3ebad9ced5738e1e97028b4395f2b2a2a8fe",
+      "source_sha256": "9beca9699303503b2546ac5e4ea27628c7e4995061778c45f14f1d7f5c8fcb08",
       "audit_log": "evidence/axioms/ContradictionUncertaintyAndAbstention1935.txt",
-      "audit_log_sha256": "5093539a18d2bc2c0c65b93d82ff017f2bc646b360b567f27bae6f9c376ece30",
+      "audit_log_sha256": "cdca87da363c07bc379e2ef8042efd809f069bd95a75df67cad80b717e5c26fa",
       "audited_declarations": [
-        "VerifiableAI.contradictionUncertaintyAndAbstention1935_PARTIAL",
+        "VerifiableAI.contradictionUncertaintyAndAbstention1935_canonical_check_PARTIAL",
         "VerifiableAI.contradiction_leg_drop_NEGATIVE",
         "VerifiableAI.witness_1935"
       ],
@@ -36560,11 +36772,11 @@
       "stage": 1937,
       "title": "TRAINING_DATA_LINEAGE1937",
       "source": "formal/TrainingDataLineage1937.lean",
-      "source_sha256": "218eac6e3c49184fedec4a012aaf931a14cbdd050ed0de81262200da2672fa32",
+      "source_sha256": "3317967c2dfbcb55853cafb0a6db3dfd0f44308905a2fc3c1533111078718088",
       "audit_log": "evidence/axioms/TrainingDataLineage1937.txt",
-      "audit_log_sha256": "ca9f52bd9517bc43998af28e05528a60d26534eb2070f0e012c36df204c1ccf2",
+      "audit_log_sha256": "e9d855c95d57bf1e7a17233e7ce87e314519eb25ca5711a4c4d53f08115feca2",
       "audited_declarations": [
-        "VerifiableAI.trainingDataLineage1937_PARTIAL",
+        "VerifiableAI.trainingDataLineage1937_canonical_check_PARTIAL",
         "VerifiableAI.lineage_declaration_not_verification_NEGATIVE",
         "VerifiableAI.witness_1937"
       ],
@@ -36574,11 +36786,11 @@
       "stage": 1938,
       "title": "TRAINING_PROCESS_ATTESTATION1938",
       "source": "formal/TrainingProcessAttestation1938.lean",
-      "source_sha256": "cd437247aa094346bc0d6bf4fa263ed16b7ce934c22589a98d98ae52290d06c9",
+      "source_sha256": "645c78ce8dae9852001ee3ed06e3a80d523c505bdb049d46351fc96f44914173",
       "audit_log": "evidence/axioms/TrainingProcessAttestation1938.txt",
-      "audit_log_sha256": "63f8b8349c8a75f4b71643ec6182c44f4679dcb3b88e27dbc19b3c1f762aaf41",
+      "audit_log_sha256": "7f13c9447f8d3109ce535465ea08ef1581953461d5c701e5ea7d5ff7166d47e2",
       "audited_declarations": [
-        "VerifiableAI.trainingProcessAttestation1938_PARTIAL",
+        "VerifiableAI.trainingProcessAttestation1938_canonical_check_PARTIAL",
         "VerifiableAI.training_attestation_not_correctness_NEGATIVE",
         "VerifiableAI.witness_1938"
       ],
@@ -36588,11 +36800,11 @@
       "stage": 1939,
       "title": "EVALUATION_INTEGRITY1939",
       "source": "formal/EvaluationIntegrity1939.lean",
-      "source_sha256": "5af220acdff2c74257cbd3a35c707cbf0e437ad24b94bfffa8eaad592ee9e68c",
+      "source_sha256": "725685a18fbd81e8250ddba4384f4ec86e1beec9057446cce818a2e7bdc69505",
       "audit_log": "evidence/axioms/EvaluationIntegrity1939.txt",
-      "audit_log_sha256": "606d41a902c9448805f8f297dde6255015c9a83defeec4dc7e5a0ef95ae8d7c7",
+      "audit_log_sha256": "72b27c23d559c1868e83aa2ba6f2cdcdb1c946eebb4e34dcb7d12f76d918aa86",
       "audited_declarations": [
-        "VerifiableAI.evaluationIntegrity1939_PARTIAL",
+        "VerifiableAI.evaluationIntegrity1939_canonical_check_PARTIAL",
         "VerifiableAI.declared_metric_not_integrity_NEGATIVE",
         "VerifiableAI.witness_1939"
       ],
@@ -36602,11 +36814,11 @@
       "stage": 1940,
       "title": "MODEL_ROUTING_AND_SELECTION_PROOF1940",
       "source": "formal/ModelRoutingAndSelectionProof1940.lean",
-      "source_sha256": "202e53b550287181781efeb91f5a0f34bfdda106f8580a1983555d1a77d7afaa",
+      "source_sha256": "44a54b286c0f30e6aa8f526227062dab3cb7b6eef15cb65a7370db1c109b07e1",
       "audit_log": "evidence/axioms/ModelRoutingAndSelectionProof1940.txt",
-      "audit_log_sha256": "d86a36969ad965569fbc5f9257969f1bc41722dade4ea292cef2045b647520a7",
+      "audit_log_sha256": "ca9f63d50c2f3bfbf2c2f0c9a5b765d4a55b94d2eef4a1261ec96e1f30636507",
       "audited_declarations": [
-        "VerifiableAI.modelRoutingAndSelectionProof1940_PARTIAL",
+        "VerifiableAI.modelRoutingAndSelectionProof1940_canonical_check_PARTIAL",
         "VerifiableAI.family_only_routing_NEGATIVE",
         "VerifiableAI.witness_1940"
       ],
@@ -36616,11 +36828,11 @@
       "stage": 1941,
       "title": "STOCHASTIC_EXECUTION_SEMANTICS1941",
       "source": "formal/StochasticExecutionSemantics1941.lean",
-      "source_sha256": "a3a10efd3eedd06456b8b547946c0f90db90c0ffb98f884802a2538a87e3a79d",
+      "source_sha256": "3cf3a81b64410aeb8d03b4bfe40630499325d21ea22e78ca56a5f071517ae8a8",
       "audit_log": "evidence/axioms/StochasticExecutionSemantics1941.txt",
-      "audit_log_sha256": "28e3c71f1c1de68b937cf686b9caa40af6d178509f044d7671247a7b8f42be91",
+      "audit_log_sha256": "24fec0bde54e6cde39e30a934387d10f74b7b7c1b567e1b1da87706cec0f96f9",
       "audited_declarations": [
-        "VerifiableAI.stochasticExecutionSemantics1941_PARTIAL",
+        "VerifiableAI.stochasticExecutionSemantics1941_canonical_check_PARTIAL",
         "VerifiableAI.seed_leg_drop_NEGATIVE",
         "VerifiableAI.witness_1941"
       ],
@@ -36630,11 +36842,11 @@
       "stage": 1942,
       "title": "RUNTIME_AND_COMPILER_ASSURANCE1942",
       "source": "formal/RuntimeAndCompilerAssurance1942.lean",
-      "source_sha256": "971be4ac273b0f48b70a230554061436a656a7cc0ea9915e228630b19764494a",
+      "source_sha256": "4f4e59156c705a4fc1312135dbfc98e71a3fe5b0e22973215e8d34f222ae2fb2",
       "audit_log": "evidence/axioms/RuntimeAndCompilerAssurance1942.txt",
-      "audit_log_sha256": "934bd9a4656c55d7ab7e6955426c27404dd58d7b7cc2089d13d0bcaed0361aec",
+      "audit_log_sha256": "b79fa2af75a6b0d7dd13979252b525e42fcce47463519a78274a2858b7c50647",
       "audited_declarations": [
-        "VerifiableAI.runtimeAndCompilerAssurance1942_PARTIAL",
+        "VerifiableAI.runtimeAndCompilerAssurance1942_canonical_check_PARTIAL",
         "VerifiableAI.specification_not_implementation_NEGATIVE",
         "VerifiableAI.witness_1942"
       ],
@@ -36644,11 +36856,11 @@
       "stage": 1943,
       "title": "POST_HOC_AND_ONLINE_PROOF_SEMANTICS1943",
       "source": "formal/PostHocAndOnlineProofSemantics1943.lean",
-      "source_sha256": "cf0acc6a81aae2f5b3cb193903eff7b190544786135bcb1a1b0034b7be217a39",
+      "source_sha256": "a6be5956886383577b93ad42de1428e8516cfc8ee57c69f8993493de61212c29",
       "audit_log": "evidence/axioms/PostHocAndOnlineProofSemantics1943.txt",
-      "audit_log_sha256": "0fd95e1c89f87ee9868661f9a0f7697890828c4b2eafc1bc5e2784fb8c971304",
+      "audit_log_sha256": "9f0d9c6ec535b33753cad3f884330ebf506cf5d404f435f73e6caedeb2e12fa0",
       "audited_declarations": [
-        "VerifiableAI.postHocAndOnlineProofSemantics1943_PARTIAL",
+        "VerifiableAI.postHocAndOnlineProofSemantics1943_canonical_check_PARTIAL",
         "VerifiableAI.posthoc_not_online_NEGATIVE",
         "VerifiableAI.witness_1943"
       ],
@@ -36718,11 +36930,11 @@
       "stage": 1948,
       "title": "ANTI_COERCIVE_DISCLOSURE1948",
       "source": "formal/AntiCoerciveDisclosure1948.lean",
-      "source_sha256": "b282edccf0a4fa2479269f275e1c4af1be80dcc14c469a3fa0c2c3012214ee69",
+      "source_sha256": "9fa541aaed2e58d8907cea5b294874a38fc078a84ee96f0ad2df4cf1bc0bbded",
       "audit_log": "evidence/axioms/AntiCoerciveDisclosure1948.txt",
-      "audit_log_sha256": "047abdff7fe1317e3869446f5747c679232c261f62e873870750b752e65a2f82",
+      "audit_log_sha256": "e7e3640ef532c409052fe4251097431316a537413863d9092b281c11a446f9bd",
       "audited_declarations": [
-        "PrivacyConstitution.antiCoerciveDisclosure1948_PARTIAL",
+        "PrivacyConstitution.antiCoerciveDisclosure1948_canonical_check_PARTIAL",
         "PrivacyConstitution.coercive_demand_NEGATIVE",
         "PrivacyConstitution.witness_1948"
       ],
@@ -36732,11 +36944,11 @@
       "stage": 1949,
       "title": "HUMAN_REVIEW_FOR_ADVERSE_DECISIONS1949",
       "source": "formal/HumanReviewForAdverseDecisions1949.lean",
-      "source_sha256": "2025b0b0530d98d0b4da2879729154fd39a9d9994cd0b25e4238b0c5cab2f2ef",
+      "source_sha256": "c5e85ece5401dcb1f87c555ac5459252e25511697654d586bdb621a00a0d0d83",
       "audit_log": "evidence/axioms/HumanReviewForAdverseDecisions1949.txt",
-      "audit_log_sha256": "75b410fb2ba8d665765381f05471c3e0cf1d96c9714154e2d571c167fb82b47b",
+      "audit_log_sha256": "7d46b1a36a3f1c47ac9157fdef9424361542a9c8542a9a1a2b70ed2493628522",
       "audited_declarations": [
-        "PrivacyConstitution.humanReviewForAdverseDecisions1949_PARTIAL",
+        "PrivacyConstitution.humanReviewForAdverseDecisions1949_canonical_check_PARTIAL",
         "PrivacyConstitution.nominal_review_NEGATIVE",
         "PrivacyConstitution.witness_1949"
       ],
@@ -36746,11 +36958,11 @@
       "stage": 1950,
       "title": "INDEPENDENT_VERIFICATION_AND_AUDIT1950",
       "source": "formal/IndependentVerificationAndAudit1950.lean",
-      "source_sha256": "f8d1259dd0450241b67bfa11f693a32c05c177258dd89324c32545f51c2b7c36",
+      "source_sha256": "582457f487a4337b73aeb403c2cc156824f57fb857d598dc6d721874dea681cf",
       "audit_log": "evidence/axioms/IndependentVerificationAndAudit1950.txt",
-      "audit_log_sha256": "5ef912c6a037da9c818828417ad0db15b414c759a2e64c79d47487c6176e0457",
+      "audit_log_sha256": "62b513e7c56a7f7f4ccee7a68efc13952c881d6922b4bbaec3f0445a0f36dbd9",
       "audited_declarations": [
-        "PrivacyConstitution.independentVerificationAndAudit1950_PARTIAL",
+        "PrivacyConstitution.independentVerificationAndAudit1950_canonical_check_PARTIAL",
         "PrivacyConstitution.self_audit_NEGATIVE",
         "PrivacyConstitution.witness_1950"
       ],
@@ -37085,11 +37297,11 @@
       "stage": 1971,
       "title": "FINANCIAL_POWER1971",
       "source": "formal/FinancialPower1971.lean",
-      "source_sha256": "c6ed32e2407bb74f162943b276ab923986432fcca912af8467817501fd95b17b",
+      "source_sha256": "0ddd88ad064d23abc31dc158bee23c671cdf74213b185d8184a4fc8da5d67356",
       "audit_log": "evidence/axioms/FinancialPower1971.txt",
-      "audit_log_sha256": "7c2c72c70c9c6b4dfe669baecd0dd8375c76017bfd2732d32b851652ee716d25",
+      "audit_log_sha256": "e316d1a3ccee1db1185eff6ddf9418f07414646e3ca15c57404d4756d1eef760",
       "audited_declarations": [
-        "MaterialPower.financialPower1971_PARTIAL",
+        "MaterialPower.financialPower1971_canonical_check_PARTIAL",
         "MaterialPower.ownership_not_credit_access_NEGATIVE",
         "MaterialPower.witness_1971"
       ],
@@ -38218,11 +38430,11 @@
       "stage": 2040,
       "title": "RECURSIVE_POWER_POLITICAL_ECONOMY_CAPSTONE2040",
       "source": "formal/RecursivePowerPoliticalEconomyCapstone2040.lean",
-      "source_sha256": "09d690ac7e246416612d3c77d20c1a9cae54bd50b81da9fdaa79254607d664a7",
+      "source_sha256": "fc508df5213a409742b40a33192a703c8940a71574e9c8cd6b91a537e612ca44",
       "audit_log": "evidence/axioms/RecursivePowerPoliticalEconomyCapstone2040.txt",
-      "audit_log_sha256": "932f8706a1b4e8fab975e2befa976399d5d9fbc84f2fe957f43e855fb1d4b358",
+      "audit_log_sha256": "2b697a6d1b0448071f5117caa9f0588f869760c650fb05ca5b70f9c4aca54c06",
       "audited_declarations": [
-        "PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_PARTIAL",
+        "PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL",
         "PowerEmpirical.governance_drop_NEGATIVE",
         "PowerEmpirical.witness_2040",
         "PowerEmpirical.viable_nextState2040"

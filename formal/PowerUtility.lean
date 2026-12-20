@@ -246,8 +246,7 @@ theorem crra2_ownership_equilibrium_NEGATIVE :
     norm_num [Fin.sum_univ_two] at h
   · rintro ⟨w, _, hw1, _, _, hclear⟩
     have h := hclear 1
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hw1 h
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hw1 h
     linarith
 
 end PowerUtility

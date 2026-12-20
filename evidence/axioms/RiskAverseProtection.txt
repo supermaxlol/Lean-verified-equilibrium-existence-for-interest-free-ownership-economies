@@ -6,3 +6,5 @@
 'RiskAverseProtection.constrained_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseProtection.example_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseProtection.example_cap_binds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.witness_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseProtection.constrained_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

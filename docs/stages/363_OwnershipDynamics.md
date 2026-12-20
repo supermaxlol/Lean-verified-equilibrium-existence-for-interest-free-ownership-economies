@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 19 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OwnershipDynamics.lean`](../../formal/OwnershipDynamics.lean).
+Lean 4.35 + Mathlib. 21 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OwnershipDynamics.lean`](../../formal/OwnershipDynamics.lean).
 
 Continues stage 357 (definitions restated so the file stands alone). With full access, the
 equilibrium issuance step is `T x h = (amp · s h x h / B s x + g σ c) / (1 + g)` (stage 357,
@@ -34,3 +34,18 @@ equilibrium); a transitional equilibrium path with forward-looking saving and `�
 proved to exist (only its steady state); the return on saved ownership is `1 / B` as in stage 357;
 the threshold result is a sufficient condition, and existence of a long-run distribution with
 general wealth-dependent patience is not proved.
+
+Four tests (fix brief section 1). Witness: `witness_converges_tendsto` on
+two households with `g = 1`, `σ = 1 / 2`, `c = 1 / 2`, common saving rate
+`1 / 2`, starting distribution `(1 / 4, 3 / 4)` and long-run distribution
+`(1 / 2, 1 / 2)`; every hypothesis is checked and `converges_tendsto` is
+applied. NEGATIVE: `converges_tendsto_NEGATIVE` drops the named hypothesis
+`hσ : 0 < σ` on the same economy with `σ = 0`; the step is then the
+identity, so the path stays at `(1 / 4, 3 / 4)` and does not converge to
+`(1 / 2, 1 / 2)`, although that distribution is still a rest point.
+Composition: OPEN across stages — the file is Mathlib-only and restates
+the stage 357 definitions rather than importing them; inside the file
+`converges_tendsto` is proved from `converges`, `exists_K0` and
+`lam_bounds`. Hollow: the convergence is derived by the headline, not
+supplied; only the rest-point property of the equal distribution is
+checked directly, as a hypothesis.

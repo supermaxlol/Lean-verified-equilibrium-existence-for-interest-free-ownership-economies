@@ -7,3 +7,5 @@
 'PathUniquenessHetero.unique_two_period' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessHetero.band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessHetero.unique_two_period_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessHetero.witness_unique_two_period_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessHetero.unique_two_period_band_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

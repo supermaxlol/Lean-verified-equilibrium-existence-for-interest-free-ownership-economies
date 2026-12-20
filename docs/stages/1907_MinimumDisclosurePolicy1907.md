@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: necessaryAttrs (empty for predicate-decided gates, every purpose), minimumDisclosureAccepted.
-- Headline: minimumDisclosurePolicy1907_PARTIAL
+- Headline: minimumDisclosurePolicy1907_canonical_check_PARTIAL
 - Witness (Test A): witness_1907: canonical predicate-only request accepted, disclosure empty, health outside lending allowedFields/CanAccess
 - NEGATIVE (Test B, same model, named hypothesis dropped): unnecessary_disclosure_NEGATIVE: exact age/income/qualification/govId demands each rejected although predicate decides
 - Composition (Test C, exact module/theorem): 1905 WellFormedProofRequest/lawfulRequestShape; 1898 disclose/disclose_excludes_unpermitted/disclosure_permission_drop_NEGATIVE; 1899 predicateView; 1824 allowedFields; 1827 data_boundary_no_cross_purpose. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline minimumDisclosurePolicy1907_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline minimumDisclosurePolicy1907_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

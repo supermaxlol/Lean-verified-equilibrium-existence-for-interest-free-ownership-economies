@@ -63,7 +63,7 @@ def fabricatedTrace : RetrievalTrace :=
 against the canonical snapshot; a fabricated passage, a wrong
 passage of a real document and a version mismatch each invalidate
 the trace. -/
-theorem retrievalAndCitationTrace1931_PARTIAL :
+theorem retrievalAndCitationTrace1931_canonical_check_PARTIAL :
     traceValid canonicalSnapshot canonicalTrace = true ∧
     traceValid canonicalSnapshot fabricatedTrace = false ∧
     traceValid canonicalSnapshot
@@ -103,7 +103,7 @@ theorem trace_not_supplied_hollow :
         { canonicalTrace with snapshotVersion := 9 } := by
   decide
 
-#print axioms VerifiableAI.retrievalAndCitationTrace1931_PARTIAL
+#print axioms VerifiableAI.retrievalAndCitationTrace1931_canonical_check_PARTIAL
 #print axioms VerifiableAI.trace_without_snapshot_NEGATIVE
 #print axioms VerifiableAI.witness_1931
 

@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: RetrievalTrace (snapshot version, query, retrieved pairs) valid iff version matches and every pair in 1930 snapshot; fabricated/wrong passage/version rejected.
-- Headline: retrievalAndCitationTrace1931_PARTIAL
+- Headline: retrievalAndCitationTrace1931_canonical_check_PARTIAL
 - Witness (Test A): witness_1931: retrieved pairs = pairs of snapshot members A/B.
 - NEGATIVE (Test B, same model, named leg dropped): trace_without_snapshot_NEGATIVE: well-formed trace cites 999 passage never in committed snapshot.
 - Composition (Test C, exact module/theorem): 1930 canonicalSnapshot membership, 1929 pairOfSource sources.

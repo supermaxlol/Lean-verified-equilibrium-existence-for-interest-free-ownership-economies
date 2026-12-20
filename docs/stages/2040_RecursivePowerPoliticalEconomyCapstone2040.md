@@ -19,7 +19,7 @@ and every canonical value is a stipulated placeholder.
   provenance and computation proof establish neither material truth nor
   legitimacy; four tests; honest PARTIAL.
 - Built: RecursiveState2040/nextState2040/ViableState2040 one-step transition; bridged to, not identified with, 2007 conversion or any viability kernel.
-- Headline: recursivePowerPoliticalEconomyCapstone2040_PARTIAL
+- Headline: recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL
 - Witness (Test A): witness_2040, applying the headline on the canonical path.
 - NEGATIVE (Test B, same model, named leg dropped): governance_drop_NEGATIVE.
 - Composition (Test C, exact module/theorem): 2033-2039 headlines composed leg by leg, and through them 1968/1982/1929/2004/2005/1944/1976; 2032 interface leg carried from 2033.
@@ -45,7 +45,7 @@ and every canonical value is a stipulated placeholder.
    of nothing real until adequacy testing. Inherited PowerDomain, gate,
    credential, certificate and population objects cited to their stages,
    not redefined.
-5. Results inventory: (a) headline recursivePowerPoliticalEconomyCapstone2040_PARTIAL PROVED-in-model, conditional on
+5. Results inventory: (a) headline recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL PROVED-in-model, conditional on
    stipulated canonical objects and named assumptions; (b) witness witness_2040;
    (c) NEGATIVE boundary governance_drop_NEGATIVE; (d) hollow theorem recursive_not_supplied_hollow. Stage PARTIAL.
 6. Validity domain: epistemic-formal and institutional-formal legs in-model

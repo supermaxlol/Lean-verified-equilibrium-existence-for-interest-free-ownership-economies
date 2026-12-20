@@ -13,3 +13,5 @@
 'DebreuAssembly.debreu_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebreuAssembly.debreu_assembly_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebreuAssembly.large_A_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebreuAssembly.stage353_witness_debreu_assembly_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebreuAssembly.stage353_negative_drop_hW' depends on axioms: [propext, Classical.choice, Quot.sound]

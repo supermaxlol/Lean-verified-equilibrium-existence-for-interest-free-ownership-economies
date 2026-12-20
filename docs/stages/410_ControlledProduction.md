@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ControlledProduction.lean`](../../formal/ControlledProduction.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
+File: [`formal/ControlledProduction.lean`](../../formal/ControlledProduction.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 declarations with qualified `#print axioms` lines (9 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Model
 Owners vote on each enterprise's capacity from the stage-407 menu. Household `i` values capacity `k` at `s i · profit k + b i k`. Here `s i` is its ownership share and `b i k` is a supplied private benefit of control. A voting rule gives weights `w`. The chosen capacity maximises `∑ w i (s i · profit k + b i k)`. Share, capped and equal voting (stage 406) are instances, and so is any other function of the shares.
@@ -19,3 +19,9 @@ Owners vote on each enterprise's capacity from the stage-407 menu. Household `i`
 
 ## Limits
 Not modelled: strategic voting, coalitions, observability of private benefits, and welfare ranking of rules beyond the counterexample.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_governed_cycle_unanimous` applies `governed_cycle_unanimous` to the two-household model, menu `{0, 1}` with capacity `1` costing `1/2`, price `1`, yield `2`, share voting `W s = s` (unanimity condition via `share_rule_pos`), no private benefits.
+* NEGATIVE: `governed_cycle_unanimous_NEGATIVE` drops `hy` in the same model with yield `-100`: capacity `1` is the unique optimum, per-unit distribution `-50`, date-1 resources sum to `-98`, so the conclusion fails for any data.
+* Composition: The headline composes the governed choice (`unanimity`) with the stage-400 cycle; the witness instantiates share voting specifically.
+* Hollow test: Chosen capacity being profit-optimal and the cycle path are derived; menu, price, yield and voting rule are supplied. Label unchanged: PROVED.

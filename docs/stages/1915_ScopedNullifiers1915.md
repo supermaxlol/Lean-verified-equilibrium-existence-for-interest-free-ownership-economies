@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: NullifierScope/scopedNullifier/nullifierAccepted/recordUse.
-- Headline: scopedNullifiers1915_PARTIAL
+- Headline: scopedNullifiers1915_canonical_check_PARTIAL
 - Witness (Test A): witness_1915: first use accepted, same-scope repeat rejected, bank scope different nullifier accepted.
 - NEGATIVE (Test B, same model, named hypothesis dropped): nullifier_scope_drop_NEGATIVE: global nullifier joins scopes; no registry accepts twice; new epoch not blocked.
 - Composition (Test C, exact module/theorem): 1913 pairwiseId/globalId; 1914 domains; 1903 checkStatus distinguished; 1909 proofValidFor. No superseded draft, 0 keep.

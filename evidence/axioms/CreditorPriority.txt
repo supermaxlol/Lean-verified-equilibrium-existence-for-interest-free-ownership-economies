@@ -7,3 +7,5 @@
 'CreditorPriority.example_senior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CreditorPriority.example_junior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CreditorPriority.example_writeOffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditorPriority.witness_both_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreditorPriority.both_funded_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

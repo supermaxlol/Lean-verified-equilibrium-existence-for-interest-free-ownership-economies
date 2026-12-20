@@ -9,3 +9,5 @@
 'IncompleteExistence.w_le_dem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteExistence.dem_le_w' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteExistence.exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteExistence.witness_exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteExistence.exists_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

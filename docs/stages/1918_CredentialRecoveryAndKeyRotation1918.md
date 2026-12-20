@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: shareSum/recoveryAccepted threshold 2; rotatedCred new id 17 new key publicKeyOf 77.
-- Headline: credentialRecoveryAndKeyRotation1918_PARTIAL
+- Headline: credentialRecoveryAndKeyRotation1918_canonical_check_PARTIAL
 - Witness (Test A): witness_1918: shares [20,22] recover 42; new secret possession + full eligibility accept; pairwise id changes.
 - NEGATIVE (Test B, same model, named hypothesis dropped): recovery_rotation_drop_NEGATIVE: one/wrong shares fail; old secret rejected; retained id = permanent link.
 - Composition (Test C, exact module/theorem): 1897 makePossession/verifyPossession/possession_completeness; 1904 privateEligibilityAccepted/eligibilityView; 1901 signatureTag; 1902 bindProof; 1913 pairwiseId. No superseded draft, 0 keep.

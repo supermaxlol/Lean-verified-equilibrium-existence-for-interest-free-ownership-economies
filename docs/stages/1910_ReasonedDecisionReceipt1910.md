@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: ProofDecisionReason, reasonsForOutcome, DecisionReceipt (no exact-age/birthDate/govId/address field), makeReceipt, canonicalReceipt, ReceiptWellFormed.
-- Headline: reasonedDecisionReceipt1910_PARTIAL
+- Headline: reasonedDecisionReceipt1910_canonical_check_PARTIAL
 - Witness (Test A): witness_1910: canonical receipt well-formed, approved, predicateSatisfied, version 1, disclosed=[], deadline 40; 1842 DisclosureSufficient on same gate
 - NEGATIVE (Test B, same model, named hypothesis dropped): receipt_stripped_NEGATIVE: reasonless, wrong-version, unrequested-disclosure receipts each not well-formed
 - Composition (Test C, exact module/theorem): 1909 canonicalGateOutcome; 1902 contextTag; 1898 disclose; 1842 evaluate_disclosure_sufficient/DisclosureSufficient over 1818 GateDecision. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline reasonedDecisionReceipt1910_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline reasonedDecisionReceipt1910_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

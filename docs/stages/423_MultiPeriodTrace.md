@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MultiPeriodTrace.lean`](../../formal/MultiPeriodTrace.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 14 clean audits).
+File: [`formal/MultiPeriodTrace.lean`](../../formal/MultiPeriodTrace.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 16 declarations with qualified `#print axioms` lines (14 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Results
 - `dist_total`: total distributions = Σ_j (units of j) × (net per unit of j).
@@ -17,3 +17,9 @@ File: [`formal/MultiPeriodTrace.lean`](../../formal/MultiPeriodTrace.lean). Stat
 
 ## Not claimed
 - The numbers are a fixture, not data about any real enterprise.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_dist_total` applies `dist_total` to the exact trace at date 2 (`hold`, `L2`, `B`, `out`, `N`, pool `6`), with conserved total `26`, waterfall `4/6/4` at enterprise `1`, farm shares summing to `1`, and next resources `6, 11/2, 9/2`.
+* NEGATIVE: `net_nonneg_NEGATIVE` drops `hcover` of `CycleWaterfall.net_nonneg` on the same trace at date 3 (`L3`): owner loss `20 > 10 = N 1 · out 1` and net distribution `-1`, not nonnegative.
+* Composition: The witness composes the stage-401 waterfall accounting with this stage's trace fixtures; the NEGATIVE is the same trace at the boundary date.
+* Hollow test: Conservation of distributions is derived from holdings clearing supply. Label unchanged: PROVED.

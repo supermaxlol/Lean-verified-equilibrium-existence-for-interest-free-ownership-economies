@@ -16,7 +16,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: OutputTranscript tokens+steps committed; tampered token/steps fail opening.
-- Headline: outputTranscriptBinding1926_PARTIAL
+- Headline: outputTranscriptBinding1926_canonical_check_PARTIAL
 - Witness (Test A): witness_1926: transcript commitment differs from tampered; relation holds.
 - NEGATIVE (Test B, same model, named leg dropped): transcript_binding_drop_NEGATIVE: constant commitment accepts tampered transcript.
 - Composition (Test C, exact module/theorem): 1925 canonicalStatement1925/checkInference; 1890 constantCommitment.

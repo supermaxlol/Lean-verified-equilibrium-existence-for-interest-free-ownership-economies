@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/StochasticOwnership.lean`](../../formal/StochasticOwnership.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
+File: [`formal/StochasticOwnership.lean`](../../formal/StochasticOwnership.lean). Status: **proved** (5 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 7 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 - The economy has 3 households. The top holder starts with share 1/2.
@@ -34,3 +34,9 @@ File: [`formal/StochasticOwnership.lean`](../../formal/StochasticOwnership.lean)
 - Paths GB and BG give the same shares: the order of the shocks does not matter here.
 - Payout and loss accounting for the same economy is in stage 434.
 - The numbers are an illustrative fixture, not data about any real economy.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage436_witness_deconcentrates_entrant` applies `deconcentrates` and `entrant` on the good-then-bad path under `lam = 1/2`: the top share is below its pro-rata level and an entrant reaches `1/8`.
+* NEGATIVE: `stage436_negative_drop_lam_lt_one` drops the `lam < 1` condition on the same path: pure pro rata keeps an entrant at `0` and the top share at `1/2`.
+* Hollow test: the witness conclusions are strict deconcentration and positive entry, and the NEGATIVE is exclusion with frozen concentration; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the two-date share values with stage-434 payout/loss accounting on the same paths into one statement. Label unchanged: PROVED.

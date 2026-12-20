@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/FiniteHorizonPath.lean`](../../formal/FiniteHorizonPath.lean).
+Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/FiniteHorizonPath.lean`](../../formal/FiniteHorizonPath.lean).
 
 Continues stages 357 and 363 (definitions restated). Households have CRRA utility with curvature
 `γ > 0` and patience factor `b h = β h ^ (1 / γ)`. A household that saves at date `t` earns the
@@ -36,3 +36,18 @@ Euler equation and budget constraint are proved, but optimality of the rule (suf
 conditions, including a transversality condition) is not formalized; convergence of the path to
 the long-run distribution is not proved; the return is `1 / B` as in stage 357; patience and
 access remain exogenous.
+
+Four tests (fix brief section 1). Witness: `witness_finite_equilibrium`
+on two households with patience factors `4` and `1 / 4`, `g = 1`,
+`σ = 1 / 2`, `c = 1 / 2`, `γ = 1` and equal starting shares; every
+hypothesis is checked and `finite_equilibrium` is applied. NEGATIVE:
+`finite_equilibrium_NEGATIVE` drops the named hypothesis `hσ1 : σ ≤ 1` on
+the same economy with `σ = 10`; at horizon `2` the saving rates are forced
+to `(20 / 21, 5 / 21)` and `(4 / 5, 1 / 5)`, the date-1 distribution to
+`(-7 / 10, 17 / 10)`, so aggregate saving at date 1 is `-11 / 50` and the
+date-1 return is negative, contradicting returns bounded below by `1`.
+Composition: OPEN across stages — the file is Mathlib-only and restates
+the stage 357/363 definitions rather than importing them; inside the file
+`finite_equilibrium` is proved from `exists_finite_equilibrium`. Hollow:
+the bound `M` and the equilibrium paths are derived by the headline, not
+supplied.

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMultiAsset.lean`](../../formal/IncompleteMultiAsset.lean).
+Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMultiAsset.lean`](../../formal/IncompleteMultiAsset.lean).
 
 Stages 366, 371 and 375 left open the existence of equilibrium with many assets, incomplete
 markets and heterogeneous risk aversion. Stages 371 and 375 named the missing ingredients:
@@ -40,3 +40,17 @@ approaching zero) are not in this file. One date, common beliefs, CRRA marginal 
 
 
 Update (Stage 1113): continuity of the optimal payoff in the state prices is now PROVED, through a positive consumption floor that holds uniformly near any positive state prices. With non-redundant assets the optimal portfolio is continuous too. Existence of equilibrium in this setting is proved by Stage 386 (`exists_equilibrium_incomplete`) through the Negishi method on the marketed span, not through a fixed point over asset prices.
+
+Four tests (fix brief section 1). Witness: `witness_exists_optimum` with
+two states, probabilities `(1 / 2, 1 / 2)`, one asset paying `(1, 2)` (so
+markets are incomplete), log utility, state prices `(1, 1)` and endowment
+portfolio `![1]`; every hypothesis is checked and `exists_optimum` is
+applied. NEGATIVE: `exists_optimum_NEGATIVE` drops the named hypothesis
+`he : ∀ s, 0 < pay d e s` with zero endowment portfolio `![0]`; a
+portfolio with positive consumption in every state costs a positive
+amount at state prices `(1, 1)` while the endowment costs nothing, so no
+optimum exists. Composition: OPEN across stages — the file is
+Mathlib-only; inside the file the headline is proved from `K_compact`,
+`small_delta` and `V_diff_le`. Hollow: the optimal portfolio and its
+optimality against every affordable positive-consumption portfolio are
+derived by the headline, not supplied.

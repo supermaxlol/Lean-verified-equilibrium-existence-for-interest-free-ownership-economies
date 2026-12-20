@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ShareConvergence.lean`](../../formal/ShareConvergence.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
+File: [`formal/ShareConvergence.lean`](../../formal/ShareConvergence.lean). Status: **proved** (8 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 10 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 - Each period, reinvested payouts create new units equal to a fraction `γ_t` of the units outstanding.
@@ -21,3 +21,9 @@ File: [`formal/ShareConvergence.lean`](../../formal/ShareConvergence.lean). Stat
 ## Not proved
 - How households change their contributions in response to `lam`.
 - That this reduced-form share law is composed formally with the `State` of stage 409. It is stated separately.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage435_witness_converges` applies `converges` with `γ = 1`, `lam = 1/2`, `n = 3`, initial share `1/2`: the share converges to `1/3`.
+* NEGATIVE: `stage435_negative_drop_lam_lt_one` drops `hl1` (`lam < 1`) in the same model: pure pro rata `lam = 1` keeps the share at `1/2`, so it does not converge to `1/3`.
+* Hollow test: the witness conclusion is a limit of the share path, and the NEGATIVE is failure of that limit; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose convergence with endogenous contribution responses to `lam` (stage 442) on the same path. Label unchanged: PROVED.

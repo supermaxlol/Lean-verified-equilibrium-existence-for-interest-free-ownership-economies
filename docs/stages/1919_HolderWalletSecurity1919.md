@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: PresentationConsent/Wallet/walletPresent gated on unlocked+granted+purpose+nonce.
-- Headline: holderWalletSecurity1919_PARTIAL
+- Headline: holderWalletSecurity1919_canonical_check_PARTIAL
 - Witness (Test A): witness_1919: consent presentation = canonicalBound, verifies, proof valid.
 - NEGATIVE (Test B, same model, named hypothesis dropped): wallet_consent_drop_NEGATIVE: no consent/locked/lending purpose/stale nonce each none.
 - Composition (Test C, exact module/theorem): 1902 bindProof/verifyBound; 1905 canonicalProofRequest; 1913 Relationship; 1918 rotatedCred; 1909 proofValidFor. No superseded draft, 0 keep.

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CycleOwnershipDynamics.lean`](../../formal/CycleOwnershipDynamics.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 16 clean audits).
+File: [`formal/CycleOwnershipDynamics.lean`](../../formal/CycleOwnershipDynamics.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 18 declarations with qualified `#print axioms` lines (16 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Results
 - `proportional_returns_preserve_shares`: equal per-unit returns leave ownership shares unchanged.
@@ -24,3 +24,9 @@ File: [`formal/CycleOwnershipDynamics.lean`](../../formal/CycleOwnershipDynamics
 ## Not claimed
 - That any real economy follows the turnover rule, or what the profile e is.
 - A welfare ranking beyond these bounds; convergence with random returns.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_path_tendsto` applies `path_tendsto` and `access_floor` to `l = 1/2`, `e3`, `x0`: convergence to equal shares, one-cycle shares `2/3, 1/6, 1/6`, Herfindahl `1/2`, and the access floor at every cycle.
+* NEGATIVE: `path_tendsto_NEGATIVE` drops `hl0 : 0 < l` in the same model with `l = 0`: household `0`'s share stays `1` (by `path_gap`) and does not converge to `1/3`.
+* Composition: The witness composes convergence, the exact one-cycle example and the access floor within the stage; connection to the cycle stages is interpretive, so formal cross-stage composition is OPEN.
+* Hollow test: Convergence and the floor are derived from the turnover recursion. Label unchanged: PROVED.

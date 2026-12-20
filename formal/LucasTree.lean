@@ -145,7 +145,7 @@ theorem tree_bellman_witness :
   have hsum : ∀ s : Fin 2,
       ∑ s' : Fin 2, (fun (_ _ : Fin 2) => (1 / 2 : ℝ)) s s' = 1 := by
     intro (s : Fin 2)
-    simp [Fin.sum_univ_two]
+    simp
   have hY : ∀ s : Fin 2, 0 < (![2, 4] : Fin 2 → ℝ) s := by
     intro (s : Fin 2)
     fin_cases s <;> norm_num
@@ -200,7 +200,7 @@ theorem tree_bellman_NEGATIVE :
   have hsum : ∀ s : Fin 2,
       ∑ s' : Fin 2, (fun (_ _ : Fin 2) => (1 / 2 : ℝ)) s s' = 1 := by
     intro (s : Fin 2)
-    simp [Fin.sum_univ_two]
+    simp
   have hY : ∀ s : Fin 2, 0 < (![2, 4] : Fin 2 → ℝ) s := by
     intro (s : Fin 2)
     fin_cases s <;> norm_num

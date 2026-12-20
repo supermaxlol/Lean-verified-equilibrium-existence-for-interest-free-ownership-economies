@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 41 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 43 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results
 - **332: explicit bound.**
@@ -23,3 +23,5 @@ Stage 325 showed that rescaling is sometimes necessary. Stage 333 gives the matc
 - The two conditions in 333 do not meet. The sufficient condition is a per-consumer floor `Mbd p Z`. The necessary condition is an aggregate floor `−Z`. Endowments between the two are not classified.
 - `Mbd` is a crude bound and not claimed to be sharp.
 - Finitely many prices only. This is not the continuous case.
+
+Four tests (fix brief section 1). Witness: `witness_mantel_explicit_endow` with one observation at the unit price `![3 / 5, 4 / 5]`, excess demand `![4, -3]`, scale `1` and every endowment coordinate equal to `Mbd p Z`; every hypothesis is checked, the headline is applied and instantiated at that scale and profile. NEGATIVE: `mantel_explicit_endow_NEGATIVE` drops the named hypothesis `hW` (Walras' law) with excess demand `![4, 0]`, so `p · Z = 12 / 5`; aggregate excess demand plus budget exhaustion would force `p · Z = 0`, so the conclusion fails. Composition: OPEN across stages — the file is Mathlib-only and restates the earlier Mantel construction; inside the file the headline is proved from `mantel_finite_unique` and `mx_bound`. Hollow: the utilities and maximisers are obtained from the headline at a concrete price, excess demand, scale and endowment, not supplied.

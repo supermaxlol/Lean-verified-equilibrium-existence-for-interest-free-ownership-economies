@@ -45,7 +45,7 @@ canonical path. A has integrity and supports claim 1; B has
 integrity and does not support claim 1; the unauthenticated copy
 of A matches the value but has no integrity; the fabricated source
 has neither. -/
-theorem citationIntegrityVsSupport1934_PARTIAL :
+theorem citationIntegrityVsSupport1934_canonical_check_PARTIAL :
     citationIntegrity canonicalSnapshot canonicalTrace
         canonicalSourceA = true ∧
     claimSupportedBy canonicalClaim canonicalSourceA = true ∧
@@ -100,7 +100,7 @@ theorem integrity_support_not_supplied_hollow :
         unauthenticatedSourceA := by
   decide
 
-#print axioms VerifiableAI.citationIntegrityVsSupport1934_PARTIAL
+#print axioms VerifiableAI.citationIntegrityVsSupport1934_canonical_check_PARTIAL
 #print axioms VerifiableAI.integrity_not_support_NEGATIVE
 #print axioms VerifiableAI.witness_1934
 

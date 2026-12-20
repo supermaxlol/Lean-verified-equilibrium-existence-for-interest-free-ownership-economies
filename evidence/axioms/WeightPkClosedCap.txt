@@ -45,3 +45,5 @@
 'PkExplicit.pk_unique_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PkExplicit.rich_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PkExplicit.pk_unique_closed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PkExplicit.stage348_witness_pk_unique_closed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PkExplicit.stage348_negative_drop_hε'ε' depends on axioms: [propext, Classical.choice, Quot.sound]

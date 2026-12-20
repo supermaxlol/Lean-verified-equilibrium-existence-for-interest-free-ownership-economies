@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RestConvergence.lean`](../../formal/RestConvergence.lean).
+Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/RestConvergence.lean`](../../formal/RestConvergence.lean).
 
 Stage 365 proved that the ownership dynamics have a rest point for every continuous
 wealth-dependent patience or access rule, and gave a continuous rule with two rest points, so
@@ -33,3 +33,17 @@ Limits: the economic sufficient condition is only the common-saving, full-access
 affine update with fixed household retention rates). For wealth-dependent saving or access the
 contraction hypothesis is not verified here, and by stage 365 it can fail (two rest points).
 Discontinuous threshold rules are not covered.
+
+Four tests (fix brief section 1). Witness:
+`witness_common_patience_converges` on two households with `g = 1`,
+`σ = 1 / 2`, `c = 1 / 2` and common saving rate `1 / 3`; every hypothesis
+is checked and `common_patience_converges` is applied (its `let` bindings
+written out). NEGATIVE: `common_patience_converges_NEGATIVE` drops the
+named hypothesis `hσ0 : 0 < σ` on the same economy with `σ = 0`; the
+retention factor is then `1`, and the step is the identity on the simplex,
+with `(1 / 4, 3 / 4)` a second rest point besides the equal distribution.
+Composition: OPEN across stages — the file is Mathlib-only and restates
+the stage 365 step rather than importing it; inside the file the headline
+is proved from `contraction_rest`, `step_common` and `affR_maps`. Hollow:
+uniqueness, the rate and convergence are derived by the headline, not
+supplied.

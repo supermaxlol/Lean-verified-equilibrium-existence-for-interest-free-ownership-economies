@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyTransition.lean`](../../formal/MoneyTransition.lean).
+Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyTransition.lean`](../../formal/MoneyTransition.lean).
 
 Stage 377 studied stationary equilibria of the overlapping-generations economy with a money
 stock growing at rate `μ > −1` (new money handed lump-sum to the old). This file studies the
@@ -63,3 +63,18 @@ Euler equation of stage 377.
   proved; only the global statement that paths starting off `m*` move away from it.
 * The money growth rate is constant along the path; no feedback rules, no welfare comparison of
   paths, no initial-old allocation question.
+
+Four tests (fix brief section 1). Witness: `witness_path_exists` with log
+utility (`γ = 1`), `β = 1`, `G = 1`, `μ = 0`, endowments `e1 = 2`,
+`e2 = 1`, stationary point `ms = 1 / 2` (both sides of the forward map
+equal `1 / 3` there) and initial balances `m0 = 1 / 4 ≤ ms`; every
+hypothesis is checked and `path_exists` is applied. NEGATIVE:
+`path_exists_NEGATIVE` drops the named hypothesis `h1 : m0 ≤ ms` with
+initial balances `m0 = 1` above the stationary point; every other
+hypothesis holds, but by `no_path_above` no equilibrium path starts there
+at all. Composition: OPEN across stages — the file is Mathlib-only and
+restates the stage 377 economy rather than importing it; inside the file
+`path_exists` is proved from `sign_below` and `next_exists`. Hollow: the
+path, its starting value and antitonicity are derived by the headline,
+not supplied; only the stationary point is verified directly, as a
+hypothesis.

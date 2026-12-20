@@ -137,7 +137,7 @@ theorem minimum_disclosure_not_supplied_hollow :
 the predicate-only canonical request with empty disclosure and
 rejects every exact-disclosure demand as unnecessary to the
 stated decision. -/
-theorem minimumDisclosurePolicy1907_PARTIAL :
+theorem minimumDisclosurePolicy1907_canonical_check_PARTIAL :
     minimumDisclosureAccepted canonicalProofRequest = true ∧
       minimumDisclosureAccepted
           { canonicalProofRequest with
@@ -150,7 +150,7 @@ theorem minimumDisclosurePolicy1907_PARTIAL :
   ⟨witness_1907.1, unnecessary_disclosure_NEGATIVE.1,
     unnecessary_disclosure_NEGATIVE.2.2.2.1, witness_1907.2.1⟩
 
-#print axioms PrivacyGate.minimumDisclosurePolicy1907_PARTIAL
+#print axioms PrivacyGate.minimumDisclosurePolicy1907_canonical_check_PARTIAL
 #print axioms PrivacyGate.unnecessary_disclosure_NEGATIVE
 #print axioms PrivacyGate.witness_1907
 

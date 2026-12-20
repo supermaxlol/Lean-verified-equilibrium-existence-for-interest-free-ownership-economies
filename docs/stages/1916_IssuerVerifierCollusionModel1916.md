@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: JoinedView/joinedView pooling issuer+verifier+status+pairwise; PhoneHomeReport counterexample.
-- Headline: issuerVerifierCollusionModel1916_PARTIAL
+- Headline: issuerVerifierCollusionModel1916_canonical_check_PARTIAL
 - Witness (Test A): witness_1916: pooled view age20 = age35 diff govId/address/birthDate; status context-independent.
 - NEGATIVE (Test B, same model, named hypothesis dropped): collusion_channel_NEGATIVE: global id joins, phone-home reports verifier/nonce/credId.
 - Composition (Test C, exact module/theorem): 1904 eligibilityView; 1903 statusView/status_view_context_independent; 1913 pairwiseId; 1915 scopedNullifier. No superseded draft, 0 keep.

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteExistence.lean`](../../formal/IncompleteExistence.lean).
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteExistence.lean`](../../formal/IncompleteExistence.lean).
 
 Stage 354 showed that in any equilibrium of the one-date economy with a share of output `Y` and
 a bond paying one in every state, households with different CRRA coefficients trade the bond.
@@ -37,3 +37,5 @@ and in it the fixed claim is traded whenever risk attitudes differ.
 Limits: one date, two assets, common beliefs, utilities with marginal utility exactly
 `c ^ (−γ)` (CRRA); positive endowments of equity only. Uniqueness of the equilibrium is not
 proved. More assets, more dates, and general (non-CRRA) preferences are not covered.
+
+Four tests (fix brief section 1). Witness: `witness_exists_equilibrium` with two states, probabilities `(1 / 2, 1 / 2)`, output `Y = (1, 2)`, two households endowed with one unit of equity each and CRRA coefficients `(1, 2)` (utilities `log` and `-c⁻¹`); every hypothesis is checked and the headline is applied. NEGATIVE: `exists_equilibrium_NEGATIVE` drops the named hypothesis `hlh : Y lo < Y hi` with constant output `Y = (1, 1)`; every other hypothesis holds and the conclusion fails since it requires a bond return strictly between `1` and `1`. This does not settle existence at a return outside the stated range. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `dem_continuous`, `w_le_dem` and `dem_le_w`. Hollow: the return and portfolios are obtained from the headline for a concrete heterogeneous economy, not supplied.

@@ -12,3 +12,5 @@
 'FiniteHorizonPath.infinite_equilibrium_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonPath.infinite_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonPath.infinite_equilibrium_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonPath.witness_finite_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonPath.finite_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -888,6 +888,93 @@ theorem debreu_weight_afriat (P : Set (S → ℝ)) (K σ μ ε β ν : ℝ) (hσ
 
 end NDim
 
+/-- **Stage 346 witness.**  Concrete two-good instance applying the headline
+`debreu_weight_afriat`: the single unit price `![3/5, 4/5]`, `K = 140`,
+`σ = 1/10`, `μ = 1/40`, `ε = 1/2`, `β = 4/5`, `ν = 1/800`, consumer `k = 0`,
+and Debreu's weight with `Zk = 0`, `A = 1`, `M = Lz = δ0 = 0`.  Every hypothesis
+holds at these values (in particular `σ ^ 2 ≤ 4 a ^ 2 (1 - a ^ 2)` on
+`[1/2, 4/5]`), and the conclusion is the Afriat inequality for this weight. -/
+theorem stage346_witness_debreu_weight_afriat :
+    ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∀ q ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+        F 140 (p 0) - F 140 (q 0) ≤
+          L 140 (q 0) / (1 * (1 + (fun _ : Fin 2 → ℝ => (0 : ℝ)) q / (1 * q 0))) *
+            (1 * p 0 + (fun _ : Fin 2 → ℝ => (0 : ℝ)) p) * (q 0 - p 0 * dot q p) :=
+  debreu_weight_afriat {![3 / 5, 4 / 5]} 140 (1 / 10) (1 / 40) (1 / 2) (4 / 5) (1 / 800)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+    (by
+      intro a ha0 ha1
+      have h1 : (1 / 4 : ℝ) ≤ a ^ 2 := by nlinarith
+      have h2 : (9 / 25 : ℝ) ≤ 1 - a ^ 2 := by nlinarith
+      nlinarith [mul_le_mul h1 h2 (by norm_num) (sq_nonneg a)])
+    (by norm_num) (by norm_num) (by norm_num) 0
+    (by
+      intro q hq
+      simp only [Set.mem_singleton_iff] at hq
+      subst hq
+      refine ⟨by norm_num [Fin.sum_univ_two], fun s => ?_, by norm_num, by norm_num⟩
+      fin_cases s <;> norm_num)
+    (fun _ => 0) 1 0 0 0 (by norm_num) (by norm_num)
+    (by intro q _; norm_num)
+    (by intro p _ q _; norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- **Stage 346 NEGATIVE, dropping the named hypothesis
+`hP : ∀ q ∈ P, ∑ s, q s ^ 2 = 1 ∧ (∀ s, 0 ≤ q s) ∧ ε ≤ q k ∧ q k ≤ β` of
+`debreu_weight_afriat`.**  Same two-good model with consumer `k = 0`,
+`Zk = 0`, `A = 1`, `M = Lz = δ0 = 0`, and `K = 18`, `σ = 4/5`, `μ = 1/40`,
+`ε = β = 1/2`, `ν = 1/100`, but the single price is `![4/5, 4/5]`, which is
+not a unit price (`∑ s, q s ^ 2 = 32/25`) and has `q 0 = 4/5 > β`.  Every other
+hypothesis holds, `hP` fails, and the conclusion fails at `p = q = ![4/5, 4/5]`:
+the left side is `0` while the right side is
+`L 18 (4/5) * (4/5) * (-28/125) < 0`, since `L 18 (4/5) > 0`.  Composition
+with earlier stages is OPEN here: this module is Mathlib-only and repeats stages
+339 and 342 internally, and the step from these Afriat inequalities to a utility
+is not assembled in this module. -/
+theorem stage346_negative_drop_hP :
+    (0 < (4 / 5 : ℝ)) ∧ ((14 : ℝ) ≤ 18 * (4 / 5)) ∧ (0 ≤ (1 / 40 : ℝ)) ∧
+      ((1 / 40 : ℝ) ≤ 1 / 40) ∧ (0 < (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) ≤ 1 / 2) ∧
+      ((1 / 2 : ℝ) ≤ 1) ∧
+      (∀ a, (1 / 2 : ℝ) ≤ a → a ≤ 1 / 2 → (4 / 5 : ℝ) ^ 2 ≤ 4 * a ^ 2 * (1 - a ^ 2)) ∧
+      (0 ≤ (1 / 100 : ℝ)) ∧ ((1 / 100 : ℝ) ≤ (1 / 40) * (4 / 5) / 2) ∧
+      (3 * (1 / 100 : ℝ) ≤ 1 / 2) ∧ (0 < (1 : ℝ)) ∧ (0 ≤ (0 : ℝ)) ∧
+      (∀ q ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+        |(fun _ : Fin 2 → ℝ => (0 : ℝ)) q| ≤ 0) ∧
+      (∀ p ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+        ∀ q ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+          |(fun _ : Fin 2 → ℝ => (0 : ℝ)) p - (fun _ : Fin 2 → ℝ => (0 : ℝ)) q| ≤
+            0 * dist2 p q) ∧
+      ((0 : ℝ) < 1) ∧ ((0 : ℝ) / (1 * (1 / 2)) ≤ 0) ∧
+      ((0 : ℝ) / (1 * (1 / 2)) + 0 / (1 * (1 / 2) ^ 2) ≤ (1 / 100) * (1 - 0)) ∧
+      ¬ (∀ q ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+          ∑ s, q s ^ 2 = 1 ∧ (∀ s, 0 ≤ q s) ∧ (1 / 2 : ℝ) ≤ q 0 ∧ q 0 ≤ 1 / 2) ∧
+      ¬ ∀ p ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+          ∀ q ∈ ({![4 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+            F 18 (p 0) - F 18 (q 0) ≤
+              L 18 (q 0) / (1 * (1 + (fun _ : Fin 2 → ℝ => (0 : ℝ)) q / (1 * q 0))) *
+                (1 * p 0 + (fun _ : Fin 2 → ℝ => (0 : ℝ)) p) * (q 0 - p 0 * dot q p) := by
+  have hL : 0 < L 18 (4 / 5) := by
+    unfold L ell
+    rw [sin_arccos, cos_arccos (by norm_num) (by norm_num)]
+    exact mul_pos (mul_pos (Real.sqrt_pos.mpr (by norm_num)) (by norm_num))
+      (Real.exp_pos _)
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by intro q _; norm_num, by intro p _ q _; norm_num, by norm_num, by norm_num,
+    by norm_num, ?_, ?_⟩
+  · intro a ha0 ha1
+    have ha : a = 1 / 2 := by linarith
+    subst ha
+    norm_num
+  · intro h
+    have h1 := (h ![4 / 5, 4 / 5] (by simp)).1
+    norm_num [Fin.sum_univ_two] at h1
+  · intro h
+    have h1 := h ![4 / 5, 4 / 5] (by simp) ![4 / 5, 4 / 5] (by simp)
+    norm_num [dot, Fin.sum_univ_two] at h1
+    nlinarith [hL]
+
 end MarginLemma
 
 end
@@ -921,3 +1008,5 @@ end
 #print axioms MarginLemma.margin_nd
 #print axioms MarginLemma.pk_perturbed_afriat
 #print axioms MarginLemma.debreu_weight_afriat
+#print axioms MarginLemma.stage346_witness_debreu_weight_afriat
+#print axioms MarginLemma.stage346_negative_drop_hP

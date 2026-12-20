@@ -6,3 +6,5 @@
 'GrowingState.grow_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrowingState.grow_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrowingState.grow_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingState.stage439_witness_issue_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingState.stage439_negative_drop_gamma_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]

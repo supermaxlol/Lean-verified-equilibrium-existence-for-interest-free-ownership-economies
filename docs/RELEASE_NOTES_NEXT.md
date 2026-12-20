@@ -295,7 +295,7 @@ Stage 1196. `stochastic_economy_exists_restricted` is now `assembly_of_supplied_
 Stage 1209. `funding_clearing_exists` is now `funding_split_of_supplied_funds`.
 Stage 1244. `finite_horizon_equilibrium_exists` is now `finite_horizon_equilibrium_of_unsatisfiable_consistency`.
 Stage 1246. `viable_equilibrium_exists_iff_cumulative` is now `viable_iff_cumulative_of_supplied_equilibrium`.
-Stage 1596. `general_reproductive_viability_capstone` is now `endogenous_reproduction_capital_projection`.
+Stage 1596 headline is now `general_reproductive_viability_bridge_PARTIAL` (see acceptance batch below).
 Stage 1117. `owner_optimal` is now `owner_plan_optimal_at_generated_returns`.
 Stage 1126. `credit_fixed` is now `credit_fixed_by_definition`.
 Stage 1138. `scrapped` is now `negative_running_value_at_zero_scrap`.
@@ -633,7 +633,7 @@ Stage 1444: `underinvestment_NEGATIVE` replaced by
 `unit_exponent_NEGATIVE` (exponent hypothesis `α < 1` dropped at
 `α = 1`).
 Stage 1446: `clearing_without_ownership_NEGATIVE` replaced by
-`replacement_shortfall_NEGATIVE`. The headline has no hypothesis
+`replacement_shortfall_boundary_corollary`. The headline has no hypothesis
 beyond the economy object, so no hypothesis-drop counterexample
 to it exists; this is the same-model replacement boundary from
 the source boundary theorem, not a counterexample to the headline.
@@ -1513,3 +1513,24 @@ Removed or renamed declaration names against v2.33 main (330):
 - Stage 1516 scalar assembly renamed as a definitional unfolding.
   Stage 1665 boundary result renamed as a corollary, not a
   dropped-hypothesis NEGATIVE. No statement weakened.
+
+## Changed statements, acceptance batch 2026-12-20
+
+Stage 1186: `endogenous_reproduction` no longer concludes
+`econ.wealth = wealth ∧ econ.wedge = wedge`; supplied KKT data remains
+structure data, not a returned conclusion. `worked_example_wave4`
+statement is unchanged and now constructs its economy directly.
+Stage 1596: headline renamed
+`general_reproductive_viability_bridge_PARTIAL`, with the same two
+supplied-data identity conjuncts removed from headline and witness.
+Stage 1446: `replacement_shortfall_NEGATIVE` renamed
+`replacement_shortfall_boundary_corollary`; a dropped-hypothesis
+NEGATIVE remains OPEN. Stage 1781: `witness_concrete` now also exports
+the headline applied at concrete evidence; closed-conditional remains
+OPEN with counts 0/2/10. Stages 1903, 1905-1907, 1909-1911, 1913-1919,
+1922-1924, 1926, 1930-1935, 1937-1943, 1948-1950, 1971 and 2040:
+closed canonical headlines renamed from `*_PARTIAL` to
+`*_canonical_check_PARTIAL`, statements unchanged. Capstones 1656,
+1665 and 1516 remain PARTIAL bridges/compositions; Gate D, tuple
+identification and Full Formula ultimate test remain OPEN. `issueRate`
+constraint replacement remains OPEN in this batch.

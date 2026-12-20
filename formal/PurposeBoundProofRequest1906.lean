@@ -148,7 +148,7 @@ theorem purpose_not_supplied_hollow :
 presentation context, the canonical proof verifies and is
 accepted only inside its declared purpose, rule version and
 nonce, and cross-purpose replay is rejected. -/
-theorem purposeBoundProofRequest1906_PARTIAL :
+theorem purposeBoundProofRequest1906_canonical_check_PARTIAL :
     PurposeBound canonicalProofRequest canonicalGateContext ∧
       privateEligibilityAccepted witnessIssuerEntry witnessCred
           canonicalGateContext witnessSnapshot 10
@@ -159,7 +159,7 @@ theorem purposeBoundProofRequest1906_PARTIAL :
   ⟨witness_1906.1, witness_1906.2.2.1,
     purpose_replay_NEGATIVE.1, purpose_replay_NEGATIVE.2.2.2.2⟩
 
-#print axioms PrivacyGate.purposeBoundProofRequest1906_PARTIAL
+#print axioms PrivacyGate.purposeBoundProofRequest1906_canonical_check_PARTIAL
 #print axioms PrivacyGate.purpose_replay_NEGATIVE
 #print axioms PrivacyGate.witness_1906
 

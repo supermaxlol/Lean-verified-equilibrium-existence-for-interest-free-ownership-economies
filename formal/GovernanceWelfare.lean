@@ -121,15 +121,16 @@ theorem equal_no_incentive (T : ℝ) (i : H) (x x' : H → ℝ) :
 households, payout `10`, shares `![1 / 4, 3 / 4]`: both rules pay out
 exactly `10` in total. -/
 theorem witness_proRata_sum :
-    (∑ i, proRata 10 ![1 / 4, 3 / 4] i) = 10 ∧
-      (∑ i : Fin 2, equalRule 10 i) = 10 := by
-  refine ⟨proRata_sum 10 (by norm_num [Fin.sum_univ_two]), equalRule_sum 10⟩
+    (∑ i : Fin 2, proRata (10 : ℝ) (![((1 : ℝ) / 4), 3 / 4] : Fin 2 → ℝ) i) = 10 ∧
+      (∑ i : Fin 2, equalRule (10 : ℝ) i) = 10 := by
+  exact ⟨proRata_sum (10 : ℝ) (by norm_num [Fin.sum_univ_two]),
+    equalRule_sum (10 : ℝ)⟩
 
 /-- Connect NEGATIVE (Stage 432): dropping the named hypothesis `hx`
 (shares sum to one) in the same model breaks `proRata_sum`: shares
 `![1, 1]` pay out `20`, not the payout `10`. -/
 theorem proRata_sum_NEGATIVE :
-    ¬ (∑ i, proRata 10 ![1, 1] i) = 10 := by
+    ¬ (∑ i : Fin 2, proRata (10 : ℝ) (![(1 : ℝ), 1] : Fin 2 → ℝ) i) = 10 := by
   norm_num [proRata, Fin.sum_univ_two]
 
 end GovernanceWelfare

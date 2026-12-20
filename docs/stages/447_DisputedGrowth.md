@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/DisputedGrowth.lean`](../../formal/DisputedGrowth.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 3 clean audits).
+File: [`formal/DisputedGrowth.lean`](../../formal/DisputedGrowth.lean). Status: **compiled** (3 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 5 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 - Enterprises are `Fin n`.
@@ -29,3 +29,9 @@ File: [`formal/DisputedGrowth.lean`](../../formal/DisputedGrowth.lean). Status: 
 ## Limits
 - The auditor's and arbiter's judgments are external facts. The model requires them; it does not make them true.
 - The claims record must be supplied for each date. Its link to the real loss event is the evidence gate's job (stage 428).
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage447_witness_d_invariants` applies `d_invariants` to the one-enterprise model with rates `1`/`1/2`, `lam = 1/2`, concrete gate/claims record and constant good path: date-`2` shares sum to `1` and resources are positive.
+* NEGATIVE: `stage447_negative_drop_claims_ok` drops `hc` (`Cert G t ∧ ClaimsOK ...`) of `d_executed` in the same model: the single claim is still filed, so `ClaimsOK` fails and the run is held at the initial state.
+* Hollow test: the witness conclusions are invariants of the disputed growing run, and the NEGATIVE is a held transition from an open claim; neither restates a hypothesis.
+* Composition: OPEN. Auditor and arbiter judgments are supplied external facts; the witness does not compose invariants with `d_executed` due-process conclusions at an executed date. Label unchanged: PARTIAL.

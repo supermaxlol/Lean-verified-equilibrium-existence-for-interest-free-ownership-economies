@@ -9,3 +9,5 @@
 'WeightPkExplicit.scalar_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkExplicit.L_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkExplicit.sigma_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkExplicit.scalar_ab_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkExplicit.scalar_ab_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

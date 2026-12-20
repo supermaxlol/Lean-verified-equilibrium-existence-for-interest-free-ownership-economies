@@ -21,7 +21,7 @@ capstone).
   (CrossInstitutionalPrivacyCapstone1920); 1947 bridges to 1913 and
   1952 composes the 1920 capstone.
 - Built: auditSeparated, audit_verifier_not_origin (general)
-- Headline: independentVerificationAndAudit1950_PARTIAL
+- Headline: independentVerificationAndAudit1950_canonical_check_PARTIAL
 - Witness (Test A): witness_1950: verifier audits registry, evidence independently verified, registry holds no verification power
 - NEGATIVE (Test B, same model, named hypothesis dropped): self_audit_NEGATIVE: self-audit unseparated, captured audit and self-verification fail
 - Composition (Test C, exact module/theorem): 1847 IndependentVerification/canonical_independent_verification/nominal_verification_not_independent_NEGATIVE/independent_verification_not_self; 1839 IndependentOf/canonical_reviewer_independent; 1949 review route. No superseded draft, 0 keep.
@@ -47,7 +47,7 @@ capstone).
    Name collisions: new Wave IX names in namespace PrivacyConstitution;
    `ProofRequest`, `GateOutcome`, `Purpose`, `Governance` are imported
    names, none redefined.
-5. Results inventory: (a) headline independentVerificationAndAudit1950_PARTIAL PROVED-in-model, conditional on
+5. Results inventory: (a) headline independentVerificationAndAudit1950_canonical_check_PARTIAL PROVED-in-model, conditional on
    supplied governance/policy inputs; (b) witness; (c) NEGATIVE boundary;
    (d) hollow theorem; (e) privacy test. Stage PARTIAL.
 6. Validity domain: Institutional: gate, purpose, receipt, appeal, audit

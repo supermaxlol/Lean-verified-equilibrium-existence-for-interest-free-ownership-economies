@@ -14,3 +14,5 @@
 'TwoDateIncomplete.EU_dA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoDateIncomplete.cost_dA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoDateIncomplete.exists_equilibrium_two_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDateIncomplete.witness_exists_equilibrium_two_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDateIncomplete.exists_equilibrium_two_date_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

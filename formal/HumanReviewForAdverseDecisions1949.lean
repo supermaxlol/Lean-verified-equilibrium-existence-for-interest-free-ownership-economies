@@ -101,7 +101,7 @@ theorem human_review_not_supplied_hollow :
 outcomes require human review, the independent appeal route
 satisfies it on the canonical path, nominal review fails,
 and correction through review reverses an erroneous denial. -/
-theorem humanReviewForAdverseDecisions1949_PARTIAL :
+theorem humanReviewForAdverseDecisions1949_canonical_check_PARTIAL :
     humanReviewRequired GateOutcome.denied = true ∧
       humanReviewRequired GateOutcome.referred = true ∧
       ProofAppealValid canonicalGovernance recognitionGateSpec
@@ -112,7 +112,7 @@ theorem humanReviewForAdverseDecisions1949_PARTIAL :
   ⟨witness_1949.1, witness_1949.2.1, witness_1949.2.2.2,
     nominal_review_NEGATIVE.2.1, review_correction_reverses.2.2⟩
 
-#print axioms PrivacyConstitution.humanReviewForAdverseDecisions1949_PARTIAL
+#print axioms PrivacyConstitution.humanReviewForAdverseDecisions1949_canonical_check_PARTIAL
 #print axioms PrivacyConstitution.nominal_review_NEGATIVE
 #print axioms PrivacyConstitution.witness_1949
 

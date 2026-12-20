@@ -1,3 +1,5 @@
 'FundedIssuance.fissue_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundedIssuance.cash_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundedIssuance.affordable_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundedIssuance.stage440_witness_cash_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundedIssuance.stage440_negative_drop_affordable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 24 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 26 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results
 - `debreu_variable_weight`: Debreu's consumer `x q = w q·(e_k − q_k q)` is rationalised on the whole continuum `P` by a continuous, concave, strictly monotone utility under these conditions:
@@ -25,3 +25,5 @@ Weights can depend on price if they change slowly enough relative to how far apa
 ## Limits
 - The relative Lipschitz constant must be small (`κ ≤ ε/4`). Debreu's weights `α_k(p) = Z_k(p) + A·p_k` have a relative Lipschitz constant of order at least `1` (the `A·p_k` part alone gives about `1/p_k`). So this theorem, with `V q = −q_k` and `λ = 1/w`, does not cover them.
 - Continuous Mantel/Debreu on `S_ε` is not proved. See `essays/CONTINUOUS_MANTEL_OBSTRUCTION.md` for an honest account of where the construction stops.
+
+Four tests: `debreu_piecewise_witness` constructs two unit prices ![3/5, 4/5] and ![4/5, 3/5] in different pieces (according as the first coordinate is below the second) with piece weights 1 and 51/50, `ε = 1/2`, `κ = 1/8`, `η = 1/4`, `cmin = 1`, `cmax = 51/50`, `k = 0`, satisfying every hypothesis (separation `2/25 ≥ 1/16`, weight difference `1/50` within `κ·c_j·η`), then applies `debreu_piecewise`. `debreu_piecewise_NEGATIVE` drops the named unit-price hypothesis `hP` in the same model with the second price scaled to ![8/5, 6/5] (squared length 4): coordinates, separation and weight closeness still hold, but the trade at that price costs `(51/50)·(-24/5) ≠ 0`, so the budget clause of the conclusion fails for every utility. Composition: the module imports only Mathlib and reproduces stage 330 internally, so composition with earlier stages remains OPEN; inside the module `debreu_piecewise` uses `debreu_variable_weight`. Hollow: the utility is constructed, not supplied. No statement changed.

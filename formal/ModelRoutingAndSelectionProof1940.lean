@@ -63,7 +63,7 @@ the canonical request and manifest; the substituted version, a
 replayed nonce and an unspecified policy each fail; evaluation
 integrity for the routed model (Stage 1939) composes as a separate
 leg. -/
-theorem modelRoutingAndSelectionProof1940_PARTIAL :
+theorem modelRoutingAndSelectionProof1940_canonical_check_PARTIAL :
     routeValid canonicalRouting canonicalRequest canonicalManifest =
       true ∧
     routeValid canonicalRouting canonicalRequest
@@ -109,7 +109,7 @@ theorem routing_not_supplied_hollow :
         canonicalRequest canonicalManifest := by
   decide
 
-#print axioms VerifiableAI.modelRoutingAndSelectionProof1940_PARTIAL
+#print axioms VerifiableAI.modelRoutingAndSelectionProof1940_canonical_check_PARTIAL
 #print axioms VerifiableAI.family_only_routing_NEGATIVE
 #print axioms VerifiableAI.witness_1940
 

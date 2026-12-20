@@ -13,3 +13,5 @@
 'UncertainExample.good_net_noReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainExample.reinvest_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainExample.next_resources_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainExample.stage434_witness_expected_reinvest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainExample.stage434_negative_drop_dist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,6 +2,6 @@
 'VerifiableAI.witness_bridge1923' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerifiableAI.request_context_verifier_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerifiableAI.request_context_not_supplied_hollow' does not depend on any axioms
-'VerifiableAI.inputRequestCommitment1923_PARTIAL' does not depend on any axioms
+'VerifiableAI.inputRequestCommitment1923_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerifiableAI.request_nonce_hiding_drop_NEGATIVE' does not depend on any axioms
 'VerifiableAI.witness_1923' does not depend on any axioms

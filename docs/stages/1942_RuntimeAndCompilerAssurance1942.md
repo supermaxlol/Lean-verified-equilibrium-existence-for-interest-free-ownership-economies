@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: AssuranceLevel five distinct levels; AssuranceChain one Bool leg each; assuranceChainComplete requires all. Canonical chain: spec legs true, compiled/executable/deployment false, incomplete.
-- Headline: runtimeAndCompilerAssurance1942_PARTIAL
+- Headline: runtimeAndCompilerAssurance1942_canonical_check_PARTIAL
 - Witness (Test A): witness_1942: all-legs chain complete (non-vacuous), canonical incomplete.
 - NEGATIVE (Test B, same model, named leg dropped): specification_not_implementation_NEGATIVE: spec leg does not imply executable leg or chain completeness (general implications refuted).
 - Composition (Test C, exact module/theorem): 1927 verifyInference + 1941 sampledProofValid at specification level only; plan assurance chain formalised, no level identified with another.

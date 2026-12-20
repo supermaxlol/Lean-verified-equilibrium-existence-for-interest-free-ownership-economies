@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ArbiterIncentives.lean`](../../formal/ArbiterIncentives.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
+File: [`formal/ArbiterIncentives.lean`](../../formal/ArbiterIncentives.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 declarations with qualified `#print axioms` lines (9 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Question
 Stage 413 showed the pool's accounting stays sound whatever the arbiter decides. When does
@@ -29,3 +29,9 @@ stake `S`. The arbiter is risk-neutral, and audits are assumed accurate.
 - Collusion between the arbiter and the auditor.
 - Risk-averse arbiters.
 - That such stakes can be posted in practice.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_minAudit_deters` applies `minAudit_deters` and `minAudit_least` at `B = 10`, `S = 100`: minimal audit probability `1/10` deters every bribe `b ≤ 10` and no smaller probability deters the maximal bribe.
+* NEGATIVE: `minAudit_deters_NEGATIVE` drops `hb : b ≤ B` in the same model with bribe `20` at fee `0`: wrong ruling pays `20 - 10 = 10 > 0`, deterrence fails.
+* Composition: Composition is within the stage (deterrence plus minimality at the same numbers); connection to stage 413's arbiter predicate is by interpretation, so formal cross-stage composition is OPEN.
+* Hollow test: Deterrence and minimality are derived from the payoff comparison. Label unchanged: PROVED.

@@ -53,7 +53,7 @@ commitment; a changed input, a fresh nonce (replay to a new
 challenge) and a changed purpose each fail the opening. Binding at
 encoding level is inherited from Stage 1890 via Stage 1921's
 pattern. -/
-theorem inputRequestCommitment1923_PARTIAL :
+theorem inputRequestCommitment1923_canonical_check_PARTIAL :
     verifyRequestOpening (requestCommitment canonicalRequest 0)
         canonicalRequest 0 = true ∧
     verifyRequestOpening (requestCommitment canonicalRequest 0)
@@ -188,7 +188,7 @@ theorem request_context_not_supplied_hollow :
 #print axioms VerifiableAI.witness_bridge1923
 #print axioms VerifiableAI.request_context_verifier_drop_NEGATIVE
 #print axioms VerifiableAI.request_context_not_supplied_hollow
-#print axioms VerifiableAI.inputRequestCommitment1923_PARTIAL
+#print axioms VerifiableAI.inputRequestCommitment1923_canonical_check_PARTIAL
 #print axioms VerifiableAI.request_nonce_hiding_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1923
 

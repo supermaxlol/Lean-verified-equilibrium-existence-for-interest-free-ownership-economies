@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/WealthSavingContraction.lean`](../../formal/WealthSavingContraction.lean).
+Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/WealthSavingContraction.lean`](../../formal/WealthSavingContraction.lean).
 
 Stage 365 proved that the ownership dynamics have a rest point for any continuous rule that makes
 saving depend on wealth, and gave such a rule with two rest points. Stage 367 proved uniqueness
@@ -39,3 +39,19 @@ Limits: full access only (no access rule); saving depends on the household's own
 the condition is sufficient and is likely conservative (the constant `2` in `post_lip` comes from
 a crude bound); between the condition and the stage 365 two-rest-point example, uniqueness is
 not settled; threshold rules are not covered.
+
+Four tests (fix brief section 1). Witness:
+`witness_wealth_saving_contraction` with two households, saving
+`φe z = 1 / 2 + z / 20` rising with wealth, `g = 1`, `σ = 3 / 5`,
+`c = 1 / 2`, `A = 1 / 2`, `δ = L = 1 / 20`, so `Kmod = 49 / 50 < 1`;
+every hypothesis is checked and `wealth_saving_contraction` is applied.
+NEGATIVE: `wealth_saving_contraction_NEGATIVE` drops the named hypothesis
+`hK : Kmod g σ A δ L < 1`, keeping `g`, `σ`, `c` and taking saving rising
+steeply with wealth, `φ z = 1 / 20 + z / 5`, with `A = 1 / 20`,
+`δ = L = 1 / 5`, so `Kmod = 119 / 10`; every other hypothesis holds, but
+both the equal distribution and `(1 / 4, 3 / 4)` are rest points, so
+uniqueness fails. Composition: OPEN across stages — the file is
+Mathlib-only and restates the stage 365 step rather than importing it;
+inside the file the headline is proved from `T_lip` and `T_maps` with the
+Banach fixed point theorem. Hollow: the rest point, uniqueness, rate and
+convergence are derived by the headline, not supplied.

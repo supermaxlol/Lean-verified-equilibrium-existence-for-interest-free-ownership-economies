@@ -25,3 +25,5 @@
 'LongRunOwnership.fut_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunOwnership.save_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LongRunOwnership.forward_takes_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunOwnership.stage357_witness_stationary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongRunOwnership.stage357_negative_drop_hσ' depends on axioms: [propext, Classical.choice, Quot.sound]

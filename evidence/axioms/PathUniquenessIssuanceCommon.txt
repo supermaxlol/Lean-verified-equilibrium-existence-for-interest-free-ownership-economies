@@ -5,3 +5,5 @@
 'PathUniquenessIssuanceCommon.eq_to_fixC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessIssuanceCommon.from_rhoG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessIssuanceCommon.unique_issuance_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.witness_unique_issuance_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessIssuanceCommon.unique_issuance_common_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

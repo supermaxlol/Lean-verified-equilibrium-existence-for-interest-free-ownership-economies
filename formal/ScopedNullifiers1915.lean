@@ -115,7 +115,7 @@ theorem nullifier_not_supplied_hollow :
 /-- Headline, PARTIAL conditional: duplicate use is prevented inside
 one scope, other scopes accept under a different nullifier, and no
 global tracking value is shown. -/
-theorem scopedNullifiers1915_PARTIAL :
+theorem scopedNullifiers1915_canonical_check_PARTIAL :
     nullifierAccepted 42 registryScope [] = true ∧
       nullifierAccepted 42 registryScope
           (recordUse 42 registryScope []) = false ∧
@@ -126,7 +126,7 @@ theorem scopedNullifiers1915_PARTIAL :
   ⟨witness_1915.1, witness_1915.2.1, witness_1915.2.2.2.1,
     witness_1915.2.2.1⟩
 
-#print axioms CrossInstitutionPrivacy.scopedNullifiers1915_PARTIAL
+#print axioms CrossInstitutionPrivacy.scopedNullifiers1915_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.nullifier_scope_drop_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1915
 

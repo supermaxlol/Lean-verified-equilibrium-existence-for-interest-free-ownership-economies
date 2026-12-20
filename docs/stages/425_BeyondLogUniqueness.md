@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/BeyondLogUniqueness.lean`](../../formal/BeyondLogUniqueness.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
+File: [`formal/BeyondLogUniqueness.lean`](../../formal/BeyondLogUniqueness.lean). Status: **proved** (9 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 11 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Results
 In all of these, demand for issue j depends only on its own price ("separable").
@@ -24,3 +24,9 @@ In all of these, demand for issue j depends only on its own price ("separable").
   substitution). Separability means segmented, per-issue budgets.
 - That the CRRA closed form is the household's optimum. Only the first-order condition and the
   budget are proved here; the optimality step (strict concavity) is standard and not re-proved.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage425_witness_separable_unique` applies `separable_unique_strict` to the one-issue model `θ = K = 1`, demand `1/x`, equilibrium price `1`, and pins every equilibrium price to `1`.
+* NEGATIVE: `stage425_negative_drop_strictAnti` drops `hf` (strictly decreasing separable demand) in the same `θ = K = 1` model: flat demand `1` has equilibria at prices `1` and `2`.
+* Hollow test: the witness conclusion pins an arbitrary equilibrium price, and the NEGATIVE exhibits two distinct equilibria; neither is a supplied hypothesis or unfolded definition.
+* Composition: OPEN. The witness does not compose separable uniqueness with CRRA optimality/existence (stage 426) on the same demand system, and the NEGATIVE does not show strict decrease is necessary beyond the flat-demand failure. Label unchanged: PROVED.

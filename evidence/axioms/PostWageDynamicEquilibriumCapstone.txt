@@ -1,5 +1,5 @@
 'PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageDynamicEquilibriumCapstone.replacement_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageDynamicEquilibriumCapstone.replacement_shortfall_boundary_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageDynamicEquilibriumCapstone.headline_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageDynamicEquilibriumCapstone.feasible_not_viable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageDynamicEquilibriumCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

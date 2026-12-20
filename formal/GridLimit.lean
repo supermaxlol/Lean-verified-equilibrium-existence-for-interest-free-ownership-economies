@@ -108,6 +108,123 @@ theorem grid_limit [Nonempty S] {I : Type*} [Fintype I] (Z : (S → ℝ) → S �
   ⟨fun i => uniform_limit_optimal (u i) (U i) (hU i) (hconv i) q (x i) (hb i) (hopt i) p (z i)
     hp hqp (hxz i), aggregate_limit Z hZ q x hsum p z hqp hxz⟩
 
+/-- Non-vacuity witness for `grid_limit`. Two consumers, constant grid
+prices `q n = ![1, 1]`, utilities `u i n = U i = fun y => y 0 + y 1`
+(constant in `n`, hence locally uniformly convergent), trades
+`x i n = 0`, excess demand `Z = 0`, limit price `p = ![1, 1]` and limit
+trades `z i = 0`. Every hypothesis holds and the headline is applied.
+Composition with earlier stages is OPEN: this module imports only
+Mathlib, and the finite-grid rationalisation it would compose with is
+not imported here; inside the module `grid_limit` uses
+`uniform_limit_optimal` and `aggregate_limit`. -/
+theorem grid_limit_witness :
+    Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ∧
+    (∀ _i : Fin 2, Continuous (fun y : Fin 2 → ℝ => y 0 + y 1)) ∧
+    (∀ _i : Fin 2, TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1)
+      (fun y : Fin 2 → ℝ => y 0 + y 1) atTop) ∧
+    (∀ i : Fin 2, ∀ n : ℕ, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0) ∧
+    (∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
+    (∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
+      (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n)) ∧
+    (∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s) ∧
+    Tendsto (fun _ : ℕ => ![(1 : ℝ), 1]) atTop (𝓝 ![(1 : ℝ), 1]) ∧
+    (∀ i : Fin 2, Tendsto ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i) atTop
+      (𝓝 ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i))) ∧
+    (∀ i : Fin 2, dot ![(1 : ℝ), 1] ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i) = 0 ∧
+      ∀ y, dot ![(1 : ℝ), 1] y ≤ 0 →
+        (fun y : Fin 2 → ℝ => y 0 + y 1) y ≤
+          (fun y : Fin 2 → ℝ => y 0 + y 1) ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i)) ∧
+    ∑ i : Fin 2, (fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i = (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ![(1 : ℝ), 1] := by
+  have hZ : Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) := continuous_const
+  have hU : ∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => y 0 + y 1) :=
+    fun i => (continuous_apply 0).add (continuous_apply 1)
+  have hconv : ∀ i : Fin 2,
+      TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1)
+        (fun y : Fin 2 → ℝ => y 0 + y 1) atTop :=
+    fun i => TendstoUniformly.tendstoLocallyUniformly
+      (fun u hu => Filter.Eventually.of_forall fun n y => refl_mem_uniformity hu)
+  have hb : ∀ i : Fin 2, ∀ n : ℕ,
+      dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0 := by
+    intro i n
+    simp [dot]
+  have hopt : ∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) := by
+    intro i n y hy
+    simpa [dot, Fin.sum_univ_two] using hy
+  have hsum : ∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
+      (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n) := by
+    intro n
+    funext s
+    simp
+  have hp : ∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hqp : Tendsto (fun _ : ℕ => ![(1 : ℝ), 1]) atTop (𝓝 ![(1 : ℝ), 1]) := tendsto_const_nhds
+  have hxz : ∀ i : Fin 2, Tendsto ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i) atTop
+      (𝓝 ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i)) := fun i => tendsto_const_nhds
+  exact ⟨hZ, hU, hconv, hb, hopt, hsum, hp, hqp, hxz,
+    grid_limit _ hZ _ _ hU hconv _ _ hb hopt hsum _ _ hp hqp hxz⟩
+
+/-- NEGATIVE for `grid_limit`, dropping the named optimality hypothesis
+`hopt`. Same constant grids, trades and excess demand, but utilities
+`u i n = U i = fun y => -(y 0 + y 1)`: local uniform convergence, budgets,
+aggregation and the limits still hold, yet `![-1, -1]` is on the budget
+with utility `2 > 0`, so the limit trade is not optimal and the
+conclusion fails. -/
+theorem grid_limit_NEGATIVE :
+    Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ∧
+    (∀ _i : Fin 2, Continuous (fun y : Fin 2 → ℝ => -(y 0 + y 1))) ∧
+    (∀ _i : Fin 2, TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1))
+      (fun y : Fin 2 → ℝ => -(y 0 + y 1)) atTop) ∧
+    (∀ i : Fin 2, ∀ n : ℕ, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0) ∧
+    ¬ (∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1)) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1)) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
+    (∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
+      (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n)) ∧
+    (∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s) ∧
+    Tendsto (fun _ : ℕ => ![(1 : ℝ), 1]) atTop (𝓝 ![(1 : ℝ), 1]) ∧
+    (∀ i : Fin 2, Tendsto ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i) atTop
+      (𝓝 ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i))) ∧
+    ¬ ((∀ i : Fin 2, dot ![(1 : ℝ), 1] ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i) = 0 ∧
+      ∀ y, dot ![(1 : ℝ), 1] y ≤ 0 →
+        (fun y : Fin 2 → ℝ => -(y 0 + y 1)) y ≤
+          (fun y : Fin 2 → ℝ => -(y 0 + y 1)) ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i)) ∧
+    ∑ i : Fin 2, (fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i = (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ![(1 : ℝ), 1]) := by
+  have hZ : Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) := continuous_const
+  have hU : ∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => -(y 0 + y 1)) :=
+    fun i => ((continuous_apply 0).add (continuous_apply 1)).neg
+  have hconv : ∀ i : Fin 2,
+      TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1))
+        (fun y : Fin 2 → ℝ => -(y 0 + y 1)) atTop :=
+    fun i => TendstoUniformly.tendstoLocallyUniformly
+      (fun u hu => Filter.Eventually.of_forall fun n y => refl_mem_uniformity hu)
+  have hb : ∀ i : Fin 2, ∀ n : ℕ,
+      dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0 := by
+    intro i n
+    simp [dot]
+  have hsum : ∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
+      (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n) := by
+    intro n
+    funext s
+    simp
+  have hp : ∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hqp : Tendsto (fun _ : ℕ => ![(1 : ℝ), 1]) atTop (𝓝 ![(1 : ℝ), 1]) := tendsto_const_nhds
+  have hxz : ∀ i : Fin 2, Tendsto ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i) atTop
+      (𝓝 ((fun (_ : Fin 2) (_ : Fin 2) => (0 : ℝ)) i)) := fun i => tendsto_const_nhds
+  refine ⟨hZ, hU, hconv, hb, ?_, hsum, hp, hqp, hxz, ?_⟩
+  · intro h
+    have h1 := h 0 0 ![-1, -1] (by norm_num [dot, Fin.sum_univ_two])
+    norm_num at h1
+  · intro h
+    have h1 := (h.1 0).2 ![-1, -1] (by norm_num [dot, Fin.sum_univ_two])
+    norm_num at h1
+
 end GridLimit
 
 end
@@ -116,3 +233,5 @@ end
 #print axioms GridLimit.uniform_limit_optimal
 #print axioms GridLimit.aggregate_limit
 #print axioms GridLimit.grid_limit
+#print axioms GridLimit.grid_limit_witness
+#print axioms GridLimit.grid_limit_NEGATIVE

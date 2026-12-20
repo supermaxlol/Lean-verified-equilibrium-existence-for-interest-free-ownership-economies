@@ -116,7 +116,7 @@ theorem pairwise_not_supplied_hollow :
 different identifiers, no global identifier is needed for the
 approved, empty-disclosure gate path, and the global design is
 exactly the correlation counterexample. -/
-theorem pairwisePseudonymousIdentifiers1913_PARTIAL :
+theorem pairwisePseudonymousIdentifiers1913_canonical_check_PARTIAL :
     pairwiseId 42 registryRel ≠ pairwiseId 42 bankRel ∧
       pairwiseId 42 bankRel ≠ pairwiseId 42 universityRel ∧
       proofValidFor witnessCred = true ∧
@@ -126,7 +126,7 @@ theorem pairwisePseudonymousIdentifiers1913_PARTIAL :
   ⟨witness_1913.1, witness_1913.2.2.1, witness_1913.2.2.2.2.1,
     witness_1913.2.2.2.2.2.2, pairwise_privacy_not_determining.1⟩
 
-#print axioms CrossInstitutionPrivacy.pairwisePseudonymousIdentifiers1913_PARTIAL
+#print axioms CrossInstitutionPrivacy.pairwisePseudonymousIdentifiers1913_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.global_id_correlation_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1913
 

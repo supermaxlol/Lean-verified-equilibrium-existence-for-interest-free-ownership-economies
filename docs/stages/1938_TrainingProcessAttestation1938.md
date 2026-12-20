@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: TrainingRun binds lineage commitment (1937), procedure code, steps, seed, final manifest commitment (1921); verifyTrainingAttestation checks each leg.
-- Headline: trainingProcessAttestation1938_PARTIAL
+- Headline: trainingProcessAttestation1938_canonical_check_PARTIAL
 - Witness (Test A): witness_1938: procedure 3, 100 steps, seed 42, canonical identity attested.
 - NEGATIVE (Test B, same model, named leg dropped): training_attestation_not_correctness_NEGATIVE: unspecified procedure/steps fail despite matching commitments; attested model executes 5 not correct 6.
 - Composition (Test C, exact module/theorem): 1937 lineageComplete/canonicalLineage; 1922 substitutedManifest rejected; 1921 manifestCommitment; 1928 correctAnswer1928.

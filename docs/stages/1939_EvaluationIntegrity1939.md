@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: EvalCase/EvalRecord; countCorrect recomputed from cases; evalMetricFollows and evalIntegrityFor (identity + metric legs). Canonical 2-of-3, case 1 = canonical 5 vs correct 6.
-- Headline: evaluationIntegrity1939_PARTIAL
+- Headline: evaluationIntegrity1939_canonical_check_PARTIAL
 - Witness (Test A): witness_1939: case 1 is canonical execution vs Stage 1928 correct answer.
 - NEGATIVE (Test B, same model, named leg dropped): declared_metric_not_integrity_NEGATIVE: inflated 3-of-3 declaration does not follow; honest metric coexists with a wrong case.
 - Composition (Test C, exact module/theorem): 1938 attestation as separate leg; 1922 substitutedManifest fails identity leg; 1928 correctAnswer1928.

@@ -1,3 +1,3 @@
-'VerifiableAI.contradictionUncertaintyAndAbstention1935_PARTIAL' does not depend on any axioms
+'VerifiableAI.contradictionUncertaintyAndAbstention1935_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerifiableAI.contradiction_leg_drop_NEGATIVE' does not depend on any axioms
 'VerifiableAI.witness_1935' does not depend on any axioms

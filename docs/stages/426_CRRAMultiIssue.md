@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CRRAMultiIssue.lean`](../../formal/CRRAMultiIssue.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 5 clean audits).
+File: [`formal/CRRAMultiIssue.lean`](../../formal/CRRAMultiIssue.lean). Status: **proved** (5 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 7 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Results
 - `crra_optimal`: the CRRA saving formula of stage 425 is the household's optimum among
@@ -23,3 +23,9 @@ File: [`formal/CRRAMultiIssue.lean`](../../formal/CRRAMultiIssue.lean). Status: 
 - Corner plans (zero consumption or zero holding).
 - Multi-state payoffs inside 414. Stage 424 covers demand continuity there; stage-414
   existence with state-contingent payoffs is not assembled.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage426_witness_crra_exists_unique` applies `crra_exists_unique` to two issues and two CRRA households per issue with explicit `θ = ![1,2]`, `K = ![3,4]` and wealth/patience/curvature matrices, giving a unique joint equilibrium.
+* NEGATIVE: `stage426_negative_drop_theta_pos` drops `hθ` in the same model with `θ = ![0,2]`: issue `0` supplies `0` while CRRA demand there is positive, so no equilibrium exists.
+* Hollow test: the witness conclusion is existence-and-uniqueness of an equilibrium price vector, and the NEGATIVE is non-existence in the same system; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the equilibrium with the household optimality statement `crra_optimal` at the equilibrium prices, and the NEGATIVE does not characterise existence when some `θ j = 0` but demand also vanishes. Label unchanged: PROVED.

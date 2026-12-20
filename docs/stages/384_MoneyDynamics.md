@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 30 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyDynamics.lean`](../../formal/MoneyDynamics.lean).
+Lean 4.35 + Mathlib. 32 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MoneyDynamics.lean`](../../formal/MoneyDynamics.lean).
 
 This file continues stage 381 (`MoneyTransition`) for the overlapping-generations economy with
 money growing at rate `μ > −1`. The definitions are copied from stage 381 so the file is
@@ -70,3 +70,5 @@ self-contained. Notation:
   other than `Dd_neg_iff`; no sunspot equilibria; no welfare comparisons.
 * Monotonicity of inflation is proved along strictly decreasing paths; for `γ > 1` it is not
   shown which paths are decreasing.
+
+Four tests (fix brief section 1). Witness: `witness_fwd_existsUnique` with `γ = 1 / 2`, `β = 1`, `G = 1`, `μ = 0`, `e1 = 5`, `e2 = 1` and current balances `x = 2`; every hypothesis is checked and the headline gives exactly one successor. NEGATIVE: `fwd_existsUnique_NEGATIVE` drops the named hypothesis `hγ1 : γ < 1` with `γ = 2` in the same economy; `Av 2 5 2 = 2 / 9` and both successors `y = 1 / 2` and `y = 2` give `Bv 2 1 1 y = 2 / 9`, so the successor is not unique. Composition: OPEN across stages — the file is Mathlib-only and restates the stage 381 definitions; inside the file the NEGATIVE is the explicit form of `fwd_multivalued`. Hollow: the successor is obtained from the headline at concrete balances, and non-uniqueness is shown by two explicit successors, not supplied.

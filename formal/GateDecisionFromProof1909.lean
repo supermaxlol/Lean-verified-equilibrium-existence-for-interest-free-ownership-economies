@@ -204,7 +204,7 @@ theorem gate_decision_not_supplied_hollow :
 derived from request lawfulness, exact rule version, proof
 validity and named policy conditions, with valid proof shown
 not to compel approval. -/
-theorem gateDecisionFromProof1909_PARTIAL :
+theorem gateDecisionFromProof1909_canonical_check_PARTIAL :
     canonicalGateOutcome = GateOutcome.approved ∧
       gateDecisionFromProof true true true
           { canonicalPolicy with facilityAvailable := false }
@@ -215,7 +215,7 @@ theorem gateDecisionFromProof1909_PARTIAL :
   ⟨witness_1909.1, five_outcomes_from_proof.2.2.1,
     five_outcomes_from_proof.2.1, witness_1909.2.2.2⟩
 
-#print axioms PrivacyGate.gateDecisionFromProof1909_PARTIAL
+#print axioms PrivacyGate.gateDecisionFromProof1909_canonical_check_PARTIAL
 #print axioms PrivacyGate.valid_proof_not_must_approve_NEGATIVE
 #print axioms PrivacyGate.witness_1909
 

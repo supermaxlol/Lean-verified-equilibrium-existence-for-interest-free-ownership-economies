@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: Assessment conclude/abstain/humanReview(contradictions) over integrity-checked sources; A+B refer claim1 (1 contradiction), A alone concludes 5, B alone/empty abstain.
-- Headline: contradictionUncertaintyAndAbstention1935_PARTIAL
+- Headline: contradictionUncertaintyAndAbstention1935_canonical_check_PARTIAL
 - Witness (Test A): witness_1935: both contradicting sources have 1934 citation integrity.
 - NEGATIVE (Test B, same model, named leg dropped): contradiction_leg_drop_NEGATIVE: first-source rule concludes 5 ignoring B; full assessment refers; 5 != correct answer.
 - Composition (Test C, exact module/theorem): 1934 citationIntegrity/claimSupportedBy, 1928 correctAnswer1928.

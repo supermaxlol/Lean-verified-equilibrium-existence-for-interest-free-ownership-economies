@@ -13,3 +13,5 @@
 'OwnershipStability.cd_value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipStability.cd_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipStability.cd_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipStability.stage351_witness_cd_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipStability.stage351_negative_drop_hκ' depends on axioms: [propext, Classical.choice, Quot.sound]

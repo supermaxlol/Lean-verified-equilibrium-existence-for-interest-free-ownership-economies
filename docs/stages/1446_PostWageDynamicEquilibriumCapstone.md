@@ -12,7 +12,7 @@ bridge/interface to the existing result it restated.
 * `headline_bridge`: corollary/instantiation of the existing
   `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `replacement_shortfall_NEGATIVE (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the NEGATIVE is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
+* `replacement_shortfall_boundary_corollary (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the boundary corollary is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
 * `headline_bridge_witness`: the source witness economy of `InfiniteReproducingEconomy.infinite_reproducing_witness` is a concrete economy object, and the proof applies `headline_bridge` to it, stating the full headline conclusion.
 * `headline_bridge`: exact restatement of the existing
   `InfiniteReproducingEconomy.infinite_reproducing_economy`, used as the proof. It is a bridge

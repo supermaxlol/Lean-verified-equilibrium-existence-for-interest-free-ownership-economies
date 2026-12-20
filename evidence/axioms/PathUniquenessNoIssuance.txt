@@ -6,4 +6,6 @@
 'PathUniquenessNoIssuance.eq_to_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessNoIssuance.from_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessNoIssuance.unique_noissuance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessNoIssuance.witness_unique_noissuance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessNoIssuance.unique_noissuance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessNoIssuance.unique_noissuance_common' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,3 +7,5 @@
 'ControlledProduction.minority_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlledProduction.governed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlledProduction.governed_cycle_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledProduction.witness_governed_cycle_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledProduction.governed_cycle_unanimous_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

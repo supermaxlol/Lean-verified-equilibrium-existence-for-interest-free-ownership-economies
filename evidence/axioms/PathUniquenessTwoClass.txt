@@ -6,3 +6,5 @@
 'PathUniquenessTwoClass.key' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessTwoClass.unique_fix_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessTwoClass.unique_noissuance_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.witness_unique_noissuance_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessTwoClass.unique_noissuance_two_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

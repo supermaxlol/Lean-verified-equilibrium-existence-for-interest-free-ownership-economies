@@ -1,5 +1,3 @@
-'CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossInstitutionPrivacy.collusion_channel_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossInstitutionPrivacy.witness_1916' depends on axioms: [propext, Quot.sound]

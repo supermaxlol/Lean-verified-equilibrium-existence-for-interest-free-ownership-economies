@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: RoutingRecord binds request nonce (1923), selected family+version (1922), policy code, manifest commitment (1921); routeValid checks all legs.
-- Headline: modelRoutingAndSelectionProof1940_PARTIAL
+- Headline: modelRoutingAndSelectionProof1940_canonical_check_PARTIAL
 - Witness (Test A): witness_1940: routed identity = canonicalIdentity, nonce 77, execution proof accepted.
 - NEGATIVE (Test B, same model, named leg dropped): family_only_routing_NEGATIVE: family-only check accepts substituted version 2; full routeValid rejects it.
 - Composition (Test C, exact module/theorem): 1939 evalIntegrityFor separate leg; 1927 verifyInference; 1922 identityOf/substitutedManifest.

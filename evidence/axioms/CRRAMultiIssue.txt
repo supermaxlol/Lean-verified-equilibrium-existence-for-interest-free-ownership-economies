@@ -3,3 +3,5 @@
 'CRRAMultiIssue.low_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAMultiIssue.crra_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAMultiIssue.crra_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAMultiIssue.stage426_witness_crra_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAMultiIssue.stage426_negative_drop_theta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

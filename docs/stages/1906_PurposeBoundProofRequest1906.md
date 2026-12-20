@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: purposeCode (ownershipRecognition=5), contextOfRequest, PurposeBound, canonicalGateContext, canonicalBound.
-- Headline: purposeBoundProofRequest1906_PARTIAL
+- Headline: purposeBoundProofRequest1906_canonical_check_PARTIAL
 - Witness (Test A): witness_1906: canonical context purpose-bound, sealed proof verifies, 1904 accepted in gate context
 - NEGATIVE (Test B, same model, named hypothesis dropped): purpose_replay_NEGATIVE: lending/employment purpose, rule version 3, replayed nonce each rejected; bank has no health access for lending (1827)
 - Composition (Test C, exact module/theorem): 1905 canonicalProofRequest; 1902 bindProof/verifyBound; 1904 privateEligibilityAccepted/eligibilityView; 1827 data_boundary_no_cross_purpose; 1824 Purpose. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline purposeBoundProofRequest1906_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline purposeBoundProofRequest1906_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

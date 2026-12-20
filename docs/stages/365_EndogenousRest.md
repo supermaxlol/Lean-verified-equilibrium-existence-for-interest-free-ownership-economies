@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/EndogenousRest.lean`](../../formal/EndogenousRest.lean).
+Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/EndogenousRest.lean`](../../formal/EndogenousRest.lean).
 
 Continues stages 356, 363 and 364 (definitions restated). Ownership shares `x` lie in the simplex.
 Each period a household keeps the saved part of its ownership, `post h = s h x h / B` with
@@ -39,3 +39,5 @@ stage 363, the all-or-nothing access sets of stage 356) are not covered. In
 `exists_stationary_forward` the saving rate equals the stationary infinite-horizon rule only when
 `b Q ^ ((1 − γ) / γ) < 1`, which is not checked by the theorem; optimality and the transition path
 to the stationary state are not proved.
+
+Four tests (fix brief section 1). Witness: `witness_exists_rest` with two households, `g = 1`, `σ = 1 / 5`, `c = 1 / 2`, full access and saving `sv x h = φc (x h)`; every hypothesis is checked, the headline is applied, and the explicit rest point `(1 / 5, 4 / 5)` from `two_rest_continuous` is also exhibited. NEGATIVE: `exists_rest_NEGATIVE` drops the named hypothesis `hW` (some saved ownership has access) with access `α = 0` everywhere; every other hypothesis holds and the step sends every distribution to total mass `3 / 5`, so no rest point lies in the simplex. Composition: OPEN across stages — the file restates the earlier definitions and imports Brouwer's theorem; inside the file the headline is proved from `step_sum` and `step_floor`. Hollow: the rest point is obtained from the headline for a concrete continuous saving rule, not supplied; the explicit rest point is checked separately.

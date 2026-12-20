@@ -2,3 +2,5 @@
 'GridLimit.uniform_limit_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridLimit.aggregate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridLimit.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridLimit.grid_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridLimit.grid_limit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

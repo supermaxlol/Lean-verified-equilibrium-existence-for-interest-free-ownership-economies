@@ -569,7 +569,9 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
     cases h with
     | nil => norm_num [inc, Fin.sum_univ_two]
     | cons s' h' =>
-      simp [inc, List.length_cons, pow_succ] <;> ring_nf <;> norm_num
+      simp [inc, List.length_cons, pow_succ]
+      ring_nf
+      norm_num
   have hsg : ∀ (s : Fin 2) (h : List (Fin 2)), (fun t : ℝ => t)
         ((fun (_ : Fin 2) (h : List (Fin 2)) =>
           if h = [] then (4 : ℝ) else 0) s h) ≤
@@ -621,7 +623,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
             (1 / 2) (fun t : ℝ => t) (fun _ : Fin 2 => (1 : ℝ))
             (fun (_ : Fin 2) (h : List (Fin 2)) => if h = [] then (4 : ℝ) else 0)
             n 0 (s :: h) := by
-        simp [ugap, hh] <;> ring
+        simp [ugap, hh]
       rw [hstep]
       linarith
   have hge : ∀ n, 2 ≤ ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
@@ -635,7 +637,8 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
         3 + 1 / 2 * ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
           (1 / 2) (fun t : ℝ => t) (fun _ : Fin 2 => (1 : ℝ))
           (fun (_ : Fin 2) (h : List (Fin 2)) => if h = [] then (4 : ℝ) else 0) n 0 [0] := by
-      simp [ugap] <;> ring
+      simp [ugap]
+      ring
     rw [hroot]
     linarith
   have hnot_conclusion : ¬ ∃ K,

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/StochasticGrowth.lean`](../../formal/StochasticGrowth.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits).
+File: [`formal/StochasticGrowth.lean`](../../formal/StochasticGrowth.lean). Status: **proved** (10 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 12 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 A shock path `ω` (any set of states, any path) picks two things at each date:
@@ -28,3 +28,9 @@ A shock path `ω` (any set of states, any path) picks two things at each date:
 ## Not proved
 - A probability law over paths. Results hold path by path, which says nothing about expected values.
 - Evidence gating inside this growing run. Stage 430 gates the run with fixed units only.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage443_witness_stoch_invariants_units` applies `stoch_invariants` and `stoch_units` to the shared model with rates `1`/`1/2`, `lam = 1/2`, constant good path: date-`2` shares/resources invariants hold and units double from `6` to `12`.
+* NEGATIVE: `stage443_negative_drop_rate_bound` drops `hr` (`g0 ≤ rate s`, `g0 = 1/2`) in the same two-state model: rate `-2` would take units from `6` to `-6`.
+* Hollow test: the witness conclusions are run invariants and unit growth, and the NEGATIVE is failure of unit positivity; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the pathwise invariants with a probability law or expectations (stage 445) or with evidence gating (stage 444) in one statement. Label unchanged: PROVED.

@@ -168,23 +168,34 @@ theorem certified_not_true :
   refine ⟨fun _ => {()}, fun _ => 1, fun _ => 0, fun _ => ?_, by norm_num⟩
   simp
 
-/-- Connect witness (Stage 428): `quorum_truth` with one attester, quorum
-`k = 1`, no dishonest attesters (`f = 0`): the certified figure equals the
-truth. -/
+/-- Shared concrete gate for Stages 428--449: two authorized attesters,
+quorum `2`, both sign every loss and output figure, settlement present. -/
+def stage428Gate : Gate (Fin 2) Unit where
+  auth := fun _ : Fin 2 => True
+  k := 2
+  lossSig := fun (_ : ℕ) (_ : Unit) => {(0 : Fin 2), 1}
+  outSig := fun (_ : ℕ) (_ : Unit) => {(0 : Fin 2), 1}
+  settled := fun _ : ℕ => True
+
+/-- Connect witness (Stage 428): `quorum_truth` with two attesters, quorum
+`k = 2`, no dishonest attesters (`f = 0`), reported and true figures
+`![7, 11]` on two enterprises: the certified figure for enterprise `1`
+equals the truth, `11`. -/
 theorem witness_quorum_truth :
-    (fun _ : Unit => (5 : ℝ)) () = (fun _ : Unit => (5 : ℝ)) () := by
-  exact quorum_truth (fun _ => True) 1 0 (fun _ => {()})
-    (fun _ => 5) (fun _ => 5) (by simp [Honest]) (by norm_num)
-    (fun _ => by simp) ()
+    (![(7 : ℝ), 11] : Fin 2 → ℝ) 1 = (![(7 : ℝ), 11] : Fin 2 → ℝ) 1 := by
+  exact quorum_truth (fun _ : Fin 2 => True) 2 0
+    (fun _ : Fin 2 => {(0 : Fin 2), 1}) (![(7 : ℝ), 11] : Fin 2 → ℝ)
+    (![(7 : ℝ), 11] : Fin 2 → ℝ) (by simp [Honest]) (by norm_num)
+    (fun _ : Fin 2 => by simp [QuorumOK]) 1
 
 /-- Connect NEGATIVE (Stage 428): dropping the named hypothesis `hfk`
 (`f < k`, fewer dishonest attesters than the quorum) in the same
-one-attester model breaks `quorum_truth`: the quorum is met while the
-reported figure `1` differs from the truth `0`. -/
+two-attester model: with both attesters dishonest (`f = k = 2`) the quorum
+is met while the reported figure `11` differs from the truth `7`. -/
 theorem quorum_truth_NEGATIVE :
-    QuorumOK (J := Unit) (fun _ : Unit => True) 1 (fun _ : Unit => {()}) ∧
-      (fun _ : Unit => (1 : ℝ)) () ≠ (fun _ : Unit => (0 : ℝ)) () := by
-  refine ⟨fun _ => by simp, by norm_num⟩
+    QuorumOK (fun _ : Fin 2 => True) 2 (fun _ : Fin 2 => {(0 : Fin 2), 1}) ∧
+      (![(7 : ℝ), 11] : Fin 2 → ℝ) 1 ≠ (![(7 : ℝ), 7] : Fin 2 → ℝ) 1 := by
+  exact ⟨fun _ : Fin 2 => by simp [QuorumOK], by norm_num⟩
 
 end EvidenceGate
 

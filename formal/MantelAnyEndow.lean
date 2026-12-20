@@ -765,12 +765,12 @@ theorem stage323_witness_mantel_any_endow :
     (fun p hp => by
       rw [Set.mem_singleton_iff] at hp
       subst hp
-      simp [Fin.sum_univ_one])
+      simp)
     (fun p hp s => by
       rw [Set.mem_singleton_iff] at hp
       subst hp
       norm_num)
-    (fun p hp => by simp [Fin.sum_univ_one])
+    (fun p hp => by simp)
     1 (by norm_num)
 
 /-- **Stage 323 NEGATIVE, dropping the named hypothesis

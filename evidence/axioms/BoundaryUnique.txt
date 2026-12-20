@@ -30,3 +30,5 @@
 'BoundaryUnique.inward_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryUnique.arc_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryUnique.debreu_closed_cap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryUnique.debreu_closed_cap_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryUnique.debreu_closed_cap_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/DisputeAudit.lean`](../../formal/DisputeAudit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits).
+File: [`formal/DisputeAudit.lean`](../../formal/DisputeAudit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 declarations with qualified `#print axioms` lines (6 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Model
 A protection pool holds funds and `n` claims. Each claim moves through these states:
@@ -29,3 +29,9 @@ These hold for every state reachable from the initial one:
 These are guarantees about the rules, not about the world. Whether auditors and arbiters are honest, competent or free of collusion is external evidence.
 
 Not modelled: dispute deadlines, appeals, and the incentives of auditors and arbiters.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_conservation` applies `conservation` to the reachable paid state of `example_upheld_paid` (claim `3`, funds `10 → 7`): `funds + ∑ i : Fin 1, paidAmt s i = 10`, total paid `3`.
+* NEGATIVE: `conservation_NEGATIVE` drops `hr : Reachable …` for the same claim amount and initial funds: the state with funds `0` and claim already paid is unreachable and conservation fails there (`0 + 3 ≠ 10`).
+* Composition: The witness composes the stage's example path with the invariant theorem; attestation/upholding remain external predicates.
+* Hollow test: Conservation at the reached state is derived from reachability, not supplied. Label unchanged: PROVED.

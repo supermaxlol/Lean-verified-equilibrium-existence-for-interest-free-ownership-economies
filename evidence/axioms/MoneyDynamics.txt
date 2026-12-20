@@ -28,3 +28,5 @@
 'MoneyDynamics.Bv_two_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyDynamics.fwd_multivalued' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyDynamics.cycle_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyDynamics.witness_fwd_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyDynamics.fwd_existsUnique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

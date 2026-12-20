@@ -16,7 +16,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: ModelIdentity (family,version); substituted v2 and family change fail canonical opening.
-- Headline: modelIdentityAndVersion1922_PARTIAL
+- Headline: modelIdentityAndVersion1922_canonical_check_PARTIAL
 - Witness (Test A): witness_1922: versions distinguished, each opens own commitment only.
 - NEGATIVE (Test B, same model, named leg dropped): version_leg_drop_NEGATIVE: family-only check accepts substituted version.
 - Composition (Test C, exact module/theorem): 1921 manifestCommitment/verifyManifestOpening/canonicalManifest.

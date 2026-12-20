@@ -6,3 +6,5 @@
 'RestConvergence.step_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestConvergence.affR_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestConvergence.common_patience_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestConvergence.witness_common_patience_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestConvergence.common_patience_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

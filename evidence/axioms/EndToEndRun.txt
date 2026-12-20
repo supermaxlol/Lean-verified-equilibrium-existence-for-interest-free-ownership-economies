@@ -5,3 +5,5 @@
 'EndToEndRun.e2e_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndRun.e2e_log_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndToEndRun.e2e_nonanticipating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.stage430_witness_e2e_invariants_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndToEndRun.stage430_negative_drop_cert' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -15,7 +15,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
   PARTIAL conditional crypto (abstract tag interface, not a concrete
   scheme); proof validity never presented as claim truth or admission.
 - Built: StatusSnapshot (epoch, revokedIds, accumulator); checkStatus local (snapshot+credential only, no verifier/purpose input); StatusProofView (no id field); statusViewInContext.
-- Headline: privacyPreservingRevocation1903_PARTIAL
+- Headline: privacyPreservingRevocation1903_canonical_check_PARTIAL
 - Witness (Test A): witness_1903: epoch10 snapshot revoking 8,9; witnessCred live, view (10,true,424242)
 - NEGATIVE (Test B, same model, named hypothesis dropped): revocation_drop_NEGATIVE: revoked id 8/9 reject; stale epoch 11 rejects live credential
 - Composition (Test C, exact module/theorem): 1902 ProofContext composed for context-independence; Phase A 1816/1815 audited; 1886 bridge done: status/validity bridge StatusValidityBridge1903: StatusSnapshot/checkStatus to 1886 ValidityWindow/CredentialValidAt (preserved checked time and credential identity via 1897 bridge; lost accumulator/other revoked ids and exact issuance/expiry/suspension times; neither leg implies the other); no superseded draft, 0 keep.
@@ -38,7 +38,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    operational-in-model, stipulative as a model of real credentials.
    Tag arithmetic is an abstract interface, explicitly not a
    cryptographic construction. Name collisions: `Credential` (1897 vs 1884), `IssuerEntry` (1901 vs 1883) and `ProofContext` (1902 vs 1895) are duplicate unqualified names in namespace PrivateEligibility, bridged explicitly, never identified; `Predicate` is a Wave III name, not a Phase A/B gate type.
-5. Results inventory: (a) headline privacyPreservingRevocation1903_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline privacyPreservingRevocation1903_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface; (b) witness; (c) NEGATIVE
    boundary; (d) hollow theorem; (e) privacy/replay/revocation test.
    Stage PARTIAL.

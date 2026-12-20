@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: PolicyConditions, canonicalPolicy, proofValidFor, gateDecisionFromProof (unlawful->referred, version mismatch->pending, invalid proof->denied, human review->referred, verification incomplete->pending, facility outstanding->conditional, else approved), canonicalGateOutcome.
-- Headline: gateDecisionFromProof1909_PARTIAL
+- Headline: gateDecisionFromProof1909_canonical_check_PARTIAL
 - Witness (Test A): witness_1909 + five_outcomes_from_proof: canonical approved; all five outcomes exhibited
 - NEGATIVE (Test B, same model, named hypothesis dropped): valid_proof_not_must_approve_NEGATIVE: valid proof conditional/pending/referred under policy legs; over-asking referred; version mismatch pending
 - Composition (Test C, exact module/theorem): 1907 minimumDisclosureAccepted; 1908 exactVersionCheck; 1904 privateEligibilityAccepted; 1822 outcome_semantics_partition/witness_1822 over 1818 GateOutcome/evaluate. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline gateDecisionFromProof1909_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline gateDecisionFromProof1909_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

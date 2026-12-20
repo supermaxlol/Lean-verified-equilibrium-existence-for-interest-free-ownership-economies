@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessGS.lean`](../../formal/PathUniquenessGS.lean).
+Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessGS.lean`](../../formal/PathUniquenessGS.lean).
 
 Stages 370, 373 and 378 proved uniqueness of the stage 364 equilibrium path in special cases:
 log utility, common patience, horizon one, horizon two under a band on `γ`, and every finite
@@ -35,3 +35,5 @@ equilibria with `γ ≠ 1`, uniqueness at horizon above one rests on the band co
 stages 373 and 378. The case `γ > 1` (`ex γ < 0`, saving falling in returns) is not covered by
 any result in this file. Uniqueness is among equilibria with positive returns at every date
 `t < N`; existence is not addressed. The infinite horizon is not covered.
+
+Four tests (fix brief section 1). Witness: `witness_ordered_unique` with patience factors `1` and `2`, `γ = 1 / 2`, `g = 1`, `σ = 2`, `c = 6 / 7`, horizon `2`, starting distribution `(1, 2)` and the explicit equilibrium with returns `(1 / 2, 1)`; every hypothesis is checked, the equilibrium is verified, and the headline is applied against an arbitrary second equilibrium with returns weakly above. NEGATIVE: `ordered_unique_NEGATIVE` drops the named hypothesis `hx0 : ∀ h, 0 ≤ x0 h` with signed starting holdings `(-27 / 2, 35 / 3)`; returns `(1 / 2, 1)` and `(1, 1)` are then both equilibria with the same distribution path and ordered returns, so ordered uniqueness fails even for `γ ≤ 1`. Unordered uniqueness remains OPEN as stated in the limits. Composition: OPEN across stages — the file is Mathlib-only and restates the stage 364 definitions; inside the file the headline is proved from `date_eq` and `savN_mono`. Hollow: the second equilibrium is arbitrary subject to the ordering and its equality with the explicit one is derived, not supplied.

@@ -172,7 +172,7 @@ question to a named gate for a declared purpose under an exact
 rule version, identity attributes are never requestable, and
 the canonical request matches the recognition gate whose
 decision and whose private proof both succeed in-model. -/
-theorem proofRequestSemantics1905_PARTIAL :
+theorem proofRequestSemantics1905_canonical_check_PARTIAL :
     WellFormedProofRequest canonicalProofRequest ∧
       RequestMatchesGate recognitionGateSpec
         canonicalProofRequest ∧
@@ -183,7 +183,7 @@ theorem proofRequestSemantics1905_PARTIAL :
   ⟨witness_1905.1, witness_1905.2.1, request_identity_NEGATIVE.1,
     rfl⟩
 
-#print axioms PrivacyGate.proofRequestSemantics1905_PARTIAL
+#print axioms PrivacyGate.proofRequestSemantics1905_canonical_check_PARTIAL
 #print axioms PrivacyGate.request_identity_NEGATIVE
 #print axioms PrivacyGate.witness_1905
 

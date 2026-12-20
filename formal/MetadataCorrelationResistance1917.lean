@@ -106,7 +106,7 @@ theorem metadata_not_supplied_hollow :
 bucket and public epoch only; exact timing, network tags and global
 identifiers are the named correlation channels, bucket-boundary
 leakage retained as residue. -/
-theorem metadataCorrelationResistance1917_PARTIAL :
+theorem metadataCorrelationResistance1917_canonical_check_PARTIAL :
     metadataView canonicalRaw = metadataView secondRaw ∧
       canonicalRaw ≠ secondRaw ∧
       metadataView ⟨1099, 77, 10, 0⟩
@@ -115,7 +115,7 @@ theorem metadataCorrelationResistance1917_PARTIAL :
   ⟨witness_1917.1, metadata_channel_NEGATIVE.1,
     metadata_channel_NEGATIVE.2.2.2.2.2, witness_1913.2.2.2.2.2.2⟩
 
-#print axioms CrossInstitutionPrivacy.metadataCorrelationResistance1917_PARTIAL
+#print axioms CrossInstitutionPrivacy.metadataCorrelationResistance1917_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.metadata_channel_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1917
 

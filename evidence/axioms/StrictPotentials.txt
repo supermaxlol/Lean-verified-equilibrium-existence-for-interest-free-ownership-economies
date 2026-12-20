@@ -5,3 +5,5 @@
 'StrictPotentials.cont_of_strictConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPotentials.strict_debreu_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPotentials.strict_debreu_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.witness_strict_debreu_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPotentials.strict_debreu_assembly_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

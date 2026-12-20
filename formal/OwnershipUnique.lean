@@ -195,8 +195,7 @@ theorem witness_optimal_is_share :
       by_cases h : x' 1 = 2
       · rw [h]; norm_num
       · exact (hsg (x' 1) 2 (hx' 1) (by norm_num) h).le
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hbud' ⊢
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hbud' ⊢
     norm_num at hbud' h1 h2 ⊢
     linarith
   exact ⟨hπ, hY, by norm_num, hsg, hhom, by norm_num, hx, hwdef, le_rfl, hopt,
@@ -234,8 +233,7 @@ theorem optimal_is_share_NEGATIVE :
     have h := hsg 2 1 (by norm_num) one_pos (by norm_num)
     norm_num at h
   · intro x' _ hbud'
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hbud' ⊢
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hbud' ⊢
     linarith
   · intro hcon
     have h := hcon 0

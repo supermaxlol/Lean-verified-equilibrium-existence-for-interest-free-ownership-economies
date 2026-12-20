@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/GrowingState.lean`](../../formal/GrowingState.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits).
+File: [`formal/GrowingState.lean`](../../formal/GrowingState.lean). Status: **proved** (8 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 10 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 - `GState` carries the current units outstanding `N` together with a stage-409 `State H J N`.
@@ -28,3 +28,9 @@ When the market step leaves holdings unchanged (no secondary trade):
 ## Not proved
 - Convergence when secondary trade changes holdings each date.
 - The cash cost of reinvestment inside the issuance transition. Resources, reserves and the pool are unchanged by `issue`.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage439_witness_issue_share` applies `issue_share` to the shared growing state with `γ = 1`, `lam = 1/2`: household `0`'s post-issuance share is the stage-435 law applied to its initial share `1/2`.
+* NEGATIVE: `stage439_negative_drop_gamma_nonneg` drops `hγ` (`0 ≤ γ`) of `alloc_nonneg` in the same model: `γ = -2` gives household `0` allocation `-6`.
+* Hollow test: the witness conclusion is the derived share law for the actual state transition, and the NEGATIVE is a negative allocation; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose issuance with the cash side of reinvestment (stage 440) or with convergence under secondary trade in one statement. Label unchanged: PROVED.

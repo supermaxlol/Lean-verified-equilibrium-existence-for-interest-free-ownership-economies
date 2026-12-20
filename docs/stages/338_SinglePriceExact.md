@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results
 - `kink t = min t (t/2)`: continuous, concave, strictly increasing, `kink t ≤ t`, and `kink t < t` for `t < 0`.
@@ -14,3 +14,5 @@ At a single price, the gap between the stage-337 consumer-specific floors and th
 
 ## Limits
 - One price only. With several prices the consumption shares `c_i(p)` must come from one utility per consumer for all prices at once. That is the multi-price problem of stages 323–337, which this does not solve.
+
+Four tests (fix brief section 1). Witness: `witness_single_price_exact` at the unit price `![3 / 5, 4 / 5]` with excess demand `![4, -3]` and two households endowed `(3, 3)` each; every hypothesis, including the aggregate floor, is checked and the headline is applied. NEGATIVE: `single_price_exact_NEGATIVE` drops the named hypothesis `hfloor` with excess demand `![-8, 6]` (still Walras); the floor fails in good `0` (`8 ≤ 6` is false) and no nonnegative consumptions have aggregate excess demand `-8` against total endowment `6`. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `ku_unique`. Hollow: the consumptions and utilities are obtained from the headline, not supplied.

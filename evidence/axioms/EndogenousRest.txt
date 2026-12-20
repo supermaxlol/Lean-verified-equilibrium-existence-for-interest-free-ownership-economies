@@ -10,3 +10,5 @@
 'EndogenousRest.φc_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousRest.φc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousRest.two_rest_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousRest.witness_exists_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousRest.exists_rest_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

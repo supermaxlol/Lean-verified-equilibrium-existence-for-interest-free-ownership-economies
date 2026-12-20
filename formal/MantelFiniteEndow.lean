@@ -871,10 +871,8 @@ theorem mantel_finite_endow_NEGATIVE :
     have ha1 := hagg 0 1
     have hb0 := hbud 0 0
     have hb1 := hbud 1 0
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at ha0 ha1
-    simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hb0 hb1
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at ha0 ha1
+    simp only [dot, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hb0 hb1
     linarith
 
 end MantelFiniteEndow

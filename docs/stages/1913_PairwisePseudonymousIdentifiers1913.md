@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: Relationship/pairwiseId/globalId counterexample; registry/bank/university identifiers pairwise distinct, stable within relationship.
-- Headline: pairwisePseudonymousIdentifiers1913_PARTIAL
+- Headline: pairwisePseudonymousIdentifiers1913_canonical_check_PARTIAL
 - Witness (Test A): witness_1913: three distinct pairwise ids, proofValidFor, approved, receipt disclosed=[].
 - NEGATIVE (Test B, same model, named hypothesis dropped): global_id_correlation_NEGATIVE: global id identical across institutions joins records; within-relationship linkability stated.
 - Composition (Test C, exact module/theorem): 1912 privacyPreservingGateCapstone1912_PARTIAL; 1909 proofValidFor; 1897 publicKeyOf/tagModulus; 1906 purposeCode; 1824 Purpose. No superseded draft, 0 keep.

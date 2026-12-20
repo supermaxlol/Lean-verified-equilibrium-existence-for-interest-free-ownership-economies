@@ -2,3 +2,5 @@
 'MultiIssueEquilibrium.multi_issue_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiIssueEquilibrium.log_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiIssueEquilibrium.example_two_issues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiIssueEquilibrium.witness_log_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiIssueEquilibrium.log_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

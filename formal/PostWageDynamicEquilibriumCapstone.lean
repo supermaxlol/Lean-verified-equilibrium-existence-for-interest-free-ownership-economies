@@ -19,7 +19,7 @@ bridge/interface to the existing result it restated.
 * `supplied_infinite_economy_bridge_corollary`: corollary/instantiation of the existing
   `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used as the proof. No parallel scalar
   state, kernel, ESC layer or organ architecture is defined here.
-* `replacement_shortfall_NEGATIVE (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the NEGATIVE is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
+* `replacement_shortfall_boundary_corollary (NEGATIVE)`: the headline has no hypothesis beyond the economy object itself, so no hypothesis-drop counterexample to it exists; the boundary corollary is instead the same-model replacement boundary from `InfiniteReproducingEconomy.boundaries_negative` at the witness economy: allocation below replacement `δ * K` moves the stock away from `K`.
 * `feasible_not_viable_NEGATIVE (NEGATIVE)`: same-model boundary from
   Stage 1324 `WholeDomainSuccessorClosure.feasible_not_viable_kernel`:
   a domain-feasible zero-hours state is outside the viability kernel
@@ -104,14 +104,14 @@ theorem supplied_infinite_economy_bridge_corollary :
   @InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle
 #print axioms PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary
 
-/-- NEGATIVE (same-model boundary): the headline quantifies over
+/-- Boundary corollary (not a dropped-hypothesis NEGATIVE; that NEGATIVE is OPEN): the headline quantifies over
 every economy object with no further hypothesis, so there is no
 hypothesis whose dropping could falsify it. The boundary recorded
 here is the replacement leg of the source boundary theorem at the
 witness economy: an allocation different from replacement
 `δ * K` moves the stock away from `K`, alongside the unit-cost
 price leg at every date. -/
-theorem replacement_shortfall_NEGATIVE :
+theorem replacement_shortfall_boundary_corollary :
     ∃ E : InfiniteReproducingEconomy (I := Fin 1) (κ := Fin 1)
         (J := Fin 1) (P := Unit),
       E.A.st.sel.L = 1 / 4 ∧
@@ -123,7 +123,7 @@ theorem replacement_shortfall_NEGATIVE :
     InfiniteReproducingEconomy.infinite_reproducing_witness
   have hb := InfiniteReproducingEconomy.boundaries_negative E
   exact ⟨E, hL, hb.1, hb.2.1⟩
-#print axioms PostWageDynamicEquilibriumCapstone.replacement_shortfall_NEGATIVE
+#print axioms PostWageDynamicEquilibriumCapstone.replacement_shortfall_boundary_corollary
 
 /-- Non-vacuity witness: the source witness economy is a concrete
 economy object, and the full headline conclusion is obtained by

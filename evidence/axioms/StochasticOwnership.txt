@@ -3,3 +3,5 @@
 'StochasticOwnership.pro_rata_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnership.entrant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnership.deconcentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.stage436_witness_deconcentrates_entrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnership.stage436_negative_drop_lam_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

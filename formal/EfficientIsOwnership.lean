@@ -314,8 +314,7 @@ theorem witness_efficient_is_ownership :
     have hf1 := hfeas 1
     have hw0 := hweak 0
     have hw1 := hweak 1
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hf0 hf1 hw0 hw1 hstrict
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hf0 hf1 hw0 hw1 hstrict
     fin_cases k <;> norm_num at hw0 hw1 hstrict g00 g01 g10 g11 hf0 hf1 ⊢ <;> linarith
   exact ⟨hπ, hY, hx, hsum, hm, hsg, hhom, hh, heff,
     efficient_is_ownership _ _ Real.log (fun y => 1 / y) (fun v => 1 / v) _
@@ -361,8 +360,7 @@ theorem efficient_is_ownership_NEGATIVE :
     have hf1 := hfeas 1
     have hw0 := hweak 0
     have hw1 := hweak 1
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at hf0 hf1 hw0 hw1 hstrict
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hf0 hf1 hw0 hw1 hstrict
     fin_cases k <;> norm_num at hw0 hw1 hstrict hf0 hf1 ⊢ <;> linarith
   · rintro ⟨w, _, _, hw⟩
     have h0 := hw 0 0

@@ -379,8 +379,7 @@ theorem mantel_rationalizable_NEGATIVE :
     have h1 := hsum 1
     have ha0 := (hagent 0).1
     have ha1 := (hagent 1).1
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at h0 h1 ha0 ha1
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1 ha0 ha1
     linarith
 
 end Mantel

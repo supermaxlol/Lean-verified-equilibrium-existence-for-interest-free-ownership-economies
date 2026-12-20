@@ -39,3 +39,5 @@
 'MantelExplicitBound.mantel_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelExplicitBound.excess_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelExplicitBound.unscaled_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelExplicitBound.witness_mantel_explicit_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelExplicitBound.mantel_explicit_endow_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
