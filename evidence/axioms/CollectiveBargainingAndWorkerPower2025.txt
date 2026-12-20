@@ -1,17 +1,10 @@
 'CountervailingPower.effectiveBargaining_mono_member' depends on axioms: [propext, Quot.sound]
-'CountervailingPower.power_distribution_capstone2024_composed' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'CountervailingPower.distribution2024_bargaining_bridge_witness' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'CountervailingPower.distribution2024_bargaining_bridge_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CountervailingPower.power_distribution_capstone2024_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.distribution2024_bargaining_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.distribution2024_bargaining_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.distribution2024_bargaining_bridge_hollow' depends on axioms: [propext]
-'CountervailingPower.collectiveBargainingAndWorkerPower2025_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CountervailingPower.collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.collectiveBargainingAndWorkerPower2025_PARTIAL' depends on axioms: [propext, Quot.sound]
 'CountervailingPower.witness_2025' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.bargaining_leg_drop_NEGATIVE' depends on axioms: [propext]
 'CountervailingPower.bargaining_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

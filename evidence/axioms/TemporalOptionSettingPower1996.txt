@@ -1,5 +1,6 @@
 'SocialTemporalPower.canWait_mono_reserves' does not depend on any axioms
-'SocialTemporalPower.temporalOptionSettingPower1996_PARTIAL' depends on axioms: [propext]
+'SocialTemporalPower.temporalOptionSettingPower1996_canonical_check_PARTIAL' depends on axioms: [propext]
+'SocialTemporalPower.temporalOptionSettingPower1996_PARTIAL' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.witness_1996' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.temporal_leg_drop_NEGATIVE' does not depend on any axioms
 'SocialTemporalPower.temporal_not_supplied_hollow' does not depend on any axioms

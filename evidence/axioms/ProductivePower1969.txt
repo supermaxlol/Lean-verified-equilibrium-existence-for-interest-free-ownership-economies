@@ -1,6 +1,7 @@
 'MaterialPower.taxonomy1968_bridge_witness' depends on axioms: [propext]
 'MaterialPower.taxonomy1968_bridge_leg_drop_NEGATIVE' depends on axioms: [propext]
 'MaterialPower.taxonomy1968_bridge_not_supplied_hollow' depends on axioms: [propext]
+'MaterialPower.productivePower1969_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaterialPower.productivePower1969_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaterialPower.essential_input_removed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaterialPower.witness_1969' depends on axioms: [propext, Classical.choice, Quot.sound]

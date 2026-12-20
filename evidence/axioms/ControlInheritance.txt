@@ -6,6 +6,4 @@
 'ControlInheritance.estate_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlInheritance.dynasty_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlInheritance.majority_dissolves_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ControlInheritance.majority_dissolves_without_equal_issuance_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'ControlInheritance.majority_dissolves_without_equal_issuance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

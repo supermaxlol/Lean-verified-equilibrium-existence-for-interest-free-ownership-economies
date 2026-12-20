@@ -1,3 +1,3 @@
-'PrivacyGate.proofRequestSemantics1905_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyGate.proofRequestSemantics1905_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
 'PrivacyGate.request_identity_NEGATIVE' depends on axioms: [propext]
 'PrivacyGate.witness_1905' depends on axioms: [propext, Quot.sound]

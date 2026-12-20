@@ -9,6 +9,4 @@
 'RamseyOwnership.hyperinflation_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyOwnership.cash_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyOwnership.ownership_clearing_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyOwnership.ownership_clearing_without_clearing_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'RamseyOwnership.ownership_clearing_without_clearing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

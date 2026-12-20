@@ -5,6 +5,4 @@
 'DiminishingWelfare.concentration_eventually_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiminishingWelfare.floor_welfare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiminishingWelfare.pigou_dalton_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiminishingWelfare.pigou_dalton_without_diminishing_utility_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'DiminishingWelfare.pigou_dalton_without_diminishing_utility_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

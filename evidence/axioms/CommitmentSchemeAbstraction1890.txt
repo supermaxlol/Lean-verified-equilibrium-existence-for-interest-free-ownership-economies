@@ -1,6 +1,4 @@
-'InstitutionalAccessControl.commitmentSchemeAbstraction1890_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InstitutionalAccessControl.commitmentSchemeAbstraction1890_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.witness_1890' does not depend on any axioms
 'InstitutionalAccessControl.binding_hiding_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.binding_not_hollow' does not depend on any axioms

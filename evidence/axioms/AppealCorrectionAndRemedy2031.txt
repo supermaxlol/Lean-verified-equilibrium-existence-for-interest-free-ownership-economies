@@ -1,5 +1,5 @@
 'CountervailingPower.remedy_reverses' depends on axioms: [propext]
-'CountervailingPower.appealCorrectionAndRemedy2031_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.appealCorrectionAndRemedy2031_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.witness_2031' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.appeal_leg_drop_NEGATIVE' depends on axioms: [propext]
 'CountervailingPower.appeal_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

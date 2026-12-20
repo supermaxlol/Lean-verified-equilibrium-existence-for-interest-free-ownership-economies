@@ -8,15 +8,11 @@
 'KappaCompatibilityAudit.ownershipWeight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.log_saving_rate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.heterogeneous_semantic_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KappaCompatibilityAudit.saveStep_eq_ownershipWeight_of_income_proportional' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'KappaCompatibilityAudit.saveStep_eq_ownershipWeight_of_income_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.saveStep_conflation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.log_two_period_rate_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.log_regime_conflation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KappaCompatibilityAudit.constrained_saving_zero_of_threshold' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'KappaCompatibilityAudit.constrained_saving_zero_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.postIssuanceShares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.postIssuanceShares_zero_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaCompatibilityAudit.postIssuanceShares_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

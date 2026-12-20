@@ -1,6 +1,4 @@
-'InstitutionalAccessControl.cryptographicAssumptionRegistry1896_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InstitutionalAccessControl.cryptographicAssumptionRegistry1896_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.combined_conditional_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.witness_1896' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.registry_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

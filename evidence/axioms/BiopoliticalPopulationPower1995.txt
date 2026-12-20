@@ -1,4 +1,5 @@
 'SocialTemporalPower.capability_mono' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.biopoliticalPopulationPower1995_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.biopoliticalPopulationPower1995_PARTIAL' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.witness_1995' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.biopolitical_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]

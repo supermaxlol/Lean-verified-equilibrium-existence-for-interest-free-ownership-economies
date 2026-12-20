@@ -1,7 +1,6 @@
 'CountervailingPower.effectiveAudit_nominal' does not depend on any axioms
-'CountervailingPower.independentAuditAndVerificationCapacity2028_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CountervailingPower.independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.independentAuditAndVerificationCapacity2028_PARTIAL' does not depend on any axioms
 'CountervailingPower.witness_2028' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.audit_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.audit_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

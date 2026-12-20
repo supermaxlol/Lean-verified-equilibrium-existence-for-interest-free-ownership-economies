@@ -1,10 +1,6 @@
 'PowerEmpirical.countervailing_capstone2032_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PowerEmpirical.countervailing2032_measurement_bridge_witness' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'PowerEmpirical.countervailing2032_measurement_bridge_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PowerEmpirical.countervailing2032_measurement_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEmpirical.countervailing2032_measurement_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.countervailing2032_measurement_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.powerMeasurementOntology2033_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.indicator_without_standard_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

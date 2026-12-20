@@ -1,6 +1,4 @@
-'GoodsIssuanceAccounting1800.goods_issuance_accounting_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'GoodsIssuanceAccounting1800.goods_issuance_accounting_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsIssuanceAccounting1800.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsIssuanceAccounting1800.price_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoodsIssuanceAccounting1800.witness_translation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

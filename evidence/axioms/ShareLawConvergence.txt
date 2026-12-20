@@ -2,4 +2,4 @@
 'ShareLawConvergence.h_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareLawConvergence.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareLawConvergence.converge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ShareLawConvergence.converge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [9351/10038] Replayed KnifeWindow
+'ShareLawConvergence.converge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

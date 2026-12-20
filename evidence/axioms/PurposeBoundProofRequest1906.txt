@@ -1,3 +1,3 @@
-'PrivacyGate.purposeBoundProofRequest1906_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivacyGate.purposeBoundProofRequest1906_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
 'PrivacyGate.purpose_replay_NEGATIVE' depends on axioms: [propext]
 'PrivacyGate.witness_1906' depends on axioms: [propext, Quot.sound]

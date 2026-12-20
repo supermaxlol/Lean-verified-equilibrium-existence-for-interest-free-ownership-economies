@@ -1,5 +1,3 @@
-'PowerEmpirical.productiveInfrastructurePowerCaseStudy2038_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PowerEmpirical.productiveInfrastructurePowerCaseStudy2038_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.infrastructure_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerEmpirical.witness_2038' depends on axioms: [propext, Classical.choice, Quot.sound]

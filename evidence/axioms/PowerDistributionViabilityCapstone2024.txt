@@ -1,7 +1,5 @@
 'PowerDistribution.aggregateOutput_transfer' depends on axioms: [propext, Quot.sound]
-'PowerDistribution.powerDistributionViabilityCapstone2024_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PowerDistribution.powerDistributionViabilityCapstone2024_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.witness_2024' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.capstone_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.capstone_not_supplied_hollow' depends on axioms: [propext]

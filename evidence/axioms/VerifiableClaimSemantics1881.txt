@@ -1,6 +1,4 @@
-'InstitutionalAccessControl.verifiableClaimSemantics1881_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InstitutionalAccessControl.verifiableClaimSemantics1881_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.witness_1881' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.claim_object_not_truth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.claim_truth_not_a_field_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

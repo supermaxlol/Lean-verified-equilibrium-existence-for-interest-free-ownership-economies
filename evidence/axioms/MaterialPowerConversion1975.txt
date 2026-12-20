@@ -1,3 +1,4 @@
-'MaterialPower.materialPowerConversion1975_PARTIAL' depends on axioms: [propext, Quot.sound]
+'MaterialPower.materialPowerConversion1975_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
+'MaterialPower.materialPowerConversion1975_PARTIAL' depends on axioms: [propext]
 'MaterialPower.conversion_condition_dropped_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'MaterialPower.witness_1975' depends on axioms: [propext, Quot.sound]
