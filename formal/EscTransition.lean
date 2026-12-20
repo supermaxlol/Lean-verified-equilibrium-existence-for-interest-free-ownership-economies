@@ -135,7 +135,7 @@ theorem esc_transition_witness :
         ∃ e ∈ ([⟨1, 0, true⟩] : List (Event Bool)), x.source = e.id ∧
           (∀ e' ∈ ([⟨1, 0, true⟩] : List (Event Bool)), e'.id = e.id → e' = e) ∧
           e.kind = true ∧
-          Admits {()} 1 10 ((fun _ _ => true) e.id) ((fun _ => 0) e.id) e ∧
+          Admits {()} 1 10 (fun _ => true) 0 e ∧
           e.id ∈ s.fin ∧ e.id ∉ s.rev ∧ x.payer = 0 ∧ x.payee = 1 ∧ x.amount = 7 ∧
           ((0 = 0 ∧ 1 = 1) ∨ (0 = 1 ∧ 1 = 0)) := by
   have hw : WF ([⟨1, 0, true⟩] : List (Event Bool)) := by simp [WF]
@@ -178,7 +178,7 @@ theorem esc_transition_NEGATIVE_hs :
           (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).source = e.id ∧
           (∀ e' ∈ ([⟨1, 0, true⟩] : List (Event Bool)), e'.id = e.id → e' = e) ∧
           e.kind = true ∧
-          Admits {()} 1 10 ((fun _ _ => true) e.id) ((fun _ => 0) e.id) e ∧
+          Admits {()} 1 10 (fun _ => true) 0 e ∧
           e.id ∈ (⟨∅, ∅, ∅, {1}⟩ : St).fin ∧ e.id ∉ (⟨∅, ∅, ∅, {1}⟩ : St).rev ∧
           (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).payer = 0 ∧
           (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).payee = 1 ∧

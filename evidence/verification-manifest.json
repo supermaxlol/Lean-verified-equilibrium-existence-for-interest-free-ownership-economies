@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16295,
+  "audited_endpoints": 16298,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -16284,9 +16284,9 @@
       "stage": 1025,
       "title": "MAIN_EXISTENCE",
       "source": "formal/MainExistence.lean",
-      "source_sha256": "9b37f0fe45a19aaa1e656b83e7587579dace3f89f5eb937b3d879ed11b7d5b0e",
+      "source_sha256": "22538ed0e6c330683b72abb5b5dd1f56ce6fb4dea86e2e7fb2bb9f4dab614ee5",
       "audit_log": "evidence/axioms/MainExistence.txt",
-      "audit_log_sha256": "f48f1ad24b169ba110d1480d1996b4a313e49b726c9b82f3e1c314d96fd5db97",
+      "audit_log_sha256": "391bbcb6cf1720a4e1c0b8686803009bbb9174c9e70f9eda287e5e51377239a1",
       "audited_declarations": [
         "MainExistence.exists_unique",
         "MainExistence.stationary",
@@ -16296,10 +16296,13 @@
         "MainExistence.floor",
         "MainExistence.balanced",
         "MainExistence.patient_limit",
-        "MainExistence.main"
+        "MainExistence.main",
+        "MainExistence.witnessEcon_valid",
+        "MainExistence.main_witness",
+        "MainExistence.main_NEGATIVE_hK0"
       ],
       "lint_warnings": 0,
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "DecentralWelfare": {
       "stage": 1026,
