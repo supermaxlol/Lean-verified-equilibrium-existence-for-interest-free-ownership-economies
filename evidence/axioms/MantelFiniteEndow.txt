@@ -29,3 +29,5 @@
 'MantelFiniteEndow.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFiniteEndow.endow_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFiniteEndow.mantel_finite_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFiniteEndow.mantel_finite_endow_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFiniteEndow.mantel_finite_endow_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 24 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 296 in full and adds the declarations below.)
+Lean 4.35 + Mathlib. 26 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 296 in full and adds the declarations below.)
 
 ## Results
 - `bg` and its lemmas (`bg_self`, `bg_nonpos`, `bg_neg`, `bg_concave`): the Bregman-type penalty `bg t a = e^{-a} - e^{-t} - e^{-a}(t - a)` is zero at `t = a`, strictly negative elsewhere, and concave in `t`.
@@ -19,3 +19,5 @@ Stage 296 produced continuous Afriat utilities, but their indifference sets have
 - Only finitely many prices. Uniqueness holds on the budget sets of the observed prices; demand at other prices is not described.
 - Utilities are concave, not strictly concave. Uniqueness comes from the penalty at the observed bundles, not from strict concavity everywhere.
 - The continuum version (Mantel 1974, Debreu 1974) is not formalized.
+
+Four tests: `mantel_finite_unique_witness` constructs two goods, one price vector ![3/5, 4/5], excess demand ![4, -3] obeying Walras' law, satisfying every hypothesis, then applies `mantel_finite_unique`, including unique optimality. `mantel_finite_unique_NEGATIVE` drops the named Walras hypothesis `hW` in the same model: excess demand ![1, 0] has value 3/5 at the price, and no utilities and budget-balanced net trades can aggregate to it, so the conclusion fails. Composition: the module is Mathlib-only and reproduces stage 296 internally, so composition with earlier stages remains OPEN; inside the module `mantel_finite_unique` uses `afriat_unique`. Hollow: the utilities and trades are constructed, not supplied. No statement changed.

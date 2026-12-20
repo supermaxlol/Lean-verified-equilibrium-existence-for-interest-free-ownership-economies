@@ -3,3 +3,5 @@
 'InnesDebt.innes_ic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InnesDebt.debt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InnesDebt.debt_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnesDebt.debt_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnesDebt.debt_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

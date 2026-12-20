@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-Lean 4.35 + Mathlib. 34 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stages 316 and 324 in full and adds 6 declarations.)
+Lean 4.35 + Mathlib. 36 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stages 316 and 324 in full and adds 6 declarations.)
 
 ## Results
 - `K_sub_one`: every normalised price has `k`-th coordinate at most `1`, so the level-`1` set already contains every chosen trade, and every level set lies inside it.
@@ -15,3 +15,5 @@ This removes the limit stated in stage 324, which covered finite price sets only
 
 ## Limits
 - This is a negative result about one construction. It does not say continuous rationalising preferences fail to exist.
+
+Four tests: `mantel_debreu_not_lsc_witness` constructs two goods, Debreu's domain `S_{1/2}` (nonempty: ![3/5, 4/5] lies in it), constant excess demand ![4, -3], weight shift 0 and consumer 0, satisfying every hypothesis, then applies `mantel_debreu_not_lsc` and `mantel_debreu_not_continuous`. `mantel_not_lsc_compact_NEGATIVE` drops the named nonemptiness hypothesis `hne` of `mantel_not_lsc_compact` in the same model: on the empty price set compactness, continuity, sphere and nonnegativity hold vacuously, but the utility is the constant -2, hence lower semicontinuous, so the conclusion fails. Composition: the module is Mathlib-only and reproduces stages 306/307/316/324 internally, so composition with earlier stages remains OPEN; inside the module `mantel_debreu_not_lsc` uses `mantel_not_lsc_compact`, `not_lsc_compact`, `uu_usc` and `uu_gap`. Hollow: the utility is the constructed `uu`, and non-lower-semicontinuity is not a supplied hypothesis. No statement changed.

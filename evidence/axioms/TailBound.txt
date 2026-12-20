@@ -4,3 +4,5 @@
 'TailBound.mgf_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TailBound.pool_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TailBound.buffer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailBound.stage317_witness_buffer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailBound.stage317_negative_drop_hπ' depends on axioms: [propext, Classical.choice, Quot.sound]

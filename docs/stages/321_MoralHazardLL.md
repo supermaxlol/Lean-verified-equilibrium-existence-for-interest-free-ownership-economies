@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 12 declarations with qualified `#print axioms` lines (10 previously audited, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; the 2 witness/NEGATIVE declarations below are drafted and pending CI verification).
 File: `formal/MoralHazardLL.lean`. Extends stage 309.
 
 ## Results
@@ -20,3 +20,9 @@ The example runs against the interest-free position. With more than two outcomes
 
 ## Honest limits
 Risk neutrality and one effort level. The optimal contract for general finite outcomes (Innes's live-or-die result) is not derived. Only the general bound and the counterexample are proved.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage321_witness_tt_feasible` applies the headline `tt_feasible_iff` at `pH = 1/2`, `pL = 1/4`, `Y = 4`, `κ = 1/2`, `I = 1`, on the boundary `pH (Y - κ / (pH - pL)) = 1`, and concludes existence of a limited-liability repayment that is incentive compatible and breaks even.
+* NEGATIVE: `stage321_negative_drop_hLL` drops the named hypothesis `hLL : ∀ s, R s ≤ y s` of `pledgeable_bound` in the same finite-outcome model with two outcomes, `πH = ![0, 1]`, `πL = ![1, 0]`, `y = ![0, 10]`, `R = ![10, 10]`, `κ = 1`, `I = 10`: the retained hypotheses hold (nonnegative `πL`, incentive compatibility, `I ≤ Ex πH R = 10`), limited liability fails at state 0, and the conclusion `10 ≤ Ex πH y - κ = 9` fails.
+* Hollow test: the witness conclusion is existence of the repayment with its incentive and break-even properties at the stated values, not a supplied hypothesis; the NEGATIVE computes the retained hypotheses and the failed conclusion at the stated values.
+* Composition: OPEN. Neither declaration composes the binary-output feasibility result or the pledgeable bound with a general-finite-outcome optimal-contract (Innes live-or-die) result. Label unchanged: PARTIAL, with the honest limits above.

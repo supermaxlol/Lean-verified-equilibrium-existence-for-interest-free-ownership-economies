@@ -22,3 +22,5 @@
 'MantelFiniteUnique.ev_small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFiniteUnique.afriat_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelFiniteUnique.mantel_finite_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFiniteUnique.mantel_finite_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelFiniteUnique.mantel_finite_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

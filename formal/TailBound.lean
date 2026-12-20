@@ -125,6 +125,36 @@ theorem buffer_size (π : Ω → ℝ) (hπ : ∀ ω, 0 ≤ π ω) (hπ1 : ∑ ω
     _ ≤ Real.exp (Real.log ε) := Real.exp_le_exp.2 h2
     _ = ε := Real.exp_log hε
 
+/-- **Stage 317 witness.**  Concrete one-loan, one-outcome instance applying the headline
+`buffer_size`: weight `1`, loss identically `0`, mean bound `m = 0`, `ε = 1`, `l = 1`,
+buffer `B = 0`.  The conclusion is the buffer failure-probability bound itself. -/
+theorem stage317_witness_buffer_size :
+    Pr (pw (fun _ : Fin 1 => (1 : ℝ))) (total (fun _ _ : Fin 1 => (0 : ℝ))) 0 ≤ 1 :=
+  buffer_size (fun _ : Fin 1 => (1 : ℝ)) (by intro ω; norm_num) (by simp)
+    (fun _ _ : Fin 1 => (0 : ℝ))
+    (by intro i ω; norm_num) (by intro i ω; norm_num) 0
+    (by intro i; simp [Ex]) 1 1 0 (by norm_num) (by norm_num) (by simp)
+
+/-- **Stage 317 NEGATIVE, dropping the named hypothesis `hπ : ∀ ω, 0 ≤ π ω` of
+`chernoff`.**  Same finite model, one outcome: the retained hypothesis `0 ≤ l` holds
+with `l = 1`, but the weight is `-1` and `X = 1`, `t = 0`, so the left side is `-1`
+while the right side is `-Real.exp 1 < -1`; the Chernoff inequality fails.  Composition
+with the stage 311 Chebyshev sizing and with the correlated common-factor case is
+OPEN here. -/
+theorem stage317_negative_drop_hπ :
+    (0 ≤ (1 : ℝ)) ∧ (¬ ∀ ω : Fin 1, 0 ≤ (fun _ : Fin 1 => (-1 : ℝ)) ω) ∧
+      ¬ (Pr (fun _ : Fin 1 => (-1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 ≤
+        Real.exp (-(1 * 0)) *
+          Ex (fun _ : Fin 1 => (-1 : ℝ))
+            (fun ω => Real.exp (1 * (fun _ : Fin 1 => (1 : ℝ)) ω))) := by
+  refine ⟨by norm_num, ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · intro h
+    simp [Pr, Ex] at h
+    linarith [Real.add_one_le_exp (1 : ℝ), Real.exp_pos (1 : ℝ)]
+
 end TailBound
 
 end
@@ -135,3 +165,5 @@ end
 #print axioms TailBound.mgf_indep
 #print axioms TailBound.pool_tail
 #print axioms TailBound.buffer_size
+#print axioms TailBound.stage317_witness_buffer_size
+#print axioms TailBound.stage317_negative_drop_hπ

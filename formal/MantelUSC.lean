@@ -729,6 +729,41 @@ theorem mantel_usc (Z : (S → ℝ) → S → ℝ) (P : Set (S → ℝ)) (hP : I
     (hZ : ContinuousOn Z P) (A : ℝ) (k : S) : UpperSemicontinuous (uu (alpha Z A k) k P) :=
   uu_usc _ k P hP (alpha_continuousOn Z P hZ A k)
 
+/-- **Stage 316 witness.**  Concrete one-good instance applying the headline `mantel_usc`:
+zero excess demand, the singleton price set containing the constant price `1`, `A = 0`,
+consumer `0`.  The conclusion is upper semicontinuity of the constructed utility itself,
+not a supplied hypothesis. -/
+theorem stage316_witness_mantel_usc :
+    UpperSemicontinuous
+      (uu (alpha (fun _ : Fin 1 → ℝ => (0 : Fin 1 → ℝ)) 0 0) 0
+        ({fun _ : Fin 1 => (1 : ℝ)} : Set (Fin 1 → ℝ))) :=
+  mantel_usc (fun _ : Fin 1 → ℝ => (0 : Fin 1 → ℝ))
+    ({fun _ : Fin 1 => (1 : ℝ)} : Set (Fin 1 → ℝ))
+    isCompact_singleton continuousOn_const 0 0
+
+/-- **Stage 316 NEGATIVE, dropping the named hypothesis `hs : IsCompact s` of
+`hull_compact`.**  Same convex-hull model over `ℝ`: for `s = Set.univ` the set is not
+compact and its convex hull (which is all of `ℝ`) is not compact either, so the
+conclusion of `hull_compact` fails without compactness of `s`.  This does not by itself
+show compactness of `P` or continuity of the coefficient is necessary for `uu_usc`;
+that necessity question, and composition of the witness with `mantel_debreu` on
+`Seps ε`, are OPEN here. -/
+theorem stage316_negative_drop_hull_isCompact :
+    ¬ IsCompact (Set.univ : Set ℝ) ∧
+      ¬ IsCompact (convexHull ℝ (Set.univ : Set ℝ)) := by
+  have hnc : ¬ IsCompact (Set.univ : Set ℝ) := by
+    intro h
+    obtain ⟨C, -, hC⟩ :=
+      h.exists_isMaxOn Set.univ_nonempty continuousOn_id
+    have hle : C + 1 ≤ C := hC (Set.mem_univ (C + 1))
+    linarith
+  refine ⟨hnc, ?_⟩
+  intro h
+  have heq : convexHull ℝ (Set.univ : Set ℝ) = Set.univ :=
+    Set.eq_univ_of_forall fun x => subset_convexHull ℝ _ (Set.mem_univ x)
+  rw [heq] at h
+  exact hnc h
+
 end MantelUSC
 
 end
@@ -753,3 +788,5 @@ end
 #print axioms MantelUSC.lev_closed
 #print axioms MantelUSC.uu_usc
 #print axioms MantelUSC.mantel_usc
+#print axioms MantelUSC.stage316_witness_mantel_usc
+#print axioms MantelUSC.stage316_negative_drop_hull_isCompact

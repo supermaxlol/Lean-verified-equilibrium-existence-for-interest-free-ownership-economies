@@ -8,3 +8,5 @@
 'MoralHazardLL.tt_min_rent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoralHazardLL.tt_share_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoralHazardLL.debt_beats_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoralHazardLL.stage321_witness_tt_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoralHazardLL.stage321_negative_drop_hLL' depends on axioms: [propext, Classical.choice, Quot.sound]

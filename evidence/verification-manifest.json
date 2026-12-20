@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16439,
+  "audited_endpoints": 16463,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -3089,9 +3089,9 @@
       "stage": 316,
       "title": "MANTEL_USC",
       "source": "formal/MantelUSC.lean",
-      "source_sha256": "e72ff3b8174c30332f77f864262140d293b3b126fb5cf747532f92dd0c68729f",
+      "source_sha256": "80e8806aea42937dd46d5c8e10911b44a92f6c30195d7ed4f24d6d3e7cb0179d",
       "audit_log": "evidence/axioms/MantelUSC.txt",
-      "audit_log_sha256": "662012f9d5a4d8e33f5a2baa0e93a476bdb70cd168a6a813476ddbf1777c1bd6",
+      "audit_log_sha256": "e2102b1280bc6af8df075ea276bc5fcbaf0fe3b406d351600155edb038f8a79e",
       "audited_declarations": [
         "MantelUSC.decomposition",
         "MantelUSC.unique_demand",
@@ -3112,7 +3112,9 @@
         "MantelUSC.lev_iff",
         "MantelUSC.lev_closed",
         "MantelUSC.uu_usc",
-        "MantelUSC.mantel_usc"
+        "MantelUSC.mantel_usc",
+        "MantelUSC.stage316_witness_mantel_usc",
+        "MantelUSC.stage316_negative_drop_hull_isCompact"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3120,16 +3122,18 @@
       "stage": 317,
       "title": "TAIL_BOUND_BUFFER",
       "source": "formal/TailBound.lean",
-      "source_sha256": "6742d3af92e8f0a22bd0038e612e5ecfd61711fccf3b7655a14c454bd2c10c6d",
+      "source_sha256": "979c11de782438ddbf9b5c39255cbb95e43d6bad07e9a0b79a7283391dc737b1",
       "audit_log": "evidence/axioms/TailBound.txt",
-      "audit_log_sha256": "d187c9d718edb17d1467f9b34c6c235ad091e3dca03e5aaddc70ca6d2d003d36",
+      "audit_log_sha256": "38f1fe6487be7592e6ea80a2fa179b37b0cc312710105e2d301af73b87a7b70a",
       "audited_declarations": [
         "TailBound.chernoff",
         "TailBound.exp_le_chord",
         "TailBound.mgf_le",
         "TailBound.mgf_indep",
         "TailBound.pool_tail",
-        "TailBound.buffer_size"
+        "TailBound.buffer_size",
+        "TailBound.stage317_witness_buffer_size",
+        "TailBound.stage317_negative_drop_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3159,9 +3163,9 @@
       "stage": 319,
       "title": "BORDER_SOBEL_JOINT",
       "source": "formal/BorderSobelJoint.lean",
-      "source_sha256": "1acaf638d1e82fc108bfe0388d1075c7355648a6c8022d2b30a14dea59d7a944",
+      "source_sha256": "f8e5c565147fe50d915c5ec36bf143bdc0d2c6a25e980e5f56cd3d83006eb3af",
       "audit_log": "evidence/axioms/BorderSobelJoint.txt",
-      "audit_log_sha256": "9497d3909a9f02a72e1cc6a819afc4e9dda74c1b522cfc176ff87d684ba6a9db",
+      "audit_log_sha256": "bc5b906df391cf6c3217497defab5f9360bab298661ee09037a1212fc40d162a",
       "audited_declarations": [
         "BorderSobelJoint.g_nonneg",
         "BorderSobelJoint.g_le_one",
@@ -3175,7 +3179,9 @@
         "BorderSobelJoint.astar_zero_iff",
         "BorderSobelJoint.audit_free_iff",
         "BorderSobelJoint.two_state_lower",
-        "BorderSobelJoint.two_state_optimum"
+        "BorderSobelJoint.two_state_optimum",
+        "BorderSobelJoint.stage319_witness_two_state_optimum",
+        "BorderSobelJoint.stage319_negative_drop_hc"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3210,9 +3216,9 @@
       "stage": 321,
       "title": "MORAL_HAZARD_LIMITED_LIABILITY",
       "source": "formal/MoralHazardLL.lean",
-      "source_sha256": "dc890f505068fcb6d95944dc4a0bc38366f07b50ae2a2ef0d7ea79765f3d5499",
+      "source_sha256": "f78bfecab1d96de0f8773fc7f14142d5073a4974a97c8ef003a2da3f000be9dc",
       "audit_log": "evidence/axioms/MoralHazardLL.txt",
-      "audit_log_sha256": "fbe3cebb6d62696067de49d36ec519a00c87ce76cb37bea17c1b599391233b71",
+      "audit_log_sha256": "43c1f6ca86020e96452debfb91e8ebbfac0fb5ce07147dbd17f1c08326f20dfe",
       "audited_declarations": [
         "MoralHazardLL.ic_iff",
         "MoralHazardLL.rent_lower",
@@ -3223,7 +3229,9 @@
         "MoralHazardLL.tt_feasible_iff",
         "MoralHazardLL.tt_min_rent",
         "MoralHazardLL.tt_share_equiv",
-        "MoralHazardLL.debt_beats_share"
+        "MoralHazardLL.debt_beats_share",
+        "MoralHazardLL.stage321_witness_tt_feasible",
+        "MoralHazardLL.stage321_negative_drop_hLL"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3231,9 +3239,9 @@
       "stage": 322,
       "title": "CORRELATED_POOLING",
       "source": "formal/CorrelatedPooling.lean",
-      "source_sha256": "8748ce67297eef690b20588e5aea0d4229c3eda44eeb928ba4de742e105e10f2",
+      "source_sha256": "87e75feb48f812dfccdbc6094ffbb2ec9a8cfa73f7d8d858e8bae2abc7e71c34",
       "audit_log": "evidence/axioms/CorrelatedPooling.txt",
-      "audit_log_sha256": "0741ae5d256b03868c8383d59cb2cafc7e47169247606ff67e7e858f6f05b065",
+      "audit_log_sha256": "a786ca49f83b6438d724a49737bc58e49b4d98297793291de51d443dae7d99f0",
       "audited_declarations": [
         "CorrelatedPooling.ex_tot",
         "CorrelatedPooling.var_tot",
@@ -3246,7 +3254,9 @@
         "CorrelatedPooling.pool_tail_avg",
         "CorrelatedPooling.floor_le",
         "CorrelatedPooling.avg_antitone",
-        "CorrelatedPooling.n_needed"
+        "CorrelatedPooling.n_needed",
+        "CorrelatedPooling.stage322_witness_pool_tail",
+        "CorrelatedPooling.stage322_negative_drop_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3254,9 +3264,9 @@
       "stage": 323,
       "title": "MANTEL_ANY_ENDOWMENTS",
       "source": "formal/MantelAnyEndow.lean",
-      "source_sha256": "778caf1c9b91f3bbcc20768a15c4d62a1182eef13c63b3c374cbb54aad529d04",
+      "source_sha256": "c99474cb2ce264435c98eef4a3ddaa7ecc67944b91dad340eb6a27577a0ae192",
       "audit_log": "evidence/axioms/MantelAnyEndow.txt",
-      "audit_log_sha256": "6209e997dc0f5cbae78a05a0047c8e6eb8d964be8aa0015ef35d8b21811cf860",
+      "audit_log_sha256": "178ad62ee269dbb2cfa68d6f5f2326d855e3b0e833c56cc22c5e7e72b1cb83b0",
       "audited_declarations": [
         "MantelEndow.decomposition",
         "MantelEndow.unique_demand",
@@ -3273,7 +3283,9 @@
         "MantelEndow.xd_abs",
         "MantelEndow.mantel_endow",
         "MantelEndow.dot_affine",
-        "MantelEndow.mantel_any_endow"
+        "MantelEndow.mantel_any_endow",
+        "MantelEndow.stage323_witness_mantel_any_endow",
+        "MantelEndow.stage323_negative_drop_hW"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3281,9 +3293,9 @@
       "stage": 324,
       "title": "MANTEL_NOT_LSC",
       "source": "formal/MantelNotLSC.lean",
-      "source_sha256": "2de2694d55de23286b023b7bd18f629c6427a3e45b43bd6b8aa08810d765331d",
+      "source_sha256": "8fafe44cee492965ed47ce140dbc406da57a1e85571c59a24d14536bd292b2d1",
       "audit_log": "evidence/axioms/MantelNotLSC.txt",
-      "audit_log_sha256": "24fcd07111e40f91bd9d4d5ee47d7c4518e1a4bbf351ee79f63276002c8b6f1a",
+      "audit_log_sha256": "7d060784219c50b9a830e4d8fb8480e00853c48693e9c4c1f99773295ec90ab4",
       "audited_declarations": [
         "MantelUSC.decomposition",
         "MantelUSC.unique_demand",
@@ -3312,7 +3324,9 @@
         "MantelUSC.uu_far",
         "MantelUSC.not_lsc",
         "MantelUSC.mantel_not_lsc",
-        "MantelUSC.mantel_not_continuous"
+        "MantelUSC.mantel_not_continuous",
+        "MantelUSC.stage324_witness_mantel_not_lsc",
+        "MantelUSC.stage324_negative_drop_hne"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3320,9 +3334,9 @@
       "stage": 325,
       "title": "RESCALE_NECESSARY",
       "source": "formal/RescaleNecessary.lean",
-      "source_sha256": "4a4a7d78102b7b90c6bada9657bf05319cc1a39241be56872170dd5d892dfb2d",
+      "source_sha256": "0de40b2d577838431c669e94eef454e2be864012947e953dd9bbadc8dde318e7",
       "audit_log": "evidence/axioms/RescaleNecessary.txt",
-      "audit_log_sha256": "b501c4e5ff892761d4e521e7d6df8017a849f7ef65f5cbc99faf216e3b3b0294",
+      "audit_log_sha256": "6ccad707ff2f373f95d0d0691f5d14ec5ff63ecdd57619e65f4c05d7798251c3",
       "audited_declarations": [
         "RescaleNecessary.excess_lower",
         "RescaleNecessary.not_realizable",
@@ -3332,7 +3346,9 @@
         "RescaleNecessary.zbad_homogeneous",
         "RescaleNecessary.zbad_continuousOn",
         "RescaleNecessary.rescale_necessary",
-        "RescaleNecessary.scale_forced"
+        "RescaleNecessary.scale_forced",
+        "RescaleNecessary.stage325_witness_rescale_necessary",
+        "RescaleNecessary.stage325_negative_drop_hzi"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3340,9 +3356,9 @@
       "stage": 326,
       "title": "MANTEL_FINITE_UNIQUE_DEMAND",
       "source": "formal/MantelFiniteUnique.lean",
-      "source_sha256": "cae06c30097e105dc45a9230577ae0f18a3ea171e02f03e5be05434794cf52f2",
+      "source_sha256": "d6e9af02944335a2b8d4362d030513a4fe5edfed0873f3cb921d4f997bd45eac",
       "audit_log": "evidence/axioms/MantelFiniteUnique.txt",
-      "audit_log_sha256": "0b0a9007c45e3ae38a0bbc8c53395522d05648285a332c044df05d95d846609a",
+      "audit_log_sha256": "076fc40cdc8e6c1ec3f814a18f87f111e153b11d5839fa341db30bf97c520186",
       "audited_declarations": [
         "MantelFiniteUnique.dot_affine",
         "MantelFiniteUnique.afriat_continuous",
@@ -3367,7 +3383,9 @@
         "MantelFiniteUnique.strict_afriat",
         "MantelFiniteUnique.ev_small",
         "MantelFiniteUnique.afriat_unique",
-        "MantelFiniteUnique.mantel_finite_unique"
+        "MantelFiniteUnique.mantel_finite_unique",
+        "MantelFiniteUnique.mantel_finite_unique_witness",
+        "MantelFiniteUnique.mantel_finite_unique_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3375,15 +3393,17 @@
       "stage": 327,
       "title": "INNES_DEBT",
       "source": "formal/InnesDebt.lean",
-      "source_sha256": "e953f9d495cb719fafbff47afcfe55d0eaa10ae85267ff16e2c550a6c643baf6",
+      "source_sha256": "46f804d898ef7cbb2c163984951d55f07840edc6d306ef32c900ffca3e9fafcc",
       "audit_log": "evidence/axioms/InnesDebt.txt",
-      "audit_log_sha256": "d05862a212bf63698418d2d49010a04aa43718d613f49eca92fa0080d4c4bcb8",
+      "audit_log_sha256": "c88ed6832cdbef0a2f2a5fe436a72894c8d3ba55fce267ae18d3b9c78194f394",
       "audited_declarations": [
         "InnesDebt.single_crossing",
         "InnesDebt.innes",
         "InnesDebt.innes_ic",
         "InnesDebt.debt_exists",
-        "InnesDebt.debt_optimal"
+        "InnesDebt.debt_optimal",
+        "InnesDebt.debt_optimal_witness",
+        "InnesDebt.debt_optimal_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3391,9 +3411,9 @@
       "stage": 328,
       "title": "MANTEL_NOT_LSC_COMPACT",
       "source": "formal/MantelNotLSCAll.lean",
-      "source_sha256": "82d68f9d63c7c04db89d83773f2aa8d87d589360e5b5c3f75b8bebd81bf8f42f",
+      "source_sha256": "88b515482ec48d9e68963a6384c7677e75b7fad3067b0ff7d2ab1cc8e60f7c8a",
       "audit_log": "evidence/axioms/MantelNotLSCAll.txt",
-      "audit_log_sha256": "6fb95b114617b7f686a17e6ab805ad3783532b20053c8c357eb68504551b3d76",
+      "audit_log_sha256": "6cc1e097817fef84c147c2c86a6b7fd57c2133b757318f50cc42b74d69e72078",
       "audited_declarations": [
         "MantelNotLSCAll.decomposition",
         "MantelNotLSCAll.unique_demand",
@@ -3428,7 +3448,9 @@
         "MantelNotLSCAll.not_lsc_compact",
         "MantelNotLSCAll.mantel_not_lsc_compact",
         "MantelNotLSCAll.mantel_debreu_not_lsc",
-        "MantelNotLSCAll.mantel_debreu_not_continuous"
+        "MantelNotLSCAll.mantel_debreu_not_continuous",
+        "MantelNotLSCAll.mantel_debreu_not_lsc_witness",
+        "MantelNotLSCAll.mantel_not_lsc_compact_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3436,9 +3458,9 @@
       "stage": 329,
       "title": "MANTEL_FINITE_ENDOWMENTS",
       "source": "formal/MantelFiniteEndow.lean",
-      "source_sha256": "c6ca68cf509c23adceeadd94c7836705a934dade1e1304cfb823eb364d7362b1",
+      "source_sha256": "9f50ec9424026c4c6213affd044234a7864786ae34996092599b23bdf80b069f",
       "audit_log": "evidence/axioms/MantelFiniteEndow.txt",
-      "audit_log_sha256": "7e228514118beed82c15ef85b37eb4641f354d82c3cd2f3c16982a80994d7d9d",
+      "audit_log_sha256": "7989032d896b3629089ee39dbb18345374ceaf44f7e18f0477b2f775374847d3",
       "audited_declarations": [
         "MantelFiniteEndow.dot_affine",
         "MantelFiniteEndow.afriat_continuous",
@@ -3470,7 +3492,9 @@
         "MantelFiniteEndow.dot_shift",
         "MantelFiniteEndow.dot_scale",
         "MantelFiniteEndow.endow_transfer",
-        "MantelFiniteEndow.mantel_finite_endow"
+        "MantelFiniteEndow.mantel_finite_endow",
+        "MantelFiniteEndow.mantel_finite_endow_witness",
+        "MantelFiniteEndow.mantel_finite_endow_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },

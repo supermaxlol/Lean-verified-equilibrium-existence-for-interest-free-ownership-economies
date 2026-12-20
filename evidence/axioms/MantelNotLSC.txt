@@ -26,3 +26,5 @@
 'MantelUSC.not_lsc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUSC.mantel_not_lsc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUSC.mantel_not_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUSC.stage324_witness_mantel_not_lsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUSC.stage324_negative_drop_hne' depends on axioms: [propext, Classical.choice, Quot.sound]

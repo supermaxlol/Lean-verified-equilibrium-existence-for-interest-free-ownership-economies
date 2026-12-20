@@ -114,6 +114,51 @@ theorem scale_forced {K S : Type*} [Fintype K] [DecidableEq S] (e : K → S → 
   have h := scale_bound e (zbad M i j p) i (by rw [zbad_at_i M i j hij]; linarith) lam c hc hsum
   rwa [zbad_at_i M i j hij, neg_neg] at h
 
+/-- **Stage 325 witness.**  Concrete one-consumer, two-good instance applying the
+headlines `rescale_necessary` and `scale_bound`: endowments identically `1`,
+goods `0 ≠ 1`, so some continuous, degree-zero homogeneous Walras field is
+realized by no nonnegative allocation at any price; and for `z = ![-2, -2]`
+realized at scale `λ = 1 / 2` by zero consumption, the scale bound
+`1 / 2 ≤ (∑ₖ eₖ₀) / (-z₀)` holds with equality.  Neither conclusion is a supplied
+hypothesis.  Composition with stage 323's `mantel_any_endow` (a different module;
+this file imports only Mathlib) showing its `λ` respects this bound is OPEN here. -/
+theorem stage325_witness_rescale_necessary :
+    (∃ Z : (Fin 2 → ℝ) → Fin 2 → ℝ,
+      ContinuousOn Z {p | ∀ s, 0 < p s} ∧
+      (∀ p : Fin 2 → ℝ, ∀ t, 0 < t → Z (fun s => t * p s) = Z p) ∧
+      (∀ p : Fin 2 → ℝ, (∀ s, 0 < p s) → dot p (Z p) = 0) ∧
+      ∀ p, ¬ ∃ c : Fin 1 → Fin 2 → ℝ, (∀ k i, 0 ≤ c k i) ∧
+        ∀ s, ∑ k, (c k s - ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 2 → ℝ) k s) =
+          Z p s) ∧
+    (1 / 2 : ℝ) ≤ (∑ k, ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 2 → ℝ) k 0) /
+      (-(![-2, -2] : Fin 2 → ℝ) 0) := by
+  refine ⟨rescale_necessary ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 2 → ℝ) 0 1
+    (by decide), ?_⟩
+  exact scale_bound ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 2 → ℝ)
+    (![-2, -2] : Fin 2 → ℝ) 0 (by norm_num) (1 / 2)
+    ((fun _ _ => (0 : ℝ)) : Fin 1 → Fin 2 → ℝ)
+    (fun k i => by norm_num)
+    (fun s => by fin_cases s <;> norm_num [Fin.sum_univ_one])
+
+/-- **Stage 325 NEGATIVE, dropping the named hypothesis `hzi : z i < 0` of
+`scale_bound`.**  Same one-consumer, one-good model: endowment `1`, consumption
+`21` is nonnegative and realizes `λ z` with `λ = 10` and `z = 2`, so the retained
+hypotheses hold, but `z₀ < 0` fails and the scale-bound conclusion
+`10 ≤ (∑ₖ eₖ₀) / (-z₀) = -1 / 2` fails.  The sign hypothesis is necessary: a
+positive excess demand can be realized at arbitrarily large scale by consuming
+more, and only net sales are bounded by endowments. -/
+theorem stage325_negative_drop_hzi :
+    (∀ k i, 0 ≤ ((fun _ _ => (21 : ℝ)) : Fin 1 → Fin 1 → ℝ) k i) ∧
+    (∀ s, ∑ k, (((fun _ _ => (21 : ℝ)) : Fin 1 → Fin 1 → ℝ) k s -
+      ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) k s) =
+      10 * (fun _ : Fin 1 => (2 : ℝ)) s) ∧
+    (¬ (fun _ : Fin 1 => (2 : ℝ)) 0 < 0) ∧
+    ¬ ((10 : ℝ) ≤ (∑ k, ((fun _ _ => (1 : ℝ)) : Fin 1 → Fin 1 → ℝ) k 0) /
+      (-(fun _ : Fin 1 => (2 : ℝ)) 0)) := by
+  refine ⟨fun k i => by norm_num,
+    fun s => by norm_num [Fin.sum_univ_one], by norm_num,
+    by norm_num [Fin.sum_univ_one]⟩
+
 end RescaleNecessary
 
 #print axioms RescaleNecessary.excess_lower
@@ -125,3 +170,5 @@ end RescaleNecessary
 #print axioms RescaleNecessary.zbad_continuousOn
 #print axioms RescaleNecessary.rescale_necessary
 #print axioms RescaleNecessary.scale_forced
+#print axioms RescaleNecessary.stage325_witness_rescale_necessary
+#print axioms RescaleNecessary.stage325_negative_drop_hzi
