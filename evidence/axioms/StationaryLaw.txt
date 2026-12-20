@@ -2,4 +2,4 @@
 'StationaryLaw.head_indep_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryLaw.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryLaw.stationary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryLaw.stationary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryLaw.stationary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [9349/10038] Replayed StationaryUnique

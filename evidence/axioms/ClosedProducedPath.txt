@@ -3,6 +3,6 @@
 'ClosedProducedPath.PFClosedEconomy.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedProducedPath.PFClosedEconomy.opt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedProducedPath.PFClosedEconomy.seq_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ClosedProducedPath.PFClosedEconomy.closed_equilibrium_exists' depends on axioms: [propext,
+'ClosedProducedPath.PFClosedEconomy.closed_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedProducedPath.closed_equilibrium_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ClosedProducedPath.closed_equilibrium_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedProducedPath.closed_equilibrium_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [10062/10949] Replayed ReproducibleFundedEconomy

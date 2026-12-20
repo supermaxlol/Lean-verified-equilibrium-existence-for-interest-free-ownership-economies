@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1888,
-  "audited_endpoints": 16298,
+  "audited_endpoints": 16300,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -8206,14 +8206,14 @@
       "source": "formal/UtilTree.lean",
       "source_sha256": "ae630beea425373b17ce035e7c92cc8312d4c3199bd3a2fc2648e2c3e93a946c",
       "audit_log": "evidence/axioms/UtilTree.txt",
-      "audit_log_sha256": "a8901abb10a2125cc4e4ad2b65e6c8531231846587fa1033b1fa4d8175feba2a",
+      "audit_log_sha256": "65f23f38ca4edfac6a59c2daea26c8b05057f05314fa915efd57987d3a1ac72f",
       "audited_declarations": [
         "UtilTree.equilibrium_exists",
         "UtilTree.equilibrium_exists_witness",
         "UtilTree.equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "LogEquilibrium": {
       "stage": 576,
@@ -8221,14 +8221,14 @@
       "source": "formal/LogEquilibrium.lean",
       "source_sha256": "a3a3dec886647eb42746d7d28ed382e7deacfd408e1014793aa86bc7bbab14b6",
       "audit_log": "evidence/axioms/LogEquilibrium.txt",
-      "audit_log_sha256": "e7b3600aa378ab49b259918cda63595373cdd51790446ae0221cb02fbb73a55c",
+      "audit_log_sha256": "40b1908d1cfa55cc585adae0314f568aa40e966628cbbb810ba9ae6f33584296",
       "audited_declarations": [
         "LogEquilibrium.log_equilibrium_exists",
         "LogEquilibrium.log_equilibrium_exists_witness",
         "LogEquilibrium.log_equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "MixedEquilibrium": {
       "stage": 577,
@@ -8236,14 +8236,14 @@
       "source": "formal/MixedEquilibrium.lean",
       "source_sha256": "14219817cdf90896efb3cf65c9a560d03e52bd49682450baf3806d467ef0fa21",
       "audit_log": "evidence/axioms/MixedEquilibrium.txt",
-      "audit_log_sha256": "6db5667e22fc89b3e80d7f0b1132d7b95983af328a1c7240bc36091441fd9894",
+      "audit_log_sha256": "28b76c7731afe0a7c5e80322703e5037ad71fb3a00d84985d5b63b83624778ff",
       "audited_declarations": [
         "MixedEquilibrium.mixed_equilibrium_exists",
         "MixedEquilibrium.mixed_equilibrium_exists_witness",
         "MixedEquilibrium.mixed_equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "SmallIssuanceEconomy": {
       "stage": 578,
@@ -8251,7 +8251,7 @@
       "source": "formal/SmallIssuanceEconomy.lean",
       "source_sha256": "204d3b55bea6cdca1ad865dae51844e8b8890eab07a70f4f7f31c876cf0c982a",
       "audit_log": "evidence/axioms/SmallIssuanceEconomy.txt",
-      "audit_log_sha256": "89f0ce2e26afe4ddd49a7d8118aa86e0f35547aa262a1c0fe9f67a44524b01a3",
+      "audit_log_sha256": "05db33995487aaae9a6e2ecc88e7ed1e2b5d2ac58b05fa8cfc95196c667c697e",
       "audited_declarations": [
         "SmallIssuanceEconomy.unique_small_household",
         "SmallIssuanceEconomy.unique_small_issuance_economy",
@@ -8260,7 +8260,7 @@
         "SmallIssuanceEconomy.unique_small_household_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "LowRiskEquilibrium": {
       "stage": 579,
@@ -8268,7 +8268,7 @@
       "source": "formal/LowRiskEquilibrium.lean",
       "source_sha256": "47840ecb56441b7ced4d3e60670f49c36e7ada499bee6e19e335344c2ab21322",
       "audit_log": "evidence/axioms/LowRiskEquilibrium.txt",
-      "audit_log_sha256": "80539b0dfb661c1fdd1c288548a5288741bc4ca81beab7bcf7206c5798b8df8e",
+      "audit_log_sha256": "2e45242db420573f0d0c89e6382f07704c40cc387c980440dd1682b230774a01",
       "audited_declarations": [
         "LowRiskEquilibrium.lowU",
         "LowRiskEquilibrium.crra_equilibrium_exists",
@@ -8276,7 +8276,7 @@
         "LowRiskEquilibrium.crra_equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "IssuanceContinuation": {
       "stage": 580,
@@ -8365,14 +8365,14 @@
       "source": "formal/GapBAllN.lean",
       "source_sha256": "c51cac854e18a7cddbb2efc089f05ba5c0f424faa8d9015398929a7cbcca8bad",
       "audit_log": "evidence/axioms/GapBAllN.txt",
-      "audit_log_sha256": "6ca0943724263234a27b04192d3e3c4963e9c6fde2985d63f936a905cbf3ea59",
+      "audit_log_sha256": "69c5a16d043a793d1b6124c469affa10306a60f758d669972c11bace68206a85",
       "audited_declarations": [
         "GapBAllN.unique_all_N",
         "GapBAllN.unique_all_N_witness",
         "GapBAllN.unique_all_N_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "PairEqualisation": {
       "stage": 587,
@@ -8870,7 +8870,7 @@
       "source": "formal/StationaryLaw.lean",
       "source_sha256": "1c92864990631042afe39704e8c99ae595977dcb052f8920386ce11ed7fd02eb",
       "audit_log": "evidence/axioms/StationaryLaw.txt",
-      "audit_log_sha256": "694a8596dc82ffe7eadebd76d258f4fa203baaade6cb95cb750f51e76cfbd933",
+      "audit_log_sha256": "222274cdc431efe5c412d8bb8b67451dd40639609ff945624c99033968b1cdd2",
       "audited_declarations": [
         "StationaryLaw.shift_preserves",
         "StationaryLaw.head_indep_shift",
@@ -8879,7 +8879,7 @@
         "StationaryLaw.stationary_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "StationaryUnique": {
       "stage": 614,
@@ -8887,7 +8887,7 @@
       "source": "formal/StationaryUnique.lean",
       "source_sha256": "ab566761a80b83fe0ccd1186ffddc43253abd353ee4e734ba72ee42df25f8255",
       "audit_log": "evidence/axioms/StationaryUnique.txt",
-      "audit_log_sha256": "fc37049c556ef2905fd6641926f6dc1d7cf359a0a5b1a496a2e9ce0d4773cc33",
+      "audit_log_sha256": "51f016aa4315425262b2776a29f51f913df993d6e1795d95bf0d03d19d174fd6",
       "audited_declarations": [
         "StationaryUnique.g_succ",
         "StationaryUnique.stat_iter",
@@ -8896,7 +8896,7 @@
         "StationaryUnique.unique_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "ShareLawConvergence": {
       "stage": 615,
@@ -8904,7 +8904,7 @@
       "source": "formal/ShareLawConvergence.lean",
       "source_sha256": "91ee87326d92589687f9da1fd13e4d38db7463d11e87742824118ec0d3f94e31",
       "audit_log": "evidence/axioms/ShareLawConvergence.txt",
-      "audit_log_sha256": "c3437abd8a8fca455c6f4a1fcdb589afef03c2cd7ffa981313b85e570879022a",
+      "audit_log_sha256": "4007f78604e227cf8cc1789a56654df7564cda2cbc5720c5a8846bf1accce915",
       "audited_declarations": [
         "ShareLawConvergence.X_succ'",
         "ShareLawConvergence.h_iter",
@@ -8913,7 +8913,7 @@
         "ShareLawConvergence.converge_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "IntermittentForgetting": {
       "stage": 616,
@@ -12415,7 +12415,7 @@
       "source": "formal/JointConstitution.lean",
       "source_sha256": "a8cd55b2e2dc8a90da419cb9197b3659550bc75ed55e69958f346ab61fb5e783",
       "audit_log": "evidence/axioms/JointConstitution.txt",
-      "audit_log_sha256": "d82bb5d672269d3b722f65fd2a9390ae31995230334de173c0f82a9841305f07",
+      "audit_log_sha256": "2fb64def4a2da4d053d8d29fac2109c577441c2b7bb41b476625bd50f5fd340a",
       "audited_declarations": [
         "JointConstitution.joint_constitution",
         "JointConstitution.S_one_wit",
@@ -12424,7 +12424,7 @@
         "JointConstitution.joint_constitution_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "EnergyConstitution": {
       "stage": 831,
@@ -12550,7 +12550,7 @@
       "source": "formal/RegimeChange.lean",
       "source_sha256": "8a9c4a939db6107e793b33f14799a19eb92a9069456a450c95fab8a23e4caf17",
       "audit_log": "evidence/axioms/RegimeChange.txt",
-      "audit_log_sha256": "ca9630fb1514682078414fdd83460e31504a00afd250b4e9c7093d024ce4aa59",
+      "audit_log_sha256": "28894d6fbe6450f868bf70f4e619104bf98c6bf1083b9eb0a04fb7034025dea6",
       "audited_declarations": [
         "RegimeChange.own_survives",
         "RegimeChange.fixed_short_iff",
@@ -12560,7 +12560,7 @@
         "RegimeChange.regime_change_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "DynamicEconomy": {
       "stage": 839,
@@ -13219,7 +13219,7 @@
       "source": "formal/ClosedProducedPath.lean",
       "source_sha256": "e3cc891ae2d5c163b0e0e65683a13d282bb240973e904744df88389c3e365854",
       "audit_log": "evidence/axioms/ClosedProducedPath.txt",
-      "audit_log_sha256": "f762d8cc9f6e6c0b9d75d79146cec9c455c1899d8f637be37f9b996992040c44",
+      "audit_log_sha256": "429605331e42f21f05007e4c63afe46503677902ca3fc2337d82be9ab990eb33",
       "audited_declarations": [
         "ClosedProducedPath.PFClosedEconomy.perturb_budRHS",
         "ClosedProducedPath.PFClosedEconomy.wealth_pos",
@@ -13231,7 +13231,7 @@
         "ClosedProducedPath.closed_equilibrium_exists_NEGATIVE"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "HawkinsSimon": {
       "stage": 875,
@@ -16286,7 +16286,7 @@
       "source": "formal/MainExistence.lean",
       "source_sha256": "22538ed0e6c330683b72abb5b5dd1f56ce6fb4dea86e2e7fb2bb9f4dab614ee5",
       "audit_log": "evidence/axioms/MainExistence.txt",
-      "audit_log_sha256": "391bbcb6cf1720a4e1c0b8686803009bbb9174c9e70f9eda287e5e51377239a1",
+      "audit_log_sha256": "31073ab2ee21b2c9406208bba24c716966a663bea73af019a18c40c28b3cd527",
       "audited_declarations": [
         "MainExistence.exists_unique",
         "MainExistence.stationary",
@@ -16979,19 +16979,21 @@
       "stage": 1069,
       "title": "ESC_TRANSITION",
       "source": "formal/EscTransition.lean",
-      "source_sha256": "b2dbfd6a9ce24554b1bfdc237a7f8cf0fd3e18d1c592c85511bad9ac40267dd8",
+      "source_sha256": "575950acd959a636c0d77ba53e3466f96b5dca81253b3dffa448951ddabfc3c5",
       "audit_log": "evidence/axioms/EscTransition.txt",
-      "audit_log_sha256": "3ae5dc893a7a47fbb074b72d230adcf86395192cf455e904a041c2b80035ac52",
+      "audit_log_sha256": "d96073060f52161564020abe7a279618cd67e32ea42f1ee943cd559e6f34386f",
       "audited_declarations": [
         "EscTransition.esc_transition",
         "EscTransition.total_mono",
         "EscTransition.paid_le_final",
         "EscTransition.payment_claims",
         "EscTransition.recognition_not_truth",
-        "EscTransition.gated_interface_428"
+        "EscTransition.gated_interface_428",
+        "EscTransition.esc_transition_witness",
+        "EscTransition.esc_transition_NEGATIVE_hs"
       ],
       "lint_warnings": 0,
-      "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "StochasticEconomy": {
       "stage": 1040,
@@ -18935,7 +18937,7 @@
       "source": "formal/StationaryDividendEquilibrium.lean",
       "source_sha256": "2a79c6dc461fc3eb57c98945c0be99ae3f92e4028152be8a5bb984f1af15be8b",
       "audit_log": "evidence/axioms/StationaryDividendEquilibrium.txt",
-      "audit_log_sha256": "e64183c1f492489dcf75e0dc19639c6c1fd32d39288c049ecac7e3cf4d5b44db",
+      "audit_log_sha256": "75a78ee68f3866d1efc699bbcb5cecf03bb2c358c79662d038de95f6952e6fb4",
       "audited_declarations": [
         "StationaryDividendEquilibrium.hoursAt_eq",
         "StationaryDividendEquilibrium.ratio_eq_ks",
@@ -18947,7 +18949,7 @@
         "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_h\u03b21"
       ],
       "lint_warnings": 0,
-      "compiled": "local compile-check clean, 0 errors, 0 warnings; branch CI verdict pending"
+      "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
     },
     "CostBasedComputeDispatch": {
       "stage": 1154,
