@@ -13015,7 +13015,7 @@
       "stage": 806,
       "title": "CONSTITUTION_EQUILIBRIUM",
       "source": "formal/ConstitutionEquilibrium.lean",
-      "source_sha256": "3e446d64079a8e84397989fcc5edbd4b6e4729c11e9f08cace15ffe6359f1176",
+      "source_sha256": "07e6ae5a90ccde647f7e007e329a96036ae66b6ac2216871172a3c1eae0a801c",
       "audit_log": "evidence/axioms/ConstitutionEquilibrium.txt",
       "audit_log_sha256": "9cd8a4915186799c40db180a2f3b7f5d69e4c61299a8c01dd98a17ca3f18d370",
       "audited_declarations": [
@@ -13366,7 +13366,7 @@
       "stage": 823,
       "title": "PRODUCTIVE_CONSTITUTION",
       "source": "formal/ProductiveConstitution.lean",
-      "source_sha256": "7c0666763a383b648a0a0df8c8aa04b7051a0a27f8ae7095e634acae8518f11e",
+      "source_sha256": "e5b5d9d605c8273dd3e51d7669e08ccfc3ada136e9d843d9a1d05abdc0acd840",
       "audit_log": "evidence/axioms/ProductiveConstitution.txt",
       "audit_log_sha256": "ea02ce929c28ce90688c30fac34e26382ed4fc71547fd73a391bc79a9a4ae71e",
       "audited_declarations": [
@@ -13986,7 +13986,7 @@
       "stage": 854,
       "title": "ENDOGENOUS_ENTRY_SCALE",
       "source": "formal/EndogenousEntryScale.lean",
-      "source_sha256": "25d5bbed0dfb183109eab3ef631a489eb3a3600e94d8bbea23e9f4b69b49be34",
+      "source_sha256": "9072546184cd716cddbeb5bcdc9e6fea22e0760fcdf87ac235cd28bf978257ad",
       "audit_log": "evidence/axioms/EndogenousEntryScale.txt",
       "audit_log_sha256": "bba9e09e685102e9b43048a25a3cea4f933a026eb57c05ec2aa8e9396976db62",
       "audited_declarations": [
@@ -18615,7 +18615,7 @@
       "stage": 1046,
       "title": "STOCHASTIC_EXISTENCE",
       "source": "formal/StochasticExistence.lean",
-      "source_sha256": "81d3089cfc3ee2d5efe3fee430d4aba2369d740689561fc6711aa30c0584baa2",
+      "source_sha256": "b7c6c23c12ab5d9741f107d12cef4444f4ded3be52c0226653fd585dc8e6bc92",
       "audit_log": "evidence/axioms/StochasticExistence.txt",
       "audit_log_sha256": "bc1c438349b7da9410a9266d9ade1629f0bdcfcf70529495bfe9e81ff434bfe9",
       "audited_declarations": [

@@ -138,12 +138,38 @@ theorem efficient_a3_composition_witness :
   exact ⟨h1, hπA, hπA1, hRA, hpayA, h1, hθ, hπ, hY0, hc, hY,
     efficient_a3_composition h1 h1 hπA hπA1 hRA hpayA h1 h1 h1 hθ hπ hY0 hc hY⟩
 
-/-- NEGATIVE for `efficient_a3_composition`: dropping the named hypothesis `hθ`
-(shares sum to one) in the same one-household model breaks `clears`: with
-`θ = 2` and output `3` the allocation pays `6`, not `3`. -/
+/-- NEGATIVE for `efficient_a3_composition`: drop the named hypothesis `hY`
+(consumption sums to output) and keep the other thirteen. In the one-household,
+one-state model with `θ = π = 1` and output `1`, consumption `2` exceeds output,
+and the efficiency leg would claim `log 2 ≤ log 1`, which is false. The full
+conclusion is refuted over every model. -/
 theorem efficient_a3_composition_NEGATIVE :
-    ¬ ∑ i : Fin 1, (fun _ => (2 : ℝ)) i * (3 : ℝ) = 3 := by
-  norm_num [Fin.sum_univ_one]
+    ¬ ∀ (I S Hh J Sx : Type) [Fintype I] [Fintype S] [Fintype Hh] [Fintype J]
+      [Fintype Sx] [Nonempty Hh] [Nonempty J] (θA KA cA : J → ℝ),
+      (∀ j, 0 < θA j) → (∀ j, 0 < KA j) → ∀ (πA : Hh → Sx → ℝ),
+      (∀ h s, 0 < πA h s) → (∀ h, ∑ s, πA h s = 1) → ∀ (RA : Sx → J → ℝ),
+      (∀ s j, 0 ≤ RA s j) → (∀ j, ∃ s, 0 < RA s j) → ∀ (yA : Hh → ℝ),
+      (∀ h, 0 < yA h) → ∀ (SA : Hh → ℝ), (∀ h, 0 < SA h) →
+      ∀ (θ : I → ℝ) (π Y : S → ℝ) (c : S → I → ℝ), (∀ i, 0 < θ i) →
+      ∑ i, θ i = 1 → (∀ s, 0 ≤ π s) → (∀ s, 0 < Y s) → (∀ s i, 0 < c s i) →
+      (∃ (w : Hh → ℝ) (q : J → ℝ) (u : Hh → J → ℝ), (∀ h, 0 < w h) ∧
+          OverlapHeteroExistence.Feas KA u ∧ (∀ j, 0 < q j) ∧
+          (∀ h j, IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j ≤ q j) ∧
+          (∀ h j, 0 < u h j → IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j = q j) ∧
+          (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC (θA j) (KA j) (cA j) (q j)) ∧
+          ∀ h, ∑ j, q j * u h j = SA h) ∧
+        ∑ s, π s * ∑ i, θ i * Real.log (c s i) ≤
+          ∑ s, π s * ∑ i, θ i * Real.log (θ i * Y s) := by
+  intro h
+  have h1 := (h (Fin 1) (Fin 1) (Fin 1) (Fin 1) (Fin 1) (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => by norm_num) (fun _ => by norm_num) (fun _ _ => 1)
+    (fun _ _ => by norm_num) (fun _ => by simp) (fun _ _ => 1) (fun _ _ => by norm_num)
+    (fun _ => ⟨0, by norm_num⟩) (fun _ => 1) (fun _ => by norm_num) (fun _ => 1)
+    (fun _ => by norm_num) (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ _ => 2)
+    (fun _ => by norm_num) (by simp) (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ => by norm_num)).2
+  simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, Real.log_one] at h1
+  linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]
 
 end StochasticExistence
 

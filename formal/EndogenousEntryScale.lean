@@ -860,11 +860,34 @@ theorem scaleTech_entry_exit_opt_witness :
 `R = 4`) with the named hypothesis `hT : 0 < T` dropped by taking `T = -1`:
 the formula scale `tstar = min (-1) (max 0 ((4 - 1 * 1) / (1 * 1))) = -1` is
 not positive even though `1 * 1 < 4`, so the entry equivalence
-`0 < tstar ↔ a * C < R` fails without `hT`. -/
+`0 < tstar ↔ a * C < R` fails without `hT`. Stated over every
+enterprise model, keeping every other hypothesis, against the full
+conclusion. -/
 theorem scaleTech_entry_exit_opt_negative_drop_hT :
-    ¬ (0 : ℝ) < -1 ∧
-    ¬ (0 < min (-1 : ℝ) (max 0 ((4 - 1 * 1) / (1 * 1))) ↔ (1 : ℝ) * 1 < 4) :=
-  ⟨by norm_num, by norm_num⟩
+    ¬ ∀ (D G : Type) [Fintype D] [Fintype G] [DecidableEq D] (d₀ : D) (kIn : G → ℝ)
+      (qOut : D → G → ℝ), (∀ g, 0 ≤ kIn g) → (∀ d g, 0 ≤ qOut d g) →
+      ∀ {a b T : ℝ}, 0 < a → 0 < b → ∀ (p : D × G → ℝ), (∀ dg, 0 ≤ p dg) →
+      0 < ∑ g, p (d₀, g) * kIn g →
+      let C := ∑ g, p (d₀, g) * kIn g
+      let R := ∑ d ∈ Finset.univ.filter (· ≠ d₀), ∑ g, p (d, g) * qOut d g
+      let tstar := min T (max 0 ((R - a * C) / (b * C)))
+      let cstar := a * tstar + (b / 2) * tstar ^ 2
+      let ystar := scalePlan d₀ kIn qOut (tstar, cstar)
+      ystar ∈ scaleTech d₀ kIn qOut a b T ∧
+      (∀ y' ∈ scaleTech d₀ kIn qOut a b T, val p y' ≤ val p ystar) ∧
+      (0 < tstar ↔ a * C < R) ∧
+      (R ≤ a * C → ystar = 0) ∧
+      (a * C < R → 0 < val p ystar ∧ 0 < callV (fun d => vd p d ystar) ∧
+        1 < ret (fun d => vd p d ystar)) := by
+  intro h
+  have hf : Finset.univ.filter (fun d : Bool => d ≠ false) = {true} := by decide
+  have h1 := (h Bool Unit false (fun _ : Unit => (1 : ℝ))
+    (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0)
+    (fun _ => zero_le_one) (fun d _ => by cases d <;> norm_num)
+    (a := 1) (b := 1) (T := -1) (by norm_num) (by norm_num)
+    (fun _ : Bool × Unit => (1 : ℝ)) (fun _ => zero_le_one) (by simp)).2.2.1
+  simp only [hf, Finset.univ_unique, Finset.sum_singleton] at h1
+  norm_num at h1
 
 end EndogenousEntryScale
 

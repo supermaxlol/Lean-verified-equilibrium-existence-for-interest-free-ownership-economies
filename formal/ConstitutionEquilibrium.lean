@@ -146,10 +146,25 @@ theorem witness_806 :
 `D = 2` and reserve target `T = 4`, but expected honest claims `E = 0`,
 dropping `constitution_exists`'s named hypothesis `hE` (`0 < E`). The
 closed-form claims cap is then `kh 0 4 = 0`, so the constitution's
-`0 < kh E T` component fails. -/
-theorem negative_806_drop_hE : ¬ (0 : ℝ) < kh 0 4 := by
-  unfold kh
-  norm_num
+`0 < kh E T` component fails. Stated over every membership and
+parameter with `hS`, `hD`, `hT` and `hEI` kept, against the full
+conclusion. -/
+theorem negative_806_drop_hE :
+    ¬ ∀ (H : Type) [Fintype H] (τ : H → ℝ) (D E T : ℝ), 0 < ∑ k, τ k →
+      0 ≤ D → 0 < T → E < ∑ k, τ k + D →
+    let I := ∑ k, τ k + D
+    (0 < rh I E T ∧ rh I E T < 1) ∧ (0 < kh E T ∧ kh E T < 1) ∧
+    fund (kh E T) I (rh I E T) = I + T ∧ T ≤ fund (kh E T) I (rh I E T) ∧
+    capc I (rh I E T) (kh E T) = E ∧ pay (kh E T) I (rh I E T) = I - E ∧
+    (∀ κ ρ, 0 < κ → κ < 1 → 0 ≤ ρ → E ≤ capc I ρ κ → pay κ I ρ ≤ pay (kh E T) I (rh I E T)) ∧
+    (∀ h, 0 ≤ τ h → τ h ≤ FairShares.recv (fun k => τ k / ∑ j, τ j) (fun k => τ k / ∑ j, τ j)
+      (kh E T) (rh I E T) (fund (kh E T) I (rh I E T)) h) := by
+  intro h
+  have h1 := (h (Fin 2) (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) 2 0 4
+    (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num [Fin.sum_univ_two])).2.1.1
+  unfold kh at h1
+  norm_num at h1
 
 #print axioms ConstitutionEquilibrium.witness_806
 #print axioms ConstitutionEquilibrium.negative_806_drop_hE
