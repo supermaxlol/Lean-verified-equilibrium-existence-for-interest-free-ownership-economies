@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ShareForgetting.lean`](../../formal/ShareForgetting.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/ShareForgetting.lean`](../../formal/ShareForgetting.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors). Witness/NEGATIVE backfill below adds 2 further `#print axioms` lines (6 in source); those two audits and any new linter warnings are pending CI verification, not yet clean.
 
 It imports stage 608.
 
@@ -30,3 +30,18 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 618, 620, 640: stationary law.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE (backfill)
+
+* `forget_witness`: starts `![3/4, 1/4]` and `![1/4, 3/4]` (`Rb` bound `R0 = 9`), constant
+  `g t = e t = ![1, 1]`, `G = ε = 1`, paths iterated by `witnessPath`. `forget` applied by name gives
+  `Rb (x n) (y n) (1 + (1/2)^n · 8)` at every `n`, and `close` applied by name at `n = 1` bounds the
+  household-`0` share gap by `4`.
+* `forget_he_drop_NEGATIVE`: same starts, returns and bounds, paths iterated with `e = ![0, 0]`,
+  dropping `he : ∀ t h, ε ≤ e t h` (all other hypotheses retained in the statement). Neither path
+  moves, so at `n = 1` the ratio of ratios is still `9 > 1 + (1/2)·8 = 5`: the `Rb` conclusion fails
+  without contributions.
+
+Limits: the witness is the contraction `forget`/`close` only; it does not witness a stationary law or
+convergence in law (later stages 618/620/640). Label stays PROVED for the stated theorems.
+Audit count in source: 6 `#print axioms` lines (4 previously clean, 2 new pending CI).

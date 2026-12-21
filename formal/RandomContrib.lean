@@ -123,6 +123,49 @@ theorem ratio_zero_ae {q : Sx → ℝ} {g : Hh → Sx → ℝ} (hg : ∀ h s, 0 
   have hnn : ∀ n, 0 ≤ x y n k / x y n h := fun n => div_nonneg (hx y n k) (hxh y n).le
   exact squeeze_zero hnn hle hy
 
+
+/-! ## Concrete witness and NEGATIVE for `floor`
+
+Two households with shares `x = ![1 / 2, 1 / 2]`, return factors
+`g = ![1, 1]` and contributions `e = ![1, 0]`; household `0`
+contributes. The NEGATIVE keeps `x` and `e` but takes
+`g = ![1, -10]`, dropping `hg`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `floor` holds for the
+concrete model (`hx`, `hx1`, `hg`, `he` and `heh` are checked in
+the proof), and the headline is applied by name: household `0`'s
+next share is at least `1 / (2 + 1) = 1 / 3` (in fact `3 / 4`). -/
+theorem floor_witness :
+    (1 / 3 : ℝ) ≤ next ![1 / 2, 1 / 2] ![1, 1] ![1, 0] 0 := by
+  have h := floor (x := ![1 / 2, 1 / 2]) (g := ![1, 1]) (e := ![1, 0]) (h := 0)
+    (fun j => by fin_cases j <;> norm_num) (by norm_num [Fin.sum_univ_two])
+    (fun j => by fin_cases j <;> norm_num) (fun j => by fin_cases j <;> norm_num)
+    (by norm_num)
+  norm_num [Fin.sum_univ_two] at h
+  exact h
+
+/-- NEGATIVE. The same shares and contributions, but household
+`1`'s return factor is `-10`: `hx`, `hx1`, `he` and `heh` are
+retained, while the named hypothesis `hg : ∀ h, 0 ≤ g h` of
+`floor` is dropped. The conclusion fails: the floor bound is
+`1 / (1 - 10 + 1) = -(1 / 8)`, but the raw total is negative and
+household `0`'s next share is `(3 / 2) / (-7 / 2) = -(3 / 7)`,
+below the bound. -/
+theorem floor_hg_drop_NEGATIVE :
+    (∀ j, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) j) ∧
+      (∑ k, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k) = 1 ∧
+      (∀ j, 0 ≤ (![1, 0] : Fin 2 → ℝ) j) ∧
+      0 < (![1, 0] : Fin 2 → ℝ) 0 ∧
+      ¬ (∀ j, 0 ≤ (![1, -10] : Fin 2 → ℝ) j) ∧
+      ¬ (![1, 0] 0 / ((∑ k, (![1, -10] : Fin 2 → ℝ) k)
+            + ∑ k, (![1, 0] : Fin 2 → ℝ) k)
+          ≤ next ![1 / 2, 1 / 2] ![1, -10] ![1, 0] 0) := by
+  refine ⟨fun j => by fin_cases j <;> norm_num, by norm_num [Fin.sum_univ_two],
+    fun j => by fin_cases j <;> norm_num, by norm_num, fun hg => ?_, ?_⟩
+  · have h := hg 1
+    norm_num at h
+  · norm_num [next, raw, Fin.sum_univ_two]
+
 end RandomContrib
 
 end
@@ -130,3 +173,5 @@ end
 #print axioms RandomContrib.floor
 #print axioms RandomContrib.ratio_le
 #print axioms RandomContrib.ratio_zero_ae
+#print axioms RandomContrib.floor_witness
+#print axioms RandomContrib.floor_hg_drop_NEGATIVE

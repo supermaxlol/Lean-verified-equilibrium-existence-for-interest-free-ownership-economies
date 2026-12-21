@@ -149,6 +149,229 @@ theorem storage_no_excess [Nonempty Sx] (P : Setup Sx (Option J) Hh) (hc1 : 1 �
   change P.E.c none < q none at this
   linarith
 
+/-! ## Concrete witness and NEGATIVE
+
+Two states, one risky project paying `![0, 2]` (joint failure in
+state `0`), one household, zero claims, effort parameters
+`κ = 1`, `m = 4` for the risky project. The NEGATIVE keeps the
+claims and effort parameters but storage pays `1/2` instead of `1`,
+dropping the named hypothesis `hS : ∀ s, E.R s none = 1` of
+`storageSetup`; the risky project then pays `2` in both states so
+the economy itself still satisfies `hcov`. -/
+
+/-- Zero claims for the concrete witness. -/
+def witnessClaims : Claims (Fin 2) (Fin 1) (Fin 1) where
+  D := fun _ _ => 0
+  φ := fun _ _ => 0
+  z := fun _ _ => 1 / 2
+  d := fun _ _ => 0
+  ρ := fun _ => 1
+  τ := 0
+  hD := fun s j => le_rfl
+  hφ := fun s j => le_rfl
+  hz := fun h s => by norm_num
+  hz1 := fun h s => by norm_num
+  hd := fun h s => le_rfl
+  hρ := fun h => zero_le_one
+  hρ1 := by simp
+  hτ0 := le_rfl
+  hτ1 := by norm_num
+
+/-- The stage-600 storage economy for the concrete witness. -/
+def witnessEconomy : Economy (Fin 2) (Option (Fin 1)) (Fin 1) :=
+  StorageCycle.withStorage (fun _ => 1) (fun _ => 1) (fun _ => 1)
+    ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ)
+    ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ)
+    (fun _ => 1) (fun _ => 1 / 2) 0 1 1 1 1
+    (fun j => one_pos) (fun j => one_pos) (fun j => zero_le_one)
+    (fun s j => by fin_cases s <;> norm_num)
+    (fun j => ⟨1, by norm_num⟩) one_pos one_pos zero_le_one
+    (fun h s => by norm_num) (fun h => by simp)
+    (fun h => zero_le_one) (by simp) (fun h => by norm_num)
+    (fun h => by norm_num) le_rfl zero_le_one
+
+/-- An economy where storage pays `1/2` and the risky project pays
+`2` in both states, for the NEGATIVE. -/
+def negativeEconomy : Economy (Fin 2) (Option (Fin 1)) (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 1
+  R := fun s o => o.elim (1 / 2) (fun _ => 2)
+  π := fun _ _ => 1 / 2
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 0
+  b := 1
+  hθ := fun o => one_pos
+  hK := fun o => one_pos
+  hc := fun o => zero_le_one
+  hR := fun s o => by cases o with
+    | none => norm_num
+    | some j => norm_num
+  hcov := fun s => ⟨some 0, by norm_num⟩
+  hpay := fun o => by
+    cases o with
+    | none => exact ⟨0, by norm_num⟩
+    | some j => exact ⟨0, by norm_num⟩
+  hπ := fun h s => by norm_num
+  hπ1 := fun h => by simp
+  hς := fun h => zero_le_one
+  hς1 := by simp
+  hβ := fun h => by norm_num
+  hβb := fun h => by norm_num
+  hτ0 := le_rfl
+  hτ1 := zero_le_one
+
+/-- With `κ = 1`, `m = 4` the owners' payoff is the payoff itself. -/
+theorem owners_one (r : Fin 2 → Fin 1 → ℝ) (s : Fin 2) (j : Fin 1) :
+    owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ)) r s j = r s j := by
+  unfold owners
+  rw [EffortContract.pay_half (fun _ => one_pos)]
+  norm_num
+
+/-- With zero claims and `κ = 1`, `m = 4`, net payoff is the payoff
+truncated at zero. -/
+theorem net_witness (r : Fin 2 → Fin 1 → ℝ) (s : Fin 2) (j : Fin 1) :
+    net witnessClaims (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ)) r) s j
+      = max (r s j) 0 := by
+  unfold net witnessClaims
+  rw [owners_one]
+  simp
+
+/-- Net payoff in the witness economy: storage pays its owners `1`,
+the risky project pays `![0, 2]`. -/
+theorem net_witnessEconomy (s : Fin 2) (o : Option (Fin 1)) :
+    net (claimsS witnessClaims)
+        (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+          witnessEconomy.R) s o
+      = o.elim 1 (fun _ => ![(0 : ℝ), 2] s) := by
+  cases o with
+  | none =>
+    rw [storage_net (fun _ => one_pos) witnessClaims
+      (fun s => by show (0 : ℝ) ≤ 1; exact zero_le_one) s]
+    rfl
+  | some j =>
+    rw [net_some, net_witness]
+    fin_cases s <;> norm_num [witnessEconomy, StorageCycle.withStorage]
+
+/-- Non-vacuity witness. Every hypothesis of `storageSetup` holds
+for the concrete model, including `hinj`; `storageSetup`,
+`storage_xpath` and `storage_net` are applied by name. -/
+theorem storage_xpath_witness :
+    ∃ P : Setup (Fin 2) (Option (Fin 1)) (Fin 1),
+      P.E = witnessEconomy ∧
+      (∀ s, P.E.R s none = 1) ∧
+      (∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ => 1) ∧
+          ∀ t, CombinedCycle.XStep P (fun _ => 0) (S t) 0 (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ => 1) ∧
+            ∀ t, CombinedCycle.XStep P (fun _ => 0) (T t) 0 (T (t + 1))) →
+          T = S) ∧
+      net (claimsS witnessClaims)
+          (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+            witnessEconomy.R) 0 none = 1 := by
+  have hpay : ∀ j : Fin 1, ∃ s, (0 : ℝ) < net witnessClaims
+      (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+        fun s j => witnessEconomy.R s (some j)) s j :=
+    fun j => ⟨1, by
+      rw [net_witness]
+      norm_num [witnessEconomy, StorageCycle.withStorage]⟩
+  have hnet : ∀ (s : Fin 2) (j : Fin 1), (0 : ℝ) < net witnessClaims
+        (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+          fun s j => witnessEconomy.R s (some j)) s j →
+      (0 : ℝ) < net witnessClaims
+        (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+          ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ)) s j :=
+    fun s j h => h
+  have hinj : ∀ x y : Option (Fin 1) → ℝ,
+      (∀ s, W (net (claimsS witnessClaims)
+          (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+            witnessEconomy.R)) x s
+        = W (net (claimsS witnessClaims)
+          (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+            witnessEconomy.R)) y s) → x = y := by
+    intro x y h
+    have hW : ∀ (z : Option (Fin 1) → ℝ) (s : Fin 2),
+        W (net (claimsS witnessClaims)
+            (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+              witnessEconomy.R)) z s
+          = z none + ![(0 : ℝ), 2] s * z (some 0) := by
+      intro z s
+      unfold W
+      rw [Fintype.sum_option, Fin.sum_univ_one]
+      simp only [net_witnessEconomy]
+      change (1 : ℝ) * z none + ![(0 : ℝ), 2] s * z (some 0)
+        = z none + ![(0 : ℝ), 2] s * z (some 0)
+      ring
+    have h0 := h 0
+    have h1 := h 1
+    rw [hW x 0, hW y 0] at h0
+    rw [hW x 1, hW y 1] at h1
+    norm_num at h0 h1
+    funext o
+    cases o with
+    | none => linarith
+    | some j =>
+      have hj : j = 0 := Subsingleton.elim j 0
+      subst hj
+      linarith
+  let P : Setup (Fin 2) (Option (Fin 1)) (Fin 1) :=
+    storageSetup witnessEconomy (fun s => rfl) (fun _ => 1) (fun _ => 4)
+      witnessClaims ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ)
+      (fun _ => 1) (fun j => one_pos) (fun j => by norm_num)
+      (fun s j => by fin_cases s <;> norm_num) (fun h => one_pos)
+      hpay hnet hinj
+  refine ⟨P, rfl, fun s => rfl,
+    storage_xpath P (δ := fun _ => 0) (fun h => by norm_num)
+      (S0 := fun _ => 1) (fun h => one_pos) (fun _ => 0),
+    net_witnessEconomy 0 none⟩
+
+/-- NEGATIVE. The same claims and effort parameters, but storage
+pays `1/2` in every state, dropping the named hypothesis
+`hS : ∀ s, E.R s none = 1` of `storageSetup`; the `hκ`, `hm`, `hB`,
+`hγ`, `hpay` and `hnet` hypotheses are retained (the risky project
+pays `2` in both states, so the economy still satisfies `hcov`).
+Storage then pays its owners `1/2`, not `1`: the exact-one leg of
+`storageSetup`'s `hcov`/`hpay` argument fails. This does not claim
+no setup exists for this economy by another route. -/
+theorem storageSetup_hS_drop_NEGATIVE :
+    (∀ j : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) j) ∧
+      (∀ j : Fin 1, (0 : ℝ) < (fun _ => (4 : ℝ)) j) ∧
+      (∀ (s : Fin 2) (j : Fin 1),
+        (0 : ℝ) ≤ ((fun _ _ => (2 : ℝ)) : Fin 2 → Fin 1 → ℝ) s j) ∧
+      (∀ h : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) h) ∧
+      (∀ j : Fin 1, ∃ s, (0 : ℝ) < net witnessClaims
+        (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+          fun s j => negativeEconomy.R s (some j)) s j) ∧
+      (∀ (s : Fin 2) (j : Fin 1), (0 : ℝ) < net witnessClaims
+          (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+            fun s j => negativeEconomy.R s (some j)) s j →
+        (0 : ℝ) < net witnessClaims
+          (owners (fun _ => (1 : ℝ)) (fun _ => (4 : ℝ))
+            ((fun _ _ => (2 : ℝ)) : Fin 2 → Fin 1 → ℝ)) s j) ∧
+      ¬ (∀ s, negativeEconomy.R s none = 1) ∧
+      net (claimsS witnessClaims)
+          (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+            negativeEconomy.R) 0 none = 1 / 2 ∧
+      ¬ net (claimsS witnessClaims)
+          (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+            negativeEconomy.R) 0 none = 1 := by
+  have hnet0 : net (claimsS witnessClaims)
+        (owners (κS (fun _ => (1 : ℝ))) (mS (fun _ => (4 : ℝ)))
+          negativeEconomy.R) 0 none = 1 / 2 := by
+    rw [storage_net (fun _ => one_pos) witnessClaims
+      (fun s => by show (0 : ℝ) ≤ 1 / 2; norm_num) 0]
+    rfl
+  refine ⟨fun j => one_pos, fun j => by norm_num,
+    fun s j => by norm_num, fun h => one_pos,
+    fun j => ⟨0, by rw [net_witness]; norm_num [negativeEconomy]⟩,
+    fun s j h => h, fun h => by
+      have := h 0
+      norm_num [negativeEconomy] at this,
+    hnet0, by rw [hnet0]; norm_num⟩
+
 end StorageSetup
 
 end
@@ -157,3 +380,5 @@ end
 #print axioms StorageSetup.storage_net
 #print axioms StorageSetup.storage_xpath
 #print axioms StorageSetup.storage_no_excess
+#print axioms StorageSetup.storage_xpath_witness
+#print axioms StorageSetup.storageSetup_hS_drop_NEGATIVE

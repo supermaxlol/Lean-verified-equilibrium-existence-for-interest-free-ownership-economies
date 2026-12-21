@@ -294,6 +294,63 @@ theorem ae_all_windows {f : β → ℝ} (hf : Measurable f) (hXm : ∀ i, Measur
   obtain ⟨n, hn, hs⟩ := hω k m
   exact ⟨n, hn, hs.trans hk⟩
 
+/-! ## Concrete witness and NEGATIVE for `approx`
+
+Moves `p = √2` and `-q = -1`. The NEGATIVE keeps `q = 1` but takes
+`p = 1`, dropping `hinc`: the moves are then commensurate and every
+word lands on an integer, so the target `1/2` is never approached
+within `1/4`. -/
+
+/-- Incommensurability of `√2` and `1`, in the form `approx` asks for. -/
+theorem sqrt_two_incommensurate :
+    ∀ m n : ℕ, (m : ℝ) * Real.sqrt 2 = n * 1 → m = 0 := by
+  intro m n h
+  by_contra hm
+  have hmR : (m : ℝ) ≠ 0 := by exact_mod_cast hm
+  have hsqrt : Real.sqrt 2 = (n : ℝ) / m := by
+    rw [eq_div_iff hmR, mul_comm]
+    simpa using h
+  have hrat : Real.sqrt 2 = (((n : ℚ) / m : ℚ) : ℝ) := by
+    push_cast
+    exact hsqrt
+  exact irrational_sqrt_two.ne_rat _ hrat
+
+/-- Non-vacuity witness. Every hypothesis of `approx` holds for
+`p = √2`, `q = 1` (`hp`, `hq` and `hinc`, the last by
+`sqrt_two_incommensurate`), and the headline is applied by name:
+some word `m √2 - n` lands within `1/10` of the target `1/2`. -/
+theorem approx_witness :
+    ∃ m n : ℕ, |(m : ℝ) * Real.sqrt 2 - n * 1 - 1 / 2| < 1 / 10 :=
+  approx (Real.sqrt_pos.2 (by norm_num)) one_pos sqrt_two_incommensurate (1 / 2)
+    (by norm_num)
+
+/-- NEGATIVE. The same down-move `q = 1`, but the up-move is also
+`p = 1`: `hp` and `hq` are retained, while the named hypothesis
+`hinc : ∀ m n : ℕ, (m : ℝ) * p = n * q → m = 0` of `approx` is
+dropped, since `1 * 1 = 1 * 1` with `m = 1 ≠ 0`. The conclusion
+fails for the target `1/2` at `ε = 1/4`: every word `m - n` is an
+integer, hence at distance at least `1/2` from `1/2`. -/
+theorem approx_hinc_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      ¬ (∀ m n : ℕ, (m : ℝ) * 1 = n * 1 → m = 0) ∧
+      ¬ ∃ m n : ℕ, |(m : ℝ) * 1 - n * 1 - 1 / 2| < 1 / 4 := by
+  refine ⟨one_pos, one_pos, fun h => by
+    have h11 := h 1 1 (by norm_num)
+    norm_num at h11, ?_⟩
+  rintro ⟨m, n, hmn⟩
+  simp only [mul_one] at hmn
+  have hge : (1 / 2 : ℝ) ≤ |(m : ℝ) - n - 1 / 2| := by
+    by_cases h : m ≤ n
+    · have hle : (m : ℝ) ≤ n := by exact_mod_cast h
+      rw [abs_of_nonpos (by linarith)]
+      linarith
+    · have hlt : n < m := Nat.lt_of_not_ge h
+      have hle : (n : ℝ) + 1 ≤ m := by exact_mod_cast hlt
+      rw [abs_of_nonneg (by linarith)]
+      linarith
+  linarith
+
+
 end KnifeWindow
 
 end
@@ -302,3 +359,5 @@ end
 #print axioms KnifeWindow.approx
 #print axioms KnifeWindow.window_return
 #print axioms KnifeWindow.ae_all_windows
+#print axioms KnifeWindow.approx_witness
+#print axioms KnifeWindow.approx_hinc_drop_NEGATIVE

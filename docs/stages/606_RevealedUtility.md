@@ -1,8 +1,8 @@
 # Stage 606: a monotone, quasi-concave utility for each Debreu consumer, any bounded excess demand
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/RevealedUtility.lean`](../../formal/RevealedUtility.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/RevealedUtility.lean`](../../formal/RevealedUtility.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 4 linter warnings, not errors).
 
 It imports stage 372
 `ContinuousMantel`.
@@ -48,3 +48,27 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 637, 647, 648: continuity (637), strict quasi-concavity (647/648); concave utilities OPEN.
 - Whatever the list does not cover stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `U_trade_witness` (added in this round; none was
+present). Two goods, consumer `0`, prices
+`P = {![3 / 5, 4 / 5], ![4 / 5, 3 / 5]}`, chosen price
+`p = ![3 / 5, 4 / 5]`, constant weight `1`; `U_trade` is applied
+by name and the chosen trade has utility `-(3 / 5) = -p 0`.
+
+NEGATIVE: `U_trade_hw_drop_NEGATIVE` (added in this round). The
+same `P` and `p` with constant weight `-1`, dropping the named
+hypothesis `hw` (positive weight on `P`); `hP` and `hp` are
+retained. The conclusion fails: the trade is affordable at the
+other price `q = ![4 / 5, 3 / 5]`, so its utility is at most
+`-q 0 = -(4 / 5) < -(3 / 5)`.
+
+Limits: the witness instantiates `U_trade` on a two-price set,
+not the `decomposition` over the whole `ε`-interior, and the
+NEGATIVE drops `hw` for `U_trade`, not for `rational`, `mono` or
+`quasiconcave`. The label above is corrected from PROVED to
+PARTIAL to match the file header (Gap D: continuity, strict
+convexity and concavity remain OPEN except as the update above
+records). The audit count above is the actual 7 `#print axioms`
+declarations (5 before this round, plus the two added here).
