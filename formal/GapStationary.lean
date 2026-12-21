@@ -615,7 +615,7 @@ theorem stationary_hp_drop_NEGATIVE :
       0 < (1 : ℝ) ∧
       Good ∅ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 ∧
       MeasurableSet (∅ : Set Unit) ∧
-      (∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      (∀ _s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
         ShareDynamics.next p.2 (![1, 1] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ)) ∧
       ![3 / 4, 1 / 4] ∈ Sx ∧
       ¬ (Measure.dirac () (∅ : Set Unit) ≠ 0) ∧
@@ -667,7 +667,8 @@ theorem stationary_hp_drop_NEGATIVE :
   have h1 : Measure.dirac (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
         (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) () ![3 / 4, 1 / 4])
         {![3 / 4, 1 / 4]} = 1 := by
-    have hmem : Measure.dirac ![3 / 4, 1 / 4] {![3 / 4, 1 / 4]} = 1 :=
+    have hmem : Measure.dirac (![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ)
+        {(![(3 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ)} = 1 :=
       Measure.dirac_apply_of_mem (Set.mem_singleton _)
     exact (congrArg (fun μ : Measure (Fin 2 → ℝ) => μ {![3 / 4, 1 / 4]})
       heq).symm.trans hmem

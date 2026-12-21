@@ -61,7 +61,7 @@ theorem no_labour_no_floor (γ lam : ℝ) (ℓ : I → ℝ) (i0 i : I) (hi : i �
 theorem floor_is_income_share_witness :
     issueL 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 2)
         (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 =
-      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 2) * 2 / ∑ j : Fin 2, (1 / 2 : ℝ) * 2) :=
+      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 2) * 2 / ∑ _j : Fin 2, (1 / 2 : ℝ) * 2) :=
   floor_is_income_share 1 (1 / 2) 2 (fun _ : Fin 2 => (1 : ℝ) / 2) 0 1
     (by decide) (by norm_num [Fin.sum_univ_two]) (by norm_num)
 
@@ -73,7 +73,7 @@ while the income-share formula gives `1 / 8`, so the conclusion fails. -/
 theorem floor_is_income_share_NEGATIVE :
     ¬ issueL 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 4)
         (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 =
-      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 4) * 2 / ∑ j : Fin 2, (1 / 4 : ℝ) * 2) := by
+      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 4) * 2 / ∑ _j : Fin 2, (1 / 4 : ℝ) * 2) := by
   intro h
   have hl := (labour_shares 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 4) 0).2 1 (by decide)
   rw [hl] at h

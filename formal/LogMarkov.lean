@@ -64,7 +64,7 @@ with `P e e' = 1`, so every row sums to `2`, not `1`. Then
 `Am (1 / 2) P 1 0 = 1 + (1 / 2) * 2 = 2`, whereas the closed form would
 give `1 + 1 / 2 = 3 / 2`, so the closed form fails. -/
 theorem Am_closed_without_row_sum_NEGATIVE :
-    (¬ ∀ e : Fin 2, ∑ _e' : Fin 2, (1 : ℝ) = 1) ∧
+    (¬ ∀ _e : Fin 2, ∑ _e' : Fin 2, (1 : ℝ) = 1) ∧
       Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 = 2 ∧
       Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 ≠
         ∑ k ∈ Finset.range (1 + 1), (1 / 2 : ℝ) ^ k := by

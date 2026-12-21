@@ -219,9 +219,10 @@ theorem rate_limit_hk_drop_NEGATIVE :
         (Aseq_pos (ρ := (0 : ℝ)) (β := 2) (m := 1) (by norm_num) one_pos n)) one_pos
     linarith
   have hev := hlim.eventually
-    (lt_mem_nhds (show 1 - kk 0 2 1 < -1 / 2 by rw [hkk]; norm_num))
+    (Iio_mem_nhds (show 1 - kk 0 2 1 < -1 / 2 by rw [hkk]; norm_num))
   obtain ⟨n, hn⟩ := hev.exists
-  have hn' := hpos n
+  have hn' : rate 0 2 1 n < -1 / 2 := hn
+  have hn'' := hpos n
   linarith
 
 end EZLimit

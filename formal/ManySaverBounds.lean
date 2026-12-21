@@ -79,14 +79,14 @@ split `![2 / 3, 1 / 3]` household `0`'s share is at most the ceiling
 theorem ceiling_witness :
     ![2 / 3, 1 / 3] (0 : Fin 2) ≤
       (1 + 0 * 1 + (1 - 0) * 1 / (Fintype.card (Fin 2) : ℝ)) / (1 + 1) := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < ![(5 : ℝ) / 8, 1 / 4] i := fun i => by
     fin_cases i <;> norm_num
   have hs : Simplex ![2 / 3, 1 / 3] :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
   have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
-  exact ceiling 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
+  exact ceiling 1 0 ![(5 : ℝ) / 8, 1 / 4] ![(2 : ℝ) / 3, 1 / 3] (by norm_num) (by norm_num)
     (by norm_num) hκ hs hfix 0
 
 /-- NEGATIVE. Drop the named hypothesis `hs` (`Simplex s`). At the same
@@ -103,7 +103,7 @@ theorem ceiling_NEGATIVE :
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
   have hle := h ![-1 / 4, 5 / 4] hfix 1
-  simp only [Matrix.cons_val_one, Matrix.head_cons] at hle
+  simp only [Matrix.cons_val_one] at hle
   norm_num at hle
 
 end ManySaverBounds

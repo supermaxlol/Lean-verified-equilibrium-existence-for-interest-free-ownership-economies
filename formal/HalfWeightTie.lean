@@ -85,10 +85,10 @@ undefeated in 658's sense, and they are distinct rates in `Icc 0 1`;
 this is the concrete pair whose existence `tie_needed` asserts. -/
 theorem interval_undefeated_witness :
     (1 / 4 : ℝ) ≠ 3 / 4 ∧ (1 / 4 : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (3 / 4 : ℝ) ∈ Icc (0 : ℝ) 1 ∧
-      (∀ x : ℝ, x ∈ Icc (0 : ℝ) 1,
+      (∀ x : ℝ, x ∈ Icc (0 : ℝ) 1 →
         ∑ _k : Fin 2, (1 : ℝ) ≤
           2 * ∑ _k ∈ univ.filter (fun k : Fin 2 => V k x ≤ V k (1 / 4 : ℝ)), (1 : ℝ)) ∧
-      (∀ x : ℝ, x ∈ Icc (0 : ℝ) 1,
+      (∀ x : ℝ, x ∈ Icc (0 : ℝ) 1 →
         ∑ _k : Fin 2, (1 : ℝ) ≤
           2 * ∑ _k ∈ univ.filter (fun k : Fin 2 => V k x ≤ V k (3 / 4 : ℝ)), (1 : ℝ)) :=
   ⟨by norm_num, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
@@ -105,7 +105,7 @@ empty and `2 ≤ 2 * 0` fails: `m = 1` is defeated, and the conclusion
 of `interval_undefeated` does not extend past the favourites. -/
 theorem interval_undefeated_without_upper_NEGATIVE :
     (1 / 4 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) ≤ 3 / 4 ∧
-      ¬ ∀ x : ℝ, x ∈ Icc (0 : ℝ) 1,
+      ¬ ∀ x : ℝ, x ∈ Icc (0 : ℝ) 1 →
         ∑ _k : Fin 2, (1 : ℝ) ≤
           2 * ∑ _k ∈ univ.filter (fun k : Fin 2 => V k x ≤ V k (1 : ℝ)), (1 : ℝ) := by
   refine ⟨by norm_num, by norm_num, fun h => ?_⟩

@@ -203,6 +203,38 @@ theorem terminal_zero (α A δ β K0 : ℝ) (T : ℕ) (u : ℝ → ℝ) (hu : St
   have hle := hopt k' hfeas
   linarith
 
+/-- Concrete witness for `exists_optimal`, applied by name at `α = 0`,
+`A = 1`, `δ = 1 / 2`, `β = 1 / 2`, `K0 = 1`, horizon `T = 1` and utility
+`u = id`, so resources are `f(K) = 1 + K / 2`. Some feasible plan has
+the largest value among all feasible plans. -/
+theorem exists_optimal_witness :
+    ∃ k ∈ feasible 0 1 (1 / 2) 1 1, ∀ k' ∈ feasible 0 1 (1 / 2) 1 1,
+      value 0 1 (1 / 2) (1 / 2) id 1 k' ≤ value 0 1 (1 / 2) (1 / 2) id 1 k :=
+  exists_optimal 0 1 (1 / 2) (1 / 2) 1 1 id continuous_id (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `exists_optimal`, dropping the single named hypothesis
+`hK0` (`0 ≤ K0`) in the same model `α = 0`, `A = 1`, `δ = 1 / 2`,
+`β = 1 / 2`, `T = 1`, `u = id`, but with `K0 = -4`. Then
+`f(K0) = 1 - 2 = -1`, so the feasible set is empty: the first stock
+would have to be both nonnegative and at most `-1`. Hence no optimal
+plan exists. Every other hypothesis of `exists_optimal` holds. -/
+theorem exists_optimal_NEGATIVE :
+    ¬ ∃ k ∈ feasible 0 1 (1 / 2) (-4) 1, ∀ k' ∈ feasible 0 1 (1 / 2) (-4) 1,
+      value 0 1 (1 / 2) (1 / 2) id 1 k' ≤ value 0 1 (1 / 2) (1 / 2) id 1 k := by
+  intro h
+  obtain ⟨k, hk, _hopt⟩ := h
+  obtain ⟨hk0, hkt⟩ := (mem_feasible 0 1 (1 / 2) (-4) 1 k).1 hk
+  have h0 := hkt 0
+  have hk0' : k ((0 : Fin 1).castSucc) = -4 := hk0
+  rw [hk0'] at h0
+  have hf : fK 0 1 (1 / 2) (-4) = -1 := by
+    unfold fK
+    rw [Real.rpow_zero]
+    norm_num
+  rw [hf] at h0
+  linarith [h0.1, h0.2]
+
 end RamseyFinite
 
 #print axioms RamseyFinite.mem_feasible
@@ -211,3 +243,5 @@ end RamseyFinite
 #print axioms RamseyFinite.feasible_compact
 #print axioms RamseyFinite.exists_optimal
 #print axioms RamseyFinite.terminal_zero
+#print axioms RamseyFinite.exists_optimal_witness
+#print axioms RamseyFinite.exists_optimal_NEGATIVE

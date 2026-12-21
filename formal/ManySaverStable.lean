@@ -143,9 +143,50 @@ theorem stable (γ lam : ℝ) (κ ss : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ la
         positivity
     _ = ε := by ring
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1`, equal-sharing weight `λ = 0` and stationary split
+`![2 / 3, 1 / 3]`: the stationary split is stable at tolerance
+`ε = 1 / 10`, by `stable`. -/
+theorem stable_witness :
+    ∃ δ > 0, ∀ s0 : Fin 2 → ℝ, Simplex s0 →
+      (∀ i, |s0 i - ![2 / 3, 1 / 3] i| ≤ δ) →
+      ∀ t i, |path 1 0 ![5 / 8, 1 / 4] s0 t i - ![2 / 3, 1 / 3] i| ≤ 1 / 10 := by
+  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+    fin_cases i <;> norm_num
+  have hs : Simplex ![2 / 3, 1 / 3] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  exact stable 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
+    (by norm_num) hκ hs hfix (1 / 10) (by norm_num)
+
+/-- NEGATIVE. Drop the single named hypothesis `hf`
+(`stepK γ lam κ ss = ss`, stationarity of the reference split) in the
+same two-saver model: the reference split `![0, 1]` is on the simplex
+but not stationary, and the path starting exactly there has household
+`0` at `1 / 4` after one date, outside the tolerance `ε = 1 / 10`, so
+the `stable` conclusion fails for every `δ > 0`. -/
+theorem stable_NEGATIVE :
+    ¬ ∃ δ > 0, ∀ s0 : Fin 2 → ℝ, Simplex s0 →
+      (∀ i, |s0 i - ![0, 1] i| ≤ δ) →
+      ∀ t i, |path 1 0 ![5 / 8, 1 / 4] s0 t i - ![0, 1] i| ≤ 1 / 10 := by
+  rintro ⟨δ, hδ, h⟩
+  have hs : Simplex ![0, 1] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have h1 := h ![0, 1] hs
+    (fun i : Fin 2 => by rw [sub_self, abs_zero]; exact hδ.le) 1 0
+  have hpath : path 1 0 ![5 / 8, 1 / 4] ![0, 1] 1 0 = 1 / 4 := by
+    show stepK 1 0 ![5 / 8, 1 / 4] ![0, 1] 0 = 1 / 4
+    norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  rw [hpath] at h1
+  norm_num at h1
+
 end ManySaverStable
 
 #print axioms ManySaverStable.ratio_path
 #print axioms ManySaverStable.err_le
 #print axioms ManySaverStable.interior_rate
 #print axioms ManySaverStable.stable
+#print axioms ManySaverStable.stable_witness
+#print axioms ManySaverStable.stable_NEGATIVE

@@ -89,15 +89,12 @@ theorem less_patient_vanishes_witness :
       norm_num⟩
   have hβ : ∀ k : Fin 2,
       0 < (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) k := by
-    intro k
-    fin_cases k
-    · rw [if_pos rfl]
-      norm_num
-    · rw [if_neg (by decide)]
-      norm_num
+    exact Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩
   have hb : (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) 0 <
       (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1) 1 := by
-    rw [if_pos rfl, if_neg (by decide)]
+    show (if (0 : Fin 2) = 0 then (1 : ℝ) / 2 else 1) <
+      if (1 : Fin 2) = 0 then (1 : ℝ) / 2 else 1
+    rw [ite_eq_left rfl, ite_eq_right (by decide)]
     norm_num
   exact less_patient_vanishes 1 (by norm_num)
     (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 1)
@@ -124,7 +121,8 @@ theorem less_patient_vanishes_NEGATIVE :
     have hsimplex := jointPath_simplex 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
       (fun _ : Fin 2 => (1 : ℝ) / 2) (by norm_num) (by norm_num)
       (by norm_num) (fun _ => by norm_num) hs0 t
-    rw [Fin.sum_univ_two] at hsimplex
+    have hsum := hsimplex.2
+    rw [Fin.sum_univ_two] at hsum
     have hratio := ratio_identity 1 (by norm_num)
       (fun _ : Fin 2 => (1 : ℝ) / 2) (fun _ : Fin 2 => (1 : ℝ) / 2) 0 1 t
     have hpos : (0 : ℝ) < (1 / 2) ^ t * (1 / 2) :=
@@ -134,7 +132,7 @@ theorem less_patient_vanishes_NEGATIVE :
         jointPath 1 1 (fun _ : Fin 2 => (1 : ℝ) / 2)
           (fun _ : Fin 2 => (1 : ℝ) / 2) t 0 :=
       mul_right_cancel₀ hpos.ne' hratio
-    linarith [hsimplex.2]
+    linarith [hsum]
   intro htendsto
   obtain ⟨t, ht⟩ := (htendsto.eventually
     (gt_mem_nhds (show (0 : ℝ) < 1 / 4 by norm_num))).exists

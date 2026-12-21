@@ -133,12 +133,12 @@ state and shocks with depreciation `d = fun _ => 2`. `hfav`, `hw`,
 dropped, and the conclusion fails: any first step gives next
 holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
 theorem tpath_exists_hd1_drop_NEGATIVE :
-    (∀ (X : Fin 1 → ℝ) (j k : Fin 1), Continuous (fun _ => (1 / 2 : ℝ))) ∧
-    (∀ (X : Fin 1 → ℝ) (j k : Fin 1), Continuous (fun _ => (1 : ℝ))) ∧
-    (∀ (X : Fin 1 → ℝ) (j k : Fin 1) (τ : Fin 1 → ℝ), (0 : ℝ) ≤ 1) ∧
-    (∀ (X : Fin 1 → ℝ) (j k : Fin 1) (τ : Fin 1 → ℝ), (1 / 2 : ℝ) ∈ Icc 0 1) ∧
+    (∀ (_X : Fin 1 → ℝ) (_j _k : Fin 1), Continuous (fun _ : Fin 1 → ℝ => (1 / 2 : ℝ))) ∧
+    (∀ (_X : Fin 1 → ℝ) (_j _k : Fin 1), Continuous (fun _ : Fin 1 → ℝ => (1 : ℝ))) ∧
+    (∀ (_X : Fin 1 → ℝ) (_j _k : Fin 1) (_τ : Fin 1 → ℝ), (0 : ℝ) ≤ 1) ∧
+    (∀ (_X : Fin 1 → ℝ) (_j _k : Fin 1) (_τ : Fin 1 → ℝ), (1 / 2 : ℝ) ∈ Icc 0 1) ∧
     ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
-    ¬ (∀ j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
       Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
       (∀ t, TStep (fun _ _ => unitSetup) (fun _ _ _ _ => 1 / 2) (fun _ _ _ _ => 1)

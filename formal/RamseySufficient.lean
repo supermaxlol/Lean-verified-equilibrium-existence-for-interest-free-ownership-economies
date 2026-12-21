@@ -122,8 +122,121 @@ theorem optimal (α A β δ K0 : ℝ) (kp kk : ℕ → ℝ) (hα : 0 < α) (hα1
     (fun T => gain_le_tail α A β δ K0 kp kk hα hα1 hA hβ hkp0 hkk0 hkp hkk hcp hcc heu T)
   linarith
 
+/-- Concrete witness for `optimal`, applied by name at `α = 1 / 2`, `A = 2`,
+`β = 1 / 2`, `δ = 0`, `K0 = 1`, with candidate and comparison path both the
+constant path `1`. Consumption is constantly `2`, the Euler equation holds
+since `β R(1) = 1`, transversality holds, and both utility sums equal
+`log 2 / (1 - β)`. -/
+theorem optimal_witness :
+    Real.log 2 * (1 - 1 / 2)⁻¹ ≤ Real.log 2 * (1 - 1 / 2)⁻¹ := by
+  have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
+    intro t
+    unfold cons RamseyConcave.fK
+    show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 1 = 2
+    rw [Real.one_rpow]
+    norm_num
+  have heu : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+      (1 / 2) * rgross (1 / 2) 2 0 ((fun _ : ℕ => (1 : ℝ)) (t + 1)) *
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t := by
+    intro t
+    rw [hcons (t + 1), hcons t]
+    show (2 : ℝ) = (1 / 2) * rgross (1 / 2) 2 0 1 * 2
+    unfold DepreciationGolden.rgross ModifiedGoldenRule.mpk
+    rw [Real.one_rpow]
+    norm_num
+  have htvc : Tendsto (fun T : ℕ => (1 / 2 : ℝ) ^ T *
+      (fun _ : ℕ => (1 : ℝ)) (T + 1) /
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) T) atTop (𝓝 0) := by
+    have h := (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_const (1 / 2 : ℝ)
+    rw [zero_mul] at h
+    refine h.congr (fun T => ?_)
+    rw [hcons T]
+    show (1 / 2 : ℝ) ^ T * (1 / 2) = (1 / 2) ^ T * 1 / 2
+    ring
+  have hU : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t)) atTop
+      (𝓝 (Real.log 2 * (1 - 1 / 2)⁻¹)) := by
+    have h := ((hasSum_geometric_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_left
+      (Real.log 2)).tendsto_sum_nat
+    refine h.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    rw [hcons t]
+    ring
+  exact optimal (1 / 2) 2 (1 / 2) 0 1 (fun _ : ℕ => (1 : ℝ))
+    (fun _ : ℕ => (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) rfl rfl (fun _ : ℕ => by norm_num)
+    (fun _ : ℕ => by norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num) heu htvc _ _ hU hU
+
+/-- NEGATIVE for `optimal`, dropping the single named hypothesis `hcc`
+(positive consumption on the comparison path) in the same model
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`, `K0 = 1` with the same
+candidate path as `optimal_witness`. The comparison path starts at `1`
+and then stays at `9`; it is positive and its utility sum converges to
+`log 6 / (1 - β)`, above the candidate value `log 2 / (1 - β)`, but its
+first consumption is `f(1) - 9 = -6`, so `hcc` fails and the `optimal`
+conclusion fails without it. -/
+theorem optimal_NEGATIVE :
+    ¬ ∀ (kk : ℕ → ℝ) (U' : ℝ), kk 0 = 1 → (∀ t : ℕ, 0 < kk t) →
+      Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+        Real.log (cons (1 / 2) 2 0 kk t)) atTop (𝓝 U') →
+      U' ≤ Real.log 2 * (1 - 1 / 2)⁻¹ := by
+  intro h
+  have hsqrt9 : (9 : ℝ) ^ ((1 : ℝ) / 2) = 3 := by
+    rw [← Real.sqrt_eq_rpow, show (9 : ℝ) = 3 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hlogcons : ∀ t : ℕ, Real.log (cons (1 / 2) 2 0
+      (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9) t) =
+      Real.log 6 := by
+    intro t
+    cases t with
+    | zero =>
+      have hc : cons (1 / 2) 2 0
+          (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9) 0 = -6 := by
+        unfold cons RamseyConcave.fK
+        show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 9 = -6
+        rw [Real.one_rpow]
+        norm_num
+      rw [hc, Real.log_neg_eq_log]
+    | succ s =>
+      have hc : cons (1 / 2) 2 0
+          (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9) (s + 1) =
+          6 := by
+        unfold cons RamseyConcave.fK
+        show 2 * (9 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 9 - 9 = 6
+        rw [hsqrt9]
+        norm_num
+      rw [hc]
+  have hkk : ∀ t : ℕ, 0 <
+      (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9) t := by
+    intro t
+    cases t with
+    | zero => show (0 : ℝ) < 1; norm_num
+    | succ s => show (0 : ℝ) < 9; norm_num
+  have hU' : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0
+        (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9) t)) atTop
+      (𝓝 (Real.log 6 * (1 - 1 / 2)⁻¹)) := by
+    have hsum := ((hasSum_geometric_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_left
+      (Real.log 6)).tendsto_sum_nat
+    refine hsum.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    rw [hlogcons t]
+    ring
+  have hle := h (fun t : ℕ => match t with | 0 => (1 : ℝ) | _ + 1 => 9)
+    (Real.log 6 * (1 - 1 / 2)⁻¹) rfl hkk hU'
+  have hinv : (1 - (1 / 2 : ℝ))⁻¹ = 2 := by norm_num
+  rw [hinv] at hle
+  have hlog : Real.log 2 < Real.log 6 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  linarith
+
 end RamseySufficient
 
 #print axioms RamseySufficient.gain_bound
 #print axioms RamseySufficient.gain_le_tail
 #print axioms RamseySufficient.optimal
+#print axioms RamseySufficient.optimal_witness
+#print axioms RamseySufficient.optimal_NEGATIVE

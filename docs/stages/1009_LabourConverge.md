@@ -1,6 +1,6 @@
 # Stage 1009: LabourConverge (convergence to the joint stationary state, and when it fails)
 
-File: [`formal/LabourConverge.lean`](../../formal/LabourConverge.lean) (24 audited declarations; imports Mathlib, `LabourTransition`, `RamseyConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourConverge.lean`](../../formal/LabourConverge.lean) (26 audited declarations; imports Mathlib, `LabourTransition`, `RamseyConverge`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Result: **PARTIAL.** Convergence is proved for the constant-share rule of Stage 1008 with incomes
 fixed along the path. The joint stationary state of Stages 974-978 is a rest point, and is
@@ -44,6 +44,13 @@ weight `φ_h`) and wage-only workers supplying `L_w = Σ_{i≠h} μ_i/(1+φ_i)` 
   `K*` is not a rest point and the path converges elsewhere.
 * `no_depreciation_diverges`: with `δ = 0`, capital tends to infinity from every start.
 * `no_saving_collapses`: with `s = 0`, `0 < δ ≤ 1`, capital tends to zero.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_converge_solow`: `converge_solow` applied by name at one wage-only type
+  (`μ = 1`, `m = 0`, `φ = 1`), `A = 1`, `α = s = δ = 1 / 2`.
+* `converge_solow_NEGATIVE_dropping_hs`: same model with `s = 0`, dropping the named
+  hypothesis `hs` (`0 < s`); capital next period is `K / 2`, so no positive rest point exists.
 
 ## Not claimed (open)
 

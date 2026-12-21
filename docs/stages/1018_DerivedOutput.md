@@ -2,7 +2,7 @@
 
 Status: PARTIAL (supplied inputs; see scope below).
 
-File: [`formal/DerivedOutput.lean`](../../formal/DerivedOutput.lean) (24 audited declarations; imports Mathlib, `ClosedProducedPath`, `IntegratedFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DerivedOutput.lean`](../../formal/DerivedOutput.lean) (26 audited declarations; imports Mathlib, `ClosedProducedPath`, `IntegratedFinite`). Result: **PARTIAL** (see label mismatch flagged below). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 ## The Stage 874 gap
 
@@ -50,6 +50,17 @@ Remain: the preference conditions `U_cont`, `U_qc` and `hss`; founding stakes `�
 to one; the float `μ ∈ (0, 1)`; non-negative endowments `ω`; the input-output matrix `A ≥ 0`.
 
 Status: **PARTIAL** (relabelled from PROVED: capacity comes from a supplied capital path, and the fixed point is not built).
+
+**Label mismatch flagged:** the formal header says **PROVED**; this note retains **PARTIAL**
+(capacity from a supplied capital path, fixed point not built) and is not upgraded.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_survival`: `survival` applied by name at one enterprise and one good, recipe
+  `σ = 1`, `v = 1`, aggregate derived output `Yb = 2`.
+* `survival_NEGATIVE_dropping_hYb`: same recipe with `Yb = 0`, dropping the named hypothesis
+  `hYb` (`0 < Yb`); every capacity bundle then has every component at most `0`, so no
+  enterprise can produce a strictly positive amount of the good.
 
 ## Not claimed
 

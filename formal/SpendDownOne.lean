@@ -137,7 +137,8 @@ theorem spend_down_optimal_NEGATIVE :
   have ha0 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 0 = 2 := by
     rw [cons_zero]; norm_num
   have ha1 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 1 = 1 := by
-    rw [show (1 : ℕ) = 0 + 1 from rfl, cons_succ]; norm_num
+    show cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (0 + 1) = 1
+    rw [cons_succ]; norm_num
   have hp0 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) 0 = 1 := by
     rw [plan_cons_zero]; norm_num
   have hp1 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) 1 = 2 := by

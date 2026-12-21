@@ -469,7 +469,7 @@ theorem productive_ownership_equilibrium_NEGATIVE :
             1 ≤ ret (fun d => vd p d (y j)))) ∧
         (∀ j, ∑ _i : Fin 2, (1 / 2 : ℝ) * callV (fun d => vd p d (y j))
             = callV (fun d => vd p d (y j)) ∧
-          ∀ i, 0 ≤ (1 / 2 : ℝ) * ∑ d, vd p d (y j) ∧
+          ∀ _i : Fin 2, 0 ≤ (1 / 2 : ℝ) * ∑ d, vd p d (y j) ∧
             (1 / 2 : ℝ) * payV (fun d => vd p d (y j))
               - (1 / 2 : ℝ) * callV (fun d => vd p d (y j))
               = (1 / 2 : ℝ) * ∑ d, vd p d (y j)) ∧

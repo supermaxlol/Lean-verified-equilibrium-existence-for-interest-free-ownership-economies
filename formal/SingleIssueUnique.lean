@@ -188,12 +188,27 @@ theorem eq_unique_without_unique_issue_NEGATIVE :
       rw [hw3 h, Fintype.sum_unique]
       simp only [hW h]
       norm_num
-    refine ⟨fun h => by rw [hw3 h]; norm_num,
+    refine ⟨fun h => by
+        show (0 : ℝ) < (![(3 : ℝ), 3] : Fin 2 → ℝ) h
+        rw [hw3 h]; norm_num,
       ⟨hu, fun j => by rw [hcol j]; norm_num⟩,
-      fun j => by rw [hq2 j]; norm_num,
-      fun h j => by rw [hres h j, hq2 j],
-      fun h j _ => by rw [hres h j, hq2 j],
-      fun j => by rw [hcol j, hq2 j]; norm_num [supplyC],
+      fun j => by
+        show (0 : ℝ) < (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]; norm_num,
+      fun h j => by
+        rw [hres h j]
+        show (2 : ℝ) ≤ (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j],
+      fun h j _ => by
+        rw [hres h j]
+        show (2 : ℝ) = (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j],
+      fun j => by
+        rw [hcol j]
+        show (1 / 2 : ℝ) = supplyC ((fun _ : Fin 2 => (1 / 4 : ℝ)) j)
+          ((fun _ : Fin 2 => (2 : ℝ)) j) ((fun _ : Fin 2 => (0 : ℝ)) j)
+          ((![(2 : ℝ), 2] : Fin 2 → ℝ) j)
+        rw [hq2 j]; norm_num [supplyC],
       fun h => by
         have hsum : ∑ j : Fin 2, (![(2 : ℝ), 2] : Fin 2 → ℝ) j * u h j =
             2 * ∑ j : Fin 2, u h j := by

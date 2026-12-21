@@ -184,7 +184,7 @@ theorem scrap_le_witness :
         (1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) * 8 := by
   have hkeep : keep (fun _ : Fin 1 => (1 / 2 : ℝ)) 1 2 0 = 1 / 2 := by
     unfold keep
-    rw [if_neg (by norm_num : ¬ (2 : ℝ) ≤ 1)]
+    rw [ite_eq_right (by norm_num : ¬ (2 : ℝ) ≤ 1)]
     norm_num
   refine ⟨hkeep, scrap_le (ρ := fun _ : Fin 1 => (1 / 2 : ℝ))
     (d := fun _ : Fin 1 => (1 / 4 : ℝ)) (x := (8 : ℝ))
@@ -204,7 +204,7 @@ theorem scrap_le_without_nonneg_scrap_NEGATIVE :
           (1 - (fun _ : Fin 1 => (1 / 4 : ℝ)) 0) * 8) := by
   have hkeep : keep (fun _ : Fin 1 => (-1 : ℝ)) 1 2 0 = 2 := by
     unfold keep
-    rw [if_neg (by norm_num : ¬ (2 : ℝ) ≤ 1)]
+    rw [ite_eq_right (by norm_num : ¬ (2 : ℝ) ≤ 1)]
     norm_num
   refine ⟨fun h => by have h0 := h 0; norm_num at h0, fun h => ?_⟩
   rw [hkeep] at h

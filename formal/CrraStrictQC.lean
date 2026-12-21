@@ -198,7 +198,7 @@ theorem crra_prices_unique_witness :
     refine ⟨by
       have h0 := hpay 0
       simpa [pay, Fin.sum_univ_one] using h0, by
-      simp [EU, pay, Fin.sum_univ_one]⟩
+      simp [EU, pay]⟩
   have hhom : ∀ (k : Fin 1) (z : Fin 1 → ℝ) (t : ℝ), z ∈ C → 0 < t →
       (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k (t • z) = t * (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1)) k z :=
     fun k z t _ _ => by simp [Pi.smul_apply, smul_eq_mul]
@@ -216,16 +216,19 @@ theorem crra_prices_unique_witness :
     intro k z j _hz _hzj
     have hj : j = 0 := Subsingleton.elim j 0
     subst hj
-    show HasDerivAt (fun t : ℝ => (z + t • Pi.single (0 : Fin 1) (1 : ℝ)) 0) 1 0
-    rw [show (fun t : ℝ => (z + t • Pi.single (0 : Fin 1) (1 : ℝ)) 0) =
+    show HasDerivAt (fun t : ℝ =>
+      (z + t • (Pi.single (0 : Fin 1) (1 : ℝ) : Fin 1 → ℝ)) 0) 1 0
+    rw [show (fun t : ℝ =>
+          (z + t • (Pi.single (0 : Fin 1) (1 : ℝ) : Fin 1 → ℝ)) 0) =
         fun t => z 0 + t from
-      funext fun t => by simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]]
+      funext fun t => by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]]
     simpa using (hasDerivAt_id (0 : ℝ)).const_add (z 0)
   have he : Eqm (ι := Fin 1) (J := Fin 1) (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (z : Fin 1 → ℝ) => z (0 : Fin 1))
       (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
-    refine ⟨⟨fun k j => zero_le_one, fun j => by simp [Fin.sum_univ_one]⟩,
-      fun j => one_pos, fun j => by simp [Fin.sum_univ_one],
-      fun k => by simp [Fin.sum_univ_one], fun k => one_pos,
+    refine ⟨⟨fun k j => zero_le_one, fun j => by simp⟩,
+      fun j => one_pos, fun j => by simp,
+      fun k => by simp, fun k => one_pos,
       fun k z _hz hcost => by simpa [Fin.sum_univ_one] using hcost⟩
   exact ⟨⟨fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), he⟩,
     fun x x' q q' he he' =>
@@ -297,21 +300,40 @@ theorem crra_prices_unique_hinj_drop_NEGATIVE :
     have hfun : (fun t : ℝ => (fun (_ : Fin 2) (z : Fin 2 → ℝ) => z (0 : Fin 2) + z (1 : Fin 2)) k
         (z + t • Pi.single j (1 : ℝ))) = fun t => (z 0 + z 1) + t := by
       funext t
-      fin_cases j; simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+      rcases (by decide : ∀ j : Fin 2, j = 0 ∨ j = 1) j with rfl | rfl <;>
+        simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;> ring
     rw [hfun]
     simpa using (hasDerivAt_id (0 : ℝ)).const_add (z 0 + z 1)
-  · refine ⟨⟨fun k j => by split_ifs; norm_num,
-        fun j => by fin_cases j; simp [Fin.sum_univ_two]⟩,
-      fun j => one_pos, fun j => by fin_cases j; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; norm_num,
-      fun k z _hz hcost => by fin_cases k; simpa [Fin.sum_univ_two] using hcost⟩
-  · refine ⟨⟨fun k j => by split_ifs; norm_num,
-        fun j => by fin_cases j; simp [Fin.sum_univ_two]⟩,
-      fun j => one_pos, fun j => by fin_cases j; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; simp [Fin.sum_univ_two],
-      fun k => by fin_cases k; norm_num,
-      fun k z _hz hcost => by fin_cases k; simpa [Fin.sum_univ_two] using hcost⟩
+  · refine ⟨⟨fun k j => by by_cases h : j = k <;> norm_num [h],
+        fun j => by
+          rcases (by decide : ∀ j : Fin 2, j = 0 ∨ j = 1) j with rfl | rfl <;>
+            norm_num [Fin.sum_univ_two]⟩,
+      fun j => one_pos, fun j => by
+        rcases (by decide : ∀ j : Fin 2, j = 0 ∨ j = 1) j with rfl | rfl <;>
+          norm_num [Fin.sum_univ_two],
+      fun k => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;>
+          norm_num [Fin.sum_univ_two],
+      fun k => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;> norm_num,
+      fun k z _hz hcost => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;>
+          simpa [Fin.sum_univ_two] using hcost⟩
+  · refine ⟨⟨fun k j => by by_cases h : j = k <;> norm_num [h],
+        fun j => by
+          rcases (by decide : ∀ j : Fin 2, j = 0 ∨ j = 1) j with rfl | rfl <;>
+            norm_num [Fin.sum_univ_two]⟩,
+      fun j => one_pos, fun j => by
+        rcases (by decide : ∀ j : Fin 2, j = 0 ∨ j = 1) j with rfl | rfl <;>
+          norm_num [Fin.sum_univ_two],
+      fun k => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;>
+          norm_num [Fin.sum_univ_two],
+      fun k => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;> norm_num,
+      fun k z _hz hcost => by
+        rcases (by decide : ∀ k : Fin 2, k = 0 ∨ k = 1) k with rfl | rfl <;>
+          simpa [Fin.sum_univ_two] using hcost⟩
   · rintro ⟨hcon, -⟩
     have h0 := congrFun (congrFun hcon 0) 0
     norm_num at h0

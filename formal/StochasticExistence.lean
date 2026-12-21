@@ -105,12 +105,14 @@ theorem efficient_a3_composition_witness :
       (∀ s i : Fin 1, 0 < (fun _ _ => (2 : ℝ)) s i) ∧
       (∀ s : Fin 1, ∑ i : Fin 1, (fun _ _ => (2 : ℝ)) s i = (fun _ => (2 : ℝ)) s) ∧
       (∃ (w : Fin 1 → ℝ) (q : Fin 1 → ℝ) (u : Fin 1 → Fin 1 → ℝ),
-        (∀ h, 0 < w h) ∧ OverlapHeteroExistence.Feas (fun _ => 1) u ∧
+        (∀ h, 0 < w h) ∧ OverlapHeteroExistence.Feas (fun _ : Fin 1 => (1 : ℝ)) u ∧
         (∀ j, 0 < q j) ∧
-        (∀ h j, IncomeMultiplier.resvY ((fun _ _ => (1 : ℝ)) h) (fun _ _ => 1)
+        (∀ h j, IncomeMultiplier.resvY ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h)
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
           (w h) ((fun _ => (1 : ℝ)) h) (u h) j ≤ q j) ∧
         (∀ h j, 0 < u h j →
-          IncomeMultiplier.resvY ((fun _ _ => (1 : ℝ)) h) (fun _ _ => 1)
+          IncomeMultiplier.resvY ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) h)
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
             (w h) ((fun _ => (1 : ℝ)) h) (u h) j = q j) ∧
         (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC ((fun _ => (1 : ℝ)) j)
           ((fun _ => (1 : ℝ)) j) ((fun _ => (1 : ℝ)) j) (q j)) ∧

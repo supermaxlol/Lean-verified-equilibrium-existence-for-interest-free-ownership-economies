@@ -1,6 +1,6 @@
 # Stage 984: ManySaverMap (many savers: the ownership map is a positive linear map, rescaled)
 
-File: [`formal/ManySaverMap.lean`](../../formal/ManySaverMap.lean) (7 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/ManySaverMap.lean`](../../formal/ManySaverMap.lean) (9 audited declarations; imports Mathlib, `ManySaverReduce`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 There are `n` households. Household `i` saves the fixed fraction `κ_i`. New issuance grows the
 share base by `γ`, and the part `1 - λ` of it is shared equally (Stage 909). The share map of
@@ -31,3 +31,15 @@ Invariance of the simplex and the bridge to Stages 967 to 969 (Stage 985). Conve
 ## Builds on
 
 Stage 967 (`ManySaverReduce`, imported) and Stage 909 (`ConstrainedShares`, the share map).
+
+## Backfill audit
+
+Witness: `mat_pos_witness` applies `mat_pos` by name at two households,
+`γ = 1`, `λ = 0`, saving fractions `![5 / 8, 1 / 4]`, entry `(0, 1)`.
+NEGATIVE: `mat_pos_NEGATIVE` drops the single named hypothesis `hl1`
+(`λ < 1`) in the same model at `λ = 1`, where the equal-grant term
+vanishes and the off-diagonal entry is `0`, so positivity fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

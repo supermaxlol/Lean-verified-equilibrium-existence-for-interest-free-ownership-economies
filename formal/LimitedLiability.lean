@@ -115,21 +115,21 @@ admissibility, so no path as in the conclusion exists. -/
 setup with committed fee, depreciation and retention `1 / 2`. -/
 theorem ll_path_witness :
     ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-        ∀ t, OStep (fun _ => unitSetup)
+      (Pa 0 = (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)) ∧
+        ∀ t, OStep (fun _ : Fin 1 → ℝ => unitSetup)
           (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
-          (fun _ => 1 / 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) (1 / 2 : ℝ) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-          ∀ t, OStep (fun _ => unitSetup)
+        (Qa 0 = (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)) ∧
+          ∀ t, OStep (fun _ : Fin 1 → ℝ => unitSetup)
             (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
-            (fun _ => 1 / 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+            (fun _ : Fin 1 => (1 / 2 : ℝ)) (1 / 2 : ℝ) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa :=
-  ll_path (P := fun _ => unitSetup)
+  ll_path (P := fun _ : Fin 1 → ℝ => unitSetup)
     (f := fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ) / 2)
-    (d := fun _ => 1 / 2) (lam := 1 / 2)
-    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1, 1))
+    (d := fun _ : Fin 1 => (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (p0 := (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)))
     (fun _ => by norm_num) (by norm_num) (by norm_num)
     ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩ (fun _ => 0)
 
@@ -139,20 +139,20 @@ and states with depreciation `d = fun _ => 2`. `hl0`, `hl1` and
 the conclusion fails: any first step gives next holdings
 `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
 theorem ll_path_hd1_drop_NEGATIVE :
-    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
-    Ok ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    (0 : ℝ) ≤ (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) ≤ (1 : ℝ) ∧
+    Ok (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ (1 : ℝ)) ∧
     ¬ ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-        ∀ t, OStep (fun _ => unitSetup)
+      (Pa 0 = (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)) ∧
+        ∀ t, OStep (fun _ : Fin 1 → ℝ => unitSetup)
           (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
-          (fun _ => 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+          (fun _ : Fin 1 => (2 : ℝ)) (1 / 2 : ℝ) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-          ∀ t, OStep (fun _ => unitSetup)
+        (Qa 0 = (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ _ : Fin 1) => (1 : ℝ)), (1 : ℝ)) : St (Fin 1) (Fin 1)) ∧
+          ∀ t, OStep (fun _ : Fin 1 → ℝ => unitSetup)
             (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) / 2)
-            (fun _ => 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+            (fun _ : Fin 1 => (2 : ℝ)) (1 / 2 : ℝ) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨by norm_num, by norm_num,
     ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩,
@@ -162,12 +162,14 @@ theorem ll_path_hd1_drop_NEGATIVE :
     fun hP => ?_⟩
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hstep.2 0
-  have hm0 := hm 0 0
-  dsimp only at hm0
-  have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
+  have hm0 := hm (0 : Fin 1) (0 : Fin 1)
+  change (Pa (0 + 1)).2.1 (0 : Fin 1) (0 : Fin 1) =
+    (1 - (2 : ℝ)) * ((Pa 0).2.1 (0 : Fin 1) (0 : Fin 1) + u (0 : Fin 1) (0 : Fin 1)) at hm0
+  have hhold : (Pa 0).2.1 (0 : Fin 1) (0 : Fin 1) = (1 : ℝ) := by rw [hstep.1]
   rw [hhold] at hm0
-  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
-  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := (hadm (0 + 1)).2.1 0 0
+  have hu : (0 : ℝ) ≤ u (0 : Fin 1) (0 : Fin 1) := (e.kelly (0 : Fin 1)).nonneg (0 : Fin 1)
+  have hadm1 : (0 : ℝ) ≤ (Pa (0 + 1)).2.1 (0 : Fin 1) (0 : Fin 1) :=
+    (hadm (0 + 1)).2.1 (0 : Fin 1) (0 : Fin 1)
   linarith
 
 end LimitedLiability

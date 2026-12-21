@@ -194,6 +194,150 @@ theorem plan_unique (α A δ β K0 : ℝ) (T : ℕ) (u : ℝ → ℝ) (hα0 : 0 
     rw [ih] at h
     linarith
 
+/-- Concrete witness for `plan_unique`, applied by name at `α = 0`,
+`A = 1`, `δ = 1`, `β = 1 / 2`, `K0 = 1`, horizon `T = 2` and utility
+`u c = c ^ (1 / 2)`, strictly concave and nondecreasing on `[0, ∞)`.
+Resources are constantly `f(K) = 1`, so the value of a plan `m` is
+`(1 - m 1) ^ (1 / 2) + (1 / 2) * (1 - m 2) ^ (1 / 2)` and `![1, 0, 0]`
+is optimal. Every optimal plan equals `![1, 0, 0]`. -/
+theorem plan_unique_witness :
+    ∀ k' : Fin 3 → ℝ, k' ∈ feasible 0 1 1 1 2 →
+      (∀ m ∈ feasible 0 1 1 1 2,
+        value 0 1 1 (1 / 2) (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+          value 0 1 1 (1 / 2) (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 k') →
+      k' = ![1, 0, 0] := by
+  have hfK : ∀ x : ℝ, fK 0 1 1 x = 1 := by
+    intro x
+    unfold fK
+    rw [Real.rpow_zero]
+    ring
+  have hv : ∀ m : Fin 3 → ℝ,
+      value 0 1 1 (1 / 2) (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m =
+        (1 - m 1) ^ ((1 : ℝ) / 2) + (1 / 2) * (1 - m 2) ^ ((1 : ℝ) / 2) := by
+    intro m
+    unfold value
+    rw [Fin.sum_univ_two]
+    show (1 / 2 : ℝ) ^ ((0 : Fin 2) : ℕ) *
+        (fun c : ℝ => c ^ ((1 : ℝ) / 2)) (fK 0 1 1 (m 0) - m 1) +
+      (1 / 2 : ℝ) ^ ((1 : Fin 2) : ℕ) *
+        (fun c : ℝ => c ^ ((1 : ℝ) / 2)) (fK 0 1 1 (m 1) - m 2) = _
+    rw [hfK (m 0), hfK (m 1)]
+    simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul]
+  have hk : ![1, 0, 0] ∈ feasible 0 1 1 1 2 := by
+    refine (mem_feasible 0 1 1 1 2 _).2 ⟨by norm_num, fun t => ?_⟩
+    fin_cases t
+    · norm_num [hfK]
+    · norm_num [hfK]
+  have hopt : ∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 (1 / 2) (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+        value 0 1 1 (1 / 2) (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 0] := by
+    intro m hm
+    obtain ⟨_hm0, hmt⟩ := (mem_feasible 0 1 1 1 2 m).1 hm
+    have hb1 : m 1 ≤ fK 0 1 1 (m 0) := (hmt 0).2
+    rw [hfK] at hb1
+    have hb2 : m 2 ≤ fK 0 1 1 (m 1) := (hmt 1).2
+    rw [hfK] at hb2
+    have h1nn : 0 ≤ m 1 := (hmt 0).1
+    have h2nn : 0 ≤ m 2 := (hmt 1).1
+    have hr1 : (1 - m 1) ^ ((1 : ℝ) / 2) ≤ 1 := by
+      have h := Real.rpow_le_rpow (by linarith [hb1] : (0 : ℝ) ≤ 1 - m 1)
+        (by linarith [h1nn] : 1 - m 1 ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      rwa [Real.one_rpow] at h
+    have hr2 : (1 - m 2) ^ ((1 : ℝ) / 2) ≤ 1 := by
+      have h := Real.rpow_le_rpow (by linarith [hb2] : (0 : ℝ) ≤ 1 - m 2)
+        (by linarith [h2nn] : 1 - m 2 ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      rwa [Real.one_rpow] at h
+    have e1 : ![1, 0, 0] (1 : Fin 3) = 0 := by norm_num
+    have e2 : ![1, 0, 0] (2 : Fin 3) = 0 := by norm_num
+    rw [hv m, hv ![1, 0, 0], e1, e2, sub_zero, Real.one_rpow]
+    linarith [hr1, hr2]
+  have hu : StrictConcaveOn ℝ (Set.Ici 0)
+      (fun c : ℝ => c ^ ((1 : ℝ) / 2)) :=
+    Real.strictConcaveOn_rpow (by norm_num) (by norm_num)
+  have hmono : MonotoneOn (fun c : ℝ => c ^ ((1 : ℝ) / 2)) (Set.Ici 0) :=
+    fun a ha b _hb hab => Real.rpow_le_rpow ha hab (by norm_num)
+  intro k' hk' hopt'
+  exact (plan_unique 0 1 1 (1 / 2) 1 2 _ (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hu hmono ![1, 0, 0] k'
+    hk hk' hopt hopt').symm
+
+/-- NEGATIVE for `plan_unique`, dropping the single named hypothesis
+`hβ` (`0 < β`) in the same model `α = 0`, `A = 1`, `δ = 1`, `K0 = 1`,
+`T = 2`, `u c = c ^ (1 / 2)`, but with `β = 0`. The value of a plan
+`m` is then only its first term `(1 - m 1) ^ (1 / 2)`, so both
+`![1, 0, 0]` and `![1, 0, 1]` are feasible and optimal, yet they are
+different plans. Every other hypothesis of `plan_unique` holds,
+including strict concavity and monotonicity of `u` as in
+`plan_unique_witness`. -/
+theorem plan_unique_NEGATIVE :
+    ![1, 0, 0] ∈ feasible 0 1 1 1 2 ∧
+    ![1, 0, 1] ∈ feasible 0 1 1 1 2 ∧
+    (∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+        value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 0]) ∧
+    (∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+        value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 1]) ∧
+    ![1, 0, 0] ≠ ![1, 0, 1] := by
+  have hfK : ∀ x : ℝ, fK 0 1 1 x = 1 := by
+    intro x
+    unfold fK
+    rw [Real.rpow_zero]
+    ring
+  have hv : ∀ m : Fin 3 → ℝ,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m =
+        (1 - m 1) ^ ((1 : ℝ) / 2) := by
+    intro m
+    unfold value
+    rw [Fin.sum_univ_two]
+    show (0 : ℝ) ^ ((0 : Fin 2) : ℕ) *
+        (fun c : ℝ => c ^ ((1 : ℝ) / 2)) (fK 0 1 1 (m 0) - m 1) +
+      (0 : ℝ) ^ ((1 : Fin 2) : ℕ) *
+        (fun c : ℝ => c ^ ((1 : ℝ) / 2)) (fK 0 1 1 (m 1) - m 2) = _
+    rw [hfK (m 0), hfK (m 1)]
+    simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul,
+      zero_mul, add_zero]
+  have hk : ![1, 0, 0] ∈ feasible 0 1 1 1 2 := by
+    refine (mem_feasible 0 1 1 1 2 _).2 ⟨by norm_num, fun t => ?_⟩
+    fin_cases t
+    · norm_num [hfK]
+    · norm_num [hfK]
+  have hk' : ![1, 0, 1] ∈ feasible 0 1 1 1 2 := by
+    refine (mem_feasible 0 1 1 1 2 _).2 ⟨by norm_num, fun t => ?_⟩
+    fin_cases t
+    · norm_num [hfK]
+    · norm_num [hfK]
+  have key : ∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤ 1 := by
+    intro m hm
+    obtain ⟨_hm0, hmt⟩ := (mem_feasible 0 1 1 1 2 m).1 hm
+    have hb1 : m 1 ≤ fK 0 1 1 (m 0) := (hmt 0).2
+    rw [hfK] at hb1
+    have h1nn : 0 ≤ m 1 := (hmt 0).1
+    have hr1 : (1 - m 1) ^ ((1 : ℝ) / 2) ≤ 1 := by
+      have h := Real.rpow_le_rpow (by linarith [hb1] : (0 : ℝ) ≤ 1 - m 1)
+        (by linarith [h1nn] : 1 - m 1 ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      rwa [Real.one_rpow] at h
+    rw [hv m]
+    exact hr1
+  have hopt : ∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+        value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 0] := by
+    intro m hm
+    have e1 : ![1, 0, 0] (1 : Fin 3) = 0 := by norm_num
+    rw [hv ![1, 0, 0], e1, sub_zero, Real.one_rpow]
+    exact key m hm
+  have hopt' : ∀ m ∈ feasible 0 1 1 1 2,
+      value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
+        value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 1] := by
+    intro m hm
+    have e1 : ![1, 0, 1] (1 : Fin 3) = 0 := by norm_num
+    rw [hv ![1, 0, 1], e1, sub_zero, Real.one_rpow]
+    exact key m hm
+  refine ⟨hk, hk', hopt, hopt', fun h => ?_⟩
+  have h2 := congrFun h 2
+  norm_num at h2
+
 end RamseyUnique
 
 #print axioms RamseyUnique.fK_mid
@@ -202,3 +346,5 @@ end RamseyUnique
 #print axioms RamseyUnique.mid_cons_ge
 #print axioms RamseyUnique.cons_unique
 #print axioms RamseyUnique.plan_unique
+#print axioms RamseyUnique.plan_unique_witness
+#print axioms RamseyUnique.plan_unique_NEGATIVE

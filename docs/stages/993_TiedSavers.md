@@ -1,6 +1,8 @@
 # Stage 993: TiedSavers (no borrowing with several most patient households: the path the shares take)
 
-File: [`formal/TiedSavers.lean`](../../formal/TiedSavers.lean) (15 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+Status: PROVED
+
+File: [`formal/TiedSavers.lean`](../../formal/TiedSavers.lean) (17 audited declarations; imports Mathlib, `ManySaverReduce`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Under the no-borrowing limit, the stationary state of Stage 908 has only the most patient
 households saving. The others save nothing. Stage 919 showed that when several households tie at
@@ -40,3 +42,17 @@ as given, not derived from one price path. Unequal fractions among the tied set.
 
 Stage 967 (`ManySaverReduce`, imported), Stage 908 (`StationaryHolder`), Stage 909
 (`ConstrainedShares`), Stage 919 (`TopTieSplit`) and Stage 930 (`TieContinuum`).
+
+## Backfill audit
+
+Witness: `tie_converges_witness` applies `tie_converges` by name with
+both households tied (`P` is everyone) saving `1 / 2`, `γ = 1`,
+`λ = 0`, starting split `![1, 0]`, household `0`: its share tends to
+the equal share. NEGATIVE: `tie_converges_NEGATIVE` drops the named
+hypothesis `hl1` (`lam < 1`) in the same model with `λ = 1`; the path
+stays at `![1, 0]`, household `0` keeps share `1` against an equal
+share of `1 / 2`, and the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

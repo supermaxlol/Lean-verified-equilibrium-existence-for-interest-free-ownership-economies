@@ -86,6 +86,69 @@ theorem limit_floor (γ lam : ℝ) (β ss : I → ℝ) (hγ : 0 < γ) (hl0 : 0 �
   ⟨div_pos (cc_pos γ lam hγ hl1) (by linarith),
     fixed_floor γ lam β ss hγ.le hl0 hβ hss hf i⟩
 
+
+/-- Concrete witness. Two households with patience `![2, 1]`, issuance
+growth `γ = 1` and equal-sharing weight `λ = 0`: by `joint_converges`
+there is exactly one stationary split and the joint path converges to
+it from every starting split on the simplex. -/
+theorem joint_converges_witness :
+    ∃! ss : Fin 2 → ℝ, Simplex ss ∧ stepK 1 0 ![2, 1] ss = ss ∧
+      ∀ s0 : Fin 2 → ℝ, Simplex s0 → ∀ i,
+        Tendsto (fun t => GrantSaving.jointPath 1 0 ![2, 1] s0 t i) atTop (𝓝 (ss i)) :=
+  joint_converges 1 0 ![2, 1] (by norm_num) (by norm_num) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`) in the same
+model, taking purely pro-rata issuance `λ = 1` instead: the joint path
+then stays at its starting split, so it cannot converge to one split
+from both `![1, 0]` and `![0, 1]`, and the `joint_converges`
+conclusion fails. -/
+theorem joint_converges_NEGATIVE :
+    ¬ ∃! ss : Fin 2 → ℝ, Simplex ss ∧ stepK 1 1 ![2, 1] ss = ss ∧
+      ∀ s0 : Fin 2 → ℝ, Simplex s0 → ∀ i,
+        Tendsto (fun t => GrantSaving.jointPath 1 1 ![2, 1] s0 t i) atTop (𝓝 (ss i)) := by
+  have hpath : ∀ s : Fin 2 → ℝ, s = ![1, 0] ∨ s = ![0, 1] → ∀ t : ℕ,
+      GrantSaving.jointPath 1 1 ![2, 1] s t = s := by
+    intro s hs t
+    rw [joint_eq_path]
+    induction t with
+    | zero => rfl
+    | succ n ih =>
+      show stepK 1 1 ![2, 1] (path 1 1 ![2, 1] s n) = s
+      rw [ih]
+      rcases hs with rfl | rfl
+      · funext i
+        fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+      · funext i
+        fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  rintro ⟨ss, ⟨-, -, hconv⟩, -⟩
+  have hs1 : Simplex ![1, 0] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hs2 : Simplex ![0, 1] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hconst1 : Tendsto (fun t : ℕ => GrantSaving.jointPath 1 1 ![2, 1] ![1, 0] t 0)
+      atTop (𝓝 1) := by
+    have heq : (fun t : ℕ => GrantSaving.jointPath 1 1 ![2, 1] ![1, 0] t 0) =
+        fun _ : ℕ => (1 : ℝ) := by
+      funext t
+      rw [hpath ![1, 0] (Or.inl rfl) t]
+      norm_num
+    rw [heq]
+    exact tendsto_const_nhds
+  have hconst2 : Tendsto (fun t : ℕ => GrantSaving.jointPath 1 1 ![2, 1] ![0, 1] t 0)
+      atTop (𝓝 0) := by
+    have heq : (fun t : ℕ => GrantSaving.jointPath 1 1 ![2, 1] ![0, 1] t 0) =
+        fun _ : ℕ => (0 : ℝ) := by
+      funext t
+      rw [hpath ![0, 1] (Or.inr rfl) t]
+      norm_num
+    rw [heq]
+    exact tendsto_const_nhds
+  have h1 : ss 0 = 1 := tendsto_nhds_unique (hconv ![1, 0] hs1 0) hconst1
+  have h2 : ss 0 = 0 := tendsto_nhds_unique (hconv ![0, 1] hs2 0) hconst2
+  rw [h2] at h1
+  norm_num at h1
+
 end PatienceConverge
 
 #print axioms PatienceConverge.joint_eq_path
@@ -94,3 +157,5 @@ end PatienceConverge
 #print axioms PatienceConverge.patience_order
 #print axioms PatienceConverge.patience_tie
 #print axioms PatienceConverge.limit_floor
+#print axioms PatienceConverge.joint_converges_witness
+#print axioms PatienceConverge.joint_converges_NEGATIVE

@@ -1,6 +1,8 @@
 # Stage 990: ManySaverRate (many savers: what sets the speed of convergence)
 
-File: [`formal/ManySaverRate.lean`](../../formal/ManySaverRate.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverBounds`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+Status: PROVED
+
+File: [`formal/ManySaverRate.lean`](../../formal/ManySaverRate.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverBounds`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stages 986 to 988. Write `θ = (1 + λγ) / (1 + γ)`, the weight that issuance leaves on old
 holdings, and `ρ = θ κ_max / M*` for the factor of Stage 986, so Stage 988 gives
@@ -23,3 +25,16 @@ unequal.
 
 Stages 988 (`ManySaverConverge`) and 973 (`ManySaverBounds`), both imported, and Stages 984
 and 986.
+
+## Backfill audit
+
+Witness: `equal_exact_witness` applies `equal_exact` by name at two
+households each saving `1 / 2`, `γ = 1`, `λ = 0`, starting split
+`![1, 0]`, one date, household `0`. NEGATIVE: `equal_exact_NEGATIVE`
+drops the named hypothesis `hs0` (`Simplex s0`) in the same model,
+starting from `![2, 0]`; the saving step renormalises it, household
+`0` holds `3 / 4` after one date, and the exact formula fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

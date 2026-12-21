@@ -313,6 +313,50 @@ theorem weq_continuousAt (H : Hyp μ m φ A α i0) {K : ℝ} (hK : 0 < K) :
 theorem weq_continuousOn (H : Hyp μ m φ A α i0) : ContinuousOn (weq μ m φ A α) (Ioi 0) :=
   fun _ hK => (weq_continuousAt H (Set.mem_Ioi.mp hK)).continuousWithinAt
 
+/-- Concrete witness for `weq_strictMono`, applied by name with one type
+(`Fin 1`) of mass `1`, non-labour income `0` and leisure weight `1`, at
+`A = 2`, `α = 1 / 2`: the equilibrium wage at capital `1` is strictly
+below the equilibrium wage at capital `2`. -/
+theorem weq_strictMono_witness :
+    weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 1 <
+      weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 2 := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 1),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1), by norm_num, by norm_num,
+      by norm_num, rfl, (by norm_num : (0 : ℝ) < 1)⟩
+  exact weq_strictMono (K₁ := (1 : ℝ)) (K₂ := (2 : ℝ)) hH (by norm_num)
+    (by norm_num)
+
+/-- NEGATIVE for `weq_strictMono`, dropping the single named hypothesis
+`h12` (`K₁ < K₂`) in the same model: one type of mass `1`, non-labour
+income `0`, leisure weight `1`, `A = 2`, `α = 1 / 2`, but with the
+capitals reversed, `K₁ = 2` and `K₂ = 1`. Then the conclusion
+`weq 2 < weq 1` is false, since `weq_strictMono` itself gives
+`weq 1 < weq 2`; the standing hypotheses `Hyp` and `h₁` still hold. -/
+theorem weq_strictMono_NEGATIVE :
+    ¬ weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 2 <
+      weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 1 := by
+  intro h
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 1),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1), by norm_num, by norm_num,
+      by norm_num, rfl, (by norm_num : (0 : ℝ) < 1)⟩
+  have hlt : weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 1 <
+      weq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 2 :=
+    weq_strictMono (K₁ := (1 : ℝ)) (K₂ := (2 : ℝ)) hH (by norm_num)
+      (by norm_num)
+  linarith
+
 end LabourCorners
 
 #print axioms LabourCorners.lo_pos
@@ -337,3 +381,5 @@ end LabourCorners
 #print axioms LabourCorners.Leq_continuousOn
 #print axioms LabourCorners.weq_continuousAt
 #print axioms LabourCorners.weq_continuousOn
+#print axioms LabourCorners.weq_strictMono_witness
+#print axioms LabourCorners.weq_strictMono_NEGATIVE

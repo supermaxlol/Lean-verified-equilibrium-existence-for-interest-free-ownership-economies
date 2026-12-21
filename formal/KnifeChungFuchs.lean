@@ -160,7 +160,7 @@ theorem chung_fuchs_witness :
     rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
     simp
   exact chung_fuchs (Ω := Unit) (μ := Measure.dirac ())
-    (X := fun _ _ : Unit => (0 : ℝ))
+    (X := fun (_ : ℕ) (_ : Unit) => (0 : ℝ))
     (fun _ => measurable_const) hX
     (fun _ => IdentDistrib.refl measurable_const.aemeasurable)
     (integrable_const 0) (by simp)

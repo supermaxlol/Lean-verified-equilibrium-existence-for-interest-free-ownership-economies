@@ -244,6 +244,42 @@ theorem sharePath_one (γ γ' : ℕ → ℝ) (κ x0 : I → ℝ) (hγ : ∀ t, 0
   | succ t ih => rw [sharePath_succ, sharePath_succ, ih, stepK_one _ _ _ (hγ t),
       stepK_one _ _ _ (hγ' t)]
 
+/-- Concrete witness applying `grant_transfer_zero_iff` by name: two
+households with concentrated shares `x = (1, 0)`, issuance rate `γ = 1`,
+sold fraction `lam = 1 / 2`, unit value `V0 = 2`, household `h = 0`. The
+grant transfer to household `0` is zero exactly when its share is `1 / 2`
+(it is `1`, so the transfer is in fact nonzero). -/
+theorem witness_grant_transfer_zero_iff :
+    PricedVote.transfer 1 (1 / 2) 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)
+        (fun j : Fin 2 => (1 / 2) * 1 * 2 * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) j)
+        0 = 0 ↔
+      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) 0 =
+        1 / (Fintype.card (Fin 2) : ℝ) :=
+  grant_transfer_zero_iff 1 (1 / 2) 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    ⟨fun i => by split_ifs with hi; norm_num; norm_num, by simp [Fin.sum_univ_two]⟩ 0
+
+/-- NEGATIVE: same model, dropping the named hypothesis `hl1` (`lam < 1`) of
+`grant_transfer_zero_iff`. With every new unit sold (`lam = 1`) there is no
+grant part, so by `grant_transfer` the transfer to household `0` is zero,
+although its share `1` is not the average `1 / 2`: the stated equivalence
+fails. The other hypotheses (`0 < γ`, `0 < lam`, `0 < V0`, simplex) hold. -/
+theorem grant_transfer_zero_iff_NEGATIVE_dropping_hl1 :
+    ¬ (PricedVote.transfer 1 1 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)
+        (fun j : Fin 2 => 1 * 1 * 2 * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) j)
+        0 = 0 ↔
+      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) 0 =
+        1 / (Fintype.card (Fin 2) : ℝ)) := by
+  intro hiff
+  have ht : PricedVote.transfer 1 1 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)
+      (fun j : Fin 2 => 1 * 1 * 2 * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) j) 0 = 0 := by
+    rw [grant_transfer 1 1 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) (by norm_num)
+      (by norm_num)
+      ⟨fun i => by split_ifs with hi; norm_num; norm_num, by simp [Fin.sum_univ_two]⟩ 0]
+    norm_num
+  have hx0 := hiff.1 ht
+  norm_num at hx0
+
 end IntegratedIssuance
 
 #print axioms IntegratedIssuance.price_pos
@@ -263,3 +299,5 @@ end IntegratedIssuance
 #print axioms IntegratedIssuance.sharePath_floor
 #print axioms IntegratedIssuance.invest_path_simplex
 #print axioms IntegratedIssuance.sharePath_one
+#print axioms IntegratedIssuance.witness_grant_transfer_zero_iff
+#print axioms IntegratedIssuance.grant_transfer_zero_iff_NEGATIVE_dropping_hl1

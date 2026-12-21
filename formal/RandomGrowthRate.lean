@@ -349,7 +349,7 @@ theorem rate_gap_hstep_drop_NEGATIVE :
           = (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ)) ((fun _ : ℤ => ()) n) k
               * Real.exp (n : ℝ)
             + (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) n) k
-              * ∑ i : Fin 1, Real.exp (n : ℝ)) ∧
+              * ∑ _i : Fin 1, Real.exp (n : ℝ)) ∧
       ¬ Tendsto (fun n : ℕ =>
           (Real.log (tot (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) n)
             - ∑ t ∈ range n, Real.log (Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))

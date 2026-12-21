@@ -1,6 +1,8 @@
 # Stage 989: ManySaverBoundary (many savers: where convergence to one split fails)
 
-File: [`formal/ManySaverBoundary.lean`](../../formal/ManySaverBoundary.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+Status: PROVED
+
+File: [`formal/ManySaverBoundary.lean`](../../formal/ManySaverBoundary.lean) (10 audited declarations; imports Mathlib, `ManySaverConverge`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Stage 988 needs new issuance (`γ > 0`) and an equal part of it (`λ < 1`). Here is what fails
 without them. Write `e_k` for the split where household `k` owns everything.
@@ -28,3 +30,16 @@ fractions.
 
 Stage 988 (`ManySaverConverge`, imported), Stage 985 (`ManySaverInvariant`), and Stages 955
 (`UnequalSaveClosed`) and 956 (`UnequalSaveTakeover`).
+
+## Backfill audit
+
+Witness: `not_unique_witness` applies `not_unique` by name at two
+households with saving fractions `![2, 1]`, `γ = 1`, `λ = 1`: two
+distinct stationary splits on the simplex. NEGATIVE:
+`not_unique_NEGATIVE` drops the named hypothesis `h`
+(`γ = 0 ∨ lam = 1`) in the same model with `γ = 1`, `λ = 0`; the
+stationary split is then unique, so the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

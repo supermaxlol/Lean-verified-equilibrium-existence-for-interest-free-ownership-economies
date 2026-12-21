@@ -369,13 +369,13 @@ theorem growing_funded_equilibrium_witness :
       (fun g j : Unit => (1 + (1 / 4 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) := by
     refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
     unfold SelfReproduction.mulVec
-    simp only [Fintype.sum_unit]
+    simp only [Fintype.sum_unique]
     norm_num
   have hPπ : SelfReproduction.Productive
       (fun j g : Unit => (1 + (1 / 2 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) := by
     refine ⟨fun _ : Unit => (1 : ℝ), fun _ => one_pos, fun g => ?_⟩
     unfold SelfReproduction.mulVec
-    simp only [Fintype.sum_unit]
+    simp only [Fintype.sum_unique]
     norm_num
   exact growing_funded_equilibrium (G := Unit) (I := Unit)
     (A := fun _ _ : Unit => (1 / 2 : ℝ)) hA (γ := (1 / 4 : ℝ)) (by norm_num) hP
@@ -383,11 +383,11 @@ theorem growing_funded_equilibrium_witness :
     (by norm_num) hPπ (w := (1 : ℝ)) one_pos
     (l := fun _ : Unit => (1 : ℝ)) (fun _ => one_pos)
     (cb := fun _ : Unit => (1 : ℝ)) (fun _ => zero_le_one)
-    (by norm_num [Fintype.sum_unit])
+    (by rw [Fintype.sum_unique]; norm_num)
     (L := fun _ : Unit => (1 : ℝ)) (θ := fun _ : Unit => (1 : ℝ))
     (σ := fun _ : Unit => (1 : ℝ)) (fun _ => one_pos) (fun _ => zero_le_one)
-    (by norm_num [Fintype.sum_unit]) (fun _ => zero_le_one)
-    (by norm_num [Fintype.sum_unit]) (φ := (1 / 2 : ℝ)) (by norm_num)
+    (by rw [Fintype.sum_unique]; norm_num) (fun _ => zero_le_one)
+    (by rw [Fintype.sum_unique]; norm_num) (φ := (1 / 2 : ℝ)) (by norm_num)
     (by norm_num)
 
 /-- NEGATIVE for `growing_funded_equilibrium`, dropping the single named

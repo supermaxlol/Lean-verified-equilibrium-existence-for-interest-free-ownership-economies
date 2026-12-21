@@ -109,6 +109,43 @@ theorem three_converges (γ lam : ℝ) (κ : Fin 3 → ℝ) (hγ : 0 < γ) (hl0 
         Tendsto (fun t => path γ lam κ s0 t i) atTop (𝓝 (ss i)) :=
   converges_unique γ lam κ hγ hl0 hl1 hκ
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1`, equal-sharing weight `λ = 0`, stationary split
+`![2 / 3, 1 / 3]` and starting split `![1, 0]`: household `0`'s share
+after one date is within the `global_rate` bound at `t = 0`. -/
+theorem global_rate_witness :
+    |path 1 0 ![5 / 8, 1 / 4] ![1, 0] (0 + 1) 0 - ![2 / 3, 1 / 3] 0| ≤
+      rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![2 / 3, 1 / 3] j) ^ 0 *
+        (1 / (cc (Fin 2) 1 0 / (1 + 1)) ^ 2 - 1) * ![2 / 3, 1 / 3] 0 := by
+  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+    fin_cases i <;> norm_num
+  have hs : Simplex ![2 / 3, 1 / 3] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hs0 : Simplex ![1, 0] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  exact global_rate 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] ![1, 0] (by norm_num)
+    (by norm_num) (by norm_num) hκ hs hfix hs0 0 0
+
+/-- NEGATIVE. Drop the single named hypothesis `hf`
+(`stepK γ lam κ ss = ss`, stationarity of the reference split) in the
+same two-saver model: with reference and starting split both `![0, 1]`
+every other hypothesis of `global_rate` holds, but household `0` holds
+`1 / 4` after one date while the bound is a multiple of the reference
+share `0`, so the `global_rate` conclusion fails at `t = 0`. -/
+theorem global_rate_NEGATIVE :
+    ¬ |path 1 0 ![5 / 8, 1 / 4] ![0, 1] (0 + 1) 0 - ![0, 1] 0| ≤
+      rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![0, 1] j) ^ 0 *
+        (1 / (cc (Fin 2) 1 0 / (1 + 1)) ^ 2 - 1) * ![0, 1] 0 := by
+  intro h
+  have hpath : path 1 0 ![5 / 8, 1 / 4] ![0, 1] (0 + 1) 0 = 1 / 4 := by
+    show stepK 1 0 ![5 / 8, 1 / 4] ![0, 1] 0 = 1 / 4
+    norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  rw [hpath] at h
+  norm_num at h
+
 end ManySaverConverge
 
 #print axioms ManySaverConverge.path_shift
@@ -117,3 +154,5 @@ end ManySaverConverge
 #print axioms ManySaverConverge.converges
 #print axioms ManySaverConverge.converges_unique
 #print axioms ManySaverConverge.three_converges
+#print axioms ManySaverConverge.global_rate_witness
+#print axioms ManySaverConverge.global_rate_NEGATIVE

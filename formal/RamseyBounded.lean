@@ -202,6 +202,43 @@ theorem exists_optimal_inf (α A δ β K0 B : ℝ) (u : ℝ → ℝ) (hu : Conti
     (inf_compact α A δ K0 hα0 hα1 hA hδ hδ1 hK0).exists_isMaxOn hne hcont.continuousOn
   exact ⟨k, hk, fun k' hk' => isMaxOn_iff.1 hmax k' hk'⟩
 
+/-- Concrete witness for `exists_optimal_inf`, applied by name at
+`α = 0`, `A = 1`, `δ = 1 / 2`, `β = 1 / 2`, `K0 = 1`, bound `B = 1` and
+utility `u = Real.sin`, which is continuous with `|sin c| ≤ 1`. Some
+infinite plan maximizes the discounted value among all infinite
+plans. -/
+theorem exists_optimal_inf_witness :
+    ∃ k ∈ feasibleInf 0 1 (1 / 2) 1, ∀ k' ∈ feasibleInf 0 1 (1 / 2) 1,
+      valueInf 0 1 (1 / 2) (1 / 2) Real.sin k' ≤
+        valueInf 0 1 (1 / 2) (1 / 2) Real.sin k :=
+  exists_optimal_inf 0 1 (1 / 2) (1 / 2) 1 1 Real.sin Real.continuous_sin
+    (fun c => abs_le.2 ⟨Real.neg_one_le_sin c, Real.sin_le_one c⟩)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `exists_optimal_inf`, dropping the single named
+hypothesis `hK0` (`0 ≤ K0`) in the same model `α = 0`, `A = 1`,
+`δ = 1 / 2`, `β = 1 / 2`, `B = 1`, `u = Real.sin`, but with `K0 = -4`.
+Then `f(K0) = 1 - 2 = -1`, so there is no infinite plan at all: the
+stock at date `1` would have to be both nonnegative and at most `-1`.
+Hence no optimal infinite plan exists. Every other hypothesis of
+`exists_optimal_inf` holds. -/
+theorem exists_optimal_inf_NEGATIVE :
+    ¬ ∃ k ∈ feasibleInf 0 1 (1 / 2) (-4), ∀ k' ∈ feasibleInf 0 1 (1 / 2) (-4),
+      valueInf 0 1 (1 / 2) (1 / 2) Real.sin k' ≤
+        valueInf 0 1 (1 / 2) (1 / 2) Real.sin k := by
+  intro h
+  obtain ⟨k, hk, _hopt⟩ := h
+  obtain ⟨hk0, hkt⟩ := hk
+  have h0 := hkt 0
+  rw [hk0] at h0
+  have hf : fK 0 1 (1 / 2) (-4) = -1 := by
+    unfold fK
+    rw [Real.rpow_zero]
+    norm_num
+  rw [hf] at h0
+  linarith [h0.1, h0.2]
+
 end RamseyBounded
 
 #print axioms RamseyBounded.kbar_fixed
@@ -211,3 +248,5 @@ end RamseyBounded
 #print axioms RamseyBounded.cons_bounded
 #print axioms RamseyBounded.inf_compact
 #print axioms RamseyBounded.exists_optimal_inf
+#print axioms RamseyBounded.exists_optimal_inf_witness
+#print axioms RamseyBounded.exists_optimal_inf_NEGATIVE

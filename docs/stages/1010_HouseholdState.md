@@ -1,6 +1,6 @@
 # Stage 1010: HouseholdState (a canonical household state for the integrated economy)
 
-File: [`formal/HouseholdState.lean`](../../formal/HouseholdState.lean) (18 audited declarations; imports Mathlib, `ManySaverMap`, `RamseyConcave`, `LabourAggregate`, `FactorPrices`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HouseholdState.lean`](../../formal/HouseholdState.lean) (20 audited declarations; imports Mathlib, `ManySaverMap`, `RamseyConcave`, `LabourAggregate`, `FactorPrices`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Result: **PROVED** (definitions and bridge lemmas).
 
@@ -43,6 +43,15 @@ It is valid when `0 ≤ s_i`, `0 ≤ a_i`, `μ_i > 0`, `φ_i > 0`, `0 < β_i < 1
 * `labourSupply_eq`, `labourSupply_bounds`, `labourSupply_lt`: aggregate hours are Stage 1004's
   `Lsup` and lie in `[0, Σ μ_j)`.
 * `income_exhaust`: dividends to all owners plus the wage bill equal output.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_income_exhaust`: `income_exhaust` applied by name at one type holding the whole
+  enterprise (`share = wealth = mass = phi = 1`, `beta = kappa = 1 / 2`, `K = 1`), `α = 1 / 2`,
+  `A = L = 1`.
+* `income_exhaust_NEGATIVE_dropping_simplex`: same model with `share = wealth = 2`, dropping the
+  named `simplex` hypothesis inside `Economy.Valid` (all other validity fields still hold);
+  dividends are twice the rent bill, so dividends plus wages exceed output.
 
 ## Not claimed
 

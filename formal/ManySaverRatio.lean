@@ -173,6 +173,47 @@ theorem ratio_step (γ lam : ℝ) (κ ss s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 
       field_simp
     linarith
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1`, equal-sharing weight `λ = 0`, stationary split
+`![2 / 3, 1 / 3]` and current split `![1 / 2, 1 / 2]`, which satisfies
+`(3 / 4) • s* ≤ s ≤ (3 / 2) • s*` coordinatewise: one step shrinks the
+ratio spread by the factor `rate`, by `ratio_step`. -/
+theorem ratio_step_witness :
+    ∃ lo' hi' : ℝ, 0 < lo' ∧
+      (∀ i, lo' * ![2 / 3, 1 / 3] i ≤ stepK 1 0 ![5 / 8, 1 / 4] ![1 / 2, 1 / 2] i) ∧
+      (∀ i, stepK 1 0 ![5 / 8, 1 / 4] ![1 / 2, 1 / 2] i ≤ hi' * ![2 / 3, 1 / 3] i) ∧
+      hi' / lo' - 1 ≤
+        rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![2 / 3, 1 / 3] j) *
+          (3 / 2 / (3 / 4) - 1) := by
+  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+    fin_cases i <;> norm_num
+  have hs : Simplex ![2 / 3, 1 / 3] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+    funext i
+    fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  exact ratio_step 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] ![1 / 2, 1 / 2]
+    (by norm_num) (by norm_num) (by norm_num) hκ hs hfix
+    (fun i : Fin 2 => by fin_cases i <;> norm_num) (3 / 4) (3 / 2) (by norm_num)
+    (fun i : Fin 2 => by fin_cases i <;> norm_num)
+    (fun i : Fin 2 => by fin_cases i <;> norm_num)
+
+/-- NEGATIVE. Drop the single named hypothesis `hf`
+(`stepK γ lam κ ss = ss`, stationarity of the reference split) in the
+same two-saver model: with reference and current split both `![0, 1]`
+and `lo = hi = 1` every other hypothesis of `ratio_step` holds, but
+household `0`'s new share is `1 / 4`, which cannot be at most
+`hi' * 0 = 0`, so the `ratio_step` conclusion fails. -/
+theorem ratio_step_NEGATIVE :
+    ¬ ∃ lo' hi' : ℝ, 0 < lo' ∧
+      (∀ i, lo' * ![0, 1] i ≤ stepK 1 0 ![5 / 8, 1 / 4] ![0, 1] i) ∧
+      (∀ i, stepK 1 0 ![5 / 8, 1 / 4] ![0, 1] i ≤ hi' * ![0, 1] i) ∧
+      hi' / lo' - 1 ≤
+        rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![0, 1] j) * (1 / 1 - 1) := by
+  rintro ⟨lo', hi', -, -, hbh, -⟩
+  have h0 := hbh 0
+  norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two] at h0
+
 end ManySaverRatio
 
 #print axioms ManySaverRatio.weight_pos
@@ -182,3 +223,5 @@ end ManySaverRatio
 #print axioms ManySaverRatio.rate_pos
 #print axioms ManySaverRatio.step_mix
 #print axioms ManySaverRatio.ratio_step
+#print axioms ManySaverRatio.ratio_step_witness
+#print axioms ManySaverRatio.ratio_step_NEGATIVE

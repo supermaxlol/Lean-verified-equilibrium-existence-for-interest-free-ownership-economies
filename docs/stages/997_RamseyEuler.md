@@ -1,6 +1,6 @@
 # Stage 997: RamseyEuler (the Euler equation is necessary at an interior date of a finite-horizon optimum)
 
-File: [`formal/RamseyEuler.lean`](../../formal/RamseyEuler.lean) (4 audited declarations; imports Mathlib, `RamseyFinite`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/RamseyEuler.lean`](../../formal/RamseyEuler.lean) (6 audited declarations; imports Mathlib, `RamseyFinite`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`
 with `0 ≤ k_{t+1} ≤ f(k_t)`, consumption `c_t = f(k_t) - k_{t+1}`, and value
@@ -29,3 +29,19 @@ Mathlib's value of `0^(α-1)` does not represent it, so no one-sided inequality 
 condition on the last date, which Stage 995 settles by `terminal_zero`. Any claim that the
 Euler equation with these conditions is sufficient for optimality in the finite-horizon
 problem.
+
+## Backfill audit
+
+Witness: `euler_witness` applies `euler` by name at `α = 0`, `A = 1`,
+`δ = 1 / 2`, `β = 2`, `K0 = 2`, `T = 2`, `u = id`, `u' = fun _ => 1`,
+plan `![2, 1, 0]`, dates `s = 0`, `s' = 1`; the plan is optimal and
+interior at date `1`, and the Euler equation `1 = 2 * 1 * R(1)` holds.
+NEGATIVE: `euler_NEGATIVE` drops the single named hypothesis `hlt`
+(interiority at the earlier date) in the same production and utility
+model with `β = 4` and the corner plan `![2, 2, 0]`, which is feasible
+and optimal and satisfies the remaining hypotheses, but
+`k_1 = 2 = f(k_0)` and the Euler conclusion `1 = 4 * 1 * R(2)` fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

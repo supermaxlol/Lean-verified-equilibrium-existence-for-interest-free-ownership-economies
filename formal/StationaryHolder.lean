@@ -133,16 +133,16 @@ theorem stationary_ownership_witness :
           Real.log (cons 2 (2 * 1 + ![1, 1] 0) (fun _ : ℕ => ![1, 1] 0) a t))
         atTop (𝓝 U) →
       U ≤ (1 - ![1 / 2, 1 / 4] 0)⁻¹ * Real.log ((2 - 1) * 1 + ![1, 1] 0)) := by
-  have hβ : ∀ i : Fin 2, 0 < ![1 / 2, 1 / 4] i := by
+  have hβ : ∀ i : Fin 2, (0 : ℝ) < ![(1 : ℝ) / 2, 1 / 4] i := by
     intro i
     fin_cases i <;> norm_num
-  have hle : ∀ i : Fin 2, ![1 / 2, 1 / 4] i * 2 ≤ 1 := by
+  have hle : ∀ i : Fin 2, ![(1 : ℝ) / 2, 1 / 4] i * 2 ≤ 1 := by
     intro i
     fin_cases i <;> norm_num
-  have hy : ∀ i : Fin 2, 0 < ![1, 1] i := by
+  have hy : ∀ i : Fin 2, (0 : ℝ) < ![(1 : ℝ), 1] i := by
     intro i
     fin_cases i <;> norm_num
-  exact stationary_ownership ![1 / 2, 1 / 4] 2 ![1, 1] 0 1 hβ
+  exact stationary_ownership ![(1 : ℝ) / 2, 1 / 4] 2 ![(1 : ℝ), 1] 0 1 hβ
     (by norm_num) (by norm_num) hle hy (by norm_num) (by norm_num)
 
 /-- NEGATIVE for `stationary_ownership`, dropping the single named
@@ -168,7 +168,8 @@ theorem stationary_ownership_NEGATIVE :
       U ≤ (1 - ![1 / 2, 2] 0)⁻¹ * Real.log ((2 - 1) * 1 + ![1, 1] 0))) := by
   have ha : ∀ t : ℕ, 0 ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
     intro t
-    split <;> norm_num
+    show (0 : ℝ) ≤ if t = 0 then (1 : ℝ) / 2 else 0
+    split_ifs <;> norm_num
   have hca : ∀ t : ℕ, 0 < cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
       (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) t := by
     intro t
@@ -184,13 +185,13 @@ theorem stationary_ownership_NEGATIVE :
       | succ t =>
         rw [cons_succ]
         simp
-  have hcons0 : cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+  have hcons0 : cons 2 1 (fun _ : ℕ => (1 : ℝ))
       (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 0 = 1 / 2 := by
     rw [cons_zero]
     norm_num
-  have hcons1 : cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+  have hcons1 : cons 2 1 (fun _ : ℕ => (1 : ℝ))
       (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) 1 = 2 := by
-    show cons 2 (![1, 1] 1) (fun _ : ℕ => ![1, 1] 1)
+    show cons 2 1 (fun _ : ℕ => (1 : ℝ))
       (fun t : ℕ => if t = 0 then (1 : ℝ) / 2 else 0) (0 + 1) = 2
     rw [cons_succ]
     norm_num

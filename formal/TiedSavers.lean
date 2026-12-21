@@ -236,6 +236,61 @@ theorem tie_continuum (P : Finset I) (γ k : ℝ) (s : I → ℝ) (hγ : 0 ≤ �
   · rw [tie_step_in P γ 1 k s hk i hi, hsum, hth, hfl, div_one, one_mul, add_zero]
   · rw [tie_step_out P γ 1 k s i hi, hfl, hsupp i hi]
 
+
+/-- Concrete witness. Two tied households (`P` is everyone) each saving
+the fraction `1 / 2`, issuance growth `γ = 1`, equal-sharing weight
+`λ = 0`, starting split `![1, 0]`: by `tie_converges` household `0`'s
+share tends to the equal share `eqs univ 1 0`. -/
+theorem tie_converges_witness :
+    Tendsto (fun t : ℕ =>
+      pathK 1 0 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ)) ![1, 0] t 0)
+      atTop (𝓝 (eqs (Finset.univ : Finset (Fin 2)) 1 0)) :=
+  tie_converges Finset.univ 1 0 (1 / 2) ![1, 0] ⟨0, Finset.mem_univ 0⟩ (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num [Fin.sum_univ_two]) 0
+    (Finset.mem_univ 0)
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`) in the same
+model, taking purely pro-rata issuance `λ = 1` instead: the path then
+stays at `![1, 0]`, household `0` keeps share `1`, while the equal
+share `eqs univ 1 1` is `1 / 2`, so the `tie_converges` conclusion
+fails. -/
+theorem tie_converges_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ =>
+      pathK 1 1 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ)) ![1, 0] t 0)
+      atTop (𝓝 (eqs (Finset.univ : Finset (Fin 2)) 1 1)) := by
+  have hpath : ∀ t : ℕ,
+      pathK 1 1 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ)) ![1, 0] t =
+        ![1, 0] := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ n ih =>
+      show stepK 1 1 (tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ))
+          (pathK 1 1 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ))
+            ![1, 0] n) = ![1, 0]
+      rw [ih]
+      funext i
+      fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, tie, Fin.sum_univ_two]
+  have heqs : eqs (Finset.univ : Finset (Fin 2)) 1 1 = 1 / 2 := by
+    unfold eqs Sstar th fl cc
+    simp only [Finset.card_univ, Fintype.card_fin]
+    norm_num
+  intro h
+  rw [heqs] at h
+  have hconst : Tendsto (fun t : ℕ =>
+      pathK 1 1 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ)) ![1, 0] t 0)
+      atTop (𝓝 1) := by
+    have heq : (fun t : ℕ =>
+        pathK 1 1 (fun _ : ℕ => tie (Finset.univ : Finset (Fin 2)) (1 / 2 : ℝ))
+          ![1, 0] t 0) = fun _ : ℕ => (1 : ℝ) := by
+      funext t
+      rw [hpath t]
+      norm_num
+    rw [heq]
+    exact tendsto_const_nhds
+  have hlim := tendsto_nhds_unique h hconst
+  norm_num at hlim
+
 end TiedSavers
 
 #print axioms TiedSavers.tie_mass
@@ -253,3 +308,5 @@ end TiedSavers
 #print axioms TiedSavers.tie_out_floor
 #print axioms TiedSavers.tie_fixed_unique
 #print axioms TiedSavers.tie_continuum
+#print axioms TiedSavers.tie_converges_witness
+#print axioms TiedSavers.tie_converges_NEGATIVE

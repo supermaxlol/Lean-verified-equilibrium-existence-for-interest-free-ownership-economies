@@ -119,19 +119,26 @@ theorem below_avg (γ lam : ℝ) (κ s : I → ℝ) (hγ : 0 < γ) (hl0 : 0 ≤ 
 issuance growth `γ = 1` and equal-sharing weight `λ = 0`: at the stationary
 split `![2 / 3, 1 / 3]` the saver who saves the smaller fraction holds the
 strictly smaller share, by `order`. -/
-theorem order_witness : ![2 / 3, 1 / 3] (1 : Fin 2) < ![2 / 3, 1 / 3] 0 := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
-    fin_cases i <;> norm_num
-  have hs : Simplex ![2 / 3, 1 / 3] :=
+theorem order_witness :
+    (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) (1 : Fin 2) <
+      (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) (0 : Fin 2) := by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ) i :=
+    fun i => by
+      fin_cases i <;> norm_num
+  have hs : Simplex (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+  have hfix : stepK (1 : ℝ) (0 : ℝ) (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ)
+      (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) =
+        (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) := by
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
-  have hij : ![5 / 8, 1 / 4] (1 : Fin 2) < ![5 / 8, 1 / 4] 0 := by
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+  have hij : (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ) (1 : Fin 2) <
+      (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ) (0 : Fin 2) := by
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     norm_num
-  exact order 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
-    (by norm_num) hκ hs hfix 1 0 hij
+  exact order (1 : ℝ) (0 : ℝ) (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ)
+    (![(2 / 3 : ℝ), 1 / 3] : Fin 2 → ℝ) (by norm_num) (by norm_num)
+    (by norm_num) hκ hs hfix (1 : Fin 2) (0 : Fin 2) hij
 
 /-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same
 saving fractions and issuance growth, but with `lam = 1` so no part of
@@ -139,16 +146,18 @@ issuance is shared equally, `![0, 1]` is a stationary split on the simplex
 even though household `1` saves the smaller fraction, so the strict order
 conclusion fails. -/
 theorem order_NEGATIVE :
-    ¬ ∀ s : Fin 2 → ℝ, Simplex s → stepK 1 1 ![5 / 8, 1 / 4] s = s →
-      s (1 : Fin 2) < s 0 := by
+    ¬ ∀ s : Fin 2 → ℝ, Simplex s →
+      stepK (1 : ℝ) (1 : ℝ) (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ) s = s →
+      s (1 : Fin 2) < s (0 : Fin 2) := by
   intro h
-  have hs : Simplex ![0, 1] :=
+  have hs : Simplex (![(0 : ℝ), 1] : Fin 2 → ℝ) :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hfix : stepK 1 1 ![5 / 8, 1 / 4] ![0, 1] = ![0, 1] := by
+  have hfix : stepK (1 : ℝ) (1 : ℝ) (![(5 / 8 : ℝ), 1 / 4] : Fin 2 → ℝ)
+      (![(0 : ℝ), 1] : Fin 2 → ℝ) = (![(0 : ℝ), 1] : Fin 2 → ℝ) := by
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
-  have hlt := h ![0, 1] hs hfix
-  simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero] at hlt
+  have hlt := h (![(0 : ℝ), 1] : Fin 2 → ℝ) hs hfix
+  simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at hlt
   norm_num at hlt
 
 end ManySaverOrder

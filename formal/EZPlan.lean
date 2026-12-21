@@ -261,42 +261,51 @@ is feasible with value `-3 > -4 = Co 1 [] * U (-1) 1`. -/
 /-- Non-vacuity witness: `plan_bound` applied by name to the
 one-asset, one-state model above. -/
 theorem plan_bound_witness :
-    ∀ n (h : List (Fin 1)) W, 0 < W →
-      Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
-          (fun _ _ _ _ => 1 / 2) n h W →
-        Val (-1) 1 (fun _ v => v 0) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
-            (fun _ _ _ _ => 1 / 2) n h W ≤
-          Co (-1) 1 (fun _ _ => 1) n h * U (-1) W ∧
-        0 < (-1) * Val (-1) 1 (fun _ v => v 0) (fun _ _ _ => 1)
-            (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) n h W := by
-  have hCo1 : ∀ n (h : List (Fin 1)), 1 ≤ Co (-1) 1 (fun _ _ => 1) n h := by
+    ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), (0 : ℝ) < W →
+      Feas (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W →
+        Val (-1 : ℝ) (1 : ℝ) (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => v 0)
+          (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W ≤
+          Co (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h * U (-1 : ℝ) W ∧
+        (0 : ℝ) < (-1 : ℝ) * Val (-1 : ℝ) (1 : ℝ)
+          (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => v 0)
+          (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W := by
+  have hCo1 : ∀ (n : ℕ) (h : List (Fin 1)),
+      (1 : ℝ) ≤ Co (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h := by
     intro n h
     cases n with
     | zero => exact le_refl 1
     | succ n =>
-      show (1 : ℝ) ≤ nextA (-1) 1 1 1
-      have hk := kap_pos (γ := 1 * 1) (ρ := (-1 : ℝ)) (m := 1) one_pos one_pos
+      show (1 : ℝ) ≤ nextA (-1 : ℝ) (1 : ℝ) (1 : ℝ) (1 : ℝ)
+      have hk := kap_pos (γ := (1 : ℝ) * 1) (ρ := (-1 : ℝ)) (m := (1 : ℝ)) one_pos one_pos
       unfold nextA
-      rw [show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+      rw [show (1 : ℝ) - -1 = (2 : ℝ) by norm_num, Real.rpow_two]
       nlinarith [hk, mul_pos hk hk]
-  have hbound : ∀ n (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
-      Mt ((fun _ v => v 0) h) (wt (-1) 1 (fun _ _ => 1) n h)
-          ((fun _ _ _ => (1 : ℝ)) h) z ≤
-        (fun _ _ => (1 : ℝ)) n h * ∑ j, (fun _ _ _ => (1 : ℝ)) h j * z j := by
+  have hbound : ∀ (n : ℕ) (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+      Mt ((fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => v 0) h) (wt (-1 : ℝ) (1 : ℝ)
+          (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h) ((fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ)) h) z ≤
+          (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h * ∑ j, (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ)) h j * z j := by
     intro n h z hz
-    have hwt : wt (-1) 1 (fun _ _ => 1) n h 0 ≤ 1 := by
+    have hwt : wt (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h (0 : Fin 1) ≤ (1 : ℝ) := by
       unfold wt
-      rw [show (1 : ℝ) / (-1) = -1 by norm_num, Real.rpow_neg_one]
-      exact inv_le_one_of_one_le₀ (hCo1 n (h ++ [0]))
+      rw [show (1 : ℝ) / (-1 : ℝ) = (-1 : ℝ) by norm_num, Real.rpow_neg_one]
+      exact inv_le_one_of_one_le₀ (hCo1 n (h ++ [(0 : Fin 1)]))
     unfold Mt pay
     simp only [Fin.sum_univ_one, one_mul]
-    exact mul_le_of_le_one_left (hz 0) hwt
-  exact plan_bound (ρ := -1) (β := 1) (G := fun _ v => v 0)
-    (R := fun _ _ _ => 1) (q := fun _ _ _ => 1) (m := fun _ _ => 1)
+    exact mul_le_of_le_one_left (hz (0 : Fin 1)) hwt
+  exact plan_bound (ρ := (-1 : ℝ)) (β := (1 : ℝ)) (G := (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => v 0))
+    (R := (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))) (q := (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ))) (m := (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)))
     (by norm_num) (by norm_num) one_pos
-    (fun _ _ _ _ hle => hle 0) (fun _ v hv => hv 0)
+    (fun _ _ _ _ hle => hle (0 : Fin 1)) (fun _ _ hv => hv (0 : Fin 1))
     (fun _ _ _ => zero_le_one) (fun _ _ => one_pos) hbound
-    (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2)
+    (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ))
 
 /-- NEGATIVE: the same model with `G h v = 2 * v 0`. Every
 hypothesis of `plan_bound` is retained except the named
@@ -306,80 +315,94 @@ against bound `-4`). -/
 theorem plan_bound_hbound_drop_NEGATIVE :
     (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 ∧
     (∀ (h : List (Fin 1)) (v w : Fin 1 → ℝ), (∀ s, 0 ≤ v s) →
-      (∀ s, v s ≤ w s) → (fun _ v => 2 * v 0) h v ≤ (fun _ v => 2 * v 0) h w) ∧
+      (∀ s, v s ≤ w s) → (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0) h v ≤ (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0) h w) ∧
     (∀ (h : List (Fin 1)) (v : Fin 1 → ℝ), (∀ s, 0 < v s) →
-      0 < (fun _ v => 2 * v 0) h v) ∧
-    (∀ (_h : List (Fin 1)) (_s _j : Fin 1), (0 : ℝ) ≤ 1) ∧
-    (∀ (_n : ℕ) (_h : List (Fin 1)), (0 : ℝ) < 1) ∧
-    ¬ (∀ n (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
-      Mt ((fun _ v => 2 * v 0) h) (wt (-1) 1 (fun _ _ => 1) n h)
-          ((fun _ _ _ => (1 : ℝ)) h) z ≤
-        (fun _ _ => (1 : ℝ)) n h * ∑ j, (fun _ _ _ => (1 : ℝ)) h j * z j) ∧
-    ¬ ∀ n (h : List (Fin 1)) W, 0 < W →
-      Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
-          (fun _ _ _ _ => 1 / 2) n h W →
-        Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
-            (fun _ _ _ _ => 1 / 2) n h W ≤
-          Co (-1) 1 (fun _ _ => 1) n h * U (-1) W ∧
-        0 < (-1) * Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
-            (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) n h W := by
-  have hU12 : U (-1) (1 / 2) = -2 := by
+      (0 : ℝ) < (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0) h v) ∧
+    (∀ (_h : List (Fin 1)) (_s _j : Fin 1), (0 : ℝ) ≤ (1 : ℝ)) ∧
+    (∀ (_n : ℕ) (_h : List (Fin 1)), (0 : ℝ) < (1 : ℝ)) ∧
+    ¬ (∀ (n : ℕ) (h : List (Fin 1)) (z : Fin 1 → ℝ), (∀ j, 0 ≤ z j) →
+      Mt ((fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0) h) (wt (-1 : ℝ) (1 : ℝ)
+          (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h) ((fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ)) h) z ≤
+          (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h * ∑ j, (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ)) h j * z j) ∧
+    ¬ ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), (0 : ℝ) < W →
+      Feas (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W →
+        Val (-1 : ℝ) (1 : ℝ) (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0)
+          (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W ≤
+          Co (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) n h * U (-1 : ℝ) W ∧
+        (0 : ℝ) < (-1 : ℝ) * Val (-1 : ℝ) (1 : ℝ)
+          (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0)
+          (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) n h W := by
+  have hU12 : U (-1 : ℝ) (1 / 2 : ℝ) = (-2 : ℝ) := by
     unfold U
     rw [Real.rpow_neg_one]
     norm_num
-  have hUinv : Uinv (-1) (-2) = 1 / 2 := by
+  have hUinv : Uinv (-1 : ℝ) (-2 : ℝ) = (1 / 2 : ℝ) := by
     unfold Uinv
-    rw [show (1 : ℝ) / (-1) = -1 by norm_num, Real.rpow_neg_one]
+    rw [show (1 : ℝ) / (-1 : ℝ) = (-1 : ℝ) by norm_num, Real.rpow_neg_one]
     norm_num
-  have hU1 : U (-1) 1 = -1 := by
+  have hU1 : U (-1 : ℝ) (1 : ℝ) = (-1 : ℝ) := by
     unfold U
     rw [Real.one_rpow]
     norm_num
-  have hCo : Co (-1) 1 (fun _ _ => 1) 1 [] = 4 := by
-    show nextA (-1) 1 1 1 = 4
-    have hkap : kap (1 * 1) (-1) 1 = 1 := by
+  have hCo : Co (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) 1 [] = (4 : ℝ) := by
+    show nextA (-1 : ℝ) (1 : ℝ) (1 : ℝ) (1 : ℝ) = (4 : ℝ)
+    have hkap : kap ((1 : ℝ) * 1) (-1 : ℝ) (1 : ℝ) = (1 : ℝ) := by
       unfold kap
-      simp [Real.one_rpow]
+      simp only [one_mul, Real.one_rpow]
     unfold nextA
-    rw [hkap, show (1 : ℝ) - -1 = 2 by norm_num, Real.rpow_two]
+    rw [hkap, show (1 : ℝ) - -1 = (2 : ℝ) by norm_num, Real.rpow_two]
     norm_num
-  have hFeas : Feas (fun _ _ _ => 1) (fun _ _ _ => 1) (fun _ _ _ => 1 / 2)
-      (fun _ _ _ _ => 1 / 2) 1 [] 1 := by
-    show (0 : ℝ) < 1 / 2 ∧ (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧
-      1 / 2 + ∑ _j : Fin 1, (1 : ℝ) * (1 / 2) ≤ 1 ∧
-      (∀ s : Fin 1, 0 < pay (fun _ _ => 1) (fun _ => 1 / 2) s) ∧
+  have hFeas : Feas (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : List (Fin 1)) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) 1 [] (1 : ℝ) := by
+    show (0 : ℝ) < (1 / 2 : ℝ) ∧ (∀ _j : Fin 1, (0 : ℝ) ≤ (1 / 2 : ℝ)) ∧
+      (1 / 2 : ℝ) + ∑ _j : Fin 1, (1 : ℝ) * (1 / 2 : ℝ) ≤ (1 : ℝ) ∧
+      (∀ s : Fin 1, (0 : ℝ) < pay (fun (_ _ : Fin 1) => (1 : ℝ))
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) s) ∧
       ∀ _s : Fin 1, True
     refine ⟨by norm_num, fun _ => by norm_num, ?_, fun s => ?_, fun _ => trivial⟩
     · simp only [Fin.sum_univ_one, one_mul]
       norm_num
     · simp only [pay, Fin.sum_univ_one, one_mul]
       norm_num
-  have hVal : Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
-      (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) 1 [] 1 = -3 := by
-    show U (-1) (1 / 2) + 1 * U (-1) ((fun _ v => 2 * v 0) []
-      (fun s => Uinv (-1) (Val (-1) 1 (fun _ v => 2 * v 0) (fun _ _ _ => 1)
-        (fun _ _ _ => 1 / 2) (fun _ _ _ _ => 1 / 2) 0 ([] ++ [s])
-        (pay ((fun _ _ _ => (1 : ℝ)) []) ((fun _ _ _ _ => (1 / 2 : ℝ)) 0 [] 1) s)))) = -3
+  have hVal : Val (-1 : ℝ) (1 : ℝ) (fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0)
+          (fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) => (1 / 2 : ℝ))
+          (fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) 1 [] (1 : ℝ) = (-3 : ℝ) := by
+    show U (-1 : ℝ) (1 / 2 : ℝ) + (1 : ℝ) * U (-1 : ℝ) ((fun (_ : List (Fin 1)) (v : Fin 1 → ℝ) => 2 * v 0) []
+      (fun s : Fin 1 => Uinv (-1 : ℝ) (U (-1 : ℝ)
+        (pay ((fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ)) []) ((fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) 0 [] (1 : ℝ)) s)))) = (-3 : ℝ)
     simp only [pay, Fin.sum_univ_one, one_mul]
-    rw [hU12, hUinv, show (2 : ℝ) * (1 / 2) = 1 by norm_num, hU1]
+    rw [hU12, hUinv]
+    show (-2 : ℝ) + (1 : ℝ) * U (-1 : ℝ) ((2 : ℝ) * (1 / 2 : ℝ)) = (-3 : ℝ)
+    rw [show (2 : ℝ) * (1 / 2 : ℝ) = (1 : ℝ) by norm_num, hU1]
     norm_num
   refine ⟨by norm_num, by norm_num, one_pos,
     fun _ v w _ hle => by
-      show 2 * v 0 ≤ 2 * w 0
-      linarith [hle 0],
+      show (2 : ℝ) * v (0 : Fin 1) ≤ (2 : ℝ) * w (0 : Fin 1)
+      linarith [hle (0 : Fin 1)],
     fun _ v hv => by
-      show 0 < 2 * v 0
-      linarith [hv 0],
+      show (0 : ℝ) < (2 : ℝ) * v (0 : Fin 1)
+      linarith [hv (0 : Fin 1)],
     fun _ _ _ => zero_le_one, fun _ _ => one_pos, ?_, ?_⟩
   · intro hb
-    have h := hb 0 [] (fun _ => 1) (fun _ => zero_le_one)
+    have h := hb (0 : ℕ) ([] : List (Fin 1)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ => zero_le_one)
     unfold Mt wt pay at h
     simp only [Fin.sum_univ_one, one_mul] at h
-    have hCo0 : Co (-1) 1 (fun _ _ => 1) 0 ([] ++ [0]) = 1 := rfl
+    have hCo0 : Co (-1 : ℝ) (1 : ℝ) (fun (_ : ℕ) (_ : List (Fin 1)) => (1 : ℝ)) 0 ([] ++ [(0 : Fin 1)]) = (1 : ℝ) := rfl
     rw [hCo0, Real.one_rpow] at h
     norm_num at h
   · intro hcon
-    obtain ⟨hle, _hpos⟩ := hcon 1 [] 1 one_pos hFeas
+    obtain ⟨hle, _hpos⟩ := hcon (1 : ℕ) ([] : List (Fin 1)) (1 : ℝ) one_pos hFeas
     rw [hVal, hCo, hU1] at hle
     norm_num at hle
 

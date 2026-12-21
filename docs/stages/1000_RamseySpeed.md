@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/RamseySpeed.lean`](../../formal/RamseySpeed.lean) (23 audited declarations; imports Mathlib, `RamseyConverge`, `RamseyStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RamseySpeed.lean`](../../formal/RamseySpeed.lean) (25 audited declarations; imports Mathlib, `RamseyConverge`, `RamseyStationary`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stage 980: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < β < 1`,
 `K*_δ = (α β A / (1 - β(1-δ)))^(1/(1-α))`.
@@ -58,3 +58,19 @@ path converges at this rate is **OPEN** here.
 That the optimal path for `δ < 1` follows the stable root (needs a stable-manifold theorem
 and an optimal policy for `δ < 1`, neither formalised). The sign of the change of `λ_s` with
 `β`, `A` or `δ` when `δ < 1`. Comparative statics of the whole transition path for `δ < 1`.
+
+## Backfill audit
+
+Witness: `log_gap_ratio_witness` applies `log_gap_ratio` by name at
+`α = 1 / 2`, `A = 4`, `β = 1 / 2`, `K0 = 1 / 4`, `t = 2`, where the
+stationary stock is `1`, so the relative log gap is exactly
+`(1 / 2) ^ 2`. NEGATIVE: `log_gap_ratio_NEGATIVE` drops the single
+named hypothesis `hne` (starting away from the stationary stock) in
+the same model; starting at `K0 = 1` both log gaps at date `0` are
+`0`, so the ratio is `0`, not `1`, and the conclusion fails without
+`hne`. The pre-existing `kstar_alpha_not_mono` NEGATIVE for
+`kstar_d_mono_alpha` without its base condition is separate.
+Label: PARTIAL, retained as the summary of the formal header's mixed
+PROVED / NEGATIVE / OPEN status (no single header label), not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

@@ -69,7 +69,7 @@ theorem jointPathV_strict_witness : ∀ t : ℕ,
       < jointPathV 1 (fun _ : ℕ => (1 : ℝ)) ![1 / 2, 1] ![2 / 5, 3 / 5] t 1 := by
   have hs0 : Simplex ![2 / 5, 3 / 5] :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hβ : ∀ k : Fin 2, 0 < ![1 / 2, 1] k := by
+  have hβ : ∀ k : Fin 2, (0 : ℝ) < ![(1 : ℝ) / 2, 1] k := by
     intro k
     fin_cases k <;> norm_num
   intro t

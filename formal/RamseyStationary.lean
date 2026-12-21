@@ -88,6 +88,92 @@ theorem stay_optimal (α A β δ : ℝ) (kk : ℕ → ℝ) (hα : 0 < α) (hα1 
     (fun _ => hk) hkk (fun _ => hc) hcc (stay_euler α A β δ hα hα1 hA hβ hβ1 hδ0)
     (stay_tvc α A β δ hβ hβ1) _ U' (stay_value α A β δ hβ hβ1) hU'
 
+/-- Concrete witness for `stay_optimal`, applied by name at `α = 1 / 2`,
+`A = 2`, `β = 1 / 2`, `δ = 0`, where the patient stationary stock is
+`kstar_d (1 / 2) 2 (1 / 2) 0 = 1`, with comparison path constantly `1`.
+Its consumption is constantly `2` and its utility sum is
+`log 2 / (1 - β)`, the staying value. -/
+theorem stay_optimal_witness :
+    Real.log 2 * (1 - 1 / 2)⁻¹ ≤
+      Real.log (fK (1 / 2) 2 0 (kstar_d (1 / 2) 2 (1 / 2) 0) -
+        kstar_d (1 / 2) 2 (1 / 2) 0) * (1 - 1 / 2)⁻¹ := by
+  have hk : kstar_d (1 / 2 : ℝ) 2 (1 / 2) 0 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 2 * (1 / 2) / (1 - (1 / 2) * (1 - 0))) = 1 by
+      norm_num, Real.one_rpow]
+  have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
+    intro t
+    unfold cons RamseyConcave.fK
+    show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 1 = 2
+    rw [Real.one_rpow]
+    norm_num
+  have hU' : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t)) atTop
+      (𝓝 (Real.log 2 * (1 - 1 / 2)⁻¹)) := by
+    have h := ((hasSum_geometric_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_left
+      (Real.log 2)).tendsto_sum_nat
+    refine h.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    rw [hcons t]
+    ring
+  exact stay_optimal (1 / 2) 2 (1 / 2) 0 (fun _ : ℕ => (1 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+    (by show (1 : ℝ) = kstar_d (1 / 2) 2 (1 / 2) 0; rw [hk])
+    (fun _ : ℕ => by norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num) _ hU'
+
+/-- NEGATIVE for `stay_optimal`, dropping the single named hypothesis
+`hkk0` (starting at the patient stationary stock) in the same model
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`. The constant path `4` has
+positive capital and consumption `f(4) - 4 = 4` and utility sum
+`log 4 / (1 - β)`, above the staying value `log 2 / (1 - β)` from
+`kstar_d (1 / 2) 2 (1 / 2) 0 = 1`, so the `stay_optimal` conclusion
+fails without `hkk0`. -/
+theorem stay_optimal_NEGATIVE :
+    ¬ ∀ (kk : ℕ → ℝ) (U' : ℝ), (∀ t : ℕ, 0 < kk t) →
+      (∀ t : ℕ, 0 < cons (1 / 2) 2 0 kk t) →
+      Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+        Real.log (cons (1 / 2) 2 0 kk t)) atTop (𝓝 U') →
+      U' ≤ Real.log (fK (1 / 2) 2 0 (kstar_d (1 / 2) 2 (1 / 2) 0) -
+        kstar_d (1 / 2) 2 (1 / 2) 0) * (1 - 1 / 2)⁻¹ := by
+  intro h
+  have hk : kstar_d (1 / 2 : ℝ) 2 (1 / 2) 0 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 2 * (1 / 2) / (1 - (1 / 2) * (1 - 0))) = 1 by
+      norm_num, Real.one_rpow]
+  have hsqrt4 : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (4 : ℝ)) t = 4 := by
+    intro t
+    unfold cons RamseyConcave.fK
+    show 2 * (4 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 4 - 4 = 4
+    rw [hsqrt4]
+    norm_num
+  have hU' : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0 (fun _ : ℕ => (4 : ℝ)) t)) atTop
+      (𝓝 (Real.log 4 * (1 - 1 / 2)⁻¹)) := by
+    have hsum := ((hasSum_geometric_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_left
+      (Real.log 4)).tendsto_sum_nat
+    refine hsum.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    rw [hcons t]
+    ring
+  have hle := h (fun _ : ℕ => (4 : ℝ)) (Real.log 4 * (1 - 1 / 2)⁻¹)
+    (fun _ : ℕ => by norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num) hU'
+  have hf : fK (1 / 2) 2 0 1 - 1 = 2 := by
+    unfold RamseyConcave.fK
+    show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 1 = 2
+    rw [Real.one_rpow]
+    norm_num
+  have hinv : (1 - (1 / 2 : ℝ))⁻¹ = 2 := by norm_num
+  rw [hk, hf, hinv] at hle
+  have hlog : Real.log 2 < Real.log 4 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  linarith
+
 end RamseyStationary
 
 #print axioms RamseyStationary.cstar_pos
@@ -95,3 +181,5 @@ end RamseyStationary
 #print axioms RamseyStationary.stay_tvc
 #print axioms RamseyStationary.stay_value
 #print axioms RamseyStationary.stay_optimal
+#print axioms RamseyStationary.stay_optimal_witness
+#print axioms RamseyStationary.stay_optimal_NEGATIVE

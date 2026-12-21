@@ -83,7 +83,7 @@ stationary split on the simplex equals it. -/
 theorem unique_witness :
     ∀ s' : Fin 2 → ℝ, Simplex s' → stepK 1 0 ![5 / 8, 1 / 4] s' = s' →
       s' = ![2 / 3, 1 / 3] := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < ![(5 : ℝ) / 8, 1 / 4] i := fun i => by
     fin_cases i <;> norm_num
   have hs : Simplex ![2 / 3, 1 / 3] :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
@@ -91,7 +91,7 @@ theorem unique_witness :
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
   intro s' hs' hf'
-  exact unique 1 0 ![5 / 8, 1 / 4] s' ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
+  exact unique 1 0 ![(5 : ℝ) / 8, 1 / 4] s' ![(2 : ℝ) / 3, 1 / 3] (by norm_num) (by norm_num)
     (by norm_num) hκ hs' hs hf' hfix
 
 /-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`). At the same

@@ -1,6 +1,6 @@
 # Stage 1017: IntegratedWelfare (welfare and distribution in the integrated economy)
 
-File: [`formal/IntegratedWelfare.lean`](../../formal/IntegratedWelfare.lean) (20 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverUnequal`, `ManySaverBounds`, `GoldenCompare`, `RamseyDecentral`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IntegratedWelfare.lean`](../../formal/IntegratedWelfare.lean) (22 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverUnequal`, `ManySaverBounds`, `GoldenCompare`, `RamseyDecentral`). Result: **PARTIAL** (label as in the formal header). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Setting of Stage 1015: a stationary equilibrium `(K, L, w, r, γ, ℓ, x)` of the integrated
 economy with constant saving share `s`, `0 < δ < 1`, fractions `κ_i > 0`, `0 ≤ λ < 1`. Write
@@ -43,6 +43,15 @@ the many-saver map at `γ* = δ / (1 - δ)`, so the distribution results of Stag
 Status: **PARTIAL.** The distribution and income results are **PROVED** for the stationary
 equilibrium of Stage 1015. The welfare results are **PROVED** only in the representative,
 per-worker economy at `s = s*`.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_unequal`: `unequal` applied by name at two household types (`μ = 1`, `m = 0`,
+  `φ = 1`) with saving fractions `κ = (1, 2)`, `A = 1`, `α = s = δ = lam = 1 / 2`, to the
+  stationary state from Stage 1015's `exists_unique`; some share is above `1 / 2` and some below.
+* `unequal_NEGATIVE_dropping_hij`: same model with equal fractions `κ = (1, 1)`, dropping the
+  named hypothesis `hij` (`κ i < κ j`); a stationary state still exists, but by `uniform` every
+  stationary share equals `1 / 2`, so the conclusion of `unequal` fails.
 
 ## Not claimed
 

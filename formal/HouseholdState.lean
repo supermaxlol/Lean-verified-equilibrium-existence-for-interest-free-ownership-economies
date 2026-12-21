@@ -263,6 +263,51 @@ theorem income_exhaust (α A L : ℝ) (E : Economy I) (hE : E.Valid) (hL : 0 < L
   rw [hd, hs, one_mul, ← FactorPrices.euler A α E.K L hE.K_pos hL]
   ring
 
+/-- Concrete witness applying `income_exhaust` by name: one household type
+holding the whole enterprise (`share = 1`, `wealth = 1`, `mass = 1`,
+`phi = 1`, `beta = 1 / 2`, `kappa = 1 / 2`), capital `K = 1`, at
+`α = 1 / 2`, `A = 1`, `L = 1`. Dividends plus the wage bill equal output. -/
+theorem witness_income_exhaust :
+    ∑ i, dividend (1 / 2) 1 1
+        { hh := fun _ : Fin 1 =>
+            { share := 1, wealth := 1, mass := 1, phi := 1, beta := 1 / 2, kappa := 1 / 2 },
+          K := 1 } i +
+      FactorPrices.wage 1 (1 / 2) 1 1 * 1 = FactorPrices.output 1 (1 / 2) 1 1 :=
+  income_exhaust (1 / 2) 1 1
+    { hh := fun _ : Fin 1 =>
+        { share := 1, wealth := 1, mass := 1, phi := 1, beta := 1 / 2, kappa := 1 / 2 },
+      K := 1 }
+    ⟨fun _ => ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+        by norm_num, by norm_num⟩,
+      by norm_num,
+      ⟨fun _ => by norm_num, by simp [shares]⟩,
+      fun _ => by norm_num⟩
+    (by norm_num)
+
+/-- NEGATIVE: same model with the share doubled to `2` (and wealth `2`, so
+`wealth_eq` and every household bound still hold), dropping the named
+hypothesis `simplex` inside `Economy.Valid`. Dividends are then twice the
+rent bill, so dividends plus the wage bill exceed output by the positive
+rent bill and `income_exhaust` fails. -/
+theorem income_exhaust_NEGATIVE_dropping_simplex :
+    ¬ (∑ i, dividend (1 / 2) 1 1
+        { hh := fun _ : Fin 1 =>
+            { share := 2, wealth := 2, mass := 1, phi := 1, beta := 1 / 2, kappa := 1 / 2 },
+          K := 1 } i +
+      FactorPrices.wage 1 (1 / 2) 1 1 * 1 = FactorPrices.output 1 (1 / 2) 1 1) := by
+  intro h
+  have hr : 0 < FactorPrices.rent 1 (1 / 2) 1 1 :=
+    (FactorPrices.prices_pos 1 (1 / 2) 1 1 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)).2
+  have heuler := FactorPrices.euler 1 (1 / 2) 1 1 (by norm_num) (by norm_num)
+  have hd : ∑ i, dividend (1 / 2) 1 1
+      { hh := fun _ : Fin 1 =>
+          { share := 2, wealth := 2, mass := 1, phi := 1, beta := 1 / 2, kappa := 1 / 2 },
+        K := 1 } i = 2 * FactorPrices.rent 1 (1 / 2) 1 1 := by
+    simp [dividend]
+  rw [hd] at h
+  linarith
+
 end HouseholdState
 
 #print axioms HouseholdState.wealth_sum
@@ -283,3 +328,5 @@ end HouseholdState
 #print axioms HouseholdState.labourSupply_bounds
 #print axioms HouseholdState.labourSupply_lt
 #print axioms HouseholdState.income_exhaust
+#print axioms HouseholdState.witness_income_exhaust
+#print axioms HouseholdState.income_exhaust_NEGATIVE_dropping_simplex

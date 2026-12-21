@@ -1,6 +1,8 @@
 # Stage 991: ManySaverForget (many savers with saving fractions that change over time: paths forget where they started)
 
-File: [`formal/ManySaverForget.lean`](../../formal/ManySaverForget.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+Status: PROVED
+
+File: [`formal/ManySaverForget.lean`](../../formal/ManySaverForget.lean) (10 audited declarations; imports Mathlib, `ManySaverConverge`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stages 984 to 990, except that the saving fractions may change from date to date:
 `κ_t : I → ℝ`, with `0 < κmin ≤ κ_{t,i} ≤ κmax` at every date. There may be no stationary split at
@@ -31,3 +33,16 @@ zero or grow without bound. Saving fractions chosen by households (Stage 992).
 ## Builds on
 
 Stage 988 (`ManySaverConverge`, imported) and Stages 984 to 990.
+
+## Backfill audit
+
+Witness: `forget_witness` applies `forget` by name at two households
+saving `1` at every date, `γ = 1`, `λ = 0`, starting splits `![1, 0]`
+and `![0, 1]`, household `0`: the share gap tends to zero. NEGATIVE:
+`forget_NEGATIVE` drops the named hypothesis `hl1` (`lam < 1`) in the
+same model with `λ = 1`; each path stays at its starting split, the
+gap stays `1`, and the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

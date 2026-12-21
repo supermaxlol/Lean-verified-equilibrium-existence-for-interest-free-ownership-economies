@@ -114,12 +114,12 @@ favourite, which is `1` below `1 / 2` and `0` at or above it. -/
 household with constant favourite `1`. -/
 theorem foreseen_low_witness :
     ∃ τ ∈ Icc (0 : ℝ) 1,
-      cselLow (fun _ : Fin 1 => (0 : ℝ)) (fun _ _ => 1)
-        ((fun _ _ _ => (1 : ℝ)) τ) ((fun _ _ _ => (2 : ℝ)) τ)
-        (fun _ => 1) = τ :=
-  foreseen_low (δ := fun _ : Fin 1 => (0 : ℝ)) (π := fun _ _ => 1)
-    (Y := fun _ _ _ => (1 : ℝ)) (Y' := fun _ _ _ => (2 : ℝ))
-    (w := fun _ => 1) (f := fun _ _ => (1 : ℝ))
+      cselLow (fun _ : Fin 1 => (0 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        ((fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) τ) ((fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) τ)
+        (fun _ : Fin 1 => (1 : ℝ)) = τ :=
+  foreseen_low (δ := fun _ : Fin 1 => (0 : ℝ)) (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (Y := fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (Y' := fun (_ : ℝ) (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+    (w := fun _ : Fin 1 => (1 : ℝ)) (f := fun (_ : Fin 1) (_ : ℝ) => (1 : ℝ))
     (fun _ => by norm_num) (fun _ _ => zero_le_one)
     (fun _ _ _ => one_pos) (fun _ _ _ => by norm_num)
     (fun _ _ => ⟨0, one_pos, by norm_num⟩)
@@ -137,89 +137,89 @@ hypotheses of `foreseen_low` except `hf` are retained, `hf` is
 dropped, and no foreseen rate exists. -/
 theorem foreseen_low_hf_drop_NEGATIVE :
     (∀ k : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) k) ∧
-    (∀ k : Fin 1, ∀ s : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) k s) ∧
-    (∀ τ, ∀ k : Fin 1, ∀ s : Fin 1,
-      0 < (fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s) ∧
-    (∀ τ, ∀ k : Fin 1, ∀ s : Fin 1,
-      0 < (fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s) ∧
-    (∀ τ, ∀ k : Fin 1, ∃ s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) k s ∧
-      (fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s ≠
-        (fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s) ∧
+    (∀ k : Fin 1, ∀ s : Fin 1, 0 ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s) ∧
+    (∀ τ : ℝ, ∀ k : Fin 1, ∀ s : Fin 1,
+      0 < (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s) ∧
+    (∀ τ : ℝ, ∀ k : Fin 1, ∀ s : Fin 1,
+      0 < (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s) ∧
+    (∀ τ : ℝ, ∀ k : Fin 1, ∃ s : Fin 1, 0 < (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s ∧
+      (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s ≠
+        (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s) ∧
     (∀ k : Fin 1, 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) k) ∧
     (0 : ℝ) < ∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k ∧
     (∀ k : Fin 1, ∀ τ ∈ Icc (0 : ℝ) 1,
-      (fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k τ ∈ Icc (0 : ℝ) 1) ∧
+      (fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k τ ∈ Icc (0 : ℝ) 1) ∧
     (∀ τ ∈ Icc (0 : ℝ) 1, ∀ k : Fin 1, ∀ a ∈ Icc (0 : ℝ) 1,
       CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
-          ((fun _ _ => (1 : ℝ)) k)
-          ((fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
-          ((fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k) a ≤
+          ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k) a ≤
         CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
-          ((fun _ _ => (1 : ℝ)) k)
-          ((fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
-          ((fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k)
-          ((fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k τ)) ∧
+          ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k)
+          ((fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k τ)) ∧
     ¬ (∀ k : Fin 1, ContinuousOn
-        ((fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k) (Icc (0 : ℝ) 1)) ∧
+        ((fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k) (Icc (0 : ℝ) 1)) ∧
     ¬ ∃ τ ∈ Icc (0 : ℝ) 1,
-      cselLow (fun _ : Fin 1 => (0 : ℝ)) (fun _ _ => 1)
-        ((fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ)
-        ((fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ)
-        (fun _ => 1) = τ := by
+      cselLow (fun _ : Fin 1 => (0 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ)
+        ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ)
+        (fun _ : Fin 1 => (1 : ℝ)) = τ := by
   have hδ : ∀ k : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) k :=
     fun _ => by norm_num
-  have hπ : ∀ k : Fin 1, ∀ s : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) k s :=
+  have hπ : ∀ k : Fin 1, ∀ s : Fin 1, 0 ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s :=
     fun _ _ => zero_le_one
-  have hY : ∀ τ, ∀ k : Fin 1, ∀ s : Fin 1,
-      0 < (fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s :=
+  have hY : ∀ τ : ℝ, ∀ k : Fin 1, ∀ s : Fin 1,
+      0 < (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s :=
     fun τ _ _ => by
       show 0 < if τ < 1 / 2 then (1 : ℝ) else 2
       by_cases h : τ < 1 / 2
-      · rw [if_pos h]; norm_num
-      · rw [if_neg h]; norm_num
-  have hY' : ∀ τ, ∀ k : Fin 1, ∀ s : Fin 1,
-      0 < (fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s :=
+      · rw [ite_eq_left h]; norm_num
+      · rw [ite_eq_right h]; norm_num
+  have hY' : ∀ τ : ℝ, ∀ k : Fin 1, ∀ s : Fin 1,
+      0 < (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s :=
     fun τ _ _ => by
       show 0 < if τ < 1 / 2 then (2 : ℝ) else 1
       by_cases h : τ < 1 / 2
-      · rw [if_pos h]; norm_num
-      · rw [if_neg h]; norm_num
-  have hdiff : ∀ τ, ∀ k : Fin 1, ∃ s : Fin 1,
-      0 < (fun _ _ => (1 : ℝ)) k s ∧
-      (fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s ≠
-        (fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s :=
+      · rw [ite_eq_left h]; norm_num
+      · rw [ite_eq_right h]; norm_num
+  have hdiff : ∀ τ : ℝ, ∀ k : Fin 1, ∃ s : Fin 1,
+      0 < (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k s ∧
+      (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k s ≠
+        (fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k s :=
     fun τ _ => ⟨0, one_pos, by
       by_cases h : τ < 1 / 2
-      · simp only [if_pos h]; norm_num
-      · simp only [if_neg h]; norm_num⟩
+      · simp only [ite_eq_left h]; norm_num
+      · simp only [ite_eq_right h]; norm_num⟩
   have hw : ∀ k : Fin 1, 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) k :=
     fun _ => zero_le_one
   have hW : (0 : ℝ) < ∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k := by simp
   have hI : ∀ k : Fin 1, ∀ τ ∈ Icc (0 : ℝ) 1,
-      (fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k τ ∈ Icc (0 : ℝ) 1 :=
+      (fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k τ ∈ Icc (0 : ℝ) 1 :=
     fun _ τ _ => by
       by_cases h : τ < 1 / 2
-      · simp only [if_pos h]; exact ⟨by norm_num, by norm_num⟩
-      · simp only [if_neg h]; exact ⟨le_rfl, by norm_num⟩
+      · simp only [ite_eq_left h]; exact ⟨by norm_num, by norm_num⟩
+      · simp only [ite_eq_right h]; exact ⟨le_rfl, by norm_num⟩
   have hpk : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ k : Fin 1, ∀ a ∈ Icc (0 : ℝ) 1,
       CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
-          ((fun _ _ => (1 : ℝ)) k)
-          ((fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
-          ((fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k) a ≤
+          ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k) a ≤
         CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
-          ((fun _ _ => (1 : ℝ)) k)
-          ((fun τ _ _ => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
-          ((fun τ _ _ => if τ < 1 / 2 then (2 : ℝ) else 1) τ k)
-          ((fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k τ) :=
+          ((fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (1 : ℝ) else 2) τ k)
+          ((fun (τ : ℝ) (_ : Fin 1) (_ : Fin 1) => if τ < 1 / 2 then (2 : ℝ) else 1) τ k)
+          ((fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k τ) :=
     fun τ _ _ a ha => by
       by_cases h : τ < 1 / 2
       · unfold CombinedCycle.VC
         simp only [Fin.sum_univ_one, one_mul, CombinedCycle.ut_zero,
-          PoolVote.after, if_pos h]
+          PoolVote.after, ite_eq_left h]
         exact Real.log_le_log (by linarith [ha.1]) (by linarith [ha.2])
       · unfold CombinedCycle.VC
         simp only [Fin.sum_univ_one, one_mul, CombinedCycle.ut_zero,
-          PoolVote.after, if_neg h]
+          PoolVote.after, ite_eq_right h]
         exact Real.log_le_log (by linarith [ha.1, ha.2])
           (by linarith [ha.1])
   refine ⟨hδ, hπ, hY, hY', hdiff, hw, hW, hI, hpk, ?_, ?_⟩
@@ -228,27 +228,27 @@ theorem foreseen_low_hf_drop_NEGATIVE :
     have hIV := intermediate_value_Icc' (show (0 : ℝ) ≤ 1 by norm_num) hc
     obtain ⟨τ, -, hfτ⟩ := hIV
       (show (1 / 2 : ℝ) ∈ Icc
-          ((fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) 0 1)
-          ((fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) 0 0) from
+          ((fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) 0 1)
+          ((fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) 0 0) from
         ⟨by
           show (if (1 : ℝ) < 1 / 2 then (1 : ℝ) else 0) ≤ 1 / 2
-          rw [if_neg (by norm_num)]; norm_num,
+          rw [ite_eq_right (by norm_num)]; norm_num,
          by
           show (1 / 2 : ℝ) ≤ if (0 : ℝ) < 1 / 2 then (1 : ℝ) else 0
-          rw [if_pos (by norm_num)]; norm_num⟩)
+          rw [ite_eq_left (by norm_num)]; norm_num⟩)
     by_cases h : τ < 1 / 2
-    · simp only [if_pos h] at hfτ; norm_num at hfτ
-    · simp only [if_neg h] at hfτ; norm_num at hfτ
+    · simp only [ite_eq_left h] at hfτ; norm_num at hfτ
+    · simp only [ite_eq_right h] at hfτ; norm_num at hfτ
   · rintro ⟨τ, hτ, hfix⟩
     have hcsel := cselLow_eq hδ hπ (hY τ) (hY' τ) (hdiff τ) hw hW
       (fun k => hI k τ hτ) (hpk τ hτ)
     rw [hcsel] at hfix
     obtain ⟨i, hi⟩ := lmed_mem hw hW
-      (fun k => (fun _ τ => if τ < 1 / 2 then (1 : ℝ) else 0) k τ)
+      (fun k => (fun (_ : Fin 1) (τ : ℝ) => if τ < 1 / 2 then (1 : ℝ) else 0) k τ)
     rw [hi] at hfix
     by_cases h : τ < 1 / 2
-    · simp only [if_pos h] at hfix; linarith
-    · simp only [if_neg h] at hfix; linarith
+    · simp only [ite_eq_left h] at hfix; linarith
+    · simp only [ite_eq_right h] at hfix; linarith
 
 end TieRule
 

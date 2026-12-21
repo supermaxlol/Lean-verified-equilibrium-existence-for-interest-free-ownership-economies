@@ -193,26 +193,29 @@ the unit setup with outside share, depreciation and retention
 `1 / 2`. -/
 theorem cpath_exists_unique_witness :
     ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-        ∀ t, CStep (fun _ => unitSetup)
+      (Pa 0 = (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+          St (Fin 1) (Fin 1)) ∧
+        ∀ t, CStep (fun _ : Fin 1 → ℝ => unitSetup)
           (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))
           (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
-          (fun _ => 1 / 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+          (fun _ : Fin 1 => (1 / 2 : ℝ)) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-          ∀ t, CStep (fun _ => unitSetup)
+        (Qa 0 = (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+            St (Fin 1) (Fin 1)) ∧
+          ∀ t, CStep (fun _ : Fin 1 → ℝ => unitSetup)
             (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))
             (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
-            (fun _ => 1 / 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+            (fun _ : Fin 1 => (1 / 2 : ℝ)) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa :=
-  cpath_exists_unique (P := fun _ => unitSetup)
+  cpath_exists_unique (P := fun _ : Fin 1 → ℝ => unitSetup)
     (oc := fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))
     (ω := fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
-    (d := fun _ => 1 / 2) (lam := 1 / 2)
-    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1, 1))
+    (d := fun _ : Fin 1 => (1 / 2 : ℝ)) (lam := 1 / 2)
+    (p0 := (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+      St (Fin 1) (Fin 1)))
     (fun _ => by norm_num) (by norm_num) (by norm_num)
-    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩ (fun _ => 0)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩ (fun _ : ℕ => (0 : Fin 1))
 
 /-- NEGATIVE: the same unit setup, operating cost, outside
 share, retention, initial state and states with depreciation
@@ -221,21 +224,24 @@ hypothesis `hd1` is dropped, and the conclusion fails: any first
 step gives next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
 theorem cpath_exists_unique_hd1_drop_NEGATIVE :
     (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
-    Ok ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
+    Ok (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+      St (Fin 1) (Fin 1)) ∧
     ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → St (Fin 1) (Fin 1),
-      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-        ∀ t, CStep (fun _ => unitSetup)
+      (Pa 0 = (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+          St (Fin 1) (Fin 1)) ∧
+        ∀ t, CStep (fun _ : Fin 1 → ℝ => unitSetup)
           (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))
           (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
-          (fun _ => 2) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+          (fun _ : Fin 1 => (2 : ℝ)) (1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
       (∀ t, Ok (Pa t)) ∧
       ∀ Qa : ℕ → St (Fin 1) (Fin 1),
-        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1, 1) ∧
-          ∀ t, CStep (fun _ => unitSetup)
+        (Qa 0 = (((fun _ : Fin 1 => (1 : ℝ)), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), 1) :
+            St (Fin 1) (Fin 1)) ∧
+          ∀ t, CStep (fun _ : Fin 1 → ℝ => unitSetup)
             (fun (_ : Fin 1 → ℝ) (_ : Fin 1) (_ : Fin 1) => (0 : ℝ))
             (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
-            (fun _ => 2) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
+            (fun _ : Fin 1 => (2 : ℝ)) (1 / 2) (Qa t) 0 (Qa (t + 1))) →
         Qa = Pa := by
   refine ⟨by norm_num, by norm_num,
     ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one⟩,
@@ -246,11 +252,12 @@ theorem cpath_exists_unique_hd1_drop_NEGATIVE :
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hstep.2 0
   have hm0 := hm 0 0
-  dsimp only at hm0
+  change (Pa (0 + 1)).2.1 0 0 = (1 - 2) * ((Pa 0).2.1 0 0 + u 0 0) at hm0
   have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
-  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := (hadm (0 + 1)).2.1 0 0
+  obtain ⟨-, hhold1, -⟩ := hadm (0 + 1)
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := hhold1 0 0
   linarith
 
 end OutsideClaims
