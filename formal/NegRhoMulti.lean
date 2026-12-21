@@ -97,9 +97,64 @@ theorem greatest_saving {ρ : ℝ} (hρ : ρ < 0) {γ W : H → ℝ} {m : ℝ �
   EffortSelect.greatest_fix (sum_nonneg fun h _ => hW h) (fun _ hx => agg_maps hγ hW hpos hx)
     (fun _ hx _ hy hxy => agg_mono hρ hγ hW hpos hanti hx hy hxy)
 
+/-- Witness: the two-fixed-point example itself (`ρ = -1`, one household,
+`γ = 1`, `W = 2`, return `mE`, positive by `mE_pos` and falling by
+`mE_anti`) has both a least and a greatest saving fixed point in
+`[0, ∑ h, W h]`, by `least_saving` and `greatest_saving`: monotonicity
+gives canonical selection even though `two_fix` shows uniqueness fails. -/
+theorem least_greatest_witness :
+    (∃ S ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)),
+      agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)) mE S = S ∧
+        ∀ S' ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)),
+          agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)) mE S' = S' →
+            S ≤ S') ∧
+    (∃ S ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)),
+      agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)) mE S = S ∧
+        ∀ S' ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)),
+          agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)) mE S' = S' →
+            S' ≤ S) := by
+  have hpos : ∀ x ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)), 0 < mE x :=
+    fun x _ => mE_pos x
+  have hanti : ∀ x ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)),
+      ∀ y ∈ Icc 0 (∑ _ : Unit, (2 : ℝ)), x ≤ y → mE y ≤ mE x :=
+    fun x hx y _ hxy => mE_anti hx.1 hxy
+  exact ⟨least_saving (H := Unit) (ρ := -1) (γ := fun _ : Unit => (1 : ℝ))
+      (W := fun _ : Unit => (2 : ℝ)) (m := mE) (by norm_num)
+      (fun _ => one_pos) (fun _ => by norm_num) hpos hanti,
+    greatest_saving (H := Unit) (ρ := -1) (γ := fun _ : Unit => (1 : ℝ))
+      (W := fun _ : Unit => (2 : ℝ)) (m := mE) (by norm_num)
+      (fun _ => one_pos) (fun _ => by norm_num) hpos hanti⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hanti` (the return falls with
+saving) in `agg_mono`, in the same one-household model (`ρ = -1`, `γ = 1`,
+`W = 2`). With the rising return `m S = ((3 - S) ^ (2 : ℝ))⁻¹`, positive
+on `[0, 2]`, aggregate saving falls from `3 / 2` at `S = 0` to `1` at
+`S = 2`, so the monotonicity conclusion fails. -/
+theorem agg_not_mono_without_falling_return_NEGATIVE :
+    ¬ agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+        (fun S : ℝ => ((3 - S) ^ (2 : ℝ))⁻¹) 0 ≤
+      agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+        (fun S : ℝ => ((3 - S) ^ (2 : ℝ))⁻¹) 2 := by
+  have h0 : agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+      (fun S : ℝ => ((3 - S) ^ (2 : ℝ))⁻¹) 0 = 3 / 2 := by
+    unfold agg sr
+    rw [Fintype.sum_unique]
+    simp only [kap_k (show (0 : ℝ) < 3 - 0 by norm_num)]
+    norm_num
+  have h2 : agg (-1) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+      (fun S : ℝ => ((3 - S) ^ (2 : ℝ))⁻¹) 2 = 1 := by
+    unfold agg sr
+    rw [Fintype.sum_unique]
+    simp only [kap_k (show (0 : ℝ) < 3 - 2 by norm_num)]
+    norm_num
+  rw [h0, h2]
+  norm_num
+
 end NegRhoMulti
 
 end
 
 #print axioms NegRhoMulti.two_fix
 #print axioms NegRhoMulti.least_saving
+#print axioms NegRhoMulti.least_greatest_witness
+#print axioms NegRhoMulti.agg_not_mono_without_falling_return_NEGATIVE

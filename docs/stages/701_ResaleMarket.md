@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/ResaleMarket.lean`](../../formal/ResaleMarket.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/ResaleMarket.lean`](../../formal/ResaleMarket.lean). Axiom audits: 4 qualified `#print axioms` (`ResaleMarket.resale_eq`, `ResaleMarket.seller_neutral`, `ResaleMarket.resale_eq_witness`, `ResaleMarket.resale_eq_hjk_drop_NEGATIVE`); `evidence/axioms/ResaleMarket.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 A resale market for installed units (678 open item).
 
@@ -28,3 +28,9 @@ Installed units of different productivity: 761 `ProductivityResale` proves `q j 
 the scaled swap leaves wealth and spending unchanged (`seller_neutral_scaled`), for productivity `a > 0` that does not
 depend on the state. State-dependent productivity, and existence with the installed stock as a second traded asset in
 Lean, stay OPEN.
+
+Limits (actual): `resale_eq` assumes every household satisfies `Kelly` at the common prices `hK`, identical payoff columns `hjk : ∀ s, R s j = R s k`, and positive holdings `hj : 0 < u h1 j`, `hk : 0 < u h2 k`; beliefs, payoffs, savings, prices and holdings are supplied. `seller_neutral` assumes `hjk` and equal prices `hq`. Existence with the installed stock as a second traded asset is not proved in Lean. The file header label is PARTIAL and this note already said PARTIAL; no label correction was needed.
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headline `resale_eq`. `resale_eq_witness`: one state, one household, two projects, belief `1`, savings `3`, holdings `1` each, payoff and price `3 / 2` in each column, `Kelly` checked in the proof; `resale_eq` applied by name. `resale_eq_hjk_drop_NEGATIVE`: same belief, savings and holdings with payoffs and prices `2` and `1` (wealth still `3`, so `Kelly` is retained, as are `hj` and `hk`), named hypothesis `hjk` dropped, and the prices differ. The singleton-state model checks non-vacuity of `resale_eq` and the necessity of `hjk`; it does not instantiate `seller_neutral` or any resale-market existence claim.

@@ -78,6 +78,40 @@ theorem band_collapse {r q : ℝ} : (∀ x, gain r q 0 x ≤ 0) ↔ r = q := by
 theorem band_wide {q f : ℝ} (hf : 0 < f) (hq : 0 < q) : (1 - f) * q < q ∧ q - (1 - f) * q = f * q :=
   ⟨by nlinarith, by ring⟩
 
+/-! ## Concrete witness and NEGATIVE for `band_iff`
+
+Price `q = 1` and friction `f = 1 / 2`, so the inaction band
+is `[1 / 2, 1]`. The witness takes marginal value
+`r = 3 / 4` inside the band: `band_iff` applied by name
+gives no gaining trade, and the unit buy and unit sell each
+lose `1 / 4`. The NEGATIVE keeps the same `q` and `f` and
+retains the lower band condition `(1 - f) * q ≤ r`, but
+takes `r = 2`, dropping the named upper band condition
+`r ≤ q`; buying one unit then gains `1`, so the no-gain
+conclusion fails. -/
+
+/-- Non-vacuity witness: `band_iff` applied by name at
+`r = 3 / 4`, `q = 1`, `f = 1 / 2`, inside the band. -/
+theorem band_iff_witness :
+    (∀ x, gain (3 / 4 : ℝ) 1 (1 / 2) x ≤ 0) ∧
+    gain (3 / 4 : ℝ) 1 (1 / 2) 1 = -1 / 4 ∧
+    gain (3 / 4 : ℝ) 1 (1 / 2) (-1) = -1 / 4 := by
+  refine ⟨(band_iff (r := (3 / 4 : ℝ)) (q := 1) (f := 1 / 2)).2
+      ⟨by norm_num, by norm_num⟩,
+    by unfold gain; norm_num, by unfold gain; norm_num⟩
+
+/-- NEGATIVE: the same `q = 1`, `f = 1 / 2` with marginal
+value `r = 2`. The lower band condition is retained, the
+named upper band condition `r ≤ q` is dropped, and a unit
+buy gains, so the no-gain conclusion fails. -/
+theorem band_iff_hupper_drop_NEGATIVE :
+    (1 - 1 / 2 : ℝ) * 1 ≤ 2 ∧ ¬ ((2 : ℝ) ≤ 1) ∧
+    ¬ ∀ x, gain (2 : ℝ) 1 (1 / 2) x ≤ 0 := by
+  refine ⟨by norm_num, by norm_num, fun h => ?_⟩
+  have h1 := h 1
+  unfold gain at h1
+  norm_num at h1
+
 end ResaleFriction
 
 end
@@ -85,3 +119,5 @@ end
 #print axioms ResaleFriction.churn_cost
 #print axioms ResaleFriction.band_iff
 #print axioms ResaleFriction.band_collapse
+#print axioms ResaleFriction.band_iff_witness
+#print axioms ResaleFriction.band_iff_hupper_drop_NEGATIVE

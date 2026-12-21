@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ResaleFriction.lean`](../../formal/ResaleFriction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/ResaleFriction.lean`](../../formal/ResaleFriction.lean). Axiom audits: 5 qualified `#print axioms` (`ResaleFriction.churn_cost`, `ResaleFriction.band_iff`, `ResaleFriction.band_collapse`, `ResaleFriction.band_iff_witness`, `ResaleFriction.band_iff_hupper_drop_NEGATIVE`); `evidence/axioms/ResaleFriction.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 701's open item: resale with frictions (seller receives (1−f) of the price).
 
@@ -23,3 +23,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 716, 717: lemons; resale price outside the band.
 - Nothing in this note stays OPEN.
+
+Limits (actual): `band_iff` is about the linear marginal gain `gain r q f x` for a supplied marginal value `r`, price `q` and friction `f` (the iff itself needs no `0 ≤ f < 1` hypothesis); `churn_cost`/`churn_strict` assume equal payoff columns `hjk` and equal prices `hq`. The general-equilibrium resale price outside the band and lemons are not proved in this file (OPEN as originally written; later stages above notwithstanding). The file header label is PROVED and this note already said PROVED.
+
+## Witness and NEGATIVE
+
+`band_iff_witness`: `q = 1`, `f = 1 / 2`, marginal value `r = 3 / 4` inside the band `[1 / 2, 1]`; `band_iff` applied by name, unit buy and unit sell each lose `1 / 4`. `band_iff_hupper_drop_NEGATIVE`: same `q`, `f` with `r = 2`; the lower band condition `(1 - f) * q ≤ r` is retained, the named upper condition `r ≤ q` is dropped, and a unit buy gains, so the no-gain conclusion fails.
