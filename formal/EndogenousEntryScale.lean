@@ -819,7 +819,7 @@ operating revenue `R = 4`, optimal scale `tstar = 1` and optimal input
 `cstar = 3 / 2`: the optimal plan is feasible and value-maximising, entry is
 strictly positive exactly because `1 * 1 < 4`, and net value, capital called
 and gross return all clear their entry thresholds. -/
-theorem scaleTech_entry_exit_opt_witness :
+theorem scaleTech_entry_exit_opt_values :
     scalePlan false (fun _ : Unit => (1 : ℝ))
         (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2)
       ∈ scaleTech false (fun _ : Unit => (1 : ℝ))
@@ -855,6 +855,38 @@ theorem scaleTech_entry_exit_opt_witness :
   simp only [hf, Finset.univ_unique, Finset.sum_singleton] at h
   norm_num at h ⊢
   exact h
+
+/-- Witness for `scaleTech_entry_exit_opt`, applied by name: one input good, a
+two-date world with first date `false`, input `1`, later output `4`, unit state
+prices and `a = b = T = 1`. The statement lists all seven hypotheses and the full
+conclusion in the headline's own form. Here `R = 4 > a * C = 1`, so the entry
+branch is the live one. `scaleTech_entry_exit_opt_values` gives the numbers. -/
+theorem scaleTech_entry_exit_opt_witness :
+    let kIn : Unit → ℝ := fun _ => 1
+    let qOut : Bool → Unit → ℝ := fun d _ => if d then 4 else 0
+    let p : Bool × Unit → ℝ := fun _ => 1
+    ((∀ g, 0 ≤ kIn g) ∧ (∀ d g, 0 ≤ qOut d g) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      (0 : ℝ) < 1 ∧ (∀ dg, 0 ≤ p dg) ∧ 0 < ∑ g, p (false, g) * kIn g) ∧
+    (
+      let C := ∑ g, p (false, g) * kIn g
+      let R := ∑ d ∈ Finset.univ.filter (· ≠ false), ∑ g, p (d, g) * qOut d g
+      let tstar := min 1 (max 0 ((R - 1 * C) / (1 * C)))
+      let cstar := 1 * tstar + (1 / 2) * tstar ^ 2
+      let ystar := scalePlan false kIn qOut (tstar, cstar)
+      ystar ∈ scaleTech false kIn qOut 1 1 1 ∧
+      (∀ y' ∈ scaleTech false kIn qOut 1 1 1, val p y' ≤ val p ystar) ∧
+      (0 < tstar ↔ 1 * C < R) ∧
+      (R ≤ 1 * C → ystar = 0) ∧
+      (1 * C < R → 0 < val p ystar ∧ 0 < callV (fun d => vd p d ystar) ∧
+        1 < ret (fun d => vd p d ystar))) := by
+  intro kIn qOut p
+  have hk : ∀ g, 0 ≤ kIn g := fun _ => zero_le_one
+  have hq : ∀ d g, 0 ≤ qOut d g := fun d _ => by cases d <;> norm_num [qOut]
+  have hp : ∀ dg, 0 ≤ p dg := fun _ => zero_le_one
+  have hC : 0 < ∑ g, p (false, g) * kIn g := by simp [p, kIn]
+  exact ⟨⟨hk, hq, one_pos, one_pos, one_pos, hp, hC⟩,
+    scaleTech_entry_exit_opt (D := Bool) (G := Unit) false kIn qOut hk hq
+      one_pos one_pos one_pos p hp hC⟩
 
 /-- NEGATIVE (Stage 854): same entry model as the witness (`a = b = C = 1`,
 `R = 4`) with the named hypothesis `hT : 0 < T` dropped by taking `T = -1`:
@@ -899,5 +931,6 @@ end EndogenousEntryScale
 #print axioms EndogenousEntryScale.selective_entry_witness
 #print axioms EndogenousEntryScale.fixed_cost_entry_iff
 #print axioms EndogenousEntryScale.fixed_cost_nonexistence
+#print axioms EndogenousEntryScale.scaleTech_entry_exit_opt_values
 #print axioms EndogenousEntryScale.scaleTech_entry_exit_opt_witness
 #print axioms EndogenousEntryScale.scaleTech_entry_exit_opt_negative_drop_hT

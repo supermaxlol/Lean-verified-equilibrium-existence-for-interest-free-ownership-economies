@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18556,
+  "audited_endpoints": 18558,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -13034,7 +13034,7 @@
       "stage": 806,
       "title": "CONSTITUTION_EQUILIBRIUM",
       "source": "formal/ConstitutionEquilibrium.lean",
-      "source_sha256": "07e6ae5a90ccde647f7e007e329a96036ae66b6ac2216871172a3c1eae0a801c",
+      "source_sha256": "608079c2e1e18a2fc2bfc0fd62d03695b5c2468359802cc4e916c2c3ef4d3484",
       "audit_log": "evidence/axioms/ConstitutionEquilibrium.txt",
       "audit_log_sha256": "9cd8a4915186799c40db180a2f3b7f5d69e4c61299a8c01dd98a17ca3f18d370",
       "audited_declarations": [
@@ -13385,12 +13385,13 @@
       "stage": 823,
       "title": "PRODUCTIVE_CONSTITUTION",
       "source": "formal/ProductiveConstitution.lean",
-      "source_sha256": "e5b5d9d605c8273dd3e51d7669e08ccfc3ada136e9d843d9a1d05abdc0acd840",
+      "source_sha256": "498db03da56db400fd81af385eec0066370598e203d0c55660aa8386a2a94c28",
       "audit_log": "evidence/axioms/ProductiveConstitution.txt",
-      "audit_log_sha256": "ea02ce929c28ce90688c30fac34e26382ed4fc71547fd73a391bc79a9a4ae71e",
+      "audit_log_sha256": "d686e858637c04891d33191e3ddd6432a236f3c7ff6474675f082e37714824e5",
       "audited_declarations": [
         "ProductiveConstitution.consistent_E",
         "ProductiveConstitution.constitution_from_primitives",
+        "ProductiveConstitution.constitution_from_primitives_applied",
         "ProductiveConstitution.constitution_from_primitives_witness",
         "ProductiveConstitution.constitution_from_primitives_NEGATIVE"
       ],
@@ -14005,9 +14006,9 @@
       "stage": 854,
       "title": "ENDOGENOUS_ENTRY_SCALE",
       "source": "formal/EndogenousEntryScale.lean",
-      "source_sha256": "9072546184cd716cddbeb5bcdc9e6fea22e0760fcdf87ac235cd28bf978257ad",
+      "source_sha256": "507148c8bd54c87f67c204c406fef7b1adc48cee8f57d8661e376cee4ed34685",
       "audit_log": "evidence/axioms/EndogenousEntryScale.txt",
-      "audit_log_sha256": "bba9e09e685102e9b43048a25a3cea4f933a026eb57c05ec2aa8e9396976db62",
+      "audit_log_sha256": "77fe933c12335c1aff4c22572ce6b44f2bce2bbe06dfaae14f9a920794fe9e76",
       "audited_declarations": [
         "EndogenousEntryScale.scaleTech_compact",
         "EndogenousEntryScale.scaleTech_convex",
@@ -14017,6 +14018,7 @@
         "EndogenousEntryScale.selective_entry_witness",
         "EndogenousEntryScale.fixed_cost_entry_iff",
         "EndogenousEntryScale.fixed_cost_nonexistence",
+        "EndogenousEntryScale.scaleTech_entry_exit_opt_values",
         "EndogenousEntryScale.scaleTech_entry_exit_opt_witness",
         "EndogenousEntryScale.scaleTech_entry_exit_opt_negative_drop_hT"
       ],
@@ -18257,7 +18259,7 @@
       "stage": 1061,
       "title": "EVENT_HISTORY",
       "source": "formal/EventHistory.lean",
-      "source_sha256": "b7af874e319c1fc5ecabfe383513e14f3f05afcea87fc86d8b8c25acabd229e1",
+      "source_sha256": "af2852b962195e0e705cb17df603823d571c7cf8bf58cc8082255dc753cbaa3d",
       "audit_log": "evidence/axioms/EventHistory.txt",
       "audit_log_sha256": "1aaa12f403415d2e291225862aba19b2e5ad2d0f69aec6883119823fcec58158",
       "audited_declarations": [
@@ -18636,7 +18638,7 @@
       "stage": 1046,
       "title": "STOCHASTIC_EXISTENCE",
       "source": "formal/StochasticExistence.lean",
-      "source_sha256": "b7c6c23c12ab5d9741f107d12cef4444f4ded3be52c0226653fd585dc8e6bc92",
+      "source_sha256": "61bdd1300e4930d0c6f3572137dfb7f2ded8e5f5130184ecc35efb81c5a6dc96",
       "audit_log": "evidence/axioms/StochasticExistence.txt",
       "audit_log_sha256": "bc1c438349b7da9410a9266d9ade1629f0bdcfcf70529495bfe9e81ff434bfe9",
       "audited_declarations": [
@@ -22634,7 +22636,7 @@
       "stage": 1231,
       "title": "DYNAMIC_OWNERSHIP_VOTE_CAPS",
       "source": "formal/DynamicOwnershipVoteCaps.lean",
-      "source_sha256": "f895461ee8a6956d869d6a35fe3f0d794c54e00efdc59a9f79b28e99332232e9",
+      "source_sha256": "701a03685adcd92b4cf7869dcd6d25d38cb3c452426c9849c3b45227f15e4855",
       "audit_log": "evidence/axioms/DynamicOwnershipVoteCaps.txt",
       "audit_log_sha256": "cf090cb4b153898e059a4f3f6690a4e58b3ec2eb1567b9094f6695cb82721c49",
       "audited_declarations": [

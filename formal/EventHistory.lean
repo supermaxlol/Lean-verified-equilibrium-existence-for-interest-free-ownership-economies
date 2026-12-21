@@ -130,15 +130,18 @@ theorem wf_general {h : List (Event K)} (hid : (h.map Event.id).Nodup)
     fun _ he => find_id ⟨hid, ht⟩ he⟩
 
 /-- Witness for `wf_general`: a two-event history with identifiers `1` and `2` at dates `0`
-and `1` meets both hypotheses, and the general form is applied. -/
+and `1`. The statement lists both hypotheses (distinct identifiers, nondecreasing dates) and
+the full conclusion, which is obtained by applying the general form. -/
 theorem wf_general_witness :
+    (([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)).map Event.id).Nodup ∧
+    ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)).Pairwise (fun a b => a.time ≤ b.time) ∧
     WF ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)) ∧
       (∀ a ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)),
         ∀ b ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)), a.id = b.id → a = b) ∧
       ∀ e ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)),
         ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)).find?
           (fun a => decide (a.id = e.id)) = some e :=
-  wf_general (by decide) (by simp)
+  ⟨by decide, by simp, wf_general (by decide) (by simp)⟩
 
 /-- NEGATIVE for `wf_general`: drop `hid` (distinct identifiers) and keep `ht`. The history
 recording identifier `1` at dates `0` and `1` has nondecreasing dates, yet the two events share

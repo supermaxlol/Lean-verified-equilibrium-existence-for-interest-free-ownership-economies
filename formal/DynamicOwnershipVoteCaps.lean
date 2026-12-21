@@ -954,8 +954,12 @@ theorem patience_capture_breaks_cap [Nonempty I]
 
 /-- Backfill witness (non-vacuity): `splitting_evades_cap` applied by
 name to shares `![3 / 5, 1 / 5, 1 / 5]`, holder `0`, cap `3 / 20`,
-split over `4` identities. Stage label unchanged: PARTIAL. -/
+split over `4` identities. The statement lists the three hypotheses
+(`0 < κ`, `κ < x i`, `0 < n`) and the full conclusion. Stage label
+unchanged: PARTIAL. -/
 theorem splitting_evades_cap_witness :
+    (0 : ℝ) < 3 / 20 ∧ (3 / 20 : ℝ) < (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3) ∧
+    0 < (4 : ℕ) ∧
     (∑ j : Fin 4,
         min (splitHolding (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
           (0 : Fin 3) 4 j) (3 / 20 : ℝ)
@@ -979,10 +983,10 @@ theorem splitting_evades_cap_witness :
     cappedWeights (I := Fin 3) (3 / 20 : ℝ)
         (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
       = (3 / 20 : ℝ) :=
-  splitting_evades_cap (I := Fin 3)
+  ⟨by norm_num, by norm_num, by norm_num, splitting_evades_cap (I := Fin 3)
     (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
     (κ := (3 / 20 : ℝ))
-    (by norm_num) (by norm_num) (4 : ℕ) (by norm_num)
+    (by norm_num) (by norm_num) (4 : ℕ) (by norm_num)⟩
 
 /-- Backfill NEGATIVE: `splitting_evades_cap` with its named
 hypothesis `hx : κ < x i` dropped (`hκ : 0 < κ` retained). At cap
