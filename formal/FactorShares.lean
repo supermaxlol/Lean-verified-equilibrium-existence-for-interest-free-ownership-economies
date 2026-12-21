@@ -93,18 +93,18 @@ theorem witness_holder_share :
   holder_share (1 / 2) 1 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
 
-/-- Backfill NEGATIVE (Stage 928): dropping the named hypothesis `hα1`
-(`α < 1`, assumed in `holder_ratio`) breaks the positivity of the other
-households' share: at `α = 2` (same `A = 1`, `b = 1 / 2`, `n = 2` as the
-witness) `other_share` gives the share `(1 - 2) / 2 = -1 / 2`. The share
-identities themselves hold without `hα1`; what fails is that the shares
-are shares of output. -/
+/-- Backfill NEGATIVE (Stage 928): drop the named hypothesis `hA`
+(`0 < A`) of `other_share` and keep `hα`, `hb`, `hb1` and `hn`. At
+`α = 1 / 2`, `A = 0`, `b = 1 / 2`, `n = 2` output is zero, so the
+ratio is `0` while the claimed share is `(1 - 1 / 2) / 2 = 1 / 4`.
+The share identity needs positive productivity. -/
 theorem other_share_NEGATIVE :
-    ¬ (0 ≤ (wage 2 1 (kstar 2 1 (1 / 2)) / 2) /
-        (1 * kstar 2 1 (1 / 2) ^ (2 : ℝ))) := by
-  rw [other_share 2 1 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num)]
-  norm_num
+    ¬ ∀ α A b n : ℝ, 0 < α → 0 < b → b < 1 → 0 < n →
+      (wage α A (kstar α A b) / n) / (A * kstar α A b ^ α) = (1 - α) / n := by
+  intro h
+  have h1 := h (1 / 2) 0 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+  norm_num at h1
 
 end FactorShares
 

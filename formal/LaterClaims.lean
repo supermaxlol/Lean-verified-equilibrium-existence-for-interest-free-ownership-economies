@@ -206,7 +206,7 @@ theorem later_forward [Nonempty Hh] {I S : Type*} [Fintype I] [Fintype S]
 (`p' = p + 1`), the certificate is state-independent and always true, and the
 invariant set is `Set.univ`; the gated state at date `2` is continuous in the
 initial state and stays in `Set.univ`. The assembly headline `later_forward`
-(v) is not instantiated here. -/
+(v) is applied in `witness_799_headline`. -/
 theorem witness_799 :
     ContinuousOn
         (fun p0 : ℝ => GatedPath.gpath
@@ -320,7 +320,124 @@ theorem negative_799_drop_hT :
   rw [h0] at hlim
   norm_num at hlim
 
+/-- Rules for the 799 headline witness: those of `witnessRules792` with full depreciation,
+so carried capacity is `0` whatever the date equilibrium is. -/
+def witnessRules799 : Rules (Fin 1) (Fin 1) (Fin 1) (Fin 1) :=
+  { witnessRules792 with dS := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ) }
+
+theorem witnessRules799_ok : Ok witnessRules799 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    intros <;> norm_num [witnessRules799, witnessRules792, witnessRules]
+
+/-- The next state, in closed form. -/
+def next799 (p : FSt (Fin 1) (Fin 1)) : FSt (Fin 1) (Fin 1) :=
+  ((fun _ => 1 + p.2 / 2, fun _ => 0, p.1.2.2), p.2 / 2)
+
+/-- With the zero dividend rule and full depreciation the date map has a closed form,
+whatever the date equilibrium is. -/
+theorem gnext_799 (p : FSt (Fin 1) (Fin 1)) (hp : FOk p) (a b : Fin 1) :
+    GatedPath.gnext (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+        (fun _ _ _ => rsetup792) witnessRules799 (fun _ _ _ => (0 : ℝ))) p a b = next799 p := by
+  have hs := GatedPath.gnext_spec (rstep_exists (g := fun _ _ _ => (0 : ℝ))
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup792) witnessRules799_ok hp a b)
+  obtain ⟨x, -, heq⟩ := hs
+  rw [heq]
+  refine Prod.ext (Prod.ext ?_ (Prod.ext ?_ ?_)) ?_
+  · funext h
+    unfold FundedCycle.nS FundedCycle.res FundedCycle.cl FundedCycle.pay FundedCycle.yF
+    simp [next799, witnessRules799, witnessRules792, witnessRules]
+    ring
+  · funext j
+    unfold ReserveMaster.carry FailureLoop.Dd
+    simp [next799, witnessRules799, witnessRules792, witnessRules]
+  · funext j
+    unfold EffortLearning.upd
+    simp [next799, witnessRules799, witnessRules792, witnessRules]
+  · unfold FundedCycle.nB FundedCycle.cl FundedCycle.pay FundedReturn.div
+    simp [next799, witnessRules799, witnessRules792, witnessRules]
+    ring
+
+
+/-- Plan for the 799 witness: capacity `1`, each cost `1 / 10` (floor price `3 / 10`). -/
+def plan799 : VoluntaryPrimaryMarket.Plan :=
+  ⟨(1 : ℕ), (1 / 10 : ℝ), (1 / 10 : ℝ), (1 / 10 : ℝ), by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num⟩
+
+/-- One buyer with cash `10`, unit CRRA curvatures, income, weight and output `1`. -/
+def economy799 : PrimaryCRRAFormation.Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(10 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+open PrimaryCRRA VoluntaryPrimaryMarket PrimaryCRRAFormation ForwardFormation in
+/-- Formation admits every continuation value: at the floor price the buyer's
+first-order score at one unit is positive whatever non-negative continuation is added to
+output, so demand exceeds the one unit supplied. -/
+theorem admits_799 (M : ℝ) : FormationAdmits plan799 economy799 M := by
+  intro V _
+  have hq : (0 : ℝ) < floorPrice plan799 := by norm_num [floorPrice, supply, plan799]
+  have hv := vclip_nonneg M V 0
+  have h := positive_score_below ((lift economy799 M V).buyers 0) (x := 1) hq ?_ ?_
+  · simp only [PrimaryCRRAFormation.aggregate, Finset.univ_unique, Finset.sum_singleton]
+    norm_num [supply, plan799]
+    exact h.le
+  · refine ⟨by norm_num, ?_⟩
+    norm_num [current, lift, liftU, economy799, floorPrice, supply, plan799]
+  · simp only [score, marginal, current, future, lift, liftU, economy799, floorPrice, supply,
+      plan799, Finset.univ_unique, Finset.sum_singleton, Real.rpow_neg_one]
+    set o := vclip M V 0
+    have h1 : (1 : ℝ) / 2 ≤ 1 * (1 + o) * (1 + 1 * (1 + o))⁻¹ := by
+      simp only [one_mul]
+      rw [← div_eq_mul_inv, le_div_iff₀ (by linarith)]
+      linarith
+    norm_num at h1 ⊢
+    linarith
+
+theorem next799_cont : Continuous next799 := by
+  unfold next799
+  fun_prop
+
+open ForwardFormation VoluntaryPrimaryMarket in
+/-- Witness for the headline `later_forward`, applied by name: the funded path of
+`witnessRules799` with the constant unit setup, zero dividend rule and every date
+certified, started at `witnessState` in every state and for every holding, with
+discount `0`, on `plan799` and `economy799`. Every hypothesis is discharged, including the
+continuity of the date map (`gnext_799`) and formation admissibility (`admits_799`), and
+a forward equilibrium exists. -/
+theorem witness_799_headline :
+    ∃ V q a, ForwardFormation.Forward plan799 economy799
+      (witnessRules799.ρ * max 2 (Bbar witnessRules799 1 0 1 1) / supply plan799 / (1 - 0))
+      (ForwardFormation.pv 0 (fun t (a : Fin 1 → ℝ) (s : Fin 1) =>
+        witnessRules799.ρ * (GatedPath.gpath (FundedReturn.RStep
+          (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => rsetup792) witnessRules799
+          (fun _ _ _ => (0 : ℝ))) (fun _ a b => (fun (_ : Fin 1) (_ : Fin 1) => True) a b)
+          ((fun (_ : Fin 1 → ℝ) (_ : Fin 1) => witnessState) a s)
+          ((fun (_ : Fin 1) (_ : ℕ) => (0 : Fin 1)) s)
+          ((fun (_ : Fin 1) (_ : ℕ) => (0 : Fin 1)) s) t).2 / supply plan799)) V q a :=
+  later_forward (r := witnessRules799) (Av := fun _ => (Finset.univ : Finset (Fin 1)))
+    (g := fun _ _ _ => (0 : ℝ)) (Pl := plan799) (E := economy799)
+    (Ib := 1) (gb := 0) (Rb := 1) (Kb := 1) (B0 := 2) (β := 0)
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup792) witnessRules799_ok
+    le_rfl zero_le_one zero_le_one (by norm_num) le_rfl zero_lt_one
+    (fun _ _ _ => le_rfl) (fun _ _ _ => le_rfl)
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules799, witnessRules792])
+    (fun _ _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ _ => by norm_num [rsetup792])
+    (fun _ _ => True)
+    (fun a b => next799_cont.continuousOn.congr (fun p hp => gnext_799 p hp a b))
+    (fun _ _ => witnessState) (fun _ => continuous_const) (fun _ _ => witnessState_fok)
+    (fun _ _ => by norm_num [witnessState]) (fun _ _ => 0) (fun _ _ => 0) (admits_799 _)
+
 #print axioms LaterClaims.witness_799
+#print axioms LaterClaims.witnessRules799_ok
+#print axioms LaterClaims.gnext_799
+#print axioms LaterClaims.admits_799
+#print axioms LaterClaims.next799_cont
+#print axioms LaterClaims.witness_799_headline
 #print axioms LaterClaims.negative_799_drop_hT
 #print axioms LaterClaims.gpath_cont
 #print axioms LaterClaims.fund_upper

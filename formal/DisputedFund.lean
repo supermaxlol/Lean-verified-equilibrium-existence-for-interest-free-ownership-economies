@@ -316,12 +316,20 @@ theorem witness_790 :
     disputed_unpaid rfl⟩
 
 /-- NEGATIVE: same attested claim of `2`, payment `3`, dropping `no_overpay1`'s named
-hypothesis `hπ : π ≤ adm1 c dis` (here `adm1 = 2`). Settlement closes the claim, so the
-conclusion would be `3 ≤ 2`, which is false. -/
+hypothesis `hπ : π ≤ adm1 c dis` (here `adm1 = 2`) and keeping `hc`, `hne` and `hπ0`.
+Settlement closes the claim, so the conclusion would be `3 ≤ 2`, which is false. Stated
+over every claim and every update argument. -/
 theorem negative_790_drop_payment_le_admitted :
-    ¬ ((3 : ℝ) + (upd1 ⟨Cs.attested, (2 : ℝ), true⟩ Option.none False False Option.none
-        (3 : ℝ)).amt ≤ (⟨Cs.attested, (2 : ℝ), true⟩ : Claim).amt) := by
-  norm_num [upd1, settle]
+    ¬ ∀ (c : Claim), COk1 c → c.st ≠ Cs.none → ∀ (f : Option ℝ) (at' dis : Prop)
+      (ru : Option Bool) (π : ℝ), 0 ≤ π →
+      π + (upd1 c f at' dis ru π).amt ≤ c.amt := by
+  intro h
+  have h1 := h ⟨Cs.attested, (2 : ℝ), true⟩
+    ⟨by show (0 : ℝ) ≤ 2; norm_num,
+      fun (_ : Cs.attested ≠ Cs.none) (_ : Cs.attested ≠ Cs.filed) => rfl⟩
+    (by show Cs.attested ≠ Cs.none; decide) Option.none False False Option.none
+    (3 : ℝ) (by norm_num)
+  norm_num [upd1, settle] at h1
 
 #print axioms DisputedFund.witness_790
 #print axioms DisputedFund.negative_790_drop_payment_le_admitted

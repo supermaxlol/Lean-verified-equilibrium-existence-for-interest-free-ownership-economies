@@ -565,12 +565,23 @@ theorem witness1161_symmetric_nash :
 /-- NEGATIVE dropping the named hypothesis `hn`
 (`2 ≤ Fintype.card J`): with one operator the symmetric formula
 gives capacity `0`, whose total is not positive, so it is not Nash,
-although `hM` and `hw` still hold. -/
+although `hM` and `hw` still hold. Stated against the full conclusion
+of `symmetric_nash_exists`, over every operator set and parameter. -/
 theorem negative1161_dropping_hn :
-    (0 : ℝ) < 8 ∧ 0 < 1 + 1 ∧ ¬ 2 ≤ Fintype.card (Fin 1) ∧
-    ¬ InvestNash 8 1 1 (fun _ : Fin 1 => (0 : ℝ)) :=
-  ⟨by norm_num, by norm_num, by norm_num [Fintype.card_fin],
-    fun h => by simpa using h.2.1⟩
+    ¬ ∀ (J : Type) [Fintype J] [DecidableEq J] (M c u : ℝ), 0 < M → 0 < c + u →
+    InvestNash M c u (fun _ : J => M * ((Fintype.card J : ℝ) - 1)
+        / ((Fintype.card J : ℝ) ^ 2 * (c + u))) ∧
+    ∑ _i : J, M * ((Fintype.card J : ℝ) - 1)
+        / ((Fintype.card J : ℝ) ^ 2 * (c + u))
+      = M * ((Fintype.card J : ℝ) - 1) / ((Fintype.card J : ℝ) * (c + u)) ∧
+    M / (M * ((Fintype.card J : ℝ) - 1) / ((Fintype.card J : ℝ) * (c + u)))
+      = (Fintype.card J : ℝ) * (c + u) / ((Fintype.card J : ℝ) - 1) ∧
+    ∀ j : J, investPayoff M c u (fun _ : J => M * ((Fintype.card J : ℝ) - 1)
+        / ((Fintype.card J : ℝ) ^ 2 * (c + u))) j
+      = M / (Fintype.card J : ℝ) ^ 2 := by
+  intro h
+  have h1 := (h (Fin 1) 8 1 1 (by norm_num) (by norm_num)).1.2.1
+  norm_num [Fintype.card_fin] at h1
 
 end OperatorCapacityInvestment
 

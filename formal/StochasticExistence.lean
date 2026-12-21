@@ -89,21 +89,26 @@ theorem efficient_a3_composition {Hh J Sx : Type*} [Fintype Hh] [Fintype J]
     equilibrium_efficient hθ0 hθ hπ hY0 hc hY⟩
 
 /-- Witness for `efficient_a3_composition`: one household, one issue, one state,
-all weights, beliefs, returns and incomes `1`; locally one household and state
-with `θ = π = 1`, output `2` and consumption `2`. Hypotheses checked and the
-composition applied. -/
+all weights, beliefs, returns and incomes `1`; locally two households with equal
+weights `1 / 2`, one state with `π = 1`, output `2`, and the unequal allocation
+`(1 / 2, 3 / 2)`. The statement lists all fourteen hypotheses and the full
+conclusion, obtained by applying the composition. The last conjunct shows the
+efficiency leg is strict here: the unequal allocation is worse than the
+weighted split. -/
 theorem efficient_a3_composition_witness :
+    let θ : Fin 2 → ℝ := fun _ => 1 / 2
+    let c : Fin 1 → Fin 2 → ℝ := fun _ i => if i = 0 then 1 / 2 else 3 / 2
     (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
       (∀ h s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) h s) ∧
       (∀ h : Fin 1, ∑ s : Fin 1, (fun _ _ => (1 : ℝ)) h s = 1) ∧
       (∀ s j : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) s j) ∧
       (∀ j : Fin 1, ∃ s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) s j) ∧
-      (∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i) ∧
-      (∑ i : Fin 1, (fun _ => (1 : ℝ)) i = 1) ∧
+      (∀ i : Fin 2, 0 < θ i) ∧
+      (∑ i : Fin 2, θ i = 1) ∧
       (∀ s : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) s) ∧
       (∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s) ∧
-      (∀ s i : Fin 1, 0 < (fun _ _ => (2 : ℝ)) s i) ∧
-      (∀ s : Fin 1, ∑ i : Fin 1, (fun _ _ => (2 : ℝ)) s i = (fun _ => (2 : ℝ)) s) ∧
+      (∀ (s : Fin 1) (i : Fin 2), 0 < c s i) ∧
+      (∀ s : Fin 1, ∑ i : Fin 2, c s i = (fun _ => (2 : ℝ)) s) ∧
       (∃ (w : Fin 1 → ℝ) (q : Fin 1 → ℝ) (u : Fin 1 → Fin 1 → ℝ),
         (∀ h, 0 < w h) ∧ OverlapHeteroExistence.Feas (fun _ : Fin 1 => (1 : ℝ)) u ∧
         (∀ j, 0 < q j) ∧
@@ -117,11 +122,15 @@ theorem efficient_a3_composition_witness :
         (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC ((fun _ => (1 : ℝ)) j)
           ((fun _ => (1 : ℝ)) j) ((fun _ => (1 : ℝ)) j) (q j)) ∧
         ∀ h, ∑ j, q j * u h j = (fun _ => (1 : ℝ)) h) ∧
-      ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
-          ∑ i : Fin 1, (fun _ => (1 : ℝ)) i * Real.log ((fun _ _ => (2 : ℝ)) s i) ≤
+      (∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 2, θ i * Real.log (c s i) ≤
         ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
-          ∑ i : Fin 1, (fun _ => (1 : ℝ)) i *
-            Real.log ((fun _ => (1 : ℝ)) i * (fun _ => (2 : ℝ)) s) := by
+          ∑ i : Fin 2, θ i * Real.log (θ i * (fun _ => (2 : ℝ)) s)) ∧
+      ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 2, θ i * Real.log (c s i) <
+        ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 2, θ i * Real.log (θ i * (fun _ => (2 : ℝ)) s) := by
+  intro θ c
   have h1 : ∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j := fun _ => by norm_num
   have hπA : ∀ h s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) h s := fun _ _ => by norm_num
   have hπA1 : ∀ h : Fin 1, ∑ s : Fin 1, (fun _ _ => (1 : ℝ)) h s = 1 :=
@@ -129,21 +138,60 @@ theorem efficient_a3_composition_witness :
   have hRA : ∀ s j : Fin 1, 0 ≤ (fun _ _ => (1 : ℝ)) s j := fun _ _ => by norm_num
   have hpayA : ∀ j : Fin 1, ∃ s : Fin 1, 0 < (fun _ _ => (1 : ℝ)) s j :=
     fun _ => ⟨0, by norm_num⟩
-  have hθ : ∑ i : Fin 1, (fun _ => (1 : ℝ)) i = 1 := by simp
+  have hθ0 : ∀ i : Fin 2, 0 < θ i := fun _ => by norm_num [θ]
+  have hθ : ∑ i : Fin 2, θ i = 1 := by simp [θ]
   have hπ : ∀ s : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) s := fun _ => by norm_num
   have hY0 : ∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s := fun _ => by norm_num
-  have hc : ∀ s i : Fin 1, 0 < (fun _ _ => (2 : ℝ)) s i := fun _ _ => by norm_num
-  have hY : ∀ s : Fin 1, ∑ i : Fin 1, (fun _ _ => (2 : ℝ)) s i = (fun _ => (2 : ℝ)) s :=
-    fun _ => by simp
-  exact ⟨h1, hπA, hπA1, hRA, hpayA, h1, hθ, hπ, hY0, hc, hY,
-    efficient_a3_composition h1 h1 hπA hπA1 hRA hpayA h1 h1 h1 hθ hπ hY0 hc hY⟩
+  have hc : ∀ (s : Fin 1) (i : Fin 2), 0 < c s i := by
+    intro s i; simp only [c]; split_ifs <;> norm_num
+  have hY : ∀ s : Fin 1, ∑ i : Fin 2, c s i = (fun _ => (2 : ℝ)) s := by
+    intro s; simp [c, Fin.sum_univ_two]; norm_num
+  have hstrict : ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 2, θ i * Real.log (c s i) <
+        ∑ s : Fin 1, (fun _ => (1 : ℝ)) s *
+          ∑ i : Fin 2, θ i * Real.log (θ i * (fun _ => (2 : ℝ)) s) := by
+    simp only [θ, c, Finset.univ_unique, Finset.sum_singleton, Fin.sum_univ_two, one_mul]
+    norm_num
+    have h3 : Real.log (1 / 2) + Real.log (3 / 2) < 0 := by
+      rw [← Real.log_mul (by norm_num) (by norm_num)]
+      exact Real.log_neg (by norm_num) (by norm_num)
+    linarith
+  have hcomp := efficient_a3_composition (cA := fun _ : Fin 1 => (1 : ℝ))
+    h1 h1 hπA hπA1 hRA hpayA h1 h1 hθ0 hθ hπ hY0 hc hY
+  exact ⟨h1, hπA, hπA1, hRA, hpayA, hθ0, hθ, hπ, hY0, hc, hY, hcomp.1, hcomp.2, hstrict⟩
 
-/-- NEGATIVE for `efficient_a3_composition`: dropping the named hypothesis `hθ`
-(shares sum to one) in the same one-household model breaks `clears`: with
-`θ = 2` and output `3` the allocation pays `6`, not `3`. -/
+/-- NEGATIVE for `efficient_a3_composition`: drop the named hypothesis `hY`
+(consumption sums to output) and keep the other thirteen. In the one-household,
+one-state model with `θ = π = 1` and output `1`, consumption `2` exceeds output,
+and the efficiency leg would claim `log 2 ≤ log 1`, which is false. The full
+conclusion is refuted over every model. -/
 theorem efficient_a3_composition_NEGATIVE :
-    ¬ ∑ i : Fin 1, (fun _ => (2 : ℝ)) i * (3 : ℝ) = 3 := by
-  norm_num [Fin.sum_univ_one]
+    ¬ ∀ (I S Hh J Sx : Type) [Fintype I] [Fintype S] [Fintype Hh] [Fintype J]
+      [Fintype Sx] [Nonempty Hh] [Nonempty J] (θA KA cA : J → ℝ),
+      (∀ j, 0 < θA j) → (∀ j, 0 < KA j) → ∀ (πA : Hh → Sx → ℝ),
+      (∀ h s, 0 < πA h s) → (∀ h, ∑ s, πA h s = 1) → ∀ (RA : Sx → J → ℝ),
+      (∀ s j, 0 ≤ RA s j) → (∀ j, ∃ s, 0 < RA s j) → ∀ (yA : Hh → ℝ),
+      (∀ h, 0 < yA h) → ∀ (SA : Hh → ℝ), (∀ h, 0 < SA h) →
+      ∀ (θ : I → ℝ) (π Y : S → ℝ) (c : S → I → ℝ), (∀ i, 0 < θ i) →
+      ∑ i, θ i = 1 → (∀ s, 0 ≤ π s) → (∀ s, 0 < Y s) → (∀ s i, 0 < c s i) →
+      (∃ (w : Hh → ℝ) (q : J → ℝ) (u : Hh → J → ℝ), (∀ h, 0 < w h) ∧
+          OverlapHeteroExistence.Feas KA u ∧ (∀ j, 0 < q j) ∧
+          (∀ h j, IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j ≤ q j) ∧
+          (∀ h j, 0 < u h j → IncomeMultiplier.resvY (πA h) RA (w h) (yA h) (u h) j = q j) ∧
+          (∀ j, ∑ h, u h j = OverlapHeteroExistence.supplyC (θA j) (KA j) (cA j) (q j)) ∧
+          ∀ h, ∑ j, q j * u h j = SA h) ∧
+        ∑ s, π s * ∑ i, θ i * Real.log (c s i) ≤
+          ∑ s, π s * ∑ i, θ i * Real.log (θ i * Y s) := by
+  intro h
+  have h1 := (h (Fin 1) (Fin 1) (Fin 1) (Fin 1) (Fin 1) (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => by norm_num) (fun _ => by norm_num) (fun _ _ => 1)
+    (fun _ _ => by norm_num) (fun _ => by simp) (fun _ _ => 1) (fun _ _ => by norm_num)
+    (fun _ => ⟨0, by norm_num⟩) (fun _ => 1) (fun _ => by norm_num) (fun _ => 1)
+    (fun _ => by norm_num) (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ _ => 2)
+    (fun _ => by norm_num) (by simp) (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun _ _ => by norm_num)).2
+  simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, Real.log_one] at h1
+  linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]
 
 end StochasticExistence
 

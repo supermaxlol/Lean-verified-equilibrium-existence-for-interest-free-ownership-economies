@@ -1,4 +1,5 @@
 'ExpectedFloor.witness_798' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpectedFloor.witness_798_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExpectedFloor.negative_798_drop_hstep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExpectedFloor.exp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExpectedFloor.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]

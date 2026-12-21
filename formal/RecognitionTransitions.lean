@@ -127,12 +127,26 @@ theorem admitted_gated_composition_witness :
   exact ⟨s0, x, hreach,
     admitted_gated_composition (fun _ : Unit => show (0 : ℝ) < 2 by norm_num) _ x s0 0 hreach⟩
 
-/-- NEGATIVE for `admitted_gated_composition`: dropping the named hypothesis
-`hnew` (`i ∉ s`, the recognised id is new) in `step_card`, same record model:
-re-recognising `0` in `[0]` leaves the recognised set of card `1`, not `1 + 1`. -/
+/-- NEGATIVE for `admitted_gated_composition`: drop its named hypothesis
+`hreach` (the record is reached by recognition steps) and keep `hN`. Same
+witness state, inputs and trivial gate, with the record `[0]` and an admission
+rule that admits nothing: the record then holds an id that is not admitted, so
+the full conclusion fails. -/
 theorem admitted_gated_composition_NEGATIVE :
-    (0 : ℕ) ∈ [0] ∧ ¬ [0, 0].toFinset.card = [0].toFinset.card + 1 := by
-  decide
+    ¬ ∀ (adm : ℕ → Prop) (H J S A : Type) [Fintype H] [Fintype J] [Fintype S]
+      [Nonempty H] (N : J → ℝ) (hN : ∀ j, 0 < N j)
+      (G : EvidenceGate.Gate A J) (x : ℕ → CanonicalState.Inputs H J S)
+      (s0 : CanonicalState.State H J N) (t : ℕ) (s : List ℕ),
+      (EvidenceGate.gatedRun hN G x s0 (t + 1) ≠ EvidenceGate.gatedRun hN G x s0 t →
+          EvidenceGate.Cert G t) ∧
+        ∀ i ∈ s, adm i := by
+  intro h
+  obtain ⟨s0, x, -⟩ := CanonicalState.witness_run_interface
+  exact (h (fun _ : ℕ => False) (Fin 2) Unit (Fin 2) (Fin 1) (fun _ : Unit => (2 : ℝ))
+    (fun _ : Unit => show (0 : ℝ) < 2 by norm_num)
+    (⟨fun _ : Fin 1 => True, 0, fun _ _ => ∅, fun _ _ => ∅,
+      fun _ => True⟩ : EvidenceGate.Gate (Fin 1) Unit) x s0 0 [0]).2 0
+    (List.mem_singleton_self 0)
 
 end RecognitionTransitions
 

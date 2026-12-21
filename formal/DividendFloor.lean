@@ -235,12 +235,131 @@ theorem witness_792 :
 
 /-- NEGATIVE: same primitive numbers except yield floor `r₀ = 0`, dropping
 `primitive_d_pos`'s named hypothesis `hr0 : 0 < r0`. The derived dividend floor is `0`,
-not positive. -/
+not positive. Lemma-level only; the headline NEGATIVE is
+`primitive_floor_NEGATIVE_dropping_hgf`. -/
 theorem negative_792_drop_yield_pos :
     ¬ (0 : ℝ) < (1 : ℝ) * (0 : ℝ) * min (2 : ℝ) ((2 : ℝ) / (2 : ℝ)) := by
   norm_num
 
+/-- Concrete rules for the 792 headline witness and NEGATIVE: those of
+`FundedCycle.witnessRules` (payout and claims shares `1 / 2`, no contributions, full
+retention, no claims) with net income `1`. -/
+def witnessRules792 : Rules (Fin 1) (Fin 1) (Fin 1) (Fin 1) :=
+  { witnessRules with
+    Inc := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) (_ : Fin 1 → ℝ)
+      (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ) }
+
+theorem witnessRules792_ok : Ok witnessRules792 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    intros <;> norm_num [witnessRules792, witnessRules]
+
+/-- Constant one-issue setup: unit capacity, unit return, zero cost. -/
+def rsetup792 : RSetup (Fin 1) (↥(Finset.univ : Finset (Fin 1))) (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 0
+  π := fun _ _ => 1
+  R := fun _ _ => 1
+  hθ := fun _ => one_pos
+  hK := fun _ => one_pos
+  hπ := fun _ _ => one_pos
+  hπ1 := fun _ => by simp
+  hR := fun _ _ => zero_le_one
+  hpay := fun _ => ⟨0, one_pos⟩
+
+/-- The concrete starting state (savings `1`, fund `2`) is admissible. -/
+theorem witnessState_fok : FOk witnessState :=
+  ⟨⟨fun _ => by norm_num [witnessState], fun _ => by norm_num [witnessState],
+    fun _ => by norm_num [witnessState]⟩, by norm_num [witnessState]⟩
+
+/-- With the zero dividend rule the fund halves at every executed date. -/
+theorem fund_halves_792 (t : ℕ) :
+    (GatedPath.gpath (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+        (fun _ _ _ => rsetup792) witnessRules792 (fun _ _ _ => (0 : ℝ)))
+        (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1))
+        (fun _ : ℕ => (0 : Fin 1)) t).2 = 2 * (1 / 2 : ℝ) ^ t := by
+  obtain ⟨-, hst, -⟩ := GatedPath.gated_path
+    (Step := FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+      (fun _ _ _ => rsetup792) witnessRules792 (fun _ _ _ => (0 : ℝ)))
+    (cert := fun _ _ _ => True) (ξ := fun _ : ℕ => (0 : Fin 1)) (σ := fun _ : ℕ => (0 : Fin 1)) FOk
+    (fun p hp a b => rstep_exists (fun _ => ⟨0, Finset.mem_univ _⟩) _ witnessRules792_ok hp a b)
+    (fun p a b p' hp hs => rstep_pos witnessRules792_ok (fun _ _ _ => le_rfl) hp hs)
+    (fun p a b p1 p2 hp h1 h2 => rstep_unique witnessRules792_ok hp h1 h2) witnessState_fok
+  induction t with
+  | zero => simp [GatedPath.gpath, witnessState]
+  | succ n ih =>
+      rcases hst n with ⟨-, hs⟩ | ⟨hc, -⟩
+      · obtain ⟨x, -, heq⟩ := hs
+        rw [heq]
+        simp only [nB, cl, pay, FundedReturn.div, witnessRules792, witnessRules] at ih ⊢
+        rw [ih]
+        simp
+        ring
+      · exact absurd trivial hc
+
+/-- Witness for the headline `primitive_floor`, applied by name on the concrete gated
+path: unit dividend rule, every date certified, `k₀ = Q̄ = g₀ = r₀ = ι = λ₀ = m = 1`.
+Every hypothesis is discharged; the floor is `min 2 (4 / 3)`. -/
+theorem witness_792_headline :
+    min witnessState.2
+        (1 * 1 * min 1 (1 / 1) / (1 - (1 - witnessRules792.ρ) * (1 - witnessRules792.κ)))
+      ≤ (GatedPath.gpath (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+          (fun _ _ _ => rsetup792) witnessRules792 (fun _ _ _ => (1 : ℝ)))
+          (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1))
+          (fun _ : ℕ => (0 : Fin 1)) 3).2 :=
+  primitive_floor (r := witnessRules792) (Av := fun _ => (Finset.univ : Finset (Fin 1)))
+    (g := fun _ _ _ => (1 : ℝ)) (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup792)
+    witnessRules792_ok (k0 := 1) (Qb := 1) (g0 := 1) (r0 := 1) (ι := 1) (lam0 := 1) (m := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ _ => by norm_num [rsetup792])
+    (fun _ _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ => le_rfl)
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules792])
+    (fun _ _ _ => by norm_num [witnessRules792, witnessRules])
+    (by norm_num) (by norm_num [witnessRules792, witnessRules])
+    (fun _ _ _ => True) witnessState_fok (fun _ => by norm_num [witnessState])
+    (fun _ => 0) (fun _ => 0) 3
+
+/-- NEGATIVE for `primitive_floor`: drop `hgf` (the dividend rule is at least `g₀`) and
+keep the other sixteen hypotheses. Same model and floor parameters as
+`witness_792_headline`, but the fund's dividend rule is `0`: the fund then halves at
+every date (`fund_halves_792`), so at date `2` it is `1 / 2`, below the claimed floor
+`min 2 (4 / 3) = 4 / 3`. -/
+theorem primitive_floor_NEGATIVE_dropping_hgf :
+    ¬ ∀ (Sx J Hh Ξ : Type) [Fintype Sx] [Fintype Hh] [Nonempty Hh]
+      (r : Rules Sx J Hh Ξ) (Av : (J → ℝ) → Finset J) (g : FSt Hh J → Ξ → J → ℝ),
+      (∀ X, (Av X).Nonempty) →
+      ∀ (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh), Ok r →
+      ∀ (k0 Qb g0 r0 ι lam0 m : ℝ), 0 < Qb → 0 ≤ g0 → 0 ≤ r0 → 0 ≤ ι → 0 ≤ lam0 →
+      (∀ X ξ mv j, k0 ≤ (P X ξ mv).K j) →
+      (∀ X ξ mv j, (P X ξ mv).c j + (P X ξ mv).K j / (P X ξ mv).θ j ≤ Qb) →
+      (∀ X ξ mv s j, r0 ≤ (P X ξ mv).R s j) →
+      (∀ p ξ s Wv V h, ι ≤ r.Inc p ξ s Wv V h) → (∀ p ξ s, lam0 ≤ r.Lam p ξ s) →
+      0 ≤ m → m ≤ lam0 * ((1 - r.τ) * ι) →
+      ∀ (cert : FSt Hh J → Ξ → Sx → Prop) (p0 : FSt Hh J), FOk p0 → (∀ h, m ≤ p0.1.1 h) →
+      ∀ (ξ : ℕ → Ξ) (σ : ℕ → Sx) (t : ℕ),
+      min p0.2 (g0 * r0 * min k0 (m / Qb) / (1 - (1 - r.ρ) * (1 - r.κ)))
+        ≤ (GatedPath.gpath (FundedReturn.RStep Av P r g) cert p0 ξ σ t).2 := by
+  intro h
+  have h1 := h (Fin 1) (Fin 1) (Fin 1) (Fin 1) witnessRules792
+    (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => (0 : ℝ))
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup792) witnessRules792_ok
+    1 1 1 1 1 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ _ => by norm_num [rsetup792])
+    (fun _ _ _ _ _ => by norm_num [rsetup792])
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules792])
+    (fun _ _ _ => by norm_num [witnessRules792, witnessRules])
+    (by norm_num) (by norm_num [witnessRules792, witnessRules])
+    (fun _ _ _ => True) witnessState witnessState_fok (fun _ => by norm_num [witnessState])
+    (fun _ => 0) (fun _ => 0) 2
+  rw [fund_halves_792 2] at h1
+  norm_num [witnessState, witnessRules792, witnessRules] at h1
+
 #print axioms DividendFloor.witness_792
+#print axioms DividendFloor.witnessRules792_ok
+#print axioms DividendFloor.witnessState_fok
+#print axioms DividendFloor.fund_halves_792
+#print axioms DividendFloor.witness_792_headline
+#print axioms DividendFloor.primitive_floor_NEGATIVE_dropping_hgf
 #print axioms DividendFloor.negative_792_drop_yield_pos
 #print axioms DividendFloor.volume_lower
 #print axioms DividendFloor.dividend_lower

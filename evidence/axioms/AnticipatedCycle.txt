@@ -1,4 +1,8 @@
 'AnticipatedCycle.witness_794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedCycle.hL794b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedCycle.cost_demand_794b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedCycle.witness_794_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedCycle.joint_exists_NEGATIVE_dropping_hc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnticipatedCycle.negative_794_drop_seed_contribution_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnticipatedCycle.unit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnticipatedCycle.future_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

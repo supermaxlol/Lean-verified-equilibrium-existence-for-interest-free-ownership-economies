@@ -61,20 +61,16 @@ theorem one_unit_trades {v f g : ℝ} (hv : 0 < v) (hg : 0 < g) (hgf : 1 < g * (
 
 /-- Witness: one potential unit (`ι = Unit`) with weight and quality
 `1`, price `p = 1`, friction `f = 0` and buyer value `g = 1`, so
-`g * (1 - f) = 1`; the empty sold set `A = ∅` satisfies the seller
-and pooling-price conditions, and `no_trade` applied by name gives
-`A = ∅`. This shows the hypotheses of `no_trade` are satisfiable. -/
-theorem no_trade_witness : (∅ : Finset Unit) = ∅ := by
-  have hw : ∀ k ∈ (∅ : Finset Unit), 0 < (fun _ => (1 : ℝ) : Unit → ℝ) k :=
-    fun k hk => absurd hk (Finset.notMem_empty k)
-  have hsell : ∀ k ∈ (∅ : Finset Unit),
-      (fun _ => (1 : ℝ) : Unit → ℝ) k < (1 - (0 : ℝ)) * 1 :=
-    fun k hk => absurd hk (Finset.notMem_empty k)
-  have hprice : (1 : ℝ) * ∑ k ∈ (∅ : Finset Unit), (fun _ => (1 : ℝ) : Unit → ℝ) k =
-      1 * ∑ k ∈ (∅ : Finset Unit),
-        (fun _ => (1 : ℝ) : Unit → ℝ) k * (fun _ => (1 : ℝ) : Unit → ℝ) k := by
-    simp only [Finset.sum_empty]
-  exact no_trade hw (by norm_num) (by norm_num) (by norm_num) hsell hprice
+`g * (1 - f) = 1`. For every sold set `A` and quality profile `v`
+meeting the seller and pooling-price conditions, `no_trade` applied by
+name gives `A = ∅`; the price, friction and value hypotheses are
+discharged. -/
+theorem no_trade_witness :
+    ∀ (A : Finset Unit) (v : Unit → ℝ), (∀ k ∈ A, v k < (1 - (0 : ℝ)) * 1) →
+      (1 : ℝ) * ∑ k ∈ A, (fun _ => (1 : ℝ) : Unit → ℝ) k =
+        1 * ∑ k ∈ A, (fun _ => (1 : ℝ) : Unit → ℝ) k * v k → A = ∅ :=
+  fun A v hsell hprice =>
+    no_trade (fun _ _ => one_pos) (by norm_num) (by norm_num) (by norm_num) hsell hprice
 
 /-- NEGATIVE: the same one-unit model with buyer value `g = 2` and
 price `p = 2` (weight and quality `1`, friction `f = 0` retained),

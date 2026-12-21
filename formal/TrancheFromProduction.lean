@@ -123,9 +123,23 @@ theorem tranche_from_production_witness :
 
 /-- NEGATIVE for `tranche_from_production`: in the same model, dropping the named hypothesis
 `hsf` (`δs < δf`) by swapping the patiences to `δs = 1 / 2`, `δf = 0` breaks the gains
-conclusion `val δs (D g A c) < val δf (D g A c)` (it becomes `2 < 1`). -/
+conclusion `val δs (D g A c) < val δf (D g A c)` (it becomes `2 < 1`). `hg`, `hAc`,
+`hs0`, `hf1` and `hcap` (at `cap = 2`) are kept, and the full conclusion is refuted. -/
 theorem tranche_from_production_NEGATIVE :
-    ¬ val (1 / 2) (D (1 / 2) 3 1) < val 0 (D (1 / 2) 3 1) := by
+    ¬ ∀ g A c δs δf cap : ℝ, 0 < g → c < A → 0 ≤ δs → δf < 1 →
+      val δs (D g A c) ≤ cap →
+    0 < D g A c ∧ (∀ x, profit A c x ≤ pistar A c) ∧
+    HasSum (fun n : ℕ => δs ^ n * D g A c) (val δs (D g A c)) ∧
+    val δs (D g A c) < val δf (D g A c) ∧
+    val δs (D g A c) ≤ pstar (val δs (D g A c)) (val δf (D g A c)) cap ∧
+    pstar (val δs (D g A c)) (val δf (D g A c)) cap ≤ min (val δf (D g A c)) cap ∧
+    (∀ P, val δs (D g A c) ≤ P → P ≤ min (val δf (D g A c)) cap →
+      nash (val δs (D g A c)) (val δf (D g A c)) P
+        ≤ nash (val δs (D g A c)) (val δf (D g A c)) (pstar (val δs (D g A c)) (val δf (D g A c)) cap)) := by
+  intro h
+  have h1 := (h (1 / 2) 3 1 (1 / 2) 0 2 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by unfold val D pistar; norm_num)).2.2.2.1
+  revert h1
   unfold val D pistar
   norm_num
 

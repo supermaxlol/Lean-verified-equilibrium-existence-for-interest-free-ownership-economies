@@ -117,39 +117,56 @@ theorem enterprise_joins {S D E T B₀ v : ℝ} (hT : 0 < T) (hE : 0 < E) (hEI :
 
 /-- Witness: headline `constitution_exists` (iii) applied by name. Two
 members (`Fin 2`) contribute `τ = (1, 3)`, the dividend is `D = 2`,
-expected honest claims are `E = 2` and the reserve target is `T = 4`:
-the closed-form constitution's steady fund is the inflow plus `T`, its
-claims capacity is exactly `E`, and its payout is the inflow minus `E`. -/
+expected honest claims are `E = 2` and the reserve target is `T = 4`.
+The statement lists all five hypotheses and the full conclusion: the
+closed-form shares lie strictly between `0` and `1`, the steady fund is
+the inflow plus `T`, claims capacity is exactly `E`, payout is the inflow
+minus `E` and is the most any covering constitution pays, and every
+honest member is covered. -/
 theorem witness_806 :
-    fund (kh 2 4)
-        ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-          2 4)
-      = ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2) + 4 ∧
-    capc ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-          2 4)
-        (kh 2 4) = 2 ∧
-    pay (kh 2 4)
-        ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-        (rh ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2)
-          2 4)
-      = ((∑ k : Fin 2, (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) k) + 2) - 2 := by
-  have h := constitution_exists
-    (τ := fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3)
-    (D := 2) (E := 2) (T := 4)
-    (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Fin.sum_univ_two])
-  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+    let τ : Fin 2 → ℝ := fun h => if h = 0 then (1 : ℝ) else 3
+    let D : ℝ := 2
+    let E : ℝ := 2
+    let T : ℝ := 4
+    (0 < ∑ k, τ k ∧ 0 ≤ D ∧ 0 < T ∧ 0 < E ∧ E < ∑ k, τ k + D) ∧
+    (
+      let I := ∑ k, τ k + D
+      (0 < rh I E T ∧ rh I E T < 1) ∧ (0 < kh E T ∧ kh E T < 1) ∧
+      fund (kh E T) I (rh I E T) = I + T ∧ T ≤ fund (kh E T) I (rh I E T) ∧
+      capc I (rh I E T) (kh E T) = E ∧ pay (kh E T) I (rh I E T) = I - E ∧
+      (∀ κ ρ, 0 < κ → κ < 1 → 0 ≤ ρ → E ≤ capc I ρ κ → pay κ I ρ ≤ pay (kh E T) I (rh I E T)) ∧
+      (∀ h, 0 ≤ τ h → τ h ≤ FairShares.recv (fun k => τ k / ∑ j, τ j) (fun k => τ k / ∑ j, τ j)
+        (kh E T) (rh I E T) (fund (kh E T) I (rh I E T)) h)) := by
+  intro τ D E T
+  have hS : 0 < ∑ k, τ k := by simp [τ, Fin.sum_univ_two]; norm_num
+  have hEI : E < ∑ k, τ k + D := by simp [τ, E, D, Fin.sum_univ_two]; norm_num
+  exact ⟨⟨hS, by norm_num [D], by norm_num [T], by norm_num [E], hEI⟩,
+    constitution_exists (τ := τ) (D := D) (E := E) (T := T) hS (by norm_num [D])
+      (by norm_num [T]) (by norm_num [E]) hEI⟩
 
 /-- NEGATIVE: same two members, contributions `τ = (1, 3)`, dividend
 `D = 2` and reserve target `T = 4`, but expected honest claims `E = 0`,
 dropping `constitution_exists`'s named hypothesis `hE` (`0 < E`). The
 closed-form claims cap is then `kh 0 4 = 0`, so the constitution's
-`0 < kh E T` component fails. -/
-theorem negative_806_drop_hE : ¬ (0 : ℝ) < kh 0 4 := by
-  unfold kh
-  norm_num
+`0 < kh E T` component fails. Stated over every membership and
+parameter with `hS`, `hD`, `hT` and `hEI` kept, against the full
+conclusion. -/
+theorem negative_806_drop_hE :
+    ¬ ∀ (H : Type) [Fintype H] (τ : H → ℝ) (D E T : ℝ), 0 < ∑ k, τ k →
+      0 ≤ D → 0 < T → E < ∑ k, τ k + D →
+    let I := ∑ k, τ k + D
+    (0 < rh I E T ∧ rh I E T < 1) ∧ (0 < kh E T ∧ kh E T < 1) ∧
+    fund (kh E T) I (rh I E T) = I + T ∧ T ≤ fund (kh E T) I (rh I E T) ∧
+    capc I (rh I E T) (kh E T) = E ∧ pay (kh E T) I (rh I E T) = I - E ∧
+    (∀ κ ρ, 0 < κ → κ < 1 → 0 ≤ ρ → E ≤ capc I ρ κ → pay κ I ρ ≤ pay (kh E T) I (rh I E T)) ∧
+    (∀ h, 0 ≤ τ h → τ h ≤ FairShares.recv (fun k => τ k / ∑ j, τ j) (fun k => τ k / ∑ j, τ j)
+      (kh E T) (rh I E T) (fund (kh E T) I (rh I E T)) h) := by
+  intro h
+  have h1 := (h (Fin 2) (fun h : Fin 2 => if h = 0 then (1 : ℝ) else 3) 2 0 4
+    (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num [Fin.sum_univ_two])).2.1.1
+  unfold kh at h1
+  norm_num at h1
 
 #print axioms ConstitutionEquilibrium.witness_806
 #print axioms ConstitutionEquilibrium.negative_806_drop_hE

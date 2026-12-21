@@ -144,7 +144,7 @@ probability space `Unit` with Dirac measure. The balance is
 `B t = 4 + 4 * (1 / 2) ^ t` (so `B 0 = 8`, `B 3 = 9 / 2`), each date keeps the
 share `c = 1 / 2` and adds `d = 2` on the certain event `G t = univ`, whose
 probability is `p = 1`; the expected floor is `min 8 4 = 4`. The gated-path
-headline `expected_floor` (iii) is not instantiated here. -/
+headline `expected_floor` (iii) is applied in `witness_798_headline`. -/
 theorem witness_798 :
     min (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (4 : ℝ) + 4 * (1 / 2 : ℝ) ^ t) 0 ω
         ∂(Measure.dirac ()))
@@ -175,24 +175,66 @@ theorem witness_798 :
 /-- NEGATIVE: same one-point probability space, share `c = 1 / 2`, addition
 `d = 2`, certain event and `p = 1`, and the same initial balance `8`, but the
 balance now decays as `B t = 8 * (1 / 2) ^ t`, dropping `exp_floor`'s named
-hypothesis `hstep` (the replenishment step). At `t = 3` the expected balance
-is `1`, below the floor `min 8 4 = 4`. -/
+hypothesis `hstep` (the replenishment step) and keeping the others. At `t = 3`
+the expected balance is `1`, below the floor `min 8 4 = 4`. Stated over every
+probability space, balance and event sequence. -/
 theorem negative_798_drop_hstep :
-    ¬ min (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
-        ∂(Measure.dirac ()))
-        ((1 : ℝ) * 2 / (1 - 1 / 2))
-      ≤ ∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 3 ω
-          ∂(Measure.dirac ()) := by
+    ¬ ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+      (B : ℕ → Ω → ℝ) (G : ℕ → Set Ω) (c d p : ℝ), 0 ≤ c → c < 1 → 0 ≤ d →
+      (∀ t, Integrable (B t) μ) → (∀ t, MeasurableSet (G t)) →
+      (∀ t, p ≤ μ.real (G t)) → ∀ t : ℕ,
+      min (∫ ω, B 0 ω ∂μ) (p * d / (1 - c)) ≤ ∫ ω, B t ω ∂μ := by
+  intro h
+  have h1 := h Unit (Measure.dirac ()) (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t)
+    (fun _ : ℕ => Set.univ) (1 / 2) 2 1 (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => integrable_const _) (fun _ => MeasurableSet.univ)
+    (fun _ => by simp [measureReal_def]) 3
   have e0 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 0 ω
       ∂(Measure.dirac ())) = 8 := by simp
   have e3 : (∫ ω : Unit, (fun (t : ℕ) (_ : Unit) => (8 : ℝ) * (1 / 2 : ℝ) ^ t) 3 ω
       ∂(Measure.dirac ())) = 1 := by
     show (∫ _ω : Unit, (8 : ℝ) * (1 / 2 : ℝ) ^ 3 ∂(Measure.dirac ())) = 1
     norm_num [integral_const]
-  rw [e0, e3]
-  norm_num
+  rw [e0, e3] at h1
+  norm_num at h1
+
+/-- Witness for the headline `expected_floor` (iii), applied by name on a concrete gated
+path: one household, one issue, one state; rules with payout and claims shares `1 / 2`,
+no contributions, full retention and unit net income; a constant setup with unit
+capacity, unit return and zero cost; unit dividend rule; every date certified; the
+one-point probability space. Every hypothesis is discharged, and the floor is
+`min (fund at date 0) (4 / 3)` at date `3`. -/
+theorem witness_798_headline :
+    min (∫ _ω : Unit, (GatedPath.gpath
+          (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => rsetup792)
+            witnessRules792 (fun _ _ _ => (1 : ℝ)))
+          (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1)) (fun _ : ℕ => (0 : Fin 1)) 0).2
+          ∂(Measure.dirac ()))
+        (1 * (1 * 1 * min 1 (1 / 1)) / (1 - (1 - witnessRules792.ρ) * (1 - witnessRules792.κ)))
+      ≤ ∫ _ω : Unit, (GatedPath.gpath
+          (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => rsetup792)
+            witnessRules792 (fun _ _ _ => (1 : ℝ)))
+          (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1)) (fun _ : ℕ => (0 : Fin 1)) 3).2
+          ∂(Measure.dirac ()) := by
+  have hp0 : FOk witnessState := witnessState_fok
+  exact expected_floor (r := witnessRules792) (Av := fun _ => (Finset.univ : Finset (Fin 1)))
+    (g := fun _ _ _ => (1 : ℝ)) (k0 := 1) (Qb := 1) (g0 := 1) (rbar := 1) (ι := 1) (lam0 := 1)
+    (m := 1) (p := 1) (r0 := fun _ => 1)
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup792) witnessRules792_ok
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ => by norm_num)
+    (by norm_num) (by norm_num)
+    (fun _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ _ => by norm_num [rsetup792])
+    (fun _ _ _ _ _ => by norm_num [rsetup792]) (fun _ _ _ => le_rfl)
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules792])
+    (fun _ _ _ => by norm_num [witnessRules792, witnessRules])
+    (by norm_num) (by norm_num [witnessRules792, witnessRules])
+    (fun _ _ _ => True) hp0 (fun _ => by norm_num [witnessState])
+    (Measure.dirac ()) (fun _ _ => (0 : Fin 1)) (fun _ _ => (0 : Fin 1))
+    (fun _ => Integrable.of_finite) (fun _ => (Set.toFinite _).measurableSet)
+    (fun _ => by simp [measureReal_def]) 3
 
 #print axioms ExpectedFloor.witness_798
+#print axioms ExpectedFloor.witness_798_headline
 #print axioms ExpectedFloor.negative_798_drop_hstep
 #print axioms ExpectedFloor.exp_floor
 #print axioms ExpectedFloor.path_step
