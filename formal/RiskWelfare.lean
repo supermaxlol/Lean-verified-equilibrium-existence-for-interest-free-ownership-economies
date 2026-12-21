@@ -95,9 +95,10 @@ theorem pooling_expected_composition_witness :
     (fun _ => 1) (fun _ => by norm_num) 0 (fun _ _ => 1) (fun _ => 1)
     (fun s => by simp)
 
-/-- NEGATIVE for `pooling_gain` and the first leg of `pooling_expected_composition`:
-dropping the named hypothesis `hu` (concavity) in the same model breaks pooling: `u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` gives `2 ≤ 1`, false,
-while `hπ` and `h1` still hold. -/
+/-- NEGATIVE for the lemma `pooling_gain` only (its hypotheses are `hu`, `hπ`, `h1`):
+dropping `hu` (concavity) and keeping `hπ` and `h1` breaks pooling. At `u x = x ^ 2`,
+`π = ![1/2, 1/2]`, `c = ![0, 2]` the pooling inequality reads `2 ≤ 1`, false. The stage
+composition's own NEGATIVE is `pooling_expected_composition_NEGATIVE_dropping_hu`. -/
 theorem pooling_gain_NEGATIVE :
     ¬ ∀ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), (∀ s, 0 ≤ π s) → ∑ s, π s = 1 →
       ∑ s, π s * u (c s) ≤ u (∑ s, π s * c s) := by

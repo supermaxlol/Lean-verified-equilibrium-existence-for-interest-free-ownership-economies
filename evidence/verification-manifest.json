@@ -18654,7 +18654,7 @@
       "stage": 1048,
       "title": "RISK_WELFARE",
       "source": "formal/RiskWelfare.lean",
-      "source_sha256": "62709217968eefdf9535e9426daf2fc28a9a86fb652064b4cf79e10034b9edec",
+      "source_sha256": "81bf42ad4b84feb493638caad7eb7272c796430019596d6f105f6c90596a21fc",
       "audit_log": "evidence/axioms/RiskWelfare.txt",
       "audit_log_sha256": "f43d77fe40f25d6c1f69a318faed7b11724ff6d835eab3bec15c1634a2aebb71",
       "audited_declarations": [
