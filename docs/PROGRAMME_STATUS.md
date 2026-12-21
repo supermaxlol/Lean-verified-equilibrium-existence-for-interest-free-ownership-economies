@@ -1,9 +1,9 @@
 # What has been constructed, proved and tested
 
-As of 17 December 2026. Release v2.35 (Stages up to 1784) has 1,618 Lean modules and
-14,799 audited declarations, verified by a fresh CI build of the whole library with
-0 errors and 0 warnings in formal modules. Unreleased branch work through Stage 1809
-has 1,643 modules and 14,968 audited declarations in the retained manifest; capstones
+As of 21 December 2026. Main through Stage 2040 has 1,890 Lean modules and
+18,531 audited declarations in the retained manifest. Latest published release
+v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
+Main after v2.35 is not a tagged release. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
