@@ -823,6 +823,13 @@ theorem out_of_sample_economic_validation (s : ValidationSystem) :
 
 #print axioms OutOfSampleEconomicValidation.out_of_sample_economic_validation
 
+/-- The headline witness record: the concrete witness system with every
+test record within tolerance, so it satisfies the headline hypotheses.
+Defined before the NEGATIVEs, which are stated on this same record. -/
+def headlineWitnessRecord : ValidationSystem :=
+  { witnessSystem with withinToleranceCount := 80 }
+#print axioms OutOfSampleEconomicValidation.headlineWitnessRecord
+
 /-- **NEGATIVE: calibration/test overlap.** Same headline witness record with
 overlap count `15`: the zero-overlap hypothesis fails, unique records are
 `185`, and the split-adds-up conclusion leg fails. -/
@@ -995,10 +1002,6 @@ theorem witness_concrete :
       witnessSystem]
 
 #print axioms OutOfSampleEconomicValidation.witness_concrete
-
-def headlineWitnessRecord :=
-  { witnessSystem with withinToleranceCount := 80 }
-#print axioms OutOfSampleEconomicValidation.headlineWitnessRecord
 
 /-- **Headline witness.** The concrete record below satisfies
 every headline hypothesis. The last leg is the headline

@@ -703,19 +703,20 @@ concrete constant contingent constitution over two states. -/
 theorem witness_constant_regression_backfill :
     ∃ c : ContingentConstitution (Fin 2) (Fin 1),
       ∃ k : ComputeConstitutionalAmendments.Constitution,
-        c.rule = fun _ : Fin 2 => k ∧
+        c.rule = (fun _ : Fin 2 => k) ∧
         ∀ s : Fin 2, c.rule s = k ∧ contingentLam c s = k.lo := by
-  refine ⟨{ rule := fun _ : Fin 2 =>
-              { lo := (0 : ℝ)
-                quota := (1 / 2 : ℝ)
-                amendQuota := (1 / 2 : ℝ)
-                voteCap := (1 : ℝ)
-                auditBudget := (1 : ℝ)
-                attestK := 1
-                attestWindow := 1
-                version := 0 }
-            declaredBy := fun _ : Fin 2 => (∅ : Finset (Fin 1))
-            version := 0 },
+  refine ⟨{
+      rule := (fun _ : Fin 2 =>
+        { lo := (0 : ℝ)
+          quota := (1 / 2 : ℝ)
+          amendQuota := (1 / 2 : ℝ)
+          voteCap := (1 : ℝ)
+          auditBudget := (1 : ℝ)
+          attestK := 1
+          attestWindow := 1
+          version := 0 })
+      declaredBy := (fun _ : Fin 2 => (∅ : Finset (Fin 1)))
+      version := 0 },
     { lo := (0 : ℝ)
       quota := (1 / 2 : ℝ)
       amendQuota := (1 / 2 : ℝ)
@@ -737,26 +738,28 @@ hypothesis carrying it. -/
 theorem negative_constant_regression_without_hconst_backfill :
     ∃ c : ContingentConstitution (Fin 2) (Fin 1),
       ∃ k : ComputeConstitutionalAmendments.Constitution,
-        c.rule ≠ fun _ : Fin 2 => k ∧
+        c.rule ≠ (fun _ : Fin 2 => k) ∧
         ¬ ∀ s : Fin 2, c.rule s = k ∧ contingentLam c s = k.lo := by
-  refine ⟨{ rule := ![{ lo := (0 : ℝ)
-                          quota := (1 / 2 : ℝ)
-                          amendQuota := (1 / 2 : ℝ)
-                          voteCap := (1 : ℝ)
-                          auditBudget := (1 : ℝ)
-                          attestK := 1
-                          attestWindow := 1
-                          version := 0 },
-                        { lo := (1 : ℝ)
-                          quota := (1 / 2 : ℝ)
-                          amendQuota := (1 / 2 : ℝ)
-                          voteCap := (1 : ℝ)
-                          auditBudget := (1 : ℝ)
-                          attestK := 1
-                          attestWindow := 1
-                          version := 0 }]
-            declaredBy := fun _ : Fin 2 => (∅ : Finset (Fin 1))
-            version := 0 },
+  refine ⟨{
+      rule := ![
+        { lo := (0 : ℝ)
+          quota := (1 / 2 : ℝ)
+          amendQuota := (1 / 2 : ℝ)
+          voteCap := (1 : ℝ)
+          auditBudget := (1 : ℝ)
+          attestK := 1
+          attestWindow := 1
+          version := 0 },
+        { lo := (1 : ℝ)
+          quota := (1 / 2 : ℝ)
+          amendQuota := (1 / 2 : ℝ)
+          voteCap := (1 : ℝ)
+          auditBudget := (1 : ℝ)
+          attestK := 1
+          attestWindow := 1
+          version := 0 }]
+      declaredBy := (fun _ : Fin 2 => (∅ : Finset (Fin 1)))
+      version := 0 },
     { lo := (0 : ℝ)
       quota := (1 / 2 : ℝ)
       amendQuota := (1 / 2 : ℝ)

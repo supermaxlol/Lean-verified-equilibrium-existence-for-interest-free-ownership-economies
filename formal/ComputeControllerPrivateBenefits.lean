@@ -724,14 +724,16 @@ hypothesis `hs1 : c.stake ≤ 1` dropped (`hs0` and `hb` retained).
 At stake `2` the headline's `0 ≤ 1 - c.stake` leg fails. Same
 controller form, one hypothesis removed; no label change. -/
 theorem alignment_threshold_negative_without_hs1 :
-    ¬ (0 ≤ 1 - ({ holder := (0 : Fin 1)
-          stake := 2
-          benefit := fun _ => 1
-          feeRate := 0 } : Controller (Fin 1)).stake ∧
-      0 ≤ ({ holder := (0 : Fin 1)
-          stake := 2
-          benefit := fun _ => 1
-          feeRate := 0 } : Controller (Fin 1)).benefit 0) := by
+    ¬ (0 ≤ 1 -
+        ({ holder := (0 : Fin 1)
+           stake := 2
+           benefit := (fun _ => 1)
+           feeRate := 0 } : Controller (Fin 1)).stake ∧
+      0 ≤
+        ({ holder := (0 : Fin 1)
+           stake := 2
+           benefit := (fun _ => 1)
+           feeRate := 0 } : Controller (Fin 1)).benefit 0) := by
   show ¬ (0 ≤ 1 - (2 : ℝ) ∧ 0 ≤ (1 : ℝ))
   norm_num
 

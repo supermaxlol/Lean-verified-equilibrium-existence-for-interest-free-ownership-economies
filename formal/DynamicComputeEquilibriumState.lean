@@ -959,10 +959,12 @@ theorem witness_register_budget_book_coherence_backfill :
     · show (0 : ℝ) ≤ 1
       norm_num
   refine ⟨_, hcoh, ?_, ?_⟩
-  · exact (register_budget_book_coherence (I := Fin 1) (κ := Fin 1)
+  · exact (register_budget_book_coherence.{0, 0, 0, 0, 0}
+      (I := Fin 1) (κ := Fin 1)
       (J := Fin 1) (P := Unit) witnessParamsFin1 witnessStateFin1
       _ 0 hcoh).1
-  · exact (register_budget_book_coherence (I := Fin 1) (κ := Fin 1)
+  · exact (register_budget_book_coherence.{0, 0, 0, 0, 0}
+      (I := Fin 1) (κ := Fin 1)
       (J := Fin 1) (P := Unit) witnessParamsFin1 witnessStateFin1
       _ 0 hcoh).2.2.2.1
 
